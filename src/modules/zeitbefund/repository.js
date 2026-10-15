@@ -436,12 +436,31 @@ const _roh = {
     const eintrag = { id: rid(), name, maId, typ: a, von: v, bis: b,
       status: "genehmigt", quelle: "buero", akteur: clean(akteur) || null, ts,
       grund: clean(grund) || null };
-    await sSeriell("state:antraege", async () => {
+    // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et
+    //  IDEMPOTENCE — `abweichung: ["state:antraege"]`) — LA MÊME ABSENCE NE
+    //  S'INSCRIT PAS DEUX FOIS.
+    //
+    //  CE QUE ÇA COÛTAIT : `state:antraege` est la liste que la Verwaltung ET
+    //  la Lohnbuchhaltung lisent. Un double clic y posait DEUX fois la même
+    //  absence — même homme, même période, même type, même canal — et la paie
+    //  lisait deux absences là où il y en avait une. L'identité venait de
+    //  `rid()` : rien ne pouvait la reconnaître.
+    //  LA RECONNAISSANCE EST DANS LA MÊME FILE QUE L'ÉCRITURE (`sSeriell` sur
+    //  la clé) : la chercher dehors laisserait passer deux appels en vol.
+    //  CE QUE LA GARDE NE FERME PAS : une autre période, un autre type. Le
+    //  recouvrement, lui, reste au circuit des Anträge
+    //  (`abwesenheitUeberschneidung`), qui a ses propres règles — cette garde
+    //  ne reconnaît que SON ouvrage, elle n'arbitre rien.
+    const posiert = await sSeriell("state:antraege", async () => {
       const frisch = await sGet("state:antraege", []);
       const liste = Array.isArray(frisch) ? frisch : [];
+      const schon = liste.find((x) => x && x.name === name && x.von === v && x.bis === b
+        && x.typ === a && x.quelle === "buero" && !x.zurueckgenommen);
+      if (schon) return { ...schon, unveraendert: true };
       await sSet("state:antraege", [...liste, eintrag]);
       return eintrag;
     });
+    if (posiert && posiert.unveraendert) return posiert;
     // Un Zeitbefund de JOUR par jour couvert : c'est là que la provenance se
     // range, et c'est la seule clé qui sache nommer une journée sans Schicht.
     for (const t of tageZwischen(v, b)) {
@@ -825,6 +844,41 @@ const _roh = {
       version, akteur: wer, rolle: clean(rolle) || null,
       ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
       nachtrag: { grund: clean(grund), von: wer, ts, monat } };
+    // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et
+    //  IDEMPOTENCE du relevé de K12 — `abweichung: ["<meldungen>",
+    //  "state:zeitbefunde"]`, DEUX magasins, et TROIS cloches de plus) —
+    //  LE MÊME NACHTRAG, REJOUÉ, NE S'ÉCRIT PAS DEUX FOIS.
+    //
+    //  CE QUE ÇA COÛTAIT : un double clic ou un rejeu de file posait un SECOND
+    //  décompte sur le mois clos — même catégorie, même texte, mêmes minutes,
+    //  même motif — et renvoyait les TROIS cloches à ceux qui regardent un
+    //  mois que le Steuerberater a peut-être déjà reçu. Le dernier décompte
+    //  commande : le second, identique, ne changeait RIEN et faisait croire à
+    //  un second acte tardif.
+    //
+    //  POURQUOI LA PORTE NE POUVAIT PAS LE VOIR : elle FABRIQUE l'identité de
+    //  son ouvrage — `rid()` à chaque appel — et la `version` se dérive du
+    //  COMPTE des entrées. C'est le défaut du paquet 1 (`-E01` → `-E02`) sous
+    //  sa troisième forme. Une porte qui fabrique l'identité de son ouvrage ne
+    //  peut jamais reconnaître son ouvrage : elle doit le reconnaître à son
+    //  CONTENU.
+    //
+    //  ET CE QUE LA GARDE NE FERME PAS, parce que la maison l'a écrit juste
+    //  au-dessus : « LE CHEMIN DE RETOUR est un second Nachtrag : le dernier
+    //  décompte en vigueur commande (append-only, garde n°158), et le premier
+    //  reste lu ». Un second Nachtrag DÉLIBÉRÉ — d'autres minutes, un autre
+    //  motif — s'ajoute comme avant. Et un décompte REPRIS
+    //  (`zurueckgenommen`) ne compte plus : le reposer est un acte neuf. Le
+    //  banc épingle les trois cas.
+    const gleich = (x) => x && x.feld === "abrechnung" && !x.zurueckgenommen
+      && clean(x.kategorie) === clean(kategorie) && clean(x.text) === clean(text)
+      && x.minuten === abr && x.vorschlagMinuten === vor
+      && x.satzCentProStunde === satz
+      && JSON.stringify(x.beleg || null) === JSON.stringify(belegRef || null)
+      && clean(x.nachtrag && x.nachtrag.grund) === clean(grund)
+      && (x.nachtrag && x.nachtrag.monat) === monat;
+    const schon = vorhanden.find(gleich);
+    if (schon) return { ...schon, unveraendert: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.korrekturen = [...z.korrekturen, eintrag];

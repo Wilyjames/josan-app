@@ -45,7 +45,8 @@ export const SCHICHT = [
 ];
 
 export const CLASSES = {
-  A: "présumé DÉFAUT de l'app",
+  A: "DÉFAUT confirmé par la mesure",
+  B: "cause M sur le DESTINATAIRE — le geste ne dit pas à QUI parler",
   N: "NICHT_SPIELBAR — la porte n'a jamais été interrogée",
   D: "la garde marche, ou DÉCISION : la colonne du registre est périmée",
   E: "7e espèce — libellé composé contre un champ simple",
@@ -54,13 +55,29 @@ export const CLASSES = {
 
 export const TABLE = {
   // ── A — présumés DÉFAUTS (abweichung RÉELLE, ou silence mesuré) ──────────
-  "zeitbefundRepository.abrechnungNachtragen|DOUBLE CLICK": ["A", "abweichung: <meldungen> + state:zeitbefunde — déviation réelle"],
-  "zeitbefundRepository.abrechnungNachtragen|IDEMPOTENCE": ["A", "idem — le rejeu déplace deux magasins"],
-  "zeitbefundRepository.abwesenheitEintragen|DOUBLE CLICK": ["A", "abweichung: state:antraege — déviation réelle"],
-  "zeitbefundRepository.abwesenheitEintragen|IDEMPOTENCE": ["A", "idem"],
-  "durchfuehrungRepository.setzen|AUDIT": ["A", "aucune entrée au journal — et l'appel porte un objet RÉEL"],
-  "durchfuehrungRepository.setzen|NOTIFICATION": ["A", "aucun avis n'est parti, appel avec objet réel"],
-  "durchfuehrungRepository.alleDurchgefuehrt|NOTIFICATION": ["A", "aucun avis n'est parti"],
+  // CORRIGÉS (d1-18) : l'identité de la pièce venait de `rid()`, et la
+  // `version` du Nachtrag du COMPTE — une porte qui fabrique l'identité de son
+  // ouvrage ne peut jamais le reconnaître. Les deux reconnaissent maintenant
+  // leur ouvrage à son CONTENU, et le second acte DÉLIBÉRÉ passe toujours.
+  "zeitbefundRepository.abrechnungNachtragen|DOUBLE CLICK": ["A", "corrigé : le même Nachtrag rejoué ne s'écrit plus deux fois"],
+  "zeitbefundRepository.abrechnungNachtragen|IDEMPOTENCE": ["A", "corrigé — et 3 cloches de moins au rejeu"],
+  "zeitbefundRepository.abwesenheitEintragen|DOUBLE CLICK": ["A", "corrigé : la même absence ne s'inscrit plus deux fois"],
+  "zeitbefundRepository.abwesenheitEintragen|IDEMPOTENCE": ["A", "corrigé, dans la même file que l'écriture"],
+  // ── MESURÉ (d1-19) : les trois que j'avais annoncées en défauts n'en sont
+  //    pas, et c'est la mesure qui l'a dit.
+  //    · AUDIT : la garde Q20 tient — reposer le MÊME état ne décide rien,
+  //      donc n'écrit pas. Un état qui CHANGE écrit sa ligne (témoin).
+  //    · setzen|NOTIFICATION : le constat positif SONNE depuis le 05.09.2026
+  //      (`schicht_erfasst`, id déterministe `durchfuehrung-ok:<tag>:<key>`),
+  //      mais la garde est `status === "durchgefuehrt" && maId` : la cloche va
+  //      à L'HOMME, et il lui faut l'id de l'homme. Ma lecture « la bonne
+  //      nouvelle est muette » était FAUSSE.
+  //    · alleDurchgefuehrt|NOTIFICATION : DÉCISION, raison écrite à la ligne —
+  //      « confirmer trente Schichten d'un clic enverrait trente cloches que
+  //      personne n'a demandées ; la cloche suit le geste NOMMÉ, ligne à ligne ».
+  "durchfuehrungRepository.setzen|AUDIT": ["D", "garde Q20 : reposer le même état ne décide rien"],
+  "durchfuehrungRepository.setzen|NOTIFICATION": ["B", "la cloche va à l'homme et le geste ne porte pas maId"],
+  "durchfuehrungRepository.alleDurchgefuehrt|NOTIFICATION": ["D", "DÉCISION écrite : la cloche suit le geste NOMMÉ"],
   // ── N — jamais interrogée (M4 a déjà tranché « les sept lignes du mois
   //        clos » et `zeileEntfernt` ; je vérifie, je ne re-dérive pas) ─────
   "durchfuehrungRepository.alleDurchgefuehrt|CLOSED MONTH": ["N", "« l'écriture datée de 2026-12 passe », objet null"],
