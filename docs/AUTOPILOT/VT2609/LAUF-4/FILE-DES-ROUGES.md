@@ -1491,3 +1491,36 @@ l'avais tuée pour cela ; **je l'ai réintroduite en généralisant mon script.*
 
 **Garde** : tout script de verdict qui IMPRIME une liste de fichiers déplacés doit la TRAITER dans la
 même course, ou refuser de rendre un chiffre de banc.
+
+---
+
+## R37 — LE RECALAGE COUVRE 23 CITATIONS SUR 484. C'EST LA RÈGLE, PAS UN TROU
+
+Mesuré par refs seules, socle `5f7a959bc` :
+
+```
+citations 'App.jsx:<n>' dans kontrollen.mjs (seul fichier recale) :  23
+citations 'App.jsx:<n>' dans scripts/ et src/                     : 484
+                                             hors de portee       : 461
+```
+
+Et la démonstration vient de `corr-citations-cloche c1866c35f`, qui retire 15 lignes d'`App.jsx` à
+cinq endroits : **432 des 484 citations pointent ensuite sur un AUTRE texte** (52 seulement sur le
+même), et la branche n'a recalé **aucune** citation — elle en a retiré une, la fausse.
+
+```
+ :1917   au socle : await sSet(key,neu);        chez elle : }catch(e){
+ :1920   au socle : return true;                chez elle : }
+```
+
+**J'avais nommé ce trou en vérification 49 sur deux cas (R34, R35). Les voici en nombre : ce n'était
+pas un trou, c'était la règle — et mes deux cas étaient les deux qu'un banc attrapait par hasard.**
+Les autres sont silencieuses, donc **vertes et fausses**, exactement comme la citation de la cloche
+l'a été pendant des mois.
+
+**Remède, et il n'est pas à moi de le trancher** : étendre la portée de `recale-un-passage.mjs`
+au-delà de `kontrollen.mjs`, ou poser une porte qui compte les citations qui ne pointent sur rien.
+**Propriétaire : la procédure du train.**
+
+**Ce que R37 n'est pas** : un rouge contre `corr-citations-cloche`. Son apport sur R35 est réel et
+meilleur que ce que j'avais proposé. Le verdict sur cette branche attend son banc avec l'étape 3.
