@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T23:24:54.285Z",
+ "erzeugtAm": "2026-10-15T00:00:50.378Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -22440,15 +22440,9 @@
  },
  "introuvables": {
   "U-BK-01": {
-   "buero-kalender": {
-    "gestes": [
-     "2026-11-26|lohn|funktion|lohn-buero-konditionen#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
    "lohnauto › buero-kalender": {
     "gestes": [
+     "2026-11-26|lohn|funktion|lohn-buero-konditionen#v3",
      "2026-11-28|lohn|funktion|U-BK-01#v3"
     ],
     "ancresDeLaVue": 0,
@@ -22487,15 +22481,9 @@
    }
   },
   "U-BK-05": {
-   "buero-kalender": {
-    "gestes": [
-     "2026-11-26|lohn|funktion|lohn-buero-abschluss#v3"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
    "lohnauto › buero-kalender": {
     "gestes": [
+     "2026-11-26|lohn|funktion|lohn-buero-abschluss#v3",
      "2026-11-28|lohn|funktion|U-BK-05#v3"
     ],
     "ancresDeLaVue": 0,

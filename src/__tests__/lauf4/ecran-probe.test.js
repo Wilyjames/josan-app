@@ -83,8 +83,14 @@ describe("LAUF 4 · K9 · la répétition à sec de l'écran, sans navigateur", 
     const ausgeschlossen = new Set(gesten
       .filter((g) => g.tag === "2026-12-14" && g.ecran && g.ecran.spielbar === false)
       .map((g) => g.id));
-    const nichtGruen = new Set(r.alle_ursachen.map((u) => u.id));
-    expect([...nichtGruen].sort()).toEqual([...ausgeschlossen].sort());
+    // 15.10, relevé de K12 : ce banc appelait cet ensemble « nichtGruen », et il
+    // contredisait son propre instrument — `probe.mjs:245` compte un SKIP parmi
+    // les VERTS (`["ANKER_OK", "SKIP", "schon"]`, sortie 0), et son en-tête le
+    // dit depuis le premier jour. L'ensemble n'est pas « non vert » : c'est
+    // l'ensemble des gestes que la répétition ne TRAVERSE pas. La loi tenue ne
+    // change pas d'un iota, seul son nom cesse de mentir.
+    const nichtDurchlaufen = new Set(r.alle_ursachen.map((u) => u.id));
+    expect([...nichtDurchlaufen].sort()).toEqual([...ausgeschlossen].sort());
     expect(r.zaehler.ANKER_OK).toBe(r.anzahl - ausgeschlossen.size);
     // et chaque écarté porte son motif et son statut : un SKIP n'est pas un vert muet
     for (const u of r.alle_ursachen) {
