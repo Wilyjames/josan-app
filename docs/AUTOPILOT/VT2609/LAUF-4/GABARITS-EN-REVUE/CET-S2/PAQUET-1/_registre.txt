@@ -23,9 +23,9 @@
   },
   "lnManagementRepository.zeitraumAlleZuordnen": {
     "etat": "non",
-    "cause": "i+vi",
-    "note": "DÉSACCORD AVEC LA CLASSIFICATION DE CE SOIR (CET.md la dit LEVÉE, 0 valeur interpolée) : la recette déjà au registre (PORTES-SANS-GABARIT.md:604) cite `${wochentagIndex(eingabe.von)}` — cette fonction n'existe NULLE PART dans schritte.mjs/spielen.mjs/seite.mjs : le DSL ne sait résoudre qu'un CHEMIN eingabe lu tel quel (schritte.mjs:216-225), jamais une transformation. Le panneau Von/Bis (LnManagementView.jsx:952-957) choisit un INDEX de jour (option value={t.d}), pas une date ISO. Piste alternative possible et non vérifiée à fond : box.vonD/box.bisD (les défauts du panneau) COÏNCIDENT avec eingabe.von/bis dans les variantes mesurées (la note de CET le dit elle-même, 'rien ne le garantit') — un gabarit qui clique « Auf alle anwenden » SANS toucher Von/Bis marcherait alors SANS interpoler de date, mais il faut encore choisir la bonne box parmi plusieurs possibles (eingabe.boxRecs porte 2 entrées, eingabe.baustellen un tableau, aucune clef unique de 'box.key' à l'écran) : je n'ai pas pu vérifier qu'une seule box porte le bouton « Zeitraum auf alle Baustellen » le même jour.",
-    "recette": "schirm ln ; klick '.ln-reiter button:has-text(\"Ohne LN (Zeitraum)\")' nav ; klick la bonne '.ln-card button.btn-mini:has-text(\"Zeitraum auf alle Baustellen\")' (reste à trouver la clef qui distingue LA box visée parmi plusieurs) ; klick '.ln-panel button.btn-mini.green:has-text(\"Auf alle anwenden\")' SANS toucher Von/Bis, si box.vonD/bisD égalent eingabe.von/bis — à vérifier par CET sur tous les gestes ok"
+    "cause": "iii",
+    "note": "LnManagementView.jsx:882 (ouverture « Zeitraum auf alle Baustellen », AUCUN data-anker), :952-973 (panneau §86, Von/Bis + bouton « Auf alle anwenden », AUCUN data-anker). Grep complet pour \"lnb-zeitraum-multi\" (l'ancre nommée par la carte) : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json, jamais en data-anker réel dans le code. Même défaut qu'boxManuellZuordnen : ANCRE À POSER, absence complète et non un nom deviné pour un littéral différent.",
+    "recette": "à reprendre dès qu'un data-anker réel est posé sur ce panneau (von/bis en index de jour déjà fournis par l'eingabe — dossier.mjs — pas de transforme nécessaire une fois l'ancre là)."
   },
   "unterkunftRepository.nachfassBestaetigen": {
     "etat": "non",
@@ -416,5 +416,29 @@
     "cause": "vi",
     "note": "Zeiterfassung.jsx:1505-1509 (bouton data-anker=\"ze-abr-zurueck\", AbrechnungZelle, même scoping tr:has([data-zelle=...]) que korrekturAlsGelesen serait possible). NON ÉCRIT faute de preuve : dossier.mjs rend un dossier VIDE pour cette porte (schirmHints:[], eingabeKeysFrequence:{}) — aucune mesure de gate-sweep ne l'exerce actuellement, donc aucune eingabe réelle à vérifier contre (règle 2 : je ne devine pas une forme d'eingabe sans preuve).",
     "recette": "à reprendre dès qu'un passage de scénario exerce cette porte (dossier.mjs rendrait alors une forme d'eingabe à vérifier)"
+  },
+  "lnPostfachRepository.kwOeffnen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "LnPostfach.jsx:430-432,1073-1078 (sicht-deckung) : kwOeffnen() appelle lnPostfachRepository.kwOeffnen({kw: kwDerAnsicht(), von: wer, grund: clean(erwGrund)}) — kwDerAnsicht() (:395-398) dérive kw DU FILTRE DATE 'von' affiché (kwVonIso(clean(von))), PAS d'un attribut de ligne cliquable : aucune carte de semaine ne porte le kw en data-attribut. L'eingabe (kw:\"2026-KW48\", grund, von — dossier.mjs) nomme kw comme une CHAÎNE déjà résolue ; pour que le geste produise le MÊME kw, il faudrait poser ln-postfach.filter-von à une date ISO tombant dans cette semaine calendaire — une conversion kw-vers-date que le DSL n'a aucune fonction pour faire (même famille que les blocages zeitbefund slugification/format de date : pas de transforme de chaîne). Pas le défaut 5 non plus : kwDerAnsicht() ne trahit rien qu'un geste aurait nommé, elle calcule depuis un champ que le geste ne sait pas remplir pour viser CETTE semaine précisément.",
+    "recette": "fuelle ln-postfach.filter-von avec une date ISO de la semaine visée, dès que K4 ajoute cette date dérivée à l'eingabe (ou que le DSL gagne une fonction kw->date) ; puis klick ln-postfach.kw-oeffnen (textarea erw-grund déjà fuelli)."
+  },
+  "lnManagementRepository.lnHochladen": {
+    "etat": "non",
+    "cause": "vii",
+    "note": "managementRepository.js:723 lnHochladen({key,fileId,fname,...}) ; hooks.js:613,675,711 et LnManagementView.jsx:476-487 lnUploadStart/onFilePicked : dépôt RÉEL d'un fichier via <input type=\"file\"> (fileInput.current.click() puis ev.target.files[0]). Le DSL (geh/klick/doppelklick/fuelle+wert/waehle/taste/bestaetige/warte/lies) n'a AUCUN pas d'upload de fichier — rien ne peut déposer un File dans un <input type=file>. Blocage de capacité du DSL, pas de l'app.",
+    "recette": "à reprendre si le DSL gagne un pas d'upload (ex. deposeFichier + chemin/bytes)."
+  },
+  "lnManagementRepository.boxManuellZuordnen": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "LnManagementView.jsx:881 (ouverture, <button className=\"btn-mini\" onClick={()=>zeitraumManuellStart(box)}>, AUCUN data-anker), :985-993 (les deux <JosanWahl> Von/Bis et le bouton de confirmation « Zuordnen », AUCUN data-anker non plus). Grep complet du fichier ET de tout src/ pour \"lnb-box-manuell\" (l'ancre que la carte nomme) : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json (données générées par l'outillage), jamais comme attribut data-anker réel. L'ancre n'existe pas dans le code — ce n'est pas un nom tiret-deviné pour un littéral différent (comme les 9 cas déjà signalés), c'est une ABSENCE complète. ANCRE À POSER, pas à moi d'écrire un gabarit qui viserait un sélecteur fantôme.",
+    "recette": "à reprendre dès qu'un data-anker réel est posé sur les trois éléments (ouverture, Von, Bis, confirmation) de ce panneau — repartir des eingabe réelles (von/bis ISO + vonD/bisD déjà au format index attendu par les <JosanWahl>, baustelle=box.title en clair)."
+  },
+  "ln.sakraAnschreiben": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "LnManagementView.jsx:578,861 (ouverture « Sakra/Team anschreiben », AUCUN data-anker), :751-761 (panneau, textarea + boutons Senden/Abbrechen, AUCUN data-anker). Grep complet pour \"lnb-sakra-anschreiben\" (l'ancre nommée par la carte) : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json, jamais en data-anker réel. Troisième cas de la même famille (boxManuellZuordnen, zeitraumAlleZuordnen) : ANCRE À POSER sur les trois éléments (ouverture, texte, envoi).",
+    "recette": "à reprendre dès qu'un data-anker réel est posé sur ouverture + textarea + bouton Senden."
   }
 }
