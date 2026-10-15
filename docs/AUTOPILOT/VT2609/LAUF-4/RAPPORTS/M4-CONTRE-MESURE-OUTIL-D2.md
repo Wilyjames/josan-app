@@ -102,9 +102,18 @@ mesuré avec son propre outil. Remède exact : comparer **deux commits nommés**
 produit par une passe, et qu'un historique par fichier ne respecte pas cet
 ensemble.
 
-Et c'est aussi la réponse à la divergence que nous n'avions pas su expliquer :
-ses 644 bascules et mes 266 (176 éveils + 90 extinctions) **ne décrivent pas la
-même chose** — la mienne compare deux relevés entiers, la sienne un patchwork.
+> **RETIRÉ LE 15.10 — voir le §9.2.** Le paragraphe ci-dessous est faux et je le
+> laisse pour qu'on voie ce qui a été retiré. **Le patchwork n'a déplacé AUCUN
+> chiffre** : 644 contre 644, mesuré sur la paire nommée, trente fichiers lus aux
+> deux. La raison est mécanique et je ne l'avais pas vue — `git show
+> <commit>:<fichier>` d'un fichier que ce commit n'a pas touché rend LE MÊME BLOB,
+> donc le patchwork portait sur les NOMS de commits et non sur les CONTENUS. Le
+> défaut de méthode reste réel et son remède juste ; **notre divergence 644 contre
+> 266 est une affaire de DÉFINITION, pas de population.**
+
+> ~~Et c'est aussi la réponse à la divergence que nous n'avions pas su expliquer :~~
+> ~~ses 644 bascules et mes 266 (176 éveils + 90 extinctions) ne décrivent pas la~~
+> ~~même chose — la mienne compare deux relevés entiers, la sienne un patchwork.~~
 
 ---
 
