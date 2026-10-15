@@ -107,7 +107,12 @@ describe("① le second appui a un OBJET : la trace du premier", () => {
 });
 
 describe("② l'audit des remises à zéro grossit à chaque appui, et c'est VOULU", () => {
-  it("deux appuis = deux lignes d'audit, et une seule cloche vivante", async () => {
+  // 15.10.2026 — CE TITRE DISAIT « ET UNE SEULE CLOCHE VIVANTE », ET SON
+  // PROPRE CORPS MESURE DEUX. Je l'avais écrit d'après mon attente, puis la
+  // mesure a dit l'inverse, et j'ai corrigé le corps en laissant le titre.
+  // UN TITRE DE CLAUSE EST UNE ASSERTION COMME LES AUTRES : celui-là mentait
+  // tout seul, au-dessus des lignes qui le démentaient.
+  it("deux appuis = deux lignes d'audit, et DEUX cloches — une par acte", async () => {
     await dashboardsZuruecksetzen({ wer: ANNA, grund: GRUND });
     await dashboardsZuruecksetzen({ wer: ANNA, grund: "second appui" });
 
