@@ -627,3 +627,24 @@ longue, pas un simple retard d'un tour. Je continue à la nommer : **D-IDEM**.
 A2, CET, D1 (pas -b), D2, E1, K1, K2, K4, K9, K12, M4 ont tous poussé.
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## BATTEMENT 10 — 15.10.2026 ~05:50 UTC, après `git fetch origin --prune`
+
+**Socle** : `07e3e21bd` → `b450252e0` (train 88 : « le pré-contrôle de K9… la phase F a
+son chemin »).
+
+### ⚠ D-IDEM : CINQ battements sans bouger (~2h30) — toujours à remettre à COORD
+Tête inchangée depuis le battement 5 : `44d0c0d09`. Je continue à la nommer tant que ça
+ne change pas : **D-IDEM**.
+
+### Inchangé
+- **ANC1 / ANC1-b** — toujours 4 contre 46.
+- **D1-b** — toujours `a047aac32`, sept battements sans bouger (~6h).
+- **M4 / M4-b** — écart quasi stable : 23 contre 174.
+
+### Mouvement normal
+A2, CET, D1 (pas -b), D2, D3, K4, K9, K12, M4 ont tous poussé.
+
+Pousse maintenant. Prochain battement dans 30 min.
