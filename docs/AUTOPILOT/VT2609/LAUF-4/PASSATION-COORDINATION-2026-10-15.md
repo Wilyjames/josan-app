@@ -374,6 +374,42 @@ redemander.
   A MESURE LE MANQUE** (K2). Trois fois le 15.10, un lot a attendu un
   correctif DEJA POSE : la mesure avait ete prise sur une autre tete. Une
   ligne, et le destinataire repond « deja fait » en dix secondes.
+- **UNE SIGNATURE NE SE REPORTE PAS D UN OBJET A UN AUTRE, MEME QUAND LES
+  DEUX SE RESSEMBLENT** (15.10, mesure de la coordination). La liste des
+  exclusions faisait **590 lignes / 370 fonctions** au socle `b450252e0` et en
+  fait **591 / 371** aujourd hui : le compte concorde avec ce qu on allait lui
+  presenter, et l identite du contenu NE SE PROUVE PAS — « meme nombre, autre
+  liste », le cas meme que la garde existe pour attraper, rencontre sur la
+  liste qu il s agissait de faire signer. **La signature et son objet naissent
+  dans le MEME geste** : la course imprime la liste, son compte ET son
+  empreinte, et c est CELA qui se signe. Aucune empreinte calculee apres coup
+  n entre dans le bloc, et si le compte a change depuis, le document le DIT.
+- **DEUX ENDROITS QUI FABRIQUENT LE MEME VERDICT FINISSENT TOUJOURS PAR LE
+  FABRIQUER DIFFEREMMENT** (K1, R30 : la ligne de `--porte-b` et le bloc du
+  document calculaient le verdict de signature chacun a sa facon ; source
+  unique posee sans qu on le lui demande, parce que c etait dans le meme
+  geste). Famille des quatre chiffres perimes du jour, mais dans du code.
+- **UN RETRAIT DOIT VOYAGER AUSSI VITE ET AUSSI LOIN QUE CE QU IL RETIRE**
+  (15.10 : un soupcon retire a un lot et pas a l autre a coute une execution
+  entiere a celui qui ne l avait pas reçu). **Un retrait qui ne va pas aussi
+  loin que l accusation laisse l accusation seule sur le terrain.**
+- **LE NOM APPARTIENT A LA MAISON, LE NUMERO APPARTIENT A UN ARBRE** (quatre
+  fois le 15.10 au soir, dont deux releves JUSTES de la meme porte donnant
+  quatre numeros differents : `psaBestellungLiefern` a :2965/:3317 ici et
+  :2891/:3243 ailleurs). Corollaire deja paye : **UNE BASE TENUE PAR UN NOM
+  N EST PAS UNE BASE** — un train epingle son socle par SHA, et le poseur
+  n ecrit pas sur le socle pendant qu un train tourne dessus.
+- **UNE HYPOTHESE QUI NOMME SA PROPRE CONDITION DE REFUTATION PEUT CIRCULER ;
+  UN SOUPCON NON** (coordination cloud, 15.10 : cause plausible, condition
+  de refutation, et le lot a qui la poser — mesuree en une commande, tombee
+  pour la porte visee, confirmee pour sa voisine).
+- **UN MENSONGE A L ECRAN SUR UNE ECRITURE FAITE EST UN DEFAUT D APP** (K1,
+  `chatRepository.dispoSenden` : la levee tombe APRES l ecriture, donc le
+  message EST parti et l ecran dit « nicht gesendet » — l homme reessaie et
+  croit avoir echoue deux fois). Un refus serait un trou de robustesse ;
+  ceci est un defaut. Et sa paire, mesuree au sabotage separe : **poser le
+  filet SANS corriger la cause aurait CACHE le defaut** — TypeError
+  journalisee, message rendu, cloche disparue en silence, banc au vert.
 - **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
   sa cause etait juste, le remede implicite — retirer la ligne — otait a une
   dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
