@@ -126,3 +126,25 @@ en cours sur `12d5b06e7` passe ces sept portes par `modus: "einzig"` : les
 douze REFUS-SUPPRIMÉ doivent y redevenir des refus, et les quatre
 FAUX-ROUGE des verts. **Si ce n'est pas le cas, c'est moi qu'il faut
 reprendre, pas l'app.**
+
+
+---
+
+## APRÈS LA COURSE : MA PRÉDICTION EST FAUSSE SUR ONZE DES DOUZE
+
+Écrit plus haut avant de courir : « les douze REFUS-SUPPRIMÉ doivent
+redevenir des refus ; si ce n'est pas le cas, c'est moi qu'il faut
+reprendre, pas l'app. » **Mesuré sur le rejeu du socle `12d5b06e7` :
+il en reste ONZE.** Un seul est tombé.
+
+**Cette table reste donc valable comme coupe de FORMES et non de CAUSES.**
+`refus attendu → ok obtenu` est un fait du relevé ; « c'est mon enveloppe
+qui a désarmé la garde » était une hypothèse, et elle ne tient que pour un
+cas sur douze. Les onze autres sont des essais `veraltet` et
+`recht-entzogen` sur des portes d'avis — des portes qui ne lisent ni
+version ni droit : **des désaccords registre/code à juger sur leur fond,
+pas des artefacts de l'instrument.**
+
+**Ce qu'il faut en retenir pour la file : ne retirez pas ces onze sur ma
+parole.** Ce que la mesure établit, c'est seulement qu'ils ne sont pas des
+artefacts de l'enveloppe.
