@@ -2425,3 +2425,73 @@ describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", (
     expect(ok.args).toEqual(["AVG Karlsruhe", "250", 62.5, "Wilfrid Nya"]);
   });
 });
+
+// ============================================================
+//  LA CARTE « je » DIT LE DOMAINE DE LA PORTE, PAS LE FICHIER
+//  (15.10.2026 · classe C de M4, routée vers K2 — `tore.mjs`)
+// ============================================================
+//  `M4-LIVE-RIGHT-REMOVED.md` : 14 cas où le contrôle retire un droit que la
+//  porte ne juge pas. `torBereich` lit le PREMIER `torWache("…")` du fichier et
+//  ignore la carte `je`, qui nomme le domaine PORTE PAR PORTE :
+//
+//    wache: torWache("anschlaege", {
+//      je: { alsGelesen: "lesequittung", lesungZuruecknehmen: "lesequittung" },
+//
+//  Le contrôle retirait donc « anschlaege » à l'acteur et concluait que la
+//  garde n'avait pas tenu — alors qu'elle n'avait jamais été INTERROGÉE : la
+//  porte juge « lesequittung ». D'où la phrase de la coordination, « ZÉRO
+//  VERROU FRANCHI », qui TIENT, et dont on sait maintenant pourquoi.
+//
+//  LE SENS VOYAGE AVEC LE CHIFFRE : ces 14 cas tomberont SANS que l'app ait
+//  changé d'une ligne. C'est une correction d'instrument, à ne jamais citer
+//  comme un progrès de l'app — même lecture que les 157 de `checkinBuchen`.
+describe("LAUF 4 · banc · la carte « je » dit le domaine, porte par porte", () => {
+  it("① le domaine d'une porte vient de sa carte « je » quand elle en a une", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    // Déclaré dans src/modules/anschlaege/repository.js:403.
+    expect(torBereich("anschlaegeRepository.alsGelesen")).toBe("lesequittung");
+    expect(torBereich("anschlaegeRepository.lesungZuruecknehmen")).toBe("lesequittung");
+    // Une SŒUR du même fichier, hors de la carte : elle garde le domaine global.
+    expect(torBereich("anschlaegeRepository.erstellen")).toBe("anschlaege");
+  });
+
+  it("② les quatre autres cartes « je » de la maison sont lues aussi", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const register = new Set(JSON.parse(readFileSync("src/diagnose/gate-sweep.json", "utf8"))
+      .tore.map((z) => z.porte));
+    // M4 nomme quatre autres déclarations : on vérifie que CHACUNE est lue, et
+    // on lit le domaine attendu dans la source plutôt que de le recopier ici —
+    // un attendu recopié ne prouve que la recopie.
+    for (const [datei, porte] of [
+      ["src/modules/ln/anfrageRepository.js", "lnAnfrageRepository"],
+      ["src/modules/ln/managementRepository.js", "lnManagementRepository"],
+      ["src/modules/ln/rechnungRepository.js", "lnRechnungRepository"],
+      ["src/modules/verwaltung/repository.js", "verwaltungRepository"],
+    ]) {
+      const txt = readFileSync(datei, "utf8");
+      const je = /je:\s*\{([^}]*)\}/.exec(txt);
+      expect(je, datei).not.toBeNull();
+      for (const m of je[1].matchAll(/([A-Za-z_$][\w$]*)\s*:\s*["']([^"']+)["']/g)) {
+        const nom = `${porte}.${m[1]}`;
+        // LA LIMITE, NOMMÉE PLUTÔT QUE CONTOURNÉE : la carte se lit au
+        // FICHIER, et `torBereich` tient le fichier du REGISTRE. Une porte
+        // que le registre ne connaît pas n'a donc pas de fichier ici, et son
+        // domaine reste null — injouable, jamais approché. Deux portes sont
+        // dans ce cas (`lnRechnungRepository.zeitraumZuordnen` et
+        // `aufheben`), et c'est un trou du registre que M4 route vers K4,
+        // pas un trou de cette fonction.
+        if (!register.has(nom)) { expect(torBereich(nom), nom).toBeNull(); continue; }
+        expect(torBereich(nom), nom).toBe(m[2]);
+      }
+    }
+  });
+
+  it("③ UN DOMAINE INCONNU NE SE DEVINE PAS : il reste null, et l'essai devient injouable", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    // Une porte dont le fichier ne porte aucune garde : null, et les deux
+    // contrôles qui s'en servent rendent alors NICHT_SPIELBAR avec leur
+    // phrase (« domaine de la garde inconnu »), jamais un essai joué sur un
+    // domaine approché.
+    expect(torBereich("porteQuiNexistePasRepository.rien")).toBeNull();
+  });
+});
