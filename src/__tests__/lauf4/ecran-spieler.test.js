@@ -17,7 +17,7 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { Spieler, tagSpielen, gestenFilter } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { Spieler, tagSpielen, gestenFilter, gesteBezeugt } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
 import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
@@ -336,5 +336,57 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
       expect(gestenFilter({ profil: "lohn" })(GESTE)).toBe(false);
       expect(gestenFilter({ ab: "05:00", bis: "06:00" })(GESTE)).toBe(true);
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
+
+// ============================================================
+//  14.10.2026 · K9 · LA PORTE D : ZÉRO RECETTE D'ÉCRAN SANS GESTE.
+//
+//  Le trou mesuré : `statut = aktionsFehler ? … : "PASS"`. Le joueur RELÈVE
+//  les écritures du fil (`schreibungen`) et ne s'en sert nulle part dans le
+//  verdict. Un geste qui nomme une porte, attend « ok », et dont la recette ne
+//  fait qu'ARRIVER à l'écran (`geh`, `warte`, un clic `nav`) rendait donc
+//  PASS — et `beweisZeile` pose les `be` de `deckt` sur un PASS. La colonne
+//  écran se remplissait d'une preuve d'arrivée.
+//
+//  Mesuré sur le socle : 8 gabarits du catalogue n'ont aucun pas qui agit (ils
+//  sont JUSTES : leur porte part au montage, `useEffect`, et leur `anmerkung`
+//  le cite), et 6 gestes du Drehbuch les prennent. Pour ceux-là la preuve
+//  existe, mais elle est sur le FIL, pas dans les pas : la loi l'exige donc là.
+// ============================================================
+describe("LAUF 4 · K9 · la porte D : un PASS exige une trace mesurée du geste", () => {
+  const sansGeste = {
+    ...GESTE, id: "2026-11-26|verwaltung|montage|dokumenttypen#v3",
+    tor: "verwaltungRepository.standardTypenSicherstellen",
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" },
+    eingabe: {}, lesen: [], kontrollen: [],
+    rezept: { familie: "rz-verwaltung-dokumenttypen-montage", schirm: "plan", schritte: [{ geh: "plan" }, { warte: "wochenplan.karte" }] },
+  };
+
+  it("⑧ la loi, pure : un pas qui agit, ou une écriture mesurée, sinon pas de PASS", () => {
+    // un pas qui agit : la trace est dans les pas
+    expect(gesteBezeugt(GESTE, { schritte: GESTE.rezept.schritte, schreibungen: [], trocken: false }).ok).toBe(true);
+    // la porte part au montage : la trace est sur le fil
+    expect(gesteBezeugt(sansGeste, { schritte: sansGeste.rezept.schritte, schreibungen: [{ methode: "POST", pfad: "/rest/v1/dokument_typen" }], trocken: false }).ok).toBe(true);
+    // ni l'un ni l'autre : la recette n'a pas de geste, et le motif le nomme
+    const nein = gesteBezeugt(sansGeste, { schritte: sansGeste.rezept.schritte, schreibungen: [], trocken: false });
+    expect(nein.ok).toBe(false);
+    expect(nein.grund).toMatch(/recette sans geste/);
+    expect(nein.grund).toMatch(/rz-verwaltung-dokumenttypen-montage/);
+    // une lecture (tor nul), un essai interdit et le jeu à blanc ne sont pas concernés
+    expect(gesteBezeugt({ ...sansGeste, tor: null }, { schritte: [{ geh: "plan" }], schreibungen: [], trocken: false }).ok).toBe(true);
+    expect(gesteBezeugt({ ...sansGeste, erwartet: { ergebnis: "refus", motif: "x" } }, { schritte: [{ geh: "plan" }], schreibungen: [], trocken: false }).ok).toBe(true);
+    expect(gesteBezeugt(sansGeste, { schritte: sansGeste.rezept.schritte, schreibungen: [], trocken: true }).ok).toBe(true);
+  });
+
+  it("⑨ sur la doublure : la recette qui ne fait qu'arriver ne rend pas PASS", async () => {
+    const { spieler } = buehne({ szenen: szenen(), konten: ["p-rolle-einsatzleiter", "p-vt2609-m03"] });
+    const r = await spieler.geste(sansGeste);
+    expect(r.statut).not.toBe("PASS");
+    expect(r.statut).toBe("BLOCKED");
+    expect(r.ursache).toBe("rezept");
+    expect(r.grund).toMatch(/recette sans geste/);
+    // et la preuve ne pose AUCUNE couverture
+    expect(beweisZeile(sansGeste, r).be).toEqual([]);
   });
 });

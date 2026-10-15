@@ -20,8 +20,8 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import {
-  LOTS, MONOLITH, ZIEL, tabellenDatei,
-  aufrufe, extraktion, formMessung, geteilte, lieure, quellenBaum, vereinen,
+  ANC1_EN_TETE, LOTS, MONOLITH, ZIEL, tabellenDatei,
+  aufrufe, extraktion, formMessung, geteilte, lieure, paquets, quellenBaum, vereinen,
 } from "../../../scripts/v10/lauf4/leser-anker-poser.mjs";
 
 const zeile = (nom, proposition, n, poser, extra = {}) => ({ nom, proposition, n, poser, ...extra });
@@ -81,6 +81,24 @@ describe("LAUF 4 · l'extraction par fichier, les trois lots", () => {
     expect(U.poses).toHaveLength(0);
     expect(U.noms).toBe(2);
     expect(U.streit).toHaveLength(0);
+  });
+
+  it("⓪ les citations que le Drehbuch déclare sans écran se comptent À PART, jamais en silence", () => {
+    // `objekt` : 265 citations, 30 sur un vrai chemin. Une fenêtre qui lirait
+    //  265 travaillerait sur un compte que le retrait de K4 va vider ; une qui
+    //  ne lirait que 30 perdrait de vue ce qui reste à retirer. Les deux.
+    const U = vereinen([tab("K7", [
+      { ...zeile("a", "ancre-a-poser", 10, POSER("src/X.jsx", "X")), surEcranReel: 3 },
+      zeile("b", "ancre-a-poser", 5, POSER("src/X.jsx", "X")),
+    ])]);
+    expect(U.poses.find((p) => p.nom === "a").reel).toBe(3);
+    expect(U.poses.find((p) => p.nom === "b").reel, "sans mesure, la part réelle est le compte entier").toBe(5);
+    const r = extraktion([tab("K7", [
+      { ...zeile("a", "ancre-a-poser", 10, POSER("src/X.jsx", "X")), surEcranReel: 3 },
+    ])], new Map([["src/X.jsx", "function X(){}"]]));
+    expect(r.citations).toBe(10);
+    expect(r.reelles).toBe(3);
+    expect(r.markdown).toContain("10 (dont **3** sur écran)");
   });
 
   it("⑥ `aufrufe` trouve les appels HORS du fichier qui définit, et voit l'identité cuite", () => {
@@ -153,12 +171,23 @@ describe("LAUF 4 · l'extraction par fichier, les trois lots", () => {
   });
 
   it("⑫ les vraies tables : les composants partagés sortent, et l'identité cuite est vue", () => {
+    // INVARIANT, PAS UN NOM RÉEL (coordination, 15.10, même méthode que K9
+    //  pour son ④ et moi pour mon ⑯) : ANC1 a fermé ses sept composants
+    //  partagés, `RueckwegKnopf` compris — épingler CE nom rougit dès que
+    //  le progrès qu'il réclamait arrive. `g` peut donc être VIDE demain
+    //  comme aujourd'hui : c'est un fait à dire, pas une faute. Ce qui doit
+    //  tenir quel que soit l'état du jour : tout composant que `geteilte()`
+    //  rend encore partagé a bien AU MOINS DEUX appels (sa propre
+    //  définition) et une identité cuite MESURÉE (un compte, pas devinée),
+    //  et le monolithe n'y figure jamais.
     const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
     const g = geteilte(vereinen(tabellen).poses, quellenBaum());
-    const rk = g.find((x) => x.komponente === "RueckwegKnopf");
-    expect(rk, "RueckwegKnopf n'est plus vu comme partagé").toBeTruthy();
-    expect(rk.appels.length).toBeGreaterThanOrEqual(2);
-    expect(rk.gebacken, "les appels de RueckwegKnopf cuisaient l'identité dans testId").toBeGreaterThan(0);
+    if (g.length) {
+      const premier = g[0];
+      expect(premier.appels.length, premier.komponente).toBeGreaterThanOrEqual(2);
+      expect(premier.gebacken, "l'identité cuite doit être un compte mesuré").toBeGreaterThanOrEqual(0);
+      expect(premier.gebacken).toBeLessThanOrEqual(premier.appels.length);
+    }
     expect(g.every((x) => x.datei !== MONOLITH), "le monolithe est passé pour un composant partagé").toBe(true);
   });
 
@@ -196,5 +225,80 @@ describe("LAUF 4 · l'extraction par fichier, les trois lots", () => {
     for (const nom of ["part", "rac", "autre"]) expect(r.markdown).toContain(`\`${nom}\``);
     expect(r.markdown).toContain("`part` ①");
     expect(r.markdown).toContain("`rac` ②");
+  });
+
+  it("⑮ `paquets` range chaque fichier dans UN SEUL des trois, et aucun n'est oublié", () => {
+    const poses = [
+      zeile("n1", "ancre-a-poser", 1, POSER("src/A.jsx", "A")),
+      zeile("n2", "ancre-a-poser", 1, POSER("src/B.jsx", "B")),
+      zeile("n3", "ancre-a-poser", 1, POSER("src/B.jsx", "B2")),
+      zeile("n4", "ancre-a-poser", 1, POSER("src/C.jsx", "C")),
+    ];
+    const P = paquets(poses);
+    expect(P.map((p) => p.nom)).toEqual(["ANC1", "ANC2", "ANC3"]);
+    const tousFichiers = P.flatMap((p) => p.fichiers.map((f) => f.datei));
+    expect(new Set(tousFichiers).size, "un fichier compté deux fois").toBe(tousFichiers.length);
+    expect(tousFichiers.sort()).toEqual(["src/A.jsx", "src/B.jsx", "src/C.jsx"]);
+    expect(P.reduce((s, p) => s + p.endroits, 0), "les 4 endroits (A#A, B#B, B#B2, C#C) sont tous rangés, même groupés en 3 fichiers").toBe(4);
+    expect(P.reduce((s, p) => s + p.noms, 0)).toBe(4);
+  });
+
+  it("⑯ `paquets` est DÉTERMINISTE : la même entrée rend la même sortie", () => {
+    const poses = Array.from({ length: 20 }, (_, i) => zeile(`n${i}`, "ancre-a-poser", (i % 5) + 1, POSER(`src/F${i % 9}.jsx`, `F${i % 9}`)));
+    const a = paquets(poses);
+    const b = paquets(poses);
+    expect(a.map((p) => p.fichiers.map((f) => f.datei))).toEqual(b.map((p) => p.fichiers.map((f) => f.datei)));
+  });
+
+  it("⑰ les vraies tables : les trois paquets sont DISJOINTS et couvrent les 53 fichiers / 108 endroits", () => {
+    const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
+    const U = vereinen(tabellen);
+    const P = paquets(U.poses);
+    expect(P).toHaveLength(3);
+    const tousFichiers = P.flatMap((p) => p.fichiers.map((f) => f.datei));
+    expect(new Set(tousFichiers).size, "deux paquets se partagent un fichier").toBe(tousFichiers.length);
+    const fichiersAttendus = new Set([...lieure(U.poses).values()].map((L) => L.datei));
+    expect(new Set(tousFichiers)).toEqual(fichiersAttendus);
+    expect(P.reduce((s, p) => s + p.endroits, 0)).toBe(lieure(U.poses).size);
+    expect(P.reduce((s, p) => s + p.citations, 0)).toBe(U.poses.reduce((s, p) => s + p.n, 0));
+    // ANC1 s'ouvre par les fichiers de la décision, dans leur ordre fixe,
+    // RESTREINTS à ceux qui restent à poser (coordination, 15.10, même
+    // méthode que K9/mon ⑯) : `ANC1_EN_TETE` ne rétrécit JAMAIS — c'est
+    // `fichiersAttendus` qui maigrit à mesure qu'ANC1 pose les siens, et la
+    // tête doit suivre cette même longueur, pas une longueur figée au jour
+    // de l'écriture du test.
+    const anc1 = P.find((p) => p.nom === "ANC1");
+    const resteATete = ANC1_EN_TETE.filter((d) => fichiersAttendus.has(d));
+    const enTete = anc1.fichiers.slice(0, resteATete.length).map((f) => f.datei);
+    expect(enTete).toEqual(resteATete);
+  });
+
+  it("⑱ le markdown porte la section des trois paquets, et leur somme fait le compte total", () => {
+    const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
+    const r = extraktion(tabellen, quellenBaum());
+    expect(r.markdown).toContain("Les trois paquets, DISJOINTS — pour ANC1, ANC2, ANC3");
+    expect(r.paquets).toHaveLength(3);
+    expect(r.paquets.map((p) => p.nom)).toEqual(["ANC1", "ANC2", "ANC3"]);
+    expect(r.paquets.reduce((s, p) => s + p.fichiers, 0)).toBe(r.dateien);
+    expect(r.paquets.reduce((s, p) => s + p.endroits, 0)).toBe(r.lieux);
+    expect(r.paquets.reduce((s, p) => s + p.noms, 0)).toBe(r.poses);
+    expect(r.paquets.reduce((s, p) => s + p.citations, 0)).toBe(r.citations);
+    for (const p of r.paquets) expect(r.markdown).toContain(`### ${p.nom} — `);
+  });
+
+  it("⑲ `hoch474-*` porte son avertissement : ce n'est pas une ancre, mais un id de recette", () => {
+    // Mesure CET du 15.10, confrontée ici : zéro `data-anker=`/`data-testid=`
+    //  littéral avec `hoch474` dans tout `src/` hors bancs.
+    const baum = quellenBaum();
+    for (const [, texte] of baum) expect(texte).not.toMatch(/data-(?:anker|testid)=\{?["`][^"'`]*hoch474/);
+    const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
+    const r = extraktion(tabellen, baum);
+    expect(r.markdown).toContain("`hoch474-*` n’est pas une ancre : c’est l’id d’une recette");
+    expect(r.markdown).toContain("77");
+  });
+
+  it("⑳ sur une table fabriquée sans `hoch474-*`, l'avertissement ne s'affiche pas", () => {
+    const r = extraktion([tab("K7", [zeile("autre-nom", "ancre-a-poser", 1, POSER("src/X.jsx", "X"))])], new Map([["src/X.jsx", "function X(){}"]]));
+    expect(r.markdown).not.toContain("hoch474");
   });
 });

@@ -1090,25 +1090,19 @@
    "vocabulaire": "fiche"
   },
   "lohn-abschluss-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "CAS NET : les deux FRERES de cette ancre sont poses et elle seule manque. `MonatsAbschluss.jsx` porte `lohn-abschluss-schliessen` (:313) et `lohn-abschluss-erzwungen` (:315) ; la troisieme branche du meme bloc, « Monat wieder oeffnen » (:220), n'a pas d'ancre. Le nom suit la famille sans rien inventer.",
-   "poser": {
-    "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "komponente": "MonatsAbschluss",
-    "von": 220,
-    "quoi": "le bouton « Monat wieder oeffnen », son motif obligatoire et le point de restauration"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/abschluss/components/MonatsAbschluss.jsx:420), passée de « ancre à poser » à « resolu ».] CAS NET : les deux FRERES de cette ancre sont poses et elle seule manque. `MonatsAbschluss.jsx` porte `lohn-abschluss-schliessen` (:313) et `lohn-abschluss-erzwungen` (:315) ; la troisieme branche du meme bloc, « Monat wieder oeffnen » (:220), n'a pas d'ancre. Le nom suit la famille sans rien inventer.",
+   "anker": [
+    "lohn-abschluss-oeffnen"
+   ],
    "vocabulaire": "fiche"
   },
   "master-mois-reouvrir": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme geste que lohn-abschluss-oeffnen, lu depuis `lohnmonat` et `monat` : la reouverture n'a pas d'ancre alors que ses deux freres en ont une (MonatsAbschluss.jsx:313 et :315). Verifie en plus : `MonatView` (App.jsx:12395-12547) ne porte AUCUNE ancre. Les etats lus (« 2026-11 geschlossen », « Oktober nie geschlossen ») sont la ligne d'etat du mois. Une seule pose sert les deux noms.",
-   "poser": {
-    "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "komponente": "MonatsAbschluss",
-    "von": 220,
-    "quoi": "le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/abschluss/components/MonatsAbschluss.jsx:420), passée de « ancre à poser » à « resolu ».] Meme geste que lohn-abschluss-oeffnen, lu depuis `lohnmonat` et `monat` : la reouverture n'a pas d'ancre alors que ses deux freres en ont une (MonatsAbschluss.jsx:313 et :315). Verifie en plus : `MonatView` (App.jsx:12395-12547) ne porte AUCUNE ancre. Les etats lus (« 2026-11 geschlossen », « Oktober nie geschlossen ») sont la ligne d'etat du mois. Une seule pose sert les deux noms.",
+   "anker": [
+    "master-mois-reouvrir"
+   ],
    "vocabulaire": "fiche"
   },
   "material-rueckgabe-radar": {
@@ -1152,23 +1146,19 @@
    "vocabulaire": "fiche"
   },
   "material-rueckgabe-freigeben": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le journal est ancre (`material.journal.liste`) mais pas la PRUEFUNG : le bouton « Freigeben » d'une restitution soumise et l'etat « in Pruefung » n'ont pas de surface dans MaterialVerfolgung.jsx.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung / Pruefung",
-    "quoi": "la ligne d'une restitution en attente, son etat et le bouton « Freigeben »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1088), passée de « ancre à poser » à « resolu ».] Le journal est ancre (`material.journal.liste`) mais pas la PRUEFUNG : le bouton « Freigeben » d'une restitution soumise et l'etat « in Pruefung » n'ont pas de surface dans MaterialVerfolgung.jsx.",
+   "anker": [
+    "material-rueckgabe-freigeben"
+   ],
    "vocabulaire": "fiche"
   },
   "material-lage-cout-pour-rien": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bloc « Was das Material umsonst kostet » n'a pas d'ancre : `mlv` (MaterialLageVerbrauch.jsx:231) couvre la Lage avec consommation, pas ce calcul de pertes, et aucune des 40 ancres du module ne le nomme.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
-    "komponente": "MaterialLageVerbrauch",
-    "quoi": "le bloc des pertes et immobilisations, avec son total"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialLage.jsx:144), passée de « ancre à poser » à « resolu ».] Le bloc « Was das Material umsonst kostet » n'a pas d'ancre : `mlv` (MaterialLageVerbrauch.jsx:231) couvre la Lage avec consommation, pas ce calcul de pertes, et aucune des 40 ancres du module ne le nomme.",
+   "anker": [
+    "material-lage-cout-pour-rien"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-todos-meine-aufgaben": {
@@ -1489,13 +1479,11 @@
    "vocabulaire": "fiche"
   },
   "kraftstoff-abweichungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Les 31 ancres kraftstoff.* couvrent les demandes, les Belege, les soldes et la consommation — `kraftstoff.verbrauch-ueber` (VerbrauchWoche.jsx:174) marque un depassement de seuil — mais AUCUNE ne porte l'ecart « Vorschlag != gesendet » de la fiche. L'etat lu (« kein Konflikt ») n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "komponente": "Leitstand / Bericht",
-    "quoi": "le bloc des ecarts Vorschlag vs gesendet, la ligne d'un conflit et l'etat « kein Konflikt »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:25), passée de « ancre à poser » à « resolu ».] Les 31 ancres kraftstoff.* couvrent les demandes, les Belege, les soldes et la consommation — `kraftstoff.verbrauch-ueber` (VerbrauchWoche.jsx:174) marque un depassement de seuil — mais AUCUNE ne porte l'ecart « Vorschlag != gesendet » de la fiche. L'etat lu (« kein Konflikt ») n'a pas de surface.",
+   "anker": [
+    "kraftstoff-abweichungen"
+   ],
    "vocabulaire": "fiche"
   },
   "verwaltung-stamm-mitarbeiter-entfernen": {
