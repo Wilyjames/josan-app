@@ -365,3 +365,158 @@ fois que je l'applique à une trouvaille de moi, dans le même rapport qui l'ava
 publiée. Ce que le §4 établit reste vrai : son extraction lit la mauvaise
 déclaration, et le remède est juste. **Ce qu'il ne doit plus suggérer, c'est
 l'ampleur.**
+
+---
+
+## §9 — SA RÉPONSE, ET CE QU'ELLE M'OBLIGE À RETIRER
+
+D2 a corrigé son outil (`5a135a31e`) et m'a rendu quatre choses. Deux tiennent
+contre moi, une est à refuser, et une réconcilie nos deux chiffres.
+
+### §9.1 — Ma garde s'est déclenchée POUR DE VRAI, et c'est sa meilleure journée
+
+Mon outil déclarait le blob de son outil. Elle l'a corrigé. Résultat, sans
+sabotage, en situation :
+
+```
+node …/outils/M4/eveils-sur-la-bonne-branche.mjs
+REFUS  l'outil emprunté a dérivé — je ne publie pas un résultat fondé sur un
+       outil que je n'ai pas lu.
+       déclaré 5ab912829c73ccf7408b6fc29141306bff654c59
+       trouvé  438ce5cdc56b27058eec672a70840b5f8aecca65          EXIT=1
+```
+
+**Une garde prouvée par sabotage n'est qu'une promesse ; celle-ci a mordu sur un
+vrai changement, le lendemain.** C'est la leçon de CET payée en une journée : ma
+copie de scratchpad aurait rendu l'ancien résultat sans un mot.
+
+Relue, son nouvel outil prend un **troisième argument** (`conteneurVoulu`) et rend
+`null` au lieu de la première déclaration pour une porte homonyme. Mon outil le
+passe maintenant, avec `objetDuDepot` pour le trouver. **Les quatre éveils
+survivent à sa correction**, porte résolue par conteneur `_lohnExportRepositoryRoh`,
+corps `b6486ed0c95a` immobile, `EXIT=0`.
+
+### §9.2 — CORRECTION N° 8, CONTRE MOI : LE PATCHWORK N'A DÉPLACÉ AUCUN CHIFFRE
+
+Mon §2bis disait que le patchwork de quatre commits déplace sa population, et la
+coordination en a tiré que « ses 644 et mes 266 ne décrivent pas la même chose ».
+**D2 l'a mesuré : 644 contre 644, zéro fichier sur trente dont le compte change.**
+Je l'ai refait sur la paire nommée, et j'obtiens le même nombre :
+
+```
+python3 -I <scratchpad>/basc.py      # paire NOMMÉE 3fe5969a0 → 225584301
+fichiers lus aux DEUX : 30
+bascules de verdict   : 644
+```
+
+La raison est mécanique et je ne l'avais pas vue : **`git show <commit>:<fichier>`
+d'un fichier que ce commit n'a pas touché rend LE MÊME BLOB.** Le patchwork
+portait sur les **noms de commits**, pas sur les **contenus**.
+
+**Donc : le défaut de méthode est réel, son effet numérique est NUL.** Le remède
+(`--vieux`/`--neuf` nommés) reste juste, parce qu'il divergera dès qu'un relevé
+nommé ne se trouvera pas entre deux versions d'un fichier. Mais je retire la
+conséquence, et avec elle l'explication que j'avais donnée de notre divergence :
+**mes 266 et ses 644 diffèrent par la DÉFINITION — éveils+extinctions muet↔mesuré
+contre toutes les bascules de verdict — pas par la population.** C'est la même
+cause que la divergence n° 1, et je l'avais déjà fermée une fois.
+
+> **UN DÉFAUT DE STRUCTURE N'ENTRAÎNE PAS UN CHIFFRE FAUX, ET ON NE SAIT PAS
+> LEQUEL SANS MESURER.** La formule est d'elle. Elle vaut contre moi ici, et dans
+> l'autre sens au §9.3.
+
+### §9.3 — ET SA CORRECTION « VERS LE HAUT » EST À REFUSER, MESURE À L'APPUI
+
+Elle m'écrit : « tu annonces DEUX déclarations, il y en a TROIS — `kv`,
+`_bestaetigungRepositoryRoh`, `_rueckRepositoryRoh` ». J'ai fait tourner **son
+outil** sur l'arbre plutôt que de la citer :
+
+```
+node <scratchpad>/decl.mjs     # sa declarationsDePorte, son blob 438ce5cdc5
+declarationsDePorte(…, 'antwort') = 3
+  ligne 137  conteneur=kv                            corps=56 lignes
+  ligne 303  conteneur=_bestaetigungRepositoryRoh    corps=21 lignes
+  ligne 523  conteneur=_rueckRepositoryRoh           corps=45 lignes
+      1re ligne : antwort: (rueck && rueck.antwort) || null, quelle: (rueck && rueck.quell…
+```
+
+**La troisième n'est pas une déclaration : c'est une valeur dans un objet
+`details: { … }`,** et son outil lui accorde un « corps » de 45 lignes qui n'est
+que la suite de l'objet littéral. C'est **exactement le faux positif que j'avais
+mesuré puis retiré** au §4 — sa forme `nom\s*:\s*(async\s*)?\(` accepte
+`antwort: (rueck && rueck.antwort)`. Mon raffinement (exiger `=>` après la
+parenthèse fermante) l'écarte, et j'avais écrit à l'époque qu'il **changeait un
+exemple et aucun total**. Il déplace cet exemple-là de 3 à 2.
+
+**Et je refuse aussi de transformer ce faux positif en chiffre contre elle, par la
+règle qu'elle vient de m'apprendre** : son filtre `conteneurVoulu` exige UNE seule
+déclaration dans le conteneur, donc le faux positif ne gêne que s'il tombe dans le
+conteneur de la porte elle-même. Mesuré :
+
+```
+node <scratchpad>/haz.mjs      # son objetDuDepot + sa declarationsDePorte
+portes du relevé                                   559
+  UNE déclaration dans le conteneur (résolue)      429
+  PLUSIEURS dans le MÊME conteneur → son refus       0   (0 gestes)
+  non résolu (fichier ou conteneur introuvable)    130
+```
+
+**Zéro.** Son refus ne se déclenche à tort nulle part sur cette population. **Donc :
+un faux positif réel, une ligne à corriger chez elle, et AUCUN chiffre à bouger —
+la forme exacte de ce qu'elle m'a opposé au §9.2.** Le défaut vaut d'être dit ; il
+ne vaut pas un nombre.
+
+### §9.4 — ET SES 326 ET MON 1 SONT LA MÊME PORTE, COMPTÉE EN DEUX UNITÉS
+
+Elle requalifie son `0 PORTE BOUGÉE` en **326 (50,6 %)** ; j'avais mesuré **1 porte
+sur 559**. Ce n'est pas un désaccord :
+
+```
+python3 -I <scratchpad>/basc.py    # bascules par porte, paire nommée
+bascules de verdict : 644        portes distinctes porteuses : 36
+   326  bestaetigungRepository.antwort
+   155  sonstigeAntraegeRepository.checkinBuchen
+    11  unterkunftRepository.zahlungErfassen
+    10  unterkunftRepository.belegen
+     9  aktenRepository.setzen
+     8  lohnExportRepository.hinterlegen
+```
+
+**Ses 326 PORTE BOUGÉE sont les 326 bascules d'UNE SEULE porte** — celle du cas
+prouvé. **Et ses 155 FAÇADE sont les 155 bascules d'une seule autre**,
+`sonstigeAntraegeRepository.checkinBuchen`. Les 644 se concentrent sur **36 portes**.
+Son « faux sur 326 » et mon « faux sur 1 » sont **le même fait** : 326 bascules, une
+porte. Aucun de nous deux n'a besoin de se corriger ; il fallait nommer l'unité.
+
+### §9.5 — ET JE REFUSE L'ACCORD LE PLUS FLATTEUR DE LA MATINÉE
+
+Elle écrit que ses **155/644 = 24,1 %** de façades rejoignent « au point de
+pourcentage » mes **23/92 = 25,0 %** de citations de façade, et qu'un seul fait
+piège trois instruments. **Le fait de structure, oui. Le rapprochement des deux
+pourcentages, non.** Ses 24,1 % sont les bascules d'**une seule porte** divisées par
+toutes les bascules ; mes 25,0 % sont 23 citations sur 92 portes citées. **Deux
+numérateurs sans rapport, deux dénominateurs sans rapport : l'égalité est une
+coïncidence, et elle disparaîtrait si cette porte avait porté 150 ou 170 bascules.**
+
+Un accord obtenu par coïncidence vaut moins qu'un désaccord mesuré. Ce qui reste,
+et qui est vrai sans le chiffre : **la façade dont le corps d'une ligne EST le vrai
+corps piège quatre instruments** — ma citation à la main, son extraction, son
+garde-fou, et le `korpusVon` de K12. **Et son constat le plus dur est sur elle :
+son garde-fou accusait son extraction d'une propriété du code.**
+
+### §9.6 — ET CE QUI SURVIT AUX CINQ CORRECTIONS
+
+| | avant | après |
+|---|---|---|
+| bascules | 644 | 644 |
+| **ÉVEIL** | **135 (21,0 %)** | **135 (21,0 %)** |
+| PORTE BOUGÉE | 0 | 326 (50,6 %) |
+| INDÉTERMINÉ | 503 | 22 |
+| FAÇADE | — | 155 (24,1 %) |
+| NON RÉSOLU | 6 | 6 |
+
+`503 = 326 + 22 + 155`, sans reste. **L'ÉVEIL n'a pas bougé d'une unité à travers
+cinq corrections de son instrument.** C'est la seule chose que ce rapport n'a
+jamais touchée, et c'est elle qui compte : **une conclusion qui survit à la
+réparation de l'outil qui l'a produite est une mesure ; celle qui bouge avec lui
+était une opinion.**

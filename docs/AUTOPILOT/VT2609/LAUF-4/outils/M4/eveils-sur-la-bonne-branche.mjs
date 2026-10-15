@@ -62,8 +62,8 @@ const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return 
 const EMPRUNT = {
   rev: "origin/l4c-d2",
   chemin: "docs/AUTOPILOT/VT2609/LAUF-4/outils/D2/eveil-ou-defaut.mjs",
-  blob: "5ab912829c73ccf7408b6fc29141306bff654c59",
-  quoi: "corpsDePorte — le corps d une porte par son NOM, parametrage apparie d abord",
+  blob: "438ce5cdc56b27058eec672a70840b5f8aecca65",   // 15.10 : son correctif de l homonyme
+  quoi: "corpsDePorte(src, nom, conteneurVoulu) + objetDuDepot — le corps par le NOM, BORNE AU CONTENEUR",
 };
 
 // ── MES QUATRE SUSPECTS, DÉCLARÉS ────────────────────────────
@@ -94,11 +94,13 @@ async function corpsDePorteEmprunte() {
   const f = join(d, "eveil-ou-defaut.mjs");
   writeFileSync(f, source);            // le temps de l'import, jamais dans l'arbre
   const mod = await import(`file://${f}`);
-  if (typeof mod.corpsDePorte !== "function") {
-    console.log("REFUS  l'outil emprunté n'exporte plus `corpsDePorte`.");
-    process.exit(1);
+  for (const n of ["corpsDePorte", "objetDuDepot"]) {
+    if (typeof mod[n] !== "function") {
+      console.log(`REFUS  l'outil emprunté n'exporte plus \`${n}\`.`);
+      process.exit(1);
+    }
   }
-  return { corpsDePorte: mod.corpsDePorte, blob };
+  return { corpsDePorte: mod.corpsDePorte, objetDuDepot: mod.objetDuDepot, blob };
 }
 
 /** Les versions du fichier de preuves DANS L'ANCÊTRIE NOMMÉE — jamais HEAD. */
@@ -131,7 +133,7 @@ function fichierDePorte(tor) {
 
 async function principal() {
   const rev = arg("rev", "origin/l4c-d2");
-  const { corpsDePorte, blob } = await corpsDePorteEmprunte();
+  const { corpsDePorte, objetDuDepot, blob } = await corpsDePorteEmprunte();
   const tete = (gitMuet("rev-parse", "--short=9", rev) || "?").trim();
   const mienne = (gitMuet("rev-parse", "--abbrev-ref", "HEAD") || "?").trim();
 
@@ -169,11 +171,16 @@ async function principal() {
     const nom = String(apres.tor || "").split(".").pop();
     const sa = fichier && gitMuet("show", `${avant.commit}:${fichier}`);
     const sp = fichier && gitMuet("show", `${apres.commit}:${fichier}`);
-    const ca = sa && corpsDePorte(sa, nom), cp = sp && corpsDePorte(sp, nom);
+    // LE TROISIÈME ARGUMENT, ET IL EST LE CORRECTIF QUE JE LUI AI RENDU : sans
+    // le conteneur, une porte homonyme rend désormais `null` au lieu de la
+    // première déclaration. C'est voulu de sa part, et c'est ce qu'il faut.
+    const dep = String(apres.tor || "").split(".")[0];
+    const ka = sa && objetDuDepot(sa, dep), kp = sp && objetDuDepot(sp, dep);
+    const ca = sa && corpsDePorte(sa, nom, ka), cp = sp && corpsDePorte(sp, nom, kp);
     const na = ca ? ca.split("\n").length : 0, np = cp ? cp.split("\n").length : 0;
 
     console.log(`${s.geste}`);
-    console.log(`   PORTE       ${apres.tor}   ${fichier || "(non résolue)"}`);
+    console.log(`   PORTE       ${apres.tor}   ${fichier || "(non résolue)"}   conteneur « ${kp || "(aucun)"} »`);
     console.log(`   BASCULE     ${KONTROLLE} ${avant.verdict} → ${apres.verdict}   ${avant.commit.slice(0, 9)} → ${apres.commit.slice(0, 9)}`);
 
     if (!fichier || !ca || !cp) {
