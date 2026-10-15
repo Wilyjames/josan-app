@@ -1334,6 +1334,10 @@ export const SIGNATURE_PHASE_B = {
   mots: "je siigne sur exclusion-phase",
   canal: "à la fenêtre K1 des liens (Claude Code), sur la liste mesurée le 15.10.2026",
   lignesSignees: 590,
+  // l'empreinte de la liste que Wilfrid a lue, mesurée sur le socle du train 81
+  // (`c925412a2`) le jour de la signature. Un compte ne distingue pas 590
+  // lignes de 590 AUTRES lignes : l'épreuve du 15.10 l'a montré.
+  empreinteSignee: "15907a0281a97d27",
 };
 
 /** LA PROSE DE LA LISTE À SIGNER (porte B de la phase B).
@@ -1348,6 +1352,28 @@ export const SIGNATURE_PHASE_B = {
  *  Ce qu'il ne contient pas : une fonction classée `trou-du-releve`. Celle-là
  *  n'est pas à exclure, elle est à corriger chez moi, et la porte B n'est à
  *  zéro ouvert que lorsqu'il n'en reste aucune. */
+/** L'EMPREINTE DE LA LISTE SIGNÉE, et pourquoi un COMPTE ne suffisait pas.
+ *
+ *  Éprouvé le 15.10.2026 dans un worktree jetable, à la demande de la
+ *  coordination (« prouve-le dans les deux sens ») : j'avais écrit que la garde
+ *  du compte de lignes attraperait un changement du producteur du champ
+ *  `szenario`. **ELLE NE MORD PAS.** Une clef renommée sans que le nombre
+ *  change — `BE|einsatzleiter|einsatzleiter-cockpit-accueil` devenue
+ *  `…-EPREUVE` — laissait `--porte-b` rendre 0 et imprimer « liste signée par
+ *  Wilfrid » : la signature couvrait une liste qui avait changé, et rien ne le
+ *  disait. Un compte ne distingue pas 590 lignes de 590 AUTRES lignes.
+ *
+ *  La garde porte donc sur une EMPREINTE des clefs et de leurs classes, triées.
+ *  Tout renommage, toute entrée, toute sortie, tout reclassement la fait
+ *  mordre. Le compte reste à côté, parce qu'il dit à l'humain CE QUI a bougé
+ *  là où l'empreinte dit seulement QUE quelque chose a bougé. */
+export function empreinteDesExclusions(r) {
+  const lignes = [];
+  for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0])))
+    for (const e of f.porteB || []) lignes.push(nom + "\u0000" + e.cote + "\u0000" + e.classe);
+  return { lignes: lignes.length, empreinte: createHash("sha256").update(lignes.sort().join("\n")).digest("hex").slice(0, 16) };
+}
+
 export function exclusionsAlsText(r) {
   const b = r.summe.porteB;
   const parClasse = new Map();
@@ -1448,7 +1474,9 @@ export function exclusionsAlsText(r) {
   L.push("");
   const lignesMesurees = [...parClasse.values()].reduce((n, v) => n + v.length, 0);
   const sig = SIGNATURE_PHASE_B;
-  if (sig && sig.lignesSignees === lignesMesurees) {
+  const emp = empreinteDesExclusions(r);
+  const memeListe = sig && sig.lignesSignees === lignesMesurees && sig.empreinteSignee === emp.empreinte;
+  if (memeListe) {
     L.push("> **SIGNÉE.** Je, " + sig.qui + ", ai lu les " + lignesMesurees
       + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
     L.push(">");
@@ -1458,11 +1486,16 @@ export function exclusionsAlsText(r) {
     L.push("> La signature vit dans `SIGNATURE_PHASE_B` (`scripts/v10/lauf4/liens.mjs`) et non");
     L.push("> dans ce fichier, qui se régénère : écrite ici, elle serait effacée à la première");
     L.push("> course. Elle ne couvre que **" + sig.lignesSignees + "** lignes : si la mesure en");
-    L.push("> rend un autre nombre, ce bloc le dit et la signature est à redemander.");
+    L.push("> rend un autre nombre, ou une autre empreinte, ce bloc le dit et la signature est");
+    L.push("> à redemander. Empreinte de la liste signée : `" + emp.empreinte + "`.");
   } else if (sig) {
     L.push("> **SIGNATURE PÉRIMÉE — À REDEMANDER.** " + sig.qui + " a signé une liste de "
-      + sig.lignesSignees + " lignes le " + sig.jour + " ; celle-ci en porte " + lignesMesurees
-      + ". Une signature ne couvre que la liste qu'elle a lue.");
+      + sig.lignesSignees + " lignes le " + sig.jour + ", empreinte `" + sig.empreinteSignee
+      + "` ; celle-ci en porte " + lignesMesurees + ", empreinte `" + emp.empreinte + "`. "
+      + (sig.lignesSignees === lignesMesurees
+        ? "LE NOMBRE EST LE MÊME ET LA LISTE A CHANGÉ : un compte ne distingue pas 590 lignes de 590 autres lignes."
+        : "Le nombre de lignes a changé.")
+      + " Une signature ne couvre que la liste qu'elle a lue.");
     L.push(">");
     L.push("> Ce qui a bougé depuis se lit au relevé, fonction par fonction. Tant que la");
     L.push("> signature n'est pas redonnée, la liste est **à signer** ; la porte B, elle, reste");
@@ -6625,9 +6658,13 @@ async function main(argv) {
       + ` (sans amont ${r.summe.fonctionsSansAmont}, sans aval ${r.summe.fonctionsSansAval}) ;`
       + ` par classe ${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ;`
       + ` hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}`
-      + ` ; liste ${SIGNATURE_PHASE_B ? (SIGNATURE_PHASE_B.lignesSignees === Object.values(b.parClasse).reduce((n, x) => n + x, 0)
-        ? `signée par ${SIGNATURE_PHASE_B.qui} le ${SIGNATURE_PHASE_B.jour}`
-        : `SIGNATURE PÉRIMÉE (${SIGNATURE_PHASE_B.lignesSignees} lignes signées, ${Object.values(b.parClasse).reduce((n, x) => n + x, 0)} mesurées)`) : "à signer"}`);
+      + ` ; liste ${(() => {
+        const sig = SIGNATURE_PHASE_B;
+        if (!sig) return "à signer";
+        const emp = empreinteDesExclusions(r);
+        if (sig.lignesSignees === emp.lignes && sig.empreinteSignee === emp.empreinte) return `signée par ${sig.qui} le ${sig.jour} (empreinte ${emp.empreinte})`;
+        return `SIGNATURE PÉRIMÉE (signée ${sig.lignesSignees} lignes empreinte ${sig.empreinteSignee} ; mesuré ${emp.lignes} lignes empreinte ${emp.empreinte}${sig.lignesSignees === emp.lignes ? " — MÊME NOMBRE, AUTRE LISTE" : ""})`;
+      })()}`);
     if (argv.includes("--liste")) for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0]))) {
       for (const e of f.porteB || []) console.log(`${e.classe}\t${nom}\t${e.cote}\t${e.motif}${e.reserve ? " — " + e.reserve : ""}`);
     }
@@ -7245,6 +7282,46 @@ export function ankerAufZeile(text) {
 }
 
 /** Les ancres que le code porte aujourd'hui : Set des valeurs de `data-anker`. */
+/** UN INSTRUMENT NE DOIT JAMAIS ÊTRE PLUS INDULGENT QUE CELUI QUI JOUERA
+ *  (15.10.2026, mesuré par ANC1, règle de K2 étendue).
+ *
+ *  Le joueur cherche une ancre par ÉGALITÉ : `selektorVon("abweichungen")`
+ *  (`scripts/v10/schirm/proben/_hauswahl.mjs:75`) rend
+ *  `[data-anker="abweichungen"],[data-testid="abweichungen"],#abweichungen`.
+ *  Trois tolérances comptaient pourtant une citation comme portée dès qu'une
+ *  ancre du code la contenait d'un côté ou de l'autre :
+ *    · `a.startsWith(citation)` — le code porte `abweichungen.tor`, la recette
+ *      cite `abweichungen` : le joueur ne trouve RIEN. 24 citations, mesuré ;
+ *    · `a.endsWith(citation)` — `kompass-gfcockpit` sauvait `gfcockpit`. 6 ;
+ *    · `citation.startsWith(a)` sur une ancre littérale — `nw` sauvait
+ *      `nw-r1`. 8.
+ *  Soit 38 citations que la maison croyait portées. ANC1 l'a prouvé autrement :
+ *  elle a redaté 60 citations dans 18 fichiers et le compteur n'a pas bougé
+ *  d'un seul cran. Tant que ces tolérances étaient là, « citées et absentes »
+ *  était un PLANCHER et non un compte, et toute dérive de suffixe y était
+ *  invisible.
+ *
+ *  CE QUI RESTE, ET POURQUOI. Une seule tolérance a une raison : le GABARIT.
+ *  Quand le code écrit `data-anker={"kette.schritt-" + s.code}`
+ *  (`ErsatzVorbereiten.jsx:193`) ou `data-anker={"mobbar-" + id}`
+ *  (`App.jsx:6225`), la forme littérale n'existe nulle part et le joueur
+ *  trouvera pourtant l'ancre complète à l'exécution. Mais le gabarit ne prouve
+ *  que la FAMILLE, jamais la citation précise : `mobbar-` couvre les vues que
+ *  la barre porte, pas un `mobbar-r1` quelconque. C'est donc une PRÉSOMPTION,
+ *  comptée et nommée sous ce mot avec le gabarit qui la couvre, jamais fondue
+ *  dans la mesure — le même partage que les trois étages du jugement par
+ *  chemin (§14 du compte rendu). */
+export const estGabaritDAncre = (a) => typeof a === "string" && /[.:-]$/.test(a);
+
+export function gabaritQuiCouvre(ancresDuCode, citation) {
+  let meilleur = null;
+  for (const a of ancresDuCode) {
+    if (a === citation || !estGabaritDAncre(a) || !String(citation).startsWith(a)) continue;
+    if (!meilleur || a.length > meilleur.length) meilleur = a;
+  }
+  return meilleur;
+}
+
 export function ankerImCode(racine = RACINE) {
   const raus = new Set();
   for (const [, d] of quelleLesen(racine)) for (const zeile of d.zeilen)
@@ -7315,6 +7392,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
   const parJour = {}, parChaine = {};
   const unbekanntePorten = new Map();
   const unbekannteAnker = new Map();
+  const presumeParGabarit = new Map();      // citation → { gabarit, gestes }
   let gesten = 0, mitLien = 0, lesungen = 0;
 
   for (const t of tage) {
@@ -7327,10 +7405,16 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         if (!l || !l.anker) continue;
         lesungen++;
         if (imCode.has(l.anker)) continue;
-        // une ancre de gabarit (préfixe) ou abrégée par la recette (suffixe) compte comme portée
-        let gefunden = false;
-        for (const a of imCode) if (a.startsWith(l.anker) || a.endsWith(l.anker) || l.anker.startsWith(a)) { gefunden = true; break; }
-        if (gefunden) continue;
+        // le compteur compte ce que le JOUEUR exige : l'égalité. Seul le
+        // gabarit est toléré, et il est PRÉSUMÉ, jamais porté (voir
+        // `gabaritQuiCouvre`).
+        const gab = gabaritQuiCouvre(imCode, l.anker);
+        if (gab) {
+          if (!presumeParGabarit.has(l.anker)) presumeParGabarit.set(l.anker, { gabarit: gab, gestes: [] });
+          const pg = presumeParGabarit.get(l.anker);
+          if (pg.gestes.length < 6) pg.gestes.push(g.id);
+          continue;
+        }
         if (!unbekannteAnker.has(l.anker)) unbekannteAnker.set(l.anker, []);
         if (unbekannteAnker.get(l.anker).length < 6) unbekannteAnker.get(l.anker).push(g.id);
       }
@@ -7424,6 +7508,8 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       chaines: Object.keys(parChaine).length,
       portesCiteesInconnues: unbekanntePorten.size,
       lectures: lesungen, ancresIntrouvables: unbekannteAnker.size,
+      // les citations qu'un GABARIT couvre : présumées portées, jamais mesurées
+      ancresPRESUMEESParGabarit: presumeParGabarit.size,
     },
     parJour: Object.fromEntries(jours.map((k) => [k, parJour[k]])),
     parChaine: Object.fromEntries(Object.keys(parChaine).sort().map((k) => [k, parChaine[k]])),
@@ -7526,6 +7612,8 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       }];
     })),
     ancresIntrouvables: Object.fromEntries([...unbekannteAnker].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
+    ancresPRESUMEESParGabarit: Object.fromEntries([...presumeParGabarit].sort((a, b) => cmp(a[0], b[0]))
+      .map(([k, v]) => [k, { PRESUME_parGabarit: v.gabarit, gestes: v.gestes.sort() }])),
   };
 }
 
@@ -7770,11 +7858,18 @@ export function ancresKarte(racine, karte, plan) {
   const introuvables = {};
   const drehbuch = drehbuchLesen(racine);
   const citees = new Map();        // ancre → Map(vue → [gestes])
+  const presumeGab = new Map();    // citation → { gabarit, gestes }
   for (const t of drehbuch) for (const g of t.gesten || []) for (const l of g.lesen || []) {
     if (!l || !l.anker || orte.has(l.anker)) continue;
-    let gefunden = false;
-    for (const a of orte.keys()) if (a.startsWith(l.anker) || a.endsWith(l.anker) || l.anker.startsWith(a)) { gefunden = true; break; }
-    if (gefunden) continue;
+    // même règle qu'au plan : l'égalité, et le gabarit seulement comme
+    // PRÉSOMPTION nommée (voir `gabaritQuiCouvre`)
+    const gab = gabaritQuiCouvre(orte.keys(), l.anker);
+    if (gab) {
+      if (!presumeGab.has(l.anker)) presumeGab.set(l.anker, { gabarit: gab, gestes: [] });
+      const pg = presumeGab.get(l.anker);
+      if (pg.gestes.length < 4) pg.gestes.push(g.id);
+      continue;
+    }
     if (!citees.has(l.anker)) citees.set(l.anker, new Map());
     const vue = l.schirm || "<sans vue>";
     if (!citees.get(l.anker).has(vue)) citees.get(l.anker).set(vue, []);
@@ -7819,6 +7914,7 @@ export function ancresKarte(racine, karte, plan) {
       ancresDansLeCode: orte.size,
       vues: parVue.size,
       ancresIntrouvables: liste.length,
+      ancresPRESUMEESParGabarit: presumeGab.size,
       avecCandidate: liste.filter((v) => Object.values(v).some((x) => x.candidates)).length,
       sansCandidate: liste.filter((v) => !Object.values(v).some((x) => x.candidates)).length,
       lecturesConcernees: [...citees.values()].reduce((n, m) => n + [...m.values()].reduce((k, l) => k + l.length, 0), 0),

@@ -31,7 +31,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ankerImCode, gabaritQuiCouvre, estGabaritDAncre, empreinteDesExclusions, SIGNATURE_PHASE_B, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -405,6 +405,58 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     expect(litteral, "le compteur est de nouveau dans un littéral quellen : il publiera un zéro faux").toEqual([]);
     const m = ancrageParNomCiteMesure();
     expect(typeof m.appels).toBe("number");
+  });
+
+  /** ⑬ LE COMPTEUR N'EST PAS PLUS INDULGENT QUE LE JOUEUR (15.10.2026, faute
+   *  mesurée par ANC1). Le joueur cherche une ancre par ÉGALITÉ
+   *  (`selektorVon`, `_hauswahl.mjs`). Trois tolérances comptaient une citation
+   *  comme portée dès qu'une ancre du code la contenait d'un côté ou de
+   *  l'autre : 38 citations en vivaient, et « citées et absentes » était un
+   *  plancher et non un compte. Seul le GABARIT reste, et comme PRÉSOMPTION
+   *  nommée. Ce banc tient la partition et interdit le retour des trois. */
+  it("⑬ une citation d'ancre est portée par égalité, présumée par gabarit, ou comptée absente", () => {
+    const imCode = ankerImCode(RACINE);
+    const classes = { egalite: 0, gabarit: 0, absente: 0 };
+    const indulgent = [];
+    for (const t of drehbuchLesen(RACINE)) for (const g of t.gesten || []) for (const l of g.lesen || []) {
+      if (!l || !l.anker) continue;
+      if (imCode.has(l.anker)) { classes.egalite++; continue; }
+      const gab = gabaritQuiCouvre(imCode, l.anker);
+      if (gab) {
+        classes.gabarit++;
+        // une présomption porte toujours le gabarit qui la couvre, et ce
+        // gabarit finit par un séparateur : sinon c'est une ancre littérale,
+        // et le joueur ne trouvera rien
+        if (!estGabaritDAncre(gab)) indulgent.push(`${l.anker} ← ${gab}`);
+        continue;
+      }
+      classes.absente++;
+    }
+    expect(indulgent.slice(0, 10)).toEqual([]);
+    expect(classes.egalite + classes.gabarit + classes.absente).toBeGreaterThan(0);
+    // LA GARDE DES TROIS TOLÉRANCES : leur forme ne doit pas revenir.
+    const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
+    const revenues = src.match(/\.endsWith\(l\.anker\)|a\.startsWith\(l\.anker\)/g) || [];
+    expect(revenues, "une tolérance plus indulgente que le joueur est revenue dans le relevé").toEqual([]);
+  });
+
+  /** ⑭ LA GARDE DE LA SIGNATURE DE WILFRID MORD SUR LA LISTE, PAS SUR SON
+   *  NOMBRE (15.10.2026, éprouvé dans un worktree jetable à la demande de la
+   *  coordination). J'avais écrit qu'un compte de lignes attraperait un
+   *  changement du producteur : il ne l'attrape pas. Une clef renommée sans que
+   *  le nombre change laissait `--porte-b` imprimer « liste signée ». La garde
+   *  porte maintenant une empreinte, et ce banc tient les deux sens : elle
+   *  concorde sur la liste signée, et le compte seul ne peut plus suffire. */
+  it("⑭ la signature se tient à l'empreinte de la liste, et non à son nombre de lignes", () => {
+    const emp = empreinteDesExclusions(erste);
+    expect(emp.lignes).toBe(SIGNATURE_PHASE_B.lignesSignees);
+    expect(emp.empreinte, "la liste signée par Wilfrid a changé : la signature est à redemander").toBe(SIGNATURE_PHASE_B.empreinteSignee);
+    // une empreinte de 16 chiffres hexadécimaux, et non un compte déguisé
+    expect(SIGNATURE_PHASE_B.empreinteSignee).toMatch(/^[0-9a-f]{16}$/);
+    // la garde ne doit pas redevenir un simple compte : la comparaison des
+    // empreintes doit être écrite dans le relevé
+    const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
+    expect(src).toContain("sig.empreinteSignee === emp.empreinte");
   });
 
   it("⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur", () => {
