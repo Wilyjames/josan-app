@@ -630,3 +630,48 @@ coûte à un lot innocent exactement ce que le faux rouge d'un établi lui coût
 **C'est la deuxième règle de méthode de la nuit**, après R18 (rejouer un banc seul avant de
 l'imputer). Les deux disent la même chose sous deux formes : **avant d'accuser, reproduire
 dans les conditions justes.**
+
+---
+
+## R20 — `code-anker-register` ⑮, `leser-anker` ⑯ et ⑰ : trois noms vivants pris pour des exemples figés
+
+**Classe B** (chemin d'affichage / table), **propriétaire K7**, **déjà réparé** sur sa tête
+`7d9b829f7` (`d4ab88f87`, « quatre bancs otages d'un nom vivant »). Inscrit quand même,
+parce que c'est le **mécanisme** qui compte, pas l'occurrence.
+
+**Mesuré** sur socle `12d5b06e7` + anc2 + m4 + anc3, **sans** K7 : BANC=1, 3 rouges, qui
+tiennent en jeu isolé. `verwaltung-kosten-erfassen` (⑮), `verwaltung-radare-dokumente` (⑯)
+et `urlaubverw` (⑰) sont **trois ancres qu'ANC3 vient de poser dans l'app**. Avec K7
+`7d9b829f7` dans l'arbre : **BANC=0, 363 verts.**
+
+### LA RÈGLE, et elle est générale : « DANS LE DREHBUCH COURANT » EST UNE DATE DE PÉREMPTION
+
+Le commentaire de ⑯ choisissait son nom en écrivant qu'il est « entièrement sans écran dans
+le Drehbuch **courant**, donc immunisé ». **Un témoin qui se justifie par l'état courant du
+monde se périme au prochain progrès** — et il se périme en accusant le lot qui a progressé,
+qui n'y est pour rien.
+
+**Le test de péremption, à passer avant d'écrire un littéral dans un banc** : *est-ce qu'un
+autre lot, en faisant exactement son travail, peut rendre cette ligne fausse ?* Si oui, le
+littéral est une dette. Les trois remèdes, dans l'ordre de préférence :
+
+1. **L'invariant sur un objet fabriqué** — `schirmLage({ ecrans: [...] })` ne lit que son
+   argument, jamais le Drehbuch. Vert pour toujours, quoi que fasse un autre lot. C'est ce
+   que ⑫ et ⑬ font déjà dans le même fichier (`leser-anker.test.js:232-240`).
+2. **Le sujet choisi à l'exécution** — « n'importe quel nom qui vérifie la condition », et
+   le banc rougit seulement s'il n'en existe plus aucun.
+3. **Un nom déjà posé et stable**, comme ⑲ le fait (`akte.schirm`, « sans dépendre d'une
+   pose d'ANC à venir »).
+
+**ET LE REMÈDE 2 N'ÉTAIT DÉJÀ PLUS DISPONIBLE ICI**, mesuré : sur les **161** noms du
+dossier `kontrolle`, sondés un par un sur l'arbre d'ANC3, **zéro** a `surEcranReel === 0`.
+Plus un seul nom réel « entièrement sans écran » à mettre à la place. **Quand le remède 2
+s'épuise, le remède 1 n'est plus un choix de style.**
+
+### ET CE QUE CE ROUGE DIT DE MA PROPRE MÉTHODE
+
+C'est le **neuvième** témoin asséché par un progrès de la campagne, et le **premier** où
+j'ai cherché la tête du propriétaire du témoin **avant** d'écrire le motif. ANC1 m'avait
+coûté un faux EXCLU pour ne pas l'avoir fait. **La règle « LE FAUX EXCLU PAR MESURE
+ISOLÉE » a servi pour la première fois, et elle a évité d'accuser le plus gros saut du
+thermomètre de la campagne (+135 gestes) pour trois littéraux d'un autre lot.**
