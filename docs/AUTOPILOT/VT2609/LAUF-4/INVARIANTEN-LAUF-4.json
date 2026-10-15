@@ -676,7 +676,7 @@
         {
           "tor": "fuhrparkRepository.mitarbeiterEntfernt",
           "datei": "src/modules/fuhrpark/repository.js",
-          "zeile": 912,
+          "zeile": 940,
           "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId = null`, offene `zuordnungen` mit `bis`, `beendetVon`, `beendetAm`, `beendetGrund: \"Mitarbeiter entfernt\"`; Verlauf `fahrzeug_freigegeben` und `fahrzeug_zuordnungen_beendet`",
           "anker": "async mitarbeiterEntfernt"
         }

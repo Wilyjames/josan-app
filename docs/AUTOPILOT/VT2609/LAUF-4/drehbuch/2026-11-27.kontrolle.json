@@ -1545,9 +1545,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1578)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1550",
+   "torOrt": "src/modules/fuhrpark/repository.js:1578",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -1557,7 +1557,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:1079"
+    "quelle": "src/modules/fuhrpark/repository.js:1107"
    },
    "lesen": [
     {
@@ -1579,7 +1579,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:1079",
+     "quelle": "src/modules/fuhrpark/repository.js:1107",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
     }
    ],
@@ -1615,9 +1615,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1578)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1550",
+   "torOrt": "src/modules/fuhrpark/repository.js:1578",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -1677,7 +1677,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1685,7 +1685,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1078",
+     "zeile": "src/modules/fuhrpark/repository.js:1106",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1695,27 +1695,27 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1076",
+     "zeile": "src/modules/fuhrpark/repository.js:1104",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la demande en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1096"
+     "quelle": "src/modules/fuhrpark/repository.js:1124"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1101",
+     "zeile": "src/modules/fuhrpark/repository.js:1129",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_anfrage_gestellt",
-     "quelle": "src/modules/fuhrpark/repository.js:1101"
+     "quelle": "src/modules/fuhrpark/repository.js:1129"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1107",
+     "zeile": "src/modules/fuhrpark/repository.js:1135",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1762,9 +1762,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1578)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1550",
+   "torOrt": "src/modules/fuhrpark/repository.js:1578",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -1800,7 +1800,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -1851,9 +1851,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1578)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1550",
+   "torOrt": "src/modules/fuhrpark/repository.js:1578",
    "eingabe": {
     "maId": "m02",
     "maName": "Emre Kaya",
@@ -1870,7 +1870,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1096"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1124"
      },
      {
       "was": "état final",
@@ -1900,14 +1900,14 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1096",
+     "zeile": "src/modules/fuhrpark/repository.js:1124",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1096"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1124"
      },
      "endzustand": "les deux Anfragen (m10 et m02) sont offen dans state:fuhrpark ; la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_anfrage_gestellt"
     }
@@ -1947,9 +1947,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1557)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1585)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1557",
+   "torOrt": "src/modules/fuhrpark/repository.js:1585",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2017,7 +2017,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2025,7 +2025,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1320",
+     "zeile": "src/modules/fuhrpark/repository.js:1348",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2035,27 +2035,27 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1317",
+     "zeile": "src/modules/fuhrpark/repository.js:1345",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même panne en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1341"
+     "quelle": "src/modules/fuhrpark/repository.js:1369"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1358",
+     "zeile": "src/modules/fuhrpark/repository.js:1386",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "panne_gemeldet",
-     "quelle": "src/modules/fuhrpark/repository.js:1358"
+     "quelle": "src/modules/fuhrpark/repository.js:1386"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1350",
+     "zeile": "src/modules/fuhrpark/repository.js:1378",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2110,9 +2110,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1557)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1585)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1557",
+   "torOrt": "src/modules/fuhrpark/repository.js:1585",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2149,7 +2149,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2200,9 +2200,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1557)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1585)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1557",
+   "torOrt": "src/modules/fuhrpark/repository.js:1585",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2220,7 +2220,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1341"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1369"
      },
      {
       "was": "état final",
@@ -2250,14 +2250,14 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1341",
+     "zeile": "src/modules/fuhrpark/repository.js:1369",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1341"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1369"
      },
      "endzustand": "les deux pannes (Reifendruck, Motorkontrollleuchte) sont au dossier du véhicule, chacune en panneStatus gemeldet : la seconde écriture, rejouée sur l'état frais, s'ajoute ; deux lignes panne_gemeldet"
     }
@@ -10604,9 +10604,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3441)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltung.dokumentRegelSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3441",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
@@ -10667,7 +10667,7 @@
      "porte": "verwaltung.dokumentRegelSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3441",
+     "zeile": "src/modules/verwaltung/repository.js:3491",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10675,7 +10675,7 @@
      "porte": "verwaltung.dokumentRegelSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3505",
+     "zeile": "src/modules/verwaltung/repository.js:3555",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10685,27 +10685,27 @@
      "porte": "verwaltung.dokumentRegelSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3490",
+     "zeile": "src/modules/verwaltung/repository.js:3540",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "ok, et c'est exemplaire : le MÊME régime deux fois n'est pas une décision. La porte rend {geaendert: false, neuGesperrt: [], zurueckgezogen: 0} sans rien écrire, sans cloche et sans ligne de Verlauf, et le commentaire dit pourquoi (sinon l'aller-retour de S35 laisserait quatre lignes pour deux décisions). Les cloches de blocage portent en plus un id déterministe (nichtPlanbarGlockeId, l.3263) : le même basculement ne sonne pas deux fois.",
-     "quelle": "src/modules/verwaltung/repository.js:3407"
+     "quelle": "src/modules/verwaltung/repository.js:3457"
     },
     {
      "porte": "verwaltung.dokumentRegelSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3519",
+     "zeile": "src/modules/verwaltung/repository.js:3569",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregel_geaendert",
-     "quelle": "src/modules/verwaltung/repository.js:3474"
+     "quelle": "src/modules/verwaltung/repository.js:3524"
     },
     {
      "porte": "verwaltung.dokumentRegelSetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3488",
+     "zeile": "src/modules/verwaltung/repository.js:3538",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10759,9 +10759,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3441)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltung.dokumentRegelSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3441",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "einsatzleiter",
@@ -10773,7 +10773,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
-    "quelle": "src/modules/verwaltung/repository.js:3447"
+    "quelle": "src/modules/verwaltung/repository.js:3497"
    },
    "lesen": [
     {
@@ -10791,11 +10791,11 @@
      "porte": "verwaltung.dokumentRegelSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3446",
+     "zeile": "src/modules/verwaltung/repository.js:3496",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
-     "quelle": "src/modules/verwaltung/repository.js:3447",
+     "quelle": "src/modules/verwaltung/repository.js:3497",
      "sieht": false,
      "garde": "eigen"
     }
@@ -10841,9 +10841,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3441)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltung.dokumentRegelSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3441",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
@@ -10911,9 +10911,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3246)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3296)",
    "tor": "verwaltungRepository.kostenSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3246",
+   "torOrt": "src/modules/verwaltung/repository.js:3296",
    "eingabe": {
     "kategorie": "verpflegung",
     "kategorieFrei": "",
@@ -10979,7 +10979,7 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10987,7 +10987,7 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3248",
+     "zeile": "src/modules/verwaltung/repository.js:3298",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10997,21 +10997,21 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2627",
+     "zeile": "src/modules/verwaltung/repository.js:2655",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec l'id de la position créée, la porte relit la fiche (alt) et la remplace (ligne kosten_geaendert), une seule position ; sans id elle crée une nouvelle position à chaque appel",
-     "quelle": "src/modules/verwaltung/repository.js:2598"
+     "quelle": "src/modules/verwaltung/repository.js:2626"
     },
     {
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2647",
+     "zeile": "src/modules/verwaltung/repository.js:2675",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kosten_erfasst",
-     "quelle": "src/modules/verwaltung/repository.js:2606"
+     "quelle": "src/modules/verwaltung/repository.js:2634"
     },
     {
      "porte": "verwaltungRepository.kostenSpeichern",
@@ -11053,7 +11053,7 @@
     "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2174 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2184 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -11069,9 +11069,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3246)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3296)",
    "tor": "verwaltungRepository.kostenSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3246",
+   "torOrt": "src/modules/verwaltung/repository.js:3296",
    "eingabe": {
     "kategorie": "verpflegung",
     "kategorieFrei": "",
@@ -11112,7 +11112,7 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -11137,7 +11137,7 @@
     "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2174 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2184 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -11163,9 +11163,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3246)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3296)",
    "tor": "verwaltungRepository.kostenSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3246",
+   "torOrt": "src/modules/verwaltung/repository.js:3296",
    "eingabe": {
     "kategorie": "verpflegung",
     "kategorieFrei": "",
@@ -11187,7 +11187,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2641"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2669"
      },
      {
       "was": "état final",
@@ -11217,14 +11217,14 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2641",
+     "zeile": "src/modules/verwaltung/repository.js:2669",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2641"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2669"
      },
      "endzustand": "les deux positions figurent dans kostenPositionen, deux lignes kosten_erfasst, rien de perdu"
     }
@@ -11245,7 +11245,7 @@
     "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2174 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2184 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -11264,9 +11264,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3211)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3261)",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3211",
+   "torOrt": "src/modules/verwaltung/repository.js:3261",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "mitarbeiterId": "m02",
@@ -11331,7 +11331,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11339,7 +11339,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3213",
+     "zeile": "src/modules/verwaltung/repository.js:3263",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11349,7 +11349,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1717",
+     "zeile": "src/modules/verwaltung/repository.js:1740",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec le même id, la Schulung est remplacée sur place (une seule entrée), la cloche garde son id déterministe (aucun nouvel avis, la période n'a pas bougé) et le Verlauf reçoit une ligne schulung_geaendert ; sans id, chaque appel crée une nouvelle Schulung",
@@ -11359,7 +11359,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1734",
+     "zeile": "src/modules/verwaltung/repository.js:1762",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "schulung_angelegt",
@@ -11369,7 +11369,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1753",
+     "zeile": "src/modules/verwaltung/repository.js:1781",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -11407,7 +11407,7 @@
     "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1533 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1543 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -11423,9 +11423,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3211)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3261)",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3211",
+   "torOrt": "src/modules/verwaltung/repository.js:3261",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "mitarbeiterId": "m02",
@@ -11463,7 +11463,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -11488,7 +11488,7 @@
     "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1533 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1543 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -11514,9 +11514,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3211)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3261)",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3211",
+   "torOrt": "src/modules/verwaltung/repository.js:3261",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "mitarbeiterId": "m02",
@@ -11536,7 +11536,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1719"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1747"
      },
      {
       "was": "état final",
@@ -11566,14 +11566,14 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1719",
+     "zeile": "src/modules/verwaltung/repository.js:1747",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1719"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1747"
      },
      "endzustand": "une seule Schulung, marquée bezahlt (le bouton « offen, bezahlt? » rejoue la fiche entière) ; le Verlauf porte schulung_angelegt puis schulung_bezahlt (vorher offen, nachher bezahlt), la cloche garde son id et ne sonne pas une seconde fois"
     }
@@ -11594,7 +11594,7 @@
     "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1533 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1543 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -11613,9 +11613,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3223)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3273)",
    "tor": "verwaltungRepository.urlaubSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3223",
+   "torOrt": "src/modules/verwaltung/repository.js:3273",
    "eingabe": {
     "maId": "m15",
     "konto": {
@@ -11685,7 +11685,7 @@
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11693,7 +11693,7 @@
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1904",
+     "zeile": "src/modules/verwaltung/repository.js:1932",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11703,21 +11703,21 @@
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1857",
+     "zeile": "src/modules/verwaltung/repository.js:1885",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "sans basis la saisie fait foi : la répétition remet les mêmes chiffres (une ligne de Verlauf de plus) ; avec basis la différence est appliquée de nouveau sur la valeur fraîche",
-     "quelle": "src/modules/verwaltung/repository.js:1879"
+     "quelle": "src/modules/verwaltung/repository.js:1907"
     },
     {
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1924",
+     "zeile": "src/modules/verwaltung/repository.js:1952",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaubkonto_korrigiert",
-     "quelle": "src/modules/verwaltung/repository.js:1895"
+     "quelle": "src/modules/verwaltung/repository.js:1923"
     },
     {
      "porte": "verwaltungRepository.urlaubSpeichern",
@@ -11759,7 +11759,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1991 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2001 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -11774,9 +11774,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3223)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3273)",
    "tor": "verwaltungRepository.urlaubSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3223",
+   "torOrt": "src/modules/verwaltung/repository.js:3273",
    "eingabe": {
     "maId": "m15",
     "konto": {
@@ -11821,7 +11821,7 @@
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -11846,7 +11846,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1991 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2001 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -11871,9 +11871,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3223)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3273)",
    "tor": "verwaltungRepository.urlaubSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3223",
+   "torOrt": "src/modules/verwaltung/repository.js:3273",
    "eingabe": {
     "maId": "m15",
     "konto": {
@@ -11899,7 +11899,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1923"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1951"
      },
      {
       "was": "état final",
@@ -11929,14 +11929,14 @@
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1923",
+     "zeile": "src/modules/verwaltung/repository.js:1951",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1923"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1951"
      },
      "endzustand": "le compte de m15 porte Anspruch 30 (premier onglet) et Genommen 7 (second onglet) : la porte écrit la différence sur la valeur fraîche, rien n'est perdu ; deux lignes urlaubkonto_korrigiert au Verlauf"
     }
@@ -11957,7 +11957,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1991 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2001 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -11975,9 +11975,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3239)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3289)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3239",
+   "torOrt": "src/modules/verwaltung/repository.js:3289",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
@@ -12037,7 +12037,7 @@
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12045,7 +12045,7 @@
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2227",
+     "zeile": "src/modules/verwaltung/repository.js:2255",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12055,21 +12055,21 @@
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2232",
+     "zeile": "src/modules/verwaltung/repository.js:2260",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même fichier redéposé n'est pas un nouveau modèle : la porte rend la Vorlage en place, sans écriture ni ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:2198"
+     "quelle": "src/modules/verwaltung/repository.js:2226"
     },
     {
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2231",
+     "zeile": "src/modules/verwaltung/repository.js:2259",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaubvorlage_hochgeladen",
-     "quelle": "src/modules/verwaltung/repository.js:2202"
+     "quelle": "src/modules/verwaltung/repository.js:2230"
     },
     {
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
@@ -12126,9 +12126,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3239)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3289)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3239",
+   "torOrt": "src/modules/verwaltung/repository.js:3289",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
@@ -12163,7 +12163,7 @@
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -12213,9 +12213,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3239)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3289)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3239",
+   "torOrt": "src/modules/verwaltung/repository.js:3289",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-02",
     "fname": "Urlaubsantrag-Vorlage-2026-v2.pdf",
@@ -12231,7 +12231,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2230"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2258"
      },
      {
       "was": "état final",
@@ -12261,14 +12261,14 @@
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2230",
+     "zeile": "src/modules/verwaltung/repository.js:2258",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2230"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2258"
      },
      "endzustand": "une seule Vorlage en place, celle du second onglet (fileId urlaubvorlage-vt2609-02) ; deux lignes urlaubvorlage_hochgeladen, la seconde porte vorher = le nom du premier fichier"
     }
@@ -18157,9 +18157,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3256)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3306)",
    "tor": "verwaltungRepository.kostenLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3256",
+   "torOrt": "src/modules/verwaltung/repository.js:3306",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "",
@@ -18168,7 +18168,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:2673"
+    "quelle": "src/modules/verwaltung/repository.js:2701"
    },
    "lesen": [
     {
@@ -18186,11 +18186,11 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2673",
+     "zeile": "src/modules/verwaltung/repository.js:2701",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:2673"
+     "quelle": "src/modules/verwaltung/repository.js:2701"
     }
    ],
    "deckt": [
@@ -18209,7 +18209,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -18224,9 +18224,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3256)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3306)",
    "tor": "verwaltungRepository.kostenLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3256",
+   "torOrt": "src/modules/verwaltung/repository.js:3306",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
@@ -18278,7 +18278,7 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18286,7 +18286,7 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2673",
+     "zeile": "src/modules/verwaltung/repository.js:2701",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18296,21 +18296,21 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2669",
+     "zeile": "src/modules/verwaltung/repository.js:2697",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une position déjà retirée, la porte rend { schon: true } sans écriture, sans seconde ligne de Verlauf, sans second exemplaire au Papierkorb",
-     "quelle": "src/modules/verwaltung/repository.js:2645"
+     "quelle": "src/modules/verwaltung/repository.js:2673"
     },
     {
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2689",
+     "zeile": "src/modules/verwaltung/repository.js:2717",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kosten_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:2660"
+     "quelle": "src/modules/verwaltung/repository.js:2688"
     },
     {
      "porte": "verwaltungRepository.kostenLoeschen",
@@ -18362,7 +18362,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -18385,9 +18385,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3256)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3306)",
    "tor": "verwaltungRepository.kostenLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3256",
+   "torOrt": "src/modules/verwaltung/repository.js:3306",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
@@ -18414,7 +18414,7 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -18439,7 +18439,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -18464,9 +18464,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3256)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3306)",
    "tor": "verwaltungRepository.kostenLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3256",
+   "torOrt": "src/modules/verwaltung/repository.js:3306",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai}",
     "grund": "LAUF 4, second onglet : autre position",
@@ -18512,7 +18512,7 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2682",
+     "zeile": "src/modules/verwaltung/repository.js:2710",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -18540,7 +18540,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -18558,9 +18558,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3219)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3269)",
    "tor": "verwaltungRepository.schulungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3219",
+   "torOrt": "src/modules/verwaltung/repository.js:3269",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "",
@@ -18577,7 +18577,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:1782"
+    "quelle": "src/modules/verwaltung/repository.js:1810"
    },
    "lesen": [
     {
@@ -18595,11 +18595,11 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1782",
+     "zeile": "src/modules/verwaltung/repository.js:1810",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:1782"
+     "quelle": "src/modules/verwaltung/repository.js:1810"
     }
    ],
    "deckt": [
@@ -18618,7 +18618,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -18633,9 +18633,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3219)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3269)",
    "tor": "verwaltungRepository.schulungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3219",
+   "torOrt": "src/modules/verwaltung/repository.js:3269",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
@@ -18695,7 +18695,7 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18703,7 +18703,7 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1782",
+     "zeile": "src/modules/verwaltung/repository.js:1810",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18713,21 +18713,21 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1778",
+     "zeile": "src/modules/verwaltung/repository.js:1806",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée, la porte ne trouve plus la Schulung et rend schon:true : aucune seconde entrée au Papierkorb, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:1754"
+     "quelle": "src/modules/verwaltung/repository.js:1782"
     },
     {
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1796",
+     "zeile": "src/modules/verwaltung/repository.js:1824",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "schulung_geloescht",
-     "quelle": "src/modules/verwaltung/repository.js:1767"
+     "quelle": "src/modules/verwaltung/repository.js:1795"
     },
     {
      "porte": "verwaltungRepository.schulungLoeschen",
@@ -18769,7 +18769,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -18787,9 +18787,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3219)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3269)",
    "tor": "verwaltungRepository.schulungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3219",
+   "torOrt": "src/modules/verwaltung/repository.js:3269",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
@@ -18824,7 +18824,7 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -18849,7 +18849,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -18874,9 +18874,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3219)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3269)",
    "tor": "verwaltungRepository.schulungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3219",
+   "torOrt": "src/modules/verwaltung/repository.js:3269",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "second onglet, même Schulung",
@@ -18892,7 +18892,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1787"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1815"
      },
      {
       "was": "état final",
@@ -18922,14 +18922,14 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1787",
+     "zeile": "src/modules/verwaltung/repository.js:1815",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1787"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1815"
      },
      "endzustand": "la Schulung est au Papierkorb une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true sans écrire"
     }
@@ -18950,7 +18950,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -18968,9 +18968,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3244)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3294)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
-   "torOrt": "src/modules/verwaltung/repository.js:3244",
+   "torOrt": "src/modules/verwaltung/repository.js:3294",
    "eingabe": {
     "jahr": 2026,
     "grund": "",
@@ -19006,7 +19006,7 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2304",
+     "zeile": "src/modules/verwaltung/repository.js:2332",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
@@ -19029,7 +19029,7 @@
     "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2015 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2025 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
@@ -19044,9 +19044,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3244)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3294)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
-   "torOrt": "src/modules/verwaltung/repository.js:3244",
+   "torOrt": "src/modules/verwaltung/repository.js:3294",
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
@@ -19082,7 +19082,7 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -19107,7 +19107,7 @@
     "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2015 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2025 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
@@ -19132,9 +19132,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3244)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3294)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
-   "torOrt": "src/modules/verwaltung/repository.js:3244",
+   "torOrt": "src/modules/verwaltung/repository.js:3294",
    "eingabe": {
     "jahr": 2026,
     "grund": "second onglet, même marque",
@@ -19147,13 +19147,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für dieses Jahr ist kein Verfall gebucht",
-    "quelle": "src/modules/verwaltung/repository.js:2308",
+    "quelle": "src/modules/verwaltung/repository.js:2336",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2313"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2341"
      },
      {
       "was": "état final",
@@ -19183,16 +19183,16 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2313",
+     "zeile": "src/modules/verwaltung/repository.js:2341",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für dieses Jahr ist kein Verfall gebucht",
-     "quelle": "src/modules/verwaltung/repository.js:2308",
+     "quelle": "src/modules/verwaltung/repository.js:2336",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2313"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2341"
      },
      "endzustand": "la marque de 2026 est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de marque et est refusée par le contrôle d'état de la porte"
     }
@@ -19213,7 +19213,7 @@
     "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2015 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2025 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
@@ -19231,9 +19231,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3241)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3291)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-   "torOrt": "src/modules/verwaltung/repository.js:3241",
+   "torOrt": "src/modules/verwaltung/repository.js:3291",
    "eingabe": {
     "grund": "",
     "akteur": "Petra Sommer",
@@ -19260,7 +19260,7 @@
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2257",
+     "zeile": "src/modules/verwaltung/repository.js:2285",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
@@ -19298,9 +19298,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3241)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3291)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-   "torOrt": "src/modules/verwaltung/repository.js:3241",
+   "torOrt": "src/modules/verwaltung/repository.js:3291",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
@@ -19347,7 +19347,7 @@
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19355,7 +19355,7 @@
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2260",
+     "zeile": "src/modules/verwaltung/repository.js:2288",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -19365,11 +19365,11 @@
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2263",
+     "zeile": "src/modules/verwaltung/repository.js:2291",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaubvorlage_entfernt",
-     "quelle": "src/modules/verwaltung/repository.js:2234"
+     "quelle": "src/modules/verwaltung/repository.js:2262"
     },
     {
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
@@ -19428,9 +19428,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3241)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3291)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-   "torOrt": "src/modules/verwaltung/repository.js:3241",
+   "torOrt": "src/modules/verwaltung/repository.js:3291",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Jonas Reuter",
@@ -19442,7 +19442,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:2261"
+     "quelle": "src/modules/verwaltung/repository.js:2289"
     }
    },
    "erwartet": {
@@ -19466,7 +19466,7 @@
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -19516,9 +19516,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3241)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3291)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-   "torOrt": "src/modules/verwaltung/repository.js:3241",
+   "torOrt": "src/modules/verwaltung/repository.js:3291",
    "eingabe": {
     "grund": "second onglet, même Vorlage",
     "akteur": "Bettina Rau",
@@ -19534,7 +19534,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2261"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2289"
      },
      {
       "was": "état final",
@@ -19564,14 +19564,14 @@
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2261",
+     "zeile": "src/modules/verwaltung/repository.js:2289",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2261"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2289"
      },
      "endzustand": "la Vorlage est retirée une seule fois, le binaire détruit une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de Vorlage et rend schon:true"
     }
@@ -20330,9 +20330,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3198)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3248)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3198",
+   "torOrt": "src/modules/verwaltung/repository.js:3248",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -20401,9 +20401,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3198)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3248)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3198",
+   "torOrt": "src/modules/verwaltung/repository.js:3248",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -20434,7 +20434,7 @@
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -20484,9 +20484,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3198)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3248)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3198",
+   "torOrt": "src/modules/verwaltung/repository.js:3248",
    "eingabe": {
     "id": "{dokument:m14/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -20582,9 +20582,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3258)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3308)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3258",
+   "torOrt": "src/modules/verwaltung/repository.js:3308",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
@@ -20637,7 +20637,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -20652,9 +20652,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3258)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3308)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3258",
+   "torOrt": "src/modules/verwaltung/repository.js:3308",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
@@ -20708,7 +20708,7 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -20716,14 +20716,14 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2713",
+     "zeile": "src/modules/verwaltung/repository.js:2741",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Kostenposition nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:2713"
+      "quelle": "src/modules/verwaltung/repository.js:2741"
      },
      "gelesen": "une seule position remise, une seule ligne kosten_wiederhergestellt, une seule cloche chez dispo:verwaltung ; le second clic ne retrouve plus la position au Papierkorb"
     },
@@ -20731,27 +20731,27 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2712",
+     "zeile": "src/modules/verwaltung/repository.js:2740",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une position déjà remise, la porte ne la trouve plus au Papierkorb (« Kostenposition nicht im Papierkorb ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:2684"
+     "quelle": "src/modules/verwaltung/repository.js:2712"
     },
     {
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2730",
+     "zeile": "src/modules/verwaltung/repository.js:2758",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kosten_wiederhergestellt",
-     "quelle": "src/modules/verwaltung/repository.js:2701"
+     "quelle": "src/modules/verwaltung/repository.js:2729"
     },
     {
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2736",
+     "zeile": "src/modules/verwaltung/repository.js:2764",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -20789,7 +20789,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -20813,9 +20813,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3258)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3308)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3258",
+   "torOrt": "src/modules/verwaltung/repository.js:3308",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
@@ -20844,7 +20844,7 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -20869,7 +20869,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -20894,9 +20894,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3258)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3308)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3258",
+   "torOrt": "src/modules/verwaltung/repository.js:3308",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai",
@@ -20944,7 +20944,7 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2720",
+     "zeile": "src/modules/verwaltung/repository.js:2748",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -20972,7 +20972,7 @@
     "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2302 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -20990,9 +20990,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3221)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3271)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3221",
+   "torOrt": "src/modules/verwaltung/repository.js:3271",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "",
@@ -21044,7 +21044,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -21059,9 +21059,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3221)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3271)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3221",
+   "torOrt": "src/modules/verwaltung/repository.js:3271",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
@@ -21121,7 +21121,7 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21129,14 +21129,14 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1815",
+     "zeile": "src/modules/verwaltung/repository.js:1843",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Schulung nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:1815"
+      "quelle": "src/modules/verwaltung/repository.js:1843"
      },
      "gelesen": "une seule Schulung revenue dans schulungen et une seule ligne schulung_wiederhergestellt ; le second appel ne trouve plus la Schulung au Papierkorb"
     },
@@ -21144,27 +21144,27 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1814",
+     "zeile": "src/modules/verwaltung/repository.js:1842",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée, la Schulung n'est plus au Papierkorb : la porte refuse, aucune seconde entrée dans schulungen, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:1786"
+     "quelle": "src/modules/verwaltung/repository.js:1814"
     },
     {
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1825",
+     "zeile": "src/modules/verwaltung/repository.js:1853",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "schulung_wiederhergestellt",
-     "quelle": "src/modules/verwaltung/repository.js:1796"
+     "quelle": "src/modules/verwaltung/repository.js:1824"
     },
     {
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1831",
+     "zeile": "src/modules/verwaltung/repository.js:1859",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -21192,7 +21192,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -21211,9 +21211,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3221)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3271)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3221",
+   "torOrt": "src/modules/verwaltung/repository.js:3271",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
@@ -21249,7 +21249,7 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -21274,7 +21274,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -21299,9 +21299,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3221)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3271)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3221",
+   "torOrt": "src/modules/verwaltung/repository.js:3271",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "second onglet, même Schulung",
@@ -21314,13 +21314,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Schulung nicht im Papierkorb",
-    "quelle": "src/modules/verwaltung/repository.js:1815",
+    "quelle": "src/modules/verwaltung/repository.js:1843",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1822"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1850"
      },
      {
       "was": "état final",
@@ -21350,16 +21350,16 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1822",
+     "zeile": "src/modules/verwaltung/repository.js:1850",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Schulung nicht im Papierkorb",
-     "quelle": "src/modules/verwaltung/repository.js:1815",
+     "quelle": "src/modules/verwaltung/repository.js:1843",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1822"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1850"
      },
      "endzustand": "la Schulung est revenue une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus au Papierkorb et est refusée par le contrôle d'état de la porte"
     }
@@ -21380,7 +21380,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -21756,9 +21756,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1578)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1550",
+   "torOrt": "src/modules/fuhrpark/repository.js:1578",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "LAUF 4, essai : demande retirée"
@@ -22713,9 +22713,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3441)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltung.dokumentRegelSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3441",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
@@ -22788,9 +22788,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3223)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3273)",
    "tor": "verwaltungRepository.urlaubSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3223",
+   "torOrt": "src/modules/verwaltung/repository.js:3273",
    "eingabe": {
     "maId": "m15",
     "konto": {
@@ -22842,7 +22842,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1991 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2001 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -22875,9 +22875,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3239)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3289)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3239",
+   "torOrt": "src/modules/verwaltung/repository.js:3289",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
@@ -23104,9 +23104,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3219)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3269)",
    "tor": "verwaltungRepository.schulungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3219",
+   "torOrt": "src/modules/verwaltung/repository.js:3269",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
@@ -23162,7 +23162,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -23185,9 +23185,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3241)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3291)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-   "torOrt": "src/modules/verwaltung/repository.js:3241",
+   "torOrt": "src/modules/verwaltung/repository.js:3291",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
@@ -23258,9 +23258,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3221)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3271)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3221",
+   "torOrt": "src/modules/verwaltung/repository.js:3271",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
@@ -23317,7 +23317,7 @@
     "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -23340,9 +23340,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1557)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1585)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1557",
+   "torOrt": "src/modules/fuhrpark/repository.js:1585",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "erledigt"

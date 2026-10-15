@@ -337,6 +337,96 @@ redemander.
   revision du Drehbuch contre laquelle il a ete ecrit — ce contrat ne
   s ecrivait nulle part** (M4 ; son monde-du-banc.mjs est le modele, 20 ms
   pour dire qu une course de 470 s ne mesure plus ce qu elle croit).
+- **UN CHIFFRE QUI FLATTE VOYAGE AUSSI VITE QU UN CHIFFRE QUI ALARME** (15.10,
+  la 14e forme, et celle qui a failli coûter le plus cher). Annonce : « 2 316
+  des 3 163 BLOCKED, 73 %, sont des non-jouabilites JUSTES — aucune correction
+  due, une exclusion a signer ». L ECHANTILLON COMMANDE L A TUE : 30 lignes
+  tirees systematiquement, LES TRENTE portaient « geste : ok → refus ». Mesure
+  sur toute la famille : des 1 949 cellules de refus d app, **1 889 (97 %) sont
+  portees par un geste LUI-MEME EN ECHEC**. Le raisonnement de la cellule etait
+  juste — un acte refuse n a pas d ecriture a doubler — MAIS LA CONCLUSION NE
+  S EN DEDUISAIT PAS : corriger le geste fait disparaitre la cellule. **Le vrai
+  chiffre est 413 (13 %), pas 2 316 (73 %)**, et les 1 889 tomberont avec le
+  travail au lieu d etre signees. **Les classer « justes » aurait fait signer a
+  Wilfrid une exclusion pour un travail entierement a faire.**
+  La regle qui en sort, et elle vise le relais autant que l auteur : UNE
+  CELLULE JUSTEMENT NON JOUABLE EN AVAL D UN GESTE EN ECHEC N EST PAS UNE
+  EXCLUSION, C EST DU TRAVAIL. Et : on n annonce pas le resultat d un
+  echantillon avant de l avoir.
+- **UN INSTRUMENT NE SE TROMPE JAMAIS UNE FOIS, IL SE TROMPE PAR FAMILLE**
+  (15.10, trois fois dans la journee) : les 4 041 « cris » qui etaient CINQ
+  objets · les 51 fausses accusations de `profile.test.js`, une fenetre de
+  quarante lignes · et les 316 « Grund ist Pflicht » sur des gestes qui
+  PORTENT leur motif — `psaBestellungLoeschen(id, { grund = "", akteur = null
+  } = {})` declare DEUX parametres, le replieur passe alors l OBJET ENTIER
+  comme `id`. **Un seul defaut d instrument se presente comme des centaines
+  de defauts d app.** Corollaire de methode : **UN BALAYAGE EST UN PARSE, IL
+  REND DES CANDIDATS, JAMAIS UN VERDICT** (D-IDEM, qui a lu ses douze
+  candidats un par un et en a trouve UN faux positif de son propre motif).
+- **15e forme : LES NUMEROS, UN INSTRUMENT LES VOIT ; UNE PHRASE PERIMEE,
+  PERSONNE NE LA VOIT** (D3). Apres un correctif, chercher non seulement qui
+  cite tes LIGNES mais QUI DECRIT TON COMPORTEMENT : `unterkunft.problemMelden`
+  passe `ohne` -> `gruen` SANS crash, mais son `zaehlt` decrivait encore le
+  monde d AVANT (« six cloches, chaque avis nait neuf ») alors que la porte
+  avait recu une identite deterministe — **le generateur aurait emis un geste
+  qui AFFIRME le defaut qu elle venait de corriger, et rien n aurait averti.**
+- **UN LOT QUI DEMANDE UN CORRECTIF A UN AUTRE NOMME LA TETE SUR LAQUELLE IL
+  A MESURE LE MANQUE** (K2). Trois fois le 15.10, un lot a attendu un
+  correctif DEJA POSE : la mesure avait ete prise sur une autre tete. Une
+  ligne, et le destinataire repond « deja fait » en dix secondes.
+- **UN COMPTE MESURE DANS UN ARBRE DE TRAVAIL N EST PAS UN COMPTE DE LA
+  CAMPAGNE** (15.10, et c est la faute qui est allee le plus loin : jusqu a la
+  main de Wilfrid). Le « 591 lignes » qu on lui a montre pour sa re-signature
+  decrivait `Temp/josan-phases`, branche `phases-bcde` — **au socle, a l heure
+  ou il a signe, la liste faisait 590**. Le nombre a ensuite ete enregistre
+  dans `lignesSignees` comme le nombre SIGNE. Cinq formes d une seule faute ce
+  jour-la — **mesurer ici et declarer pour la-bas** — dont celle-ci est la plus
+  couteuse parce qu elle a atteint une signature. Remede : un compte qui part
+  vers Wilfrid porte la TETE du socle ou il a ete pris, ou il ne part pas.
+- **UN CHIFFRE ABSOLU DANS UNE CLAUSE ACCUSE LE PROCHAIN QUI TOUCHE LE FICHIER
+  D UN DEFAUT QUI N EST PAS LE SIEN** (D3, payee sur ses propres clauses :
+  « 21 986 lignes comme avant » devenu 22 021, « 1 658 » devenu 1 718). Le
+  remede n est pas de mettre le chiffre a jour, c est de le remplacer par
+  **l invariant qui etait deja mesure trois lignes plus haut et qui est plus
+  fort que le compte**. Sœur de la regle de la plus haute ligne citee, et des
+  fenetres fixes : **toutes disent qu une clause ne doit pas dependre d un
+  etat que le voisin a le droit de changer.**
+- **UNE SIGNATURE NE SE REPORTE PAS D UN OBJET A UN AUTRE, MEME QUAND LES
+  DEUX SE RESSEMBLENT** (15.10, mesure de la coordination). La liste des
+  exclusions faisait **590 lignes / 370 fonctions** au socle `b450252e0` et en
+  fait **591 / 371** aujourd hui : le compte concorde avec ce qu on allait lui
+  presenter, et l identite du contenu NE SE PROUVE PAS — « meme nombre, autre
+  liste », le cas meme que la garde existe pour attraper, rencontre sur la
+  liste qu il s agissait de faire signer. **La signature et son objet naissent
+  dans le MEME geste** : la course imprime la liste, son compte ET son
+  empreinte, et c est CELA qui se signe. Aucune empreinte calculee apres coup
+  n entre dans le bloc, et si le compte a change depuis, le document le DIT.
+- **DEUX ENDROITS QUI FABRIQUENT LE MEME VERDICT FINISSENT TOUJOURS PAR LE
+  FABRIQUER DIFFEREMMENT** (K1, R30 : la ligne de `--porte-b` et le bloc du
+  document calculaient le verdict de signature chacun a sa facon ; source
+  unique posee sans qu on le lui demande, parce que c etait dans le meme
+  geste). Famille des quatre chiffres perimes du jour, mais dans du code.
+- **UN RETRAIT DOIT VOYAGER AUSSI VITE ET AUSSI LOIN QUE CE QU IL RETIRE**
+  (15.10 : un soupcon retire a un lot et pas a l autre a coute une execution
+  entiere a celui qui ne l avait pas reçu). **Un retrait qui ne va pas aussi
+  loin que l accusation laisse l accusation seule sur le terrain.**
+- **LE NOM APPARTIENT A LA MAISON, LE NUMERO APPARTIENT A UN ARBRE** (quatre
+  fois le 15.10 au soir, dont deux releves JUSTES de la meme porte donnant
+  quatre numeros differents : `psaBestellungLiefern` a :2965/:3317 ici et
+  :2891/:3243 ailleurs). Corollaire deja paye : **UNE BASE TENUE PAR UN NOM
+  N EST PAS UNE BASE** — un train epingle son socle par SHA, et le poseur
+  n ecrit pas sur le socle pendant qu un train tourne dessus.
+- **UNE HYPOTHESE QUI NOMME SA PROPRE CONDITION DE REFUTATION PEUT CIRCULER ;
+  UN SOUPCON NON** (coordination cloud, 15.10 : cause plausible, condition
+  de refutation, et le lot a qui la poser — mesuree en une commande, tombee
+  pour la porte visee, confirmee pour sa voisine).
+- **UN MENSONGE A L ECRAN SUR UNE ECRITURE FAITE EST UN DEFAUT D APP** (K1,
+  `chatRepository.dispoSenden` : la levee tombe APRES l ecriture, donc le
+  message EST parti et l ecran dit « nicht gesendet » — l homme reessaie et
+  croit avoir echoue deux fois). Un refus serait un trou de robustesse ;
+  ceci est un defaut. Et sa paire, mesuree au sabotage separe : **poser le
+  filet SANS corriger la cause aurait CACHE le defaut** — TypeError
+  journalisee, message rendu, cloche disparue en silence, banc au vert.
 - **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
   sa cause etait juste, le remede implicite — retirer la ligne — otait a une
   dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
