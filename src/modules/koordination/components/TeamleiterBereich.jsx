@@ -818,7 +818,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             <input className="inp sm w-text" aria-label={tt("Begründung")} placeholder={tt("Begründung")}
               value={pruefGrund} onChange={(e) => setPruefGrund(e.target.value)} />
             <button className="btn-ghost sm" disabled={!pruefGrund.trim()}
-              onClick={() => pruefungAufheben()} data-anker="koordination.koordination.todo-pruefung-aufheben">↺ {tt("Prüfung")}</button>
+              onClick={() => pruefungAufheben()} data-anker="koordination.koordination.todo-pruefung-aufheben" data-koordination-key={t.id}>↺ {tt("Prüfung")}</button>
             <button className="linkbtn" onClick={() => setPruefungOffen(false)}>{tt("Abbrechen")}</button>
           </>
           : <button className="btn-ghost sm" onClick={() => setPruefungOffen(true)}>

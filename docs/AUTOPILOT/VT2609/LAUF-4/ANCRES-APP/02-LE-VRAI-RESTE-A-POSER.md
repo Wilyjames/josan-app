@@ -465,3 +465,64 @@ encore « ancre-a-poser » et non posées**, pour **560 citations** — `plan` 1
 
 **Je ne pose rien ici, et c'est la mesure qui le dit, pas la prudence.** Une dérive nommée
 et non posée vaut mieux qu'une pose qui double un nom.
+
+---
+
+# §8 · « resolu » NE VEUT PAS DIRE « LE JOUEUR LE TROUVERA » — deux prédicats, une colonne
+
+Trouvé en posant une ligne dans `TeamleiterBereich.jsx` (voir plus bas) : les trois noms que
+la porte cite sont tous décidés **`resolu`**, et tous **absents du code**. En balayant les
+**378** décisions `resolu` des trois tables, avec les **quatre écritures** que le joueur
+connaît (`data-anker`, `data-testid`, `#id`, `data-geste`) **plus** la passerelle
+`ankerResolution()` (`ANKER-RESOLUTION-LAUF3.json`, 29 entrées) :
+
+| classe | noms | citations | `resolu` est-il juste ? |
+|---|---:|---:|---|
+| RELEVÉES dans le code | 28 | 612 | **oui** |
+| ids de recette P5 | 191 | 692 | **oui** — pas des ancres |
+| ids de règle de sonde (`-rN`) | 16 | 21 | **oui** — pas des ancres |
+| résolues par la passerelle | **0** | **0** | — |
+| **ni attribut, ni recette, ni règle, ni résolution** | **143** | **2 972** | **c'est la question** |
+
+Les 143, par côté de citation : **1 028 côté geste** (dont **962 ont une recette** —
+`familie` ou `quelle` — donc le geste se joue sans viser l'ancre) et **1 945 côté LECTEUR**,
+qui visent `ankerSelektor` et ne trouveraient rien. Le côté lecteur par vocabulaire :
+**1 411 `fiche`**, 388 `ancre-construite`, 115 `nom-du-code`, 21 `id-d-abbildung`,
+10 `nom-de-vue`.
+
+## Ce que je prouve, et ce que je ne tranche pas
+
+**PROUVÉ** : un nom de vocabulaire `fiche` n'est pas une ancre. `mitarbeiter-schicht-bestaetigen`
+(310 citations, les trois tables) est le `szenario` « BE|mitarbeiter|… » de
+`src/diagnose/seiten-abdeckung.json`, dont le chemin est écrit **en prose** dans son champ
+`input` (« Onglet Plan → carte de la Schicht → bouton ✓, ? ou ✕ (App.jsx:12489) »). Il
+n'existe ni comme attribut, ni comme `data-geste`. **Donc `resolu` est juste au sens « rien à
+poser ».**
+
+**NON TRANCHÉ, et je ne vais pas le deviner** : le chemin du LECTEUR sait-il se servir de la
+prose d'une fiche, comme la recette d'un geste se sert de sa `familie` ? Si oui, les 1 945 se
+jouent et il n'y a rien. Si non, elles manqueront leur cible. **Je ne peux pas le décider
+sans jouer un écran, et c'est la phase F** : la question appartient au lot de l'écran, pas à
+un lot d'ancres. Elle est posée ici avec sa mesure pour qu'elle ne se perde pas.
+
+**CE QUI EST SÛR DANS LES DEUX CAS** : la colonne `proposition` répond à **« faut-il poser ce
+nom ? »** et pas à **« le joueur le trouvera-t-il ? »**. Les deux prédicats vivent dans la
+même colonne et se lisent l'un pour l'autre. C'est le piège ③ du §6 — deux instruments, deux
+objets — et il est ici dans la table elle-même.
+
+## Et la pose d'une ligne qui a ouvert tout ça
+
+`TeamleiterBereich.jsx:821` portait `data-anker="koordination.koordination.todo-pruefung-aufheben"`
+**sans** `data-koordination-key`, alors que sa voisine l.864 porte les deux avec le même
+`t.id`. **Posé, 1+/1−, même ligne, en fin de balise, après l'ancre, dans l'ordre de la
+voisine.** Vérifié : ancre toujours RELEVÉE à `:821`, banc `koordination` + `n467` + les deux
+bancs qui lisent ce fichier → **805 essais, 44 fichiers, EXIT 0**.
+
+**Mais elle ne ferme pas les 6 fautes annoncées, et il faut le dire** : la porte
+`koordinationRepository.todoPruefungAufheben` déclare `anker: "chefin-pruefung-aufheben"`
+(`kontrollen.mjs:1294`), et ses 9 gestes citent `chefin-pruefung-aufheben` (15 cit.),
+`teamleiter-aufgabe-pruefung-aufheben` (4) et `einsatzleiter-todos-meine-aufgaben` (47) —
+**les trois absents du code**, tandis que l'ancre qui EXISTE à `:821` **n'est citée par
+personne**. La clef est donc **nécessaire et non suffisante** : elle sert le jour où la
+citation nomme l'ancre de `:821`. **Ce redatage est une ligne de données de porte, chez K4** —
+et c'est la troisième fois cette nuit que la réparation est là plutôt que dans `src/`.
