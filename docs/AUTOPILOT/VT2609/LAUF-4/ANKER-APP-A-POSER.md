@@ -6,9 +6,9 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
-| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 84 | 405 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 232 | 2 174 |
-| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 574 | 3 404 |
+| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 77 | 349 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 228 | 1 998 |
+| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 560 | 3 004 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
 **au code de sortie nu**.
@@ -33,8 +33,8 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 2 192 |
-| dont au schéma K16 (`data-id` à côté) | 47 |
+| `data-anker="…"` littéral | 2 207 |
+| dont au schéma K16 (`data-id` à côté) | 52 |
 | `data-anker={… + …}` **cuite** | 199 |
 | `data-testid={… + …}` **cuite** | 51 |
 
@@ -46,15 +46,15 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 890 |
-| noms distincts | 687 |
-| dont cités dans plus d’un lot | 172 |
-| **ancres d’app à poser** | **338 noms, 3 597 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **3 590** |
-| sur | 45 fichiers, **99 endroits** |
+| lignes dans les trois tables | 865 |
+| noms distincts | 671 |
+| dont cités dans plus d’un lot | 165 |
+| **ancres d’app à poser** | **322 noms, 2 965 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **2 958** |
+| sur | 45 fichiers, **97 endroits** |
 
-Un nom cité dans deux lots est **une seule pose**. Les 338 noms à poser ne font que
-**99 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
+Un nom cité dans deux lots est **une seule pose**. Les 322 noms à poser ne font que
+**97 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
 
 ## `hoch474-*` n’est pas une ancre : c’est l’id d’une recette (69 nom(s) dans ce tas)
 
@@ -137,18 +137,17 @@ Appels :
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « verlauf », avec le nom de la vue lui-meme (`data-anker="verlauf"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
-## ② Ensuite : les 80 **racines d’écran** à nommer — 38 poses
+## ② Ensuite : les 79 **racines d’écran** à nommer — 38 poses
 
 Ces noms n’affirment pas qu’un élément est là : ils affirment que **l’écran est affiché**. La
 surface est donc l’élément racine de l’écran, portant le nom de la vue lui-même
 (`data-anker="plan"`), comme `BilanzSchirm.jsx:39` et les 16 écrans P5 le font déjà. Désigner à la
 place une ancre quelconque de l’écran serait un **faux couvert** — la faute de `note_navg` au LAUF 3.
 
-Les 80 noms ne font que **38 poses** : plusieurs recettes visent le même écran.
+Les 79 noms ne font que **38 poses** : plusieurs recettes visent le même écran.
 
 | fichier · composant | noms | citations | noms cités |
 |---|---|---|---|
-| `src/legacy/App.jsx` · PlanEdit | 4 | 90 | `plan` (84)<br>`hoch474-plan` (4)<br>`hoch474-wochenplan-reihe` (1)<br>`hoch474-wochenplan-woche` (1) |
 | `src/modules/notation/components/StellungnahmeBereich.jsx` · StellungnahmeBereich | 1 | 58 | `notation` (58) |
 | `src/modules/dokumentation/components/DokumentationBereich.jsx` · DokumentationBereich | 2 | 38 | `dokumentation` (37)<br>`hoch474-dokumentation` (1) |
 | `src/modules/statistik/components/StatistikBereich.jsx` · StatistikBereich | 5 | 36 | `rentab` (14)<br>`hoch474-rentab` (10)<br>`hoch474-defizit` (4)<br>`hoch474-statkosten` (4)<br>`hoch474-statzuord` (4) |
@@ -163,6 +162,7 @@ Les 80 noms ne font que **38 poses** : plusieurs recettes visent le même écran
 | `src/legacy/App.jsx` · KraftstoffFuelView | 2 | 11 | `fuel` (7)<br>`hoch474-fuel` (4) |
 | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` · FahrgemeinschaftBereich | 2 | 11 | `fahrgemeinschaft` (7)<br>`hoch474-fahrgemeinschaft` (4) |
 | `src/modules/lohn/components/LohnBereich.jsx` · LohnBereich | 2 | 11 | `lohnauto` (7)<br>`hoch474-lohnauto` (4) |
+| `src/legacy/App.jsx` · PlanEdit | 3 | 6 | `hoch474-plan` (4)<br>`hoch474-wochenplan-reihe` (1)<br>`hoch474-wochenplan-woche` (1) |
 | `src/legacy/App.jsx` · WeekPicker | 2 | 5 | `hoch474-durchfuehrung` (4)<br>`hoch474-wa` (1) |
 | `src/legacy/App.jsx` · Cockpit | 1 | 4 | `hoch474-cockpit` (4) |
 | `src/legacy/App.jsx` · LohnMonatView | 1 | 4 | `hoch474-lohnmonat` (4) |
@@ -192,21 +192,39 @@ Les 80 noms ne font que **38 poses** : plusieurs recettes visent le même écran
 La liste est **complète** : les poses déjà vues en ① et ② y reparaissent, marquées, pour qu’un
 fichier ouvert une fois le soit pour tout ce qu’il porte.
 
-### `src/legacy/App.jsx` — 93 ancre(s), 965 citation(s)
+### `src/modules/statistik/components/StatistikBereich.jsx` — 22 ancre(s), 416 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `einsatzleiter-cockpit-accueil` | 170 | K7, V3 | Cockpit | le bloc « Heute im Einsatz » avec son compte, et le bloc Warnungen avec son etat vide |
-| `mitarbeiter-fahrgemeinschaft` | 139 | K7, KONTROLLE, V3 | MaFahrgemeinschaftPanel (20088+) | la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous |
-| `plan` ② | 84 | KONTROLLE | PlanEdit (6931-12217) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="plan"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `mitarbeiter-stunden` | 70 | K7, V3 | MaStunden (21098-21261) | la cellule d'heures d'un jour, le total du mois, et la ligne Urlaubskonto avec son solde |
-| `antr` | 43 | K7, KONTROLLE | Antraege (13049-13534) | le bloc des absences de la semaine |
-| `teamleiter-antrag-urlaub` | 42 | K7, KONTROLLE, V3 | Antraege (13049-13534) | la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates |
-| `einsatzleiter-plan-material-auto` | 28 | V3 | PlanEdit (10470+) | LA COLONNE « mit Auto » : `<span className="wchip slate">🚗 {autos}/{team.length} mit Auto</span>` (l.10470), nue. La fiche nomme DEUX choses — le materiel pose et cette colonne — et LE MATERIEL EST ANCRE DE BOUT EN BOUT (`wochenplan.material`, `.zeile`, `.name`, `.menge`, `.einheit`, `.box`, `.status`, `.standort`, `.loeschen`, `.hinzufuegen`, l.10897-10948) tandis que la colonne ne l'est pas : resoudre vers la table du materiel serait un faux couvert, le lecteur ne pourrait pas designer la colonne |
+| `statistiker-vorschlag-entscheiden` | 91 | K7, KONTROLLE, V3 | vue statzuord (1872-1896) | la carte d'un Vorschlag de Kosten-Zuordnung, avec son etat |
+| `statistiker-rentab-analysieren` | 80 | K7, V3 | RentabilitaetTab (905-1280) | une ancre par LIGNE de chantier (porteuse du Kuerzel et de l'Erloes) et une sur le bouton Analysieren/Details |
+| `chefin-rentab-defizit` | 45 | K7, V3 | RentabilitaetTab (905-1280) | la ligne de chantier et ses cellules Erloes / Stunden / Satz |
+| `statistiker-remontees` | 28 | K7, V3 | KostenTab (1281-1871) | la ligne d'une remontee d'abteilung, avec sa source et son montant |
+| `chefin-kosten-zuordnung` | 26 | K7, V3 | vue statzuord (1872-1896) | la ligne de repartition d'un poste de cout |
+| `pm-rentabilitaet` | 26 | K7, V3 | RentabilitaetTab (905-1280) | la ligne de chantier de la table de rentabilite |
+| `statistiker-leistungszeitraum` | 15 | K7, KONTROLLE, V3 | RentabilitaetTab (905-1280) | le champ Leistungszeitraum d'une Rechnung et la ligne de refus |
+| `rentab` ② | 14 | KONTROLLE | StatistikBereich (1-1915) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="rentab"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `statistiker-kostenmodell-aendern` | 12 | KONTROLLE, V3 | StatistikBereich (834+) | le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840) |
+| `hoch474-rentab` ② | 10 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « rentab », avec le nom de la vue lui-meme (`data-anker="rentab"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `statistiker-eigene-kosten-erfassen` | 8 | KONTROLLE, V3 | StatistikBereich (1560+) | le couple « Bearbeiten » / saisie d'une ligne de Eigene Kosten (l.1560) |
+| `statistiker-eigene-kosten-wiederherstellen` | 8 | KONTROLLE, V3 | StatistikBereich (1598+) | le bouton « Wiederherstellen » de la corbeille des Eigene Kosten |
+| `statistiker-kostenmodell-standard` | 8 | KONTROLLE, V3 | StatistikBereich (841+) | le bouton « zurücksetzen » du meme panneau, qui remet la categorie au standard |
+| `statistiker-alle-zuruecksetzen` | 7 | KONTROLLE | StatistikBereich (579+) | le bouton « Alle Zuordnungen zurücksetzen » |
+| `statistiker-eigene-kosten-loeschen` | 7 | KONTROLLE | StatistikBereich (1561+) | le bouton « Löschen » d'une ligne de Eigene Kosten (vers la corbeille) |
+| `statistiker-masse-ablehnen` | 7 | KONTROLLE | StatistikBereich (539+) | les deux boutons de refus en masse — « Alle ablehnen → pauschal » (l.539) et « Auswahl ablehnen → pauschal » (l.546) |
+| `statistiker-leistungszeitraum-reset` | 6 | KONTROLLE | StatistikBereich (649+) | le bouton « Zurücksetzen » d'un Leistungszeitraum de Rechnung, a cote de « Vorschlag annehmen » (l.644) et « Ablehnen → pauschal » (l.647), tous trois nus |
+| `hoch474-defizit` ② | 4 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « defizit », avec le nom de la vue lui-meme (`data-anker="defizit"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `hoch474-statkosten` ② | 4 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « statkosten », avec le nom de la vue lui-meme (`data-anker="statkosten"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `hoch474-statzuord` ② | 4 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « statzuord », avec le nom de la vue lui-meme (`data-anker="statzuord"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `statistiker-periode` | 4 | K7, V3 | KostenTab (1281-1871) | le selecteur de periode de l'onglet Kosten |
+| `statistiker-rentab-export` | 2 | V3 | StatistikBereich (990+) | les exports de la Rentabilität (PDF/Excel Premium, CSV, DATEV) — `StatistikBereich.jsx` n'ancre que trois etats, aucun geste |
+
+### `src/legacy/App.jsx` — 77 ancre(s), 333 citation(s)
+
+| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|---|
 | `pm-aushang-suivi` | 23 | K7, KONTROLLE, V3 | MsgsView | la carte d'un Aushang avec son compteur « n gelesen » et ses gestes |
 | `material` ② | 22 | KONTROLLE | MaterialView (15312-15850) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="material"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `einsatzleiter-antr-urlaub-voir` | 21 | K7, V3 | Antraege (13049-13534) | la carte d'un Urlaub en lecture (sans bouton de decision) et la ligne d'absence |
-| `einsatzleiter-antr-krank-decider` | 17 | K7, V3 | Antraege (13049-13534) | la carte d'une Krankmeldung et son compte de Schichten touchees |
 | `mitarbeiter-fahrzeug` | 17 | K7, V3 | MaProfil (21439+) | la carte « Mein Fahrzeug » : immatriculation, periode d'attribution, etat (uebernommen / Panne / kein Fahrzeug) |
 | `mitarbeiter-unterkunft` | 16 | K7, KONTROLLE, V3 | MaProfil / bloc Meine Unterkunft | la carte du logement : nom, adresse, periode, etat (beendet) |
 | `mitarbeiter-lohnabrechnung` | 11 | K7, V3 | MaProfil (21439+) | la ligne d'un bulletin depose (mois, montant, lien de telechargement) |
@@ -242,13 +260,9 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `hoch474-speicher` ② | 4 | V3 | SpeicherView (14831+) | l'ELEMENT RACINE de l'ecran « speicher », avec le nom de la vue lui-meme (`data-anker="speicher"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `kraftstoff-whatsapp-bericht` | 4 | V3 | KraftstoffFuelView (15187+) | les deux boutons de rapport WhatsApp — « 📲 Bericht » hebdomadaire (l.15187) et « WhatsApp Monats-Bericht » (l.15195) — avec leur « Kopieren » (l.15196) |
 | `master-schreibrecht-case` | 4 | V3 | Stammdaten (18333+) | la case a cocher d'un Schreibrecht (l.18333) |
-| `mitarbeiter-ist-zeit` | 4 | V3 | MA (20994+) | la saisie de l'Ist-Zeit cote homme — « von », « bis » et son « speichern » (l.20994-20996) — et sa correction apres cloture, qui demande un motif (l.20482-20491) |
 | `mitarbeiter-nachweise` | 4 | K7, V3 | MaProfil (21439+) | la liste des Nachweise du salarie et leur etat |
-| `mitarbeiter-psa` | 4 | V3 | MA (21013+) | la case « PSA vollständig — hiermit bestätigt » (l.21013), sous le bandeau « 🦺 PSA & Kleidung » (l.21010) |
-| `fuhrpark-qr-selfservice-ma` | 3 | V3 | MA (21076+) | le self-service QR du cote homme — « Übernahme / Rückgabe » sans le Fuhrpark, a cote du « Leistungsnachweis hochladen » (l.21076) |
 | `kraftstoff-auswertung-berechnen` | 3 | V3 | KraftstoffFuelView (15186+) | le bouton « berechnen » / « ↻ neu » de la table hebdomadaire de l'Auswertung |
 | `mitarbeiter-hors-ligne` | 3 | V3 | MA (19445+) | la file d'attente hors ligne (« la file qui ne perd rien ») : le shell `MA` ancre son bandeau et sa barre d'onglets, et rien ne nomme l'etat de la file |
-| `mitarbeiter-tausch` | 3 | V3 | MA (21419+) | le « 🔄 Schicht-Tausch beantragen », voisin immediat du Sonstiger Antrag |
 | `verwaltung-stamm-nouveau-mitarbeiter` | 3 | V3 | Stammdaten (19201+) | l'entree d'un nouvel homme aux Stammdaten — le tableau « Name / Startpunkt / … » (l.19201) et sa ligne de creation |
 | `einsatzleiter-brett-publier` | 2 | K7, V3 | MsgsView | le formulaire de publication d'un Anschlag et la ligne publiee |
 | `einsatzleiter-quartal-bilanz-lecture` ② | 2 | V3 | QuartalView (12609+) | la lecture de la Wochen-Übersicht et de la Wochenbilanz (huit blocs sur neuf) — `QuartalView` (l.12609) ne porte aucune ancre sur son element racine |
@@ -258,7 +272,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `material-kaskade-storno` | 2 | V3 | MaterialView (15523+) | le bandeau « 🚨 MATERIAL-AUSGANG ANNULLIERT » de la cascade (rendu deux fois, l.15523 et l.15817) : le lecteur lit l'annonce, qui n'a aucune ancre |
 | `mitarbeiter-connexion` | 2 | V3 | MA (3377+) | l'ecran de depart, connexion et langue (le selecteur `lang-sel`, l.3377) |
 | `mitarbeiter-meine-daten` | 2 | V3 | Stammdaten (19220+) | le « Startpunkt » (adresse) et le telephone de la fiche personnelle (l.19201-19220) |
-| `mitarbeiter-sonstige` | 2 | V3 | MA (21418+) | le « 📝 Sonstiger Antrag » |
 | `statistiker-mitteilungen` | 2 | K7, V3 | MsgsView | l'onglet d'un sujet de Mitteilungen et sa ligne de refus |
 | `statistiker-socle-lecture` | 2 | V3 | PlanEdit (9932+) | la lecture seule du socle (Wochenplan, Baustellen-Postfach, Datencenter) : le bandeau d'outils `kasten.werkzeug` (l.9932) EST ancre, mais rien ne nomme l'etat « lecture seule » que le lecteur veut constater |
 | `adm-konten-rechte` | 1 | V3 | Stammdaten (18333+) | (pas de fiche) les droits de compte, au meme endroit que la case de Schreibrecht (l.18333) |
@@ -281,41 +294,12 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `material-message-equipe-jour` | 1 | V3 | MatTeamMsg (15249+) | le message au jour a l'equipe — le composant `MatTeamMsg` (defini l.15249, rendu l.15617) ne porte aucune ancre |
 | `material-woche-position-editer` | 1 | V3 | MaterialView (15583+) | l'edition d'une position de la semaine et son « Position löschen » (« Die Zeile … », l.15583) |
 | `mitarbeiter-erstlogin` | 1 | V3 | MA (3377+) | le premier demarrage (assistant de bienvenue), au meme endroit que la connexion |
-| `mitarbeiter-gespraech` | 1 | V3 | MA (21406+) | le « 💬 Gespräch anfragen » des Anträge |
 | `mitarbeiter-neue-version` | 1 | V3 | MA (3377+) | l'annonce d'une nouvelle version (mise a jour sans geste, service worker) — rien ne la nomme |
-| `mitarbeiter-notfall` | 1 | V3 | MA (21061+) | le bloc Notfall du cote homme — « Kein GPS verfügbar » (l.21061) accompagne les trois gestes (112, appeler la GF, envoyer la position) |
 | `mitarbeiter-sans-fiche` | 1 | V3 | MA (19445+) | l'etat « Kein Mitarbeiter-Datensatz » d'un compte sans fiche |
 | `mitarbeiter-sprache-notfall` | 1 | V3 | MA (21061+) | la langue, l'anniversaire et le contact d'urgence du profil, dans le meme bloc que le Notfall (l.21061) |
 | `mitarbeiter-wecker` | 1 | V3 | MA (20635+) | le chargement du reveil (.ics) et le rappel du navigateur (« 🔔 Erinnerung aktiv — solange App offen ») |
 | `nav-fav-zeile` | 1 | V3 | null (6222+) | la ligne des favoris du menu, sur le modele de la barre mobile voisine (`data-anker="mobbar"` plus `data-anker={"mobbar-"+id}` par bouton) |
 | `teamleiter-plan-kasten` | 1 | V3 | PlanEdit (9884+) | la pose d'un Kasten par le Teamleiter — meme surface que pour l'Einsatzleiter, et le droit est rarement exerce ; la rangee de commandes est ancree, la POSE d'un nouveau Kasten ne l'est pas |
-
-### `src/modules/statistik/components/StatistikBereich.jsx` — 22 ancre(s), 416 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `statistiker-vorschlag-entscheiden` | 91 | K7, KONTROLLE, V3 | vue statzuord (1872-1896) | la carte d'un Vorschlag de Kosten-Zuordnung, avec son etat |
-| `statistiker-rentab-analysieren` | 80 | K7, V3 | RentabilitaetTab (905-1280) | une ancre par LIGNE de chantier (porteuse du Kuerzel et de l'Erloes) et une sur le bouton Analysieren/Details |
-| `chefin-rentab-defizit` | 45 | K7, V3 | RentabilitaetTab (905-1280) | la ligne de chantier et ses cellules Erloes / Stunden / Satz |
-| `statistiker-remontees` | 28 | K7, V3 | KostenTab (1281-1871) | la ligne d'une remontee d'abteilung, avec sa source et son montant |
-| `chefin-kosten-zuordnung` | 26 | K7, V3 | vue statzuord (1872-1896) | la ligne de repartition d'un poste de cout |
-| `pm-rentabilitaet` | 26 | K7, V3 | RentabilitaetTab (905-1280) | la ligne de chantier de la table de rentabilite |
-| `statistiker-leistungszeitraum` | 15 | K7, KONTROLLE, V3 | RentabilitaetTab (905-1280) | le champ Leistungszeitraum d'une Rechnung et la ligne de refus |
-| `rentab` ② | 14 | KONTROLLE | StatistikBereich (1-1915) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="rentab"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `statistiker-kostenmodell-aendern` | 12 | KONTROLLE, V3 | StatistikBereich (834+) | le bouton « Übernehmen » / « Änderung übernehmen » du panneau du haut de la Kosten-Zuordnung (l.834-840) |
-| `hoch474-rentab` ② | 10 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « rentab », avec le nom de la vue lui-meme (`data-anker="rentab"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `statistiker-eigene-kosten-erfassen` | 8 | KONTROLLE, V3 | StatistikBereich (1560+) | le couple « Bearbeiten » / saisie d'une ligne de Eigene Kosten (l.1560) |
-| `statistiker-eigene-kosten-wiederherstellen` | 8 | KONTROLLE, V3 | StatistikBereich (1598+) | le bouton « Wiederherstellen » de la corbeille des Eigene Kosten |
-| `statistiker-kostenmodell-standard` | 8 | KONTROLLE, V3 | StatistikBereich (841+) | le bouton « zurücksetzen » du meme panneau, qui remet la categorie au standard |
-| `statistiker-alle-zuruecksetzen` | 7 | KONTROLLE | StatistikBereich (579+) | le bouton « Alle Zuordnungen zurücksetzen » |
-| `statistiker-eigene-kosten-loeschen` | 7 | KONTROLLE | StatistikBereich (1561+) | le bouton « Löschen » d'une ligne de Eigene Kosten (vers la corbeille) |
-| `statistiker-masse-ablehnen` | 7 | KONTROLLE | StatistikBereich (539+) | les deux boutons de refus en masse — « Alle ablehnen → pauschal » (l.539) et « Auswahl ablehnen → pauschal » (l.546) |
-| `statistiker-leistungszeitraum-reset` | 6 | KONTROLLE | StatistikBereich (649+) | le bouton « Zurücksetzen » d'un Leistungszeitraum de Rechnung, a cote de « Vorschlag annehmen » (l.644) et « Ablehnen → pauschal » (l.647), tous trois nus |
-| `hoch474-defizit` ② | 4 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « defizit », avec le nom de la vue lui-meme (`data-anker="defizit"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `hoch474-statkosten` ② | 4 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « statkosten », avec le nom de la vue lui-meme (`data-anker="statkosten"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `hoch474-statzuord` ② | 4 | V3 | StatistikBereich (205+) | l'ELEMENT RACINE de l'ecran « statzuord », avec le nom de la vue lui-meme (`data-anker="statzuord"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `statistiker-periode` | 4 | K7, V3 | KostenTab (1281-1871) | le selecteur de periode de l'onglet Kosten |
-| `statistiker-rentab-export` | 2 | V3 | StatistikBereich (990+) | les exports de la Rentabilität (PDF/Excel Premium, CSV, DATEV) — `StatistikBereich.jsx` n'ancre que trois etats, aucun geste |
 
 ### `src/modules/fuhrpark/components/FuhrparkBereich.jsx` — 39 ancre(s), 275 citation(s)
 
@@ -769,11 +753,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 22 | 33 | 110 | 1 413 |
-| **ANC2** | 4 | 33 | 96 | 984 |
-| **ANC3** | 19 | 33 | 132 | 1 200 |
+| **ANC1** | 21 | 32 | 112 | 1 400 |
+| **ANC2** | 6 | 33 | 83 | 380 |
+| **ANC3** | 18 | 32 | 127 | 1 185 |
 
-### ANC1 — 22 fichier(s), 33 endroit(s), 1 413 citation(s)
+### ANC1 — 21 fichier(s), 32 endroit(s), 1 400 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -797,25 +781,26 @@ section ③ ci-dessus.
 | `src/modules/anschlaege/components/MaAnschlaege.jsx` | 1 | 32 |
 | `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 25 |
 | `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 21 |
-| `src/modules/datencenter/components/DatencenterView.jsx` | 1 | 18 |
-| `src/modules/material/components/MaterialVorschlaege.jsx` | 1 | 14 |
-| `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` | 1 | 7 |
-| `src/modules/verlauf/components/VerlaufView.jsx` | 1 | 4 |
-| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
+| `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 18 |
+| `src/modules/datencenter/components/DokumentPruefDialog.jsx` | 1 | 7 |
+| `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` | 1 | 5 |
+| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
 
-### ANC2 — 4 fichier(s), 33 endroit(s), 984 citation(s)
+### ANC2 — 6 fichier(s), 33 endroit(s), 380 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
 
 | fichier | endroits | citations |
 |---|---|---|
-| `src/legacy/App.jsx` | 30 | 965 |
-| `src/modules/bestaetigung/components/GanzeWocheLeiste.jsx` | 1 | 12 |
-| `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` | 1 | 5 |
-| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 2 |
+| `src/legacy/App.jsx` | 28 | 333 |
+| `src/modules/lohn/components/KlaerungTab.jsx` | 1 | 21 |
+| `src/modules/material/components/MaterialVorschlaege.jsx` | 1 | 14 |
+| `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` | 1 | 7 |
+| `src/modules/verlauf/components/VerlaufView.jsx` | 1 | 4 |
+| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 
-### ANC3 — 19 fichier(s), 33 endroit(s), 1 200 citation(s)
+### ANC3 — 18 fichier(s), 32 endroit(s), 1 185 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -836,9 +821,8 @@ section ③ ci-dessus.
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 34 |
 | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
 | `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` | 1 | 25 |
-| `src/modules/lohn/components/KlaerungTab.jsx` | 1 | 21 |
-| `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 18 |
-| `src/modules/datencenter/components/DokumentPruefDialog.jsx` | 1 | 7 |
-| `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` | 1 | 5 |
-| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
+| `src/modules/datencenter/components/DatencenterView.jsx` | 1 | 18 |
+| `src/modules/bestaetigung/components/GanzeWocheLeiste.jsx` | 1 | 12 |
+| `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` | 1 | 5 |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 2 |
 

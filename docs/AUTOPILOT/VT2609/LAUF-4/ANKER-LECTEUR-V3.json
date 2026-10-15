@@ -2486,24 +2486,12 @@
    }
   },
   "einsatzleiter-cockpit-accueil": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran cockpit ne porte qu'UNE ancre propre, `cockpit.ist-quelle` (App.jsx:6434), qui nomme la SOURCE d'un chiffre, pas le chiffre. « Heute im Einsatz », ses Warnungen et l'etat vide (« 0 Schichten am 11.12 », « leer ») n'ont pas de surface. Le reste de ce qui apparait en portee vient des composants partages de la Baustelle, pas de l'accueil.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Cockpit",
-    "quoi": "le bloc « Heute im Einsatz » avec son compte, et le bloc Warnungen avec son etat vide"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 168,
-    "ecrans": [
-     "cockpit",
-     "cockpit › HEUTE IM EINSATZ"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:6382), passée de « ancre à poser » à « resolu ».] L'ecran cockpit ne porte qu'UNE ancre propre, `cockpit.ist-quelle` (App.jsx:6434), qui nomme la SOURCE d'un chiffre, pas le chiffre. « Heute im Einsatz », ses Warnungen et l'etat vide (« 0 Schichten am 11.12 », « leer ») n'ont pas de surface. Le reste de ce qui apparait en portee vient des composants partages de la Baustelle, pas de l'accueil.",
+   "anker": [
+    "einsatzleiter-cockpit-accueil"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-panne-leitung": {
    "proposition": "ancre-a-poser",
@@ -3004,49 +2992,20 @@
    }
   },
   "mitarbeiter-fahrgemeinschaft": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaFahrgemeinschaftPanel",
-    "von": 20088,
-    "quoi": "la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 92,
-    "ecrans": [
-     "ma-tab:heute",
-     "ma-tab:profil",
-     "ma-tab:heute (Fahrgemeinschaft)"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:20131), passée de « ancre à poser » à « resolu ».] L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
+   "anker": [
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "vocabulaire": "fiche"
   },
   "mitarbeiter-stunden": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Stunden est `MaStunden` (App.jsx:21098-21261) et il porte UNE ancre, un en-tete : `ma-stunden-kopf` (:21136) rend « NETTO-ARBEITSSTUNDEN » et le libelle du mois, pas un chiffre. Les valeurs lues (« 5,5 h », « 18,00 h », « Urlaubskonto genommen +9 ») sont dans la grille et dans le compteur de conges, tous deux sans ancre.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaStunden",
-    "von": 21098,
-    "bis": 21261,
-    "quoi": "la cellule d'heures d'un jour, le total du mois, et la ligne Urlaubskonto avec son solde"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 60,
-    "ecrans": [
-     "ma-tab:stunden",
-     "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
-     "ma-tab:profil"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21144), passée de « ancre à poser » à « resolu ».] L'onglet Stunden est `MaStunden` (App.jsx:21098-21261) et il porte UNE ancre, un en-tete : `ma-stunden-kopf` (:21136) rend « NETTO-ARBEITSSTUNDEN » et le libelle du mois, pas un chiffre. Les valeurs lues (« 5,5 h », « 18,00 h », « Urlaubskonto genommen +9 ») sont dans la grille et dans le compteur de conges, tous deux sans ancre.",
+   "anker": [
+    "mitarbeiter-stunden"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-annehmen": {
    "proposition": "resolu",
@@ -3354,25 +3313,12 @@
    }
   },
   "einsatzleiter-antr-krank-decider": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. La Krankmeldung est la seule exception d'Antraege que l'Einsatzleiter tranche, et elle est du cote non ancre. Le compte lu (« 0 geplante Schicht(en) betroffen ») non plus.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'une Krankmeldung et son compte de Schichten touchees"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 15,
-    "ecrans": [
-     "ma-tab:antr"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13451), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. La Krankmeldung est la seule exception d'Antraege que l'Einsatzleiter tranche, et elle est du cote non ancre. Le compte lu (« 0 geplante Schicht(en) betroffen ») non plus.",
+   "anker": [
+    "einsatzleiter-antr-krank-decider"
+   ],
+   "vocabulaire": "fiche"
   },
   "lohn-absenzen-lohn": {
    "proposition": "ancre-a-poser",
@@ -3396,25 +3342,12 @@
    }
   },
   "teamleiter-antrag-urlaub": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 11,
-    "ecrans": [
-     "ma-tab:antr"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13429), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
+   "anker": [
+    "teamleiter-antrag-urlaub"
+   ],
+   "vocabulaire": "fiche"
   },
   "lohn-abzuege-vorschuss": {
    "proposition": "resolu",
@@ -3563,25 +3496,12 @@
    }
   },
   "einsatzleiter-antr-urlaub-voir": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Lecture seule d'un Urlaub par l'Einsatzleiter — meme cote non ancre. Et l'ecran abwesenheiten qu'il lit aussi ne resout vers AUCUN composant de l'inventaire : il n'a pas de fichier connu, ce qui est un second trou, a signaler a qui tient l'inventaire.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'un Urlaub en lecture (sans bouton de decision) et la ligne d'absence"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 8,
-    "ecrans": [
-     "ma-tab:antr"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13494), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Lecture seule d'un Urlaub par l'Einsatzleiter — meme cote non ancre. Et l'ecran abwesenheiten qu'il lit aussi ne resout vers AUCUN composant de l'inventaire : il n'a pas de fichier connu, ce qui est un second trou, a signaler a qui tient l'inventaire.",
+   "anker": [
+    "einsatzleiter-antr-urlaub-voir"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-zuordnen-sofort": {
    "proposition": "ancre-a-poser",
@@ -6762,36 +6682,27 @@
    "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-material-auto": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LA COLONNE « mit Auto » : `<span className=\"wchip slate\">🚗 {autos}/{team.length} mit Auto</span>` (l.10470), nue. La fiche nomme DEUX choses — le materiel pose et cette colonne — et LE MATERIEL EST ANCRE DE BOUT EN BOUT (`wochenplan.material`, `.zeile`, `.name`, `.menge`, `.einheit`, `.box`, `.status`, `.standort`, `.loeschen`, `.hinzufuegen`, l.10897-10948) tandis que la colonne ne l'est pas : resoudre vers la table du materiel serait un faux couvert, le lecteur ne pourrait pas designer la colonne — src/legacy/App.jsx:10470. CONSTAT DU KASTEN : la rangee de commandes du Baustellenkasten est l'une des surfaces les MIEUX ancrees de la maison — `kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.rund-um-die-uhr`, `.soll`, `.luecken`, `.tag-duplizieren` (App.jsx:9884-9968) — et la table du materiel qu'il porte l'est de bout en bout (`wochenplan.material*`, dix ancres, l.10897-10948).",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "PlanEdit",
-    "von": 10470,
-    "quoi": "LA COLONNE « mit Auto » : `<span className=\"wchip slate\">🚗 {autos}/{team.length} mit Auto</span>` (l.10470), nue. La fiche nomme DEUX choses — le materiel pose et cette colonne — et LE MATERIEL EST ANCRE DE BOUT EN BOUT (`wochenplan.material`, `.zeile`, `.name`, `.menge`, `.einheit`, `.box`, `.status`, `.standort`, `.loeschen`, `.hinzufuegen`, l.10897-10948) tandis que la colonne ne l'est pas : resoudre vers la table du materiel serait un faux couvert, le lecteur ne pourrait pas designer la colonne"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:10470), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LA COLONNE « mit Auto » : `<span className=\"wchip slate\">🚗 {autos}/{team.length} mit Auto</span>` (l.10470), nue. La fiche nomme DEUX choses — le materiel pose et cette colonne — et LE MATERIEL EST ANCRE DE BOUT EN BOUT (`wochenplan.material`, `.zeile`, `.name`, `.menge`, `.einheit`, `.box`, `.status`, `.standort`, `.loeschen`, `.hinzufuegen`, l.10897-10948) tandis que la colonne ne l'est pas : resoudre vers la table du materiel serait un faux couvert, le lecteur ne pourrait pas designer la colonne — src/legacy/App.jsx:10470. CONSTAT DU KASTEN : la rangee de commandes du Baustellenkasten est l'une des surfaces les MIEUX ancrees de la maison — `kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.rund-um-die-uhr`, `.soll`, `.luecken`, `.tag-duplizieren` (App.jsx:9884-9968) — et la table du materiel qu'il porte l'est de bout en bout (`wochenplan.material*`, dix ancres, l.10897-10948).",
+   "anker": [
+    "einsatzleiter-plan-material-auto"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-ist-zeit": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la saisie de l'Ist-Zeit cote homme — « von », « bis » et son « speichern » (l.20994-20996) — et sa correction apres cloture, qui demande un motif (l.20482-20491) — src/legacy/App.jsx:20994. CONSTAT DU COTE MITARBEITER (App.jsx:19445-21500) : le shell `MA` ancre son bandeau et sa barre d'onglets (`ma-gruss`, `ma-tutorial`, `ma-tabbar`, `ma-tab-`), et les trois portes `lage-ma.tor`, `heute.abweichung.tor`, `ma-dokument-tor`. Les GESTES des onglets, eux, sont nus.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 20994,
-    "quoi": "la saisie de l'Ist-Zeit cote homme — « von », « bis » et son « speichern » (l.20994-20996) — et sa correction apres cloture, qui demande un motif (l.20482-20491)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:20990), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la saisie de l'Ist-Zeit cote homme — « von », « bis » et son « speichern » (l.20994-20996) — et sa correction apres cloture, qui demande un motif (l.20482-20491) — src/legacy/App.jsx:20994. CONSTAT DU COTE MITARBEITER (App.jsx:19445-21500) : le shell `MA` ancre son bandeau et sa barre d'onglets (`ma-gruss`, `ma-tutorial`, `ma-tabbar`, `ma-tab-`), et les trois portes `lage-ma.tor`, `heute.abweichung.tor`, `ma-dokument-tor`. Les GESTES des onglets, eux, sont nus.",
+   "anker": [
+    "mitarbeiter-ist-zeit"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-psa": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la case « PSA vollständig — hiermit bestätigt » (l.21013), sous le bandeau « 🦺 PSA & Kleidung » (l.21010) — src/legacy/App.jsx:21013. CONSTAT DU COTE MITARBEITER (App.jsx:19445-21500) : le shell `MA` ancre son bandeau et sa barre d'onglets (`ma-gruss`, `ma-tutorial`, `ma-tabbar`, `ma-tab-`), et les trois portes `lage-ma.tor`, `heute.abweichung.tor`, `ma-dokument-tor`. Les GESTES des onglets, eux, sont nus.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 21013,
-    "quoi": "la case « PSA vollständig — hiermit bestätigt » (l.21013), sous le bandeau « 🦺 PSA & Kleidung » (l.21010)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21013), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la case « PSA vollständig — hiermit bestätigt » (l.21013), sous le bandeau « 🦺 PSA & Kleidung » (l.21010) — src/legacy/App.jsx:21013. CONSTAT DU COTE MITARBEITER (App.jsx:19445-21500) : le shell `MA` ancre son bandeau et sa barre d'onglets (`ma-gruss`, `ma-tutorial`, `ma-tabbar`, `ma-tab-`), et les trois portes `lage-ma.tor`, `heute.abweichung.tor`, `ma-dokument-tor`. Les GESTES des onglets, eux, sont nus.",
+   "anker": [
+    "mitarbeiter-psa"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-wecker": {
@@ -7415,47 +7326,35 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-notfall": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bloc Notfall du cote homme — « Kein GPS verfügbar » (l.21061) accompagne les trois gestes (112, appeler la GF, envoyer la position) — src/legacy/App.jsx:21061.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 21061,
-    "quoi": "le bloc Notfall du cote homme — « Kein GPS verfügbar » (l.21061) accompagne les trois gestes (112, appeler la GF, envoyer la position)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21060), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bloc Notfall du cote homme — « Kein GPS verfügbar » (l.21061) accompagne les trois gestes (112, appeler la GF, envoyer la position) — src/legacy/App.jsx:21061.",
+   "anker": [
+    "mitarbeiter-notfall"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-gespraech": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 💬 Gespräch anfragen » des Anträge — src/legacy/App.jsx:21406.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 21406,
-    "quoi": "le « 💬 Gespräch anfragen » des Anträge"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21406), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 💬 Gespräch anfragen » des Anträge — src/legacy/App.jsx:21406.",
+   "anker": [
+    "mitarbeiter-gespraech"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-sonstige": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 📝 Sonstiger Antrag » — src/legacy/App.jsx:21418.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 21418,
-    "quoi": "le « 📝 Sonstiger Antrag »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21412), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 📝 Sonstiger Antrag » — src/legacy/App.jsx:21418.",
+   "anker": [
+    "mitarbeiter-sonstige"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-tausch": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 🔄 Schicht-Tausch beantragen », voisin immediat du Sonstiger Antrag — src/legacy/App.jsx:21419.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 21419,
-    "quoi": "le « 🔄 Schicht-Tausch beantragen », voisin immediat du Sonstiger Antrag"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21413), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 🔄 Schicht-Tausch beantragen », voisin immediat du Sonstiger Antrag — src/legacy/App.jsx:21419.",
+   "anker": [
+    "mitarbeiter-tausch"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-meine-daten": {
@@ -7573,14 +7472,11 @@
    "vocabulaire": "fiche"
   },
   "fuhrpark-qr-selfservice-ma": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le self-service QR du cote homme — « Übernahme / Rückgabe » sans le Fuhrpark, a cote du « Leistungsnachweis hochladen » (l.21076) — src/legacy/App.jsx:21076.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MA",
-    "von": 21076,
-    "quoi": "le self-service QR du cote homme — « Übernahme / Rückgabe » sans le Fuhrpark, a cote du « Leistungsnachweis hochladen » (l.21076)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:20315), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le self-service QR du cote homme — « Übernahme / Rückgabe » sans le Fuhrpark, a cote du « Leistungsnachweis hochladen » (l.21076) — src/legacy/App.jsx:21076.",
+   "anker": [
+    "fuhrpark-qr-selfservice-ma"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-sprache-notfall": {
