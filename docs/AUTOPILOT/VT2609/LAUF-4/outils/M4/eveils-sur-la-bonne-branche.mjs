@@ -62,7 +62,7 @@ const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return 
 const EMPRUNT = {
   rev: "origin/l4c-d2",
   chemin: "docs/AUTOPILOT/VT2609/LAUF-4/outils/D2/eveil-ou-defaut.mjs",
-  blob: "438ce5cdc56b27058eec672a70840b5f8aecca65",   // 15.10 : son correctif de l homonyme
+  blob: "dceb35b45e842cbe1231f3555f2fbfbc3b7f7542",   // 15.10, 3e lecture : + le discriminateur de fleche (mon faux positif, rendu)
   quoi: "corpsDePorte(src, nom, conteneurVoulu) + objetDuDepot — le corps par le NOM, BORNE AU CONTENEUR",
 };
 

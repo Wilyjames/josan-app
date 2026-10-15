@@ -44,6 +44,27 @@ import { writeFileSync } from "node:fs";
 const RACINE = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
 const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8", cwd: RACINE, maxBuffer: 1 << 28 }).trim(); } catch { return null; } };
 
+/** Une entrée prise SUR LE DISQUE, pour un fichier de l'arbre de travail.
+ *
+ *  LE DÉFAUT QUE CETTE FONCTION RÉPARE, ET IL ÉTAIT DANS CETTE GARDE-CI, DEUX
+ *  HEURES APRÈS SA NAISSANCE. La première version empreignait `HEAD:<chemin>`
+ *  même pour MES PROPRES OUTILS. Or une pose est produite par l'arbre de
+ *  TRAVAIL : au moment de poser, `HEAD` portait encore la version d'AVANT, et
+ *  le commit suivant — celui qui livrait la pose — faisait rougir la garde.
+ *  **Elle rougissait sur son propre dépôt, pour une raison qui ne changeait
+ *  rien à la mesure.** C'est le piège de la tête git que K12 m'a nommé, revenu
+ *  déguisé : non plus « empreindre la tête », mais « empreindre un fichier
+ *  SELON la tête ». Le remède est `git hash-object` : l'empreinte du CONTENU
+ *  qui a produit la pose, indépendante de l'état du dépôt — et qui rougira
+ *  quand même si j'édite l'outil, ce qui est ce qu'on veut.
+ */
+export function entreeDisque(chemin) {
+  const blob = git("hash-object", chemin);
+  if (!blob) return { rev: "disque", chemin, blob: null, bytes: null, manquant: true };
+  const t = git("cat-file", "-s", blob);
+  return { rev: "disque", chemin, blob, bytes: t ? Number(t) : null };
+}
+
 /** Une entrée : le fichier LU, nommé par sa révision et empreint par son blob. */
 export function entree(rev, chemin) {
   const blob = git("rev-parse", `${rev}:${chemin}`);
@@ -69,7 +90,7 @@ export function derives(bloc) {
   const out = [];
   if (!bloc || !Array.isArray(bloc.entrees)) return [{ quoi: "bloc de provenance absent ou malforme" }];
   for (const e of bloc.entrees) {
-    const vu = git("rev-parse", `${e.rev}:${e.chemin}`);
+    const vu = e.rev === "disque" ? git("hash-object", e.chemin) : git("rev-parse", `${e.rev}:${e.chemin}`);
     if (!vu) { out.push({ quoi: `${e.rev}:${e.chemin} introuvable`, attendu: e.blob, vu: null }); continue; }
     if (vu !== e.blob) { out.push({ quoi: `${e.rev}:${e.chemin} a change`, attendu: e.blob, vu }); continue; }
     if (e.bytes != null) {

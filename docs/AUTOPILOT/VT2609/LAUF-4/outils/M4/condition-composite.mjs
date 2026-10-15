@@ -52,7 +52,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { repositoriesVon, nacktAlle } from "../../../../../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import { korpusVon, hilfsObjekte, hilfsFunktionen } from "../../../../../../scripts/v10/gardes/gate-sweep.mjs";
-import { entree, poser } from "./herkunft.mjs";
+import { entree, entreeDisque, poser } from "./herkunft.mjs";
 
 const RACINE = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
 const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8", cwd: RACINE, maxBuffer: 1 << 28 }); } catch { return null; } };
@@ -221,9 +221,13 @@ if (process.argv.includes("--rendement")) {
 if (process.argv.includes("--poser")) {
   const ICI = "docs/AUTOPILOT/VT2609/LAUF-4/outils/M4";
   const entrees = [
-    entree("HEAD", "scripts/v10/gardes/gate-sweep.mjs"),
-    entree("HEAD", "scripts/v10/gardes/g8-bildschirm-je-tuer.mjs"),
-    entree("HEAD", `${ICI}/condition-composite.mjs`),
+    // SUR LE DISQUE, pas selon HEAD : une pose est produite par l'arbre de
+    // travail, et empreindre `HEAD:<chemin>` faisait rougir la garde sur son
+    // propre dépôt (le piège de la tête, revenu déguisé — voir `herkunft.mjs`).
+    entreeDisque("scripts/v10/gardes/gate-sweep.mjs"),
+    entreeDisque("scripts/v10/gardes/g8-bildschirm-je-tuer.mjs"),
+    entreeDisque(`${ICI}/condition-composite.mjs`),
+    entreeDisque(`${ICI}/herkunft.mjs`),
     ...[...new Set(CAS.flatMap((c) => [`${c.avant}|${c.datei}`, `${c.apres}|${c.datei}`]))]
       .map((x) => entree(x.split("|")[0], x.split("|")[1])),
   ];
