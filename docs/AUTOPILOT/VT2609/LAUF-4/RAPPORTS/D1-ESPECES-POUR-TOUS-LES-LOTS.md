@@ -112,6 +112,36 @@ cette fois elle est dans l'instrument, pas dans mon banc.**
 
 ---
 
+## ⑨ LA FICHE DIT « VOULU » ET LE CONTRÔLE DIT FAIL — 2 cellules, 2 portes
+
+> La fiche `FAKTEN` de la porte, dans `kontrollen.mjs`, **déclare elle-même que
+> le rejeu est VOULU** — et le contrôle IDEMPOTENCE met la cellule en FAIL.
+> **Le contrôle ne lit pas le verdict de sa propre fiche.**
+
+C'est la réfutation la plus nette que j'aie trouvée cette nuit, et aucune
+lecture du code ne pouvait me la donner : elle est dans les mots de
+l'instrument.
+
+- `backup.dashboardsZuruecksetzen` · `idempotenz.verhalten` :
+  « *…l'AUDIT, lui, n'a pas d'identité stable (I1 : « admin-reset-<Date.now()> »,
+  l.1071) — rejouer le geste ajoute une entrée et une cloche de plus, **et c'est
+  voulu : deux remises à zéro sont deux actes**.* »
+- `backup.adminProtokolleLoeschen` · `idempotenz.verhalten` :
+  « *…l'entrée d'audit, elle, porte un id de temps (I1, l.1298), donc rejouer
+  ajoute une entrée — **deux effacements sont deux actes**.* »
+
+**Ce sont exactement les deux cellules que j'avais annoncées comme des défauts
+et que la mesure m'a fait retirer.** La fiche le disait depuis le début. Je ne
+l'ai vu qu'en allant vérifier, pour une autre raison, si l'entrée `glocke` que
+j'attends de K4 était arrivée.
+
+**Compté sur les 71 cellules DOUBLE CLICK / IDEMPOTENCE du relevé : 2.** Ce
+n'est pas une épidémie — c'est un défaut de l'instrument sur deux portes
+précises, et il est réparable en une ligne : **quand `idempotenz.verhalten`
+déclare le rejeu voulu, la cellule n'est pas un FAIL.**
+
+---
+
 ## ET UNE QUATRIÈME CAUSE, QUI N'EST PAS UNE ESPÈCE MAIS LA MÊME ERREUR DANS TROIS INSTRUMENTS
 
 > **UNE PROSE LÀ OÙ UNE VALEUR ALLAIT.**

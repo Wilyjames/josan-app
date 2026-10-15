@@ -23,6 +23,11 @@
 //      contrôle attend « <mandant> <Rôle> · <Nom> » là où la maison écrit le
 //      nom dans `akteur` et le rôle dans `rolle`. La mesure du contrôle
 //      IMPRIME l'entrée qu'elle déclare absente (« vus : <Nom> »).
+//   ⑨ LA FICHE DIT « VOULU » — la fiche `FAKTEN` de la porte déclare
+//      elle-même que le rejeu est VOULU, et le contrôle IDEMPOTENCE met quand
+//      même la cellule en FAIL. Le contrôle ne lit pas le verdict de sa propre
+//      fiche. C'est la réfutation la plus nette du relevé, et aucune lecture du
+//      code ne peut la donner : elle est dans les mots de l'instrument.
 //   ⑧ LA CELLULE QUI SE CONTREDIT — `mesure.abweichung: []` (rien n'a dévié)
 //      sous un `grund` qui raconte un monde qui change. C'est la MESURE qui
 //      fait foi. Quand le `grund` cite « N → N+1 avis », la cause est nommée :
@@ -36,6 +41,10 @@ const DIR = new URL("../../../docs/AUTOPILOT/VT2609/LAUF-4/", import.meta.url);
 const RELEVE = new URL("FAIL-BANC-K12-POUR-M4.json", DIR);
 
 const RETRAIT = /(zurueckziehen|zuruecknehmen|zurueckgeben|zurueckgezogen)$/i;
+/** « et c'est voulu », « deux actes » : les mots par lesquels une fiche FAKTEN
+ *  dit que le rejeu est une DÉCISION et non un défaut. */
+const VOULU = /c'est voulu|deux actes|gewollt/i;
+const FAKTEN_SRC = new URL("./kontrollen.mjs", import.meta.url);
 
 const cache = new Map();
 function preuve(ref) {
@@ -45,9 +54,29 @@ function preuve(ref) {
   try { return JSON.parse(cache.get(f)[Number(ln) - 1]); } catch { return null; }
 }
 
+/** La fiche FAKTEN d'une porte, lue dans `kontrollen.mjs` — le fichier d'un
+ *  AUTRE LOT : on le LIT, on ne le touche pas. Lecture par équilibrage des
+ *  accolades, pour ne dépendre d'aucune mise en forme. */
+let FAKTEN_TEXTE = null;
+export function fakten(porte) {
+  if (FAKTEN_TEXTE == null) {
+    try { FAKTEN_TEXTE = fs.readFileSync(FAKTEN_SRC, "utf8"); } catch { FAKTEN_TEXTE = ""; }
+  }
+  const i = FAKTEN_TEXTE.indexOf(`"${porte}": {`);
+  if (i < 0) return null;
+  let d = 0;
+  const a = FAKTEN_TEXTE.indexOf("{", i);
+  let fin = a;
+  for (let k = a; k < FAKTEN_TEXTE.length; k++) {
+    if (FAKTEN_TEXTE[k] === "{") d += 1;
+    else if (FAKTEN_TEXTE[k] === "}") { d -= 1; if (!d) { fin = k; break; } }
+  }
+  try { return JSON.parse(FAKTEN_TEXTE.slice(a, fin + 1)); } catch { return null; }
+}
+
 export function especes() {
   const j = JSON.parse(fs.readFileSync(RELEVE, "utf8"));
-  const out = { six: [], sept: [], huit: [], huitAvisAbsolu: [], avisAbsolu: [] };
+  const out = { six: [], sept: [], huit: [], neuf: [], huitAvisAbsolu: [], avisAbsolu: [] };
   for (const z of j.zeilen) {
     const porte = String(z.porte || "");
     const methode = porte.slice(porte.lastIndexOf(".") + 1);
@@ -68,6 +97,11 @@ export function especes() {
     if (/DOUBLE CLICK|IDEMPOTENCE/.test(z.kontrolle)) {
       const citeAvis = /\d+ → \d+ avis/.test(grund);
       if (citeAvis) out.avisAbsolu.push(z);
+      // ⑨ — la fiche de la porte dit elle-même que le rejeu est VOULU.
+      const f = fakten(porte);
+      const dit = f && f.idempotenz && String(f.idempotenz.verhalten || "");
+      if (dit && VOULU.test(dit)) out.neuf.push(z);
+
       const o = preuve(z.beweis);
       const k = o && (o.kontrollen || []).find((x) => x.kontrolle === z.kontrolle);
       const abw = k && k.mesure && k.mesure.abweichung;
@@ -89,6 +123,7 @@ const dire = (nom, liste) => {
 };
 dire("⑥ LA PORTE QUI RETIRE, sous un contrôle NOTIFICATION", e.six);
 dire("⑦ LE LIBELLÉ COMPOSÉ contre un champ simple", e.sept);
+dire("⑨ LA FICHE FAKTEN DIT « VOULU », le contrôle dit FAIL", e.neuf);
 dire("⑧ LA CELLULE QUI SE CONTREDIT (abweichung vide)", e.huit);
 console.log(`   dont le grund compte les avis en ABSOLU : ${e.huitAvisAbsolu.length}`);
 console.log(`\nET LE COMPTE ABSOLU DES AVIS, partout : ${e.avisAbsolu.length} cellules`
