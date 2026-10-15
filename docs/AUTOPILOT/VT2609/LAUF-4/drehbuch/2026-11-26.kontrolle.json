@@ -10162,7 +10162,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20139 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -10241,7 +10241,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20139 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -10344,7 +10344,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20139 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -30263,7 +30263,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -30349,7 +30349,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -30459,7 +30459,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -34594,7 +34594,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -34715,7 +34715,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -34738,7 +34738,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -34791,7 +34791,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -35098,7 +35098,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -35153,7 +35153,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36155,7 +36155,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36463,7 +36463,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36697,7 +36697,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36751,7 +36751,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36903,7 +36903,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36956,7 +36956,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -37266,7 +37266,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -39315,7 +39315,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle"
@@ -63379,7 +63379,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -64890,7 +64890,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20139 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",

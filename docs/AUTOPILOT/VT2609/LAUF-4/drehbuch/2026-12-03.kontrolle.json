@@ -1868,7 +1868,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -2102,7 +2102,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -2156,7 +2156,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -4193,7 +4193,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -4268,7 +4268,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -5518,7 +5518,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -6072,7 +6072,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20139 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11390,7 +11390,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20139 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11528,7 +11528,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20139 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11554,7 +11554,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-    "quelle": "src/legacy/App.jsx:7593"
+    "quelle": "src/legacy/App.jsx:7599"
    },
    "lesen": [],
    "kontrollen": [
@@ -11569,7 +11569,7 @@
      "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-     "quelle": "src/legacy/App.jsx:7593",
+     "quelle": "src/legacy/App.jsx:7599",
      "erwartung": "M3 : après la clôture de novembre (03.12), annuler à l'écran une Schicht du 28.11 est refusé par l'appelante, setDay (verrou monatSperrt) ; la cascade ne part pas et la Fahrgemeinschaft du 28.11 reste Bestätigt"
     }
    ],

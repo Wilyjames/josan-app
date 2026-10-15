@@ -112,12 +112,63 @@ describe("un poste ouvert ne chasse personne", () => {
     expect(r.block.pers[0].perDay[2].funktion).toBe("SAKRA");
     expect(r.bericht.personen).toEqual([]);
   });
+  it("le nom ajouté après coup remplit la Funktion seule du jour cible, même en complétant (15.10)", () => {
+    const b = kasten();
+    b.pers[0].perDay[1] = { funktion: "SIPO", gemeldet: "", abgerechnet: "" };
+    b.pers[0].perDay[0] = { funktion: "SIPO", gemeldet: "Max Muster", abgerechnet: "" };
+    const r = aenderungUebertragen(b, 0, 1, { posten: ["person:0"], modus: UEB_MODUS.ERGAENZEN });
+    expect(r.block.pers[0].perDay[1].gemeldet).toBe("Max Muster");
+    expect(r.block.pers[0].perDay[1].funktion).toBe("SIPO");
+    expect(r.bericht.personen).toEqual([0]);
+  });
   it("sur une ligne libre, le poste ouvert pose sa Funktion", () => {
     const b = kasten();
     b.pers[0].perDay[0] = { funktion: "SIPO", gemeldet: "", abgerechnet: "" };
     const r = aenderungUebertragen(b, 0, 1, { posten: ["person:0"] });
     expect(r.block.pers[0].perDay[1].funktion).toBe("SIPO");
     expect(r.block.pers[0].perDay[1].gemeldet).toBe("");
+  });
+});
+
+describe("15.10.2026 — une Löschung se transfère", () => {
+  it("la feuille propose ce que le jour source n'a plus et qu'un autre jour porte", () => {
+    const b = kasten();
+    b.pers[0].perDay[0] = { funktion: "", gemeldet: "", abgerechnet: "" };   // Max retiré du lundi
+    b.days[0].ap = "";                                                        // Ansprechpartner effacé
+    b.mat = b.mat.filter((m) => m.name !== "Absperrgitter" || m.tag !== 0);  // gitter retiré du lundi
+    const u = uebertragbares(b, 0);
+    expect(u.team.find((x) => x.posten === "person:0")).toMatchObject({ geloescht: true, label: "SAKRA", wert: "Ali Veli" });
+    expect(u.infos.find((x) => x.posten === "info:ap")).toMatchObject({ geloescht: true });
+    expect(u.material.find((x) => x.posten === "materialweg:absperrgitter")).toMatchObject({ geloescht: true, label: "Absperrgitter" });
+    expect(zielStand(b, 0, 2, "person:0")).toBe("abweichend");
+    expect(zielStand(b, 0, 1, "person:0")).toBe("gleich");
+  });
+  it("une personne retirée du jour source est retirée du jour cible, et rendue pour être prévenue", () => {
+    const b = kasten();
+    b.pers[0].perDay[0] = { funktion: "", gemeldet: "", abgerechnet: "" };
+    const r = aenderungUebertragen(b, 0, 2, { posten: ["person:0"], modus: UEB_MODUS.ERGAENZEN });
+    expect(r.block.pers[0].perDay[2].gemeldet).toBeUndefined();
+    expect(r.block.pers[0].perDay[2].funktion).toBeUndefined();
+    expect(r.bericht.geloescht).toBe(1);
+    expect(r.bericht.entfernt).toEqual([{ pi: 0, gemeldet: "Ali Veli", abgerechnet: "", maId: "m2", abMaId: "" }]);
+    expect(r.bericht.personen).toEqual([]);
+  });
+  it("un matériel retiré du jour source disparaît du jour cible ; un info effacé s'efface", () => {
+    const b = kasten();
+    b.mat = b.mat.filter((m) => m.name !== "Absperrgitter" || m.tag !== 0);
+    b.days[0].ap = "";
+    const r = aenderungUebertragen(b, 0, 2, { posten: ["materialweg:absperrgitter", "info:ap"] });
+    expect(r.block.mat.some((m) => m.tag === 2 && m.name === "Absperrgitter")).toBe(false);
+    expect(r.block.mat.some((m) => m.tag === 0 && m.name === "ATWS")).toBe(true);
+    expect(r.block.days[2].ap).toBeUndefined();
+    expect(r.bericht.geloescht).toBe(2);
+  });
+  it("un poste vide des deux côtés n'écrit rien", () => {
+    const b = kasten();
+    b.pers[0].perDay[0] = { funktion: "", gemeldet: "", abgerechnet: "" };
+    const r = aenderungUebertragen(b, 0, 1, { posten: ["person:0", "info:tp"] });
+    expect(r.bericht.geloescht).toBe(0);
+    expect(r.bericht.entfernt).toEqual([]);
   });
 });
 

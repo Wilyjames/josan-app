@@ -206,3 +206,30 @@ describe("531 ③ — la carte System-Health lit le canal temps réel", () => {
     expect(DIAG).toMatch(/data-anker="diagnose\.echtzeit\.kanal"/);
   });
 });
+
+// 15.10.2026 — urgence « plus Echtzeit, très lente » : règle ③.
+import { invalidierungFuer, ECHTZEIT_LEISE, ECHTZEIT_ZIELE } from "../echtzeitAbgleich.js";
+
+describe("15.10 ③ — une rafale ne relance que les requêtes qu'elle concerne", () => {
+  it("« tout relire » relance tout, comme avant", () => {
+    expect(invalidierungFuer({ tout: true, keys: ["state:eventlog"] }).alle).toBe(true);
+    expect(invalidierungFuer({}).alle).toBe(false);
+  });
+  it("le journal ne relance que le Verlauf ; la cloche, que les notifications", () => {
+    const r = invalidierungFuer({ tout: false, keys: ["state:eventlog", "state:notifv2", "state:notifstatus"] });
+    expect(r.alle).toBe(false);
+    expect(r.queryKeys).toEqual([["eventlog"], ["notifications"]]);
+  });
+  it("la présence, la sentinelle et les archives ne relancent rien", () => {
+    const r = invalidierungFuer({ tout: false, keys: ["plan:praesenz:12.10-18.10.26", "state:sentinelle", "state:eventlog_archiv_tag_2026-10-07", "state:eventlog_archiv_stand"] });
+    expect(r).toEqual({ alle: false, queryKeys: [] });
+  });
+  it("une clé inconnue garde le comportement d'avant : tout relire", () => {
+    expect(invalidierungFuer({ tout: false, keys: ["state:eventlog", "state:material"] }).alle).toBe(true);
+    expect(invalidierungFuer({ tout: false, keys: ["plan:week:12.10-18.10.26"] }).alle).toBe(true);
+  });
+  it("les clés leises et les cibles sont écrites noir sur blanc", () => {
+    expect(ECHTZEIT_LEISE).toContain("plan:praesenz:");
+    expect(Object.keys(ECHTZEIT_ZIELE)).toContain("state:eventlog");
+  });
+});
