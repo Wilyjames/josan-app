@@ -116,7 +116,8 @@ const FORMEN = [
  *  vraies déclarations est aussi fausse qu'un motif qui en invente. */
 const MOTS = new Set(["if", "for", "while", "switch", "catch", "return", "function",
   "await", "typeof", "new", "delete", "throw", "else", "do", "try", "expect", "it", "describe"]);
-function methodeDObjet(zeilen, i) {
+const fenster = { max: 0, wo: null, histogramm: new Map() };
+function methodeDObjet(zeilen, i, merken = false) {
   const m = /^\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(/.exec(zeilen[i] || "");
   if (!m || MOTS.has(m[1])) return null;
   // équilibrage des parenthèses sur au plus cinq lignes, puis `{` attendu
@@ -134,18 +135,65 @@ function methodeDObjet(zeilen, i) {
       if (l[k] === "(") { d++; vu = true; }
       else if (l[k] === ")") {
         d--;
-        if (vu && d === 0) return /^\s*\{/.test(l.slice(k + 1)) ? m[1] : null;
+        if (vu && d === 0) {
+          const ouvre = /^\s*\{/.test(l.slice(k + 1));
+          if (ouvre && merken) {
+            const n = j - i + 1;
+            fenster.histogramm.set(n, (fenster.histogramm.get(n) || 0) + 1);
+            if (n > fenster.max) { fenster.max = n; fenster.wo = `${m[1]} (ligne ${i + 1})`; }
+          }
+          return ouvre ? m[1] : null;
+        }
       }
     }
   }
   return null;
 }
-function nomDeLaLigne(zeilen, i) {
+function nomDeLaLigne(zeilen, i, merken = false) {
   for (const re of FORMEN) {
     const m = re.exec(zeilen[i] || "");
     if (m) return m[1];
   }
-  return methodeDObjet(zeilen, i);
+  return methodeDObjet(zeilen, i, merken);
+}
+
+/** LA CLAUSE DE CORPS, RÉFUTÉE À CHAQUE EXÉCUTION.
+ *
+ *  M4 me l'a apprise le 15.10.2026 en la posant chez elle : « une garde qui
+ *  n'écarte rien sur mon arbre est indistinguable d'une garde qui n'écarte
+ *  rien du tout — sauf si on lui donne, à chaque tour, ce qu'elle doit
+ *  refuser. » Sans cela, ma clause ne rendrait que le même zéro qu'une clause
+ *  creuse, et je viens d'écrire deux fois qu'une clause satisfaite par un
+ *  repli ne prouve rien. Huit lignes fabriquées : cinq à accepter, trois à
+ *  refuser. Si une seule se trompe, l'instrument SORT À 1 ET NE PUBLIE AUCUN
+ *  CHIFFRE — un dénombrement dont l'outil n'est pas prouvé n'est pas un
+ *  dénombrement. */
+function clauseReprouvee() {
+  const acceptent = [
+    ["  async uebersicht(maId) {", "uebersicht"],
+    ["  problemMelden(id, t) {", "problemMelden"],
+    ["export async function adminProtokolleLoeschen(wer) {", "adminProtokolleLoeschen"],
+    ["const sakraAnschreiben = async (e, text) => {", "sakraAnschreiben"],
+    ["  async unterschreiben(id, gabarit, {", "unterschreiben"],
+  ];
+  const refusent = [
+    "    return kv.problemMelden(id, t);",
+    "    melde(a, b);",
+    "    const x = berechne(a) + 1;",
+  ];
+  const faute = [];
+  // la signature déstructurée a besoin de ses lignes suivantes pour s'équilibrer
+  const suite = ["    zone, bild, person = null,", "  }) {"];
+  for (const [l, attendu] of acceptent) {
+    const bloc = [l, ...suite];
+    if (nomDeLaLigne(bloc, 0) !== attendu)
+      faute.push(`la clause REFUSE une déclaration : « ${l.trim()} »`);
+  }
+  for (const l of refusent) {
+    if (nomDeLaLigne([l, "  }"], 0) !== null)
+      faute.push(`la clause ACCEPTE un appel : « ${l.trim()} »`);
+  }
+  return faute;
 }
 
 /** La ligne citée déclare-t-elle LA porte attendue ? Égalité, ou suffixe pour
@@ -153,6 +201,13 @@ function nomDeLaLigne(zeilen, i) {
 const estLaPorte = (declare, attendu) =>
   !!declare && (declare === attendu
     || declare.toLowerCase().endsWith(String(attendu).toLowerCase()));
+
+const fauteDeClause = clauseReprouvee();
+if (fauteDeClause.length) {
+  console.log("LA CLAUSE DE CORPS NE MORD PAS — rien n'est publié :");
+  for (const f of fauteDeClause) console.log("  · " + f);
+  process.exit(1);
+}
 
 const vu = { portes: 0, citees: 0, lisibles: 0, socleLisible: 0 };
 const classe = { justeDesDeuxCotes: 0, fausseDesDeuxCotes: 0, fausseNommees: [], perimeeParMaPose: [], reparreeParMaPose: 0 };
@@ -167,7 +222,7 @@ for (const t of tore) {
   if (!s) { fehler.push(`colonne témoin absente : ${t.datei} illisible sur origin/v2-socle`); continue; }
   vu.socleLisible++;
   const attendu = String(t.porte).split(".").pop();
-  const chezMoi = estLaPorte(nomDeLaLigne(a, t.zeile - 1), attendu);
+  const chezMoi = estLaPorte(nomDeLaLigne(a, t.zeile - 1, true), attendu);
   const surSocle = estLaPorte(nomDeLaLigne(s, t.zeile - 1), attendu);
   if (chezMoi && surSocle) classe.justeDesDeuxCotes++;
   else if (!chezMoi && !surSocle) {
@@ -193,6 +248,11 @@ console.log(`juste des deux côtés              : ${classe.justeDesDeuxCotes}`)
 console.log(`fausse des deux côtés (PAS à moi) : ${classe.fausseDesDeuxCotes}`);
 console.log(`réparée par ma pose               : ${classe.reparreeParMaPose}`);
 console.log(`PÉRIMÉE PAR MA POSE               : ${classe.perimeeParMaPose.length}`);
+console.log("");
+console.log("la clause de corps, réfutée à cette exécution : 5 déclarations acceptées, 3 appels refusés");
+console.log("fenêtre d'équilibrage réellement utilisée : "
+  + [...fenster.histogramm].sort((x, y) => x[0] - y[0]).map(([n, c]) => `${n} ligne(s) ${c}`).join(" · "));
+console.log(`la plus large : ${fenster.max} ligne(s) — ${fenster.wo || "(aucune)"}`);
 console.log("");
 for (const [f, n] of [...parFichier].sort((a, b) => b[1] - a[1]))
   console.log(`${String(n).padStart(5)}  ${f}`);
