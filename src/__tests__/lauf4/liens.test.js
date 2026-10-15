@@ -692,8 +692,17 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     const emp = empreinteDesExclusions(erste);
     const sig = (x) => ({ qui: "Wilfrid", jour: "2026-10-15", mots: "je resigne", lignesSignees: emp.lignes, ...x });
 
-    // ① la signature du jour : la seule issue verte.
-    expect(verdictSignature(erste).etat).toBe("signee");
+    // ① une signature qui couvre CETTE liste : la seule issue verte.
+    //
+    // 15.10.2026, corrigé sur le socle du train 95 — CE TÉMOIN NE DOIT PAS
+    // DÉPENDRE DE L'ÉTAT DE CE QU'IL JUGE. Il lisait `SIGNATURE_PHASE_B`, donc
+    // il rougissait dès que la liste du socle changeait (591 lignes au train 95
+    // contre 590 signées) : il confondait « la machine à verdicts est juste »
+    // avec « la signature du jour est à jour ». Encore deux prédicats voisins
+    // lus l'un pour l'autre, chez moi, dans le témoin de R30 lui-même. La
+    // CURRENCE de la vraie signature est tenue par ⑭, et par lui seul ; ici on
+    // n'éprouve que les cinq issues, sur une signature fabriquée exprès.
+    expect(verdictSignature(erste, null, sig({ empreinteSignee: emp.empreinte })).etat).toBe("signee");
 
     // ② ANCIENNE FORME, compte identique — L'INNOCENT. Un compte ne prouve
     //   rien, donc c'est périmé ; mais ce n'est pas une substitution.
