@@ -72,7 +72,7 @@ import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
   beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
-  HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE,
+  HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE, ENTSCHIEDENES_VERHALTEN,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -641,6 +641,83 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect([...dette.tore].sort(),
       "la famille déclarée ne suit plus FAKTEN : une liste écrite à la main a décalé").toEqual(abgeleitet.sort());
     expect(dette.herleitung, "une liste sans la commande qui la refait").toBeTruthy();
+  });
+
+  it("⑳ bis GARDE — la bascule d'une dette a DEUX jambes, et les deux se mesurent au lieu d'être déclarées", () => {
+    // 15.10.2026 — « CORRIGÉ » ET « MESURÉ » SONT DEUX DATES.
+    //
+    //  Le train 84 a mis le correctif ③ de K2 dans le socle, et le rejeu qui
+    //  le produira n'a pas eu lieu. Entre ces deux dates, le registre lit
+    //  encore des preuves d'AVANT le correctif : une dette fermée là
+    //  déclarerait citables des verts qu'aucune mesure ne soutient.
+    //
+    //  CE BANC NE CROIT PAS LE BLOC `bascule` : il remesure ses deux jambes.
+    //   (a) le correctif est dans l'arbre ;
+    //   (b) une ligne de preuve porte le motif que le correctif écrit.
+    //  La jambe (b) se lit DANS LA DONNÉE, pas sur une date de fichier : une
+    //  date dit quand on a écrit, pas ce qu'on a écrit.
+    for (const d of VERTS_EN_DOUTE) {
+      const b = d.korrektivGemeldet && d.korrektivGemeldet.bascule;
+      if (!b) continue;
+      // (a) — le correctif, cherché dans la source du banc.
+      const prueferQuelle = readFileSync(
+        join(RACINE_PROJEKT, "scripts", "v10", "lauf4", "banc", "pruefer.mjs"), "utf8");
+      const aMesure = prueferQuelle.includes("passageOhneSchrift");
+      expect(aMesure, `${d.id} : jambe (a) déclarée ${b.jambeAErfuellt} et mesurée ${aMesure}`)
+        .toBe(b.jambeAErfuellt);
+      // (b) — le motif du correctif, cherché dans les preuves elles-mêmes.
+      let bMesure = false;
+      for (const datei of BEWEISE.banc.dateien) {
+        if (beweisZeilen(datei).some((l) => l.includes(b.marke))) { bMesure = true; break; }
+      }
+      expect(bMesure, `${d.id} : jambe (b) déclarée ${b.jambeBErfuellt} et mesurée ${bMesure}`)
+        .toBe(b.jambeBErfuellt);
+      // ET LA CONCLUSION EST CÂBLÉE : la dette est ouverte tant que les DEUX
+      // jambes ne sont pas remplies. Ni une de moins, ni « c'est annoncé ».
+      expect(d.offen,
+        `${d.id} : jambes (a)=${aMesure} (b)=${bMesure} — la dette doit être ${!(aMesure && bMesure)}`)
+        .toBe(!(aMesure && bMesure));
+    }
+  });
+
+  it("㉒ GARDE — un rouge qui cite un comportement DÉCIDÉ porte des citations qui existent, et la cellule reste rouge", () => {
+    // 15.10.2026 — POURQUOI, ET J'AVAIS ÉCRIT LE CONTRAIRE LA VEILLE.
+    //
+    //  J'ai publié qu'« un export rejoué qui ajoute une seconde ligne d'export
+    //  est un vrai constat ». FAUX : l'export REMPLACE et le DIT (décision
+    //  28), rien n'est détruit, et la maison a rencontré ce cas à l'écran puis
+    //  corrigé LE DÉTECTEUR et non le dépôt. Mon rouge était juste comme
+    //  MESURE et faux comme VERDICT, et je l'avais routé à D2 comme un défaut.
+    //
+    //  CE BANC NE REPEINT RIEN : la loi du 13.10 garde le FAIL nommé. Il
+    //  vérifie que chaque citation EXISTE — une citation non vérifiée est
+    //  exactement ce que ce registre existe pour empêcher.
+    expect(ENTSCHIEDENES_VERHALTEN.length,
+      "plus aucun comportement décidé déclaré : relire avant de supprimer").toBeGreaterThan(0);
+    for (const e of ENTSCHIEDENES_VERHALTEN) {
+      expect(e.datum, `${e.anker} : sans date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(e.entscheidung, `${e.anker} : sans la décision qu'il cite`).toBeTruthy();
+      expect(e.belege.length, `${e.anker} : sans citation`).toBeGreaterThan(0);
+      for (const b of e.belege) {
+        const [chemin, ligne] = b.split(" ")[0].split(":");
+        const abs = join(RACINE_PROJEKT, chemin);
+        expect(existsSync(abs), `${e.anker} : la citation ${chemin} n'existe pas`).toBe(true);
+        if (ligne) {
+          const texte = readFileSync(abs, "utf8").split("\n");
+          expect(String(texte[Number(ligne) - 1] || "").trim().length,
+            `${e.anker} : ${chemin}:${ligne} est une ligne vide`).toBeGreaterThan(0);
+        }
+      }
+      // ET LA CELLULE RESTE ROUGE : nommer n'est pas repeindre.
+      const abdeckungPfad = join(RACINE_PROJEKT, "src", "diagnose", "seiten-abdeckung.json");
+      const abdeckung = existsSync(abdeckungPfad)
+        ? JSON.parse(readFileSync(abdeckungPfad, "utf8")) : { zeilen: [] };
+      const z = (abdeckung.zeilen || []).find((x) => x.anker === e.anker);
+      if (z && z.banc) {
+        expect(z.banc.stand,
+          `${e.anker} : le registre a été repeint — un comportement décidé se NOMME, il ne se blanchit pas`).toBe("FAIL");
+      }
+    }
   });
 
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {

@@ -774,6 +774,50 @@ const zaehle = (s, c) => {
  * différemment, les deux comptes restent, avec leurs noms. Moyenner serait
  * fabriquer un troisième chiffre que personne n'a mesuré.
  */
+/**
+ * LES ROUGES QUI CITENT UN COMPORTEMENT DÉCIDÉ — et pourquoi ils restent rouges.
+ *
+ * LA LOI DU 13.10 NE BOUGE PAS : un FAIL nommé par une ligne de preuve reste
+ * tel quel, et ce registre ne repeint aucune cellule. Mais un rouge qui accuse
+ * un comportement que la maison a DÉCIDÉ, par son numéro, enverra un lot le
+ * « réparer » — et ce lot découvrira, après sa nuit, qu'il devait corriger le
+ * DÉTECTEUR et non le dépôt. Nommer le cas coûte trois lignes ; ne pas le
+ * nommer coûte une fenêtre.
+ *
+ * Chaque entrée porte ses CITATIONS, et la garde du banc vérifie qu'elles
+ * existent et disent ce qu'on leur fait dire : une citation non vérifiée est
+ * exactement ce que ce registre existe pour empêcher.
+ */
+export const ENTSCHIEDENES_VERHALTEN = Object.freeze([
+  Object.freeze({
+    anker: "chefin-lohn-export",
+    funktion: "Lohn-Monat › Export (CSV / DATEV / PDF / Excel)",
+    kontrolle: "IDEMPOTENCE",
+    datum: "2026-10-15",
+    gemeldetVon: "D2, relayé par COORD ; citations revérifiées par K12",
+    entscheidung: "décision 28 — l'export REMPLACE ET LE DIT : la pièce devient `aktuell`, la précédente passe `archiviert` en portant `ersetztAm` et `ersetztDurch`. Rien n'est détruit et la chaîne tient dans les deux sens",
+    grund: "le contrôle IDEMPOTENCE lit ce remplacement comme « le geste rejoué change le monde ». Le monde CHANGE en effet, et c'est ce que la décision prescrit",
+    // CE QUI REND CE CAS DÉCIDABLE, ET MESURÉ PAR K12 ET NON REPRIS :
+    //  · le code n'a pas bougé : `lohnexport.js` est au commit 1f0173cbe du
+    //    23.09.2026, donc d'AVANT la campagne. Un défaut qui apparaît sans que
+    //    le code change n'est pas un défaut du code.
+    //  · et la maison a RENCONTRÉ ce cas à l'écran — vingt-huit versions
+    //    archivées comptées « 3 Dubletten » au Datencenter — et elle a corrigé
+    //    LE DÉTECTEUR, pas le dépôt.
+    belege: Object.freeze([
+      "src/modules/dateien/lohnexport.js (inchangé depuis 1f0173cbe, 23.09.2026)",
+      "src/modules/dateien/__tests__/agenten-phase2-lohn-entscheidung-28-depot-der-lohndateien.test.js",
+      "src/modules/datencenter/__tests__/agenten-fix-datencenter-archivierte-exporte-keine-dubletten.test.js:72",
+    ]),
+    // ET LA GARDE QUE J'AI REFUSÉ DE SUGGÉRER DEUX FOIS : interdire « un
+    // aktuell, deux archiviert du même fichier le même jour » priverait le
+    // banc voisin de sa FIXTURE — c'est exactement la forme qu'il construit
+    // pour prouver la décision. D2 l'a joué avant de refuser.
+    keineGarde: "une garde interdisant « un aktuell, deux archiviert du même fichier, même jour » détruirait la fixture du banc qui prouve la décision 28",
+    mouvement: "ÉVEIL — ce PASS ne mesurait RIEN (le geste n'était pas joué) ; le rejeu le joue, le dépôt écrit vraiment, et IDEMPOTENCE voit le monde changer",
+  }),
+]);
+
 export const VERTS_EN_DOUTE = Object.freeze([
   Object.freeze({
     id: "EINZELPARAMETER-HUELLE",
@@ -904,6 +948,39 @@ export const VERTS_EN_DOUTE = Object.freeze([
       von: "K2, relayé par COORD", am: "2026-10-15", korrektiv: "③",
       was: "le vert du passage doit avoir VU une écriture ; la règle a une seule maison, `passageOhneSchrift(keys)`, et rend LE MOTIF de l'abstention, pas un booléen — une abstention qui tait sa limite se lit comme un constat",
       cinqNichtVier: "cinq branches y passent et non quatre : le témoin de K2 a attrapé une branche G0 que son correctif n'avait pas touchée, et le banc était VERT avec quatre sur cinq corrigées",
+      // LA BASCULE A DEUX JAMBES, ET AU 15.10 UNE SEULE EST REMPLIE.
+      //
+      //  C'est le point que mon troisième état existait pour tenir, et il
+      //  arrive : le train 84 a mis le correctif DANS LE SOCLE, et le rejeu
+      //  qui le produira n'a pas eu lieu. « Corrigé » et « mesuré » sont deux
+      //  dates, et entre elles le registre lit encore des preuves d'avant.
+      //
+      //  LES DEUX JAMBES SE MESURENT, et la garde ⑳ bis le fait à chaque
+      //  course au lieu de croire ce bloc :
+      //   (a) le correctif est dans l'arbre — `passageOhneSchrift` existe dans
+      //       `banc/pruefer.mjs`. MESURÉ LE 15.10 : OUI, 8 occurrences.
+      //   (b) un rejeu l'a PRODUIT — une ligne de preuve porte le motif que
+      //       la fonction écrit. MESURÉ LE 15.10 : NON, zéro ligne sur les 28
+      //       fichiers. Le train 84 n'a touché aucun fichier de preuve (socle
+      //       05 h 35, preuves 02 h 18).
+      //
+      //  La jambe (b) est mesurée DANS LA DONNÉE et non sur une date de
+      //  fichier : une date de fichier dit quand on a écrit, pas ce qu'on a
+      //  écrit.
+      bascule: Object.freeze({
+        jambeA: "`passageOhneSchrift` présent dans scripts/v10/lauf4/banc/pruefer.mjs",
+        jambeAErfuellt: true,
+        jambeB: "au moins une ligne de preuve portant le motif que `passageOhneSchrift` écrit",
+        jambeBErfuellt: false,
+        marke: "RIEN n'a été écrit",
+        gemessenAm: "2026-10-15",
+      }),
+      // ET CE N'EST PAS QU'UNE PROMESSE, C'EST UN AVERTISSEMENT. Un correctif
+      // seulement ANNONCÉ peut déjà faire bouger les chiffres, sans être
+      // fondu : il suffit qu'un instrument figé joue enfin ce qu'il ne jouait
+      // pas. Le mouvement précède alors la fonte, et qui ne le sait pas lira
+      // une régression. (Constaté le 15.10 sur `chefin-lohn-export`.)
+      bewegungVorDerFusion: true,
     }),
     // LA TRANSITION, INSCRITE AVANT LE REJEU ET NON APRÈS. Sans cette phrase,
     // les deux rejeux se comparent et quelqu'un conclut à une régression : la
@@ -918,7 +995,17 @@ export const VERTS_EN_DOUTE = Object.freeze([
         M4: "179 verts sur « l'écriture passe », 82 à `geschrieben` vide, 9 qui concluent",
         konvergiert: "73 non étayés contre 91 étayés, après recomptage des deux",
       }),
-      zweiBewegungen: "la colonne « non mesurés » bougera DEUX fois — une fois par la fonte du train 84, une fois par le rejeu de K2 — et chaque mouvement porte sa cause séparément (ordre tranché par COORD : A2 juge, le train fond, PUIS K2 rejoue, pour ne pas mesurer un correctif sur des preuves produites avant lui)",
+      // TROIS MOUVEMENTS DE NATURE DIFFÉRENTE, ET CHACUN PORTE SA CAUSE À
+      // PART. Les additionner laisserait conclure n'importe quoi : un delta
+      // n'a de sens qu'à population constante, et ici la population bouge.
+      dreiBewegungen: Object.freeze([
+        Object.freeze({ art: "FONTE", was: "une branche entre dans le socle et les chiffres bougent avec elle" }),
+        Object.freeze({ art: "REJEU", was: "le correctif ③ produit ses abstentions : 84 verts deviennent des abstentions motivées, 63 sur des portes d'état, les injouables montent — ET C'EST UN PROGRÈS" }),
+        // Le troisième, apporté par D2 le 15.10 et mesuré CHRONOLOGIQUEMENT.
+        Object.freeze({ art: "ÉVEIL", was: "un geste qui n'était PAS JOUÉ le devient, donc un PASS creux devient un FAIL vrai", regel: "un PASS né de « rien n'a été mesuré » qui devient FAIL quand la chose est enfin mesurée n'est pas une régression : c'est l'instrument qui s'éveille" }),
+      ]),
+      ordre: "A2 juge, le train fond, PUIS K2 rejoue — on ne mesure pas un correctif sur des preuves produites avant lui, et le rejeu doit rester unique (ordre tranché par COORD le 15.10)",
+
     }),
     offen: true,
   }),
