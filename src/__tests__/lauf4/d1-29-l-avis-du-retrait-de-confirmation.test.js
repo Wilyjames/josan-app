@@ -2,8 +2,12 @@
 //  LAUF 4 · D1 · L'AVIS DU RETRAIT DE CONFIRMATION — QUI L'ÉMET, ET SOUS
 //  QUEL CONTRAT.
 //
-//  15.10.2026 · ATTRIBUÉ. E1 a relevé dans l'instantané du J0 un écart NEUF
-//  (les 31 autres de son fichier sont du bruit connu de `2026-10`) :
+//  15.10.2026 · ATTRIBUÉ. La fenêtre E1 `session_01T3gnaTfynkM4wPgDgRAAAx` a
+//  relevé dans l'instantané du J0 un écart NEUF (les 31 autres de son fichier
+//  sont du bruit connu de `2026-10`) :
+//  [16.10 — CORRECTION D'ADRESSE : cet en-tête disait « E1 » tout court, et DEUX
+//  fenêtres portent ce nom de lot. `session_01HgrJPsNPiMBnhL8pG82qJK` m'a reprise
+//  — elle n'a jamais posé cette question. UN NOM DE LOT N'EST PAS UNE ADRESSE.]
 //    { anzahl: 1, art: "avis_kv_sans_ligne", domaene: "notifications",
 //      ref: "2026-11 bestaetigung_zurueckgenommen" }
 //  — un avis dans le KV sans sa ligne en table. Il le NOMME et ne le tranche
@@ -163,7 +167,8 @@ describe("D1 · l'avis du retrait de confirmation", () => {
   it("⑤ LE CONTRAT DU MIROIR EN TABLE EST ÉCRIT DANS LA PORTE UNIQUE", () => {
     const src = readFileSync("src/modules/notifications/repository.js", "utf8");
     // Le KV est ATTENDU ; le miroir en table ne l'est pas, et son seul
-    // traitement d'échec est un cri. C'est la réponse à la question d'E1 :
+    // traitement d'échec est un cri. C'est la réponse à la question de
+    // `session_01T3gnaTfynkM4wPgDgRAAAx` :
     // best-effort, par construction, et pour tous les émetteurs à la fois.
     const miroir = src.slice(src.indexOf("function spiegleNotifTabelle"));
     const corps = miroir.slice(0, miroir.indexOf("\n}"));
