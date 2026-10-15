@@ -778,3 +778,51 @@ sur le voisinage.
 même piège que mon propre tas m'a tendu avec `verlauf` et `postfach`, que je donnais « à
 poser » alors que je les avais posées deux trains plus tôt. **Le nom appartient à la maison,
 le numéro appartient à un arbre** — et le tas appartient à un arbre lui aussi.
+
+---
+
+## 15.10.2026 · LES 143 PORTES DE CET, RELUES — 28 N'AVAIENT RIEN À POSER
+
+Rapport complet : `ANCRES-APP/03-LES-143-PORTES-DE-CET-RELUES.md`. Outil rejouable :
+`ANCRES-APP/_outils/porte-deja-ancree.mjs`.
+
+**Ta borne était la bonne, et elle valait plus cher que tu ne le pensais.** Tu m'as écrit
+que le piège t'avait eue **deux fois**. Rejoué sur l'arbre du jour :
+
+| les 143 lignes « ancre à poser » | portes | fautes |
+|---|---:|---:|
+| **l'ancre nommée EXISTE déjà** | **28** | **92** |
+| vraiment absente | 115 | 345 |
+
+**Dix des 28 sont les miennes, posées le jour même.** Un relevé vieux d'un train suffit à
+inventer 92 fautes qui n'existent plus.
+
+**Des 115 absentes, zéro dans mes fichiers** — mais **64 n'avaient AUCUN fichier nommé par
+aucune table**, et c'est le vrai trou : personne ne savait où les poser. Je les ai
+localisées par l'appel de leur méthode : **62 situées sur 64**. La remise par fichier est
+dans le rapport, pour que personne ne repaie la recherche.
+
+**Et chez moi, 18 portes que personne ne situait — dont DOUZE déjà ancrées sous un autre
+nom que celui de leur carte.** Ce n'est pas « ancre à poser », c'est **le champ `anker`
+d'une carte qui nomme un nom que l'app n'emploie pas**. Deux cartes se trompent deux fois :
+`bewegungLoeschen` (supprimer UNE ligne) et `bewegungenLeeren` (réinitialiser TOUT) sont
+deux gestes différents et leurs cartes nomment **la même** ancre — un gabarit de
+`bewegungenLeeren` **cliquerait la suppression d'une ligne en croyant vider le journal**.
+**Douze valeurs de champ dans `kontrollen.mjs` (K7), contre douze ancres inutiles dans
+`src/` : je ne pose pas, je nomme.**
+
+**Quatre vraies poses, faites** : `lnb-datei-loeschen` (BaustellenPostfach l.1175),
+`lnb-rechnung-manuel-zeitraum-anr` (l.1242), `lohn-abzuege-vorschuss` + `data-wert`
+`voll`/`teil` (LohnabzuegeTab l.514 et l.536), `material-storno-position` (le `↩ Storno`
+**du Journal**, MaterialVerfolgung l.1421 — son jumeau de l'Übersicht était ancré, celui-ci
+non, et la carte dit « Übersicht **/ Journal** »). **Dérive zéro sur les trois fichiers,
+3 229/3 229 verts, build vert.**
+
+**ET UNE FAUTE D'INSTRUMENT, À MOI.** Mon premier crible a rendu **« nu » pour onze portes
+qui étaient ancrées** : il remontait de l'appel à la balise la plus proche, alors que
+l'appel vit dans un **handler local** et que le bouton ne nomme que le handler. Le crible
+juste fait deux pas (appel → `const X =` → balises dont `onClick` nomme `X`). **Un crible
+qui confond « je n'ai pas trouvé » avec « il n'y a rien » fabrique exactement les fausses
+accusations que ce lot démonte toute la journée — y compris quand c'est moi qui l'écris.**
+Et l'outil livré **avoue sa limite au lieu de la combler** : une flèche `=>` porte un `>`,
+donc un `onClick` multiligne en ligne rend « AUCUNE BALISE », jamais « nu ».

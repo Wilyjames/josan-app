@@ -511,7 +511,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                         <span className="kf-bew-n" data-recht="lohn_abzuege">{rechtText}</span>}
                       {a.status === "genehmigt" && darfAbzug && teilFuer !== a.id &&
                         <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-                          <button className="btn-prim sm" disabled={busyId === a.id}
+                          <button className="btn-prim sm" data-anker="lohn-abzuege-vorschuss" data-wert="voll" data-id={a.id} disabled={busyId === a.id}
                             title={tt("Beim Gehalt am 15. abgezogen — schließt den Vorgang")}
                             onClick={() => abziehen(a)}>✂ {tt("am 15. abgezogen")}</button>
                           {/* §7 : une coupe partielle est légitime — mais jamais
@@ -533,7 +533,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                             {tt("Grund der Abweichung (Pflicht)")}
                             <textarea className="inp ta" rows={3}
                               value={teilGrund} onChange={(e) => setTeilGrund(e.target.value)} /></label>
-                          <button className="btn-prim sm" disabled={busyId === a.id}
+                          <button className="btn-prim sm" data-anker="lohn-abzuege-vorschuss" data-wert="teil" data-id={a.id} disabled={busyId === a.id}
                             onClick={() => abziehen(a, { betrag: teilBetrag, aenderungsGrund: teilGrund })}>
                             ✂ {tt("abziehen")}</button>
                           <button className="linkbtn" onClick={() => setTeilFuer(null)}>{tt("Abbrechen")}</button>
