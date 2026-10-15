@@ -317,3 +317,105 @@ pas, parce que je n'ai rien posé. **Une empreinte « après » identique à
 `ae6238e5730d42a1` serait d'ailleurs le seul rapport honnête que je pourrais
 produire ce soir, et elle ne vaudrait rien** : le compteur qui n'avance que par
 l'acte réel n'a pas à avancer tant que l'acte n'est pas justifié.
+
+---
+
+## 9. L'écran EXISTE — et il n'a aucune ancre. (16.10, 04 h 10 ; correction et achèvement du §6)
+
+Au §6 j'ai écrit que l'« écran Stammdaten/Lohn » n'était **pas localisé par
+ancre**, et j'ai laissé ouverte la question de savoir s'il existait. **Je l'ai
+cherché jusqu'au bout. Il existe. Et le résultat est pire que « introuvable » :
+il est trouvé, nommé à la ligne, et il ne porte rien par quoi un joueur
+d'écran puisse l'atteindre.**
+
+### Le chemin, de bout en bout
+
+`src/lib/lohnsaetze.js:153`, `darfLohnsaetze` — et c'est le commentaire du
+dépôt qui nomme l'écran, pas moi :
+
+> « La même liste que l'écran (**vue « loehne » = Stundenlöhne**), donc jamais
+> une copie qui vieillit. »
+
+Et le même fichier nomme son éditeur : « la première sauvegarde du
+**Lohnmanager** ». Il n'est pas dans `src/modules/lohn/components/` : il est
+dans **`src/legacy/App.jsx`**.
+
+**Le champ du taux de base, à sa ligne** — `src/legacy/App.jsx:14065-14067` :
+
+```jsx
+<td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
+  placeholder="—" {...spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
+  onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
+```
+
+La chaîne complète : colonne **`Std.`** (en-tête l. 14038) → `setLohnSatz(m.id,
+"std", v)` (l. 13928) → `sd.loehne[<id>].std` → `stammdatenSchreiben`
+(`lohnsaetze.js:521`) → `lohnTeil` → **`state:lohnsaetze`**. C'est bien la clef
+dont j'ai relevé l'empreinte au §4.
+
+### Le constat, et c'est un négatif propre
+
+```
+sed -n '14028,14126p' src/legacy/App.jsx | grep -n "data-"        -> aucune sortie
+sed -n '14028,14126p' src/legacy/App.jsx | grep -c "inp cell lohn" -> 3
+```
+
+**Zéro attribut `data-*` dans toute la table des taux du Lohnmanager** (l. 14028
+à 14126) : ni `data-anker`, ni `data-id`, ni `data-testid`, ni sur la ligne, ni
+sur la cellule. Le `key={m.id}` de la ligne est une clef React, **pas un
+attribut du DOM**.
+
+**Et `spur()` n'est pas une ancre.** Mesuré à sa définition,
+`src/legacy/App.jsx:13923-13927` : elle rend **uniquement** `{onFocus, onBlur}`
+— un auxiliaire de journal (`grundlohn_geaendert`), **aucun attribut**. Je le
+dis parce que son nom invite à la confondre avec une prise, et que je m'y suis
+arrêté un instant.
+
+Ce qui reste pour atteindre les quinze cellules :
+- le **nom du salarié en texte** dans la première cellule (l. 14042) — c'est
+  lire l'écran **par mot**, ce que la doctrine interdit ;
+- la **position** : 4ᵉ `<td>` de la ligne. Et les **trois** inputs de la ligne
+  partagent la classe `inp cell lohn` (taux de base, taux fixe par fonction,
+  Zusatz) — donc même « le premier `input.lohn` de la ligne » est positionnel,
+  et **une colonne de fonction ajoutée ou déplacée déplace l'argent en
+  silence.**
+
+### Ce que je ne transforme PAS en alarme, par honnêteté
+
+Le chemin d'**écriture**, lui, est gardé, et bien : garde-fou ①
+(`lohnsaetze.js:44-46`) — sans le droit, « la clé n'**EST PAS TOUCHÉE**. On ne
+peut pas abîmer ce qu'on n'écrit pas » ; garde-fou ② (l. 48-52) — les taux
+d'abord, et si leur écriture casse, `app:stammdaten` n'est pas écrit du tout,
+« sans cet ordre … la disparition silencieuse d'un salaire » ; et ⑦ (l. 570-580,
+F3 du 01.10) — on n'écrit que les lignes qui changent, et une page qui n'a pas
+lu rend `alleZeilen`, « **et surtout pas par une liste vide** ».
+
+**Donc le risque de la pose n'est pas la perte d'un salaire : c'est l'adresse.**
+Le geste est sûr quand il atteint la bonne cellule ; rien dans le dépôt ne
+garantit aujourd'hui qu'un joueur l'atteigne.
+
+### La demande, précise, pour le lot qui tient le jeton `App.jsx`
+
+Une seule ancre suffit à rendre la décision 1 exécutable par l'écran, et elle
+doit porter l'identité, pas le mot :
+
+```
+data-anker="lohn-satz-grundlohn"  data-id={m.id}     sur l'input de src/legacy/App.jsx:14065
+```
+
+(La forme suit la mesure du §13 de `K9-PORTIQUE-AVANT-LE-JEU.md` : l'ancre
+nomme le rôle, `data-id` porte l'identité — jamais l'identité cuite dans
+l'ancre.) Deux ancres de plus feraient du bien au même geste sans rien coûter :
+`lohn-satz-fest` et `lohn-satz-zusatz` sur les l. 14110 et 14119, qui
+partagent aujourd'hui la classe du premier.
+
+**Je signale, je ne pose pas** : `src/legacy/App.jsx` n'est pas mon fichier, et
+le jeton est à un autre lot.
+
+### Ce que cela change pour la décision 1
+
+La clause 480 dit : **par l'écran, jamais par script, jamais à la main dans la
+base.** Mesuré, les trois chemins sont aujourd'hui fermés pour les quinze :
+l'écran n'a pas de prise, le script est interdit, la base est interdite. **Ce
+n'est pas une objection à la décision : c'est le défaut d'app que ce geste
+devait trouver, et il l'a trouvé avant d'être joué.** Une ancre le rouvre.
