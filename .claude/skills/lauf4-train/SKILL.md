@@ -165,6 +165,18 @@ longs documents à chaque train.
      Le troisième aurait fait imprimer à l'instrument que **Wilfrid a substitué la liste
      qu'il venait de signer** — une fausse accusation née de la résolution, portée par
      aucune des deux versions.
+   - **CLASSE LES CONFLITS PAR LEURS STAGES, PAS A L'OEIL** — `git merge-tree --write-tree`
+     rend des lignes `<mode> <sha> <stage> <chemin>` : **stages 1,2,3 = conflit de
+     CONTENU ; stages 2,3 seuls = ADD/ADD**, c'est-a-dire un fichier que la branche croit
+     neuf et qui existe deja. **Un `add/add` est la signature du travail fait deux fois.**
+   - **ET VERIFIE TOUT COMPTE PAR L'AUTRE BOUT.** 2 conflits de contenu + 6 add/add = 8 ;
+     12 fichiers poses − 4 identiques octet pour octet = 8. **Deux routes, un nombre.**
+     (15.10 : j'avais relaye « quatre add/add ». C'etait SIX — mon `grep … | head -12`
+     avait coupe la liste et j'ai compte ce qui restait a l'ecran.
+     **UN `head` SUR UNE SORTIE QUE L'ON COMPTE TRANSFORME UN COMPTE EN ECHANTILLON**,
+     et c'est la cause de quatre de mes six fautes du jour — 632 lignes pour 316, quatre
+     expressions pour trois, quatre exports perdus pour trois, quatre add/add pour six.
+     Compte avec `wc -l` ou `awk`, jamais a l'oeil, et croise.)
 3. Si `src/` a bougé :
    `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel> <base>`, UN
    passage par (fichier, base). Puis compare à la main `INVARIANTEN-LAUF-4.json`.
@@ -190,7 +202,7 @@ longs documents à chaque train.
    - `node scripts/v10/lauf4/liens.mjs --plan --controle; echo $?`
    - `node scripts/v10/lauf4/refus-motif-leer.mjs; echo $?`
 6. LE BANC, au code de sortie nu :
-   - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
+   - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser,ecran-p5}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
    - puis seulement `grep -E "Test Files|Tests " log`.
 
    **UN VERDICT DE BANC SE NOMME AVEC LE LOT JOUÉ, PAS SEULEMENT AVEC SA TÊTE.** La suite
