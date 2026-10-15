@@ -144,10 +144,10 @@ recommande : **la coordination joue les 10 avec les primitives de K9.**
 | Phase | Porte de sortie | Etat mesure |
 |---|---|---|
 | A. Le socle | suite complete verte | **NON FERMEE** — `imports-pass` rouge (§3) |
-| B. Le Drehbuch | zero fonction sans amont/aval, liste signee | **FERMEE** — porte B OUVERT 0 ; liste 590 → **597 lignes, re-signature de Wilfrid a prevoir** |
+| B. Le Drehbuch | zero fonction sans amont/aval, liste signee | **FERMEE ET RE-SIGNEE** — porte B OUVERT 0 ; liste **591 lignes mesurees le 15.10** (le « 597 » etait un chiffre relaye jamais remesure, ecart reel d UNE ligne) ; Wilfrid a resigne le 15.10, mot cite : « je resigne  pour la phase B » |
 | C. Le banc des 21 jours | 100 %, 5 522 controles joues | **NON FERMEE, la plus loin** — 57,9 % jouables ; file M4 2 579 FAIL ranges |
 | D. L ecran a blanc | zero ancre manquante, zero recette sans geste | **FERMEE POUR 13 JOURS SUR 28** (jugee par jour, `jours-murs.mjs`) — blocs **2026-12-10 → 12-16 (7 j)**, 12-24 → 12-26 (3 j), 12-31, 01-04, 01-06 ; 696 ancres citees et absentes au global |
-| E. Le J0 relu | staging = instantane du banc au J0 | **NON VERIFIEE PAR MOI** — `PHASE-E/RAPPORT-E1..E3` existent |
+| E. Le J0 relu | staging = instantane du banc au J0 | **OUVERTE, mesuree le 15.10 pour la premiere fois** : 1 clef egale, 16 differentes (schnappschuss --mit-banc, staging du 12.10 contre banc du J0). [Corrige : la ligne d origine citait PHASE-E/RAPPORT-E1..E3 — ce sont les rapports du 30.09 du concept de professionnalisation (0f6e7e4ac), PAS du LAUF 4 ; un sur-credit de la sortante, retire sur sa propre mesure. Le seul document LAUF 4 de la phase E est RAPPORTS/M2-PHASE-E.md.] Aucun instantane de staging tague au J0 n existe encore : il naitra a la fin du J0 joue (mandat §1.2.5) |
 | F. Les 21 jours | comparateur sans ecart par jour | **2 PASS d ecran** (§5) |
 | G. La fin | criteres du §11 | non commencee |
 
@@ -327,7 +327,7 @@ redemander.
 1. ~~**La ligne de `hosts`** pour `lauf4.staging.localhost`~~ **RETIREE le 15.10 :
    le correctif de K9 (`l4c-k9` `0914ae168`, §5 corrige) rend la ligne `hosts`
    inutile. Rien a faire ici.**
-2. **La re-signature de la liste de porte B**, 590 → 597 lignes (K1).
+2. ~~La re-signature de la liste de porte B~~ **FAITE le 15.10** (« je resigne  pour la phase B ») sur la liste de 591 lignes mesuree du jour.
 3. **Le lien d invitation de M16** — touche l authentification.
 4. **La decision Büro.**
 5. **La pose du § ㉒ de D2**, sous sa decision du 12.10 sur l argent. **Le
