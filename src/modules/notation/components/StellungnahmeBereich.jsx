@@ -10,7 +10,7 @@
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -337,8 +337,12 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
       <span className="no-print st-schuld-akt">
         {!antwort && !antwortForm && onAntwort &&
           <button className="btn-ghost sm" onClick={() => setAntwortForm(true)}>💬 {tt("Antwort erfassen")}</button>}
+        {/* 14.10.2026, ANC3 — `chefin-schuldfrage` (12 cit.) : le bouton qui
+            OUVRE la question de faute. Le geste qui TRANCHE est ancré deux
+            lignes plus bas (`notation.notation.schuld-entscheiden`, avec son
+            `data-wert`) ; celui qui l'ouvre ne l'était pas. */}
         {!offenForm && stand.status === "offen" &&
-          <button className="btn-ghost sm" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
+          <button className="btn-ghost sm" data-anker="chefin-schuldfrage" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
         {/* 04.09.2026 — RÈGLE (1). Rouvrir la Schuldfrage DÉFAIT une décision
             déjà tranchée sur un homme nommé (« Verschulden festgestellt » /
             « kein Verschulden ») et rend ou reprend des points de note. Ni
@@ -448,8 +452,13 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
             <span className="grow" />
             <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
           </div>
+          {/* 14.10.2026, ANC3 — `chefin-note-korrektur` (9 cit.) : la correction
+              MANUELLE d'un point de note. Le voisin qui l'efface est ancré
+              (`notation.notation.bewertung-loeschen`) ; la ligne où l'on écrit
+              la Begründung, elle, ne l'était pas. Un seul porteur : la ligne du
+              point, avec son identité à côté. */}
           {ereignisse.map((e) => (
-            <div key={e.id} className="noten-posten-z" data-notation-key={e.id}>
+            <div key={e.id} className="noten-posten-z" data-notation-key={e.id} data-anker="chefin-note-korrektur" data-id={e.id}>
               <span className={"kf-chip " + ((+e.delta || 0) > 0 ? "gruen" : "rot")}>
                 {(+e.delta || 0) > 0 ? "+" + e.delta : e.delta}</span>
               <span className="fns">{tt(quelleLabel(e.quelle))}</span>
@@ -706,17 +715,29 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   };
   // Composante objective (LN verspätet / Tankbeleg fehlt / Dokument spät) — baisse
   // la note de fiabilité de façon transparente (Wortlaut §2.6, note de fiabilité).
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI, UNE PAR
+  // (HOMME, MOTIF). Chaque bouton est un envoi a lui : une clef unique pour
+  // tout l'ecran ferait passer le point d'un second homme pour un doublon du
+  // premier. Frappee au premier clic et gardee tant que l'envoi n'a pas
+  // reussi — un double clic retirait deux fois les memes points.
+  const objRufRef = useRef({});
+  const objRuf = (k) => (objRufRef.current[k] = objRufRef.current[k]
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const objektivBuchen = async (mId, a) => {
+    const rufKey = `${mId}|${a.quelle}`;
     try {
       await no.bewertungHinzufuegen({ mitarbeiterId: mId, quelle: a.quelle, delta: a.delta,
-        notiz: quelleLabel(a.quelle), erstelltVon: akteur });
+        notiz: quelleLabel(a.quelle), erstelltVon: akteur, clientRequestId: objRuf(rufKey) });
+      delete objRufRef.current[rufKey];
       toast && toast("✓ " + tt(quelleLabel(a.quelle)) + " (" + a.delta + ")");
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   if (no.laedt) return <NotationSkelett />;
 
+  /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue (`notation`,
+     58 cit., KONTROLLE ; décision ④, forme K16), comme `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-anker="notation">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📝</span>
           <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>
@@ -828,7 +849,17 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
               // total se refasse a la main.
               const gruende = Object.entries(n.posten || {}).filter(([, d]) => d !== 0);
               return (
-              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")} data-notation-key={m.id}>
+              /* 15.10.2026, ANC3 — ICI SE LIT `hoch474-notation` (7 cit.) : « la
+                 ligne de note d'une personne (nom, points, motif) ». RIEN N'EST
+                 POSÉ SOUS CE NOM, ET C'EST VOULU : `leser-anker-poser.test.js`
+                 ⑲ (K7, 15.10) interdit tout `data-anker`/`data-testid` littéral
+                 contenant `hoch474` dans `src/` — un `hoch474-*` est l'id d'une
+                 RECETTE d'écran, jamais un nom d'ancre. La ligne garde sa clef
+                 `data-notation-key={m.id}` et son `data-id`, par quoi un
+                 sélecteur l'atteint ; la racine de l'écran porte `notation`,
+                 posée plus haut sur `.kf-lt`. Le nom du lecteur attend que K7
+                 tranche ce qu'il doit lire (question ⑥ de TABLEAU/ANC3.md). */
+              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")} data-notation-key={m.id} data-id={m.id}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
                   <span className="grow" />
                   {/* n°201 : la note objective CALCULÉE passe devant celle

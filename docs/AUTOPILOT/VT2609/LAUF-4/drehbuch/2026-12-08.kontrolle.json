@@ -6,7 +6,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:04",
+   "uhr": "2026-12-08T18:00",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -16,7 +16,7 @@
    "tor": "lehrenRepository.lehreSchliessen",
    "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "",
     "von": "Marco Lenz",
     "drole": "teamleiter"
@@ -70,15 +70,12 @@
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
-   ],
-   "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:04",
+   "uhr": "2026-12-08T18:01",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -88,7 +85,7 @@
    "tor": "lehrenRepository.lehreSchliessen",
    "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Marco Lenz",
     "drole": "teamleiter",
@@ -223,14 +220,13 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle"
    ]
   },
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:04",
+   "uhr": "2026-12-08T18:02",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -240,7 +236,7 @@
    "tor": "lehrenRepository.lehreSchliessen",
    "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Qualitätsmanagement",
     "drole": "qm",
@@ -305,14 +301,20 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
-   ]
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:04",
+   "uhr": "2026-12-08T18:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -322,7 +324,7 @@
    "tor": "lehrenRepository.lehreSchliessen",
    "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : second onglet, même clôture",
     "von": "Bettina Rau",
     "drole": "chefin",
@@ -405,8 +407,7 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
    ]
   },
   {
@@ -658,7 +659,14 @@
    ],
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchreiben#kontrolle",
@@ -802,11 +810,6 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "teamleiter",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "aufgabe_erinnert"
@@ -937,13 +940,7 @@
     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
     "quelle": null
    },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -979,7 +976,15 @@
    },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -1019,18 +1024,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -1081,7 +1075,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1136,7 +1130,7 @@
    "tor": "lehrenRepository.lehreSchliessen",
    "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Bettina Rau",
     "drole": "chefin",
@@ -1202,9 +1196,13 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
-   ]
+    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "erfahrung"
+    }
+   }
   },
   {
    "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
@@ -1295,7 +1293,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "erfahrung"
+    }
+   }
   },
   {
    "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -1310,7 +1313,7 @@
    "tor": "lehrenRepository.lehreWiederoeffnen",
    "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Bettina Rau",
     "drole": "chefin",
@@ -1376,9 +1379,13 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
-   ]
+    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "erfahrung"
+    }
+   }
   },
   {
    "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|gf#kontrolle",
@@ -1389,7 +1396,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1445,7 +1452,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1495,9 +1502,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1770)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1782)",
    "tor": "koordinationRepository.berichtAnlageEntfernen",
-   "torOrt": "src/modules/koordination/repository.js:1770",
+   "torOrt": "src/modules/koordination/repository.js:1782",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-02",
     "anlageId": "file-vt2609-lage-b05",
@@ -1533,7 +1540,7 @@
      "porte": "koordinationRepository.berichtAnlageEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1555,10 +1562,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtAnlageEntfernen : refus",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -1566,7 +1573,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
@@ -1577,9 +1589,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1759)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1771)",
    "tor": "koordinationRepository.berichtArchivieren",
-   "torOrt": "src/modules/koordination/repository.js:1759",
+   "torOrt": "src/modules/koordination/repository.js:1771",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "rolle": "einsatzleiter",
@@ -1613,7 +1625,7 @@
      "porte": "koordinationRepository.berichtArchivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1646,7 +1658,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
@@ -1657,9 +1674,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1764)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1776)",
    "tor": "koordinationRepository.berichtGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1764",
+   "torOrt": "src/modules/koordination/repository.js:1776",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marek Wolf",
@@ -1694,7 +1711,7 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1349",
+     "zeile": "src/modules/koordination/repository.js:1361",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1727,7 +1744,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
@@ -1738,9 +1760,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1786)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1798)",
    "tor": "koordinationRepository.berichtLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1786",
+   "torOrt": "src/modules/koordination/repository.js:1798",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
     "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
@@ -1774,7 +1796,7 @@
      "porte": "koordinationRepository.berichtLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1806,7 +1828,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
@@ -1817,9 +1844,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1757)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1769)",
    "tor": "koordinationRepository.berichtSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1757",
+   "torOrt": "src/modules/koordination/repository.js:1769",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 26.11. Einsatzleitung",
@@ -1861,7 +1888,7 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1883,10 +1910,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtSpeichern : refus",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -1894,7 +1921,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
@@ -1905,9 +1937,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1763)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1775)",
    "tor": "koordinationRepository.berichtStatusSetzen",
-   "torOrt": "src/modules/koordination/repository.js:1763",
+   "torOrt": "src/modules/koordination/repository.js:1775",
    "eingabe": {
     "id": "vt2609-bericht-lohn-01",
     "status": "in_bearbeitung",
@@ -1943,7 +1975,7 @@
      "porte": "koordinationRepository.berichtStatusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1976,7 +2008,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
@@ -1987,9 +2024,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1760)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1772)",
    "tor": "koordinationRepository.berichtWiederherstellen",
-   "torOrt": "src/modules/koordination/repository.js:1760",
+   "torOrt": "src/modules/koordination/repository.js:1772",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "grund": "Bericht ist noch in Bearbeitung",
@@ -2024,7 +2061,7 @@
      "porte": "koordinationRepository.berichtWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2057,7 +2094,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
@@ -2068,9 +2110,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1784)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1796)",
    "tor": "koordinationRepository.entscheidungAblehnen",
-   "torOrt": "src/modules/koordination/repository.js:1784",
+   "torOrt": "src/modules/koordination/repository.js:1796",
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
@@ -2094,13 +2136,7 @@
     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -2109,7 +2145,7 @@
      "porte": "koordinationRepository.entscheidungAblehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2132,7 +2168,12 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAblehnen : refus",
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
@@ -2143,9 +2184,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1785)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1797)",
    "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
-   "torOrt": "src/modules/koordination/repository.js:1785",
+   "torOrt": "src/modules/koordination/repository.js:1797",
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
@@ -2180,7 +2221,7 @@
      "porte": "koordinationRepository.entscheidungAufschubZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2205,11 +2246,16 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
@@ -2220,9 +2266,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1775)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1787)",
    "tor": "koordinationRepository.entscheidungSchliessen",
-   "torOrt": "src/modules/koordination/repository.js:1775",
+   "torOrt": "src/modules/koordination/repository.js:1787",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "regel": "beleg_fehlt",
@@ -2263,7 +2309,7 @@
      "porte": "koordinationRepository.entscheidungSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2288,11 +2334,16 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
@@ -2303,9 +2354,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1782)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1794)",
    "tor": "koordinationRepository.entscheidungVertagen",
-   "torOrt": "src/modules/koordination/repository.js:1782",
+   "torOrt": "src/modules/koordination/repository.js:1794",
    "eingabe": {
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-01",
@@ -2347,7 +2398,7 @@
      "porte": "koordinationRepository.entscheidungVertagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2372,11 +2423,16 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
@@ -2387,9 +2443,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1776)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1788)",
    "tor": "koordinationRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/koordination/repository.js:1776",
+   "torOrt": "src/modules/koordination/repository.js:1788",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
@@ -2424,7 +2480,7 @@
      "porte": "koordinationRepository.entscheidungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2449,11 +2505,16 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
@@ -2464,9 +2525,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1763)",
    "tor": "koordinationRepository.todoLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1751",
+   "torOrt": "src/modules/koordination/repository.js:1763",
    "eingabe": {
     "id": "vt2609-aufg-lohn-01",
     "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
@@ -2500,7 +2561,7 @@
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2532,7 +2593,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
@@ -2543,9 +2609,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1750)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1762)",
    "tor": "koordinationRepository.todoNachricht",
-   "torOrt": "src/modules/koordination/repository.js:1750",
+   "torOrt": "src/modules/koordination/repository.js:1762",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "von": "teamleiter",
@@ -2580,7 +2646,7 @@
      "porte": "koordinationRepository.todoNachricht",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2612,7 +2678,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
@@ -2623,9 +2694,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1745)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1757)",
    "tor": "koordinationRepository.todoOrganisation",
-   "torOrt": "src/modules/koordination/repository.js:1745",
+   "torOrt": "src/modules/koordination/repository.js:1757",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
@@ -2659,7 +2730,7 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2691,7 +2762,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
@@ -2702,9 +2778,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1758)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-   "torOrt": "src/modules/koordination/repository.js:1746",
+   "torOrt": "src/modules/koordination/repository.js:1758",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "basis": {
@@ -2737,7 +2813,7 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2769,7 +2845,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
@@ -2780,9 +2861,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1760)",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
-   "torOrt": "src/modules/koordination/repository.js:1748",
+   "torOrt": "src/modules/koordination/repository.js:1760",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "wer": "chefin",
@@ -2817,7 +2898,7 @@
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2850,7 +2931,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
@@ -2861,11 +2947,12 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1761)",
    "tor": "koordinationRepository.todoPruefungAufheben",
-   "torOrt": "src/modules/koordination/repository.js:1749",
+   "torOrt": "src/modules/koordination/repository.js:1761",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
+    "titel": "Bestätigung von M04 ausstehend",
     "wer": "chefin",
     "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch",
     "basis": {
@@ -2886,7 +2973,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todosall",
-     "anker": "chefin-pruefung-aufheben",
+     "anker": "koordination.koordination.todo-pruefung-aufheben",
      "ort": "Alle Aufgaben › Prüfung aufheben"
     }
    ],
@@ -2898,7 +2985,7 @@
      "porte": "koordinationRepository.todoPruefungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2920,10 +3007,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoPruefungAufheben : refus",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
-     "chefin-pruefung-aufheben"
+    "anker": [
+     "koordination.koordination.todo-pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:821 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
@@ -2931,7 +3018,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
@@ -2942,9 +3034,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1755)",
    "tor": "koordinationRepository.todoSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1743",
+   "torOrt": "src/modules/koordination/repository.js:1755",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
     "besitzerRolle": "einsatzleiter",
@@ -2987,7 +3079,7 @@
      "porte": "koordinationRepository.todoSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3020,7 +3112,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
@@ -3031,9 +3128,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1756)",
    "tor": "koordinationRepository.todoStatus",
-   "torOrt": "src/modules/koordination/repository.js:1744",
+   "torOrt": "src/modules/koordination/repository.js:1756",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "status": "erledigt",
@@ -3068,7 +3165,7 @@
      "porte": "koordinationRepository.todoStatus",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3103,7 +3200,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
@@ -3114,9 +3216,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1754)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1766)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1754",
+   "torOrt": "src/modules/koordination/repository.js:1766",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
@@ -3151,7 +3253,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3173,17 +3275,22 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.zielRueckmelden : refus",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
@@ -3194,9 +3301,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1767)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1755",
+   "torOrt": "src/modules/koordination/repository.js:1767",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
@@ -3232,7 +3339,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1797",
+     "zeile": "src/modules/koordination/repository.js:1809",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3266,7 +3373,12 @@
    ],
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -3299,13 +3411,7 @@
     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -3340,7 +3446,12 @@
    },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -3374,13 +3485,7 @@
     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -3415,7 +3520,12 @@
    },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "koordination"
+    }
+   }
   },
   {
    "id": "2026-12-08|master|rechte-rueckgabe|koordination|einsatzleiter#kontrolle",
@@ -3426,7 +3536,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -3506,7 +3616,7 @@
    "tor": "lehrenRepository.lehreSchliessen",
    "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai M2 : Clôture le 04.12",
     "von": "Marco Lenz",
     "drole": "teamleiter",
@@ -3559,8 +3669,7 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
    ]
   },
   {
@@ -3662,13 +3771,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -3715,7 +3818,7 @@
    "tor": "lehrenRepository.lehreWiederoeffnen",
    "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai M2 : Réouverture le 04.12",
     "von": "Marco Lenz",
     "drole": "teamleiter",
@@ -3766,9 +3869,6 @@
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
-   ],
-   "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -3801,13 +3901,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -3851,7 +3945,7 @@
    "tor": "lehrenRepository.lehreWiederoeffnen",
    "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "",
     "von": "Marco Lenz",
     "drole": "teamleiter"
@@ -3905,9 +3999,6 @@
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
-   ],
-   "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -3923,7 +4014,7 @@
    "tor": "lehrenRepository.lehreWiederoeffnen",
    "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Marco Lenz",
     "drole": "teamleiter",
@@ -4070,8 +4161,7 @@
    ],
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle"
    ]
   },
   {
@@ -4087,7 +4177,7 @@
    "tor": "lehrenRepository.lehreWiederoeffnen",
    "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Qualitätsmanagement",
     "drole": "qm",
@@ -4152,9 +4242,15 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
-   ]
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -4169,7 +4265,7 @@
    "tor": "lehrenRepository.lehreWiederoeffnen",
    "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : second onglet, même réouverture",
     "von": "Bettina Rau",
     "drole": "chefin",
@@ -4252,8 +4348,7 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
    ]
   },
   {
@@ -4288,13 +4383,7 @@
     "motif": "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?",
     "quelle": "src/modules/todo/repository.js:137"
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "MISSING REASON"
    ],
@@ -4367,11 +4456,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    },
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
@@ -4479,7 +4563,12 @@
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
     "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "todoRepository.aufgabeErinnerungenSenden"
+    }
+   }
   },
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -4513,13 +4602,7 @@
     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
     "quelle": null
    },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -4555,7 +4638,15 @@
    },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -4596,18 +4687,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -4671,13 +4751,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -4710,7 +4784,19 @@
    },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "eingabe": {
+      "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+      "grund": "LAUF 4, essai Rückweg : Frist verlängert, Erinnerung falsch geworden",
+      "akteur": "Marco Lenz",
+      "drole": "teamleiter",
+      "schreibRechte": null
+     }
+    }
+   }
   },
   {
    "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -4725,7 +4811,7 @@
    "tor": "lehrenRepository.lehreWiederoeffnen",
    "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Marco Lenz",
     "drole": "teamleiter",
@@ -4786,9 +4872,13 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
-   ]
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lehrenRepository.lehreSchliessen"
+    }
+   }
   },
   {
    "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
@@ -4803,7 +4893,7 @@
    "tor": "lehrenRepository.lehreSchliessen",
    "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
-    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : Lehre durch eine genauere ersetzt",
     "von": "Marco Lenz",
     "drole": "teamleiter"

@@ -43,6 +43,7 @@
 //  déduit du registre et de l'eingabe.
 // ============================================================
 import { vi } from "vitest";
+import { gleicherName } from "../../../../src/lib/format.js";
 import { setSchreibRechteAktuell, schreibRollen, unentziehbar } from "../../../../src/lib/roles.js";
 import { notificationsRepository } from "../../../../src/modules/notifications/repository.js";
 import { abschlussRepository } from "../../../../src/modules/abschluss/repository.js";
@@ -71,6 +72,61 @@ const PASS = "PASS"; const FAIL = "FAIL"; const NS = "NICHT_SPIELBAR";
 const r = (kontrolle, verdict, stand, motif, mesure = null) => ({ kontrolle, verdict, stand, motif, mesure });
 
 /** Le stand du registre en une chaîne : « gruen », « ohne:G0 », ou « inconnu ». */
+// ------------------------------------------------------------
+//  LE BANC DOIT S'APPLIQUER SA RÈGLE DANS LES DEUX SENS
+//  (15.10.2026 — correctif ③, mesuré sur le rejeu des 28 jours)
+// ------------------------------------------------------------
+//  Un vert qui affirme un REFUS vérifie TOUJOURS que rien n'a bougé
+//  (`ab.keys.length` ci-dessous, deux fois). Un vert qui affirme que
+//  L'ÉCRITURE PASSE ne consultait JAMAIS le relevé : il était accordé sur la
+//  seule foi de « la porte n'a pas levé ». `mesure.geschrieben` était écrit
+//  sur les quatre lignes de preuve, et aucune ne le lisait.
+//
+//  Mesuré sur les 28 jours : 359 verts du passage, 84 sans aucune écriture
+//  vue, 63 sur des portes d'ÉTAT une fois retirées les portes d'avis. Le cas
+//  pur est `zurueckziehenAlle`, qui rend `{ entfernt: 0 }` sans lever :
+//  « retirer toutes les notifications » n'en retire aucune, et le banc
+//  verdissait.
+//
+//  LE VERDICT JUSTE N'EST PAS UN ROUGE. Le registre affirme « l'écriture
+//  passe encore » ; si rien n'a été écrit, l'affirmation n'est NI CONFIRMÉE
+//  NI DÉMENTIE. Le banc tient déjà ce raisonnement dans l'autre sens pour le
+//  refus d'absence de M2 (plus bas) : on n'invente pas une règle, on
+//  l'applique là où elle manque.
+//
+//  LA BORNE, DITE DANS LE MOTIF ET NON CACHÉE : `abweichung` est appelé avec
+//  `mitMeldungen: false`, donc une porte dont le SEUL effet est un avis a un
+//  relevé vide par construction. 21 des 84 cas mesurés sont dans ce cas.
+//  L'abstention le dit, pour qu'on ne la lise pas comme un constat.
+// ------------------------------------------------------------
+/** Le vert du passage tient-il ? Rend `null` s'il tient, sinon le motif de
+ *  l'abstention. Une seule maison pour les quatre contrôles. */
+export function passageOhneSchrift(keys) {
+  if (keys && keys.length) return null;
+  return "la porte rend « ok » mais RIEN n'a été écrit : l'affirmation du registre "
+    + "n'est ni confirmée ni démentie (les avis sont hors du relevé, mitMeldungen: false)";
+}
+
+// ------------------------------------------------------------
+//  LE NOM QUE LE JOURNAL PORTE (M4-AUDIT:78, 15.10.2026)
+// ------------------------------------------------------------
+//  `treffer` comparait `e.akteur === wer` sur la chaîne brute. Le banc
+//  cherche sous le LIBELLÉ (« VT2609 Projektmanager · Ruben Alt ») et le
+//  journal porte le NOM (« Ruben Alt ») : 92 rouges du banc sur les 28 jours
+//  du rejeu. On passe à `gleicherName`, l'autorité de la maison, et on réduit
+//  le libellé à sa personne DES DEUX CÔTÉS — jamais d'un seul, sinon on
+//  fabrique des égalités ailleurs.
+//
+//  DEUX CAS RESTENT ROUGES ET LE DOIVENT : « Dennis Baum » contre
+//  « Fuhrpark-Manager », « p-rolle-qm » contre « Qualitätsmanagement VT2609 ».
+//  Le journal y enregistre un RÔLE là où il doit enregistrer une personne.
+//  Les absorber serait éteindre le défaut au lieu de le montrer.
+// ------------------------------------------------------------
+/** La personne d'un libellé : ce qui suit le dernier « · ». */
+export const personeDesLibells = (x) => String(x == null ? "" : x).split("·").pop();
+/** Deux libellés désignent-ils la même personne ? Réduction des DEUX côtés. */
+export const personeDesLibelles = (a, b) => gleicherName(personeDesLibells(a), personeDesLibells(b));
+
 function standVon(k, kontrolle) {
   const s = kontrollStand(k.torName, kontrolle);
   if (!s) return { text: "inconnu", code: null, gruen: true };
@@ -276,7 +332,9 @@ export const PRUEFER = {
     const ab = abweichung(k.vor, nach, { mitMeldungen: false });
     await zustandSetzen(k.vor);
     const mesure = { bereich, akteur: falsch.drole, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
-    if (s.code === "W3") return h.ergebnis === "ok" ? r("WRONG ACTOR", PASS, s.text, "W3 : un constat ne se refuse pas, et il passe", mesure)
+    if (s.code === "W3") return h.ergebnis === "ok"
+      ? (passageOhneSchrift(ab.keys) ? r("WRONG ACTOR", NS, s.text, `W3 : ${passageOhneSchrift(ab.keys)}`, mesure)
+        : r("WRONG ACTOR", PASS, s.text, "W3 : un constat ne se refuse pas, et il passe", mesure))
       : r("WRONG ACTOR", FAIL, s.text, `W3 : le constat est refusé (${h.motif})`, mesure);
     if (h.ergebnis !== "refus") return r("WRONG ACTOR", FAIL, s.text, `accepté sous « ${falsch.drole} », qui n'a pas le droit « ${bereich} »`, mesure);
     if (ab.keys.length) return r("WRONG ACTOR", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
@@ -300,7 +358,9 @@ export const PRUEFER = {
     const ab = abweichung(k.vor, nach, { mitMeldungen: false });
     await zustandSetzen(k.vor);
     const mesure = { bereich, entzogen: a.drole, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
-    if (s.code === "V1") return h.ergebnis === "ok" ? r("LIVE RIGHT REMOVED", PASS, s.text, "V1 : aucune garde, l'écriture passe encore", mesure)
+    if (s.code === "V1") return h.ergebnis === "ok"
+      ? (passageOhneSchrift(ab.keys) ? r("LIVE RIGHT REMOVED", NS, s.text, `V1 : ${passageOhneSchrift(ab.keys)}`, mesure)
+        : r("LIVE RIGHT REMOVED", PASS, s.text, "V1 : aucune garde, l'écriture passe encore", mesure))
       : r("LIVE RIGHT REMOVED", FAIL, s.text, `V1 affirmé, mais refus : ${h.motif}`, mesure);
     if (h.ergebnis !== "refus") return r("LIVE RIGHT REMOVED", FAIL, s.text, `droit « ${bereich} » retiré à « ${a.drole} », l'écriture passe encore`, mesure);
     if (ab.keys.length) return r("LIVE RIGHT REMOVED", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
@@ -354,7 +414,9 @@ export const PRUEFER = {
     await zustandSetzen(k.vor);
     const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
     if (s.code === "M2") {
-      if (h.ergebnis === "ok") return r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure);
+      if (h.ergebnis === "ok") return passageOhneSchrift(ab.keys)
+        ? r("CLOSED MONTH", NS, s.text, `M2 : ${passageOhneSchrift(ab.keys)}`, mesure)
+        : r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure);
       // 13.10.2026, SECONDE MESURE, et c'est mon propre banc d'essai qui l'a
       // imposée. Mon premier correctif demandait au refus de PARLER du mois,
       // et il a rendu VERT un constat connu : le geste `durchfuehrung|M01`
@@ -391,9 +453,18 @@ export const PRUEFER = {
     const e = k.geste.eingabe || {};
     const feld = k.param("MISSING REASON").feld || MOTIF_FELDER.find((f) => typeof e[f] === "string" && e[f].trim());
     if (!feld) {
-      if (s.code === "G0") return k.haupt.ergebnis === "ok"
-        ? r("MISSING REASON", PASS, s.text, "G0 : l'écriture du geste, sans motif, est passée")
-        : r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais le geste sans motif est refusé : ${k.haupt.motif}`);
+      if (s.code === "G0") {
+        // Même règle que les trois autres branches du passage : un vert qui
+        // affirme que l'écriture passe doit avoir vu une écriture. Ici le
+        // relevé est celui du geste PRINCIPAL, seul appel qui ait eu lieu.
+        if (k.haupt.ergebnis !== "ok")
+          return r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais le geste sans motif est refusé : ${k.haupt.motif}`);
+        const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
+        const leer = passageOhneSchrift(abH.keys);
+        return leer
+          ? r("MISSING REASON", NS, s.text, `G0 : ${leer}`, { geschrieben: abH.keys })
+          : r("MISSING REASON", PASS, s.text, "G0 : l'écriture du geste, sans motif, est passée", { geschrieben: abH.keys });
+      }
       return r("MISSING REASON", NS, s.text, "aucun champ de motif dans l'eingabe du geste");
     }
     await zustandSetzen(k.vor);
@@ -405,7 +476,9 @@ export const PRUEFER = {
     await zustandSetzen(k.vor);
     const mesure = { feld, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
     if (s.code === "G0") {
-      if (h.ergebnis === "ok") return r("MISSING REASON", PASS, s.text, `G0 : sans « ${feld} », l'écriture passe`, mesure);
+      if (h.ergebnis === "ok") return passageOhneSchrift(ab.keys)
+        ? r("MISSING REASON", NS, s.text, `G0 : ${passageOhneSchrift(ab.keys)}`, mesure)
+        : r("MISSING REASON", PASS, s.text, `G0 : sans « ${feld} », l'écriture passe`, mesure);
       // Le désaccord registre/code n'est établi que si le refus PARLE du
       // motif. Sur 154 échecs, 32 le faisaient (« Grund ist Pflicht ») et
       // restent rouges ; les 122 autres disaient « Antrag nicht gefunden ».
@@ -503,7 +576,7 @@ export const PRUEFER = {
         : r("AUDIT", NS, s.text, "refus attendu sans trace « zugriff_verweigert » : le refus vient d'une règle de la porte, pas de la garde", mesure);
     }
     const wer = k.param("AUDIT").akteur || k.akteur.name;
-    const treffer = neu.filter((e) => e.akteur === wer);
+    const treffer = neu.filter((e) => personeDesLibelles(e.akteur, wer));
     if (!neu.length) return r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure);
     if (!treffer.length) return r("AUDIT", FAIL, s.text, `aucune entrée au nom de « ${wer} » (vus : ${[...new Set(neu.map((e) => e.akteur))].join(", ")})`, mesure);
     const grund = (k.geste.eingabe || {}).grund;
@@ -519,7 +592,7 @@ export const PRUEFER = {
     const rien = s.code === "N0" ? null : ohneWirkung(k);
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
-    const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel })) };
+    const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel, ...(n.wieder ? { wieder: true } : {}) })) };
     if (s.code === "N0") return neu.length ? r("NOTIFICATION", FAIL, s.text, `N0 affirmé, mais ${neu.length} avis partent`, mesure)
       : r("NOTIFICATION", PASS, s.text, "N0 : aucun avis ne part", mesure);
     if (s.code) return r("NOTIFICATION", NS, s.text, `code ${s.code} : essai propre au code à écrire`, mesure);
@@ -581,7 +654,19 @@ export const PRUEFER = {
     // remis. La trace que le Rückweg garde exprès (corbeille, n°430 ; la
     // décision reprise, `gepruefetZurueck`) n'est pas un écart. Sans lecteur,
     // on retombe sur le footprint du magasin, plus strict.
-    const lesen = (k.geste.lesen || []).filter((l) => LESER[l.schirm] && l.zustand !== "absent");
+    // CORRECTIF ⑦ (15.10.2026) — UN FILTRE SILENCIEUX EST PIRE QU'UN ROUGE.
+    // `LESER` est indexé par la CLEF de l'écran (sept lecteurs : plan,
+    // bestaetigung, wochenplan, durchfuehrung, buero, lohn-monat, vorschuss),
+    // et le geste nomme souvent autre chose : le TITRE affiché
+    // (« Leistungsnachweise »), un écran sans lecteur, ou le même mot dans une
+    // autre écriture. La ligne d'avant les écartait SANS LE DIRE, puis la
+    // règle stricte du magasin s'appliquait à une trace que le Rückweg garde
+    // EXPRÈS — et le contrôle rougissait pour une mesure qu'il venait de
+    // perdre. Mesuré sur tout le Drehbuch : 1 126 lectures ont un lecteur,
+    // 12 218 étaient écartées en silence.
+    const lesbar = (k.geste.lesen || []).filter((l) => l.zustand !== "absent");
+    const lesen = lesbar.filter((l) => LESER[l.schirm]);
+    const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm]).map((l) => l.schirm))];
     const ab = abweichung(k.vor, zurueck, { mitMeldungen: false });
     const mesure = { tor: inverse, ergebnis: h.ergebnis, motif: h.motif, magasin: ab.keys, details: ab.details };
     if (h.ergebnis !== "ok") { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `${inverse} refuse : ${h.motif}`, mesure); }
@@ -596,8 +681,21 @@ export const PRUEFER = {
       return r("RÜCKWEG", PASS, s.text, `${inverse} remet ce que les ${lesen.length} lecteur(s) relisaient avant${ab.keys.length ? ` (le magasin garde une trace dans ${ab.keys.join(", ")})` : ""}`, mesure);
     }
     await zustandSetzen(k.nach);
-    if (ab.keys.length) return r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure);
-    return r("RÜCKWEG", PASS, s.text, `${inverse} remet l'état d'avant`, mesure);
+    mesure.ohneLeser = ohneLeser;
+    // SANS AUCUN LECTEUR, le repli sur le magasin est plus strict que l'écran,
+    // et il ne sait pas distinguer la trace que le Rückweg garde exprès. Le
+    // dire est la différence entre une mesure et une accusation.
+    const perdu = ohneLeser.length
+      ? ` — et le banc n'a AUCUN lecteur pour ${ohneLeser.map((x) => `« ${x} »`).join(", ")},`
+        + " donc l'état se juge au magasin, plus strict que l'écran :"
+        + " une trace que le Rückweg garde exprès y compte comme un écart"
+      : "";
+    // La phrase d'origine ne bouge PAS quand rien n'a été perdu : un relevé
+    // se relit, et changer un mot sans changer un fait coûte à qui le relit.
+    if (ab.keys.length) return ohneLeser.length
+      ? r("RÜCKWEG", NS, s.text, `${inverse} ne remet pas l'état du magasin : ${ab.details.join(" ; ")}${perdu}`, mesure)
+      : r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure);
+    return r("RÜCKWEG", PASS, s.text, `${inverse} remet l'état d'avant${ohneLeser.length ? ` (jugé au magasin : aucun lecteur pour ${ohneLeser.join(", ")})` : ""}`, mesure);
   },
 };
 

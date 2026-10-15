@@ -21,7 +21,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { weltJ0, gesteSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
-import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
+import { zustandSetzen, zustandNehmen, neueMeldungen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { ESSAI_KEY, ESSAI_BEREICH } from "./fixtures/falsche-tore.js";
 
 const TAG = "2026-11-26";
@@ -335,5 +335,361 @@ describe("LAUF 4 · le joueur devant l'injouable", () => {
       torDatei: null, eingabe: { maId: "m05", baustelle: "B02", antwort: "bestaetigt" } }));
     expect(z.verdict).toBe("MONDE");
     expect(z.motif).toMatch(/n'existe pas au plan|aucune Schicht/);
+  });
+});
+
+// ------------------------------------------------------------
+//  LE RELEVÉ EST TROP PAUVRE POUR REJUGER CE QU'IL A MESURÉ
+//  (15.10.2026, après le rejeu des 28 jours — correctif ②)
+// ------------------------------------------------------------
+//  Deux pertes, une seule cause, trouvées par deux lots qui ne se parlaient
+//  pas : M4 cherchait à distinguer « la porte a REFUSÉ » de « la porte a
+//  SAUTÉ » et n'a trouvé dans `ergebnis` ni le retour ni `anzahl` ni
+//  `uebersprungen` ; K12 cherchait la forme de l'appel et n'a trouvé dans
+//  `gespielt.eingabe` qu'une EMPREINTE — « bb53ad5b8dac ».
+//
+//  Conséquence : aucune de ces deux questions ne peut se rejuger sur preuve.
+//  Il faut rejouer. Le faux vert de `zurueckziehenAlle` — « ok » avec
+//  { entfernt: 0 }, c'est-à-dire rien retiré — est invisible dans le relevé
+//  qui l'a pourtant produit.
+//
+//  L'empreinte a une raison (dire si une preuve est périmée) et elle RESTE :
+//  on AJOUTE le brut à côté, borné, on ne remplace rien.
+//
+//  Et le brut, pas un drapeau « sauté » : un drapeau demande à l'instrument
+//  de JUGER au moment où il mesure, et c'est ce que cette nuit a payé trois
+//  fois. Le retour brut ne juge rien et se relit dans six mois.
+// ------------------------------------------------------------
+describe("LAUF 4 · le relevé doit pouvoir se relire", () => {
+  it("① la preuve garde CE QUE LA PORTE A RENDU, et pas seulement « ok »", async () => {
+    const z = await spiel(geste({ nom: "rueck", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    expect(z.ergebnis.erhalten).toBe("ok");
+    // Sans ceci, « ok » et « ok mais je n'ai rien fait » sont le même mot.
+    expect(z.ergebnis).toHaveProperty("rueckgabe");
+    expect(z.ergebnis.rueckgabe).not.toBeUndefined();
+  });
+
+  it("② la preuve garde L'ENTRÉE, à côté de son empreinte et non à sa place", async () => {
+    const z = await spiel(geste({ nom: "ein", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    // L'empreinte reste : elle sert à dire qu'une preuve est périmée.
+    expect(z.gespielt.eingabe).toMatch(/^[0-9a-f]{8,}$/);
+    // Et le brut est là, lisible, pour rejuger la FORME de l'appel.
+    expect(z.gespielt.eingabeRoh).toMatchObject({ satzId: "ein", maId: "m01" });
+  });
+
+  it("③ une entrée ou un retour énormes ne font pas enfler la preuve", async () => {
+    const enorme = { satzId: "gross", maId: "m01", datum: TAG, grund: "x",
+      text: "x".repeat(50000), liste: Array.from({ length: 2000 }, (_, i) => ({ i, nom: `n${i}` })) };
+    const z = await spiel(geste({ nom: "gross", tor: "essaiRepository.schreiben",
+      kontrollen: ["GOOD ACTOR"], eingabe: enorme }));
+    const brut = JSON.stringify(z.gespielt.eingabeRoh);
+    expect(brut.length).toBeLessThan(2500);
+    // Borné, mais pas muet : il doit DIRE qu'il a été coupé, sinon un
+    // lecteur croira que le geste ne portait que cela.
+    expect(brut).toMatch(/coupé|gekürzt|…/);
+    expect(JSON.stringify(z.ergebnis.rueckgabe || "").length).toBeLessThan(2500);
+  });
+
+  it("④ l'empreinte garde sa vertu : deux entrées différentes ne la partagent pas", async () => {
+    const a = await spiel(geste({ nom: "e1", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    const b = await spiel(geste({ nom: "e2", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"],
+      eingabe: { satzId: "e2", maId: "m02", datum: TAG, text: "autre", grund: "autre" } }));
+    expect(a.gespielt.eingabe).not.toBe(b.gespielt.eingabe);
+    expect(a.gespielt.eingabeRoh).not.toEqual(b.gespielt.eingabeRoh);
+  });
+});
+
+// ------------------------------------------------------------
+//  L'ASYMÉTRIE DU BANC, ET LE NOM QU'IL CHERCHAIT MAL
+//  (15.10.2026 — correctifs ③ et M4-AUDIT:78)
+// ------------------------------------------------------------
+//  ③ Un vert qui affirme un REFUS vérifie TOUJOURS que rien n'a bougé
+//  (`:282`, `:306`). Un vert qui affirme que L'ÉCRITURE PASSE ne consulte
+//  JAMAIS `geschrieben` : il est accordé sur la seule foi de « la porte n'a
+//  pas levé ». `mesure.geschrieben` est écrit sur les quatre lignes de preuve
+//  et aucune ne le lit. Sur les 28 jours : 359 verts du passage, 84 sans
+//  aucune écriture vue, 63 sur des portes d'ÉTAT après retrait des portes
+//  d'avis — que `mitMeldungen: false` rend aveugles par construction.
+//
+//  Le verdict juste n'est pas un rouge : le registre affirme « l'écriture
+//  passe encore », et si rien n'a été écrit l'affirmation n'est NI CONFIRMÉE
+//  NI DÉMENTIE. Le banc tient déjà ce raisonnement dans l'autre sens à
+//  `:376`. On ne crée pas une règle : on l'applique là où elle manque.
+//
+//  M4-AUDIT:78 — `treffer` comparait `e.akteur === wer` sur la chaîne brute.
+//  Le banc cherche sous le LIBELLÉ (« VT2609 Projektmanager · Ruben Alt ») et
+//  le journal porte le NOM (« Ruben Alt ») : 92 rouges du banc sur les 28
+//  jours. La comparaison passe à `gleicherName`, l'autorité de la maison, et
+//  le libellé est réduit à sa personne DES DEUX CÔTÉS — jamais d'un seul,
+//  sinon on invente des égalités ailleurs. Deux cas restent rouges et le
+//  doivent : le journal y enregistre un RÔLE là où il doit enregistrer une
+//  personne.
+// ------------------------------------------------------------
+describe("LAUF 4 · le banc doit s'appliquer sa règle dans les deux sens", () => {
+  it("① la règle du passage : rien d'écrit, donc on s'abstient — et elle DIT sa borne", async () => {
+    const { passageOhneSchrift } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    const motif = passageOhneSchrift([]);
+    expect(motif).toBeTruthy();
+    expect(motif).toMatch(/ni confirmé[e]? ni démenti[e]?/);
+    // Une abstention qui tait sa limite se lit comme un constat : `abweichung`
+    // est appelé avec `mitMeldungen: false`, donc une porte dont le seul effet
+    // est un avis a un relevé vide par construction (21 des 84 cas mesurés).
+    expect(motif).toMatch(/mitMeldungen/);
+  });
+
+  it("② et le vert tient dès qu'une seule clef a bougé : on n'éteint pas les vrais verts", async () => {
+    const { passageOhneSchrift } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    expect(passageOhneSchrift(["state:lauf4_essai"])).toBeNull();
+    expect(passageOhneSchrift(["a", "b"])).toBeNull();
+  });
+
+  it("②b les quatre contrôles du passage passent par cette maison, et non chacun par la sienne", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync("scripts/v10/lauf4/banc/pruefer.mjs", "utf8");
+    // Une règle écrite quatre fois diverge quatre fois : c'est la dette que
+    // ce fichier porte déjà ailleurs, et qu'on n'ajoute pas ici.
+    // Pour CHAQUE occurrence des quatre codes, le premier `PASS` qui suit
+    // doit être précédé d'un passage par la règle. C'est la formulation
+    // exacte de ce qu'on veut : aucun vert du passage accordé sans elle.
+    for (const code of ["W3", "V1", "M2", "G0"]) {
+      const re = new RegExp(`s\\.code === "${code}"`, "g");
+      let t; let n = 0;
+      while ((t = re.exec(src))) {
+        n++;
+        const apres = src.slice(t.index);
+        const jusquAuVert = apres.slice(0, apres.indexOf(", PASS,"));
+        expect(jusquAuVert, `${code} (occurrence ${n}) accorde un vert sans passer par la règle`)
+          .toMatch(/passageOhneSchrift/);
+      }
+      expect(n, `aucune branche ${code}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("③ « VT2609 Projektmanager · Ruben Alt » et « Ruben Alt » sont le même homme", async () => {
+    const { personeDesLibelles } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    expect(personeDesLibelles("VT2609 Projektmanager · Ruben Alt", "Ruben Alt")).toBe(true);
+    expect(personeDesLibelles("VT2609 Lohn · Sabine Krug", "  sabine   krug ")).toBe(true);
+  });
+
+  it("④ et « Dennis Baum » n'est PAS « Fuhrpark-Manager » : ces deux rouges restent", async () => {
+    const { personeDesLibelles } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    // Le journal y enregistre un RÔLE là où il doit enregistrer une personne.
+    // Les absorber serait éteindre le défaut au lieu de le montrer.
+    expect(personeDesLibelles("VT2609 Fuhrpark · Dennis Baum", "Fuhrpark-Manager")).toBe(false);
+    expect(personeDesLibelles("VT2609 qm · p-rolle-qm", "Qualitätsmanagement VT2609")).toBe(false);
+  });
+});
+
+// ============================================================
+//  CORRECTIF ⑤ · UNE CLOCHE RÉÉMISE SOUS LE MÊME ID SONNE QUAND MÊME.
+//
+//  Mesuré le 15.10 sur mon propre relevé : le 28.11,
+//  `lnPostfachRepository.erwartungZuruecknehmen` a fait passer le titre de la
+//  cloche des cinq profils de la vue ln de « Erwartung bestätigt » à
+//  « Erwartung zurückgenommen », et mon contrôle NOTIFICATION a écrit
+//  « aucun avis n'est parti ». La maison réutilise l'id EXPRÈS
+//  (`ln-erwartung:<sid>:<rôle>`, postfachRepository.js:315 et :359) : une
+//  cloche par Schicht et par rôle, qui porte la dernière décision.
+//
+//  CES TÉMOINS JOUENT LA VRAIE PORTE D'AVIS (`notificationsRepository.sende`),
+//  pas une imitation : c'est elle qui décide ce que l'id veut dire.
+// ============================================================
+describe("correctif ⑤ — l'avis réémis sous un id déjà pris", () => {
+  it("réémis AVEC un autre contenu : il est compté, et le relevé dit qu'il est réémis", async () => {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    const id = "ln-erwartung:essai-k2:lnb";
+    await notificationsRepository.sende({ an: "dispo:lnb", id, typ: "ln_erwartung_bestaetigt",
+      titel: "Erwartung bestätigt", text: "…", prioritaet: "normal" });
+    const vor = await zustandNehmen();
+    await notificationsRepository.sende({ an: "dispo:lnb", id, typ: "ln_erwartung_zurueckgenommen",
+      titel: "Erwartung zurückgenommen", text: "…", prioritaet: "normal" });
+    const neu = neueMeldungen(vor, await zustandNehmen()).filter((n) => n.id === id);
+    // CE QUE CELA REMPLACE : [] — « aucun avis n'est parti », la cloche ayant sonné.
+    expect(neu).toHaveLength(1);
+    expect(neu[0].titel).toBe("Erwartung zurückgenommen");
+    expect(neu[0].wieder).toBe(true);
+  });
+
+  it("réémis À L'IDENTIQUE : rien n'est compté, parce que la maison n'a rien touché", async () => {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    const id = "ln-erwartung:essai-k2-bis:lnb";
+    const avis = { an: "dispo:lnb", id, typ: "ln_erwartung_bestaetigt",
+      titel: "Erwartung bestätigt", text: "…", prioritaet: "normal" };
+    await notificationsRepository.sende(avis);
+    const vor = await zustandNehmen();
+    await notificationsRepository.sende({ ...avis });
+    expect(neueMeldungen(vor, await zustandNehmen()).filter((n) => n.id === id)).toHaveLength(0);
+  });
+
+  it("un id neuf reste un avis neuf, sans la marque de réémission", async () => {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    const vor = await zustandNehmen();
+    const id = "ln-erwartung:essai-k2-neuf:lnb";
+    await notificationsRepository.sende({ an: "dispo:lnb", id, typ: "x", titel: "Neuf", text: "…" });
+    const neu = neueMeldungen(vor, await zustandNehmen()).filter((n) => n.id === id);
+    expect(neu).toHaveLength(1);
+    expect(neu[0].wieder).toBeUndefined();
+  });
+});
+
+// ============================================================
+//  LES REMÈDES DE COÛT DU BAC À SABLE, ET LEURS GARDES (15.10.2026).
+//
+//  Venus de `claude/lauf4-banc-fini-105` (`e21c9c866`), repris ici avec deux
+//  amendements. Un remède de coût qui change un jugement n'est pas un remède :
+//  ces témoins tiennent ce qui ne doit pas changer.
+// ============================================================
+describe("le bac à sable rendu moins cher rend la même chose", () => {
+  it("la copie : cycles gardés, fonction et symbole LÈVENT comme avant", async () => {
+    const { tiefeKopie } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const a = { n: 1 }; a.moi = a; a.liste = [a, { x: a }];
+    const c = tiefeKopie(a);
+    // Sans la carte `vu`, ceci déborderait la pile : un rouge FABRIQUÉ.
+    expect(c.moi).toBe(c);
+    expect(c.liste[0]).toBe(c);
+    expect(c.liste[1].x).toBe(c);
+    // La garde de `structuredClone` n'est pas désarmée : un monde impossible
+    // se dit tout de suite au lieu de traverser le banc en silence.
+    expect(() => tiefeKopie({ f: () => 1 })).toThrow();
+    expect(() => tiefeKopie({ s: Symbol("x") })).toThrow();
+  });
+
+  it("la copie : l'immuable est partagé, le mutable ne l'est jamais", async () => {
+    const { tiefeKopie } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const texte = "data:application/pdf;base64,JVBERi0xLjQ=";
+    const x = { texte, objet: { a: 1 }, tab: [{ b: 2 }], date: new Date("2026-11-26T12:30:00Z") };
+    const c = tiefeKopie(x);
+    expect(c.texte).toBe(texte);          // une chaîne est immuable : la partager est sûr
+    expect(c.objet).not.toBe(x.objet);
+    expect(c.tab[0]).not.toBe(x.tab[0]);
+    expect(c.date).not.toBe(x.date);
+    expect(c.date.getTime()).toBe(x.date.getTime());
+    expect(c).toEqual(structuredClone(x));
+  });
+
+  it("le pré-contrôle d'identifiant ne change AUCUN jugement de `kanonisch`", async () => {
+    const { kanonisch } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    // Ce qui était un id le reste…
+    expect(kanonisch("3739c241-d11a-4a3f-93c1-451f0339e24f")).toBe("<id>");
+    expect(kanonisch("s1-mwx32u80-8-oeucvl")).toBe("<id>");
+    expect(kanonisch("nx-1764140700000-ab12cd")).toBe("<id>");
+    // …et ce qui n'en était pas non plus, y compris la pièce de 1,68 Mo dont
+    // le « : » du quatrième caractère suffit désormais à trancher.
+    expect(kanonisch("data:application/pdf;base64,JVBERi0xLjQ=")).toBe("data:application/pdf;base64,JVBERi0xLjQ=");
+    expect(kanonisch("VT2609-U01 Mannheim")).toBe("VT2609-U01 Mannheim");
+    expect(kanonisch("file:doku-y2ucblv")).toBe("file:doku-y2ucblv");
+  });
+
+  it("AMENDEMENT : l'empreinte mémoïsée rend son invariant EXIGIBLE, pas supposé", async () => {
+    const { fussabdruck } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const z = { mem: { "state:x": { a: 1 } }, meldungen: [] };
+    const un = fussabdruck(z);
+    expect(un["state:x"]).toBeTruthy();
+    // CE QUE CELA REMPLACE : l'écriture passait, et la seconde empreinte
+    // rendait la PÉRIMÉE — le banc disait « rien n'a bougé » sur un monde qui
+    // avait bougé. Un faux vert silencieux, sur la garde qui sert à les
+    // attraper. Désormais le monde pris est gelé en surface : ça LÈVE.
+    expect(() => { z.mem["state:neuf"] = { b: 2 }; }).toThrow(TypeError);
+    expect(() => { z.mem["state:x"] = { a: 9 }; }).toThrow(TypeError);
+    expect(() => { delete z.mem["state:x"]; }).toThrow(TypeError);
+    // Et un monde MODIFIÉ est un objet NEUF : son empreinte diffère.
+    const neuf = { mem: { ...z.mem, "state:x": { a: 2 } }, meldungen: [] };
+    expect(fussabdruck(neuf)["state:x"]).not.toBe(un["state:x"]);
+  });
+});
+
+// ============================================================
+//  CORRECTIF ⑦ — UN FILTRE SILENCIEUX EST PIRE QU'UN ROUGE.
+//
+//  `LESER` est indexé par la CLEF de l'écran (sept lecteurs) ; le geste nomme
+//  souvent autre chose. La ligne d'avant écartait ces lectures SANS LE DIRE,
+//  puis la règle stricte du magasin s'appliquait à une trace que le Rückweg
+//  garde EXPRÈS. Mesuré : 1 126 lectures ont un lecteur, 12 218 étaient
+//  écartées en silence.
+// ============================================================
+describe("correctif ⑦ — la lecture écartée se DIT", () => {
+  it("la liste des écrans sans lecteur se calcule, et « absent » reste hors du compte", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const lesen = [
+      { schirm: "plan" }, { schirm: "Leistungsnachweise" }, { schirm: "lohnmonat" },
+      { schirm: "ln", zustand: "absent" },
+    ];
+    const lesbar = lesen.filter((l) => l.zustand !== "absent");
+    const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm]).map((l) => l.schirm))];
+    // « plan » a son lecteur ; les deux autres NON, et il faut le dire.
+    expect(ohneLeser).toEqual(["Leistungsnachweise", "lohnmonat"]);
+    // Une lecture déclarée « absent » n'entre pas dans le compte : le geste
+    // dit lui-même qu'il n'y a rien à relire.
+    expect(ohneLeser).not.toContain("ln");
+  });
+
+  it("LE TÉMOIN QUI MORD : le contrôle NOMME ce qu'il a perdu avant de juger au magasin", async () => {
+    const { readFileSync } = await import("node:fs");
+    const txt = readFileSync("scripts/v10/lauf4/banc/pruefer.mjs", "utf8");
+    // Le filtre ne doit plus jeter en silence : la liste perdue est calculée…
+    expect(txt).toContain("const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm])");
+    // …portée dans la mesure, pour qu'un relevé la garde…
+    expect(txt).toContain("mesure.ohneLeser = ohneLeser;");
+    // …et dite dans le motif, avec le nom des écrans.
+    expect(txt).toContain("le banc n'a AUCUN lecteur pour");
+    // Et un rouge jugé au magasin SANS lecteur devient une abstention, jamais
+    // une accusation : c'est la bascule que ce correctif tient.
+    expect(txt).toContain('? r("RÜCKWEG", NS, s.text, `${inverse} ne remet pas l\'état du magasin');
+    // Et la phrase d'origine reste INTACTE quand rien n'a été perdu.
+    expect(txt).toContain('`${inverse} ne remet pas l\'état d\'avant : ${ab.details.join(" ; ")}`');
+  });
+
+  it("les deux VRAIS homonymes sont nommés, et PAS devinés", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    // Mesuré sur tout le Drehbuch : « lohnmonat » (369 lectures) et
+    // « Wochenplan » (8) sont le même mot qu'une clef, dans une autre
+    // écriture. On ne les ALIASE PAS ici : rapprocher un libellé d'une clef
+    // par ressemblance est exactement le piège de la table `--banc-anker`,
+    // où « plan » désigne deux écrans différents. Le banc DIT qu'il n'a pas
+    // de lecteur ; c'est à l'écrivain du geste de nommer la clef.
+    expect(LESER["lohn-monat"]).toBeTypeOf("function");
+    expect(LESER.wochenplan).toBeTypeOf("function");
+    expect(LESER.lohnmonat).toBeUndefined();
+    expect(LESER.Wochenplan).toBeUndefined();
+  });
+});
+
+// ============================================================
+//  LE PIÈGE SYMÉTRIQUE, RENDU VISIBLE PAR D3 (15.10.2026).
+//
+//  Sa mise en garde est juste et je la garde telle quelle : en rendant
+//  visible « cloche REMPLACÉE », un correctif maladroit pourrait rendre
+//  invisible « AUCUNE cloche » — et cacher de vrais défauts au lieu d'en
+//  inventer. Les deux cas doivent rester DEUX.
+// ============================================================
+describe("les deux cas restent deux : une absence n'est pas un envoi", () => {
+  it("aucune cloche : rien n'est compté, le manque reste un manque", async () => {
+    const { neueMeldungen } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const avis = { id: "x:1", an: "dispo:lnb", typ: "a", titel: "T", created_at: "2026-11-26T08:00:00.000Z" };
+    // Le monde ne bouge pas : la porte n'a sonné nulle part.
+    expect(neueMeldungen({ meldungen: [avis] }, { meldungen: [avis] })).toEqual([]);
+    // Et un monde vide des deux côtés ne fabrique rien non plus.
+    expect(neueMeldungen({ meldungen: [] }, { meldungen: [] })).toEqual([]);
+    // C'est ce vide que NOTIFICATION lit comme « aucun avis n'est parti » :
+    // le manque reste visible, et il doit le rester.
+  });
+
+  it("cloche remplacée : comptée, et marquée comme réémise", async () => {
+    const { neueMeldungen } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const vieux = { id: "x:1", an: "dispo:lnb", typ: "a", titel: "Avant", created_at: "2026-11-26T08:00:00.000Z" };
+    const neuf = { ...vieux, typ: "b", titel: "Après", created_at: "2026-11-26T09:00:00.000Z" };
+    const r = neueMeldungen({ meldungen: [vieux] }, { meldungen: [neuf] });
+    expect(r).toHaveLength(1);
+    expect(r[0].wieder).toBe(true);
+  });
+
+  it("LA DATE SEULE NE FAIT PAS UN ENVOI : c'est la règle de l'app, pas la mienne", async () => {
+    const { neueMeldungen } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const vieux = { id: "x:1", an: "dispo:lnb", typ: "a", titel: "T", created_at: "2026-11-26T08:00:00.000Z" };
+    // `meldungUnveraendert` exclut `created_at` et rien d'autre
+    // (notifications/repository.js:318). Le banc suit cette exclusion-là,
+    // parce que c'est elle que `sende` consulte.
+    expect(neueMeldungen({ meldungen: [vieux] }, { meldungen: [{ ...vieux, created_at: "2026-12-01T00:00:00.000Z" }] }))
+      .toEqual([]);
   });
 });

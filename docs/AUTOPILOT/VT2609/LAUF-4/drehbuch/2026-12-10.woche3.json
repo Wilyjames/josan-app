@@ -735,7 +735,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "lohn › buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "bk-gitter"
     },
     {
@@ -3028,7 +3028,7 @@
     "sprache": "de",
     "eintritt": "2026-12-14",
     "start": "Pirmasenser Str. 12, 67655 Kaiserslautern",
-    "email": "vt2609.m16@josan-test.invalid"
+    "email": "p-vt2609-m16@josan-test.invalid"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5564,14 +5564,14 @@
    "tor": null,
    "eingabe": {
     "ansicht": "Mein Konto › Team & Rollen",
-    "suche": "vt2609.m16@josan-test.invalid"
+    "suche": "p-vt2609-m16@josan-test.invalid"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "compte",
-      "wert": "aucun pour vt2609.m16@josan-test.invalid"
+      "wert": "aucun pour p-vt2609-m16@josan-test.invalid"
      },
      {
       "was": "fiche Stammdaten",

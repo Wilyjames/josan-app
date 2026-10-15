@@ -40,24 +40,148 @@ import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } 
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
-import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
+import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
+  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
+import { ankerImCode } from "./ankren-im-code.mjs";
 import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
 import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
-const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto"]);
+const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt"]);
 export const statutVonUrsache = (u) => (BLOCKIEREND.has(u) ? "BLOCKED" : "FAIL");
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * LA PORTE D, ET SA SEULE LOI : ZÉRO RECETTE D'ÉCRAN SANS GESTE.
+ *
+ * Un PASS d'écran dit « le geste a été joué et son effet relu ». Il faut donc
+ * qu'une TRACE MESURÉE dise que quelque chose s'est passé, et il y en a deux,
+ * pas trois :
+ *   · un pas qui AGIT a été joué (`schreibt`, schritte.mjs) ; ou
+ *   · une écriture a été vue sur le fil pendant ce geste (`schreibungen`) —
+ *     c'est la trace des portes qui partent au MONTAGE du composant, sans
+ *     bouton (`useEffect`), dont le catalogue compte huit gabarits justes
+ *     (`tor-kanalRepository-alsGelesen`, `rz-verwaltung-dokumenttypen-montage`,
+ *     …) : leur geste est l'arrivée, et c'est l'app qui écrit.
+ * Ni l'un ni l'autre : le statut n'est PAS PASS. La cause est `rezept` (donc
+ * BLOCKED, et classe I : l'instrument, jamais l'app), et le motif nomme le
+ * gabarit, parce qu'un PASS ici prouverait l'ARRIVÉE à un écran et non le
+ * geste — et `beweisZeile` pose les `be` de `deckt` sur un PASS.
+ *
+ * Trois cas ne sont pas concernés, et ce n'est pas une indulgence :
+ *   · une LECTURE (`tor` nul) : sa preuve est la valeur relue, pas une
+ *     écriture ; elle n'a par dessein aucun pas qui agit ;
+ *   · un ESSAI INTERDIT (`erwartet.ergebnis === "refus"`) : sa preuve est le
+ *     refus, et l'écriture qui n'a PAS eu lieu est justement ce qu'il montre ;
+ *   · le jeu À BLANC (`trocken`) : il ne touche rien par construction, et son
+ *     statut vert est ANKER_OK, qui ne pose aucune couverture.
+ * UNE LIMITE MESURÉE, ÉCRITE ICI PLUTÔT QUE CONTOURNÉE D'AVANCE. Une porte que
+ * l'app déclare elle-même en lecture (`nurLesen`, src/modules/chat/
+ * repository.js:1141) ne peut pas montrer d'écriture par définition. Des 34
+ * gestes que ce juge compte, trois sont dans ce cas
+ * (`chatRepository.abteilungPosteingang`) — et le relevé de K4 sur cette porte
+ * dit qu'elle ÉCRIT pourtant, au premier passage : elle répare l'index des
+ * fils (`state:chatindex`) et pose sa ligne de Verlauf, « un second passage ne
+ * répare plus ». Donc : au premier jeu réel la trace sera là et le PASS sera
+ * mérité ; sur un REJEU, index déjà réparé, cette loi rendra BLOCKED de cause
+ * `rezept`, classe I — ce qui est une phrase VRAIE sur ce qui a été mesuré, et
+ * jamais une accusation contre l'app. Si ce cas se présente au jeu, la loi doit
+ * gagner son exception dans la forme que l'app dicte (sa propre liste
+ * `nurLesen`), et la preuve devient alors la VALEUR RELUE, comme pour une
+ * lecture. On ne la bâtit pas avant de l'avoir vue : ce serait un trou ouvert
+ * sur une supposition.
+ * PURE.
+ */
+/**
+ * LE TÉMOIN WEBCRYPTO, posé dans la page et jamais supposé (méthode de D1, et
+ * sa phrase est la règle : « une garde désarmée passe aussi bien qu'une garde
+ * qui tient »).
+ *
+ * POURQUOI ICI. L'app calcule des empreintes dans le navigateur ; sans
+ * `crypto.subtle` l'empreinte vaut `null`, « et `null` ne se compare à rien :
+ * la porte dépose comme avant ». Une garde désarmée ne rougit pas — elle
+ * ACCEPTE —, donc le danger n'est pas un faux vert sur un refus mais un FAUX
+ * ACQUIS : un « ok » obtenu parce que la garde dormait, et il ne laisse aucune
+ * question à poser.
+ *
+ * ET LE PIÈGE EST PRÉCISÉMENT CHEZ MOI : `crypto.subtle` n'existe QUE dans un
+ * contexte sûr, et mon adresse de jeu est `http://lauf4.staging.localhost:4609`.
+ * Les sous-domaines de `localhost` sont tenus pour sûrs par Chrome, donc le
+ * témoin devrait dire oui — mais c'est exactement le genre de « devrait » qui
+ * se mesure au lieu de se croire.
+ *
+ * Rend `true`, `false`, ou `null` quand la page ne sait pas répondre (la
+ * doublure, par exemple) : un `null` ne reproche rien, seul un `false` parle.
+ */
+export async function webcryptoBefund(page) {
+  try {
+    const r = await page.evaluate(() => !!(typeof crypto !== "undefined" && crypto && crypto.subtle));
+    return typeof r === "boolean" ? r : null;
+  } catch { return null; }
+}
+
+/** Les lignes du journal qui disent qu'un avis n'a atteint personne. */
+export const AVIS_OHNE = /\[notif\] ohne Empf/;
+
+/**
+ * LE MONDE A-T-IL PERDU DES AVIS PENDANT CE GESTE ? (15.10.2026, sur le relevé
+ * de la fenêtre M4.) Le module des avis crie `[notif] ohne Empfänger:` quand
+ * `n.an` est absent — `notifications/repository.js:1344` — et le code dit
+ * pourquoi c'est le pire cas : « elle est simplement livrée à personne […]
+ * tout paraît fonctionner ». M4 en a compté 0 le 26.11 puis 4 527, 5 037,
+ * 5 088, 5 166 et 7 187 selon le jour : une ACCUMULATION, pas un état.
+ *
+ * LA LOI, et elle est étroite exprès : un geste dont le contrôle est
+ * NOTIFICATION ne peut pas rendre un vert muet dans un monde qui perd ses avis
+ * pendant qu'il joue. Les autres gestes ne sont pas touchés — un avis perdu ne
+ * fausse pas un geste qui ne prouve rien sur les avis — mais le COMPTE est
+ * porté par toutes les lignes, pour que personne n'ait à me croire.
+ * Mesuré sur mon bloc des sept jours : 86 gestes portent ce contrôle (1 486
+ * sur la fenêtre), et 85 lisent un écran d'avis.
+ */
+export function geisterAvis(geste, notizen = []) {
+  const avis = (notizen || []).filter((n) => AVIS_OHNE.test(String((n && n.text) || n)));
+  if (!avis.length) return { anzahl: 0, fehler: null };
+  const prueft = ((geste && geste.kontrollen) || []).some((k) => /NOTIF/i.test(String(k)));
+  if (!prueft) return { anzahl: avis.length, fehler: null };
+  return {
+    anzahl: avis.length,
+    fehler: {
+      ursache: "welt", klasse: klasseVon("welt"),
+      grund: `le monde a perdu ${avis.length} avis pendant ce geste (« [notif] ohne Empfänger », notifications/repository.js:1344)`
+        + " : un contrôle NOTIFICATION ne se prouve pas dans un monde qui livre des avis à personne",
+    },
+  };
+}
+
+export function gesteBezeugt(geste, { schritte = null, schreibungen = null, trocken = false } = {}) {
+  const g = geste || {};
+  if (trocken) return { ok: true, art: "blanc", grund: "jeu à blanc : rien n'est touché, et son vert est ANKER_OK" };
+  if (g.tor === null || g.tor === undefined) return { ok: true, art: "lecture", grund: "lecture : sa preuve est la valeur relue" };
+  if (g.erwartet && g.erwartet.ergebnis === "refus") return { ok: true, art: "refus", grund: "essai interdit : sa preuve est le refus" };
+  const pas = Array.isArray(schritte) ? schritte : [];
+  if (pas.some(schreibt)) return { ok: true, art: "pas", grund: "un pas a agi dans l'app" };
+  const w = (schreibungen || []).length;
+  if (w) return { ok: true, art: "fil", grund: `aucun pas n'agit, mais ${w} écriture(s) mesurée(s) sur le fil : la porte part au montage` };
+  const familie = (g.rezept && g.rezept.familie) || "(aucune famille nommée)";
+  const arten = pas.map((x) => schrittArt(x) || "?").join("+") || "aucun pas";
+  return {
+    ok: false,
+    art: null,
+    grund: `recette sans geste : aucun pas n'agit (${arten}) et aucune écriture n'a été mesurée sur le fil pendant ce geste`
+      + ` — un PASS ici prouverait l'arrivée à l'écran, pas le geste. Le gabarit « ${familie} » doit nommer son pas qui agit ;`
+      + " si sa porte part au montage (useEffect, sans bouton), l'écriture doit se VOIR, et elle ne s'est pas vue.",
+  };
+}
 
 /**
  * Le joueur. Toutes ses dépendances au monde réel sont injectées, pour que
@@ -108,6 +232,7 @@ export class Spieler {
     // bloqué : le service worker fait partie de l'app qu'on mesure.
     this.kontextOpts = trocken ? { serviceWorkers: "block" } : {};
     this.netzHalt = null;                   // la raison pour laquelle le jeu à blanc a refusé de démarrer
+    this.kryptoHalt = null;                 // et celle pour laquelle un contexte sans WebCrypto n'est pas jouable
     this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k), kontextOpts: this.kontextOpts });
   }
 
@@ -116,7 +241,16 @@ export class Spieler {
     await context.addInitScript(ZAEHLER_QUELLE);
     await context.addInitScript(TOAST_QUELLE);
     await context.addInitScript(uhrQuelle(versatzFuer(this.uhr || `${new Date().toISOString().slice(0, 10)}T06:00`)));
-    context.__lauf4 = { konto, schreibungen: [], apikey: null, chunk: false, garde: false };
+    context.__lauf4 = { konto, schreibungen: [], notizen: [], apikey: null, chunk: false, garde: false };
+    // LE JOURNAL DU MONDE, écouté pour UNE phrase et comptée sous le geste en
+    // cours : « [notif] ohne Empfänger ». Rien d'autre n'est gardé — un journal
+    // entier porterait des valeurs, et ce n'est pas à moi de les écrire.
+    context.on("console", (msg) => {
+      try {
+        const t = typeof msg === "string" ? msg : (msg && typeof msg.text === "function" ? msg.text() : String((msg && msg.text) || ""));
+        if (AVIS_OHNE.test(t)) context.__lauf4.notizen.push({ text: t.slice(0, 120), geste: (this.imGange || {}).id || null });
+      } catch { /* message illisible : ignoré */ }
+    });
     // À BLANC, LA GARDE EST SUR LE RÉSEAU (mesure du lot M3, 12.10) : l'app
     // rejoue d'elle-même des écritures en se chargeant, que nul clic n'a
     // demandées. On les arrête du côté du navigateur, et on les compte.
@@ -191,6 +325,17 @@ export class Spieler {
       const a = await ankommen(e.page, this.basis, "/", { timeoutMs: this.ersteMs });
       if (!a.ok) return a;
       e.angekommen = true;
+      // LE TÉMOIN WEBCRYPTO, une fois par contexte, à l'arrivée. Un `false`
+      // arrête le geste au lieu de laisser passer un faux acquis : je ne sais
+      // PAS énumérer les portes dont l'empreinte décide, donc je ne peux pas
+      // trier les verdicts qu'il fausserait — et un doute qu'on ne peut pas
+      // borner se dit au lieu de se jouer.
+      e.webcrypto = await webcryptoBefund(e.page);
+      if (e.webcrypto === false) {
+        this.kryptoHalt = "la page n'a pas `crypto.subtle` : sans WebCrypto l'empreinte de l'app vaut `null`,"
+          + " `null` ne se compare à rien, et la porte dépose comme avant — tout « ok » obtenu ici serait un FAUX ACQUIS";
+        return { ok: false, ursache: "welt", grund: this.kryptoHalt };
+      }
     }
     const u = await uhrSetzen(e.page, g.uhr);
     if (!u || !u.ok) return { ok: false, ursache: "sitzung", grund: (u && u.grund) || "l'horloge n'a pas pu être posée" };
@@ -330,6 +475,16 @@ export class Spieler {
   }
 
   /** Un geste interdit : l'interface, puis la base. */
+  /**
+   * L'ancre d'action est-elle connue de la table du banc (K2) pour cet écran ?
+   * `null` quand la table n'est pas posée : on ne devine pas une absence.
+   */
+  ankerImBanc(g, anker) {
+    if (!this.bancAnker || !anker) return null;
+    const c = ankerGegenBanc(g, (g.rezept && g.rezept.schirm) || null, [anker], this.bancAnker);
+    return c.geprueft ? c.fehlend.length === 0 : null;
+  }
+
   async verbotSpielen(e, g) {
     const start = g.rezept && g.rezept.schirm;
     const z = await this.zumSchirm(e, start || null, g);
@@ -338,18 +493,56 @@ export class Spieler {
     try { anker = aktionsAnker(g, this.katalog, rezeptFuerGeste); }
     catch (err) { return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` }; }
     if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)" };
-    this.letzterAnker = anker;
-    const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
-    let ui;
+    // DEUX ANCRES POUR DEUX QUESTIONS, et c'est la réparation du relevé de CET
+    // du 15.10 : ce qui OFFRE l'action (le premier clic de la recette) décide
+    // de « absent » et de « gris » ; ce qui ÉCRIT (le dernier pas qui écrit)
+    // reste l'ancre de l'essai. Sans cette séparation, l'ancre d'écriture des
+    // gabarits « clic puis boîte de question » est le CHAMP d'une boîte
+    // fermée, introuvable sur l'écran, et le refus passait pour prouvé alors
+    // qu'il ne prouvait que la fermeture de la boîte.
+    const rezept = schritteFuer(g, this.katalog, rezeptFuerGeste);
+    const pas = ((rezept && rezept.schritte) || []).filter((x) => schrittArt(x) !== "geh");
+    const angebot = angebotsAnker(pas) || anker;
+    this.letzterAnker = angebot;
+    const aktion = await aktionLesen(e.page, angebot, { timeoutMs: Math.min(this.timeoutMs, 8000) });
+    let ui, frage = null, wiePortae = null;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
-      ui = uiUrteil({ schirm: true, aktion, geklickt: false });
+      // 15.10 : la table du code se lit sur le NOM que le geste désigne sans
+      // ambiguïté (`ankerName`) — un nom, ou un `[data-anker="x"]` seul. Un
+      // chemin sous filtre n'en a pas : on n'y confronte rien, parce que la
+      // question qu'il pose porte sur la portée et non sur l'existence.
+      const name = ankerName(angebot);
+      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker: angebot, imBanc: this.ankerImBanc(g, angebot), imCode: name ? ankerImCode(name) : null });
+      // LE TÉMOIN DE PORTÉE (15.10, seconde passe) : quand l'ancre est réelle
+      // mais visée sous un filtre de ligne, « rien trouvé » ne distingue pas le
+      // bouton RETIRÉ de la ligne ABSENTE. La page sait répondre si on lui pose
+      // les deux questions — l'ancre est-elle rendue ailleurs ? la famille du
+      // cadre existe-t-elle ? — et `portaeUrteil` ne conclut au refus PROUVÉ que
+      // dans le seul cas qui le mérite : des lignes rendues, aucune qui porte
+      // l'ancre. À blanc on ne lit rien : il n'y a pas de page à interroger.
+      const portae = ui.art === "aktion-fehlt-ankre-unter-filter" && !this.trocken ? portaeWaehler(angebot) : null;
+      if (portae) {
+        const zahl = async (sel) => { try { return (await e.page.evaluate(ankerInDerSeite, sel)).anzahl; } catch { return null; } };
+        const zahlAnker = await zahl(portae.ankerWaehler);
+        const zahlFamilie = portae.familie ? await zahl(portae.familie) : null;
+        if (zahlAnker !== null) { ui = portaeUrteil({ ...portae, zahlAnker, zahlFamilie }); portae.zahlAnker = zahlAnker; portae.zahlFamilie = zahlFamilie; }
+        wiePortae = portae;
+      }
     } else {
       await toastsHolen(e.page);
-      const schritte = schritteVon(g);
-      const r = schritte ? await this.schritteSpielen(e, g, schritte.filter((s) => schrittArt(s) !== "geh")) : await klicken(e.page, anker, { timeoutMs: this.timeoutMs });
+      const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
+      // UNE QUESTION OUVERTE SE RÉPOND (seite.mjs:842) : son « × » ANNULE la
+      // demande, donc la refermer reviendrait à ne jamais essayer d'écrire.
+      // `verbotSpielen` était le seul endroit de la maison à ne pas appliquer
+      // cette règle. Si la recette l'a déjà répondue, il ne reste aucune boîte
+      // et ce pas ne fait rien.
+      if (await frageOffen(e.page)) {
+        const b = await this.bestaetigen(e.page);
+        frage = { geantwortet: b.ok, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
+      }
       await warten(1500);
       const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
-      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif);
+      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif, { anker: angebot });
     }
     const noetig = basisNoetig(g);
     const basis = noetig ? await this.basisVersuch(e, g) : undefined;
@@ -357,10 +550,10 @@ export class Spieler {
       // À blanc, l'essai n'est pas joué : on dit ce que l'écran offre et la requête qui partirait.
       // Une ancre d'action absente n'est pas une faute à blanc : c'est le refus attendu.
       const v = { status: "ANKER_OK", klasse: null, grund: `interface : ${ui.art} (${ui.motif})${noetig ? ` ; base : ${basis.art} (${basis.motif})` : ""}` };
-      return { ok: true, verdikt: v, anker, verbot: { ui, basis: basis || null } };
+      return { ok: true, verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
     }
     const v = verbotVerdikt(ui, basis, { basisNoetig: noetig });
-    return { ok: v.status === "PASS", verdikt: v, anker, verbot: { ui, basis: basis || null } };
+    return { ok: v.status === "PASS", verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
   }
 
   /** Les lecteurs de `lesen`, chacun sous son profil. */
@@ -467,7 +660,7 @@ export class Spieler {
     // viennent les pas joués, et par quel chemin la porte a été atteinte
     // (`aufrufVon`, beweis.mjs). Posé au fil du geste et non reconstruit
     // après, pour qu'un geste arrêté en route dise quand même où il en était.
-    const wie = { quelle: null, gespielt: false, anker: null };
+    const wie = { quelle: null, gespielt: false, anker: null, angebot: null };
     const fertig = (r) => ({ dauer_s: Math.round((Date.now() - t0) / 100) / 10, modus: this.trocken ? "trocken" : "spiel", maschine: this.maschine, ...wie, ...r });
     if (g.ecran && g.ecran.spielbar === false) return fertig({ statut: "SKIP", grund: `non jouable à l'écran : ${g.ecran.motif}` });
     const konto = kontoPruefen(g.akteur.konto);
@@ -503,6 +696,7 @@ export class Spieler {
     try { e = kameraFolien(g) && !this.trocken ? await this.kameraOeffnen(g, konto) : await this.eintrag(konto); }
     catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message }); }
     this.schreibungenEinsammeln();      // ce qui précède ce geste ne lui appartient pas
+    this.notizenEinsammeln();           // et les avis perdus d'avant non plus
 
     const assertions = [];
     let lu = null, verbot = null, aktionsFehler = null, aktionsGelesen = [];
@@ -511,6 +705,10 @@ export class Spieler {
         const v = await this.verbotSpielen(e, g);
         verbot = v.verbot || null;
         if (v.anker) wie.anker = v.anker;
+        // ET L'ANCRE JUGÉE, à côté de l'ancre d'écriture : depuis le 15.10 ce
+        // ne sont plus la même, et une ligne de preuve qui ne dirait pas
+        // LAQUELLE a décidé de « absent » ne serait pas relisable.
+        if (v.angebot) wie.angebot = v.angebot;
         if (v.verdikt) {
           assertions.push({ ok: v.ok, phrase: `essai interdit : ${v.verdikt.grund}` });
           if (!v.ok) aktionsFehler = { ursache: v.verdikt.klasse === "I" ? "rezept" : "wert", klasse: v.verdikt.klasse, grund: v.verdikt.grund, statut: v.verdikt.status };
@@ -564,6 +762,17 @@ export class Spieler {
     const schreibungen = this.schreibungenEinsammeln();
     for (const k of new Set([konto, ...gelesen.map((x) => x.konto).filter(Boolean)])) await this.pool.sichern(k).catch(() => {});
 
+    // LA PORTE D : avant de rendre un PASS, le joueur exige la trace mesurée
+    // du geste. Un geste sans faute d'action mais sans trace n'est pas vert.
+    const bezeugt = gesteBezeugt(g, { schritte, schreibungen, trocken: this.trocken });
+    if (!aktionsFehler && !this.trocken && !bezeugt.ok)
+      aktionsFehler = { ursache: "rezept", klasse: "I", grund: bezeugt.grund };
+    // ET LE MONDE : un contrôle NOTIFICATION ne se prouve pas dans un monde qui
+    // perd ses avis pendant qu'on joue. Le compte est porté par TOUTES les
+    // lignes, la faute seulement par celles qui prouvent quelque chose sur les
+    // avis (`geisterAvis`).
+    const avis = geisterAvis(g, this.notizenEinsammeln());
+    if (!aktionsFehler && !this.trocken && avis.fehler) aktionsFehler = avis.fehler;
     let statut;
     if (this.trocken) statut = aktionsFehler ? (aktionsFehler.ursache === "objekt" ? "ANKER_FEHLT" : "BLOCKED") : "ANKER_OK";
     else statut = aktionsFehler ? (aktionsFehler.statut || statutVonUrsache(aktionsFehler.ursache)) : "PASS";
@@ -572,6 +781,8 @@ export class Spieler {
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
+      bezeugt: { art: bezeugt.art, grund: bezeugt.grund },
+      avis_ohne_empfaenger: avis.anzahl, webcrypto: e && "webcrypto" in e ? e.webcrypto : null,
       ...this.blindErklaeren(g),
     });
   }
@@ -595,6 +806,16 @@ export class Spieler {
   }
 
   /** Les écritures vues vers la base pendant le geste, tous contextes confondus (méthode et chemin seulement). */
+  /** Les avis perdus notés depuis le dernier geste, puis remis à zéro. */
+  notizenEinsammeln() {
+    const out = [];
+    for (const p of [...this.pool.offen.values()]) {
+      const n = (p.context.__lauf4 || {}).notizen;
+      if (n && n.length) { out.push(...n.map((x) => ({ konto: p.konto, ...x }))); n.length = 0; }
+    }
+    return out;
+  }
+
   schreibungenEinsammeln() {
     const out = this.sonderSchreibungen || [];
     this.sonderSchreibungen = [];

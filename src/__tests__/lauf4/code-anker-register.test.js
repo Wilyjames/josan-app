@@ -228,12 +228,13 @@ describe("LAUF 4 · une table gelée que l'arbre REND est une ancre", () => {
 
   it("⑮ la frontière tient : une table gelée que PERSONNE ne rend reste dehors", () => {
     // `REF_TABELLEN` (aufgabe.js:102-120) n'est lue que par `refTabelleInfo` ;
-    // aucune balise ne la consomme. Ses deux ancres qui ne sont posées nulle
-    // part ailleurs doivent rester hors du relevé.
+    // aucune balise ne la consomme. Sur ses 9 ancres, 8 sont désormais posées
+    // par ailleurs (ANC, 15.10) — `verwaltung-kosten-erfassen` compte, trouvé
+    // par ANC3 (`data-anker="verwaltung-kosten-erfassen"`). Seule
+    // `teamleiter-ln-anfordern` reste un témoin valide : rien ne la rend
+    // encore nulle part.
     const C = codeAnker();
-    for (const n of ["teamleiter-ln-anfordern", "verwaltung-kosten-erfassen"]) {
-      expect(C.has(n), `« ${n} » ne vient que de REF_TABELLEN, que rien ne rend`).toBe(false);
-    }
+    expect(C.has("teamleiter-ln-anfordern"), "« teamleiter-ln-anfordern » ne vient que de REF_TABELLEN, que rien ne rend").toBe(false);
   });
 
   it("⑯ sur un arbre fabriqué : la table seule ne suffit pas, le rendu décide", () => {
@@ -291,5 +292,37 @@ describe("LAUF 4 · une table gelée que l'arbre REND est une ancre", () => {
     expect(ankerPruefen("durchgefuehrt").wie).toBe("geste");
     expect(ankerPruefen("foto-verschieben-").vorschlag).toBeUndefined(); // data-testid interpolé
     expect(ankerPruefen("lohn-monat").wie).toBe("klasse");            // cible signée du LAUF 3
+  });
+
+  it("⑲ un composant PARTAGÉ qui rend `data-anker={anker}` est vu depuis un AUTRE fichier (trouvé par ANC1, 15.10)", () => {
+    // LA FAUTE : `rendertPropLokal` (voie ③) ne couvre QUE le fichier qui
+    //  définit le rendu — exactement le fichier d'un composant partagé, dont
+    //  les APPELANTS (ailleurs) ne rendent rien eux-mêmes. Voie ② existe pour
+    //  ce cas précis, et une exclusion sur `prop === "anker"` la désarmait
+    //  pour le seul nom de prop que la forme K16 recommande. Reproduit sur
+    //  l'arbre réel avant le correctif : `C.has("verwaltung-psa-artikel")`
+    //  rendait `false` tant que `RueckwegKnopf.jsx` ne rendait que
+    //  `data-testid={testId}` et qu'un `anker=` littéral était passé ailleurs.
+    const tmp = mkdtempSync(join(tmpdir(), "lauf4-prop-anker-partage-"));
+    try {
+      writeFileSync(join(tmp, "Partage.jsx"), [
+        "export function Partage({ anker }) {",
+        "  return <button data-anker={anker}>x</button>;",
+        "}",
+        "",
+      ].join("\n"));
+      // `Appelant.jsx` ne rend RIEN lui-même en `data-anker={anker}` :
+      //  `rendertPropLokal` y est faux, et seule la voie ② (par le nom de la
+      //  balise) peut faire entrer la valeur passée ici.
+      writeFileSync(join(tmp, "Appelant.jsx"), [
+        'import { Partage } from "./Partage.jsx";',
+        "export function Appelant() {",
+        '  return <Partage anker="banc-prop-anker-partage" />;',
+        "}",
+        "",
+      ].join("\n"));
+      const C = codeAnker(tmp);
+      expect(C.has("banc-prop-anker-partage"), "le prop littéral « anker » d'un composant partagé doit entrer").toBe(true);
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
   });
 });

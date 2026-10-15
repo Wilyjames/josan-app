@@ -53,7 +53,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
         const ci = (sa.checkins || []).find((c) => c.zuweisungRef === s.ref);
         const done = schonEingecheckt(sa.checkins, s.ref);
         return (
-          <div key={s.ref} className="kf-item">
+          <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
             {done
@@ -372,7 +372,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           <div className="sec-b"><div className="hint">{tt("Es ist deine Schicht, die sich ändern würde — ohne deine Zusage passiert nichts.")}</div>
             <div className="kf-liste">
               {anMich.map((a) => (
-                <div key={a.id} className="kf-item orange">
+                <div key={a.id} className="kf-item orange" data-anker="mitarbeiter-tausch-antwort" data-id={a.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔄 {a.name || tt("Ein Kollege")}</b>
                     <span className="grow" />

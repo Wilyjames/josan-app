@@ -32,6 +32,25 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   // n°52 : l'écran qui publie fournit QUI existe (Mitarbeiter, profils de
   // bureau) — la règle du « qui est visé » reste, elle, dans la logique pure.
   const an = useAnschlaege(leser, { verwalten: darfVerwalten, empfaengerQuellen });
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE RETRAIT, UNE PAR
+  // ANNONCE. Frappée au premier clic et gardée tant que le retrait n'a pas
+  // abouti. Ce qui doublait ici n'était pas la cible mais l'ENVOI : le geste
+  // nomme « le premier du Brett », donc un second envoi résolvait une AUTRE
+  // annonce et en retirait une que personne n'avait demandé de retirer. La
+  // clef porte sur l'envoi, donc le second est ignoré quelle que soit la cible.
+  const delRufRef = useRef({});
+  const delRuf = (id) => (delRufRef.current[id] = delRufRef.current[id]
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE LA PUBLICATION, porte
+  // sœur de celle du retrait juste au-dessus. Frappee au premier clic sur
+  // « Veroffentlichen » et GARDEE tant que la publication n'a pas abouti —
+  // c'est le bon choix ici parce que cet ecran GARDE LA SAISIE apres un echec
+  // (voir `erstellen` plus bas) : le geste est a reprendre, et le reprendre
+  // c'est le MEME envoi. Elle retombe avec la saisie, au succes : la
+  // publication suivante est une annonce neuve.
+  const neuRufRef = useRef(null);
+  const neuRuf = () => (neuRufRef.current = neuRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const [titel, setTitel] = useState("");
   const [text, setText] = useState("");
   const [zielgruppe, setZielgruppe] = useState("alle");
@@ -123,9 +142,10 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
         titel, text, zielgruppe,
         gueltigBis: gueltigBis || null,
         dateiName: dateiName || null, dateiId: dateiIdRef.current || null,
+        clientRequestId: neuRuf(),
       });
       setTitel(""); setText(""); setZielgruppe("alle"); setGueltigBis("");
-      setDateiName(""); dateiIdRef.current = null;
+      setDateiName(""); dateiIdRef.current = null; neuRufRef.current = null;
       toast && toast(tt("Anschlag am Schwarzen Brett veröffentlicht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { setBusy(false); }
@@ -168,7 +188,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     //  restait au Brett et AUCUN mot ne l'expliquait — le pire des silences,
     //  celui qui suit une confirmation donnée.
     try {
-      await an.loeschen(a.id, r.text);
+      await an.loeschen(a.id, r.text, delRuf(a.id));
+      delete delRufRef.current[a.id];
       toast && toast(tt("Anschlag gelöscht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -263,7 +284,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
               </button>
               <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
               <span className="grow" />
-              <button className="btn-prim" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
+              <button className="btn-prim" data-anker="pm-aushang-veroeffentlichen" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
             </div>
           </div>
         )}

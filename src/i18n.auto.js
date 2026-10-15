@@ -12,7 +12,6 @@ export default {
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "La session avait expiré — la saisie partira d'elle-même dès que tu seras de nouveau connecté.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Aucune différence : les jours choisis l'ont déjà.",
-    "Es ist noch nichts angehakt.": "Rien n'est encore coché.",
     "Keine geplanten Tage in dieser Auswahl.": "Aucun jour planifié dans cette sélection.",
     "Änderung übertragen": "Modification transférée",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -21,6 +20,8 @@ export default {
     "Änderung übertragen.": "Modification transférée.",
     "Übertragung zurückgenommen": "Transfert annulé",
     "Nichts übertragen: die gewählten Tage haben das schon.": "Rien transféré : les jours choisis l'ont déjà.",
+    "wird an den Zieltagen entfernt": "sera retiré sur les jours cibles",
+    "gelöscht": "supprimé",
     "Änderungen dieses Tages auf andere Tage der Baustelle übertragen": "Transférer les modifications de ce jour sur d'autres jours du chantier",
     "Keine anderen geplanten Tage in diesem Kasten.": "Aucun autre jour planifié dans ce coffret.",
     "Was übertragen?": "Que transférer ?",
@@ -13671,7 +13672,6 @@ export default {
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "The session had expired — the entry will go out on its own as soon as you are signed in again.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "No differences: the chosen days already have it.",
-    "Es ist noch nichts angehakt.": "Nothing is ticked yet.",
     "Keine geplanten Tage in dieser Auswahl.": "No planned days in this selection.",
     "Änderung übertragen": "Change transferred",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -13680,6 +13680,8 @@ export default {
     "Änderung übertragen.": "Change transferred.",
     "Übertragung zurückgenommen": "Transfer undone",
     "Nichts übertragen: die gewählten Tage haben das schon.": "Nothing transferred: the chosen days already have it.",
+    "wird an den Zieltagen entfernt": "will be removed on the target days",
+    "gelöscht": "deleted",
     "Änderungen dieses Tages auf andere Tage der Baustelle übertragen": "Transfer this day's changes to other days of the site",
     "Keine anderen geplanten Tage in diesem Kasten.": "No other planned days in this box.",
     "Was übertragen?": "What to transfer?",
@@ -27309,7 +27311,6 @@ export default {
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Oturum süresi dolmuştu — tekrar giriş yaptığında kayıt kendiliğinden gönderilir.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Fark yok: seçilen günlerde bu zaten var.",
-    "Es ist noch nichts angehakt.": "Henüz hiçbir şey işaretlenmedi.",
     "Keine geplanten Tage in dieser Auswahl.": "Bu seçimde planlanmış gün yok.",
     "Änderung übertragen": "Değişiklik aktarıldı",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -27318,6 +27319,8 @@ export default {
     "Änderung übertragen.": "Değişiklik aktarıldı.",
     "Übertragung zurückgenommen": "Aktarma geri alındı",
     "Nichts übertragen: die gewählten Tage haben das schon.": "Hiçbir şey aktarılmadı: seçilen günlerde bu zaten var.",
+    "wird an den Zieltagen entfernt": "hedef günlerde kaldırılacak",
+    "gelöscht": "silindi",
     "Änderungen dieses Tages auf andere Tage der Baustelle übertragen": "Bu günün değişikliklerini şantiyenin diğer günlerine aktar",
     "Keine anderen geplanten Tage in diesem Kasten.": "Bu kutuda planlanmış başka gün yok.",
     "Was übertragen?": "Ne aktarılsın?",
@@ -40947,7 +40950,6 @@ export default {
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Sesja wygasła — wpis wyśle się sam, gdy tylko znów się zalogujesz.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Brak różnic: wybrane dni już to mają.",
-    "Es ist noch nichts angehakt.": "Żadna zmiana nie jest jeszcze zaznaczona.",
     "Keine geplanten Tage in dieser Auswahl.": "W tym wyborze nie ma żadnego zaplanowanego dnia.",
     "Änderung übertragen": "Zmiana przeniesiona",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -40956,6 +40958,8 @@ export default {
     "Änderung übertragen.": "Zmiana przeniesiona.",
     "Übertragung zurückgenommen": "Przeniesienie cofnięte",
     "Nichts übertragen: die gewählten Tage haben das schon.": "Nic nie przeniesiono: wybrane dni już to mają.",
+    "wird an den Zieltagen entfernt": "zostanie usunięte w dniach docelowych",
+    "gelöscht": "usunięto",
     "Änderungen dieses Tages auf andere Tage der Baustelle übertragen": "Przenieś zmiany z tego dnia na inne dni budowy",
     "Keine anderen geplanten Tage in diesem Kasten.": "Brak innych zaplanowanych dni w tym bloku.",
     "Was übertragen?": "Co przenieść?",
@@ -54591,7 +54595,6 @@ export default {
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Sesiunea expirase — intrarea va pleca de la sine imediat ce te autentifici din nou.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Nicio diferență: zilele alese au deja asta.",
-    "Es ist noch nichts angehakt.": "Încă nu este nimic bifat.",
     "Keine geplanten Tage in dieser Auswahl.": "Nicio zi planificată în această selecție.",
     "Änderung übertragen": "Modificare transferată",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -54600,6 +54603,8 @@ export default {
     "Änderung übertragen.": "Modificare transferată.",
     "Übertragung zurückgenommen": "Transfer anulat",
     "Nichts übertragen: die gewählten Tage haben das schon.": "Nimic transferat: zilele alese au deja acest lucru.",
+    "wird an den Zieltagen entfernt": "va fi eliminat în zilele țintă",
+    "gelöscht": "șters",
     "Änderungen dieses Tages auf andere Tage der Baustelle übertragen": "Transferă modificările acestei zile pe alte zile ale șantierului",
     "Keine anderen geplanten Tage in diesem Kasten.": "Nicio altă zi planificată în această casetă.",
     "Was übertragen?": "Ce se transferă?",

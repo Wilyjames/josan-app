@@ -95,3 +95,55 @@ export function aenderungsAbgleich({ marge = ABGLEICH_MARGE_MS } = {}) {
     },
   };
 }
+
+// ============================================================
+//  15.10.2026 · URGENCE « l'application doit être plus Echtzeit, elle est
+//  très très lente » — ③ CE QU'UNE RAFALE FAIT RELIRE AUX REPOSITORIES.
+//
+//  MESURÉ (staging, 15.10) : `state:eventlog` compte 17 496 versions,
+//  `state:sentinelle` 4 827, `state:notifv2` 3 612, et `plan:praesenz:*` part
+//  toutes les 60 s par onglet ouvert. Chacune de ces écritures arrive par le
+//  temps réel chez TOUS les navigateurs, et `refresh` finissait par
+//  `queryClient.invalidateQueries()` SANS argument : chaque geste de n'importe
+//  qui faisait relire toutes les requêtes TanStack de tous les écrans ouverts
+//  (Verwaltung, Material, Kraftstoff, Statistik, Unterkunft…), des dizaines
+//  d'allers-retours par navigateur et par geste. Les vraies mises à jour
+//  faisaient la queue derrière ce bruit.
+//
+//  LA RÈGLE. Une clé dont on SAIT les lecteurs ne relance que leurs requêtes ;
+//  une clé qui n'a aucun lecteur TanStack (présence, sentinelle, journaux
+//  d'audit, archives du Verlauf) ne relance rien ; une clé INCONNUE garde le
+//  comportement d'avant (tout relire), et « tout relire » (filet des deux
+//  minutes, retour au premier plan) garde le sien. Rien n'est désabonné :
+//  le canal, le collecteur ① et le relevé ② ne changent pas.
+// ============================================================
+
+/** Les clés que personne ne lit par TanStack : rien à relancer. */
+export const ECHTZEIT_LEISE = [
+  "plan:praesenz:",            // qui planifie : relu par le plan lui-même, toutes les 30 s
+  "state:sentinelle",          // compteurs de la sentinelle
+  "state:kaskade_journal",     // journal de la cascade
+  "state:baustelle_delete_audit",
+  "state:eventlog_archiv",     // archives du Verlauf (et _tag_*, _stand)
+];
+
+/** Les clés dont les lecteurs TanStack sont connus : seules leurs requêtes. */
+export const ECHTZEIT_ZIELE = {
+  "state:eventlog": [["eventlog"]],
+  "state:notifv2": [["notifications"]],
+  "state:notifstatus": [["notifications"]],
+};
+
+/** ③ Ce qu'une rafale `{ tout, keys }` fait relancer : `{ alle }` ou `{ alle:false, queryKeys }`. */
+export function invalidierungFuer({ tout = false, keys = [] } = {}) {
+  if (tout) return { alle: true, queryKeys: [] };
+  const qk = new Map();
+  for (const k of keys) {
+    if (typeof k !== "string" || !k) return { alle: true, queryKeys: [] };
+    if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) continue;
+    const ziele = ECHTZEIT_ZIELE[k];
+    if (!ziele) return { alle: true, queryKeys: [] };   // inconnue : comme avant
+    for (const z of ziele) qk.set(JSON.stringify(z), z);
+  }
+  return { alle: false, queryKeys: [...qk.values()] };
+}
