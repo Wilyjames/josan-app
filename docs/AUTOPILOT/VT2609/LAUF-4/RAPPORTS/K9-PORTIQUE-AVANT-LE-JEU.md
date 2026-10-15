@@ -555,3 +555,66 @@ recette de la maison s'appellera sans `/` ni `.mjs`, le discriminant se retrompe
 écrit dans le commentaire de `FAMILIEN_FORM`, à l'endroit où quelqu'un le lira avant de toucher
 la forme, et la séparation durable (`rezept.hausrezept` / `rezept.quelle`) est une décision de
 schéma qui ne m'appartient pas.
+
+---
+
+# §10 · LA PÉREMPTION DU THERMOMÈTRE, MESURÉE SANS ÊTRE POSÉE — ET LE TRAIN LA COUVRE DÉJÀ
+
+La coordination a raison de ne pas me laisser régénérer `JOUBAR-TABELLE.json` : dix lots le
+citent, et un artefact fabriqué appartient au poseur. **Je l'ai donc régénéré DANS MON BAC À
+SABLE** (`joubar.mjs --ziel <hors dépôt> --still`, EXIT=0) et comparé au fichier posé, sans
+toucher au dépôt — `git status` vide avant comme après, `docs/` intact.
+
+## 10.1 · CE QUI EST PÉRIMÉ, EXACTEMENT
+
+| | artefact posé (`gemessenAm` 15.10 10:05 UTC) | régénéré au bac (15.10 14:00 UTC) |
+|---|---|---|
+| `tage` | — | **DIFFÉRENT sur 2 jours / 28** |
+| `synthese.spielbar` | **4 288** | **4 290** |
+| `synthese.fehlerhaft` | **1 605** | **1 603** |
+| `rezepte` | — | **identique** |
+| `schemaSonstige` | — | **identique** |
+
+Les deux jours : **2026-11-26** (jouables 417 → 418, fautifs 308 → 307) et **2026-11-30**
+(307 → 308, 198 → 197). Total `gesamt` inchangé sur les deux. La péremption vaut donc
+**+2 jouables**, et rien d'autre : ni un jour perdu, ni une faute de schéma, ni le catalogue.
+
+## 10.2 · ET CE +2 N'EST PAS LE MIEN — PROUVÉ, PAS AFFIRMÉ
+
+J'ai repris la version d'avant ma correction (`git checkout c760a06f3 -- ecran/rezepte.mjs`),
+régénéré au bac, puis restauré (`git checkout HEAD --`, `git status` vide) :
+
+| | jouables | fautifs |
+|---|---|---|
+| artefact posé (10:05) | 4 288 | 1 605 |
+| maintenant, **SANS** ma correction | **4 290** | **1 603** |
+| maintenant, **AVEC** ma correction | **4 290** | **1 603** |
+
+**Le +2 est déjà là sans moi** : il vient de ce qui est entré au socle depuis 10:05, pas de la
+garde. C'est la deuxième fois ce soir que ma correction mesure zéro sur la table du juge, et
+c'est cohérent : elle change ce que le JOUEUR peut faire, pas ce que le juge compte (§9.3).
+
+## 10.3 · LA RÉGÉNÉRATION EST DÉTERMINISTE : LE ROUGE EST UNE COMMANDE, PAS UN DÉFAUT
+
+Deux passages successifs au bac rendent **`tage`, `synthese`, `rezepte` et `schemaSonstige`
+identiques** ; seul `gemessenAm` diffère, et le ④ ne le compare pas (il compare ces quatre
+clefs-là). Donc `node scripts/v10/lauf4/joubar.mjs` **rend le ④ vert**, et le rouge du banc est
+bien une péremption d'artefact, pas une mesure instable.
+
+## 10.4 · ET LE TRAIN LE COUVRE DÉJÀ — LU DANS SON ORDRE, PAS SUPPOSÉ
+
+`.claude/skills/lauf4-train/SKILL.md` : **l'étape 4 de la chaîne lance `joubar.mjs`** et la
+liste des artefacts « qu'aucun lot ne doit poser » nomme `JOUBAR-TABELLE.json` ; **l'étape 6**
+est le banc, et sa liste explicite ne contient **pas** `joubar.test.js`
+(`ecran-schirmnamen`, `kontrollen`, `kontrollen-motif`, `liens`, `ecran-befehle`,
+`invarianten-register`, `code-anker-register`, les quatre `leser-anker*`, plus
+`gate-sweep.test.js` et « les bancs des lots »).
+
+**Donc l'ordre du train régénère l'artefact AVANT de jouer le banc, et le train ne joue pas ce
+banc-là de lui-même.** Le rouge ne peut l'atteindre que par un seul chemin : qu'un lot ait
+poussé `joubar.test.js` comme l'un de « ses bancs » **et** que l'étape 4 ait été sautée. La
+règle que la coordination veut inscrire (« on ne joue pas un banc dont l'artefact n'a pas été
+refait dans le même passage ») est donc **déjà la lettre de l'étape 4** ; ce qui manque, au
+plus, est de le dire dans l'étape 6 pour les bancs des lots. Je le nomme, je ne l'écris pas :
+le fichier du train n'est pas à moi.
+
