@@ -1,0 +1,252 @@
+{
+ "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+ "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1627)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "abgezogenVon": 5,
+  "betrag": 5,
+  "aenderungsGrund": 5,
+  "rolle": 5,
+  "schreibRechte": 5,
+  "verfuegbar": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "monat": 1
+ },
+ "schirmHints": [
+  "lohn: lohnauto",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "qm: lohnauto",
+  "gf: lohnauto",
+  "einsatzleiter: lohnauto"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|lohn|passage|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "id": "vt2609-av-m01-vorschuss",
+   "abgezogenVon": "Lohnbuchhaltung",
+   "betrag": null,
+   "aenderungsGrund": "",
+   "rolle": "lohn",
+   "schreibRechte": null,
+   "verfuegbar": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:sonstige_antraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la coupe d'un Vorschuss genehmigt au salaire du 15 : une ligne dans abzuege (mois 2026-12, montant), statut abgezogen quand tout est coupé, la cloche de l'accord retirée chez Lohn (sonstigeAntraegeRepository.vorschussAbziehen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|lohn|passage|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "abgezogenVon",
+    "betrag",
+    "aenderungsGrund",
+    "rolle",
+    "schreibRechte",
+    "verfuegbar",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abgezogenVon",
+    "betrag",
+    "aenderungsGrund",
+    "rolle",
+    "schreibRechte",
+    "verfuegbar",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abgezogenVon",
+    "betrag",
+    "aenderungsGrund",
+    "rolle",
+    "schreibRechte",
+    "verfuegbar",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abgezogenVon",
+    "betrag",
+    "aenderungsGrund",
+    "rolle",
+    "schreibRechte",
+    "verfuegbar",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abgezogenVon",
+    "monat",
+    "betrag",
+    "aenderungsGrund",
+    "rolle",
+    "schreibRechte",
+    "verfuegbar"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|lohn|funktion|lohn-abzuege-vorschuss#v3",
+   "rezept": {
+    "familie": "be/lohn-4.mjs",
+    "anker": [
+     "lohn-abzuege-vorschuss"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "mitarbeiter": "M10",
+    "baustelle": "VT2609-B02 Mannheim",
+    "anr": "A9001002",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Abzüge › couper un Vorschuss au 15 (abziehen)"
+   }
+  },
+  {
+   "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
+   "rezept": {
+    "familie": "rz-lohn-vorschuss-abziehen",
+    "anker": [
+     "lohn.export-gesamt"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
+      "nav": true
+     },
+     {
+      "klick": "tr:has-text(\"Jonas Weber\"):has-text(\"300,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m01",
+    "betrag": 300,
+    "monat": "2026-12",
+    "numero": "n°115"
+   }
+  },
+  {
+   "id": "2026-12-09|lohn|vorschuss-abziehen|M04#v3",
+   "rezept": {
+    "familie": "rz-lohn-vorschuss-abziehen",
+    "anker": [
+     "lohn.export-gesamt"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
+      "nav": true
+     },
+     {
+      "klick": "tr:has-text(\"Oliver Grant\"):has-text(\"200,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m04",
+    "betrag": 200,
+    "monat": "2026-12",
+    "numero": "n°115"
+   }
+  },
+  {
+   "id": "2026-12-09|lohn|vorschuss-abziehen|M07#v3",
+   "rezept": {
+    "familie": "rz-lohn-vorschuss-abziehen",
+    "anker": [
+     "lohn.export-gesamt"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
+      "nav": true
+     },
+     {
+      "klick": "tr:has-text(\"Kamil Nowak\"):has-text(\"250,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m07",
+    "betrag": 250,
+    "monat": "2026-12",
+    "numero": "n°115"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Abzüge › couper un Vorschuss au 15 (abziehen)",
+   "input": "Cloche déclenchante, à l'origine : antragBearbeiten (GF/Teamleiter décide « genehmigt ») → melde({an:\"dispo:lohn\", typ:\"vorschuss_genehmigt\", titel:\"…",
+   "anker": "lohn-abzuege-vorschuss",
+   "szenario": "BE|lohn|lohn-abzuege-vorschuss"
+  }
+ ]
+}

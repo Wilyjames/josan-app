@@ -1,0 +1,11 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-vorschussAbziehen",
+  "schirm": "lohnauto",
+  "braucht": ["id"],
+  "toren": ["sonstigeAntraegeRepository.vorschussAbziehen"],
+  "schritte": [
+    { "klick": "tr[data-antrag-id=\"${eingabe.id}\"] button.btn-prim.sm" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "LohnabzuegeTab.jsx:463 (tr, data-antrag-id={a.id}, idiome clef réel — PAS un libellé traduit, pas une position) + bouton direct « am 15. abgezogen » (:514-516, .btn-prim.sm, AUCUN data-anker mais classe stable et SEULE de cette classe dans la ligne tant que teilFuer!==a.id — le bouton « Teilbetrag » voisin est .linkbtn, classe différente). abziehen(a) (:342-393) sans extra → betrag=null, aenderungsGrund=\"\" : EXACTEMENT l'eingabe « ok » du soir (passage, pas la variante Teilbetrag). frage() sans champ propre (:344-354, booléen) → bestaetige. braucht=[id] seulement : abgezogenVon/rolle/schreibRechte/verfuegbar sont pris sur la session/le calcul de l'écran (:362-385), aucun pas ne les lit. Ni texte traduit ni position dans la sélection (leçon du soir sur le trio fahrgemeinschaften/todoSpeichern) : la classe CSS .btn-prim.sm est stable et exclusive à ce bouton dans l'état par défaut de la ligne."
+}
