@@ -5927,6 +5927,74 @@
     "quelle": "même ancre, même famille que les trois gestes précédents, NotificationBell.jsx:238,279.",
     "ankerVorschlag": []
    }
+  },
+  {
+   "id": "2026-12-10|einsatzleiter|woche-lue|07.12-13.12.26#woche3",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T06:55",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "planung",
+   "tor": "planungRepository.readWeek",
+   "torOrt": "src/data/repositories/planung.js:793",
+   "eingabe": {
+    "tag": "07.12-13.12.26",
+    "basis": true
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "semaine 07.12-13.12.26",
+      "wert": "lue au démarrage de la session, non vide (blocs et Schichten déjà posés les jours précédents du lot)"
+     },
+     {
+      "was": "écriture de réconciliation (tabellenAbgleichen, planung.js:513)",
+      "wert": "constatée NON déclenchée sous ce backend : planungBackend() rend toujours \"kv\" sous démo (planung.js:63, if (DEMO) return \"kv\"), et le sandbox du banc force setDemo(true) (sandkasten.mjs:69) ; la condition qui écrit (tables ET une divergence tables/KV) n'est donc jamais atteinte ici. Ce geste mesure une LECTURE, pas une écriture ordinaire, exactement l'un comme l'autre."
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan-konflikte",
+     "ort": "la semaine lue est celle que le panneau de conflits affiche ensuite"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:planungRepository.readWeek"
+   ],
+   "nach": [],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'einsatzleiter ouvre sa session et le Wochenplan lit la semaine 07.12-13.12.26, jusqu'ici jouée 0 jour sur 86 (D1). Une lectrice qui écrit vraiment, mais qui n'écrit QUE si deux magasins se contredisent, la condition n'est jamais atteinte sous démo.",
+   "rezept": {
+    "familie": "woche-lue",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "plan-konflikte"
+     }
+    ],
+    "quelle": "ancre déjà citée et résolue dans ce même fichier (gesten 2026-12-10, écran plan, einsatzleiter) ; src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:111.",
+    "ankerVorschlag": []
+   }
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T09:04:59.166Z",
+ "erzeugtAm": "2026-10-15T09:13:55.392Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7287
+   "gestes": 7288
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 1669,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7287,
-  "gestesPorteurs": 5382,
+  "gestes": 7288,
+  "gestesPorteurs": 5383,
   "liensOuverts": 1669,
-  "liensFermes": 0,
+  "liensFermes": 3,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13597,
+  "lectures": 13598,
   "ancresIntrouvables": 754
  },
  "parJour": {
@@ -60399,6 +60399,16 @@
      ]
     },
     {
+     "id": "2026-12-10|einsatzleiter|woche-lue|07.12-13.12.26#woche3",
+     "tor": "planungRepository.readWeek",
+     "akteur": "einsatzleiter",
+     "relit": [
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*",
+      "lien:planungRepository.vormerkenWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>kv:plan:week:*"
+     ]
+    },
+    {
      "id": "2026-12-10|fahrgemeinschaft|fg-aufloesen|B03#woche3",
      "tor": "fahrgemeinschaftenRepository.statusSetzen",
      "akteur": "fahrgemeinschaft",
@@ -60991,7 +61001,11 @@
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
     "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
    ],
-   "relit": []
+   "relit": [
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*",
+    "planungRepository.vormerkenWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>kv:plan:week:*"
+   ]
   },
   "2026-12-11": {
    "datei": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-11.deckung.json",
