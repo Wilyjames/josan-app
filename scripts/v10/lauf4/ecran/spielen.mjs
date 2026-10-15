@@ -391,6 +391,16 @@ export class Spieler {
   }
 
   /** Un geste interdit : l'interface, puis la base. */
+  /**
+   * L'ancre d'action est-elle connue de la table du banc (K2) pour cet écran ?
+   * `null` quand la table n'est pas posée : on ne devine pas une absence.
+   */
+  ankerImBanc(g, anker) {
+    if (!this.bancAnker || !anker) return null;
+    const c = ankerGegenBanc(g, (g.rezept && g.rezept.schirm) || null, [anker], this.bancAnker);
+    return c.geprueft ? c.fehlend.length === 0 : null;
+  }
+
   async verbotSpielen(e, g) {
     const start = g.rezept && g.rezept.schirm;
     const z = await this.zumSchirm(e, start || null, g);
@@ -403,14 +413,14 @@ export class Spieler {
     const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
-      ui = uiUrteil({ schirm: true, aktion, geklickt: false });
+      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker, imBanc: this.ankerImBanc(g, anker) });
     } else {
       await toastsHolen(e.page);
       const schritte = schritteVon(g);
       const r = schritte ? await this.schritteSpielen(e, g, schritte.filter((s) => schrittArt(s) !== "geh")) : await klicken(e.page, anker, { timeoutMs: this.timeoutMs });
       await warten(1500);
       const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
-      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif);
+      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif, { anker });
     }
     const noetig = basisNoetig(g);
     const basis = noetig ? await this.basisVersuch(e, g) : undefined;

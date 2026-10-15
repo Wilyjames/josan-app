@@ -108,14 +108,64 @@ export function basisUrteil({ status, body, preferenceApplied = "", methode = "P
 }
 
 /**
+ * LA NATURE DE CE QUE LE GESTE DÉSIGNE : une ANCRE (un nom, éventuellement à
+ * points — `lage.schirm`, `wochenplan.zeile`) ou un SÉLECTEUR BRUT, c'est-à-dire
+ * un chemin dans le DOM (`button:has-text("Veröffentlichen")`, `.kf-lt-akt
+ * button.bst-ok`). La distinction n'est pas cosmétique : elle décide de ce que
+ * vaut une ABSENCE, et c'est tout l'objet de la garde ci-dessous.
+ */
+export function ankerArt(anker) {
+  const s = String(anker || "").trim();
+  if (!s) return "keine";
+  if (/[[\]:#>\s]/.test(s) || /^(button|div|span|a|input|table|tr|td|form|label)\b/.test(s)) return "roh";
+  return "name";
+}
+
+/**
  * Le jugement de l'interface, d'après ce que la page montre de l'action.
  * `befund` = { schirm: bool, aktion: { da, sichtbar, deaktiviert, titel } ,
  *              meldung: texte d'un refus affiché après le clic, ou null, geklickt: bool }
+ *
+ * LES TROIS ÉTATS, dans l'ordre des filtres (loi de CET, posée par la
+ * coordination le 15.10.2026) : le rôle voit-il l'ÉCRAN ? PUIS l'écran offre-t-il
+ * le BOUTON ? Donc, dans l'ordre où ils tombent ici :
+ *   · HORS ÉCRAN  → `schirm-fehlt`, et c'est un BLOCKED : le rôle n'arrive même
+ *     pas à l'écran qui poserait la question, donc l'écran ne répond rien ;
+ *   · ABSENT      → `aktion-fehlt` : l'écran ne pose pas la question (la garde
+ *     ne rend pas le bouton — `if (!darf) return null`) ;
+ *   · GRIS        → `aktion-deaktiviert` : la règle de la porte s'applique.
+ *
+ * ET LA GARDE CONTRE LE FAUX VERT, qui est la raison d'être du troisième
+ * argument. « Un vert obtenu sur un sélecteur qui ne trouve rien est un faux
+ * vert » : quand ce que le geste désigne est un SÉLECTEUR BRUT, son absence ne
+ * prouve PAS que la garde retire le bouton — un libellé traduit, un espace, une
+ * classe renommée suffisent à ne rien trouver. Mesuré le 15.10 sur la fenêtre :
+ * 231 essais interdits sur 1 876 désignent un sélecteur brut (zéro dans le bloc
+ * des sept jours). Ceux-là ne se taisent pas et ne passent pas en vert : ils
+ * rendent un BLOCKED qui NOMME ce qui manque. Une ancre nommée absente reste un
+ * refus prouvé, comme avant.
  */
-export function uiUrteil(befund, erwartetMotif = "") {
+export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = null } = {}) {
   if (!befund || !befund.schirm) return { verweigert: null, art: "schirm-fehlt", motif: "l'écran de l'essai n'est pas présent" };
   const a = befund.aktion || {};
-  if (!a.da || a.sichtbar === false) return { verweigert: true, art: "aktion-fehlt", motif: "l'action est absente pour ce profil" };
+  if (!a.da || a.sichtbar === false) {
+    // LA SECONDE MOITIÉ DE LA MÊME GARDE, quand la table d'ancres du banc (K2,
+    // `--banc-anker`) est posée : une ancre que le banc ne connaît PAS pour cet
+    // écran et ce profil n'est pas une ancre absente, c'est une ancre qui
+    // n'existe pas. Sans la table (`imBanc === null`), rien ne change : on ne
+    // devine pas, et c'est pour ça que le 15.10 je rends la LISTE des 55
+    // candidats de la fenêtre au lieu d'un verdict inventé.
+    if (imBanc === false)
+      return { verweigert: null, art: "aktion-fehlt-unbekannte-ankre",
+        motif: `l'action est introuvable, et la table du banc ne connaît pas l'ancre « ${String(anker).slice(0, 60)} »`
+          + " pour cet écran : une absence ne se prouve pas sur une ancre que l'app ne porte pas" };
+    if (anker !== null && ankerArt(anker) === "roh")
+      return { verweigert: null, art: "aktion-fehlt-roher-waehler",
+        motif: "l'action est introuvable, mais le geste la désigne par un chemin dans le DOM"
+          + ` (« ${String(anker).slice(0, 80)} ») et non par une ancre : son absence ne prouve pas que la garde retire le bouton`
+          + " — un libellé traduit, un espace ou une classe renommée ne trouvent rien non plus" };
+    return { verweigert: true, art: "aktion-fehlt", motif: "l'action est absente pour ce profil" };
+  }
   if (a.deaktiviert) return { verweigert: true, art: "aktion-deaktiviert", motif: a.titel || "l'action est désactivée" };
   if (!befund.geklickt) return { verweigert: null, art: "aktion-da", motif: "l'action est offerte ; à blanc, elle n'est pas cliquée" };
   if (befund.meldung) {
