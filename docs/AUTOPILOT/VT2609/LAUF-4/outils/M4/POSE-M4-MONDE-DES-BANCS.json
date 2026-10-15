@@ -1,0 +1,364 @@
+{
+  "quoi": "le monde dont dépendent les verdicts des deux bancs de M4",
+  "pose": "2026-10-15",
+  "comment": "jours = id.split('|')[0] du relevé (règle des bancs) ; drehbuch du jour ; veille = dernier instantané STRICTEMENT antérieur (réimplémentation, voir l'en-tête) ; empreintes = git hash-object DU DISQUE",
+  "bancs": [
+    {
+      "banc": "src/__tests__/lauf4/m4-rejeu-des-presumes.banc.mjs",
+      "commande": "npm run test:m4-rejeu-des-presumes",
+      "jours": [
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-06",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-15",
+        "2027-01-06"
+      ],
+      "fichiers": [
+        {
+          "chemin": "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl",
+          "blob": "9c9dc59d0b4abb74c5bcd814ef7b9d7e926fa9fe"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-25.json",
+          "blob": "bf10256a287115931f745baa3227e880176c81c7"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-26.json",
+          "blob": "f33921c26800c31d8763915e0b9b63d6e91c97c3"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-27.json",
+          "blob": "7f2138a8467d2a06b00806e8d75e79bf063d91ca"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-28.json",
+          "blob": "f531990940d6f8cac8e876479b4d0596c1df3275"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-29.json",
+          "blob": "a92225ab5f9116cc69cd9dae4a7c1a0a7191bba7"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-30.json",
+          "blob": "c039dfd4ed2b7f3d23c35b1e6919904f1c3a3297"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-12-02.json",
+          "blob": "18ef4bcbe8fdd08332f7522fa11d8dd895149a3c"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-12-03.json",
+          "blob": "a8673d6b38ecd2f3ee959fed932f39cdd2c80dd8"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-12-05.json",
+          "blob": "e0bd9d934c9ca55e78b5c53e29e3b573f4a3832c"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-12-10.json",
+          "blob": "eb7fb06421d82ee3e3473b5ae81e63168335127f"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-12-13.json",
+          "blob": "d16123e85de1a75572a52cadb50353b1c54098b9"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-12-14.json",
+          "blob": "d1e0124f7dd1f8207d38ae78c91acf814a087022"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2027-01-04.json",
+          "blob": "4ebe6f110873d71c9488a4fd02baae2bf155f3f6"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.deckung.json",
+          "blob": "a5420e23ca2de0fdd57730afbb12e0e02c2a12c9"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.kontrolle.json",
+          "blob": "75d54ab9faf2865ca2dc65f1f56644f6b13d17c5"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.stoerung.json",
+          "blob": "04157359cb7b0cbc4a39df369efd15795c8dc3dd"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.v3.json",
+          "blob": "c2d2feaa7f240469931d2e67cdda0d6f73c57770"
+        },
+        {
+          "chemin": "drehbuch/2026-11-27.deckung.json",
+          "blob": "dc8250ad4a6517c5635e065ad1a5915b220c5dbf"
+        },
+        {
+          "chemin": "drehbuch/2026-11-27.kontrolle.json",
+          "blob": "9bdd074fc656b172d1005b40d3b7254b79b969d6"
+        },
+        {
+          "chemin": "drehbuch/2026-11-27.stoerung.json",
+          "blob": "3b15518aaac394234444e34194e621bba2fd31c5"
+        },
+        {
+          "chemin": "drehbuch/2026-11-27.v3.json",
+          "blob": "a03fdc2ab81f03171efafb6ba1f5519662e5721b"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.deckung.json",
+          "blob": "3049f6e3173254df26f0a9c1d8a3a49f00ec8792"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.kontrolle.json",
+          "blob": "e0cd5a64192908bf3a35fecbab605a8017c7f906"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.stoerung.json",
+          "blob": "eb89ec63c4f118c9f1e3b86a37a73d469df36df8"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.v3.json",
+          "blob": "c127bb660c20dcf9078058cc5a5da214184d9314"
+        },
+        {
+          "chemin": "drehbuch/2026-11-29.deckung.json",
+          "blob": "714bbb2ae0a2ed52edb68f1ee0daff516760fbbb"
+        },
+        {
+          "chemin": "drehbuch/2026-11-29.kontrolle.json",
+          "blob": "a72e55edeae56ba528c4824f24ce06e9919201c2"
+        },
+        {
+          "chemin": "drehbuch/2026-11-29.stoerung.json",
+          "blob": "0d5bc08ffa66a2043682a617a63bc9b24f6991f8"
+        },
+        {
+          "chemin": "drehbuch/2026-11-29.v3.json",
+          "blob": "db795be408b0ded38a152b4982cd9119f3500caf"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.deckung.json",
+          "blob": "2ca5fa8683507a0d2a6f77c0aa28374ef8e33eeb"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.kontrolle.json",
+          "blob": "9244ebaa1a16386220eface7011050018ce90f7a"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.stoerung.json",
+          "blob": "a9b3628e2b15cc5c0ffbfd06c4426346021b95ed"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.v3.json",
+          "blob": "de94e95cf7a969a1ba800595f2117215c94c4d12"
+        },
+        {
+          "chemin": "drehbuch/2026-12-01.deckung.json",
+          "blob": "e5cbf3ad41d7a89981f207508a6ce2bf6b9e221f"
+        },
+        {
+          "chemin": "drehbuch/2026-12-01.kontrolle.json",
+          "blob": "3d94e6587306a9fa868f54baefdddc24d8699733"
+        },
+        {
+          "chemin": "drehbuch/2026-12-01.stoerung.json",
+          "blob": "31686c7063c2a993c9767f5e6367b7f5de293faa"
+        },
+        {
+          "chemin": "drehbuch/2026-12-01.v3.json",
+          "blob": "d06fac8e3971b718692079cebe4a5ecb7c1cd5d2"
+        },
+        {
+          "chemin": "drehbuch/2026-12-03.deckung.json",
+          "blob": "49aa4536af68de1d2f116c3e1f512205cdd939bd"
+        },
+        {
+          "chemin": "drehbuch/2026-12-03.kontrolle.json",
+          "blob": "cf375aa9f2546e7558af6878bc946d7fee1f1d6c"
+        },
+        {
+          "chemin": "drehbuch/2026-12-03.stoerung.json",
+          "blob": "7760cca7e09fbdad728f7b3926a6e36c3c1cf157"
+        },
+        {
+          "chemin": "drehbuch/2026-12-03.v3.json",
+          "blob": "abb4cb0c90757b0d0da1c099b208c9cbac6b4b37"
+        },
+        {
+          "chemin": "drehbuch/2026-12-04.deckung.json",
+          "blob": "a78e5ab2b693f59ce83062c48eed199aa3f217dd"
+        },
+        {
+          "chemin": "drehbuch/2026-12-04.kontrolle.json",
+          "blob": "ebda30c613100b0d29d68e134c9f47b8b7c7e029"
+        },
+        {
+          "chemin": "drehbuch/2026-12-04.stoerung.json",
+          "blob": "886539891fb4ded02e50bf3a1ec5c67cdd3d0de5"
+        },
+        {
+          "chemin": "drehbuch/2026-12-04.v3.json",
+          "blob": "80739d5d8242419cd5e35f25ba1eae5294f178d6"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.deckung.json",
+          "blob": "72573ac029c611fc2783a726d7f3f7d79c330b48"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.kontrolle.json",
+          "blob": "1dc3c3241c70a88f9c83c0709636cabf7c184ba8"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.stoerung.json",
+          "blob": "3c193d61c3e913b8a6c3c9ad1d368658ca552901"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.v3.json",
+          "blob": "93f3238294e02aa163507d1afea6645c3f391260"
+        },
+        {
+          "chemin": "drehbuch/2026-12-11.deckung.json",
+          "blob": "9b4710a40c528b0c2e693cc35a0ac98c1b0aa578"
+        },
+        {
+          "chemin": "drehbuch/2026-12-11.stoerung.json",
+          "blob": "4ffc0c1f8e6dddd479ce2a4474ba029ad8b496ff"
+        },
+        {
+          "chemin": "drehbuch/2026-12-11.woche3.json",
+          "blob": "fa31b99af6fb7f867634be3d711a77e70d66af61"
+        },
+        {
+          "chemin": "drehbuch/2026-12-14.deckung.json",
+          "blob": "7ccc94409bfb0d088e9158e2da0d3c2eb21e1c4c"
+        },
+        {
+          "chemin": "drehbuch/2026-12-14.stoerung.json",
+          "blob": "a7386008c94b3ddfc02535581dcac8537b96ed5e"
+        },
+        {
+          "chemin": "drehbuch/2026-12-14.woche3.json",
+          "blob": "5705b828d8072df4fc2412017cd98a9f5df42fa2"
+        },
+        {
+          "chemin": "drehbuch/2026-12-15.deckung.json",
+          "blob": "2fbde491e7e9344e82a43bb379f8390259c8e670"
+        },
+        {
+          "chemin": "drehbuch/2026-12-15.kontrolle.json",
+          "blob": "d0880d489076caf1226bd9fdf14a1ac3aa9755d1"
+        },
+        {
+          "chemin": "drehbuch/2026-12-15.stoerung.json",
+          "blob": "24f7f619fb5cfb15b4b4222882cb82cdb4089166"
+        },
+        {
+          "chemin": "drehbuch/2026-12-15.woche3.json",
+          "blob": "9f21f14e0576dfcad100173a62e594bd99cc99ff"
+        },
+        {
+          "chemin": "drehbuch/2027-01-06.regression.json",
+          "blob": "2d5f623e927ffad5f28ae0baf30b49649835b27a"
+        }
+      ]
+    },
+    {
+      "banc": "src/__tests__/lauf4/m4-avis-les-six.banc.mjs",
+      "commande": "npm run test:m4-avis-les-six",
+      "jours": [
+        "2026-11-26",
+        "2026-11-28",
+        "2026-11-30",
+        "2026-12-06"
+      ],
+      "fichiers": [
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-25.json",
+          "blob": "bf10256a287115931f745baa3227e880176c81c7"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-27.json",
+          "blob": "7f2138a8467d2a06b00806e8d75e79bf063d91ca"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-11-29.json",
+          "blob": "a92225ab5f9116cc69cd9dae4a7c1a0a7191bba7"
+        },
+        {
+          "chemin": "SCHNAPPSCHUSS-BANC-2026-12-05.json",
+          "blob": "e0bd9d934c9ca55e78b5c53e29e3b573f4a3832c"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.deckung.json",
+          "blob": "a5420e23ca2de0fdd57730afbb12e0e02c2a12c9"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.kontrolle.json",
+          "blob": "75d54ab9faf2865ca2dc65f1f56644f6b13d17c5"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.stoerung.json",
+          "blob": "04157359cb7b0cbc4a39df369efd15795c8dc3dd"
+        },
+        {
+          "chemin": "drehbuch/2026-11-26.v3.json",
+          "blob": "c2d2feaa7f240469931d2e67cdda0d6f73c57770"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.deckung.json",
+          "blob": "3049f6e3173254df26f0a9c1d8a3a49f00ec8792"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.kontrolle.json",
+          "blob": "e0cd5a64192908bf3a35fecbab605a8017c7f906"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.stoerung.json",
+          "blob": "eb89ec63c4f118c9f1e3b86a37a73d469df36df8"
+        },
+        {
+          "chemin": "drehbuch/2026-11-28.v3.json",
+          "blob": "c127bb660c20dcf9078058cc5a5da214184d9314"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.deckung.json",
+          "blob": "2ca5fa8683507a0d2a6f77c0aa28374ef8e33eeb"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.kontrolle.json",
+          "blob": "9244ebaa1a16386220eface7011050018ce90f7a"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.stoerung.json",
+          "blob": "a9b3628e2b15cc5c0ffbfd06c4426346021b95ed"
+        },
+        {
+          "chemin": "drehbuch/2026-11-30.v3.json",
+          "blob": "de94e95cf7a969a1ba800595f2117215c94c4d12"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.deckung.json",
+          "blob": "72573ac029c611fc2783a726d7f3f7d79c330b48"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.kontrolle.json",
+          "blob": "1dc3c3241c70a88f9c83c0709636cabf7c184ba8"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.stoerung.json",
+          "blob": "3c193d61c3e913b8a6c3c9ad1d368658ca552901"
+        },
+        {
+          "chemin": "drehbuch/2026-12-06.v3.json",
+          "blob": "93f3238294e02aa163507d1afea6645c3f391260"
+        }
+      ]
+    }
+  ]
+}

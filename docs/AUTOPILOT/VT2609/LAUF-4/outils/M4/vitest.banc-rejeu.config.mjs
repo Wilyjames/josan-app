@@ -65,5 +65,10 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "
 
 export default mergeConfig(base, defineConfig({
   root: RACINE,
-  test: { include: ["src/__tests__/lauf4/m4-rejeu-des-presumes.banc.mjs"] },
+  test: { include: [
+    "src/__tests__/lauf4/m4-rejeu-des-presumes.banc.mjs",
+    // La garde du monde, jouée AVEC le banc et nulle part ailleurs —
+    // voir son en-tête : elle ne doit pas rougir la suite des autres lots.
+    "docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/monde-du-banc.banc.mjs",
+  ] },
 }));
