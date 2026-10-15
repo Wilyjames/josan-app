@@ -122,3 +122,35 @@ describe("LAUF 4 · K9 · les comptes et leurs contextes", () => {
     expect(JSON.stringify(stateBefund(fakeState("x"), ORIGIN))).not.toMatch(/jeton-doublure/);
   });
 });
+
+// ============================================================
+//  14.10.2026 · K9 · LE ROUGE DU §2, moitié « 18 lectures sans compte ».
+//
+//  Mesure sur les 86 fichiers du Drehbuch : `eingabe.mitarbeiter` nomme un
+//  homme (« M03 ») dans 442 gestes, soit la deuxième convention de la maison
+//  après `maId` (1 168) — et `maAusGeste` ne la lisait pas. Mesuré aussi :
+//  AUCUN geste ne nomme deux hommes différents par ces clefs (0 sur 7 283),
+//  donc exiger qu'elles s'accordent ne coûte rien aujourd'hui et interdit
+//  demain de lire la mauvaise ligne.
+// ============================================================
+describe("LAUF 4 · K9 · l'homme que le geste nomme, par la convention du Drehbuch", () => {
+  it("⑦ eingabe.mitarbeiter et eingabe.leserId nomment l'homme qui lit", () => {
+    expect(maAusGeste({ eingabe: { mitarbeiter: "M03" } })).toBe("p-vt2609-m03");
+    expect(maAusGeste({ eingabe: { leserId: "m08" } })).toBe("p-vt2609-m08");
+    // un nom propre n'est pas un id, et n'en devient pas un
+    expect(maAusGeste({ eingabe: { mitarbeiter: "Camille Perrin" } })).toBe(null);
+    // le compte doit être l'un des quinze hommes du monde VT2609
+    expect(maAusGeste({ eingabe: { mitarbeiter: "M99" } })).toBe(null);
+  });
+
+  it("⑧ deux clefs qui nomment DEUX hommes ne nomment personne", () => {
+    expect(maAusGeste({ eingabe: { maId: "m03", mitarbeiter: "M07" } })).toBe(null);
+    expect(maAusGeste({ eingabe: { maId: "m03", mitarbeiter: "M03" } })).toBe("p-vt2609-m03");
+  });
+
+  it("⑨ le lecteur mitarbeiter d'un geste qui nomme son homme reçoit son compte", () => {
+    const geste = { id: "2026-11-27|master|passage|verwaltung.dokumentRegelSetzen#kontrolle",
+      akteur: { profil: "master", konto: "p-rolle-master" }, eingabe: { mitarbeiter: "M03", name: "Camille Perrin" } };
+    expect(kontoFuerLeser({ profil: "mitarbeiter", schirm: "glocke", anker: "glocke" }, geste)).toBe("p-vt2609-m03");
+  });
+});

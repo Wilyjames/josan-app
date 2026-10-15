@@ -97,6 +97,13 @@ export function beweisZeile(g, r) {
     // LA VALEUR RELUE sous le `was` du geste, et `ergebnis` le verdict mesuré.
     // Sans ces deux clefs, une preuve complète reste invisible à la colonne
     // écran (vergleich.mjs:177 et 189).
+    // LA PORTE D DANS LA PREUVE : ce qui a fait le vert est LISIBLE dans le
+    // vert. `bezeugt` dit laquelle des deux traces mesurées a valu le PASS (un
+    // pas qui a agi, ou une écriture vue sur le fil), ou pourquoi la question
+    // ne se posait pas (lecture, essai interdit, jeu à blanc). Posé par le
+    // joueur AU FIL du geste (`gesteBezeugt`, spielen.mjs), jamais reconstruit
+    // ici : une ligne verte se relit alors sans rouvrir le joueur.
+    bezeugt: r.bezeugt || null,
     aufruf: aufrufVon(g, r),
     werte: werteVonGelesen(g, r.gelesen || []),
     werteOffen: werteOffenVonGelesen(g, r.gelesen || []),
@@ -286,6 +293,14 @@ export function pruefeBeweisZeile(z, { trocken = false } = {}) {
   if (!Array.isArray(z.be)) f.push("be est une liste");
   if (!Array.isArray(z.assertions)) f.push("assertions est une liste");
   if (z.modus === "trocken" && !trocken) f.push("une ligne à blanc n'entre pas dans BEWEIS");
+  // ZÉRO RECETTE D'ÉCRAN SANS GESTE, tenu jusque dans la ligne : un PASS de
+  // jeu réel sur une porte qui attend « ok » doit dire CE QUI A AGI. Une
+  // lecture (tor nul), un essai interdit et le jeu à blanc n'ont rien à
+  // prouver là : leur preuve est la valeur relue, le refus, ou rien.
+  if (!trocken && z.statut === "PASS" && z.tor !== null && z.tor !== undefined
+      && !(z.erwartet && z.erwartet.ergebnis === "refus")
+      && !(z.bezeugt && typeof z.bezeugt === "object" && String(z.bezeugt.art || "").trim()))
+    f.push("un PASS sur une porte ne dit pas la trace du geste (`bezeugt.art` : « pas » si un pas a agi, « fil » si une écriture a été mesurée) : un vert qui ne nomme pas ce qui a agi ne se relit pas");
   const s = geheimnisSpur(z);
   if (s) f.push(`la ligne porte un secret (${s}) : refusée`);
   return f;
