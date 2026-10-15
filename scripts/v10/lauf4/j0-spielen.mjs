@@ -197,7 +197,7 @@ async function ablehnenSpielen(page, g, { trocken, nameMap }) {
   await schreibungenAbwarten(page);
   await navigieren(page, adr.pfad);
   // Build figé : pas d'ancre antrag.<id> — la carte se trouve par son TEXTE.
-  const karte = page.locator(".kf-item", { hasText: nom }).filter({ hasText: String(e.betrag) });
+  const karte = page.locator(".kf-item", { hasText: "Vorschuss" }).filter({ hasText: nom }).filter({ hasText: String(e.betrag) });
   const karteLax = page.locator(".kf-item", { hasText: "Vorschuss" });
   try { await page.locator(".kf-item").first().waitFor({ state: "attached", timeout: 30000 }); } catch { /* compte */ }
   const cible = (await karte.count()) ? karte : karteLax;
