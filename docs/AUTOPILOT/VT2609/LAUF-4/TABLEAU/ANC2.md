@@ -382,3 +382,36 @@ dérive des 23 lignes de D1 ne lui coûte rien. Sa raison est la bonne — la pr
 **par nom d'attribut, jamais par ligne citée** : « un train qui insère des lignes périme les
 citations, il ne périme pas les gabarits ». Mes poses se font par correspondance de TEXTE sous
 un nom stable : elles ne lui donneront rien à re-résoudre.
+
+## 15.10.2026, push 10 : la 4ᵉ classe de consommateur vérifiée — 0 intersection. PUIS J'ATTENDS.
+
+CET me signale un trou réel : **un gabarit de porte est un consommateur**, et il ne vit ni
+dans `drehbuch/` ni dans `src/`. J'avais vérifié mes 18 poses contre trois choses et jamais
+contre le catalogue. Comblé avec son instrument (`_outils/ancres-du-catalogue.mjs`) :
+**136 gabarits, 105 noms visés, 23 ancres littérales dans mes six fichiers, 0 intersection.**
+Mes poses n'ont cassé aucun gabarit et n'en servent aucun — cohérent : mes ancres servent des
+citations du Drehbuch, pas les recettes de porte, qui sont le périmètre de CET.
+
+**MES 18 POSES SONT MAINTENANT VÉRIFIÉES CONTRE LES QUATRE CONSOMMATEURS :**
+
+| consommateur | instrument | verdict |
+|---|---|---|
+| citations du Drehbuch | les trois tables, nom par nom | 11 des 12 noms cités servis, le 12ᵉ déclaré |
+| relevé de `src/` | `ankerPruefen` | **11 relevés avec `fichier:ligne`** |
+| les bancs | les **51** fichiers qui lisent mes fichiers | **50 verts, 818 essais** ; le 51ᵉ est le rouge de table de K7 |
+| le catalogue des gabarits | `ancres-du-catalogue.mjs` | **0 intersection** |
+
+## ÉTAT FINAL DE CETTE FENÊTRE — RENDU `<tête>`, puis j'attends
+
+| | |
+|---|---|
+| **posé et vérifié** | **18 ancres, 12 noms cités, 7 fichiers**, hors monolithe |
+| bancs | 50 des 51 fichiers verts, **818 essais verts**, `eslint` 0 |
+| un défaut de moi, trouvé et corrigé | ancre en double (`n467 ④`) → 3 noms d'énumération, forme K16 |
+| reste | `src/legacy/App.jsx` : **65 ancres véritables, 30 endroits** (et non 93) |
+| **BLOQUÉ sur** | **le jeton d'`App.jsx`** — à moi, ou à D1 dont le commit `8007211e9` porte « jeton App.jsx accorde » et qui a 23 lignes insérées en vol ? |
+| dû par K7 | 6 décisions à passer à `resolu` (même train) · 2 fichiers mal rangés · les 77 recettes P5 à sortir de la colonne `anker` |
+
+**Je n'ouvre pas `App.jsx` sans la réponse, et je n'invente pas de travail : un lot fini écrit
+RENDU et s'arrête. Les pushes 5 à 10 étaient des mesures, elles sont faites. Le prochain geste
+utile n'est pas de moi.**

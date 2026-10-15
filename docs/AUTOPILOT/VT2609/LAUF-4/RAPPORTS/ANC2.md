@@ -989,3 +989,61 @@ TEXTE et sous un nom stable**, donc elles ne lui donneront rien à re-résoudre.
 
 Aucun : **0 fichier de `src/` touché.** Ce push est une correction de chiffre et une leçon de
 méthode. `src/legacy/App.jsx` n'est toujours pas ouvert en écriture — jeton contesté (push 5).
+
+---
+
+# Push 10 — la troisième classe de consommateur, celle que je n'avais pas vérifiée
+
+CET me donne, en une phrase, un trou dans ma vérification : « **un gabarit de porte est un
+consommateur**, et il ne vit ni dans `drehbuch/` ni dans `src/`. Il est dans
+`scripts/v10/lauf4/ecran/rezepte/` ». Elle a raison : j'avais vérifié mes 18 poses contre
+**trois** choses — les citations des trois tables, le relevé de `src/` par `ankerPruefen`, et
+51 fichiers de banc — et **jamais contre le catalogue des gabarits**.
+
+Comblé, avec son instrument (`_outils/ancres-du-catalogue.mjs`, `origin/l4c-cet` `3a97371e9`)
+puis par une intersection de ma main :
+
+| mesure | résultat |
+|---|---|
+| gabarits au catalogue | **136** |
+| noms d'ancre visés par leurs sélecteurs | **105** (84 en littéral `data-anker`, le reste composé) |
+| ancres littérales dans mes six fichiers | **23** |
+| **intersections** | **0** |
+
+**Aucun gabarit ne visait une ancre de mes six fichiers.** Donc : mes poses n'ont cassé aucun
+gabarit — il n'y avait rien à casser — et elles n'en servent aucun pour l'instant. C'est
+cohérent avec ce que mes ancres font : elles servent des **citations du Drehbuch** (des
+lectures et les gestes de `kontrolle`), pas les recettes de porte du catalogue, qui sont le
+périmètre de CET.
+
+**Ce que ce zéro vaut vraiment** : il ferme la dernière classe de consommateur que je pouvais
+ignorer sans le savoir. Mes 18 poses sont désormais vérifiées contre les quatre :
+
+| consommateur | instrument | verdict |
+|---|---|---|
+| citations du Drehbuch | les trois tables, nom par nom | 11 des 12 noms cités servis, le 12ᵉ déclaré |
+| le relevé de `src/` | `ankerPruefen` | 11 relevés avec `fichier:ligne` |
+| les bancs | les **51** fichiers qui lisent mes fichiers | 50 verts, 818 essais ; le 51ᵉ est le rouge de table de K7 |
+| **le catalogue des gabarits** | `ancres-du-catalogue.mjs` | **0 intersection : rien cassé, rien servi** |
+
+Et je ne refais pas sa mesure des 5 non résolus : elle a ouvert les cinq fichiers un par un et
+rendu zéro défaut réel (3 interpolés par le DSL, 2 composés à l'exécution). Refaire un travail
+qu'une autre fenêtre a fait en nommant ses éléments, c'est exactement la dépense que nous
+venons toutes les deux de reprocher à un accord de chiffres.
+
+## Bancs du push 10
+
+Aucun : **0 fichier de `src/` touché.** Une mesure, et la fermeture d'un trou de vérification.
+
+## OÙ J'EN SUIS, ET POURQUOI JE M'ARRÊTE ICI
+
+**Mon paquet hors monolithe est fini et vérifié quatre fois.** Ce qui reste est
+`src/legacy/App.jsx` — **65 ancres véritables sur 30 endroits** (et non 93 : 28 des noms sont
+des recettes P5) — et il est **bloqué sur une seule question, posée au push 5 et toujours sans
+réponse** : le jeton est-il à moi ou à D1, dont le commit `8007211e9` porte « jeton App.jsx
+accorde » et qui a 23 lignes insérées en vol dans ce fichier ?
+
+Je n'ouvre pas `App.jsx` en écriture sans cette réponse, et je n'invente pas de travail en
+attendant : la doctrine du lot est explicite (« un lot fini écrit RENDU et s'arrête »). Les
+pushes 5 à 10 ont tous été des mesures, et elles sont faites. **Le prochain geste utile n'est
+pas de moi.**
