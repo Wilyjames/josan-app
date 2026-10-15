@@ -72,7 +72,7 @@ import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
   beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
-  HORS_BANC, RACINE as RACINE_PROJEKT,
+  HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -517,6 +517,39 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       for (const x of zellen.filter((y) => y.c.stand === FAIL).slice(0, 200)) {
         expect(x.c.beweis, `${x.t.porte} · ${x.k} · ${s} : un rouge sans preuve`).toBeTruthy();
       }
+    }
+  });
+
+  it("GARDE — une dette ouverte sur les verts interdit de citer un compte de verts, et chaque dette porte son motif", () => {
+    // 15.10.2026, consigne de la coordination : « AUCUNE PORTE DE PHASE NE SE
+    // DÉCLARE VERTE TANT QUE CES LIGNES NE SONT PAS CORRIGÉES OU MARQUÉES », et
+    // « un vert faux dans un chiffre est pire qu'un trou dans le chiffre ».
+    //
+    // Ce banc rend cette consigne MÉCANIQUE au lieu de la laisser à la
+    // mémoire d'un lecteur : tant qu'une dette est ouverte, la tête du
+    // registre porte `gruenZitierbar: false`, et chaque dette doit porter de
+    // quoi être jugée — son motif, sa date, son propriétaire, et ce qui la
+    // refermerait. Une dette sans motif serait un trou sans explication, donc
+    // le pire des deux mondes.
+    expect(VERTS_EN_DOUTE.length, "plus aucune dette déclarée : relire les mesures avant de les supprimer").toBeGreaterThan(0);
+    for (const d of VERTS_EN_DOUTE) {
+      expect(d.id, "une dette sans nom").toBeTruthy();
+      expect(d.grund, `${d.id} : une dette sans motif`).toBeTruthy();
+      expect(d.datum, `${d.id} : une dette sans date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(d.besitzer, `${d.id} : une dette sans propriétaire ne se referme jamais`).toBeTruthy();
+      expect(d.aufloesung, `${d.id} : une dette sans ce qui la refermerait`).toBeTruthy();
+    }
+    // Le mécanisme est CÂBLÉ, pas décoratif : le drapeau suit les dettes.
+    const offen = VERTS_EN_DOUTE.filter((d) => d.offen).map((d) => d.id);
+    expect(SPALTEN.vertsEnDoute.offen).toEqual(offen);
+    expect(SPALTEN.vertsEnDoute.gruenZitierbar,
+      `dettes ouvertes (${offen.join(", ")}) et pourtant les verts se citent`).toBe(offen.length === 0);
+    // Et le compte des cellules mises en doute est MONTRÉ, pour que personne
+    // n'ait à le deviner — quand la portée est bornée par des portes.
+    for (const p of SPALTEN.vertsEnDoute.proDette) {
+      const d = VERTS_EN_DOUTE.find((x) => x.id === p.id);
+      if (d.tore) expect(p.zellen, `${p.id} : la portée est bornée mais rien n'est compté`).toBeGreaterThanOrEqual(0);
+      else expect(p.hinweis, `${p.id} : portée non bornée et non expliquée`).toBeTruthy();
     }
   });
 
