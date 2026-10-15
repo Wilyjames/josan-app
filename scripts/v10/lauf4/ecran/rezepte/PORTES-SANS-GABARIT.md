@@ -884,3 +884,56 @@ source de l'appelant dit si la période est tenue par l'ÉCRAN. Lus un par un :
 - `zeitbefundRepository.abwesenheitEintragen` (0 fautes)
 - `zeitbefundRepository.korrigieren` (0 fautes)
 - `zeitbefundRepository.melden` (0 fautes)
+
+---
+
+## 15.10.2026, 23 h 15 — TROIS PORTES `fuhrpark` QUE JE N'ÉCRIS PAS, ET LE MOTIF EST LE MÊME POUR LES TROIS
+
+Tête `1b137977e`. Ces trois portes sont dans ma classe **ÉCRIRE** (leur ancre existe, leurs gestes
+portent des valeurs réelles) et je les laisse pourtant vides. **Le motif n'est ni l'ancre ni la
+valeur : c'est qu'aucun formulaire de création de cet écran ne porte un champ `id`.**
+
+| porte | fautes | l'ancre | ce qui manque |
+|---|---:|---|---|
+| `fuhrparkRepository.speichern` | 3 | `fuhrpark-fahrzeug-anlegen` (`FuhrparkBereich.jsx:298`) existe | le formulaire n'a **aucun champ `id`** |
+| `fuhrparkRepository.versicherungSpeichern` | 3 | `fuhrpark-versicherung-anlegen` (`:1882`) existe | idem |
+| `fuhrparkRepository.versicherungLoeschen` | 3 | `fuhrpark-versicherung-loeschen` (`:1896`) existe | l'`id` que son producteur ne peut pas poser |
+
+**La mesure, et elle est nette.** Le dépôt HONORE un `id` passé :
+`{ id: fahrzeug.id || uid(), …}` (`src/modules/fuhrpark/repository.js:262-264`). Mais l'état du
+formulaire part de `LEERES_FORMULAR`, qui porte **`id: null`** (`FuhrparkBereich.jsx:85-89`), posé
+tel quel par « ＋ Fahrzeug hinzufügen » (`:470`), et le formulaire ne rend aucun champ `id`
+(`:301-339`). **Par l'écran, la fiche naît donc avec un `uid()`**, jamais avec le `vt2609-fz-09`
+que le geste demande. Même forme au contrat d'assurance (`:1882-1890`).
+
+**POURQUOI JE NE L'ÉCRIS PAS QUAND MÊME.** Un gabarit qui remplirait les champs réels et cliquerait
+Speichern **passerait VERT** : l'`erwartet` de ces gestes compte des ÉCRITURES, et une fiche est bien
+écrite. Mais elle porte un AUTRE id, donc tout ce qui la nomme ensuite — `loeschen`,
+`versicherungLoeschen`, la cascade — ne la retrouve pas. **Ce serait un vert qui casse la porte
+suivante, et c'est exactement ce que ce registre s'interdit.**
+
+**ET LA RUPTURE TOUCHE UNE PORTE QUE J'AI ÉCRITE AUJOURD'HUI, je l'inscris plutôt que d'attendre
+qu'on la trouve.** La carte de `fuhrparkRepository.loeschen` pose en condition « le véhicule
+vt2609-fz-09 existe (**posé par speichern**) », et j'ai vérifié au tableau de marche que `speichern`
+joue bien avant (rang 149 à 13:00 contre 163 à 13:01, le 2026-11-30). **Mais par l'écran ce
+producteur ne peut pas produire CET id.** Deux cas, et ils ne coûtent pas la même chose :
+
+- **le monde d'essai porte `vt2609-fz-09`** (semé par le banc — ce que la condition de la carte
+  sous-entend) : mon gabarit est juste et joue ;
+- **le monde ne le porte pas** : la carte du véhicule n'existe pas, l'ancre est absente, et le geste
+  **ÉCHOUE BRUYAMMENT** (`aktion-fehlt` sur un geste qui attend « ok »). **Ce n'est pas un faux
+  vert, c'est un échec lisible** — et c'est pourquoi je laisse le gabarit viser `data-id` au lieu de
+  viser la carte par son Kennzeichen : « HD-VT 2609 » rendrait le pas vert même quand la chaîne n'a
+  pas produit ce que la carte promet, et masquerait la rupture.
+
+**LE CADRE PLUS LARGE, mesuré pour que personne ne s'en alarme à tort : 398 gestes sur 70 portes
+nomment un id `vt2609-*`** (contre 414 gestes qui portent un remplacement `<…>`). **Ce n'est PAS
+398 ruptures** : le préfixe `vt2609-` est précisément la convention d'un monde SEMÉ
+(`vt2609-bericht-einsatzleiter-01`, `vt2609-psa-art-weste`, `vt2609-uk-03`), et une bonne partie du
+catalogue vit déjà très bien dessus. **L'anomalie est étroite** : elle ne concerne que les portes
+dont la carte nomme un geste D'ÉCRAN comme producteur de l'id, alors que le formulaire de cet écran
+part de `id: null`. **La question à trancher est donc une question de MONDE D'ESSAI, pas de
+gabarit** : soit le banc sème ces objets avec les id que les gestes nomment (et alors la mention
+« posé par speichern » de la carte est trompeuse mais inoffensive), soit les gestes relisent l'id.
+**Routé à la coordination le 15.10 ; je n'écris pas un gabarit qui passerait vert en écrivant un
+autre id.**
