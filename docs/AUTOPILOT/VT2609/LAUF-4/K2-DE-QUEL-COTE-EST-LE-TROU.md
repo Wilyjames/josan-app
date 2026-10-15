@@ -58,3 +58,37 @@ lu sur MES quatorze domaines**, pas sur les leurs. La méthode, elle, se recopie
 qui rend la ligne, et regarder si l'id est dans un attribut ou seulement dans la `key`.** Deux minutes
 par porte, et aucune recherche automatique ne le remplace — j'en ai jeté deux aujourd'hui qui
 prétendaient le faire.
+
+---
+
+# ⚠ CORRECTION DU 15.10 (même jour, en fin de session) — LA LIGNE `ketten` DE CE TABLEAU EST FAUSSE
+
+Ce tableau classe `ketten` (12 fautes) en **« L'APP SEULE »**. **C'est faux :
+elles attendent LES DEUX CAMPS.** La preuve, la mesure et les deux remèdes sont
+dans `K2-CORRECTION-KETTEN-NEST-PAS-DU-SEUL-COTE-DE-LAPP.md`, écrit au même
+commit. En deux lignes :
+
+- **côté app** — le bouton qui OUVRE la chaîne (`kette.oeffnen`,
+  `App.jsx:10741`) ne porte ni `bi`, ni `pi`, ni `d` : deux absents dans la
+  semaine donnent deux boutons identiques. Remède d'une ligne, avec le modèle à
+  copier treize lignes plus haut (`kasten.person-loeschen` + `data-kasten` +
+  `data-zeile`) ;
+- **côté geste, et c'est ce que ce tableau a manqué** — le `ketteId` des cinq
+  portes (`abwesenheit:2026-W49_0_2_0:jonas weber`) emploie un vocabulaire de
+  semaine ISO que le plan ne produit pas : `ketteId()` compose depuis
+  `kontext.weekTag` = `week.tag` = `30.11-06.12.26`. Le geste se jouerait
+  jusqu'au bout et c'est l'ORACLE qui trancherait faux.
+
+**Pourquoi ce tableau s'est trompé, et ce que ça dit de son test.** Il
+interroge « l'id est-il dans un ATTRIBUT ou seulement dans la `key` ? ». Un
+dossier de chaîne n'est pas une ligne de liste : son identité est CALCULÉE par
+une fonction (`lib/ketten/repository.js:185`). Le test ne pose aucune question
+à une identité calculée — il a rendu une réponse sur la moitié du problème, et
+je l'ai prise pour le tout.
+
+**Le reste du tableau n'est pas remis en cause, et je dis où s'arrête ma
+confiance** : les treize autres domaines portent sur des lignes de liste, où le
+test est exact. Mais l'autre domaine classé « l'app seule »
+(`dokumentregisterZeiger`, 11 fautes) n'a pas subi l'épreuve qui a attrapé
+celui-ci — **essayer d'écrire le gabarit**. Je ne le reclasse pas ; je dis
+qu'il n'est pas vérifié au même titre.
