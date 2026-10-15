@@ -531,3 +531,69 @@ describe("correctif ⑤ — l'avis réémis sous un id déjà pris", () => {
     expect(neu[0].wieder).toBeUndefined();
   });
 });
+
+// ============================================================
+//  LES REMÈDES DE COÛT DU BAC À SABLE, ET LEURS GARDES (15.10.2026).
+//
+//  Venus de `claude/lauf4-banc-fini-105` (`e21c9c866`), repris ici avec deux
+//  amendements. Un remède de coût qui change un jugement n'est pas un remède :
+//  ces témoins tiennent ce qui ne doit pas changer.
+// ============================================================
+describe("le bac à sable rendu moins cher rend la même chose", () => {
+  it("la copie : cycles gardés, fonction et symbole LÈVENT comme avant", async () => {
+    const { tiefeKopie } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const a = { n: 1 }; a.moi = a; a.liste = [a, { x: a }];
+    const c = tiefeKopie(a);
+    // Sans la carte `vu`, ceci déborderait la pile : un rouge FABRIQUÉ.
+    expect(c.moi).toBe(c);
+    expect(c.liste[0]).toBe(c);
+    expect(c.liste[1].x).toBe(c);
+    // La garde de `structuredClone` n'est pas désarmée : un monde impossible
+    // se dit tout de suite au lieu de traverser le banc en silence.
+    expect(() => tiefeKopie({ f: () => 1 })).toThrow();
+    expect(() => tiefeKopie({ s: Symbol("x") })).toThrow();
+  });
+
+  it("la copie : l'immuable est partagé, le mutable ne l'est jamais", async () => {
+    const { tiefeKopie } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const texte = "data:application/pdf;base64,JVBERi0xLjQ=";
+    const x = { texte, objet: { a: 1 }, tab: [{ b: 2 }], date: new Date("2026-11-26T12:30:00Z") };
+    const c = tiefeKopie(x);
+    expect(c.texte).toBe(texte);          // une chaîne est immuable : la partager est sûr
+    expect(c.objet).not.toBe(x.objet);
+    expect(c.tab[0]).not.toBe(x.tab[0]);
+    expect(c.date).not.toBe(x.date);
+    expect(c.date.getTime()).toBe(x.date.getTime());
+    expect(c).toEqual(structuredClone(x));
+  });
+
+  it("le pré-contrôle d'identifiant ne change AUCUN jugement de `kanonisch`", async () => {
+    const { kanonisch } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    // Ce qui était un id le reste…
+    expect(kanonisch("3739c241-d11a-4a3f-93c1-451f0339e24f")).toBe("<id>");
+    expect(kanonisch("s1-mwx32u80-8-oeucvl")).toBe("<id>");
+    expect(kanonisch("nx-1764140700000-ab12cd")).toBe("<id>");
+    // …et ce qui n'en était pas non plus, y compris la pièce de 1,68 Mo dont
+    // le « : » du quatrième caractère suffit désormais à trancher.
+    expect(kanonisch("data:application/pdf;base64,JVBERi0xLjQ=")).toBe("data:application/pdf;base64,JVBERi0xLjQ=");
+    expect(kanonisch("VT2609-U01 Mannheim")).toBe("VT2609-U01 Mannheim");
+    expect(kanonisch("file:doku-y2ucblv")).toBe("file:doku-y2ucblv");
+  });
+
+  it("AMENDEMENT : l'empreinte mémoïsée rend son invariant EXIGIBLE, pas supposé", async () => {
+    const { fussabdruck } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const z = { mem: { "state:x": { a: 1 } }, meldungen: [] };
+    const un = fussabdruck(z);
+    expect(un["state:x"]).toBeTruthy();
+    // CE QUE CELA REMPLACE : l'écriture passait, et la seconde empreinte
+    // rendait la PÉRIMÉE — le banc disait « rien n'a bougé » sur un monde qui
+    // avait bougé. Un faux vert silencieux, sur la garde qui sert à les
+    // attraper. Désormais le monde pris est gelé en surface : ça LÈVE.
+    expect(() => { z.mem["state:neuf"] = { b: 2 }; }).toThrow(TypeError);
+    expect(() => { z.mem["state:x"] = { a: 9 }; }).toThrow(TypeError);
+    expect(() => { delete z.mem["state:x"]; }).toThrow(TypeError);
+    // Et un monde MODIFIÉ est un objet NEUF : son empreinte diffère.
+    const neuf = { mem: { ...z.mem, "state:x": { a: 2 } }, meldungen: [] };
+    expect(fussabdruck(neuf)["state:x"]).not.toBe(un["state:x"]);
+  });
+});
