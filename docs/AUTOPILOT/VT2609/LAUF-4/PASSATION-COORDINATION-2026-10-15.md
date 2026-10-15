@@ -392,15 +392,42 @@ redemander.
   fenetres fixes : **toutes disent qu une clause ne doit pas dependre d un
   etat que le voisin a le droit de changer.**
 - **UNE SIGNATURE NE SE REPORTE PAS D UN OBJET A UN AUTRE, MEME QUAND LES
-  DEUX SE RESSEMBLENT** (15.10, mesure de la coordination). La liste des
-  exclusions faisait **590 lignes / 370 fonctions** au socle `b450252e0` et en
-  fait **591 / 371** aujourd hui : le compte concorde avec ce qu on allait lui
-  presenter, et l identite du contenu NE SE PROUVE PAS — « meme nombre, autre
-  liste », le cas meme que la garde existe pour attraper, rencontre sur la
-  liste qu il s agissait de faire signer. **La signature et son objet naissent
-  dans le MEME geste** : la course imprime la liste, son compte ET son
-  empreinte, et c est CELA qui se signe. Aucune empreinte calculee apres coup
-  n entre dans le bloc, et si le compte a change depuis, le document le DIT.
+  DEUX SE RESSEMBLENT** (15.10). **La signature et son objet naissent dans le
+  MEME geste** : la course imprime la liste, son compte ET son empreinte, et
+  c est CELA qui se signe. Aucune empreinte calculee apres coup n entre dans
+  le bloc, et si le compte a change depuis, le document le DIT.
+
+  **⚠ CORRECTION DE MA PROPRE MESURE, 15.10 AU SOIR — J AVAIS ECRIT ICI QUE
+  « MEME NOMBRE, AUTRE LISTE » AVAIT ETE RENCONTRE POUR DE VRAI. C EST FAUX,
+  ET LA FAUTE EST EXACTEMENT CELLE QUE J INSCRIS TROIS PUCES PLUS HAUT :
+  J AI ATTACHE UN COMPTE A UNE TETE QUI N ETAIT PAS LA SIENNE.** J avais ecrit
+  « 590 lignes / 370 fonctions au socle b450252e0 ». **Le 590/370 est le compte
+  du train 81 (`c925412a2`), pas celui de `b450252e0`** : A2 mesure 371/591 a
+  cette tete-la, deux fois, et le commentaire de K1 du 15.10 07:48 y lit les
+  memes chiffres, chiffre pour chiffre.
+
+  **ET MA PROPRE VERIFICATION VA PLUS LOIN QUE SA CORRECTION**, mesuree ici :
+  ```
+  git show <tete>:docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md | wc -l
+    c925412a2 (train 81)  666      git diff c925412a2 b450252e0 -- <f>  : VIDE
+    b450252e0 (train 88)  666      git diff b450252e0 origin/v2-socle   : VIDE
+    origin/v2-socle       666
+  ```
+  **LE FICHIER N A JAMAIS BOUGE, SUR LES TROIS TETES, PAS D UN OCTET.** Ce qui
+  a bouge de 590 a 591, c est la liste **CALCULEE PAR LA CHAINE** en relisant
+  le code. Donc le cas rencontre n est pas « meme nombre, autre liste » : c est
+  **AUTRE NOMBRE, MEME FICHIER** — et la lecon est plus dure que celle que
+  j avais tiree. **LE COMPTE NE VIENT PAS DU DOCUMENT, IL VIENT DU CODE QUI
+  RELIT LE CODE** ; regarder le fichier pour savoir si la liste a derive ne
+  repond pas a la question posee.
+
+  **CE QUE LA CORRECTION CHANGE POUR LA SIGNATURE, ET C EST UN ALLEGEMENT :**
+  rien n a ete substitue sous la main de Wilfrid. Le 591 qu on lui a montre et
+  le 591 d aujourd hui designent la meme liste ; il ne manque que la FORME
+  (l empreinte non donnee), ce que R30 repare dans `5689d7432`. La liste n a
+  pas derive depuis sept trains : **Wilfrid signe une fois sur la tete posee,
+  et la garde la couvre durablement.** Le soupcon tombe, et il tombe sur une
+  mesure.
 - **DEUX ENDROITS QUI FABRIQUENT LE MEME VERDICT FINISSENT TOUJOURS PAR LE
   FABRIQUER DIFFEREMMENT** (K1, R30 : la ligne de `--porte-b` et le bloc du
   document calculaient le verdict de signature chacun a sa facon ; source
@@ -569,3 +596,68 @@ Les deux obstacles du J0 que le mandat de F1 donne **nommement a la coordination
 nombre de gestes JOUES.** Le JOUBAR compte les gestes jouables ; la phase F en a
 joue **2**, et aucun n est de moi. C est le mauvais chiffre, et c est la seule
 chose de cette passation qui compte vraiment.
+
+## § 9 — Ce qui attend le poseur suivant (15.10, limite d'usage)
+
+**POSABLE, NON POSE : branche `konversion`, tete `723de4322`.**
+Cinquieme et dernier instrument de la famille du peage, et le seul qui
+rougissait SUR LE SOCLE (7 rouges). Cure : la clause ne compare plus le
+`torOrt` d'un geste au `datei:zeile` du registre numero compris, mais au
+seul FICHIER ; le registre regenere fait foi sur l'emplacement. Trois
+mesures faites, pas une deduction : au repos 21 passes ; 90 lignes inserees
+dans `src/data/repositories/planung.js` -> 21 passes (immunite) ; un
+`torOrt` nommant `src/modules/NEANT/inexistant.js` -> 1 echec avec le motif
+attendu (sabotage). **La chaine des 15 commandes n'a PAS ete jouee sur cette
+branche** : elle se pose comme n'importe quel lot, dans l'ordre corrige
+(gate-sweep d'abord, recalage, chaine, portes, banc, build), base epinglee
+par SHA.
+
+Restent en attente, dans cet ordre :
+1. le couple de la signature — `l4c-k1 5689d7432` (avec R30) + `phases-bcde
+   6ffe64f45` — sur le BON d'A2. **Les deux moniteurs qui guettaient A2 ont
+   ete arretes** ; le prochain poseur les rearme ou relit `origin/l4c-a2`
+   a la main.
+2. les quinze Grundloehne (`state:lohnsaetze`), dernier verrou du jour 1 de
+   la phase F. Wilfrid a delegue la decision ; le Vorschlag de la
+   coordination cloud est de prendre les fixtures pour foi et de nommer la
+   direction connue.
+3. K7 a leve les 5 gestes Fuhrpark (`l4c-k7`, `c9f10fd05`) : l'ancre etait
+   la, mais les cinq echouent encore au vrai juge d'ecran parce que leur
+   `rezept.familie` (`be/fuhrpark-1/2/3.mjs`) n'est pas au catalogue des 136
+   familles chargees. **Gabarit BE manquant, pas ancre manquante** — routé
+   pour CET, a ne pas reclasser en defaut d'ancre.
+
+### § 8 (suite) — quatre lois de plus, du 15.10 au soir
+
+**UNE PORTE QU AUCUN TRAVAIL NE PEUT FRANCHIR N EST PAS UNE PORTE, C EST UN
+MUR.** La porte E exige « le staging egale l instantane du banc au J0 ».
+Mesure : staging 122 clefs, banc 18, dont 105 que le banc ne fabrique jamais
+parce que son monde MEM n ecrit que les clefs que ses gestes touchent. Lue
+comme une egalite de clef a clef, la clause est insatisfaisable par
+construction. On ne la franchit pas en relisant son panneau : on constate que
+le defaut est dans la phrase. Voir DECISION-PORTE-E-ET-LOHNSAETZE-2026-10-15.md.
+
+**UN CLASSEMENT N EST PAS UNE EGALITE.** « Tout est explique » et « tout est
+egal » sont deux phrases differentes, et relire la seconde comme la premiere
+est une reecriture deguisee en lecture. Le Wortlaut fait foi.
+
+**UNE ATTENTE FAUSSE SE RETIRE PAR CELUI A QUI LE TEXTE APPARTIENT.** Meme
+forme que les 128 erwartet tranches le matin meme : la ou l attente vivait
+dans un instrument, elle etait a moi ; la ou elle vit dans le concept, elle
+est a Wilfrid. Le poseur mesure et rend la question ; il ne corrige pas la
+clause qui le gene.
+
+**UN ARTEFACT DATE S ATTESTE PAR UN COMPTEUR QUE SEULE LA CHOSE REELLE FAIT
+AVANCER.** Le champ `erzeugt` d un instantane ne prouve rien : un horodatage
+s ecrit, et un `--tag` se forge. Ce qui prouve que
+SCHNAPPSCHUSS-STAGING-2026-11-25.json est bien du J0, c est
+`tabellen.planung["23.11-29.11.26"].tabellen_zeilen.version = 7` quand M2 avait
+mesure 3 le 11.10, et que +4 est exactement le nombre de retraits de ligne que
+BEWEIS-2026-11-25.jsonl liste. Un numero de version de table ne monte qu a une
+vraie ecriture serveur.
+
+**ET LE PIEGE DE DENOMINATEUR A DIFFUSER :** la tete porte TRENTE
+`BEWEIS-BANC-*.jsonl` en recursif et VINGT-HUIT dans le dossier principal ;
+26.11 et 27.11 existent en double dans `BANC-ESSAI/`. Un recompte recursif les
+compte deux fois, ne casse rien, et publie une couverture flatteuse. Les 28
+sont les preuves.
