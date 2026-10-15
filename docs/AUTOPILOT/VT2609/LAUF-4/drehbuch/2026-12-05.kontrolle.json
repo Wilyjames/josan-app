@@ -229,7 +229,14 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|veraltet|chatRepository.abteilungPosteingang#kontrolle",
@@ -583,7 +590,15 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.archivieren#kontrolle",
@@ -926,7 +941,14 @@
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -1147,7 +1169,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
@@ -1226,7 +1253,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
@@ -1301,7 +1333,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
@@ -1381,7 +1418,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
@@ -1460,7 +1502,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
@@ -1541,7 +1588,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
@@ -1622,7 +1674,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
@@ -1696,7 +1753,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
@@ -1784,7 +1846,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|lohn#kontrolle",
@@ -2352,7 +2419,12 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.archivieren"
+    }
+   }
   },
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
@@ -2427,7 +2499,15 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
@@ -2672,7 +2752,14 @@
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
@@ -2833,7 +2920,17 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.reaktivieren",
+     "eingabe": {
+      "konvId": "a_lohn_jonas-weber",
+      "akteur": "Sabine Krug",
+      "drole": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -2913,7 +3010,12 @@
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.korrekturMelden"
+    }
+   }
   }
  ]
 }

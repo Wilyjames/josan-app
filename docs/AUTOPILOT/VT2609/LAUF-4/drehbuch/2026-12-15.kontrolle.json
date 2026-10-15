@@ -55,7 +55,12 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
-   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas"
+   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
@@ -109,7 +114,12 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
-   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas"
+   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
