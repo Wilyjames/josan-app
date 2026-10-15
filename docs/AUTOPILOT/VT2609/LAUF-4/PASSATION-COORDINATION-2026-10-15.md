@@ -661,3 +661,123 @@ vraie ecriture serveur.
 26.11 et 27.11 existent en double dans `BANC-ESSAI/`. Un recompte recursif les
 compte deux fois, ne casse rien, et publie une couverture flatteuse. Les 28
 sont les preuves.
+
+---
+
+## 13. SOIREE DU 15.10 — LE TRAIN 98 POSE, ET SIX REGLES DE PROCEDURE QUI SONT TOUTES DES CORRECTIONS
+
+**LA TETE EST `7308e5fe3`.** Le train 98 est `5fe2a9452` ; les six commits suivants ne
+touchent que `.claude/skills/lauf4-train/SKILL.md`, **aucun fichier de `src/` depuis
+`0b31ef0ae`**.
+
+```
+train 98   base bc1a2bbbe · fondus l4c-k2 a600b434b + phases-bcde 6ffe64f45
+           gate-sweep 0 · src non-test deplaces 0 · ancres 92/92/0 refus
+           chaine 0 · portes 0 et 0 · pruefen 0 0 0
+           BANC 15 fichiers / 214 tests / 0 ROUGE · BUILD 0 · JOUBAR 4290/7283 58,9 %
+```
+
+**Le +2 du thermometre n est pas un gain** : `JOUBAR-TABELLE.json` etait perime depuis le
+14.10, l etape 4 l a refait. `spielbar + fehlerhaft + ausgeschlossen = 7283` aux deux
+tetes, `nurTrocken` est un SOUS-COMPTE — donc deux gestes ont TRANSFERE, et rien n a ete
+gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTITIONNENT.**
+
+### Ce qui attend le train 99, dans cet ordre et pas un autre
+
+1. **ANC2 pousse** ses 62 poses (ancrees par TEXTE, donc insensibles aux deplacements).
+2. **ANC1 fusionne** — elle porte quatorze commits, **elle ne se recale JAMAIS** — et
+   **declare ses quatre lignes** : `data-tag={dd}` devient `data-tag={dd?isoDay(dd):""}`,
+   c est une correction d app faite sous un mandat d ancres.
+3. **`corr-citations-cloche 2da42ab5f`** (fenetre Lohnmanager). **ATTENTION, ET C EST MA
+   PROPRE CLAUSE RETOURNEE SUR MOI : je l ai annonce comme « un retrait de 15 lignes,
+   diff 15-/0+ ». C est vrai pour `App.jsx` et LE COMMIT EN PORTE TROIS :**
+
+   ```
+   27 +   6 -   scripts/v10/lauf4/ecran/p5.mjs          <- un INSTRUMENT
+   18 +   1 -   src/__tests__/lauf4/ecran-p5.test.js    <- son banc
+    0 +  15 -   src/legacy/App.jsx
+   ```
+
+   **Un recalage qui ne sait pas qu un instrument a change dans le meme commit n est pas
+   le meme geste.** Bonne nouvelle mesuree : `p5.mjs` n a plus **aucun** litteral
+   `App.jsx:<n>` — il derive par `clocheZeile()` — donc le recalage n aura rien a y
+   ecrire. Les six coordonnees du decalage sont dans le message de ce commit, a reprendre
+   telles quelles : apres 1807 (-4), 8183 (-2), 9771 (-1), 9813 (-2), 11923 (-3),
+   13088 (-3).
+4. **`l4c-k1`** : conflit sur **`SIGNATURE_PHASE_B` seulement**. **PERSONNE NE LE TRANCHE.**
+   Le MECANISME d empreinte peut entrer, **la VALEUR non** : champ vide, verdict
+   « a signer » tant qu il est vide. Son exclusion sur la clause 9 (`liens.mjs:6684`)
+   reste ouverte, dans le meme fichier, donc dans le meme passage.
+
+### Les six regles posees ce soir, et pourquoi chacune a du etre corrigee
+
+1. **Un banc de lot qui lit un artefact fabrique ne se joue qu apres l etape 4** — et
+   surtout : **LE LOT NE REGENERE PAS POUR SE SOIGNER.** La branche de D2 aurait ecrit 48
+   par-dessus 110 et rendu le banc VERT SUR UN FAUX.
+2. **Un BON porte `devant` ET `derriere`**, et dit **« AU MOINS n rouges »** : les
+   assertions tombent dans l ordre, donc un second defaut sur le meme cas ne se voit
+   qu apres la chute du premier (cinq annoncees, six retirees).
+3. **`devant 0` ne dit pas « elle ne porte rien »**, il dit « rien que le socle n ait
+   deja », et les deux causes — ABSORBEE / JAMAIS POSEE — ont des consequences INVERSES.
+   `git log origin/<branche> -1` les separe : on lit l auteur et le sujet de la tete.
+   *Corrige par K12, qui a verifie avant de me croire ; j avais envoye le lot courir
+   apres un travail au socle depuis 11h20.*
+4. **La portee avant l instrument.** 196 branches du depot sont a `devant 0`, et la date
+   ne filtre rien. **La liste des lots vivants ne se derive pas de git, elle vient de la
+   coordination.** *Un remede qui elargit la portee pour corriger un filtre est un remede
+   qui supprime la question.*
+5. **`App.jsx` se diffe contre SA PROPRE BASE DE FUSION** — 29 branches contre 5 ;
+   `n+/m-` avec n different de m = insertion ; **et un remplacement pur peut cacher une
+   correction d app.** Plus : **UN JETON GOUVERNE UN GESTE A VENIR, PAS UN FICHIER.**
+6. **Un gain qui depend d une fonte se date de la fonte.** *J avais ecrit au present un
+   fait qui n est vrai qu apres la fonte — une regle ecrite au present sur un fait futur
+   fabrique la faute qu elle decrit.*
+
+### Ce que j ai fait de faux ce soir, nomme
+
+- **J ai annonce une peremption vraie sur un fichier comme si elle portait sur un autre.**
+  `gate-sweep.json` avait bouge ; j ai ecrit a ANC2 « aucune coordonnee d avant cette tete
+  n est bonne ». `App.jsx` etait **le meme blob** aux deux tetes. Cout evite de justesse :
+  une re-resolution de 24 endroits. **Et ma propre sortie de train le disait deja** —
+  l etape 2 imprime « fichiers src non-test deplaces : 0 ».
+- **J ai ecrit « 632 lignes » pour 316 reecrites** : le chiffre des barres de `--stat`,
+  qui est insertions + suppressions.
+- **J ai cite `040f86fe4` avant de l avoir pousse.** Cinq lots ont recu un sha qui rendait
+  `fatal: Not a valid object name`. **« POSE » N EST PAS « JOIGNABLE ».**
+- **J ai dit a K1 « resous chez toi » avant d avoir lu ce que le conflit contenait.**
+  C etait la signature. Repare en lui ecrivant que si elle a deja tranche, qu elle le dise
+  sans crainte : **une faute declaree coute une mesure, une faute cachee coute un fichier.**
+- **J ai rendu une decomposition de quatre lignes sur six**, et **un compte de porteurs
+  scope a `App.jsx` presente comme « au socle »** (3 au lieu de 6).
+  **UNE DECOMPOSITION PARTIELLE SE LIT COMME UNE DECOMPOSITION COMPLETE.**
+
+### Trois choses mesurees qui valent au-dela de ce train
+
+- **La garde de la signature se denonce elle-meme.** Son texte dit « si la mesure en rend
+  un AUTRE NOMBRE … la signature est a redemander ». Elle ne protege pas contre **le meme
+  nombre sur une autre liste**. Et ce qu elle imprime n est pas un verdict technique :
+  **c est une declaration a la PREMIERE PERSONNE au nom de Wilfrid, emise sur l egalite
+  de deux entiers** (`liens.mjs:1462`, et de nouveau au sommaire `:6576`).
+- **Une restriction de selecteur n est pas une garde, c est une coincidence.**
+  `data-baustelle` : six porteurs dans `src/` non-test, une dizaine de lecteurs, **tous
+  prefixes `tr[`** — dont une recette qui CLIQUE par valeur
+  (`tor-entscheidungRepository-vorschlagen.json`). Rien ne casse aujourd hui parce que
+  dix auteurs independants ont par hasard ecrit le meme prefixe.
+- **Un patron juste devient faux en se multipliant.** `clocheZeile()` rend `null` pour
+  deux causes : le texte a disparu — le vrai signal — et le fichier n a pas pu etre lu.
+  Acceptable une fois, **copie 32 fois ca fait 32 fausses absences** lues comme « la cible
+  a bouge » alors que la mesure n a pas eu lieu. Trois etats, et le motif voyage avec
+  l echec.
+
+### CE QUI ATTEND WILFRID, ET LUI SEUL
+
+1. **Le J0 de la phase F.** L instantane de reference a ete pris AVANT que les quinze
+   Grundloehne soient poses, alors que sa decision 1 les exige AVANT lui. Preuve :
+   l instantane du 12.10 et le D0 sont **la meme session de mesure**, 42 secondes d ecart,
+   empreinte `state:lohnsaetze` identique `ae6238e5730d42a1` — **la decision 1 n a jamais
+   ete executee.** Le jour 1 n avance pas sans son mot.
+2. **Laquelle de ses deux signatures de phase B tient.** Deux attestations, deux fenetres,
+   deux listes, **et les deux portent ses fautes de frappe a lui** :
+   `« je resigne  pour la phase B »` / 591 lignes / pas d empreinte, contre
+   `« je siigne sur exclusion-phase »` / 590 lignes / `empreinteSignee 15907a0281a97d27`.
+   **Une signature ne se resout pas par une fusion.**
