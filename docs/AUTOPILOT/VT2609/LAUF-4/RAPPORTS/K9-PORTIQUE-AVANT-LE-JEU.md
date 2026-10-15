@@ -718,6 +718,11 @@ comparer et non la confondre — j'appelle « identité sous un autre nom » un 
 | dont `data-id=` sur la même ligne (**ce que K16 compte**) | **118** |
 | dont une identité **sous un autre nom**, sans `data-id` (**manquées**) | **29** |
 
+> **⚠ CES TROIS CHIFFRES SONT PRIS SUR UN JEU DE FICHIERS PLUS LARGE QUE CELUI DE
+> L'INSTRUMENT** — ils comptent `src/__tests__/`, que `quellenBaum` exclut. Sur le jeu de
+> l'instrument, les mêmes trois valent **2 313 · 110 · 24**. Le §13 refait le compte avec sa
+> définition en trois composantes, et réconcilie avec D2.
+
 Les sept noms manqués : `data-ln-management-key` 7 · `data-koordination-key` 7 ·
 `data-buero-key` 5 · `data-fuhrpark-key` 5 · `data-material-key` 2 · `data-verwaltung-key` 2 ·
 `data-anummer` 1. **Le compte de K16 est donc une borne inférieure de 118 sur 147**, sous ma
@@ -751,3 +756,90 @@ après), donc le retrait ne change rien du tout pour eux — pas même la source
 confondre : 29 lignes de donnée à corriger, 4 gestes qui y gagnent une recette, 0 mouvement au
 thermomètre. Je remesurerai sur l'arbre réel quand K4 aura posé ; si ma prédiction et la mesure
 divergent, c'est que le retrait n'a pas été fait comme simulé, et ça se verra ligne par ligne.
+
+---
+
+# §13 · LE MÊME COMPTE, UNE SEULE DÉFINITION — ET MON 3 073 NE CONTREDIT PAS LE 2 192 DE D2
+
+Demande de la coordination : « le même compte, sur `bc1a2bbbe`, avec UNE définition écrite en
+tête — et si les chiffres restent différents, c'est la définition qui diffère et il faudra la
+nommer, pas le monde. » **Les chiffres ne diffèrent plus une fois les trois composantes dites,
+et ce n'était ni le monde ni le prédicat : c'était l'ARBRE et le JEU DE FICHIERS.**
+
+## 13.1 · LA DÉFINITION, EN TÊTE, EN TROIS COMPOSANTES
+
+Un compte d'ancres n'est utilisable que si les trois sont écrites :
+
+1. **L'ARBRE** — ici `bc1a2bbbe` (15.10 15:59). Mon `src/` n'en diffère que par quatre fichiers
+   de `src/__tests__/lauf4/` (mes bancs), que la composante 2 exclut : **mon compte est donc
+   celui du socle, à l'identique.**
+2. **LE JEU DE FICHIERS** — `quellenBaum()` (`leser-anker-poser.mjs:107`) : les `.js`/`.jsx` de
+   `src/`, **`__tests__/` et `node_modules/` EXCLUS** → **810 fichiers**. (Mon balayage de 02h00
+   prenait tout `src/` : **3 141 fichiers**. C'est là qu'était l'essentiel de l'écart.)
+3. **LE PRÉDICAT** — trois, distincts et nommés :
+   · `literal` : la ligne contient **`data-anker="`** (c'est ce que compte `formMessung`) ;
+   · `k16` : la même ligne porte **en plus `data-id=`** ;
+   · `autre nom` (le mien) : la même ligne porte une identité sous un autre nom, c'est-à-dire un
+     `data-*` dont le nom finit par **`key`, `nr`, `nummer` ou `id`**, et **pas** de `data-id=`.
+
+## 13.2 · LE COMPTE, SUR `bc1a2bbbe`, DANS LE JEU DE L'INSTRUMENT
+
+| | valeur |
+|---|---|
+| fichiers lus | **810** |
+| `literal` | **2 313** |
+| `k16` (ce que compte `leser-anker-poser.mjs:269`) | **110** |
+| identité **sous un autre nom** (manquée par le compteur) | **24** |
+| `gebackenAnker` (ancre cuite, le défaut que l'instrument compte à part) | **199** |
+
+**Donc le 110 de K16 est une borne inférieure de 134** sur ce jeu — et non « 118 de 147 » comme
+je l'ai écrit au §12 : ces trois-là comptaient `__tests__`. **Je corrige mon propre chiffre
+avant qu'il voyage**, et la correction est de la même famille que celle de D2 : un prédicat juste
+sur un périmètre non dit.
+
+## 13.3 · LA RÉCONCILIATION AVEC D2, FAITE DANS LES DEUX SENS
+
+**J'ai fait tourner l'instrument de D2 (`formMessung`) sur MON arbre, et mon prédicat sur SON
+jeu de fichiers.** Les deux se recouvrent exactement :
+
+| sur `bc1a2bbbe` | mon prédicat | `formMessung` (D2) |
+|---|---|---|
+| jeu de l'instrument (810 fichiers) | literal **2 313** · k16 **110** | literal **2 313** · k16 **110** |
+| tout `src/` (3 141 fichiers) | literal **3 073** · k16 **118** | literal **3 077** · k16 **118** |
+
+**Les prédicats sont IDENTIQUES**, à **quatre lignes près** sur le jeu large : `formMessung`
+compte la seule présence de la sous-chaîne `data-anker="`, là où j'exigeais le guillemet de
+fermeture **sur la même ligne** — quatre lignes de `src/` ouvrent l'attribut et le ferment à la
+ligne suivante. **C'est le troisième cas de « deux prédicats voisins » de la soirée, et il vaut
+4, pas 881.**
+
+**ET L'ÉCART RESTANT EST L'ARBRE, MESURÉ ET NON DÉDUIT.** Le compteur, passé sur les têtes :
+
+| arbre | literal | k16 |
+|---|---|---|
+| `de53839ce` (14.10 12:06) | 2 090 | 35 |
+| **`origin/l4c-d2` (`8443aa488`)** | **2 192** | **48** |
+| `b450252e0` · `c81e37c9b` · `8d25a78a9` · `46ff9699e` · **`bc1a2bbbe`** | 2 313 | 110 |
+
+**Le 2 192 / 48 de D2 se reproduit EXACTEMENT sur sa branche**, dont la base commune avec le
+socle est `12d5b06e7` (15.10 05:35) — dix heures et plusieurs trains en arrière. **Donc D2 n'a
+pas tort et je n'ai pas raison : nous avons mesuré deux arbres.** Les 121 lignes et les 62
+`data-id` d'écart sont des poses faites dans la journée, pas une divergence de méthode. Et la
+règle du poseur tient telle quelle : **deux mesures sur deux têtes ne se réconcilient pas, elles
+se refont** — ici, refaite, elle rend le même nombre des deux côtés.
+
+## 13.4 · ET LES QUATRE DEMANDES D'APP, POUR CET
+
+La coordination tranche : les quatre demandes se réécrivent en `data-id`, et le sélecteur du
+gabarit suit **dans le même passage**. Les quatre, nommés pour que personne ne les cherche —
+**je signale, je ne réécris pas** (le catalogue est à CET) :
+
+| gabarit | champ | ce qu'il demande aujourd'hui |
+|---|---|---|
+| `tor-auditMappeRepository-gleisSetzen.json` | `anmerkung` | `data-posten-key={p.id}` sur le `<li>` d'`AuditMappe.jsx:138` |
+| `tor-lohnkostenRepository-hinterlegen.json` | `anmerkung` | `data-periode={periodenKey(anker, periode)}` sur le `<b class="tnum">` (:216) |
+| `tor-statistikRepository-rechnungZeitraumZuruecksetzen.json` | `anmerkung` | une identité sur le `<tr>` nu (:813 rend `r.nr` en clair), nommée `data-nr` |
+| `tor-lnManagementRepository-neuZuordnen.json` | `anmerkung` | une clé DOM sur `.ln-card` (`LnManagementView.jsx:490-570`), nommée `data-key` |
+
+Aucun des quatre n'est **joué** : ce sont des notes, et leur sélecteur n'existe pas encore —
+d'où « une ancre et son sélecteur naissent ensemble ».
