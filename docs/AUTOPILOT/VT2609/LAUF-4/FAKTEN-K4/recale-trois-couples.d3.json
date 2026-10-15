@@ -1,0 +1,46 @@
+{
+ "_pourquoi": "15.10.2026 · D3 → K4 et au POSEUR du relevé. Trois citations que mes commits ont périmées, hors `unterkunft` (celles-là sont dans `recale-unterkunft.d3.json`). Pour chacune : la ligne CITÉE, le texte d'aujourd'hui, et la ligne VRAIE trouvée PAR LE TEXTE — jamais par un décalage supposé, comme `recale-un-passage.mjs` l'exige. Le texte de chaque ligne vraie est UNIQUE dans son fichier : étage ① de la preuve, aucune ambiguïté à lever. Ce n'est pas une réécriture du relevé : un relevé régénéré est re-posé par le train, jamais poussé depuis la branche d'un lot. Ce sont des COUPLES.",
+ "mesureSur": "l4c-d3 @ b9f3334d0",
+ "citations": [
+  {
+   "fichier": "src/modules/verwaltung/repository.js",
+   "citee": 3199,
+   "vraie": 3223,
+   "ecart": 24,
+   "texte": "async urlaubSpeichern(maId, konto, akteur) { return kv.urlaubSpeichern(maId, konto, akteur); },",
+   "occurrences": 1,
+   "surLaLigneCitee": "// 04.09.2026, ronde 7 — le retour de la pièce archivée (dignité + planbar).",
+   "portes": [
+    "verwaltungRepository.urlaubSpeichern"
+   ],
+   "note": "la façade du module — mes gardes de mois et mes corps neufs sont tous AVANT elle"
+  },
+  {
+   "fichier": "src/modules/fuhrpark/repository.js",
+   "citee": 640,
+   "vraie": 652,
+   "ecart": 12,
+   "texte": "async ereignisLoeschen(a) {",
+   "occurrences": 1,
+   "surLaLigneCitee": "// dans le dossier du véhicule sans une ligne au Verlauf, et le coût",
+   "portes": [
+    "fuhrparkRepository.ereignisLoeschen"
+   ],
+   "note": "le CORPS dans `kv` (la façade est à 1541, elle n'est pas citée)"
+  },
+  {
+   "fichier": "src/modules/material/repository.js",
+   "citee": 2337,
+   "vraie": 2339,
+   "ecart": 2,
+   "texte": "async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },",
+   "occurrences": 1,
+   "surLaLigneCitee": "async stammdatenSaen(a) { return kv.stammdatenSaen(a); },",
+   "portes": [
+    "materialRepository.rueckgabeEntscheiden"
+   ],
+   "note": "la façade — décalée de 2 par le découpage de l'ancienne ligne 2335, qui faisait commencer `stammdatenSaen` au MILIEU d'une ligne et la rendait invisible au lecteur partagé de `interaktion.repository-methodes`"
+  }
+ ],
+ "_le_cas_qui_ne_crie_pas": "`material/repository.js:2337` est le plus dangereux des trois et AUCUNE clause ne l'attrape : la ligne citée n'est pas vide, elle n'est pas un commentaire — c'est une AUTRE déclaration de porte (`stammdatenSaen`). La vérification de porte de `pruefeLiens` ne teste qu'une ligne non vide : elle passe, et elle pointe la mauvaise porte. Une citation périmée qui tombe sur du vide se dénonce elle-même ; celle qui tombe sur une déclaration voisine se présente VERTE. C'est la même famille que « un lot ne déplace pas seulement des NUMÉROS, il périme aussi des PHRASES »."
+}
