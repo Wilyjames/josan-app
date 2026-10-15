@@ -253,8 +253,16 @@ redemander.
   sur sa demande). Corollaires payes chez elle : corriger quelqu un vers le haut
   n est pas plus sur que vers le bas, meme operation, meme preuve exigee ; et une
   erreur emballee en deference se defend mieux qu une erreur ordinaire, parce que
-  la contester a l air ingrat. Sur quatre sur-credits releves cette nuit, aucun
-  n a ete trouve par celle qui les accordait.
+  la contester a l air ingrat. **Le mecanisme, et il commande le remede : un
+  sur-credit est INVISIBLE a celui qui l accorde, PAR CONSTRUCTION — il consiste a
+  croire mieux que ce qui a ete mesure, et celui qui le recoit est le seul a
+  disposer des deux termes. C est un fait de POSITION, pas de vigilance ; une regle
+  qui demande l impossible n est pas appliquee, elle est citee. Le remede : LE
+  CREDIT SE DONNE CHIFFRE, pour que celui qui le recoit puisse le refuser avec la
+  meme commande.** (Fait a l appui, sans en faire l explication : quatre
+  sur-credits releves cette nuit, chacun par celui qui le recevait ; les
+  corrections ont pu venir des lots la ou le credit portait son chiffre, « 135 sur
+  644 », « 1 sur 175 », « 4 081 / 7 283 ».)
 - **UNE CLAUSE VERTE QUI NE MESURE RIEN EST PIRE QU UNE ROUGE : la rouge appelle
   un lecteur, la verte en dispense** (D2, inscrite le 15.10). Deux formes a
   chercher : une assertion sous `if` (ce n est pas une assertion), et une clause
