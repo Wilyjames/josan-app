@@ -3200,18 +3200,11 @@
    "tor": "notificationsRepository.sende",
    "torOrt": "src/modules/datencenter/repository.js:315",
    "eingabe": {
-    "dok": {
-     "id": "md:<id du Dokument Typ 0 de m06>",
-     "name": "Führerschein",
-     "gueltigBis": "2026-12-02",
-     "herkunft": {
-      "view": "stamm",
-      "id": "m06"
-     }
-    },
-    "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "notiz": "LAUF 4, essai : bitte neues Dokument hochladen"
+    "an": "ma:m06",
+    "typ": "unterlage_angefordert",
+    "prioritaet": "wichtig",
+    "id": "unterlage-angefordert:md:<id du Dokument Typ 0 de m06>",
+    "titel": "Dokument läuft ab — bitte neues Dokument hochladen"
    },
    "erwartet": {
     "ergebnis": "ok"

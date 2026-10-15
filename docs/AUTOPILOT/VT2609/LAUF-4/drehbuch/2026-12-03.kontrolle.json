@@ -16920,10 +16920,10 @@
    "tor": "notificationsRepository.sende",
    "torOrt": "src/modules/kraftstoff/repository.js:2389",
    "eingabe": {
-    "fahrzeugId": "vt2609-fz-04",
-    "name": "Piotr Zieliński",
-    "betragVorschlag": 300,
-    "maId": "m13"
+    "an": "dispo:fuhrpark",
+    "typ": "fahrzeug_tuev",
+    "prioritaet": "hoch",
+    "id": "fz-tuev-anfrage:vt2609-fz-04"
    },
    "erwartet": {
     "ergebnis": "ok"

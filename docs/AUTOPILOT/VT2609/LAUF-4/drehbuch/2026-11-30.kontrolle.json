@@ -4067,12 +4067,11 @@
    "tor": "notificationsRepository.sende",
    "torOrt": "src/modules/lohn/repository.js:915",
    "eingabe": {
-    "monat": "2026-11",
-    "mitarbeiterId": "m01",
-    "name": "Jonas Weber",
-    "bereich": "baustelle",
-    "datei": "Stundenzettel-2026-11-Weber.pdf",
-    "akteur": "Sabine Krug"
+    "an": "ma:m01",
+    "typ": "nachweis_erzeugt",
+    "prioritaet": "info",
+    "id": "nachweis-erzeugt:2026-11|m01|baustelle",
+    "titel": "Stundenzettel bereit"
    },
    "erwartet": {
     "ergebnis": "ok"
