@@ -263,6 +263,13 @@ redemander.
   sur-credits releves cette nuit, chacun par celui qui le recevait ; les
   corrections ont pu venir des lots la ou le credit portait son chiffre, « 135 sur
   644 », « 1 sur 175 », « 4 081 / 7 283 ».)
+- **Demander a un releve non pas « d ou vient ce chiffre » mais « SUR QUELLE PAIRE
+  PORTE CETTE COMPARAISON, ET LES DEUX MEMBRES SONT-ILS LE MEME OBJET »** (K12,
+  inscrite le 15.10 sur sa tete cd48a14ad : son outil comparait deux GESTES
+  distincts et fabriquait un eveil ; une mesure exacte sous un regroupement fautif
+  se lit exactement comme un fait — « nomme vaut mesure » protege la ligne, pas la
+  comparaison ; troisieme fois que sa faute est dans ce qu il COMPARE et non dans
+  ce qu il LIT, et les trois fois le chiffre allait dans le sens qui l arrangeait).
 - **UNE CLAUSE VERTE QUI NE MESURE RIEN EST PIRE QU UNE ROUGE : la rouge appelle
   un lecteur, la verte en dispense** (D2, inscrite le 15.10). Deux formes a
   chercher : une assertion sous `if` (ce n est pas une assertion), et une clause
