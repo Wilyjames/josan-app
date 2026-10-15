@@ -1,0 +1,10 @@
+{
+  "familie": "tor-bueroRepository-wiederherstellen",
+  "schirm": "lohnauto",
+  "braucht": [],
+  "toren": ["bueroRepository.wiederherstellen"],
+  "schritte": [
+    { "klick": "button[data-anker=\"lohn.buero.wiederherstellen\"]" }
+  ],
+  "anmerkung": "BueroTab.jsx:759-763 (daté 15.10, relu sur la tête avant écriture). Bloc Papierkorb de l'onglet Büro (lohnauto) : chaque ligne jetée porte button[data-anker=\"lohn.buero.wiederherstellen\"][data-buero-key={e.id}], rendu seulement si korb.length>0. eingabe.id reste la valeur de remplacement en prose (« <id de la ligne Büro de m05 du 26.11, jetée par loeschen> ») — même convention que pruefen ci-dessus : onClick lit e.id par fermeture. braucht=[] : akteur/rolle/schreibRechte viennent de la session. Clic direct, pas de frage()."
+}

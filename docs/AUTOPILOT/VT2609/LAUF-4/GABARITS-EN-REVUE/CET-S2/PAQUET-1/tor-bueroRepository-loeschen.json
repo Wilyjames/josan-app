@@ -1,0 +1,12 @@
+{
+  "familie": "tor-bueroRepository-loeschen",
+  "schirm": "lohnauto",
+  "braucht": ["grund"],
+  "toren": ["bueroRepository.loeschen"],
+  "schritte": [
+    { "klick": "button[data-anker=\"lohn.buero.loeschen\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "BueroTab.jsx:670-681 (daté 15.10). button[data-anker=\"lohn.buero.loeschen\"][data-buero-key={e.id}] (classe edp-del) ouvre frage({gefahr:true, eingabe:{label:\"Grund (Pflicht)\",pflicht:true}, SANS mehrzeilig}) → champ .frage-voll en <input> (Bestaetigen.jsx:115) → bueroRepository.loeschen(e.id,wer,a.text,drole,schreibRechte) (:678). Sélecteur .frage-box .frage-voll, idiome déjà posé (tor-anschlaegeRepository-loeschen, tor-bestaetigungRepository-zuruecknehmen). eingabe.id = valeur de remplacement en prose, non interpolée (même convention que pruefen/wiederherstellen). braucht=[grund] seul."
+}

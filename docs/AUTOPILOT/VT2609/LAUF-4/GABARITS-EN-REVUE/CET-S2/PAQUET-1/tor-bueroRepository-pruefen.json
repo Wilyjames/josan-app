@@ -1,0 +1,10 @@
+{
+  "familie": "tor-bueroRepository-pruefen",
+  "schirm": "lohnauto",
+  "braucht": [],
+  "toren": ["bueroRepository.pruefen"],
+  "schritte": [
+    { "klick": "button[data-anker=\"lohn.buero.pruefen\"]" }
+  ],
+  "anmerkung": "BueroTab.jsx:649-652 (daté origin/l4c-cets2 au 15.10, aucun décalage attendu — tête relue avant écriture). Onglet Büro de lohnauto (LohnBereich), carte des écritures du mois : chaque ligne non validée porte button[data-anker=\"lohn.buero.pruefen\"][data-buero-key={e.id}]. eingabe.id est une valeur de remplacement en prose (dossier : « <id de la ligne Büro de m01 du 26.11> ») — même convention que tor-anschlaegeRepository-loeschen déjà posé (RueckwegKnopf prend l'id SUR LA LIGNE, jamais depuis l'eingabe interpolée) : onClick={async()=>{await bueroRepository.pruefen(e.id,wer)}} lit e.id par fermeture, pas par notre sélecteur. braucht=[] : akteur vient de la session. Clic direct, pas de frage() (bueroRepository.pruefen(e.id,wer) est appelé immédiatement)."
+}
