@@ -1319,10 +1319,10 @@
    "text": "mitarbeiter : la Zusage « Ich komme » d'une personne, horodatée dans empfangen de la Fahrgemeinschaft Bestätigt (fahrgemeinschaftenRepository.empfangBestaetigen), passage du geste",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1399,10 +1399,10 @@
    "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.empfangBestaetigen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1496,10 +1496,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.empfangBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -14850,10 +14850,10 @@
    "text": "mitarbeiter tente fahrgemeinschaftenRepository.empfangZurueckziehen sans motif : refus (le retrait de la Zusage d'une personne (rangé dans empfangZurueckgezogen avec son horodatage d'origine, son motif et son auteur))",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15050,10 +15050,10 @@
    "text": "mitarbeiter : le retrait de la Zusage d'une personne (rangé dans empfangZurueckgezogen avec son horodatage d'origine, son motif et son auteur) (fahrgemeinschaftenRepository.empfangZurueckziehen), passage du geste",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15135,10 +15135,10 @@
    "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.empfangZurueckziehen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15237,10 +15237,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.empfangZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15319,10 +15319,10 @@
    "text": "mitarbeiter tente fahrgemeinschaftenRepository.mitfahrtAbsagen sans motif : refus (l'absence d'un passager : la Fahrgemeinschaft passe en Problem, sa Zusage est retirée, son motif est rangé dans absagen, l'équipage est prévenu)",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15514,10 +15514,10 @@
    "text": "mitarbeiter : l'absence d'un passager : la Fahrgemeinschaft passe en Problem, sa Zusage est retirée, son motif est rangé dans absagen, l'équipage est prévenu (fahrgemeinschaftenRepository.mitfahrtAbsagen), passage du geste",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15599,10 +15599,10 @@
    "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.mitfahrtAbsagen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15697,10 +15697,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.mitfahrtAbsagen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -21227,10 +21227,10 @@
    "text": "RÜCKWEG (R2) de fahrgemeinschaftenRepository.empfangBestaetigen : R2 : la porte ne peut pas reposer « aucune Zusage » ; la reprise passe par empfangZurueckziehen : poser la Zusage de m07, la retirer avec motif, relire : le bouton « Ich komme » est de nouveau offert",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
