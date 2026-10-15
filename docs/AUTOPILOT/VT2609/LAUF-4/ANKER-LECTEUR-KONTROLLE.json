@@ -3268,7 +3268,14 @@
     "komponente": "BaustellenPostfach",
     "quoi": "la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich)"
    },
-   "vocabulaire": "nom-du-code"
+   "vocabulaire": "nom-du-code",
+   "retire": {
+    "par": "K4",
+    "tete": "9cca1aa5c",
+    "quand": "2026-10-15",
+    "citations": 30,
+    "quoi": "redatage, pas retrait : les 30 citations litterales \"objekt\" (anker: f.anker||f.ansicht||\"objekt\", bouche-trou du generateur pour 4 FAKTEN sans anker ni ansicht) sont chacune repassees sous le nom de ce qu'elle lit vraiment, verifie contre la source par K4 - dateienRepository.baustelleArchivieren (ancre reelle deja posee, kasten.baustelle-loeschen, src/legacy/App.jsx:9891), lnAnfrageRepository.erledigen (reprend lnb-ln-hochladen, meme geste d'upload), sonstigeAntraegeRepository.antragLoeschen et unterkunftZahlungRepository.planen (aucun bouton ne les appelle, ansicht seul, grep confirme). Zero \"anker\":\"objekt\" restant une fois ce commit fondu : ce nom ne revient pas, pas parce que l'app l'a pose sous ce nom-la (il ne l'a jamais ete, c'etait un nom de generateur), mais parce que la reserve que ce motif ecrivait deja (\"la vraie reparation est chez le generateur\") vient d'etre faite."
+   }
   },
   "material-mitarbeiter-entfernt": {
    "proposition": "ohne-schirm",

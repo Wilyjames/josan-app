@@ -285,6 +285,34 @@ describe("LAUF 4 · le retrait par citation, et la sortie d'un « sans écran »
     expect(r.portees).toContain("nom-qui-n-est-plus-cite-nulle-part");
   });
 
+  it("⑮bis un « ancre à poser » qui quitte le tas SANS marque rougit, même si l'app ne le pose pas", () => {
+    // MÊME FORME QUE ⑭, POUR L'AUTRE PROPOSITION : avant ce banc, un « ancre
+    //  à poser » non résolu qui quitte le tas n'avait qu'une seule lecture
+    //  (« le geste a bougé sans le dire »). `objekt` (coordination cloud,
+    //  15.10) a montré l'angle mort : un nom de GÉNÉRATEUR, jamais une vraie
+    //  ancre, peut quitter le tas POUR TOUJOURS parce qu'il a été redaté sous
+    //  son vrai nom — un succès, pas une dérive. Sans marque, les deux se
+    //  lisent pareil ; c'est pour ça qu'elle doit rester obligatoire.
+    const r = seul("nom-de-generateur-jamais-une-vraie-ancre", { proposition: "ancre-a-poser", motif: "x".repeat(90), poser: { datei: "src/X.jsx", komponente: "X", quoi: "test" } });
+    expect(r.fehler.join(" ")).toContain("nom-de-generateur-jamais-une-vraie-ancre");
+    expect(r.fehler.join(" ")).toContain("quitté le tas sans être résolu");
+    expect(r.portees).not.toContain("nom-de-generateur-jamais-une-vraie-ancre");
+  });
+
+  it("⑮ter la même, AVEC sa marque de redatage, est une PORTÉE et ne rougit pas — même sans résolution", () => {
+    const r = seul("nom-de-generateur-jamais-une-vraie-ancre", {
+      proposition: "ancre-a-poser", motif: "x".repeat(90),
+      poser: { datei: "src/X.jsx", komponente: "X", quoi: "test" },
+      retire: { par: "K4", tete: "9cca1aa5c" },
+    });
+    expect(r.fehler, r.fehler.join(" | ")).toEqual([]);
+    expect(r.portees).toContain("nom-de-generateur-jamais-une-vraie-ancre");
+    // La marque gagne même si le nom, par coïncidence, se résoudrait : ce
+    //  n'est pas « l'app l'a posé », c'est « ce nom ne se pose plus », et
+    //  `aPoserResolu` ne doit donc jamais le recevoir par cette voie.
+    expect(r.aPoserResolu).toEqual([]);
+  });
+
   it("⑯ une marque de retrait posée trop tôt est une dérive nommée, jamais une faute", () => {
     // PAS `objekt`, PAS `verwaltung-radare-dokumente` (son remplaçant du
     //  15.10) : les deux ont depuis été posés par un lot ANC (le second par

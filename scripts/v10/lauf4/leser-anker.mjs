@@ -517,10 +517,23 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
       else portees.push(n);
     }
     else {
-      // UN « À POSER » QUI QUITTE LE TAS A DEUX CAUSES, et le motif doit dire
-      //  laquelle, sinon on cherche du mauvais côté. Si le nom se résout
-      //  maintenant, c'est que L'APP L'A POSÉ : la décision a gagné, il ne reste
-      //  qu'à la passer à « resolu ». Sinon le geste a bougé, et c'est autre chose.
+      // UN « À POSER » QUI QUITTE LE TAS A TROIS CAUSES, et le motif doit dire
+      //  laquelle, sinon on cherche du mauvais côté.
+      // ① REDATÉ SOUS SON VRAI NOM (coordination cloud, 15.10, même forme que
+      //  le `retire` du « sans écran ») : `objekt` en est la preuve — un nom
+      //  de GÉNÉRATEUR, bouche-trou pour « ni anker ni ansicht », jamais un
+      //  vrai nom à poser. Quand le générateur est réparé et que chaque
+      //  citation porte enfin le nom de ce qu'elle lit vraiment, le
+      //  bouche-trou quitte le tas POUR TOUJOURS — pas parce que l'app l'a
+      //  posé, pas parce qu'un geste a bougé sans raison, mais parce que la
+      //  question qu'il posait n'a plus lieu d'être posée SOUS CE NOM. Sans
+      //  cette marque, ce succès se lit comme la même faute qu'une régression
+      //  muette ; avec elle, on dit qui a redaté, à quelle tête, et pourquoi.
+      const m = entscheidungen[n].retire;
+      if (m && m.par && m.tete) { portees.push(n); continue; }
+      // ② Si le nom se résout maintenant, c'est que L'APP L'A POSÉ : la
+      //  décision a gagné, il ne reste qu'à la passer à « resolu ».
+      // ③ Sinon le geste a bougé sans qu'on le dise, et c'est une vraie faute.
       const r = ankerPruefen(n);
       if (!r.vorschlag) {
         fehler.push(`décision « ancre à poser » que L'APP POSE DÉSORMAIS (${r.quelle}) : la passer à « resolu » — ${n}`);
