@@ -2583,7 +2583,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18234 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -6667,7 +6667,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18234 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -6768,7 +6768,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18234 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -6985,7 +6985,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18234 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -7039,7 +7039,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18234 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -8308,7 +8308,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18234 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -13399,7 +13399,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    }
   },
   {
@@ -13467,7 +13467,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    }
   },
   {
@@ -21643,7 +21643,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    }
   },
   {
@@ -23638,7 +23638,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19334 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19363 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    }
   },
   {
@@ -25417,7 +25417,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    }
   },
   {
@@ -26933,7 +26933,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    }
   },
   {
@@ -27002,7 +27002,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    }
   },
   {
@@ -29813,7 +29813,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19334 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19363 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    }
   },
   {

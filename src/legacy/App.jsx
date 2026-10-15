@@ -111,7 +111,7 @@ import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
-import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS } from "../lib/echtzeitAbgleich.js";
+import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer } from "../lib/echtzeitAbgleich.js";
 import { kanalZustand } from "../lib/kanalstatus.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
@@ -1804,7 +1804,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
       // de leur source unique après chaque changement partagé.
-      queryClient.invalidateQueries();
+      // 15.10.2026 (urgence « plus Echtzeit, très lente ») : SEULEMENT les
+      // requêtes que la rafale concerne. Un geste de n'importe qui écrivait le
+      // journal, et ce journal faisait relire toutes les requêtes de tous les
+      // navigateurs ouverts. Règle ③ dans lib/echtzeitAbgleich.js.
+      const inv=invalidierungFuer({tout,keys:[...keys]});
+      if(inv.alle)queryClient.invalidateQueries();
+      else for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});
     };
     // Wortlaut 531 ① : la rafale garde TOUTES ses clés (avant : la dernière
     // seulement, les autres attendaient le filet de deux minutes).
@@ -8157,6 +8163,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const u=uebertragbares(b,von);
     return [...u.infos,...u.team,...u.material].map(x=>x.posten).filter(p=>{
       if(s.has(p))return true;
+      if(p.startsWith("materialweg:"))return s.has("matweg:"+p.slice("materialweg:".length));
       if(!p.startsWith("material:"))return false;
       const m=(b.mat||[])[+p.split(":")[1]];return !!m&&s.has("matname:"+clean(m.name).toLowerCase());});};
   const uebOeffnen=(bi,von)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
@@ -8165,19 +8172,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     setUebBogen({bi,von,posten:zuletzt,zuletzt,ziele,modus:UEB_MODUS.UEBERSCHREIBEN});};
   const uebAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
     const {bi,von,modus}=bogen;if(!week.blocks[bi])return;
-    const posten=bogen.posten.filter(p=>kannMaterial||!p.startsWith("material:"));
+    const posten=bogen.posten.filter(p=>kannMaterial||!p.startsWith("material"));
     const ziele=bogen.ziele.filter(d=>d!==von&&!monatUrteil(d));
     if(!posten.length||!ziele.length){setUebBogen(null);return;}
     // Tout se calcule DANS l'écriture, sur le Kasten tel que la porte du plan
     // le tient (même chemin que la duplication du même Kasten) : l'annulation
     // compare ensuite la forme stockée à la forme stockée. Mesuré au navigateur
     // le 14.10 : calculé sur la forme affichée, « Rückgängig » se refusait.
-    let vorher=null,nachher=null;const raus=[];const ids=new Map();const geschrieben=[];const rep={infos:0,personen:0,material:0};
+    let vorher=null,nachher=null;const raus=[];const ids=new Map();const geschrieben=[];const rep={infos:0,personen:0,material:0,geloescht:0};
+    // 15.10.2026 — les personnes que la Löschung retire d'un jour cible : prévenues
+    // comme par la corbeille (`meldeEntfernt`), hors de la porte du plan.
+    const entfernt=[];
     mut(w=>{let b=w.blocks[bi];if(!b)return;vorher=JSON.parse(JSON.stringify(b));
-      raus.length=0;ids.clear();geschrieben.length=0;rep.infos=0;rep.personen=0;rep.material=0;
+      raus.length=0;ids.clear();geschrieben.length=0;entfernt.length=0;rep.infos=0;rep.personen=0;rep.material=0;rep.geloescht=0;
       for(const d of ziele){const r=aenderungUebertragen(b,von,d,{posten,modus});if(r.refus)continue;b=r.block;
-        const n=r.bericht.infos+r.bericht.personen.length+r.bericht.material;if(!n)continue;
-        geschrieben.push(d);rep.infos+=r.bericht.infos;rep.personen+=r.bericht.personen.length;rep.material+=r.bericht.material;
+        const n=r.bericht.infos+r.bericht.personen.length+r.bericht.material+(r.bericht.geloescht||0);if(!n)continue;
+        geschrieben.push(d);rep.infos+=r.bericht.infos;rep.personen+=r.bericht.personen.length;rep.material+=r.bericht.material;rep.geloescht+=(r.bericht.geloescht||0);
+        for(const e of (r.bericht.entfernt||[]))entfernt.push({...e,tag:d});
         for(const pi of r.bericht.personen){const pd=b.pers[pi]&&b.pers[pi].perDay[d];if(!pd)continue;
           for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,dayDate(week.monday,d),clean(pd.funktion),clean(pd.zweitfunktion))))
             raus.push({name:x.name,tag:d,gruende:x.gruende});
@@ -8188,12 +8199,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     setUebBogen(null);
     if(!geschrieben.length||!vorher||!nachher){toast(tt("Nichts übertragen: die gewählten Tage haben das schon."),"warn");return;}
     const baustelle=clean((vorher.titles||[])[von])||clean((vorher.titles||[]).find(Boolean))||"—";
+    for(const e of entfernt){const eff=effektivePerson(e,data.stammdaten);
+      meldeEntfernt(bi,e.pi,e.tag,eff.name,eff.maId);
+      if(eff.name)zuweisNotifFreigeben(bi,e.pi,e.tag,eff.name);}
     ids.forEach((tage,id)=>{const key=`${week.tag}:${bi}:ueb:${id}:${tage.join(",")}`;
       if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
       melde({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
         text:`${baustelle} · ${tage.map(t=>tt(DAYS_S[t])).join(", ")} — ${tt("bitte bestätigen.")}`});});
     logEreignis({domaene:"plan",aktion:"aenderung_uebertragen",ref:week.tag,vorher:null,nachher:baustelle,
-      details:{woche:week.tag,block:bi,von,nach:geschrieben,posten,modus,infos:rep.infos,personen:rep.personen,material:rep.material,
+      details:{woche:week.tag,block:bi,von,nach:geschrieben,posten,modus,infos:rep.infos,personen:rep.personen,material:rep.material,geloescht:rep.geloescht,
+        entfernt:entfernt.map(e=>({tag:e.tag,name:effektivePerson(e,data.stammdaten).name||null})),
         abgewiesen:raus.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
     const refus=[...new Map(raus.map(a=>[a.name+"|"+a.tag,a])).values()].map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
       return "⛔ "+a.name+" ("+tt(DAYS_S[a.tag])+") "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
@@ -9753,6 +9768,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:altName,nachher:null,
         details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
     }
+    // 15.10.2026 — une cellule vidée est une modification qui s'übertragen (Löschung).
+    uebMerken(bi,d,"person:"+pi);
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
     // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
     // POSITION de ligne (b{bi}:t{d}:p{pi}) — décaler les lignes suivantes
@@ -9793,6 +9810,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
       details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
       gefahr:true,okLabel:tt("Ja, löschen")}))return;
+    // 15.10.2026 — la ligne supprimée se note par son nom : « Zuletzt geändert »
+    // propose alors sa Löschung aux autres jours.
+    if(clean(m.name))uebMerken(bi,+(m.tag??0),"matweg:"+clean(m.name).toLowerCase());
     mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
@@ -11900,7 +11920,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const u=uebertragbares(b,bg.von);
       const gruppen=[["infos","Infos der Baustelle",u.infos],["team","Team",u.team],["material","Material",u.material]];
-      const alle=[...u.infos,...u.team,...u.material].map(x=>x.posten).filter(p=>kannMaterial||!p.startsWith("material:"));
+      // 15.10.2026 — une Löschung (🗑) ne se coche qu'à la main, ou par « Zuletzt
+      // geändert » quand c'est ce qu'on vient de faire : « Alles » et « Nur
+      // Unterschiede » ne vident rien chez les autres jours.
+      const darfPosten=(p)=>kannMaterial||!p.startsWith("material");
+      const alle=[...u.infos,...u.team,...u.material].filter(x=>!x.geloescht).map(x=>x.posten).filter(darfPosten);
       const gewaehlt=new Set(bg.posten);
       const setPosten=(ps)=>setUebBogen(x=>({...x,posten:[...new Set(ps)]}));
       const setZiele=(zs)=>setUebBogen(x=>({...x,ziele:[...new Set(zs)].filter(d=>!monatUrteil(d)).sort((p,q)=>p-q)}));
@@ -11925,7 +11949,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             </div>
             {gruppen.map(([k,l,liste])=>{if(!liste.length)return null;
               const gesperrt=k==="material"&&!kannMaterial;
-              const ids=liste.map(x=>x.posten);const anz=ids.filter(p=>gewaehlt.has(p)).length;
+              const ids=liste.filter(x=>!x.geloescht).map(x=>x.posten);const anz=ids.filter(p=>gewaehlt.has(p)).length;
               return(<div key={k} className="ueb-gruppe" data-anker={"kasten.uebertragen-"+k}>
                 <label className="ueb-gruppe-kopf"><input type="checkbox" disabled={gesperrt} checked={!!anz&&anz===ids.length}
                   ref={el=>{if(el)el.indeterminate=anz>0&&anz<ids.length;}}
@@ -11936,8 +11960,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   return(<label key={x.posten} className={"ueb-posten"+(gewaehlt.has(x.posten)?" an":"")}>
                     <input type="checkbox" disabled={gesperrt} checked={gewaehlt.has(x.posten)}
                       onChange={e=>setPosten(e.target.checked?[...bg.posten,x.posten]:bg.posten.filter(p=>p!==x.posten))}/>
-                    <span className="ueb-text"><span className="ueb-label">{tt(x.label)}{frisch?<span className="ueb-frisch">✎ {tt("geändert")}</span>:null}</span>
-                      {x.wert?<span className="ueb-wert">{x.wert}</span>:null}</span>
+                    <span className="ueb-text"><span className="ueb-label">{tt(x.label)}{x.geloescht?<span className="ueb-frisch">🗑 {tt("gelöscht")}</span>:frisch?<span className="ueb-frisch">✎ {tt("geändert")}</span>:null}</span>
+                      {x.geloescht?<span className="ueb-wert">{x.wert?x.wert+" · ":""}{tt("wird an den Zieltagen entfernt")}</span>:x.wert?<span className="ueb-wert">{x.wert}</span>:null}</span>
                     {bg.ziele.length>0&&<span className={"ueb-stand"+(ab?" ab":"")}>{ab?`≠ ${ab} ${tt(ab===1?"Tag":"Tage")}`:`= ${tt("überall gleich")}`}</span>}
                   </label>);})}
               </div>);})}
@@ -13061,9 +13085,14 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
+  // 15.10.2026, Wilfrid : « le Lohnmanager doit pouvoir également entscheiden
+  // pour les Urlaub ». Le congé touche le solde et la paie : la décision
+  // d'URLAUB s'ouvre au profil `lohn`, et à lui seul parmi les nouveaux.
   const darfEntscheiden=(t)=>t==="krank"
     ?["einsatzleiter","chefin","teamleiter","master"].includes(drole)
-    :["chefin","teamleiter","master"].includes(drole);
+    :t==="urlaub"
+      ?["chefin","teamleiter","master","lohn"].includes(drole)
+      :["chefin","teamleiter","master"].includes(drole);
   const[seenAU,setSeenAU]=useState(new Set());
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).

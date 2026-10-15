@@ -6768,7 +6768,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         // Un geste cite parfois le nom SIGNÉ lui-même (`rechte.schreibrechtSetzen`),
         // qui n'est le nom d'aucun symbole du code : c'est un nom d'acte. Son
         // écrivain, son fichier et sa clef sont dans la colonne `schreiber`
-        // (« App.mutiereAnwesen (src/legacy/App.jsx:2105, state:anwesen) »).
+        // (« App.mutiereAnwesen (src/legacy/App.jsx:2111, state:anwesen) »).
         // On les sort ici pour résoudre le nom par son écrivain.
         const s = String(x.schreiber || "");
         const ecrivains = [...s.matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)].map((m) => m[1])
