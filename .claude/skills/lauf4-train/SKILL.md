@@ -150,6 +150,23 @@ longs documents à chaque train.
    - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
    - puis seulement `grep -E "Test Files|Tests " log`.
 
+   **UN VERDICT DE BANC SE NOMME AVEC LE LOT JOUÉ, PAS SEULEMENT AVEC SA TÊTE.** La suite
+   RÉÉCRIT les artefacts qui servent de référence à d'autres bancs : vert et rouge
+   dépendent donc de la COMPOSITION et de l'ORDRE du passage, pas de la seule tête.
+   Mesuré le 15.10, et dans les DEUX sens, même machine, même `--no-file-parallelism` :
+   · `imports-pass` et `leser-anker` ①③⑤ sont ROUGES dans des tranches mêlées et VERTS
+     quand le dossier `lauf4` est joué seul — donc « symlinkSync EPERM / chemins Windows »
+     est une cause INCOMPLÈTE pour ceux-là (`leser-anker` est vert dans la liste du train,
+     mesuré au train 98 : 15 fichiers, 214 tests, 0 rouge) ;
+   · `kontrollen`, `liens` et `leser-anker-poser` font l'inverse — verts en tranches,
+     rouges sur le dossier seul, parce que la suite leur avait réécrit leur référence.
+   Donc : un lot qui rend un chiffre nomme **sa liste**, et deux chiffres obtenus sur des
+   listes différentes ne se comparent pas. Un BON porte la composition comme il porte
+   `devant` et `derrière`.
+   **ET LE COROLLAIRE EST LE PLUS DANGEREUX : UN BANC VERT SEULEMENT PARCE QU'UN AUTRE
+   BANC A RÉÉCRIT SA RÉFÉRENCE NE MESURE RIEN.** C'est l'angle mort du parallélisme (train
+   86) d'un étage plus haut : là c'était la concurrence, ici c'est l'ordre.
+
    LES BANCS DES LOTS, ET LA SEULE RÈGLE QUI LEUR MANQUAIT (15.10, deux alertes en
    une journée, aucune des deux n'a atteint le train) : UN BANC DE LOT QUI LIT UN
    ARTEFACT FABRIQUÉ NE SE JOUE QU'APRÈS L'ÉTAPE 4. Si l'étape 4 a été sautée, son
