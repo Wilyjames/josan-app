@@ -181,44 +181,50 @@
   {
    "porte": "unterkunftRepository.tagSetzen",
    "causes": 1,
-   "verdict": "REGISTRE",
-   "sonne": "aucun envoi d avis dans la porte (src/modules/unterkunft/repository.js:428-475)",
-   "condition": "—",
-   "mesure": "la porte ne contient ni `melde(`, ni `notificationsRepository.`, ni `sende(`. Elle ne peut pas sonner.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE"
+   "verdict": "À MESURER",
+   "sonne": "src/modules/unterkunft/repository.js:469 → meldeBelegungOhneKonto (:854) → melde (:858). LA PORTE SONNE : mon « aucun envoi dans le corps » était faux, et le registre citait déjà :858.",
+   "condition": "if (!maId) neuOhneKonto.push({ u, b: nb })  (:464) — et cette branche exige d abord u.id === unterkunftId, une maison CIBLE existante.",
+   "mesure": "CE QUE J AVAIS ÉCRIT ICI LE 15.10 ÉTAIT FAUX ET JE L AI RETIRÉ MOI-MÊME AVANT DE POUSSER. J allais inscrire « le monde du banc ne porte AUCUNE Unterkunft, state:unterkunft absent des 29 instantanés ». C ÉTAIT MON LECTEUR, PAS LE MONDE : l état vit sous `zustand.mem` et non à la racine (sandkasten.mjs:59, `{ mem, meldungen }`). Les QUATRE maisons sont dans les vingt-neuf instantanés. Mesure refaite avec le bon lecteur ; cette ligne reste À MESURER tant que le banc n a pas rendu.",
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "soeursPareil": "sans objet : la question ne se pose pas, rien ne peut être atteint dans ce module au banc.",
+   "raisonEcrite": "sans objet : l app n a pas eu à décider, elle n a jamais atteint la branche.",
+   "maFauteCorrigee": "TROIS fautes sur cette seule ligne. ① « aucun envoi dans le corps » : faux, le corps délègue à :469 → :858, et le registre citait :858 avant moi. ② j ai affirmé AVANT de jouer que l occupation née porterait un maId, sur la foi du Verlauf « tag_gesetzt » — or :471 écrit cet intitulé dès que l argument EXISTE, jamais selon l effet : UN INTITULÉ DE JOURNAL N EST PAS UNE MESURE DE L EFFET. ③ j ai lu l état à la racine au lieu de `z.mem` et conclu à un monde sans logement : un zéro rendu par un mauvais lecteur ressemble trait pour trait à un zéro du monde. LA LEÇON : AVANT DE CONCLURE D UN ZÉRO, PROUVER QUE LE LECTEUR VOIT QUELQUE CHOSE."
   },
   {
    "porte": "nichtkonformitaetenRepository.sofortmassnahme",
    "causes": 1,
    "verdict": "REGISTRE",
-   "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:518-525)",
-   "condition": "—",
-   "mesure": "aucun envoi dans la porte.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
-   "raisonEcrite": "OUI — src/lib/audit/nichtkonformitaeten.js:848 : aendern() ne sonne que `if (r.meldung)`",
-   "soeursPareil": "OUI — 4 `meldung:` pour 14 portes dans ce module : 10 des 14 ne declarent AUCUN meldung, le silence est la NORME"
+   "sonne": "src/lib/audit/nichtkonformitaeten.js:848 — DÉLÉGUÉ : la porte ne sonne pas dans son corps, elle délègue au geste commun `aendern(id, von, drole, jetzt, machen)`, qui sonne SOUS CONDITION",
+   "condition": "if (r.meldung) await melde(r.meldung, r.rolleDesAktes) — le grelot du geste commun ne part que si la fonction passée a posé un champ `meldung`. Cette porte n en pose AUCUN.",
+   "mesure": "MESURÉE le 15.10.2026, outils/M4/aendern-meldung.mjs : le registre cite la ligne 848 pour ONZE portes de ce module. HUIT d'entre elles ne posent aucun `meldung`. Des huit, QUATRE ont été jouées au banc : les quatre tombent FAIL. Des trois sonnantes, UNE a été jouée : elle PASSE. Séparation 5/5, zéro exception, l'outil sort à 1 à la moindre.",
+   "defaut": "D-REGISTRE-GRELOT-PARTAGE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:644-659, écrite au site de la seule cloche ajoutée depuis : « c est ici, et nulle part ailleurs, que quelqu un apprend qu une vérification est due » et « LA CLOCHE DIT LE FAIT UNE FOIS, la file porte l état ». Le critère est donc NOMMÉ : sonne l acte qui met un DEVOIR sur un tiers.",
+   "soeursPareil": "OUI — 12 sites d appel de `aendern`, 9 MUETTES et 3 sonnantes ; plus `erfassen` qui sonne directement (:486), soit 4 portes sonnantes dans le module. Le silence est la NORME de ce geste commun.",
+   "maFauteCorrigee": "Ma file disait « aucun envoi d avis dans la porte ». Littéralement vrai, SANS VALEUR : le registre avait suivi le délégué AVANT moi, il cite :848 depuis le début. Troisième fois que « rien dans le corps » me trompe, après belegPruefen."
   },
   {
    "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
    "causes": 1,
    "verdict": "REGISTRE",
-   "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:531-544)",
-   "condition": "—",
-   "mesure": "aucun envoi dans la porte.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
-   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
-   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
+   "sonne": "src/lib/audit/nichtkonformitaeten.js:848 — DÉLÉGUÉ : la porte ne sonne pas dans son corps, elle délègue au geste commun `aendern(id, von, drole, jetzt, machen)`, qui sonne SOUS CONDITION",
+   "condition": "if (r.meldung) await melde(r.meldung, r.rolleDesAktes) — le grelot du geste commun ne part que si la fonction passée a posé un champ `meldung`. Cette porte n en pose AUCUN.",
+   "mesure": "MESURÉE le 15.10.2026, outils/M4/aendern-meldung.mjs : le registre cite la ligne 848 pour ONZE portes de ce module. HUIT d'entre elles ne posent aucun `meldung`. Des huit, QUATRE ont été jouées au banc : les quatre tombent FAIL. Des trois sonnantes, UNE a été jouée : elle PASSE. Séparation 5/5, zéro exception, l'outil sort à 1 à la moindre.",
+   "defaut": "D-REGISTRE-GRELOT-PARTAGE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:644-659, écrite au site de la seule cloche ajoutée depuis : « c est ici, et nulle part ailleurs, que quelqu un apprend qu une vérification est due » et « LA CLOCHE DIT LE FAIT UNE FOIS, la file porte l état ». Le critère est donc NOMMÉ : sonne l acte qui met un DEVOIR sur un tiers.",
+   "soeursPareil": "OUI — 12 sites d appel de `aendern`, 9 MUETTES et 3 sonnantes ; plus `erfassen` qui sonne directement (:486), soit 4 portes sonnantes dans le module. Le silence est la NORME de ce geste commun.",
+   "maFauteCorrigee": "Ma file disait « aucun envoi d avis dans la porte ». Littéralement vrai, SANS VALEUR : le registre avait suivi le délégué AVANT moi, il cite :848 depuis le début. Troisième fois que « rien dans le corps » me trompe, après belegPruefen."
   },
   {
    "porte": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
    "causes": 1,
    "verdict": "REGISTRE",
-   "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:548-572)",
-   "condition": "—",
-   "mesure": "aucun envoi dans la porte.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
-   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
-   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
+   "sonne": "src/lib/audit/nichtkonformitaeten.js:848 — DÉLÉGUÉ : la porte ne sonne pas dans son corps, elle délègue au geste commun `aendern(id, von, drole, jetzt, machen)`, qui sonne SOUS CONDITION",
+   "condition": "if (r.meldung) await melde(r.meldung, r.rolleDesAktes) — le grelot du geste commun ne part que si la fonction passée a posé un champ `meldung`. Cette porte n en pose AUCUN.",
+   "mesure": "MESURÉE le 15.10.2026, outils/M4/aendern-meldung.mjs : le registre cite la ligne 848 pour ONZE portes de ce module. HUIT d'entre elles ne posent aucun `meldung`. Des huit, QUATRE ont été jouées au banc : les quatre tombent FAIL. Des trois sonnantes, UNE a été jouée : elle PASSE. Séparation 5/5, zéro exception, l'outil sort à 1 à la moindre.",
+   "defaut": "D-REGISTRE-GRELOT-PARTAGE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:644-659, écrite au site de la seule cloche ajoutée depuis : « c est ici, et nulle part ailleurs, que quelqu un apprend qu une vérification est due » et « LA CLOCHE DIT LE FAIT UNE FOIS, la file porte l état ». Le critère est donc NOMMÉ : sonne l acte qui met un DEVOIR sur un tiers.",
+   "soeursPareil": "OUI — 12 sites d appel de `aendern`, 9 MUETTES et 3 sonnantes ; plus `erfassen` qui sonne directement (:486), soit 4 portes sonnantes dans le module. Le silence est la NORME de ce geste commun.",
+   "maFauteCorrigee": "Ma file disait « aucun envoi d avis dans la porte ». Littéralement vrai, SANS VALEUR : le registre avait suivi le délégué AVANT moi, il cite :848 depuis le début. Troisième fois que « rien dans le corps » me trompe, après belegPruefen."
   },
   {
    "porte": "lnDossierRepository.phaseZuruecknehmen",
@@ -233,12 +239,13 @@
    "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
    "causes": 1,
    "verdict": "REGISTRE",
-   "sonne": "src/lib/audit/nichtkonformitaeten.js:771 — `notificationsRepository.zurueckziehen(\"nk-erklaerung:…\")`",
-   "condition": "if (r && !r.refus)",
-   "mesure": "même forme : un RETRAIT de cloche, pas un envoi.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
-   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
-   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
+   "sonne": "src/lib/audit/nichtkonformitaeten.js:848 — DÉLÉGUÉ : la porte ne sonne pas dans son corps, elle délègue au geste commun `aendern(id, von, drole, jetzt, machen)`, qui sonne SOUS CONDITION",
+   "condition": "if (r.meldung) await melde(r.meldung, r.rolleDesAktes) — le grelot du geste commun ne part que si la fonction passée a posé un champ `meldung`. Cette porte n en pose AUCUN.",
+   "mesure": "MESURÉE le 15.10.2026, outils/M4/aendern-meldung.mjs : le registre cite la ligne 848 pour ONZE portes de ce module. HUIT d'entre elles ne posent aucun `meldung`. Des huit, QUATRE ont été jouées au banc : les quatre tombent FAIL. Des trois sonnantes, UNE a été jouée : elle PASSE. Séparation 5/5, zéro exception, l'outil sort à 1 à la moindre.",
+   "defaut": "D-REGISTRE-GRELOT-PARTAGE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:644-659, écrite au site de la seule cloche ajoutée depuis : « c est ici, et nulle part ailleurs, que quelqu un apprend qu une vérification est due » et « LA CLOCHE DIT LE FAIT UNE FOIS, la file porte l état ». Le critère est donc NOMMÉ : sonne l acte qui met un DEVOIR sur un tiers.",
+   "soeursPareil": "OUI — 12 sites d appel de `aendern`, 9 MUETTES et 3 sonnantes ; plus `erfassen` qui sonne directement (:486), soit 4 portes sonnantes dans le module. Le silence est la NORME de ce geste commun.",
+   "maFauteCorrigee": "Ma file disait « aucun envoi d avis dans la porte ». Littéralement vrai, SANS VALEUR : le registre avait suivi le délégué AVANT moi, il cite :848 depuis le début. Troisième fois que « rien dans le corps » me trompe, après belegPruefen."
   },
   {
    "porte": "durchfuehrungRepository.setzen",
@@ -327,5 +334,6 @@
   "D-AVIS-MUET-SANS-RAISON": 3
  },
  "_critere": "LA LOI DES DEUX COLONNES (posee par COORD le 15.10 sur la forme resserree de l autre fenetre M4, apres que mon premier critere — « une condition ECRITE dans la porte est une decision » — ait classe « decision » le cas meme qu il fallait retirer) : UNE CONDITION SUR UN AVIS EST UNE DECISION QUAND DEUX CHOSES TIENNENT ENSEMBLE — LA MAISON DIT POURQUOI, ET LES PORTES SOEURS FONT PAREIL. IL EN MANQUE UNE ? C EST UN DEFAUT. Ce qui tranche n est pas la presence d un `if`, c est l ACCORD entre la porte, sa raison et ses soeurs.",
- "_lecon": "Et « aucun avis dans le corps » n est PAS « la porte ne sonne jamais » : une porte peut deleguer (chatRepository.senden delegue a fassadeSenden des sa premiere ligne ; kraftstoffRepository.belegPruefen est citee :2534 et son corps est a :1536). La delegation se suit jusqu au corps qui sonne ou qui ne sonne pas."
+ "_lecon": "Et « aucun avis dans le corps » n est PAS « la porte ne sonne jamais » : une porte peut deleguer (chatRepository.senden delegue a fassadeSenden des sa premiere ligne ; kraftstoffRepository.belegPruefen est citee :2534 et son corps est a :1536). La delegation se suit jusqu au corps qui sonne ou qui ne sonne pas.",
+ "_lecon_delegues": "SUIVRE LE DÉLÉGUÉ, TOUJOURS. « Aucun envoi dans le corps » n est pas « la porte ne sonne jamais » : sur les quatre lignes que je portais ainsi, LES QUATRE délèguent leur grelot, et le registre l avait vu avant moi dans les quatre cas. Trois délèguent au geste commun `aendern` — grelot conditionnel, condition non remplie, raison écrite, sœurs pareilles, séparation 5/5 : BRUIT DE REGISTRE. La quatrième (`tagSetzen`) sonne vraiment, par `meldeBelegungOhneKonto`, et sa condition reste À MESURER : mes deux premières tentatives de la trancher étaient fausses, et c est le banc qui me l a dit les deux fois."
 }

@@ -305,10 +305,13 @@ champs `raisonEcrite` et `soeursPareil`) :
 > Une porte peut **déléguer** : `chatRepository.senden` passe à `fassadeSenden`
 > dès sa première ligne, et `belegPruefen` est citée `:2534` quand son corps est
 > à `:1536`, **mille lignes plus haut**. La délégation se suit jusqu'au corps qui
-> sonne — ou qui ne sonne pas. Les quatre lignes « aucun envoi dans le corps »
-> restent donc **ouvertes et nommées** tant que je n'ai pas suivi leurs délégués :
-> huit lignes ouvertes et nommées valent mieux que huit lignes closes sur une
-> lecture.
+> sonne — ou qui ne sonne pas.
+>
+> **LES QUATRE LIGNES SONT SUIVIES DEPUIS LE 15.10, ET LES QUATRE ÉTAIENT
+> FAUSSES.** Les quatre délèguent leur grelot, et **le registre l'avait vu avant
+> moi dans les quatre cas** : il cite `:848` pour les trois de
+> `nichtkonformitaeten` et `:858` pour `tagSetzen`. Voir §LE GRELOT PARTAGÉ et
+> §LES TROIS FAUTES DE `tagSetzen`.
 
 ### LES AVIS SANS `id` — **44 nets, 9 portes qui peuvent rejouer, et le remède nommé par cause** (mesure de D1, citée)
 
@@ -988,3 +991,96 @@ range chez D1, D2 ou D3 :
   Qualitätsmanagement peut-il clore une non-conformité qu'il a évaluée ?
   l'Einsatzleitung peut-elle poser une Sofortmaßnahme ? Corriger le registre les
   ferait disparaître sans qu'elles aient été posées.
+
+
+---
+
+## LE GRELOT PARTAGÉ — pourquoi le registre promet un avis à ONZE portes dont HUIT sont muettes
+
+**CE QUE JE PORTAIS, ET QUI ÉTAIT SANS VALEUR.** Trois lignes de cette file
+disaient, de trois portes du registre des non-conformités : *« aucun envoi
+d'avis dans la porte »*. C'est vrai au sens littéral et cela ne prouve **rien** :
+les trois délèguent toutes au **même geste commun**,
+`aendern(id, von, drole, jetzt, machen)`, et ce geste **sonne** —
+`src/lib/audit/nichtkonformitaeten.js:848` :
+
+```js
+if (r.meldung) await melde(r.meldung, r.rolleDesAktes);
+```
+
+**Et le registre avait suivi le délégué avant moi** : il cite exactement cette
+ligne 848. C'est la leçon de `belegPruefen` reçue une seconde fois.
+
+**CE QUI EST VRAIMENT EN CAUSE.** Le grelot de `aendern` est **conditionnel** :
+il ne part que si la fonction passée a posé un champ `meldung` dans ce qu'elle
+rend. **Le registre attribue à onze portes le grelot PARTAGÉ du geste commun,
+sans regarder laquelle le remplit.**
+
+| | mesuré le 15.10 |
+|---|---|
+| sites d'appel de `aendern` | **12** — 9 muettes, 3 sonnantes |
+| portes sonnantes du module | **4** — les 3 ci-dessus + `erfassen`, qui sonne directement (`:486`) |
+| portes pour lesquelles le registre cite `:848` | **11** |
+| … dont **muettes** | **8** |
+| muettes **jouées** au banc | **4** → **4 FAIL sur 4** |
+| sonnantes **jouées** au banc | **1** → **1 PASS sur 1** |
+| **séparation** | **5 sur 5, zéro exception** |
+
+Instrument : **`outils/M4/aendern-meldung.mjs`**, lecture seule, **EXIT=0** — et
+il **sort à 1** si une muette passait ou si une sonnante échouait. La condition
+est donc **réfutable**, comme celle de `empfangBestaetigen`.
+
+**LA LOI DES DEUX COLONNES, VÉRIFIÉE :**
+
+- **la maison dit pourquoi** — `nichtkonformitaeten.js:644-659`, écrit au site de
+  la seule cloche ajoutée depuis : « *c'est ici, et nulle part ailleurs, que
+  quelqu'un apprend qu'une vérification est due* » et « *LA CLOCHE DIT LE FAIT
+  UNE FOIS, la file porte l'état* ». Le critère est **nommé** : sonne l'acte qui
+  met un **devoir** sur un tiers ;
+- **les sœurs font pareil** — **9 des 12** portes du même geste commun sont
+  muettes. Ce n'est pas l'exception, c'est **la règle de ce module**.
+
+Les deux colonnes tiennent : **`D-REGISTRE-GRELOT-PARTAGE`, classe C, chez K4**,
+4 causes (`sofortmassnahme`, `ursacheFesthalten`, `massnahmeHinzufuegen`,
+`erklaerungZurueckziehen`). **Le remède est au registre : déclarer `N0` pour les
+huit muettes** — le code `N0` existe déjà dans le contrôle (`pruefer.mjs:523`) et
+rend alors un PASS motivé « *N0 : aucun avis ne part* » au lieu d'un rouge.
+
+---
+
+## LES TROIS FAUTES DE `tagSetzen` — et ce qu'elles m'ont appris
+
+`unterkunftRepository.tagSetzen` est la quatrième ligne « aucun envoi dans le
+corps ». **Je me suis trompé trois fois sur cette seule ligne, et chaque fois
+c'est une mesure qui me l'a dit, jamais un raisonnement.** Elle reste donc
+**`D-REGISTRE-AVIS-SANS-PORTE`, marquée À MESURER** : je ne la classe pas tant
+que le banc n'a pas rendu.
+
+1. **« Aucun envoi dans le corps » : faux.** Le corps délègue, à `:469` —
+   `for (const { u, b } of neuOhneKonto) await meldeBelegungOhneKonto(u, b);` —
+   et le délégué sonne trois profils (`:854-862`). **Le registre citait `:858`
+   depuis le début.**
+2. **J'ai affirmé avant de jouer.** J'avais écrit que l'occupation née porterait
+   un `maId` — donc que l'app avait raison de se taire — en me fiant au Verlauf
+   relu par le lecteur du banc (`soll: "tag_gesetzt"`, `ok: true`). Or `:471`
+   écrit `aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt"` : **l'intitulé
+   ne dépend que de la présence de l'argument, jamais de l'effet.** Les pas
+   réels vivent dans `details.schritte`.
+   > **UN INTITULÉ DE JOURNAL N'EST PAS UNE MESURE DE L'EFFET.** J'ai cru l'app
+   > sur son propre libellé.
+3. **ET LA TROISIÈME EST LA PLUS GRAVE, PARCE QUE J'AI FAILLI L'INSCRIRE.**
+   Mes deux premiers rejeux ont rendu « zéro occupation née » puis « zéro
+   maison », et j'allais écrire un défaut de monde : *« `state:unterkunft` est
+   absent des 29 instantanés, le banc ne porte aucune Unterkunft »*. **C'était
+   mon lecteur, pas le monde** : l'état vit sous **`zustand.mem`** et non à la
+   racine (`sandkasten.mjs:59`, `{ mem, meldungen }`). **Les quatre maisons sont
+   là, dans les vingt-neuf instantanés.** Le faux défaut avait déjà un nom et une
+   ligne dans le moteur ; **je l'ai retiré moi-même avant de pousser.**
+   > **AVANT DE CONCLURE D'UN ZÉRO, PROUVER QUE LE LECTEUR VOIT QUELQUE CHOSE.**
+   > Un zéro rendu par un mauvais lecteur ressemble trait pour trait à un zéro
+   > du monde — et il est bien plus facile à publier.
+
+**CE QUE LA DEUXIÈME FAUTE A QUAND MÊME DONNÉ, et qui reste vrai :** la clause
+`maisons > 0`, posée **uniquement** pour que la cause soit prouvée et non
+supposée, est ce qui m'a arrêté. **Une clause écrite contre sa propre conclusion
+vaut plus que la conclusion.**
