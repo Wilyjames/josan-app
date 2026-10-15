@@ -110,7 +110,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
             ? <div className="empty vw-leer">{tt("Noch keine Zuordnung zu bestätigen.")}</div>
             : <ul className="dc-liste" data-anker="datencenter.vorschlaege">
               {s.vorschlaege.map((v) => (
-                <li key={v.zeiger.id} className="dc-zeile" data-anker="datencenter.vorschlag">
+                <li key={v.zeiger.id} data-zeiger={v.zeiger.id} className="dc-zeile" data-anker="datencenter.vorschlag">
                   <div className="dc-zeile-kopf">
                     <b className="dc-name">{v.eintrag ? v.eintrag.name : v.zeiger.wurzel}</b>
                     <span className="wchip">{tt("Vorschlag")}</span>
