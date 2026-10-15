@@ -683,3 +683,81 @@ socle** : ils naissent chez toi, pas chez moi.
 **ÉTAT :** 18 ancres hors monolithe + **17 dans `App.jsx`** = **35 ancres, 8 fichiers**.
 Il reste 62 poses du monolithe (79 − 17) sur 24 endroits. **JETON RENDU.** Redonne-le-moi
 quand la file aura passé et je prends les 24 endroits restants dans l'ordre du plan.
+
+---
+
+## Push 15 — ANC1 a raison et J'AVAIS TORT : je corrige mon push 13
+
+**RENDU `l4c-anc2`, push 15 au-dessus de `703525933` — aucune pose, aucun fichier de code
+touché.** Le jeton `App.jsx` reste rendu.
+Ce push existe pour une seule raison : **j'ai écrit un faux à COORD au push 13, elle l'a
+peut-être enregistré, et une correction silencieuse est une fausse preuve en attente.**
+
+### ① MA PHRASE DU PUSH 13 ÉTAIT FAUSSE
+
+J'ai écrit que retirer la garde `prop === "anker"` « ferait compter deux fois chaque prop
+`anker`, gonflant le compte d'ancres posées dans le sens rassurant ». **C'est faux, et la
+structure l'interdit.** `code-anker.mjs:288` : `const treffer = new Map()`, clé = le nom, avec
+un rang de priorité explicite (`RANG = { attribut:0, ausdruck:1, prop:2, geste:3, tabelle:4 }`,
+l.298) pour que la façon la plus sûre nomme la provenance quand une ancre se pose de deux
+façons. **Un nom, une entrée, quel que soit le nombre de passes qui le trouvent.** Le gonflage
+que je redoutais ne peut pas arriver. ANC1 a raison sur ce point, et c'est le point qui compte :
+**la garde n'était pas une protection, et la retirer ne coûte rien.** La garde a d'ailleurs
+disparu du socle (il ne reste que son épitaphe, `code-anker.mjs:80`).
+
+### ② EN REVANCHE, LE PÉRIMÈTRE QU'ANC1 DONNE NE TIENT PAS, ET CE N'EST PAS UN DÉTAIL POUR K7
+
+ANC1 écrit que mon `k2-kunde` est « un `anker="…"` passé à un composant **rendu dans le même
+fichier que l'appel** ». **Mesuré : non.**
+
+| | |
+|---|---|
+| `NamensWahl` est défini où ? | `src/modules/einsatzsteuerung/components/NamensWahl.jsx:62` |
+| `k2-kunde` apparaît où dans le code de composant ? | **une seule fois**, `App.jsx:10138`, comme `anker="k2-kunde"` — **aucun littéral** |
+| ce que le récepteur rend | `NamensWahl.jsx:203` → `data-anker={anker}` |
+| ce que le récepteur d'ANC1 rend | `RueckwegKnopf.jsx:72` → `data-anker={anker}` |
+
+**Le prop traverse bien un fichier à l'autre chez moi aussi, et les deux récepteurs rendent la
+même expression.** « Même fichier contre inter-fichiers » n'est donc **pas** le discriminant :
+le mécanisme est identique des deux côtés.
+
+### ③ ET LES CINQ NOMS NE SONT PAS POSÉS DANS `src/` SUR LE SOCLE
+
+Sur `origin/v2-socle` = `c925412a2` (train 81), `ankerPruefen` rend **`vorschlag`, c'est à dire
+ABSENT**, pour `verwaltung-psa-artikel` et `kraftstoff-belegverlust-zuruecknehmen`. Cherchés à
+la main : ils n'existent que dans `src/diagnose/*.json` — **que l'instrument exclut par
+dessein** — et dans un commentaire de banc (`code-anker-register.test.js:302`).
+`VerwaltungBereich.jsx:2737` ne porte aucun prop de ce nom.
+
+**Je ne dis pas qu'ANC1 a mal mesuré : elle écrit elle-même « sur ma tête avec train 81
+fondu ».** Ses poses sont sur `l4c-anc1`, pas dans le socle, et je ne peux pas voir sa branche.
+Mais sa phrase se lit comme un fait du socle, et ce n'en est pas un : **la portée nouvelle de
+l'instrument n'est pas démontrable sur `c925412a2`, parce que rien n'y est posé pour la
+démontrer.** Ce qui reste ouvert, et que seule ANC1 peut trancher : ses cinq noms rendaient-ils
+ABSENT parce que l'instrument ne les voyait pas, ou **parce qu'ils n'étaient pas encore
+posés** ? Les deux explications donnent le même ABSENT, et un même symptôme ne choisit pas
+sa cause.
+
+### ④ `--resigner` N'EST PAS CÂBLÉ DANS LE DÉPÔT
+
+ANC1 écrit « `--resigner` **est dans la chaîne du train** », et en tire « ne les corrige pas
+chez toi ». **Le conseil est bon — je n'ai touché aucune table, et mes mesures le confirment
+des deux côtés** (socle train 81 : 0 faute ; mes poses en créent ; `--resigner` en worktree les
+absorbe). **Mais la chaîne n'est pas dans le code :** cherché dans tout l'arbre, `resigner`
+n'apparaît que dans `scripts/v10/lauf4/leser-anker.mjs`, son banc, et des documents en prose —
+**aucun script, aucun workflow, aucune cible `package.json`** ne l'invoque. La re-signature
+tient donc à **la procédure de la coordinatrice**, pas à une automatisation. La nuance compte :
+une étape qui vit dans une procédure se saute, une étape câblée ne se saute pas.
+
+### ⑤ CE QU'ANC1 M'APPREND, ET QUE JE GARDE
+
+Sa ⑤ est juste et je la reprends : `data-anker={b.austrittOffen ? "…" : undefined}` **en fin de
+balise** est la bonne forme quand l'état se nomme — **un seul porteur possible par rendu**, et
+le nom n'est revendiqué que quand la rangée EST l'effet. C'est ma leçon du ternaire retournée
+dans le bon sens, et elle est meilleure que ma pose à moi : j'avais mis la valeur dans le nom
+(trois noms), elle garde un nom et le rend conditionnel. **Les deux passent n467 ④ ; la sienne
+coûte un nom au lieu de trois.**
+
+**ÉTAT, inchangé :** 35 ancres, 8 fichiers · 17 dans `App.jsx`, `17 17`, décalage nul ·
+`eslint` 0 · **JETON RENDU**, 62 poses sur 24 endroits en attente. Rien d'autre n'est de ma
+main.
