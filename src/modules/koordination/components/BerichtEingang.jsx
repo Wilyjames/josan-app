@@ -137,7 +137,7 @@ export function BerichtAnlagen({ b, akteur = "", drole = "", onOeffnen, onEntfer
             ? <button className="linkbtn" onClick={(e) => { e.stopPropagation(); onOeffnen(a); }}>{a.dateiName}</button>
             : a.dateiName}
           {anlageGroesse(a.groesse) ? " · " + anlageGroesse(a.groesse) : ""}
-          {onEntfernen && <button className="linkbtn no-print"
+          {onEntfernen && <button className="linkbtn no-print" data-anker="bericht-anlage-entfernen" data-id={a.id}
             disabled={!!entfernenRefus}
             title={entfernenRefus ? tt(entfernenRefus) : tt("Anhang entfernen")}
             aria-label={tt("Anhang entfernen")}

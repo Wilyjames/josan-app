@@ -2363,3 +2363,159 @@ describe("LAUF 4 · banc · l'enveloppe cache la déclaration, et l'appelant doi
     expect(r.args[0]).toMatchObject({ monat: "2026-11" });
   });
 });
+
+// ============================================================
+//  LE MÊME CORRECTIF, TROUVÉ DEUX FOIS · ce que la seconde fenêtre ajoute
+//  (15.10.2026)
+// ============================================================
+//  Les deux fenêtres ont écrit ce correctif en parallèle, chacune de son côté.
+//  J'AI RETIRÉ LE MIEN : la lecture du fichier ENTIER avec refus en cas de
+//  désaccord (`namenAusDeklaration`) est plus robuste que la mienne, qui
+//  s'ancrait à la ligne annoncée par le registre — un registre peut avoir
+//  bougé, le fichier non. Deux implémentations d'une même règle, c'est la
+//  divergence que ce fichier passe ses commentaires à éviter.
+//
+//  Ne restent ici que les DEUX témoins que son bloc ne porte pas, et qui
+//  tiennent la prudence la plus coûteuse à reperdre : le refus de DEVINER.
+describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", () => {
+  const ctx = async (torName) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { tag: "2026-11-27", geste: { id: "essai-devine", uhr: "2026-11-27T09:00" },
+      tor: await torAufloesen(torName),
+      akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya",
+        drole: "master", maId: null } };
+  };
+
+  it("⑤ DEUX DÉCLARATIONS QUI NE S'ACCORDENT PAS ⇒ null, et le repli par objet reste", async () => {
+    const { namenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Les deux cas sont RÉELS, et ce sont les deux sortes de désaccord.
+    // Un nombre de places différent : `senden(konvId, msg)` et
+    // `senden(konvId, msg, optionen)` cohabitent dans le même fichier. Deviner,
+    // c'est appeler une porte à trois places avec deux arguments.
+    expect(namenAusDeklaration("src/modules/chat/repository.js", "senden")).toBeNull();
+    // Des NOMS différents : `mitarbeiterEntfernt(mitarbeiterId, akteur)` et
+    // `(maId, akteur)`. Deviner, c'est chercher dans le geste une clef que la
+    // porte retenue ne porte pas — et donc remplir la place avec autre chose.
+    expect(namenAusDeklaration("src/modules/fuhrpark/repository.js", "mitarbeiterEntfernt")).toBeNull();
+    // Et quand les déclarations S'ACCORDENT, elle répond : trois fois `(ids)`
+    // dans les notifications (demo, kv, façade) donnent bien un seul nom.
+    expect(namenAusDeklaration("src/modules/notifications/repository.js", "zurueckziehenAlle"))
+      .toEqual(["ids"]);
+    // Rien à lire : on décline au lieu de lever.
+    expect(namenAusDeklaration("src/modules/projekte/nexistepas.js", "katalogSetzen")).toBeNull();
+    expect(namenAusDeklaration("src/modules/projekte/repository.js", "methodeQuiNexistePas")).toBeNull();
+    expect(namenAusDeklaration(null, "katalogSetzen")).toBeNull();
+    expect(namenAusDeklaration("src/modules/projekte/repository.js", null)).toBeNull();
+  });
+
+  it("⑥ RIEN NE S'INVENTE : une place que le geste ne nomme pas laisse le passage par objet", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = await ctx("projekteRepository.katalogSetzen");
+    // `code` manque. La porte déclare quatre places ; le banc n'en fabrique
+    // aucune, et il ne passe pas trois arguments à une porte qui en veut
+    // quatre : il garde le repli, qui au moins se VOIT dans la preuve.
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", preis: 62.5 }, c);
+    expect(r.modus).toBe("objet");
+    // Témoin de contraste : avec les trois noms du geste (l'acteur venant de
+    // la SESSION), la voie de la signature s'ouvre.
+    const ok = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5 }, c);
+    expect(ok.modus).toBe("signature");
+    expect(ok.args).toEqual(["AVG Karlsruhe", "250", 62.5, "Wilfrid Nya"]);
+  });
+});
+
+// ============================================================
+//  LA CARTE « je » DIT LE DOMAINE DE LA PORTE, PAS LE FICHIER
+//  (15.10.2026 · classe C de M4, routée vers K2 — `tore.mjs`)
+// ============================================================
+//  `M4-LIVE-RIGHT-REMOVED.md` : 14 cas où le contrôle retire un droit que la
+//  porte ne juge pas. `torBereich` lit le PREMIER `torWache("…")` du fichier et
+//  ignore la carte `je`, qui nomme le domaine PORTE PAR PORTE :
+//
+//    wache: torWache("anschlaege", {
+//      je: { alsGelesen: "lesequittung", lesungZuruecknehmen: "lesequittung" },
+//
+//  Le contrôle retirait donc « anschlaege » à l'acteur et concluait que la
+//  garde n'avait pas tenu — alors qu'elle n'avait jamais été INTERROGÉE : la
+//  porte juge « lesequittung ». D'où la phrase de la coordination, « ZÉRO
+//  VERROU FRANCHI », qui TIENT, et dont on sait maintenant pourquoi.
+//
+//  LE SENS VOYAGE AVEC LE CHIFFRE : ces 14 cas tomberont SANS que l'app ait
+//  changé d'une ligne. C'est une correction d'instrument, à ne jamais citer
+//  comme un progrès de l'app — même lecture que les 157 de `checkinBuchen`.
+describe("LAUF 4 · banc · la carte « je » dit le domaine, porte par porte", () => {
+  it("① le domaine d'une porte vient de sa carte « je » quand elle en a une", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    // Déclaré dans src/modules/anschlaege/repository.js:403.
+    expect(torBereich("anschlaegeRepository.alsGelesen")).toBe("lesequittung");
+    expect(torBereich("anschlaegeRepository.lesungZuruecknehmen")).toBe("lesequittung");
+    // Une SŒUR du même fichier, hors de la carte : elle garde le domaine global.
+    expect(torBereich("anschlaegeRepository.erstellen")).toBe("anschlaege");
+  });
+
+  it("② les quatre autres cartes « je » de la maison sont lues aussi", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const register = new Set(JSON.parse(readFileSync("src/diagnose/gate-sweep.json", "utf8"))
+      .tore.map((z) => z.porte));
+    // M4 nomme quatre autres déclarations : on vérifie que CHACUNE est lue, et
+    // on lit le domaine attendu dans la source plutôt que de le recopier ici —
+    // un attendu recopié ne prouve que la recopie.
+    for (const [datei, porte] of [
+      ["src/modules/ln/anfrageRepository.js", "lnAnfrageRepository"],
+      ["src/modules/ln/managementRepository.js", "lnManagementRepository"],
+      ["src/modules/ln/rechnungRepository.js", "lnRechnungRepository"],
+      ["src/modules/verwaltung/repository.js", "verwaltungRepository"],
+    ]) {
+      const txt = readFileSync(datei, "utf8");
+      const je = /je:\s*\{([^}]*)\}/.exec(txt);
+      expect(je, datei).not.toBeNull();
+      for (const m of je[1].matchAll(/([A-Za-z_$][\w$]*)\s*:\s*["']([^"']+)["']/g)) {
+        const nom = `${porte}.${m[1]}`;
+        // LA LIMITE, NOMMÉE PLUTÔT QUE CONTOURNÉE : la carte se lit au
+        // FICHIER, et `torBereich` tient le fichier du REGISTRE. Une porte
+        // que le registre ne connaît pas n'a donc pas de fichier ici, et son
+        // domaine reste null — injouable, jamais approché. Deux portes sont
+        // dans ce cas (`lnRechnungRepository.zeitraumZuordnen` et
+        // `aufheben`), et c'est un trou du registre que M4 route vers K4,
+        // pas un trou de cette fonction.
+        if (!register.has(nom)) { expect(torBereich(nom), nom).toBeNull(); continue; }
+        expect(torBereich(nom), nom).toBe(m[2]);
+      }
+    }
+  });
+
+  it("③ UN DOMAINE INCONNU NE SE DEVINE PAS : il reste null, et l'essai devient injouable", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    // Une porte dont le fichier ne porte aucune garde : null, et les deux
+    // contrôles qui s'en servent rendent alors NICHT_SPIELBAR avec leur
+    // phrase (« domaine de la garde inconnu »), jamais un essai joué sur un
+    // domaine approché.
+    expect(torBereich("porteQuiNexistePasRepository.rien")).toBeNull();
+  });
+});
+
+// ------------------------------------------------------------
+//  UNE RÈGLE, UNE MAISON (15.10.2026 — correctif ④)
+// ------------------------------------------------------------
+//  En écrivant le correctif ① j'ai recopié dans `aufrufer.mjs` les quatre
+//  formes de déclaration que `objet-exposition.mjs` portait déjà — c'est-à-dire
+//  que j'ai créé, le soir même, la dette que ce fichier passe ses commentaires
+//  à dénoncer. Elles n'ont plus qu'une maison, et ce témoin empêche la
+//  troisième de naître. L'épreuve de l'instrument voisin est inchangée après
+//  déduplication : 23 portes nues, 22 exactes, 0 fausse, et les 23 CAS
+//  identiques un à un.
+// ------------------------------------------------------------
+describe("LAUF 4 · banc · une règle n'a qu'une maison", () => {
+  it("les quatre formes de déclaration ne sont écrites qu'une fois dans tout le banc", async () => {
+    const { readdirSync } = await import("node:fs");
+    const DIR = "scripts/v10/lauf4/banc";
+    // Le repère : le début de la PREMIÈRE des quatre formes, tel qu'il est
+    // écrit dans le code. Un fichier qui le porte définit les formes.
+    const REPERE = "new RegExp(`(?:export";
+    const porteurs = readdirSync(DIR).filter((f) => f.endsWith(".mjs"))
+      .filter((f) => readFileSync(join(DIR, f), "utf8").includes(REPERE));
+    expect(porteurs, `les formes sont écrites dans ${porteurs.length} fichiers`).toEqual(["aufrufer.mjs"]);
+  });
+});

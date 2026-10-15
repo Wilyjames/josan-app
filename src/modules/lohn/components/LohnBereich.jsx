@@ -1200,8 +1200,13 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
                 onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}>
                 💶 {tt("Lohn freigeben")}</button>);
           })()}
+          {/* 14.10.2026, ANC3 — `chefin-lohn-freigabe-zurueck` (1 cit., V3) nomme
+              CE geste, qui porte déjà `lohn-freigabe-zurueck` — une ancre que le
+              banc n°467 exige ici, une seule fois, et que l'on ne renomme donc
+              pas. Le second nom va en `data-testid`, que `code-anker.mjs` relève
+              aussi comme ancre du code. */}
           {darfFreigeben && frei &&
-            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck}>
+            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-testid="chefin-lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck}>
               ↩ {tt("Freigabe zurücknehmen")}</button>}
           {" "}{offen ? "▴" : "▾"}
         </td>
@@ -1858,8 +1863,14 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
     }
   };
 
+  /* 14.10.2026, ANC3 — `lohn-konfig-auto` (7 cit.) : LE BLOC DE RÉGLAGE DU LOHN
+     AUTOMATIQUE (v2) tout entier — les Zuschläge, la Lohnart et les paliers de
+     pause, « tous nus » selon la fiche ; seule la règle VMA au milieu était
+     ancrée (`lohn.vma.*`). C'est la racine de l'onglet qui les tient tous qui
+     porte le nom ; les sous-blocs se visent en descendant, et la table des
+     Zuschläge porte en plus son propre nom (`lohn-zuschlag-saetze`). */
   return (
-    <div className="kf-lt stk">
+    <div className="kf-lt stk" data-anker="lohn-konfig-auto">
       {/* Bloc 13 : les quatre Zuschläge du template, réglables */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">%</span>
@@ -1879,6 +1890,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       </section>
 
       {/* n°104 : l'interaction Absenz × Lohn, réglable par Vertragsart */}
+      {/* 14.10.2026, ANC3 — `lohn-absenzen-lohn` (15 cit.) : « la ligne d'une
+          absence avec son traitement (payé / non payé) selon la Vertragsart ».
+          Chaque rangée porte le nom avec sa Vertragsart à côté ; la case d'une
+          absence donnée se vise par son `data-lbl`. */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🏖</span>
           <span className="sec-t">{tt("ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART)")}</span></div>
@@ -1892,7 +1907,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
               <tbody>{VERTRAGS_KATALOG.map((v) => {
                 const regel = (sd.absenzRegeln || {})[v.id] || {};
                 const abweichend = Object.keys(regel).length > 0;
-                return (<tr key={v.id}>
+                return (<tr key={v.id} data-anker="lohn-absenzen-lohn" data-id={v.id}>
                   <td className="b">{v.label}
                     {abweichend && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("abweichend")}</span>}</td>
                   {ABSENZ_KATEGORIEN.map((z) => (
@@ -2008,7 +2023,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       </section>
 
       {/* Zuschlag-Sätze */}
-      <section className="sec">
+      {/* 14.10.2026, ANC3 — `lohn-zuschlag-saetze` (1 cit.) : les taux de Zuschlag
+          (Bezeichnung, Prozent, Typ, Nacht, Feiertage) et la Lohnart DATEV, tous
+          nus. */}
+      <section className="sec" data-anker="lohn-zuschlag-saetze">
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLAG-SÄTZE")}</span></div>
         <div className="sec-b">
@@ -2294,8 +2312,11 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
     goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, verbrauchWochen: verbrauch.wochen, onVorschau };
+  /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
+     (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
+     valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
   return (
-    <div>
+    <div data-anker="lohnauto">
       {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde
           `plan-toolbar` et `seg2` (les sondes les lisent). La règle de
           territoire donne au pouce ses 44 px et fait passer la recherche

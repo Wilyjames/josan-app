@@ -229,7 +229,14 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|veraltet|chatRepository.abteilungPosteingang#kontrolle",
@@ -583,7 +590,15 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.archivieren#kontrolle",
@@ -926,7 +941,14 @@
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -1147,7 +1169,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
@@ -1216,17 +1243,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.alsGelesen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
@@ -1301,7 +1333,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
@@ -1381,7 +1418,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
@@ -1450,17 +1492,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.lesungZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
@@ -1531,17 +1578,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtBearbeiten : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
@@ -1612,17 +1664,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
@@ -1696,7 +1753,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
@@ -1774,17 +1836,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.senden : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|lohn#kontrolle",
@@ -2352,7 +2419,12 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.archivieren"
+    }
+   }
   },
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
@@ -2427,7 +2499,15 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
@@ -2672,7 +2752,14 @@
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
@@ -2693,6 +2780,7 @@
     "von": null,
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
+    "jetzt": null,
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
     }
@@ -2832,7 +2920,17 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.reaktivieren",
+     "eingabe": {
+      "konvId": "a_lohn_jonas-weber",
+      "akteur": "Sabine Krug",
+      "drole": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -2912,7 +3010,12 @@
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.korrekturMelden"
+    }
+   }
   }
  ]
 }

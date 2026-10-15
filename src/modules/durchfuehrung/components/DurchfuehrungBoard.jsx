@@ -398,7 +398,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             <span className="sec-t">{tt("KLÄRUNGEN DES LN-MANAGEMENTS")} ({offeneFragen.length})</span></div>
           <div className="sec-b">
             {offeneFragen.map((k) => (
-              <div key={k.id} className="ln-panel" style={{ marginBottom: 8 }}>
+              <div key={k.id} className="ln-panel" style={{ marginBottom: 8 }} data-anker="einsatzleiter-durch-klaerung-ln" data-id={k.id}>
                 <div className="fns"><b>🚧 {k.baustelle || `${k.ref.weekTag} · Kasten ${k.ref.bi + 1}`}</b>
                   {" · "}{k.von} · {new Date(k.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
                 <div style={{ marginTop: 4 }}>❓ {k.frage}</div>
@@ -427,7 +427,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             <span className="sec-t">{tt("KLÄRUNGEN DES LOHNBÜROS")} ({lohnFragen.length})</span></div>
           <div className="sec-b">
             {lohnFragen.map((f) => (
-              <div key={f.id} className="ln-panel" style={{ marginBottom: 8 }}>
+              <div key={f.id} className="ln-panel" style={{ marginBottom: 8 }} data-anker="einsatzleiter-durch-klaerung-lohn" data-id={f.id}>
                 <div className="fns"><b>{f.name}</b>{f.schicht ? <> · 🚧 {f.schicht}</> : null}
                   {" · "}{f.von} · {new Date(f.frageTs || f.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
                 <div className="fns" style={{ marginTop: 2 }}>⚖ {f.grund}</div>
@@ -539,10 +539,34 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                         onClick={() => { setAusfallFuer(offenAusfall ? null : zeilenId(z)); setNotiz(""); }}>
                         ✗ {tt("Nicht durchgeführt")}
                       </button>}
+                    {/* ============================================================
+                        14.10.2026, ANC3 — TROIS NOMS POUR UN SEUL BOUTON, ET LA
+                        PLACE N'EST QUE DE DEUX.
+                        Deux fiches du Drehbuch nomment CE geste :
+                        `einsatzleiter-durch-zuruecknehmen` (2 cit., V3) et
+                        `chefin-durchfuehrung` (1 cit., V3) — l'extraction le dit
+                        elle-même : « MÊME ENDROIT, une seule pose sert les deux
+                        noms de fiche ». Et le bouton porte DÉJÀ
+                        `data-anker="df.zuruecknehmen"`, que le Drehbuch cite (1
+                        fichier) et que le Tutorial du Teamleiter vise : on ne la
+                        renomme donc pas.
+                        Un élément ne porte qu'un `data-anker`. Les deux noms
+                        neufs se posent donc ainsi :
+                          · l'enveloppe `.jt-tor` (display:contents, aucune boîte)
+                            porte `einsatzleiter-durch-zuruecknehmen`, le plus
+                            cité, au schéma K16 ;
+                          · le bouton gagne `data-testid="chefin-durchfuehrung"` —
+                            `code-anker.mjs` relève `data-anker` ET `data-testid`
+                            littéraux comme ancres du code (« les seuls que Chrome
+                            trouvera »), et c'est l'unique emplacement qui reste
+                            sans toucher à ce qui est déjà consommé.
+                        ============================================================ */}
                     {z.status !== "offen" &&
-                      <button className="linkbtn" data-anker="df.zuruecknehmen" disabled={df.busy} onClick={() => feststellungZuruecknehmen(z)}>
+                      <div className="jt-tor" data-anker="einsatzleiter-durch-zuruecknehmen" data-id={zeilenId(z)}>
+                      <button className="linkbtn" data-anker="df.zuruecknehmen" data-testid="chefin-durchfuehrung" disabled={df.busy} onClick={() => feststellungZuruecknehmen(z)}>
                         ↩ {tt("Feststellung zurücknehmen")}
-                      </button>}
+                      </button>
+                      </div>}
                   </div>}
 
                 {/* §5.2 — la correction d'un mois clos : un motif, et elle

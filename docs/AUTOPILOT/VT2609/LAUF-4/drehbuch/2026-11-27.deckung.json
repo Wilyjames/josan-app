@@ -165,7 +165,7 @@
     {
      "profil": "verwaltung",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -271,7 +271,7 @@
     {
      "profil": "teamleiter",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [
@@ -1318,7 +1318,7 @@
     {
      "profil": "kraftstoff",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [

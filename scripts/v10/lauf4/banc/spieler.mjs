@@ -40,7 +40,7 @@ import { kalenderSpielen } from "../../../../src/__tests__/vt2609/welt/kalender.
 import { liesDrehbuch, pruefeGeste, FENSTER, KONTROLLEN } from "../geste-schema.mjs";
 import { akteurAus, alsSitzung } from "./akteure.mjs";
 import { torAufloesen } from "./tore.mjs";
-import { motifVergleich } from "./ergebnis.mjs";
+import { motifVergleich, gekuerzt } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
 import { zustandNehmen, zustandSetzen } from "./sandkasten.mjs";
 import { PRUEFER, VOR, NACH, rufen } from "./pruefer.mjs";
@@ -206,6 +206,10 @@ export function gesteAbdruck(geste) {
   return {
     tor: geste.tor || null,
     eingabe: e === undefined ? null : abdruck(e),
+    // L'empreinte dit si la preuve est PÉRIMÉE ; le brut dit CE QUI a été
+    // joué. L'une ne remplace pas l'autre : sans le brut, aucun défaut de
+    // FORME d'appel n'est rejugeable après coup (K12, 15.10.2026).
+    eingabeRoh: e === undefined ? null : gekuerzt(e),
     akteur: abdruck({ profil: geste.akteur && geste.akteur.profil, konto: geste.akteur && geste.akteur.konto }),
     uhr: geste.uhr || null,
   };
@@ -304,6 +308,9 @@ export async function gesteSpielen(geste, { tag } = {}) {
     ergebnis = {
       erwartet: soll, erhalten: haupt.ergebnis, motif: haupt.motif || null, art: haupt.art,
       motifErwartet: geste.erwartet.motif || null, nachlauf: haupt.nachlauf || null,
+      // Ce que la porte a RENDU : « ok » et « ok mais je n'ai rien fait »
+      // cessent d'être le même mot.
+      rueckgabe: haupt.rueckgabe === undefined ? null : haupt.rueckgabe,
     };
     for (const name of [...NACH, ...VOR].filter((x) => gewollt.includes(x))) {
       kontrollen.push(await sicher(PRUEFER[name], k, name));

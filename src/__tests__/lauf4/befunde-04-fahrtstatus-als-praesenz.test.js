@@ -202,29 +202,44 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
 describe("⑤ Le jeton du Cockpit « HEUTE IM EINSATZ » (App.jsx:6308) est vert pour tout", () => {
   // App.jsx ne monte pas dans un banc : le câblage est lu à la source, comme
   // le fait le banc de la ronde 7. C'est une LECTURE, et elle est annoncée.
-  const bloc = (() => {
-    // Le jeton EXACTEMENT : de la fonction fléchée qui lit `state:anwesen`
-    // jusqu'à sa fermeture. Pas un caractère de plus — le jeton « kritisch »
-    // qui suit porte un `wchip red` qui n'a rien à voir avec la présence, et
-    // un extrait trop large aurait fait dire au banc le contraire du vrai.
+  // ------------------------------------------------------------
+  //  15.10.2026 · CORRECTION DE FORME, ET ELLE M'A ÉTÉ SIGNALÉE PAR D1.
+  //  Cet extrait se calculait AU CORPS DU `describe`, dans un
+  //  `(() => { … })()` immédiat, avec ses `expect` dedans. Le jour où le jeton
+  //  du Cockpit change de forme — et D1 l'a corrigé sur sa branche, la chaîne
+  //  n'y est plus — cet `expect` lève À LA COLLECTE : le fichier ne rend plus
+  //  « trois rouges », il rend QUATORZE CLAUSES MUETTES (EXIT=1, « no tests »),
+  //  y compris les onze qui n'ont rien à voir avec App.jsx.
+  //  UN BANC MUET EST PIRE QU'UN BANC ROUGE : il ne mesure plus rien, et il a
+  //  l'air de se taire par discrétion. L'extrait se calcule donc DANS chaque
+  //  clause, et son absence ne rougit QUE la clause qui le cherche.
+  // ------------------------------------------------------------
+  /** Le jeton EXACTEMENT : de la fonction fléchée qui lit `state:anwesen`
+   *  jusqu'à sa fermeture. Pas un caractère de plus — le jeton « kritisch »
+   *  qui suit porte un `wchip red` qui n'a rien à voir avec la présence, et un
+   *  extrait trop large aurait fait dire au banc le contraire du vrai. */
+  const blocLesen = () => {
     const i = APP.indexOf("{(()=>{const a=(anwesen||{})[e.id];");
-    expect(i, "le bloc du jeton de présence").toBeGreaterThan(0);
+    expect(i, "le bloc du jeton de présence dans src/legacy/App.jsx").toBeGreaterThan(0);
     const j = APP.indexOf("})()}", i);
     expect(j).toBeGreaterThan(i);
     return APP.slice(i, j + 5);
-  })();
+  };
 
   it("il lit `state:anwesen` par la clé de l'Einsatz, comme l'adapter", () => {
+    const bloc = blocLesen();
     expect(bloc).toMatch(/const a=\(anwesen\|\|\{\}\)\[e\.id\]/);
   });
 
   it("le jeton est `wchip green` SANS CONDITION sur l'état", () => {
+    const bloc = blocLesen();
     expect(bloc).toMatch(/return<span className="wchip green">\{tt\(l\)\}<\/span>/);
     // Aucune autre teinte n'est possible dans ce bloc.
     expect(bloc).not.toMatch(/wchip (red|slate|amber|orange)/);
   });
 
   it("et tout état qui n'est ni `vorort` ni `unterwegs` est nommé « Feierabend »", () => {
+    const bloc = blocLesen();
     expect(bloc).toMatch(/a\.st==="vorort"\?"🟢 vor Ort":a\.st==="unterwegs"\?"🚗 unterwegs":"🏁 Feierabend"/);
     // Conséquence, par la table de vérité de ce ternaire : un `abwesend`
     // constaté par la porte de présence s'affiche « 🏁 Feierabend » en vert.

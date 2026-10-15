@@ -133,12 +133,22 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    `node scripts/v10/lauf4/refus-motif-leer.mjs` (un refus à motif vide =
    défaut — il lit la SORTIE, le banc producteur de M7 tient le générateur).
 5. vitest sur ecran-schirmnamen, kontrollen, liens, ecran-befehle — VERDICT
-   AU CODE DE SORTIE NU (`> log 2>&1; $?`), jamais à travers un grep.
+   AU CODE DE SORTIE NU (`> log 2>&1; $?`), jamais à travers un grep, et
+   TOUJOURS avec `--no-file-parallelism` (train 86 : 4 faux rouges en
+   parallèle, les fichiers se disputent les artefacts que la chaîne réécrit).
 6. Commit, push `HEAD:v2-socle`. Les COMPTEURS des bancs partagés se
    recalibrent À LA POSE, au recompte indépendant, jamais en branche de lot ;
    après toute fonte touchant src/, recale les citations avec
    `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel>
-   <base-git>` — UN SEUL passage par (fichier, base), jamais deux.
+   <base-git>` — UN SEUL passage par (fichier, base), jamais deux, PLUS
+   `recale-invarianten.mjs` (outil de D1, au socle avec sa fonte) — les deux
+   AVANT la chaîne.
+7. AU JALON (avant tout signal de quittance), en plus de la suite complète :
+   `npm run test:m4-avis-les-six` (15.10, décision coordination : le contrôle
+   lourd des avis — 577 s — vit hors de l'include par défaut pour que la
+   suite reste jouable par les lots ; sorti de l'include, il échapperait à la
+   suite complète, donc la liste d'avant-quittance le nomme EXPLICITEMENT.
+   Un contrôle qu'on abandonne est un contrôle qui n'existe pas).
 
 ## LES LOIS QUI GOUVERNENT (la doctrine complète : P5-ARRIERE-PLAN-DE-LECTURE.md)
 Le thermomètre est le JOUBAR, publié en TRIPLET (nombre + tête + instrument) ;
