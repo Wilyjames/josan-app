@@ -11,7 +11,8 @@ fenêtre D3 : `session_01J6LXKqLyNPCJ5KV22PRms4` (RUNNING, `list_sessions`).
 Modèle de cette fenêtre, lu par `get_session` : `session_context.model` =
 `external_metadata.last_served_model` = `claude-opus-5`. Clause 548 tenue.
 
-Socle : `origin/v2-socle` = **`352cd8aa4`** (train 78).
+Socle : `origin/v2-socle` = **`18a7ba85a`** (trains 78 et 79, la chaîne entière à zéro).
+Branche rebasée dessus.
 
 ---
 
@@ -121,10 +122,64 @@ et toutes deux nécessaires :
 Et le témoin contraire à chaque fois : un rouge sur un témoin qui devait être
 vert dit que la MESURE est fausse, pas le code.
 
+## VERDICT 3 · LA LIVRAISON FUHRPARK DE LA PREMIÈRE FENÊTRE (`ec70bdaff`), REJOUÉE
+
+**5 lignes du ledger · 5 gestes · 3 défauts confirmés · 2 entrées fausses
+confirmées · 1 défaut NEUF qu'elle n'a pas vu.**
+
+Banc : `src/__tests__/lauf4/contre-d3b-fuhrpark-loeschen.test.js`, **9
+clauses**, code de sortie nu **0 sur les DEUX mondes** — joué sur le socle
+`18a7ba85a` (sa correction non posée) **et** sur sa tête `ec70bdaff`. Il lit la
+forme de chaque porte dans la source (écrit-elle `grund:` dans sa trace ?
+nomme-t-elle un `monatsWache` ?) et énonce la loi de cette forme, donc il reste
+vert à la pose et devient la sentinelle des trois portes.
+
+**① `D-JOURNAL-MUET` — JE CONFIRME, et son défaut passe ma première question.**
+Les trois portes lèvent « Grund ist Pflicht » quand le motif manque, puis
+suppriment sans l'écrire : la ligne de `ereignisLoeschen` ne porte que son
+`ref`, celle de `versicherungLoeschen` est vide. Et **l'app peut recevoir cette
+entrée** — l'écran passe bien un motif (`FuhrparkBereich.jsx:1577`, `:1875`,
+`:1934`), donc c'est un défaut d'app et non d'instrument. Sa correction est au
+bon endroit.
+
+**② LES DEUX LIGNES DE MOIS CLOS — JE CONFIRME QU'ELLES SONT FAUSSES.**
+`ereignisLoeschen` lève « Monat 2026-11 ist geschlossen — Ereignis loeschen
+nicht mehr möglich », `kfzKostenLoeschen` la même phrase pour les Kfz-Kosten, et
+rien n'est écrit. Son second argument tient aussi, mesuré : un Ereignis ne peut
+pas naître sans date (« Datum ist Pflicht »), donc le repli muet de
+`monatsWache` sur un mois illisible n'est pas atteignable par cette porte. Elle
+a eu raison de laisser les deux portes intactes.
+
+**③ MA TROUVAILLE — `versicherungLoeschen` N'A AUCUN GARDE DE MOIS.** Personne
+ne l'avait dit, et c'est de l'argent. Mesuré, avec son témoin contraire :
+
+| geste | mesure |
+|---|---|
+| `versicherungSpeichern`, `von` dans le mois clos | **LÈVE** « Monat 2026-11 ist geschlossen — Versicherung speichern nicht mehr möglich » |
+| `versicherungLoeschen`, police dont le `von` est dans le mois clos | **PASSE** — supprimée, il en restait **zéro** |
+
+**L'ENTRÉE GARDE LE MOIS, LA SORTIE NON.** C'est exactement l'asymétrie du
+constat ① du lot M4 (`freigeben` écrivait là où `belegungWiederOeffnen`
+refusait), sur une autre porte, et la prime est un coût que la Statistik
+répartit. La file ne range `versicherungLoeschen` que sous `D-JOURNAL-MUET` :
+cette seconde moitié n'y est pas.
+
+**JE NE LA CORRIGE PAS**, et c'est volontaire : `fuhrpark/repository.js` est
+ouvert par la première fenêtre, qui vient d'y écrire, et deux fenêtres
+n'écrivent jamais le même fichier. Je mesure, je nomme, je lui écris
+directement pour qu'elle l'ajoute dans le même passage plutôt qu'au train
+suivant, et COORD attribue. La clause ③ du banc est écrite dans les deux
+mondes : le jour où le garde est posé, elle exige le refus au lieu du passage.
+
 ## ÉTAT
 
-RENDU `352cd8aa4` + deux verdicts — **6 portes examinées, 6 gestes, 0 défaut
-d'app, 0 garde à bâtir**. Deux bancs neufs, code de sortie nu **0** (13 clauses
-au total), chacun avec ses témoins contraires. Aucun fichier de la première
-fenêtre touché, aucun code d'app modifié, aucun chantier ouvert. J'attends la
-part de la file qu'elle rendra, pour la contre-mesurer avec la même question.
+RENDU `18a7ba85a` + trois verdicts — **11 portes examinées, 11 gestes**.
+Verdicts 1 et 2 : **0 défaut d'app, 0 garde à bâtir** (6 portes). Verdict 3, la
+contre-mesure de `ec70bdaff` : **3 défauts confirmés**, **2 entrées de file
+confirmées fausses**, et **1 défaut NEUF** —
+`fuhrparkRepository.versicherungLoeschen` supprime la police d'un mois CLOS
+alors que `versicherungSpeichern` le refuse. Trois bancs neufs, code de sortie
+nu **0** (22 clauses au total), chacun avec ses témoins contraires, et le banc
+du verdict 3 vert sur **les deux mondes** (socle et `ec70bdaff`). Aucun fichier
+de la première fenêtre touché, aucun code d'app modifié, aucun chantier ouvert.
+Je continue de contre-mesurer ce qu'elle rend.
