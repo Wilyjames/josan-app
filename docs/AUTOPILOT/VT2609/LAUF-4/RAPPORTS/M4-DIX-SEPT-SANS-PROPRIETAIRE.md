@@ -294,3 +294,81 @@ Une porte qui délègue sonne par son délégué — `chatRepository.senden` app
 (les 19 du covoiturage et les 4 de l'audit, déjà sorties), j'en rends UNE à D1,
 et j'en laisse HUIT ouvertes avec ce qu'il faut pour les finir.** Je préfère
 huit lignes ouvertes et nommées à huit lignes closes sur une lecture.
+
+---
+
+## 6. LES DÉLÉGUÉS SUIVIS : **`chatRepository.senden` SORT, 5 SUR 5 MESURÉS**
+
+J'avais refusé de conclure sur les quatre lignes « aucun appel d'avis dans le
+corps », parce qu'une porte qui délègue sonne par son délégué. **J'ai suivi le
+délégué de la plus grosse, et le critère du §5b est rempli deux fois sur deux.**
+
+**LE DÉLÉGUÉ NE SONNE PAS.** `fassadeSenden` (`chat/repository.js:634`) vérifie
+le droit et passe la main au backend — aucun avis. **L'avis vit dans `senden`
+elle-même, et sous UNE condition :**
+
+```js
+chat/repository.js:708
+// 12.09.2026 — LE FIL D'UNE ABTEILUNG SONNE CHEZ ELLE, ET NULLE PART AILLEURS.
+chat/repository.js:709   if (istAbteilungFaden(konvId)) {
+chat/repository.js:719     await laeuteAlle(chatNachrichtNotifs({ … }));
+chat/logic.js:566        export const istAbteilungFaden = (konvId) =>
+                            String(konvId || "").startsWith("a_");
+```
+
+**MESURÉ SUR LES 5 GESTES, ET C'EST 5 SUR 5** — leurs `konvId`, lus dans
+`aufruf.objekt` du relevé :
+
+```
+d_s_23-11-29-11-26_b7_t3_kamil-nowak__stefan-huber
+d_s_23-11-29-11-26_b7_t4_kamil-nowak__stefan-huber
+d_s_23-11-29-11-26_b2_t5_camille-perrin__oliver-grant
+d_s__b0_t0_camille-perrin__jonas-weber
+d_s__b2_t2_camille-perrin__lukas-brandt
+```
+
+**Aucun ne commence par `a_`.** Ce sont cinq fils **directs, d'homme à homme**,
+nommés par leurs deux personnes. `istAbteilungFaden` est donc **faux pour les
+cinq**, et la cloche d'Abteilung ne peut pas partir : **il n'y a pas
+d'Abteilung.**
+
+**LE CRITÈRE DU §5b, LES DEUX MOITIÉS :**
+- **la maison dit pourquoi** : `:708`, en capitales, « LE FIL D'UNE ABTEILUNG
+  SONNE CHEZ ELLE, ET NULLE PART AILLEURS » ;
+- **les sœurs font pareil** : `dispoSenden` porte la même garde
+  `istAbteilungFaden` (`:828`) et sa propre règle écrite — « La cloche, elle, ne
+  va qu'à l'homme : son Abteilung n'a pas à être prévenue de sa propre réponse. »
+
+→ **DÉCISION, pas défaut. Les 5 sortent et vont au registre** : l'oracle de
+`chatRepository.senden` doit promettre l'avis **sous condition de fil
+d'Abteilung**, pas inconditionnellement.
+
+### 6b. UNE SINGLETONNE QUI VAUT SA LIGNE : L'ORACLE DEMANDE LE CONTRAIRE
+
+`lnDossierRepository.phaseZuruecknehmen` (1 geste, `ln/dossierRepository.js:164`)
+**ne contient aucun envoi d'avis — son seul geste de cloche est d'en RETIRER
+une** : `await notificationsRepository.zurueckziehen(glockenId(k))` (`:187`).
+Et c'est juste : **reprendre une phase, c'est défaire l'annonce, pas en faire
+une.** Le registre attend donc un avis **dans la direction inverse** de celle que
+la porte a, délibérément, prise. → **registre**, et la correction est de sens,
+pas de condition.
+
+### 6c. L'ÉTAT DES 26, APRÈS CETTE PASSE
+
+| | gestes |
+|---|---|
+| **sortis, mesurés** (`chatRepository.senden` 5, `phaseZuruecknehmen` 1) | **6** |
+| **rendus à D1, défaut confirmé** (`belegPruefen`) | **3** |
+| **ouverts et nommés**, avec corps réel et garde | **17** |
+
+Le plus gros reste est `koordinationRepository.todoSpeichern` (**4 gestes**,
+corps `:236`, façade citée `:1743`), dont l'avis est sous **trois** conditions
+— création, assignation, rôle propriétaire. **Il se tranche par les sœurs**, et
+je ne l'ai pas fait.
+
+Et les deux dernières « aucun avis dans le corps » restent ouvertes de plein
+droit : `unterkunftRepository.tagSetzen` (`:428`) ne délègue à rien qui sonne, et
+`durchfuehrungRepository.alleDurchgefuehrt` (`:484`) n'appelle qu'`abschluss`.
+**Pour celles-là, « la porte ne sonne jamais » devient plausible — mais
+plausible n'est pas mesuré, et c'est exactement ce que `belegPruefen` m'a
+appris ce soir.**
