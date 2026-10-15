@@ -723,6 +723,100 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     }
   });
 
+  it("㉓ GARDE — l'étage 3 cherche dans le corps RASSEMBLÉ, et un témoin écrit ici le prouve dans les deux sens", () => {
+    // 15.10.2026 — CE QUE CETTE GARDE TIENT, ET POURQUOI ELLE EXISTE.
+    //
+    //  `korpusVon` monte trois étages : les appels directs de la façade, les
+    //  méthodes du même objet (cherchées dans `zweiteRunde`, le corps DÉJÀ
+    //  rassemblé), puis jusqu'à six fonctions de module. L'étage 3 cherchait
+    //  ses noms dans la FAÇADE SEULE : une fonction appelée depuis un corps
+    //  délégué n'était donc jamais ramassée, et l'écriture qu'elle porte était
+    //  invisible au texte alors que l'arbre la voyait. C'était la famille A des
+    //  écarts de verdict de K1.
+    //
+    //  ET J'AVAIS D'ABORD ÉCRIT LA CAUSE DE TRAVERS : « l'arbre voit une
+    //  écriture un cran plus loin que ne descend `korpusVon` ». Faux — le
+    //  balayage descend bien trois étages (2,6 segments en moyenne). Ce
+    //  n'était pas une PROFONDEUR, c'était une ASYMÉTRIE entre deux étages
+    //  qui cherchent la même chose dans deux textes différents.
+    //
+    //  LE TÉMOIN EST ÉCRIT ICI, donc il ne dérive avec aucun fichier de la
+    //  maison : `trace(` n'apparaît NULLE PART dans les lignes propres de la
+    //  façade, et seulement dans le corps délégué. Les deux sens sont donc
+    //  tenus par construction — si l'étage 3 repasse sur `fassade`, la
+    //  définition de `trace` sort du corpus et cette garde rougit.
+    const TEMOIN = [
+      'import { sSet, sGet } from "../../lib/storage.js";',
+      "async function trace(e) {",
+      '  const { logEreignis } = await import("../../lib/verlauf.js");',
+      '  await logEreignis({ domaene: "demo", ...e });',
+      "}",
+      "const kv = {",
+      "  async aendern({ id, grund }) {",
+      '    if (!grund) throw new Error("Grund ist Pflicht");',
+      "    const S = await sGet(KEY, {});",
+      '    await trace({ aktion: "demo_geaendert", ref: id, vorher: S[id] });',
+      "  },",
+      "};",
+      "export const demoRepository = {",
+      "  async aendern(e) { return kv.aendern(e); },",
+      "};",
+      "",
+    ].join("\n");
+    const zeilen = TEMOIN.split("\n");
+    const nz = nacktAlle(zeilen);
+    const repo = repositoriesVon(TEMOIN, "src/modules/demo/repository.js")[0];
+    expect(repo, "le témoin n'expose aucun repository").toBeTruthy();
+    const m = repo.methoden.find((x) => x.name === "aendern");
+    expect(m, "le témoin n'expose pas sa porte").toBeTruthy();
+    const korpus = korpusVon(m, zeilen, nz, hilfsObjekte(zeilen, nz), hilfsFunktionen(zeilen, nz));
+
+    // ① LE PRÉALABLE : la façade ne nomme PAS `trace`. Sans cela le témoin
+    //    prouverait l'étage 1 et non l'étage 3, et la garde serait décorative.
+    const eigen = korpus.filter((z) => !z.seg).map((z) => z.txt).join("\n");
+    expect(/\btrace\s*\(/.test(eigen),
+      "préalable rompu : la façade du témoin nomme `trace`, le témoin ne prouve plus l'étage 3").toBe(false);
+
+    // ② LA MESURE : la définition de `trace` est dans le corpus, donc
+    //    l'étage 3 a cherché dans le corps rassemblé et non dans la façade.
+    const alles = korpus.map((z) => z.txt).join("\n");
+    expect(/async function trace\s*\(/.test(alles),
+      "l'étage 3 ne ramasse plus une fonction appelée depuis un corps délégué : l'asymétrie est revenue").toBe(true);
+    expect(/\blogEreignis\s*\(/.test(alles),
+      "l'écriture portée par la fonction de module est redevenue invisible au texte").toBe(true);
+
+    // ③ LES SEPT QUE LA POSE A FAIT APPARAÎTRE, chacune avec sa chaîne.
+    //    Elles ne sont pas une liste de confort : leur écriture se RELIT ici,
+    //    et le segment où elle vit dit par où elle a été atteinte.
+    const SEPT = [
+      "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+      "sonstigeAntraegeRepository.schichtStorniert",
+      "sonstigeAntraegeRepository.schichtenAbgleichen",
+      "notificationsRepository.ablehnen",
+      "notificationsRepository.bestaetigen",
+      "notificationsRepository.markUngelesen",
+      "notificationsRepository.quittungZuruecknehmen",
+    ];
+    const MARKE = /\bsSet\s*\(|\bsRemove\s*\(|\bsDel\s*\(|\bsSeriell\s*\(|\.setItem\s*\(|\blogEreignis\s*\(|\bsaveFile\s*\(|\bschreiben\s*\(/;
+    const mitKorpus = balayen(SRC, { mitKorpus: true });
+    for (const n of SEPT) {
+      const t = mitKorpus.find((x) => x.porte === n);
+      expect(t, `${n} a disparu du relevé`).toBeTruthy();
+      expect(t.schreibend, `${n} n'est plus comptée écrivante : la pose a été défaite`).toBe(true);
+      const ecrit = t.korpus.filter((z) => MARKE.test(z.txt));
+      expect(ecrit.length, `${n} : plus aucune marque d'écriture à son corpus`).toBeGreaterThan(0);
+      // L'ÉCRITURE VIT DANS UN SEGMENT DÉLÉGUÉ, jamais dans la façade : c'est
+      // exactement ce que l'ancienne règle manquait.
+      expect(ecrit.every((z) => !!z.seg),
+        `${n} : la marque d'écriture est dans la façade — cette porte n'avait pas besoin de la pose`).toBe(true);
+    }
+
+    // ④ ET L'EMPREINTE LE DIT. Une règle de lecture qui change sans le dire
+    //    laisse comparer deux registres faits avec deux mètres différents.
+    expect(JSON.parse(KRITERIEN).gelernt,
+      "la règle a changé et l'empreinte ne le dit pas").toContain("durchgereichterKorpus");
+  });
+
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {
     // 15.10.2026, K12 — M4 renvoie une classe TROU (`D-STALE-VERSION-HORS-BANC`,
     // 189 lignes) : des contrôles que le banc ne peut NI verdir NI rougir, par

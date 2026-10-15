@@ -408,11 +408,34 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
       segment++;
     }
   }
+  // 15.10.2026 · K12 — L'ÉTAGE 3 CHERCHAIT DANS LA FAÇADE SEULE. MESURÉ, PUIS
+  // POSÉ SUR LE FEU DE LA COORDINATION (K1 ayant rendu `f7d9b80c1` : son ⑦
+  // distingue désormais un RETARD d'un TROU, prouvé dans les deux sens).
+  //
+  //  L'étage 2 cherche ses méthodes dans `zweiteRunde`, le corps DÉJÀ
+  //  RASSEMBLÉ ; cet étage-ci cherchait ses fonctions dans `fassade`, les
+  //  lignes propres de la façade. Une fonction de module appelée depuis un
+  //  corps DÉLÉGUÉ n'était donc jamais ramassée — et c'est la famille A des
+  //  écarts de verdict de K1 : `sonstigeAntraegeRepository.schichtStorniert`
+  //  (façade) → `kv.schichtStorniert` (étage 2) → `antraegeEntfallenLassen`
+  //  (fonction de module, jamais prise), où vit le `sSet` que l'arbre d'acorn
+  //  voit et que le texte manquait.
+  //
+  //  CE N'EST PAS UNE QUESTION DE PROFONDEUR, et je l'avais d'abord écrit de
+  //  travers : le balayage descend déjà trois étages (2,6 segments en moyenne).
+  //  C'était une ASYMÉTRIE entre deux étages qui cherchent la même chose dans
+  //  deux textes différents. Mesuré sur les 17 écarts : le nom les dit
+  //  « écrit » 17 fois sur 17, et le corps rassemblé n'avait aucune marque
+  //  d'écriture 17 fois sur 17.
+  //
+  //  `reichtDurch` reste sur `fassade` : la question « la façade passe-t-elle
+  //  SES arguments » porte sur la façade, pas sur le corps rassemblé.
+  const dritteRunde = raus.map((z) => z.code).join(String.fromCharCode(10));
   let geholt = 0;
   for (const [fnName, fn] of funktionen || []) {
     if (geholt >= 6) break;                             // on ne remonte pas la maison entière
     if (fnName === methode.name || schonGesehen.has(fnName)) continue;
-    if (!new RegExp("\\b" + fnName + "\\s*\\(").test(fassade)) continue;
+    if (!new RegExp("\\b" + fnName + "\\s*\\(").test(dritteRunde)) continue;
     if (fn.zeile >= methode.zeile && fn.zeile <= methode.zeile + eigen.length) continue;
     schonGesehen.add(fnName);
     geholt++;
@@ -1693,7 +1716,22 @@ export const KRITERIEN = JSON.stringify({
   // VOULUE, et non une régression. Mesuré : portes d'écriture 513 → 512,
   // lectures 159 → 160, et AUCUNE cellule des colonnes banc et écran ne
   // change (PASS 2 099, FAIL 466, BLOCKED 3 042, ohne Objekt 175).
-  gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert"],
+  // 15.10.2026 (K12, sur le feu de la coordination, K1 ayant rendu
+  // `f7d9b80c1`) — `durchgereichterKorpus` : l'ÉTAGE 3 de `korpusVon`
+  // cherchait ses fonctions de module dans la FAÇADE seule, alors que
+  // l'étage 2 cherche les siennes dans le corps DÉJÀ RASSEMBLÉ. Une fonction
+  // appelée depuis un corps délégué n'était donc jamais ramassée. L'asymétrie
+  // est levée : l'étage 3 cherche dans le même texte que l'étage 2.
+  //
+  // La règle de LECTURE a changé, donc l'empreinte le dit — sans quoi deux
+  // registres faits avec deux mètres différents se compareraient comme s'ils
+  // avaient le même. Mesuré du 513 au 520 : portes d'écriture 513 → 520,
+  // 52 cellules déplacées (43 « ohne » → gruen, 8 « ohne » → rot, 1 rot →
+  // gruen), 672 portes au relevé avant comme après, AUCUNE porte nouvelle,
+  // AUCUNE disparue, et AUCUN vert perdu. Les 8 rouges ne sont pas une
+  // régression : ce sont des cellules enfin MESURÉES sur sept portes dont
+  // l'écriture était invisible (voir TABLEAU/K12.md, section (w)).
+  gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert", "durchgereichterKorpus"],
 });
 
 // ------------------------------------------------------------
