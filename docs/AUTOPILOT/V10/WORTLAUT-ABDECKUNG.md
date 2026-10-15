@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-15 00:55.
+Compile le 2026-10-15 11:23.
 
 ## Le compte
 
@@ -310,7 +310,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 133 | LA PORTE DE CONFIRMATION RENDAIT INVISIBLE CE QU'ELLE DEVAIT | Revier seul | R9 | 0 | — |
 | 134 | §3.4 — « GANZE WOCHE » NE SIGNE PLUS POUR DEMAIN. | Revier seul | R8 | 0 | — |
 | 135 | §3.4 — APRÈS LA SCHICHT, C'EST QUELQU'UN D'AUTRE QUI ÉCRIT. | code | R10 | 1 | — |
-| 136 | LES TROIS GARDE-FOUS ÉTAIENT ÉCRITS ; DEUX ÉTAIENT CONTREDITS. | code | R10 | 1 | — |
+| 136 | LES TROIS GARDE-FOUS ÉTAIENT ÉCRITS ; DEUX ÉTAIENT CONTREDITS. | code | R10 | 2 | — |
 | 137 | LES DEUX COMPLÉMENTS, ET LES DEUX DOUBLONS. | code | R10 | 1 | — |
 | 138 | §14.1 — UN ACTE DU MÉTIER FAIT SEPT CHOSES, OU IL N'EXISTE PAS. | Revier seul | G3-tous-les-Reviere | 0 | — |
 | 139 | §14.2 — LA MATRICE DES DROITS TENAIT EN TROIS DOMAINES ; LE RESTE | Revier seul | R6 | 0 | — |
@@ -417,7 +417,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 247 | LA BETRA SE PREND TOUJOURS DANS LE SCHICHT-DETAIL. Le | code | — | 7 | — |
 | 248 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ, | code | — | 15 | — |
 | 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 30 | — |
-| 250 | LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente | code | — | 21 | — |
+| 250 | LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente | code | — | 23 | — |
 | 251 | « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un | code | — | 15 | — |
 | 252 | L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES. | code | — | 4 | — |
 | 254 | LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI | code | — | 20 | — |
@@ -639,7 +639,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 14 | — |
 | 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 10 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
-| 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 17 | — |
+| 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 19 | — |
 | 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | Revier seul | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
 | 479 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP | code | FENSTER-Koordination (der Unternehmenstest von vierzehn Tagen wird fuer die App wieder aufgenommen, Konzept LAUF 3) | 1 | — |
 | 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | code | FENSTER-Koordination (Unternehmenstest LAUF 3: keine neuen Daten, der Test nutzt die vorhandenen Saaten) | 26 | — |
@@ -702,7 +702,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | code | — | 2 | — |
 | 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU | dossier | — | 0 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 545 | CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master, | code | — | 2 | — |
-| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | code | — | 10 | — |
+| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | code | — | 13 | — |
 | 547 | LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Re | dossier | — | 0 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 548 | SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages q | code+dossier | — | 1 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'E | code | — | 2 | — |

@@ -38,7 +38,7 @@
 //  pose `an: "dispo:" + an` (`:420`). MON RELEVÉ PAR FENÊTRE DE HUIT LIGNES
 //  ÉTAIT UNE RUMEUR : un raccourci n'est pas une absence.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
@@ -109,10 +109,31 @@ describe("D1 · un objet qui n'est pas un avis ne s'écrit pas", () => {
     expect((await toutes()).some((n) => n.an === "dispo:Teamleiter")).toBe(true);
   });
 
-  it("⑥ `sendeAlle` REFUSE LE LOT QUI PORTE UN NON-AVIS, et n'en écrit aucun", async () => {
+  it("⑥ `sendeAlle` ÉCRIT SES VALIDES ET REFUSE SES NON-AVIS, MEMBRE PAR MEMBRE", async () => {
+    // 15.10.2026 (deux heures après la pose) — CETTE CLAUSE DISAIT « REFUSE
+    // LE LOT » ET ELLE ÉTAIT FAUSSE. Mesuré par `d1-26-le-monde-se-remet`,
+    // code de sortie nu : un refus du LOT ENTIER tuait 28 des 29 remises
+    // d'instantané du LAUF 4 — `zustandSetzen` remet le passé par UN SEUL
+    // `sendeAlle`, et le passé porte déjà 217 non-avis, écrits avant que
+    // cette porte refuse quoi que ce soit.
+    //   CE QUE LA CLAUSE GARDE, MOT POUR MOT : le non-avis NE S'ÉCRIT PAS.
+    // CE QU'ELLE CORRIGE : le prix. Un geste se refuse en entier (`sende`
+    // lève, clause ①-③ ci-dessus, inchangées) ; un lot se refuse membre par
+    // membre, chacun nommé par son motif. Aucune assertion n'est partie :
+    // deux sont venues (le valide passe, le cri nomme).
+    const cris = [];
+    const warn = vi.spyOn(console, "warn").mockImplementation((...a) => cris.push(a.join(" ")));
     const avant = (await toutes()).length;
-    await expect(notificationsRepository.sendeAlle([{ ...AVIS }, { ...ENVELOPPE }]))
-      .rejects.toThrow(/ohne Empfänger/);
-    expect((await toutes()).length, "un lot à moitié écrit laisse le monde à moitié vrai").toBe(avant);
+    const r = await notificationsRepository.sendeAlle([{ ...AVIS }, { ...ENVELOPPE }]);
+    warn.mockRestore();
+    expect(Array.isArray(r), "le lot rend ce qu'il a écrit").toBe(true);
+    const apres = await toutes();
+    expect(apres.length, "le valide est écrit, le non-avis non").toBe(avant + 1);
+    expect(apres.some((n) => n.an === AVIS.an && n.typ === AVIS.typ),
+      "le membre valide du lot est bien arrivé").toBe(true);
+    expect(apres.some((n) => n && n.n && typeof n.n === "object"),
+      "l'enveloppe d'appel n'a pas été rangée comme une cloche").toBe(false);
+    expect(cris.join(" | "), "le refus du membre est NOMMÉ, motif et diagnostic")
+      .toMatch(/ohne Empfänger[\s\S]*Umschlag/);
   });
 });

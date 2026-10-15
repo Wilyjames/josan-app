@@ -1554,17 +1554,53 @@ const _notificationsRepositoryRoh = {
     // LE LOT SE JUGE AVANT D'ÉCRIRE LA PREMIÈRE ENTRÉE : un lot à moitié écrit
     // laisse le monde à moitié vrai, et c'est la moitié muette qu'on
     // retrouverait trois jours plus tard sans savoir d'où elle vient.
-    for (const n of lot) { const m = nichtAvisMotif(n); if (m) throw new Error(m); }
-    for (const n of lot) pruefeEmpfaenger(n);
+    //
+    // 15.10.2026 (même jour, deux heures plus tard) — MA PREMIÈRE POSE LEVAIT
+    // ICI, COMME `sende`. ELLE A TUÉ LE PASSÉ DU BANC.
+    //
+    // MESURÉ, code de sortie nu, banc `d1-26-le-monde-se-remet` : 28 des 29
+    // instantanés du LAUF 4 ne se remettaient plus. `zustandSetzen`
+    // (scripts/v10/lauf4/banc/sandkasten.mjs:78) remet les avis d'un
+    // instantané par UN SEUL `sendeAlle`, et les instantanés PORTENT déjà des
+    // non-avis, écrits avant que cette porte refuse quoi que ce soit : 3 le
+    // 26.11, jusqu'à 9 à partir du 04.12, 217 en tout. Mon refus les
+    // rencontrait à la remise, levait, et la remise mourait — avec elle le
+    // rejeu d'un jour « depuis l'instantané de la veille ».
+    //
+    // UN REFUS QUI TUE LE PORTEUR DU PASSÉ N'EST PAS UNE GARDE, C'EST UNE
+    // PANNE. UN GESTE SE REFUSE EN ENTIER ; UN LOT SE REFUSE MEMBRE PAR
+    // MEMBRE, NOMMÉMENT. `sende` est l'acte d'UN émetteur : il lève, et c'est
+    // juste. `sendeAlle` n'est l'acte de personne — les vingt sites de l'app
+    // qui l'appellent sont tous des sentinelles ou des balayages, et AUCUN ne
+    // lit la liste rendue position par position (vérifié site par site) : un
+    // membre mal formé n'a donc pas à coûter les 265 autres.
+    //
+    // Le lot n'est pas pour autant écrit « à moitié » : on partage AVANT
+    // d'écrire, on écrit les valides en entier, et chaque refusé est nommé
+    // avec SON motif — le diagnostic (« l'enveloppe d'appel est arrivée à la
+    // place de la Meldung ») part dans le cri, qui dit donc strictement plus
+    // que le `[notif] ohne Empfänger: undefined` d'avant.
+    const gut = [];
+    for (const n of lot) {
+      const m = nichtAvisMotif(n);
+      // Le cri NOMME CE QU'IL A SOUS LA MAIN : le type s'il y en a un, celui
+      // de l'avis imbriqué sinon, et à défaut LES CHAMPS QUE L'OBJET PORTE —
+      // « [notif] … undefined » est précisément le cri qui n'apprenait rien.
+      if (m) console.warn("[notif] " + m, (n && n.typ) || (n && n.n && n.n.typ)
+        || (n && typeof n === "object" ? "Felder: " + Object.keys(n).join(",") : String(n)));
+      else gut.push(n);
+    }
+    if (!gut.length) return [];
+    for (const n of gut) pruefeEmpfaenger(n);
     const be = notificationsBackend();
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
-      await tables.tabelleSenden(lot);
-      const r = await kv.sendeAlle(lot);
+      await tables.tabelleSenden(gut);
+      const r = await kv.sendeAlle(gut);
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
     }
-    const r = await backends[be].sendeAlle(lot);
-    if (be !== "demo" && dualSchreiben()) for (const n of lot) spiegleNotifTabelle(n);
+    const r = await backends[be].sendeAlle(gut);
+    if (be !== "demo" && dualSchreiben()) for (const n of gut) spiegleNotifTabelle(n);
     else if (be !== "demo") for (const x of r || []) pushSpiegeln(x);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;

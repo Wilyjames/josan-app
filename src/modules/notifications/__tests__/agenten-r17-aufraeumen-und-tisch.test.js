@@ -67,6 +67,18 @@ beforeEach(() => {
 });
 afterEach(() => { vi.restoreAllMocks(); });
 
+/** Le corps d'une porte de la façade : de son nom à l'accolade qui la ferme
+ *  au niveau d'un membre d'objet (`\n  },`). Rend le texte entier si la
+ *  fermeture ne se trouve pas — un relevé qui ne trouve rien ne doit pas
+ *  rendre une chaîne vide, qui ferait passer n'importe quelle assertion
+ *  `toContain` pour un échec muet. */
+function corpsDe(texte, nom) {
+  const debut = texte.indexOf(nom);
+  if (debut < 0) return "";
+  const fin = texte.indexOf("\n  },", debut);
+  return fin < 0 ? texte.slice(debut) : texte.slice(debut, fin);
+}
+
 describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () => {
   // 10.10.2026 · Wortlaut 532 : la table fait foi. Le backend `tables` porte
   // son retrait (glocke_zurueckziehen), et les sœurs écrivent la table PUIS la
@@ -78,7 +90,14 @@ describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () =>
       .toContain('be === "tables" ? "kv" : be');
     for (const [nom, tab, kopie] of [["zurueckziehenAlle(ids)", "tables.tabelleZurueckziehen(", "kv.zurueckziehenAlle("],
       ["async sende(n)", "tables.tabelleSenden(", "kv.sende("], ["sendeAlle(liste)", "tables.tabelleSenden(", "kv.sendeAlle("]]) {
-      const corps = FASSADE.slice(FASSADE.indexOf(nom), FASSADE.indexOf(nom) + 1200);
+      // 15.10.2026 · D1 — CETTE FENÊTRE ÉTAIT DE 1 200 CARACTÈRES, ET ELLE A
+      // ROUGI SUR UN COMMENTAIRE. `sendeAlle` a reçu ce jour-là le récit de
+      // la mesure qui l'a corrigée (banc `d1-26-le-monde-se-remet`) : le
+      // corps n'a pas bougé, `tables.tabelleSenden(` est sorti de la fenêtre.
+      // UN RELEVÉ PAR FENÊTRE DE N CARACTÈRES MESURE MA FENÊTRE. On lit donc
+      // LE CORPS DE LA PORTE — de son nom à son accolade de fermeture au même
+      // niveau — au lieu d'un nombre de caractères choisi un jour de 2026.
+      const corps = corpsDe(FASSADE, nom);
       expect(corps, `${nom} écrit la table`).toContain(tab);
       expect(corps.indexOf(kopie), `${nom} écrit la copie APRÈS la table`).toBeGreaterThan(corps.indexOf(tab));
     }
