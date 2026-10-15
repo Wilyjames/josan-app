@@ -86,6 +86,55 @@ function fundstellen(lignes, anker) {
 }
 
 /**
+ *  UNE FAÇADE DE DÉLÉGATION N'EST PAS LA PORTE.
+ *
+ *  15.10.2026 — APPORTÉ PAR LA COORDINATRICE, DEUX FOIS MESURÉ SUR LE TRAIN.
+ *  L'instrument a buté deux fois sur « async mitarbeiterEntfernt » présent
+ *  DEUX FOIS dans un même fichier (verwaltung `:1009` et `:3157`, fuhrpark
+ *  `:886` et `:1452`) et il a rendu « ambigue » au lieu de choisir. C'était
+ *  la bonne conduite — tant qu'il n'avait pas de quoi trancher SANS DEVINER.
+ *  Elle a mesuré la différence : le premier porte LE CORPS, le second est une
+ *  FAÇADE d'une ligne (`return kv.<le même nom>(…)`).
+ *
+ *  CE QUI REND CE CHOIX MESURABLE, ET NON DEVINÉ. Le critère n'est PAS « le
+ *  corps est court » — une implémentation d'une ligne est une vraie
+ *  implémentation, et `return antraegeEntfallenLassen({…})` promet quelque
+ *  chose. Le critère est que **l'unique instruction du corps rappelle le nom
+ *  de la fonction elle-même** : une porte qui renvoie à son propre nom sur un
+ *  autre objet ne promet rien par elle-même, elle renvoie à celle qui promet.
+ *
+ *  ET ON NE DISSOUT UNE AMBIGUÏTÉ QUE S'IL RESTE EXACTEMENT UNE CANDIDATE
+ *  QUI PROMET. Deux corps → refus. Zéro corps → refus. « Le plus proche »
+ *  n'est jamais choisi : ce serait deviner, et c'est le refus de deviner qui
+ *  fait la valeur de cet outil.
+ *
+ *  @param lignes  les lignes du fichier.
+ *  @param n       le numéro de ligne (1-based) de la candidate.
+ */
+export function delegationsFassade(lignes, n) {
+  const kopf = String((lignes || [])[n - 1] || "");
+  const name = (kopf.match(/(?:^|[^\w$.])(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(/) || [])[1];
+  if (!name) return false;
+  const auf = kopf.indexOf("{");
+  if (auf < 0) return false;                      // la ligne n'ouvre aucun corps
+  const stuecke = [kopf.slice(auf + 1)];
+  // On s'arrête à la première accolade fermante en tête de ligne : pour une
+  // façade c'est exactement sa fin, et pour un vrai corps un arrêt précoce ne
+  // peut que CONFIRMER qu'il n'est pas une façade (le texte lu commence par
+  // autre chose qu'un `return` de son propre nom).
+  for (let i = n; i < lignes.length && stuecke.length < 40; i++) {
+    if (/^\s*\}/.test(String(lignes[i]))) break;
+    stuecke.push(String(lignes[i]));
+  }
+  const korpus = stuecke.join("\n")
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .split("\n").map((l) => l.replace(/\/\/.*$/, "").trim()).filter(Boolean)
+    .join(" ").replace(/[}\s,]+$/, "").trim();
+  if (korpus.split(";").filter((x) => x.trim()).length !== 1) return false;
+  return new RegExp("^return\\s+[^;]*\\b" + echappe(name) + "\\s*\\(").test(korpus);
+}
+
+/**
  *  LE CŒUR, PUR.
  *
  *  @param register   le registre lu (`{ invarianten: [...] }`), JAMAIS muté.
@@ -121,12 +170,19 @@ export function recaler(register, lireDatei) {
           anker, grund: "introuvable", kandidaten: [] });
         continue;
       }
+      let retenues = trouvees;
       if (trouvees.length > 1) {
-        refus.push({ id: inv.id, datei, zeile: Number(x.zeile),
-          anker, grund: "ambigue", kandidaten: trouvees });
-        continue;
+        // Les façades de délégation ne PROMETTENT rien : elles ne lèvent
+        // l'ambiguïté que s'il reste exactement une candidate qui promet.
+        const echte = trouvees.filter((z) => !delegationsFassade(lignes, z));
+        if (echte.length !== 1) {
+          refus.push({ id: inv.id, datei, zeile: Number(x.zeile),
+            anker, grund: "ambigue", kandidaten: trouvees });
+          continue;
+        }
+        retenues = echte;
       }
-      const nach = trouvees[0];
+      const nach = retenues[0];
       // LA RE-VÉRIFICATION. On ne s'autorise la nouvelle ligne que si elle
       // passe la règle du registre — une ancre très longue pourrait sortir de
       // la fenêtre depuis son propre début, et mieux vaut un refus qu'un
@@ -142,6 +198,10 @@ export function recaler(register, lireDatei) {
   return { geprueft, intakt, deplacees, refus };
 }
 
+/** L'échappement des méta-caractères — UNE seule fois pour ce fichier
+ *  (S-072 : deux règles pour un seul fait divergent toujours). Déclaré ici,
+ *  utilisé aussi par `delegationsFassade` plus haut : la lecture se fait à
+ *  l'APPEL, jamais à l'évaluation du module. */
 const echappe = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**

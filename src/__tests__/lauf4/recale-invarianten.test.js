@@ -322,3 +322,108 @@ describe("⑧ Le poseur ne change que les chiffres qu'il a prouvés", () => {
     expect(avec).toContain('"erzeugtAm": "2026-01-01"');
   });
 });
+
+// ------------------------------------------------------------
+//  ⑦ UNE FAÇADE DE DÉLÉGATION N'EST PAS LA PORTE
+//
+//  15.10.2026 — APPORTÉ PAR LA COORDINATRICE, DEUX FOIS MESURÉ SUR LE TRAIN.
+//  L'instrument a buté deux fois sur « async mitarbeiterEntfernt » présent
+//  DEUX FOIS dans un même fichier (verwaltung `:1009` et `:3157`, fuhrpark
+//  `:886` et `:1452`) et il a rendu « ambigue » au lieu de choisir — ce qui
+//  était la bonne conduite tant qu'il n'avait pas de quoi trancher SANS
+//  DEVINER. Elle a mesuré la différence : le premier porte LE CORPS, le
+//  second est une FAÇADE d'une ligne (`return kv.<le même nom>(…)`).
+//
+//  CE QUI REND CE CHOIX MESURABLE ET NON DEVINÉ — et c'est tout le point :
+//  une façade de délégation RÉPÈTE SON PROPRE NOM. `async mitarbeiterEntfernt`
+//  dont le corps entier est `return kv.mitarbeiterEntfernt(…)` ne promet rien
+//  par lui-même : il renvoie à la porte qui promet. Le critère n'est donc PAS
+//  « le corps est court » (une implémentation d'une ligne est une vraie
+//  implémentation) mais « l'unique instruction du corps rappelle le nom de la
+//  fonction elle-même ».
+//
+//  ET LA CLAUSE ⑤ RESTE VRAIE : on ne choisit toujours pas « le plus
+//  proche », et deux candidates qui portent toutes les deux un corps restent
+//  un REFUS. On n'écarte que ce qui ne promet rien.
+// ------------------------------------------------------------
+/** Le fichier d'essai : deux fois la même signature, une avec corps, une en
+ *  façade — la forme exacte mesurée dans `verwaltung/repository.js`. */
+const DEUX_FOIS = [
+  "const kv = {",                                                  // 1
+  "  async mitarbeiterEntfernt(maId, akteur) {",                   // 2  ← LE CORPS
+  "    const S = await sGet(KEY, null);",                          // 3
+  "    await sSet(KEY, { ...S, weg: true });",                     // 4
+  "    return { ok: true };",                                      // 5
+  "  },",                                                          // 6
+  "};",                                                            // 7
+  "", "", "", "", "", "", "", "", "", "", "", "",                  // 8-19
+  "export const verwaltungRepository = {",                         // 20
+  "  async mitarbeiterEntfernt(maId, akteur) {",                   // 21 ← LA FAÇADE
+  "    return kv.mitarbeiterEntfernt(maId, akteur);",              // 22
+  "  },",                                                          // 23
+  "};",                                                            // 24
+];
+
+describe("⑦ Une façade de délégation n'est pas la porte", () => {
+  it("l'ancre présente deux fois est recalée sur celle qui porte LE CORPS", () => {
+    const r = recaler(reg("f.js", 40, "async mitarbeiterEntfernt"), lire(DEUX_FOIS));
+    expect(r.refus, "une façade écartée, il ne reste qu'une candidate").toEqual([]);
+    expect(r.deplacees).toHaveLength(1);
+    expect(r.deplacees[0].nach, "la ligne du corps, pas celle de la façade").toBe(2);
+  });
+
+  it("la façade d'UNE SEULE LIGNE est reconnue aussi", () => {
+    const L = [...DEUX_FOIS];
+    L[20] = "  async mitarbeiterEntfernt(maId, akteur) { return kv.mitarbeiterEntfernt(maId, akteur); },";
+    L[21] = ""; L[22] = "";
+    const r = recaler(reg("f.js", 40, "async mitarbeiterEntfernt"), lire(L));
+    expect(r.refus).toEqual([]);
+    expect(r.deplacees[0].nach).toBe(2);
+  });
+
+  it("TÉMOIN CONTRAIRE — deux candidates qui portent toutes les deux un corps restent un REFUS", () => {
+    const L = [...DEUX_FOIS];
+    L[21] = "    const S = await sGet(KEY, null);";   // la seconde porte un corps
+    const r = recaler(reg("f.js", 40, "async mitarbeiterEntfernt"), lire(L));
+    expect(r.deplacees).toEqual([]);
+    expect(r.refus).toHaveLength(1);
+    expect(r.refus[0].grund, "deviner reste interdit").toBe("ambigue");
+    expect(r.refus[0].kandidaten).toEqual([2, 21]);
+  });
+
+  it("TÉMOIN CONTRAIRE — un corps d'UNE SEULE LIGNE qui n'est pas une délégation est un VRAI corps", () => {
+    // `return antraegeEntfallenLassen({…})` est une implémentation, pas une
+    // façade : le nom rendu n'est pas le sien. Deux comme ça restent ambiguës.
+    const L = [...DEUX_FOIS];
+    L[2] = "    return antraegeEntfallenLassen({ trifft, grund, akteur });";
+    L[3] = "  },"; L[4] = "};"; L[5] = ""; L[6] = "";
+    L[21] = "    return andereArbeit({ maId, akteur });";
+    const r = recaler(reg("f.js", 40, "async mitarbeiterEntfernt"), lire(L));
+    expect(r.refus).toHaveLength(1);
+    expect(r.refus[0].grund).toBe("ambigue");
+    expect(r.refus[0].kandidaten).toEqual([2, 21]);
+  });
+
+  it("TÉMOIN CONTRAIRE — si TOUTES les candidates sont des façades, le refus reste", () => {
+    const L = [...DEUX_FOIS];
+    L[2] = "    return kv.mitarbeiterEntfernt(maId, akteur);";
+    L[3] = "  },"; L[4] = "};"; L[5] = ""; L[6] = "";
+    const r = recaler(reg("f.js", 40, "async mitarbeiterEntfernt"), lire(L));
+    expect(r.refus).toHaveLength(1);
+    expect(r.refus[0].grund, "rien à préférer : on ne tranche pas").toBe("ambigue");
+  });
+
+  it("SUR L'ARBRE RÉEL — `verwaltung/repository.js` porte la signature deux fois, et c'est le corps qui gagne", () => {
+    const chemin = "src/modules/verwaltung/repository.js";
+    const lignes = readFileSync(chemin, "utf8").split("\n");
+    const anker = "async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null, grund = \"\")";
+    const sites = lignes.map((l, i) => (l.includes(anker) ? i + 1 : 0)).filter(Boolean);
+    expect(sites.length, "ANTI-CREUX : la signature est bien présente DEUX fois").toBe(2);
+    // Le pointeur est volontairement loin : sans ça l'ancre serait intacte.
+    const r = recaler(reg(chemin, 1, anker), (p) => (p === chemin ? lignes : null));
+    expect(r.refus, "les deux sites, et un seul porte un corps").toEqual([]);
+    expect(r.deplacees[0].nach, "le premier site est celui du corps").toBe(sites[0]);
+    // Et le second est bien la façade : son corps entier rappelle son nom.
+    expect(lignes[sites[1]].trim()).toMatch(/^return kv\.mitarbeiterEntfernt\(/);
+  });
+});
