@@ -1261,3 +1261,66 @@ comparaison faite à la même minute sur la même machine, donc il s'annule dans
 **Propriétaire : moi**, et la formulation précédente (« rougit sur le socle nu », puis « rouge de la
 suite ») était deux fois trop large. **Troisième formulation, et celle-ci porte son motif et sa
 condition de machine.**
+
+---
+
+## R34 — `agenten-bauB-app-material-monatsschloss-und-rollen.test.js:105` — DÉRIVE de proximité
+
+**Mesuré au socle `bc1a2bbbe`** (train 97), banc complet, machine au repos.
+
+```
+AssertionError: la question précède l'écriture, jamais l'inverse
+attendu: /const delMat=async\(bi,mi\)=>\{[\s\S]{0,600}\}\)\)return;[\s\S]{0,120}mutMat\(/
+```
+
+**Le prédicat de Wilfrid n'est pas violé.** `src/legacy/App.jsx:9808` — la question est à l'offset
+694293, l'écriture à 694527 : **la question précède bien l'écriture.** Ce qui a changé est la
+distance : **5 caractères au socle `46ff9699e`, 224 aujourd'hui**, pour une fenêtre de 120.
+`cdd7ae912` a intercalé entre les deux la note `uebMerken` du 15.10 (« la ligne supprimée se note
+par son nom »). L'assertion voisine de la ligne 103, dont la fenêtre est de 700, passe.
+
+**Nature** : DÉRIVE au sens de la doctrine de K7 — l'écrivain de la porte est dans le fichier cité,
+sur une autre ligne. Elle ne doit PAS rougir. **Remède** : élargir la fenêtre de 120 à 600, comme la
+voisine, ou mesurer l'ordre (deux `indexOf` comparés) au lieu de la proximité. Un geste d'une ligne.
+
+**Propriétaire : auteur de `cdd7ae912`**, qui a déplacé le code sans toucher le témoin.
+
+---
+
+## R35 — `src/__tests__/lauf4/ecran-p5.test.js:87` — DÉRIVE de citation, à moitié recalée
+
+```
+reçu   : "…la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx:5542)"
+attendu: /App\.jsx:5536/
+```
+
+**L'instrument a été recalé, le témoin non.** `scripts/v10/lauf4/ecran/p5.mjs:83`, blob COMMIS :
+`…App.jsx:5536…` au socle `46ff9699e`, `…App.jsx:5542…` au socle `bc1a2bbbe`. Le même commit
+`cdd7ae912` a corrigé la citation dans l'instrument et laissé le test qui la garde à `5536`.
+Vérifié : `cdd7ae912` ne touche NI ce test, NI le témoin de R34.
+
+**Nature** : DÉRIVE. La cloche est sur chaque écran, l'instrument la trouve et la nomme ; seul le
+chiffre gelé dans le test est en retard. **Remède** : porter `5542` dans le test — ou, mieux, que le
+test cesse de recopier un numéro de ligne que l'instrument calcule déjà.
+
+**Propriétaire : auteur de `cdd7ae912`.**
+
+---
+
+## CE QUE R34 ET R35 DISENT DU TRAIN — un trou de portée, pas une faute de poseur
+
+L'étape 3 du train recale par `recale-un-passage.mjs`. Lu dans le script :
+
+```js
+const MJS = join(R, "scripts/v10/lauf4/kontrollen.mjs");
+```
+
+**Il ne réécrit les citations que d'un seul fichier.** Hors de sa portée, donc hors de la protection
+du train : (a) les citations d'un AUTRE instrument, comme celle de `p5.mjs` ; (b) un numéro de ligne
+gelé dans un fichier de TEST ; (c) une fenêtre de proximité dans un témoin, qui n'est pas une
+citation du tout et qu'aucun recalage ne saurait reconnaître.
+
+Le poseur du train 97 a mesuré « 0 fichier `src/` non-test déplacé, donc pas de recalage » et avait
+raison selon son critère : `App.jsx` a bougé de six lignes sans que la liste des fichiers déplacés
+le dise. **Les deux rouges sont donc entrés au socle sans que personne n'ait manqué une étape.**
+C'est le genre de rouge que seul le banc complet attrape — ce qui est exactement sa fonction.
