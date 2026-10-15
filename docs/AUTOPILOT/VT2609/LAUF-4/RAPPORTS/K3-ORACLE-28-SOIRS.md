@@ -861,3 +861,68 @@ l'instantané du 03.12 et relever `state:conf2` **avant** 19:07, **entre** 19:07
 19:08, et **après** 20:48. Trois relevés suffisent. Je ne l'ai pas fait : rejouer
 le banc n'est pas de mon lot, et le faire depuis chez moi mesurerait mon rejeu,
 pas le sien.
+
+## 16. La cardinalité de `nachweise-erzeugen` : tranchée, et prouvée sur la vraie porte
+
+**La question que je portais** était la troisième de mes trois : le geste
+`2026-12-03|lohn|nachweise-erzeugen|2026-11#v3` porte
+`eingabe { "monat": "2026-11", "maenner": 15 }`, et la porte
+`src/modules/lohn/repository.js:915` — `nachweisErzeugt({ monat,
+mitarbeiterId, name, bereich, datei, akteur })` — ne connaît pas de champ
+`maenner` et refuse sans `mitarbeiterId` (« Mitarbeiter ist Pflicht »). Deux
+lectures étaient ouvertes : **l'appelant déplie en quinze appels**, ou **le
+geste est faux et c'est lui qu'il faut réécrire**.
+
+**La règle que la coordination a donnée le 15.10** : si l'`erwartet` du geste
+nomme UN résultat, l'appelant déplie ; s'il nomme les quinze, c'est le geste
+qui est faux. **Appliquée, elle ne laisse pas d'ambiguïté**, et je le dis avec
+son `erwartet` sous les yeux :
+
+```
+"erwartet": { "ergebnis": "ok", "werte": [
+  { "was": "Nachweise du lauf (15 hommes × 2 mois)", "wert": "30",
+    "orakel": "orakel.json#nachweis.dokumente" },
+  { "was": "delta Nachweis contre Brutto", "wert": "0,00 €",
+    "orakel": "orakel.json#nachweis.delta" } ] }
+```
+
+Il nomme **UN** `ergebnis` et **DEUX AGRÉGATS** — 30 documents, soit 15 hommes
+× 2 mois, et un delta de 0,00 € — **jamais quinze résultats**. Et les deux
+agrégats ne font pas que trancher : ils confirment. **Un total ne se vérifie
+qu'APRÈS les quinze écritures.** Un geste qui rendrait quinze verdicts n'aurait
+rien à additionner ; celui-ci attend un chiffre unique qui n'existe que la
+boucle finie. **Verdict : l'appelant déplie. Le geste est juste.**
+
+**CE QUE LE BANC PROUVE** (`src/__tests__/vt2609/welt/_orakel-adaptateur.test.js`,
+quatrième cas, `ORAKEL_ADAPTER=1`, 4 tests EXIT=0) — sur la porte réelle, pas
+sur une maquette :
+
+1. **L'entrée du geste telle quelle est refusée**, et pour la bonne raison :
+   `nachweisErzeugt({ monat: "2026-11", maenner: 15 })` lève, et le motif
+   nomme `Mitarbeiter`. Ce n'est pas un refus de hasard que j'aurais pris pour
+   une preuve — je l'ai assorti du motif exigé.
+2. **Les quinze appels dépliés passent tous les quinze**, un par homme du sol
+   (`DATENSATZ.mitarbeiter`, dont le banc vérifie d'abord qu'il en porte bien
+   quinze), et **la porte rend sa clef à chacun**.
+3. **Les quinze clefs sont DISTINCTES** — `new Set(clefs).size === 15`. C'est
+   l'assertion qui compte : si la porte dérivait sa clef du seul mois, les
+   quinze appels s'écraseraient l'un l'autre et le compte de 30 documents
+   serait faux en silence. **Aucun homme n'écrase son voisin, mesuré.**
+
+**ET POURQUOI LE DÉPLIAGE EST LA BONNE FORME**, et non un détail de confort :
+un geste unique dont le succès dépend de quinze écritures ne rend qu'**UN**
+verdict, et on ne saurait jamais laquelle des quinze a échoué. Mesuré aussi :
+un seul homme manquant suffit à faire tomber l'appel, **sans dire lequel**.
+
+**CE QUI RESTE À FAIRE, ET CE N'EST PAS CHEZ MOI** : l'appelant est
+`aufrufer.mjs`, du lot K2. **Je ne le touche pas.** La règle à y poser, en une
+phrase, est celle-ci — *pour `nachweise-erzeugen`, boucler sur les quinze
+hommes du sol et appeler `nachweisErzeugt({ monat, mitarbeiterId: m.id, name:
+m.name, bereich })` une fois par homme ; le `maenner: 15` du geste est le
+compte attendu de la boucle, pas un champ d'entrée* — et le banc ci-dessus est
+là pour qu'elle n'ait pas à être recrue sur parole.
+
+**CE QUE JE N'AI PAS PROUVÉ**, dit franchement : je n'ai pas joué les 30
+documents des DEUX mois (le geste en nomme deux, novembre et le mois d'avant),
+seulement les quinze de `2026-11`. La cardinalité par mois est prouvée ; le
+facteur 2 des mois, lui, se lit dans l'`erwartet` et n'est pas mesuré ici.

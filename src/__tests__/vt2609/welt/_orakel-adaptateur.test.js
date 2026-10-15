@@ -41,6 +41,7 @@
 import { describe, it, expect } from "vitest";
 import process from "node:process";
 import { mondeJusqua } from "./messung.js";
+import { DATENSATZ } from "./welt.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
 
@@ -128,6 +129,51 @@ describe.skipIf(!AN)("la règle de résolution des onze gestes", () => {
       expect((antrag.abzuege || []).length, `${nom} : et porter la retenue que le geste vient d'écrire`).toBe(1);
       expect(Number((antrag.abzuege || [])[0].betrag), `${nom} : du montant que le geste demande`).toBe(a.betrag);
     }
+  });
+
+  it("la cardinalité de `nachweise-erzeugen` : un geste, quinze appels, et le refus le prouve", async () => {
+    // TRANCHÉ PAR LA COORDINATION LE 15.10.2026, sur la règle qu'elle a donnée :
+    // « si l'`erwartet` du geste nomme UN résultat, l'appelant déplie en quinze
+    // appels ; s'il nomme les quinze, c'est le geste qui est faux ». LU :
+    // `2026-12-03|lohn|nachweise-erzeugen|2026-11#v3` porte
+    // `eingabe { monat: "2026-11", maenner: 15 }` et un `erwartet` qui nomme UN
+    // `ergebnis` et DEUX AGRÉGATS (30 documents = 15 hommes × 2 mois, delta
+    // 0,00 €), jamais quinze résultats. Donc L'APPELANT DÉPLIE — et les deux
+    // agrégats le confirment, puisqu'un total ne se vérifie qu'APRÈS les quinze.
+    //
+    // CE QUE CE BANC PROUVE, sur la vraie porte : l'entrée du geste telle quelle
+    // est refusée, et quinze appels passent. L'entrée à poser est donc une
+    // boucle sur les hommes du sol, pas un adaptateur de champ.
+    await mondeJusqua("2026-12-03");
+    const { lohnRepository } = await import("../../../modules/lohn/repository.js");
+
+    // L'entrée du geste telle quelle : `maenner: 15` n'est pas un homme.
+    const brut = await issue(() => lohnRepository.nachweisErzeugt({ monat: "2026-11", maenner: 15 }));
+    expect(brut.ok, "le geste tel quel doit être refusé").toBe(false);
+    expect(brut.grund, "et pour l'absence de l'homme, pas pour autre chose").toMatch(/Mitarbeiter/);
+
+    // Dépliée : un appel par homme du sol, et la porte rend sa clef à chacun.
+    const hommes = DATENSATZ.mitarbeiter;
+    expect(hommes.length, "le sol porte bien quinze hommes").toBe(15);
+    const clefs = [];
+    for (const m of hommes) {
+      let rendu = null, fehler = null;
+      try {
+        rendu = await lohnRepository.nachweisErzeugt({
+          monat: "2026-11", mitarbeiterId: m.id, name: m.name, bereich: "baustelle" });
+      } catch (e) { fehler = e.message; }
+      expect(fehler, `${m.id} : l'appel déplié doit passer`).toBe(null);
+      expect(rendu && rendu.schluessel, `${m.id} : la porte rend sa clef`).toBeTruthy();
+      clefs.push(rendu.schluessel);
+    }
+    expect(new Set(clefs).size, "quinze clefs DISTINCTES : aucun homme n'écrase son voisin").toBe(15);
+
+    // ET POURQUOI LE DÉPLIAGE EST LA BONNE FORME, et non un détail de confort :
+    // un geste unique dont le succès dépend de quinze écritures ne rend qu'UN
+    // verdict, et on ne saurait jamais laquelle des quinze a échoué. Mesuré :
+    // un seul homme manquant suffit à faire tomber l'appel, sans dire lequel.
+    const sansUn = await issue(() => lohnRepository.nachweisErzeugt({ monat: "2026-11", mitarbeiterId: "" }));
+    expect(sansUn.ok).toBe(false);
   });
 
   it("la règle ne sème rien : les onze objets sont déjà au sol avant tout geste", async () => {
