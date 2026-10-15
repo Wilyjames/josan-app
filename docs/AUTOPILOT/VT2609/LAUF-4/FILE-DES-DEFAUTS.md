@@ -1187,3 +1187,64 @@ vaut dans les deux sens, et c'est le sens le moins confortable :
 
 > **UN FAIL QUI APPARAÎT PARCE QU'UN LOT A CORRIGÉ SON PROPRE VERDICT N'EST PAS
 > UNE RÉGRESSION DE L'APP : C'EST LA FILE QUI DEVIENT JUSTE. Il se dit ainsi.**
+
+---
+
+## `todoSpeichern` TRANCHÉE PAR LES SŒURS — et « l'écran le porte toujours » cesse d'être une affirmation
+
+La porte sonne, **sous trois conditions** (`koordination/repository.js:365`) :
+
+```js
+if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
+  await melde(aufgabeZugewiesenNotif(…));
+```
+
+**LES DEUX COLONNES, VÉRIFIÉES :**
+
+- **la maison dit pourquoi**, juste au-dessus (`:363-364`) : « *Wortlaut 18.07 :
+  une NOUVELLE tâche assignée à une Abteilung → ce profil reçoit la notification
+  (organiser + tenir la Frist).* » **Les trois conjonctions y sont nommées une à
+  une** : NOUVELLE (`!alt`), ASSIGNÉE (`quelle`), À UNE ABTEILUNG
+  (`besitzerRolle`) ;
+- **les sœurs font pareil** : **18 sites d'envoi** dans ce module, et le
+  déclenchement conditionnel est la norme.
+
+**CE QUE LES QUATRE GESTES PORTAIENT**, lu dans le Drehbuch :
+
+| geste (2026-12-10, `woche3`) | `besitzerRolle` | `id` | `zugewiesenVon` | `quelle` |
+|---|---|---|---|---|
+| `onboarding-aufgaben\|M16` | `verwaltung` | — | `Teamleiter` | **absent** |
+| `onboarding-aufgabe\|M16-lohn` | `lohn` | — | `Teamleiter` | **absent** |
+| `onboarding-aufgabe\|M16-einsatz` | `einsatzleiter` | — | `Teamleiter` | **absent** |
+| `onboarding-aufgabe\|KA-VT2603` | `fuhrpark` | — | `Teamleiter` | **absent** |
+
+Les quatre portent `besitzerRolle`, aucune ne porte d'`id` (donc `!alt` est
+vrai) : **la condition ne tombe que sur `quelle`.**
+
+**ET LA SECONDE QUESTION — CELLE QUI SÉPARE LE DREHBUCH DE L'APP — A UNE RÉPONSE
+DANS LA SOURCE.** J'écrivais depuis le début « *l'écran les porte toujours* » :
+c'était une **affirmation**. C'est désormais une **mesure**
+(`outils/M4/quelle-sans-zugewiesen.mjs`, **EXIT=0**) :
+
+| | mesuré |
+|---|---|
+| `GfCockpit.jsx:346` | `quelle: "zugewiesen", zugewiesenVon: akteur,` |
+| `TeamleiterBereich.jsx:521` | `quelle: "zugewiesen", zugewiesenVon: akteur,` |
+| gestes de tout le Drehbuch portant `zugewiesenVon` **sans** `quelle` | **4** |
+| … et ce sont exactement les 4 en échec, tous dans `2026-12-10.woche3.json`, tous des créations | **4/4** |
+
+> **LES DEUX SEULS ÉCRANS QUI ASSIGNENT UNE TÂCHE POSENT LES DEUX CHAMPS SUR LA
+> MÊME LIGNE.** Donc un geste qui dit « assignée **par** » sans dire
+> « **assignée** » est une forme que **l'app ne peut pas produire**. C'est un
+> défaut de **Drehbuch**, et il est détectable mécaniquement.
+
+**LA LIGNE NE CHANGE PAS DE NOM** — `D-GESTE-SANS-LA-CONDITION-DE-L-AVIS`,
+classe DB, chez l'écrivain du jour — **elle change de force** : ma
+classification était juste, et ce qui lui manquait était sa preuve. L'outil
+**sort à 1** si un écran cesse de poser les deux champs ensemble, ou si l'un des
+quatre gestes portait un `id` (la condition tomberait alors pour une autre
+raison et mon diagnostic serait trop court).
+
+*Le second membre de cette famille — `maId` pour le refus d'un
+Leistungsnachweis, `ln/managementRepository.js:487` — n'est pas couvert par cet
+outil et reste sur sa lecture de source.*
