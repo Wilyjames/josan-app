@@ -160,3 +160,47 @@ plus fort que la source.**
 
 **Ce que cela ne change pas** : le remède, identique pour les 66 ; et le fait que **94 des 160 restent
 écrivables**, où je continue à poser.
+
+---
+
+# ⚠ CORRECTION — « L'ÉCRAN NE REND JAMAIS UN ID » EST FAUX, ET C'EST MOI QUI L'AI ÉCRIT
+
+J'ai énoncé la loi avec la phrase « **l'écran ne rend jamais un id** ». **Elle est fausse, et le
+premier domaine sur lequel je l'ai écrite la dément.**
+
+`ErfahrungAbschnitt.jsx` pose `data-lehre={l.id}` sur la ligne ouverte (`:177`) **et** `data-lehre={lehre.id}`
+sur la ligne fermée (`:344`). **L'écran REND l'id, dans un attribut, sur les deux listes.** Et le
+langage des pas accepte un sélecteur CSS écrit (`istSelektor`, `_hauswahl.mjs`) : `li[data-lehre="…"]`
+se joue. **Ce qui bloque `lehreSchliessen` n'est donc pas l'écran : c'est que le geste porte une prose
+à la place de l'id.**
+
+## CE QUE J'AI VRAIMENT MESURÉ, EN LISANT LE BALISAGE DE LA LIGNE — ET RIEN D'AUTRE
+
+| domaine | la ligne rend-elle l'id ? | le geste porte-t-il un id réel ? | qui doit réparer |
+|---|---|---|---|
+| `funktionen` (`FunktionsListe.jsx:286,377,396`) | **oui**, `data-testid` composé | **oui** (`m03`) | **personne — posé, +4** |
+| `lehren` (`ErfahrungAbschnitt.jsx:177,344`) | **oui**, `data-lehre` | non, prose | **le geste seul** |
+| `datencenter`·document (`DatencenterView.jsx:638`) | **oui**, `data-testid` composé | non, prose `md:<…>` | **le geste seul** |
+| `anschlaege` (`MaAnschlaege.jsx:76`) | **non** — `key={a.id}` seulement, aucun attribut | non, prose | **les deux** |
+| `dokumentregisterZeiger` (`DatencenterSituationen.jsx:113`) | **non** — `key={v.zeiger.id}` seulement | oui (`dr:q:re:…`) | **l'app seule** |
+
+Les autres domaines bloqués — `ketten`, `entscheidung`, `klaerung`, `fgProblem`, `befund` — **je ne les
+ai PAS mesurés ligne par ligne**, et je ne les mets donc pas dans ce tableau. Une recherche approximative
+m'a rendu des attributs composés qui appartenaient à d'autres parties des mêmes fichiers ; **je l'ai
+jetée plutôt que de la publier.** C'est exactement la faute que je viens de corriger quatre fois.
+
+## CE QUE LA LOI DEVIENT, ÉNONCÉE JUSTE
+
+> **Une porte qui vise une ligne existante est jouable quand DEUX choses sont vraies à la fois :
+> la ligne porte son id dans un ATTRIBUT (pas seulement dans la `key` React), et le geste porte
+> l'id RÉEL (pas une marque de remplacement). Il en manque une, et la porte est bloquée — mais
+> pas par le même camp.**
+
+**Et cela change le paquet que j'ai envoyé à K4** : pour `lehren`, je demandais que les six gestes
+portent `text`. **C'était une bonne solution à un problème mal posé.** `text` reste correct et lisible,
+mais **l'id réel suffirait** — l'app a déjà fait sa part. Ce qui compte pour K4 : **ces six gestes-là
+n'attendent RIEN de l'app.** Pour `dokumentregisterZeiger`, c'est l'inverse exact : les ids sont déjà
+réels, **c'est l'app qui ne les pose pas**, et aucun changement de geste n'y fera rien.
+
+**Un seul remède pour les deux camps n'existe pas. Il faut savoir, porte par porte, de quel côté est le
+trou** — et cela se lit dans le balisage de la ligne, pas dans un compte.
