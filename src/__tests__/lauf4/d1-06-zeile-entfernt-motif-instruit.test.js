@@ -33,6 +33,16 @@
 //  surtout : ARMER LA GARDE SUR LE SIMPLE DÉCALAGE serait une régression —
 //  elle réclamerait un motif à qui n'efface rien, et l'écran devrait inventer
 //  une justification pour un geste anodin.
+//
+//  16.10.2026 · CE BANC EST JUSTE ET IL ÉTAIT INCOMPLET — voir
+//  `d1-30-le-refus-qui-arrive-apres-le-clic.test.js`. Il pose son acteur avec
+//  `rolle: "Einsatzleiter"`, un champ que `torWache` NE LIT PAS (elle lit
+//  `drole`) : sans `drole`, « hors session : rien à juger », la garde se TAIT.
+//  Mes sept clauses ont donc mesuré cette porte SANS JAMAIS RENCONTRER SA
+//  GARDE DE RÔLE — et c'est par là qu'un `teamleiter` la fait lever.
+//  > UN BANC QUI POSE UN ACTEUR DANS LE CHAMP QUE LA GARDE NE LIT PAS NE
+//  > MESURE PAS UNE PORTE GARDÉE : IL MESURE LA MÊME PORTE SANS SA GARDE,
+//  > ET IL PASSE.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
