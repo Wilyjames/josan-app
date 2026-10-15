@@ -28,11 +28,19 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { DREHBUCH_DIR, RACINE, FENSTER, WINTERTAGE, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG, DESTRUKTIV_ECRAN_FINAL_REIHE, KOLLISION_QUELLE, KOLLISION_GABARIT } from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG, DESTRUKTIV_ECRAN_FINAL_REIHE, KOLLISION_QUELLE, KOLLISION_GABARIT, SWEEP_ECRITURE_PERIMEE } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
 
 const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
-const SCHREIB = SWEEP.tore.filter((t) => t.schreibend);
+// SWEEP_ECRITURE_PERIMEE (kontrollen.mjs, motif daté au ③ ci-dessous) : les
+// portes que le Gate Sweep mesure encore schreibend par un trou de son
+// propre découpeur, alors que la source les a déjà rendues lecture pure.
+// Ce banc juge la sortie DU GÉNÉRATEUR : sa notion de « porte écrivante »
+// doit rester celle que le générateur applique réellement, sinon ① un
+// contrôle que le générateur a sciemment arrêté d'engendrer se lit ici
+// comme « oublié », ② le plancher SCHREIB.length ment sur ce qui est
+// vraiment compté.
+const SCHREIB = SWEEP.tore.filter((t) => t.schreibend && !SWEEP_ECRITURE_PERIMEE.has(t.porte));
 const DATEIEN = readdirSync(DREHBUCH_DIR).filter((n) => n.endsWith(`.${QUELLE}.json`)).sort();
 const GESTEN = DATEIEN.flatMap((n) => JSON.parse(readFileSync(join(DREHBUCH_DIR, n), "utf8")).gesten);
 const PRUEF = GESTEN.flatMap((g) => g.pruefungen.map((p) => ({ ...p, geste: g })));
@@ -87,8 +95,36 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {
     // plancher, jamais une égalité : le nombre de portes écrivantes ne recule
-    // pas, il grandit quand l'app grandit (mesure du 12.10 soir : 513)
-    expect(SCHREIB.length).toBeGreaterThanOrEqual(513);
+    // pas, il grandit quand l'app grandit (mesure du 12.10 soir : 513) — SAUF
+    // sous la main de celle que l'essai gêne, et avec un motif daté : un
+    // plancher ne baisse pas parce qu'il dérange, il baisse quand la mesure
+    // d'avant était fausse.
+    //
+    // 15.10.2026 (mesure A2 à la source, confirmée ici indépendamment) — 513
+    // COMPTAIT UNE PORTE DE LECTURE. `chatRepository` déclare depuis le
+    // 23.09.2026 (bloc BE, tour 3, chat/repository.js) :
+    //   nurLesen: ["nachrichten", "bilanz", "meineAbteilungsFaeden",
+    //              "abteilungPosteingang"]
+    // juste après l'accolade de seriellesRepository, mais un bloc de SEPT
+    // lignes de commentaire sépare cette accolade du mot `nurLesen` — et le
+    // découpeur statique qui lit cette déclaration pour construire
+    // gate-sweep.json (repositoriesVon, scripts/v10/gardes/
+    // g8-bildschirm-je-tuer.mjs, pas ce fichier) ne traverse pas un
+    // commentaire : son regex matche `\{\s*nurLesen\s*:` avec seulement des
+    // blancs entre l'accolade et le mot, jamais des `//`. Résultat vérifié
+    // (node, 15.10) : `nurLesen` est un Set VIDE pour `chatRepository`.
+    // `nachrichten`, `bilanz` et `meineAbteilungsFaeden` restent quand même
+    // comptés LECTURE par un second mécanisme (un nom qui matche un motif de
+    // lecture, LESE_NAMEN) — seul `abteilungPosteingang`, dont le nom ne
+    // matche aucun de ces motifs, retombe sur la présomption d'écriture et
+    // continue de mesurer schreibend:true dans gate-sweep.json.
+    // Le plancher descend donc à 512 : pas parce que l'app a rétréci, parce
+    // que 513 comptait une porte qui n'écrit plus depuis le 23.09 et que
+    // l'instrument de comptage ne l'avait pas vu. Le jour où
+    // g8-bildschirm-je-tuer.mjs lit `nurLesen` à travers un commentaire et
+    // où gate-sweep.json est régénéré, le compte RÉEL descend à 512 (pas
+    // l'inverse) : rien ne change ici ce jour-là, 512 reste le bon plancher.
+    expect(SCHREIB.length).toBeGreaterThanOrEqual(512);
     const soll = new Map();
     for (const t of SCHREIB) for (const k of KONTROLLEN) soll.set(`${t.porte}#${k}`, t.kontrollen[k]);
     // mécanique, pas un littéral : exactement SCHREIB × KONTROLLEN, jamais périmé
@@ -107,9 +143,20 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // inventé, ni oublié, ni doublé) : la vraie garde contre la dérive. Les
     // deux planchers qui suivent ne sont qu'un repère de grandeur, jamais une
     // égalité (mesure du 12.10 soir : 4086 gruen, 1546 ohne).
+    //
+    // 15.10.2026 — même motif daté qu'à SCHREIB ci-dessus : les 7 contrôles
+    // gruen de `chatRepository.abteilungPosteingang` (GOOD ACTOR, WRONG
+    // ACTOR, LIVE RIGHT REMOVED, STALE VERSION/CAS, DOUBLE CLICK,
+    // IDEMPOTENCE, AUDIT) ne sont plus engendrés depuis que cette porte est
+    // sortie de SCHREIB ; le plancher gruen descend de 7 (4086 → 4079), pas
+    // parce que la couverture a reculé mais parce qu'elle ne compte plus une
+    // porte qui n'écrit plus. Le plancher ohne (1546) garde sa marge malgré
+    // les 4 contrôles ohne perdus de la même porte (CLOSED MONTH, MISSING
+    // REASON, NOTIFICATION, RÜCKWEG) : ces 4 contrôles ohne manquent aussi,
+    // 1546 → 1542.
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4086);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4079);
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1542);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
@@ -137,7 +184,11 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
     // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
-    expect(wa.length).toBeGreaterThanOrEqual(491);
+    // 15.10.2026 — même motif daté qu'à SCHREIB plus haut : le WRONG ACTOR
+    // gruen de `chatRepository.abteilungPosteingang` n'est plus engendré
+    // depuis que cette porte est sortie de SCHREIB (lecture pure depuis le
+    // 23.09, vue tardivement par l'instrument de comptage). 491 → 490.
+    expect(wa.length).toBeGreaterThanOrEqual(490);
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -149,7 +200,10 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
     // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
-    expect(lrr.length).toBeGreaterThanOrEqual(491);
+    // 15.10.2026 — même motif daté qu'à SCHREIB plus haut : le LIVE RIGHT
+    // REMOVED gruen de `chatRepository.abteilungPosteingang` n'est plus
+    // engendré depuis que cette porte est sortie de SCHREIB. 491 → 490.
+    expect(lrr.length).toBeGreaterThanOrEqual(490);
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;

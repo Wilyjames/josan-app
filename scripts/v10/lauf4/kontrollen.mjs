@@ -430,8 +430,25 @@ const ERWARTUNG_GRUEN = {
  * Engendre les gestes de contrôle.
  * @returns {{ tage: Object<string, object[]>, bericht: object }}
  */
+// 15.10.2026 (mesure A2 à la source, confirmée ici indépendamment, voir le
+// motif daté de src/__tests__/lauf4/kontrollen.test.js:91) — UNE PORTE QUE
+// LE GATE SWEEP MESURE ENCORE SCHREIBEND, À TORT. `chatRepository.
+// abteilungPosteingang` est en lecture pure depuis le 23.09.2026 (nurLesen,
+// chat/repository.js) ; le découpeur statique de g8-bildschirm-je-tuer.mjs
+// (pas ce fichier) ne lit pas `nurLesen` à travers le bloc de commentaire
+// qui le sépare de l'accolade, et continue de produire schreibend:true
+// pour cette seule porte (vérifié : nurLesen y est un Set vide pour tout
+// `chatRepository`, ses trois sœurs nommées restent lecture par un second
+// mécanisme indépendant — le nom, pas la déclaration). CORRIGÉ ICI, PAS
+// DANS L'INSTRUMENT (hors de ma plume) : retire le geste de passage périmé
+// que cette porte engendrait (2026-12-05.kontrolle.json). À retirer de
+// cette liste dès que g8-bildschirm-je-tuer.mjs lit `nurLesen` à travers un
+// commentaire et que gate-sweep.json est régénéré en conséquence — ce
+// jour-là la porte disparaît déjà du sweep filtré et cette liste devient un
+// no-op qu'on peut enlever.
+export const SWEEP_ECRITURE_PERIMEE = new Set(["chatRepository.abteilungPosteingang"]);
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
-  const tore = sweep.tore.filter((t) => t.schreibend);
+  const tore = sweep.tore.filter((t) => t.schreibend && !SWEEP_ECRITURE_PERIMEE.has(t.porte));
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
   const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [] };
   const F = (p) => fakten[p];
