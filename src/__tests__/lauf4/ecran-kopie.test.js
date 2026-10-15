@@ -21,7 +21,7 @@ import { Buffer } from "node:buffer";
 import {
   eintrittAusIndex, headersParsen, headersFuer, hostErlaubt, pfadAufloesen, manifestBauen, manifestPruefen, servieren, einfrieren,
   paketHolen, verweiseFinden, MANIFEST, serviertePruefen, baumHash,
-  holenMitFetch, ueberBoucle, unterLocalhost,
+  holenMitFetch, ueberBoucle, unterLocalhost, dnsFehlerCode, nameLoest,
 } from "../../../scripts/v10/lauf4/ecran/kopie.mjs";
 
 const INDEX = '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-B5qs7fIN.js"></script><link rel="stylesheet" href="/assets/index-Ab.css"></head><body><div id="root"></div></body></html>';
@@ -133,6 +133,27 @@ describe("LAUF 4 · K9 · la copie figée", () => {
     expect(unterLocalhost("http://lauf4.staging.localhost:4609/x")).toBe(true);
     expect(unterLocalhost("http://localhost:4609/x")).toBe(false);
     expect(unterLocalhost("http://127.0.0.1:4609/x")).toBe(false);
+
+    // ET LE DÉCLENCHEUR NE DÉPEND PAS DE LA FORME D'UNE ERREUR, parce que je ne
+    // peux PAS mesurer sur la machine où la phase F se joue. On demande d'abord
+    // au résolveur — le seul test qui ne dépende de rien d'autre :
+    expect(await nameLoest("lauf4.staging.localhost")).toBe(false);
+    expect(await nameLoest("localhost")).toBe(true);
+    // et le second filet lit le code PARTOUT où node le range : sur l'erreur,
+    // sur son `cause`, dans les `errors` d'un AggregateError quand plusieurs
+    // adresses ont été essayées, et à deux étages. Ma première écriture ne lisait
+    // que les deux premiers : sur un Windows qui rend un AggregateError, le repli
+    // ne se serait pas déclenché et la phase F serait restée bloquée avec le même
+    // message, le remède écrit juste à côté.
+    expect(dnsFehlerCode({ code: "ENOTFOUND" })).toBe("ENOTFOUND");
+    expect(dnsFehlerCode(new TypeError("fetch failed", { cause: { code: "EAI_AGAIN" } }))).toBe("EAI_AGAIN");
+    expect(dnsFehlerCode(new AggregateError([{ code: "ECONNRESET" }, { code: "ENOTFOUND" }], "x"))).toBe("ENOTFOUND");
+    expect(dnsFehlerCode({ cause: { cause: { code: "ENOTFOUND" } } })).toBe("ENOTFOUND");
+    expect(dnsFehlerCode({ code: "ECONNREFUSED" })).toBe(null);
+    expect(dnsFehlerCode(null)).toBe(null);
+    // et une chaîne circulaire ne fait pas tourner le juge en rond
+    const boucle = { code: "ECONNRESET" }; boucle.cause = boucle;
+    expect(dnsFehlerCode(boucle)).toBe(null);
 
     const quelle = distBauen();
     const wurzel = mkdtempSync(join(tmpdir(), "lauf4-kopie-dns-"));
