@@ -1,0 +1,487 @@
+{
+ "fuer": "M4",
+ "von": "K12",
+ "frage": "les deux versions des BEWEIS-BANC du geste lohnexport, ou le releve produit avant le sien",
+ "antwort": "IL N'Y A PAS DEUX VERSIONS. 21/6 774 contre 28/6 784 est la MEME preuve lue par deux fenetres : les 7 fichiers que mon lecteur ne lit pas sont dates du 2026-12-24 au 2027-01-07, hors de ma fenetre, et portent DIX enregistrements. L'eveil existe, mais entre deux JOURS d'un seul releve, pas entre deux versions : AUDIT passe de FAIL (2026-11-26) a PASS (04, 06 et 16 decembre) sur lohnExportRepository.hinterlegen. Et IDEMPOTENCE est FAIL sur les QUATRE lignes : la moitie du souvenir qui la disait PASS n'est pas dans la preuve.",
+ "herkunft": {
+  "leser": "scripts/v10/lauf4/register-spalten.mjs",
+  "leserEmpreinte": "4eddf060",
+  "regeln": "quatre états (PASS, FAIL, BLOCKED, nicht gespielt) depuis le 13.10.2026",
+  "fenster": {
+   "von": "2026-11-26",
+   "bis": "2026-12-16"
+  },
+  "gelesen": {
+   "banc": {
+    "dateien": 21,
+    "zeilen": 6774,
+    "bytes": 12158426
+   },
+   "ecran": {
+    "dateien": 1,
+    "zeilen": 2,
+    "bytes": 3641
+   }
+  },
+  "kopf": "bc193739c",
+  "erzeugtVon": "scripts/v10/lauf4/k12-eveil-pour-m4.mjs"
+ },
+ "tor": "lohnExportRepository.hinterlegen",
+ "fenster": {
+  "von": "2026-11-26",
+  "bis": "2026-12-16"
+ },
+ "bestand": {
+  "dateien": 28,
+  "zeilen": 6784
+ },
+ "inFenster": {
+  "dateien": 21,
+  "zeilen": 6774
+ },
+ "ausserFenster": [
+  {
+   "datei": "BEWEIS-BANC-2026-12-24.jsonl",
+   "tag": "2026-12-24",
+   "zeilen": 1
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-25.jsonl",
+   "tag": "2026-12-25",
+   "zeilen": 1
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-26.jsonl",
+   "tag": "2026-12-26",
+   "zeilen": 1
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-31.jsonl",
+   "tag": "2026-12-31",
+   "zeilen": 1
+  },
+  {
+   "datei": "BEWEIS-BANC-2027-01-04.jsonl",
+   "tag": "2027-01-04",
+   "zeilen": 2
+  },
+  {
+   "datei": "BEWEIS-BANC-2027-01-06.jsonl",
+   "tag": "2027-01-06",
+   "zeilen": 3
+  },
+  {
+   "datei": "BEWEIS-BANC-2027-01-07.jsonl",
+   "tag": "2027-01-07",
+   "zeilen": 1
+  }
+ ],
+ "zeilen": [
+  {
+   "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+   "zeile": 219,
+   "tag": "2026-11-26",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+   "zeile": 314,
+   "tag": "2026-11-26",
+   "inFenster": true,
+   "anker": "passage",
+   "kontrollen": {
+    "GOOD ACTOR": "PASS",
+    "AUDIT": "FAIL",
+    "NOTIFICATION": "PASS",
+    "DOUBLE CLICK": "NICHT_SPIELBAR",
+    "IDEMPOTENCE": "FAIL",
+    "MISSING REASON": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+   "zeile": 315,
+   "tag": "2026-11-26",
+   "inFenster": true,
+   "anker": "falscher-akteur",
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+   "zeile": 316,
+   "tag": "2026-11-26",
+   "inFenster": true,
+   "anker": "veraltet",
+   "kontrollen": {
+    "STALE VERSION/CAS": "NICHT_SPIELBAR"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+   "zeile": 620,
+   "tag": "2026-11-26",
+   "inFenster": true,
+   "anker": "recht-entzogen",
+   "kontrollen": {
+    "LIVE RIGHT REMOVED": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+   "zeile": 845,
+   "tag": "2026-11-26",
+   "inFenster": true,
+   "anker": "ohne-r2",
+   "kontrollen": {
+    "RÜCKWEG": "NICHT_SPIELBAR"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-11-28.jsonl",
+   "zeile": 217,
+   "tag": "2026-11-28",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-01.jsonl",
+   "zeile": 87,
+   "tag": "2026-12-01",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-01.jsonl",
+   "zeile": 148,
+   "tag": "2026-12-01",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+   "zeile": 68,
+   "tag": "2026-12-04",
+   "inFenster": true,
+   "anker": "datev-november",
+   "kontrollen": {
+    "GOOD ACTOR": "PASS",
+    "AUDIT": "PASS",
+    "IDEMPOTENCE": "FAIL"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+   "zeile": 264,
+   "tag": "2026-12-04",
+   "inFenster": true,
+   "anker": "ohne-m2",
+   "kontrollen": {
+    "CLOSED MONTH": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-05.jsonl",
+   "zeile": 101,
+   "tag": "2026-12-05",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+   "zeile": 114,
+   "tag": "2026-12-06",
+   "inFenster": true,
+   "anker": "t8-10-datev-november",
+   "kontrollen": {
+    "GOOD ACTOR": "PASS",
+    "AUDIT": "PASS",
+    "IDEMPOTENCE": "FAIL"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+   "zeile": 121,
+   "tag": "2026-12-06",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-10.jsonl",
+   "zeile": 97,
+   "tag": "2026-12-10",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-11.jsonl",
+   "zeile": 11,
+   "tag": "2026-12-11",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-15.jsonl",
+   "zeile": 69,
+   "tag": "2026-12-15",
+   "inFenster": true,
+   "anker": null,
+   "kontrollen": {
+    "WRONG ACTOR": "PASS"
+   }
+  },
+  {
+   "datei": "BEWEIS-BANC-2026-12-16.jsonl",
+   "zeile": 33,
+   "tag": "2026-12-16",
+   "inFenster": true,
+   "anker": "datev-dezember",
+   "kontrollen": {
+    "GOOD ACTOR": "PASS",
+    "AUDIT": "PASS",
+    "IDEMPOTENCE": "FAIL"
+   }
+  }
+ ],
+ "jeKontrolle": {
+  "WRONG ACTOR": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 219
+   },
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 315
+   },
+   {
+    "tag": "2026-11-28",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-28.jsonl",
+    "zeile": 217
+   },
+   {
+    "tag": "2026-12-01",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-01.jsonl",
+    "zeile": 87
+   },
+   {
+    "tag": "2026-12-01",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-01.jsonl",
+    "zeile": 148
+   },
+   {
+    "tag": "2026-12-05",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-05.jsonl",
+    "zeile": 101
+   },
+   {
+    "tag": "2026-12-06",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 121
+   },
+   {
+    "tag": "2026-12-10",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-10.jsonl",
+    "zeile": 97
+   },
+   {
+    "tag": "2026-12-11",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-11.jsonl",
+    "zeile": 11
+   },
+   {
+    "tag": "2026-12-15",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-15.jsonl",
+    "zeile": 69
+   }
+  ],
+  "GOOD ACTOR": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   },
+   {
+    "tag": "2026-12-04",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 68
+   },
+   {
+    "tag": "2026-12-06",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 114
+   },
+   {
+    "tag": "2026-12-16",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-16.jsonl",
+    "zeile": 33
+   }
+  ],
+  "AUDIT": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   },
+   {
+    "tag": "2026-12-04",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 68
+   },
+   {
+    "tag": "2026-12-06",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 114
+   },
+   {
+    "tag": "2026-12-16",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-16.jsonl",
+    "zeile": 33
+   }
+  ],
+  "NOTIFICATION": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "DOUBLE CLICK": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "NICHT_SPIELBAR",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "IDEMPOTENCE": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   },
+   {
+    "tag": "2026-12-04",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 68
+   },
+   {
+    "tag": "2026-12-06",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 114
+   },
+   {
+    "tag": "2026-12-16",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-12-16.jsonl",
+    "zeile": 33
+   }
+  ],
+  "MISSING REASON": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "STALE VERSION/CAS": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "NICHT_SPIELBAR",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 316
+   }
+  ],
+  "LIVE RIGHT REMOVED": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 620
+   }
+  ],
+  "RÜCKWEG": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "NICHT_SPIELBAR",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 845
+   }
+  ],
+  "CLOSED MONTH": [
+   {
+    "tag": "2026-12-04",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 264
+   }
+  ]
+ },
+ "uebergaenge": [
+  {
+   "kontrolle": "AUDIT",
+   "von": {
+    "tag": "2026-11-26",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   },
+   "nach": {
+    "tag": "2026-12-04",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 68
+   }
+  }
+ ]
+}

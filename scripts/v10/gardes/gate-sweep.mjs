@@ -316,9 +316,22 @@ export function hilfsFunktionen(zeilen, nz) {
       if (auf) begonnen = true;
       bis = j;
       if (begonnen && tiefe <= 0) break;
-      if (!begonnen && /;\s*$/.test(nz[j]) && j > i) break;   // une constante d'une ligne
+      // 15.10.2026 · K12 — UNE CONSTANTE D'UNE LIGNE S'ARRÊTE SUR SA LIGNE,
+      // et le `j > i` qui était ici l'en empêchait : la borne courait jusqu'au
+      // PROCHAIN point-virgule, et si une accolade passait entre-temps,
+      // jusqu'à son accolade fermante. `const gelesen = (l) => lehreGelesen(l);`
+      // (src/lib/erfahrung/repository.js:107) recevait ainsi une borne au :212,
+      // avalant `festhalten`, `schliessen` et `wiedereroeffnen` AVEC leurs
+      // `sSet` des lignes 154, 180 et 204. C'est l'artefact que K1 m'a signalé
+      // sur `lehrenRepository.holen` — une lecture pure de quatre lignes à qui
+      // le corpus prêtait 118 lignes et trois écritures de ses SŒURS. Le remède
+      // n'est pas de fermer les yeux sur le corps rassemblé : c'est de ne plus
+      // mentir sur la fin d'une fonction.
+      if (!begonnen && /;\s*$/.test(nz[j])) break;   // une constante d'une ligne
     }
-    if (bis > i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
+    // `bis >= i` et non `> i` : sans cela une constante d'une ligne, désormais
+    // bornée sur elle-même, serait purement PERDUE de la table des fonctions.
+    if (bis >= i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
   }
   return raus;
 }
@@ -387,7 +400,7 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
       // `signaturVon`) ; sinon on ne prend que le corps.
       if (zeilenDerTiefe.length && reichtDurch(fassade, ruft, eigeneParams))
         zeilenDerTiefe[0] = { ...zeilenDerTiefe[0], kopf: true };
-      raus.push(...zeilenDerTiefe.map((z) => ({ ...z, seg: segment })));
+      raus.push(...zeilenDerTiefe.map((z) => ({ ...z, seg: segment, stufe: 1, vomEigenen: true })));
       segment++;
     }
   }
@@ -404,7 +417,12 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
       if (!ruft.test(zweiteRunde)) continue;
       if (me.zeile === methode.zeile) continue;
       schonGesehen.add(objName + "." + mName);
-      raus.push(...zeilenVon(me, zeilen, nz).map((z) => ({ ...z, seg: segment })));
+      // `vomEigenen` : LA FAÇADE LA NOMME-T-ELLE ELLE-MÊME ? `this.` compris,
+      // parce que c'est la forme réelle d'une délégation à une sœur
+      // (`markUngelesen:570` → `return this.statusKorrigieren(...)`).
+      const ausEigenem = ruft.test(fassade)
+        || new RegExp("\\bthis\\s*\\.\\s*" + mName + "\\s*\\(").test(fassade);
+      raus.push(...zeilenVon(me, zeilen, nz).map((z) => ({ ...z, seg: segment, stufe: 2, ...(ausEigenem ? { vomEigenen: true } : {}) })));
       segment++;
     }
   }
@@ -439,9 +457,12 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
     if (fn.zeile >= methode.zeile && fn.zeile <= methode.zeile + eigen.length) continue;
     schonGesehen.add(fnName);
     geholt++;
-    const durch = reichtDurch(fassade, new RegExp("\\b" + fnName + "\\s*\\("), eigeneParams);
+    const ruftFn = new RegExp("\\b" + fnName + "\\s*\\(");
+    const durch = reichtDurch(fassade, ruftFn, eigeneParams);
+    const ausEigenemFn = ruftFn.test(fassade);
     for (let i = fn.zeile - 1; i < fn.bis && i < zeilen.length; i++)
-      raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i], seg: segment,
+      raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i], seg: segment, stufe: 3,
+        ...(ausEigenemFn ? { vomEigenen: true } : {}),
         ...(durch && i === fn.zeile - 1 ? { kopf: true } : {}) });
     segment++;
   }
@@ -1615,7 +1636,13 @@ function portenAusRepo(repo, ctx) {
       // la règle ① de `schreibt` cède à une mesure et non à une déclaration,
       // sans se laisser tromper par les méthodes sœurs sur-assemblées ici.
       schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n"),
-        eigenKoerper: korpus.filter((z) => !z.seg).map((z) => z.txt).join("\n") }, repo.nurLesen)
+        eigenKoerper: korpus.filter((z) => !z.seg).map((z) => z.txt).join("\n"),
+        // CE QUE LE CORPS PROPRE APPELLE, et rien de plus : les segments que
+        // `korpusVon` a marqués `vomEigenen` parce que la façade les NOMME.
+        // C'est le prédicat de l'appel (K1, 15.10) — pas le corps rassemblé,
+        // qui accuserait une sœur sur-assemblée, ni le corps propre seul, qui
+        // blanchirait une délégation réelle.
+        gerufenKoerper: korpus.filter((z) => z.vomEigenen).map((z) => z.txt).join("\n") }, repo.nurLesen)
         && IDIOM.schreibMarke.test(code),
       korpus,
       signatur: signaturVon(korpus),
@@ -1731,7 +1758,40 @@ export const KRITERIEN = JSON.stringify({
   // AUCUNE disparue, et AUCUN vert perdu. Les 8 rouges ne sont pas une
   // régression : ce sont des cellules enfin MESURÉES sur sept portes dont
   // l'écriture était invisible (voir TABLEAU/K12.md, section (w)).
-  gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert", "durchgereichterKorpus"],
+  // 15.10.2026 (K12, second train de la même fenêtre) — DEUX RÈGLES DE PLUS,
+  // et les deux corrigent une mesure FAUSSE, non une mesure trop étroite.
+  //
+  // `einzeilerGrenze` : `hilfsFunktionen` donnait à une constante d'une ligne
+  // une borne de fin courant jusqu'au PROCHAIN point-virgule, et si une
+  // accolade passait entre-temps, jusqu'à son accolade fermante. `const
+  // gelesen = (l) => lehreGelesen(l);` (src/lib/erfahrung/repository.js:107)
+  // recevait une borne au :212 et avalait `festhalten`, `schliessen` et
+  // `wiedereroeffnen` AVEC leurs `sSet` des lignes 154, 180 et 204. C'est
+  // l'artefact que K1 avait vu sur `lehrenRepository.holen` : une lecture pure
+  // de quatre lignes à qui le corpus prêtait 118 lignes et trois écritures de
+  // ses SŒURS. Mesuré : SEPT verts perdus (5 « gruen » → ohne, 2 → rot) et le
+  // faux rouge levé de `materialRepository.ausgabeStornieren` disparaît, parce
+  // qu'il était lui-même un artefact de cette borne. Un vert perdu ici est un
+  // FAUX vert retiré, et je le dis dans ce sens.
+  //
+  // `aufrufDesEigenenKoerpers` : pour une porte déclarée `nurLesen`, la
+  // question n'est ni la déclaration ni le corps rassemblé — c'est L'APPEL
+  // (prédicat mesuré par K1 le 15.10). `gerufenKoerper` ne porte que les
+  // segments que le corps propre NOMME (`vomEigenen`). Deux portes de plus :
+  // `materialRepository.uebersicht` (:2262, `return kv.uebersicht();` dont le
+  // délégué écrit au :216) — la dette que j'avais nommée dans g8 et que je
+  // refusais d'élargir sans prédicat — et `planungRepository.readWeek` (:793,
+  // `tabellenAbgleichen` au :804, qui écrit les tables et le journal au :514) :
+  // un NOM de lecture qui écrit vraiment, et dont l'écriture n'était attribuée
+  // à personne.
+  //
+  // TOTAL DE LA FENÊTRE, du 513 : portes d'écriture 513 → 522, 67 cellules
+  // déplacées (52 « ohne » → gruen, 8 « ohne » → rot, 5 gruen → ohne,
+  // 2 gruen → rot), 672 portes au relevé avant comme après, aucune nouvelle,
+  // aucune disparue, AUCUNE écrivante perdue, et les colonnes BANC et ÉCRAN
+  // inchangées cellule par cellule sur les 7 392.
+  gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert",
+    "durchgereichterKorpus", "einzeilerGrenze", "aufrufDesEigenenKoerpers"],
 });
 
 // ------------------------------------------------------------

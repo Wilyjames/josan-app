@@ -471,7 +471,7 @@ export function domaenePortenVon(wurzel = join(REPO_STANDARD, "src")) {
  *  ② un nom de lecture est une lecture, SAUF si le corps pose quelque
  *     chose sur le disque (`statusSetzen` délègue, `einstellungenSpeichern`
  *     écrit) ; tout le reste ÉCRIT. */
-export function schreibt({ name, koerper, eigenKoerper }, nurLesen, streng = false) {
+export function schreibt({ name, koerper, eigenKoerper, gerufenKoerper }, nurLesen, streng = false) {
   // 15.10.2026 · K1 → K12 — `nurLesen` EST UNE DÉCISION DE FILE, PAS
   // D'ÉCRITURE, ET JE CONFONDAIS LES DEUX.
   //
@@ -497,17 +497,28 @@ export function schreibt({ name, koerper, eigenKoerper }, nurLesen, streng = fal
   //  y assemble ses méthodes SŒURS et leurs `sSet`. Un critère qui accuse une
   //  lecture pure ne vaut pas mieux que celui qui blanchit une écriture.
   //
-  //  CE QUE CE CRITÈRE MANQUE, ET JE LE NOMME PLUTÔT QUE DE L'ÉLARGIR :
-  //  `materialRepository.uebersicht` est une façade d'une ligne
-  //  (`return kv.uebersicht()`) dont le délégué écrit vraiment
-  //  (`sSet(MATERIAL_KEY, neu)`). Son corps propre n'écrit pas, donc elle
-  //  reste classée lecture ici. Élargir au corps rassemblé la rattraperait ET
-  //  rattraperait `holen` : il faudrait distinguer une délégation RÉELLE d'une
-  //  sœur sur-assemblée, ce qui est la même dette que l'asymétrie de
-  //  `korpusVon`. Je ne tranche pas ça dans la même fenêtre où j'ai déjà
-  //  déplacé un chiffre.
+  //  LA DETTE QUE J'AVAIS NOMMÉE ICI EST FERMÉE (15.10.2026, prédicat mesuré
+  //  par K1 et relayé par la coordination) — ET LE PRÉDICAT N'EST NI LA
+  //  DÉCLARATION NI L'ASSEMBLAGE : C'EST L'APPEL.
+  //
+  //    markUngelesen:570        corps propre = return this.statusKorrigieren(…)
+  //                             → la sœur est APPELÉE, et elle écrit
+  //    material.uebersicht:2262 corps propre = return kv.uebersicht();
+  //                             → le membre est APPELÉ, et il écrit (:216)
+  //    lehren.holen:121         n'appelle AUCUNE sœur écrivante → lecture
+  //
+  //  `gerufenKoerper` ne porte donc QUE les segments que le corps propre
+  //  NOMME lui-même (`vomEigenen` dans `korpusVon`), jamais le corps
+  //  rassemblé entier. `materialRepository.uebersicht` passe écrivante, et
+  //  `lehrenRepository.holen` reste lecture SANS qu'on ferme les yeux : son
+  //  artefact avait une autre cause, corrigée le même jour — une constante
+  //  d'une ligne recevait une borne de fin courant jusqu'au prochain
+  //  point-virgule, et `const gelesen = (l) => lehreGelesen(l);` avalait trois
+  //  SŒURS écrivantes (voir `hilfsFunktionen`). On ne mesurait pas trop
+  //  loin : on mesurait faux.
   if (nurLesen && nurLesen.has(name))
-    return SCHREIB_MARKEN.test(eigenKoerper || "");
+    return SCHREIB_MARKEN.test(eigenKoerper || "")
+      || SCHREIB_MARKEN.test(gerufenKoerper || "");
   // ③ LES PORTES DE src/lib SE JUGENT STRICTEMENT. Un repository DECLARE
   // ses lectures (`nurLesen`) : ce qu'il ne declare pas, il l'ecrit, et la
   // presomption d'ecriture est juste. src/lib n'a aucune declaration de ce

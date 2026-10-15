@@ -817,6 +817,173 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       "la règle a changé et l'empreinte ne le dit pas").toContain("durchgereichterKorpus");
   });
 
+  it("\u3254 GARDE — une constante d'une ligne s'arr\u00eate sur sa ligne, et une porte `nurLesen` se juge sur ce QU'ELLE APPELLE", () => {
+    // 15.10.2026 — DEUX R\u00c8GLES, ET LES DEUX CORRIGENT UNE MESURE FAUSSE.
+    //
+    //  \u2460 LA BORNE. `hilfsFunktionen` donnait \u00e0 une constante d'une ligne une
+    //  fin courant jusqu'au PROCHAIN point-virgule, et si une accolade passait
+    //  entre-temps, jusqu'\u00e0 son accolade fermante. `const gelesen = (l) =>
+    //  lehreGelesen(l);` recevait une borne 105 lignes plus bas et avalait
+    //  trois S\u0152URS \u00e9crivantes. C'est l'artefact que K1 avait vu sur
+    //  `lehrenRepository.holen`, et sa cause n'\u00e9tait pas « le corps rassembl\u00e9
+    //  va trop loin » : la fin de la fonction \u00e9tait FAUSSE.
+    //
+    //  \u2461 L'APPEL. Pour une porte d\u00e9clar\u00e9e `nurLesen`, le pr\u00e9dicat n'est ni
+    //  la d\u00e9claration ni le corps rassembl\u00e9 : c'est ce que le corps PROPRE
+    //  appelle. J'avais nomm\u00e9 cette dette dans g8 et refus\u00e9 de l'\u00e9largir sans
+    //  pr\u00e9dicat ; K1 l'a mesur\u00e9 ligne par ligne, et il ferme les deux cas
+    //  sans rouvrir l'artefact.
+    //
+    //  LE T\u00c9MOIN EST \u00c9CRIT ICI, donc il ne d\u00e9rive avec aucun fichier.
+    const TEMOIN = [
+      'import { sSet, sGet, seriellesRepository } from "../../lib/storage.js";',
+      "const KEY = \"state:demo\";",
+      // La constante d'une ligne : sans accolade, et SUIVIE d'une s\u0153ur qui
+      // \u00e9crit. Avec l'ancienne borne, elle avalait cette s\u0153ur.
+      "const gelesen = (l) => formeVon(l);",
+      "const kv = {",
+      "  async holen(id) {",
+      "    const S = await sGet(KEY, null);",
+      "    return gelesen(S && S[id]);",
+      "  },",
+      "  async setzen(id, v) {",
+      "    const S = await sGet(KEY, {});",
+      "    await sSet(KEY, { ...S, [id]: v });",
+      "  },",
+      "  async uebersicht() {",
+      "    const S = await sGet(KEY, {});",
+      "    const neu = { ...S, gesehen: true };",
+      "    await sSet(KEY, neu);",
+      "    return neu;",
+      "  },",
+      "};",
+      "export const demoRepository = {",
+      "  async holen(id) { return kv.holen(id); },",
+      "  async setzen(id, v) { return kv.setzen(id, v); },",
+      "  async uebersicht() { return kv.uebersicht(); },",
+      "};",
+      "",
+    ].join("\n");
+    const zeilen = TEMOIN.split("\n");
+    const nz = nacktAlle(zeilen);
+    const fns = hilfsFunktionen(zeilen, nz);
+
+    // \u2460 LA BORNE : `gelesen` est \u00e0 la ligne 3 et s'arr\u00eate \u00e0 la ligne 3.
+    const g = fns.get("gelesen");
+    expect(g, "la constante d'une ligne a \u00e9t\u00e9 PERDUE de la table des fonctions").toBeTruthy();
+    expect(g.zeile, "la constante d'une ligne n'est plus trouv\u00e9e \u00e0 sa ligne").toBe(3);
+    expect(g.bis,
+      "la borne d'une constante d'une ligne court de nouveau au-del\u00e0 d'elle : elle avale les s\u0153urs \u00e9crivantes qui suivent").toBe(3);
+
+    const repo = repositoriesVon(TEMOIN, "src/modules/demo/repository.js")[0];
+    expect(repo, "le t\u00e9moin n'expose aucun repository").toBeTruthy();
+    const korpusDe = (nom) => korpusVon(
+      repo.methoden.find((x) => x.name === nom), zeilen, nz, hilfsObjekte(zeilen, nz), fns);
+    const MARKE = /\bsSet\s*\(|\bsRemove\s*\(|\bsDel\s*\(|\bsSeriell\s*\(|\.setItem\s*\(|\blogEreignis\s*\(|\bsaveFile\s*\(|\bschreiben\s*\(/;
+    const txt = (k, filtre) => k.filter(filtre).map((z) => z.txt).join("\n");
+
+    // La lecture pure : rien de ce qu'elle APPELLE n'\u00e9crit.
+    const kHolen = korpusDe("holen");
+    expect(MARKE.test(txt(kHolen, (z) => z.vomEigenen)),
+      "la lecture pure du t\u00e9moin appelle maintenant une \u00e9criture : l'artefact des s\u0153urs est revenu").toBe(false);
+
+    // La d\u00e9l\u00e9gation R\u00c9ELLE : son corps propre n'\u00e9crit pas, mais ce qu'il
+    // APPELLE \u00e9crit — et c'est exactement `materialRepository.uebersicht`.
+    const kUeber = korpusDe("uebersicht");
+    expect(MARKE.test(txt(kUeber, (z) => !z.seg)),
+      "pr\u00e9alable rompu : la fa\u00e7ade du t\u00e9moin \u00e9crit elle-m\u00eame, la d\u00e9l\u00e9gation ne prouve plus rien").toBe(false);
+    expect(MARKE.test(txt(kUeber, (z) => z.vomEigenen)),
+      "une d\u00e9l\u00e9gation r\u00e9elle n'est plus suivie : `vomEigenen` ne porte plus ce que le corps propre appelle").toBe(true);
+
+    // \u2461 LE PR\u00c9DICAT, SUR LE RELEV\u00c9 R\u00c9EL. Les deux portes que l'appel
+    //    ajoute, chacune avec sa ligne d'\u00e9criture relue.
+    const tore = balayen(SRC, { mitKorpus: true });
+    for (const [nom, ligne] of [["materialRepository.uebersicht", 216], ["planungRepository.readWeek", 515]]) {
+      const t = tore.find((x) => x.porte === nom);
+      expect(t, `${nom} a disparu du relev\u00e9`).toBeTruthy();
+      expect(t.schreibend, `${nom} n'est plus compt\u00e9e \u00e9crivante : le pr\u00e9dicat de l'appel a \u00e9t\u00e9 d\u00e9fait`).toBe(true);
+      const e = t.korpus.filter((z) => z.vomEigenen && MARKE.test(z.txt));
+      expect(e.length, `${nom} : plus aucune \u00e9criture dans ce que son corps propre APPELLE`).toBeGreaterThan(0);
+      expect(e.some((z) => z.nr === ligne),
+        `${nom} : l'\u00e9criture n'est plus lue \u00e0 la ligne ${ligne} — la citation a d\u00e9riv\u00e9`).toBe(true);
+    }
+    // ET LA LECTURE PURE DE LA MAISON RESTE UNE LECTURE : c'est la moiti\u00e9 du
+    // pr\u00e9dicat qu'on oublie, et celle qui accuse du bon code.
+    const holen = tore.find((x) => x.porte === "lehrenRepository.holen");
+    expect(holen, "lehrenRepository.holen a disparu du relev\u00e9").toBeTruthy();
+    expect(holen.schreibend,
+      "lehrenRepository.holen est redevenue \u00e9crivante : une lecture pure accus\u00e9e, l'artefact est revenu").toBe(false);
+
+    // \u2462 ET L'EMPREINTE LE DIT, pour les deux r\u00e8gles.
+    const gelernt = JSON.parse(KRITERIEN).gelernt;
+    for (const r of ["einzeilerGrenze", "aufrufDesEigenenKoerpers"])
+      expect(gelernt, `la r\u00e8gle ${r} a chang\u00e9 et l'empreinte ne le dit pas`).toContain(r);
+  });
+
+  it("\u3255 GARDE — le relev\u00e9 rendu \u00e0 M4 se REDÉRIVE de la preuve, et sa citation se v\u00e9rifie par son texte", async () => {
+    // 15.10.2026 — POURQUOI CE RELEV\u00c9 EXISTE, ET POURQUOI IL CONTREDIT LA
+    // DEMANDE QUI L'A FAIT NA\u00ceTRE.
+    //
+    //  M4 demandait « les deux versions des BEWEIS-BANC du geste lohnexport,
+    //  ou le relev\u00e9 produit avant le tien », parce que je lis 21 fichiers /
+    //  6 774 lignes l\u00e0 o\u00f9 elle en lit 28. IL N'Y A PAS DEUX VERSIONS : les
+    //  7 fichiers que mon lecteur ne lit pas sont dat\u00e9s hors de ma FEN\u00caTRE
+    //  et portent DIX enregistrements. 6 784 − 6 774 = 10. C'est la m\u00eame
+    //  preuve lue par deux fen\u00eatres.
+    //
+    //  ET L'\u00c9VEIL EXISTE, mais le long de l'axe des JOURS d'un seul relev\u00e9 :
+    //  AUDIT FAIL (2026-11-26) → PASS (2026-12-04). Comparer deux VERSIONS du
+    //  registre ne pouvait pas le voir.
+    //
+    //  CETTE GARDE NE RELIT PAS MON PROPRE FICHIER POUR S'Y CROIRE : elle
+    //  REDÉRIVE la transition de la preuve, et exige que la citation porte
+    //  encore son texte — la r\u00e8gle que la maison vient de poser deux fois
+    //  (D2 sur un `:205-206` qui n'a jamais exist\u00e9, M4 sur un `git log` sans
+    //  r\u00e9vision).
+    const { eveilVon } = await import("../../scripts/v10/lauf4/k12-eveil-pour-m4.mjs");
+    const e = eveilVon();
+
+    // \u2460 L'ARITHM\u00c9TIQUE DE LA FEN\u00caTRE, et c'est elle qui r\u00e9pond \u00e0 la demande.
+    expect(e.bestand.dateien, "le nombre de fichiers de preuve a chang\u00e9").toBe(28);
+    expect(e.inFenster.dateien, "mon lecteur ne lit plus 21 fichiers").toBe(21);
+    const horsZeilen = e.ausserFenster.reduce((s, x) => s + x.zeilen, 0);
+    expect(e.inFenster.zeilen + horsZeilen,
+      "l'arithm\u00e9tique de la fen\u00eatre ne ferme plus : dedans + dehors doit faire le tout").toBe(e.bestand.zeilen);
+    for (const x of e.ausserFenster)
+      expect(x.tag > e.fenster.bis || x.tag < e.fenster.von,
+        `${x.datei} est compt\u00e9 hors fen\u00eatre alors que son jour y tombe`).toBe(true);
+
+    // \u2461 LA TRANSITION, REDÉRIVÉE : une seule, et sur AUDIT.
+    expect(e.uebergaenge.length,
+      `l'\u00e9veil n'est plus UNE transition : ${e.uebergaenge.map((u) => u.kontrolle + " " + u.von.verdict + "→" + u.nach.verdict).join(" | ")}`).toBe(1);
+    const u = e.uebergaenge[0];
+    expect(u.kontrolle).toBe("AUDIT");
+    expect([u.von.verdict, u.nach.verdict], "le sens de l'\u00e9veil a chang\u00e9").toEqual(["FAIL", "PASS"]);
+
+    // \u2462 ET LA CITATION SE V\u00c9RIFIE PAR SON TEXTE : la ligne cit\u00e9e porte
+    //    encore CETTE porte et CE verdict. Un num\u00e9ro seul n'est pas une
+    //    citation — c'est ma propre r\u00e8gle, et elle vaut contre moi.
+    for (const bout of [u.von, u.nach]) {
+      const abs = join(LAUF4_DIR, bout.datei);
+      expect(existsSync(abs), `${bout.datei} n'existe plus`).toBe(true);
+      const l = readFileSync(abs, "utf8").split("\n")[bout.zeile - 1] || "";
+      expect(l.includes(e.tor),
+        `${bout.datei}:${bout.zeile} ne porte plus ${e.tor} — la citation a d\u00e9riv\u00e9`).toBe(true);
+      const o = JSON.parse(l);
+      const audit = (o.kontrollen || []).find((c) => c.kontrolle === "AUDIT");
+      expect(audit && audit.verdict,
+        `${bout.datei}:${bout.zeile} ne porte plus le verdict AUDIT ${bout.verdict}`).toBe(bout.verdict);
+    }
+
+    // \u2463 ET LA MOITI\u00c9 QUE LA PREUVE NE DIT PAS RESTE DITE : IDEMPOTENCE
+    //    n'a jamais \u00e9t\u00e9 PASS sur cette porte. Un relev\u00e9 qui confirme la
+    //    moiti\u00e9 d'un souvenir et tait l'autre est pire qu'un relev\u00e9 vide.
+    const idem = e.jeKontrolle["IDEMPOTENCE"] || [];
+    expect(idem.length, "plus aucune ligne IDEMPOTENCE sur cette porte").toBeGreaterThan(0);
+    expect(idem.filter((x) => x.verdict !== "FAIL"),
+      "IDEMPOTENCE n'est plus FAIL partout : le relev\u00e9 rendu \u00e0 M4 doit \u00eatre refait").toEqual([]);
+  });
+
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {
     // 15.10.2026, K12 — M4 renvoie une classe TROU (`D-STALE-VERSION-HORS-BANC`,
     // 189 lignes) : des contrôles que le banc ne peut NI verdir NI rougir, par
