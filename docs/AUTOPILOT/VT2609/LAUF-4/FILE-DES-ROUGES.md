@@ -515,3 +515,50 @@ d'avant il rougit celui d'après. **Jamais un seuil remonté** : c'est la règle
 propre lot seul, et ne rougit qu'en présence du lot qui a progressé. Si c'est le cas,
 **cherchez le progrès avant de chercher la faute**, et nommez le propriétaire du témoin,
 jamais celui du progrès.
+
+---
+
+## Ajout du 15.10.2026, 06 h 10 — socle `2ba867bd9` (train 83)
+
+### R17 · `liens.test.js` ④ ⑦ ⑩ — classe **I** — **K1** — OUVERT
+
+**Le SIXIÈME témoin vidé par un progrès, et le progrès est celui de K12.** Trois essais de
+`src/__tests__/lauf4/liens.test.js` — **que K12 ne touche pas** — attendent **513** portes
+d'écriture là où son correctif en mesure **512** :
+
+```
+④ aucune porte d'écriture du Gate Sweep n'est oubliée
+⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur
+   AssertionError: expected [ …(512) ] to deeply equal [ …(513) ]
+```
+
+**ET 512 EST LE BON CHIFFRE — vérifié à la source, pas repris de K12.** Dans
+`src/modules/chat/repository.js`, la déclaration
+`nurLesen: ["nachrichten", "bilanz", "meineAbteilungsFaeden", "abteilungPosteingang"]`
+est séparée de son accolade ouvrante par **neuf lignes de commentaire**, et le découpeur
+du socle, qui cherche `\s*`, **ne franchit pas un commentaire** : il perdait ce `nurLesen`
+et comptait une lecture pure comme une porte d'écriture. La source le dit elle-même : « Les
+quatre methodes nommees ne font que lire (`sGet`) ». **Le correctif de K12 corrige la
+cause ; c'est le témoin de K1 qui porte l'ancien compte.**
+
+Ironie utile : **c'est le même fichier et la même famille que R1**, la sentinelle 502/513
+que K1 a déjà corrigée cette nuit. Le chiffre a rebougé parce que le découpeur s'est
+amélioré. **Propriétaire K1**, et la méthode est écrite cinq fois maintenant.
+
+### R18 · `kontrollen-motif.test.js` plante en SUITE et passe SEUL — classe **I** — OUVERT
+
+**Deuxième occurrence, sur un autre socle et avec d'autres lots : ce n'est plus un
+accident.** Mesuré sur `2ba867bd9` + `l4c-d2` : le fichier **passe seul** (5 essais,
+EXIT=0) et **plante** quand toute la suite `src/__tests__/lauf4/` est jouée
+(`TypeError: Cannot read properties of undefined (reading 'verhalten')`,
+`kontrollen.mjs:664`). Le socle nu est entièrement vert dans les deux cas.
+
+**Ce que cela veut dire, et pourquoi c'est dangereux** : deux bancs se gênent par un état
+partagé, et le plantage **n'est ni un rouge ni un refus** — un instrument qui plante ne dit
+pas ce qui lui manque. Il tombe sur le lot qui se trouve là, pas sur celui qui en est la
+cause. **Deux lots innocents ont failli être accusés par ce seul symptôme cette nuit.**
+
+**La règle d'A2, désormais** : un banc qui plante en suite mais passe seul n'est **jamais**
+un motif d'exclusion avant d'avoir été rejoué isolément. Propriétaire à nommer par la
+coordination (l'ordre d'exécution des bancs n'appartient à aucun lot).
