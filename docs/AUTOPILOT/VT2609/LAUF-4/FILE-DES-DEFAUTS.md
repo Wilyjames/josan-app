@@ -1248,3 +1248,93 @@ raison et mon diagnostic serait trop court).
 *Le second membre de cette famille — `maId` pour le refus d'un
 Leistungsnachweis, `ln/managementRepository.js:487` — n'est pas couvert par cet
 outil et reste sur sa lecture de source.*
+
+---
+
+## LA FORME DE L'ÉVEIL — **cherchée, et elle n'est pas dans mes relevés. Le zéro est payé d'avance.**
+
+COORD a posé la question le 15.10, et elle est la seule de la campagne qui
+puisse montrer **un vert né de la cécité d'un instrument** :
+
+> **UN PASS NÉ DE « RIEN N'A ÉTÉ MESURÉ » QUI DEVIENT FAIL QUAND LA CHOSE EST
+> ENFIN MESURÉE N'EST PAS UNE RÉGRESSION : C'EST L'INSTRUMENT QUI S'ÉVEILLE.**
+
+Partout où un contrôle passe de `NICHT_SPIELBAR` à PASS entre deux relevés, le
+FAIL d'un contrôle **voisin** sur la même ligne peut être un éveil et non un
+défaut. **Instrument : `outils/M4/eveil-de-l-instrument.mjs`, EXIT=0.**
+
+### ① LA RÈGLE SE PAIE D'ABORD — ce que mon lecteur VOIT
+
+COORD l'a exigé dans ces termes : *« prouve que ton lecteur voit des
+`NICHT_SPIELBAR` avant de me dire qu'il n'en voit aucun qui bouge. »* **C'est ma
+propre règle du jour, retournée contre moi, et elle est juste.** L'outil **sort
+à 1** si l'un de ces comptes est nul :
+
+| ce que le lecteur voit | mesuré |
+|---|---|
+| cellules du registre portant un geste | **5 656** (sur 7 392 ; les 1 736 autres sont `nicht gespielt`/`ohne Objekt` — pas de geste, rien à comparer) |
+| fichiers de preuve lus · lignes | **28** · **6 783** |
+| gestes du registre **retrouvés** dans la preuve | **5 656 sur 5 656** |
+| `NICHT_SPIELBAR` vus **au registre** | **2 802** |
+| `NICHT_SPIELBAR` vus **dans la preuve** | **3 398** |
+
+### ② ET LE RÉSULTAT EST UN ZÉRO PLUS FORT QUE CELUI QU'ON ME DEMANDAIT
+
+**Zéro éveil — et zéro transition, de quelque forme que ce soit.** Sur les 5 656
+cellules appariées, **le registre figé et la preuve vivante d'aujourd'hui
+s'accordent sur chacune** : aucun contrôle n'a changé de verdict, ni de
+`NICHT_SPIELBAR` vers PASS, ni dans aucun autre sens.
+
+**POURQUOI CE N'EST PAS LÀ QU'IL FAUT REGARDER, ET JE L'AI MESURÉ AUSSI :** la
+colonne `banc` du registre **au `HEAD` et à la tête `f4cb8e523` que K12 a lue
+est identique sur les 7 392 cellules, zéro transition.** Comparer deux versions
+du registre ne pouvait donc rien montrer. Les deux relevés que j'ai vraiment
+opposés sont **le registre figé** contre **les 28 fichiers de preuve
+d'aujourd'hui** — K12 en avait lu **21 / 6 773**, j'en ai **28 / 6 783**, donc
+le relevé a bougé, et l'appariement se fait **par l'identifiant du geste, jamais
+par le numéro de ligne.**
+
+> **LA FORME EXISTE PEUT-ÊTRE, MAIS PAS DANS MES RELEVÉS.** Le cas
+> `lohnexport.js` que COORD décrit — AUDIT `NICHT_SPIELBAR` + IDEMPOTENCE PASS
+> dans trois preuves, puis AUDIT PASS + IDEMPOTENCE FAIL — vient donc de relevés
+> que je ne détiens pas. **Je rends le zéro avec son lecteur prouvé, et je
+> n'invente pas la cause de ce que je ne vois pas.**
+
+---
+
+## LES 466 CELLULES DE K12 — **couvertes en entier, et les 223 sans lot n'ont aucun défaut d'app**
+
+| | mesuré |
+|---|---|
+| cellules FAIL du relevé de K12 | **466** (297 portes) |
+| … dont le geste **est** dans ma file | **466 sur 466** |
+| … dont le geste porte un **FAIL non rangé** | **0** |
+
+**Les 466 ne demandent donc aucun tri neuf** : elles vivent déjà dans mes 2 579
+gestes, toutes rangées.
+
+**ET LA QUESTION QUE K12 LAISSAIT OUVERTE A UNE RÉPONSE.** Son relevé porte
+**223 cellules sans lot** (`lotEmpfohlen: ""`, motif « *module absent du partage
+du §3 — propriétaire à signer par la coordination* »). Mesuré sur ma file :
+
+> **AUCUN DES 223 GESTES NE PORTE UN SEUL DÉFAUT D'APP.** Les 223 sont absents
+> de `BEFUNDE-M4-PART-D-APP.jsonl` en entier.
+
+Leurs causes, telles que ma file les nomme — **toutes instrument, registre ou
+Drehbuch** :
+
+| cause | cellules |
+|---|---|
+| `D-CONTROLE-SUR-REFUS` | 80 |
+| `D-LECTURE-NEGATION` | 67 |
+| `D-CONTROLE-INJOUABLE` | 66 |
+| `D-APPEL-PAR-OBJET` | 57 |
+| `D-AUDIT-LIBELLE` | 47 |
+| `D-LECTURE-SUITE-DU-REFUS` · `D-REGISTRE-M2` | 40 · 40 |
+| `D-IDEM-CREATION` | 35 |
+| `D-DREHBUCH-ENTREE-REFUSEE` | 20 |
+| (puis `D-VERSION-PERIMEE` 13, `D-DREHBUCH-REFUS-ATTENDU-SANS-CAUSE` 10, `D-IDEM-PATRON` 9, `D-MOT-D-ETAT` 7, `D-CONTROLE-SANS-ECRITURE` 7) | |
+
+*(Les comptes sont ceux des défauts portés par les gestes de ces 223 cellules ;
+un geste peut en porter plusieurs.)* **Il n'y a donc pas de propriétaire d'app à
+signer pour ces 223 : il n'y a pas de défaut d'app à attribuer.**
