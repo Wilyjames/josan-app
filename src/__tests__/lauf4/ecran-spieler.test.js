@@ -17,7 +17,8 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { Spieler, tagSpielen, gestenFilter, gesteBezeugt } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { Spieler, tagSpielen, gestenFilter, gesteBezeugt, geisterAvis, statutVonUrsache, webcryptoBefund } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { klasseVon } from "../../../scripts/v10/lauf4/ecran/ursache.mjs";
 import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
@@ -192,6 +193,61 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     expect(r.statut).toBe("ANKER_OK");
     expect(b.api).toEqual([]);
     expect(r.verbot.basis).toMatchObject({ art: "trocken", anfrage: { methode: "PATCH" } });
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑤ bis le monde qui perd ses avis ne rend pas un contrôle NOTIFICATION vert", () => {
+    // 15.10.2026, sur le relevé de la fenêtre M4 : le journal du module des avis
+    // crie « [notif] ohne Empfänger: » avec un `typ` VIDE — 0 le 26.11, puis
+    // 4 527, 5 037, 5 088, 5 166 et 7 187 selon le jour. Le code dit lui-même
+    // pourquoi c'est le pire cas (notifications/repository.js:1339) : « ne lève
+    // aucune erreur : elle est simplement livrée à personne. […] tout paraît
+    // fonctionner. » Mon bloc des sept jours porte 86 gestes à contrôle
+    // NOTIFICATION, donc 86 verdicts qu'un monde bavard fausserait en silence.
+    const notizen = [{ text: "[notif] ohne Empfänger: " }, { text: "[notif] ohne Empfänger: " }];
+    const avec = geisterAvis({ kontrollen: ["NOTIFICATION"] }, notizen);
+    expect(avec.anzahl).toBe(2);
+    expect(avec.fehler).toMatchObject({ ursache: "welt", klasse: "M" });
+    expect(avec.fehler.grund).toMatch(/livre des avis à personne/);
+    // la cause est BLOQUANTE : un doute sur le monde n'est pas un écart de valeur
+    expect(statutVonUrsache("welt")).toBe("BLOCKED");
+    expect(klasseVon("welt")).toBe("M");
+
+    // LA LOI EST ÉTROITE EXPRÈS : un avis perdu ne fausse pas un geste qui ne
+    // prouve rien sur les avis. Il est COMPTÉ quand même, pour que personne
+    // n'ait à me croire sur parole.
+    const sans = geisterAvis({ kontrollen: ["IDEMPOTENCE"] }, notizen);
+    expect(sans).toMatchObject({ anzahl: 2, fehler: null });
+    // et un monde muet ne reproche rien
+    expect(geisterAvis({ kontrollen: ["NOTIFICATION"] }, [])).toMatchObject({ anzahl: 0, fehler: null });
+    // une autre ligne du même journal n'est pas celle-là : « unbekannter
+    // Empfänger » nomme SON adresse, et ce n'est pas le même défaut
+    expect(geisterAvis({ kontrollen: ["NOTIFICATION"] }, [{ text: "[notif] unbekannter Empfänger „dispo:Teamleiter\"" }]))
+      .toMatchObject({ anzahl: 0, fehler: null });
+  });
+
+  it("⑤ ter le témoin WebCrypto : un `null` ne reproche rien, un `false` arrête le geste", async () => {
+    // La méthode de D1, et sa phrase est la règle : « une garde désarmée passe
+    // aussi bien qu'une garde qui tient ». Sans `crypto.subtle`, l'empreinte de
+    // l'app vaut `null`, `null` ne se compare à rien, et la porte dépose comme
+    // avant : le danger n'est pas un faux vert sur un refus, c'est un FAUX
+    // ACQUIS — un « ok » obtenu parce que la garde dormait. Et le piège est
+    // chez moi : `crypto.subtle` n'existe que dans un contexte sûr, et je joue
+    // sur `http://lauf4.staging.localhost:4609`.
+    expect(await webcryptoBefund({ evaluate: async () => true })).toBe(true);
+    expect(await webcryptoBefund({ evaluate: async () => false })).toBe(false);
+    // une page qui ne sait pas répondre ne dit NI oui NI non : null, et le
+    // joueur ne lui reproche rien
+    expect(await webcryptoBefund({ evaluate: async () => undefined })).toBe(null);
+    expect(await webcryptoBefund({ evaluate: async () => { throw new Error("page morte"); } })).toBe(null);
+
+    // ET LA DOUBLURE PORTE LE MÊME OBJET QUE CHROME : elle répondait non, donc
+    // elle prétendait être un navigateur sans WebCrypto — ce qu'aucun
+    // navigateur du jeu n'est. Un bac à sable qui mentirait ainsi apprendrait
+    // au joueur à se méfier d'un monde sain.
+    const b = buehne({ szenen: szenen() });
+    const e = await b.spieler.eintrag("p-rolle-einsatzleiter");
+    expect(await webcryptoBefund(e.page)).toBe(true);
     await b.spieler.pool.alleSchliessen();
   });
 

@@ -21,7 +21,23 @@
 
 export const URSACHEN = Object.freeze(["sitzung", "schirm", "schicht", "objekt", "wert"]);
 
-const KLASSE = { sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", objekt: "M", wert: "ecart" };
+// 15.10.2026 · `welt` N'EST PAS DANS `URSACHEN`, ET C'EST VOULU : cette liste
+// est l'ORDRE DE LA CASCADE que `ursacheBenennen` descend à partir du relevé de
+// la page, et le monde ne se lit pas dans un relevé de page. `welt` est une
+// cause que le joueur POSE lui-même ; elle n'a besoin que de sa classe. Mon
+// premier jet l'avait mise dans la liste et le banc de `ursache` l'a refusée en
+// nommant l'ordre — il avait raison, et la cascade reste ce qu'elle décrit.
+//
+// `welt` — LE MONDE A PARLÉ PENDANT LE GESTE, ET IL A DIT QUELQUE
+// CHOSE QUI RETIRE SA VALEUR AU VERDICT. Né du relevé de la fenêtre M4 : le
+// journal du module des avis crie `[notif] ohne Empfänger:` par MILLIERS selon
+// le jour (0 le 26.11, puis 4 527 à 7 187), avec un `typ` vide. Le code le dit
+// lui-même à `notifications/repository.js:1339` : « ne lève aucune erreur :
+// elle est simplement livrée à personne. C'est le PIRE CAS, parce que tout
+// paraît fonctionner. » Un geste dont le contrôle est NOTIFICATION ne peut pas
+// être vert dans un monde qui perd ses avis en silence — et sa classe est M,
+// comme `objekt` : ce n'est pas l'instrument qui faute, c'est le monde.
+const KLASSE = { sitzung: "I", schirm: "I", schicht: "I", rezept: "I", nach: "I", objekt: "M", welt: "M", wert: "ecart" };
 
 /**
  * La cause d'un échec, à partir du relevé de la page (voir `befundQuelle`).

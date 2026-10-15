@@ -55,7 +55,7 @@ import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, servierteP
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
-const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto"]);
+const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto", "welt"]);
 export const statutVonUrsache = (u) => (BLOCKIEREND.has(u) ? "BLOCKED" : "FAIL");
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -101,6 +101,68 @@ const warten = (ms) => new Promise((r) => setTimeout(r, ms));
  * sur une supposition.
  * PURE.
  */
+/**
+ * LE TÉMOIN WEBCRYPTO, posé dans la page et jamais supposé (méthode de D1, et
+ * sa phrase est la règle : « une garde désarmée passe aussi bien qu'une garde
+ * qui tient »).
+ *
+ * POURQUOI ICI. L'app calcule des empreintes dans le navigateur ; sans
+ * `crypto.subtle` l'empreinte vaut `null`, « et `null` ne se compare à rien :
+ * la porte dépose comme avant ». Une garde désarmée ne rougit pas — elle
+ * ACCEPTE —, donc le danger n'est pas un faux vert sur un refus mais un FAUX
+ * ACQUIS : un « ok » obtenu parce que la garde dormait, et il ne laisse aucune
+ * question à poser.
+ *
+ * ET LE PIÈGE EST PRÉCISÉMENT CHEZ MOI : `crypto.subtle` n'existe QUE dans un
+ * contexte sûr, et mon adresse de jeu est `http://lauf4.staging.localhost:4609`.
+ * Les sous-domaines de `localhost` sont tenus pour sûrs par Chrome, donc le
+ * témoin devrait dire oui — mais c'est exactement le genre de « devrait » qui
+ * se mesure au lieu de se croire.
+ *
+ * Rend `true`, `false`, ou `null` quand la page ne sait pas répondre (la
+ * doublure, par exemple) : un `null` ne reproche rien, seul un `false` parle.
+ */
+export async function webcryptoBefund(page) {
+  try {
+    const r = await page.evaluate(() => !!(typeof crypto !== "undefined" && crypto && crypto.subtle));
+    return typeof r === "boolean" ? r : null;
+  } catch { return null; }
+}
+
+/** Les lignes du journal qui disent qu'un avis n'a atteint personne. */
+export const AVIS_OHNE = /\[notif\] ohne Empf/;
+
+/**
+ * LE MONDE A-T-IL PERDU DES AVIS PENDANT CE GESTE ? (15.10.2026, sur le relevé
+ * de la fenêtre M4.) Le module des avis crie `[notif] ohne Empfänger:` quand
+ * `n.an` est absent — `notifications/repository.js:1344` — et le code dit
+ * pourquoi c'est le pire cas : « elle est simplement livrée à personne […]
+ * tout paraît fonctionner ». M4 en a compté 0 le 26.11 puis 4 527, 5 037,
+ * 5 088, 5 166 et 7 187 selon le jour : une ACCUMULATION, pas un état.
+ *
+ * LA LOI, et elle est étroite exprès : un geste dont le contrôle est
+ * NOTIFICATION ne peut pas rendre un vert muet dans un monde qui perd ses avis
+ * pendant qu'il joue. Les autres gestes ne sont pas touchés — un avis perdu ne
+ * fausse pas un geste qui ne prouve rien sur les avis — mais le COMPTE est
+ * porté par toutes les lignes, pour que personne n'ait à me croire.
+ * Mesuré sur mon bloc des sept jours : 86 gestes portent ce contrôle (1 486
+ * sur la fenêtre), et 85 lisent un écran d'avis.
+ */
+export function geisterAvis(geste, notizen = []) {
+  const avis = (notizen || []).filter((n) => AVIS_OHNE.test(String((n && n.text) || n)));
+  if (!avis.length) return { anzahl: 0, fehler: null };
+  const prueft = ((geste && geste.kontrollen) || []).some((k) => /NOTIF/i.test(String(k)));
+  if (!prueft) return { anzahl: avis.length, fehler: null };
+  return {
+    anzahl: avis.length,
+    fehler: {
+      ursache: "welt", klasse: klasseVon("welt"),
+      grund: `le monde a perdu ${avis.length} avis pendant ce geste (« [notif] ohne Empfänger », notifications/repository.js:1344)`
+        + " : un contrôle NOTIFICATION ne se prouve pas dans un monde qui livre des avis à personne",
+    },
+  };
+}
+
 export function gesteBezeugt(geste, { schritte = null, schreibungen = null, trocken = false } = {}) {
   const g = geste || {};
   if (trocken) return { ok: true, art: "blanc", grund: "jeu à blanc : rien n'est touché, et son vert est ANKER_OK" };
@@ -170,6 +232,7 @@ export class Spieler {
     // bloqué : le service worker fait partie de l'app qu'on mesure.
     this.kontextOpts = trocken ? { serviceWorkers: "block" } : {};
     this.netzHalt = null;                   // la raison pour laquelle le jeu à blanc a refusé de démarrer
+    this.kryptoHalt = null;                 // et celle pour laquelle un contexte sans WebCrypto n'est pas jouable
     this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k), kontextOpts: this.kontextOpts });
   }
 
@@ -178,7 +241,16 @@ export class Spieler {
     await context.addInitScript(ZAEHLER_QUELLE);
     await context.addInitScript(TOAST_QUELLE);
     await context.addInitScript(uhrQuelle(versatzFuer(this.uhr || `${new Date().toISOString().slice(0, 10)}T06:00`)));
-    context.__lauf4 = { konto, schreibungen: [], apikey: null, chunk: false, garde: false };
+    context.__lauf4 = { konto, schreibungen: [], notizen: [], apikey: null, chunk: false, garde: false };
+    // LE JOURNAL DU MONDE, écouté pour UNE phrase et comptée sous le geste en
+    // cours : « [notif] ohne Empfänger ». Rien d'autre n'est gardé — un journal
+    // entier porterait des valeurs, et ce n'est pas à moi de les écrire.
+    context.on("console", (msg) => {
+      try {
+        const t = typeof msg === "string" ? msg : (msg && typeof msg.text === "function" ? msg.text() : String((msg && msg.text) || ""));
+        if (AVIS_OHNE.test(t)) context.__lauf4.notizen.push({ text: t.slice(0, 120), geste: (this.imGange || {}).id || null });
+      } catch { /* message illisible : ignoré */ }
+    });
     // À BLANC, LA GARDE EST SUR LE RÉSEAU (mesure du lot M3, 12.10) : l'app
     // rejoue d'elle-même des écritures en se chargeant, que nul clic n'a
     // demandées. On les arrête du côté du navigateur, et on les compte.
@@ -253,6 +325,17 @@ export class Spieler {
       const a = await ankommen(e.page, this.basis, "/", { timeoutMs: this.ersteMs });
       if (!a.ok) return a;
       e.angekommen = true;
+      // LE TÉMOIN WEBCRYPTO, une fois par contexte, à l'arrivée. Un `false`
+      // arrête le geste au lieu de laisser passer un faux acquis : je ne sais
+      // PAS énumérer les portes dont l'empreinte décide, donc je ne peux pas
+      // trier les verdicts qu'il fausserait — et un doute qu'on ne peut pas
+      // borner se dit au lieu de se jouer.
+      e.webcrypto = await webcryptoBefund(e.page);
+      if (e.webcrypto === false) {
+        this.kryptoHalt = "la page n'a pas `crypto.subtle` : sans WebCrypto l'empreinte de l'app vaut `null`,"
+          + " `null` ne se compare à rien, et la porte dépose comme avant — tout « ok » obtenu ici serait un FAUX ACQUIS";
+        return { ok: false, ursache: "welt", grund: this.kryptoHalt };
+      }
     }
     const u = await uhrSetzen(e.page, g.uhr);
     if (!u || !u.ok) return { ok: false, ursache: "sitzung", grund: (u && u.grund) || "l'horloge n'a pas pu être posée" };
@@ -575,6 +658,7 @@ export class Spieler {
     try { e = kameraFolien(g) && !this.trocken ? await this.kameraOeffnen(g, konto) : await this.eintrag(konto); }
     catch (err) { return fertig({ statut: "BLOCKED", ursache: err.ursache || "sitzung", klasse: klasseVon(err.ursache || "sitzung"), grund: err.message }); }
     this.schreibungenEinsammeln();      // ce qui précède ce geste ne lui appartient pas
+    this.notizenEinsammeln();           // et les avis perdus d'avant non plus
 
     const assertions = [];
     let lu = null, verbot = null, aktionsFehler = null, aktionsGelesen = [];
@@ -641,6 +725,12 @@ export class Spieler {
     const bezeugt = gesteBezeugt(g, { schritte, schreibungen, trocken: this.trocken });
     if (!aktionsFehler && !this.trocken && !bezeugt.ok)
       aktionsFehler = { ursache: "rezept", klasse: "I", grund: bezeugt.grund };
+    // ET LE MONDE : un contrôle NOTIFICATION ne se prouve pas dans un monde qui
+    // perd ses avis pendant qu'on joue. Le compte est porté par TOUTES les
+    // lignes, la faute seulement par celles qui prouvent quelque chose sur les
+    // avis (`geisterAvis`).
+    const avis = geisterAvis(g, this.notizenEinsammeln());
+    if (!aktionsFehler && !this.trocken && avis.fehler) aktionsFehler = avis.fehler;
     let statut;
     if (this.trocken) statut = aktionsFehler ? (aktionsFehler.ursache === "objekt" ? "ANKER_FEHLT" : "BLOCKED") : "ANKER_OK";
     else statut = aktionsFehler ? (aktionsFehler.statut || statutVonUrsache(aktionsFehler.ursache)) : "PASS";
@@ -650,6 +740,7 @@ export class Spieler {
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
       bezeugt: { art: bezeugt.art, grund: bezeugt.grund },
+      avis_ohne_empfaenger: avis.anzahl, webcrypto: e && "webcrypto" in e ? e.webcrypto : null,
       ...this.blindErklaeren(g),
     });
   }
@@ -673,6 +764,16 @@ export class Spieler {
   }
 
   /** Les écritures vues vers la base pendant le geste, tous contextes confondus (méthode et chemin seulement). */
+  /** Les avis perdus notés depuis le dernier geste, puis remis à zéro. */
+  notizenEinsammeln() {
+    const out = [];
+    for (const p of [...this.pool.offen.values()]) {
+      const n = (p.context.__lauf4 || {}).notizen;
+      if (n && n.length) { out.push(...n.map((x) => ({ konto: p.konto, ...x }))); n.length = 0; }
+    }
+    return out;
+  }
+
   schreibungenEinsammeln() {
     const out = this.sonderSchreibungen || [];
     this.sonderSchreibungen = [];

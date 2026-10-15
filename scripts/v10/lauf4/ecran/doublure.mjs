@@ -241,6 +241,14 @@ export class FakePage {
     sandbox.__JOSAN_WELT__ = Object.freeze({ umgebung: "staging", projekt: this.szene.projekt });
     sandbox.location = { get pathname() { return page.pfad; }, get search() { return ""; }, get href() { return page.url(); } };
     sandbox.history = { pushState: (_s, _t, url) => { page.pfad = String(url).split("?")[0]; }, replaceState: (_s, _t, url) => { page.pfad = String(url).split("?")[0]; } };
+    // 15.10.2026 · WEBCRYPTO DANS LE BAC À SABLE. Le joueur pose un témoin
+    // `crypto.subtle` à l'arrivée (méthode de D1 : « une garde désarmée passe
+    // aussi bien qu'une garde qui tient »), et la doublure répondait NON — elle
+    // prétendait donc être un navigateur sans WebCrypto, ce qu'aucun navigateur
+    // du jeu n'est. Un bac à sable qui mentirait ainsi apprendrait au joueur à
+    // se méfier d'un monde sain. Elle porte donc le même objet que Chrome, et
+    // c'est le `crypto` de Node qui le lui prête.
+    sandbox.crypto = globalThis.crypto;
     this.vmCtx = vm.createContext(sandbox);
     vm.runInContext("var window = this; var self = this;", this.vmCtx);
     // Les écouteurs posés sur window par l'app : la doublure retient le pointerdown (la présence).
