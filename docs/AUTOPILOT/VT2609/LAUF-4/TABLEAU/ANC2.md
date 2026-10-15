@@ -761,3 +761,93 @@ coûte un nom au lieu de trois.**
 **ÉTAT, inchangé :** 35 ancres, 8 fichiers · 17 dans `App.jsx`, `17 17`, décalage nul ·
 `eslint` 0 · **JETON RENDU**, 62 poses sur 24 endroits en attente. Rien d'autre n'est de ma
 main.
+
+---
+
+## PUSH 16 — LA CLAUSE ⑬, ET UNE DÉCOUVERTE QUI LA DÉPASSE
+
+COORD m'écrit de laisser rouge la clause ⑬ de `src/__tests__/lauf4/leser-anker-poser.test.js`
+et de ne pas régénérer `ANKER-APP-A-POSER.md`. **J'obéis, et j'ai mesuré avant d'enregistrer.**
+Deux raisons indépendantes, et c'est ce qui compte : son raisonnement est juste, ET cet
+artefact n'est pas un fichier de mon paquet — ma propre règle me l'interdisait déjà sans elle.
+
+### ① SON MÉCANISME EST EXACT, VÉRIFIÉ CHEZ MOI
+
+| mesure | valeur |
+|---|---|
+| clause ⑬ sur ma branche (avant recalage) | **ROUGE**, 20/21 vertes |
+| clause ⑬ au socle `bc1a2bbbe`, arbre de travail détaché | **VERTE, 21/21** |
+| artefact sur ma branche | littéral **2 170** · **k16 46** |
+| extraction fraîche de mon arbre | littéral **2 185** · **k16 51** |
+| artefact du socle `bc1a2bbbe` | littéral **2 313** · **k16 110** |
+
+**MON `k16` EST 51** (littéral 2 185), contre 46 sur l'artefact : **+5 k16, +15 littéraux**, et
+ce delta est exactement mes 17 poses — 15 littérales, 2 passées en prop (`mitarbeiter-fahrgemeinschaft`,
+`fuhrpark-qr-selfservice-ma`), qui ne comptent pas comme littéral. Son « 110 » est exact.
+
+**Et j'ai failli publier son diagnostic à l'envers.** J'ai d'abord cru que mon rouge venait du
+retard de ma branche. Faux : la clause ⑬ compare l'artefact de ma branche à l'arbre de ma
+branche, **tous deux au même point de branchement**. Le retard envers le nouveau socle
+n'entrait pas dans la comparaison. **COORD a raison : c'est ma pose qui rougissait.** Je l'ai
+re-dérivé avant d'écrire plutôt que de l'écrire avant de le dériver.
+
+**Une seule inexactitude, mineure :** « une ligne, un chiffre » — ce sont **deux lignes, deux
+chiffres** (littéral ET k16). Et sa mise en garde est plus forte qu'elle ne la formule :
+régénérer depuis ma branche aurait écrit **51 par-dessus 110**, soit **59 poses k16 effacées**,
+pas un cran d'arrondi.
+
+### ② CE QUI DÉPASSE LA CLAUSE : MA BRANCHE ÉTAIT HORS D'USAGE
+
+En vérifiant, j'ai trouvé plus grave que le rouge. **Le socle a bougé deux fois** sous moi —
+`c925412a2` → `bc1a2bbbe` (train 97, qui fait rentrer la production) :
+
+| mesure | valeur |
+|---|---|
+| mes commits hors du socle | **0** — ma branche était un **ancêtre strict** |
+| divergence socle ↔ ma tête | **394 fichiers**, 203 603 + / 179 263 − |
+| mes 17 ancres au socle | **17/17 présentes, chacune une fois** |
+| mes deux documents au socle | **octet pour octet** les miens (push 15 fondu) |
+| `App.jsx` | 21 986 → **22 050** lignes (`cdd7ae912`, urgence Lohnmanager du 15.10) |
+
+Tout mon travail est au socle. **Poser depuis cette branche aurait fait voyager une régression
+de 394 fichiers** — un risque sans rapport avec le rouge qu'on m'avait signalé, et que seule la
+vérification a montré. Je me suis recalée **en avance rapide** sur `bc1a2bbbe` : rien n'est
+perdu, rien n'est réécrit, aucun artefact régénéré, **et la clause ⑬ est repassée VERTE (21/21)
+d'elle-même**, sans qu'une seule ancre soit retirée.
+
+### ③ TOUTES MES COORDONNÉES SONT MORTES, ET LE DÉCALAGE N'EST PAS UNIFORME
+
+C'est le piège, et c'est une mesure :
+
+| zone | ancien | nouveau | décalage |
+|---|---|---|---|
+| Cockpit | 6 361 | 6 367 | **+6** |
+| PlanEdit matériel | 10 470 | 10 490 | **+20** |
+| Antraege | 13 429 | 13 458 | **+29** |
+| MaFahrgemeinschaft | 20 131 | 20 168 | **+37** |
+| MaPlan / MaAntraege | 20 990 | 21 054 | **+64** |
+
+**Une hypothèse « +64 partout » aurait été fausse pour neuf de mes onze éléments en attente.**
+Donc `RAPPORTS/ANC2-PLAN-APP-JSX.md` et le `lot2.txt` de mon brouillon ne sont plus posables
+tels quels : les lignes se re-résolvent au jeton, sur l'arbre du jour, jamais depuis un plan.
+
+**Ce qui rassure, en revanche :** l'urgence n'a ajouté que de la **logique** — les clefs
+d'idempotence `panneRufRef` et `anfrageRufRef` dans `MaFahrzeugPanel` — **aucun élément JSX
+neuf**. Mes éléments d'endroit survivent donc intacts ; seuls leurs numéros changent. Les
+doublons de « Fahrzeug anfragen » (20 393 / 20 398 / 20 409) préexistaient et étaient déjà
+traités dans mon plan.
+
+### ④ LA LEÇON DE D2, QUE JE PRENDS SANS L'AVOIR PAYÉE
+
+« Une pose se valide SUR LE DOSSIER, pas sur les bancs qu'on croit concernés. » C'est ma propre
+leçon n467 et je la tenais déjà — le dossier complet (2287 fichiers) est ce qui m'a fait trouver
+S53 ③ et S37 ⑤. Ce que D2 y ajoute et que je n'avais pas : **l'artefact d'aval n'est jamais dans
+la liste qu'on devine.** Deux courses vraies, une conclusion fausse — le défaut n'était pas la
+mesure, c'était le périmètre. Je le note comme une classe de consommateur de plus.
+
+**ÉTAT :** 35 ancres, 8 fichiers · 17 dans `App.jsx`, **toutes vérifiées présentes au socle** ·
+clause ⑬ **verte** après recalage, sans régénération · **JETON TOUJOURS RENDU** — je n'ai posé
+aucune ancre dans ce push, qui ne touche que mes deux documents. 62 poses sur 24 endroits
+attendent, **coordonnées à re-résoudre au jeton**.
+
+**RENDU `l4c-anc2`, push 16 en avance rapide au-dessus du socle `bc1a2bbbe`.**

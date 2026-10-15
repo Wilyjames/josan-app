@@ -1415,3 +1415,128 @@ rejoué chez moi sur le fichier entier. Les quatre artefacts que la suite rééc
 `flex-zeilen.json`) sont **rendus au socle**.
 
 **Reste du monolithe : 62 poses sur 24 endroits** (79 − 17), dans l'ordre du plan.
+
+---
+
+# §8 · LA CLAUSE ⑬, LE RECALAGE, ET POURQUOI UN PLAN NE SE POSE PAS
+
+## 8.1 · Ce que COORD demandait, et ce que la mesure a dit
+
+Consigne reçue : laisser rouge la clause ⑬ de `src/__tests__/lauf4/leser-anker-poser.test.js`,
+ne pas régénérer `ANKER-APP-A-POSER.md`, déclarer le rouge avec mon `k16`.
+
+La clause, lue dans le banc (`:183`) :
+
+```js
+it("⑬ l'artefact sur disque est au niveau de son générateur", () => {
+  expect(existsSync(ZIEL), `artefact absent : ${ZIEL}`).toBe(true);
+  const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
+  const r = extraktion(tabellen, quellenBaum());
+  expect(readFileSync(ZIEL, "utf8"), "l'extraction a bougé sans être régénérée").toBe(r.markdown);
+});
+```
+
+Elle compare l'artefact **sur disque** au markdown **régénéré depuis l'arbre source**, octet pour
+octet. `quellenBaum()` lisant `src/`, toute pose déplace le second terme sans toucher le premier.
+
+| mesure | valeur | comment |
+|---|---|---|
+| ⑬ sur ma branche `b75a81bd1` | **ROUGE** (20/21) | `npx vitest run` sur le fichier |
+| ⑬ au socle `bc1a2bbbe` | **VERTE (21/21)** | arbre de travail détaché, `node_modules` lié |
+| artefact de ma branche | littéral 2 170 · **k16 46** | `ANKER-APP-A-POSER.md:36-37` |
+| extraction fraîche, mon arbre | littéral 2 185 · **k16 51** | terme « Expected » du diff |
+| artefact du socle `bc1a2bbbe` | littéral 2 313 · **k16 110** | `git show bc1a2bbbe:…` |
+
+**`k16` déclaré : 51.** Le delta à l'artefact — **+15 littéraux, +5 k16** — est exactement mes
+17 poses : 15 portent un `data-anker` littéral, 2 passent par la prop `anker`
+(`mitarbeiter-fahrgemeinschaft` à `App.jsx:20131`, `fuhrpark-qr-selfservice-ma` à `:20315`,
+numérotation d'avant recalage) et ne comptent donc pas comme littéral. Le compte est cohérent
+au nom près, ce qui est la seule façon de savoir qu'on n'a pas déclaré un chiffre au hasard.
+
+## 8.2 · Un diagnostic que j'ai failli publier à l'envers
+
+Ma première lecture a été que le rouge venait du **retard** de ma branche. Elle était fausse, et
+c'est la clause elle-même qui le dit : ses deux termes sont l'artefact **de ma branche** et
+l'arbre **de ma branche**, pris au même point de branchement. Le socle plus récent n'entre pas
+dans la comparaison. **La phrase de COORD — « le retard de branche n'est pas la cause : ta pose
+l'est » — est juste**, et c'est mon premier mouvement qui était faux.
+
+Je l'écris parce que l'erreur a été attrapée **avant** publication, en re-dérivant quels deux
+objets la clause confronte, et non après coup. Une inexactitude reste, mineure : « une ligne, un
+chiffre » décrit **deux** lignes et **deux** chiffres (littéral et k16).
+
+**Et sa mise en garde est plus forte qu'elle ne la formule.** Régénérer depuis ma branche aurait
+écrit **51 par-dessus 110** : **59 poses k16 effacées**, dans le fichier d'un autre lot. J'obéis
+— pour sa raison, et pour une raison qui ne dépend pas d'elle : *cet artefact n'appartient pas à
+mon paquet*, et « deux lots n'écrivent jamais le même fichier » me l'interdisait déjà.
+
+## 8.3 · Le vrai danger, que le rouge cachait
+
+En vérifiant la consigne j'ai trouvé autre chose, et de plus lourd.
+
+| mesure | valeur |
+|---|---|
+| socle | `c925412a2` → **`bc1a2bbbe`** (train 97) |
+| `git merge-base --is-ancestor b75a81bd1 bc1a2bbbe` | **0** (contenue) |
+| `git rev-list --count bc1a2bbbe..b75a81bd1` | **0** commit à moi hors socle |
+| `git diff --stat bc1a2bbbe b75a81bd1` | **394 fichiers**, 203 603 + / 179 263 − |
+| mes 17 ancres dans `bc1a2bbbe:src/legacy/App.jsx` | **17/17, chacune une fois** |
+| mes deux documents | blobs **identiques** à ceux du socle (push 15 fondu) |
+
+Tout mon travail est au socle, mes documents compris. Ma branche n'était donc pas « un peu en
+retard » : elle était **hors d'usage**, et poser depuis elle aurait fait voyager une régression
+de 394 fichiers — dont l'urgence Lohnmanager. **Ce risque-là n'était pas dans la consigne ; il
+n'apparaît qu'en allant vérifier la consigne.**
+
+Recalage : `git merge --ff-only bc1a2bbbe`, **avance rapide**, aucune réécriture (ma branche
+étant ancêtre strict, aucun `--force` n'était même nécessaire). Résultat : **la clause ⑬ est
+repassée verte (21/21) d'elle-même**, sans régénérer l'artefact et sans retirer une ancre. Le
+rouge se soigne donc par le train, exactement comme COORD l'annonce ; il ne se soigne jamais en
+écrivant un chiffre.
+
+## 8.4 · Pourquoi un plan ne se pose pas : le décalage n'est pas uniforme
+
+`App.jsx` passe de 21 986 à **22 050** lignes (`cdd7ae912`, +97/−33). Le piège est que le
+décalage **s'accumule** :
+
+| zone | avant | après | décalage |
+|---|---|---|---|
+| `Cockpit` | 6 361 | 6 367 | +6 |
+| `PlanEdit`, chip matériel | 10 470 | 10 490 | +20 |
+| `Antraege`, rangée | 13 429 | 13 458 | +29 |
+| `MaterialView` | 15 435 | 15 464 | +29 |
+| `MaFahrgemeinschaftPanel` | 20 131 | 20 168 | +37 |
+| `MaPlan` / `MaAntraege` | 20 990 | 21 054 | +64 |
+
+**Une correction « +64 » appliquée au plan aurait été fausse pour neuf des onze éléments en
+attente.** `RAPPORTS/ANC2-PLAN-APP-JSX.md` et le `lot2.txt` du brouillon gardent leur **ordre**
+et leur **choix d'éléments**, mais leurs **lignes sont mortes** : elles se re-résolvent au jeton,
+sur l'arbre du jour. C'est d'ailleurs pourquoi `poseapp.py` apparie sur un **texte unique** et
+refuse tout changement du nombre de lignes, et non sur un numéro — un numéro vieillit, un texte
+unique ne vieillit pas.
+
+**Ce que l'urgence n'a pas cassé :** elle n'ajoute que de la logique — les clefs d'idempotence
+`panneRufRef` (`src/legacy/App.jsx:20310`) et `anfrageRufRef` (`:20359`) — et **aucun
+élément JSX neuf**. Mes cibles d'endroit 9 sont intactes. Les trois « Fahrzeug anfragen »
+(20 393 bouton, 20 398 bouton, 20 409 titre de boîte) préexistaient et mon plan les distinguait
+déjà ; ce n'est pas une ambiguïté née de l'urgence.
+
+## 8.5 · La leçon de méthode, et ce qu'elle ajoute vraiment
+
+COORD relaie de D2 : « une pose se valide SUR LE DOSSIER, pas sur les bancs qu'on croit
+concernés ». Je tenais déjà la première moitié — c'est ma leçon n467, et c'est le dossier complet
+(2287 fichiers, 32106 tests) qui m'a fait trouver S53 ③ et S37 ⑤, que nul sous-ensemble deviné
+n'aurait montrés.
+
+Ce que le cas de D2 ajoute, et que je n'avais pas formulé : **l'artefact d'aval n'est jamais dans
+la liste qu'on devine.** Ses deux courses étaient vraies et sa conclusion fausse — le défaut
+n'était ni la mesure ni l'outil, c'était le **périmètre**. C'est une cinquième classe de
+consommateur d'une ancre, après les citations du Drehbuch, le relevé de `src/`, les bancs et le
+catalogue de gabarits : **les artefacts engendrés depuis l'arbre**, qui bougent quand on pose et
+que personne ne pense à courir.
+
+**Et son corollaire, qui est la vraie règle :** un artefact n'est cohérent qu'à la tête depuis
+laquelle il a été engendré. La cohérence se vérifie **au train**, jamais sur une branche de lot.
+
+**Reste du monolithe : 62 poses sur 24 endroits** (79 − 17), dans l'ordre du plan, **lignes à
+re-résoudre**, et **sans jeton**.
