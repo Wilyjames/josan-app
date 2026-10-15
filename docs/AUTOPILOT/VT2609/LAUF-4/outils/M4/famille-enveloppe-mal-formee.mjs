@@ -29,6 +29,23 @@ const iJson = args.indexOf('--json');
 const SORTIE = iJson >= 0 ? args[iJson + 1] : null;
 const DOSSIER = (iJson === 0 ? null : args[0]) || path.join(import.meta.dirname, '..', '..');
 
+/**
+ * LA LISTE DÉCLARÉE — celle que mes rapports citent. **Elle ne décide de rien** :
+ * l'outil REDÉRIVE la famille de `FAKTEN` et **ROUGIT** si les deux divergent.
+ * K12 a câblé cette garde avant moi (sa garde ⑳) et sa raison est meilleure que
+ * mon impression : **la différence entre un instrument et un rapport est qu'un
+ * instrument REFUSE.** Une liste écrite à la main est ce qui a causé mon 36.
+ */
+export const DECLAREE = Object.freeze([
+  'notationRepository.regelnZuruecksetzen',
+  'notificationsRepository.markAlleGelesen',
+  'notificationsRepository.sende',
+  'notificationsRepository.sendeAlle',
+  'notificationsRepository.zurueckziehen',
+  'notificationsRepository.zurueckziehenAlle',
+  'verwaltungRepository.psaBestellungLiefern',
+]);
+
 /** Clefs que le banc ajoute pour se mesurer : jamais une charge de la porte. */
 const MESURE = new Set(['basis', '_zweitesOnglet']);
 
@@ -140,5 +157,20 @@ function main() {
   for (const r of kontrolle.filter((x) => x.verdict === 'PASS').sort((a, b) => a.id.localeCompare(b.id)))
     console.log('   ' + r.id);
   if (SORTIE) { fs.writeFileSync(SORTIE, JSON.stringify(out, null, 1)); console.log('relevé écrit dans ' + SORTIE); }
+
+  // ---- LE ROUGE : la liste déclarée contre la liste redérivée ----------
+  const red = new Set(famille.map((x) => x.tor));
+  const dec = new Set(DECLAREE);
+  const enTrop = [...dec].filter((t) => !red.has(t));
+  const manquantes = [...red].filter((t) => !dec.has(t));
+  if (enTrop.length || manquantes.length) {
+    console.log('\n*** ROUGE — LA LISTE DÉCLARÉE A DÉRIVÉ DE LA SOURCE ***');
+    for (const t of enTrop) console.log('   déclarée et NON redérivée : ' + t);
+    for (const t of manquantes) console.log('   redérivée et NON déclarée : ' + t);
+    console.log('Corrige DECLAREE dans cet outil, et les rapports qui la citent.');
+    process.exitCode = 1;
+    return;
+  }
+  console.log('\nVERT — la liste déclarée est exactement la liste redérivée (' + red.size + ' portes).');
 }
 if (import.meta.filename === process.argv[1]) main();
