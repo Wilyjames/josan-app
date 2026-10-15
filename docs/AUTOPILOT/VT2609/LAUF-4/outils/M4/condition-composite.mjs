@@ -44,6 +44,38 @@
 //    FAÇADE a bougé                       → PORTE BOUGÉE, sans discussion
 //    non mesurable                        → dit, jamais deviné
 //
+//  LE COÛT, PARCE QU'UNE PAIRE A NOMMÉ LA FORME AVANT DE ME LA MONTRER.
+//  D2 s'est appliqué la règle à elle-même d'abord : « pas une clause fausse,
+//  une clause qui paie trois fois la même mesure » — elle a coupé son banc de
+//  47,5 s à 19,4 s (−68 %) en partageant UNE exécution au lieu de trois
+//  identiques, 22 assertions sur 22 gardées. Je l'ai cherchée chez moi avec un
+//  `git` instrumenté (un shim qui journalise son argv et `exec` le vrai, donc
+//  l'outil tourne NON MODIFIÉ), et elle y était DEUX fois :
+//    ① LES CAS. Les quatre éveils partagent la MÊME porte au MÊME commit
+//       d'arrivée. `mesure(225584301, lohnexport.js, lohnExportRepository,
+//       hinterlegen)` tournait QUATRE fois pour rendre quatre fois les deux
+//       mêmes empreintes. Mesuré : `225584301:…/lohnexport.js` lu 5 fois,
+//       `…/bestaetigung/repository.js` 3 fois.
+//    ② LE RENDEMENT, et c'est la grosse. `indexe(avant)` et `indexe(apres)`
+//       lisaient `src` PAR CHEMIN. Entre les deux commits 94 fichiers
+//       changent sur ~3 100 : pour les ~97 % restants les deux lectures
+//       rendent LE MÊME BLOB, et je payais deux fois le parse et `korpusVon`
+//       sur un texte identique.
+//  LE REMÈDE EST MA PROPRE RÈGLE RETOURNÉE SUR MON COÛT : comparer le BLOB,
+//  jamais le chemin. Les mémos sont donc clefées par le blob — et le chemin
+//  reste dans la clef du parse parce que `repositoriesVon` le reçoit, et qu'un
+//  même blob à deux chemins ne doit pas partager son verdict.
+//
+//  CE QUE LE REMÈDE NE CHANGE PAS, ET C'EST DIT D'ABORD : AUCUN VERDICT. La
+//  mémo rend l'objet d'un calcul PUR DU TEXTE. Les cinq cas et les six nombres
+//  du rendement sont déclarés dans ce fichier, et il ROUGIT si l'un bouge.
+//  C'est la preuve, pas ma parole.
+//
+//  CE QUI N'EST PAS À MOI, DIT POUR CELLE QUI TIENT LA GARDE PARTAGÉE :
+//  `repositoriesVon` appelle `nacktAlle(zeilen)` en interne
+//  (`g8-bildschirm-je-tuer.mjs:197`) et ne le rend pas ; tout appelant qui a
+//  ensuite besoin de `nz` le REPAIE. Je ne touche pas ce fichier : je le nomme.
+//
 //  USAGE  node outils/M4/condition-composite.mjs
 //  EXIT   0 si chaque cas déclaré rend ce qui est publié ; 1 à la moindre
 //         dérive. Un instrument refuse.
@@ -55,8 +87,54 @@ import { korpusVon, hilfsObjekte, hilfsFunktionen } from "../../../../../../scri
 import { entree, entreeDisque, poser } from "./herkunft.mjs";
 
 const RACINE = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
-const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8", cwd: RACINE, maxBuffer: 1 << 28 }); } catch { return null; } };
+let appelsGit = 0;   // compté et DÉCLARÉ : la paire est à révisions FIXES, donc déterministe.
+const git = (...a) => { appelsGit++; try { return execFileSync("git", a, { encoding: "utf8", cwd: RACINE, maxBuffer: 1 << 28 }); } catch { return null; } };
 const emp = (s) => createHash("sha256").update(String(s).replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
+
+// ── UNE LECTURE, UN PARSE, UNE FOIS PAR BLOB (voir « LE COÛT » en tête) ──
+// Deux mémos séparées, et cette séparation n'est pas de l'élégance : `indexe`
+// filtre sur `includes("Repository")` AVANT de parser, le recensement des
+// hôtes ne filtre pas. Une seule mémo mêlerait les deux et un hôte filtré
+// réapparaîtrait comme « sans porte ». La lecture, elle, est partagée par les
+// deux.
+const TEXTE = new Map();
+function texte(blob) {
+  if (TEXTE.has(blob)) return TEXTE.get(blob);
+  const t = git("cat-file", "-p", blob);
+  TEXTE.set(blob, t);
+  return t;
+}
+const PARSE = new Map();
+function parse(blob, datei, text) {
+  const cle = `${blob}\0${datei}`;
+  if (PARSE.has(cle)) return PARSE.get(cle);
+  let v = null;
+  try {
+    const repos = repositoriesVon(text, datei);
+    const zeilen = text.split("\n");
+    const nz = nacktAlle(zeilen);
+    v = { repos, zeilen, nz, ob: hilfsObjekte(zeilen, nz), fn: hilfsFunktionen(zeilen, nz) };
+  } catch { v = null; }
+  PARSE.set(cle, v);
+  return v;
+}
+const BLOBS = new Map();   // commit → Map(chemin → blob) pour `src/**/*.js(x)`
+function blobs(commit) {
+  if (BLOBS.has(commit)) return BLOBS.get(commit);
+  const m = new Map();
+  for (const l of (git("ls-tree", "-r", commit, "--", "src") || "").split("\n")) {
+    const mt = /^\d+ blob ([0-9a-f]{40})\t(.+)$/.exec(l);
+    if (mt && /\.jsx?$/.test(mt[2])) m.set(mt[2], mt[1]);
+  }
+  BLOBS.set(commit, m);
+  return m;
+}
+// L'arbre déjà lu quand il l'est ; sinon UN `rev-parse`, pas un arbre entier.
+function blobDe(commit, datei) {
+  if (BLOBS.has(commit)) { const b = BLOBS.get(commit).get(datei); if (b) return b; }
+  const r = git("rev-parse", `${commit}:${datei}`);
+  return r && /^[0-9a-f]{40}$/.test(r.trim()) ? r.trim() : null;
+}
 
 // ── LES CAS, DÉCLARÉS AVANT LA MESURE ────────────────────────
 // Les quatre éveils bornés dans `M4-EVEILS.md`, chacun avec SA paire de
@@ -77,16 +155,30 @@ const CAS = [
     avant: "b78be1761", apres: "225584301", attendu: "FAÇADE a bougé" },
 ];
 
+// Mémo par BLOB + porte : les quatre éveils partagent la même, et payaient
+// quatre fois. L'erreur « absent de <commit> » n'est PAS mémo-isée : elle
+// nomme le commit, et la mémo ne le connaît pas.
+const MESURES = new Map();
 function mesure(commit, datei, repoNom, nom) {
-  const text = git("show", `${commit}:${datei}`);
-  if (!text) return { err: `${datei} absent de ${commit}` };
-  const repos = repositoriesVon(text, datei);
+  const blob = blobDe(commit, datei);
+  if (!blob) return { err: `${datei} absent de ${commit}` };
+  const cle = `${blob}\0${datei}\0${repoNom}.${nom}`;
+  if (MESURES.has(cle)) return MESURES.get(cle);
+  const v = mesureBlob(blob, datei, repoNom, nom);
+  MESURES.set(cle, v);
+  return v;
+}
+function mesureBlob(blob, datei, repoNom, nom) {
+  const text = texte(blob);
+  if (!text) return { err: `blob ${blob.slice(0, 12)} illisible (${datei})` };
+  const u = parse(blob, datei, text);
+  const repos = u ? u.repos : [];
   const repo = repos.find((r) => r.exportName === repoNom);
   if (!repo) return { err: `${repoNom} introuvable (vus : ${repos.map((r) => r.exportName).join(", ") || "aucun"})` };
   const me = repo.methoden.find((m) => m.name === nom);
   if (!me) return { err: `${repoNom}.${nom} introuvable dans l'objet` };
-  const zeilen = text.split("\n"), nz = nacktAlle(zeilen);
-  const korpus = korpusVon(me, zeilen, nz, hilfsObjekte(zeilen, nz), hilfsFunktionen(zeilen, nz));
+  const { zeilen, nz, ob, fn } = u;
+  const korpus = korpusVon(me, zeilen, nz, ob, fn);
   const fassade = korpus.filter((z) => !z.seg).map((z) => z.code).join("\n");
   return {
     fassade: emp(fassade), nF: fassade.split("\n").length,
@@ -102,19 +194,30 @@ const RENDEMENT = {
   avant: "3fe5969a0", apres: "225584301",
   portes: 559, immobileImmobile: 511, facadeImmobileCompoBouge: 0, facadeBouge: 1, nonMesurable: 47,
   fichiersSrcChanges: 94, fichiersHotes: 2, portesDansHotes: 19,
+  // LE COÛT, DÉCLARÉ COMME UN RÉSULTAT. La paire et les cinq cas sont à
+  // révisions FIXES, donc ce nombre est déterministe et il peut ROUGIR.
+  //   avant le partage : 6 339 appels git · mur 50,1 / 51,0 / 52,1 s
+  //   après            : 3 237 appels git · mur 24,0 / 25,1 / 23,1 s
+  //                      soit −49,0 % d'appels et −53 % de mur (médianes 51,0 → 24,0)
+  // TROIS COURSES CHACUN, ET AUCUN MUR SOUS INSTRUMENT. Ma première mesure
+  // d'après était 31,0 s — elle tournait SOUS LE SHIM, qui ajoute un `sh` et
+  // un `exec` par appel : 3 237 processus de plus. C'est la correction n° 11
+  // qui se reproduit à l'échelle d'une minute : un mur n'est pas une propriété
+  // du programme, c'est une propriété du programme ET DE CE QUI L'OBSERVE.
+  // Les 3 237 du shim comptent DEUX `rev-parse --show-toplevel` faits hors de
+  // ce compteur : celui d'ici et celui de `herkunft.mjs` à l'import. 3 235 + 2.
+  appelsGit: 3235,
 };
 
 function indexe(commit, cache) {
   if (cache.has(commit)) return cache.get(commit);
   const m = new Map();
-  for (const f of (git("ls-tree", "-r", "--name-only", commit, "--", "src") || "").split("\n").filter((x) => /\.jsx?$/.test(x))) {
-    const text = git("show", `${commit}:${f}`);
+  for (const [f, blob] of blobs(commit)) {
+    const text = texte(blob);
     if (!text || !text.includes("Repository")) continue;
-    let repos = []; try { repos = repositoriesVon(text, f); } catch { continue; }
-    if (!repos.length) continue;
-    const zeilen = text.split("\n");
-    let nz, ob, fn;
-    try { nz = nacktAlle(zeilen); ob = hilfsObjekte(zeilen, nz); fn = hilfsFunktionen(zeilen, nz); } catch { continue; }
+    const u = parse(blob, f, text);
+    if (!u || !u.repos.length) continue;
+    const { repos, zeilen, nz, ob, fn } = u;
     for (const r of repos) for (const me of r.methoden) {
       let k; try { k = korpusVon(me, zeilen, nz, ob, fn); } catch { continue; }
       const fa = k.filter((z) => !z.seg).map((z) => z.code).join("\n");
@@ -147,15 +250,20 @@ function rendement() {
   const changes = (git("diff", "--name-only", RENDEMENT.avant, RENDEMENT.apres, "--", "src") || "").split("\n").filter(Boolean);
   let hotes = 0, dansHotes = 0;
   for (const f of changes) {
-    const text = git("show", `${RENDEMENT.apres}:${f}`);
+    const blob = blobDe(RENDEMENT.apres, f);
+    if (!blob) continue;
+    const text = texte(blob);
     if (!text) continue;
-    let repos = []; try { repos = repositoriesVon(text, f); } catch { continue; }
+    const u = parse(blob, f, text);
+    if (!u) continue;
+    const repos = u.repos;
     let n = 0;
     for (const r of repos) for (const me of r.methoden) if (tors.has(`${r.exportName}.${me.name}`)) n++;
     if (n) { hotes++; dansHotes += n; }
   }
   return { portes: tors.size, immobileImmobile: ii, facadeImmobileCompoBouge: ib, facadeBouge: fb,
-    nonMesurable: nm, fichiersSrcChanges: changes.length, fichiersHotes: hotes, portesDansHotes: dansHotes };
+    nonMesurable: nm, fichiersSrcChanges: changes.length, fichiersHotes: hotes, portesDansHotes: dansHotes,
+    appelsGit };
 }
 
 let rouge = 0;
@@ -200,6 +308,7 @@ if (process.argv.includes("--rendement")) {
   console.log(`  non mesurable (porte non indexée)       ${r.nonMesurable}`);
   console.log(`  fichiers src/ changés                   ${r.fichiersSrcChanges}`);
   console.log(`  dont HÉBERGEANT une porte du relevé     ${r.fichiersHotes}   (${r.portesDansHotes} portes)`);
+  console.log(`  appels git de la course entière          ${r.appelsGit}   (le COÛT, déclaré comme le reste)`);
   for (const [quoi, vu, dit] of Object.entries(r).map(([k, v]) => [k, v, RENDEMENT[k]]))
     if (vu !== dit) { console.log(`  DÉRIVE  ${quoi} : déclaré ${dit}, redérivé ${vu}`); rouge++; }
   console.log("");
