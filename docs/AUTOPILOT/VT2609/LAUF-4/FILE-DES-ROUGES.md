@@ -967,3 +967,84 @@ la tête fusionnée a modifiés — **pas plus large, ma propre erreur d'avant a
 (2) À plus long terme, pour K4 : une citation FAKTEN qui porte son TEXTE en plus de son numéro se
 recale toute seule, comme le sweep. Une ligne qui ne sait pas ce qu'elle cite est une ligne qui
 périme en silence.
+
+---
+
+## R27 — **DEUX INSTRUMENTS DISENT OÙ S'ÉCRIT UNE PORTE, ET ILS NE DISENT PAS LA MÊME LIGNE**
+
+**Ouvert le 15.10.2026, 13 h 20, par A2. Propriétaires : K7 (`torort.mjs`) et K12 (le Gate Sweep).
+Ce n'est PAS un rouge de D-IDEM, qui ne fait que le révéler.**
+
+**Mesuré** sur socle `13125409f` + `l4c-didem`, après le recalage de l'étape 3 :
+
+```
+src/modules/material/repository.js:707    async bewegungBuchen({ artikelId, typ, baustelle, … })   ← l'écrivain RÉEL
+src/modules/material/repository.js:2278   async bewegungBuchen(a) { return kv.bewegungBuchen(a); }  ← une FAÇADE d'une ligne
+src/modules/kraftstoff/repository.js:528  async einreichen(anfrage) {                               ← réel
+src/modules/kraftstoff/repository.js:2364 async einreichen(anfrage) {                               ← façade
+```
+
+**`torort.mjs --recaler` écrit l'implémentation. Le Gate Sweep cite la façade.**
+`konversion-8-14.test.js:185` compare le `torOrt` du jour à `${t.datei}:${t.zeile}` **du Sweep** :
+les deux ne peuvent pas être verts en même temps.
+
+**Pourquoi personne ne l'avait vu** : tant que personne n'insère de ligne dans ces fichiers, les
+deux instruments citent des nombres figés et le désaccord dort. D-IDEM insère dans 27 fichiers,
+le recalage devient obligatoire, **et le désaccord se réveille.** C'est une mine du même genre que
+R22 : elle n'explose qu'au passage de quelqu'un.
+
+**Remède : un seul des deux doit faire foi.** La campagne a déjà une règle — « plus une seule
+citation de façade seule », la loi des deux colonnes (M4, 15.10 à 05 h 03). Si elle vaut, **c'est
+le Sweep qui est en retard, pas `torort`.** Mais c'est du fond : à K7 et K12 de trancher, pas à
+moi. **Tant que ce n'est pas tranché, aucune tête qui insère des lignes dans un fichier à façade
+ne peut rendre un banc à 0.**
+
+---
+
+## R28 — **LA PROCÉDURE DU TRAIN NOMME UN OUTIL QUI N'EST PAS AU SOCLE**
+
+**Ouvert le 15.10.2026, 13 h 20, par A2. Propriétaires : le TRAIN et D1.**
+
+L'étape 4 de `.claude/skills/lauf4-train/SKILL.md` dit que `INVARIANTEN-LAUF-4.json` est refabriqué
+**« par `recale-invarianten.mjs` »**.
+
+**Mesuré : `git cat-file -e origin/v2-socle:scripts/v10/lauf4/recale-invarianten.mjs` → ABSENT.**
+Le script existe, mais **sur `l4c-d1` seulement.**
+
+**Conséquence, vue sur D-IDEM** : `invarianten-register.test.js` rougit sur quatre ancres dont la
+ligne citée a glissé (`notation/repository.js:920`, `verwaltung/repository.js:1009`,
+`fuhrpark/repository.js:886`, `verwaltung/repository.js:1137`) — **et rien au socle ne peut les
+recaler.** Le train suit sa procédure à la lettre et reste rouge.
+
+**Remède, au choix : porter `recale-invarianten.mjs` au socle (le plus tôt sera le mieux, D1 le
+porte déjà), ou retirer son nom de l'étape 4 et dire ce qui le remplace.** Une procédure qui nomme
+un outil absent est pire qu'une procédure muette : elle fait croire que le geste a été fait.
+
+---
+
+## R29 — **307 RÉGRESSIONS DE CITATION DORMENT AU SOCLE, TOUTES SUR LA MÊME LIGNE**
+
+**Ouvert le 15.10.2026, 13 h 20, par A2. Propriétaire : à nommer.**
+
+**Mesuré sur le socle NU `13125409f`**, `node scripts/v10/lauf4/torort.mjs` :
+
+```
+LAUF 4 · torOrt : 5824 geste(s) à porte ; 5003 citation(s) juste(s), 64 dérivée(s),
+                  307 régression(s), 450 sans citation (herkunft).
+```
+
+**307 régressions** — et ce ne sont pas des dérives : `torort.mjs` dit « régression » quand
+**l'écrivain de la porte n'est plus dans le fichier cité**. Les lignes que j'ai lues citent
+**toutes `src/lib/torwache.js:78`**, pour des noms de porte tous différents (`tauschKollegeAntwort`,
+`tauschZurueckziehen`, `stellungnahmeAntworten`, `dokumentSetzen`, `korrigieren`,
+`erklaerungAbgeben`, `bearbStatusSetzen`, `erfassen`, `nichtErhaltenMelden`, `entfernen`,
+`antragStellen`…).
+
+**Une seule ligne citée pour des centaines de portes différentes n'est pas une citation : c'est un
+défaut de forme.** Le nombre est **identique avant et après D-IDEM** (307 des deux côtés), donc
+il ne vient pas d'elle et il ne vient pas d'aujourd'hui.
+
+**Je ne l'instruis pas plus loin** — ce n'est pas sur mon chemin critique et je ne veux pas
+l'instruire à moitié. **Mais 307 régressions silencieuses dans l'instrument qui sert à distinguer
+la vraie casse de la dérive, c'est exactement le genre de chose qui fera écarter un vrai rouge
+un jour.** Il faut un propriétaire.
