@@ -292,5 +292,39 @@
     "cause": "v",
     "note": "CONFIRMÉ (cause v). SonstigeAntraegeBereich.jsx:472-476 : le commentaire dit « antragLoeschen détruisait la ligne » (passé) — le Papierkorb actuel est un AUTRE mécanisme (marquage, pas cette porte). hooks.js:45 EXPOSE bien antragLoeschen (aktion(...)), mais grep sur tout src/modules/antraege/components : aucun composant ne l'appelle (ni sa.antragLoeschen, ni antragLoeschen( nulle part dans un .jsx). La porte est câblée au hook, orpheline à l'écran — même forme que koordinationRepository.berichtGelesen trouvée plus tôt ce soir, mais ici c'est l'écran qui n'a jamais rebranché le bouton, pas un repli mort.",
     "recette": "aucune recette possible avant qu'un bouton du Papierkorb (ou d'ailleurs) n'appelle sa.antragLoeschen(id, grund)"
+  },
+  "dokumentAblage.heruntergeladen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v). lib/dokument/ablage.js:1071. Grep *.jsx sur tout src/ : zéro appelant. Le bouton visible qui ressemble (« PDF herunterladen », PhaseCSchirme.jsx:964-966/DokumentAnsicht.jsx:965-966) appelle en réalité herunterladenGeste (PhaseCSchirme.jsx:540-547), qui fait pdfErzeugen+pdfHerunterladen DIRECTEMENT (génération cliente), SANS jamais appeler dokumentAblage.heruntergeladen. La porte existe, rien à l'écran ne l'invoque."
+  },
+  "dokumentAblage.exportieren": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "Partiellement résolu. lib/dokument/ablage.js:1559, appelé par exportGeste (PhaseCSchirme.jsx:670-677) avec gab=gabaritVon(dok) calculé par l'app (pas besoin d'interpoler eingabe.gabarit, l'app le recalcule lui-même au clic). ANCRE RÉELLE TROUVÉE : DokumentAnsicht.jsx:967-968, bouton « PDF erzeugen » data-anker=\"dokument.pdf\" data-testid=\"dka-pdf\" — MAIS ce bouton ne se rend QUE si onHerunterladen est absent (ternaire :964-968, « une seule prise »). Dans PhaseCSchirme.jsx, le mount du Kontrollbogen (:908-949, via KontrolleVorbereiten) passe onExport ET onHerunterladen au niveau KontrolleVorbereiten, mais KontrolleVorbereiten.jsx:474-494 ne refile PAS onHerunterladen à son propre <DokumentAnsicht> (seulement onExport, onVersion, onAnsehen, onDrucken, etc.) — donc LÀ le bouton PDF erzeugen/dokument.pdf EST bien celui qui se rend, et exportieren EST atteignable. Le SECOND mount (PhaseCSchirme.jsx:796-806, document normal hors Kontrollbogen) passe onHerunterladen directement à DokumentAnsicht : là le bouton bascule sur herunterladen, exportieren y est mort. Reste à tracer : le chemin de navigation exact jusqu'à aktuellesDokument d'un Kontrollbogen précis (quelle Baustelle, quel onglet) avant de poser un gabarit — pas fait par manque de temps ce tour.",
+    "recette": "geh <l'écran Kontrolle d'une Baustelle précise, chemin de navigation à tracer> ; klick [data-anker=\"dokument.pdf\"] — confirmé atteignable UNIQUEMENT via KontrolleVorbereiten (pas via le DokumentAnsicht générique de PhaseCSchirme.jsx:796, où onHerunterladen masque ce bouton)"
+  },
+  "unterkunftRepository.belegungAendern": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "UnterkunftHaeuser.jsx:279-291 (periodeSetzen) et :506-514 (les deux <DatumFeld> von/bis). Appelant réel confirmé (unterkunftRepository.belegungAendern(u.id,b.id,{[feld]:wert},akteur)). La LIGNE est identifiable : <td data-testid={\"uk-haus-zeile-\"+b.id}> (:482). MAIS les champs von/bis eux-mêmes (:507-513) ne portent AUCUN data-anker/data-testid propre — seul un data-label traduit (tt(\"von\")/tt(\"bis\")), et DatumFeld ne reçoit pas de data-testid distinct ici. Cibler le bon input entre les deux sans position (réserve ②) demande que l'app pose data-testid=\"uk-periode-von-\"+b.id (et -bis-) sur chaque DatumFeld.",
+    "recette": "geh unterkunft ; fuelle [data-testid=\"uk-periode-${eingabe.patch.feld}-${eingabe.belegungId}\"] $eingabe.patch.wert — dès que l'app pose data-testid sur les deux DatumFeld (UnterkunftHaeuser.jsx:507,511), idiome déjà posé sur la cellule voisine (:482)"
+  },
+  "unterkunftZahlungRepository.planen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v, pas ii malgré le vertragId placeholder de l'eingabe). modules/unterkunft/repository.js:1342. Grep *.jsx sur tout src/ : zéro appelant. La planification des échéances de loyer n'a, à ce jour, aucun formulaire ni bouton dans aucun écran."
+  },
+  "notationRepository.bewertungZuruecknehmen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v). modules/notation/repository.js:990. Grep *.jsx : zéro appelant direct ; le seul appelant réel est modules/durchfuehrung/repository.js:118 — un effet de CASCADE interne de durchfuehrungRepository.setzen (« Feststellung zurücknehmen », confirmé par le dossier.mjs lui-même). durchfuehrungRepository.setzen est une porte du paquet S1/S3 (CET : « gabarit renvoyé à sa session d'origine »), pas la mienne — cette porte-ci n'a pas de clic séparé à gagner tant que ce n'est pas réglé là-bas.",
+    "recette": "aucune recette propre : porte uniquement atteinte en cascade de durchfuehrungRepository.setzen, hors de mon paquet"
+  },
+  "notationRepository.puenktlichkeitBuchen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v). modules/notation/repository.js:993. Grep *.jsx : zéro appelant direct. Seul appelant réel : modules/antraege/repository.js:1475/1560, effet de cascade AUTOMATIQUE de sonstigeAntraegeRepository.checkinBuchen (calcul de ponctualité lors d'un check-in, jamais un clic séparé).",
+    "recette": "aucune recette propre : porte uniquement atteinte en cascade automatique de checkinBuchen, jamais un geste indépendant"
   }
 }
