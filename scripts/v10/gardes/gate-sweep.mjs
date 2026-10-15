@@ -1206,9 +1206,52 @@ export function kontrollenVon(tor) {
       if (schreib < 0 && IDIOM.sSet.test(korpus[i].code)) schreib = i;
     }
     if (lies < 0 || (schreib >= 0 && schreib < lies)) continue;
+    // LES NOMS QUI VIENNENT DE LA RELECTURE, pour juger la condition du refus.
+    // Semés par la ligne de lecture elle-même (`const S = await sGet(…)`,
+    // `const { a, b } = await …`), puis fermés de proche en proche : une
+    // valeur calculée À PARTIR de l'état lu en vient aussi (`const vorher =
+    // S.inventar[id]`). Sans cette fermeture, la forme la plus répandue de la
+    // maison — relire, dériver, comparer — serait jugée comme un argument.
+    const zustandsNamen = new Set();
+    const bindet = (code) => {
+      const d = /^\s*(?:const|let|var)\s+(\{[^}]*\}|\[[^\]]*\]|[A-Za-z_$][\w$]*)\s*=/.exec(code);
+      return d ? (d[1].match(/[A-Za-z_$][\w$]*/g) || []) : [];
+    };
+    for (let i = lies; i <= bis; i++) {
+      const code = korpus[i].code;
+      const neu = bindet(code);
+      if (liestZustand(code)) { for (const n of neu) zustandsNamen.add(n); continue; }
+      if (!neu.length) continue;
+      const rechts = code.slice(code.indexOf("=") + 1).match(/[A-Za-z_$][\w$]*/g) || [];
+      if (rechts.some((c) => zustandsNamen.has(c))) for (const n of neu) zustandsNamen.add(n);
+    }
+    // LA CONDITION QUI GOUVERNE LE JET. Cherchée sur la ligne du jet puis
+    // quatre lignes en arrière (la symétrique de la fenêtre avant du retour
+    // conditionnel), et refermée sur la ligne suivante si la parenthèse
+    // reste ouverte. Un jet SANS condition n'est pas un refus de second
+    // clic : c'est une sortie d'erreur.
+    const amZustand = (i) => {
+      for (let j = i; j >= von && j >= i - 4; j--) {
+        const k = korpus[j].code.search(/\bif\s*\(/);
+        if (k < 0) continue;
+        let txt = korpus[j].code.slice(k);
+        if ((txt.match(/\(/g) || []).length > (txt.match(/\)/g) || []).length && j + 1 <= bis)
+          txt += " " + korpus[j + 1].code;
+        if (liestZustand(txt)) return true;
+        return (txt.match(/[A-Za-z_$][\w$]*/g) || []).some((c) => zustandsNamen.has(c));
+      }
+      return false;
+    };
     for (let i = lies + 1; i <= bis; i++) {
       if (schreib >= 0 && i >= schreib) break;
-      if (IDIOM.refus.test(korpus[i].code)) { iRefus = i; break; }
+      // Le jet ne vaut que s'il parle de l'état relu (`refusAmZustand`).
+      // Refusé ici, il ne retombe PAS sur la voie du retour conditionnel :
+      // un `return` croisé quatre lignes plus bas le rendrait vert par
+      // une autre porte, et ce serait le même faux vert sous un autre nom.
+      if (IDIOM.refus.test(korpus[i].code)) {
+        if (amZustand(i)) { iRefus = i; break; }
+        continue;
+      }
       // Le retour conditionnel : `if (…)` suivi d'un `return` sur la même
       // ligne ou dans les deux suivantes, toujours avant l'écriture.
       if (!IDIOM.bedingterAusstieg.test(korpus[i].code)) continue;
@@ -1823,6 +1866,15 @@ export const KRITERIEN = JSON.stringify({
   // 2 gruen → rot), 672 portes au relevé avant comme après, aucune nouvelle,
   // aucune disparue, AUCUNE écrivante perdue, et les colonnes BANC et ÉCRAN
   // inchangées cellule par cellule sur les 7 392.
+  // 15.10.2026 — `refusAmZustand` : un `throw` (ou un `return { ok: false }`)
+  // ne compte comme refus de SECOND CLIC que si sa CONDITION mentionne une
+  // valeur issue de la relecture de l'état. DÉCLARÉ parce qu'il RETIRE des
+  // verts : `IDIOM.refus` acceptait n'importe quel jet placé après la
+  // relecture, donc une validation d'argument (`if (!kategorie) throw`) et
+  // une exigence de motif (`if (!clean(grund)) throw`) passaient pour la
+  // garde de rejeu. Les deux refusent le PREMIER clic autant que le second :
+  // elles ne disent rien de l'état déjà posé. Le refus de second clic se
+  // reconnaît à ce qu'il parle de ce qu'on vient de LIRE.
   // 15.10.2026 — `schreibwegNah` : DOUBLE CLICK et IDEMPOTENCE n'acceptent
   // plus une preuve venue d'un segment `stufe: 3` que le corps PROPRE de la
   // porte n'appelle pas. Mesuré : 8 verts du matin citaient une construction
@@ -1832,7 +1884,7 @@ export const KRITERIEN = JSON.stringify({
   // une perte muette, et c'est elle qui m'a obligée à passer par ce chemin.
   gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert",
     "durchgereichterKorpus", "einzeilerGrenze", "aufrufDesEigenenKoerpers",
-    "schreibwegNah"],
+    "schreibwegNah", "refusAmZustand"],
 });
 
 // ------------------------------------------------------------

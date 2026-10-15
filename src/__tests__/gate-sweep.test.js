@@ -1236,3 +1236,60 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     }
   });
 });
+
+// ----------------------------------------------------------------------
+//  15.10.2026 · `refusAmZustand` — UN REFUS DE SECOND CLIC PARLE DE L'ÉTAT
+//  RELU. Témoin dans les DEUX sens, et c'est le point : ce banc tombe si le
+//  prédicat est RETIRÉ (les quatre créations redeviennent vertes sur une
+//  validation d'argument) ET s'il est TROP LARGE (`rechnungZeitraumSetzen`
+//  perd un vert qui est juste). Un seul des deux sens n'aurait prouvé que la
+//  moitié : un prédicat qui retire tout passerait le premier.
+// ----------------------------------------------------------------------
+describe("refusAmZustand : le refus compté parle de ce qu'on vient de lire", () => {
+  const cellule = (porte) => {
+    const t = TORE.find((x) => x.porte === porte);
+    expect(t, `${porte} doit être au relevé`).toBeTruthy();
+    return t.kontrollen["DOUBLE CLICK"];
+  };
+  // ① LE SENS QUI RETIRE. Ces quatre portes créent un enregistrement neuf
+  //    (`id: x.id || uid()` puis `[...S.liste, neu]`) et n'ont AUCUNE garde
+  //    de rejeu : un second clic sur la création AJOUTE un second
+  //    enregistrement. Elles étaient vertes sur `if (!clean(maName)) throw`,
+  //    `if (fehler) throw` ou un statut hors catalogue — des refus du
+  //    PREMIER clic, qui ne disent rien du second.
+  for (const porte of [
+    "fuhrparkRepository.fahrzeugAnfrageStellen",
+    "koordinationRepository.zielSpeichern",
+    "materialRepository.inventarSpeichern",
+    "verwaltungRepository.psaArtikelSpeichern",
+  ]) {
+    it(`${porte} ne se ferme pas sur une validation d'argument`, () => {
+      const c = cellule(porte);
+      expect(c.stand, `${porte} : le second clic y ajoute un enregistrement, la cellule doit le dire`).toBe("rot");
+      expect(c.grund, "et le code d'absence doit être celui du refus manquant").toBe("D1");
+    });
+  }
+  // ② LE SENS QUI GARDE — et la preuve CHANGE DE LIGNE sans que le verdict
+  //    bouge. Avant le prédicat, la cellule citait « … braucht einen Grund … »
+  //    (une exigence de MOTIF) ; elle cite maintenant la comparaison avec
+  //    l'état relu. Un relevé qui ne compare que les VERDICTS n'aurait rien
+  //    vu bouger ici : c'est pour ça que ce banc lit la preuve.
+  it("rechnungZeitraumSetzen reste vert, sur la garde de rejeu et non sur l'exigence de motif", () => {
+    const c = cellule("statistikRepository.rechnungZeitraumSetzen");
+    expect(c.stand).toBe("gruen");
+    expect(c.beleg, "la preuve doit mentionner une valeur issue de la relecture").toMatch(/unveraendert/);
+    expect(c.beleg, "et ne doit plus être l'exigence de motif").not.toMatch(/braucht einen Grund/);
+  });
+  it("rechnungZeitraumZuruecksetzen garde son vert : rien n'a changé, rien n'est écrit", () => {
+    const c = cellule("statistikRepository.rechnungZeitraumZuruecksetzen");
+    expect(c.stand).toBe("gruen");
+    expect(c.beleg).toMatch(/unveraendert/);
+  });
+  // ③ ET LE CRITÈRE EST DÉCLARÉ, parce qu'il RETIRE des verts : la garde de
+  //    mémoire refuse une perte muette, et c'est elle qui m'a forcé la main.
+  it("refusAmZustand est déclaré dans KRITERIEN.gelernt", () => {
+    // `KRITERIEN` est une CHAÎNE (c'est elle que la garde de mémoire compare) :
+    // le critère se lit donc dans le texte sérialisé, pas sur un objet.
+    expect(JSON.parse(KRITERIEN).gelernt, "un critère qui retire des verts se déclare").toContain("refusAmZustand");
+  });
+});
