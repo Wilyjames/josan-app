@@ -23811,7 +23811,53 @@
    "tor": "verwaltungRepository.dokumentAblaufMelden",
    "torOrt": "src/modules/verwaltung/repository.js:3214",
    "eingabe": {
-    "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
+    "mitarbeiter": [
+     {
+      "id": "m01"
+     },
+     {
+      "id": "m02"
+     },
+     {
+      "id": "m03"
+     },
+     {
+      "id": "m04"
+     },
+     {
+      "id": "m05"
+     },
+     {
+      "id": "m06"
+     },
+     {
+      "id": "m07"
+     },
+     {
+      "id": "m08"
+     },
+     {
+      "id": "m09"
+     },
+     {
+      "id": "m10"
+     },
+     {
+      "id": "m11"
+     },
+     {
+      "id": "m12"
+     },
+     {
+      "id": "m13"
+     },
+     {
+      "id": "m14"
+     },
+     {
+      "id": "m15"
+     }
+    ],
     "now": "2026-12-04T08:00:00+01:00"
    },
    "erwartet": {
