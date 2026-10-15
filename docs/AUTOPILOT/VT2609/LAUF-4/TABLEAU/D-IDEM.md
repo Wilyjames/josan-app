@@ -1129,3 +1129,106 @@ l'écrit pas — ce n'est pas son fichier — mais la correction est d'une ligne
 **ÉTAT : ne pose pas, ne corrige rien ici. La branche reste posable dès que les
 instruments sont re-calés ; ses 22 correctifs et ses 20 bancs sont verts et le
 restent. Sous « 0 FAILS PARTOUT » elle ne l'est pas avant.**
+
+---
+
+# ⬛ 15.10.2026, 12 h — POSÉE AU TRAIN 93, ET LA FAMILLE DE L'ARGENT N'ÉTAIT PAS FERMÉE
+
+## POSÉE. `v2-socle` = `68741c706` (train 93)
+Le boss l'annonce : « **L'ARGENT DE L'APP EST AU SOCLE** — les 22 correctifs de
+D-IDEM et la clef de cache corrigée de K12. » Vérifié ici :
+`git merge-base --is-ancestor 2a7b47e83 origin/v2-socle` → **OUI**. Les six
+défauts chiffrés sont dans l'app que Wilfrid va faire tourner. Socle du jour
+fusionné ici sans conflit, bancs rejoués dessus : **20 fichiers, 125 clauses,
+EXIT_NU=0**, `npm run build` 0.
+
+**ET LE RE-CALAGE A SUFFI** — ce qui me retenait est tombé par une mesure, pas
+par un raisonnement. La séquence du boss, désormais loi du train : ①
+`gate-sweep.test.js` EN PREMIER (il RÉÉCRIT `src/diagnose/gate-sweep.json`, et
+sans ça la chaîne régénère les jours sur des numéros périmés) ②
+`recale-un-passage` : **634 citations périmées recalées sur 15 fichiers** ③
+`recale-invarianten` : 92 ancres, 4 déplacées ④ chaîne ⑤ portes ⑥ banc.
+
+`profile.test.js` a trouvé son propriétaire : **K10, un lot MORT** — donc
+orphelin, et le boss prend la ligne (enlever la fenêtre de 40 lignes, garder la
+recherche par TEXTE). La loi inscrite : **un instrument qui cite la source par
+un NUMÉRO et lit une FENÊTRE FIXE est incompatible avec une campagne de
+correctifs d'app.** Le re-calage est le tapis roulant, la recherche par texte
+est le remède ; **les deux, pas l'un ou l'autre.**
+
+## ⚠ LA FAMILLE « UN CHIFFRE DOUBLÉ PAR UN REJEU » N'ÉTAIT PAS FERMÉE — TROIS PORTES DE PLUS
+
+COORD : « reviens sur tes 13 portes avec l'œil qui t'a fait trouver les six
+défauts d'argent, et dis-moi s'il en reste ». **Réponse mesurée : il en
+restait.**
+
+### LE BALAYAGE, AVEC SON DÉNOMINATEUR ET SA COMMANDE NUE
+Sur les portes **ÉCRIVANTES du Gate Sweep**, jamais sur une liste écrite à la
+main. Deux conditions NÉCESSAIRES, et un défaut demande **les deux** : **(A)**
+la porte écrit un chiffre qui **s'additionne** ; **(B)** elle ne peut pas se
+**reconnaître**. Chaque porte est trouvée **PAR SON TEXTE** et découpée par
+équilibrage d'accolades — jamais par le numéro de ligne du registre, qui est la
+faute que la journée vient de payer quatre fois.
+
+| | |
+|---|---|
+| portes au registre | **672** |
+| dont **ÉCRIVANTES** | **513** |
+| écrivent un chiffre qui s'additionne | **27** |
+| dont **déjà gardées** | **15** |
+| dont **CANDIDATS** | **12** |
+| corps introuvable par texte — **NON comptés verts** | **2** (`ln.sakraAnschreiben`, `unterkunft.problemMelden`) |
+
+> **UN BALAYAGE EST UN PARSE : il rend des CANDIDATS, jamais un verdict.** Il ne
+> voit pas l'objet qui arrive par une variable, ni une garde qui vit dans un
+> appelé. C'est la faiblesse exacte qui m'avait fait retirer mon compte de
+> 50 avis — D1-B l'avait trouvée. **Les 12 ont donc été mesurés un par un.**
+
+### LES TROIS DÉFAUTS RÉELS — banc ROUGE d'abord, puis la correction, puis le vert
+
+| porte | fichier | AVANT → APRÈS | banc |
+|---|---|---|---|
+| `fuhrparkRepository.versicherungSpeichern` | `fuhrpark/repository.js` | **480 € → 960 €** de prime 💰 | `didem-21` |
+| `verwaltungRepository.schulungSpeichern` | `verwaltung/repository.js` | **350 € → 700 €** de formation 💰 | `didem-22` |
+| `verwaltungRepository.psaArtikelSpeichern` | `verwaltung/repository.js` | **20 → 40** casques annoncés | `didem-23` |
+
+**AVANT : 3 fichiers, 16 clauses, 3 ROUGES, EXIT_NU=1. APRÈS : 16 vertes,
+EXIT_NU=0. Aucune clause réécrite entre les deux.**
+
+**AUCUNE DES TROIS N'ÉTAIT ACCUSÉE PAR PERSONNE** : elles ne sont pas dans
+`BEFUNDE-M4-PART-D-APP.jsonl`. Et la cause est **mot pour mot** celle des douze
+premières portes de ce lot : `const alt = x.id && find(x.id)` protège une
+MODIFICATION rejouée et reste **INERTE sur une CRÉATION**. La clause ② de chaque
+banc est le témoin contraire — **avec un `id`, rien ne double** : la règle de la
+maison est juste, c'est son ARMEMENT qui manquait.
+
+### LES HUIT FAUSSES PISTES, nommées pour qu'on ne les réinstruise pas
+- `psaBestellungLiefern` — **GARDÉE** : `if (b.status === "geliefert") return b`.
+  Le statut de la commande EST la clef. **Faux positif de mon propre motif**, et
+  c'est pour ça qu'on mesure les candidats au lieu de les compter.
+- `bueroRepository.monatPruefen` — **GARDÉE** : `if (e.geprueft) return e`.
+- `bewegungLoeschen`, `bewegungenLeeren`, `mitarbeiterEntfernt` —
+  **IDEMPOTENTES** : le second appel ne trouve plus rien et rend un compte nul.
+- `rueckRepository.erinnern` — **AUTORISÉ** : on rappelle deux fois exprès.
+- `entscheidungRepository.statusSetzen` — le statut se **POSE** (idempotent) ;
+  seule la ligne de chronique repart, et c'est la **doctrine K1690**.
+- `fuhrparkRepository.protokollAnlegen` — doublerait une ligne de protocole,
+  **pas un chiffre d'argent** : ce n'est pas cette famille. **À instruire à
+  part, pas ici** — je ne l'étire pas pour faire nombre.
+
+### À RENDRE, PAS À CORRIGER
+`unterkunftZahlungRepository.planErzeugen` (`unterkunft/repository.js`) écrit un
+`betragSoll` par mois via `_zahlungenNeu.planen`, avec une clef naturelle
+(`vertragId`, `monat`) qui la rend peut-être déjà idempotente. **À mesurer —
+mais CE N'EST PAS MON FICHIER et je n'y touche pas.**
+
+### LES ÉCRANS FRAPPENT LA CLEF — chaîne fermée sur les trois
+`FuhrparkBereich.jsx` (police), `VerwaltungBereich.jsx` (formation et fiche
+PSA). Idiome de la maison. **Les hooks ne sont PAS touchés** : passe-plats.
+
+```
+npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism
+→ 23 fichiers, 141 clauses, code de sortie nu 0
+npx vitest run src/modules/fuhrpark src/modules/verwaltung src/__tests__/lauf4/didem-
+→ 149 fichiers, 1 682 essais, code de sortie nu 0 · npm run build → 0
+```
