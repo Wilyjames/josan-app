@@ -1,12 +1,23 @@
 {
-  "familie": "tor-kettenRepository-vorbereiten",
-  "schirm": "plan",
-  "braucht": ["kontext"],
-  "toren": ["kettenRepository.vorbereiten"],
-  "schritte": [
-    { "klick": "td:has([data-anker=\"kette.oeffnen\"]):has([data-anker=\"k2-abgerechnet\"][data-baustelle=\"${eingabe.kontext.baustelle}\"]):has-text(\"${eingabe.kontext.abwesender}\") [data-anker=\"kette.oeffnen\"]", "nav": true },
-    { "warte": "kette.vorschau" },
-    { "klick": "[data-anker^=\"kette.kandidat-\"]:has-text(\"${eingabe.kontext.ersatz}\") button" }
-  ],
-  "anmerkung": "src/legacy/App.jsx:10600 (bouton wchip 🔁 \"Ersatz vorbereiten\", data-anker=\"kette.oeffnen\", rendu seulement si `a` — absence constatée sur CETTE cellule jour/personne — onClick={()=>setErsatzKette({bi,pi,d})}) ouvre le modal (:11883-11901, data-anker=\"kette.fenster\") qui monte ErsatzKetteHost avec kontext={weekTag,block:bi,tag:d,pi,abwesender:nmw,baustelle,datum,funktion} — EXACTEMENT eingabe.kontext. Ciblage de la cellule : data-baustelle (kennung de NamensWahl \"k2-abgerechnet\", App.jsx:10587, = clean(b.titles[d]), chaîne propre, pas de date) + :has-text(abwesender) — DOUTE : data-tag de cette même cellule est un objet Date non sérialisé en ISO (dayDate(), App.jsx:10125/10587), donc ${eingabe.kontext.datum} (\"2026-12-02\") ne s'y retrouve PAS tel quel ; non utilisé. Le filtre retenu (baustelle + nom affiché + présence du bouton kette.oeffnen, :has() triple) suffit à distinguer la cellule dans les 5 variantes du dossier (une seule absence par monde VT2609 mesuré) mais resterait ambigu si la même personne apparaissait absente deux jours de la même Baustelle. Puis ErsatzVorbereiten.jsx:143-164 (kandidaten.kandidaten.map, chaque candidat dans un data-anker=\"kette.kandidat-\"+rang — rang inconnu de l'eingabe, d'où le préfixe ^= et le filtre par nom affiché k.name) → bouton (texte générique, PAS le nom) → onErsatzWaehlen (ErsatzKetteHost.jsx:105-106) → kettenRepository.vorbereiten({kette:\"abwesenheit\", kontext:{...kontext, ersatz:name}, von, drole}). Les 5 variantes du dossier confirment toutes kette=\"abwesenheit\" (pas de RÜCKWEG)."
+ "familie": "tor-kettenRepository-vorbereiten",
+ "schirm": "plan",
+ "braucht": [
+  "kontext"
+ ],
+ "toren": [
+  "kettenRepository.vorbereiten"
+ ],
+ "schritte": [
+  {
+   "klick": "td:has([data-anker=\"kette.oeffnen\"]):has([data-anker=\"k2-abgerechnet\"][data-baustelle=\"${eingabe.kontext.baustelle}\"]):has-text(\"${eingabe.kontext.abwesender}\") [data-anker=\"kette.oeffnen\"]",
+   "nav": true
+  },
+  {
+   "warte": "kette.vorschau"
+  },
+  {
+   "klick": "[data-anker^=\"kette.kandidat-\"]:has-text(\"${eingabe.kontext.ersatz}\") button"
+  }
+ ],
+ "anmerkung": "src/legacy/App.jsx:10600 (bouton wchip 🔁 \"Ersatz vorbereiten\", data-anker=\"kette.oeffnen\", rendu seulement si `a` — absence constatée sur CETTE cellule jour/personne — onClick={()=>setErsatzKette({bi,pi,d})}) ouvre le modal (:11883-11901, data-anker=\"kette.fenster\") qui monte ErsatzKetteHost avec kontext={weekTag,block:bi,tag:d,pi,abwesender:nmw,baustelle,datum,funktion} — EXACTEMENT eingabe.kontext. Ciblage de la cellule : data-baustelle (kennung de NamensWahl \"k2-abgerechnet\", App.jsx:10587, = clean(b.titles[d]), chaîne propre, pas de date) + :has-text(abwesender) — DOUTE : data-tag de cette même cellule est un objet Date non sérialisé en ISO (dayDate(), App.jsx:10125/10587), donc ${eingabe.kontext.datum} (\"2026-12-02\") ne s'y retrouve PAS tel quel ; non utilisé. Le filtre retenu (baustelle + nom affiché + présence du bouton kette.oeffnen, :has() triple) suffit à distinguer la cellule dans les 5 variantes du dossier (une seule absence par monde VT2609 mesuré) mais resterait ambigu si la même personne apparaissait absente deux jours de la même Baustelle. Puis ErsatzVorbereiten.jsx:143-164 (kandidaten.kandidaten.map, chaque candidat dans un data-anker=\"kette.kandidat-\"+rang — rang inconnu de l'eingabe, d'où le préfixe ^= et le filtre par nom affiché k.name) → bouton (texte générique, PAS le nom) → onErsatzWaehlen (ErsatzKetteHost.jsx:105-106) → kettenRepository.vorbereiten({kette:\"abwesenheit\", kontext:{...kontext, ersatz:name}, von, drole}). Les 5 variantes du dossier confirment toutes kette=\"abwesenheit\" (pas de RÜCKWEG).\n\n— DETTE DATÉE DE LA FONTE (16.10.2026, posée par CET, à la demande de la coordination). LE FILTRE `:has()` TRIPLE CI-DESSUS N'EXISTE QUE PARCE QUE `data-tag` N'EST PAS CIBLABLE PAR VALEUR. UN LOT D'ANCRES A CORRIGÉ L'APP SUR SA BRANCHE — `data-tag={dd}` devient `data-tag={dd?isoDay(dd):\"\"}` sur `k2-funktion`, `k2-gemeldet` et `k2-abgerechnet`. QUAND CE SERA FONDU, ce gabarit pourra viser directement `[data-anker=\"k2-abgerechnet\"][data-tag=\"${eingabe.kontext.datum}\"]`, perdre les deux `:has()` de discrimination (baustelle et nom affiché restent utiles comme ceinture, pas comme clef) et perdre du même coup l'ambiguïté que le DOUTE ci-dessus nomme — la même personne absente deux jours de la même Baustelle.\n\nCONDITION QUI DÉCLENCHE LA SIMPLIFICATION, ET RIEN D'AUTRE : que `data-tag` sorte en ISO (`YYYY-MM-DD`) sur les trois ancres `k2-*`. Elle se vérifie EN UNE COMMANDE, et jamais depuis le disque d'une branche de lot :\n    git show origin/v2-socle:src/legacy/App.jsx | grep -n 'anker=\"k2-abgerechnet\"'\nSi la ligne porte encore `\"data-tag\":dd`, la condition n'est PAS remplie.\n\nÉTAT MESURÉ LE 16.10.2026, aux deux têtes, par `git show` et non de mémoire : la condition N'EST PAS REMPLIE. Au socle `5e0618ebe` — `k2-funktion` l.10701 `data-tag={dd}`, `k2-gemeldet` l.10740 et `k2-abgerechnet` l.10750 `\"data-tag\":dd`. Sur la tête de `l4c-cet` du jour — les mêmes trois, l.10681 / 10720 / 10730. Et la cause est dans la bibliothèque, pas dans l'écran : `dayDate` (`src/lib/dates.js:53`) rend un OBJET `Date`, que React pose dans l'attribut sous sa forme longue (« Wed Dec 02 2026 … »), tandis que `isoDay` (`:15`) rend bien `YYYY-MM-DD`.\n\nDONC, POUR QUI LIT CE FICHIER AVANT LA FONTE : NE SIMPLIFIE PAS. Un sélecteur sur une valeur que l'app ne produit pas ne donne pas un rouge franc — il donne un pas qui ne clique rien, et le juge n'a aucun moyen de le dire. L'ordre est celui que le poseur a fixé pour l'autre migration : LE LECTEUR TOLÉRANT AVANT L'ÉCRIVAIN, JAMAIS L'INVERSE. Le filtre d'aujourd'hui est tolérant aux deux formes de `data-tag`, puisqu'il ne la lit pas ; il reste donc juste APRÈS la fonte aussi, simplement plus lourd que nécessaire. Cette dette coûte des signes, pas une faute."
 }
