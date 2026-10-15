@@ -1047,3 +1047,117 @@ Je n'ouvre pas `App.jsx` en écriture sans cette réponse, et je n'invente pas d
 attendant : la doctrine du lot est explicite (« un lot fini écrit RENDU et s'arrête »). Les
 pushes 5 à 10 ont tous été des mesures, et elles sont faites. **Le prochain geste utile n'est
 pas de moi.**
+
+---
+
+# Push 11 — rebasée sur le train 80, et `--resigner` absorbe EXACTEMENT mes 17 fautes
+
+COORD : « Rebase, rejoue la chaîne, dis-moi ce que `--pruefen` rend après, et ne corrige RIEN
+chez toi. » Fait, dans cet ordre, et **je n'ai rien corrigé.**
+
+## ① Rebase sur `origin/v2-socle` = `ddb4f1d77` (train 80)
+
+`git rebase origin/v2-socle` → **code 0**, 15 commits rejoués, **aucun conflit**. Mes poses
+ont survécu : 18 ancres, 6 fichiers, 18 insertions. Vérifié au relevé après rebase —
+`master-mois-reouvrir` et `lohn-abschluss-oeffnen` toujours tous deux à
+`MonatsAbschluss.jsx:420`.
+
+## ② `--pruefen` AVANT et APRÈS, aux trois lots, au code de sortie nu
+
+**La ligne de base d'abord, mesurée dans un worktree du socle nu** — parce que « la chaîne est
+à zéro » est une affirmation sur le socle, pas sur ma branche, et les deux se mesurent
+séparément :
+
+| lot | socle `ddb4f1d77` | ma branche | mes fautes, de quelle nature |
+|---|---|---|---|
+| K7 (woche3 + stoerung) | **0** · 0 faute, 1 dérive | **1** · 4 fautes, 1 dérive | **4 sur 4** « L'APP POSE DÉSORMAIS » |
+| `kontrolle` | **0** · 0 faute, 4 dérives | **1** · 6 fautes, **3 dérives** | **6 sur 6** « L'APP POSE DÉSORMAIS » |
+| `v3` | **0** · 0 faute, 0 dérive | **1** · 7 fautes, 0 dérive | **7 sur 7** « L'APP POSE DÉSORMAIS » |
+
+**COORD a raison : la chaîne est à zéro sur le socle.** Et ma branche y ajoute **17 fautes,
+dont 17 sur 17 sont de la même et seule nature** — l'instrument qui constate que l'app pose
+désormais l'ancre et demande à la table de passer la décision à `resolu`. **Aucune faute d'une
+autre nature, dans aucun des trois lots.**
+
+**Et une dérive DISPARAÎT** : `kontrolle` passe de **4 dérives sur le socle à 3 sur ma
+branche**. Une de mes poses a levé une dérive préexistante. Je ne sais pas encore laquelle et
+je ne la revendique pas sans l'avoir nommée ; je la signale parce qu'un chiffre qui s'améliore
+mérite autant de preuve qu'un chiffre qui empire.
+
+## ③ `--resigner` LES ABSORBE TOUTES, mesuré sans rien écrire chez moi
+
+Joué dans un **worktree jetable** sur ma propre tête (`git worktree add --detach HEAD`), parce
+que `--resigner` ÉCRIT, et que ce qu'il écrit n'est pas à moi :
+
+| étape | K7 | `kontrolle` | `v3` |
+|---|---|---|---|
+| `--pruefen` avant | 1 | 1 | 1 |
+| `--resigner` : décisions re-signées | **4** | **6** | **7** |
+| `--pruefen` après | **0** | **0** | **0** |
+| dérives après | 1 | **3** | 0 |
+
+**4 + 6 + 7 = 17, exactement mes 17 fautes, et `--pruefen` rend 0 aux trois lots.**
+
+Et ce que `--resigner` touche, exactement trois fichiers :
+
+```
+ M docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-K7.json
+ M docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json
+ M docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-V3.json
+```
+
+Les trois tables de K7 — **les artefacts fabriqués qui naissent à la pose**. Le worktree est
+détruit, **rien de cela n'est sur ma branche** : `git status` est nu. C'est la mesure que
+COORD m'a demandée, pas une correction.
+
+**Donc le rouge que j'ai déclaré du push 4 au push 10 n'est plus une question ouverte : il a
+un remède, il est d'une seule commande, et cette commande est à la pose.** Mes 6 décisions
+nommées au push 8 en font partie, et il y en a 17 au total parce que les trois lots comptent
+le même nom plusieurs fois.
+
+## ④ Mes bancs sur la branche rebasée
+
+| | |
+|---|---|
+| les **51** fichiers qui lisent mes six fichiers | **50 verts**, **818 essais verts** |
+| le 51ᵉ | `leser-anker-uebertragen` (3 essais) — **le même rouge, la même cause** : il lit les tables, qui ne sont re-signées qu'à la pose |
+| arbre de travail | **nu** (`git status` : 0) |
+
+Le rouge est donc **inchangé et expliqué**, pas réapparu : il tombera avec `--resigner` au
+train, et le §③ ci-dessus le prouve plutôt que de le promettre.
+
+## ⑤ LA DEMANDE DE COORD, ACCEPTÉE ET APPLIQUÉE IMMÉDIATEMENT
+
+> « Quand tu corriges un de tes chiffres, dis-le explicitement — "je corrigeais mon 5 en 4" —
+> sinon un autre lot relaie le périmé et l'accord fabrique une fausse preuve. »
+
+**C'est juste, et c'est le pendant exact de ma propre règle : une correction silencieuse est
+une fausse preuve en attente.** Elle est désormais ma discipline, et je l'applique à ce
+push-ci : **je corrige mon « 93 ancres » des pushes 1 à 4 en « 65 ancres véritables »** (28 des
+93 noms sont des recettes P5, mesuré au push 6 et confirmé par CET, ANC1 et la coordination) ;
+et **je corrige mon « StatistikBereich 5 » du push 5 en « 4 »** (push 9, mesuré nom par nom).
+Les deux corrections sont écrites à l'endroit de l'erreur ET ici, nommées comme des
+corrections.
+
+## ⑥ Le jeton : la réponse est NON, et c'était ma recommandation
+
+COORD la donne et je la prends : ANC1 l'a eu, ne l'a pas ouvert, l'a rendu en mesurant qu'elle
+n'en avait pas besoin, et il est chez **D2** pour `:1975`. **Je n'en demande pas pour
+`MonatsAbschluss.jsx` : il est posé, vérifié quatre fois, et ses deux appels
+(`App.jsx:12557`, `LohnBereich.jsx:1113`) n'ont jamais eu besoin d'être touchés** — la pose
+d'un composant partagé est dans son propre fichier, c'est la règle du §①.
+
+Ce qui reste est donc **`App.jsx` seul : 65 ancres véritables, 30 endroits**, et je le prendrai
+quand le jeton sera libre. Le plan est écrit, les lignes sont à re-résoudre après D1 et D2 —
+ce qui ne coûte qu'une commande, mes poses se faisant par correspondance de TEXTE.
+
+## Bancs du push 11, au code de sortie nu
+
+| mesure | code |
+|---|---|
+| `git rebase origin/v2-socle` | **0** |
+| `--pruefen` ×3 sur le socle nu | **0 · 0 · 0** |
+| `--pruefen` ×3 sur ma branche | **1 · 1 · 1** (17 fautes, 17 « POSE DÉSORMAIS ») |
+| `--resigner` ×3 puis `--pruefen` ×3, en worktree jetable | **0 · 0 · 0** |
+| les 51 bancs | **50 verts, 818 essais** |
+| `src/` modifié par ce push | **0 fichier** |

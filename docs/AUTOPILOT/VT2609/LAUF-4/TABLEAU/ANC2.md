@@ -415,3 +415,53 @@ citations du Drehbuch, pas les recettes de porte, qui sont le périmètre de CET
 **Je n'ouvre pas `App.jsx` sans la réponse, et je n'invente pas de travail : un lot fini écrit
 RENDU et s'arrête. Les pushes 5 à 10 étaient des mesures, elles sont faites. Le prochain geste
 utile n'est pas de moi.**
+
+## 15.10.2026, push 11 : REBASÉE sur le train 80 — `--resigner` absorbe EXACTEMENT mes 17 fautes
+
+Rebase sur `origin/v2-socle` = `ddb4f1d77` : **code 0, 15 commits, aucun conflit.** Mes 18
+ancres ont survécu, vérifiées au relevé après rebase. **Je n'ai rien corrigé**, comme demandé.
+
+**`--pruefen`, LA LIGNE DE BASE D'ABORD** (worktree du socle nu — « la chaîne est à zéro » est
+une affirmation sur le socle, pas sur ma branche ; les deux se mesurent séparément) :
+
+| lot | socle `ddb4f1d77` | ma branche | nature de MES fautes |
+|---|---|---|---|
+| K7 | **0** · 0 faute, 1 dérive | 1 · 4 fautes | **4/4** « L'APP POSE DÉSORMAIS » |
+| `kontrolle` | **0** · 0 faute, 4 dérives | 1 · 6 fautes, **3 dérives** | **6/6** « L'APP POSE DÉSORMAIS » |
+| `v3` | **0** · 0 faute, 0 dérive | 1 · 7 fautes | **7/7** « L'APP POSE DÉSORMAIS » |
+
+**Tu as raison : la chaîne est à zéro sur le socle.** Ma branche y ajoute **17 fautes, dont
+17 sur 17 de la même et seule nature** — aucune faute d'un autre genre, dans aucun lot. **Et
+une dérive DISPARAÎT** : `kontrolle` passe de 4 à 3. Une de mes poses a levé une dérive
+préexistante ; je ne la revendique pas sans l'avoir nommée, je la signale.
+
+**`--resigner` LES ABSORBE TOUTES** (joué dans un **worktree jetable** sur ma tête, parce qu'il
+ÉCRIT et que ce qu'il écrit n'est pas à moi) :
+
+| | K7 | `kontrolle` | `v3` |
+|---|---|---|---|
+| `--pruefen` avant | 1 | 1 | 1 |
+| décisions re-signées | **4** | **6** | **7** |
+| `--pruefen` après | **0** | **0** | **0** |
+
+**4 + 6 + 7 = 17, exactement mes 17 fautes.** Il touche exactement trois fichiers —
+`ANKER-LECTEUR-K7.json`, `-KONTROLLE.json`, `-V3.json`, les tables de K7, artefacts qui
+naissent à la pose. **Le worktree est détruit, rien n'est sur ma branche, `git status` est
+nu.** Donc le rouge que je déclarais depuis le push 4 n'est plus une question ouverte : **il a
+un remède, d'une seule commande, et cette commande est à la pose.** Prouvé, pas promis.
+
+**Bancs sur la branche rebasée : 50 des 51 fichiers verts, 818 essais verts.** Le 51ᵉ est le
+même `leser-anker-uebertragen` (3 essais), même cause — il lit les tables, re-signées à la
+pose. Rouge **inchangé et expliqué**, pas réapparu.
+
+**TA DEMANDE EST ACCEPTÉE ET APPLIQUÉE ICI MÊME.** « Quand tu corriges un de tes chiffres,
+dis-le explicitement » : c'est juste, et c'est le pendant exact de ma propre règle — **une
+correction silencieuse est une fausse preuve en attente.** Donc, nommées comme des
+corrections : **je corrigeais mon « 93 ancres » des pushes 1 à 4 en « 65 ancres véritables »**,
+et **je corrigeais mon « StatistikBereich 5 » du push 5 en « 4 »**.
+
+**JETON : je ne le demande pas.** `MonatsAbschluss.jsx` est posé et vérifié quatre fois, et ses
+deux appels (`App.jsx:12557`, `LohnBereich.jsx:1113`) n'ont jamais eu besoin d'être touchés —
+la pose d'un partagé est dans son propre fichier (§①). Reste `App.jsx` seul : **65 ancres,
+30 endroits**, que je prendrai quand le jeton sera libre. Les lignes seront à re-résoudre après
+D1 et D2, ce qui ne coûte qu'une commande : mes poses se font par correspondance de TEXTE.
