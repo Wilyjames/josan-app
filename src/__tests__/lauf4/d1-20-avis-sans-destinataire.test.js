@@ -62,7 +62,13 @@ function siteReel(pile) {
     if (!m) continue;
     const f = m[1].replace(/^file:\/\//, "").replace(/^.*\/josan-app\//, "");
     if (RELAIS.some((r) => f.includes(r))) continue;
-    if (f.includes("/__tests__/") || f.includes("scripts/v10/")) continue;
+    // LE JOUEUR DU BANC EST UN SITE LÉGITIME À NOMMER : c'est l'appelant réel.
+    //  Ma première version l'écartait avec `scripts/v10/`, et la clause ④ a
+    //  donc interrogé une table qui ne pouvait PAS contenir les deux noms
+    //  qu'elle exigeait — elle a rougi en disant « aucun site connu vu », ce
+    //  qui est exactement ce que sa garde anti-clause-creuse devait attraper.
+    //  Seul le fichier d'essai lui-même reste écarté.
+    if (f.includes("/__tests__/")) continue;
     return `${f}:${m[2]}`;
   }
   return "(aucun cadre d'app dans la pile)";
@@ -76,7 +82,7 @@ function chaineReelle(pile) {
     if (!m) continue;
     const f = m[1].replace(/^file:\/\//, "").replace(/^.*\/josan-app\//, "");
     if (RELAIS.some((r) => f.includes(r))) continue;
-    if (f.includes("/__tests__/") || f.includes("scripts/v10/")) continue;
+    if (f.includes("/__tests__/")) continue;
     aus.push(`${f}:${m[2]}`);
     if (aus.length === 3) break;
   }
@@ -195,11 +201,35 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     expect(sites.length).toBeGreaterThan(0);
   });
 
-  it("④ l'ancienne clause, gardée pour mémoire : combien de cris en tout", () => {
-    // Pas une exigence : un COMPTE, borné par ce que la mesure a établi. Il
-    //  tombera de lui-même quand K2 donnera son adaptateur à `sende`, et il
-    //  rougira si quelqu'un en ajoute — c'est un cliquet, pas un verdict.
+  it("④ les cris ne viennent QUE des deux sites nommés du joueur — l'invariant, pas un plafond", () => {
+    // CE QUE CETTE CLAUSE A D'ABORD EXIGÉ, ET POURQUOI JE L'AI RETIRÉ.
+    //  J'avais posé un plafond : `cris.length <= 4000`, choisi sur UNE mesure
+    //  (3 612, ce fichier joué seul). Joué dans la suite, il rend 4 052 : le
+    //  TOTAL dépend du nombre de gestes que la course sème, donc ce n'est pas
+    //  une propriété du défaut — c'est un chiffre que j'ai choisi sans en
+    //  mesurer la borne. La même faute que ma fenêtre de 30 avant de la
+    //  mesurer, et que mon « une dizaine de lignes ».
+    //
+    //  ET JE NE LE RELÈVE PAS. La maison l'écrit : jamais un plafond relevé,
+    //  une garde se respecte. Mais un plafond que je n'avais pas le droit de
+    //  poser ne se relève pas non plus : IL SE RETIRE, et il laisse la place à
+    //  ce que la mesure soutient vraiment.
+    //
+    //  L'INVARIANT, lui, ne dérive pas : tous les cris viennent des DEUX sites
+    //  du joueur, et d'aucun autre. Si un troisième émetteur apparaît — dans
+    //  le banc ou dans l'app — cette clause rougit, quel que soit le total.
+    //  C'est plus fort qu'un plafond et ça ne se périme pas.
+    //  ET LA CLAUSE NE DOIT PAS POUVOIR PASSER À VIDE : si aucun cri n'était
+    //  capté, `inconnus` serait vide et elle rendrait vert sans rien avoir vu.
+    //  C'est la clause creuse que M4 et moi passons la journée à attraper. On
+    //  exige donc aussi qu'au moins un site CONNU soit présent.
+    const SITES_CONNUS = ["banc/sandkasten.mjs", "banc/tore.mjs"];
+    const connusVus = [...parSite].filter(([s]) => SITES_CONNUS.some((c) => s.includes(c)));
+    const inconnus = [...parSite].filter(([s]) => !SITES_CONNUS.some((c) => s.includes(c)));
     expect(cris.length).toBeGreaterThan(0);
-    expect(cris.length).toBeLessThanOrEqual(4000);
+    expect(connusVus.length, "aucun site connu vu : la clause passerait à vide").toBeGreaterThan(0);
+    expect(inconnus.map(([s, c]) => `${c}x ${s}`),
+      `sites inconnus (le total, ${cris.length}, dépend du nombre de gestes semés et n'est donc pas une borne)`)
+      .toEqual([]);
   });
 });
