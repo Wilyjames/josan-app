@@ -65,8 +65,8 @@
  },
  "bueroRepository.pruefungAufheben": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/lohn/components/BueroTab.jsx -> data-buero-key x5 (e.id), ligne 638) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "RÉSERVE PROPRE, DIFFÉRENTE DE SES TROIS VOISINES : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Flux en DEUX temps -- le bouton qui RÉVÈLE le formulaire (:627-629, \"↩ Entscheidung zurücknehmen\", onClick={()=>setAufhebenFuer(e.id)}) N'A AUCUN ATTRIBUT, et la textarea du motif (:636-637) non plus. Seul le bouton de CONFIRMATION (:638, `data-anker=\"lohn.buero.pruefung-aufheben\" data-buero-key={e.id}`) est complet. Cause ii (id K4) ET iv (deux attributs app à poser : sur le bouton de révélation et sur la textarea) -- plus grand que pruefen/loeschen/wiederherstellen, à dire tel quel."
  },
  "lnManagementRepository.tankbelegDateiLoeschen": {
   "etat": "non",
@@ -85,8 +85,8 @@
  },
  "bueroRepository.bearbeiten": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/lohn/components/BueroTab.jsx -> data-buero-key x5 (e.id), ligne 638) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "Même réserve que pruefungAufheben, même flux en deux temps. Le bouton \"✎ Korrigieren\" qui révèle le formulaire (:694-697) n'a aucun attribut, ni la textarea du motif (:713-715) ; seul le bouton de confirmation (:717, `data-anker=\"lohn.buero.bearbeiten\" data-buero-key={e.id}`) est complet. Cause ii+iv."
  },
  "lnPostfachRepository.prioritaetSetzen": {
   "etat": "non",
@@ -133,8 +133,8 @@
  },
  "bueroRepository.loeschen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/lohn/components/BueroTab.jsx -> data-buero-key x5 (e.id), ligne 638) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii",
+  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:670) `data-anker=\"lohn.buero.loeschen\" data-buero-key={e.id}`, ouvre une frage-box (gefahr, grund Pflicht) avant écriture. Gabarit prêt : {\"familie\":\"tor-bueroRepository-loeschen\",\"schirm\":\"buero\",\"braucht\":[\"id\",\"grund\"],\"toren\":[\"bueroRepository.loeschen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}."
  },
  "lnManagementRepository.tankbelegZuordnungFreigeben": {
   "etat": "non",
@@ -158,13 +158,13 @@
  },
  "bueroRepository.pruefen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "ii",
+  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:649) `data-anker=\"lohn.buero.pruefen\" data-buero-key={e.id}`, clic direct sans motif (bueroRepository.pruefen(e.id, wer), wer de la session). Gabarit prêt tel quel : {\"familie\":\"tor-bueroRepository-pruefen\",\"schirm\":\"buero\",\"braucht\":[\"id\"],\"toren\":[\"bueroRepository.pruefen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.pruefen\\\"]\",\"nav\":true}]}."
  },
  "bueroRepository.wiederherstellen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "ii",
+  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:759, bloc Papierkorb) `data-anker=\"lohn.buero.wiederherstellen\" data-buero-key={e.id}`, clic direct sans motif. Gabarit prêt : {\"familie\":\"tor-bueroRepository-wiederherstellen\",\"schirm\":\"buero\",\"braucht\":[\"id\"],\"toren\":[\"bueroRepository.wiederherstellen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.wiederherstellen\\\"]\",\"nav\":true}]}."
  },
  "notificationsRepository.ablehnungGrundKorrigieren": {
   "etat": "non",

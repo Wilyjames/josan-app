@@ -147,3 +147,18 @@ reclassées cause ii, gabarit complet écrit dans le motif, prêt dès l'id rée
 neuf signalé (dokumentAnfordern : ancre de groupe invisible à prise-de-groupe.mjs car
 posée par un composant enfant, + geste non câblé, déjà noté par la coordination le
 12.10). Détail dans `CET-S1/_fini.txt`. Reste ~40-94 portes de groupe IV à relire.
+
+## 15.10.2026, push 10
+
+RENDU 2ba867bd9 0 gabarit, 5 motifs (famille bueroRepository)
+
+Fusionné `v2-socle` train 83 (`2ba867bd9`, 55,7 %) — mes citations du push 9 tiennent
+(vérifié, 0 ligne ajoutée/retirée avant elles). Deux doublons évités en revérifiant le
+catalogue AVANT d'écrire : `lnPostfachRepository.ausnahme{Setzen,Zuruecknehmen}` et
+`verwaltungRepository.{dokumentTypLoeschen,schulungLoeschen}` sont déjà posés (dont un
+gabarit réel, `schulungLoeschen`, id non placeholder). Famille `bueroRepository` (5
+portes) relue ligne ouverte : les cinq partagent le même blocage K4 (id en prose),
+mais `pruefen`/`loeschen`/`wiederherstellen` ont l'app ENTIÈREMENT PRÊTE (reclassées
+cause ii pure, gabarit complet dans le motif) ; `pruefungAufheben`/`bearbeiten` ont un
+flux en deux temps dont la moitié app manque encore (cause ii+iv). Détail dans
+`CET-S1/_fini.txt`.

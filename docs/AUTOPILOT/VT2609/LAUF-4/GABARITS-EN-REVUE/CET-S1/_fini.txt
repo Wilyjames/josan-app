@@ -257,3 +257,33 @@ bloqué chez K4, pas chez moi) ; 5 motifs nomment la clef et l'ancre à poser c�
 (cause iv) ; 1 motif signale un défaut d'outil + un repoint hors de ma portée. Détail
 complet dans `_registre.txt`. Reste 40 portes de groupe IV à relire sur mes 139 (ou
 94 sur le chiffre de CET, selon réconciliation).
+
+PUSH 10 — v2-socle avancé (train 83), famille bueroRepository (5/50 groupe IV).
+
+Avant de continuer, refetch + merge `origin/v2-socle` (train 83, `2ba867bd9`, propre,
+sans conflit) : le thermomètre a bougé pendant ce tour (55,7 %). Diff vérifié sur les
+deux fichiers que j'avais déjà cités (VerwaltungBereich.jsx, MaterialVerfolgung.jsx) :
+8+12 remplacements, zéro ligne ajoutée/retirée avant mes citations du push 9 -- mes
+numéros de ligne tiennent. Deux doublons évités en vérifiant le catalogue À NOUVEAU
+avant d'écrire (leçon du push 9, appliquée tout de suite) : `lnPostfachRepository.
+ausnahmeSetzen`/`ausnahmeZuruecknehmen` et `verwaltungRepository.dokumentTypLoeschen`/
+`schulungLoeschen` sont DÉJÀ POSÉS (par CET ou une autre fenêtre, entre mon push 9 et
+maintenant) -- je l'ai découvert en les relisant avant d'écrire un motif, pas après.
+`schulungLoeschen` en particulier était un GABARIT RÉEL (id réel, pas de prose) : si
+je l'avais écrit sans vérifier, j'aurais dupliqué un travail déjà fait.
+
+Famille `bueroRepository` (BueroTab.jsx), relue ligne ouverte sur la tête fusionnée,
+PAS recopiée de BALAYAGE-PRISES-PAR-NOM.md (dont je n'ai gardé que la piste des
+lignes) : les CINQ portes partagent le même blocage K4 (kontrollen.mjs porte un
+`eingabe.id` en prose pour chacune, ex. `<id de la ligne Büro de m01 du 26.11, rendue
+par eintragen>`), mais PAS le même état côté app :
+- `pruefen`, `loeschen`, `wiederherstellen` : L'APP EST ENTIÈREMENT PRÊTE (bouton
+  unique, `data-anker` + `data-buero-key` sur le même élément) -- reclassées cause ii
+  PURE, gabarit complet écrit dans chaque motif.
+- `pruefungAufheben`, `bearbeiten` : flux en DEUX temps -- le bouton qui révèle le
+  formulaire et la textarea du motif n'ont AUCUN attribut ; seul le bouton de
+  confirmation final a les deux moitiés. Cause ii+iv (plus grand, dit tel quel).
+
+Aucun gabarit posé (mandat : je ne pose jamais au catalogue). Détail dans
+`_registre.txt`. Reste ~35 portes de groupe IV sur mes 139 ; le travail continue par
+petits lots comme demandé.
