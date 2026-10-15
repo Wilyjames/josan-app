@@ -215,19 +215,46 @@ describe("n°148 · face ② — un échec se voit", () => {
 describe("n°148 · LA FAMILLE — une règle que personne ne peut déclencher", () => {
   const ACTIONS = [...new Set([...REPO.matchAll(/^\s{2}async (\w+)\(/gm)].map((m) => m[1]))];
 
-  it("⑩ l'instrument voit bien les actions du repository", () => {
-    expect(ACTIONS.length).toBeGreaterThan(8);
-    expect(ACTIONS).toContain("fehlschlagVerbuchen");
-  });
+  // 15.10.2026 · D3 — L'INSTRUMENT EST UNE FONCTION, pour qu'il se VÉRIFIE sur
+  // un monde fabriqué (⑫) avant d'accuser le vrai (⑪). Troisième forme de
+  // cette règle ; les deux premières ont accusé à faux, et la raison était
+  // chaque fois la même : personne ne pouvait rejouer l'instrument à vide.
+  //
+  // CE QUE LA GARDE DU DOMAINE DISPENSE, et pourquoi ce n'est pas un
+  // desserrement. La loi protège LE DROIT DE L'UTILISATEUR de constater un
+  // fait. Une action que la garde du module déclare `ohneWache` est une action
+  // dont AUCUN domaine ne nomme l'ayant droit — c'est le motif écrit de la
+  // maison pour la migration des Anschläge (`anschlaege/repository.js`, bloc
+  // au-dessus de sa `wache` : « aucun domaine ne dit qui a le droit de faire
+  // passer l'ancien Brett dans le nouveau ») et pour le semis du catalogue
+  // (`material/stammdaten.js`, § POURQUOI ELLE EST HORS WACHE : « personne ne
+  // clique, et le profil présent au démarrage peut être en lecture seule »).
+  //
+  // Lui donner un bouton ne RESPECTERAIT pas la garde, cela la détruirait :
+  // la dispense de Wache est mesurée SUR le fait que personne ne clique. Un
+  // geste humain la rendrait fausse, et il faudrait alors soit laisser une
+  // porte écrivante cliquable sans droit de domaine, soit remettre le semis
+  // sous la Wache — et un magasin neuf resterait sans catalogue jusqu'à ce
+  // qu'un profil écrivain ouvre l'app, c'est-à-dire le défaut qu'on répare,
+  // déplacé d'un cran (`material/stammdaten.js`, § CE QUE LE REMÈDE NE
+  // POUVAIT PAS ÊTRE).
+  //
+  // La dispense ne peut pas grandir en silence. Elle ne s'applique qu'à une
+  // action DÉJÀ trouvée automatique-seulement : un geste humain porte son
+  // appel humain, donc n'y arrive jamais (⑫②). Et ce que ⑪ laisse passer est
+  // vérifié ligne par ligne contre le registre du domaine (⑫③) : si ⑪ devient
+  // vert pour une autre raison qu'une dispense écrite dans le code de
+  // production, ⑫ rougit.
+  function dispensees(repoSrc) {
+    const m = /ohneWache:\s*\[([^\]]*)\]/.exec(repoSrc);
+    return new Set(m ? [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]) : []);
+  }
 
-  it("⑪ aucune action du domaine matériel n'est joignable UNIQUEMENT "
-    + "par un automatisme", () => {
-    // Le motif : une règle juste, testée, et qu'aucun humain ne peut appeler.
-    // Une action peut être automatique — mais pas SEULEMENT, sauf à décider
-    // pour l'utilisateur qu'il n'a pas le droit de constater un fait.
+  function seulementAutomatiques(repoSrc, actions, jsx) {
+    const dispense = dispensees(repoSrc);
     const fautives = [];
-    for (const a of ACTIONS) {
-      const porteurs = JSX.filter((u) => new RegExp(`\\.${a}\\(`).test(u.src));
+    for (const a of actions) {
+      const porteurs = jsx.filter((u) => new RegExp(`\\.${a}\\(`).test(u.src));
       if (!porteurs.length) continue;              // pas d'écran : hors sujet ici
       // AUTOMATIQUE = l'appel est DANS le corps d'un useEffect, borné par
       // équilibrage de parenthèses. Tout le reste est joignable par un
@@ -255,11 +282,58 @@ describe("n°148 · LA FAMILLE — une règle que personne ne peut déclencher",
           if (effets.some(([d, f]) => m.index > d && m.index < f)) auto = true; else manuel = true;
         }
       }
-      if (auto && !manuel) fautives.push(`${a} — seulement ${porteurs.map((p) => p.nom).join(", ")}`);
+      if (auto && !manuel && !dispense.has(a)) fautives.push(`${a} — seulement ${porteurs.map((p) => p.nom).join(", ")}`);
     }
-    expect(fautives,
+    return fautives;
+  }
+
+  it("⑩ l'instrument voit bien les actions du repository", () => {
+    expect(ACTIONS.length).toBeGreaterThan(8);
+    expect(ACTIONS).toContain("fehlschlagVerbuchen");
+  });
+
+  it("⑪ aucune action du domaine matériel n'est joignable UNIQUEMENT "
+    + "par un automatisme", () => {
+    // Le motif : une règle juste, testée, et qu'aucun humain ne peut appeler.
+    // Une action peut être automatique — mais pas SEULEMENT, sauf à décider
+    // pour l'utilisateur qu'il n'a pas le droit de constater un fait.
+    expect(seulementAutomatiques(REPO, ACTIONS, JSX),
       "une action que seul un minuteur déclenche retire à l'utilisateur "
       + "le droit de constater ce qu'il voit")
       .toEqual([]);
+  });
+
+  it("⑫ l'instrument accuse encore, et le vert de ⑪ vient du registre du "
+    + "domaine — pas d'un aveuglement", () => {
+    // ① LE DÉFAUT DE 2026-11-26 SERAIT ENCORE PRIS. `fehlschlagVerbuchen`
+    //    n'est pas dispensée par la garde, et dans un monde où son seul appel
+    //    est une veille, l'instrument la nomme.
+    expect(dispensees(REPO).has("fehlschlagVerbuchen")).toBe(false);
+    const veille = [{ nom: "monde-gebaut.jsx",
+      src: 'useEffect(()=>{ mat.fehlschlagVerbuchen(b.id, "System (automatisch)", t); }, [b]);' }];
+    expect(seulementAutomatiques(REPO, ["fehlschlagVerbuchen"], veille))
+      .toEqual(["fehlschlagVerbuchen — seulement monde-gebaut.jsx"]);
+    // ② UNE DISPENSE NE PEUT PAS COUVRIR UN GESTE HUMAIN : il a son appel
+    //    humain, donc il n'est jamais « automatique-seulement ». Joué sur une
+    //    action QUI EST dispensée, dans un monde où un bouton l'appelle.
+    const dispensee = [...dispensees(REPO)][0];
+    expect(typeof dispensee, "la garde du module dispense au moins une action").toBe("string");
+    const bouton = [{ nom: "monde-gebaut.jsx",
+      src: `useEffect(()=>{ mat.${dispensee}(a); }, []);`
+        + ` <button onClick={()=>mat.${dispensee}(b)}>Jetzt</button>` }];
+    expect(seulementAutomatiques(REPO, [dispensee], bouton)).toEqual([]);
+    // ③ CE QUE ⑪ LAISSE PASSER EST EXACTEMENT CE QUE LE CODE DE PRODUCTION
+    //    DISPENSE. Mesuré en retirant la dispense du registre : ce qui
+    //    apparaît alors doit être nommé par le registre, un par un. Aucun
+    //    nom, aucun compte n'est épinglé ici — seule l'égalité des deux
+    //    listes l'est, pour que le prochain qui touche ce domaine ne soit pas
+    //    accusé d'un défaut qui n'est pas le sien.
+    const aVide = seulementAutomatiques(
+      REPO.replace(/ohneWache:\s*\[[^\]]*\]/, "ohneWache: []"), ACTIONS, JSX);
+    expect(aVide.length, "sans la dispense, l'instrument accuse").toBeGreaterThan(0);
+    for (const f of aVide) {
+      expect(dispensees(REPO).has(f.split(" — ")[0]),
+        `⑪ passe sur « ${f} » : le registre du domaine doit le dire`).toBe(true);
+    }
   });
 });

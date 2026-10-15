@@ -2332,7 +2332,9 @@ const _materialRepositoryRoh = {
   async verlustBuchen(a) { return kv.verlustBuchen(a); },
   // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
   // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.
-  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); }, /** Le semis du catalogue — UNE FOIS à la migration (voir ./stammdaten.js). */ async stammdatenSaen(a) { return kv.stammdatenSaen(a); },
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },
+  /** Le semis du catalogue — UNE FOIS à la migration (voir ./stammdaten.js). */
+  async stammdatenSaen(a) { return kv.stammdatenSaen(a); },
   /** @rueckweg rueckgabeNeuEntscheiden — une décision de retour se rejuge (04.09). */
   async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
