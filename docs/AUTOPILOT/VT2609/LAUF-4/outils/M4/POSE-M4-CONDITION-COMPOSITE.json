@@ -17,7 +17,8 @@
    "nonMesurable": 47,
    "fichiersSrcChanges": 94,
    "fichiersHotes": 2,
-   "portesDansHotes": 19
+   "portesDansHotes": 19,
+   "appelsGit": 3235
   }
  },
  "herkunft": {
@@ -28,7 +29,7 @@
   "gelesen": {
    "dateien": 11,
    "zeilen": null,
-   "bytes": 359188
+   "bytes": 386114
   },
   "entrees": [
    {
@@ -46,14 +47,14 @@
    {
     "rev": "disque",
     "chemin": "docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/condition-composite.mjs",
-    "blob": "ee324127f659d3a73f659a37f5af02aadb9d65f0",
-    "bytes": null
+    "blob": "d00da8e5320d02b13449d5f4b3cf4fbfe128f035",
+    "bytes": 20391
    },
    {
     "rev": "disque",
     "chemin": "docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/herkunft.mjs",
     "blob": "3d674137f583a4dee23ca011e6cf460934aea5a0",
-    "bytes": null
+    "bytes": 6535
    },
    {
     "rev": "b78be1761",
