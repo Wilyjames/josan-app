@@ -801,6 +801,31 @@ export const VERTS_EN_DOUTE = Object.freeze([
       "planungRepository.praesenzVerlassen",
     ]),
     gemeldet: Object.freeze({ von: "M4 et K2", gestes: 36, fail: 22, pass: 9, ohneBefund: 5, bilanzeilen: 112, bilanzen: "15 sur 30" }),
+    // LA CORRECTION DE K2 DU 15.10, GARDÉE À CÔTÉ DU PREMIER COMPTE ET NON À
+    // SA PLACE : ce n'est pas la même grandeur. Le premier comptait des verts
+    // à retirer (36) ; celui-ci compte des GESTES DONT L'APPEL ÉTAIT MAL FORMÉ
+    // (31), rangés en quatre classes sur 16 jours. 27 des 31 sortent des
+    // comptes. Qui a dit quoi, et quand, reste lisible : moyenner les deux
+    // rendrait un nombre que personne n'a mesuré.
+    korrigiert: Object.freeze({
+      von: "K2", am: "2026-10-15", gestes: 31, ausDenZahlen: 27,
+      klassen: Object.freeze([
+        Object.freeze({ klasse: "ZU-ERPROBEN", n: 12, was: "ok avant, ok après : l'appel était mal formé sans que le verdict change — à éprouver",
+          // Mesuré par K2 à l'intérieur des 12, et ce sont ces deux dernières
+          // qui pressent : une valeur corrompue qui atteint le journal
+          // PERMANENT ne se répare pas en rejouant.
+          darin: Object.freeze({ schreibtNichts: 4, schreibtDaneben: 3, schreibtKorrupt: 5 }),
+          daneben: "classe neuve : `markAlleGelesen` marque les avis diffusés `ma:*` et jamais ceux de l'homme visé",
+          korrupt: "`\"[object Object]\"` ×29 au 14.12, archivé dans `eventlog_archiv_tag` puis sauvegardé dans `admin_reset:latest`" }),
+        // LE PIÈGE. À marquer en priorité : ces neuf ressemblent à un défaut
+        // de l'app et sont l'inverse exact.
+        Object.freeze({ klasse: "REFUS-SUPPRIME", n: 9, was: "refus avant, ok après : LA GARDE A FONCTIONNÉ et l'enveloppe du banc l'a désarmée — `clean(grund)` est vrai sur un objet, donc « Grund ist Pflicht » ne part jamais ; le banc lit « ok » contre « refus attendu » et marque FAIL",
+          folge: "ces FAIL sont des FAUX ROUGES CONTRE UN CODE CORRECT : une entrée de file ouverte contre eux accuserait une garde saine" }),
+        Object.freeze({ klasse: "FALSCH-ROT", n: 6, was: "ok avant, refus après : l'appel mal formé a produit le rouge" }),
+        Object.freeze({ klasse: "BEIDSEITIG-REFUS", n: 4, was: "refus des deux côtés : l'appel mal formé ne change rien, inoffensifs" }),
+      ]),
+      nichtNamentlich: "les identifiants des neuf REFUS-SUPPRIME n'ont pas été publiés : K12 ne peut pas les marquer nommément, et ne les devine pas",
+    }),
     gemessenVonK12: Object.freeze({ tore: 8, gestesStreng: 14, fail: 7, pass: 6, bilanzen: "15 sur 30", bilanzeilenAufTore: 121 }),
     aufloesung: "les 36 identifiants de gestes de M4, ou la règle exacte de sa dérivation : alors les 9 verts sortent des comptes, nommément, et les 22 rouges restent rouges",
     offen: true,
@@ -823,8 +848,44 @@ export const VERTS_EN_DOUTE = Object.freeze([
     datum: "2026-10-15",
     besitzer: "K2 (dette d'instrument)",
     grund: "le relevé ne garde pas ce que la porte a RENDU (l'entrée elle-même n'est qu'une empreinte : `gespielt.eingabe`). Tout contrôle devant distinguer « refusé » de « sauté » est donc IRRÉJUGEABLE SUR PREUVE, et ces lignes ne se recomptent pas après coup : il faut rejouer",
+    // UNE SEULE DETTE, DEUX FACES — inscrites ensemble le 15.10 après que K2
+    // ait vérifié et pris la seconde. Les séparer laisserait croire qu'en
+    // réparant l'une on peut rejuger : c'est faux, il faut les deux.
+    gesichter: Object.freeze([
+      Object.freeze({
+        face: "le RENDU manque",
+        gemeldetVon: "M4",
+        was: "le relevé n'écrit pas `ergebnis` : ce que la porte a répondu est perdu",
+        // MESURÉ PAR K12 LE 15.10 SUR LES 28 FICHIERS DU REJEU, au lieu d'être
+        // répété : cette face n'est pas ouverte partout. `ergebnis` est écrit
+        // sur 4 243 des 6 783 lignes. La dette porte sur les 2 540 autres.
+        gemessen: Object.freeze({ zeilen: 6783, mitErgebnis: 4243, ohne: 2540, anteil: "37,4 % sans rendu" }),
+      }),
+      Object.freeze({
+        face: "l'ENTRÉE n'est qu'une empreinte",
+        gemeldetVon: "K12, vérifiée et reprise par K2",
+        was: "`gespielt.eingabe` garde une empreinte de l'argument, pas l'argument : on ne peut pas rejouer l'appel depuis le relevé",
+        // Celle-ci, elle, est ouverte presque partout : 6 779 des 6 783 lignes
+        // portent une empreinte de douze hexadécimaux ; quatre seules portent
+        // l'argument. C'est la face la plus chère des deux.
+        gemessen: Object.freeze({ zeilen: 6783, empreinte: 6779, brut: 4, anteil: "99,94 % en empreinte" }),
+      }),
+    ]),
+    // CE QUE LA MESURE A TROUVÉ EN PASSANT, ET QUI DÉPASSE LA FAMILLE DES 31 :
+    // 3 245 des 6 783 appels partent en mode `objet` (47,8 %). L'enveloppe
+    // n'est donc pas un accident sur trente gestes, c'est la moitié du relevé.
+    // Ce n'est PAS un compte de faux verts — un appel en mode objet peut très
+    // bien atteindre sa porte — mais c'est la surface sur laquelle la famille
+    // du paramètre unique peut mordre, et personne ne l'avait dite.
+    umfangDerHuelle: Object.freeze({ zeilen: 6783, modusObjekt: 3245, anteil: "47,8 %" }),
+    // L'AVEU QUI CONFIRME LA DETTE, ET POURQUOI IL COMPTE. L'audit des 833 de
+    // K2 n'a pu rejoindre les preuves au Drehbuch que par l'id du geste : une
+    // béquille, pas une lecture du relevé. Un relevé dont on ne peut sortir
+    // qu'en s'appuyant sur une autre source NE SE SUFFIT PAS, et c'est
+    // exactement ce que cette dette dit.
+    bestaetigt: "l'audit des 833 n'a été possible que par l'id du geste, pas par le relevé lui-même (K2, 15.10)",
     folge: "aucun bilan ne doit affirmer un chiffre sur cette classe",
-    aufloesung: "le relevé garde le rendu de la porte, et les jours concernés sont rejoués",
+    aufloesung: "le relevé garde l'ENTRÉE ET LE RENDU, BRUTS — ni empreintes ni drapeaux (correctif ② de K2) — et les jours concernés sont rejoués",
     offen: true,
   }),
 ]);

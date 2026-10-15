@@ -45,6 +45,37 @@ export function toreInZweifel() {
   return raus;
 }
 
+/**
+ * LE VERDICT D'UNE LIGNE DE BILAN, LU SANS SUPPOSER LA MISE EN PAGE.
+ *
+ * Les bilans n'ont PAS tous la même table : dans certains, la quatrième
+ * cellule est le verdict ; dans d'autres, c'est un nom de personne (les
+ * lignes de journal narratives : jour | heure | profil | récit). Un
+ * classement par INDEX de colonne rendait donc « marek wolf » comme verdict
+ * sur 53 lignes. On lit donc le verdict à sa forme — « | vert », « | rouge »,
+ * « | non jouable » — et ce qui n'en porte aucun est NOMMÉ, jamais marqué :
+ * marquer « vert en doute » une ligne qui n'affirme aucun vert serait JUGER,
+ * et la coordination demande expressément de s'arrêter là.
+ *
+ * Les deux lectures (par index, puis par forme) s'accordent sur VERT = 21 :
+ * c'est cet accord qui autorise le marquage, pas la confiance en l'une.
+ */
+export function verdiktDerZeile(l) {
+  const vert = /\|\s*vert\b/i.test(l);
+  const rouge = /\|\s*rouge\b/i.test(l);
+  if (vert && rouge) return "ZU-URTEILEN";            // les deux : on ne tranche pas
+  if (vert) return "VERT";
+  if (rouge) return "ROUGE";
+  if (/\|\s*non jouable/i.test(l)) return "NICHT-SPIELBAR";
+  if (/\|\s*outil en échec/i.test(l)) return "WERKZEUG-FEHLER";
+  return "ZU-URTEILEN";                                // aucun verdict lisible
+}
+
+/** La marque posée sur une ligne : date, motif, propriétaire. Rien d'autre ne bouge. */
+export function marke(dette) {
+  return ` ⟨EN DOUTE · 15.10.2026 · K12 · ${dette} : le repli du banc passe l'ENVELOPPE au lieu de la VALEUR ; ce vert ne prouve pas ce qu'il affirme · propriétaire K2⟩`;
+}
+
 export function bilanzeilenVon({ dir = LAUF4_DIR } = {}) {
   const tore = toreInZweifel();
   const namen = [...tore.keys()];
@@ -65,6 +96,11 @@ export function bilanzeilenVon({ dir = LAUF4_DIR } = {}) {
         zeile: i + 1,
         porte,
         dette: tore.get(porte),
+        // VERT = cette ligne cite un vert de la famille : elle se marque.
+        // ROUGE, NICHT-SPIELBAR, WERKZEUG-FEHLER = aucun vert affirmé, rien à
+        // marquer. ZU-URTEILEN = la ligne demanderait de JUGER : elle est
+        // NOMMÉE et laissée intacte (consigne de la coordination).
+        klasse: verdiktDerZeile(l),
         // Le texte est coupé : une table n'a pas à recopier un bilan.
         auszug: l.trim().slice(0, 160),
       });
@@ -84,7 +120,45 @@ function alsJson(o) {
   return "{\n" + st.join(",\n") + "\n}\n";
 }
 
+/**
+ * MARQUE les lignes VERT, en place, et rend le compte. IDEMPOTENT : une ligne
+ * déjà marquée ne se remarque pas. N'écrit QUE les lignes de la table, et
+ * SEULEMENT celles classées VERT. Aucun chiffre n'est touché : la marque
+ * s'ajoute DANS la dernière cellule, avant le `|` final, pour ne pas ajouter
+ * une colonne à une table qui n'en attend pas.
+ */
+export function markieren({ dir = LAUF4_DIR, trocken = false } = {}) {
+  const { zeilen } = bilanzeilenVon({ dir });
+  const ziel = zeilen.filter((z) => z.klasse === "VERT");
+  const proDatei = new Map();
+  for (const z of ziel) {
+    if (!proDatei.has(z.datei)) proDatei.set(z.datei, []);
+    proDatei.get(z.datei).push(z);
+  }
+  let markiert = 0; let schonMarkiert = 0;
+  const berichte = [];
+  for (const [datei, liste] of proDatei) {
+    const pfad = join(dir, datei);
+    const text = readFileSync(pfad, "utf8").split("\n");
+    for (const z of liste) {
+      const i = z.zeile - 1;
+      const l = text[i];
+      if (l.includes("⟨EN DOUTE ·")) { schonMarkiert += 1; continue; }
+      const m = marke(z.dette);
+      // La marque entre AVANT le `|` final : pas de colonne de plus. L'espace
+      // qui précédait ce `|` est consommé, sinon la marque en ajoute un second
+      // et le diff porterait un changement que personne n'a demandé.
+      text[i] = /\|\s*$/.test(l) ? l.replace(/\s*\|\s*$/, `${m} |`) : l + m;
+      markiert += 1;
+    }
+    if (!trocken) writeFileSync(pfad, text.join("\n"), "utf8");
+    berichte.push({ datei, zeilen: liste.length });
+  }
+  return { markiert, schonMarkiert, dateien: berichte, zuUrteilen: zeilen.filter((z) => z.klasse === "ZU-URTEILEN") };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
+  const marquer = process.argv.includes("--marquer");
   const { dateien, zeilen } = bilanzeilenVon();
   const betroffene = new Set(zeilen.map((z) => z.datei));
   const summe = {
@@ -92,6 +166,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     bilanzenBetroffen: betroffene.size,
     bilanzenSauber: dateien.length - betroffene.size,
     zeilenInZweifel: zeilen.length,
+    jeKlasse: Object.fromEntries([...new Set(zeilen.map((z) => z.klasse))].sort()
+      .map((k) => [k, zeilen.filter((z) => z.klasse === k).length])),
     jeBilanz: Object.fromEntries([...betroffene].sort().map((d) => [d, zeilen.filter((z) => z.datei === d).length])),
     jePorte: Object.fromEntries([...new Set(zeilen.map((z) => z.porte))].sort()
       .map((p) => [p, zeilen.filter((z) => z.porte === p).length])),
@@ -105,4 +181,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }), "utf8");
   console.log(`${ZIEL}`);
   console.log(`bilans ${summe.bilanzen} · touchés ${summe.bilanzenBetroffen} · SAINS ${summe.bilanzenSauber} · lignes en doute ${summe.zeilenInZweifel}`);
+  console.log(`par classe : ${JSON.stringify(summe.jeKlasse)}`);
+  if (marquer) {
+    const r = markieren();
+    console.log(`MARQUÉES ${r.markiert} · déjà marquées ${r.schonMarkiert} · à JUGER (laissées intactes) ${r.zuUrteilen.length}`);
+  }
 }
