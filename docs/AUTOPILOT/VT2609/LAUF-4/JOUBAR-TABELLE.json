@@ -7,24 +7,24 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-15T09:30:06.335Z",
- "kopf": "9a4183126b7d98a8ae2457ee6aedfdeab7216de7",
- "sockel": "13125409f11a5450e88dcfe7c6cd24afc3d0b6f4",
- "ligneEtat": "3955 des 7283 gestes jouables, 54,3 %, socle 13125409f11a5450e88dcfe7c6cd24afc3d0b6f4",
+ "gemessenAm": "2026-10-15T13:02:21.209Z",
+ "kopf": "b2ca55935cb6cfa5b68f567b4a5739bae339997c",
+ "sockel": "33d4dfc0c6e4ed95b3c1b2759c0d0373811b6df3",
+ "ligneEtat": "3955 des 7287 gestes jouables, 54,3 %, socle 33d4dfc0c6e4ed95b3c1b2759c0d0373811b6df3",
  "synthese": {
-  "text": "jouables 3955/7283 (54,3 %), à blanc 312 de plus (recette à écrire), écartés 1390, fautifs 1938, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7283,
+  "text": "jouables 3955/7287 (54,3 %), à blanc 312 de plus (recette à écrire), écartés 1394, fautifs 1938, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7287,
   "spielbar": 3955,
   "prozent": 54.3,
   "nurTrocken": 312,
-  "ausgeschlossen": 1390,
+  "ausgeschlossen": 1394,
   "fehlerhaft": 1938,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
   "tageFertig": 13,
   "tageLeer": 0,
-  "gestenGelesen": 7283,
+  "gestenGelesen": 7287,
   "ursachen": {
    "aucune recette": 1380,
    "essai interdit sans ancre": 520,
@@ -551,9 +551,9 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3175,
+    "gesamt": 3179,
     "spielbar": 1024,
-    "ausgeschlossen": 213,
+    "ausgeschlossen": 217,
     "fehlerhaft": 1938,
     "nurTrocken": 312,
     "schema": 0,
@@ -739,8 +739,8 @@
   {
    "tag": "2026-11-26",
    "gesamt": 984,
-   "spielbar": 376,
-   "ausgeschlossen": 259,
+   "spielbar": 375,
+   "ausgeschlossen": 260,
    "fehlerhaft": 349,
    "nurTrocken": 32,
    "schema": 0,
@@ -772,8 +772,8 @@
     },
     "kontrolle": {
      "gesamt": 620,
-     "spielbar": 220,
-     "ausgeschlossen": 51,
+     "spielbar": 219,
+     "ausgeschlossen": 52,
      "fehlerhaft": 349,
      "nurTrocken": 32,
      "schema": 0,
@@ -857,8 +857,8 @@
   {
    "tag": "2026-11-28",
    "gesamt": 816,
-   "spielbar": 296,
-   "ausgeschlossen": 216,
+   "spielbar": 295,
+   "ausgeschlossen": 217,
    "fehlerhaft": 304,
    "nurTrocken": 44,
    "schema": 0,
@@ -890,8 +890,8 @@
     },
     "kontrolle": {
      "gesamt": 459,
-     "spielbar": 123,
-     "ausgeschlossen": 32,
+     "spielbar": 122,
+     "ausgeschlossen": 33,
      "fehlerhaft": 304,
      "nurTrocken": 44,
      "schema": 0,
@@ -976,13 +976,13 @@
    "tag": "2026-11-30",
    "gesamt": 728,
    "spielbar": 242,
-   "ausgeschlossen": 223,
-   "fehlerhaft": 263,
+   "ausgeschlossen": 225,
+   "fehlerhaft": 261,
    "nurTrocken": 25,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 197,
+    "aucune recette": 195,
     "essai interdit sans ancre": 62,
     "WRONG ACTOR sans basis": 4,
     "basis fautif": 4,
@@ -1010,12 +1010,12 @@
     "kontrolle": {
      "gesamt": 392,
      "spielbar": 104,
-     "ausgeschlossen": 25,
-     "fehlerhaft": 263,
+     "ausgeschlossen": 27,
+     "fehlerhaft": 261,
      "nurTrocken": 25,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 197,
+      "aucune recette": 195,
       "essai interdit sans ancre": 62,
       "WRONG ACTOR sans basis": 4,
       "basis fautif": 4,
@@ -1963,26 +1963,26 @@
   },
   {
    "tag": "2027-01-07",
-   "gesamt": 15,
-   "spielbar": 1,
+   "gesamt": 19,
+   "spielbar": 3,
    "ausgeschlossen": 0,
-   "fehlerhaft": 14,
+   "fehlerhaft": 16,
    "nurTrocken": 1,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 14
+    "aucune recette": 16
    },
    "quellen": {
     "kontrolle": {
-     "gesamt": 14,
-     "spielbar": 0,
+     "gesamt": 18,
+     "spielbar": 2,
      "ausgeschlossen": 0,
-     "fehlerhaft": 14,
+     "fehlerhaft": 16,
      "nurTrocken": 1,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 14
+      "aucune recette": 16
      }
     },
     "regression": {

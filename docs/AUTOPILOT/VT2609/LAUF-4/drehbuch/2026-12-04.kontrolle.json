@@ -30398,11 +30398,11 @@
    "torOrt": "src/modules/dateien/repository.js:535",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
-    "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoId": "foto-{fileId d'une seconde photo du Kasten}",
     "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
-    "grund": "LAUF 4, essai : la photo était retirée par erreur"
+    "grund": "LAUF 4, essai M2 : seconde photo, intacte depuis le 29.11, ramenée après la clôture de novembre"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -30426,7 +30426,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : pas de verrou de mois (commentaire ⑤ de la porte) ; le 04.12, novembre étant clos, ramener du Papierkorb la photo du 29.11 passe"
+     "erwartung": "M2 : pas de verrou de mois (commentaire ⑤ de la porte) ; le 04.12, novembre étant clos, ramener du Papierkorb la SECONDE photo (intacte depuis le 29.11 20:04, la première a déjà fait l'aller-retour ce jour-là) passe"
     }
    ],
    "deckt": [
@@ -30439,7 +30439,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de dateienRepository.fotoWiederherstellen : M2 : pas de verrou de mois (commentaire ⑤ de la porte) ; le 04.12, novembre étant clos, ramener du Papierkorb la photo du 29.11 passe",
+   "text": "CLOSED MONTH (M2) de dateienRepository.fotoWiederherstellen : M2 : pas de verrou de mois (commentaire ⑤ de la porte) ; le 04.12, novembre étant clos, ramener du Papierkorb la SECONDE photo (intacte depuis le 29.11 20:04, la première a déjà fait l'aller-retour ce jour-là) passe",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoWiederherstellen : ansicht « postfach », chemin « Baustellen-Postfach › Papierkorb › Foto wiederherstellen »"

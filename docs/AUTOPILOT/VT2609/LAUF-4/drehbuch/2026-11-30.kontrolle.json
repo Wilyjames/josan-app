@@ -27323,7 +27323,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|fuhrpark|passage-ecran-final|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle"
    },
    "text": "Dennis Baum : une période de l'historique de Zuordnung (la preuve de qui a conduit la voiture pendant ce temps) ; si elle était ouverte, le véhicule perd son conducteur courant (fuhrparkRepository.zuordnungPeriodeLoeschen), passage du geste",
    "rezept": {
@@ -32462,7 +32463,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|unterkunft|passage-ecran-final|unterkunftZahlungRepository.loeschen#kontrolle"
    },
    "text": "Rita Falk : une échéance du plan retirée, motif obligatoire ; le Verlauf garde Soll et Ist (unterkunftZahlungRepository.loeschen), passage du geste",
    "rezept": {

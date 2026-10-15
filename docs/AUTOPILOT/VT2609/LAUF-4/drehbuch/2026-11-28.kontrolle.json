@@ -38203,7 +38203,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|gf|passage-ecran-final|notationRepository.stellungnahmeLoeschen#kontrolle"
    },
    "text": "Bettina Rau : la Stellungnahme supprimée avec les malus qu'elle avait posés et les cloches qu'elle avait envoyées (notationRepository.stellungnahmeLoeschen), passage du geste",
    "rezept": {
