@@ -782,8 +782,20 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
 
 ### CE QUI ATTEND WILFRID, ET LUI SEUL
 
-1. **Le J0 de la phase F.** L instantane de reference a ete pris AVANT que les quinze
-   Grundloehne soient poses, alors que sa decision 1 les exige AVANT lui. Preuve :
+1. ~~**Le J0 de la phase F.**~~ **TRANCHE PAR WILFRID LE 15.10 AU SOIR**, mot pour mot :
+   « **Le Jo tu tranche selon tn vorschlag** », delegue a la fenetre de coordination, et
+   **confirme directement au poseur** : « oui, j ai delegue le J0 a la fenetre de
+   coordination. Verifie l empreinte quand E1 rend et continue. »
+   **CE QUI RESTE AU POSEUR N EST DONC PLUS UNE DECISION, C EST UN TEMOIN A LIRE :**
+   `state:lohnsaetze` valait **`ae6238e5730d42a1`** au `SCHNAPPSCHUSS-STAGING-2026-10-12`
+   ET au J0 — identiques, ce qui PROUVE que rien n avait ete pose.
+   **LE NOUVEAU J0 DOIT PORTER UNE EMPREINTE DIFFERENTE. Si elle est encore
+   `ae6238e5730d42a1`, LA POSE N A PAS EU LIEU, quoi que dise le rapport.**
+   Direction nommee d avance, donc falsifiable : l oracle doit tomber sur **Sol
+   91 500,00** (A 91 569,46 apres rebasage date), **pas B+ 80 418,24** — 11 081,76 € et
+   six points de marge d ecart. Rien des 21 jours ne commence avant la confirmation d E1.
+   **On lit l empreinte AVANT de lire la phrase.**
+   *La mesure qui avait ouvert la question, conservee pour la provenance :*
    l instantane du 12.10 et le D0 sont **la meme session de mesure**, 42 secondes d ecart,
    empreinte `state:lohnsaetze` identique `ae6238e5730d42a1` — **la decision 1 n a jamais
    ete executee.** Le jour 1 n avance pas sans son mot.

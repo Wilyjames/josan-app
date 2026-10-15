@@ -181,7 +181,18 @@ longs documents à chaque train.
    `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel> <base>`, UN
    passage par (fichier, base). Puis compare à la main `INVARIANTEN-LAUF-4.json`.
 4. LA CHAÎNE, une fois, chaque commande `> log 2>&1; echo $?` :
-   - `node scripts/v10/lauf4/kontrollen.mjs`
+   - `node scripts/v10/lauf4/kontrollen.mjs` — **JUSQU'AU POINT FIXE, PAS UNE FOIS.**
+     **IL N'EST PAS IDEMPOTENT EN UN PASSAGE** (R38, mesuré par A2 le 15.10 : après un
+     passage `2026-11-26.kontrolle.json` n'est PAS réécrit, au second il l'est, au
+     troisième plus rien ne bouge). Les recettes neuves déplacent le choix des jours que
+     le premier passage écrit. **Un seul passage pose un arbre où un fichier de jour reste
+     périmé, et `kontrollen.test.js:61` rougit pour le NOMBRE DE PASSAGES, pas pour le
+     lot** — un rouge dont le propriétaire est cette procédure, et qu'on aurait attribué
+     au lot suivant. Boucle jusqu'à ce que les `*.kontrolle.json` cessent de changer, et
+     **IMPRIME le nombre de passages** : le jour où il en faut trois, ça se verra au lieu
+     de se deviner.
+     **UN OUTIL QU'ON LANCE UNE FOIS PARCE QU'IL A TOUJOURS SUFFI EST UNE HYPOTHÈSE, PAS
+     UNE ÉTAPE.**
    - `liens.mjs`, `liens.mjs --plan`, `--tabellen`, `--ancres`
    - `profil-tage.mjs`, `joubar.mjs`, `ecran/leseplan.mjs`
    - `leser-anker.mjs --tabelle`, `--lots v3 --tabelle`, `--lots kontrolle --tabelle`
