@@ -17,13 +17,25 @@ longs documents à chaque train.
   droite = `devant`). `derrière` dit ce que la branche IGNORE ; **`devant` dit ce qu'elle
   PORTE, et c'est la case que personne ne lit.** Sans elle on ne peut pas répondre à la
   seule question qui compte avant de toucher une branche en retard : recaler, ou fusionner ?
-  · `devant = 0` — BRANCHE ANCÊTRE STRICTE. Elle ne porte rien. Sa base de fusion est sa
-    propre tête, donc la fusionner est littéralement *Already up to date* : elle ne peut
-    IMPOSER aucun fichier, et son `derrière` est ce qu'elle MANQUE, pas ce qu'elle ferait
-    voyager. Son danger est l'autre, et il suffit : ses morceaux sont calculés sur un
-    `App.jsx` plus court et s'appliquent PAR CONTEXTE. Elle se recale en avance rapide,
-    sans rien perdre. (Mesuré le 15.10 : deux lots travaillaient sur une branche ancêtre
-    stricte, dix heures, sans que personne le voie.)
+  · `devant = 0` — BRANCHE ANCÊTRE STRICTE. Sa base de fusion est sa propre tête, donc la
+    fusionner est littéralement *Already up to date* : elle ne peut IMPOSER aucun fichier,
+    et son `derrière` est ce qu'elle MANQUE, pas ce qu'elle ferait voyager. Elle se recale
+    en avance rapide sans rien perdre, et son danger est l'autre : ses morceaux sont
+    calculés sur un fichier plus court et s'appliquent PAR CONTEXTE.
+    **MAIS `devant = 0` NE DIT PAS « elle ne porte rien ». IL DIT « rien que le socle n'ait
+    déjà », ET CETTE PHRASE A DEUX CAUSES INCOMPATIBLES QUE LE COMPTE NE SÉPARE PAS :**
+    ABSORBÉE (un succès : son travail est fondu, il n'y a rien à faire) ou JAMAIS POSÉE
+    (une perte possible : courir chercher le WIP). **La conséquence pratique s'INVERSE
+    avec la cause, et la mesure qui les sépare n'est pas un compte, c'est une ligne :**
+    `git log origin/<branche> -1` — on lit l'AUTEUR et le SUJET de la tête.
+      tête = un commit DU LOT  → ABSORBÉE. Nomme la fusion qui l'a fondue et n'alerte pas.
+      tête = un commit d'un AUTRE (un train, le socle) → JAMAIS POSÉE. Alerte.
+    (Mesuré le 15.10, et les deux cas sont tombés le même jour : `l4c-k12-c` tête
+    `9b33cf28c` de son propre lot, absorbée au train 93 par `2bad07bf0` à 11h20 — j'ai
+    envoyé K12 courir après un travail déjà au socle ; `l4c-anc2` tête `bc1a2bbbe`, un
+    commit de train, celle-là n'avait vraiment rien poussé.)
+    **UN COMPTE JUSTE PEUT PORTER UNE EXPLICATION COHÉRENTE ET FAUSSE : la cause n'est
+    jamais DANS le compte, elle se mesure à côté.**
   · `devant > 0` — ELLE FUSIONNE, ELLE NE SE RECALE PAS. Une avance rapide y efface son
     travail SANS CONFLIT ET SANS BRUIT (mesuré : onze commits d'ANC1 à un cheveu de
     partir ainsi).
