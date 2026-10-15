@@ -491,3 +491,81 @@ exactement le faux vert que R8 interdit.
 EXIT=0 ; `orakel-soir.mjs` EXIT=1 (0 soir à 23/23, 24 en écart, 4 au monde
 tronqué) ; `_orakel-28-abende.mjs` EXIT=1 (3 sur 28, R8 : 11 rouges, 11
 déclarés, 0 silencieux) ; lint EXIT=0.
+
+---
+
+# 12. PRIS DANS LA FILE DE M4 : UN CONSTAT RÉFUTÉ PAR LE REJEU (15.10.2026)
+
+Point 3 de l'ordre : « quand ton chantier est vide, tu te sers dans la file de
+M4 sur les clefs que l'oracle touche, tu le déclares, et tu corriges — priorité
+à ce qui touche l'argent ou un droit ».
+
+**CE QUE J'AI PRIS, ET POURQUOI CELUI-LÀ.** Les trois entrées
+`D-MOIS-CLOS-SANS-GARDE` du module `zeitbefund` marquées **« (à attribuer) »**
+dans `BEFUNDE-M4-PART-D-APP.jsonl` — donc aucun lot ne travaille dessus, et je
+ne refais pas le travail d'un autre, qui est la leçon des deux fenêtres K3. La
+famille touche l'argent (un décompte) **et** un droit (le verrou du mois), et
+elle porte une clef de mon oracle : `orakel.json#monatsverriegelung`. Banc :
+`src/__tests__/lauf4/k3-monat-clos-zeitbefund.test.js`, 5 essais, EXIT=0.
+
+## 12.1 `zeitbefundRepository.abrechnungNachtragen` — RÉFUTÉ, et l'accusation est inversée
+
+M4 écrit : « 11 portes n'appellent AUCUN garde de mois dans leur corps
+(`monatSperrePruefen`, `monatsWache`, `wennOffen`, `istGeschlossen`,
+`monatGesperrt` — aucun) », verdict (A) CANDIDAT, chaque porte devant montrer
+**ce que l'écriture coûte** avant d'être nommée un défaut.
+
+**Mesuré en jouant, sur le monde du sol où novembre est réellement clos et
+décembre réellement ouvert :**
+
+| essai | résultat |
+| --- | --- |
+| mois **ouvert** (04.12), rôle `chefin`, motif présent | **REFUSÉ** · `Der Monat ist noch offen — hier gilt die normale Abrechnung, kein Nachtrag` |
+| mois clos, rôle `lohn` | **REFUSÉ** · `Ein Nachtrag nach dem Monatsabschluss ist der Geschäftsführung vorbehalten` |
+| mois clos, rôle `chefin`, **sans motif** | **REFUSÉ** · `Ein Nachtrag braucht einen Grund` |
+| mois clos, rôle `chefin`, motif présent | **ACCEPTÉ**, et c'est sa raison d'être |
+
+La porte porte donc **trois gardes, pas zéro**, et **écrire dans un mois clos est
+sa fonction** : c'est le Nachtrag d'après clôture. Lui demander de refuser le
+mois clos serait lui demander de ne jamais rien faire.
+
+**ET CE QUE L'ÉCRITURE COÛTE**, qui est la question que M4 pose : rien
+d'illégitime, et c'est mesuré sur le dépôt. `state:monatsabschluss` est
+**inchangé** après l'écriture, `istGeschlossen("2026-11")` reste **true** — le
+mois ne se rouvre pas — et l'entrée porte sa marque `nachtrag: { grund, von, ts,
+monat }`, le mois visé nommé dedans. Une écriture tardive, tracée, réservée à la
+GF et motivée.
+
+**POURQUOI LE BALAYAGE A PEINT « SANS GARDE » UNE PORTE GARDÉE** : il cherchait
+cinq noms dans le corps de la porte. Le garde est **un appel plus bas** —
+`abschlussKontext` (`zeitbefund/repository.js:147`) — et c'est lui qui appelle
+`istGeschlossen`, l'un des cinq noms cherchés. Un balayage qui ne descend pas
+d'un cran rate le garde.
+
+## 12.2 Les deux portes sœurs — LU, NON JOUÉ, et je ne tranche pas
+
+`kastenNachPlan` (`repository.js:900`) et `kastenNachPlanZuruecknehmen`
+(`:1026`) appellent `abschlussKontext` **par entrée**, puis **SAUTENT** l'entrée
+en la nommant dans `uebersprungen` au lieu de l'écrire. Un garde qui saute n'est
+pas davantage visible à une recherche de `throw`.
+
+**Mais je ne l'ai pas fait parler, et je le dis plutôt que de laisser croire** :
+mes trois essais (rôle `lohn`, rôle `chefin`, mois ouvert) sont **tous** revenus
+`ohne Planzeit`, l'entrée étant écartée plus tôt sur `ortSchluessel(z.ort)`, qui
+exige une clef d'`ort` réelle du dépôt `state:ist`. Le garde du mois n'a jamais
+été interrogé — trois sur trois. **Pour ces deux portes le constat de M4 n'est ni
+confirmé ni réfuté par moi**, et ce qu'il faut pour le trancher est nommé : une
+entrée dont `ort` est une clef du dépôt du monde joué.
+
+J'avais d'abord écrit un essai qui affirmait « au moins l'une des deux refuse » ;
+il passait pour la **mauvaise raison** — le refus venait du plan, pas du mois. Un
+essai vert pour une raison qu'on n'a pas vérifiée est un faux témoin, et je l'ai
+remplacé par la note ci-dessus.
+
+## 12.3 Rien n'a été modifié dans l'app
+
+`git diff src/modules/` est **vide**. Le constat étant faux pour la porte que
+j'ai réfutée, il n'y avait rien à corriger : ajouter un garde qui refuse le mois
+clos aurait cassé la seule fonction de cette porte. Le témoin mord quand même —
+garde du mois désactivée dans l'app à titre d'essai → **1 rouge, EXIT=1**, puis
+l'app rétablie à l'identique.
