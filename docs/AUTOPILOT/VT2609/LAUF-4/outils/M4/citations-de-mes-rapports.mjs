@@ -70,25 +70,43 @@ export const CITATIONS = Object.freeze([
     p: 'clean() rend "[object Object]" sur une enveloppe, donc la garde d entree ne part jamais' },
 ]);
 
-function main() {
-  let rouge = 0, vert = 0;
+/** LA DÉRIVATION, ET ELLE NE SAIT RIEN DE LA SORTIE.
+ *  Rend `{ gardees, retrouvees, derivees }`, où chaque dérivée porte son
+ *  fragment et ce qu'elle servait à dire — parce qu'un essai qui rougit sans
+ *  nommer ce qui a bougé coûte plus de temps qu'il n'en fait gagner. La forme
+ *  est exportée POUR l'essai : un outil qui n'imprime que son verdict ne se
+ *  fait attraper par personne, et c'est ce qui a piégé l'extraction de D2.
+ *  (La recette du rouge est de K12 ; le fait que mon `it(...)` a le droit de
+ *  vivre ICI, à côté de l'outil, est une mesure d'elle aussi : `vite.config.js`
+ *  n'a pas d'`include`, donc le défaut de vitest balaie l'arbre, et son
+ *  `exclude` ne porte pas `docs/`. Vérifié sur mon propre arbre avant usage.) */
+export function verifie() {
+  const derivees = [];
+  let retrouvees = 0;
   for (const c of CITATIONS) {
     let s;
     try { s = fs.readFileSync(path.join(RACINE, c.f), 'utf8'); }
-    catch { console.log('   ✘ FICHIER ABSENT  ' + c.f + '\n       ' + c.p); rouge++; continue; }
-    if (s.includes(c.t)) { vert++; continue; }
-    console.log('   ✘ LA CITATION A DÉRIVÉ  ' + c.f);
-    console.log('       cherché : ' + JSON.stringify(c.t));
-    console.log('       ce qu elle sert à dire : ' + c.p);
-    rouge++;
+    catch { derivees.push({ ...c, cause: 'FICHIER ABSENT' }); continue; }
+    if (s.includes(c.t)) { retrouvees++; continue; }
+    derivees.push({ ...c, cause: 'LA CITATION A DÉRIVÉ' });
   }
-  console.log('citations gardées = ' + CITATIONS.length + '   retrouvées = ' + vert + '   dérivées = ' + rouge);
-  if (rouge) {
+  return { gardees: CITATIONS.length, retrouvees, derivees };
+}
+
+function main() {
+  const r = verifie();
+  for (const d of r.derivees) {
+    console.log('   \u2718 ' + d.cause + '  ' + d.f);
+    console.log('       cherché : ' + JSON.stringify(d.t));
+    console.log('       ce qu elle sert à dire : ' + d.p);
+  }
+  console.log('citations gardées = ' + r.gardees + '   retrouvées = ' + r.retrouvees + '   dérivées = ' + r.derivees.length);
+  if (r.derivees.length) {
     console.log('\n*** ROUGE — un rapport de M4 cite une source qui a changé.');
     console.log('    Relis la source AVANT de citer le rapport : la mesure tient peut-être, la citation non. ***');
     process.exitCode = 1;
   } else {
-    console.log('\nVERT — les ' + vert + ' citations de mes rapports se retrouvent toutes dans la source.');
+    console.log('\nVERT — les ' + r.retrouvees + ' citations de mes rapports se retrouvent toutes dans la source.');
   }
 }
 if (import.meta.filename === process.argv[1]) main();
