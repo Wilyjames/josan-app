@@ -1630,13 +1630,30 @@ const kv = {
     //  sans correction il ne parle pas de correction, il dit le montant
     //  retenu. Un avis qui annoncerait un ajustement de compte inexistant
     //  serait pire que le silence qu'il remplace.
+    //  15.10.2026 · D1 — ET LA CLÉ DE LA PIÈCE SUR LES DEUX BRANCHES, parce
+    //  que « jamais deux à la fois » doit être MÉCANIQUE et pas une intention.
+    //  CE QUE ÇA PAIE : en coupant cette cloche en deux (plus haut, le
+    //  14.10), j'ai fait monter de 8 à 9 les émissions SANS clé stable de ce
+    //  fichier, et le compteur du Wortlaut 477 ③ « ne doit que baisser »
+    //  (plafond 64, mesuré 65 sur ma branche contre 64 sur le socle). Un
+    //  plafond est une GARDE : on ne le relève pas, on paie la dette.
+    //  POURQUOI LA MÊME CLÉ POUR LES DEUX : c'est LE MÊME FAIT — la Prüfung
+    //  de CE ticket — dit de deux façons selon que le compte bouge ou non.
+    //  `sende` rend alors exactement ce que la phrase ci-dessus promet : même
+    //  clé + même contenu → l'avis d'origine AVEC SA DATE DE NAISSANCE ; même
+    //  clé + contenu neuf → la ligne est REMPLACÉE. L'homme ne porte donc
+    //  jamais les deux avis contradictoires en même temps, et une Prüfung
+    //  rejouée ne fait pas sonner une seconde cloche.
+    const pruefGlocke = "tankbeleg-pruefung:" + belegId;
     if (delta !== 0)
-      await melde({ an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "info",
+      await melde({ id: pruefGlocke,
+        an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "info",
         titel: "Tankbeleg korrigiert",
         text: `Geprüfter Betrag: ${euro(final)} — Konto um ${euro(delta)} angepasst.`,
         ziel: { tab: "antr" } });
     else
-      await melde({ an: "ma:" + a.maId, typ: "tankbeleg_geprueft", prioritaet: "info",
+      await melde({ id: pruefGlocke,
+        an: "ma:" + a.maId, typ: "tankbeleg_geprueft", prioritaet: "info",
         titel: "Tankbeleg geprüft",
         text: `Geprüfter Betrag: ${euro(final)} — keine Korrektur, Anfrage abgeschlossen.`,
         ziel: { tab: "antr" } });
