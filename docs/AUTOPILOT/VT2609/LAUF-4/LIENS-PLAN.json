@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T00:00:33.443Z",
+ "erzeugtAm": "2026-10-15T02:48:41.583Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -36,7 +36,7 @@
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13594,
+  "lectures": 13344,
   "ancresIntrouvables": 754
  },
  "parJour": {
@@ -69710,12 +69710,7 @@
    "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle"
   ],
   "master-personalakte-trennen": [
-   "2026-11-26|master|ohne-r0|verwaltungRepository.personalakteTrennen#kontrolle",
-   "2026-11-26|master|passage|verwaltungRepository.personalakteTrennen#kontrolle",
-   "2026-11-28|gf|veraltet|verwaltungRepository.personalakteTrennen#kontrolle",
-   "2026-11-28|gf|veraltet|verwaltungRepository.personalakteTrennen#kontrolle",
-   "2026-11-28|kraftstoff|ohne-w2|verwaltungRepository.personalakteTrennen#kontrolle",
-   "2026-11-28|verwaltung|ohne-v1|verwaltungRepository.personalakteTrennen#kontrolle"
+   "2026-12-04|verwaltung|personalakte-trennen|M06#v3"
   ],
   "master-protokolle-leeren": [
    "2026-11-27|master|funktion|master-protokolle-leeren#v3",
@@ -69860,12 +69855,8 @@
    "2026-11-30|material|funktion|material-message-equipe-jour#v3"
   ],
   "material-mitarbeiter-entfernt": [
-   "2026-11-26|verwaltung|passage|materialRepository.mitarbeiterEntfernt#kontrolle",
    "2026-11-28|verwaltung|funktion|verwaltung-stamm-mitarbeiter-entfernen#v3",
-   "2026-11-29|verwaltung|funktion|material-mitarbeiter-entfernt#v3",
-   "2026-12-07|verwaltung|ohne-g3|materialRepository.mitarbeiterEntfernt#kontrolle",
-   "2026-12-07|verwaltung|ohne-m3|materialRepository.mitarbeiterEntfernt#kontrolle",
-   "2026-12-07|verwaltung|ohne-v1|materialRepository.mitarbeiterEntfernt#kontrolle"
+   "2026-11-29|verwaltung|funktion|material-mitarbeiter-entfernt#v3"
   ],
   "material-nachbestell-radar": [
    "2026-11-26|material|funktion|material-engpass-avant-einsatz#v3",

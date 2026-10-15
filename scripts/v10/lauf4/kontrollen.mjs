@@ -202,6 +202,35 @@ export function bereichVon(b) {
 }
 export const sieht = (p, ansicht) => !!ansicht && (ROLLEN.DISPO_ALLOW[drole(p)] || []).includes(ansicht);
 
+// 15.10.2026, coordination (mesure CET, `_outils/role-voit-ecran.mjs`) —
+// `sieht` CHOISIT PAR DISPO_ALLOW (le routage des cloches), PAS PAR L'ÉCRAN :
+// `falscherAkteur` s'en servait pour choisir un faux acteur « qui voit
+// l'écran », mais DISPO_ALLOW ne porte pas la même liste que l'inventaire de
+// l'app (`APP-STRUKTUR-LAUF-4.json`, profile par vue). Mesuré : 141 citations
+// où le faux acteur choisi (souvent `statistiker`, FALSCH_REIHE[0], le repli
+// quand personne ne « voit » par DISPO) ne MONTE PAS l'écran réel de la
+// porte — un refus vrai, mais hors écran, pas celui de la règle de la porte.
+// Priorité ajoutée ICI SEULEMENT (le choix du faux acteur), sans toucher
+// `sieht` ni son usage ailleurs (`verlaufLeser`, le texte du geste) : un
+// second sens de « voit » casserait des essais qui ne sont pas le sujet de
+// cette mesure.
+let ANSICHT_PROFILE = null;
+const ansichtProfile = () => {
+  if (ANSICHT_PROFILE) return ANSICHT_PROFILE;
+  ANSICHT_PROFILE = new Map();
+  try {
+    const datei = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "APP-STRUKTUR-LAUF-4.json");
+    const elemente = JSON.parse(readFileSync(datei, "utf8")).elemente || {};
+    for (const v of Object.values(elemente)) if (v && v.art === "ansicht") ANSICHT_PROFILE.set(v.id, new Set(v.profile || []));
+  } catch { /* table absente : aucun filtre, le repli existant décide seul */ }
+  return ANSICHT_PROFILE;
+};
+/** Vrai si l'inventaire de l'app CONNAÎT cet écran ET y liste ce profil ; faux s'il le connaît sans l'y lister ; absent (undefined) pour un écran que l'inventaire ne porte pas (onglet `ma:`, P5, id inconnu) — ce n'est alors pas le sujet de ce contrôle. */
+const monteEcranReel = (p, ansicht) => {
+  const s = ansichtProfile().get(ansicht);
+  return s ? s.has(p) : undefined;
+};
+
 // ------------------------------------------------------------
 //  12.10.2026, K7 — L'ÉCRAN D'UNE PORTE : SON ADRESSE, PAS SA PROSE
 //
@@ -284,7 +313,12 @@ export function falscherAkteur(b, ansicht) {
   const B = bereichVon(b);
   if (!B) return null;
   const ohne = FALSCH_REIHE.filter((p) => !B.standard.includes(p));
-  return ohne.find((p) => sieht(p, ansicht)) || ohne[0] || null;
+  // D'abord un faux acteur que l'app MONTE réellement sur cet écran (vérifié
+  // contre l'inventaire, pas deviné) : le refus s'y joue par la règle de la
+  // porte, pas par l'absence de l'écran. Repli inchangé si l'inventaire ne
+  // connaît pas cet écran, ou si aucun « ohne » ne le monte.
+  return ohne.find((p) => monteEcranReel(p, ansicht) === true)
+    || ohne.find((p) => sieht(p, ansicht)) || ohne[0] || null;
 }
 
 // Les trois noms d'ancre qu'AUCUN écran ne montre : le repli de ce générateur
