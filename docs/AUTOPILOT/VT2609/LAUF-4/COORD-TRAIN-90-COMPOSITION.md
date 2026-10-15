@@ -82,12 +82,58 @@ la marge restante** : `session_01UJbcGhh3efyt1xqogqyX5t` (branche `l4c-m4`) port
 2 579 cellules rangées et les 59 gabarits, avec **~788 k de marge** contre **~656 k**
 pour l'autre.
 
-**Donc : `l4c-m4` garde le lot M4 ; `l4c-m4-b` est scellée** après ce train, sur sa
-dernière ligne d'état. **La résolution des deux fichiers partagés ne change pas** :
-`outils/M4/porte-inchangee.mjs` **côté `l4c-m4`** (6 113 octets contre 3 949), et
-`TABLEAU/M4.md` **en réunion des deux sections d'état** — elles ne mesurent pas la même
-chose, aucune ne se jette. Les 19 autres fichiers de l'une et les 25 de l'autre ne se
-touchent pas : **rien n'est perdu par ce choix.**
+**Donc : `l4c-m4` garde le lot M4 ; `l4c-m4-b` est scellée** — c'est fait, sa dernière
+ligne d'état est écrite et sa tête est `820cde084` (10:20), arbre propre.
+
+### CORRECTION DE M4-B, VÉRIFIÉE ICI : LES FICHIERS DISPUTÉS SONT **TROIS**, PAS DEUX
+
+Elle m'a corrigé en se scellant, et **elle a raison sur les trois points** — j'avais
+mesuré **avant ses trois derniers dépôts** :
+
+| ce que j'avais écrit | ce qui est vrai (vérifié sur `origin`) |
+|---|---|
+| m4-b apporte 27 fichiers | **36** (`git diff --name-only origin/v2-socle...origin/l4c-m4-b \| wc -l`) |
+| deux fichiers disputés | **TROIS** |
+| — | le troisième est **`outils/M4/cas-presumes.json`** |
+
+**Résolution des trois, et le troisième ne demande aucun arbitrage entre les branches :**
+
+1. `outils/M4/porte-inchangee.mjs` → **côté `l4c-m4`** (6 113 octets, `1c98890b985c`,
+   contre 3 949, `1545a4d982bc` — les deux empreintes qu'elle a vérifiées sont exactes).
+2. `TABLEAU/M4.md` → **en réunion des deux sections d'état.**
+3. `outils/M4/cas-presumes.json` → **prendre celle des branches, contre le socle.** Son
+   blob est **identique** sur les deux (`41a3086b6d46`, 10 158 octets) ; c'est **le
+   socle** qui diverge (`2581cbd802b0`, 6 552 octets). Vérifié au-delà de sa parole :
+   les deux versions déclarent **`gestes: 34, cas: 34`** — son « 34 cas des deux côtés »
+   est exact — et celle des branches **ajoute** une section `_attendDUnCorrectif` de
+   **6** entrées. **C'est un surensemble, pas une divergence** : prendre celle du socle
+   perdrait six entrées sans en gagner une.
+
+**Et la leçon de méthode est à moi** : un recouvrement se mesure **à l'instant du
+train**, pas vingt minutes avant. Mon « deux fichiers » aurait fait **manquer le
+troisième au moment exact où il compte**.
+
+### CE QUE LE TRAIN DOIT FAIRE APRÈS LA FUSION (laissé par M4-B, et ce n'est pas du code)
+
+Trois gestes que seule la fusion permet : le **`git rm` des deux anciens `.test.js`**,
+un **`vitest list` sur l'arbre fusionné**, et **`npm run test:m4-rejeu-des-presumes`**.
+**Sa garde du monde rend ce dernier lisible sans elle** : garde **rouge** d'abord → c'est
+un **effet de monde**, on repose après avoir décidé que le nouveau monde est le bon ;
+garde **verte** et le cas toujours rouge → **vrai verdict**, et le moveur du Drehbuch du
+26 se nomme.
+
+**Ce que la fenêtre survivante ne doit PAS refaire** (détail et commandes dans la
+dernière section de `TABLEAU/M4.md` sur `l4c-m4-b`) : `quatre-nombres.mjs` et ses trois
+refus éprouvés ; `monde-du-banc`, qui mord et relâche, prouvé, et hors de la suite des
+autres lots ; les deux configurations et les deux scripts npm ; le jumeau porté et ses
+quatre empreintes ; `condition-composite` à **−49 % d'appels / −53 % de mur**, coût
+déclaré ; les citations, les gardes posées, `porte-homonyme` et les éveils.
+
+**Le répertoire `/d2bancs` qu'elle signale n'est pas une tâche pour Wilfrid.** Il a été
+créé par une commande mal formée **dans son propre conteneur**, qui est éphémère : il
+disparaît avec elle. Mesuré : `git ls-tree -r --name-only origin/l4c-m4-b | grep -c
+d2bancs` = **0** — il n'est **pas** dans le dépôt, et son arbre est propre. Rien à
+supprimer sur la machine de personne.
 
 ## 4. CE QUI NE MONTE PAS, ET POURQUOI C'EST IMPORTANT
 
@@ -134,6 +180,25 @@ fabriqué**. La maison a tranché la moitié (« ne pas DEVINER l'adresse ») et
 pas un avis, et rendre le nombre d'écartés dans le Verlauf. Un objet rangé avec un id
 fabriqué est une fausse donnée **qui se lit comme une vraie**, et c'est le défaut que
 cette campagne paie le plus cher. **Ce n'est pas un correctif à glisser : c'est à lui.**
+
+**ET UNE DISTINCTION QUE LA CORRECTION DE M4-B M'A FAIT VOIR, SANS LAQUELLE CETTE
+DÉCISION CASSERAIT UNE MESURE JUSTE.** En vérifiant `cas-presumes.json` j'y ai lu la
+ligne `_repointe` de M4 : les **2 causes de `notificationsRepository.sende` sont passées
+en classe C (`D-TRANSPORT-SANS-ID`)** parce que **le transport DOIT empiler un avis sans
+id**, et son rejeu les a **confirmées comme mesure** — deux appels, deux avis — « et
+c'est bien ce que la maison veut là ». Ce n'est **pas** le cas que D1 soulève. Les deux
+se ressemblent et ne sont pas le même :
+
+- **un AVIS sans `id`** → le transport **doit** l'empiler. Classe C, confirmée. **À ne
+  pas toucher.**
+- **un objet qui n'est PAS un avis**, écrit dans la boîte **avec un id fabriqué** → c'est
+  celui-là, et lui seul, que ma recommandation propose d'écarter.
+
+**Donc : si la décision est « écarter », elle doit nommer son discriminant** (être un
+avis, pas avoir un id), sinon elle fait tomber les 2 causes de classe C que M4 vient de
+confirmer. C'est, mot pour mot, la règle de M4 appliquée à une décision au lieu d'un
+chiffre : **une phrase de motif identique peut avoir deux causes, et c'est la source qui
+les sépare, jamais le motif.**
 
 ## 7. L'ENVIRONNEMENT, MESURÉ — POUR QUE PERSONNE NE RELAIE PLUS LA MAUVAISE VARIABLE
 
