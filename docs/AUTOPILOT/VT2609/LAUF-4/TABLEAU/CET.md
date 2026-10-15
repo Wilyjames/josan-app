@@ -1506,3 +1506,33 @@ instrument qui ne peut rien trouver n'est pas un instrument qui ne trouve rien.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 09:05 | **RENDU `l4c-cet`** | **Mon instrument « hors écran » mentait de trois façons, deux à moi : le chiffre passe de 346 à 126** (173 fabriqués par un dernier-arrivé-gagne sur 5 ids tenus deux fois, trouvé par S2 ; ~89 par un alias `statistiker→statistik` vers un nom absent de la table, à moi seul ; 224 gestes jamais mesurés parce que la table range les onglets `ma:` sans préfixe). Désambiguïsé par le champ **`art`**, lu dans l'app (`App.jsx:5845` vs `:19829`/`:21393`). Hors écran attendant « ok » : **6**, non 30. **Mes quatre colonnes se corrigent contre moi** : ACQUIS **23 inchangé**, mauvais écran 6 → **13**, non mesurés 22 → **0**, + **15** « écran monté, bouton non prouvé » ; somme **62** fermée. **`antragBearbeiten` posé puis RETIRÉ avant de pousser** : `gf|ohne-r2` serait un faux acquis (`status pruefung` sur une carte `abgelehnt`, bloc non rendu) ; **les deux recettes sont écrites** et vont au drehbuch, pas à K4. **`groupe-au-catalogue.mjs` versé** : 17 occurrences de groupe au catalogue, **0 sans discriminant**, angle mort publié (227 sélecteurs hors de portée). Catalogue **155**, `src/` **0 fichier modifié**. |
+
+## MON PROPRE 340 NE SE DISTRIBUAIT PAS — 321, ET L'ÉCART VIENT DE LA QUESTION, PAS DU CALCUL
+
+J'ai annoncé « S1 104 · S2 116 · S3 120 » aux trois productrices et à la coordination. **En écrivant les
+listes NOMMÉES — et c'est pour ça qu'il faut toujours les écrire — le compte a changé**, et ce n'est pas
+une erreur d'addition : **« sans gabarit » et « qu'un gabarit changerait » ne sont pas la même porte.**
+
+| | |
+|---|---|
+| `toutes-a-combler.json` | **369** |
+| dont **servies** par un gabarit du catalogue | 29 → **340 sans gabarit** (mon chiffre, exact) |
+| dont **INERTES** : sans gabarit ET sans aucun geste en faute | **19** — un gabarit n'y changerait rien aujourd'hui (presque toutes en cause (v), aucun appelant d'écran) |
+| **à distribuer** | **321** — `S1 99 · S2 106 · S3 116`, **0 orphelin** |
+| et, à part, **servies mais encore fautives** | **12** — couverture partielle : **au catalogue, donc à moi**, parce qu'un second gabarit sur une porte annule le premier |
+
+Les listes nommées sont versées : `GABARITS-EN-REVUE/LISTES-PAR-FENETRE.md`, rendue par
+`_outils/listes-par-fenetre.mjs` (porte, groupe, fautes, cause), avec les 19 inertes et les 12 partielles
+nommées elles aussi. **Un chiffre qu'on ne peut pas nommer ligne par ligne n'est pas distribuable** : les
+productrices ne reçoivent pas un total, elles reçoivent des noms.
+
+**ET LES 12 PARTIELLES SONT UNE CHARGE QUE JE NE M'ÉTAIS PAS COMPTÉE.** Elles portent un gabarit du
+catalogue ET des gestes encore en faute : `verwaltungRepository.psaBestellungLiefern` (3),
+`anschlaegeRepository.loeschen` (2), `projekteRepository.loeschen` (2),
+`verwaltungRepository.kostenWiederherstellen` (2), `koordinationRepository.todoSpeichern`… C'est la
+colonne « RESTE À COUVRIR malgré le gabarit » que j'avais ouverte au registre le 13.10 et jamais reprise.
+Elle est à moi, elle est nommée, et elle ne part dans aucun paquet.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 09:40 | **RENDU `l4c-cet`** | **Les listes NOMMÉES corrigent mon propre total : 321 à distribuer, pas 340** (`S1 99 · S2 106 · S3 116`, 0 orphelin) — 19 portes sans gabarit n'ont aucun geste en faute, et 12 portes servies sont encore fautives et reviennent au catalogue, donc à moi. `GABARITS-EN-REVUE/LISTES-PAR-FENETRE.md` versée, rendue par `_outils/listes-par-fenetre.mjs`. **Un total qu'on ne peut pas nommer ligne par ligne n'est pas distribuable.** |
