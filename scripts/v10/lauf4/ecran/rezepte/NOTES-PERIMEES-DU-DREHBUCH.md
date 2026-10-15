@@ -295,3 +295,68 @@ qui la pose dans l'app et en vérifiant que le champ du geste porte exactement l
 C'est ce que fait l'anmerkung de `tor-anwesenheit-fahrtStatusMelden` pour les trois statuts du trajet
 (85/85/85, mesurés). **Les six autres n'ont pas eu cette preuve écrite, et c'est le prochain travail
 de ce dossier.**
+
+---
+
+# UNE SECONDE GRILLE, INVISIBLE, DERRIÈRE LES NOTES : `rezept.familie` QUI NOMME UN FICHIER (16.10.2026)
+
+K7 a signalé par la coordination que trois familles — `be/fuhrpark-1.mjs`, `-2.mjs`, `-3.mjs` —
+étaient citées par des gestes et absentes du catalogue, pour **cinq gestes**. **J'ai mesuré, et c'est
+beaucoup plus grand que cinq, et ce n'est pas un gabarit qui manque.**
+
+## Ce qui est mesuré
+
+**80 familles nomment un FICHIER** (`be/fuhrpark-2.mjs`, `u-menue.schirm.mjs`…), sur **1 010 gestes**.
+Les 80 fichiers **existent** sous `scripts/v10/schirm/proben/` : ce sont les recettes de la maison,
+celles-là même que ce catalogue a été créé pour remplacer famille par famille. **Mais aucun de ces 80
+noms ne peut être une famille de catalogue** : `pruefeRezept` (`ecran/rezepte.mjs:52`) exige
+`/^[a-z0-9][a-z0-9_-]{0,60}$/i` **et** un fichier nommé `<familie>.json` — un `/` et un `.` n'y
+passent pas. **Mesuré : 80 noms sur 80 sont illégaux.** Je ne peux donc pas écrire
+`be/fuhrpark-2.mjs.json`, et ce n'est pas une question de volonté.
+
+**ET VOILÀ LE POINT QUI COMPTE, parce qu'il ne se voit qu'en lisant `rezeptFuerGeste`
+(`ecran/rezepte.mjs:111-116`)** : quand un geste NOMME une famille et que le catalogue ne l'a pas,
+la fonction **rend `null`** — « la famille est nommée et inconnue : rien ne se devine » — et
+**l'appariement par `tor` n'est jamais tenté**. Conséquence, mesurée geste par geste :
+
+> **180 gestes ont une porte dont MON CATALOGUE PORTE DÉJÀ LE GABARIT, et ne le trouveront jamais,
+> parce que leur `rezept.familie` nomme un fichier.** Vérifié : `rezeptFuerGeste` rend `null` pour
+> **180 sur 180**.
+
+**179 de ces 180 sont aujourd'hui ÉCARTÉS par une note du Drehbuch.** C'est pour ça que personne ne
+l'a vu : la première grille masque la seconde. **Le jour où ces notes sont levées — y compris les 21
+de `kfzKostenSpeichern`, dont j'ai publié ce soir que la note est fausse — ces 180 gestes
+s'arrêteraient encore, sur un motif tout autre.** Si la famille-fichier était ignorée, un gabarit
+est trouvé pour **180 sur 180**, et **37 d'entre eux n'ont aucune valeur manquante** : jouables tout
+de suite. Les 143 autres seraient refusés en NOMMANT leur valeur absente, ce qui est la garde qui
+travaille et non un échec.
+
+Les portes les plus lourdes : `fuhrparkRepository.kfzKostenSpeichern` **21**,
+`bueroRepository.eintragen` **17**, `anschlaegeRepository.erstellen` **7**,
+`kraftstoffRepository.lohnabzugVorschlagen` **6**, `verwaltungRepository.kostenSpeichern` **5**,
+`koordinationRepository.todoStatus` **5** — 86 portes en tout.
+
+## Les deux façons de la lever, et aucune n'est mon fichier
+
+1. **AU DREHBUCH** : retirer (ou renommer en nom de catalogue) le `rezept.familie` de ces gestes. Le
+   pointeur vers l'ancienne recette de la maison a fait son temps, et il coûte aujourd'hui
+   l'appariement.
+2. **DANS `ecran/rezepte.mjs`** (module de K9, pas le mien) : tomber sur l'appariement par `tor`
+   **quand le nom de famille ne peut PAS être une famille de catalogue par construction** (il
+   contient `/` ou finit par `.mjs`). **L'argument respecte la garde qui existe** : elle est là pour
+   qu'une famille NOMMÉE ne soit jamais devinée ; mais un nom que `pruefeRezept` ne pourra jamais
+   accepter ne porte aucune information de catalogue — c'est un chemin de fichier, pas une famille.
+   80 sur 80 sont dans ce cas, mesuré.
+
+## ET CE QUE J'AI CRU TROUVER ET QUI EST FAUX — JE L'ÉCRIS POUR QUE PERSONNE NE LE REPAYE
+
+À côté des 80 familles-fichiers, **237 familles LÉGALES sont nommées par 898 gestes et absentes du
+catalogue**, dont `rz-ma-schicht` (**231 gestes**), `rz-el-schicht` (77), `rz-el-durchfuehrung` (77) —
+et leur recette de la maison existe (`scripts/v10/schirm/proben/rz-ma-schicht.schirm.mjs`). **Ça
+ressemble à la plus grosse mine de la campagne, et ça n'en est pas une** : mesuré, **812 de leurs 892
+gestes en jeu portent DÉJÀ leurs propres pas** dans `rezept.schritte` (par exemple
+`[{geh:"ma:plan"},{warte:"bestaetigung.zeile"},{klick:"bestaetigung.ja"}]`), et un geste qui porte ses
+pas n'a pas besoin du catalogue. **Il n'en reste que 80 en jeu sans pas**, et ceux-là sont presque
+tous **sans `tor`** — des passes d'écran, pas des portes : ce n'est pas l'affaire d'un catalogue de
+gabarits de PORTE. **J'ai mesuré avant d'écrire un seul gabarit de famille, et c'est la mesure qui
+m'a arrêté.**
