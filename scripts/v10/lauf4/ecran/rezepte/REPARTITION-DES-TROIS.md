@@ -354,3 +354,89 @@ elle est écrite par un EFFET à l'ouverture de l'écran (j'en ai trois déjà n
 `planungRepository.praesenzVerlassen`, `chatRepository.abteilungPosteingang`). Celles-là reçoivent un **MOTIF ÉCRIT**
 au registre, pas un gabarit de complaisance. **Ma mesure du 14.10 donne l'attente honnête : une porte sur trois**
 résiste. C'est un plancher sûr, pas un plafond, et je publierai l'écart plutôt que de le laisser découvrir.
+
+## LOT K2 — **191 fautes, 60 portes, 27 domaines** (tranché le 15.10.2026 à 21 h 40)
+
+K2 rejoint la production sur ordre du boss, en second chantier derrière sa cadence de rejeu, et la coordination
+m'a laissé trancher sa part. **Je lui donne les domaines qui n'étaient dans aucun lot** : c'est la seule part
+**sans collision par construction** — aucun des quatre autres lots ne lit ces fichiers — et elle est assez grosse
+pour tenir un second chantier sans le disputer à personne.
+
+**LE PROTOCOLE ANTI-DOUBLON, en trois lignes, et il vaut pour les cinq producteurs :**
+
+1. **Un gabarit porte le nom de sa porte** (`tor-<repository>-<methode>.json`). Deux producteurs ne peuvent donc
+   pas écrire le même fichier sans s'en apercevoir, et `rezeptFuerGeste` refuse d'apparier quand deux gabarits
+   déclarent la même porte — **le juge attrape le doublon avant moi**.
+2. **Chacun pose sur SA branche** et ne touche ni `PORTES-SANS-GABARIT.md`, ni `SOURCES-DES-GABARITS.md`, ni ce
+   fichier : ces trois-là sont à moi, je les tiens à chaque train.
+3. **Avant d'écrire hors de son lot, on me le dit.** Je réponds par ce fichier, qui est la seule carte à jour.
+
+| domaine | porte | fautes | vue (CLEF) | ancre nommée par la carte |
+|---|---|---:|---|---|
+| dokumentregisterZeiger | `dokumentregisterZeigerRepository.vorschlagBestaetigen` | 3 | `datencenter` | `datencenter.vorschlag.bestaetigen` |
+| dokumentregisterZeiger | `dokumentregisterZeigerRepository.zeigerSchliessen` | 3 | — | **aucune — à lire à la source** |
+| dokumentregisterZeiger | `dokumentregisterZeigerRepository.zeigerSetzen` | 3 | `datencenter` | `datencenter.vorschlaege.suchen` |
+| dokumentregisterZeiger | `dokumentregisterZeigerRepository.zeigerWiederOeffnen` | 3 | — | **aucune — à lire à la source** |
+| dokumentregisterZeiger | `dokumentregisterZeigerRepository.vorschlagVerwerfen` | 2 | `datencenter` | `datencenter.vorschlag.verwerfen` |
+| fgProblem | `fgProblemRepository.geklaert` | 5 | `fahrgemeinschaft` | `fg-problem-klaeren` |
+| fgProblem | `fgProblemRepository.wiederOeffnen` | 4 | `fahrgemeinschaft` | `fg-problem-wieder-oeffnen` |
+| fgProblem | `fgProblemRepository.melden` | 3 | `ma` | `mitarbeiter-fahrgemeinschaft` |
+| entscheidung | `entscheidungRepository.statusSetzen` | 5 | `rentab` | `teamleiter-entscheidung-umsetzen` |
+| entscheidung | `entscheidungRepository.wirkungErfassen` | 4 | `rentab` | **aucune — à lire à la source** |
+| entscheidung | `entscheidungRepository.korrigieren` | 3 | `rentab` | `statistiker-entscheidung-korrigieren` |
+| backup | `backup.adminProtokolleLoeschen` | 4 | `diagnose` | `master-protokolle-leeren` |
+| backup | `backup.backupWiederherstellen` | 4 | `diagnose` | `master-backup-mois-reouvert` |
+| backup | `backup.dashboardsZuruecksetzen` | 4 | `diagnose` | `master-dashboards-zuruecksetzen` |
+| ketten | `kettenRepository.freigeben` | 3 | `plan` | `kette.schritt-bestaetigung_anfordern` |
+| ketten | `kettenRepository.starten` | 3 | `plan` | `kette.start` |
+| ketten | `kettenRepository.schrittZurueckziehen` | 3 | `plan` | `kette.schritt-bestaetigung_anfordern` |
+| ketten | `kettenRepository.schrittAusfuehren` | 2 | `plan` | `kette.schritt-bestaetigung_anfordern` |
+| ketten | `kettenRepository.abbrechen` | 1 | — | **aucune — à lire à la source** |
+| dokumentation | `dokumentationRepository.archivieren` | 7 | `dokumentation` | **aucune — à lire à la source** |
+| dokumentation | `dokumentationRepository.archivMitBelegen` | 3 | `dokumentation` | **aucune — à lire à la source** |
+| dokumentation | `dokumentationRepository.monatArchivieren` | 2 | `dokumentation` | **aucune — à lire à la source** |
+| anschlaege | `anschlaegeRepository.aendern` | 4 | `msgs` | `pm-aushang-suivi` |
+| anschlaege | `anschlaegeRepository.alsGelesen` | 3 | `ma` | `mitarbeiter-schwarzes-brett` |
+| anschlaege | `anschlaegeRepository.lesungZuruecknehmen` | 2 | `ma` | `mitarbeiter-schwarzes-brett` |
+| klaerung | `klaerungRepository.abschliessen` | 5 | `ln` | `lnb-klaerung-reponse-cloture` |
+| klaerung | `klaerungRepository.antworten` | 4 | `durchfuehrung` | `einsatzleiter-durch-klaerung-ln` |
+| lehren | `lehrenRepository.lehreSchliessen` | 3 | `ln` | `erfahrung.lehre-schliessen` |
+| lehren | `lehrenRepository.lehreSchreiben` | 3 | `ln` | `erfahrung.festhalten-speichern` |
+| lehren | `lehrenRepository.lehreWiederoeffnen` | 3 | `ln` | `erfahrung.lehre-wiederoeffnen` |
+| notifications | `notificationsRepository.sende` | 3 | — | **aucune — à lire à la source** |
+| notifications | `notificationsRepository.ablehnungGrundKorrigieren` | 3 | `ma` | `schale-glocke-panel` |
+| notifications | `notificationsRepository.erinnern` | 2 | — | `schale-glocke-panel` |
+| datencenter | `datencenterRepository.einstellungenSpeichern` | 4 | `datencenter` | **aucune — à lire à la source** |
+| datencenter | `datencenterRepository.unterlageAnfordern` | 4 | `datencenter` | `verwaltung-datencenter-anfordern` |
+| befund | `befundRepository.befundAnlegen` | 2 | `defizit` | `wi-r2` |
+| befund | `befundRepository.aufgabeVerknuepfen` | 2 | `defizit` | `wirtschaft.befund.aufgabe` |
+| befund | `befundRepository.befundAbschliessen` | 2 | `defizit` | `wirtschaft.befund.abschliessen` |
+| befund | `befundRepository.aufgabeTrennen` | 1 | — | **aucune — à lire à la source** |
+| befund | `befundRepository.befundWiedereroeffnen` | 1 | — | **aucune — à lire à la source** |
+| global | `global.globalDemoDeaktivieren` | 4 | `diagnose` | `master-demo-globale-off` |
+| global | `global.globalDemoAktivieren` | 3 | `diagnose` | `master-demo-globale-on` |
+| rechnung | `rechnungRepository.aufheben` | 4 | `ln` | `lnb-rechnung-manuel-zeitraum-anr` |
+| rechnung | `rechnungRepository.bestaetigen` | 3 | `ln` | `lnb-rechnung-abgleich` |
+| bestaetigung | `bestaetigungRepository.bloeckeVerschieben` | 4 | `plan` | `einsatzleiter-plan-kasten-dupliquer` |
+| bestaetigung | `bestaetigungRepository.zeileEntfernt` | 3 | `plan` | `kasten.person-loeschen` |
+| dokumentregister | `dokumentregisterRepository.ablegen` | 3 | — | **aucune — à lire à la source** |
+| dokumentregister | `dokumentregisterRepository.ficheZuruecknehmen` | 3 | — | **aucune — à lire à la source** |
+| funktionen | `funktionenRepository.funktionenBestaetigen` | 5 | `stamm` | `stammdaten.funktionen` |
+| todo | `todoRepository.aufgabeErinnerungenZuruecknehmen` | 3 | — | **aucune — à lire à la source** |
+| todo | `todoRepository.aufgabeErinnerungenSenden` | 2 | — | **aucune — à lire à la source** |
+| kontrolle | `kontrolleRepository.setzen` | 4 | `durchfuehrung` | `teamleiter-praesenz-kontrolle` |
+| kanal | `kanalRepository.pinnen` | 4 | `ln` | `lnb-sakra-kanal` |
+| faelle | `faelleRepository.entfernenWo` | 4 | `plan` | **aucune — à lire à la source** |
+| rueck | `rueckRepository.erfassen` | 4 | `unbest` | `einsatzleiter-unbest-rueckmeldung-erfassen` |
+| durchfuehrung | `durchfuehrungRepository.sakraMeldung` | 4 | `ma` | `mitarbeiter-sakra-team` |
+| baustelleCascade | `baustelleCascade.verwaisteBaustellendatenBereinigen` | 3 | `diagnose` | `master-baustellen-waisen` |
+| dokumentkatalog | `dokumentkatalogRepository.katalogBeobachten` | 3 | `datencenter` | `datencenter.nachweis-paket.vorbereiten` |
+| wirtschaftRegeln | `wirtschaftRegelnRepository.zuruecksetzen` | 2 | `rentab` | `statistiker-wirtschaftsregeln-reset` |
+| akten | `aktenRepository.setzen` | 1 | — | **aucune — à lire à la source** |
+
+**ET UNE MISE EN GARDE QUI VAUT POUR ELLE AUTANT QUE POUR LES TROIS** : parmi ces portes, certaines n'ont
+**aucune ancre nommée par la carte de contrôle** (colonne de droite). Celles-là se lisent à la source avant
+d'écrire une ligne, et si l'écran n'offre **aucun bouton** — la porte étant écrite par un effet à l'ouverture —
+**le rendu est un MOTIF ÉCRIT, pas un gabarit**. Un gabarit qui ne fait qu'arriver est compté par le juge
+(« la recette ne fait qu'ARRIVER ») et son geste n'est PASS qu'avec une trace mesurée sur le fil : il coûte
+au lieu de rapporter. J'en tiens six au catalogue, tous nommés, et je n'en veux pas un septième de complaisance.
