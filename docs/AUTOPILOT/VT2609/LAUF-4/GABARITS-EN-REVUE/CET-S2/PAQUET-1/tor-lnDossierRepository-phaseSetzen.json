@@ -1,0 +1,14 @@
+{
+  "familie": "tor-lnDossierRepository-phaseSetzen",
+  "schirm": "ln",
+  "braucht": ["phase", "grund"],
+  "toren": ["lnDossierRepository.phaseSetzen"],
+  "schritte": [
+    { "klick": "[data-anker=\"lnd-file-eintrag\"]" },
+    { "klick": "[data-anker=\"lnd-datei-oeffnen\"]" },
+    { "waehle": "[data-anker=\"lnd-phase-wahl\"]", "wert": "$eingabe.phase" },
+    { "fuelle": "[data-anker=\"lnd-grund\"]", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"lnd-phase-setzen\"]" }
+  ],
+  "anmerkung": "LnDossier.jsx:180-191,399-430 (daté, section Tage/Belege) : phaseSetzen() choisit ELLE-MÊME le jour cible (dossier.tage.find(t=>t.pflichtig)||tage[0], lignes 182-183) — l'écran n'a AUCUN sélecteur de jour, donc l'eingabe (key,phase,akteur,rolle,grund — dossier.mjs) ne nomme pas de jour non plus : pas le défaut 5 (le geste ne nomme rien que le gestionnaire pourrait trahir). Clic nu sur lnd-file-eintrag (hypothèse scénario à une seule carte Baustelle, aucun discriminant texte dans l'eingabe) + lnd-datei-oeffnen (sperre exige ungelesen===0, ligne 148-149,77 ; hypothèse un seul fichier). JosanWahl phase-wahl → $eingabe.phase ; GeduldigesFeld ankerName=\"lnd-grund\" pose data-anker sur l'input réel (GeduldigesFeld.jsx:114). Risque nommé : si plusieurs cartes/fichiers coexistent au passage réel, Playwright échoue en mode strict (pas un faux vert silencieux) — à vérifier par essai-pose.mjs."
+}

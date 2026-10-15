@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lnDossierRepository-phaseZuruecknehmen",
+  "schirm": "ln",
+  "braucht": ["grund"],
+  "toren": ["lnDossierRepository.phaseZuruecknehmen"],
+  "schritte": [
+    { "klick": "[data-anker=\"lnd-file-eintrag\"]" },
+    { "fuelle": "[data-anker=\"lnd-grund\"]", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"lnd-phase-zurueck\"]" }
+  ],
+  "anmerkung": "LnDossier.jsx:193-208 : phaseZurueck() choisit elle-même le jour (tage.find(t=>clean(t.rec&&t.rec.phase)), ligne 195) — aucun id nommé par l'eingabe (key,akteur,rolle,grund — dossier.mjs), pas le défaut 5. ruecknahmeSperre (ligne 206-208) NE teste QUE darfSchreiben et grund — contrairement à phaseSetzen, PAS ungelesen : aucun clic lnd-datei-oeffnen nécessaire ici. Clic nu sur lnd-file-eintrag pour faire exister le bloc décision (hypothèse une seule carte, même réserve que phaseSetzen). bestaetige non requis : lnd-phase-zurueck n'ouvre pas de frage-box, c'est un bouton direct."
+}
