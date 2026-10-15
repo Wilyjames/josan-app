@@ -1,0 +1,35 @@
+{
+  "familie": "tor-befundRepository-befundAnlegen",
+  "schirm": "defizit",
+  "braucht": [
+    "daten"
+  ],
+  "toren": [
+    "befundRepository.befundAnlegen"
+  ],
+  "schritte": [
+    {
+      "waehle": "wirtschaft.baustelle-wahl",
+      "wert": "$eingabe.daten.baustelle"
+    },
+    {
+      "klick": "li.wis-rang-z:has(.wis-rang-t:has-text(\"${eingabe.daten.titel}\")) [data-anker=\"wirtschaft.beitrag.vorschlagen\"]"
+    },
+    {
+      "waehle": "wirtschaft.befund.besitzer",
+      "wert": "$eingabe.daten.besitzerRolle"
+    },
+    {
+      "fuelle": "wirtschaft.befund.frist",
+      "wert": "$eingabe.daten.frist"
+    },
+    {
+      "fuelle": "wirtschaft.befund.nachweis",
+      "wert": "$eingabe.daten.nachweis"
+    },
+    {
+      "klick": "wirtschaft.befund.anlegen"
+    }
+  ],
+  "anmerkung": "Vue « defizit » (`Wirtschaft.jsx`). Tête de relevé l4c-k2 b5481a5fd. SIX ANCRES, TOUTES RÉSOLUES par ankerPruefen (relevé de 2 558) : wirtschaft.baustelle-wahl = :301, wirtschaft.beitrag.vorschlagen = :376, wirtschaft.befund.besitzer = :548, wirtschaft.befund.frist = :552, wirtschaft.befund.nachweis = :557, wirtschaft.befund.anlegen = :570. **La carte de CET donnait « wi-r2 » pour cette porte : c'est une FICHE de seiten-abdeckung.json, pas une ancre, et ankerPruefen la refuse.** L'écran, lui, est entier­ement balisé — il suffisait d'aller lire. LE PAS ② N'EST PAS UN RACCOURCI, C'EST LA SEULE FAÇON D'ÊTRE FIDÈLE AU GESTE, et c'est la trouvaille de ce gabarit : `anlegen` envoie `{ ...form, baustelle: sel, vorherWert, monat }` (:266-268), et `form` porte `belege`, `betrag` et `ausVergleich` — **trois champs qu'AUCUN champ de saisie ne remplit.** Ils ne sont posés que par `vorschlagen(b)` (:256-262), c'est-à-dire par le clic sur un BEITRAG de la liste. Un gabarit qui se contenterait de remplir le formulaire enverrait `belege: []` et `betrag: null` là où le geste porte `belege: [{art:\"rechnung\", id:\"RE-VT2609-9004\"}]` et `betrag: 2400` — **une divergence muette, et sur de l'argent.** Le clic sur le Beitrag les pose tous les trois d'un coup, à la source. ET LA LIGNE SE TROUVE PARCE QUE LE GESTE PORTE CE QU'ELLE REND : `vorschlagen` pose `titel: clean(b.label).slice(0, 120)` (:257), et la ligne écrit ce même label en `<span className=\"wis-rang-t\">` (:370). **Le `titel` du geste EST le libellé de la ligne** — doctrine de `tor-anschlaegeRepository-loeschen`, cinquième porte de mon lot à passer par une valeur rendue. DEUX DOUTES NOMMÉS, pas effacés. ① La ligne rend `tt(b.label)` et le geste porte `clean(b.label)` : en allemand `tt` rend la clef telle quelle, donc les deux coïncident, mais dans une autre langue le `:has-text` ne trouverait rien. ② `titel` est tronqué à 120 caractères tandis que la ligne affiche le label entier : `:has-text` cherche une SOUS-CHAÎNE, donc un titre tronqué reste contenu dans le label et le pas tient — mais un label plus court que son titre serait impossible, et c'est la seule raison pour laquelle ce sens-là fonctionne. AUCUN PAS POUR `titel` : le clic ② le pose déjà, depuis la source même dont le geste l'a tiré. Le remplir une seconde fois n'ajouterait qu'un point de rupture. `vorherWert`, `monat` ET `ausVergleich` hors de `braucht` : l'écran les fabrique (`zeile.gewinn`, `res.ankerKey`, et `vorschlagen` pour le troisième). Forme ③ de la loi du 15.10. LE BOUTON EST GARDÉ : `disabled={!!formFehler}` (:570). Un champ obligatoire vide fermera le bouton AVANT la porte — même famille que les deux contrôles MISSING REASON que j'ai nommés aujourd'hui. Ici aucun geste du lot ne porte de champ vide, mais la garde est là et je la nomme."
+}

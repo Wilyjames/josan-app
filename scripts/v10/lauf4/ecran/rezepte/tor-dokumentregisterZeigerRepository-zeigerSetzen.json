@@ -1,0 +1,14 @@
+{
+  "familie": "tor-dokumentregisterZeigerRepository-zeigerSetzen",
+  "schirm": "datencenter",
+  "braucht": [],
+  "toren": [
+    "dokumentregisterZeigerRepository.zeigerSetzen"
+  ],
+  "schritte": [
+    {
+      "klick": "datencenter.vorschlaege.suchen"
+    }
+  ],
+  "anmerkung": "Datencenter › Situationen › « ✦ Vorschläge suchen », DatencenterSituationen.jsx:102, relu sur ma tête l4c-k2 d9a8320cf. UN SEUL PAS, ET C'EST LE GESTE ENTIER : la porte n'est jamais appelée bouton par bouton — `suchen` (:70) lance `vorschlaegeErzeugen`, qui appelle `zeigerSetzen` une fois par proposition trouvée (vorschlagLauf.js:73). `braucht` est donc VIDE, forme ③ : `wurzel`, `ziel`, `rolle` et `herkunft` sont tous produits par la recherche, le geste ne fait que décrire ce qu'elle va produire. LA PORTE A DEUX APPELANTS, ET LES CINQ GESTES DÉSIGNENT LE MÊME — VÉRIFIÉ GESTE PAR GESTE, PAS SUR LEUR UNION. `planAusfuehrung.js:62` l'appelle aussi, avec `herkunft: \"hand\"` écrit en dur ; `vorschlagLauf.js:73` passe le `herkunft` de la proposition. Les CINQ gestes de la porte portent `eingabe.eingabe.herkunft === \"vorschlag\"` — je les ai listés un par un avant d'écrire ce gabarit, parce que c'est exactement le piège qui m'a fait écrire « 22 portes levées » le 14.10 : les variantes de refus portent une eingabe minimale par dessein, et l'union de leurs champs ment. Aucun `wenn` n'est donc nécessaire ici, et je ne le compte pas comme un cas de plus pour celui que j'ai proposé à CET. ⚠ PRÉCONDITION DE MONDE : la recherche n'appelle la porte que pour les propositions NEUVES. Sur un monde où elles sont déjà posées, `r.gesetzt` vaut 0, le toast le dit, et la porte n'est pas appelée. Ce n'est pas un défaut du gabarit : c'est l'état du monde au jour joué. ⚠ RESTE EN FAUTE APRÈS LA POSE, ET CE N'EST PAS CETTE PORTE : le geste `2026-12-04|master|ohne-r2|…zeigerSetzen#kontrolle` porte en réalité `tor: dokumentregisterZeigerRepository.zeigerSchliessen` (son Rückweg), et CETTE porte-là n'a aucun bouton propre — le geste le dit lui-même dans son `rezept.schirm` : « aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren ». Mesuré après la pose : quatre gestes passent, celui-là reste, et il restera."
+}
