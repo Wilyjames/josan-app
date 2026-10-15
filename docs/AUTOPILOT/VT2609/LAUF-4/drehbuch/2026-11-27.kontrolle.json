@@ -20467,6 +20467,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3234",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}",
+    "bezeichnung": "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai",
     "grund": "LAUF 4, second onglet : autre position remise",
     "akteur": "Wilfrid Nya",
     "drole": "master",

@@ -11186,6 +11186,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1417",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
+    "grund": "LAUF 4, essai : Korrektur nach der Unterschrift, neue Fassung ohne Unterschriften",
     "von": "Marek Wolf"
    },
    "erwartet": {

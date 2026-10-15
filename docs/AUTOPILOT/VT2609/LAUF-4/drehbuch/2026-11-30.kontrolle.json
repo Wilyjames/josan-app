@@ -3649,6 +3649,7 @@
      "rundung": "cent"
     },
     "vorher": {
+     "ausfallBezahltZuschlaege": false,
      "rundung": "none"
     },
     "akteur": "Bettina Rau",
@@ -4275,7 +4276,10 @@
    "torOrt": "src/modules/lohn/repository.js:693",
    "eingabe": {
     "regel": {
-     "schwelle": 9
+     "modus": "auszahlung",
+     "satz": 14,
+     "schwelle": 9,
+     "gueltigAb": "2026-12-01"
     },
     "akteur": "Bettina Rau",
     "drole": "chefin",
@@ -8944,6 +8948,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:1909",
    "eingabe": {
     "patch": {
+     "kandidatAbKm": 350,
      "mindestTageInFolge": 3,
      "bestaetigtVon": "Rita Falk",
      "bestaetigtAm": "2026-11-30"
@@ -9657,6 +9662,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:1520",
    "eingabe": {
     "patch": {
+     "warnAuslastung": 0.75,
      "vertragWarnTage": 45
     },
     "akteur": "Bettina Rau",

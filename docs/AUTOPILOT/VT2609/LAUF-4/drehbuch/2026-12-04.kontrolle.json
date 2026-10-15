@@ -22224,7 +22224,8 @@
    "torOrt": "src/modules/statistik/entscheidungen.js:248",
    "eingabe": {
     "patch": {
-     "margeGruen": 16
+     "margeGruen": 16,
+     "margeOrange": 6
     },
     "akteur": "Jonas Reuter"
    },

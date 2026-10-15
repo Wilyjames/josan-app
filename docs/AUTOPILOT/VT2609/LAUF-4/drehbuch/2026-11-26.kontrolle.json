@@ -27186,6 +27186,8 @@
    "torOrt": "src/modules/statistik/entscheidungen.js:248",
    "eingabe": {
     "patch": {
+     "margeGruen": 15,
+     "margeOrange": 6,
      "qualitaetMin": 80
     },
     "akteur": "Bettina Rau",
@@ -52076,6 +52078,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ B}",
+    "name": "LAUF 4 Essai-Typ B",
     "akteur": "Bettina Rau",
     "grund": "LAUF 4, second onglet : autre type de test",
     "_zweitesOnglet": {

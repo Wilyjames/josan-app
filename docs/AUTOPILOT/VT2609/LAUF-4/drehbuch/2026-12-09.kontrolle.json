@@ -961,7 +961,15 @@
      "erwartet": "V10",
      "vorhanden": "V10"
     },
-    "posten": [],
+    "posten": [
+     {
+      "id": "p1",
+      "name": "Jonas Weber",
+      "funktion": "SAS",
+      "fortbildung": "2026-03-01",
+      "nachweisArt": "ELBA"
+     }
+    ],
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
     }
@@ -1348,7 +1356,10 @@
      }
     ],
     "auswahl": {
-     "zeitraum": null,
+     "zeitraum": {
+      "von": "2026-11-26",
+      "bis": "2026-12-09"
+     },
      "kunde": "",
      "stichprobe": 0,
      "graine": ""
