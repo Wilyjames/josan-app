@@ -1,0 +1,66 @@
+// ============================================================
+//  07.10.2026 · Wortlaut 374 et 375 — LES MARQUES D'UN JOUR DE KASTEN.
+//
+//  « lorsqu on veut creer un nouveau baustelle l heure doit venir non
+//  remplie » (374). Jusqu'ici un jour n'était « planifié » que s'il portait
+//  une heure, un Kunde ou une A-Nummer (`tagHatDaten`, et une vingtaine de
+//  copies de la même condition) : l'app posait donc « 07:00-15:00 » à la
+//  création, faute de quoi la Baustelle disparaissait de la grille. L'heure
+//  inventée partait au Lohn, au Leistungsnachweis et chez le Mitarbeiter.
+//
+//  Le fait « ce jour est planifié » devient une MARQUE, posée par le geste
+//  qui crée ou active le jour. L'heure reste vide jusqu'à ce que quelqu'un
+//  la tape, et la Schicht se montre incomplète (rouge foncé, lot B).
+//
+//  Le même objet porte les autres marques que le concept demande au jour :
+//    · `ohneMaterial` et `ohneFahrzeug` (Wortlaut 375, réponse 1 : « toutes
+//      les infos ») : cocher l'une EST l'information ; le vide n'en est pas.
+//    · `kopiertVon` (concept §5.7) : la case dupliquée qui n'a pas encore été
+//      adaptée, le jour source en index 0..6, ou `"<tag de semaine>:<index>"`
+//      quand la source est dans une autre semaine.
+//
+//  STOCKAGE. Un seul champ `marken`, posé seulement quand il reste quelque
+//  chose après normalisation : un jour sans marque garde exactement le volume
+//  qu'il avait, et une semaine ancienne se relit sans rien perdre ni rien
+//  gagner. Même doctrine que le Zusatz (`z`), le Nachweis (`n`) et l'Eigentum.
+// ============================================================
+
+const oui = (v) => v === true || v === 1 || v === "1" || v === "x" || v === "X";
+
+/** La forme normalisée des marques, ou `null` quand il n'en reste aucune. */
+export function markenNormalisieren(roh) {
+  if (!roh || typeof roh !== "object") return null;
+  const m = {};
+  if (oui(roh.geplant)) m.geplant = true;
+  if (oui(roh.ohneMaterial)) m.ohneMaterial = true;
+  if (oui(roh.ohneFahrzeug)) m.ohneFahrzeug = true;
+  const kv = roh.kopiertVon;
+  if (Number.isInteger(kv) && kv >= 0 && kv <= 6) m.kopiertVon = kv;
+  else if (typeof kv === "string" && /^[^:]{1,40}:[0-6]$/.test(kv.trim())) m.kopiertVon = kv.trim();
+  return Object.keys(m).length ? m : null;
+}
+
+/** Les marques d'un jour, toujours un objet (vide s'il n'y en a pas). */
+export function markenVon(D) {
+  return markenNormalisieren(D && D.marken) || {};
+}
+
+/** LE prédicat unique : ce jour du Kasten est-il planifié ?
+ *  Une heure, un Kunde, une A-Nummer, ou la marque posée par le geste qui a
+ *  créé ou activé le jour. */
+export function tagGeplant(D) {
+  if (!D) return false;
+  return !!(D.uhrzeit || D.kunde || D.anr || markenVon(D).geplant);
+}
+
+/** Écrit (ou retire) une marque sur le jour, en place. Le champ `marken`
+ *  disparaît quand il ne reste plus rien. */
+export function markeSetzen(D, name, wert) {
+  if (!D) return D;
+  const m = { ...markenVon(D) };
+  if (wert === undefined || wert === null || wert === false || wert === "") delete m[name];
+  else m[name] = wert;
+  const n = markenNormalisieren(m);
+  if (n) D.marken = n; else delete D.marken;
+  return D;
+}
