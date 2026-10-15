@@ -344,5 +344,47 @@
     "cause": "iv",
     "note": "BueroTab.jsx:488-513 (daté 15.10). Carte « ⚙ Büro-Konditionen » (idiome confirmé par tor-bueroRepository-konditionEntfernen déjà posé, même carte, même navigation onglet Büro texte \"Büro\" non traduit car nom propre). Mitarbeiter choisi par JosanWahl → data-wert (idiome déjà posé). MAIS le bouton « Speichern » final (:513, konditionSpeichern) n'a AUCUNE ancre ni testid — seule la classe partagée .btn-mini (utilisée par pruefen/pruefung-aufheben/bearbeiten/wiederherstellen dans le MÊME fichier, donc non exclusive).",
     "recette": "geh lohnauto ; klick button:has-text(\"Büro\") nav ; waehle [data-wert sur le select Mitarbeiter de la carte Konditionen] $eingabe.maId ; waehle [select Modus] $eingabe.patch.modus ; fuelle [input Fix €/Monat] $eingabe.patch.fixgehalt ; klick [data-anker=\"lohn.buero.konditionen-speichern\"] — dès que l'app pose cette ancre sur le bouton Speichern (:513)"
+  },
+  "lohnKlaerungRepository.fragen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "KlaerungTab.jsx:368-373 (bouton révélé \":376\"→\":368\", texte \"Senden\"/\"Frage an Einsatzleitung\"). DÉSACCORD avec l'ancre nommée par REPARTITION-DES-TROIS.md (kontrollen.mjs) : grep de \"data-anker=\"/\"data-testid=\" sur KlaerungTab.jsx ENTIER (daté 15.10) : ZÉRO résultat. Le bouton réel est un .btn-mini (ou .linkbtn pour la révélation) sans aucun attribut stable, texte traduit. L'ancre citée par la répartition n'existe dans aucun fichier source — à signaler à CET/coordination comme défaut de l'outil (même famille que les bugs déjà trouvés ce matin sur role-voit-ecran.mjs et prise-de-groupe.mjs), pas un défaut d'app à corriger ici.",
+    "recette": "dès que l'app pose une ancre+une clef de ligne (data-klaerung-key={f.id}) sur ce bloc"
+  },
+  "lohnKlaerungRepository.geklaert": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "KlaerungTab.jsx:398-403 (bouton révélé \":412\"→\":398\", texte \"Speichern\"/\"Entscheidung festhalten\"). DÉSACCORD avec l'ancre nommée par REPARTITION-DES-TROIS.md (kontrollen.mjs) : grep de \"data-anker=\"/\"data-testid=\" sur KlaerungTab.jsx ENTIER (daté 15.10) : ZÉRO résultat. Le bouton réel est un .btn-mini (ou .linkbtn pour la révélation) sans aucun attribut stable, texte traduit. L'ancre citée par la répartition n'existe dans aucun fichier source — à signaler à CET/coordination comme défaut de l'outil (même famille que les bugs déjà trouvés ce matin sur role-voit-ecran.mjs et prise-de-groupe.mjs), pas un défaut d'app à corriger ici.",
+    "recette": "dès que l'app pose une ancre+une clef de ligne sur ce bloc"
+  },
+  "lohnKlaerungRepository.freigeben": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "KlaerungTab.jsx:421-434 (frage() SANS eingabe → bestaetige seul suffirait, mais le bouton d'ouverture lui-même, texte \"für Lohn freigeben\", n'a aucune ancre). DÉSACCORD avec l'ancre nommée par REPARTITION-DES-TROIS.md (kontrollen.mjs) : grep de \"data-anker=\"/\"data-testid=\" sur KlaerungTab.jsx ENTIER (daté 15.10) : ZÉRO résultat. Le bouton réel est un .btn-mini (ou .linkbtn pour la révélation) sans aucun attribut stable, texte traduit. L'ancre citée par la répartition n'existe dans aucun fichier source — à signaler à CET/coordination comme défaut de l'outil (même famille que les bugs déjà trouvés ce matin sur role-voit-ecran.mjs et prise-de-groupe.mjs), pas un défaut d'app à corriger ici.",
+    "recette": "dès que l'app pose une ancre+une clef de ligne sur ce bouton"
+  },
+  "lohnKlaerungRepository.fallVerwerfen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "KlaerungTab.jsx:444-462 (bouton révélé \":445\"→\":455\", texte \"Fall verwerfen\"/\"Verwerfen\", frage obligatoire via champ interne, pas frage()). DÉSACCORD avec l'ancre nommée par REPARTITION-DES-TROIS.md (kontrollen.mjs) : grep de \"data-anker=\"/\"data-testid=\" sur KlaerungTab.jsx ENTIER (daté 15.10) : ZÉRO résultat. Le bouton réel est un .btn-mini (ou .linkbtn pour la révélation) sans aucun attribut stable, texte traduit. L'ancre citée par la répartition n'existe dans aucun fichier source — à signaler à CET/coordination comme défaut de l'outil (même famille que les bugs déjà trouvés ce matin sur role-voit-ecran.mjs et prise-de-groupe.mjs), pas un défaut d'app à corriger ici.",
+    "recette": "dès que l'app pose une ancre+une clef de ligne sur ce bloc"
+  },
+  "lohnKlaerungRepository.verwerfenZuruecknehmen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "KlaerungTab.jsx:480-497 (texte \"Fall wieder öffnen\", frage() avec eingabe grund pflicht mehrzeilig). DÉSACCORD avec l'ancre nommée par REPARTITION-DES-TROIS.md (kontrollen.mjs) : grep de \"data-anker=\"/\"data-testid=\" sur KlaerungTab.jsx ENTIER (daté 15.10) : ZÉRO résultat. Le bouton réel est un .btn-mini (ou .linkbtn pour la révélation) sans aucun attribut stable, texte traduit. L'ancre citée par la répartition n'existe dans aucun fichier source — à signaler à CET/coordination comme défaut de l'outil (même famille que les bugs déjà trouvés ce matin sur role-voit-ecran.mjs et prise-de-groupe.mjs), pas un défaut d'app à corriger ici.",
+    "recette": "dès que l'app pose une ancre+une clef de ligne sur ce bouton"
+  },
+  "lohnKlaerungRepository.freigabeZuruecknehmen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "KlaerungTab.jsx:509-531 (bouton révélé \":512\"→\":521\", texte \"Entscheidung zurücknehmen\"/\"Zurücknehmen\"). DÉSACCORD avec l'ancre nommée par REPARTITION-DES-TROIS.md (kontrollen.mjs) : grep de \"data-anker=\"/\"data-testid=\" sur KlaerungTab.jsx ENTIER (daté 15.10) : ZÉRO résultat. Le bouton réel est un .btn-mini (ou .linkbtn pour la révélation) sans aucun attribut stable, texte traduit. L'ancre citée par la répartition n'existe dans aucun fichier source — à signaler à CET/coordination comme défaut de l'outil (même famille que les bugs déjà trouvés ce matin sur role-voit-ecran.mjs et prise-de-groupe.mjs), pas un défaut d'app à corriger ici.",
+    "recette": "dès que l'app pose une ancre+une clef de ligne sur ce bloc"
+  },
+  "lohnKlaerungRepository.antworten": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "DurchfuehrungBoard.jsx:417-448 (deux variantes dans le MÊME fichier, Bloc 12 LN-Management et Bloc 13 Lohnbüro — toutes deux .btn-mini sans ancre, texte \"Antworten\"). Même constat que les 6 ci-dessus, fichier différent, même absence totale d'attribut stable.",
+    "recette": "dès que l'app pose une ancre+une clef de ligne sur ces deux blocs (DurchfuehrungBoard.jsx)"
   }
 }
