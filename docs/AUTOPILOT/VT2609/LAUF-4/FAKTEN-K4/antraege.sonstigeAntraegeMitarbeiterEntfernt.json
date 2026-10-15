@@ -1,0 +1,85 @@
+{
+  "sonstigeAntraegeRepository.mitarbeiterEntfernt": {
+    "objekt": "la FERMETURE des demandes « sonstige » (Vorschuss, Schichttausch) qu'un Mitarbeiter retiré laisse derrière lui : ses propres demandes encore ouvertes ET les Tausch qui l'attendaient LUI comme collègue passent à `entfallen`, chacune avec SON motif, une ligne de Verlauf par pièce et une cloche à qui doit l'apprendre. On FERME, on ne supprime pas : la pièce reste lisible dans son état final (src/modules/antraege/repository.js:1410, façade :1640).",
+    "tag": "2026-12-07",
+    "tagBeleg": "docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.md:1485 (« Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ») sous le profil « ### VT2609 Verwaltung · Petra Sommer » (l.1483) et le titre du jour « ## 07.12. (lundi) · acte EXPLIQUER ET CLÔTURER » (l.1452). La porte n'a pas de jour propre : elle prend celui du geste qui la déclenche, comme les autres branches de la cascade.",
+    "akteur": "verwaltung",
+    "ansicht": "stamm",
+    "schirm": "AUCUN écran : la porte est appelée par la cascade de l'Austritt (verwaltung/repository.js#mitarbeiterEntfernt, l.1071), elle-même déclenchée par le « × » des Stammdaten (ancre verwaltung-stamm-mitarbeiter-entfernen, DREHBUCH l.420). Le Mitarbeiter et les décideurs voient le résultat dans leur Glocke et dans la liste « antr ».",
+    "anker": null,
+    "funktion": [],
+    "eingabe": {
+      "maId": "m15",
+      "akteur": "Petra Sommer",
+      "basis": {
+        "art": "rest",
+        "tabelle": "app_state",
+        "methode": "PATCH",
+        "filter": {
+          "key": "eq.state:sonstige_antraege"
+        }
+      }
+    },
+    "eingabeBeleg": "Deux arguments positionnels, `mitarbeiterEntfernt(maId, akteur)` (façade :1640). MESURÉ : le corps accepte AUSSI la forme objet — `{ mitarbeiterId | id, akteur }` (l.1411-1413) — et les deux chemins donnent le même résultat ; joué dans le banc d3-13. Le monde du 07.12 donne M15 (« Austritt M15 »), l'acteur est le profil Verwaltung du jour.",
+    "recht": {
+      "art": "aucun",
+      "bereich": "antraege",
+      "quelle": "src/modules/antraege/repository.js:1658",
+      "keinFalscher": "MESURÉ, ET C'EST LA RAISON POUR LAQUELLE CETTE PORTE N'AVAIT PAS DE FICHE : elle est nommément SORTIE de la Wache de son module — `wache: torWache(\"antraege\", { ohneWache: [\"mitarbeiterEntfernt\", \"schichtenAbgleichen\", \"schichtStorniert\"] })`. Le motif est écrit juste au-dessus, dans le même fichier : « TROIS PORTES RESTENT DEHORS […] `mitarbeiterEntfernt` (cascade de l'Austritt, verwaltung/repository.js) ». Aucun profil ne peut donc être refusé : la porte n'est pas appelée par un écran, mais par une cascade qui a déjà vérifié le droit de celui qui a cliqué."
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "quelle": "src/modules/antraege/repository.js:188",
+      "zaehlt": "JOUÉ : deux appels de suite sur le même M15 → DEUX demandes fermées au premier, `[]` au second, et aucune cloche ni ligne de Verlauf de plus. La garde est le filtre `antragOffen(a.status)` de `antraegeEntfallenLassen` : une demande déjà `entfallen` n'est plus ouverte, donc plus touchée."
+    },
+    "idempotenz": {
+      "verhalten": "rejouée à l'identique, la porte rend `[]` : rien à fermer, rien d'écrit, aucune cloche, aucune ligne. C'est la forme que la cascade exige — son appelante est best-effort et peut être rejouée par la reprise (cf. d3-12).",
+      "quelle": "src/modules/antraege/repository.js:188"
+    },
+    "audit": {
+      "aktion": "antrag_entfallen",
+      "domaene": "antraege",
+      "quelle": "src/modules/antraege/repository.js:216"
+    },
+    "auditBeleg": "MESURÉ : UNE ligne par pièce fermée, avec `vorher: \"beantragt\"`, `nachher: \"entfallen\"`, le motif et la référence `{antragId, typ, name}`. Joué : deux pièces → deux lignes ; rejouée → pas de troisième.",
+    "glocke": [
+      {
+        "an": "ma:m03",
+        "profil": "mitarbeiter",
+        "typ": "antrag_entfallen",
+        "quelle": "src/modules/antraege/repository.js:226",
+        "warum": "le demandeur du Tausch est encore là : sa demande tombe parce que le collègue qu'il attendait est parti, il doit l'apprendre"
+      },
+      {
+        "an": "dispo:einsatzleiter",
+        "profil": "einsatzleiter",
+        "typ": "antrag_entfallen",
+        "quelle": "src/modules/antraege/repository.js:231",
+        "warum": "le décideur du Tausch perd une ligne de sa liste et doit savoir pourquoi"
+      },
+      {
+        "an": "dispo:verwaltung",
+        "profil": "verwaltung",
+        "typ": "antrag_entfallen",
+        "quelle": "src/modules/antraege/repository.js:231",
+        "warum": "le décideur du Vorschuss, même raison (entscheiderAdresse, l.159-160)"
+      }
+    ],
+    "glockeBeleg": "MESURÉ, et le PARTANT NE REÇOIT RIEN : `demandeurMelden: false` sur sa propre branche (l.1417) — « on ne sonne pas chez quelqu'un que l'application vient de retirer ». Les trois identifiants portent leur destinataire (`antrag-entfallen:<id>` pour le demandeur, `antrag-entfallen:<id>:dispo` pour le décideur), donc la règle 19 n'en écrase aucune : trois identifiants distincts, mesurés.",
+    "cas": {
+      "zweite": {
+        "maId": "m03"
+      },
+      "ergebnis": "ok",
+      "endzustand": "le Tausch de M03 vers M15 étant déjà `entfallen`, un second appel sur M03 ne trouve plus rien d'ouvert et rend `[]` : la cascade de deux retraits successifs ne ferme jamais deux fois la même pièce."
+    },
+    "ohne": {},
+    "ohneBeleg": "Le registre signé (src/diagnose/gate-sweep.json) ne porte AUCUN contrôle pour cette porte : c'est précisément le constat de K12 (`fehlendeFakten`), et inventer un `ohne` ici serait fabriquer un fait. CLOSED MONTH : la porte ne porte ni date saisie, ni mois, ni montant — elle ferme un état ; elle n'est donc pas candidate au verrou du mois. MISSING REASON : son motif n'est pas saisi, il est CONSTANT et nommé dans le code (`ENTFALLEN_MITARBEITER_WEG`, `ENTFALLEN_KOLLEGE_WEG`, l.124-127) — il n'y a pas d'appel sans motif possible.",
+    "rueckweg": {
+      "tor": null,
+      "beleg": "AUCUN chemin de retour, et c'est VOULU : l'homme est parti. Les voisines du module ont le leur (`abzugStornieren`, `tauschZurueckziehen`), celle-ci n'en a pas — rouvrir une demande dont le demandeur ou le collègue visé n'existe plus n'aurait pas d'objet. Ne pas le confondre avec un oubli : la pièce n'est pas détruite, elle reste lisible dans son état final (doctrine « on ferme, on ne supprime pas », l.1400-1402)."
+    },
+    "zweifel": "① POURQUOI CETTE FICHE MANQUAIT : la porte est SANS DOMAINE ET SANS GARDE (hors `torWache` par décision écrite, et absente de `nurLesen`), donc elle ne pouvait être attribuée à aucun lot automatiquement. Elle vit dans `antraege/` mais elle n'existe que pour la cascade de `verwaltung` — c'est une BRANCHE de l'Austritt, pas une porte d'écran. ② ET ELLE EST LA BRANCHE `sonstige` DE LA CASCADE QUE J'AI INSTRUITE EN d3-12 : jusqu'à ce correctif, si cette branche tombait, son `catch` rendait 0 et RIEN nulle part ne disait qu'elle n'avait pas eu lieu. Depuis d3-12 l'intention de cascade porte sa marque (`zweigErledigt`/`zweigGescheitert`, branche « sonstige »), donc une fiche pour cette porte a maintenant un état mesurable en face d'elle. ③ CE QUI RESTE À TRANCHER PAR K4 : son `ohne` est VIDE parce que le registre signé ne lui donne aucun contrôle — à confirmer plutôt qu'à remplir.",
+    "wache": null
+  }
+}

@@ -253,4 +253,16 @@ describe("⑥ cache ou métier : la mesure que la coordination a commandée", ()
     expect(F.zweifel).toContain("HORS DE LA FILE DE SA PROPRE CLEF");
     expect(F.zweifel).toContain("À trancher par la coordination");
   });
+
+  it("⑦ et la FICHE porte la réponse, pas le doute — c'est elle qui part chez K4", () => {
+    // K12 attend neuf `FAKTEN` ; deux sont à moi, et celle-ci est l'une des
+    // deux. La coordination l'a dit : « ta mesure donne la matière de sa
+    // fiche ». Le fragment porte donc la tranche, mot pour mot mesurable.
+    expect(F.zweifelTranche, "la tranche est écrite dans la fiche").toBeTruthy();
+    expect(F.zweifelTranche).toContain("ÉCRITURE MÉTIER");
+    expect(F.zweifelTranche).toContain("LE SEMOIR DU CATALOGUE");
+    expect(F.zweifelTranche).toContain("RIEN N'EST POSÉ dans la porte");
+    // Et le doute d'origine RESTE : la tranche ne l'efface pas, elle le ferme.
+    expect(F.zweifel).toContain("À trancher par la coordination");
+  });
 });

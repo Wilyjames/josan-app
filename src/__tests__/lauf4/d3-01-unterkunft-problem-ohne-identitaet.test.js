@@ -44,7 +44,7 @@
 //  cloches sont interceptées pour être LUES, et la règle 19 est éprouvée par
 //  le vrai `sende` du dépôt de démo — pas par un compteur de banc.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 
 // Les cloches passent par le VRAI `sende` de la démo (c'est lui qui porte la
 // règle 19), et on les relit dans sa liste. On n'intercepte donc rien : on
