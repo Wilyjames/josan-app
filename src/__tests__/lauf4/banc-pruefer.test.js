@@ -653,3 +653,43 @@ describe("correctif ⑦ — la lecture écartée se DIT", () => {
     expect(LESER.Wochenplan).toBeUndefined();
   });
 });
+
+// ============================================================
+//  LE PIÈGE SYMÉTRIQUE, RENDU VISIBLE PAR D3 (15.10.2026).
+//
+//  Sa mise en garde est juste et je la garde telle quelle : en rendant
+//  visible « cloche REMPLACÉE », un correctif maladroit pourrait rendre
+//  invisible « AUCUNE cloche » — et cacher de vrais défauts au lieu d'en
+//  inventer. Les deux cas doivent rester DEUX.
+// ============================================================
+describe("les deux cas restent deux : une absence n'est pas un envoi", () => {
+  it("aucune cloche : rien n'est compté, le manque reste un manque", async () => {
+    const { neueMeldungen } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const avis = { id: "x:1", an: "dispo:lnb", typ: "a", titel: "T", created_at: "2026-11-26T08:00:00.000Z" };
+    // Le monde ne bouge pas : la porte n'a sonné nulle part.
+    expect(neueMeldungen({ meldungen: [avis] }, { meldungen: [avis] })).toEqual([]);
+    // Et un monde vide des deux côtés ne fabrique rien non plus.
+    expect(neueMeldungen({ meldungen: [] }, { meldungen: [] })).toEqual([]);
+    // C'est ce vide que NOTIFICATION lit comme « aucun avis n'est parti » :
+    // le manque reste visible, et il doit le rester.
+  });
+
+  it("cloche remplacée : comptée, et marquée comme réémise", async () => {
+    const { neueMeldungen } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const vieux = { id: "x:1", an: "dispo:lnb", typ: "a", titel: "Avant", created_at: "2026-11-26T08:00:00.000Z" };
+    const neuf = { ...vieux, typ: "b", titel: "Après", created_at: "2026-11-26T09:00:00.000Z" };
+    const r = neueMeldungen({ meldungen: [vieux] }, { meldungen: [neuf] });
+    expect(r).toHaveLength(1);
+    expect(r[0].wieder).toBe(true);
+  });
+
+  it("LA DATE SEULE NE FAIT PAS UN ENVOI : c'est la règle de l'app, pas la mienne", async () => {
+    const { neueMeldungen } = await import("../../../scripts/v10/lauf4/banc/sandkasten.mjs");
+    const vieux = { id: "x:1", an: "dispo:lnb", typ: "a", titel: "T", created_at: "2026-11-26T08:00:00.000Z" };
+    // `meldungUnveraendert` exclut `created_at` et rien d'autre
+    // (notifications/repository.js:318). Le banc suit cette exclusion-là,
+    // parce que c'est elle que `sende` consulte.
+    expect(neueMeldungen({ meldungen: [vieux] }, { meldungen: [{ ...vieux, created_at: "2026-12-01T00:00:00.000Z" }] }))
+      .toEqual([]);
+  });
+});
