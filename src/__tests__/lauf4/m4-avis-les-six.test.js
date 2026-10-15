@@ -107,6 +107,17 @@ describe("M4 · les six avis qui ne sont pas partis, rejoués avec la chaîne de
       // Les avis que le module a refusé d'adresser, et ceux qui nomment la porte.
       const sansDestinataire = dits.filter((t) => /ohne Empfänger/.test(t));
       const inconnus = dits.filter((t) => /unbekannter Empfänger/.test(t));
+      // L'AFFIRMATION, écrite APRÈS la mesure du 15.10 et pas avant : les six
+      // retombent FAIL avec `avis: []`, et AUCUN avis n'a été jeté pour un
+      // destinataire inconnu. Le jour où l'une de ces portes se met à sonner,
+      // c'est ICI que ça tombe — et c'est voulu : la file devra être relue.
+      expect(k, "le contrôle NOTIFICATION").toBeTruthy();
+      expect(k.verdict, `NOTIFICATION sur ${cas.tor}`).toBe("FAIL");
+      expect((k.mesure || {}).avis, `les avis de ${cas.tor}`).toEqual([]);
+      // ET LA RÉSERVE QUE J'AVAIS ÉCRITE EST LEVÉE, CONTRE MOI : aucun avis
+      // n'est parti pour n'arriver nulle part. « unbekannter Empfänger …
+      // erreicht NIEMANDEN » ne se produit sur aucun des six.
+      expect(inconnus, `avis jetés faute de destinataire connu (${cas.tor})`).toEqual([]);
       RESULTATS.push({ id: cas.id, tor: cas.tor, chez: cas.chez, envoi: cas.envoi,
         chaine: i + 1, verdict: z.verdict,
         notif: k ? { verdict: k.verdict, motif: k.motif, mesure: k.mesure } : null,

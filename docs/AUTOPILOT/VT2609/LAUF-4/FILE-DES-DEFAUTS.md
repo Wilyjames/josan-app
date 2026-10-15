@@ -353,18 +353,37 @@ que l'appliquer, exactement comme pour les portes exposées de K8.
 | **`D-REGISTRE-AVIS-REFUSE`** — C, **K4** | **1** | la maison a **refusé** cette cloche, mot pour mot : « confirmer trente Schichten d'un clic enverrait **trente cloches que personne n'a demandées** » (`durchfuehrung/repository.js:433-436`) |
 | **`D-AVIS-QUI-NE-PART-PAS`** — **A, par domaine** | **6** | **la condition était remplie, et rien n'est parti.** `durchfuehrungRepository.setzen` (D1) · `verwaltungRepository.urlaubStornieren` (D3) · `abschlussRepository.oeffnen` et `.schliessen` (D2) · `lnPostfachRepository.kwOeffnen` et `.erwartungZuruecknehmen` (D2) |
 
-**LES 6 QUI RESTENT, ET LA RÉSERVE QUE JE METS SUR QUATRE D'ENTRE ELLES.** Les
-deux portes d'`abschluss` envoient **sans condition** (`for (const an of
-["dispo:chefin", "dispo:lohn"])`, deux envois systématiques) et les deux portes
-du `ln/postfach` envoient **une fois par profil qui a la vue LN**
-(`for (const drole of profileMitAnsicht(LN_ANSICHT))`) : si aucun profil ne l'a
-dans le monde du banc, la boucle ne tourne pas. Et l'envoi d'`abschluss` vit dans
-un `try/catch` qui n'écrit qu'un `console.warn` — or le module des avis **jette
-un message dont le destinataire lui est inconnu** (« unbekannter Empfänger …
-erreicht NIEMANDEN », vu en clair sur la sortie du banc). **Si `dispo:chefin`
-n'existe pas dans le monde du banc, l'avis part et n'arrive nulle part.** Cela se
-mesure par rejeu, **je ne l'ai pas fait**, et je l'écris pour que personne ne
-prenne ces quatre-là pour acquis.
+**LES 6 QUI RESTENT — ET MA RÉSERVE EST LEVÉE, CONTRE MOI.** J'avais écrit qu'un
+avis pouvait **partir et n'arriver nulle part** (« unbekannter Empfänger …
+erreicht NIEMANDEN »), et que cela se mesurait par rejeu. **Je l'ai mesuré.**
+Les six sont rejoués avec **la chaîne de leur jour** et **le journal du module
+des avis capté pendant le rejeu** (`BEFUNDE-M4-AVIS-LES-SIX.jsonl`, banc
+`src/__tests__/lauf4/m4-avis-les-six.test.js`, 6 clauses, EXIT=0) :
+
+| | |
+|---|---|
+| les six retombent | **FAIL**, `avis: []` |
+| avis jetés faute de destinataire connu | **0 sur les six** |
+
+**Rien n'est parti du tout.** L'hypothèse « l'avis part et se perd » est
+**réfutée** : ce n'était pas la bonne.
+
+**ET LA BOUCLE N'EST PAS VIDE NON PLUS** — l'autre moitié de ma réserve tombe
+aussi : `profileMitAnsicht("ln")` ne lit pas le monde, c'est une fonction pure de
+la table des rôles, et elle rend **cinq profils** (`master`, `chefin`,
+`teamleiter`, `lnb`, `qm`). Les deux portes du `ln/postfach` font donc **cinq
+envois chacune**, et aucun n'arrive.
+
+> **UN MÉCANISME, NOMMÉ POUR CELUI QUI PRENDRA CES DEUX LIGNES — et c'est la loi
+> des deux colonnes qui le désigne.** Dans `ln/postfachRepository.js`, les quatre
+> envois (`:219`, `:263`, `:311`, `:355`) appellent **`melde({…})` SANS
+> `await`** : la porte rend la main avant que l'avis soit écrit. Ses sœurs, elles,
+> **attendent** — `abschluss` 2 fois, `durchfuehrung` 3, `fahrgemeinschaft` 16,
+> `kraftstoff` 32. **Aucune raison n'est écrite pour cette exception, et les sœurs
+> font l'inverse** : les deux colonnes manquent, donc c'est un candidat de
+> défaut, exactement comme `belegPruefen`. Je ne l'affirme pas — la mesure ne dit
+> pas encore QUE c'est la cause — mais c'est le premier endroit à regarder, et
+> c'est écrit ici pour que personne ne le cherche deux fois.
 
 > **ET CE N'EST PAS UNE BONNE NOUVELLE POUR L'INSTRUMENT.** 34 des 45 causes
 > étaient une **promesse du registre** que la source contredit, porte par porte.
@@ -472,6 +491,8 @@ porte), `portes-exposees-K8.json` (la mesure de K8, reprise telle quelle),
 | le rejeu des 55 présumés | `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/m4-rejeu-des-presumes.test.js` |
 | les 40 de `empfangBestaetigen` | `node …/outils/M4/avis-fahrgemeinschaft.mjs` |
 | les 88 CLOSED MONTH et leur `geschrieben` | `node …/outils/M4/mois-clos-geschrieben.mjs` |
+| les citations qui pointent une façade | `node …/outils/M4/citations-facade.mjs` |
+| les six avis qui ne partent pas | `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/m4-avis-les-six.test.js` |
 
 ### LES SIX ENTRÉES FAUSSES — **23 causes, 22 gestes, sortis de la part d'app le 15.10**
 
