@@ -552,6 +552,18 @@ Deux minutes par porte.* J'y ajoute ce que mes passes ont payé :
    ancre atteignable.
 3. **Un nom qui résout peut viser PLUSIEURS éléments, ou un CONTENEUR.** C'est
    le défaut le plus coûteux de cette tranche-ci : voir ④ et ⑤.
+4. **Une forme conditionnelle n'est sûre que si sa condition peut être vraie.**
+   Une marque posée sous une condition TOUJOURS FAUSSE est comptée comme posée
+   et n'est jamais dans le DOM — pire qu'une absence, parce que le compte la
+   rassure. **Mesuré pour ce paquet-ci, parce qu'on m'a signalé le danger sur
+   `unterkunft` : `TOPICS` (`src/lib/roles.js:1007`) vaut
+   `{allgemein, problem, lohn, kraftstoff, material, ln}` — six clefs, et
+   `unterkunft` n'en est PAS une** (c'est un métier, jamais un sujet). **Mais
+   le danger ne touche AUCUNE porte de cette tranche** : `grep` sur
+   `src/modules/unterkunft/`, `src/modules/notation/` et `src/modules/audit/`
+   rend **zéro** mention de `TOPICS`, de `ROLE_TOPICS` ou d'un sujet — ces
+   trois modules n'ont pas de condition de sujet du tout. La loi vaut ; ne la
+   cherche pas dans ces 25 portes, elle n'y est pas.
 
 Et les deux erreurs de mon propre crible dans CETTE passe, publiées parce
 qu'elles sont instructives : j'ai cherché les appelants par `grep '\.<méthode>('`
@@ -730,6 +742,65 @@ porte **les deux** défauts — l'id en prose du ⑦ **et** le pli fermé du ①
 Le juge, tête du 16.10 : `catalogue : 167 famille(s)`, **0 faute de schéma**,
 **4316 jouables** — inchangé, et ce sera inchangé jusqu'au premier gabarit posé.
 
+
+#### ⑧ L'ÉTAPE DE CET-S1, ÉCRITE ICI PARCE QUE JE NE PEUX PAS LA LUI REMETTRE
+
+**JE NE PEUX PAS LA JOINDRE, ET JE LE DIS AU LIEU DE FAIRE COMME SI.**
+`SendMessage` me refuse depuis cette session (quatre fois, « auth: this cloud
+session cannot message other sessions yet »), et `ListAgents` ne voit **aucune
+session joignable** : CET-S1 ne tourne pas sur cette machine. Donc la règle que
+la coordination vient de se donner s'applique à moi telle quelle —
+**« un commit dit ce qu'il y a à faire ; il ne le demande à personne »** : ce qui
+suit est l'étape, pas sa remise. **La remise doit venir d'une fenêtre qui a le
+droit de messager** (coordination ou veille).
+
+**SON PÉRIMÈTRE, ET C'EST CE FICHIER QUI TRANCHE : 72 portes / 214 fautes** —
+`ÉCRIRE` (25/74) + `ANCRE À POSER` (28/80) + `À LIRE À LA SOURCE` (19/60).
+Aucun chiffre venu d'un relais ne remplace celui-ci.
+
+**CE QUI EST DÉJÀ MÂCHÉ POUR ELLE** (sections ① à ⑦ ci-dessus, sur le bloc
+`ÉCRIRE` seulement) : les 17 ancres au banc, 4 portes refusées avec motif,
+2 à rediriger, 9 à deux temps avec leur chemin exact, 12 bloquées par un id en
+prose. **Les sept portes écrivables aujourd'hui** sont nommées au ⑥ ; les trois
+`nk.geste.*` ont leur précédent déjà au catalogue.
+
+**CE QUI N'EST PAS ENCORE TRAITÉ, ET C'EST LÀ QU'EST SON TRAVAIL :**
+**les 28 portes de `ANCRE À POSER` (80 fautes) et les 19 de `À LIRE À LA SOURCE`
+(60 fautes) n'ont reçu NI le banc des ancres, NI le crible de l'id en prose, NI
+la lecture du composant.** C'est exactement le traitement des ① ⑤ ⑦ à refaire
+sur 47 portes. Les deux instruments sont écrits et verts, ils se relancent tels
+quels :
+- `node scripts/v10/lauf4/ecran/rezepte/AUDIT-DES-ANCRES.mjs` — et `cecite(nom)`
+  pour trier un rouge, `pliUeber(anker, "fichier:ligne")` pour le pli fermé ;
+- le crible de l'id en prose : sur les gestes de la porte, tout champ
+  d'`eingabe` dont la valeur contient `<…>`.
+
+**LES QUATRE CHOSES À AVOIR EN MAIN AVANT D'ÉCRIRE UN SEUL PAS :**
+1. **Le vert d'`essai-pose.mjs` est un vert DE SCHÉMA**, jamais une
+   correspondance DOM. Elle l'a prouvé elle-même en rétractant
+   `unterkunftZuordnungRepository.beenden` (vert, +4 jouables, 0 fautif) dont le
+   Drehbuch portait un id en prose. **Lire l'`eingabe` AVANT d'écrire** — et le
+   ⑦ ci-dessus le lui fait déjà pour ses 25.
+2. **Une condition toujours fausse est pire qu'une absence** — angle mort n°4 du
+   ②, où j'ai mesuré que le cas `TOPICS`/`unterkunft` **ne touche pas ces 25**.
+3. **Clause ⑬ de `leser-anker-poser.test.js` : si elle rougit après une pose, on
+   la laisse ROUGE et on déclare son compte. On ne régénère JAMAIS
+   `ANKER-APP-A-POSER.md`** depuis une branche de lot — même raison que la
+   règle 3 du `LISEZ-MOI.md`, et même raison que mon propre `JOUBAR-TABELLE.json`
+   régénéré puis défait le 16.10.
+4. **Toute figure tirée d'un artefact fabriqué se cite par
+   `git show <ref>:<chemin>`, jamais depuis le disque.** Et aucun sha reçu dans
+   un message ne sert de base : **on fetche, et on mesure à la tête qu'on a chez
+   soi.** Chez moi, à cette heure : `origin/v2-socle` = `8a7c0a57e`, et
+   `l4c-cet` est **129 commits derrière** (c'était 79 ce matin — le socle bouge
+   pendant qu'on écrit).
+
+**ET LE GEL, QUI N'EST PAS NÉGOCIABLE** : `tor-kettenRepository-vorbereiten.json`
+**ne se simplifie pas**, ni ici ni dans une copie candidate. Sa dette, sa
+condition et la commande qui la vérifie sont dans son `anmerkung`. **Re-vérifié
+à `8a7c0a57e` au moment d'écrire ces lignes : la condition n'est TOUJOURS pas
+remplie** — `k2-funktion` l.10701 `data-tag={dd}`, `k2-gemeldet` l.10740 et
+`k2-abgerechnet` l.10750 `"data-tag":dd`.
 
 ### ANCRE À POSER — 28 portes, 80 fautes
 
