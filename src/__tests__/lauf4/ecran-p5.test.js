@@ -9,6 +9,7 @@
 //  porte de chacun (`src/diagnose/schirme-nach-abbildung.json`).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { inventarLesen, p5TuerenLesen, p5Tuer, istP5, UEBERALL } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
 import { schirmAdresse } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
@@ -84,7 +85,23 @@ describe("LAUF 4 · K9 · les écrans P5 et leur porte", () => {
 
   it("⑤ la cloche est sur chaque écran, et sa ligne porte sa preuve", () => {
     expect(Object.keys(UEBERALL)).toEqual(["cloche"]);
-    expect(UEBERALL.cloche.weg).toMatch(/App\.jsx:5536/);
+    // 15.10.2026 — CE NUMÉRO SE DÉRIVE, IL NE SE RECOPIE PAS. Jusqu'ici ce banc
+    // comparait la citation de `p5.mjs` à un numéro écrit ICI : les deux disaient
+    // 5536 pendant que la cloche de la coque vivait 63 lignes plus bas. Vert, et
+    // faux. Un numéro qui n'est pas dérivé du contenu ne CASSE pas quand le code
+    // bouge, il MENT. On relit donc App.jsx et on exige que la ligne citée porte
+    // vraiment la cloche : si elle bouge, ce banc rougit en nommant les deux
+    // numéros, au lieu de se taire.
+    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
+    const echt = app.findIndex((l) => l.includes("<NotificationBell who={glockeWer}")) + 1;
+    expect(echt, "la cloche de la coque n'est plus dans App.jsx sous ce texte").toBeGreaterThan(0);
+    const zitiert = Number((/App\.jsx:(\d+)/.exec(UEBERALL.cloche.weg) || [])[1]);
+    expect(zitiert, `p5.mjs cite App.jsx:${zitiert}, la cloche est à la ligne ${echt}`).toBe(echt);
+    // et le numéro n'est PLUS un littéral dans l'instrument : il n'y a donc rien
+    // à recaler après une fonte, et aucun arbre ne peut le rendre faux.
+    expect(readFileSync(new URL("../../../scripts/v10/lauf4/ecran/p5.mjs", import.meta.url), "utf8"))
+      .not.toMatch(/App\.jsx:\d/);
+    expect(app[echt - 1]).toContain("NotificationBell");
     const c = schirmAdresse("cloche", "2026-11-26");
     expect(c).toMatchObject({ pfad: null, p5: "cloche", voletAnker: ["schale-glocke-knopf"] });
   });

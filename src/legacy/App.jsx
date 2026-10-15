@@ -1804,10 +1804,6 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
       // de leur source unique après chaque changement partagé.
-      // 15.10.2026 (urgence « plus Echtzeit, très lente ») : SEULEMENT les
-      // requêtes que la rafale concerne. Un geste de n'importe qui écrivait le
-      // journal, et ce journal faisait relire toutes les requêtes de tous les
-      // navigateurs ouverts. Règle ③ dans lib/echtzeitAbgleich.js.
       const inv=invalidierungFuer({tout,keys:[...keys]});
       if(inv.alle)queryClient.invalidateQueries();
       else for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});
@@ -8180,8 +8176,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // compare ensuite la forme stockée à la forme stockée. Mesuré au navigateur
     // le 14.10 : calculé sur la forme affichée, « Rückgängig » se refusait.
     let vorher=null,nachher=null;const raus=[];const ids=new Map();const geschrieben=[];const rep={infos:0,personen:0,material:0,geloescht:0};
-    // 15.10.2026 — les personnes que la Löschung retire d'un jour cible : prévenues
-    // comme par la corbeille (`meldeEntfernt`), hors de la porte du plan.
     const entfernt=[];
     mut(w=>{let b=w.blocks[bi];if(!b)return;vorher=JSON.parse(JSON.stringify(b));
       raus.length=0;ids.clear();geschrieben.length=0;entfernt.length=0;rep.infos=0;rep.personen=0;rep.material=0;rep.geloescht=0;
@@ -9768,7 +9762,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:altName,nachher:null,
         details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
     }
-    // 15.10.2026 — une cellule vidée est une modification qui s'übertragen (Löschung).
     uebMerken(bi,d,"person:"+pi);
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
     // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
@@ -9810,8 +9803,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
       details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
       gefahr:true,okLabel:tt("Ja, löschen")}))return;
-    // 15.10.2026 — la ligne supprimée se note par son nom : « Zuletzt geändert »
-    // propose alors sa Löschung aux autres jours.
     if(clean(m.name))uebMerken(bi,+(m.tag??0),"matweg:"+clean(m.name).toLowerCase());
     mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
   const renderKasten=(b,bi)=>{
@@ -11920,9 +11911,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const u=uebertragbares(b,bg.von);
       const gruppen=[["infos","Infos der Baustelle",u.infos],["team","Team",u.team],["material","Material",u.material]];
-      // 15.10.2026 — une Löschung (🗑) ne se coche qu'à la main, ou par « Zuletzt
-      // geändert » quand c'est ce qu'on vient de faire : « Alles » et « Nur
-      // Unterschiede » ne vident rien chez les autres jours.
       const darfPosten=(p)=>kannMaterial||!p.startsWith("material");
       const alle=[...u.infos,...u.team,...u.material].filter(x=>!x.geloescht).map(x=>x.posten).filter(darfPosten);
       const gewaehlt=new Set(bg.posten);
@@ -13085,9 +13073,6 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
-  // 15.10.2026, Wilfrid : « le Lohnmanager doit pouvoir également entscheiden
-  // pour les Urlaub ». Le congé touche le solde et la paie : la décision
-  // d'URLAUB s'ouvre au profil `lohn`, et à lui seul parmi les nouveaux.
   const darfEntscheiden=(t)=>t==="krank"
     ?["einsatzleiter","chefin","teamleiter","master"].includes(drole)
     :t==="urlaub"

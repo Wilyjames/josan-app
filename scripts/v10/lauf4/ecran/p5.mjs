@@ -71,16 +71,37 @@ export function p5TuerenLesen(datei = P5_DATEI) {
  * LES ÉCRANS QUI SONT SUR CHAQUE ÉCRAN, et que le registre des P5 ne nomme
  * pas. Mesuré le 12.10 : 162 lecteurs nomment l'écran « cloche » et visent
  * l'ancre `schale-glocke`. La cloche est rendue DANS LA COQUE de l'app
- * (`NotificationBell`, src/legacy/App.jsx:5542 ; son enveloppe porte
- * `data-anker="schale-glocke"`, NotificationBell.jsx:227, et son bouton
- * `schale-glocke-knopf`, :238) : elle est donc partout, et « cloche » veut
- * dire « aucune arrivée, le panneau s'ouvre par son bouton ». Chaque ligne de
- * cette table porte la preuve qui l'y met ; rien n'y entre sans elle.
+ * (`NotificationBell` ; son enveloppe porte `data-anker="schale-glocke"`, et
+ * son bouton `schale-glocke-knopf`) : elle est donc partout, et « cloche »
+ * veut dire « aucune arrivée, le panneau s'ouvre par son bouton ». Chaque
+ * ligne de cette table porte la preuve qui l'y met ; rien n'y entre sans elle.
+ *
+ * 15.10.2026 — SA LIGNE SE DÉRIVE DU TEXTE, ELLE NE S'ÉCRIT PLUS ICI. Cette
+ * table a cité la ligne 5536 d'App.jsx pendant que la cloche vivait 63 lignes
+ * plus bas, et son banc est resté VERT tout ce temps : il comparait cette
+ * citation à une copie du même numéro, jamais au code. Un numéro non dérivé du
+ * contenu ne CASSE pas quand le code bouge, il MENT. On relit donc App.jsx et
+ * on y cherche le TEXTE de la cloche : plus rien à recaler après une fonte, et
+ * si ce texte disparaît, la table le dit au lieu d'inventer une ligne.
  */
+const CLOCHE_TEXT = '<NotificationBell who={glockeWer}';
+
+/** La ligne de la cloche de la coque, cherchée par son texte ; `null` si absente. */
+export function clocheZeile(racine = RACINE) {
+  try {
+    const app = readFileSync(join(racine, 'src', 'legacy', 'App.jsx'), 'utf8').split('\n');
+    const i = app.findIndex((l) => l.includes(CLOCHE_TEXT));
+    return i < 0 ? null : i + 1;
+  } catch {
+    return null;
+  }
+}
+
+const CL = clocheZeile();
 export const UEBERALL = Object.freeze({
   cloche: Object.freeze({
     voletAnker: ["schale-glocke-knopf"],
-    weg: "la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx:5542)",
+    weg: `la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx${CL ? ':' + CL : ' — texte introuvable'})`,
   }),
 });
 
