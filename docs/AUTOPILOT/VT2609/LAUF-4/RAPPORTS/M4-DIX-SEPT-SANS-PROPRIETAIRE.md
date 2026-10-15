@@ -228,3 +228,69 @@ pour établie, mais c'est un croisement et non un rejeu.
   le défaut est au registre. **Je n'ai pas lu les 5 `konvId`.**
 - **Les quatre portes de l'audit** : elles attendent un mot du §3, pas une
   mesure.
+
+---
+
+## 5. LES 26 AUTRES GESTES DE `D-AVIS-QUI-NE-PART-PAS`, ET UN CRITÈRE QUE JE CORRIGE
+
+**CHEMIN** : pour chacune des 11 lignes restantes, le corps réel résolu par
+`corpsDe()`, puis tout appel d'avis du corps avec sa garde. L'outil est
+`outils/M4/citations-facade.mjs` pour la résolution ; le relevé des gardes est
+dans ce rapport.
+
+### 5a. **UNE RÉTRACTATION : `kraftstoffRepository.belegPruefen` EST BIEN UN DÉFAUT**
+
+J'avais proposé de la sortir, sur la lecture de `if (delta !== 0)`
+(`kraftstoff/repository.js:1574`) : « quand le contrôleur confirme le montant
+sans le changer, il n'y a rien à dire à l'homme. » **D1 a mesuré l'inverse, son
+correctif est posé et vert, 1 185 essais `EXIT=0`, et je retire ma proposition.**
+Ce que sa mesure montre et que ma lecture ne voyait pas : la porte **ferme la
+demande, fixe le montant qui compte et classe le justificatif** — il y a donc
+quelque chose à dire même à delta nul — et **ses trois sœurs `annehmen`,
+`ablehnen` et `revisionAnfordern` sonnent sans aucune condition.**
+
+### 5b. **ET LE CRITÈRE DOIT ÊTRE PLUS SERRÉ QUE « ÉCRITE OU MUETTE »**
+
+La coordination en tire : « une condition **ÉCRITE** dans la porte est une
+décision ; une condition **MUETTE** que les portes sœurs n'ont pas est un
+défaut. » **Je dois dire que, prise à la lettre, cette règle aurait sauvé
+`belegPruefen`** — son `if (delta !== 0)` est écrit, en clair, dans la porte.
+Une règle fausse se recopie plus vite qu'un chiffre faux, donc je propose la
+forme serrée, celle que les quatre cas de cette nuit vérifient tous les quatre :
+
+> **UNE CONDITION SUR UN AVIS EST UNE DÉCISION QUAND DEUX CHOSES TIENNENT
+> ENSEMBLE : la maison dit POURQUOI (un commentaire, une doctrine, un nom), ET
+> les portes SŒURS font pareil. Il en manque une ? C'est un défaut.**
+
+| cas | la maison dit pourquoi | les sœurs font pareil | verdict |
+|---|---|---|---|
+| `empfangBestaetigen` · la cloche va au conducteur | **oui** — `:1156`, « CELUI QUI CONDUIT DOIT L'APPRENDRE » ; et on ne peut pas se sonner soi-même | **oui** — `empfangZurueckziehen` sonne l'équipage, jamais le retirant | **décision** |
+| `nichtkonformitaeten` · 4 portes muettes | **oui** — `aendern` ne sonne que `if (r.meldung)` (`:848`) | **oui** — **10 des 14 portes du module** ne déclarent aucun `meldung` : le silence est la norme, pas l'exception | **décision** |
+| `koordinationRepository.todoSpeichern` · `if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)` (`:365`) | **à vérifier** | **à vérifier** | **NON TRANCHÉ** |
+| `kraftstoffRepository.belegPruefen` · `if (delta !== 0)` | écrite, mais **sans raison dite** | **NON** — `annehmen`, `ablehnen`, `revisionAnfordern` sonnent sans condition | **DÉFAUT** (mesuré par D1) |
+
+**Ce qui tranche n'est donc pas la présence d'un `if`, c'est l'ACCORD entre la
+porte, sa raison et ses sœurs.** Et quand les trois ne s'accordent pas, **une
+mesure bat une lecture** : c'est ce qui vient de m'arriver.
+
+### 5c. OÙ EN SONT LES 26, ET CE QUE JE NE TRANCHE PAS
+
+| gestes | porte | l'avis dans le corps | état |
+|---|---|---|---|
+| 4 | `koordinationRepository.todoSpeichern` (corps `:236`, **façade citée `:1743`**) | `:366` sous **trois** conditions : création (`!alt`), venu d'une **assignation**, et un rôle propriétaire | **à trancher par les sœurs** — le plus gros reste |
+| 3 | `kraftstoffRepository.belegPruefen` (corps `:1536`, **façade citée `:2534`**) | `:1574` sous `if (delta !== 0)` | **DÉFAUT, mesuré par D1** — ne pas sortir |
+| 5 | `chatRepository.senden` | **aucun appel d'avis dans le corps** `:705-783` — mais la porte **délègue** à `fassadeSenden` dès sa première ligne | **NON TRANCHÉ : il faut suivre le délégué** |
+| 1 | `durchfuehrungRepository.setzen` | `:359` sous `if (maId)` ; `:441` sous `if (status === "durchgefuehrt" && maId)` | à trancher par les sœurs |
+| 1 | `lnManagementRepository.ablehnen` | `:487` sous `if (maId)` ; `:498` sous `if (eskalation)` | idem |
+| 1 | `verwaltungRepository.urlaubStornieren` (corps `:2479`, **façade citée `:3205`**) | `:2520` sous `if (maId)` | idem |
+| 2 | `lnPostfachRepository.kwOeffnen` · `erwartungZuruecknehmen` | avis **sans garde dans les 6 lignes au-dessus** | à relire plus haut |
+| 2 | `abschlussRepository.oeffnen` · `schliessen` | avis **sans garde dans les 6 lignes au-dessus** | à relire plus haut |
+| 3 | `unterkunftRepository.tagSetzen` · `lnDossierRepository.phaseZuruecknehmen` · `durchfuehrungRepository.alleDurchgefuehrt` | **aucun appel d'avis dans le corps** | **NON TRANCHÉ : vérifier qu'elles ne délèguent pas** |
+
+**CE QUE JE NE CONCLUS PAS, ET C'EST LA LEÇON DE `belegPruefen`** :
+« aucun appel d'avis dans le corps » **n'est pas** « la porte ne sonne jamais ».
+Une porte qui délègue sonne par son délégué — `chatRepository.senden` appelle
+`fassadeSenden` à sa première ligne. **Sur les onze lignes, j'en tranche DEUX
+(les 19 du covoiturage et les 4 de l'audit, déjà sorties), j'en rends UNE à D1,
+et j'en laisse HUIT ouvertes avec ce qu'il faut pour les finir.** Je préfère
+huit lignes ouvertes et nommées à huit lignes closes sur une lecture.

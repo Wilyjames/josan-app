@@ -18,6 +18,25 @@ const LAUF4 = path.join(import.meta.dirname, '..', '..');
 const RACINE = path.join(LAUF4, '..', '..', '..', '..');
 const FACADE = /^\s*async\s+(\w+)\s*\([^)]*\)\s*\{\s*return\s+\w+\.\w+\(.*\)\s*;?\s*\},?\s*$/;
 
+/**
+ * Façade SUR PLUSIEURS LIGNES — le piège que la version d'une ligne manquait.
+ * `kraftstoffRepository.belegPruefen` en est une : `async belegPruefen(args) {`
+ * puis un `if (dualSchreiben()) …` puis `return kv.belegPruefen(args);`. Le lot
+ * qui l'ouvre voit douze lignes sans garde, et le corps est 1000 lignes plus
+ * haut. On la reconnaît à ce qu'elle DÉLÈGUE son propre nom et n'écrit rien
+ * elle-même : pas de `sSet`, pas d'avis, pas de garde de rôle ni de mois.
+ */
+const ECRIT = /\bsSet\b|\bmelde\s*\(|torWache|monatSperrePruefen|logEreignis|throw new Error/;
+export function facadeLongue(a, i, nom) {
+  if (!new RegExp('^\\s*async\\s+' + nom + '\\s*\\(').test(a[i])) return false;
+  let fin = a.length;
+  for (let j = i + 1; j < a.length; j++) if (/^  async \w/.test(a[j])) { fin = j; break; }
+  if (fin - i > 20) return false;                       // un vrai corps est plus long
+  const corps = a.slice(i, fin).join('\n');
+  if (ECRIT.test(corps)) return false;                  // elle fait quelque chose elle-même
+  return new RegExp('return\\s+\\w+\\.' + nom + '\\s*\\(').test(corps);
+}
+
 const cache = new Map();
 function lignes(f) {
   if (!cache.has(f)) {
@@ -52,12 +71,14 @@ function main() {
     const a = lignes(f); if (!a) continue;
     n++;
     const l = a[Number(no) - 1];
+    const nom = (l && (l.match(/^\s*async\s+(\w+)\s*\(/) || [])[1]) || null;
     const m = l && l.match(FACADE);
-    if (!m) continue;
+    const longue = !m && nom && facadeLongue(a, Number(no) - 1, nom);
+    if (!m && !longue) continue;
     fac++; gestes += r.gestes;
-    const c = corpsDe(f, Number(no), m[1]);
+    const c = corpsDe(f, Number(no), m ? m[1] : nom);
     if (c) resolu++; else orphelin++;
-    out.push({ gestes: r.gestes, defaut: r.defaut, tor: r.tor, facade: r.ort, corps: c ? c.map((x) => f + ':' + x) : null });
+    out.push({ gestes: r.gestes, defaut: r.defaut, tor: r.tor, facade: r.ort, forme: m ? 'une ligne' : 'plusieurs lignes', corps: c ? c.map((x) => f + ':' + x) : null });
   }
   console.log('lignes de la file avec un fichier:ligne = ' + n);
   console.log('CITATIONS QUI POINTENT UNE FAÇADE       = ' + fac + '  (' + (100 * fac / n).toFixed(1) + ' %)');
@@ -65,6 +86,6 @@ function main() {
   console.log('corps retrouvé dans le même fichier     = ' + resolu + '  | non retrouvé = ' + orphelin);
   console.log('--- la citation à poser à la place ---');
   for (const x of out.sort((a, b) => b.gestes - a.gestes))
-    console.log('  ' + String(x.gestes).padStart(3) + '  ' + x.tor + '  [' + x.defaut + ']\n        façade ' + x.facade + '  →  corps ' + (x.corps ? x.corps.join(' , ') : 'INTROUVABLE dans ce fichier'));
+    console.log('  ' + String(x.gestes).padStart(3) + '  ' + x.tor + '  [' + x.defaut + ']\n        façade (' + x.forme + ') ' + x.facade + '  →  corps ' + (x.corps ? x.corps.join(' , ') : 'INTROUVABLE dans ce fichier'));
 }
 if (import.meta.filename === process.argv[1]) main();
