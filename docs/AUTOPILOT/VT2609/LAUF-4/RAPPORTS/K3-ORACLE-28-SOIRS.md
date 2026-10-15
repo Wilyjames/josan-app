@@ -820,3 +820,44 @@ et la note porte sur les quatre.
 EXIT=0. Il tient le lien source → oracle, exige que chaque note soit complète,
 et interdit que Cloche et Lohnkosten y entrent. **Il mord** : note retirée de
 l'oracle → 1 rouge, et la dérivation la remet.
+
+## 14.5 CE QUI VIDE `state:conf2` LE 04.12 N'EST NI L'APP NI LE DREHBUCH — sept candidats éliminés
+
+La coordination porte cette mesure chez M4, donc je la pousse jusqu'au bout de
+ce que la lecture permet. **Le fait reste** : le dépôt réel passe de **29** le
+03.12 à **0** le 04.12, puis remonte à 15 le 05.12.
+
+**LES SEPT CANDIDATS, ÉLIMINÉS UN À UN :**
+
+1. **`globalDemoDeaktivieren`** — n'écrit que le drapeau, rien d'autre (lu).
+2. **`demoRaumLeeren`** — son `leer` est `sSet("demo:" + k, null)`, **préfixe
+   écrit en dur** : il ne peut pas atteindre une clef réelle.
+3. **`demoWeltFotografieren`** — **toutes** ses écritures portent `"demo:" + k`,
+   plus le drapeau, qui vit dans le réel par dessein. Aucune clef réelle touchée.
+4. **`bloeckeVerschieben`** — **remappe** (`b{n}` → `b{n+1}`) et préserve chaque
+   entrée ; et il est joué à **18:51**, AVANT la fenêtre de démo (19:07–19:08).
+5. **Un lire-modifier-écrire à cheval sur le changement de drapeau** — la
+   mécanique aurait expliqué un écrasement, mais **aucun écrivain de `conf2` ne
+   straddle** : 18:51/18:52 avant, 20:48 après. Mesuré sur les heures du Drehbuch.
+6. **Les deux gestes de 20:48** — `zeileEntfernt` (semaine 30.11, bloc 2, rangée
+   0) et `zuruecknehmen` (semaine 23.11, Camille Perrin) : **étroits par leur
+   entrée**, ils ne peuvent pas retirer 29 entrées.
+7. **Un geste de remise à zéro** — **il n'en existe aucun le 04.12**, sur 524
+   gestes relevés (le seul voisin est `materialRepository.bewegungenLeeren`).
+
+**CONCLUSION, ET ELLE EST UTILE MÊME SANS LE MÉCANISME : le vidage ne vient ni
+du module de démo, ni d'aucun geste du Drehbuch de ce jour.** Le suspect restant
+est donc **la façon dont le banc enchaîne et persiste ses instantanés d'un jour
+au suivant** (`herkunft: SCHNAPPSCHUSS-BANC-2026-12-03.json`) — et cela
+appartient au joueur du banc, pas à mon lot ni à l'app.
+
+**CE QUE J'AI ESSAYÉ ET QUI NE PROUVE RIEN**, dit pour que personne ne le
+reprenne comme un indice : le 04.12 porte `FEHLER: 2` dans sa propre somme, mais
+sept autres jours en portent aussi (jusqu'à 6 le 27.11 et le 29.11). **Le signal
+ne discrimine pas**, et je ne le donne pas pour une piste.
+
+**POUR QUI VOUDRA LE TRANCHER**, le test est nommé : rejouer le 04.12 seul depuis
+l'instantané du 03.12 et relever `state:conf2` **avant** 19:07, **entre** 19:07 et
+19:08, et **après** 20:48. Trois relevés suffisent. Je ne l'ai pas fait : rejouer
+le banc n'est pas de mon lot, et le faire depuis chez moi mesurerait mon rejeu,
+pas le sien.
