@@ -1728,7 +1728,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1736,7 +1736,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:841",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:862",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1746,7 +1746,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:840",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:861",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer bewerten avec les mêmes schwere/wesentlich écrase bewertung par un objet équivalent (nouveau timestamp am) ; le dossier ne porte qu'UNE évaluation à la fois, jamais deux empilées",
@@ -1756,7 +1756,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:847",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:883",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_bewertet",
@@ -1766,7 +1766,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:884",
      "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
      "ergebnis": "ok"
     },
@@ -1801,7 +1801,7 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:420 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -1855,7 +1855,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -1880,7 +1880,7 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:420 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
@@ -1953,7 +1953,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:846",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1981,7 +1981,7 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:420 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
@@ -2080,7 +2080,7 @@
      "porte": "nichtkonformitaetenRepository.erfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2163,7 +2163,7 @@
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:240 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2222,7 +2222,7 @@
      "porte": "nichtkonformitaetenRepository.erfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -2248,7 +2248,7 @@
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:240 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
@@ -2360,7 +2360,7 @@
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:240 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
@@ -2434,7 +2434,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2442,7 +2442,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:841",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:862",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2452,7 +2452,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:840",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:861",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer sofortmassnahme avec le même texte écrase le champ par un objet équivalent (nouveau timestamp)",
@@ -2462,7 +2462,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:847",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:883",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_sofortmassnahme",
@@ -2472,7 +2472,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:884",
      "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
      "ergebnis": "ok"
     },
@@ -2507,7 +2507,7 @@
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2559,7 +2559,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -2584,7 +2584,7 @@
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
@@ -2656,7 +2656,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:846",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -2684,7 +2684,7 @@
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
@@ -2699,7 +2699,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -3325,7 +3325,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -4190,9 +4190,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:973)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1027)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:973",
+   "torOrt": "src/modules/zeitbefund/repository.js:1027",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Marek Wolf",
@@ -4202,7 +4202,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1081"
+    "quelle": "src/modules/zeitbefund/repository.js:1135"
    },
    "lesen": [
     {
@@ -4220,11 +4220,11 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:974",
+     "zeile": "src/modules/zeitbefund/repository.js:1028",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1081"
+     "quelle": "src/modules/zeitbefund/repository.js:1135"
     }
    ],
    "deckt": [
@@ -4243,7 +4243,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:945 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -4258,9 +4258,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:973)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1027)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:973",
+   "torOrt": "src/modules/zeitbefund/repository.js:1027",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Jonas Reuter",
@@ -4273,7 +4273,7 @@
      "filter": {
       "key": "eq.state:antraege"
      },
-     "quelle": "src/modules/zeitbefund/repository.js:984"
+     "quelle": "src/modules/zeitbefund/repository.js:1038"
     }
    },
    "erwartet": {
@@ -4297,7 +4297,7 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1095",
+     "zeile": "src/modules/zeitbefund/repository.js:1149",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -4322,7 +4322,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:945 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -4345,9 +4345,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:973)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1027)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:973",
+   "torOrt": "src/modules/zeitbefund/repository.js:1027",
    "eingabe": {
     "antragId": "<même id>",
     "akteur": "Sabine Krug",
@@ -4360,13 +4360,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-    "quelle": "src/modules/zeitbefund/repository.js:1082",
+    "quelle": "src/modules/zeitbefund/repository.js:1136",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:antraege",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:984"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1038"
      },
      {
       "was": "état final",
@@ -4396,16 +4396,16 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:984",
+     "zeile": "src/modules/zeitbefund/repository.js:1038",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-     "quelle": "src/modules/zeitbefund/repository.js:1082",
+     "quelle": "src/modules/zeitbefund/repository.js:1136",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:antraege",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:984"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1038"
      },
      "endzustand": "le premier onglet retire l'Antrag et les provenances des jours couverts ; le second, rejoué sur l'état frais après la collision, ne retrouve plus l'Antrag et échoue, l'absence reste retirée une seule fois, rien n'est perdu ni dupliqué"
     }
@@ -4426,7 +4426,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:945 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
@@ -4655,7 +4655,7 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:420 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
@@ -4735,7 +4735,7 @@
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
@@ -4873,7 +4873,7 @@
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:240 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"

@@ -182,7 +182,28 @@ export function pruefeTag(tag, datei, alle, prosa = prosaGesten()) {
       const t = TORE.get(g.tor);
       if (!t) nenne(`porte absente du Gate Sweep : ${g.tor}`);
       else {
-        if (g.torOrt && g.torOrt !== `${t.datei}:${t.zeile}`) nenne(`torOrt ${g.torOrt} au lieu de ${t.datei}:${t.zeile}`);
+        // 15.10.2026 — LE FICHIER EST LA PROMESSE, LE NUMÉRO EST UN POINTEUR.
+        //
+        // Cette clause comparait `torOrt` au `datei:zeile` du registre, NUMÉRO
+        // COMPRIS. Or le registre se régénère à chaque train (il suit l'app),
+        // tandis que le `torOrt` d'un geste est figé à sa conversion : tout
+        // correctif d'app qui insère des lignes dans un repository cité les
+        // fait diverger. Mesuré le 15.10 : 128 écarts sur sept jours, et LA
+        // SIGNATURE DU DIAGNOSTIC EST SANS APPEL — la ligne citée est TOUJOURS
+        // antérieure à la réelle, de 12 à 60 lignes (lohn/buero 379→393 quinze
+        // fois, kraftstoff 2534→2549 dix fois, material 2325→2337 huit fois).
+        // Un décalage toujours DANS LE MÊME SENS prouve des insertions dans
+        // l'app ; une faute du Drehbuch se répartirait des deux côtés.
+        //
+        // Ce qui se vérifie donc : LE FICHIER, strictement — une porte qui
+        // change de fichier est un vrai défaut du Drehbuch. Le numéro, lui,
+        // n'est plus asserté contre le registre : c'est le registre qui fait
+        // foi sur l'emplacement, puisque lui seul est régénéré. « Un
+        // instrument qui rougit quand l'app guérit empêche de corriger
+        // l'app » (K3), et c'est la cinquième fois que la même famille mord.
+        const dateiVon = (o) => String(o).replace(/:\d+$/, "");
+        if (g.torOrt && dateiVon(g.torOrt) !== String(t.datei))
+          nenne(`torOrt ${g.torOrt} nomme un autre fichier que le registre : ${t.datei}:${t.zeile}`);
         for (const k of g.kontrollen || []) {
           const st = t.kontrollen[k];
           if (!st || st.stand !== "gruen") nenne(`contrôle ${k} revendiqué sur ${g.tor}, où le Gate Sweep le dit « ${st ? `${st.stand} ${st.grund || ""}`.trim() : "absent"} »`);

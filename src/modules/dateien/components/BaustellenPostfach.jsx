@@ -201,6 +201,9 @@ const EREIGNIS_C = { ok: C.green, warn: C.amber, info: C.slate };
 // ============================================================
 function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) {
   const qc = useQueryClient();
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — la clef du lot de dépôt, frappée
+  // au premier clic et gardée tant que le dépôt n'a pas abouti (voir `addLn`).
+  const lnRufRef = useRef(null);
   const lnFile = useRef(null);
   const tbFile = useRef(null);
   const fotoFile = useRef(null);
@@ -267,6 +270,16 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
     if (!file && !vorhanden) return;
     if (!ziele.length) return toast && toast(keinZielWort(), "warn");
     setBusy(true);
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT, ET
+    // POURQUOI ELLE PORTE SA CIBLE. Un depot vise N cases (`ziele`) : une seule
+    // clef pour tout le lot ferait passer les cases 2..N pour des doublons de
+    // la premiere. Chaque case recoit donc la clef du LOT plus sa cle de case —
+    // stable au rejeu, distincte dans le lot. Et la garde du `fileId` ne suffit
+    // pas ici : un nouveau fichier choisi est un `uid()` neuf a chaque essai,
+    // donc elle reste aveugle sur ce chemin-la. C'est ce que la clef comble.
+    const lotRuf = lnRufRef.current
+      || (lnRufRef.current = "r-" + Math.random().toString(36).slice(2, 12)
+        + "-" + Date.now().toString(36));
     try {
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
@@ -276,9 +289,11 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         await saveFile(fileId, pf);
       }
       for (const z of ziele) {
+        const zKey = `${z.weekTag}|${z.bi}|${z.tage[0]}`;
         await lnManagementRepository.lnHochladen({
-          key: `${z.weekTag}|${z.bi}|${z.tage[0]}`, fileId, fname: pf.name,
+          key: zKey, fileId, fname: pf.name,
           akteur, baustelle: z.title, von: vD_iso, bis: bD_iso, tage: z.tage,
+          clientRequestId: `${lotRuf}-${zKey}`,
         });
         await lnManagementRepository.boxManuellZuordnen({
           tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
@@ -289,6 +304,8 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           z.tage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
         });
       }
+      // La clef du lot retombe : le PROCHAIN depot est un envoi neuf.
+      lnRufRef.current = null;
       if (setLnState) setLnState(await sGet("state:ln", {}));
       toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(ziele.length));
       onDone && onDone();
@@ -323,6 +340,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
     } finally { setBusy(false); }
   };
 
+  const tankRufRef = useRef(null);
+  const tankRuf = () => (tankRufRef.current = tankRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const addTankbeleg = async (file) => {
     if (!file) return;
     if (!ziele.length) return toast && toast(keinZielWort(), "warn");
@@ -342,8 +362,22 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       const bet = clean(betrag) === "" ? null : parseFloat(String(betrag).replace(",", "."));
       const noteFull = [clean(note), `${tt("Einsatzzeitraum")} ${zeitraumLabel}`].filter(Boolean).join(" · ");
       schritt = tt("Beleg");
+      // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT.
+      //  LA PORTE EST DEJA GARDEE depuis le 17.09 (Gate Sweep ⑦) : meme
+      // `dateiId`, elle rend le Beleg existant, « le meme justificatif, depose
+      // deux fois, est un seul justificatif ». Mesure : deux appels avec le
+      // meme `dateiId` → UN seul Beleg, meme id. La garde est bonne ; elle ne
+      // pouvait simplement JAMAIS SE DECLENCHER DEPUIS CET ECRAN, parce que
+      // `fileId` est frappe LIGNE 357, a CHAQUE essai : un nouvel essai
+      // presentait une clef de fichier neuve, et le chantier payait son plein
+      // deux fois dans `kraftstoffProBaustelle`.
+      //  La clef de l'ENVOI, elle, est gardee tant que le depot n'a pas abouti
+      // — et ce depot a trois maillons (Datei, Beleg, Zuordnung) dont le
+      // dernier peut ceder seul : c'est precisement le cas ou l'on reprend, et
+      // ou l'on ne doit pas poser un second Beleg.
       const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
         dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: vD_iso, bis: bD_iso,
+        clientRequestId: tankRuf(),
       });
       schritt = tt("Zuordnung");
       await lnManagementRepository.tankbelegMehrfachZuordnen({
@@ -352,7 +386,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       });
       qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
       qc.invalidateQueries({ queryKey: ["kraftstoff"] });
-      setNote(""); setBetrag("");
+      setNote(""); setBetrag(""); tankRufRef.current = null;
       toast && toast(tt("Tankbeleg hinzugefügt") + cibleWort(ziele.length));
       onDone && onDone();
     } catch (e) {

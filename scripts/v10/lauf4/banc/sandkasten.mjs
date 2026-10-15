@@ -33,7 +33,7 @@ import { MEM, setDemo, setGlobalDemo } from "../../../../src/lib/storage.js";
 import { setVerlaufAkteur } from "../../../../src/lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { lohnsaetzeVergessen } from "../../../../src/lib/lohnsaetze.js";
-import { notificationsRepository, _resetDemo } from "../../../../src/modules/notifications/repository.js";
+import { notificationsRepository, _resetDemo, meldungUnveraendert } from "../../../../src/modules/notifications/repository.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
 import { torenNeuSetzen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
@@ -48,7 +48,72 @@ import { torenNeuSetzen } from "../../../../src/__tests__/vt2609/welt/kalender.j
  *  sa trace de refus, ce que cette ligne existe précisément pour ignorer. */
 export const JOURNAL = /^state:eventlog.*$|^state:(kaskade_journal|notifv2|notifstatus)$/;
 
-const kopie = (x) => (x === undefined ? undefined : structuredClone(x));
+// ------------------------------------------------------------
+//  LA COPIE : CE QUI EST IMMUABLE NE SE RECOPIE PAS (15.10.2026)
+// ------------------------------------------------------------
+//  Né de la porte de sortie de la phase A, qu'on ne pouvait pas JUGER parce que
+//  la suite ne finissait pas. Mesuré sur CE monde-ci, celui du 05.12 lu dans
+//  `SCHNAPPSCHUSS-BANC-2026-12-05.json` — 459 clefs, 30,2 Mo de JSON :
+//
+//    structuredClone                93 ms par copie du monde
+//    copie à la main, cycles gardés 31 ms par copie du monde
+//
+//  La cause de l'écart n'est pas une astuce : ce monde porte des PIÈCES
+//  (`file:doku-*`, jusqu'à 1,68 Mo de base64 chacune) et des SAUVEGARDES
+//  (`backup:admin_reset:latest`, 8,1 Mo ; `backup:vor_monat_oeffnen:latest`,
+//  6,5 Mo), donc l'essentiel de ces 30 Mo est fait de CHAÎNES. `structuredClone`
+//  sérialise une chaîne dans son tampon, c'est-à-dire la RECOPIE octet par
+//  octet. Une chaîne JavaScript est immuable : la partager est sûr, et la
+//  recopier ne protège de rien. Même raison pour un nombre, un booléen, `null`
+//  et `undefined`.
+//
+//  CE QUI CONTINUE D'ÊTRE COPIÉ EN PROFONDEUR : tout ce qui est MUTABLE —
+//  objets, tableaux, et par `structuredClone` lui-même tout ce qui n'est pas un
+//  objet nu (Date, Map, Set, tampons…), de sorte qu'aucune forme déjà portée
+//  par un monde ne change de comportement. Les cycles restent gardés, comme
+//  `structuredClone` les gardait : sans la carte `vu`, un monde cyclique
+//  passerait d'une copie à un débordement de pile, et ce serait un rouge
+//  FABRIQUÉ par ce correctif-ci.
+// ------------------------------------------------------------
+/** Copie en profondeur ce qui est mutable, partage ce qui est immuable. */
+export function tiefeKopie(x, vu = new Map()) {
+  // UNE FONCTION OU UN SYMBOLE DOIT LEVER, COMME AVANT. `structuredClone` les
+  // refusait (DataCloneError) : un monde qui en porterait un se serait dit tout
+  // de suite. Les rendre tels quels aurait DÉSARMÉ cette garde, et un monde
+  // impossible aurait traversé le banc en silence.
+  const t = typeof x;
+  if (t === "function" || t === "symbol") return structuredClone(x);
+  if (x === null || t !== "object") return x;   // chaîne, nombre, booléen, undefined
+  const deja = vu.get(x);
+  if (deja !== undefined) return deja;
+  if (Array.isArray(x)) {
+    const n = new Array(x.length); vu.set(x, n);
+    for (let i = 0; i < x.length; i++) n[i] = tiefeKopie(x[i], vu);
+    return n;
+  }
+  const proto = Object.getPrototypeOf(x);
+  if (proto === Object.prototype || proto === null) {
+    const o = {}; vu.set(x, o);
+    for (const k of Object.keys(x)) o[k] = tiefeKopie(x[k], vu);
+    return o;
+  }
+  // Date, Map, Set, tampons, et toute forme que ce module ne connaît pas : la
+  // copie reste celle d'avant, à l'octet près.
+  //
+  //  AMENDEMENT K2 (15.10.2026), MESURÉ ET NON CORRIGÉ, parce que le nommer
+  //  vaut mieux que le taire : un cycle qui REPASSE par une de ces formes perd
+  //  son identité. Avec `p.carte = new Map([["retour", p]])`, `structuredClone`
+  //  rendait `c.carte.get("retour") === c` ; ici la Map part entière chez
+  //  `structuredClone`, qui ne connaît pas la carte `vu`, et l'ancêtre est
+  //  DUPLIQUÉ au lieu d'être partagé. CE QUE ÇA COÛTE AUJOURD'HUI : rien de
+  //  jugeable — les mondes du banc traversent `JSON` à chaque instantané,
+  //  donc ils ne portent ni cycle ni Map, et `fussabdruck` sérialise, où
+  //  partagé et dupliqué s'écrivent pareil. Le jour où un monde portera une
+  //  Map cyclique, c'est ici qu'il faudra passer `vu` à la main.
+  const c = structuredClone(x); vu.set(x, c); return c;
+}
+
+const kopie = (x) => (x === undefined ? undefined : tiefeKopie(x));
 
 /** Les avis de la démo, copiés. */
 export async function meldungenLesen() {
@@ -101,7 +166,31 @@ const ISO_ZEIT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\
 // espace, avec des chiffres ET des lettres, assez long pour ne pas être un code
 // métier (« s1-mwx32u80-8-oeucvl », « nx-1764140700000-ab12cd », « rid-… »).
 const ID_WERT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^(?=[^\s]{12,}$)(?=.*\d)(?=.*[a-z])[0-9a-z]+([-_][0-9a-z]+)+$/i;
-const istIdSchluessel = (k) => ID_WERT.test(k) || /\d{10,}/.test(k);
+// ------------------------------------------------------------
+//  UN CARACTÈRE SUFFIT À DIRE QUE CE N'EST PAS UN ID (15.10.2026)
+// ------------------------------------------------------------
+//  `ID_WERT` ne décrit que des caractères de `[0-9A-Za-z_-]` : l'uuid est fait
+//  de chiffres hexadécimaux et de traits, l'autre branche de `[0-9a-z]` sous
+//  `/i` et de « - » ou « _ ». DONC un texte qui porte UN SEUL caractère hors de
+//  cette classe ne peut matcher NI l'une NI l'autre. Ce pré-contrôle est
+//  exactement équivalent, et il sort au premier caractère fautif.
+//
+//  POURQUOI IL EXISTE, mesuré sur le monde du 05.12. Ce monde porte des pièces
+//  (`file:doku-*`) dont la donnée est une URL de données de 1,68 Mo :
+//  « data:application/pdf;filename=generated.pdf;base64,JVBERi0xL… ». Le
+//  deuxième « ^ » d'`ID_WERT` commence par `(?=[^\s]{12,}$)`, une anticipation
+//  qui, pour échouer, doit PARCOURIR la chaîne entière : 1,68 million de pas
+//  pour une réponse connue dès le « : » du quatrième caractère. La seule clef
+//  `file:doku-y2ucblv` coûtait 84 ms par empreinte, et une empreinte se prenait
+//  jusqu'à vingt fois par geste.
+//
+//  Rien du jugement ne change : `kanonisch` rend « <id> » pour exactement les
+//  mêmes textes qu'avant. Garde : `banc-spielen.test.js` ④, le témoin contraire
+//  d'un monde modifié.
+// ------------------------------------------------------------
+const PAS_ID = /[^0-9A-Za-z_-]/;
+const istIdWert = (x) => !PAS_ID.test(x) && ID_WERT.test(x);
+const istIdSchluessel = (k) => istIdWert(k) || /\d{10,}/.test(k);
 
 /** La forme canonique d'une valeur : sans volatils, les tables par id rangées. */
 export function kanonisch(x) {
@@ -120,19 +209,72 @@ export function kanonisch(x) {
   }
   if (typeof x === "string") {
     if (ISO_ZEIT.test(x)) return "<zeit>";
-    if (ID_WERT.test(x)) return "<id>";
+    if (istIdWert(x)) return "<id>";
   }
   return x;
 }
 
+// ------------------------------------------------------------
+//  UNE EMPREINTE NE SE RECALCULE PAS POUR LE MÊME ÉTAT (15.10.2026)
+// ------------------------------------------------------------
+//  Mesuré sur le monde du 05.12 (459 clefs, 30,2 Mo) : UNE empreinte coûte
+//  288 ms, parce qu'elle met le monde entier en forme canonique puis le
+//  sérialise, clef par clef, pièces et sauvegardes comprises.
+//
+//  Or `abweichung()` (pruefer.mjs:183) prend DEUX empreintes à chaque appel, et
+//  les dix essais du Gate Sweep l'appellent chacun sur le MÊME `k.vor` ou le
+//  MÊME `k.nach` — l'état d'avant et l'état d'après du geste, pris UNE fois
+//  (spieler.mjs) et jamais modifiés ensuite. Le banc recalculait donc jusqu'à
+//  vingt fois par geste une valeur qui ne pouvait pas avoir changé.
+//
+//  LA MÉMOIRE EST UNE `WeakMap` SUR L'OBJET D'ÉTAT, et elle est exacte parce
+//  que `fussabdruck` est une fonction PURE de cet objet : deux appels sur le
+//  même objet doivent rendre le même résultat, sinon c'est que quelqu'un a
+//  modifié un état déjà pris, ce que ce banc n'a pas le droit de faire (relevé
+//  avant d'écrire ceci : aucune écriture dans `.mem` de part et d'autre ;
+//  `zustandSetzen` recopie, il ne touche pas sa source). Un monde MODIFIÉ est
+//  un objet NEUF — `{ ...relu, mem: { ...relu.mem, … } }` — donc une entrée
+//  neuve, et son empreinte diffère : c'est exactement ce que le témoin
+//  contraire ④ de `banc-spielen.test.js` mesure.
+//
+//  `WeakMap` : l'empreinte meurt avec l'état, rien ne s'accumule d'un geste à
+//  l'autre.
+// ------------------------------------------------------------
+const ABDRUECKE = new WeakMap();
+
 /** Le footprint d'un état : clef → forme canonique sérialisée (journaux exclus). */
 export function fussabdruck(z) {
+  if (z && typeof z === "object") {
+    const deja = ABDRUECKE.get(z);
+    if (deja) return { ...deja };   // une copie : l'appelant en retire des clefs
+  }
+  // ----------------------------------------------------------
+  //  AMENDEMENT K2 (15.10.2026) : L'INVARIANT DEVIENT EXIGIBLE.
+  // ----------------------------------------------------------
+  //  La mémoire ci-dessus est juste TANT QUE personne ne modifie un état déjà
+  //  pris. C'est vrai du code d'aujourd'hui — relevé des deux côtés — mais
+  //  rien ne l'EXIGEAIT, et la panne qu'un oubli produirait est la pire de
+  //  toutes. MESURÉ avant d'écrire ces lignes, sur leur version : un
+  //  `z.mem[k] = …` après une première empreinte fait rendre l'empreinte
+  //  PÉRIMÉE — le banc dit « rien n'a bougé » sur un monde qui a bougé.
+  //  UN FAUX VERT SILENCIEUX, sur la garde même qui sert à les attraper.
+  //
+  //  Le gel de surface le rend BRUYANT : en module ESM, donc en mode strict,
+  //  poser, remplacer ou retirer une clef de `mem` LÈVE au lieu de passer. Il
+  //  est en O(clefs), gratuit devant les 288 ms que la mémoire économise.
+  //
+  //  CE QU'IL NE COUVRE PAS, et qui reste à la charge de l'appelant : une
+  //  écriture EN PROFONDEUR dans une valeur (`z.mem[k].champ = …`). Geler en
+  //  profondeur coûterait ce que ce correctif vient de gagner. Le gel attrape
+  //  le chemin réaliste — poser ou remplacer une clef du monde — et le dit.
+  if (z && typeof z === "object" && z.mem && typeof z.mem === "object") Object.freeze(z.mem);
   const out = {};
   for (const [k, v] of Object.entries(z.mem || {})) {
     if (JOURNAL.test(k)) continue;
     out[k] = JSON.stringify(kanonisch(v));
   }
   out["<meldungen>"] = JSON.stringify((z.meldungen || []).map((n) => kanonisch(n)).map((n) => JSON.stringify(n)).sort());
+  if (z && typeof z === "object") ABDRUECKE.set(z, { ...out });
   return out;
 }
 
@@ -148,8 +290,59 @@ export function neueJournalEintraege(vor, nach) {
   return ((nach.mem && nach.mem["state:eventlog"]) || []).filter((e) => e && !alt.has(e.id));
 }
 
-/** Les avis apparus entre deux états. */
+// ------------------------------------------------------------
+//  CORRECTIF ⑤ · 15.10.2026 — UNE CLOCHE QUI RESONNE SOUS LE MÊME
+//  IDENTIFIANT SONNE QUAND MÊME. (Question de D1, par COORD, sur les avis
+//  comptés en absolu ; mesurée ici dans l'autre sens.)
+//
+//  LE FAIT, LU À LA SOURCE. `sende` DONNE UN SENS À L'IDENTIFIANT FOURNI :
+//  réémis à l'identique, l'avis d'origine est rendu tel quel avec sa date
+//  (`meldungUnveraendert`, notifications/repository.js:280) ; réémis AVEC UN
+//  AUTRE CONTENU, l'ancien est RETIRÉ et le neuf prend sa place sous le même
+//  id (repository.js:282-284). Et la maison réutilise ces identifiants
+//  exprès : `ln-erwartung:<sid>:<rôle>` est l'id de la cloche de
+//  `erwartungBestaetigen` ET de celle de `erwartungZuruecknehmen`
+//  (ln/postfachRepository.js:315 et :359) — une seule cloche par Schicht et
+//  par rôle, qui porte la dernière décision.
+//
+//  CE QUE MON COMPTE PAR ID SEUL DISAIT ALORS, ET QUI ÉTAIT FAUX. Le
+//  28.11, `erwartungZuruecknehmen` a sonné chez les cinq profils de la vue
+//  ln — le titre est passé de « Erwartung bestätigt » à « Erwartung
+//  zurückgenommen » — et mon relevé a écrit « aucun avis n'est parti ».
+//  C'est une FAUSSE ACCUSATION de mon instrument, de la famille de toutes
+//  celles de ce lot : une mesure prise sur la mauvaise clef.
+//  ET LE MÊME TROU VERDIT DANS L'AUTRE SENS : sous N0 (« aucun avis ne
+//  part »), une porte qui REMPLACE une cloche passait pour muette.
+//
+//  LA RÈGLE, DONC : un avis est PARTI si son id est neuf, OU si l'entrée
+//  rangée sous cet id n'est plus la même. La seconde moitié est exacte
+//  parce que `sende` ne touche à rien quand le contenu est inchangé : ce
+//  qui a bougé a été réémis.
+// ------------------------------------------------------------
+
+//  AFFINÉ LE 15.10.2026, SUR UNE REMARQUE DE D2 RELAYÉE PAR LA COORDINATION,
+//  ET C'EST LA BONNE FAÇON DE LE DIRE : « un instrument qui définit un mot
+//  autrement que le programme qu'il mesure ne mesure pas ce programme ».
+//  Ma première version comparait les avis par une forme À MOI. Or l'app a
+//  DÉJÀ sa définition, exportée pour cela : `meldungUnveraendert`
+//  (notifications/repository.js:319), et c'est elle que `sende` consulte
+//  pour trancher entre GARDER l'entrée d'origine et la REMPLACER (:277-285).
+//  Elle nomme aussi ce qu'elle ignore — `created_at`, et rien d'autre.
+//  Le banc emploie donc la fonction de la maison, et non une imitation : si
+//  la maison change d'avis sur ce qu'est « le même avis », le banc suit sans
+//  que personne ait à s'en souvenir.
+
+/** Les avis apparus OU réémis entre deux états. Un avis réémis sous un id
+ *  déjà présent porte `wieder: true` : la cloche a sonné, et le relevé dit
+ *  laquelle des deux façons. */
 export function neueMeldungen(vor, nach) {
-  const alt = new Set((vor.meldungen || []).map((n) => n && n.id));
-  return (nach.meldungen || []).filter((n) => n && !alt.has(n.id));
+  const alt = new Map((vor.meldungen || []).filter(Boolean).map((n) => [n.id, n]));
+  const raus = [];
+  for (const n of nach.meldungen || []) {
+    if (!n) continue;
+    const avant = alt.get(n.id);
+    if (avant === undefined) { raus.push(n); continue; }
+    if (!meldungUnveraendert(avant, n)) raus.push({ ...n, wieder: true });
+  }
+  return raus;
 }
