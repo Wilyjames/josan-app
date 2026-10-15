@@ -858,3 +858,64 @@ que par `npm run test:m4-avis-les-six` et `npm run test:m4-rejeu-des-presumes`. 
 train n'appelle pas ces deux scripts, 17 cas cessent d'être vérifiés. Le `git rm` et l'ajout des
 deux scripts à l'étape 6 sont UN SEUL GESTE** ; séparés, le premier est une perte de couverture
 que rien ne signale en rouge.
+
+---
+
+## R25 — **LE BANC DU SOCLE EST ROUGE DEPUIS LE 14.10 À CAUSE D'UN COMMENTAIRE**
+
+**Ouvert le 15.10.2026, 11 h 25, par A2. Propriétaire : le banc `design.sektionen-koerper.test.js`
+(l'instrument), PAS ANC3.**
+
+**Le rouge.** Sur le socle **nu**, à `b87239cad` comme à `0acd52961` :
+
+```
+FAIL src/__tests__/design.sektionen-koerper.test.js
+     > aucune section ne colle son contenu au bord de la carte
+AssertionError: sans `sec-b`, le contenu commence à 15 px au lieu de 35 — collé au bord
+  Received: [ "modules/verwaltung/components/VerwaltungBereich.jsx:2904 — (sans titre)" ]
+```
+
+**LA « SECTION » ACCUSÉE N'EST PAS UNE SECTION. C'EST UNE LIGNE DE COMMENTAIRE.**
+`VerwaltungBereich.jsx:2904` est, mot pour mot :
+
+```js
+  //  `<section className="sec">`, la balise la plus banale du fichier (35
+```
+
+C'est ANC3 qui l'a écrite, le 14.10 à 22 h 45 (`56411b03d`), **dans le commentaire qui explique
+pourquoi elle NE pose PAS ses ancres sur cette balise** : *« une pose là-bas serait illisible et
+se déplacerait au premier remaniement »*. **Son explication est ce qui rougit le banc.**
+
+**Le mécanisme.** `sektionen()` (`design.sektionen-koerper.test.js:34`) balaie le **texte brut**
+avec `/<section [^>]*className="sec"[^>]*>/g` : **aucune conscience des commentaires ni du JSX.**
+Il accroche la chaîne citée **dans le commentaire**, puis son compteur d'imbrication part de là et
+avale la fin du fichier — qui contient évidemment des `<div>`. L'essai conclut « une section à
+corps sans `sec-b` » et nomme le fichier d'ANC3.
+
+**Daté par la mesure, pas supposé :**
+
+| tête | l'essai |
+|---|---|
+| `56411b03d^` (`662a1d2e9`), avant le commentaire d'ANC3 | **2 passés, EXIT 0** |
+| `56411b03d`, le commentaire posé | **1 rouge** (`…:2894 — (sans titre)`) |
+| `10a836478` (train 89) | **1 rouge** (`…:2904`) |
+| `b87239cad` (train 92) | **1 rouge** (`…:2904`) |
+| `0acd52961` (socle du jour) | **1 rouge** (`…:2904`) |
+
+**Ce que ça coûte à toute la campagne, et c'est la raison pour laquelle je l'ouvre en haut de
+file : AUCUN LOT NE PEUT PLUS MONTRER UN BANC À 0.** Ce rouge est dans le socle depuis le train 81
+et il a traversé les trains 81 à 92 sans être nommé. Chaque verdict que j'écris — le 42 compris —
+doit désormais dire « 1 rouge, celui du socle », et **un vrai rouge de lot se cacherait derrière
+celui-là sans que personne le distingue.** C'est exactement la faute que R20 décrit : un témoin
+qui accuse celui qui a progressé.
+
+**Remède, et il faut choisir le bon côté.** Le réflexe serait de reformuler le commentaire
+d'ANC3 : **c'est le mauvais côté.** Ça éteint ce rouge-ci et laisse l'instrument prêt à accuser le
+prochain qui citera une balise dans un commentaire — et un banc de design est précisément fait
+pour être documenté. **Le correctif est dans l'instrument** : que `sektionen()` retire les
+commentaires (`//…` et `/*…*/`) avant de balayer, ou refuse une correspondance dont le `<section`
+est précédé de `//` sur la même ligne. Une poignée de lignes, dans le fichier qui accuse.
+
+**Et ANC3 n'a rien à corriger. Son commentaire est juste, sa décision est juste, et c'est
+l'instrument qui lit mal. Je le dis ici pour que personne ne lui demande de se taire pour faire
+verdir un banc.**
