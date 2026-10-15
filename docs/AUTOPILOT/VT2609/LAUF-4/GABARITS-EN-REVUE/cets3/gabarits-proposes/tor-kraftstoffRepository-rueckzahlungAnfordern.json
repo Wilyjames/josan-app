@@ -1,0 +1,12 @@
+{
+  "familie": "tor-kraftstoffRepository-rueckzahlungAnfordern",
+  "schirm": "fuel",
+  "braucht": ["maName"],
+  "toren": ["kraftstoffRepository.rueckzahlungAnfordern"],
+  "schritte": [
+    { "klick": "kraftstoff.leitstand", "nav": true },
+    { "klick": "kraftstoff.reiter-rueck", "nav": true },
+    { "klick": ".kf-item:has-text(\"${eingabe.maName}\") button:has-text(\"Rückzahlung anfordern\")" }
+  ],
+  "anmerkung": "essai CET-S3 : LeitstandRueckzahlungen.jsx:102-117 (section ERKANNTE FÄLLE), bouton Rückzahlung anfordern l.115."
+}

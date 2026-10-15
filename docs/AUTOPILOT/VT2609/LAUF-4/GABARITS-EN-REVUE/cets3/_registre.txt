@@ -662,5 +662,13 @@
  "kraftstoffRepository.erinnern": {
   "etat": "non", "cause": "ii",
   "note": "Idiome DIFFÉRENT de ses voisins RevisionKnopf : bouton nu data-anker=\"kraftstoff.beleg-erinnern\" (LeitstandBelege.jsx:317) SANS id, carte parente sans clef non plus — mais la carte affiche un texte lisible {a.name || a.maId} (l.245). K4 doit poser un eingabe.maName réel qui matche ce texte (même genre de clef que mon propre typName). Réserve : ambiguïté si deux Belege en attente du même Mitarbeiter — non vérifiée. Gabarit possible mais fragile, détail dans `_motifs-executables.md`."
+ },
+ "kraftstoffRepository.lohnabzugVorschlagen": {
+  "etat": "non (gabarit MESURÉ, proposé à CET)", "cause": "ii (classement daté : eingabe est déjà réel)",
+  "note": "eingabe.maId ET eingabe.maName RÉELS (ex. « Camille Perrin ») sur les 6 gestes #kontrolle — pas un remplacement. role-voit-ecran.mjs (réparé) : 0 hors écran. essai-pose.mjs : jouables 4060→4072 (+12 avec rueckzahlungAnfordern), 0 fautif, REFUS vérifiés non-fictifs (bouton non gaté par rôle dans le JSX). Fichier complet : `gabarits-proposes/tor-kraftstoffRepository-lohnabzugVorschlagen.json`. Je ne le pose pas moi-même (catalogue = CET seule)."
+ },
+ "kraftstoffRepository.rueckzahlungAnfordern": {
+  "etat": "non (gabarit MESURÉ, proposé à CET)", "cause": "à vérifier avec CET (ii probable)",
+  "note": "eingabe.maId ET eingabe.maName RÉELS sur les 6 gestes #kontrolle. LeitstandRueckzahlungen.jsx:102-117 n'a AUCUNE ancre ni clef de rangée (fichier entier vérifié) — sélection par texte visible seul, réserve d'ambiguïté si deux Fälle du même Mitarbeiter. Même mesure essai-pose.mjs que lohnabzugVorschlagen (test conjoint). Fichier complet : `gabarits-proposes/tor-kraftstoffRepository-rueckzahlungAnfordern.json`."
  }
 }

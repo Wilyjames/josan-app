@@ -147,6 +147,45 @@ Baustelle) n'est ajoutée au sélecteur.
 }
 ```
 
+## Correction sur le 1er lot : les gabarits ci-dessus prêts manquent la navigation
+
+Erreur trouvée en poursuivant : mes gabarits en commentaire ci-dessus (ablehnen/annehmen/
+anfrageWiederOeffnen/freigabeKorrigieren/belegverlust.../pruefungWiederOeffnen) ciblent le bon
+élément mais OMETTENT les deux pas de navigation d'onglet qu'exige CE module : `schirm: "fuel"`
+amène seulement à la vue Kraftstoff, pas au bon onglet du Leitstand (confirmé sur un gabarit déjà
+posé au catalogue, `tor-kraftstoffRepository-verbrauchRegelnSpeichern.json`, qui les inclut :
+`klick kraftstoff.leitstand nav:true` puis `klick kraftstoff.reiter-<x> nav:true`,
+`KraftstoffLeitstand.jsx:95-113`). Pour la grappe `LeitstandAnfragen.jsx` : `kraftstoff.reiter-anfragen`.
+Pour `LeitstandBelege.jsx` : `kraftstoff.reiter-belege`. Pour `LeitstandRueckzahlungen.jsx` :
+`kraftstoff.reiter-rueck`. Chaque gabarit en commentaire ci-dessus doit insérer ces deux klicks (nav:
+true) avant son premier pas. Corrigé ci-dessous pour les deux gabarits MESURÉS ; à corriger aussi
+pour les 7 motifs ci-dessus avant toute pose.
+
+## DEUX GABARITS VÉRIFIÉS ET MESURÉS, PAS SEULEMENT DES MOTIFS — prêts à poser, à CET
+
+Ces deux portes ont un `eingabe` déjà RÉEL dans le Drehbuch (pas un remplacement) : K4 a déjà fait son
+travail, l'obstacle de classement (groupe II) semble daté. Vérifié directement :
+`role-voit-ecran.mjs` (version réparée de CET) ne signale aucun hors-écran ni geste à écarter, aucun
+rôle n'est gaté par une condition visible dans le JSX sur le bouton visé, et `essai-pose.mjs` mesure
+**jouables 4060 → 4072, +12, 0 devenu fautif**, dont 2 `ok` et 10 `REFUS` — chaque REFUS vérifié : le
+bouton n'est gatée par AUCUNE condition de rôle dans le JSX (contrairement à `RueckwegKnopf`/
+`RevisionKnopf` : ici c'est un bouton nu, toujours rendu), donc le clic atteint bien l'élément et le
+refus mesuré vient du magasin (`kraftstoffRepository.*`), pas d'un sélecteur qui ne trouve rien — pas
+de faux vert au sens de la règle de CET. Fichiers complets dans `gabarits-proposes/` (je ne les pose
+pas moi-même, je n'écris jamais le catalogue — c'est à CET de les reposer après sa propre relecture).
+
+- **`kraftstoffRepository.lohnabzugVorschlagen`** — II · 6 fautes · cause ii. `eingabe.maId` ET
+  `eingabe.maName` sont RÉELS sur les 6 gestes #kontrolle (ex. `"maId":"m03","maName":"Camille Perrin"`).
+  Bouton `LeitstandBelege.jsx:529-534` (visible seulement si `s.saldo<0` et aucune proposition déjà en
+  cours, l.524-528 — condition métier, pas un obstacle de sélecteur). `gabarits-proposes/tor-kraftstoffRepository-lohnabzugVorschlagen.json`.
+- **`kraftstoffRepository.rueckzahlungAnfordern`** — non listée dans le détail de `PLAN-COMBLEMENT.md`
+  mais dans mes 116, groupe/cause à vérifier auprès de CET (absente des extraits « plus lourdes
+  d'abord » que j'ai lus). `eingabe.maId` ET `eingabe.maName` RÉELS sur les 6 gestes #kontrolle.
+  Bouton `LeitstandRueckzahlungen.jsx:102-117`, section « ERKANNTE FÄLLE », SANS AUCUNE ancre ni clef
+  de rangée dans tout le fichier (contrairement à `LeitstandBelege.jsx`/`LeitstandAnfragen.jsx`) — texte
+  visible seul, donc la même réserve que `kraftstoffRepository.erinnern` (ambiguïté si deux Fälle du
+  même Mitarbeiter en même temps — à vérifier avant de poser). `gabarits-proposes/tor-kraftstoffRepository-rueckzahlungAnfordern.json`.
+
 ## `verwaltungRepository.urlaubStornieren` / `dokumentPruefen` / `kraftstoffRepository.anfrageWiederOeffnen`
 
 Déjà confirmées MOTIF par CET elle-même (`BRIEFS-S1-S2-S3.md`, affinage du 15.10 matin) — non repris

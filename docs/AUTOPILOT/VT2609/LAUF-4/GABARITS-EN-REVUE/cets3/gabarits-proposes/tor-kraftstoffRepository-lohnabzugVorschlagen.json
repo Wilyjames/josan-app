@@ -1,0 +1,12 @@
+{
+  "familie": "tor-kraftstoffRepository-lohnabzugVorschlagen",
+  "schirm": "fuel",
+  "braucht": ["maName"],
+  "toren": ["kraftstoffRepository.lohnabzugVorschlagen"],
+  "schritte": [
+    { "klick": "kraftstoff.leitstand", "nav": true },
+    { "klick": "kraftstoff.reiter-belege", "nav": true },
+    { "klick": ".kf-saldozeile:has-text(\"${eingabe.maName}\") button:has-text(\"Vom Lohn abziehen\")" }
+  ],
+  "anmerkung": "essai CET-S3 : LeitstandBelege.jsx:498-534 (section MITARBEITER-KONTEN — SALDEN), bouton Vom Lohn abziehen l.529-534, visible seulement si s.saldo<0 et aucune proposition déjà en cours."
+}
