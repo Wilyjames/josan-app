@@ -204,3 +204,127 @@ describe("④ Deux clics sur le même bouton", () => {
     // le lot D-IDEM la pose. D2 ne l'invente pas ici.
   });
 });
+
+// ------------------------------------------------------------
+//  ⑤ LE POINT ③, RE-MESURÉ : LA MESURE EST VRAIE, MAIS CE N'EST PAS
+//     UN DÉFAUT D'APP — C'EST UNE DÉCISION, ET VOICI DE QUOI LA PRENDRE
+//
+//  La section ④ ci-dessus a raison : deux clics écrivent deux fois le même
+//  message. Ce qu'elle laissait ouvert — « la forme de l'identité est la
+//  décision de Wilfrid en attente » — se tranche maintenant, parce que la
+//  maison a DÉJÀ un précédent, un seul, et qu'il dit exactement à quelle
+//  classe de message l'idempotence appartient.
+//
+//  LE PRÉCÉDENT (n°303, `App.jsx` : `bday-<maId>-<ANNÉE>` + `msgs.some(idb)`)
+//  est un dépôt AUTOMATIQUE par un `useEffect`, et son propre commentaire en
+//  donne la raison : « une visite n'est pas un geste ». Son identité est
+//  bornée à une PÉRIODE NATURELLE — l'année — donc idempotente DANS l'année
+//  et répétable l'année suivante. C'est ce qui le rend juste : il n'interdit
+//  jamais le vœu suivant.
+//
+//  LES DEUX GESTES SAKRA ne sont pas de cette classe : ce sont des gestes
+//  HUMAINS derrière un bouton, et le domaine ne nomme AUCUNE période à
+//  laquelle borner une relance. Une identité par contenu, sans période,
+//  n'empêcherait pas seulement le double clic : elle rendrait `anmahnen`
+//  incapable de relancer DEMAIN un LN toujours manquant. La section ⑤.d le
+//  JOUE. Réparer la mesure de ④ par là serait donc poser une régression.
+//
+//  ET RIEN DANS LA CAMPAGNE NE MESURE CE REJEU : sur les 14 jours de preuve,
+//  `ln.sakraAnschreiben` est joué UNE seule fois, avec ZÉRO contrôle attaché.
+//
+//  VERDICT D2 : la mesure de ④ est vraie, le rejeu n'est pas neutre, et ce
+//  n'est PAS un défaut d'app à corriger ici. Les deux formes possibles sont
+//  nommées en ⑤.e, et D2 n'en invente aucune.
+// ------------------------------------------------------------
+import { readdirSync } from "node:fs";
+
+const SRC_APP = APP.replace(/\r\n/g, "\n");
+const VUE_LNM = readFileSync(
+  new URL("../../modules/ln/components/LnManagementView.jsx", import.meta.url), "utf8",
+).replace(/\r\n/g, "\n");
+
+describe("⑤ le point ③ re-mesuré : une décision, pas un correctif", () => {
+  it("⑤.a la maison n'a QU'UN message idempotent, et c'est un dépôt automatique", () => {
+    // La garde, mot pour mot, et la raison que la maison en donne.
+    expect(SRC_APP).toContain("if(msgs.some(m=>m.id===idb))return;");
+    // La phrase de la maison court sur deux lignes de commentaire : on la
+    // mesure en deux morceaux plutôt que de la recoller à la main.
+    expect(SRC_APP).toContain("Même famille que le n°302 : une visite");
+    expect(SRC_APP).toContain("n'est pas un geste.");
+    expect(SRC_APP).toContain("la garde `msgs.some(idb)` le rend idempotent");
+    // Elle est posée dans un useEffect : personne n'a cliqué.
+    const i = SRC_APP.split("\n").findIndex((l) => l.includes("if(msgs.some(m=>m.id===idb))return;"));
+    const avant = SRC_APP.split("\n").slice(i - 2, i).join("\n");
+    expect(avant, "le dépôt est fait par un effet, pas par un bouton").toContain("useEffect(");
+  });
+
+  it("⑤.b et son identité est bornée à une PÉRIODE NATURELLE : l'année", () => {
+    expect(SRC_APP).toContain('const idb="bday-"+me.id+"-"+new Date().getFullYear();');
+    // Donc : une fois par an, et répétable l'an prochain. L'idempotence de la
+    // maison ne supprime jamais le geste suivant, elle borne le même geste.
+  });
+
+  it("⑤.c les deux gestes Sakra, eux, sont des gestes humains derrière un bouton", () => {
+    expect(VUE_LNM).toContain("onClick={() => mgmt.sakraAnschreiben(box)}");
+    expect(VUE_LNM).toContain("onClick={() => mgmt.anmahnen()}");
+    // et aucun des deux n'est déposé par un effet
+    expect(VUE_LNM).not.toMatch(/useEffect\([^)]*sakraAnschreiben/);
+  });
+
+  it("⑤.d JOUÉ : une identité par contenu interdirait la relance de DEMAIN", () => {
+    // La forme candidate : identité par contenu (destinataire + slot + texte),
+    // sans période — et la garde de la maison par-dessus.
+    const boite = [];
+    const idStable = (m) => `ln-mitteilung:ln:${m.slot}:${m.maId}:${m.text}`;
+    const envoyer = (m) => {
+      const id = idStable(m);
+      if (boite.some((x) => x.id === id)) return 0;       // la garde n°303
+      boite.push({ id, ...m }); return 1;
+    };
+    const relance = { maId: "M07", slot: "VT2609-B06|2026-11-29", text: "📄 LN fehlt" };
+
+    // ① le double clic est bien arrêté — c'est ce que la mesure de ④ visait
+    expect(envoyer(relance), "premier clic : la lettre part").toBe(1);
+    expect(envoyer(relance), "second clic immédiat : rien").toBe(0);
+    expect(boite).toHaveLength(1);
+
+    // ② MAIS demain, le LN est TOUJOURS manquant et le dispatcheur relance.
+    //    Même destinataire, même slot, même texte : la garde l'avale.
+    expect(envoyer({ ...relance }), "la relance de DEMAIN est avalée").toBe(0);
+    expect(boite, "une seule lettre, pour toujours").toHaveLength(1);
+    // C'est la régression : `anmahnen` existe POUR être réutilisé tant que le
+    // LN manque. Le précédent de la maison l'évite par sa période ; ici,
+    // aucune période n'est nommée par le domaine.
+  });
+
+  it("⑤.e rien dans la campagne ne mesure ce rejeu : un geste, zéro contrôle", async () => {
+    const dir = new URL("../../../docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/", import.meta.url);
+    const jours = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.v3\.json$/.test(f));
+    expect(jours.length, "les jours de preuve sont bien là").toBeGreaterThan(10);
+    let gestes = 0, controles = 0;
+    for (const f of jours) {
+      const d = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+      for (const g of d.gesten || []) {
+        if (g.tor !== "ln.sakraAnschreiben") continue;
+        gestes += 1; controles += (g.kontrollen || []).length;
+      }
+    }
+    expect(gestes, "joué une seule fois sur les 14 jours").toBe(1);
+    expect(controles, "et aucun contrôle n'y est attaché").toBe(0);
+    // DONC : poser une identité ici ne réparerait aucun rouge de la campagne,
+    // et en poserait un dans l'usage réel. Les deux formes qui RESTENT
+    // possibles, pour Wilfrid et non pour D2 :
+    //   (i)  une identité bornée à une période nommée par le métier (le jour,
+    //        la semaine du Kasten) — comme n°303 borne à l'année ;
+    //   (ii) la `frage()` de confirmation, qui est déjà ce que la maison
+    //        emploie sur CE geste dans l'autre écran (App.jsx, « Fehlende LN
+    //        anmahnen? ») et qui arrête le double clic sans rien interdire.
+  });
+
+  it("⑤.f la forme (ii) est déjà écrite dans la maison, sur ce geste exact", () => {
+    expect(SRC_APP).toContain('titel:tt("Fehlende LN anmahnen?")');
+    // et elle manque à l'écran du hook : asymétrie réelle, mais c'est une
+    // confirmation d'écran, pas l'idempotence que le constat ③ réclamait.
+    expect(VUE_LNM).not.toContain("Fehlende LN anmahnen?");
+  });
+});
