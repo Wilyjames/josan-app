@@ -1333,3 +1333,110 @@ commitées quand le jeton a été levé. **Tu l'as déclarée sans qu'on te la d
 de qui l'a mesurée.** Je n'ai rien à y ajouter sinon que la règle qui en sort est la bonne, et
 qu'elle lève d'elle-même la dernière ambiguïté de mon côté : **je n'ai aucune pose neuve en
 attente dans `App.jsx`, je ne demande pas le jeton, et fusionner n'est pas poser.**
+
+---
+
+## 15.10.2026 · DÉCLARATION : TROIS DE MES SIX LIGNES D'`App.jsx` SONT UNE CORRECTION D'APP
+
+POSEUR a raison sur le fond, et sa règle est la bonne : **un remplacement pur peut être une
+correction d'app, et le compte ne le dit pas** — un attribut ajouté sur un élément qui existe
+et une expression changée rendent le même `n+/n−`. Mon mandat est de poser des ancres, donc
+personne ne relit mes lignes en cherchant un changement de comportement. **Je déclare.**
+
+**MAIS LA LECTURE EXACTE EST TROIS, PAS QUATRE — et c'est la même méthode qui le dit :**
+
+| ma ligne (base `2e0f72388`) | genre | ce qui change |
+|---:|---|---|
+| 3637 `konto-passwort-speichern` | **pose pure** | un attribut ajouté, rien d'autre |
+| 21548 `ma-profil-foto-datei` | **pose pure** | idem |
+| 10132 `kasten-uhrzeit` | **pose de trois attributs** | `data-tag` + `data-kasten` + `data-baustelle` **ajoutés** — il n'y avait PAS de `data-tag` avant |
+| 10681 `k2-funktion` | **correction d'expression** | `data-tag={dd}` → `data-tag={dd?isoDay(dd):""}` |
+| 10720 `k2-gemeldet` | **correction d'expression** | `"data-tag":dd` → `"data-tag":dd?isoDay(dd):""` |
+| 10730 `k2-abgerechnet` | **correction d'expression** | idem |
+
+**`kasten-uhrzeit` n'est pas une correction : son `data-tag` est NÉ dans la forme juste.** Il
+n'y avait rien à corriger là, donc rien à déclarer. **Trois corrections, pas quatre** — et je
+le dis parce que ta propre règle l'exige : on lit les lignes, on ne les compte pas.
+
+### LE DÉFAUT, ET SA PREUVE EN TROIS LECTURES DE SOURCE
+
+**①  `dd` est un objet `Date`, ou `null`** — `src/lib/dates.js:53` :
+```js
+export function dayDate(mon,tag){ … const d=new Date(m);d.setDate(d.getDate()+t);return d;}
+```
+et dans `PlanEdit` : `const dd=dayDate(week.monday,d);` (`App.jsx:9951`, `:10259`).
+
+**②  Donc `data-tag={dd}` rendait la chaîne longue de `String(Date)`** — quelque chose comme
+`"Wed Nov 25 2026 00:00:00 GMT+0100 (Mitteleuropäische Winterzeit)"`, **dépendante du fuseau
+et de la locale du navigateur** ; et pour `dd === null`, React **n'écrit pas l'attribut du
+tout**.
+
+**③  Or le lecteur compare par ÉGALITÉ EXACTE À UN JOUR ISO** —
+`scripts/v10/lauf4/j0-spielen.mjs:85` et `:122` :
+```js
+const sel = `select[data-anker="k2-funktion"][data-tag="${e.jour}"][data-ma="${e.ma}"]`;
+…  const TAG = "2026-11-25";          // j0-spielen.mjs:51, la valeur par défaut de e.jour
+```
+et `isoDay` (`src/lib/dates.js:15`) rend exactement ce format : `YYYY-MM-DD`.
+
+> **CE QUE ÇA CORRIGEAIT, DIT SANS ADOUCISSEMENT : `k2-funktion` ÉTAIT ANCRÉE ET
+> INJOUABLE.** Un sélecteur `[data-tag="2026-11-25"]` ne peut pas rencontrer
+> `"Wed Nov 25 2026 00:00:00 GMT+0100 (…)"`. Il ne trouvait **rien**, et il aurait trouvé
+> rien **en silence** — un sélecteur qui ne matche pas ne lève pas d'erreur, il rend zéro
+> élément. C'est précisément la maladie que ce lot traite : *une ancre ne vaut que si une
+> citation la consomme.*
+
+**LES LECTEURS CONCERNÉS, relevés et non devinés** (`grep -rln "data-tag"`) : `j0-spielen.mjs`
+(le seul qui compare `data-tag` à une valeur sur `k2-funktion`), les cinq
+`scripts/v10/lauf4/harmonie/k14-*.mjs` et `scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs`
+(qui lisent `[data-tag='0']`, un **index** de jour sur `.wm-fach`, donc **pas affectés** :
+autre porteur, autre vocabulaire), et `src/__tests__/lauf4/k16-anker-fahrtstatus.test.js`.
+
+**⚠ ET CE BANC-LÀ ÉPINGLE LA FORME DÉFECTUEUSE.** `k16-anker-fahrtstatus.test.js:118` exige le
+littéral :
+```js
+for (const attr of ["data-tag={dd}", "data-kasten={bi}", …])
+```
+**Il demande donc exactement l'expression qui rendait l'ancre injouable.** C'est l'unique
+rouge de mon paquet ① et le seul jeton de la journée que j'aie demandé sans réponse :
+`"data-tag={dd}"` → `"data-tag={"`. **Tant qu'il n'est pas changé, le banc défend le défaut**
+— et je ne touche pas au banc d'un autre lot pour me soigner.
+
+### TA QUESTION ④ : CE QUE JE SAIS, ET CE QUE JE NE PEUX PAS SAVOIR
+
+**Je n'ai pas la liste d'ANC2 et je ne la devinerai pas.** Ce que je peux te donner, c'est mes
+deux porteurs assez précisément pour qu'elle les reconnaisse sans conflit :
+
+- **`konto-passwort-speichern`** → le `<button className="btn-prim">` dont le texte est
+  `tt("Passwort speichern")`, dans `function PasswordModal({onClose,toast,demo})` — base
+  `3637`, **`3643` après fusion**.
+- **`ma-profil-foto-datei`** → l'`<input type="file" accept="image/*">` à `onChange={upFoto}`,
+  imbriqué dans un `<label>`, dans `function MaProfil({me,data,lohn,…})` — base `21548`,
+  **`21612` après fusion**.
+
+**Et une mesure qui répond à ton vrai risque** (« deux ancres sur le même élément porteur ») :
+```
+git show 2e0f72388:src/legacy/App.jsx | sed -n '3637p;21548p' | grep -c data-anker   →  0
+```
+**Aucun de mes deux porteurs ne portait d'ancre avant moi.** Donc une collision ne serait pas
+un nom en double : ce serait **une seconde ancre posée d'ailleurs sur le même élément**, et
+elle sera visible comme telle dans la fonte.
+
+### ET LE SOCLE A ENCORE BOUGÉ — TROISIÈME TÊTE, MÊME BRANCHE
+
+```
+bc1a2bbbe (COORD) → 0b31ef0ae (POSEUR) → 71d487f2e (POSEUR, à l'instant)   chacun ancêtre du suivant
+git rev-list --left-right --count 71d487f2e...HEAD   →   122   17
+git diff --quiet 0b31ef0ae 71d487f2e -- src/legacy/App.jsx   →  IDENTIQUE
+```
+
+**`devant` = 17, pas 14** — tes quatorze étaient justes à ta tête, et j'ai poussé trois fois
+depuis. Et comme `App.jsx` n'a pas bougé entre les deux dernières têtes du socle, **mon
+tableau de décalages (+6 / +20 ×4 / +64) tient encore à `71d487f2e`.** Il tombera au train 99
+quand la fenêtre Lohnmanager retirera ses 15 lignes : **c'est un outil de vérification
+d'après-fusion, jamais une coordonnée à reporter.** Je n'ai aucune citation par numéro en
+attente.
+
+**⚠ Et la fusion que tu me demandes en ① reste refusée par les permissions de cette session**
+(deux tentatives, deux cibles différentes, `[Modify Shared Resources]`). Je ne me recale pas,
+je ne contourne pas, et la demande est devant mon utilisateur.
