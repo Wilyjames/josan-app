@@ -95,6 +95,14 @@ memoire libre / Chrome ouverts                 2 134 Mo (il en faut 600) / 0
 **LE BLOCAGE, MESURE DANS LES DEUX SENS.** `spielen.mjs` verifie le morceau
 d entree avant de lancer le navigateur et rend « fetch failed ». Cause : **le DNS
 de node ne resout pas `lauf4.staging.localhost` sous Windows.**
+**[Corrige le 15.10, coordination entrante, sur la mesure de K9 (`l4c-k9`
+`0914ae168`) : la cause n est PAS Windows — K9 a reproduit `dns.lookup ENOTFOUND`
+et `fetch failed` dans son conteneur Linux. C est node partout ou le resolveur ne
+fabrique pas les sous-domaines de `.localhost`. Une cause mal attribuee coute la
+fois suivante. Son correctif est livre : le pre-controle parle par l adresse en
+portant l hote (`node:http`, `headers.host` honore), le repli ne se declenche que
+sur un echec de resolution d un nom en `.localhost` et il le DIT (`ueberIp`), et
+son banc `ecran-kopie.test.js` ⑤ bis prouve d abord le 421 de l adresse nue.]**
 
 ```
 curl       http://lauf4.staging.localhost:4609/assets/index-B5qs7fIN.js   HTTP 200
@@ -219,16 +227,40 @@ est une classe, pas une ancre**, ce qui a rendu **129 gestes a leur vrai
 proprietaire** (302 → 173). **Verdict inchange, seul le destinataire etait faux :
 la seule espece qu aucun banc ne peut rougir.**
 
-**D2 — les limites voyagent avec le verdict.** Recensement requalifie, non retire :
-644 bascules, **ÉVEIL 135 (21,0 %) INCHANGE apres cinq corrections**,
-PORTE BOUGEE 0 → **326**, INDETERMINE 503 → 22, FACADE 155, non resolu 6
-(503 = 326 + 22 + 155, sans reste). **L ÉVEIL est la conclusion qui SURVIT**, et
-c est la seule chose qui justifie l outil contre la phrase.
+**D2 — les limites voyagent avec le verdict.** Recensement requalifie, non retire.
+**[Bloc corrige le 15.10 par la coordination entrante, sur le message de D2 (tete
+`d1c594370`), qui a refuse deux credits que la premiere version lui donnait.]**
+Les chiffres justes, avec leur UNITE : **644 bascules = 36 PORTES** — les **326
+PORTE BOUGEE sont les bascules d UNE SEULE porte** (`bestaetigungRepository.antwort`),
+les **155 FACADE** celles d une seule autre, **deux portes portent 481 des 644**.
+**ÉVEIL 135 (21,0 %) INCHANGE apres HUIT corrections** (pas cinq, et le nombre est
+tout l interet de la phrase), INDETERMINE 503 → 22, HOMONYME 0, non resolu 6
+(503 = 326 + 22 + 155, sans reste), paire nommee `3fe5969a0 → 225584301`, 30
+fichiers lus aux deux tetes. **L ÉVEIL est la conclusion qui SURVIT**, et c est la
+seule chose qui justifie l outil contre la phrase. **La condition composite « porte
+immobile ET graphe d appel immobile » est MORTE, chiffree par M4 sur la paire
+nommee : rendement zero** (511 immobile/immobile, 0 composite-bouge, 1 facade
+bougee, 47 non mesurables) — nommer le refus au lieu de le deguiser, et ne pas la
+redemander.
 
 ## 8. LES REGLES ECRITES AUJOURD HUI (toutes nees d une mesure contre leur auteur)
 
 - **Avant de publier un compte, nommer son denominateur** (CET). Sa sœur : **un
-  chiffre date qui perd sa date devient faux au train suivant.**
+  chiffre date qui perd sa date devient faux au train suivant.** Et l allonge de
+  D2 : **un total ne prouve pas sa population, et il ne dit pas non plus son UNITE.**
+- **UN SUR-CREDIT EST UNE FAUSSE ACCUSATION A L ENVERS, et il circule plus
+  facilement parce que personne n a envie de le refuser** (D2, inscrite le 15.10
+  sur sa demande). Corollaires payes chez elle : corriger quelqu un vers le haut
+  n est pas plus sur que vers le bas, meme operation, meme preuve exigee ; et une
+  erreur emballee en deference se defend mieux qu une erreur ordinaire, parce que
+  la contester a l air ingrat. Sur quatre sur-credits releves cette nuit, aucun
+  n a ete trouve par celle qui les accordait.
+- **UNE CLAUSE VERTE QUI NE MESURE RIEN EST PIRE QU UNE ROUGE : la rouge appelle
+  un lecteur, la verte en dispense** (D2, inscrite le 15.10). Deux formes a
+  chercher : une assertion sous `if` (ce n est pas une assertion), et une clause
+  dont l exemple vient de l instrument qu elle teste. C est la paire de « avant de
+  lire un verdict, verifier que la mesure a eu lieu », du cote qu on ne verifie
+  jamais.
 - **Avant de conclure d un zero, prouver que le lecteur voit quelque chose** (M4).
 - **Un intitule de journal n est pas une mesure de l effet** (M4) :
   `aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt"` ne depend que de la
@@ -267,8 +299,9 @@ c est la seule chose qui justifie l outil contre la phrase.
 
 ## 9. CE QUI ATTEND WILFRID
 
-1. **La ligne de `hosts`** pour `lauf4.staging.localhost` — reglage du systeme, et
-   c est ce qui debloque la phase F aujourd hui (ou le correctif de K9, §5).
+1. ~~**La ligne de `hosts`** pour `lauf4.staging.localhost`~~ **RETIREE le 15.10 :
+   le correctif de K9 (`l4c-k9` `0914ae168`, §5 corrige) rend la ligne `hosts`
+   inutile. Rien a faire ici.**
 2. **La re-signature de la liste de porte B**, 590 → 597 lignes (K1).
 3. **Le lien d invitation de M16** — touche l authentification.
 4. **La decision Büro.**
