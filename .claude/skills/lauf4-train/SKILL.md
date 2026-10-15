@@ -35,6 +35,15 @@ longs documents à chaque train.
    - `leser-anker.mjs --tabelle`, `--lots v3 --tabelle`, `--lots kontrolle --tabelle`
    - `leser-anker-poser.mjs`
 
+   CE QUE CETTE CHAÎNE REFABRIQUE, DONC CE QU'AUCUN LOT NE DOIT POSER (15.10, la
+   moitié des rouges d'un lot venait de l'ignorer) : `LIENS-LAUF-4.json`,
+   `LIENS-PLAN.json`, `LESEPLAN-P5.json`, `JOUBAR-TABELLE.json`, les trois
+   `ANKER-LECTEUR-*-TABLE.json`, `ANKER-APP-A-POSER.md`, `INVARIANTEN-LAUF-4.json`
+   (par `recale-invarianten.mjs`), `gate-sweep.json` et les `*.kontrolle.json`. Un lot
+   qui en pose un fabrique un conflit ET un rouge d'« artefact en retard » ; il mesure,
+   puis il REVERTE. Un artefact qui change au FOND et non en horodatage doit quand même
+   repasser ici, sinon son banc reste rouge (mesuré : `liens.test.js` ⑨).
+
    Un 1 de `liens.mjs` (sentinelle 502/513) ou de `leseplan` est un rouge qui a un
    propriétaire (LANCEMENT §2). Nomme-le dans le message.
 5. LES DEUX PORTES, lues EN CLAIR, jamais à travers un tube :
@@ -43,7 +52,9 @@ longs documents à chaque train.
 6. LE BANC, au code de sortie nu :
    - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
    - puis seulement `grep -E "Test Files|Tests " log`.
-7. `npm run build` si `src/` a bougé.
+7. `npm run build` si `src/` a bougé — et de toute façon avant la suite ENTIÈRE :
+   sans `dist/`, trois essais du sol (`v10.oeil-sol-propre-port-libre.test.js`, n436)
+   sont de FAUX rouges. Le crochet de démarrage le bâtit désormais (15.10).
 8. SEULEMENT si les deux portes ET le banc sont à 0 : `git add -A docs`, commit, puis
    `git push origin HEAD:v2-socle`. Refais un `fetch` juste avant ; si le socle a bougé,
    reconstruis le train sur la nouvelle tête et rejoue.

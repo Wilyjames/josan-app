@@ -37,7 +37,7 @@ export default function RueckwegKnopf({
   eingabeLabel = "Grund (Pflicht)",
   gefahr = false,
   className = "btn-ghost sm",
-  testId = "rueckweg",
+  testId = "rueckweg", anker, datenId,
   onGrund,
   toast,
   erfolg = "Zurückgenommen — im Verlauf dokumentiert",
@@ -69,7 +69,7 @@ export default function RueckwegKnopf({
 
   return (
     <button type="button" className={className + " no-print"} disabled={busy}
-      data-testid={testId} title={tt("Grund ist Pflicht")} onClick={klick}>
+      data-testid={testId} data-anker={anker} data-id={datenId} title={tt("Grund ist Pflicht")} onClick={klick}>
       {tt(label)}
     </button>
   );
