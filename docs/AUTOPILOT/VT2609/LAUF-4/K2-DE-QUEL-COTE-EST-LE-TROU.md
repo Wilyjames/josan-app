@@ -92,3 +92,70 @@ test est exact. Mais l'autre domaine classé « l'app seule »
 (`dokumentregisterZeiger`, 11 fautes) n'a pas subi l'épreuve qui a attrapé
 celui-ci — **essayer d'écrire le gabarit**. Je ne le reclasse pas ; je dis
 qu'il n'est pas vérifié au même titre.
+
+---
+
+# ⚠ SECONDE CORRECTION DU 15.10 — ET ELLE VIENT DE LA RÈGLE QUE LA PREMIÈRE VENAIT D'ÉCRIRE
+
+La correction ci-dessus finit par : « l'autre domaine classé *l'app seule*
+(`dokumentregisterZeiger`) n'a pas subi l'épreuve — essayer d'écrire le
+gabarit. Je ne le reclasse pas ; je dis qu'il n'est pas vérifié au même titre. »
+
+**Je lui ai fait subir l'épreuve dans l'heure. Il ne tient pas non plus, et
+pour une raison ENCORE DIFFÉRENTE.** Les cinq portes du domaine se séparent en
+trois cas, là où le tableau n'en voyait qu'un :
+
+| porte | ce que le tableau disait | ce que la source dit |
+|---|---|---|
+| `vorschlagBestaetigen`, `vorschlagVerwerfen` | une ligne de JSX | **EXACT, et maintenant vérifié au caractère près** |
+| `zeigerSchliessen`, `zeigerWiederOeffnen` | une ligne de JSX | **FAUX — ces portes n'ont AUCUN bouton** |
+| `zeigerSetzen` | une ligne de JSX | **FAUX — elle était POSABLE aujourd'hui, et elle est posée** |
+
+**① Les deux premières : le tableau avait raison, et la preuve est maintenant
+complète.** `DatencenterSituationen.jsx:113` rend
+`<li key={v.zeiger.id} className="dc-zeile" data-anker="datencenter.vorschlag">` —
+ancre STATIQUE, id dans la seule `key`. Et l'id du geste
+(`dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach`) est **exactement** ce
+que `zeigerId(wurzel, ziel, rolle)` compose (`lib/dokument/register.js:148-154` :
+`` `${w}>${art}:${id}>${rolle}` ``). Un `data-zeiger={v.zeiger.id}` sur cette
+ligne suffit, et le geste n'a pas un caractère à changer. C'est la forme la
+plus sûre que j'aie établie de toute la journée pour une porte que je ne peux
+pas poser.
+
+**② `zeigerSchliessen` (3 fautes) et `zeigerWiederOeffnen` (3) n'ont pas de
+bouton du tout**, et les gestes le disent EUX-MÊMES dans leur `rezept.schirm` —
+je n'avais pas lu ce champ quand j'ai rempli le tableau :
+
+> « Datencenter (aucun bouton propre : appelée par `vorschlagVerwerfen` et par
+> `planAusfuehren`) » · « Datencenter (porte de retour sans bouton : aucun écran
+> ne l'appelle) »
+
+Ces six fautes n'attendent donc **rien de l'app** : elles appartiennent à la
+famille « un MOTIF ÉCRIT au registre », avec `todoRepository`, `aktenRepository`
+et `dokumentationRepository.archivieren`. Les ranger sous « une ligne de JSX »
+promettait une réparation qui n'aurait rien réparé.
+
+**③ `zeigerSetzen` (3 fautes) n'attendait personne : elle est posée.**
+`tor-dokumentregisterZeigerRepository-zeigerSetzen.json`, un seul pas —
+`datencenter.vorschlaege.suchen` — et `braucht` vide : la porte est appelée une
+fois par proposition trouvée (`vorschlagLauf.js:73`), et tout ce que le geste
+décrit est produit par la recherche. **Forme ③, et le tableau l'avait classée
+du mauvais côté parce qu'il cherchait une LIGNE là où le geste est un BOUTON DE
+LOT.**
+
+## CE QUE DEUX CORRECTIONS DU MÊME TABLEAU EN UN APRÈS-MIDI DISENT
+
+Le test du tableau — « l'id est-il dans un attribut ou dans la seule `key` ? » —
+suppose qu'un geste vise UNE LIGNE. Il est exact quand c'est vrai, et il l'est
+pour la grande majorité. Il ne dit rien de juste sur une identité CALCULÉE
+(`ketten`), sur une porte SANS BOUTON (`zeigerSchliessen`), ni sur un geste qui
+est un TRAITEMENT DE LOT (`zeigerSetzen`) — et dans les trois cas il ne se tait
+pas : **il rend une réponse plausible.** C'est ce qui le rend dangereux, et
+c'est pourquoi les deux corrections sont venues de la pose, jamais d'une
+relecture.
+
+**Le tableau reste utile et je ne le retire pas** : sur les douze domaines
+restants il a dit vrai, et il a produit les seize gabarits de la journée. Mais
+sa colonne « à qui c'est » vaut ce que vaut son test, et son test ne connaît
+qu'une forme de geste sur quatre. Toute ligne non éprouvée par une tentative de
+pose est une hypothèse, pas une mesure — **y compris celles qui sont justes.**
