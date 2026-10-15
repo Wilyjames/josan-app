@@ -1617,7 +1617,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setBrettS(vBrett);
     setBrettAckS(vBrettAck);
     // P6 : migration unique de l'ancien Schwarzes Brett → Anschläge (idempotent).
-    try{await anschlaegeRepository.migriereVomLegacy();}catch(e){console.warn("[anschlaege] Migration",e);}
+    try{await anschlaegeRepository.migriereVomLegacy();}catch(e){console.warn("[anschlaege] Migration",e);} /* 15.10.2026 · D3 — LE SEMIS DU CATALOGUE MATERIAL TOURNE ICI, UNE FOIS, et non a chaque ouverture d ecran : `uebersicht` ecrivait hors file et pouvait ecraser un Verbrauch (motif complet : modules/material/stammdaten.js). Meme forme, meme place et meme raison que la migration des Anschlaege ci-dessus. */ try{const{materialRepository}=await import("../modules/material/repository.js");await materialRepository.stammdatenSaen();}catch(e){console.warn("[material] Stammdaten-Semis",e);}
     setPsaqS(vPsaq);
     setAnwesenS(vAnwesen);
     setDispoProfilesS(vDispoProfiles);

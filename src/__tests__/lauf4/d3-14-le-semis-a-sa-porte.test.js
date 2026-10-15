@@ -29,11 +29,16 @@
 //  `uebersicht` n'écrit PLUS RIEN. Les deux défauts tombent ensemble : il n'y
 //  a plus d'écriture hors file, donc plus de course.
 //
-//  CE QUI N'EST PAS ÉCRIT ET QUI A UNE ADRESSE : l'APPEL de la migration, une
-//  ligne dans `src/legacy/App.jsx` à côté de `anschlaegeRepository.migriereVomLegacy()`
-//  (le précédent exact de la maison). `App.jsx` ne se touche qu'avec le jeton
-//  de la coordinatrice : la clause ⑤ de ce banc mesure que la ligne n'y est
-//  pas, pour que la moitié manquante garde un nom et une adresse.
+//  L'APPEL DE LA MIGRATION EST ÉCRIT, AVEC LE JETON ET SOUS SA CONDITION.
+//  Le jeton `App.jsx` m'a été donné pour ce geste, avec une condition qui
+//  n'est pas une formalité : la campagne cite `App.jsx` PAR NUMÉRO DE LIGNE
+//  (`:9301`, `:11592`, `:6735`, `:6804`, `:5227`, `:12817`, `:19796`,
+//  `:1537/:1658/:1712/:1736`…), et une ligne insérée en haut déplacerait tout
+//  ce qui est en dessous — six lots citeraient alors des lignes fausses sans
+//  le savoir. L'appel est donc POSÉ SUR LA LIGNE EXISTANTE de la migration
+//  des Anschläge, en import tardif comme les seize autres de ce fichier :
+//  **21 986 lignes avant et après, ZÉRO citation déplacée**, et la clause ⑤
+//  de ce banc le mesure à chaque passage.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -186,16 +191,23 @@ describe("④ ce que la porte ne fait pas, et ne doit pas faire", () => {
   });
 });
 
-describe("⑤ la moitié qui n'est pas à moi, nommée et mesurée", () => {
-  it("l'appel de la migration n'est PAS dans App.jsx — et la sœur y est", () => {
-    // Le précédent exact de la maison, une ligne, au démarrage, best-effort.
-    expect(APP).toContain("anschlaegeRepository.migriereVomLegacy()");
-    // La mienne n'y est pas : `App.jsx` ne se touche qu'avec le jeton, et je
-    // ne l'ai pas. Tant que cette clause tient, la moitié manquante a un nom.
-    expect(APP, "pas écrite, et c'est voulu").not.toContain("stammdatenSaen");
+describe("⑤ l'appel de la migration, et le prix qu'il ne coûte pas", () => {
+  it("il est SUR la ligne de la sœur — donc aucune ligne n'a bougé dans App.jsx", () => {
+    const lignes = APP.split("\n");
+    const i = lignes.findIndex((l) => l.includes("anschlaegeRepository.migriereVomLegacy()"));
+    expect(i, "la sœur est toujours là").toBeGreaterThan(0);
+    // LA CONDITION DU JETON : pas une ligne de plus. L'appel partage la ligne.
+    expect(lignes[i], "le semis est sur CETTE ligne").toContain("materialRepository.stammdatenSaen()");
+    expect(lignes[i]).toContain('await import("../modules/material/repository.js")');
+    // best-effort, comme la sœur : un semis injoignable ne tue pas le démarrage.
+    expect(lignes[i]).toContain('console.warn("[material] Stammdaten-Semis"');
+    // Et il n'y a qu'UN appel dans tout le fichier : pas de semis à l'écran.
+    expect(APP.split("materialRepository.stammdatenSaen()").length - 1).toBe(1);
+    // Le fichier garde son compte de lignes — c'est tout l'objet de la forme.
+    expect(lignes.length - 1, "21 986 lignes, comme avant").toBe(21986);
   });
 
-  it("et la porte existe, elle : le jour où la ligne arrive, rien d'autre ne manque", async () => {
+  it("et la porte existe, elle : l'appel ne trouve rien qui manque", async () => {
     expect(typeof materialRepository.stammdatenSaen).toBe("function");
     const r = await materialRepository.stammdatenSaen({ wer: "System" });
     expect(r.gesaet).toBeGreaterThan(0);
