@@ -255,7 +255,7 @@ const _roh = {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
-    const b = { id: rid(), maId: maId || null, name: name || "", von, bis, bett: clean(bett) || "" };
+    const b = { id: rid(), maId: maId || null, name: name || "", von, bis, bett: clean(bett) || "" }; const zwilling = (u.belegungen || []).find((x) => gleicheBelegung(x, b)); if (zwilling) return zwilling;
     // ============================================================
     //  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID, ET LA RÈGLE 15.
     //  L'occupation se compte désormais PAR LIT ET PAR NUIT. Un lit déjà pris
@@ -521,7 +521,7 @@ const _roh = {
     // protege rien : la paie de ce mois a deja ete lue.
     await monatSperrePruefen(monat, "Zahlung erfassen");
     const z = { id: rid(), monat, betrag: +betrag,
-      bezahltAm: bezahltAm || heuteIso(), notiz, akteur: akteur || "Verwaltung" };
+      bezahltAm: bezahltAm || heuteIso(), notiz, akteur: akteur || "Verwaltung" }; const zwillingZ = (u.zahlungen || []).find((x) => gleicheZahlung(x, z)); if (zwillingZ) return zwillingZ;
     const neu = { ...u, zahlungen: [...(u.zahlungen || []), z] };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_erfasst", akteur,
@@ -2364,3 +2364,61 @@ export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
  *  d'écrire, `SaatPanel.jsx:157` passe le retour d'une fabrique,
  *  `UnterkunftHaeuser.jsx:336` un littéral.
  * ============================================================ */
+// ============================================================
+//  15.10.2026 · LOT D3 — « LA MEME MAISON N'EST PAS DEUX MAISONS », APPLIQUÉ
+//  AUX DEUX SŒURS QUI NE L'AVAIENT PAS.
+//
+//  CE QUI ÉTAIT MESURÉ (prise ③, tête `3bfbb78ce` ; banc
+//  `src/__tests__/lauf4/d3-20-deux-clics-ne-sont-pas-deux-lits.test.js`) :
+//  `belegen` et `zahlungErfassen` portent chacune DOUBLE CLICK et IDEMPOTENCE
+//  dans la recette (drehbuch du 28.11 et du 11.12), et chacune rendait
+//  « deux appels en vol n'égalent pas un appel » — une seconde occupation,
+//  un second loyer, et pour l'occupation DEUX AVIS de plus (488 → 490) parce
+//  que la seconde entrée entrait en conflit de lit avec la première.
+//
+//  LA FORME N'EST PAS NEUVE : c'est celle de leur aînée `anlegen` (Gate
+//  Sweep ⑦, 17.09.2026), trente lignes plus haut dans ce fichier — une CLEF
+//  NATURELLE, l'anti-doublon AVANT l'écriture, et la porte REND celle qui
+//  existe déjà. Rien de tiré au hasard, rien d'horodaté.
+//
+//  ET L'AVIS SE TAIT PAR LA MÊME PIERRE, sans seconde correction : l'id
+//  déterministe de « Bett doppelt belegt » (règle 19) était bâti sur l'id
+//  tiré au hasard de l'entrée ; le retour anticipé n'atteint plus l'avis, donc
+//  un lit ne se signale plus en conflit AVEC LUI-MÊME.
+//
+//  CE QUI RESTE VRAI, et le banc le joue (clauses ④ ⑤ ⑦) : un AUTRE homme
+//  dans le même lit aux mêmes nuits reste DEUX occupations et le conflit de la
+//  règle 15 est TOUJOURS signalé ; le second paiement du même mois (« Rest »,
+//  100 €, le monde de la recette) reste un second paiement ; un montant, un
+//  jour ou une note qui diffèrent font trois paiements.
+//
+//  ET CE QUE JE DÉCLARE : deux paiements STRICTEMENT identiques — même mois,
+//  même montant, même jour, même note — deviennent un seul. Si un tel doublon
+//  devait un jour être un ACTE VRAI, la maison a déjà sa place pour le dire,
+//  et ce n'est pas la porte : le code `D3`/`D5` de la colonne du contrôle,
+//  « un second clic est une seconde sortie réelle, qui doit sa ligne »
+//  (`scripts/v10/lauf4/banc/pruefer.mjs:529`). Une porte ne décide pas ce
+//  qu'un geste SIGNIFIE ; le registre le dit.
+//
+//  PLACÉES ICI, APRÈS LA FIN DU FICHIER : la plus haute ligne de
+//  `unterkunft/repository.js` citée par un instrument est la 2222. Des corps
+//  neufs posés après elle ne déplacent AUCUNE citation, et les deux gardes
+//  sont écrites SUR les lignes qui existaient déjà. Les déclarations de
+//  fonction remontent (hoisting) : les portes les voient.
+// ============================================================
+/** La même occupation : le même homme, le même lit, les mêmes bornes. */
+function gleicheBelegung(a, b) {
+  if (!a || !b) return false;
+  const n = (v) => clean(v == null ? "" : String(v));
+  return n(a.maId) === n(b.maId) && n(a.name) === n(b.name)
+    && n(a.von) === n(b.von) && n(a.bis) === n(b.bis) && n(a.bett) === n(b.bett);
+}
+/** Le même encaissement : le même mois, le même montant, le même jour, la
+ *  même note. Le montant se compare en NOMBRE — « 350 » et 350 sont un seul
+ *  loyer, et c'est l'écran qui envoie l'un ou l'autre. */
+function gleicheZahlung(a, b) {
+  if (!a || !b) return false;
+  const n = (v) => clean(v == null ? "" : String(v));
+  return n(a.monat) === n(b.monat) && (+a.betrag || 0) === (+b.betrag || 0)
+    && n(a.bezahltAm) === n(b.bezahltAm) && n(a.notiz) === n(b.notiz);
+}
