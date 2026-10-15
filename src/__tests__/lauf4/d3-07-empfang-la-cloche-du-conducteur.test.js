@@ -159,3 +159,98 @@ describe("③ le lecteur du banc regarde la cloche d'un autre homme", () => {
     expect(g[0]).toMatchObject({ an: "ma:{fahrer.maId}", typ: TYP, konto: "p-vt2609-m14" });
   });
 });
+
+// ------------------------------------------------------------
+//  ④ LA CONDITION QUI SÉPARE LES 21 DES 19 — ET ELLE EST UNE SEULE
+//
+//  Tâche nommée par la coordination : « trouve la condition qui sépare les 21
+//  des 19 AILLEURS que sur `empfangBestaetigen` ». Relevé : sept avis
+//  CONDITIONNELS dans ce module, zéro dans `material` (il n'en porte aucun).
+//  Le critère appliqué à chacun — **une condition sur un avis est une
+//  DÉCISION quand la maison dit pourquoi ET que les portes sœurs font pareil ;
+//  il en manque une ? c'est un défaut** — les range tous du même côté, et pour
+//  une seule raison, qui est celle d'`empfangBestaetigen` :
+//
+//      L'AVIS VA À CELUI QUI DOIT AGIR. QUAND PERSONNE N'A À AGIR,
+//      IL N'Y A PERSONNE À PRÉVENIR.
+//
+//    · l.612 / l.616 (`meldeTeilnehmer`) — `if (fg.fahrer.maId)` et
+//      `if (m.maId)` : une personne SANS COMPTE n'a pas de cloche où sonner.
+//      Raison dite dans l'en-tête de la fabrique (« le conducteur, chaque
+//      passager, l'Einsatzleitung, le Fuhrpark — personne d'autre, §21 ») et
+//      les deux branches sont identiques : sœurs unanimes. Et la maison DIT
+//      ce cas à voix haute ailleurs — `meldeBelegungOhneKonto` chez
+//      Unterkunft existe précisément pour annoncer « cette personne n'a PAS
+//      été prévenue ».
+//    · l.627 et l.1332 — `if (fg.fahrzeugId !== "privat")` et
+//      `if (p.typ === "fahrzeug_problem")` : seul un VRAI véhicule, et seul
+//      un problème DE véhicule, concernent le Fuhrpark. Raison dite au même
+//      endroit (§21), et la boucle sœur juste au-dessus envoie, elle, sans
+//      condition aux destinataires qui sont toujours concernés.
+//    · l.1162 (`empfangBestaetigen`) — le conducteur qui confirme sa propre
+//      venue n'a personne à prévenir. C'est le cas que M4 a trouvé.
+//    · l.1340 — §14 cité en clair : « les passagers d'un conducteur tombé
+//      l'apprennent tout de suite ».
+//    · l.1007 (`mitarbeiterEntfernt`) — `if (alsFahrer)`. **C'est le seul des
+//      sept dont la raison n'était PAS écrite**, et c'est donc le seul que le
+//      critère laissait en suspens. Mesuré : les sœurs tranchent, et elles
+//      tranchent POUR la porte — `einsteigen` et `aussteigen`, les portes
+//      ordinaires par lesquelles un passager monte et descend, n'émettent
+//      AUCUN avis, elles ne font que tracer. Un passager retiré fait donc
+//      exactement ce que font ses sœurs ; seul un conducteur retiré laisse une
+//      Fahrt SANS personne pour la conduire, et là quelqu'un doit agir. Ce
+//      qui manquait était la PHRASE, et elle est désormais écrite en bas de
+//      `fahrgemeinschaft/repository.js` — pas une seconde cloche.
+//
+//  AUCUN DÉFAUT DANS CES SIX-LÀ, donc, et la septième était déjà jugée. Le
+//  critère n'est pas un laissez-passer : il a été appliqué dans les deux sens,
+//  et c'est la mesure des sœurs qui décide, jamais le ton du commentaire.
+// ------------------------------------------------------------
+describe("④ les avis conditionnels du module : la condition est une décision", () => {
+  const SRC = readFileSync(new URL("../../modules/fahrgemeinschaft/repository.js", import.meta.url), "utf8");
+  const z = SRC.split("\n");
+  const ligne = (n) => z[n - 1];
+
+  it("les sept avis conditionnels sont bien là où ce banc les a relevés", () => {
+    expect(ligne(612)).toContain('await melde({ an: "ma:" + fg.fahrer.maId');
+    expect(ligne(616)).toContain("if (m.maId) await melde(");
+    expect(ligne(627)).toContain('an: "dispo:fuhrpark"');
+    expect(ligne(1007)).toContain("await melde({ id: `fg-fahrer-fehlt:${maId}`");
+    expect(ligne(1162)).toContain("await melde({ id: `fg-empfang:${id}:${wer}`");
+    expect(ligne(1332)).toContain('an: "dispo:fuhrpark"');
+    expect(ligne(1340)).toContain("if (m.maId) await melde({ id: `fg-ausfall:");
+  });
+
+  it("LA MESURE QUI DÉCIDE l.1007 : les portes ordinaires du passager ne sonnent PAS", () => {
+    // `einsteigen` et `aussteigen` : un passager monte, un passager descend —
+    // la maison trace et ne sonne personne.
+    for (const nom of ["einsteigen", "aussteigen"]) {
+      const i = z.findIndex((l) => l.includes(`async ${nom}(`));
+      expect(i, `${nom} introuvable`).toBeGreaterThan(0);
+      let t = 0, ouvert = false; const corps = [];
+      for (let j = i; j < z.length; j++) {
+        corps.push(z[j]);
+        for (const c of z[j]) { if (c === "{") { t++; ouvert = true; } else if (c === "}") t--; }
+        if (ouvert && t <= 0) break;
+      }
+      const texte = corps.join("\n");
+      expect(texte, `${nom} : il trace`).toContain("await logEreignis({");
+      expect(texte, `${nom} : il ne sonne personne`).not.toMatch(/await melde\(/);
+    }
+  });
+
+  it("et la phrase qui manquait à l.1007 est écrite — sans seconde cloche", () => {
+    expect(SRC).toContain("L'AVIS VA À CELUI QUI DOIT AGIR");
+    // Une seule cloche dans cette porte, et c'est toujours la même.
+    const debut = z.findIndex((l, k) => k > 950 && l.includes("async mitarbeiterEntfernt("));
+    expect(debut).toBeGreaterThan(0);
+    const corps = z.slice(debut, debut + 80).join("\n");
+    expect(corps.match(/await melde\(/g) || []).toHaveLength(1);
+  });
+
+  it("`material` ne porte AUCUN avis conditionnel : rien à trancher là", () => {
+    const mat = readFileSync(new URL("../../modules/material/repository.js", import.meta.url), "utf8");
+    expect(mat).toContain("const materialMelden =");
+    expect(mat).not.toMatch(/if\s*\([^)]*\)\s*await\s+materialMelden\(/);
+  });
+});

@@ -1533,3 +1533,49 @@ function pruefeKollision(alle, fg, ausserId) {
   if (kollision)
     throw new Error(`Schon in einer bestätigten Fahrgemeinschaft am ${fg.datum} (${kollision.baustelle}) — erst dort austragen.`);
 }
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — LA PHRASE QUI MANQUAIT À UN AVIS
+ *  CONDITIONNEL, ET LA RÈGLE QUI LES RANGE TOUS LES SEPT.
+ *
+ *  Tâche nommée par la coordination : trouver la condition qui sépare les
+ *  gestes où un avis part de ceux où il ne part pas, ailleurs que sur
+ *  `empfangBestaetigen`. Relevé dans ce fichier : SEPT avis conditionnels
+ *  (l.612, 616, 627, 1007, 1162, 1332, 1340) ; aucun dans `material`.
+ *
+ *  LE CRITÈRE (M4, resserré par la coordination) : une condition sur un avis
+ *  est une DÉCISION quand la maison dit pourquoi ET que les portes sœurs font
+ *  pareil ; il en manque une ? c'est un défaut. Appliqué aux sept, il les
+ *  range tous du même côté, et pour UNE SEULE raison — celle que M4 a trouvée
+ *  sur `empfangBestaetigen` :
+ *
+ *      L'AVIS VA À CELUI QUI DOIT AGIR. QUAND PERSONNE N'A À AGIR, IL N'Y A
+ *      PERSONNE À PRÉVENIR.
+ *
+ *  Six des sept portaient déjà leur raison : §21 pour la fabrique
+ *  `meldeTeilnehmer` (« le conducteur, chaque passager, l'Einsatzleitung, le
+ *  Fuhrpark — personne d'autre »), §14 pour les passagers d'un conducteur
+ *  tombé, et le commentaire de `empfangBestaetigen` pour le conducteur qui se
+ *  confirme lui-même.
+ *
+ *  LA SEPTIÈME EST `if (alsFahrer)` DANS `mitarbeiterEntfernt` (l.1007), ET
+ *  SA RAISON N'ÉTAIT PAS ÉCRITE. La voici, mesurée plutôt que supposée :
+ *  `einsteigen` et `aussteigen` — les portes ORDINAIRES par lesquelles un
+ *  passager monte et descend — n'émettent AUCUN avis ; elles tracent, et
+ *  c'est tout. Un passager RETIRÉ fait donc exactement ce que font ses deux
+ *  sœurs : la Fahrt garde son conducteur, elle roule, personne n'a à agir.
+ *  Un CONDUCTEUR retiré laisse une Fahrt sans personne pour la conduire, et
+ *  là l'Einsatzleitung doit en trouver un autre — c'est elle qui agit, c'est
+ *  elle qu'on sonne. Le journal, lui, garde les DEUX cas sans condition
+ *  (`nachher: warFahrer ? "Fahrer fehlt" : null`), parce qu'un journal garde
+ *  chaque acte (n°158) tandis qu'une cloche appelle quelqu'un.
+ *
+ *  CE QUI N'A DONC PAS ÉTÉ POSÉ ICI : une seconde cloche. Ce qui manquait
+ *  était la phrase, pas l'avis — et une clause du banc
+ *  `d3-07-empfang-la-cloche-du-conducteur.test.js` tient qu'il n'y a toujours
+ *  qu'UN seul `melde` dans cette porte.
+ *
+ *  Le bloc est en bas du fichier parce que les fiches du Gate Sweep citent ce
+ *  fichier à cent dix-sept endroits, dont la l.1007 elle-même : une ligne de
+ *  plus ferait mentir les citations sans rien changer au code.
+ * ============================================================ */

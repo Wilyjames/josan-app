@@ -86,7 +86,7 @@ const _anschlaegeRepositoryRoh = {
     const alle = [...((store && store.items) || []), a];
     const items = alle.slice(-MAX);
     const neu = { ...store, items };
-    await sSet(ANSCHLAEGE_KEY, neu);
+    await sSet(ANSCHLAEGE_KEY, neu); await logEreignis(anschlagErstelltSpur(a, von, vonRolle));
     // R16 A10 (02.09.2026, agents) — « LA RÉTENTION ÉVINÇAIT UNE ANNONCE ET
     // ABANDONNAIT SES QUITTANCES ». `.slice(-MAX)` coupait la tête de la liste
     // sans toucher aux lectures et sans un mot : les signatures « gelesen und
@@ -427,4 +427,55 @@ export function seedeDemoAnschlaege() {
   sSet(ANSCHLAEGE_KEY, neu);
   invalidate();
   return neu;
+}
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — PUBLIER UN AUSHANG ÉTAIT LE SEUL ACTE DE CE
+ *  FICHIER QUI NE LAISSAIT AUCUNE TRACE.
+ *
+ *  MESURÉ (banc `d3-09-anschlag-la-creation-sans-trace.test.js`). Le corps de
+ *  `erstellen` ne contenait qu'UN SEUL `logEreignis`, et il est SOUS GARDE :
+ *  il journalise l'ÉVICTION des vieux Aushänge quand `MAX` est atteinte
+ *  (`aktion: "verdraengt"`). La PUBLICATION, elle, n'écrivait rien.
+ *
+ *  LE CRITÈRE QUI TRANCHE (M4, resserré par la coordination) : une condition
+ *  sur une trace est une DÉCISION quand la maison dit pourquoi ET que les
+ *  portes sœurs font pareil. Il en manque une ? C'est un défaut. ICI LES DEUX
+ *  MANQUAIENT :
+ *    · aucune raison dite nulle part pour que la publication se taise — la
+ *      ligne `verdraengt`, elle, a la sienne, écrite juste au-dessus ;
+ *    · les TROIS sœurs du même fichier écrivent leur ligne SANS condition —
+ *      `aendern`, `lesungZuruecknehmen`, `loeschen`. La maison journalise
+ *      bien ses actes d'Aushang ; la création était la seule exception, et
+ *      son propre fichier est le témoin.
+ *
+ *  ET CE N'EST PAS UN ACTE ANODIN. Publier un Aushang RÉCLAME UNE
+ *  LESEBESTÄTIGUNG À TOUTE LA MAISON — ce fichier le dit lui-même, plus haut :
+ *  républier après une faute de virgule coûtait « soixante-neuf accusés de
+ *  lecture à refaire ». L'acte qui déclenche soixante-neuf signatures ne
+ *  laissait aucune trace, quand le retrait d'UNE SEULE de ces signatures en
+ *  laisse une (`lesung_zurueckgenommen`). Doctrine n°158 : kein Akt ohne Spur.
+ *
+ *  CE QUI N'A PAS CHANGÉ, et trois clauses du banc le tiennent : la ligne
+ *  `verdraengt` RESTE conditionnelle (elle a sa raison, et une éviction qui
+ *  n'a pas eu lieu n'a rien à raconter) ; le refus du vide (`leer: true`)
+ *  n'écrit rien, car rien n'a été écrit, donc il n'y a pas d'acte ; et le
+ *  refus de droit reste premier.
+ *
+ *  POUR L'INSTRUMENT : la fiche de cette porte attend aujourd'hui
+ *  `aktion: "verdraengt"` au `:106` — c'est-à-dire la seule ligne qu'elle
+ *  trouvait, qui est la conditionnelle. Son attendu devient
+ *  `anschlag_erstellt`. `scripts/v10/lauf4/kontrollen.mjs` est le fichier du
+ *  lot K4 : ce lot mesure et nomme, il n'y écrit pas.
+ *
+ *  La ligne entre EN LIGNE et son objet se fabrique ici, après la dernière
+ *  ligne citée : les fiches du Gate Sweep citent ce fichier à vingt endroits,
+ *  et une ligne de plus avant l'un d'eux ferait mentir la citation sans rien
+ *  changer au code.
+ * ============================================================ */
+function anschlagErstelltSpur(a, von, vonRolle) {
+  return { domaene: "anschlaege", aktion: "anschlag_erstellt", akteur: von || null,
+    rolle: vonRolle || null, ref: a.id, nachher: a.titel || null,
+    details: { zielgruppe: a.zielgruppe || null, gueltigBis: a.gueltigBis || null,
+      anhang: a.dateiName || null, lesebestaetigungFaellig: true } };
 }
