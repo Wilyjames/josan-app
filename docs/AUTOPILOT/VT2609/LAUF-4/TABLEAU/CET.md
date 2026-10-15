@@ -1536,3 +1536,68 @@ Elle est à moi, elle est nommée, et elle ne part dans aucun paquet.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 09:40 | **RENDU `l4c-cet`** | **Les listes NOMMÉES corrigent mon propre total : 321 à distribuer, pas 340** (`S1 99 · S2 106 · S3 116`, 0 orphelin) — 19 portes sans gabarit n'ont aucun geste en faute, et 12 portes servies sont encore fautives et reviennent au catalogue, donc à moi. `GABARITS-EN-REVUE/LISTES-PAR-FENETRE.md` versée, rendue par `_outils/listes-par-fenetre.mjs`. **Un total qu'on ne peut pas nommer ligne par ligne n'est pas distribuable.** |
+
+## TRENTE-HUIT REFUS QUI PASSENT PARCE QU'UN CHAMP EST ABSENT D'UNE BOÎTE FERMÉE
+
+Parti traquer un défaut, j'en ai trouvé un autre, plus grave, et **j'ai dû annuler ma propre
+correction en route**. Les deux valent d'être écrits dans cet ordre.
+
+### Ce que j'ai cru trouver, corrigé, mesuré +3 — et annulé
+
+`schreibt()` tient qu'un `klick` marqué `nav` **n'écrit pas** (`schritte.mjs:130-131`), le jeu à blanc
+**joue** tout pas qui n'écrit pas et s'arrête au premier qui écrit (`spielen.mjs:284-291`), et
+`ankerAusSchritten` (`:228-233`) ne retient que les pas qui écrivent — donc un gabarit dont le seul
+clic est marqué `nav` **n'a aucune ancre d'action** et tous les gestes de REFUS de sa porte restent
+fautifs. Deux gabarits étaient dans ce cas. J'ai retiré leur `nav`, mesuré **+3 jouables, 0
+régression**, et j'allais pousser.
+
+**Puis j'ai ouvert l'app, et mon correctif tombait.** `bestLiefern` (`VerwaltungBereich.jsx:2523-2526`)
+ouvre une `frage()` **avant** d'écrire : le clic n'écrit pas, et `nav: true` **disait vrai**. Pire, mon
+« +3 » se serait payé au banc : `verbotSpielen` clique l'ancre d'action **une seule fois**
+(`spielen.mjs:410`) quand le geste n'a pas de pas propres, et ne lit que les toasts `err`/`warn` et les
+ancres `-refus` (`seite.mjs:716-722`) — **une boîte de question n'est ni l'un ni l'autre** — donc
+`uiUrteil` rend « angenommen » (`verbot.mjs:125`) et `verbotVerdikt` rend **FAIL classe B**,
+« l'interface laisse jouer l'action interdite » (`:141`). **J'aurais transformé trois fautes honnêtes en
+trois rouges de banc, et gonflé le thermomètre de 3 au passage.** Annulé : catalogue **155**, jouables
+**4057**, inchangés.
+
+### Ce que la même lecture a révélé, et c'est 38 verts qui ne prouvent rien
+
+L'ancre d'action d'un gabarit est celle du **dernier** pas qui écrit. Quand un
+`fuelle ".frage-box .frage-voll"` suit le clic — l'idiome de **neuf** gabarits du catalogue — **c'est le
+CHAMP DE LA BOÎTE qui devient l'ancre d'action.** `verbotSpielen` la cherche **sans jamais ouvrir la
+boîte**, ne la trouve pas, et `uiUrteil` rend « aktion-fehlt » → `verweigert: true` (`verbot.mjs:118`),
+donc **PASS** : « refusé par l'interface ».
+
+**Le refus passe parce que le champ d'une boîte fermée est absent, pas parce que la porte refuse.**
+
+| | |
+|---|---|
+| portes concernées | **9** (`bueroRepository.konditionEntfernen`, `fuhrparkRepository.ereignisLoeschen`, `.kfzKostenLoeschen`, `notationRepository.stellungnahmeLoeschen`, `verwaltungRepository.psaArtikelLoeschen`, `.psaBestellungLoeschen`, `.uebertragVerfallAufheben`, `.urlaubVorlageEntfernen`, `zeitbefundRepository.korrigieren`) |
+| gestes de refus dessus | **38** |
+| dont la **base** est aussi essayée (WRONG ACTOR ou `eingabe.basis`) | 27 — le verdict garde une moitié vraie, mais **sa moitié interface ne prouve rien** |
+| dont **l'interface est la SEULE preuve** (`basisNoetig: false`, `verbot.mjs:133-135` : motif manquant, mois clos, version périmée) | **11 — entièrement verts pour rien** |
+
+Les onze : `konditionEntfernen` gf\|veraltet et lohn\|monat-zu · `uebertragVerfallAufheben` gf\|veraltet
+et verwaltung\|monat-zu · `urlaubVorlageEntfernen` verwaltung\|ohne-grund · `korrigieren` lohn\|ohne-g0
+et lohn\|monat-zu · `ereignisLoeschen` fuhrpark\|monat-zu · `kfzKostenLoeschen` fuhrpark\|monat-zu et
+fuhrpark\|kfzkosten-loeschen-refus · `psaBestellungLoeschen` verwaltung\|monat-zu.
+
+**ET LE CATALOGUE NE PEUT PAS LE RÉPARER, J'AI VÉRIFIÉ LES DEUX CÔTÉS.** Si l'ancre d'action est le
+CHAMP de la boîte → PASS pour rien (ci-dessus). Si c'est le BOUTON → le clic ouvre la question, aucun
+refus ne s'affiche, `angenommen` → **FAIL classe B**. Les deux issues sont fausses, donc **le défaut
+n'est pas dans la forme du gabarit** : il est dans `verbotSpielen`, qui ne répond pas la boîte. La
+maison écrit elle-même la règle qui manque — « une question ouverte **se répond** par `bestaetige`,
+elle ne se ferme pas » (`seite.mjs:842-859`) — et `verbotSpielen` est le seul endroit qui ne l'applique
+pas. **Réparation : répondre la `.frage-box` ouverte avant de juger** (ou doter ces gestes de pas
+propres). **Routé, pas décidé : ce n'est pas mon fichier.**
+
+Instrument versé : `_outils/nav-qui-ecrit.mjs`, qui rend les deux familles et le bilan 38 / 7. **Et je
+publie son échec avec lui** : sa première version ouvrait l'app pour suivre le `onClick` de chaque
+ancre et rendait **115 « à relire » sur 117**, parce que l'écriture est presque toujours un cran plus
+bas (`onClick={() => bestLiefern(b)}`). Un outil qui classe 2 cas sur 117 ne mesure rien ; les deux
+tests gardés se lisent **dans le gabarit seul**, sans ouvrir l'app.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 10:20 | **RENDU `l4c-cet`** | **38 gestes de refus passent au banc parce que le champ d'une boîte fermée est absent, dont 11 sans aucune autre preuve** — 9 portes du catalogue, mesuré par `_outils/nav-qui-ecrit.mjs` (versé). L'ancre d'action tombe sur `.frage-box .frage-voll`, `verbotSpielen` ne l'ouvre jamais, `uiUrteil` rend « aktion-fehlt » donc PASS (`verbot.mjs:118`). **Le catalogue ne peut pas le réparer** : l'autre forme (viser le bouton) donne FAIL classe B (`:141`) puisque la question n'affiche aucun refus. Réparation chez la maison — répondre la `.frage-box` avant de juger, la règle existe déjà (`seite.mjs:842-859`). **ET J'AI ANNULÉ MA PROPRE CORRECTION** : retirer `nav` de deux gabarits rendait +3 jouables / 0 régression, mais `bestLiefern` (`VerwaltungBereich.jsx:2523`) ouvre une `frage()` avant d'écrire — `nav` disait vrai, et mes +3 auraient été 3 rouges de banc. Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
