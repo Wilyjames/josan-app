@@ -441,3 +441,45 @@ touche **le thermomètre et toute porte de phase**. C'est le « faux vert » que
 interdit : personne ne vérifie un vert, et un thermomètre qui surestime est plus dangereux
 qu'un pessimiste. **Aucune porte de phase ne devrait se déclarer verte avant correction.**
 Correctif d'instrument chez K2, après sa course.
+
+---
+
+## Ajout du 15.10.2026, 04 h 45 — socle `c925412a2` (train 81)
+
+### R16 · `leser-anker-poser.test.js` ⑫ et ⑰ — classe **I** — **K7** — OUVERT
+
+**Les quatrième et cinquième témoins asséchés par un progrès, et les deux rougissent
+PARCE QUE `l4c-anc1` A RÉUSSI.** Vérifié à la source plutôt que repris :
+
+```
+⑫ les vraies tables : les composants partagés sortent, et l'identité cuite est vue
+   AssertionError: RueckwegKnopf n'est plus vu comme partagé: expected undefined to be truthy
+⑰ les vraies tables : les trois paquets sont DISJOINTS et couvrent les 53 fichiers / 108 endroits
+   AssertionError: expected [ …(4) ] to deeply equal [ …(2) ]
+```
+
+⑫ cherche `RueckwegKnopf` parmi les composants partagés : **ANC1 les a fermés, il n'y est
+plus**. ⑰ attend quatre fichiers dans `ANC1_EN_TETE` : **ANC1 en a fini deux, il en reste
+deux**. Dans les deux cas le témoin mesure un état de départ que le travail a dépassé.
+
+**C'est la même famille que R10 (④ de K9), R11 (⑯ de K7) et R14 (⑫ de `leser-anker`).**
+Cinq fois cette nuit, un progrès réel a vidé la fixture d'un témoin. **La méthode de
+correction est maintenant écrite trois fois** : changer le **sujet** du cas pour ce qui
+survit (K7 sur ⑯, K7 sur ⑫/⑬), ou poser un **invariant** vert dans les deux états (K9 sur
+④). Un littéral neuf ne vaut pas : il rougira l'autre train.
+
+**Propriétaire K7**, seul écrivain de `leser-anker-poser.test.js`. **Ce sont les deux
+seules choses qui retiennent ANC1**, propre partout ailleurs.
+
+### Ce qui est mesuré en plus, et qui n'est PAS un rouge
+
+- **`kontrollen-motif.test.js` plantait en suite et passait seul**, sur l'ancien socle
+  `18a7ba85a` avec K9+CET+D2+K7 (`TypeError: Cannot read properties of undefined (reading
+  'verhalten')`, `kontrollen.mjs:664`). **Remesuré sur le socle `c925412a2` : le socle nu
+  est entièrement vert**, 1 281 essais, 103 fichiers. Le cas ne se reproduit plus et aucun
+  lot n'est à mettre en cause. **Inscrit ici pour mémoire** : si un banc replante en suite
+  tout en passant seul, c'est une interaction entre bancs, jamais un défaut de lot — à
+  vérifier avant d'accuser qui que ce soit.
+- **`TZ=Europe/Berlin` est posé pour toute la session par `.claude/hooks/session-start.sh`
+  (ligne 27)**, et `node` le voit (`GMT+0200`). Les mesures d'A2 portent donc déjà le bon
+  fuseau, celui sans lequel cinq fichiers voisins rougissent pour rien.
