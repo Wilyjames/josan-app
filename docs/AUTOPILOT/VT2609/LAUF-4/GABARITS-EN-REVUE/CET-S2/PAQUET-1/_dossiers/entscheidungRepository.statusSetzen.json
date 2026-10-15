@@ -1,0 +1,260 @@
+{
+ "tor": "entscheidungRepository.statusSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.statusSetzen (src/modules/statistik/entscheidungen.js:110)",
+ "gestenSansRecette": 15,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "status": 7,
+  "akteur": 7,
+  "notiz": 7,
+  "basis": 11,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: rentab",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "statistiker: rentab",
+  "gf: rentab",
+  "unterkunft: lage",
+  "lnb: lage",
+  "verwaltung: lage",
+  "statistiker: lage",
+  "qm: entscheidungen",
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "{id de la proposition posée par vorschlagen}",
+   "status": "In Prüfung",
+   "akteur": "Marco Lenz",
+   "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : un pas du cycle d'une décision (Vorgeschlagen, In Prüfung, Entschieden, In Umsetzung, Umgesetzt, Abgelehnt) avec son verlauf (entscheidungRepository.statusSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|teamleiter|ohne-g0|entscheidungRepository.statusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.statusSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|veraltet|entscheidungRepository.statusSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|teamleiter|ohne-r2|entscheidungRepository.statusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-unterkunft-refus-entscheidung#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-lnb-refus-entscheidung#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|entscheidungRepository.statusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-refus-entscheidung#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-statistiker-refus-entscheidung#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-qm-refus-entscheidung#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  },
+  {
+   "id": "2026-12-13|k10-fahrgemeinschaft-refus-entscheidung#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-projektmanager-refus-entscheidung#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-einsatzleiter-refus-entscheidung#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-entscheidung-umsetzen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-27|statistiker|funktion|teamleiter-entscheidung-umsetzen#v3",
+   "rezept": {
+    "familie": "be/teamleiter-3.mjs",
+    "anker": [
+     "teamleiter-entscheidung-umsetzen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-27",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M03",
+    "monat": "2026-11",
+    "text": "VT2609 · Entscheidungen umsetzen — un droit sans écran atteignable"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Entscheidungen umsetzen — un droit sans écran atteignable",
+   "input": "Cette commande est rendue à l'écran par WirtschaftCockpit.jsx , monté à l'intérieur de StatistikBereich , routé uniquement sous les vues [\"statzuord\"…",
+   "anker": "teamleiter-entscheidung-umsetzen",
+   "szenario": "BE|teamleiter|teamleiter-entscheidung-umsetzen"
+  }
+ ]
+}
