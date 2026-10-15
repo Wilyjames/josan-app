@@ -967,3 +967,92 @@ puis par le bas — la seule en vigueur est la dernière, en fin de page. Et
 **deux fenêtres d'un même lot ne doivent pas tourner ensemble** : la seconde
 a coûté une journée de mesures en double, et son brief était périmé de seize
 trains. Un brief qui nomme un socle doit nommer celui du jour.
+
+---
+
+# ⬛ 15.10.2026, 11 h — L'ARBITRAGE EST TOMBÉ, ET UN ROUGE QUE PERSONNE N'AVAIT MESURÉ
+
+## ① LA COUPE EST ANNULÉE, ET LE CHIFFRE PÉRIMÉ EST NOMMÉ
+COORD avait demandé de **couper une branche posable sans les « 13 bancs à rouge
+voulu »**, sur le chiffre « 52 clauses dont 26 ROUGES, EXIT=1 attendu ».
+**Mesuré : ce chiffre est celui du socle `4f70dd84c`, TRAIN 74, périmé de seize
+trains** — c'est le même qui était dans le brief d'ouverture de cette fenêtre,
+et il voyage de passation en passation. La tête rend **20 fichiers, 125 clauses,
+EXIT_NU=0**. **Il n'y avait rien à couper, et couper aurait jeté les quatre
+correctifs d'argent** (① 600→300 €, ⑤ 500→250 €, ⑦ 240→120 €, ⑨ 900→450 €) —
+plus que les deux que la coupe prétendait protéger. COORD a reconnu la faute et
+annulé : **« NE COUPE RIEN »**.
+
+> **LA FORME, telle que COORD l'a écrite, et elle vaut pour tout le LAUF :**
+> *un chiffre daté qui perd sa date devient un chiffre faux, et il voyage plus
+> facilement qu'un chiffre juste parce qu'il ALARME.*
+
+## ② L'ARBITRAGE DES CINQ PORTES — TRANCHÉ PAR COORD, À EXÉCUTER DANS CET ORDRE
+**`l4c-didem` POSE D'ABORD. D1 REBASE DESSUS ENSUITE**, et ne garde que ce que
+sa garde ajoute au-delà de celle-ci, **mesuré porte par porte**. Trois raisons,
+dont aucune ne juge la valeur des deux formes : cette tête est mesurée posable
+aujourd'hui et porte quatre correctifs d'argent ; nos hunks sont la plage la
+plus large (431-465, 801-861) et ceux de D1 tombent dedans (`@@ -436`,
+`@@ -825`), donc rebaser le plus petit sur le plus grand est la seule direction
+qui ne demande pas de re-dériver le plus grand ; et **personne n'arbitre dans
+les fichiers d'un autre** — c'est D1 qui décide ce qui survit chez lui.
+**Précision de COORD à retenir : deux verrous qui coexistent SANS conflit de
+texte ne sont pas un défaut. C'est le CONFLIT DE TEXTE qui est le problème, et
+il se résout par l'ORDRE, pas par une suppression.**
+
+## ⚠ ③ ET VOICI LE ROUGE QUE NI COORD NI MOI N'AVIONS MESURÉ — 5 CLAUSES, ET C'EST MA BRANCHE QUI LES FAIT
+
+**MON « EXIT_NU=0 » ÉTAIT VRAI POUR SA PORTÉE, ET SA PORTÉE N'ÉTAIT PAS TOUT.**
+Elle couvrait `src/__tests__/lauf4/didem-`, les 2 fichiers d'essai que la
+branche modifie, et les 2 portes de la phase A. **Élargie à TOUT
+`src/__tests__/lauf4` + 14 modules : 3 fichiers en échec, 5 clauses.**
+
+| instrument | clauses rouges | premier rouge (bissection) | propriétaire |
+|---|---|---|---|
+| `lauf4/liens.test.js` | 2 | non bissecté — **je ne l'affirme pas** | COORD |
+| `lauf4/kontrollen.test.js` | ① et ⑦ | **`0c0438711`** — le PREMIER correctif de source du lot | K4 |
+| `lauf4/profile.test.js` | ⑦ (51 entrées) | **`1e213f485`** | à nommer |
+
+**ET C'EST BIEN CETTE BRANCHE QUI LES FAIT, mesuré dans un worktree sur le
+socle NU `2e0f72388`** : les trois y sont **VERTS** (8, 11 et 8 essais,
+EXIT_NU=0 chacun) et **ROUGES** sur la tête. Avec les bancs SEULS
+(`5f4fdd0f9`, aucun correctif de source) : **16 essais, EXIT_NU=0**.
+
+### LA CAUSE, LUE DANS L'INSTRUMENT — ET CE N'EST PAS UNE RÉGRESSION DE DROITS
+`profile.test.js:87` fait :
+```js
+const txt = zeilen(t.datei).slice(wa.zeile - 1, wa.zeile + 40).join("\n");
+```
+**une FENÊTRE DE 40 LIGNES ouverte à un numéro de ligne du registre.** Insère
+des lignes dans un repository cité, la fenêtre perd le `torWache(` du refus, et
+le balayage conclut « refus attendu, mais X est **ouvert à qm** » — **51 entrées
+d'un coup, pour zéro droit modifié**. Même famille que `kontrollen` ⑦ :
+« motif absent de `src/modules/anschlaege/repository.js:148` ». Et `1e213f485`
+ne touche `App.jsx` que pour AJOUTER des clefs d'émetteur : **aucune ligne de
+droit** (diff relu ligne à ligne, pas supposé).
+
+> **C'EST DONC LE GLISSEMENT, ET IL EST SYSTÉMIQUE : toute branche qui insère
+> des lignes dans un repository cité rend ces trois instruments rouges.** Ça ne
+> se corrige pas en écrivant les gardes autrement, et **surtout pas en
+> desserrant une clause** — une clause desserrée pour faire monter une branche
+> est ce que cette campagne a payé le plus cher.
+
+### LE REMÈDE, ET IL N'EST PAS CHEZ MOI
+C'est exactement le TROISIÈME état que Wilfrid exige sous « 0 FAILS PARTOUT » :
+**fausse accusation avec l'INSTRUMENT CORRIGÉ, pas seulement nommé.** Re-caler
+les registres par la chaîne du **§5 point 3**, `recale-un-passage.mjs`, UN
+passage par (fichier, base). `kontrollen.mjs` est le fichier de **K4** ;
+`liens.mjs` est à **COORD** ; les tables sont des **artefacts FABRIQUÉS qui
+naissent à la pose**. **D-IDEM n'y a pas touché et n'y touche pas.**
+
+Entrée du re-calage, relevée par la première fenêtre — **+173 lignes dans
+10 fichiers** (fuhrpark +28, verwaltung +26, anschlaege +23, bestaetigung +17,
+lohn/buero +15, notation +14, koordination +13, material +13, statistik +13,
+ln +11). **Ces chiffres sont d'AVANT les trois derniers correctifs : ils sont à
+RECOMPTER sur la tête, pas à recopier** — c'est précisément l'erreur que le §①
+de cette section vient de payer.
+
+**CONCLUSION, SANS L'ARRONDIR** : les 22 correctifs et les 20 bancs sont verts
+et le restent ; la branche est posable **dès que les trois instruments sont
+re-calés**, et sous « 0 FAILS PARTOUT » elle ne l'est **pas avant**. J'attends
+le mot de COORD sur qui porte le re-calage, et je ne bouge pas d'ici là.
