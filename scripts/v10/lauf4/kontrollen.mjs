@@ -856,7 +856,14 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       } else if (f.glocke.filter((x) => x.an && !x.keine).length) {
         const echte = f.glocke.filter((x) => x.an && !x.keine);
         im.push(pruefung(t, "NOTIFICATION", { ergebnis: "ok", an: echte.map((x) => x.an) }));
-        for (const gl of echte) lesen.push({ profil: gl.profil, ...(gl.konto ? { konto: gl.konto } : {}), schirm: "glocke", anker: "glocke", wert: gl.typ || gl.an, ...(gl.bedingung ? { bedingung: glatt(gl.bedingung) } : {}) });
+        // 15.10.2026 (D3, commission COORD ⑤, empfangBestaetigen) : la cloche
+        // d'un konto précis (gl.konto, "p-vt2609-mNN") se relit par `zielVon`
+        // (banc/leser.mjs:105), qui devine le maId depuis l'eingabe — et
+        // devine mal quand l'eingabe niche la personne sous une clef que
+        // zielVon ne connaît pas (ex. `person.maId`, ici). `l.ref` (même
+        // ligne 106) prime sur l'eingabe entière : le donner en clair, quand
+        // on connaît déjà le konto, évite toute redérivation côté banc.
+        for (const gl of echte) lesen.push({ profil: gl.profil, ...(gl.konto ? { konto: gl.konto } : {}), ...(gl.profil === "mitarbeiter" && gl.konto ? { ref: { maId: gl.konto.replace(/^p-vt2609-/, "") } } : {}), schirm: "glocke", anker: "glocke", wert: gl.typ || gl.an, ...(gl.bedingung ? { bedingung: glatt(gl.bedingung) } : {}) });
       } else {
         // le vert du Gate Sweep cite une ligne qui n'envoie aucun avis : l'essai dit ce que la source fait
         bericht.sweepIrrtum.push({ porte: t.porte, kontrolle: "NOTIFICATION", lecture: "aucun destinataire dans la source", zeile: `${t.datei}:${K["NOTIFICATION"].zeile}` });

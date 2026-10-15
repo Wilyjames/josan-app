@@ -3860,6 +3860,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_anfrage"
@@ -4552,6 +4555,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_panne",
@@ -4560,6 +4566,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fz_panne",
@@ -6420,6 +6429,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_aufrechnung"
@@ -6747,6 +6759,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_korrektur"
@@ -7103,6 +7118,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_nachricht"
@@ -7435,6 +7453,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_lohnabzug"
@@ -7783,6 +7804,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_rueckzahlung"
@@ -8133,6 +8157,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_rueckzahlung"
@@ -14690,6 +14717,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "stellungnahme_entschieden"
@@ -15354,6 +15384,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "stellungnahme_offen"
@@ -15361,6 +15394,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "stellungnahme_offen"
@@ -21312,6 +21348,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterkunft_zugewiesen"
@@ -22015,6 +22054,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m11",
+     "ref": {
+      "maId": "m11"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterkunft_beendet"
@@ -33243,6 +33285,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_bewegung_storno"
@@ -33594,6 +33639,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_lohnabzug"
@@ -33813,6 +33861,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_korrektur"
@@ -34148,6 +34199,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "kraftstoff_rueckzahlung"
@@ -34392,6 +34446,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m13",
+     "ref": {
+      "maId": "m13"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "ln_abgelehnt"
@@ -34862,6 +34919,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "ln_akzeptanz_zurueck"
@@ -35330,6 +35390,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "ln_entkoppelt"
@@ -39307,6 +39370,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m11",
+     "ref": {
+      "maId": "m11"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "unterkunft_zugewiesen"

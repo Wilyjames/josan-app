@@ -57,6 +57,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_umgesetzt"
@@ -64,6 +67,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_umgesetzt"
@@ -395,6 +401,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_abgezogen"
@@ -1100,6 +1109,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -1107,6 +1119,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m05",
+     "ref": {
+      "maId": "m05"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -3853,6 +3868,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "nachweis_erzeugt"
@@ -5165,6 +5183,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_rueckgabe_akzeptiert"
@@ -5575,6 +5596,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_rueckgabe_abgelehnt"
@@ -5986,6 +6010,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "material_ausgegeben"
@@ -25923,6 +25950,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m01",
+     "ref": {
+      "maId": "m01"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_abgezogen"
@@ -33011,6 +33041,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "urlaub_storniert",

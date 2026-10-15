@@ -127,6 +127,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_kollege"
@@ -1249,6 +1252,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_empfang"
@@ -3032,6 +3038,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_differenz"
@@ -3405,6 +3414,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tankbeleg_korrektur"
@@ -10314,6 +10326,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "funktionen_bestaetigt"
@@ -11312,6 +11327,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m02",
+     "ref": {
+      "maId": "m02"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "schulung_angekuendigt",
@@ -14123,6 +14141,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_kollege"
@@ -14130,6 +14151,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m10",
+     "ref": {
+      "maId": "m10"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_anfrage"
@@ -15182,6 +15206,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15189,6 +15216,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15196,6 +15226,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15663,6 +15696,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m14",
+     "ref": {
+      "maId": "m14"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15670,6 +15706,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m07",
+     "ref": {
+      "maId": "m07"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -15677,6 +15716,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m15",
+     "ref": {
+      "maId": "m15"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "fahrgemeinschaft_geaendert"
@@ -17857,6 +17899,9 @@
     {
      "profil": "mitarbeiter",
      "konto": "p-vt2609-m03",
+     "ref": {
+      "maId": "m03"
+     },
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "funktionen_bestaetigt",
