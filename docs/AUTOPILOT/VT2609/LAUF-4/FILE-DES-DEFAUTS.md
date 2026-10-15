@@ -166,12 +166,12 @@ l'application est celui-ci :
 
 | | gestes |
 |---|---|
-| gestes FAIL portant **AU MOINS UN défaut d'app** | **292** |
-| gestes FAIL n'en portant **AUCUN** | **2 287** |
+| gestes FAIL portant **AU MOINS UN défaut d'app** | **295** |
+| gestes FAIL n'en portant **AUCUN** | **2 284** |
 
-**2 287 des 2 579 gestes rouges — 89 % — tomberont sans que l'application ait
+**2 284 des 2 579 gestes rouges — 89 % — tomberont sans que l'application ait
 changé d'une ligne.** Qui citera cette chute comme un progrès de l'app la citera
-à faux. Et il reste **292 gestes** qui, eux, disent quelque chose : ce sont ceux
+à faux. Et il reste **295 gestes** qui, eux, disent quelque chose : ce sont ceux
 de la §A.
 
 > **ET CES 293 ÉTAIENT 349 LE MATIN DU 15.10.** Les 56 qui en sont sortis ne
@@ -187,16 +187,16 @@ porter plusieurs) :
 
 | classe | ce que c'est | gestes |
 |---|---|---|
-| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 249** |
+| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 246** |
 | **RIEN** | **rien à corriger** — un contrôle `NICHT_SPIELBAR` : l'exécuteur dit lui-même qu'il n'a rien pu éprouver | **1 129** |
 | **DB** | **défaut du Drehbuch** — le geste attend ce qui ne peut pas arriver | **1 011** |
-| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **292** |
+| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **295** |
 | **CONS** | **conséquence** — la lecture ne trouve rien parce que le geste n'a pas eu lieu : se corrige avec la cause du refus, jamais seule | **288** |
 | **M** | **l'objet manque au monde** (§2 : « l'objet est mis dans le monde ou dans l'outil ») | **255** |
 
 ---
 
-## A. LA PART D'APP — **292 gestes**, 326 gestes-défauts, 63 lignes
+## A. LA PART D'APP — **295 gestes**, 329 gestes-défauts, 64 lignes
 
 **Pièce à ouvrir : `BEFUNDE-M4-PART-D-APP.jsonl`.** Chaque ligne porte `chez`,
 `defaut`, `tor`, `ort`, **`gestes` ET `defauts`** — et, quand il y a lieu, `clos`.
@@ -256,6 +256,85 @@ suit entre parenthèses quand il diffère. Les deux sont dans
 | **`D-PORTE-CASSE-A-VIDE`** | **29** | appelée sans ses arguments, la porte **LÈVE une TypeError** au lieu de refuser — 9 portes (`(weeks \|\| []).flatMap is not a function`, `Cannot destructure property …`) | mesuré — **NON prouvé en production** : l'écran passe toujours un objet. Trou de robustesse d'une ligne. **Trouvaille de la seconde fenêtre M4**, reprise telle quelle |
 | **`D-RUECKWEG-INCOMPLET`** | **1** | `lnAnfrageRepository.erledigen` ne remet pas l'état d'avant (`state:lnanfragen`) | mesuré, un cas |
 | ~~**`D-MOTIF-NON-EXIGE`**~~ | **0** | ~~`bestaetigungRepository.zeileEntfernt` : sans `grund`, l'écriture passe~~ | **RAYÉ le 15.10 : PAS UN DÉFAUT.** La garde existe et elle mord (`bestaetigung/repository.js:441`) ; le contrôle ne distinguait pas EFFACER de DÉCALER. Voir §LES SIX ENTRÉES FAUSSES |
+
+### LA LOI DES DEUX COLONNES — **et la faute qu'elle a corrigée était la mienne**
+
+> **UNE CONDITION SUR UN AVIS EST UNE DÉCISION QUAND DEUX CHOSES TIENNENT
+> ENSEMBLE : LA MAISON DIT POURQUOI, ET LES PORTES SŒURS FONT PAREIL. IL EN
+> MANQUE UNE ? C'EST UN DÉFAUT.**
+
+**Ce qui tranche n'est pas la présence d'un `if`, c'est l'ACCORD entre la porte,
+sa raison et ses sœurs.** Mon premier critère — « une condition écrite dans la
+porte est une décision » — était trop court d'une colonne, et il s'est trompé sur
+un cas précis, **le mien** :
+
+**`kraftstoffRepository.belegPruefen` : j'avais classé ses 3 causes en bruit de
+registre. C'ÉTAIT FAUX.** J'avais lu `if (delta !== 0)` (`kraftstoff/repository.js:1574`)
+comme une décision de la maison — « vérifier une pièce au même montant n'a rien à
+dire à l'homme ». **D1 l'avait MESURÉ, et c'était son défaut n°1, aujourd'hui
+corrigé et vert.** Sa démonstration :
+
+- la porte met le ticket à `geprueft`, **ferme la demande**, **fixe le montant
+  qui compte** et **classe le justificatif** : il y a beaucoup à dire à l'homme,
+  même sans correction ;
+- et l'asymétrie est **interne au module** : `annehmen`, `ablehnen` et
+  `revisionAnfordern` sonnent **sans condition** ;
+- sa phrase, qui est le nom du défaut : **« la bonne nouvelle était muette, seule
+  la correction sonnait. »**
+- mesuré : correctif retiré **EXIT=1** (2 rouges), en place **EXIT=0** (8/8) ;
+  `kraftstoff` + `notifications` **EXIT=0, 1 185 essais** ; l'argent inchangé.
+
+**Ma lecture de la source était juste et ma conclusion était fausse** : le `if`
+n'était pas une décision, **c'était le défaut**. Les 3 causes reviennent en
+classe A sous `D-AVIS-MUET-SANS-RAISON`, **chez D1, marquées CLOSES** — comme
+`D-AVIS-SANS-IDENTITE` : écrites pour que le rouge d'octobre reste lisible, à
+n'ouvrir par personne.
+
+**LES DEUX COLONNES, REMPLIES POUR CHAQUE PORTE** (`outils/M4/avis-conditions.json`,
+champs `raisonEcrite` et `soeursPareil`) :
+
+| porte | la maison dit pourquoi | les sœurs font pareil | |
+|---|---|---|---|
+| `empfangBestaetigen` | **OUI** — `:1156-1160` : « CELUI QUI CONDUIT DOIT L'APPRENDRE » | **OUI** — `empfangZurueckziehen` sonne l'équipage et jamais le retirant | décision |
+| `chatRepository.senden` | **OUI** — `:708` : « LE FIL D'UNE ABTEILUNG SONNE CHEZ ELLE, ET NULLE PART AILLEURS » | **OUI** — `dispoSenden` branche de même par type de fil | décision |
+| les 4 de `nichtkonformitaeten` | **OUI** — `:848`, `if (r.meldung)` | **OUI** — **4 `meldung:` pour 14 portes** : le silence est la NORME | décision |
+| `alleDurchgefuehrt` | **OUI** — `:433-436`, et la raison **nomme** l'asymétrie | **OUI** — `setzen` sonne ligne à ligne, ce que la raison distingue | décision |
+| **`belegPruefen`** | **NON** — la condition est écrite, **aucune raison** ne l'accompagne | **NON** — trois sœurs sonnent **sans condition** | **défaut** |
+
+> **ET « AUCUN AVIS DANS LE CORPS » N'EST PAS « LA PORTE NE SONNE JAMAIS ».**
+> Une porte peut **déléguer** : `chatRepository.senden` passe à `fassadeSenden`
+> dès sa première ligne, et `belegPruefen` est citée `:2534` quand son corps est
+> à `:1536`, **mille lignes plus haut**. La délégation se suit jusqu'au corps qui
+> sonne — ou qui ne sonne pas. Les quatre lignes « aucun envoi dans le corps »
+> restent donc **ouvertes et nommées** tant que je n'ai pas suivi leurs délégués :
+> huit lignes ouvertes et nommées valent mieux que huit lignes closes sur une
+> lecture.
+
+### AUCUNE LIGNE DE CETTE FILE NE CITE PLUS UNE FAÇADE SEULE
+
+> **AUCUNE LIGNE DE LA FILE NE CITE UNE FAÇADE. ELLE CITE LES DEUX : « FAÇADE X,
+> CORPS Y ».**
+
+Mesuré par la seconde fenêtre M4, et sur **ma** file : **19 de mes 62 citations —
+30,6 %, 54 gestes-défauts — tombaient sur une façade**, `async X(a) { return
+kv.X(a); }`. Le lot qui ouvre `koordination/repository.js:1743` y lit
+`return kv.todoSpeichern(a)`, ne voit **aucune garde**, et conclut
+**honnêtement** que la porte n'en a pas. **C'est le mécanisme exact par lequel
+une file juste produit un travail faux**, et il touchait près d'un tiers de mes
+lignes. *Une mauvaise citation ne se discute pas : elle se suit.*
+
+`BEFUNDE-M4-PART-D-APP.jsonl` porte désormais, sur ces 19 lignes,
+**« façade `fichier:ligne`, corps `fichier:ligne` »** — l'outil de l'autre
+fenêtre (`outils/M4/citations-facade.mjs`, ses fonctions `corpsDe()` et
+`facadeLongue()`) est importé tel quel par `file-des-defauts.mjs`, sans être
+recopié. Le corps est retrouvé pour **les 19, dans le même fichier**, et la
+preuve qu'il trouve juste est que la file portait déjà **une** de ces
+corrections, écrite à la main : façade `fuhrpark/repository.js:1482`, corps
+`:665` — **l'outil retrouve `:665` tout seul, à la ligne exacte.**
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/citations-facade.mjs
+```
 
 ### LA FAMILLE DE L'AVIS, INSTRUITE PORTE PAR PORTE — **45 causes, et 6 seulement sont des défauts d'app**
 

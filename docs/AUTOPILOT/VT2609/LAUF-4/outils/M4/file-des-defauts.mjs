@@ -21,6 +21,18 @@
 // ============================================================
 import fs from 'node:fs';
 import path from 'node:path';
+// LA CITATION DOIT POINTER LE CORPS, PAS LA FAÇADE. Mesuré par la seconde
+// fenêtre M4 et repris ici sur ordre de COORD (15.10) : sur mes 62 citations,
+// **19 (30,6 %, 54 gestes-défauts) tombaient sur une FAÇADE** —
+// `async X(a) { return kv.X(a); }` — et le lot qui l'ouvre lit une délégation
+// d'une ligne, ne voit AUCUNE garde, et conclut honnêtement que la porte n'en a
+// pas. C'est le mécanisme exact par lequel une file juste produit un travail
+// faux. Le corps est retrouvé pour les 19, dans le même fichier.
+// `citations-facade.mjs` est l'outil de l'autre fenêtre, importé tel quel :
+// `facadeLongue` reconnaît aussi la façade de DOUZE lignes (le piège de
+// `belegPruefen`, citée :2534, corps :1536, mille lignes plus haut).
+import { corpsDe, facadeLongue } from './citations-facade.mjs';
+
 
 const RACINE = path.resolve(import.meta.dirname, '../../../../../..');
 const LAUF4 = path.join(RACINE, 'docs/AUTOPILOT/VT2609/LAUF-4');
@@ -310,6 +322,7 @@ export const DEFAUTS = {
   // ---- INSTRUITS LE 15.10.2026 SUR LE RELEVÉ DE D1, chaque ligne relue en
   //      source par M4. Ce ne sont pas des erreurs de D1 : ce sont des ENTRÉES
   //      FAUSSES DE MA FILE, et elles sortent de la part d app.
+  'D-AVIS-MUET-SANS-RAISON': { classe: 'A', chez: 'D1 · CORRIGÉ (défaut n°1 de D1, banc vert)', quoi: 'la bonne nouvelle etait muette, seule la correction sonnait : kraftstoffRepository.belegPruefen ne sonnait que `if (delta !== 0)` (kraftstoff/repository.js:1574) alors qu elle met le ticket a geprueft, FERME la demande, FIXE le montant et CLASSE le justificatif — et trois soeurs du module (annehmen, ablehnen, revisionAnfordern) sonnent SANS condition. J avais classe ce cas en bruit de registre : ma lecture de la source etait juste et ma conclusion fausse. La loi des deux colonnes (la maison dit pourquoi ET les soeurs font pareil) le tranche, et c est ce cas qui l a faite' },
   'D-PORTE-DU-NACHTRAG':  { classe: 'C',  chez: 'K4 · K2',                  quoi: 'un contrôle CLOSED MONTH posé sur une porte QUI EXIGE le mois clos : zeitbefundRepository.abrechnungNachtragen refuse quand le mois est OUVERT (if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN), zeitbefund/repository.js:802), après la garde du §5.2 et avec un motif obligatoire. Écrire dans un mois clos est son métier : c est un NACHTRAG. Posé par COORD le 15.10, vérifié à la source' },
   'D-CONTROLE-SANS-ECRITURE': { classe: 'C', chez: 'K2 · pruefer.mjs',        quoi: 'le contrôle conclut « l écriture passe » et son propre champ `geschrieben` est VIDE : il juge l absence d un refus, pas la présence d une écriture. Mesuré : 86 des 88 CLOSED MONTH en échec n ont vu changer aucune clef. Une porte de masse SAUTE les lignes d un mois clos et le DIT (uebersprungen, §5.2 Wortlaut 136)' },
   'D-TRANSPORT-SANS-ID':  { classe: 'C',  chez: 'K2 · K4',                   quoi: 'le banc appelle le TRANSPORT des avis (notificationsRepository.sende) deux fois sans `id` : un avis sans id est un avis NOUVEAU, et la maison tient déjà la réémission à l identique (notifications/repository.js:277-281, mesurée en production le 08.08). Le doublon est à la porte APPELANTE qui peut rejouer sans id' },
@@ -429,9 +442,34 @@ function registre() {
 export const CHEZ_FIXE = Object.freeze({
   'D-IDEM-PATRON': 'D-IDEM', 'D-IDEM-SANS-GARDE': 'D-IDEM', 'D-IDEM-CREATION': 'D-IDEM',
   'D-ANCRE-ABSENTE': 'ANC1-3 · K7', 'D-AVIS-SANS-IDENTITE': 'D1 · CLOS au train 66',
+  'D-AVIS-MUET-SANS-RAISON': 'D1 · CLOS (défaut n°1 de D1)',
 });
 /** Les défauts clos : écrits, comptés, et à n'ouvrir par personne. */
-export const CLOS = Object.freeze({ 'D-AVIS-SANS-IDENTITE': 'train 66 — banc befunde-08 vert 12/12' });
+export const CLOS = Object.freeze({ 'D-AVIS-SANS-IDENTITE': 'train 66 — banc befunde-08 vert 12/12',
+  'D-AVIS-MUET-SANS-RAISON': 'défaut n°1 de D1 — corrigé et vert : correctif retiré EXIT=1 (2 rouges), en place EXIT=0 (8/8), kraftstoff + notifications 1 185 essais EXIT=0' });
+
+const LIGNES = new Map();
+function fichierLignes(f) {
+  if (!LIGNES.has(f)) {
+    try { LIGNES.set(f, fs.readFileSync(path.join(RACINE, f), 'utf8').split('\n')); }
+    catch { LIGNES.set(f, null); }
+  }
+  return LIGNES.get(f);
+}
+/** La citation, et le CORPS quand la ligne du registre est une façade. Rend
+ *  « façade f:l, corps f:c » — les deux, jamais l'une sans l'autre : le lot a
+ *  besoin de la citation du registre pour se repérer, et du corps pour lire la
+ *  garde. */
+function citation(datei, zeile) {
+  const a = fichierLignes(datei);
+  if (!a) return `${datei}:${zeile}`;
+  const l = a[Number(zeile) - 1] || '';
+  const nom = (l.match(/^\s*async\s+(\w+)\s*\(/) || [])[1] || null;
+  if (!nom || !facadeLongue(a, Number(zeile) - 1, nom)) return `${datei}:${zeile}`;
+  const c = corpsDe(datei, Number(zeile), nom);
+  return c && c.length ? `façade ${datei}:${zeile}, corps ${c.map((x) => `${datei}:${x}`).join(' , ')}`
+    : `${datei}:${zeile} (façade — corps INTROUVABLE dans ce fichier)`;
+}
 
 /** `{ ort, modul, chez }` d'une porte : son fichier:ligne, son module, son lot. */
 export function porteOrt(tor, defaut) {
@@ -439,7 +477,7 @@ export function porteOrt(tor, defaut) {
   const modul = z ? z.modul : null;
   const chez = CHEZ_FIXE[defaut]
     || (modul && DOMAINE[modul]) || (MODULES_A_COORD.includes(modul) ? 'COORD (module qui résiste à la règle)' : '(hors registre)');
-  return { ort: z ? `${z.datei}:${z.zeile}` : '(hors registre du Gate Sweep)', modul, chez };
+  return { ort: z ? citation(z.datei, z.zeile) : '(hors registre du Gate Sweep)', modul, chez };
 }
 
 // ---- 3. LA COURSE ------------------------------------------------------

@@ -145,7 +145,9 @@
      "fg": "3060f624-d05a-4f2e-9cb4-d6dd2d5f5339"
     }
    ],
-   "defaut": "D-REGISTRE-AVIS-CONDITIONNEL"
+   "defaut": "D-REGISTRE-AVIS-CONDITIONNEL",
+   "raisonEcrite": "OUI — src/modules/fahrgemeinschaft/repository.js:1156-1160, verbatim : « CELUI QUI CONDUIT DOIT L APPRENDRE. \"Je sais, je viens\" etait ecrit dans la fiche et n atteignait personne : le conducteur partait sans savoir qui l attend. »",
+   "soeursPareil": "OUI — empfangZurueckziehen sonne l equipage par meldeTeilnehmer et jamais le retirant : la meme regle, on ne se sonne pas soi-meme"
   },
   {
    "porte": "chatRepository.senden",
@@ -154,7 +156,9 @@
    "sonne": "src/modules/chat/repository.js:719 (laeuteAlle)",
    "condition": "if (!istBaustellenFaden(konvId)) return r;  // « un fil privé ne sonne pas au bureau » (src/modules/chat/repository.js:737, le commentaire est de la maison)",
    "mesure": "les 5 gestes sont des fils PRIVÉS (geste `chat-privat`, konversation « M07 ↔ M14 », « M03 ↔ M04 », …). La porte retourne avant la cloche, par décision écrite.",
-   "defaut": "D-REGISTRE-AVIS-CONDITIONNEL"
+   "defaut": "D-REGISTRE-AVIS-CONDITIONNEL",
+   "raisonEcrite": "OUI — src/modules/chat/repository.js:708, verbatim : « LE FIL D UNE ABTEILUNG SONNE CHEZ ELLE, ET NULLE PART AILLEURS »",
+   "soeursPareil": "OUI — dispoSenden branche de la meme facon par type de fil (istFaktFaden, istAbteilungFaden) : le fil decide, pas le hasard"
   },
   {
    "porte": "koordinationRepository.todoSpeichern",
@@ -190,7 +194,9 @@
    "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:518-525)",
    "condition": "—",
    "mesure": "aucun envoi dans la porte.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE"
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — src/lib/audit/nichtkonformitaeten.js:848 : aendern() ne sonne que `if (r.meldung)`",
+   "soeursPareil": "OUI — 4 `meldung:` pour 14 portes dans ce module : 10 des 14 ne declarent AUCUN meldung, le silence est la NORME"
   },
   {
    "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
@@ -199,7 +205,9 @@
    "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:531-544)",
    "condition": "—",
    "mesure": "aucun envoi dans la porte.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE"
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
+   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
   },
   {
    "porte": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
@@ -208,7 +216,9 @@
    "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:548-572)",
    "condition": "—",
    "mesure": "aucun envoi dans la porte.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE"
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
+   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
   },
   {
    "porte": "lnDossierRepository.phaseZuruecknehmen",
@@ -226,7 +236,9 @@
    "sonne": "src/lib/audit/nichtkonformitaeten.js:771 — `notificationsRepository.zurueckziehen(\"nk-erklaerung:…\")`",
    "condition": "if (r && !r.refus)",
    "mesure": "même forme : un RETRAIT de cloche, pas un envoi.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE"
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
+   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
   },
   {
    "porte": "durchfuehrungRepository.setzen",
@@ -289,24 +301,31 @@
    "defaut": "D-REGISTRE-AVIS-REFUSE",
    "sonne": "aucun envoi dans la porte — les deux melde() du fichier (l.359, l.441) vivent dans `setzen`",
    "condition": "la maison a REFUSÉ cette cloche, verbatim : « le geste de MASSE (`alleDurchgefuehrt`) ne passe pas par ici et ne sonne donc pas : confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandées » (src/modules/durchfuehrung/repository.js:433-436)",
-   "mesure": "relevé par D1, relu en source par M4 le 15.10."
+   "mesure": "relevé par D1, relu en source par M4 le 15.10.",
+   "raisonEcrite": "OUI — durchfuehrung/repository.js:433-436, verbatim, et la raison NOMME l asymetrie : « le geste de MASSE ne passe pas par ici et ne sonne donc pas : confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandees »",
+   "soeursPareil": "OUI — setzen sonne ligne a ligne, et c est precisement ce que la raison ecrite distingue du geste de masse"
   },
   {
    "porte": "kraftstoffRepository.belegPruefen",
    "causes": 3,
-   "verdict": "REGISTRE",
-   "defaut": "D-REGISTRE-AVIS-CONDITIONNEL",
+   "verdict": "APP",
+   "defaut": "D-AVIS-MUET-SANS-RAISON",
    "sonne": "src/modules/kraftstoff/repository.js:1575",
    "condition": "if (delta !== 0) await melde({ an: \"ma:\" + a.maId, typ: \"tankbeleg_korrektur\", … }) — vérifier une pièce au même montant ne sonne pas",
-   "mesure": "le conditionnel lu en source par M4 ; que ces trois pièces soient à montant inchangé est la mesure de D1, relayée par COORD le 15.10, non refaite ici."
+   "mesure": "RETIRE DE LA CLASSE C LE 15.10 AU SOIR, ET MA CONCLUSION ETAIT FAUSSE. J avais lu le `if (delta !== 0)` comme une decision de la maison ; D1 l avait MESURE et c etait son DEFAUT n°1, aujourd hui corrige et vert. Sa demonstration, acceptee par COORD : la porte met le ticket a `geprueft`, FERME la demande, FIXE le montant qui compte et CLASSE le justificatif — il y a beaucoup a dire a l homme, meme sans correction ; et trois soeurs du meme module (annehmen, ablehnen, revisionAnfordern) sonnent SANS condition. Sa phrase : « la bonne nouvelle etait muette, seule la correction sonnait. » Mesure de D1 : correctif retire EXIT=1 (2 rouges), en place EXIT=0 (8/8) ; kraftstoff + notifications EXIT=0, 1 185 essais ; l argent mesure inchange. MA LECTURE DE LA SOURCE ETAIT JUSTE ET MA CONCLUSION FAUSSE : le `if` n etait pas une decision, c etait le defaut. C est la loi des deux colonnes qui le dit, et c est ce cas qui l a faite.",
+   "raisonEcrite": "NON — la condition `if (delta !== 0)` est ecrite (kraftstoff/repository.js:1574) mais AUCUNE raison ne l accompagne",
+   "soeursPareil": "NON — annehmen, ablehnen et revisionAnfordern sonnent SANS condition dans le meme module : l asymetrie est interne"
   }
  ],
  "_total": "45 causes, 18 portes — TOUTE la famille « aucun avis n est parti » de la campagne",
  "_partage": {
-  "D-REGISTRE-AVIS-CONDITIONNEL": 27,
+  "D-REGISTRE-AVIS-CONDITIONNEL": 24,
   "D-GESTE-SANS-LA-CONDITION-DE-L-AVIS": 5,
   "D-REGISTRE-AVIS-SANS-PORTE": 6,
   "D-AVIS-QUI-NE-PART-PAS": 6,
-  "D-REGISTRE-AVIS-REFUSE": 1
- }
+  "D-REGISTRE-AVIS-REFUSE": 1,
+  "D-AVIS-MUET-SANS-RAISON": 3
+ },
+ "_critere": "LA LOI DES DEUX COLONNES (posee par COORD le 15.10 sur la forme resserree de l autre fenetre M4, apres que mon premier critere — « une condition ECRITE dans la porte est une decision » — ait classe « decision » le cas meme qu il fallait retirer) : UNE CONDITION SUR UN AVIS EST UNE DECISION QUAND DEUX CHOSES TIENNENT ENSEMBLE — LA MAISON DIT POURQUOI, ET LES PORTES SOEURS FONT PAREIL. IL EN MANQUE UNE ? C EST UN DEFAUT. Ce qui tranche n est pas la presence d un `if`, c est l ACCORD entre la porte, sa raison et ses soeurs.",
+ "_lecon": "Et « aucun avis dans le corps » n est PAS « la porte ne sonne jamais » : une porte peut deleguer (chatRepository.senden delegue a fassadeSenden des sa premiere ligne ; kraftstoffRepository.belegPruefen est citee :2534 et son corps est a :1536). La delegation se suit jusqu au corps qui sonne ou qui ne sonne pas."
 }
