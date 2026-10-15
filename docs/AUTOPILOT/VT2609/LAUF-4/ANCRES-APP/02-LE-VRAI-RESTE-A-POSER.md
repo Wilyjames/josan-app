@@ -289,3 +289,59 @@ l'extraction signée annonce 378 / 4 724 :
 
 **Les 17 artefacts refabriqués pour cette mesure sont revertés** : ils renaissent côté train,
 à la pose, comme le veut le §5.2.
+
+---
+
+# §5 · LE PLANCHER DES « CITÉES ET ABSENTES », TRANSFORMÉ EN COMPTE
+
+La coordination a demandé : combien des « citées et absentes » de `liens.mjs` sont en
+réalité des dérives de suffixe comme les quatre `.tor` ? **La réponse est : aucune de plus
+qui soit du travail neuf — et c'est le résultat utile.** Les voici toutes nommées.
+
+## Ce que la tolérance cache, mesuré avec SA logique
+
+`liens.mjs:7214-7221` juge une citation « portée » si une ancre du code **commence par**,
+**finit par**, ou **est un préfixe de** la citation. Le joueur, lui, exige l'égalité
+(`selektorVon`, `_hauswahl.mjs:77`). En rejouant son verdict sur les citations de lecteur de
+tout le Drehbuch :
+
+| | noms | citations |
+|---|---:|---:|
+| égales à une ancre du code — le joueur les résout | 474 | 5 911 |
+| jugées « portées » **par tolérance** | 78 | 1 901 |
+| … dont le **registre** les sauve vraiment | 2 | 1 034 |
+| … dont le joueur ne résoudra **rien** : **le trou** | **76** | **867** |
+| nommées « citées et absentes » par son journal | 659 | 5 782 |
+
+**Son journal annonce 659 noms ; le joueur en manquera 735.** (Son compteur affiche 715 et
+non 659 : il bâtit son relevé sur les **2 270 ancres rattachées à une vue**, le mien sur les
+**2 558** de `codeAnker()`. Je donne les deux plutôt que de maquiller l'écart.)
+
+## Les 76, un par un, et ce qu'ils sont vraiment
+
+| ce que le test de tolérance cachait | noms | cit. | ce que c'est | travail neuf ? |
+|---|---:|---:|---|---|
+| **nom de VUE lu sur son écran**, le code ne portant que des éléments **dedans** | **20** | **473** | de vraies poses de racine | **NON — toutes déjà comptées** : 7 dans les 276 signées (`plan` 139, `dokumentation` 69, `notation` 61, `antr` 49, `unterkunft` 40, `datencenter` 28, `material` 28), 13 dans les 53 sans table |
+| **ids de RÈGLE de sonde d'écran** (`dokument-ansicht-r19`, `lnw-vorbereitung-r3`…) | 52 | 115 | **pas des ancres** : des entrées `SPIEL` d'une sonde (`u-dokument-ansicht.schirm.mjs:1125`) | NON — les 52 sont déjà `resolu` dans une table, et K7 a raison |
+| `objekt` | 1 | **265** | la dérive ouverte du §2 | NON — mais voir ci-dessous |
+| famille (`kraftstoff-belegverlust` → `…-zuruecknehmen`) | 1 | 9 | `ancre-a-poser` en table | NON |
+| préfixe de mot (`stamm` → `stammdaten.…`, `koord` → `koordination.…`) | 2 | 5 | noms de vue des 53 | NON |
+
+**Donc : zéro pose inconnue.** Les quatre `.tor` étaient la seule dérive de cette forme,
+parce qu'elles étaient le seul cas où **l'app portait déjà le nom suffixé** et où **aucune
+table ne couvrait la citation**. Le chiffre de planification reste **329**.
+
+## Ce que ça coûte quand même, et c'est réel
+
+1. **`liens.mjs` ne peut pas servir de compte.** 867 citations que le joueur manquera sont
+   hors de son chiffre. « 715 » est un plancher ; le compte est **735**.
+2. **Le test `endsWith` fabrique de faux « portée » par coïncidence de mot** :
+   `material` apparié à `sakra-mappe-material`, `datencenter` à
+   `auditmappe.paket.datencenter`, `berichte` à `gf.berichte`, `kosten` à
+   `planung.ersatz-kosten`. Ces noms n'ont rien à voir ; seul le mot final coïncide.
+3. **`objekt` est le cas grave** : ses **265 citations** sont comptées « portées » depuis le
+   début, par coïncidence avec `verbunden-kein-objekt`. La dérive la plus lourde du §2 est
+   donc **invisible à l'instrument qui devrait la nommer** — à dire à K1 avec le reste.
+4. **Et les 52 ids de règle confirment la famille des `hoch474-*`** : le Drehbuch range dans
+   la colonne `anker` trois choses qui n'en sont pas — ids de recette P5, ids de règle de
+   sonde, et noms de vue. Un champ distinct les sortirait des comptes pour de bon.
