@@ -1,0 +1,211 @@
+{
+ "tor": "sonstigeAntraegeRepository.antragBearbeiten",
+ "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1601)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "status": 7,
+  "notiz": 7,
+  "bearbeitetVon": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: antr",
+  "gf: verlauf",
+  "mitarbeiter: glocke",
+  "lohn: glocke",
+  "statistiker: antr",
+  "teamleiter: antr",
+  "einsatzleiter: antr"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "id": "vt2609-av-m01-vorschuss",
+   "status": "genehmigt",
+   "notiz": "LAUF 4, essai : 300 € accordés, coupe au salaire du 15.12.",
+   "bearbeitetVon": "chefin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:sonstige_antraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : la décision sur un Antrag (Vorschuss de M01, 300 €) : statut genehmigt ou abgelehnt, bearbeitetVon, bearbeitungNotiz, échéance abzugFaellig posée à l'accord (sonstigeAntraegeRepository.antragBearbeiten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "notiz",
+    "bearbeitetVon"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "notiz",
+    "bearbeitetVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "notiz",
+    "bearbeitetVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "notiz",
+    "bearbeitetVon",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|ohne-r2|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "notiz",
+    "bearbeitetVon"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "notiz",
+    "bearbeitetVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "notiz",
+    "bearbeitetVon"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|gf|vorschuss-entscheiden|M01#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-3.mjs",
+    "anker": [
+     "mitarbeiter-vorschuss"
+    ]
+   },
+   "eingabe": {
+    "maId": "m01",
+    "typ": "vorschuss",
+    "status": "genehmigt",
+    "notiz": "Vorschuss genehmigt"
+   }
+  },
+  {
+   "id": "2026-11-26|gf|vorschuss-entscheiden|M14#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-3.mjs",
+    "anker": [
+     "mitarbeiter-vorschuss"
+    ]
+   },
+   "eingabe": {
+    "maId": "m14",
+    "typ": "vorschuss",
+    "status": "genehmigt",
+    "notiz": "Vorschuss genehmigt"
+   }
+  },
+  {
+   "id": "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-3.mjs",
+    "anker": [
+     "mitarbeiter-vorschuss"
+    ]
+   },
+   "eingabe": {
+    "maId": "m04",
+    "typ": "vorschuss",
+    "status": "genehmigt",
+    "notiz": "Vorschuss genehmigt"
+   }
+  },
+  {
+   "id": "2026-11-27|gf|vorschuss-entscheiden|M07#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-3.mjs",
+    "anker": [
+     "mitarbeiter-vorschuss"
+    ]
+   },
+   "eingabe": {
+    "maId": "m07",
+    "typ": "vorschuss",
+    "status": "genehmigt",
+    "notiz": "Vorschuss genehmigt"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Anträge › Vorschuss genehmigen / ablehnen",
+   "input": "Écran Anträge ( antr ) → onglet Vorschuss → décision « genehmigt » ou « abgelehnt » ( ANTRAG_STATUS , avec les états intermédiaires pruefung/rueckfra…",
+   "anker": "chefin-vorschuss",
+   "szenario": "BE|gf|chefin-vorschuss"
+  }
+ ]
+}
