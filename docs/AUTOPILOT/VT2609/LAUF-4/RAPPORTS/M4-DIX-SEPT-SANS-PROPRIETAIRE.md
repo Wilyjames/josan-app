@@ -372,3 +372,81 @@ droit : `unterkunftRepository.tagSetzen` (`:428`) ne délègue à rien qui sonne
 **Pour celles-là, « la porte ne sonne jamais » devient plausible — mais
 plausible n'est pas mesuré, et c'est exactement ce que `belegPruefen` m'a
 appris ce soir.**
+
+---
+
+## 7. `koordinationRepository.todoSpeichern` — **DÉCISION, SOUS LA SEULE RÉSERVE D'UN REJEU**
+
+Le plus gros reste (4 gestes). **Les deux moitiés du critère tiennent à la
+source, et je les montre ; la troisième chose, le relevé ne me la donne pas.**
+
+### ① LA MAISON DIT POURQUOI
+
+```js
+koordination/repository.js:363
+// Wortlaut 18.07 : une NOUVELLE tâche assignée à une Abteilung → ce profil
+// reçoit la notification (organiser + tenir la Frist).
+koordination/repository.js:365
+if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
+  await melde(aufgabeZugewiesenNotif(neu.besitzerRolle, { … }));
+```
+
+Trois composants, et une raison pour chacun : **NOUVELLE** (`!alt`),
+**assignée** (`quelle === "zugewiesen"`), **à une Abteilung** (`besitzerRolle`).
+
+### ② LES SŒURS FONT PAREIL — LES SEPT, SANS EXCEPTION
+
+Toute la famille `todo*` ne sonne que s'il y a **quelqu'un à prévenir** :
+
+| avis | garde |
+|---|---|
+| `:500` `todoStatus` | `if (status === "erledigt" && poseur)` |
+| `:503` `todoStatus` | le porteur, s'il existe |
+| `:562` `todoOrganisation` | `if (neu.zugewiesenVon)` |
+| `:613` `todoOrganisationZurueckziehen` | `if (neu.besitzerRolle)` |
+| `:665` `todoPruefungAufheben` | `if (t.besitzerRolle)` |
+| `:697` `todoOrganisationAkzeptieren` | `if (neu.besitzerRolle)` |
+| `:776` `todoLoeschen` | `if (t.zugewiesenVon)` |
+
+**Sept avis, sept gardes, toutes de la même forme.** Aucune sœur ne sonne sans
+condition : contrairement à `belegPruefen`, dont les trois sœurs sonnaient
+inconditionnellement. **Le critère est rempli des deux côtés.**
+
+### ③ ET L'ENVELOPPE DU DREHBUCH DIT LEQUEL DES TROIS COMPOSANTS PEUT MANQUER
+
+```json
+{ "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
+  "besitzerRolle": "einsatzleiter", "quelle": "zugewiesen", … }
+```
+
+`quelle` et `besitzerRolle` sont **remplis**. **Seul `!alt` peut faire chuter la
+garde** — c'est-à-dire : **ce n'est pas une création.** Et la porte le dit :
+
+```js
+koordination/repository.js:334-337
+const clientRequestId = !t.id ? (clean(t.clientRequestId) || null) : null;
+const gleicherRuf = clientRequestId
+  && S.todos.find((x) => x && x.clientRequestId === clientRequestId);
+if (gleicherRuf) return gleicherRuf;      // ← AVANT l'écriture ET avant la cloche
+```
+
+**Le `clientRequestId` de l'enveloppe est FIXE.** Donc **tout second appel dans
+le même monde sort à `:337`, avant l'écriture et avant la cloche** — la garde
+d'idempotence, celle que la maison a voulue, et le même patron que le
+« ich komme deux fois » du covoiturage.
+
+### ④ CE QUE JE NE PEUX PAS PROUVER, ET C'EST LA TROISIÈME FOIS CETTE NUIT
+
+Il resterait à montrer que l'appel sondé par le contrôle NOTIFICATION **était**
+un second appel. **Le relevé ne le dit pas** : `modus: "objet"`,
+`aufruf.objekt: null` sur les quatre gestes. **Troisième manifestation de la même
+dette de forme**, après `ergebnis` qui ne garde pas le retour de la porte et
+l'enveloppe absente de la famille mal formée.
+
+**DONC : décision, sous la seule réserve d'un rejeu**, et la mesure qui
+trancherait est petite et nommée — rejouer les 4 gestes en relevant, à chaque
+appel, si `gleicherRuf` a été trouvé. **Je ne les sors pas de la file de ma
+propre autorité ; je les marque « garde d'idempotence probable, à rejouer »,
+avec ce qui précède.** Mais la correction du registre, elle, ne dépend pas du
+rejeu : **l'oracle promet l'avis inconditionnellement là où la porte le promet
+à la création d'une tâche assignée. C'est faux dans les deux cas.**
