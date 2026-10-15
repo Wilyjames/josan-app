@@ -52,6 +52,22 @@ longs documents à chaque train.
 6. LE BANC, au code de sortie nu :
    - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
    - puis seulement `grep -E "Test Files|Tests " log`.
+
+   LES BANCS DES LOTS, ET LA SEULE RÈGLE QUI LEUR MANQUAIT (15.10, deux alertes en
+   une journée, aucune des deux n'a atteint le train) : UN BANC DE LOT QUI LIT UN
+   ARTEFACT FABRIQUÉ NE SE JOUE QU'APRÈS L'ÉTAPE 4. Si l'étape 4 a été sautée, son
+   rouge ne compte pas : il mesure la péremption de l'artefact, pas le code. Mesuré
+   sur `joubar.test.js` ④ (péremption du 14.10, +2 jouables, régénération
+   DÉTERMINISTE — deux passages rendent les quatre clefs comparées identiques) et
+   sur `leser-anker-poser.test.js` ⑬ (une ancre posée par un lot, k16 110 → 111).
+   ET LE LOT NE RÉGÉNÈRE PAS POUR SE SOIGNER : UN ARTEFACT N'EST COHÉRENT QU'À LA
+   TÊTE DEPUIS LAQUELLE IL A ÉTÉ ENGENDRÉ. Régénéré depuis une branche de lot il
+   n'efface pas la dérive, il en fabrique une plus grande ET il éteint le banc qui
+   l'aurait dite : la branche de D2 aurait écrit 48 par-dessus 110, soit les poses
+   de tous les lots du jour effacées dans le fichier d'un autre lot, banc VERT sur
+   un faux. Le lot LAISSE le rouge et DÉCLARE son chiffre. Le train est la seule
+   tête où la pose et l'artefact coïncident. Et si un lot rend cette clause VERTE
+   depuis sa branche au moment du BON, demande-lui son chiffre avant de le croire.
 7. `npm run build` si `src/` a bougé — et de toute façon avant la suite ENTIÈRE :
    sans `dist/`, trois essais du sol (`v10.oeil-sol-propre-port-libre.test.js`, n436)
    sont de FAUX rouges. Le crochet de démarrage le bâtit désormais (15.10).
