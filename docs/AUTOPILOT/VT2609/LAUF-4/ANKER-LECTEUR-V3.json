@@ -1934,23 +1934,12 @@
    }
   },
   "kraftstoff-abweichungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Les 31 ancres kraftstoff.* couvrent les demandes, les Belege, les soldes et la consommation — `kraftstoff.verbrauch-ueber` (VerbrauchWoche.jsx:174) marque un depassement de seuil — mais AUCUNE ne porte l'ecart « Vorschlag != gesendet » de la fiche. L'etat lu (« kein Konflikt ») n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "komponente": "Leitstand / Bericht",
-    "quoi": "le bloc des ecarts Vorschlag vs gesendet, la ligne d'un conflit et l'etat « kein Konflikt »"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:25), passée de « ancre à poser » à « resolu ».] Les 31 ancres kraftstoff.* couvrent les demandes, les Belege, les soldes et la consommation — `kraftstoff.verbrauch-ueber` (VerbrauchWoche.jsx:174) marque un depassement de seuil — mais AUCUNE ne porte l'ecart « Vorschlag != gesendet » de la fiche. L'etat lu (« kein Konflikt ») n'a pas de surface.",
+   "anker": [
+    "kraftstoff-abweichungen"
+   ],
+   "vocabulaire": "fiche"
   },
   "mitarbeiter-unterkunft": {
    "proposition": "ancre-a-poser",
@@ -3698,24 +3687,12 @@
    }
   },
   "lohn-abzuege-kraftstoff-storno": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme — src/modules/lohn/components/LohnabzuegeTab.jsx:164. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-    "komponente": "LohnabzuegeTab",
-    "von": 164,
-    "quoi": "le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 7,
-    "ecrans": [
-     "lohnauto"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnabzuegeTab.jsx:165), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme — src/modules/lohn/components/LohnabzuegeTab.jsx:164. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "anker": [
+    "lohn-abzuege-kraftstoff-storno"
+   ],
+   "vocabulaire": "fiche"
   },
   "material-vorschlaege-radar": {
    "proposition": "ancre-a-poser",
@@ -4008,25 +3985,12 @@
    }
   },
   "lohn-abschluss-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "CAS NET : les deux FRERES de cette ancre sont poses et elle seule manque. `MonatsAbschluss.jsx` porte `lohn-abschluss-schliessen` (:313) et `lohn-abschluss-erzwungen` (:315) ; la troisieme branche du meme bloc, « Monat wieder oeffnen » (:220), n'a pas d'ancre. Le nom suit la famille sans rien inventer.",
-   "poser": {
-    "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "komponente": "MonatsAbschluss",
-    "von": 220,
-    "quoi": "le bouton « Monat wieder oeffnen », son motif obligatoire et le point de restauration"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "lohnmonat",
-     "lohnauto"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/abschluss/components/MonatsAbschluss.jsx:420), passée de « ancre à poser » à « resolu ».] CAS NET : les deux FRERES de cette ancre sont poses et elle seule manque. `MonatsAbschluss.jsx` porte `lohn-abschluss-schliessen` (:313) et `lohn-abschluss-erzwungen` (:315) ; la troisieme branche du meme bloc, « Monat wieder oeffnen » (:220), n'a pas d'ancre. Le nom suit la famille sans rien inventer.",
+   "anker": [
+    "lohn-abschluss-oeffnen"
+   ],
+   "vocabulaire": "fiche"
   },
   "ma-abw-r4": {
    "proposition": "resolu",
@@ -4083,34 +4047,12 @@
    }
   },
   "material-lage-cout-pour-rien": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le bloc « Was das Material umsonst kostet » n'a pas d'ancre : `mlv` (MaterialLageVerbrauch.jsx:231) couvre la Lage avec consommation, pas ce calcul de pertes, et aucune des 40 ancres du module ne le nomme. LE LECTEUR NOMME UN ECRAN ET LE GESTE EST RENDU PAR UN AUTRE : la decision le dit (`poserFuerSchirm`), et la garde confronte des lors le bon arbre. Meme famille que les derives d'ecran voisin deja nommees — question de Drehbuch, pas de pose.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
-    "komponente": "MaterialLageVerbrauch",
-    "quoi": "le bloc des pertes et immobilisations, avec son total"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "ma-tab:material"
-    ],
-    "verifie": "TRANSPORTÉE AVEC SA DÉRIVE : la preuve se rejoue, mais la pose ne tient pas sur l'écran que ce lot cite. À trancher au Drehbuch, pas ici."
-   },
-   "derive": "le fichier de pose « src/modules/material/components/MaterialLageVerbrauch.jsx » n'est pas dans l'arbre de rendu de ma-tab:material — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit",
-   "deriveSchirme": [
-    "sicht:material — profondeur 1, portée 15 fichiers (lu « material »)",
-    "ma-tab:heute — profondeur 1, portée 179 fichiers (lu « ma:heute › mobbar »)",
-    "p5:menue — profondeur 1, portée 179 fichiers (lu « menue »)",
-    "p5:mobbar — profondeur 1, portée 179 fichiers (lu « mobbar »)",
-    "p5:nav-favoriten — profondeur 1, portée 179 fichiers (lu « nav-favoriten »)",
-    "p5:stammdaten-kombinationen — profondeur 1, portée 179 fichiers (lu « stammdaten-kombinationen »)",
-    "… et 2 écran(s) de plus grande portée, laissés"
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialLage.jsx:144), passée de « ancre à poser » à « resolu ».] Le bloc « Was das Material umsonst kostet » n'a pas d'ancre : `mlv` (MaterialLageVerbrauch.jsx:231) couvre la Lage avec consommation, pas ce calcul de pertes, et aucune des 40 ancres du module ne le nomme. LE LECTEUR NOMME UN ECRAN ET LE GESTE EST RENDU PAR UN AUTRE : la decision le dit (`poserFuerSchirm`), et la garde confronte des lors le bon arbre. Meme famille que les derives d'ecran voisin deja nommees — question de Drehbuch, pas de pose.",
+   "anker": [
+    "material-lage-cout-pour-rien"
    ],
-   "poserFuerSchirm": "material"
+   "vocabulaire": "fiche"
   },
   "material-verlauf-filtrable": {
    "proposition": "resolu",
@@ -4851,24 +4793,12 @@
    }
   },
   "pm-aushang-veroeffentlichen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett — src/modules/anschlaege/components/SchwarzesBrett.jsx:266.",
-   "poser": {
-    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "komponente": "SchwarzesBrett",
-    "von": 266,
-    "quoi": "le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "msgs"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/anschlaege/components/SchwarzesBrett.jsx:266), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett — src/modules/anschlaege/components/SchwarzesBrett.jsx:266.",
+   "anker": [
+    "pm-aushang-veroeffentlichen"
+   ],
+   "vocabulaire": "fiche"
   },
   "sm-r1": {
    "proposition": "resolu",
@@ -6967,16 +6897,12 @@
    "vocabulaire": "fiche"
   },
   "material-lage-reutilisation": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bloc « Vor dem Neu-Ausgeben » de Lage & Analyse (la reutilisation de ce qui est deja dehors). NOTE : ce fichier porte DEJA une derive connue de ma table — `material-lage-cout-pour-rien` l'y pose et l'ecran `lage` ne le rend pas dans son arbre ; la meme question se posera pour celui-ci, et elle est de Drehbuch — src/modules/material/components/MaterialLageVerbrauch.jsx:1. CONSTAT DU VOLET WOCHE (legacy) : la semaine du Material (App.jsx:15312-15850) ancre ses TROIS VOLETS (`mat-volet-woche`, `-bestand`, `-verbrauch`, l.15509-15517) et aucune de ses commandes. LE LECTEUR NOMME UN ECRAN ET LE GESTE EST RENDU PAR UN AUTRE : la decision le dit (`poserFuerSchirm`), et la garde confronte des lors le bon arbre. Meme famille que les derives d'ecran voisin deja nommees — question de Drehbuch, pas de pose.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
-    "komponente": "MaterialLageVerbrauch",
-    "von": 1,
-    "quoi": "le bloc « Vor dem Neu-Ausgeben » de Lage & Analyse (la reutilisation de ce qui est deja dehors). NOTE : ce fichier porte DEJA une derive connue de ma table — `material-lage-cout-pour-rien` l'y pose et l'ecran `lage` ne le rend pas dans son arbre ; la meme question se posera pour celui-ci, et elle est de Drehbuch"
-   },
-   "vocabulaire": "fiche",
-   "poserFuerSchirm": "material"
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialLage.jsx:114), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bloc « Vor dem Neu-Ausgeben » de Lage & Analyse (la reutilisation de ce qui est deja dehors). NOTE : ce fichier porte DEJA une derive connue de ma table — `material-lage-cout-pour-rien` l'y pose et l'ecran `lage` ne le rend pas dans son arbre ; la meme question se posera pour celui-ci, et elle est de Drehbuch — src/modules/material/components/MaterialLageVerbrauch.jsx:1. CONSTAT DU VOLET WOCHE (legacy) : la semaine du Material (App.jsx:15312-15850) ancre ses TROIS VOLETS (`mat-volet-woche`, `-bestand`, `-verbrauch`, l.15509-15517) et aucune de ses commandes. LE LECTEUR NOMME UN ECRAN ET LE GESTE EST RENDU PAR UN AUTRE : la decision le dit (`poserFuerSchirm`), et la garde confronte des lors le bon arbre. Meme famille que les derives d'ecran voisin deja nommees — question de Drehbuch, pas de pose.",
+   "anker": [
+    "material-lage-reutilisation"
+   ],
+   "vocabulaire": "fiche"
   },
   "material-mitarbeiter-entfernt": {
    "proposition": "ancre-a-poser",
@@ -7652,16 +7578,12 @@
    "vocabulaire": "fiche"
   },
   "chefin-lohn-abzuege": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'inscription d'une retenue — « Abzug bestätigen » (l.139) et « Ablehnen » (l.141), nus ; seul le storno du Vorschuss est ancre dans ce fichier (l.567-577) — src/modules/lohn/components/LohnabzuegeTab.jsx:139. LE LECTEUR NOMME UN ECRAN ET LE GESTE EST RENDU PAR UN AUTRE : la decision le dit (`poserFuerSchirm`), et la garde confronte des lors le bon arbre. Meme famille que les derives d'ecran voisin deja nommees — question de Drehbuch, pas de pose.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-    "komponente": "LohnabzuegeTab",
-    "von": 139,
-    "quoi": "l'inscription d'une retenue — « Abzug bestätigen » (l.139) et « Ablehnen » (l.141), nus ; seul le storno du Vorschuss est ancre dans ce fichier (l.567-577)"
-   },
-   "vocabulaire": "fiche",
-   "poserFuerSchirm": "lohnauto"
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnabzuegeTab.jsx:127), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. l'inscription d'une retenue — « Abzug bestätigen » (l.139) et « Ablehnen » (l.141), nus ; seul le storno du Vorschuss est ancre dans ce fichier (l.567-577) — src/modules/lohn/components/LohnabzuegeTab.jsx:139. LE LECTEUR NOMME UN ECRAN ET LE GESTE EST RENDU PAR UN AUTRE : la decision le dit (`poserFuerSchirm`), et la garde confronte des lors le bon arbre. Meme famille que les derives d'ecran voisin deja nommees — question de Drehbuch, pas de pose.",
+   "anker": [
+    "chefin-lohn-abzuege"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-ouvrir-avant-decider": {
    "proposition": "ancre-a-poser",

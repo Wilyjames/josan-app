@@ -168,3 +168,103 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
+
+// ============================================================
+//  14.10.2026 · K9 · LA PORTE D, LE COMPTE QUE CE JUGE PEUT TENIR.
+//
+//  Un geste qui nomme une porte, attend « ok », et dont la recette ne fait
+//  qu'ARRIVER à l'écran (geh, warte, un clic nav) n'est PAS une faute ici :
+//  huit gabarits du catalogue sont dans ce cas et sont justes, leur porte
+//  partant au montage du composant (`useEffect`, sans bouton), citation à
+//  l'appui dans leur `anmerkung`. Mais leur preuve est alors sur le FIL et non
+//  dans les pas, et c'est le joueur qui l'exige (`gesteBezeugt`). Ce juge les
+//  COMPTE, pour que personne ne prenne une arrivée pour un geste.
+//
+//  Mesuré sur le socle : 34 gestes jouables à l'écran (et 8 déjà écartés).
+// ============================================================
+describe("LAUF 4 · K9 · la porte D vue du juge : les recettes qui ne font qu'arriver", () => {
+  const g = (id, rezept, extra = {}) => ({
+    id: `2026-11-26|${id}`, tag: "2026-11-26", uhr: "2026-11-26T06:00", quelle: "v3",
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" },
+    tor: "planungRepository.praesenzVerlassen", eingabe: {}, erwartet: { ergebnis: "ok" },
+    deckt: ["tor:planungRepository.praesenzVerlassen"], text: id, rezept, lesen: [], ...extra,
+  });
+
+  it("⑧ une recette qui n'agit pas est comptée, jamais déclarée verte en silence", () => {
+    const arrive = g("a", { schirm: "plan", schritte: [{ geh: "plan" }, { warte: "wochenplan.karte" }] });
+    const agit = g("b", { schirm: "plan", schritte: [{ geh: "plan" }, { klick: "wochenplan.karte" }] });
+    const r = pruefeTag([arrive, agit], "2026-11-26", {});
+    expect(r.ohneAktion).toBe(1);
+    // un clic de NAVIGATION n'agit pas : il n'achète pas un PASS
+    expect(pruefeTag([g("c", { schirm: "plan", schritte: [{ klick: "ma-tab-plan", nav: true }] })], "2026-11-26", {}).ohneAktion).toBe(1);
+    // une lecture et un essai interdit ne sont pas concernés
+    expect(pruefeTag([
+      g("d", { schirm: "plan", schritte: [{ geh: "plan" }] }, { tor: null, lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "wochenplan.karte" }] }),
+      g("e", { schirm: "plan", schritte: [{ geh: "plan" }] }, { erwartet: { ergebnis: "refus", motif: "pas le droit" } }),
+    ], "2026-11-26", {}).ohneAktion).toBe(0);
+  });
+});
+
+// ============================================================
+//  15.10.2026 · K9 · LA DÉCISION DE LA COORDINATION, APPLIQUÉE À CE JUGE.
+//
+//  « Un rouge que seul un écran peut fermer se requalifie en DÉPENDANCE DE LA
+//  PORTE D, nommée et datée dans le motif — il ne se tait pas et il ne passe
+//  pas en vert. Le banc doit dire "ce geste attend la porte D", pas se taire. »
+//
+//  Chez moi, deux relevés disaient un TOTAL et laissaient le geste muet : les
+//  34 gestes dont la recette ne fait qu'arriver (leur trace est sur le fil) et
+//  les 935 lecteurs dont l'état attendu est une PHRASE (il se juge par le
+//  status, une classe, le libellé ou le title, à l'écran). Un lot qui lisait le
+//  jugement de SON geste n'y voyait rien. Chaque geste porte maintenant sa
+//  dépendance, datée ; ce n'est pas une faute (la sortie ne change pas), et ce
+//  n'est pas un vert.
+// ============================================================
+describe("LAUF 4 · K9 · un rouge que seul l'écran peut fermer se dit sur le geste", () => {
+  const base = (id, extra = {}) => ({
+    id: `2026-11-26|${id}`, tag: "2026-11-26", uhr: "2026-11-26T06:00", quelle: "v3",
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" },
+    tor: "planungRepository.praesenzVerlassen", eingabe: {}, erwartet: { ergebnis: "ok" },
+    deckt: ["tor:planungRepository.praesenzVerlassen"], text: id, lesen: [], ...extra,
+  });
+
+  it("⑨ le geste dont la recette ne fait qu'arriver porte sa dépendance, datée", () => {
+    const r = pruefeTag([base("a", { rezept: { schirm: "plan", schritte: [{ geh: "plan" }, { warte: "wochenplan.karte" }] } })], "2026-11-26", {});
+    expect(r.wartetAufD).toHaveLength(1);
+    expect(r.wartetAufD[0].id).toBe("2026-11-26|a");
+    expect(r.wartetAufD[0].warum.join(" ")).toMatch(/15\.10\.2026/);
+    expect(r.wartetAufD[0].warum.join(" ")).toMatch(/porte D/);
+    expect(r.wartetAufD[0].warum.join(" ")).toMatch(/sur le fil/i);
+    // ce n'est pas une faute : le geste reste jouable, et la sortie ne bascule pas
+    expect(r.fehler).toEqual([]);
+    expect(r.spielbar).toBe(1);
+  });
+
+  it("⑩ le lecteur dont l'état attendu est une PHRASE se dit sur son geste, et nomme la phrase", () => {
+    const g = base("b", {
+      rezept: { schirm: "plan", schritte: [{ klick: "wochenplan.karte" }] },
+      lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "wochenplan.karte", zustand: "Es ist noch nichts angehakt" }],
+    });
+    const r = pruefeTag([g], "2026-11-26", {});
+    expect(r.wartetAufD).toHaveLength(1);
+    const m = r.wartetAufD[0].warum.join(" ");
+    expect(m).toMatch(/15\.10\.2026/);
+    expect(m).toMatch(/porte D/);
+    expect(m).toMatch(/Es ist noch nichts angehakt/);
+    // un état du vocabulaire déclaré n'attend rien
+    const propre = base("c", { rezept: { schirm: "plan", schritte: [{ klick: "wochenplan.karte" }] },
+      lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "wochenplan.karte", zustand: "selected" }] });
+    expect(pruefeTag([propre], "2026-11-26", {}).wartetAufD).toEqual([]);
+  });
+
+  it("⑪ la fenêtre compte les gestes qui attendent la porte D, sans les confondre avec les fautes", () => {
+    const dir = mkdtempSync(join(tmpdir(), "lauf4-warteD-"));
+    try {
+      const g = base("d", { rezept: { schirm: "plan", schritte: [{ geh: "plan" }] } });
+      writeFileSync(join(dir, "2026-11-26.v3.json"), JSON.stringify({ tag: "2026-11-26", quelle: "v3", gesten: [g] }));
+      const r = pruefeFenster(dir);
+      expect(r.wartetAufD).toBe(1);
+      expect(r.fehler).toBe(0);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
