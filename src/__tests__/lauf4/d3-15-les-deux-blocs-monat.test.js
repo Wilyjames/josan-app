@@ -61,7 +61,7 @@ describe("① les deux fiches existent et c'est bien le bloc `monat` qui manque"
   });
 
   it("et les deux gardes de mois sont bien là, posées par D3", () => {
-    expect(FUHR).toContain('await monatsWache(alt.von || alt.datum, "Versicherung loeschen")');
+    expect(FUHR).toContain('await monatsWache(alt.von || alt.datum, "Versicherung löschen")');
     expect(UK).toContain("await monatSperrePruefen(neuM, was)");
     expect(UK).toContain("await monatSperrePruefen(altM, was)");
   });
@@ -90,7 +90,7 @@ describe("② JOUÉ · fuhrpark — le motif est CAPTURÉ, pas recopié", () => 
   it("et la source citée par le fragment est bien la ligne de la garde", () => {
     const B = BLOCS["fuhrparkRepository.versicherungLoeschen"].monat;
     const n = +String(B.quelle).split(":").pop();
-    expect(FUHR.split("\n")[n - 1]).toContain('monatsWache(alt.von || alt.datum, "Versicherung loeschen")');
+    expect(FUHR.split("\n")[n - 1]).toContain('monatsWache(alt.von || alt.datum, "Versicherung löschen")');
   });
 });
 

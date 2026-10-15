@@ -145,7 +145,7 @@ async function monatsWache(datum, was) {
   let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
   catch { return; }
-  if (zu) throw new Error(`Monat ${monat} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
+  if (zu) throw new Error(`Monat ${monat} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
 }
 
 
@@ -649,7 +649,7 @@ const kv = {
     // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
     const alt = (S.ereignisse || []).find((e) => e.id === id) || null;
     if (!alt) return { id, schon: true };
-    await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
+    await monatsWache(alt.datum || alt.ts, "Ereignis löschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
     await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id, grund: clean(a.grund),
       vorher: alt ? (alt.art || alt.typ || alt.titel || null) : null, nachher: null,
@@ -716,7 +716,7 @@ const kv = {
     // récap du véhicule. Le montant effacé est nommé, jamais recalculé après coup.
     const alt = (S.kfzKosten || []).find((x) => x.id === id) || null;
     if (!alt) return { id, schon: true };
-    await monatsWache(alt.datum, "Kfz-Kosten loeschen");
+    await monatsWache(alt.datum, "Kfz-Kosten löschen");
     await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
     await spure({ aktion: "kfz_kosten_geloescht", ref: id, grund: clean(a.grund),
       // `kfzKostenSpeichern` écrit `bezeichnung`, jamais `titel` : le seul
@@ -918,7 +918,7 @@ const kv = {
     // voiture rouler sans couverture au dossier. Qui l'a retirée doit se lire.
     const alt = (S.versicherungen || []).find((x) => x.id === id) || null;
     if (!alt) return { id, schon: true };
-    await monatsWache(alt.von || alt.datum, "Versicherung loeschen"); await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
+    await monatsWache(alt.von || alt.datum, "Versicherung löschen"); await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id, grund: clean(a.grund),
       // `versicherungSpeichern` écrit `versicherungsnummer`, `von` et `bis` —
       // jamais `gesellschaft`/`nummer`/`gueltigBis`, que seuls d'anciens

@@ -192,9 +192,9 @@ describe("② `D-MOIS-CLOS-SANS-GARDE` : les deux portes refusent déjà", () =>
     const corps = (nom, suivant) =>
       SRC.slice(SRC.indexOf(`async ${nom}(a) {`), SRC.indexOf(`async ${suivant}(`));
     expect(corps("ereignisLoeschen", "kfzKostenSpeichern"))
-      .toMatch(/await monatsWache\(alt\.datum \|\| alt\.ts, "Ereignis loeschen"\)/);
+      .toMatch(/await monatsWache\(alt\.datum \|\| alt\.ts, "Ereignis löschen"\)/);
     expect(corps("kfzKostenLoeschen", "versicherungSpeichern"))
-      .toMatch(/await monatsWache\(alt\.datum, "Kfz-Kosten loeschen"\)/);
+      .toMatch(/await monatsWache\(alt\.datum, "Kfz-Kosten löschen"\)/);
   });
 });
 
@@ -252,7 +252,7 @@ describe("③ `versicherungLoeschen` : la prime ne sort plus d'un mois clos", ()
     // donc rien à protéger — c'est le cas de la seconde ligne de preuve de ②.
     const corps = SRC.slice(SRC.indexOf("async versicherungLoeschen(a) {"),
       SRC.indexOf("async fuehrerscheinSetzen("));
-    expect(corps).toMatch(/await monatsWache\(alt\.von \|\| alt\.datum, "Versicherung loeschen"\)/);
+    expect(corps).toMatch(/await monatsWache\(alt\.von \|\| alt\.datum, "Versicherung löschen"\)/);
     // posée AVANT l'écriture, comme chez `ereignisLoeschen`.
     expect(corps.indexOf("monatsWache")).toBeLessThan(corps.indexOf("await sSet("));
   });
