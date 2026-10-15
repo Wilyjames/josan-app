@@ -360,3 +360,92 @@ pas n'a pas besoin du catalogue. **Il n'en reste que 80 en jeu sans pas**, et ce
 tous **sans `tor`** — des passes d'écran, pas des portes : ce n'est pas l'affaire d'un catalogue de
 gabarits de PORTE. **J'ai mesuré avant d'écrire un seul gabarit de famille, et c'est la mesure qui
 m'a arrêté.**
+
+---
+
+# UN ROUGE NE DIT RIEN DE L'APP — LES TROIS CÉCITÉS, FERMÉES PAR L'INSTRUMENT (16.10.2026)
+
+La coordination m'avait donné la règle « tout `ankerVorschlag` que `ankerPruefen` ne résout pas est à
+corriger ». **Elle la retire elle-même, et K2 l'a mesurée sur lui-même avant de la retirer** : sur 180
+pas dont le nom ne résout pas (86 noms, 28 jours), **aucun n'était démontrément mort** — dont **82
+clefs de RECETTE `be/*.mjs`**, qui ne sont pas des ancres du DOM. Sa phrase, que je garde : « je suis
+entré dans son ignorance DÉCLARÉE en croyant mesurer l'app ». Le motif d'`ankerPruefen` le dit
+pourtant lui-même — « soit c'est le vocabulaire des fiches, **soit l'ancre traverse une FONCTION
+avant d'atteindre la balise** … ce que ce relevé ne suit pas ».
+
+**LA VERSION JUSTE, DANS LES DEUX SENS, ET AUCUNE DES DEUX GARDES NE SE SUFFIT :**
+
+- **VERT est un bon signal, et il a son angle mort** : une ancre qui RÉSOUT n'est pas une ancre
+  ATTEIGNABLE. `erfahrung.festhalten-speichern` résout et vit dans un `<details>` **sans `open`**
+  (`src/modules/ln/components/ErfahrungAbschnitt.jsx:243`) ; `erfahrung.lehre-wiederoeffnen` dans un
+  second (`:335`). **Un pli fermé entre la vue et l'ancre ne se voit sur aucune carte.**
+- **ROUGE ne dit RIEN de l'app** : il dit que CE relevé n'a pas suivi le nom. Trois cécités à fermer
+  avant de conclure.
+
+## Ce que j'en ai fait : l'instrument ferme les cécités lui-même
+
+`AUDIT-DES-ANCRES.mjs` porte maintenant `cecite(nom)`, et **le banc ne rougit plus que sur un nom
+qu'AUCUNE cécité n'explique**. Quatre classes, chacune avec son lieu et, quand il y en a un, son
+remède :
+
+| classe | ce que ça veut dire | remède |
+| --- | --- | --- |
+| `id` | l'ancre est réelle, posée comme `id=` — **c'est le PAS qui a la mauvaise forme** | écrire `#<nom>` |
+| `klasse` | réelle, posée comme `className` rendu | écrire `.<nom>` |
+| `gebaut` | **attribut CALCULÉ** : un préfixe du nom est écrit en littéral **suivi d'une variable** sur une ligne d'attribut | aucun — l'ancre est juste |
+| `prop` | littéral entier passé en **prop** (`testId="…"`), rendu en `data-testid` ailleurs | aucun — lacune du relevé |
+| `rezept` | le nom ne vit que dans les recettes/chaînes de la maison : **ce n'est pas une ancre du DOM** | ce n'est pas une ancre |
+
+**ET IL S'EST TROMPÉ TROIS FOIS AVANT D'ÊTRE JUSTE, JE LE DIS PARCE QUE C'EST LA MÊME FAUTE QUE CELLE
+QU'IL CORRIGE :**
+
+1. **Il s'est trouvé DANS SA PROPRE PROSE. Deux fois.** `fuhrpark-zuordnung` et
+   `nk.filter.geschlossen` étaient classés « clef de recette » parce que le `grep` les trouvait dans
+   **mon catalogue** — l'un dans le commentaire qui raconte la faute, l'autre dans le gabarit qui le
+   cite. Un nom qui n'existe que chez moi ne prouve rien : le dossier est exclu de ses recherches, et
+   la raison est écrite dans son code.
+2. **Son préfixe était trop court, et il répondait dans le sens qui m'arrangeait.**
+   `fuhrpark-zuordnung` tombait en « attribut calculé » sur le préfixe `fuhrpark-`, qui nomme quarante
+   ancres entières du même fichier (`data-anker="fuhrpark-verbrauch-einstellungen"`,
+   `FuhrparkBereich.jsx:122`). **La garde juste n'est pas une longueur, c'est une FORME** : un préfixe
+   ne compte que **suivi d'une variable** (`` `…${ `` ou `"…" +`). Avec elle, les vrais cas
+   (`nk.filter.`, `unterkunft-parameter-editor.feld.`, `ma-anwesenheit-`) passent et le faux tombe.
+3. **Mon témoin négatif était faux.** J'avais écrit `rien-du-tout` comme nom qui ne devait exister
+   nulle part : il est à `src/__tests__/p3.coque.test.js:592`. **L'instrument avait raison, mon essai
+   avait tort.**
+
+## La validation croisée qui vaut mieux que ma parole
+
+**K7 a refait la vérification à la main, dans les trois formes, sur `origin/v2-socle = 46ff9699e`** :
+`data-anker` littéral **zéro**, `id`/`className` **zéro**, concaténation **zéro** — et **la seule
+occurrence du nom dans tout `src/` est
+`src/__tests__/vt2609/welt/drehbuch-ketten.mjs:295`**, `m("T10", …, { anker: "fuhrpark-zuordnung" })`.
+**Mon crible mécanique rend exactement cela** : `rezept`, ce fichier, sans que je l'y aie mis.
+**Deux chemins indépendants, une seule conclusion : le nom vient de la PROSE DU WORTLAUT et n'a jamais
+été une ancre du DOM.** Ce n'est pas une erreur, c'est une ORIGINE — et c'est la famille que la maison
+corrige depuis le début du LAUF 4 : *le vocabulaire de la fiche n'est pas celui de l'écran.*
+
+## ET DEUX ATTRIBUTIONS QUE JE RENDS, AVEC LEUR PREUVE — « LA LIGNE PARLE DE MOI » N'EST PAS « LA LIGNE EST À MOI »
+
+La coordination m'a demandé de corriger deux lignes « de mon catalogue ». **Aucune des deux n'est de
+mon catalogue**, et je le montre plutôt que de le dire :
+
+- **`fuhrpark-zuordnung`** — `grep` sur mes 167 `*.json` : **aucun gabarit ne le cite**, et l'audit des
+  133 noms ne l'a jamais vu. C'est un `rezept.ankerVorschlag` du **geste**, donc du Drehbuch. **Le
+  geste de K7 est le bon et je ne le défais pas** : garder le nom en `ankerVorschlag` pour la survie
+  de la prose, et ajouter `fuhrpark-zuordnen-sofort` en `rezept.anker` comme vraie ancre. Les deux
+  cohabitent. **Mon gabarit posé de cette porte vise déjà la vraie**
+  (`tor-fuhrparkRepository-zuordnen.json`, `[data-anker="fuhrpark-zuordnen-sofort"]`,
+  `FuhrparkBereich.jsx:817`).
+- **`{"klick": "verfall-zurueck-2026"}`** — ce pas est dans le **geste**
+  `2026-11-27|verwaltung|funktion|verwaltung-verfall-aufheben#v3`. **Mon gabarit posé de la même porte
+  fait déjà la forme PRÉFIXE** (`tor-verwaltungRepository-uebertragVerfallAufheben.json` :
+  `button[data-testid^="verfall-zurueck-"]`), **et mon anmerkung nomme déjà le défaut avec sa cause**
+  (`testId={"verfall-zurueck-" + now.getFullYear()}`, `VerwaltungBereich.jsx:1986`) **et cite le pas
+  du geste comme ce qu'il faut changer**. Le nom apparaît chez moi **dans une anmerkung, comme
+  citation du geste** — c'est exactement « la ligne parle de moi ». **Il n'y a rien à aligner de mon
+  côté : le remède est déjà posé, c'est le geste qui porte l'année gravée.** Routé au Drehbuch.
+
+**ET LA LOI, QUI EST JUSTE ET QUE JE GARDE** : une année gravée dans un identifiant est une
+**référence indirecte**, et toute référence indirecte se périme. Le préfixe désigne la chose ; l'année
+la désignait **pour un an**.
