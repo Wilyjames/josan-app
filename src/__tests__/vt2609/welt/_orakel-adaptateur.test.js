@@ -191,4 +191,53 @@ describe.skipIf(!AN)("la règle de résolution des onze gestes", () => {
     for (const a of v) expect(a.id, "chaque avance porte l'identifiant que la règle calcule")
       .toBe(vorschussId({ maId: a.id.split("-")[2], monat: "2026-12" }));
   });
+
+  it("la FORME des arguments : `seriellesRepository` cache la signature, et la garde du mois ne mord plus", async () => {
+    // 15.10.2026 · LAUF 4 — TROUVÉ EN CHIFFRANT LE PRIX DE `kalender.js:489-494`,
+    // et c'est un rouge de plus que la mesure explique sans toucher à l'app :
+    // `2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle` attend
+    // un REFUS (« Büro-Monat {monat} ist geschlossen. ») et le banc obtient OK.
+    //
+    // NI L'APP NI LE DREHBUCH : la garde EXISTE (`wennOffen`, buero.js:162) et
+    // l'attente du Drehbuch est JUSTE. Ce qui manque est la FORME de l'appel.
+    // `seriellesRepository` (src/lib/storage.js:1559) réenveloppe chaque porte
+    // d'écriture en `(...a) => sSeriell(key, () => wert.apply(repo, a))` : vue
+    // depuis l'export, la porte N'A PLUS DE PARAMÈTRE NOMMÉ — sa signature ne se
+    // lit que sur `_roh`. Le joueur, qui lit la signature et non une table
+    // recopiée (aufrufer.mjs:838), passe donc UN SEUL OBJET, que
+    // `monatPruefen(monat, akteur)` reçoit comme son `monat` ; `wennOffen`
+    // cherche `ab[{objet}]`, ne trouve rien, et LAISSE PASSER.
+    //
+    // C'est pour cela que `monatSchliessen` a eu droit à un adaptateur écrit à
+    // la main (aufrufer.mjs:1869) et que `monatPruefen` n'en a pas.
+    const { bueroRepository } = await import("../../../modules/lohn/buero.js");
+    const { AKTEURE, alsAkteur } = await import("./welt.js");
+
+    // ① LA SIGNATURE EST BIEN INVISIBLE DEPUIS L'EXPORT — la cause, pas l'effet.
+    expect(bueroRepository.monatPruefen.length,
+      "l'enveloppe `(...a)` ne déclare aucun paramètre").toBe(0);
+    expect(String(bueroRepository.monatPruefen),
+      "et son texte est celui de l'enveloppe, pas celui de la porte").toMatch(/\.\.\.a/);
+
+    // ② UN SEUL OBJET : la garde ne mord pas, et le geste se dit réussi.
+    await mondeJusqua("2026-12-03");
+    const parObjet = await alsAkteur(AKTEURE.lohn, () => issue(() =>
+      bueroRepository.monatPruefen({ monat: "2026-11", akteur: AKTEURE.lohn.name })));
+    expect(parObjet.ok, "passé en un objet, l'appel PASSE dans un mois clos").toBe(true);
+
+    // ③ POSITIONNEL : le refus exact que le Drehbuch nomme.
+    await mondeJusqua("2026-12-03");
+    const positionnel = await alsAkteur(AKTEURE.lohn, () => issue(() =>
+      bueroRepository.monatPruefen("2026-11", AKTEURE.lohn.name)));
+    expect(positionnel.ok, "passé un par un, l'appel est REFUSÉ").toBe(false);
+    expect(positionnel.grund, "et c'est le motif du verrou du Büro, mot pour mot")
+      .toMatch(/Büro-Monat 2026-11 ist geschlossen\./);
+
+    // ET LA RÈGLE À POSER CHEZ L'APPELANT (lot K2, je n'y touche pas) :
+    //   "bueroRepository.monatPruefen": (eingabe, ctx) =>
+    //     ({ args: [eingabe.monat, ctx.akteur.name] })
+    // exactement sur le modèle de `monatSchliessen`. Et la règle générale, qui
+    // vaut pour les 102 portes mesurées au rapport §17.6 : LIRE LA SIGNATURE SUR
+    // `_roh`, jamais sur l'export enveloppé.
+  });
 });

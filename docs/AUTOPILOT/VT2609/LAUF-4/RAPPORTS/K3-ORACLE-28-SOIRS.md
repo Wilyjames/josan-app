@@ -926,3 +926,208 @@ là pour qu'elle n'ait pas à être recrue sur parole.
 documents des DEUX mois (le geste en nomme deux, novembre et le mois d'avant),
 seulement les quinze de `2026-11`. La cardinalité par mois est prouvée ; le
 facteur 2 des mois, lui, se lit dans l'`erwartet` et n'est pas mesuré ici.
+
+## 17. ⓐ Le prix de `kalender.js:489-494`, chiffré AVANT — et il dit NE PAS RETIRER
+
+**L'ORDRE REÇU** était clair : « chiffre d'abord QUI tombe — quel lot, quel
+banc, quelle clause dépendent du mois étant clos à ce moment-là — et envoie-moi
+cette liste AVANT de retirer la ligne. » Je l'ai fait. **Et le chiffrage a
+retourné ma propre accusation : la ligne est INNOCENTE du rouge que je lui
+imputais.** C'est la troisième fausse accusation que je retire, et la première
+que j'attrape avant d'avoir rien cassé — parce que le prix a été chiffré avant.
+
+### 17.1 Ce que la ligne est, exactement
+
+`src/__tests__/vt2609/welt/kalender.js:488-495` (`woche3Spielen`) :
+
+```js
+const ma = w3.monatsabschluss;
+if (ma && ma.spielt && bis(ma.datum)) {        // 488
+  vi.setSystemTime(w3Uhr(ma.datum, 18));       // 490
+  await alsAkteur(AKTEURE.lohn, async () => {
+    await abschlussRepository.schliessen({ monat: ma.monat, … });   // 491
+    await bueroRepository.monatSchliessen(ma.monat, …);             // 492
+  });
+  out.abschluss = ma.monat;                    // 494
+}
+```
+
+Deux portes, pas une : **491 ferme le Monatsabschluss**, **492 ferme le
+Büro-Monat**. Le sol qui l'arme est `DATENSATZ.woche3.monatsabschluss`
+(`{ spielt: true, monat: "2026-11", datum: "2026-12-03" }`), ce qui m'a permis
+de **simuler le retrait sans toucher le fichier** : `spielt = false` fait
+exactement ce que retirer le bloc ferait, et le sol est remis après.
+
+### 17.2 LE FAIT QUI RETOURNE TOUT : dans la chaîne du banc, la ligne ne joue JAMAIS
+
+`tagSpielen` (`scripts/v10/lauf4/banc/spieler.mjs:374`) ne rejoue pas le
+calendrier par jour. Le monde d'un jour vient de **l'instantané de la veille**,
+et la seule fois où le calendrier tourne, c'est au J0 :
+`weltJ0()` → `kalenderSpielen(FENSTER.j0)` avec `FENSTER.j0 = "2026-11-25"`
+(`scripts/v10/lauf4/d0.mjs:53`). Or `bis = (iso) => iso <= bisDatum`
+(`kalender.js:134`), donc `bis("2026-12-03")` est **faux** au J0.
+
+**MESURÉ, pas déduit** — les deux clefs du verrou après `kalenderSpielen(bis)` :
+
+| `bis` | `state:monatsabschluss` | `state:bueroabschluss` |
+|---|---|---|
+| `2026-11-25` (le J0 du banc) | **null** | **null** |
+| `2026-12-02` | null | null |
+| `2026-12-03` | `2026-11: geschlossen` | `2026-11: geschlossen` |
+| `2026-12-16` | `2026-11: geschlossen` | `2026-11: geschlossen` |
+
+**Donc le bloc n'a aucun effet sur les 513 contrôles CLOSED MONTH du banc**, ni
+pour les servir ni pour les gêner. Mon « douzième acte du même vice » visait la
+mauvaise cause.
+
+### 17.3 La vraie cause des trois rouges du 03.12 : le Drehbuch contre lui-même
+
+La chronologie du verrou, telle que le Drehbuch l'écrit, et les verdicts tels
+que le banc les a inscrits (`BEWEIS-BANC-*.jsonl`) :
+
+| heure | porte | mois | attend | le banc obtient |
+|---|---|---|---|---|
+| 26.11 13:06 | `bueroRepository.monatSchliessen` | 2026-11 | ok | **PASS, ok** |
+| 03.12 14:00 | `abschlussRepository.schliessen` | 2026-11 | ok | ok |
+| **03.12 14:10** | `bueroRepository.monatSchliessen` | 2026-11 | ok | **refus : « Büro-Monat 2026-11 ist bereits geschlossen. »** |
+| **03.12 18:00** | `abschlussRepository.schliessen` | 2026-11 | ok | **refus : « Monat ist bereits geschlossen »** |
+| 03.12 19:41 | `bueroRepository.monatSchliessen` | 2026-11 | refus | PASS, refus |
+| 06.12 09:05 | `bueroRepository.monatOeffnen` | 2026-11 | ok | **refus : « Rolle fehlt »** |
+| **06.12 11:05** | `bueroRepository.monatSchliessen` | 2026-11 | ok | **refus : « bereits geschlossen »** |
+
+**La chaîne de causes est entière, et mon monde n'y figure pas :**
+
+1. Le Drehbuch ferme le Büro-Monat de novembre **le 26.11 à 13:06**, et ce
+   geste PASSE.
+2. **Aucun geste ne le rouvre** entre le 26.11 et le 03.12 (le seul
+   `monatOeffnen` du 03.12, à 20:47, attend lui-même un refus).
+3. Donc le geste du **03.12 à 14:10**, qui attend « ok », est **irréalisable
+   par construction** : il referme un mois fermé depuis huit jours.
+4. Son unique réouverture, le **06.12 à 09:05**, échoue pour une autre raison —
+   **son entrée ne nomme pas de rôle** (« Rolle fehlt »).
+5. Donc la troisième fermeture, le **06.12 à 11:05**, échoue à son tour.
+6. Et côté Monatsabschluss, le **18:00** du 03.12 attend « ok » après que son
+   propre **14:00** a déjà fermé novembre.
+
+**Quatre rouges, trois causes, toutes dans le Drehbuch**, et le remède de
+chacune tient en une ligne de son JSON : donner un `rolle` au
+`bueromonat-oeffnen` du 06.12 ; et pour le 14:10 du 03.12 comme pour le 18:00,
+soit une réouverture avant, soit un `erwartet: "refus"` qui dise la vérité du
+monde. **Je ne touche pas au Drehbuch** — ce n'est pas mon lot — mais la cause
+est nommée avec sa ligne et son heure.
+
+### 17.4 Le prix du retrait, s'il avait eu lieu — chiffré
+
+Simulé par le sol (`spielt = false`), monde rebâti jusqu'au 16.12, tout mesuré :
+
+**CE QUI NE BOUGE PAS** (et c'est la seule bonne nouvelle) :
+
+- **L'argent, au centime.** `lohnJeMonat` identique aux quatre horizons
+  mesurés : `2026-11 = 43 605,48 €`, `2026-12 = 47 894,52 €`. Le commentaire du
+  calendrier (« Elle ne change aucun nombre ») dit vrai, mesuré.
+- **Les compteurs des 28 soirs : zéro changement.** Les **16** compteurs de
+  `weltZaehlerMessen` — et non 23, je corrige mon propre chiffre d'hier —
+  identiques au 03.12, au 04.12, au 09.12 et au 16.12.
+
+**CE QUI TOMBE** :
+
+| ce qui tombe | mesure |
+|---|---|
+| `orakel.json#verriegelungFamilie` | **36 feuilles sur 129 changent** |
+| ↳ `klassen.verriegelt.pforten` | `["buero","zeitbefund","fuhrpark","material","kraftstoff","durchfuehrung"]` → **`[]`** |
+| ↳ `klassen.ohneVerriegelung.pforten` | 2 portes → **8 portes** |
+| ↳ les six portes | `urteil: "verriegelt"` → **`"ohne Verriegelung"`**, et elles **ÉCRIVENT** là où elles refusent (`geschrieben: []` → `["state:buero", …]`) |
+| `orakel.json#monatsverriegelung` | **4 feuilles changent** : `vorher/nachher["2026-11"]` `true` → `false`, et `bueroImGeschlossenenMonat` « refusé / Büro-Monat 2026-11 ist geschlossen. » → **« accepté / null »** |
+| `src/__tests__/vt2609/welt/vt2609-welt.test.js:676` | `expect(f).toEqual(ORAKEL.verriegelungFamilie)` → **ROUGE** |
+| `src/__tests__/vt2609/welt/vt2609-welt.test.js:719` | `expect(v).toEqual(ORAKEL.monatsverriegelung)` → **ROUGE** |
+| `src/__tests__/lauf4/k3-monat-clos-zeitbefund.test.js:60` | `mondeJusqua("2026-12-09")` : **perd sa prémisse** — mon banc du mois clos n'aurait plus de mois clos |
+| `src/__tests__/vt2609/welt/_orakel-ableiten.test.js:111, :283` | les deux mondes dérivés (16.12 et phase A2 = 05.12) |
+| `src/modules/dokumentation/__tests__/buecher.test.js:590` | `mondeJusqua(VT_PERIODE.bis)` — **le seul banc hors de mon lot**, et le calendrier le nomme déjà dans son propre commentaire |
+
+**QUEL LOT PAIE : presque tout est à moi.** `kalender.js`,
+`vt2609-welt.test.js`, `_orakel-ableiten.test.js`, `messung.js`,
+`k3-monat-clos-zeitbefund.test.js`, `_orakel-adaptateur.test.js` portent mes
+propres têtes. Le seul banc étranger est `buecher.test.js` (ère LAUF 3, aucun
+lot du LAUF 4 ne l'a touché). **Il n'y avait donc presque personne à
+prévenir** — et c'est une mesure, pas une excuse : si la liste avait été
+longue, elle l'aurait dit.
+
+**ET LE PRIX QUI COMPTE N'EST AUCUN DE CES ROUGES.** Les deux clefs se
+DÉRIVENT : après le retrait, re-dériver l'oracle ne le ferait pas rougir — il
+**écrirait tranquillement que l'app n'a aucun verrou de mois**, six portes
+passant de « verrouillé » à « sans verrou », avec l'écriture pour preuve.
+**L'oracle mentirait sur l'app, en vert.** C'est exactement le faux vert que ma
+clause R8 existe pour empêcher, et il serait venu de ma main.
+
+### 17.5 Ma réponse à ⓐ
+
+**NE PAS RETIRER `kalender.js:489-494`.** Les trois raisons, dans l'ordre de
+force :
+
+1. **Elle ne cause pas le rouge que je lui imputais** : dans la chaîne du banc
+   elle ne joue jamais (mesuré : les deux clefs sont `null` au J0), et les
+   quatre rouges du verrou viennent du Drehbuch contre lui-même.
+2. **Dans la chaîne `mondeJusqua`, elle n'est pas un vice mais la PRÉMISSE** :
+   `verriegelungFamilie` et `monatsverriegelung` n'existent que parce que
+   novembre est clos. Retirer la ligne ne libère pas un geste du Drehbuch — ça
+   retire sa question à l'oracle.
+3. **Le retrait ne rougirait pas, il mentirait**, et un faux vert coûte plus
+   qu'un rouge.
+
+Ce qui reste vrai de mon constat d'hier, et que je ne retire pas : **une porte
+fermée par le monde ET par le Drehbuch est une ambiguïté**, et le jour où le
+Drehbuch réparera ses quatre rouges, le bloc devra être relu avec lui. La
+différence est qu'il sera alors retiré **comme la conséquence d'une réparation
+faite**, pas comme son moyen.
+
+### 17.6 LE GAIN INATTENDU : 139 rouges, une mécanique, une ligne de remède
+
+En cherchant qui dépendait du mois clos, j'ai mesuré un rouge voisin —
+`2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle`, qui attend
+un refus et obtient **ok** — et sa cause n'est ni l'app ni le Drehbuch.
+
+**PROUVÉ sur la vraie porte**, dans un monde où le Büro-Monat de novembre est
+clos :
+
+| appel | résultat |
+|---|---|
+| `bueroRepository.monatPruefen.length` | **0**, et son texte est `(...a) => sSeriell(key, …)` |
+| `monatPruefen({ monat: "2026-11", akteur: … })` | **ok**, et elle rend **0** : la garde ne mord pas, rien n'est écrit, et le geste se dit réussi |
+| `monatPruefen("2026-11", "VT2609 Lohn · Sabine Krug")` | **refus : « Büro-Monat 2026-11 ist geschlossen. »** — mot pour mot ce que le Drehbuch attend |
+
+**La mécanique** : `seriellesRepository` (`src/lib/storage.js:1559-1572`)
+réenveloppe chaque porte d'écriture en `(...a) => sSeriell(key, () =>
+wert.apply(repo, a))`. **La signature de la porte devient invisible** depuis
+l'export : lue sur `bueroRepository`, elle n'a aucun paramètre nommé ; elle ne
+se lit que sur `_roh`. Le joueur, qui lit la signature « son texte, pas une
+table recopiée » (`aufrufer.mjs:838`), ne voit donc rien et passe un seul
+objet — que `monatPruefen(monat, akteur)` reçoit comme son `monat`. `wennOffen`
+(`buero.js:162`) cherche alors `ab[{objet}]`, ne trouve rien, et **laisse
+passer**. C'est aussi pourquoi `monatSchliessen` a dû recevoir un adaptateur
+écrit à la main (`aufrufer.mjs:1869`).
+
+**LA CLASSE, MESURÉE** sur les 28 fichiers de preuve (6 784 lignes, 2 313
+FAIL), la signature de chaque porte étant lue **à son propre `torOrt`**, celui
+que le Drehbuch inscrit :
+
+| | portes | FAIL |
+|---|---|---|
+| « attend refus, obtient **ok** » (faux verts) | 230 | **298** |
+| ↳ adaptateur déjà écrit dans `aufrufer.mjs` | 45 | 67 |
+| ↳ **sans adaptateur, et la porte prend ses arguments UN PAR UN** | **102** | **139** |
+| ↳ sans adaptateur, mais la porte prend un objet | 81 | 90 |
+| ↳ non classables | 2 | 2 |
+
+**CE QUE JE REVENDIQUE ET CE QUE JE NE REVENDIQUE PAS** : j'ai prouvé **UN**
+membre de cette classe sur la vraie porte, et nommé sa mécanique. **139 est la
+TAILLE de la classe, pas un nombre de cas prouvés** — d'autres causes peuvent
+s'y mêler. Mais la classe est définie par une mesure exacte (signature lue à la
+ligne que le Drehbuch nomme), pas par une ressemblance.
+
+**LE REMÈDE, et il n'est pas chez moi** : `aufrufer.mjs` est du lot K2. La
+règle à y poser, en une phrase — *lire la signature sur `_roh` et non sur
+l'export enveloppé par `seriellesRepository`, ou, à défaut, écrire l'adaptateur
+positionnel des 102 portes de la table* — et la plus pressée, puisqu'elle porte
+un verrou d'argent : `"bueroRepository.monatPruefen": (eingabe, ctx) => ({ args:
+[eingabe.monat, ctx.akteur.name] })`, exactement sur le modèle de
+`monatSchliessen` à la ligne 1869.
