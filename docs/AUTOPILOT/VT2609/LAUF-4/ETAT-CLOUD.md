@@ -438,3 +438,39 @@ des `merge-base` des quatre paires, pas une déduction :
 - `l4c-coord` n'a pas bougé depuis le battement précédent (toujours `d43c540f8`).
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## BATTEMENT 4 — 15.10.2026 ~02:35 UTC (retard : redémarrage du worker, ~2h30 sans relevé)
+
+**Socle** : `18a7ba85a` → `c925412a2` (trains 80, 81 posés). Fondus depuis le battement 3 :
+K7 (train 80), ANC2, CET, K9 (train 81). Thermomètre à 54,9 % (3995 jouables).
+
+### Ce qui n'a PAS bougé depuis ~2h30 — le plus important
+- **D1 / D1-b** — toujours gelées aux mêmes têtes (`cdc8537a3` / `a047aac32`), toujours
+  divergentes, toujours pas réconciliées ni tranchées. Ni l'une ni l'autre n'a poussé
+  depuis le battement 3.
+- **K3** — toujours à `ce879b087`, **RECYCLE demandé depuis plus de 2h30, aucun
+  mouvement**. C'est maintenant un vrai retard, pas un simple signal.
+
+### Ce qui a continué à diverger, et de plus en plus — M4 / M4-b
+Les deux lignes ont CONTINUÉ à avancer séparément depuis le battement 3, chacune de son
+côté : `l4c-m4` `e82e1ec98` (« la famille de l'avis instruite… la part d'app tombe de
+349 à 293 gestes ») et `l4c-m4-b` `d704038e3` (« je me suis trompé sur la base de M2, et
+les 17 lignes sans propriétaire »). Ce n'est plus un dépôt isolé suivi d'un arrêt : les
+deux fenêtres travaillent activement en parallèle depuis des heures sans se rejoindre. Risque
+relevé à la hausse par rapport au battement 3.
+
+### Autres mouvements
+- **D-IDEM** (`8c057cb30`) — redemande RECYCLE, avec cette fois une base précisée à
+  fusionner (« RECYCLE `2046a08be`, base `ddb4f1d77` à merger »).
+- **ANC2** a corrigé un « acquis clos » de COORD qu'elle avait mesuré faux (hoch474-
+  schulungen n'est pas à App.jsx) — rebase propre, pas un risque.
+- **K2, K4, K7, K9, K12, ANC1, ANC3, D2, D3, ENV, CET-S1/S2/S3** — tous ont poussé depuis
+  le battement 3, tous portent une tête fraîche avec un travail nommé, rien à remettre.
+- **E1** — inchangée, toujours ATTEND (jeton Supabase absent).
+- **A2** et `l4c-coord` — inchangées depuis plusieurs battements (`f92e349f8` et
+  `d43c540f8`) ; les trains avancent tout de même, donc ce silence de branche ne veut pas
+  dire silence de travail côté coordination.
+
+Pousse maintenant. Prochain battement dans 30 min.
