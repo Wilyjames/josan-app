@@ -506,6 +506,231 @@ J'ai aussi relu à la main les deux portes `koordination` les plus lourdes (`ber
 | `notationRepository.bewertungLoeschen` | 1 | `notation` | `chefin-note-korrektur` |
 | `unterkunftEntscheidungRepository.entscheidungZuruecknehmen` | 1 | `unterkunft` | `unterkunft-entscheidung.fall.zuruecknehmen` |
 
+### LA TRANCHE DE CET-S1, DÉCOUPÉE ET MESURÉE (16.10.2026)
+
+> Le catalogue est à moi : c'est moi qui découpe. Ce qui suit n'est pas une
+> relecture du tableau ci-dessus, c'est une MESURE porte par porte, faite avant
+> de la rendre. Elle retire quatre portes de la liste, en redirige deux, et donne
+> aux neuf plus lourdes leur chemin exact. **UN REFUS NOMMÉ VAUT MIEUX QU'UNE
+> DIVERGENCE MUETTE** — et quatre refus nommés valent mieux que quatre jours
+> perdus sur des portes qu'aucun écran n'ouvre.
+
+**DISJONCTION AVEC K2, VÉRIFIÉE** : aucune des 25 portes n'est de `rechnung`,
+`bestaetigung`, `dokumentregister`, `datencenter`, `befund` ni `fgProblem`. Le
+seul contact est un FICHIER, pas une porte : `FgProbleme.jsx` porte à la fois
+l'ancre nommée ici (`einsatzleiter-fg-fahrer-fehlt`, l.68) et les deux boutons
+de K2 (`fg-problem-klaeren` l.72, `fg-problem-wieder-oeffnen` l.97). Deux
+lecteurs dans le même fichier, jamais sur la même ligne.
+
+#### ① LES 17 ANCRES, PASSÉES AU BANC
+
+`AUDIT-DES-ANCRES.mjs` (`ankerPruefen` + `pliUeber`), 16.10 :
+**les 17 résolvent, zéro introuvable.** Trois ne sont pas des attributs
+littéraux : elles arrivent par un PROP nommé `anker` sur un composant local
+`Geste` (`NkRegister.jsx:105`, l.217/397/433) — le relevé les voit parce que ce
+composant écrit `data-anker={anker}`, mais une recherche de texte sur le nom ne
+les trouve PAS dans la ligne du bouton. **Une sur dix-sept vit sous un pli
+fermé** : `unterkunft-zuordnung-wieder-oeffnen` (`UnterkunftZuordnungen.jsx:260`)
+est dans un `<details className="uk-beendete">` ouvert l.238, péage
+`<summary data-testid="zuordnungen-beendete">` — **le pas doit cliquer le
+`<summary>` AVANT**, sinon l'ancre résout et ne se clique pas. Les seize autres
+sont libres. (Après les refus du ③ : 16 ancres, 13 littérales, 3 par prop,
+15 libres, 1 sous pli.)
+
+#### ② LA MÉTHODE, ET SES TROIS ANGLES MORTS
+
+La méthode de la coordination tient : *ouvrir le composant qui rend la ligne, et
+regarder si l'identité est dans un ATTRIBUT ou seulement dans la `key` React.
+Deux minutes par porte.* J'y ajoute ce que mes passes ont payé :
+
+1. **VERT est un bon signal, ROUGE ne dit rien de l'app.** Un `ankerPruefen`
+   rouge a cinq causes connues qui ne sont pas « l'ancre manque » : `id`,
+   `klasse`, `gebaut` (attribut calculé), `prop` (littéral passé par un prop que
+   le relevé ne suit pas), `rezept` (une clef de recette maison, pas une ancre
+   du DOM). `cecite(nom)` les trie.
+2. **Le pli fermé est l'angle mort du vert.** Une ancre qui résout n'est pas une
+   ancre atteignable.
+3. **Un nom qui résout peut viser PLUSIEURS éléments, ou un CONTENEUR.** C'est
+   le défaut le plus coûteux de cette tranche-ci : voir ④ et ⑤.
+
+Et les deux erreurs de mon propre crible dans CETTE passe, publiées parce
+qu'elles sont instructives : j'ai cherché les appelants par `grep '\.<méthode>('`
+sur les `.jsx`, et il a accusé deux portes à tort. `nichtkonformitaetenRepository.bewerten`
+est bien appelée depuis un écran, mais par une CHAÎNE DE CARACTÈRES
+(`onClick={p("bewerten")}` puis `onPorte("bewerten", …)`, `NkRegister.jsx:400/510`) :
+le nom de la méthode n'apparaît jamais comme appel. C'est une sixième cécité —
+**une porte atteinte par un mot, pas par un appel.** Et `puenktlichkeitBuchen`
+avait un faux positif en sens inverse : son seul « appelant » dans un `.jsx`
+est un COMMENTAIRE (`StellungnahmeBereich.jsx:794`).
+
+#### ③ QUATRE PORTES QUI SORTENT DE LA TRANCHE — 12 fautes
+
+`fahrgemeinschaftRepository.fahrerAusgefallen`, `fahrgemeinschaftenRepository.fahrerAusgefallen`,
+`fahrgemeinschaftRepository.fahrerZurueck`, `fahrgemeinschaftenRepository.fahrerZurueck`
+(3 fautes chacune). **Aucun composant ne les appelle.** Elles n'ont pas de geste
+d'écran propre : elles sont l'EFFET DE BORD, best-effort, de deux portes de
+`durchfuehrung` —
+`fahrerAusfall` (`durchfuehrung/repository.js:99`, appelé l.413 par `setzen`
+quand le statut devient `nicht_durchgefuehrt`) et `fahrerWiederDa` (l.105,
+appelé l.474 par `setzen` quand on dément le constat, et l.586 par
+`alleDurchgefuehrt`). Les deux fonctions sont PRIVÉES à ce fichier.
+
+**Et les deux portes qui les déclenchent ont déjà leur gabarit dans le
+catalogue** : `durchfuehrung-setzen-nicht-durchgefuehrt` et
+`tor-durchfuehrungRepository-alleDurchgefuehrt`. Écrire un gabarit pour ces
+quatre portes, ce serait écrire un geste d'écran qui n'existe pas. Elles vont au
+registre des refus avec ce motif, pas dans la tranche.
+
+#### ④ UNE PORTE QUI CHANGE D'ÉCRAN, UNE QUI MONTE À BORD — 7 fautes
+
+**`dossierRepository.anlegen` (4 fautes) : l'ancre nommée est un CONTENEUR.**
+`dossier.tor` est un `<aside className="jd-tiroir">` (`App.jsx:5672`) — un
+tiroir, pas un bouton. Et `anlegen` est appelée depuis TROIS écrans qui ne sont
+pas celui-là : `SaatPanel.jsx`, `FahrgemeinschaftBereich.jsx`, `AuditMappe.jsx`.
+Le geste à écrire est sur l'un de ces trois, pas sur le dossier : à lire avant
+d'écrire un pas, sinon le gabarit clique un tiroir.
+
+**`notationRepository.puenktlichkeitBuchen` (3 fautes) monte à bord d'une autre
+porte.** Elle n'est appelée que par `antraegeRepository.checkinBuchen`
+(`antraege/repository.js:1475`, et le chemin de correction l.1560), en
+best-effort : *« cette cascade ne POSE plus le point de note, elle le PROPOSE »*
+(décision n°20 de Wilfrid, 05.09). Son ancre nommée, `mitarbeiter-checkin`
+(`MaSonstigeAntraege.jsx:56`), est donc JUSTE — mais c'est l'ancre du POINTAGE.
+Le gabarit à écrire est celui du pointage ; **aucun gabarit de `checkinBuchen`
+n'existe encore** dans les 167. Une seule écriture ferme les deux.
+
+#### ⑤ NEUF PORTES QUI SONT TOUTES À DEUX TEMPS — 28 fautes
+
+**C'est le fait le plus cher de la tranche, et il est invisible depuis le
+tableau.** Sur neuf portes, l'ancre nommée n'écrit RIEN : elle OUVRE un panneau,
+et l'écriture se fait sur un SECOND bouton. Un gabarit qui clique l'ancre
+nommée et s'arrête là est vert au juge et n'écrit rien.
+
+**(a) Les six portes `dossier.geste` — 20 fautes.** `DossierSchirm.jsx:208` rend
+**UN SEUL nom d'ancre pour TOUS les gestes**, distingués par `data-geste={g}` :
+`[data-anker="dossier.geste"]` seul matche N boutons. Le clic appelle
+`oeffnen(g)` (`aria-expanded`), qui déplie `dossier.bestaetigung` (l.216) ; le
+`ja` est `dossier.ja` (l.240), désactivé tant qu'un champ requis manque
+(`fehlt`). La correspondance porte → clef, lue l.149-152 :
+
+| porte | clef `data-geste` | ce que le panneau demande |
+|---|---|---|
+| `dossierRepository.wiederOeffnen` | `wieder` | `<textarea>` « Grund » |
+| `dossierRepository.ketteVermerken` | `kette` | rien (seul geste sans texte) |
+| `dossierRepository.weitergeben` | `weitergeben` | `JosanWahl` « An » + `<textarea>` « Bemerkung » |
+| `dossierRepository.loesungBestaetigen` | `loesung` | `<textarea>` « Bemerkung » |
+| `dossierRepository.aufschieben` | `aufschieben` | `DatumFeld` « Bis » (min = demain) + `<textarea>` « Grund » |
+| `dossierRepository.entscheiden` | `entscheiden` | `<textarea>` « Wortlaut » + case `erledigen` |
+
+Le `<textarea>` **n'a pas d'ancre** : il se vise par
+`[data-anker="dossier.bestaetigung"] textarea`. Et parce que `ankerSelektor`
+(`ecran/seite.mjs:64-68`) rend `[data-anker="X"],[data-geste="X"]`, un pas nu
+portant la clef suffit — mais écrire la forme longue
+`[data-anker="dossier.geste"][data-geste="wieder"]` dit au lecteur POURQUOI.
+
+**(b) Les trois portes `nk.geste.*` — 8 fautes.** Même forme, et **elle est déjà
+écrite une fois dans le catalogue** : `tor-nichtkonformitaetenRepository-wiedereroeffnen`
+est le précédent à copier, pas à réinventer. `Geste` (`NkRegister.jsx:105`) rend
+le bouton ouvrant ; `GestenPanel` (l.490) rend `PanelRahmen` (l.474), dont le
+bouton d'envoi porte **`nk.panel.senden` — LE MÊME NOM POUR TOUS LES
+PANNEAUX**, donc à porter sous le panneau : `[data-anker="nk.panel.bewerten"]
+[data-anker="nk.panel.senden"]`. Il est désactivé tant que `kannSenden` est faux
+(pour `bewerten` : `schwere` ET `wesentlich`), et le bouton ouvrant ne se rend
+même pas si le profil n'a pas le droit (`darfSchreiben(bereich, …)`, l.106) ni
+si l'état l'interdit (`!geschlossen && !n.bewertung`, l.395-396).
+Champs de `bewerten` : `nk.panel.schwere` et `nk.panel.wesentlich`, deux
+`JosanWahl` (donc `waehle`, jamais `fuelle`).
+
+#### ⑦ L'ID EN PROSE — MESURÉ SUR LES 25, ET IL Y EN A **DOUZE**, PAS NEUF
+
+La coordination m'a transmis l'avertissement de CET-S1 (son push 14, `19e13787a`),
+qui avait rétracté un gabarit **vérifié vert** par `essai-pose.mjs` (+4 jouables,
+0 fautif) parce que l'`eingabe` du Drehbuch portait un id en PROSE. Elle nommait
+**neuf** portes. **Je l'ai mesuré moi-même sur les 25, et c'est douze** — et la
+mesure change aussi le sens de mon ⑤.
+
+Le crible : pour chaque geste des 25 portes, les champs d'`eingabe` dont la
+valeur contient `<…>`. Sur les 7283 gestes du Drehbuch, filtré aux 25 portes :
+
+| porte | gestes touchés | champ(s) | exemple |
+|---|---|---|---|
+| `dossierRepository.wiederOeffnen` | 9/9 | `id` | `<id du dossier du fait beleg_fehlt:VT2609-B04>` |
+| `dossierRepository.weitergeben` | 7/7 | `id` | idem |
+| `dossierRepository.aufschieben` | 6/6 | `id` | idem |
+| `dossierRepository.entscheiden` | 6/6 | `id` | idem |
+| `dossierRepository.loesungBestaetigen` | 6/6 | `id` | idem |
+| `dossierRepository.ketteVermerken` | 6/6 | `id`, **`ketteId`** | `<id de la chaîne du fait beleg_fehlt:VT2609-B04>` |
+| `unterkunftZuordnungRepository.beenden` | 7/9 | `id` | `<id de la Zuordnung B07 de vt2609-uk-01>` |
+| `unterkunftZuordnungRepository.wiederOeffnen` | 7/8 | `id` | `<id de la Zuordnung B07 … close par beenden>` |
+| `unterkunftRepository.nachfassBestaetigen` | 6/9 | `belegungId` | `<id d'une Belegung fällig dans vt2609-uk-01>` |
+| **`unterkunftEntscheidungRepository.schrittSetzen`** | 7/7 | `id` | `<id de la Entscheidung … posée par entscheidungFesthalten>` |
+| **`.rueckblickSetzen`** | 7/7 | `id` | idem, au `schritt beendet` |
+| **`.entscheidungZuruecknehmen`** | 6/6 | `id` | `<id de la décision posée par entscheidungFesthalten>` |
+
+**Les trois en gras ne sont pas dans les neuf de la coordination.** Elles portent
+la même cause et, en plus, elles la NOMMENT : *« posée par
+`entscheidungFesthalten` »*. C'est une sous-classe plus douce — l'id EXISTE au
+moment du geste, il a été créé par une porte antérieure du même jour
+(`entscheidungFesthalten`, elle-même **propre**, 0/8) ; il n'est simplement pas
+dans le Drehbuch. Un gabarit peut encore l'atteindre s'il vise l'écran par
+POSITION ou par « le seul cas ouvert », jamais par interpolation.
+
+**ET TROIS PORTES QUE CETTE MESURE DÉGAGE** : les trois `nk.geste.*` du ⑤(b)
+sont **PROPRES** — `bewerten` 0/19, `erfassen` 0/11, `schliessen` 0/22. Le chemin
+à deux temps que je donne en ⑤(b) est donc écrivable tel quel. Les six
+`dossier.geste` du ⑤(a), elles, ont leur chemin DOM juste et leur `eingabe`
+inutilisable : **le chemin que je donne ne suffit pas, il faut d'abord régler
+l'id.** C'est la seule raison pour laquelle je publie les deux mesures ensemble.
+
+**POURQUOI LE JUGE NE LE VOIT PAS, ET C'EST ÉCRIT DANS SON CODE.**
+`fehlendeWerte` (`ecran/rezepte.mjs:89-105`) ne compte comme absence que
+`undefined` et `null`. Une chaîne de prose est PRÉSENTE : elle passe le schéma,
+elle compte dans les jouables, et elle fait chercher au navigateur un élément
+nommé `<id du dossier du fait beleg_fehlt:VT2609-B04>`. **Un vert de schéma dit
+que la forme est bonne ; il ne dit rien de ce que la clef désigne.**
+
+**ET LA NUANCE, PARCE QU'UN REFUS TROP LARGE COÛTE AUSSI.** Un id en prose n'est
+PAS fatal en soi : il est fatal **si le gabarit l'interpole dans un sélecteur**.
+Un gabarit qui atteint sa cible autrement — position, « le seul ouvert », un
+filtre qui ne laisse qu'une ligne — reste jouable avec un `braucht` qui ne
+réclame pas l'id. **La règle à monter au catalogue : lire l'`eingabe` du
+Drehbuch AVANT d'écrire le gabarit, et pas seulement l'ancre.**
+
+#### ⑥ CE QUI RESTE, ET CE QUE ÇA FAIT
+
+| | portes | fautes |
+|---|---:|---:|
+| rendues par la coordination (bloc `ÉCRIRE`) | 25 | 74 |
+| ③ refusées : effet de bord de deux portes déjà écrites | −4 | −12 |
+| **la tranche de CET-S1** | **21** | **62** |
+| dont ⑦ bloquées par un id en prose — à régler AVANT le gabarit | 12 | 39 |
+| dont ④ à rediriger avant d'écrire un pas | 2 | 7 |
+| dont ⑤(b) à deux temps, chemin donné et `eingabe` PROPRE — **écrivables** | 3 | 8 |
+| dont libres, ancre littérale, `eingabe` propre, chemin direct | 4 | 8 |
+
+Les deux dernières lignes sont **les sept portes qu'on peut écrire aujourd'hui** :
+les trois `nk.geste.*` (⑤(b), précédent déjà au catalogue), plus
+`notationRepository.schuldEntscheiden` (3), `nichtkonformitaetenRepository.erklaerungAbgeben` (2),
+`unterkunftEntscheidungRepository.entscheidungFesthalten` (2) et
+`notationRepository.bewertungLoeschen` (1). Les six `dossier.geste` du ⑤(a) ont
+leur chemin DOM mesuré ci-dessus, et attendent leur id.
+
+**PÉRIMÈTRE DE CE DÉCOUPAGE** : il porte sur le bloc `ÉCRIRE` (25 portes) du
+paquet CET-S1. Le paquet entier, tranché par le push 13 de CET-S1
+(`900d320ac`) contre ce fichier-ci, est de **72 portes / 214 fautes** =
+`ÉCRIRE` + `ANCRE À POSER` + les **19 `À LIRE À LA SOURCE`** que le relais de la
+coordination omettait. **C'est ce fichier qui tranche le périmètre, pas un
+relais** — et les 28 portes de `ANCRE À POSER` ci-dessous n'ont pas encore reçu
+le même traitement que les 25.
+
+Et le rappel qui vaut pour l'une d'elles : `unterkunftZuordnungRepository.wiederOeffnen`
+porte **les deux** défauts — l'id en prose du ⑦ **et** le pli fermé du ①.
+
+**Aucune des 25 n'a de gabarit** (vérifié sur les 167 familles du catalogue).
+Le juge, tête du 16.10 : `catalogue : 167 famille(s)`, **0 faute de schéma**,
+**4316 jouables** — inchangé, et ce sera inchangé jusqu'au premier gabarit posé.
+
+
 ### ANCRE À POSER — 28 portes, 80 fautes
 
 | porte | fautes | vue (CLEF) | ancre nommée |
