@@ -139,5 +139,89 @@ la main, et je le ferai** — je dis d'abord ce que je n'ai pas mesuré.
   `kennung`** sur l'Uhrzeit — routés, pas écrits.
 - **67 gestes** sur 5 portes ont une note **sans aucun `fichier:ligne`** : rien à tester, à relire
   à la main, et c'est écrit comme non mesuré.
-- Les **859 gestes de la classe E** ne sont pas encore classés. Je ne les compte ni d'un côté ni
-  de l'autre.
+- La **classe E** est classée : voir la section qui suit. **342 gestes tombent.**
+
+
+---
+
+# LA CLASSE E, PASSÉE AU CRIBLE DE L'ARBRE DU JOUR (16.10.2026, tête `463119a4d`)
+
+C'étaient les **859 gestes** que mon premier classement n'avait pas su nommer. Ils ne se devinent
+pas : l'instrument
+(`scratchpad/e-tout.mjs`) normalise chaque motif — préfixe de porte retiré, `src/…` réduit à
+`<fichier>`, numéros de ligne à `<ligne>`, chiffres à `<n>`, 95 caractères — puis GROUPE. Résultat :
+**207 formes distinctes**, dont **57 portent 2 gestes ou plus** et couvrent **689 des 859**. Ce sont
+ces 57 que j'ai lues. Les **150 autres formes (170 gestes)** ne sont pas lues dans cette passe, et je
+les laisse de côté au lieu de les compter d'un côté ou de l'autre.
+
+## ① TOMBÉES — la phrase est FAUSSE sur l'arbre du jour : **342 gestes, 6 portes**
+
+| porte | gestes | ce que la note affirme | ce que l'arbre du jour porte |
+| --- | --- | --- | --- |
+| `anwesenheit.fahrtStatusMelden` | **256** | « écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un » | `src/legacy/App.jsx:20843` — `data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}`, posé par **K16 le 13.10**, gardé par `src/__tests__/lauf4/k16-anker-fahrtstatus.test.js`. Le commentaire de pose (`:20825-20840`) **cite la note qu'il tue**. ⟶ **gabarit posé dans ce train** |
+| `kraftstoffRepository.annehmen` | **20** | ancre réelle, « mais c'est LA MÊME chaîne sur CHAQUE carte … rien dans le DOM ne porte l'anfrageId » | `src/modules/kraftstoff/components/LeitstandAnfragen.jsx:228-229` — `data-anker="kraftstoff.anfrage"` **et `data-anfrage={a.id}`** (K16) |
+| `kraftstoffRepository.belegEinreichen` | **20** | « ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier » | `src/modules/kraftstoff/components/MeineAnfragen.jsx:376` — `data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id}` |
+| `kraftstoffRepository.belegPruefen` | **17** | le bouton de `:161` « est IDENTIQUE sur chaque carte rendue » | `src/modules/kraftstoff/components/LeitstandBelege.jsx:81` — `data-anker="kraftstoff.beleg-pruefung" data-beleg={b && b.id}` (K16, paquet 3, 13.10) |
+| `fuhrparkRepository.kfzKostenSpeichern` | **20** | KfzKostenTab « ne porte data-anker, data-testid ni id » | `src/modules/fuhrpark/components/FuhrparkBereich.jsx:1939` `data-anker="fzkosten"`, `:1962` `data-anker="fuhrpark-kfzkosten-erfassen"`, `:2002` ancre + `data-testid` + `data-id={p.id}` |
+| `verwaltungRepository.schulungSpeichern` | **9** | SchulungenTab « ne porte AUCUNE ancre … vérifié sur tout le bloc » | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1436` `data-testid="schulung-kosten-verteilung"`, `:1473` `data-testid="schulung-baustelle"`, `:1525` `data-anker="verwaltung-schulung-anlegen" data-id={s.id}` |
+
+**CE QUE « TOMBÉE » VEUT DIRE, EXACTEMENT, ET CE QU'ELLE NE VEUT PAS DIRE.** La note est fausse :
+l'obstacle qu'elle nomme n'existe plus. Elle **ne dit pas** que les 342 passeront verts. Deux
+conditions restent, et elles ne sont pas les miennes :
+
+1. **La note est la grille, pas le gabarit.** `ecran/pruefen.mjs:254` écarte tout geste dont
+   `ecran.spielbar === false` **avant** de consulter le catalogue. Tant que la note n'est pas LEVÉE
+   dans le Drehbuch, un gabarit ne change aucun compteur — mesuré ce soir : catalogue 166 → 167, 0
+   faute de schéma, jouables **4316 → 4316**. C'est pourquoi je publie le compte AVANT les gabarits :
+   la levée vaut 342 gestes, l'écriture ne vaut rien sans elle.
+2. **Pour `fahrtStatusMelden`, la LECTURE n'a toujours aucune prise** — `anker:
+   "mitarbeiter-anwesenheit"` est une clef de SCÉNARIO
+   (`src/diagnose/seiten-abdeckung.json:18`), jamais un `data-anker` : `grep` sur tout `src/`.
+   Routé aux ANC avec la ligne exacte qui la ferme. L'écriture est jouable, la lecture reste à poser.
+
+## ② PARTIELLEMENT TOMBÉE — la note se RÉÉCRIT, elle ne se lève pas : **5 gestes**
+
+`sonstigeAntraegeRepository.antragBearbeiten`. Sa note dit « ne porte AUCUNE ancre — ni data-anker ni
+data-testid, **vérifié sur tout le fichier** ». **Cette moitié est fausse** :
+`src/modules/antraege/components/SonstigeAntraegeBereich.jsx:164` porte
+`data-anker={"antrag." + a.id}`, et `:280`/`:282` portent ancre + `data-id={a.id}`. **Mais l'obstacle
+qu'elle décrit est réel** : les deux boutons que la porte demande, « ✓ Genehmigen » (`:206`) et
+« ✕ Ablehnen » (`:221`), sont **toujours des `<button className="btn-ghost sm">` nus**. Lever cette
+note sur la foi de sa première moitié rendrait 5 gestes injouables avec un motif faux. **Elle doit
+être réécrite**, et ce n'est pas la même opération.
+
+## ③ TENUES — testées, l'obstacle est toujours là : **46 gestes**
+
+- `materialRepository.bewegungBuchen` (**22**) — `src/modules/material/components/MaterialAktionSheet.jsx` :
+  **0 `data-anker`, 0 `data-testid`, 0 `data-id`** sur tout le fichier aujourd'hui.
+- `befundRepository.aufgabeTrennen` + `befundWiedereroeffnen` + `befundZuruecknehmen` (**18**) —
+  « la porte n'a pas d'appelant dans l'app » : aucun `.jsx` de `src/` ne nomme ces trois méthodes.
+- `materialRepository.nichtErhaltenZuruecknehmen` (**6**) — aucun appelant `.jsx` ; seul le hook.
+
+## ④ CE QUE CET INSTRUMENT NE PEUT PAS TESTER — **296 gestes**, et je ne les compte d'aucun côté
+
+| famille | gestes | pourquoi le crible n'a rien à mordre |
+| --- | --- | --- |
+| « aucun écran » : cascade d'une autre porte, effet au montage, semis `registerSaat`, démarrage de l'app, hook sans appelant | **144** | la porte **n'a pas d'écran par dessein**. Ce n'est pas une note qui vieillit, c'est une architecture. |
+| la **Rechte-Matrix** refuse de retirer ce droit · la garde ne lit pas la Matrix | **39** | une règle de `src/lib/roles.js`, pas une prise. Aucune ancre ne la périme. |
+| « valeur d'enum (`typ` / `kategorie` / `art`) non vérifiable sans lire plus de code » | **23** | **aveu de code non lu**, pas une affirmation sur l'arbre. Tombe par une LECTURE, jamais par un crible. |
+| les trois autres « Sweep … setter d'état brut » (`dispoNachricht.senden` 13, `rechte.schreibrechtSetzen` 5, `stammdaten.mitarbeiterKontaktAendern` 3, `psa.melden` 2) | **23** | **MÊME FAMILLE que les 256 qui viennent de tomber**, et je ne les ai PAS vérifiées : la pose de K16 visait le statut de trajet seulement. **À relire en priorité — 23 gestes peut-être gratuits.** |
+| « porte de la longue traîne (Part B) non relue individuellement dans cette passe » (8 formes) | **24** | la note dit elle-même qu'elle n'a rien mesuré. Rien à contredire. |
+| « lecteur mitarbeiter sans konto nommé » | **15** | parle du GESTE (son `eingabe`), pas de l'écran. |
+| « l'essai d'écran est retardé en séance finale (2027-01-07) » | **14** | une **décision** de calendrier. Un arbre ne la périme pas. |
+| « même motif qu'au banc » | **8** | opaque : l'instrument n'a pas le motif du banc sous les yeux. |
+| le monde du test ne porte pas la valeur (type d'absence, montant, nom d'expéditeur, date de Rückgabe) | **6** | parle du MONDE, pas de l'écran. |
+
+## ⑤ LE COMPTE QUE LA COORDINATION DEMANDE
+
+**342 gestes tombent** — 6 portes, chaque prise citée à son `fichier:ligne`, chacune posée par un
+autre lot et jamais inscrite dans le Drehbuch. **5 de plus** tiennent à une note dont la moitié est
+fausse et qui doit être **réécrite**, pas levée. **46** sont tenus pour de bon, mesuré. **296** ne se
+testent pas par un crible et je dis pour chaque famille pourquoi. **170** ne sont pas lus dans cette
+passe.
+
+**Et la part qui est à moi est faite pour la plus grosse** : le gabarit de
+`anwesenheit.fahrtStatusMelden` est posé dans ce train, avec son compte d'ambiguïté mesuré (240 des
+256 gestes sont non ambigus par l'ancre seule ; 16, sur 3 hommes-jours à deux Schichten, ne le sont
+pas et sont nommés un par un). Les cinq autres portes tombées attendent leur gabarit, et rien ne me
+bloque dessus.
