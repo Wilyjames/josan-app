@@ -1,3 +1,44 @@
+## AFFINAGE DU PAQUET (15.10, 2e message COORD cloud, `l4c-cet` 463119a4d) — liste ÉCRIRE/27, crible id-fabriqué
+
+**Le fichier source de vérité est désormais la table ÉCRIRE/ANCRE À POSER/À LIRE de
+`REPARTITION-DES-TROIS.md`** (section CET-S3), pas la liste brute des 80. Je n'écris QUE les 27 de
+« ÉCRIRE » — une ancre visée qui n'existe pas compte en faute (coûte plutôt que rapporte).
+
+**CRIBLE « ID FABRIQUÉ » SUR LES 6 PORTES SIGNALÉES PAR COORD, LUES DIRECTEMENT (repository.js) :**
+- `materialRepository.bewegungBuchen` / `.transferBuchen` — **FAUX POSITIFS.** Les deux créent un
+  enregistrement (`id: uid()`, material/repository.js:761 pour bewegungBuchen), mais leur propre
+  `eingabe` ne référence JAMAIS cet id fabriqué — tous les champs d'entrée (artikelId, empfaengerId,
+  …) sont des valeurs réelles, préexistantes. Rien n'empêche d'écrire leur gabarit pour cette raison
+  (reste à vérifier l'ancre UI avant d'écrire, non fait ce tour).
+- `materialRepository.rueckgabeEinreichen` — bloquée, mais par un DÉPÔT DE FICHIER (eingabe.fotoId
+  en prose « {fileId de la photo du retour} », pas de pas d'upload dans le DSL), pas par une
+  fabrication d'id en tant que telle. Motif, pas gabarit, pour une autre raison que le crible.
+- `materialRepository.uebergabeBestaetigen` — porte `eingabe.id` en prose référençant une Ausgabe
+  créée par `bewegungBuchen` ailleurs (`id: uid()`) — c'est le cas le plus proche du risque décrit
+  par COORD (un id fabriqué par une AUTRE porte, référencé ici). Mais cette porte est dans « ANCRE
+  À POSER », pas dans mes 27 à écrire — non actionnable aujourd'hui, noté pour plus tard.
+- `kraftstoffRepository.tankbelegDirektAnlegen` — **CONFIRMÉ CASSÉ, NE PAS ÉCRIRE.** Signalé par
+  D-IDEM (relayé par COORD) : `BaustellenPostfach.jsx:357` frappe `const fileId = uid()` à CHAQUE
+  essai, jamais stable depuis le 17.09 — un défaut d'app, pas un gabarit à tordre.
+- `kraftstoffRepository.tankbelegMehrfachZuordnen` — **N'EXISTE PAS** comme méthode dans
+  `src/modules/kraftstoff/repository.js` (seulement citée en commentaire :716,769, qui pointe vers
+  `lnManagementRepository.tankbelegZuordnen` — un AUTRE repository). Signalé à COORD plutôt que deviné.
+
+**DÉSACCORD RELEVÉ SUR MES 4 GABARITS DÉJÀ MESURÉS** (`ablehnen`, `belegverlustZuruecknehmen`,
+`bewegungStornieren`, `pruefungWiederOeffnen`) : la nouvelle table les classe « ANCRE À POSER »,
+alors que j'ai vérifié directement (grep + Read) que leurs ancres existent et que `essai-pose.mjs`
+les mesure jouables (+15, 0 fautif) — probable trou de l'instrument de classification sur
+`data-anker={anker}` quand `anker` est une PROP (cas `RevisionKnopf`/`RueckwegKnopf`), même famille
+de défaut que `prise-de-groupe.mjs` sur les composants enfants. Je garde mes 4 fichiers dans
+`gabarits-proposes/` tels quels — la décision finale est à CET, qui relit et fusionne.
+
+**LISTE ÉCRIRE/27 CONFRONTÉE À CE QUI EST DÉJÀ CLOS** : 7 des 27 sont déjà réglées comme motif seul
+ou cause ii (K4) par CET-S1 ou moi-même (`einsatzFreigabeEntscheiden`, `einsatzFreigabeZurueckziehen`,
+`urlaubVerbuchen`, `urlaubStornieren`, `urlaubSpeichern`, `dokumentAnfordern`, `dokumentPruefen`) —
+voir `_registre.txt` pour le détail déjà écrit, pas reproduit ici. **Restent ~20 portes de la liste
+ÉCRIRE non encore vérifiées à la source**, pour la fenêtre suivante (RECYCLE ce tour, contexte
+451 000+ tokens).
+
 ## PIVOT DE PAQUET (15.10, message COORD cloud + `REPARTITION-DES-TROIS.md` de CET, `l4c-cet` 0f75b08b8)
 
 Nouveau paquet, DISJOINT PAR DOMAINE/FICHIER D'APP (pas par module de repository) : **80 portes,
