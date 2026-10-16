@@ -76,10 +76,28 @@ export default function ErsatzKetteHost({
   //  irait encore au mauvais dossier. Au rendu, l ecran ne montre jamais le
   //  dossier d un autre contexte, pas meme un instant. (C est aussi la forme que
   //  la regle `react-hooks/set-state-in-effect` de la maison impose.)
+  //
+  //  ELLE PORTE SUR LA PORTEE DU DOSSIER, PAS SUR LE CONTEXTE ENTIER — et c est
+  //  une correction de ma premiere correction (BUGS-947, relecture).
+  //  `App.jsx` batit `kontext.abwesender` depuis `effektiveZelle(pd).name`, la
+  //  personne EFFECTIVE de la cellule. Or l etape 1 de la chaine ecrit le
+  //  remplacant dans `abgerechnet` : apres le geste, la personne effective
+  //  CHANGE, donc `kontext` change, et une remise a zero branchee sur le
+  //  contexte entier effacait le dossier que le geste venait de rendre — avec
+  //  le texte de son refus. Mesure : l id passe de
+  //  `abwesenheit:<sid>:karim muster` a `abwesenheit:<sid>:adel muster`, mais
+  //  sa part de SCHICHT (`<code>:<sid|semaine_bloc_jour_ligne>`) est
+  //  identique. C est cette part-la qui doit faire oublier, et rien de plus :
+  //  on change de dossier quand on change de Schicht ou de chaine, pas quand
+  //  la chaine deplace l occupant de la cellule qu elle traite.
+  //  On la demande a `ketteId` lui-meme, en neutralisant `abwesender`, pour
+  //  qu elle ne puisse jamais deriver de la vraie clef (aucune des quatre
+  //  chaines a taches ne lit `abwesender` dans son `id`).
   // ------------------------------------------------------------
-  const [lageGesehen, setLageGesehen] = useState(`${ketteCode}|${kontextSchluessel}`);
-  if (`${ketteCode}|${kontextSchluessel}` !== lageGesehen) {
-    setLageGesehen(`${ketteCode}|${kontextSchluessel}`);
+  const dossierBereich = ketteId(ketteCode, { ...(kontext || {}), abwesender: "" });
+  const [lageGesehen, setLageGesehen] = useState(dossierBereich);
+  if (dossierBereich !== lageGesehen) {
+    setLageGesehen(dossierBereich);
     setKette(null); setDossier(null); setFehler("");
   }
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
@@ -93,7 +111,17 @@ export default function ErsatzKetteHost({
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
       if (da && !da.refus) { setKette(da); await dossierLesen(da.id); }
-      else { setKette(null); setDossier(null); }   // S139-2 : rien ici, rien a l ecran
+      // ET SURTOUT : RIEN DANS LE CAS CONTRAIRE. J avais ajoute ici un oubli
+      //  d etat PAR SYMETRIE avec la branche du dessus, et c etait la ligne
+      //  fautive : la porte venait d ecrire `kette` (le geste rend son
+      //  dossier), et cet oubli le detruisait des que le pere recalculait
+      //  `kontext` — ce qu il fait apres chaque etape, puisqu il lit
+      //  l occupant de la cellule que la chaine vient de changer.
+      //  L oubli est a UN SEUL endroit, au rendu, et il porte sur la portee du
+      //  dossier : tout ce qui est encore en main ici appartient donc a la
+      //  portee courante et y a ete mis expres. Une lecture vide ne prouve pas
+      //  qu il faut l effacer — seulement que le pere nomme la cellule
+      //  autrement depuis que la chaine l a modifiee.
     })().catch((e) => console.warn("[kette] Hôte", e));
     return () => { lebt = false; };
   }, [kontextSchluessel, ketteCode, drole, dossierLesen]);

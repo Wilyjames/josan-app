@@ -17,6 +17,11 @@ Tout ce qui tombe dans mon perimetre de fichiers est traite : corrige, ou refuse
 
 **`src/lib/planung/**` EST dans mon perimetre** — le brief l'avait omis, la coordination l'a dit explicitement. S077-5, S077-6 et S077-7 sont donc **corriges**, pas routes. Verification d'adjacence faite avant d'y toucher : `L03-lib-paie-et-plan.md` nomme bien « lib/planung » dans sa prose, mais son perimetre porte sur les fichiers a la RACINE de `src/lib/` (`plan*.js`, `lnw*.js`, `lohn.js` — sa liste nomme `src/lib/planungsVorschlaege.js` et `src/lib/planungsAssistent.js`), pas sur le REPERTOIRE `src/lib/planung/`. Aucun recouvrement.
 
+## Deux questions de la fenetre, rejouees et non repondues de memoire
+
+- **Identifiant accentue ou a umlaut (question de L08) : AUCUN.** Mesure mecanique, pas une relecture a l oeil : un depouilleur retire commentaires, chaines et litteraux de gabarit de chacun de mes 48 fichiers, puis cherche une lettre non-ASCII dans ce qui reste. Les seules occurrences sont du TEXTE JSX (les separateurs `·`, des icones, des fleches) et des chaines ou commentaires en allemand ou en francais. Et le meme depouillement compare **base contre HEAD** fichier par fichier ne trouve **aucun caractere non-ASCII neuf** hors chaines et commentaires. Zero identifiant accentue introduit.
+- **Artefacts derives (la lecon « un artefact derive appartient a l arbre, pas a la branche ») : je n en regenere AUCUN**, et je n en partage donc aucun avec un autre lot. Les sept `src/diagnose/*.json` sont intacts (horodatage du clone, `git status` propre) ; `scripts/` jamais ouvert ; `dist/` est construit par le hook de session et `.gitignore` le couvre. Sur le CONTENU qu une regeneration produirait : j ai ajoute **exactement une** ancre neuve (`ma.nk-erklaerungen-ungelesen`, S093-4) et retire aucune ; elle n apparait dans aucun des `src/diagnose/*.json`, et les scripts qui lisent les ancres sont les sondes ponctuelles de `scripts/handbuch/`, pas les generateurs de ces artefacts. **Reserve honnete :** je ne peux pas PROUVER une derive nulle sans lancer un generateur, et le lancer est interdit (il ecrit). Ce que je peux dire est verifie ; ce que je ne peux pas, je ne l affirme pas.
+
 ## Etat des bancs et du lint
 
 - **Mes bancs :** `src/__tests__/bugs947/l14` — 10 fichiers, **110 cas**, verts sous `TZ=UTC`, `TZ=Europe/Berlin`, `TZ=America/New_York` et `TZ=Asia/Tokyo`. Aucun n'est juste parce que le fuseau ambiant vaut Berlin : chaque instant y est ecrit avec son decalage, et les corrections de date nomment `Europe/Berlin` explicitement (`berlinTag`, `berlinTageDiff`, `berlinZeit` de `lib/dates.js`).
@@ -90,7 +95,9 @@ Trouve en ecrivant le banc de S066-8, et **non corrige**.
 
 ## Insertions signalees
 
-Aucune dans `src/legacy/App.jsx` : je ne l'ai pas ouvert, meme en lecture.
+Aucune dans `src/legacy/App.jsx` : **je n'y ai rien ecrit**, et il n'est pas dans mon perimetre.
+
+**Correction d'une phrase de ce rapport.** J'y ecrivais « je ne l'ai pas ouvert, meme en lecture », et ce n'est plus vrai : pour repondre a la question de L02 sur les oublis d'etat, j'en ai LU les lignes 12118-12150 — le seul endroit qui construise le `kontext` passe a `ErsatzKetteHost`. Sans cette lecture je ne pouvais pas savoir si quelque chose ecrivait l'etat juste avant mon oubli, et la reponse etait oui. Lire n'est pas ecrire, et la lecture a trouve une regression que j'avais moi-meme introduite (section ci-dessous) ; je prefere corriger la phrase que garder une phrase propre.
 
 **Un seul export neuf hors du fichier accuse, et il reste dans mon perimetre :** `tagAktiv` passe de prive a exporte dans `src/lib/planung/wochenVorschlag.js`. S077-5 demande a `wochenLots.js` de juger « ce jour porte-t-il une Schicht ? » avec la MEME regle que `offenePosten`, sinon il compte des postes que le brouillon n'a jamais regardes. Recopier la regle aurait pose une seconde definition qui derive ; `wochenVorschlag.js` est dans `src/lib/planung/**`, donc dans mon perimetre, et les 28 fichiers de bancs de `planung`/`assistent`/`einsatzsteuerung` restent verts (543 cas).
 
@@ -101,6 +108,39 @@ Aucune dans `src/legacy/App.jsx` : je ne l'ai pas ouvert, meme en lecture.
 **Mais la consequence n'etait pas atteignable par le chemin normal**, et je l'ai mesure avant de corriger : `sammleBackup()` (etape 1 de `werksReset`) joue le MEME controle sur les MEMES lectures et refuse « sauvegarde refusee » avant la premiere destruction. Sur une lecture tronquee, le geste refusait donc deja sans rien avoir efface.
 
 Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le plafond est franchi apres la photo — un autre poste qui ecrit pendant le geste —, l'ancien code detruisait la moitie de la maison puis refusait. J'ai corrige cela, et **mon banc mesure cette fenetre-la**, pas une situation que le code d'avant ne pouvait pas atteindre. Le banc echoue sur le code d'avant (les saisies, les blobs, les index et le monde demo sont vides) et passe apres.
+
+## UNE REGRESSION QUE J AI INTRODUITE, TROUVEE EN ME RELISANT, ET CORRIGEE
+
+Question de L02 relayee par la coordination : « As-tu ajoute un oubli d'etat — un `setX(null)`, un `ref.current = null`, une remise a zero — parce qu'un endroit VOISIN le faisait ? Verifie que rien n'a ECRIT cet etat juste avant ton oubli, et mesure. Ne reponds pas de memoire : rejoue. » J'ai rejoue. **Un de mes cinq oublis d'etat etait fautif, et c'etait exactement la forme decrite.**
+
+**`src/modules/ketten/components/ErsatzKetteHost.jsx` — l'oubli que j'avais ajoute PAR SYMETRIE.**
+
+Pour fermer S139-2 j'avais ajoute deux choses : une remise a zero AU RENDU branchee sur le contexte entier, et — dans l'effet d'ouverture — un `else { setKette(null); setDossier(null); }` **par symetrie avec la branche du dessus**. Le second etait la ligne fautive.
+
+LA MESURE, de bout en bout :
+1. L'etape 1 de la chaine (`plan_ersetzen`) ecrit le remplacant dans `abgerechnet`, pas dans `gemeldet` (clause 436). Mesure : la cellule passe de `{gemeldet:"Karim Muster"}` a `{gemeldet:"Karim Muster", abgerechnet:"Adel Muster"}`.
+2. `src/legacy/App.jsx` L12128-12132 batit `kontext.abwesender` depuis `effektiveZelle(pd).name` — la personne **EFFECTIVE** de la cellule. Mesure : `effektiveZelle` rend `{name:"Adel Muster", quelle:"abgerechnet"}` apres le geste.
+3. Donc `kontext` CHANGE apres chaque etape, et l'id recalcule par le pere passe de `abwesenheit:<sid>:karim muster` a `abwesenheit:<sid>:adel muster` — **un dossier qui n'existe pas** (verifie : `holen` ne le trouve pas).
+4. Ma remise a zero au rendu, branchee sur le contexte entier, **effacait donc le dossier que le geste venait de rendre**, avec le texte de son refus. Et mon `else` l'effacait une seconde fois.
+
+**CE QUE CELA COUTAIT A L'UTILISATEUR :** apres la PREMIERE etape reussie, le dossier disparaissait de l'ecran et les etapes 2 a 6 devenaient injouables sans rouvrir — et rouvrir calcule le nouvel id, donc le dossier d'origine etait **introuvable**. Un refus, lui, s'effacait avant d'etre lu.
+
+**AVANT ma correction, le parcours marchait PAR ACCIDENT** : le dossier perime survivait, ce qui etait precisement le defaut S139-2. Ma correction a ferme le vrai defaut et ouvert celui-la. C'est la lecon de L02 mot pour mot : **la symetrie apparente est un mauvais guide — trois endroits oubliaient l'etat, le quatrieme ne devait pas, parce que la porte venait d'y ecrire.**
+
+**LA CORRECTION.** L'oubli est maintenant a UN SEUL endroit (au rendu) et il porte sur la **PORTEE du dossier**, pas sur le contexte entier : `ketteId(ketteCode, { ...kontext, abwesender: "" })`. Mesure : la part de Schicht de l'id (`<code>:<sid|semaine_bloc_jour_ligne>`) est **identique** avant et apres le geste, alors que l'id complet change. On change donc de dossier quand on change de Schicht ou de chaine — pas quand la chaine deplace l'occupant de la cellule qu'elle traite. La portee est demandee a `ketteId` lui-meme pour qu'elle ne puisse pas deriver de la vraie clef ; aucune des quatre chaines a taches ne lit `abwesender` dans son `id` (verifie). Et l'`else` de l'effet est retire : une lecture vide ne prouve pas qu'il faut effacer.
+
+**S139-2 RESTE FERME**, et c'est mesure, pas affirme : changer de Schicht (ou de chaine) change la portee, donc efface tout AVANT que l'effet ne lise la porte — un oui ne peut plus partir sur le dossier d'une autre Schicht.
+
+**UN BANC A MOI AVAIT TORT, ET JE L'AI CORRIGE.** `S093-3-S139-2-schirme.test.js` contenait un cas qui EXIGEAIT l'`else` fautif (« l'effet a desormais sa branche else »). Il epinglait mon erreur. Il porte maintenant la regle, avec son motif ecrit sur place, et la mesure de bout en bout ci-dessus. Il est **rouge sur la base** (4 cas, le defaut d'origine) **et rouge sur ma propre version fautive** `8f595a656` (2 cas) — les deux verifies.
+
+**LES QUATRE AUTRES OUBLIS QUE J'AI AJOUTES, rejoues un par un :**
+
+| Ou | L'oubli | Verdict |
+|---|---|---|
+| `lib/audit/nichtkonformitaeten.js` | `abschluss: null, wirksamkeit: null` a la reouverture | SAIN. Pas une symetrie : mon brief l'exige mot pour mot (« rouvrir doit annuler tout ce que la cloture avait pose »). Reconstruction d'objet dans UNE mutation ; rien n'ecrit ces champs entre la lecture et l'ecriture. Banc : `JOSAN-V2-R09-R10-audit.test.js`. |
+| `lib/ketten/repository.js` | `freigabe: null` sur l'etape defaite | SAIN. C'est le defaut S066-8 lui-meme, mesure dans les deux sens. La question du « quelque chose a-t-il ecrit juste avant » est celle de la mise a jour perdue : le CAS serveur et le rejeu de `sSeriell` la couvrent (meme machinerie que pour S039-8, refuse avec preuve). |
+| `modules/audit/components/NkRegister.jsx` | `setRefus(null)` a l'ouverture d'un panneau | SAIN, et **ce n'est pas un oubli de moi** : le diff montre que la ligne d'avant portait deja `setRefus(null)`. Je l'ai seulement scindee en deux branches pour router le `null` vers `schliessenPanel`. Rien n'ecrit `refus` juste avant une OUVERTURE (les ecritures sont dans le geste). |
+| `modules/audit/components/NkRegister.jsx` | `rufeRef.current = {}` atteint maintenant le cas `onPanel(null)` | SAIN, et c'est le but : S093-6. La clef d'envoi DOIT partir avec le panneau, sinon une mesure corrective differente repart avec la meme clef et la porte la jette en silence comme « deja envoyee ». Ici l'oubli est la correction, pas une copie du voisin. |
 
 ## Les 77 defauts, un par ligne
 
@@ -196,7 +236,7 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | S196-1 | CORRIGE | `92626130a` — le retour d'`auftragSetzen` etait ignore a la fin d'un chapitre, alors qu'il est lu a l'OUVERTURE, vingt lignes plus haut, avec son toast : si `sessionStorage` refuse, l'ordre garde son chapitre et le Tutorial le rejoue au rechargement, sans fin visible et sans un mot | lu |
 | S196-2 | CORRIGE | `92626130a` — `zeigen` posait des `setTimeout` et un `setInterval` sans garder leurs identifiants, et rien ne les coupait : apres la croix, ils CLIQUAIENT encore sur l'element reel, ECRIVAIENT dans le champ reel et appelaient `setLauf` sur un composant parti — un geste de l'application fait par un Tutorial qu'on a ferme, sur un ecran reel. Les identifiants vivent dans un `ref`, et une seule fonction les coupe : au demontage, et a la croix avant de rendre la main | lu |
 
-## Les huit commits
+## Les neuf commits
 
 | Commit | Ce qu'il repare |
 |---|---|
@@ -208,6 +248,7 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | `4607b4ea8` | Le rapport du lot, et des bancs qui ne dependent plus du fuseau de la machine |
 | `c9f82f852` | L'assistant de planification ne propose plus un homme que le Nachweis a fait reculer, ne mesure plus sur une date illisible, et ne confond plus un jour au repos avec une saisie incomplete (S077-5, S077-6, S077-7 — `src/lib/planung/**`, ajoute a mon perimetre par la coordination) |
 | `8f595a656` | Les quatre bancs de regression qui manquaient encore a un C-SUR et a trois MEDIUM (R15, S066-8, S093-3, S139-2), et le second constat neuf sur la chaine |
+| *(ce commit)* | L hote des chaines n efface plus le dossier que le geste vient de rendre : une REGRESSION que j avais introduite en fermant S139-2, trouvee en repondant a la question de L02 sur les oublis d etat, et le banc a moi qui l epinglait, corrige |
 
 ## Interdits respectes
 
