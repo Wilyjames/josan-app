@@ -667,6 +667,32 @@ export function berichtPeriode(b) {
   };
 }
 
+// ------------------------------------------------------------
+//  BUGS-947 S139-8 — UNE HEURE N'EST PAS UN EURO, ET LA REGLE VIT ICI.
+//
+//  Toute valeur numerique superieure a 100 passait par `euro()` : une Kennzahl
+//  « Stunden: 160 » s'affichait « 160,00 € », « anfragen: 340 » devenait
+//  « 340,00 € ». La regle etait un SEUIL, et un seuil ne sait rien de ce qu'il
+//  mesure. C'est le NOM de la grandeur qui dit si c'est de l'argent, et les
+//  Berichte de la maison le nomment (`betrag`, `kfzKosten`, `umsatz`…). Ce qui
+//  n'est pas nomme argent s'affiche tel quel : un nombre lisible vaut mieux
+//  qu'un faux euro.
+//
+//  POURQUOI DANS `logic.js` ET PAS DANS LES DEUX ECRANS. Le defaut vivait a
+//  DEUX endroits (`BerichtLeser.jsx` l.414 — le seul que le constat cite — et
+//  `GfCockpit.jsx` l.919, trouve en le reparant) : les deux montrent les MEMES
+//  Kennzahlen des MEMES Berichte. Une regle recopiee a deux endroits se defait
+//  a l'un des deux, et l'ecart ne se verrait pas : le meme rapport
+//  s'afficherait en euros dans un ecran et en nombres dans l'autre. Elle est
+//  donc nommee une fois, et les deux la lisent.
+// ------------------------------------------------------------
+/** Les grandeurs qui sont de l'ARGENT se reconnaissent a leur nom. */
+export const GELD_SCHLUESSEL = /€|eur|betrag|umsatz|kosten|erloes|erlös|lohn|preis|summe/i;
+/** La valeur d'une Kennzahl, en euros si et seulement si son nom le dit. */
+export const kennzahlWert = (schluessel, wert) =>
+  (typeof wert === "number" && GELD_SCHLUESSEL.test(String(schluessel || ""))
+    ? euro(wert) : String(wert));
+
 export function berichtFehler(b) {
   const x = b || {};
   if (!x.abteilung || !KOORD_ROLLEN.includes(x.abteilung)) return "Abteilung wählen";

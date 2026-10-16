@@ -870,15 +870,31 @@ const kv = {
         ? (z[feld] || standard)
         : (alt && alt[feld] != null ? alt[feld] : standard));
     const felder = {
-      // BUGS-947 S144-6 — MEME TORT QUE S143-7 SUR LE BERICHT, dans la porte
-      // juste a cote. `periode` et `datum` lisaient `z.x` directement, sans
-      // repli sur l'existant, alors que TOUT le reste de cette liste blanche
-      // applique la regle du module (« ce que l'appelant ne NOMME pas est
-      // conserve ») et que le commentaire ci-dessus l'ecrit en toutes lettres.
-      // Une edition partielle — un script, une file hors-ligne, une porte qui
-      // ne renvoie que le titre — effacait donc la periode et la date d'un
-      // objectif : il sortait de sa semaine, et `zieleDerPeriode` ne le
-      // rendait plus a aucun ecran.
+      // ------------------------------------------------------------
+      //  BUGS-947 S144-6 — REJETE : LE DEFAUT N'EST PAS ATTEIGNABLE PAR CETTE
+      //  PORTE, ET LA LIGNE AU-DESSOUS EST INERTE. On la garde parce qu'elle
+      //  rend la liste blanche UNIFORME (tout y applique la meme regle), pas
+      //  parce qu'elle repare quoi que ce soit.
+      //
+      //  Le constat dit : « une edition partielle — un script, une file
+      //  hors-ligne, une porte qui ne renvoie que le titre — efface la periode
+      //  et la date, l'objectif sort de sa semaine et `zieleDerPeriode` ne le
+      //  rend plus ». La MESURE dit le contraire : `zielFehler` (logic.js
+      //  l.534-540), appelee en TETE de cette porte avant toute lecture du
+      //  magasin, exige les deux — « Periode wählen (Tag/Woche) » si
+      //  `periode` n'est pas exactement `tag` ou `woche`, « Datum ist Pflicht »
+      //  si `datum` manque. Une edition qui ne les nomme pas ne franchit donc
+      //  jamais la porte : elle leve avant. `z.periode` et `z.datum` sont
+      //  toujours definis et valides ici, `uebernehmen` rend donc exactement
+      //  ce que `z.x` rendait hier, a la valeur pres.
+      //  (Et c'est bien la difference avec S143-7 juste a cote, qui est REEL :
+      //  `berichtFehler` n'exige NI `periode` NI `datum` NI `autor` — elle les
+      //  refuse seulement s'ils sont ECRITS faux — et ces trois-la etaient
+      //  bien ecrases par un defaut. Deux portes voisines, deux validateurs
+      //  differents : c'est le validateur qui decide si le trou existe.)
+      //  La ligne redevient utile le jour ou `zielFehler` relache l'une des
+      //  deux exigences ; banc : MEDIUM-koordination-portes.test.js.
+      // ------------------------------------------------------------
       periode: uebernehmen("periode", null), datum: uebernehmen("datum", null),
       titel: clean(z.titel),
       beschreibung: z.beschreibung !== undefined
@@ -1853,7 +1869,11 @@ const kv = {
       // import a moitie, une migration interrompue — faisait donc lever ici
       // APRES que la lecture ait reussi : le retour de decision tombait sur
       // une TypeError au lieu de retirer ce qu'on lui demandait. Meme garde
-      // des deux cotes, et l'entree nulle part au passage.
+      // des deux cotes.
+      // CE QU'ON NE FAIT PAS : balayer les entrees nulles au passage. Ce geste
+      // retire UNE decision nommee ; nettoyer le registre par la meme
+      // occasion serait une seconde ecriture que personne n'a demandee, dans
+      // une porte qui n'est pas celle du menage.
       entscheidungen: S.entscheidungen.filter((x) => !(x && clean(x.id) === kennung)),
     });
     await spure({ aktion: "entscheidung_wieder_geoeffnet", akteur: mich, ref: kennung,

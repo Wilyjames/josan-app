@@ -87,6 +87,10 @@ import {
   // vivent dans la logique (`berichteEingang`), l'écran ne fait que porter
   // les choix — sinon la GF et le Teamleiter trieraient chacun à sa façon.
   berichteEingang, berichteZaehler, berichtStatus,
+  // BUGS-947 S139-8 — la regle « une heure n'est pas un euro » vit dans la
+  // logique, pas en double dans les deux ecrans qui montrent les MEMES
+  // Kennzahlen des MEMES Berichte.
+  kennzahlWert,
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
@@ -165,19 +169,6 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
   );
   return <>{info.tag > 0 && chip("tag", info.tag)}{info.woche > 0 && chip("woche", info.woche)}</>;
 }
-
-/** BUGS-947 S139-8 — UNE HEURE N'EST PAS UN EURO. Toute valeur numerique
- *  superieure a 100 passait par `euro()` : une Kennzahl « Stunden: 160 »
- *  s'affichait « 160,00 € », « anfragen: 340 » devenait « 340,00 € ». La
- *  regle etait un SEUIL, et un seuil ne sait rien de ce qu'il mesure. C'est
- *  le NOM de la grandeur qui dit si c'est de l'argent, et les Berichte de la
- *  maison le nomment (`betrag`, `kfzKosten`, `umsatz`…). Ce qui n'est pas
- *  nomme argent s'affiche tel quel : un nombre lisible vaut mieux qu'un faux
- *  euro. */
-const GELD_SCHLUESSEL = /€|eur|betrag|umsatz|kosten|erloes|erlös|lohn|preis|summe/i;
-const kennzahlWert = (schluessel, wert) =>
-  (typeof wert === "number" && GELD_SCHLUESSEL.test(String(schluessel || ""))
-    ? euro(wert) : String(wert));
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
 function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null }) {
@@ -442,6 +433,19 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   // et le digest l'écrit au lieu d'annoncer le calme plat.
   welt = null, istErreichbar = () => true }) {
   const k = zahlen.kennzahlen;
+  // ------------------------------------------------------------
+  //  BUGS-947 S140-6 (suite) — ET L'ECRAN LE DIT. Le drapeau
+  //  `geldFehler` etait POSE (useGfZahlen, l.203) et personne ne le lisait :
+  //  un drapeau que rien ne lit est une protection qui ne peut jamais jouer,
+  //  et le cockpit continuait d'afficher 0 € comme un chiffre mesure.
+  //  Quand la mesure n'a pas eu lieu, les montants disent « nicht gemessen »
+  //  — le libelle que la maison emploie deja pour cela (n°450 ; LageMitarbeiter,
+  //  Lage, NachweisPanel) : aucune clef neuve a `src/i18n.js`.
+  //  Les tuiles RESTENT (le repli a zero les tient debout) : ce qui change,
+  //  c'est qu'elles ne chiffrent plus ce qui n'a pas ete lu.
+  // ------------------------------------------------------------
+  const geldStumm = !!zahlen.geldFehler;
+  const geld = (wert) => (geldStumm ? tt("nicht gemessen") : euro(wert));
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({
@@ -504,7 +508,10 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
         <div className="sec-h"><span className="sec-n">💼</span>
           <span className="sec-t">{tt("ZAHLEN-COCKPIT — GESAMTLAGE")}</span>
           <span className="grow" />
-          {k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+          {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
+              la pastille se tait au lieu d'annoncer 0 %. */}
+          {!geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+          {geldStumm && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung.")}</div>
@@ -515,17 +522,17 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               rouge étrangers à la palette. Les classes les prennent à C.green
               et C.red, et elles ont leur pendant sombre. */}
           <div className="kf-lt-betraege koo-betraege">
-            <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{euro(k.erloese)}</b></div>
-            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{euro(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{geld(k.kostenGesamt)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (k.gewinn >= 0 ? " pos" : " neg")}>{euro(k.gewinn)}</b></div>
+              <b className={"koo-zahl" + (geldStumm ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{geld(k.gewinn)}</b></div>
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">
               {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
                   Kraftstoff, le seul des quatre qui soit une estimation
                   répartie dans le temps par une règle qu'on peut nommer. */}
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{euro(p.betrag)}</b>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{geld(p.betrag)}</b>
                 {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
           )}

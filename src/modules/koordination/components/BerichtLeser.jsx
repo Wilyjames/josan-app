@@ -54,7 +54,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { clean, euro } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js";
 // BUGS-947 S139-5 — l'heure de Berlin, nommee. Voir `zeitText` plus bas.
 import { berlinZeit } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -75,21 +75,8 @@ import {
   // La largeur du panneau vit sur l'appareil, et sa mémoire est une fonction
   // PURE : un banc doit pouvoir la jouer sans rendre un seul pixel.
   LESER_BREITE_MIN, LESER_BREITE_MAX, leserBreiteKlemmen,
-  leserBreiteLesen, leserBreiteSchreiben,
+  leserBreiteLesen, leserBreiteSchreiben, kennzahlWert,
 } from "../logic.js";
-
-/** BUGS-947 S139-8 — UNE HEURE N'EST PAS UN EURO. Toute valeur numerique
- *  superieure a 100 passait par `euro()` : une Kennzahl « Stunden: 160 »
- *  s'affichait « 160,00 € », « anfragen: 340 » devenait « 340,00 € ». La
- *  regle etait un SEUIL, et un seuil ne sait rien de ce qu'il mesure. C'est
- *  le NOM de la grandeur qui dit si c'est de l'argent, et les Berichte de la
- *  maison le nomment (`betrag`, `kfzKosten`, `umsatz`…). Ce qui n'est pas
- *  nomme argent s'affiche tel quel : un nombre lisible vaut mieux qu'un faux
- *  euro. */
-const GELD_SCHLUESSEL = /€|eur|betrag|umsatz|kosten|erloes|erlös|lohn|preis|summe/i;
-const kennzahlWert = (schluessel, wert) =>
-  (typeof wert === "number" && GELD_SCHLUESSEL.test(String(schluessel || ""))
-    ? euro(wert) : String(wert));
 
 const rolleName = (r) => tt(DROLE_LABEL[r] || r || "");
 // ------------------------------------------------------------
