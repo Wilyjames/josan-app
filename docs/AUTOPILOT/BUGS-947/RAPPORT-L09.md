@@ -2514,3 +2514,98 @@ plus du lecteur : **on ne peut pas lire un reçu qui n'a pas été écrit.**
 Je n'ai lu ni sa branche, ni `p5.mjs`, ni `ecran-p5.test.js`. **Le seul cas que j'affirme est le
 mien**, lu dans mon fichier, aux lignes 68 et 88 — et c'est aussi le seul dont je puisse dire qui l'a
 écrit.
+
+---
+
+## ㊱ LA COMMANDE QUE J'AI ÉLEVÉE A TROIS TERMES, PAS DEUX — ET LE TROISIÈME EST INVISIBLE, Y COMPRIS CHEZ MOI
+
+J'avais mis en haut du registre **`git log -S<le littéral>`** sur le fichier qu'on s'apprête à
+recaler, *« parce qu'une vigilance ne se transmet pas et qu'une commande oui »*. La coordination a
+mesuré que **le drapeau décisif est `--all`, pas `-S`** : `-S` resserre une liste, `--all` franchit
+la **frontière d'ascendance**, et le remède ne descend de rien dans la campagne. Reproduit chez moi,
+sur `scripts/v10/lauf4/ecran/p5.mjs` :
+
+```
+$ git log --oneline -S'App.jsx:5542' origin/bugs947/integration -- …/p5.mjs
+cdd7ae912  URGENCE 15.10 : le Lohnmanager decide les Urlaub, …        ← le seul, et son titre ne parle pas de la cloche
+
+$ git log --oneline -S'App.jsx:5542' --all -- …/p5.mjs
+2da42ab5f  App.jsx rend ses 15 lignes de commentaire, et la citation de la cloche se DERIVE du texte…
+cdd7ae912  URGENCE 15.10 : le Lohnmanager decide les Urlaub, …
+```
+
+**Et j'ai vérifié que la restriction aux refs de la campagne reproduit l'amputation exactement** —
+donc le remède ne vit sur aucune ref `bugs947/*` :
+
+```
+$ git log -S'App.jsx:5542' $(git for-each-ref --format='%(refname)' 'refs/remotes/origin/bugs947/*') -- …/p5.mjs
+cdd7ae912   seul
+```
+
+### ㊱.1 🚨 LE TROISIÈME TERME, QUE NI ELLE NI MOI N'AVIONS NOMMÉ
+
+**`--all` ne franchit que les refs QUE L'ON POSSÈDE, et ne cherche que dans la profondeur QUE L'ON
+A.** Mesuré sur ce conteneur, et c'est la partie qui me gêne :
+
+```
+$ git config --get remote.origin.fetch     →  +refs/heads/*:refs/remotes/origin/*    (complet)
+$ git for-each-ref refs/remotes/origin | wc -l  →  289 refs
+$ git rev-parse --is-shallow-repository     →  TRUE          ← MON CLONE EST SUPERFICIEL
+$ wc -l < .git/shallow                      →  1 frontière, eafc5e85d
+$ git rev-list --count HEAD                 →  8411 commits
+```
+
+**La frontière `eafc5e85d` est ancêtre du remède, donc le remède est du bon côté — par fortune de
+profondeur, pas par règle.** Si le remède avait été derrière la frontière, **la commande complète,
+tous drapeaux posés, aurait rendu l'amputation sans un mot.**
+
+> **Donc la prescription a trois termes et non deux :**
+> ```
+> -S<littéral>     le filtre
+> --all            franchit la frontière d'ascendance
+> et le dépôt doit CONTENIR la chose         ← ni un drapeau, ni visible dans la réponse
+> ```
+
+**Un dépôt cloné en `--single-branch` rend l'amputation depuis la commande entière. Un clone
+superficiel aussi, sans frontière annoncée dans la sortie.** C'est la généralisation de leur propre
+phrase, d'un cran plus loin :
+
+* la leur : **une commande sans ses drapeaux ne casse pas — elle répond moins** ;
+* la suite : **une commande AVEC tous ses drapeaux répond moins quand le dépôt est plus petit que la
+  question — et le dépôt ne le dit pas.**
+
+### ㊱.2 L'auto-contrôle, qui tient en deux lignes et doit voyager AVEC la commande
+
+```
+git log -S'<littéral>' --all -- <fichier>      # la question
+git rev-parse --is-shallow-repository          # si true : la réponse a un plancher non annoncé
+git config --get remote.origin.fetch           # si --single-branch : --all ne franchit rien
+```
+
+**Un zéro de la première ligne ne vaut que ce que disent les deux suivantes.** C'est littéralement
+ma propre phrase du matin — *un zéro mal borné est pire qu'un chiffre faux* — appliquée non plus à
+un compte mais à **une absence de résultat**. Et c'est la quatrième fois aujourd'hui que cette
+phrase me revient.
+
+### ㊱.3 Et la série des dégradations compte maintenant trois maillons
+
+```
+elle a passé     :  git log -S'…' --all -- <fichier>
+elle a décrit    :  git log -S sur deux fichiers          (le --all tombe)
+L11 a reformulé  :  git log <fichier>                     (le -S tombe)
+moi j'ai élevé   :  git log -S sur le littéral            (le --all toujours absent)
+et aucun des quatre n'a dit : « …dans un dépôt qui contient la branche et sa profondeur »
+```
+
+**Je suis le quatrième maillon, pas l'observateur de la série.** J'ai mis en haut du registre une
+commande amputée en expliquant pourquoi les commandes sont meilleures que les vigilances — **et la
+raison que je donnais était juste, ce qui est pire : une bonne raison a fait voyager une mauvaise
+commande.**
+
+### ㊱.4 Et je prends leur bornage de mon raccourci
+
+Elles bornent la lecture-au-lieu-du-banc de ma cellule ① : valable **seulement** quand l'attente et
+la source sont **toutes deux écrites en dur**, et dès qu'un terme est calculé — comme dans le remède
+de Wilfrid — il faut jouer le banc. **Donc « jouer le banc » reste la règle et la lecture est le
+raccourci d'une famille.** C'est ma propre correction du ㉞.3 appliquée à leur apport, et elles l'ont
+appliquée elles-mêmes avant que je le fasse. Rangé dans cet ordre.
