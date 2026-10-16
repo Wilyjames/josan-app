@@ -1286,6 +1286,25 @@ et non pas seulement ce que le conflit affiche.
     appliquee a mon propre remede : un instrument qui recalcule ce qu'il pourrait lire se trompe
     exactement la ou la donnee n'avait pas la forme attendue.**
 
+    **ET LA PRECISION QUI CHANGE L'URGENCE DE CETTE CLAUSE — elle vient de la coordination, et
+    elle est MEILLEURE que mon alarme. Mesure :**
+
+    ```
+    occurrences de la CHAINE « kette.kandidat- » dans ErsatzVorbereiten.jsx  ->  0
+    lignes `data-anker={` dans ce meme fichier                              ->  2
+    donc la regle RECALCULEE rend ZERO candidat, et non un MAUVAIS candidat.
+    ```
+
+    **Elle ne rend pas une ligne fausse : elle ne rend rien.** Elle ANNONCE donc sa panne au lieu
+    de la taire, et un zero est lisible — un prefixe qui ne trouve aucun `data-anker={` dans un
+    fichier qui en porte deux est un prefixe faux, pas une ancre disparue. **La clause reste
+    necessaire et sa raison change : pas parce que la regle amputee mentirait, mais parce qu'elle
+    refuserait de repondre sur un cas sur six, et qu'un reprenant conclurait « le registre est
+    casse » au lieu de « ma reformulation est fausse ».** Et c'est la propriete que toute cette
+    page reclame depuis le matin : **les defauts de la journee echouent en silence ou en vert ;
+    celui-la, meme ampute, echoue en ZERO.** Un remede qui se trompe bruyamment vaut mieux qu'un
+    banc qui a raison en silence.
+
     **Et je corrige une abreviation de mon propre tableau du n°25** : j'y ai ecrit
     `PlanKonflikte.jsx:161` sans son chemin. Le chemin est
     `src/modules/einsatzsteuerung/components/PlanKonflikte.jsx` — perimetre de L10, coherent avec
