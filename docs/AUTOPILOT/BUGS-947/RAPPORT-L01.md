@@ -519,6 +519,19 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 
 ## LA FAMILLE `isoDay` — CE QUE L16 ET L07 ME PRETENT, MESURE CHEZ MOI (16.10)
 
+> **16.10, 10h05 — `App.jsx:15185` EST FAIT, ET LUI SEUL.** La fenetre l'a d'abord
+> mis au chantier d'apres sur ma mesure, puis l'a renomme dans les ordres ouverts
+> avant le gel. **Pose : `startIso={berlinTag(week.monday)}`**, et `berlinTag`
+> ajoute a l'import de `lib/dates.js` (`App.jsx:38`) — deux lignes **remplacees**,
+> aucune inseree. Banc : `src/__tests__/bugs947/l01/l07-15185-lundi-de-berlin.test.js`
+> (4 cas, **2 rouges sur le code d'avant**, verifie en arbre de travail sur
+> `16d0a56bd` ; vert sous `Europe/Berlin` **et** sous `UTC`).
+> **Les 26 copies de `heuteIso` et les deux autres `isoDay(revDate(…))` (`:4910`,
+> `:8145`) NE SONT PAS TOUCHEES** — la fenetre n'a nomme que ce site, et mon
+> compte ci-dessous dit pourquoi les 26 sont une autre affaire. Le banc ne pretend
+> rien a leur sujet.
+
+
 L16 me nomme dans le remede alternatif au `revDate` de `lib/dates.js` : « ce que L01
 a prepare dans `lib/bugs947/wochenGeld.js#tagVon` — PRET A ETRE REMONTE », et il le
 met dans la meme phrase que `heuteIso`, `heuteMonat`, `dokument/leser.js` et
