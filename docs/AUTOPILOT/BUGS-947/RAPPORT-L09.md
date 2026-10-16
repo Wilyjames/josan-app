@@ -1889,3 +1889,64 @@ deux commits. Un arbre de mesure n'est propre que si on l'a VU propre.
 ma faveur, c'est précisément là qu'il faut lire le reçu et pas le verdict.* Le ㉓ disait « le
 soulagement choisit l'instrument » ; ici le soulagement a choisi **de ne pas lire la ligne reçue**.
 Deux fois la même pente, et la seconde après l'avoir nommée.
+
+---
+
+## ㉘ DEUX CHIFFRES QUI AVAIENT L'AIR DE SE CONTREDIRE, ET QUI SE RECOUVRENT AU DÉTAIL PRÈS
+
+La coordination me rapporte que **L01 s'est corrigé lui-même, plus durement que ma propre
+correction ne le demandait** : il a rejoué le compte sur la base intacte et trouvé que les
+changements sortent de **la régénération seule**, avec `FAIL → PASS 90` et `PASS → FAIL 2`. Mon ㉕
+annonçait **243**. 90 + 2 = 92, donc à première vue deux mesures incompatibles sur le même objet,
+et c'est le genre de couple qui part à la fenêtre comme une contradiction.
+
+**Ce n'en est pas une. J'ai sorti la matrice complète des transitions de mes 243 feuilles
+`folgen.*.banc.stand` (blob de base `8470d8305` → mon blob `f1a229da4`) :**
+
+```
+  103   nicht gespielt  →  PASS
+   90   FAIL            →  PASS      ← les 90 de L01, au chiffre exact
+   26   PASS            →  nicht gespielt
+   14   nicht gespielt  →  FAIL
+    8   FAIL            →  nicht gespielt
+    2   PASS            →  FAIL      ← les 2 de L01, au chiffre exact
+  ───
+  243
+```
+
+**Ses deux nombres sont DANS les miens, exactement.** Il comptait les transitions entre deux
+verdicts **joués** — les seules qui disent qu'un banc s'est mis à passer ou à tomber ; moi je
+comptais **toute** feuille qui change de valeur, `nicht gespielt` compris. **92 verdicts joués
+basculent, et 151 de plus apparaissent ou disparaissent de la couverture.** Deux bornes du même
+objet, aucune fausse, et chacune répond à sa question.
+
+Et ça **confirme** sa correction plutôt que de la contredire : `FAIL → PASS 90` veut dire que le
+blob que ma branche portait **affirmait que 90 bancs de conséquence s'étaient mis à passer**. Ce
+n'était pas inerte, et ce n'était pas non plus un bruit de forme : c'était une nouvelle, écrite par
+un banc dans une fournée d'arpenteurs muets et commitée par mon `git add -A`.
+
+### ㉘.1 Et ma règle des bases prend son troisième terme — y compris contre moi-même
+
+La coordination a buté une seconde fois sur la même chose et l'a nommé : *« contre la base de
+FUSION tes fichiers sont identiques AUSSI, parce que la base de fusion est elle-même en aval de la
+fonte de ton travail »*. **Ma formulation du ㉖ (« comparer à sa base de fusion ») laissait donc le
+piège ouvert d'un cran**, et c'est elle qui les y a fait retomber dans le message même où ils me
+l'accordaient. La version qui tient :
+
+> **Pour savoir si un lot a touché un fichier, on compare à la BASE DE CAMPAGNE. Ni la tête
+> d'intégration ni la base de fusion ne peuvent le révéler : les deux sont en aval de ses fontes
+> précédentes.**
+
+**Et j'y ajoute le quatrième terme, mesuré, parce que « base de campagne » est encore ambigu :**
+
+```
+origin/bugs947/base, sa TÊTE              c3462c6ea  (« Rectification : la base des lots est la VRAIE tete »)
+mon point de fourche  (merge-base)        e551f9635  (« le rapport d audit decoupe en seize lots »)
+e551f9635 est ANCÊTRE de c3462c6ea        → la base de campagne A AVANCÉ depuis ma fourche
+```
+
+Sur mes quatre fichiers **les deux lectures donnent le même blob**, donc aucune conclusion ne change
+ici. **Mais en général elles peuvent différer, et alors la tête de la base impute au lot ce que la
+base a elle-même rectifié après sa fourche.** Le terme exact est donc
+`git merge-base <lot> origin/bugs947/base` — **le point de fourche, pas la tête de la base.** Je le
+dis en ayant vérifié que ça ne me sert à rien : chez moi les deux coïncident.
