@@ -1487,6 +1487,34 @@ compte pour mon rejet. Mais l'avertissement doit se lire « **un CINQUIEME bloc 
 poserait un fond changerait le resultat** », et un bloc dans un `@media` ne
 s'ordonne de toute facon pas par simple position de source.
 
+### ③ Et ce que ma l.1209 fait au defaut des AUTRES, verifie avant de le laisser circuler
+
+On m'a relaye, comme un mecanisme tire de ma ligne et porte a six lots, que les
+onze sites des trois modules « n'etaient pas sans type : ils ENTRAIENT COMME UN
+SUCCES ». **L'inference est juste, et je l'ai mesuree plutot que de la laisser
+tenir sur un raisonnement, parce qu'elle sort de mon fichier :**
+
+```
+definitions de `toast` dans App.jsx                     1   (la l.1209, et aucune autre)
+definitions de `toast` dans lohn / statistik / unterkunft  0 / 0 / 0
+sites `toast={toast}` dans App.jsx                      40
+sites `toast={props.toast}` dans App.jsx                34
+.toast.ok dans src/styles.js                             0
+```
+
+**Il n'existe qu'UNE fonction `toast` dans toute la maison** ; les trois modules
+n'en definissent aucune et la recoivent en prop. Donc un appel sans type **depuis
+un module** passe par `(msg,type="ok")` et ressort **type `ok`** : 2 600 ms. Et
+comme `.toast.ok` n'est style nulle part, un `ok` retombe sur le fond de base
+`.toast` — **celui d'une confirmation**.
+
+**La severite des onze est donc pire que « disparait trop vite » : un refus avait
+la duree ET la couleur d'une confirmation**, et les deux par la meme ligne, la
+mienne. Mon rejet pour `App.jsx` et leur mesure pour les trois modules se touchent
+exactement la : **la ligne 1209 est ce qui rend mon fichier sain — tous ses appels
+d'echec sont types — et ce qui rendait les leurs trompeurs.** Le correctif de L12
+et L13 est inchange ; c'est sa description qui gagne son mecanisme.
+
 ### Ce que je NE dis pas
 
 **Je n'ai mesure que `App.jsx`.** Si un autre module enveloppe `toast` et perd le
