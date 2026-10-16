@@ -55,3 +55,34 @@ export function monatlicheAusgabeZaehlt(a,mode,selM,montag){
 }
 
 /** Le mois d une date, pour les bancs et les appelants qui comparent des cles. */
+
+// ============================================================
+//  S030-8 — « VORMONAT » DESIGNAIT LE MOIS PRECEDENT QUI AVAIT DES
+//  DONNEES, PAS LE MOIS PRECEDENT.
+//
+//  CE QUI ETAIT FAUX :
+//
+//      const mks=Object.keys(proMonat).sort();const i=mks.indexOf(selM);
+//      if(i>0){const prev=proMonat[mks[i-1]];   // le precedent AVEC donnees
+//
+//  Un trou dans la serie suffisait : sans activite en fevrier, mars etait
+//  compare a JANVIER, et l'ecran l'appelait « Vormonat ». La marge
+//  s'effondrait ou bondissait sur un ecart de deux mois, et le radar
+//  pouvait crier « 12 Pkt. unter Vormonat » pour une comparaison qui
+//  n'etait pas celle-la.
+//
+//  LA REGLE rend la clef du mois civil precedent. A l'appelant de
+//  constater qu'il n'y a rien dessous : un mois sans donnees n'est pas un
+//  mois a zero, et on ne compare pas a ce qu'on n'a pas lu.
+// ============================================================
+
+/** La clef "AAAA-MM" du mois civil precedent. Rend "" si l entree n est
+ *  pas une telle clef — janvier recule bien sur decembre de l an d avant.
+ */
+export function vorMonatSchluessel(mk){
+  const m=/^(\d{4})-(0[1-9]|1[0-2])/.exec(String(mk==null?"":mk).trim());
+  if(!m)return "";
+  let j=+m[1],mo=+m[2]-1;
+  if(mo<1){mo=12;j-=1;}
+  return j+"-"+String(mo).padStart(2,"0");
+}
