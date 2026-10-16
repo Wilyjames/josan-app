@@ -1429,8 +1429,40 @@ et non pas seulement ce que le conflit affiche.
     `App.jsx` est cite 1633 fois.
 
     > **« Regenerer une fois au point de fusion » ne peut pas marcher : la regeneration est
-    > invalidee par le premier commit qui insere une ligne, et il n'y a aucun moment ou plus rien
-    > n'arrive. Un registre par adresse n'a pas de fenetre de validite — il a un instant.**
+    > invalidee par le premier commit qui insere une ligne. Un registre par adresse n'a pas de
+    > fenetre de validite tant que l'arbre bouge — il a un instant, et il faut que ce soit le
+    > DERNIER.**
+
+    **ET IL Y A EU DEUX REGENERATIONS, PAS UNE — ce qui rend la loi plus dure, pas plus faible.**
+    La coordination a cherche les ecritures de `LIENS-PLAN.json` entre les deux tetes et les a
+    trouvees ; mesure refaite chez moi :
+
+    ```
+    fa48dadda   16h17   « Le point de fusion : neuf branches fondues, LES REGISTRES REGENERES
+                          UNE FOIS… »                        +5 / -40    -> blob 61652739d
+    a83403478   16h56   « …les registres rejoues sur l arbre complet »   +26 / -26  -> 0d8fc4313
+    cc74a289c           « Le Zwilling du Kasten »  (+26 dans App.jsx)    -> DEPLOYE, et ca mente
+    ```
+
+    **Le registre a donc ete regenere DEUX fois, correctement, a deux moments justes — au point de
+    fusion, puis sur l'arbre complet — et il mente quand meme, parce que le Zwilling est arrive
+    apres la seconde.** La loi ne tenait donc pas a une negligence : **elle tient contre deux
+    regenerations successives faites expres.** C'est le dossier du train 3, et il est complet.
+
+    **ET LE DEPART DU BLOB QUI NOUS A SEPARES N'ETAIT PAS UNE FAUTE : deux mesures justes sur deux
+    arbres.** Mon `edb4557ad` est le blob sur `70ae1603e` et sur `8d847a275` — l'arbre que je
+    mesurais ; son `61652739d` est celui du parent du SECOND regenerateur. **Entre les deux il y
+    avait un PREMIER regenerateur que ni elle ni moi n'avions vu**, et c'est cet ecart de
+    denominateur qui l'a fait trouver. Meme forme que les 14 / 24 / 41 lecteurs du matin :
+    **un desaccord de chiffres entre deux mesures justes est un fait qui manque, pas une erreur.**
+
+    **UNE PRECISION CONTRE LE RECIT, parce qu'il etait trop joli** : il n'a PAS fallu
+    `--full-history` pour voir `fa48dadda`. Mesure — `git log --oneline 8d847a275..a83403478 --
+    <le fichier>` rend les DEUX commits ; `--full-history` n'ajoute que les douze fusions qui
+    traversent l'intervalle. **La symetrie « le drapeau qu'on a mis une heure a retrouver ferme le
+    dernier fait de la campagne » est fausse, et je la retire plutot que de la garder parce qu'elle
+    se raconte bien.** Ce qui est vrai : l'elagage des fusions cache des ecritures AILLEURS, et
+    c'est pourquoi le drapeau existe ; ici il n'etait pas necessaire.
 
     **C'est l'argument que le remede de Wilfrid attendait, et il est mesure plutot que raisonne.**
     La cellule DERIVEE a suivi les deux deplacements sans que personne la touche (5 605 → 5 601) ;
