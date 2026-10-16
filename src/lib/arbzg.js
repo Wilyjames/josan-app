@@ -271,6 +271,37 @@ export function arbzgMessung(woche, name, vorwoche = null) {
   };
 
   const alle = dienste(woche);
+  // ------------------------------------------------------------
+  //  TRANCHE Q3 du 16.10.2026 — LES MINUTES D'UN POSTE QUI FRANCHIT MINUIT
+  //  SONT CELLES DU JOUR OU IL COMMENCE. La regle est ECRITE ici parce
+  //  qu'elle ne l'etait nulle part : l'audit decrivait l'imputation au jour
+  //  de debut comme la seconde moitie de S032-3, et je n'avais pas voulu
+  //  trancher en silence (« inventer une regle legale sans l'ecrire est ce
+  //  que ce lot combat »). Wilfrid m'a rendu la main en demandant la tranche
+  //  ET son motif. Le motif est une MESURE, pas une opinion : couper les
+  //  minutes a 00:00 rend un poste long INVISIBLE au plafond de dix heures.
+  //
+  //  | cas (a la main)                         | jour de debut | coupe a minuit |
+  //  |-----------------------------------------|---------------|----------------|
+  //  | lundi 20:00-08:00, 12 h d'affilee       | lu 720 → REFUS| lu 240, ma 480 → rien |
+  //  | lundi 06:00-14:00 + lundi 22:00-06:00   | lu 960 → REFUS| lu 600, ma 360 → rien |
+  //  | lundi 22:00-06:00 puis mardi 06:00-14:00| lu 480, ma 480| lu 120, ma 840 → REFUS|
+  //
+  //  Les deux premiers cas sont des manquements REELS que la coupe a minuit
+  //  tait — et le premier est un service UNIQUE de douze heures, qu'aucune
+  //  autre regle ne rattraperait. Le troisieme est le seul ou la coupe voit
+  //  plus loin, et il est DEJA refuse par la regle des onze heures de repos
+  //  (l'ecart y vaut zero). Une regle qui ne manque rien bat une regle qui
+  //  manque un service de douze heures.
+  //
+  //  Et la maison ne se contredit pas : `zuschlaegeFuer` (`lohn.js`), lui,
+  //  compte bien EN JOURS DU CALENDRIER (« Wortlaut 455 : le jour suivant se
+  //  compte en jours du calendrier »), et c'est juste — une majoration est
+  //  due pour les heures qui TOMBENT un dimanche, un fait de calendrier. Le
+  //  plafond, lui, mesure une DUREE D'AFFILEE : il regarde le service comme
+  //  un bloc. Deux questions differentes, deux unites differentes, chacune
+  //  ecrite a son endroit.
+  // ------------------------------------------------------------
   const jeTag = {};
   for (const d of alle) jeTag[d.tag] = zahl(jeTag[d.tag]) + d.net;
   // Les bornes d'un service en minutes depuis le LUNDI 00:00 de SA semaine.
@@ -349,10 +380,19 @@ export function arbzgMessung(woche, name, vorwoche = null) {
  *  CETTE semaine, que son jour d'arrivée : son autre bord n'y a pas de jour.
  */
 export function ruheLueckenAmTag(messung, tag) {
-  const d = Number(tag);
   const liste = (messung && messung.ruheLuecken) || [];
-  if (!Number.isInteger(d)) return Object.freeze([]);
-  return Object.freeze(liste.filter((l) => l && (l.tag === d || l.vonTag === d)));
+  // CORRECTION DU 16.10.2026, trouvee par le banc de la tranche Q1 et NON par
+  // relecture : j'ecrivais `Number(tag)`, et `Number(null)` vaut 0 — c'est-a-
+  // dire LUNDI. `arbzgPruefung` a `tag = null` par defaut : une porte legale
+  // appelee SANS jour se serait vu refuser le lundi d'un creux qu'elle n'a
+  // jamais nomme. `""`, `[]` et `false` valent 0 de la meme façon. Un jour
+  // est un ENTIER de 0 a 6, rien d'autre — pas `null`, pas `"1"`, pas 1.5 :
+  // c'est ce que l'ancien `l.tag !== tag` refusait par comparaison stricte, et
+  // elargir la lecture ne doit pas elargir ce qu'elle ACCEPTE.
+  if (typeof tag !== "number" || !Number.isInteger(tag) || tag < 0 || tag > 6) {
+    return Object.freeze([]);
+  }
+  return Object.freeze(liste.filter((l) => l && (l.tag === tag || l.vonTag === tag)));
 }
 
 /**
@@ -479,9 +519,31 @@ export function arbzgPruefung({
     }
   }
 
-  // ③ Le repos, sur la lacune qui précède CE jour.
-  for (const l of messung.ruheLuecken) {
-    if (l.tag !== tag) continue;
+  // ③ Le repos, sur TOUTE lacune dont ce jour est un BORD — celle qui le
+  //    precede, et celle qui en PART.
+  //
+  //    TRANCHE Q1 du 16.10.2026, posee par Wilfrid et portee par la
+  //    coordination. Jusqu'ici la porte ne lisait que `l.tag`, le jour
+  //    d'ARRIVEE : un jour dont la Schicht du soir ne laisse qu'une heure de
+  //    repos passait « frei », alors qu'il est la MOITIE d'une infraction.
+  //    MOTIF retenu, et c'est le texte de la maison : `ARBZG_TEXT.ruhe` dit
+  //    « Ruhe ZWISCHEN ZWEI Schichten » — entre DEUX, donc les deux la
+  //    portent — et `ruheVerstoesse` (`woche.js`) nomme ses deux bords
+  //    depuis toujours. Ce que la tranche COUTE est assume : la porte peut
+  //    desormais refuser une journee a cause d'une Schicht POSTERIEURE. Elle
+  //    ne pouvait le faire sans danger que parce qu'`arbzgPruefung` n'a
+  //    AUCUN appelant en production (seulement elle-meme et des bancs).
+  //
+  //    Et ce que l'elargissement doit continuer a REFUSER : un `tag` qui
+  //    n'est pas un entier de 0 a 6. `ruheLueckenAmTag` rend une liste vide
+  //    pour `null` (le defaut de cette porte !), `undefined`, `""`, `"1"`,
+  //    1.5 ou « lundi » — l'ancien `l.tag !== tag` les ecartait par
+  //    comparaison stricte, le helper les ecarte exprès, et son premier
+  //    `Number(tag)` les acceptait TOUS comme lundi : corrige le meme jour,
+  //    trouve par le banc. Une lacune n'est comptee qu'UNE fois meme quand le jour est
+  //    ses deux bords (deux services le meme jour) : c'est un filtre, pas
+  //    une jointure.
+  for (const l of ruheLueckenAmTag(messung, tag)) {
     if (l.minuten < ARBZG_MINUTEN.ruhe) {
       befunde.push(befund({ regel: "ruhe", text: ARBZG_TEXT.ruhe,
         gemessen: l.minuten, erlaubt: ARBZG_MINUTEN.ruhe,

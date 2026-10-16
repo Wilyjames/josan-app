@@ -14,7 +14,7 @@ Branche : `bugs947/l03-lib-paie-plan` · base : `origin/bugs947/base` (audit `76
 Lot L03 : 64 defauts annonces (C-SUR 5, MEDIUM 31, LOW 28) — les 64 sont traites,
 aucun reste. Les 7 defauts routes viennent des lots L16 (4), L10 (1) et L05 (2).
 
-**Bancs de ce lot** : 35 fichiers, 255 tests, dans `src/__tests__/bugs947/l03/`.
+**Bancs de ce lot** : 36 fichiers, 266 tests, dans `src/__tests__/bugs947/l03/`.
 Tous verts sous `TZ=Europe/Berlin` ET sous `TZ=UTC`. Chaque banc de correction a
 ete verifie ROUGE sur le code precedent avant d etre retenu ; les bancs qui
 CONSTATENT un refus sont nommes comme tels.
@@ -601,22 +601,94 @@ Je n ai pas de mesure qui CONTREDISE L12 : son fait est juste, et son
 incoherence entre les deux ecrans est reelle. J ajoute ce que la garde protege,
 le cas de la virgule, et la limite du mot « standard ».
 
+## Les deux tranches rendues par Wilfrid le 16.10.2026, et posees
+
+Elles me reviennent par la coordinatrice cloud, qui porte la parole de la
+fenetre de bureau. Les deux etaient dans « Ce que je n ai PAS change » : je les
+avais mesurees, nommees, et refuse de les trancher seul. Elles sont faites, avec
+leur motif ECRIT dans le code — c etait la condition posee : « ce n est plus une
+invention si elle est documentee et assumee ». **Banc commun
+`Q1-Q3-tranches-du-16-10` (10 tests), ROUGE sur le code precedent par trois
+assertions, verifie sous `TZ=Europe/Berlin` et `TZ=UTC`.**
+
+### Q1 — `arbzgPruefung` juge desormais LES DEUX bords d un creux de repos
+
+`src/lib/arbzg.js`, section ③ de `arbzgPruefung` · **une ligne**, celle que
+j avais annoncee : `if (l.tag !== tag) continue` devient
+`for (const l of ruheLueckenAmTag(messung, tag))`.
+
+Mesure : lundi 14:00-22:00 puis mardi 06:00-14:00, creux de 480 minutes (huit
+heures, trois de moins que onze). AVANT, seul le mardi refusait ; le lundi
+sortait **`frei`** — un jour qui est la MOITIE de l infraction. APRES, les deux
+refusent, avec le meme `gemessen: 480`.
+
+MOTIF : le texte de la maison dit lui-meme « Ruhe ZWISCHEN ZWEI Schichten », et
+`ruheVerstoesse` (`woche.js`) nomme ses deux bords depuis toujours. Ce que la
+tranche COUTE est assume et ecrit a cote de la ligne : la porte peut maintenant
+refuser une journee a cause d une Schicht POSTERIEURE. Elle ne pouvait se poser
+sans danger que parce qu `arbzgPruefung` **n a aucun appelant en production** —
+c est ce fait, mesure pendant le lot, qui a rendu la decision bon marche. Et les
+deux instruments de la maison disent desormais la meme chose : `arbzgMap`
+(`planungsAssistent.js`) marque les deux bords depuis la correction du creux a
+un seul bord de L05.
+
+### Q3 — les minutes d un poste qui franchit minuit sont celles du jour ou il COMMENCE
+
+`src/lib/arbzg.js`, au-dessus de `jeTag` · **aucun changement de comportement :
+la regle est ECRITE, et un banc l epingle.** C est la seconde moitie de S032-3,
+que l audit decrivait sans la prescrire. Je refusais de trancher parce que rien
+dans le depot n enonçait la regle ; la fenetre m a rendu la main en demandant la
+tranche ET son motif.
+
+Le motif est une MESURE, pas une opinion — couper les minutes a 00:00 rend un
+poste long INVISIBLE au plafond de dix heures (`net` retranche la pause de la
+maison : 30 min des 5 h, 45 des 9 h, 60 des 10 h) :
+
+| cas | jour de debut (la regle posee) | coupe a minuit |
+|---|---|---|
+| lundi 20:00-08:00, un SEUL service de 12 h (net 660) | lundi 660 → **REFUS** | 240 et 480 : aucune moitie au-dessus de 600 → **rien** |
+| lundi 06:00-14:00 + lundi 22:00-06:00 (450 + 450) | lundi 900 → **REFUS** | lundi 570, mardi 330 → **rien** |
+| lundi 22:00-06:00 puis mardi 06:00-14:00 | lundi 450, mardi 450 | mardi 780 → refus |
+
+Les deux premiers cas sont des manquements REELS que la coupe tait, et le
+premier est un service UNIQUE de douze heures qu aucune autre regle ne
+rattraperait. Le troisieme est le seul ou la coupe voit plus loin, et il est
+**deja refuse** par la regle des onze heures (le creux y vaut zero minute, et
+depuis Q1 il refuse les deux jours). Une regle qui ne manque rien bat une regle
+qui manque un service de douze heures.
+
+Et la maison ne se contredit pas : `zuschlaegeFuer` (`lohn.js`) compte bien EN
+JOURS DU CALENDRIER (« Wortlaut 455 »), et c est juste — une majoration est due
+pour les heures qui TOMBENT un dimanche, un fait de calendrier. Le plafond, lui,
+mesure une DUREE D AFFILEE. Deux questions, deux unites, chacune ecrite a son
+endroit.
+
+### Et une faute A MOI, trouvee par le banc de Q1 — `Number(null)` vaut LUNDI
+
+La plus instructive des trois reponses. Mon helper `ruheLueckenAmTag`, pose
+pendant le lot, commençait par `const d = Number(tag)`. Or **`Number(null)` vaut
+0, et 0 est lundi** — comme `Number("")`, `Number([])` et `Number(false)`. Tant
+que personne ne l appelait, cela ne coutait rien. La tranche Q1 l a branche sur
+`arbzgPruefung`, **dont le parametre `tag` vaut `null` PAR DEFAUT** : une porte
+legale appelee sans jour se serait vu refuser le lundi d un creux qu elle n a
+jamais nomme. Un faux chiffre parfaitement plausible, pose par mon propre
+elargissement.
+
+Corrige le meme jour : un jour est un **entier de 0 a 6**, rien d autre — ni
+`null`, ni `""`, ni `"1"`, ni 1.5. C est ce que l ancien `l.tag !== tag`
+refusait par comparaison stricte, et **elargir la LECTURE ne doit pas elargir ce
+qu elle ACCEPTE** : mon propre enonce, retourne contre moi pour la deuxieme fois
+de ce lot. Le banc epingle les douze valeurs refusees et la porte appelee sans
+jour.
+
 ## Ce que je n ai PAS change, et pourquoi
 
-### Le VERDICT de `arbzgPruefung` sur le jour de depart du creux
+### Le VERDICT de `arbzgPruefung` sur le jour de depart du creux — TRANCHE
 
-La mesure nomme desormais les deux bords d un creux de repos, mais
-`arbzgPruefung` garde son contrat ecrit : « le repos qui PRECEDE ce jour ». Un
-jour dont la Schicht du soir ne laisse qu une heure de repos passe donc encore
-« frei » a cette porte, alors qu il est la moitie d une infraction.
-
-Je ne l ai pas change parce que c est la SORTIE D UNE PORTE LEGALE : refuser
-aussi le jour de depart refuserait une Schicht a cause d une Schicht
-POSTERIEURE, et c est un choix de politique, pas une lecture. Fait a savoir
-pour trancher : `arbzgPruefung` n a AUCUN appelant en production (seulement
-lui-meme et des bancs), donc le changement ne casserait rien — et
-`ruheLueckenAmTag` le rend d UNE LIGNE le jour ou Wilfrid tranche
-(`l.tag !== tag` devient l appel au helper).
+**Resolu le 16.10.2026.** Je l avais laisse en l etat parce que refuser aussi le
+jour de depart refuse une Schicht a cause d une Schicht POSTERIEURE, et que
+c est un choix de politique, pas une lecture. Wilfrid l a tranche et la ligne
+est posee : voir « Les deux tranches rendues par Wilfrid », Q1.
 
 ### Le quatrieme piege de L05 ne s applique pas a mes fichiers
 
@@ -627,21 +699,13 @@ d expression reguliere**, donc aucun piege de cette famille. Le site reel est
 `src/lib/dokument/suche.js:51,103,151` — un sous-dossier de `src/lib/`, donc le
 perimetre de L05/L14, qui l a trouve chez lui.
 
-### La seconde moitie de S032-3 — les minutes imputees au jour de debut
+### La seconde moitie de S032-3 — les minutes imputees au jour de debut — TRANCHE
 
-L audit decrit DEUX choses sous S032-3 : le repos aux bords de semaine (corrige)
-et le fait que `jeTag` impute les minutes d un poste de nuit au seul jour de
-DEBUT. Je n ai pas touche la seconde, et c est deliberé :
-
-- la correction PRESCRITE par l audit ne portait que l ecart de repos ;
-- `jeTag` est lu par `arbzgPruefung` et par les trois appelants hors perimetre
-  du point ① ci-dessus ;
-- **rien dans le depot n enonce la regle voulue** pour un poste qui franchit
-  minuit — faut-il couper les minutes a 00:00, ou les garder au jour de debut ?
-  Les deux choix changent un plafond legal de 10 h, et inventer une regle legale
-  en silence est exactement ce que ce lot combat.
-
-C est une question pour Wilfrid, pas pour moi.
+**Resolu le 16.10.2026.** Je refusais d inventer une regle legale en silence ;
+la fenetre m a rendu la main en demandant la tranche ET son motif ecrit. La
+regle est desormais ECRITE dans le code, avec sa mesure : voir « Les deux
+tranches rendues par Wilfrid », Q3. Le comportement ne change pas — ce qui
+change, c est qu il est enonce et garde par un banc.
 
 ### Un banc rouge sur la base, qui n est PAS un defaut de code
 
