@@ -462,10 +462,23 @@ const _dateienRepositoryRoh = {
     // quand une photo de chantier disparaissait, plus rien dans l'application
     // ne nommait qui l'avait retirée (R21 A13, Q37 ; Wilfrid : « bug franc,
     // réparer comme la recommandation de la page des 59 »).
-    await logEreignis({ domaene: "dateien", aktion: "foto_geloescht",
-      akteur: clean(wer) || null, ref: fotoId,
-      vorher: `${weg.name || "Foto"} · ${weg.von || "—"}`, nachher: null,
-      details: { baustelleKey, fileId: weg.fileId || null, name: weg.name || "", ts: weg.ts || null } });
+    // 16.10.2026 · BUGS-947 S102-1 — LE JOURNAL POUVAIT EMPORTER LA PHOTO
+    // AVEC LUI. Cet appel etait le SEUL `logEreignis` nu de ce fichier : ses
+    // cinq voisins (l.149, 226, 334, 392, 632) sont tous sous un `try`, par la
+    // doctrine du n°226 — le journal ne retient jamais une ecriture DEJA
+    // VRAIE. Ici il la retenait, et de la pire facon : le `sSet` juste au-
+    // dessus a deja retire la photo du dossier, donc une chute du journal
+    // (`sSeriell` + `sSet` sur le magasin d'evenements) sautait les DEUX gestes
+    // qui suivent — le nettoyage du suivi et, surtout, L'ECRITURE A LA
+    // CORBEILLE. La photo etait alors partie du dossier, absente de la
+    // corbeille, donc IRRECUPERABLE, et l'utilisateur voyait une erreur qui lui
+    // laissait croire que rien n'avait eu lieu.
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "foto_geloescht",
+        akteur: clean(wer) || null, ref: fotoId,
+        vorher: `${weg.name || "Foto"} · ${weg.von || "—"}`, nachher: null,
+        details: { baustelleKey, fileId: weg.fileId || null, name: weg.name || "", ts: weg.ts || null } });
+    } catch (err) { console.warn("[dateien] Verlauf des entfernten Fotos", err); }
     // ------------------------------------------------------------
     //  04.09.2026 — LA PORTE ÉCRITE QUE PERSONNE N'APPELAIT.
     //  Audit SZENARIEN, « fonctions sans écran » (`statusEntfernen`,
@@ -552,11 +565,18 @@ const _dateienRepositoryRoh = {
     await sSet(FOTOS_PAPIERKORB_KEY,
       liste.filter((f) => !(f && f.id === fotoId && f.baustelleKey === baustelleKey)));
     invalidateFotos();
-    await logEreignis({ domaene: "dateien", aktion: "foto_wiederhergestellt",
-      akteur: clean(wer) || null, ref: fotoId, grund: g,
-      vorher: "entfernt", nachher: `${zurueck.name || "Foto"} · ${zurueck.von || "—"}`,
-      details: { baustelleKey, fileId: zurueck.fileId || null, name: zurueck.name || "",
-        entferntAm: deletedAt || null, rolle: clean(drole) } });
+    // S102-1, meme famille et meme doctrine : le chemin du RETOUR portait le
+    // second `logEreignis` nu du fichier. Les deux `sSet` sont faits et la
+    // photo est de nouveau au dossier ; une chute du journal n'annulait donc
+    // rien, mais elle sautait la cloche et le `return`, et l'ecran annoncait
+    // une erreur pour une remise en place qui avait reussi.
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "foto_wiederhergestellt",
+        akteur: clean(wer) || null, ref: fotoId, grund: g,
+        vorher: "entfernt", nachher: `${zurueck.name || "Foto"} · ${zurueck.von || "—"}`,
+        details: { baustelleKey, fileId: zurueck.fileId || null, name: zurueck.name || "",
+          entferntAm: deletedAt || null, rolle: clean(drole) } });
+    } catch (err) { console.warn("[dateien] Verlauf des zurueckgeholten Fotos", err); }
     try {
       const meldung = postfachEingangNotif({ baustelleKey, fileId: zurueck.fileId,
         name: zurueck.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "" });

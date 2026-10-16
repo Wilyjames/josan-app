@@ -378,6 +378,22 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
     try {
       const row = (rechnreg && rechnreg.rows || []).find((r) => clean(r.nr) === n) || null;
       const bet = row ? (row.eingNetto != null ? row.eingNetto : (row.netto != null ? row.netto : null)) : null;
+      // 16.10.2026 · BUGS-947 S100-5 — LE PLAN PORTAIT « RE ✓ » SANS AUCUNE
+      // ZUORDNUNG DERRIERE. La boucle `updateWeek` posait `b.rechnr` et la
+      // croix `re` sur chaque jour AVANT l'appel au registre, et le `catch`
+      // (plus bas) ne revenait JAMAIS dessus : quand `zeitraumZuordnen` cedait,
+      // l'ecran disait « Zuordnung fehlgeschlagen » et le plan gardait
+      // pourtant la marque d'une facture rattachee. La case se lisait alors
+      // facturee sans que rien ne la rattache, et plus personne ne la
+      // reclamait.
+      // La PORTE D'ABORD, la marque ENSUITE : un plan qui ne porte pas encore
+      // une marque meritee se repare d'un second clic ; un plan qui porte une
+      // marque imméritée ne se repare pas, parce que plus personne ne le
+      // regarde.
+      await rechnungRepository.zeitraumZuordnen({
+        keys: ziele.map((z) => z.key), nr: n, betrag: bet, von: vD_iso, bis: bD_iso,
+        akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
+      });
       for (const z of ziele) {
         updateWeek(z.wi, (ww) => {
           const b = ww.blocks[z.bi]; if (!b) return;
@@ -385,10 +401,6 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           z.tage.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
         });
       }
-      await rechnungRepository.zeitraumZuordnen({
-        keys: ziele.map((z) => z.key), nr: n, betrag: bet, von: vD_iso, bis: bD_iso,
-        akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
-      });
       toast && toast(tt("Rechnung zugeordnet") + cibleWort(ziele.length));
       onDone && onDone();
     } catch {

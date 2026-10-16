@@ -298,6 +298,54 @@ export default function DokumentAnsicht({
   // présélectionne personne — un nom choisi par défaut serait un nom que
   // personne n'a choisi, et le concept demande un CHOIX du manager.
   const [sammel, setSammel] = useState("");
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S101-1 — UN DOCUMENT HERITAIT DE L'ETAT D'ECRAN
+  //  DU PRECEDENT.
+  //
+  //  Ses TROIS hotes montent cet ecran SANS `key` — `PhaseCSchirme.jsx`
+  //  l.796, `components/MaDokument.jsx` l.484, `projekte/components/
+  //  KontrolleVorbereiten.jsx` l.474 — et le geste « ouvrir une version »
+  //  (`onVersion`) ne change que l'identifiant du document. React garde donc
+  //  LE MEME composant, avec ses onze `useState` tels quels : le document
+  //  suivant s'ouvrait en mode « Bearbeiten » parce qu'on avait corrige le
+  //  precedent, avec les destinataires decoches d'un autre envoi, le
+  //  responsable de collecte d'un autre dossier, un refus qui ne parlait pas
+  //  de lui, et un pad de signature ouvert sur une zone qui n'est pas la
+  //  sienne. Le pire des quatre est le dernier : une signature se posait sur
+  //  l'ecran d'un document en ayant ete demandee pour un autre.
+  //
+  //  LA REGLE EST POSEE ICI, PAS CHEZ L'HOTE. Un `key` chez l'appelant
+  //  reparerait UN hote sur trois et laisserait les deux autres — et le
+  //  quatrieme hote qui montera cet ecran demain recommencerait la faute.
+  //  Un ecran dont l'etat ne vaut que pour UNE piece sait lui-meme quand
+  //  cette piece change.
+  //
+  //  C'est le patron « un etat qui suit une prop », applique PENDANT LE RENDU
+  //  comme chez le voisin (`datencenter/components/DatencenterView.jsx`,
+  //  l'adresse relue) : React reprend le rendu aussitot, sans validation
+  //  intermediaire, donc aucun ecran ne s'affiche jamais avec l'etat de la
+  //  piece d'avant.
+  // ------------------------------------------------------------
+  // `dokId` est pris plus bas, pour l'apercu : celui-ci est L'IDENTITE de la
+  // piece ouverte, en texte, pour la comparer d'un rendu a l'autre.
+  const stueckId = dokument && dokument.id != null ? String(dokument.id) : "";
+  const [gesehenId, setGesehenId] = useState(stueckId);
+  if (stueckId !== gesehenId) {
+    setGesehenId(stueckId);
+    setLaeuft(false);
+    setRefusText("");
+    setMeinRefus("");
+    setAnsicht(null);
+    setZeichnen(null);
+    setLeser(null);
+    setKundePad(null);
+    setBauueRefus("");
+    setBearbeiten(false);
+    setAbgewaehlt(new Set());
+    setSammel("");
+  }
+
   const dateiRef = useRef(null);
 
   const G = useMemo(() => normGabarit(gabarit), [gabarit]);
