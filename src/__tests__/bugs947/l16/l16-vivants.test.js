@@ -132,16 +132,25 @@ describe("L16 · I — reparations gardees, prouvees en jouant le code", () => {
   });
 
   // A.2/LL635-643 (etait : `gap>=0` ecartait les chevauchements en silence).
-  it("A.2/LL635-643 — un double engagement est signale", () => {
-    const data = { stammdaten: { mitarbeiter: [{ id: "m1", name: "Anna Muller" }] }, weeks: [
+  it("A.2/LL635-643 — un double engagement est signale, et nomme comme chevauchement", () => {
+    // PIEGE DE FIXTURE, signale par L04 le 16.10 et garde ici : `namensSchluessel`
+    // ne normalise pas l'umlaut, donc « Anna Müller » et « anna muller » font
+    // DEUX groupes — aucune paire adjacente, aucune violation vue, et ce test
+    // passerait au vert en mesurant l'INVERSE de ce qu'il affirme. Le nom vient
+    // donc d'UNE seule constante, et les deux postes ne peuvent pas diverger.
+    const NOM = "Anna Muller";
+    const data = { stammdaten: { mitarbeiter: [{ id: "m1", name: NOM }] }, weeks: [
       woche("KW20", new Date(2026, 4, 11).toISOString(), [
-        block({ titel: "BAU-A", schichten: [{ d: 1, uhrzeit: "06:00-14:00", name: "Anna Muller" }] }),
-        block({ titel: "BAU-B", schichten: [{ d: 1, uhrzeit: "10:00-18:00", name: "Anna Muller" }] }),
+        block({ titel: "BAU-A", schichten: [{ d: 1, uhrzeit: "06:00-14:00", name: NOM }] }),
+        block({ titel: "BAU-B", schichten: [{ d: 1, uhrzeit: "10:00-18:00", name: NOM }] }),
       ]),
     ] };
     const v = ruheVerstoesse(data);
     expect(v.length).toBe(1);
-    expect(v[0].name).toBe("Anna Muller");
+    expect(v[0].name).toBe(NOM);                   // le poste le plus tard porte le nom (n°345)
+    // et ce n'est pas un repos court mal calcule : c'est un CHEVAUCHEMENT
+    expect(v[0].ueberschneidung).toBe(true);
+    expect(v[0].gap).toBeLessThan(0);
     expect(lies("../../../lib/woche.js")).not.toContain("if(gap>=0&&gap<11");
   });
 
