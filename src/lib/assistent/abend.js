@@ -116,7 +116,8 @@ export function abendSaetze(bericht) {
   }
   if (bericht.ohneZeit.length) {
     //  S033-1 : la phrase ne prétend plus qu'elles sont hors de tout abschnitt.
-    //  À ROUTER (lot L02) : cinq traductions à refaire dans src/i18n.auto.js —
+    //  À ROUTER (la coordination tient src/i18n.auto.js) : cinq traductions à
+    //  refaire ; leurs valeurs sont dans RAPPORT-L05.md §2.1 —
     //  d'ici là, `tt` rend l'allemand, qui est juste.
     aus.push({ id: "ohne_zeit", text: "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.", zahl: bericht.ohneZeit.length, grenze: true });
   }

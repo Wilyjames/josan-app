@@ -64,24 +64,74 @@ pre-existant par `git stash`. Tous les chiffres ci-dessus sont donc mesures avec
 Aucune de ces lignes n'a ete ecrite par moi : la consigne §3 l'interdit. Chacune
 est le reste d'une correction dont la moitie est livree.
 
-### 2.1 `src/i18n.auto.js` (lot L02) — cinq traductions par entree
+### 2.1 `src/i18n.auto.js` (tenu par la coordination, branche `bugs947/coordination`)
 
-Trois phrases allemandes changent ou naissent dans mon perimetre. En attendant,
-`tt` rend l'allemand, qui est juste ; seuls les cinq autres ecrans de langue
-montrent l'allemand a la place de leur langue.
+Quatre phrases allemandes de mon perimetre attendent leurs cinq langues. Les
+valeurs sont ci-dessous, dans deux blocs delimites et lisibles par programme.
+Le vocabulaire est celui que le depot emploie DEJA : `Auftraege` se rend par
+« travaux / jobs / gorevler / zadania / sarcini » (cf. « Die Auftragsliste wurde
+nicht gelesen. »), `Daueraufträge` par « ordres permanents / standing orders /
+kalici talimatlar / zlecenia stale / comenzi permanente », `Rückweg` par
+« chemin de retour / return path / geri donus / droga powrotna / cale de retur »,
+et la mise en garde apres tiret cadratin se rend par un DEUX-POINTS dans les
+cinq langues (cf. « Teilen angefragt — eine Zustellung ist damit nicht belegt »).
 
-| defaut | fichier | phrase |
+#### ACTIF — la chaine allemande est deja celle que le code passe a `tt()`
+
+Verifiable : `abendSaetze(...).find((x) => x.id === "ohne_zeit").text` et
+`DAUER_REFUS.zu_viele.text`, sur `bugs947/l05-dokument-assistent`.
+
+<!-- BUGS947:L05:I18N:DEBUT -->
+
+| de | fr | en | tr | pl | ro |
+|---|---|---|---|---|---|
+| `Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.` | Certains travaux ne portent pas d'heure lisible ; ils ne peuvent être rattachés à aucun jour. | Some jobs carry no readable time; they cannot be assigned to any day. | Bazı görevlerde okunabilir bir saat yok; hiçbir güne atanamıyorlar. | Niektóre zadania nie mają czytelnej godziny; nie można ich przypisać do żadnego dnia. | Unele sarcini nu au o oră lizibilă; nu pot fi atribuite niciunei zile. |
+| `Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.` | Il y a déjà trop d'ordres permanents en cours. Termines-en un, et le nouveau passera. | There are already too many standing orders running. End one, then the new one will go through. | Zaten çalışan çok fazla kalıcı talimat var. Birini bitir, sonra yenisi geçer. | Jest już za dużo działających zleceń stałych. Zakończ jedno, wtedy nowe przejdzie. | Există deja prea multe comenzi permanente în desfășurare. Încheie una, apoi trece cea nouă. |
+
+<!-- BUGS947:L05:I18N:FIN -->
+
+L'ancienne phrase de `abend.js`
+(« …sie stehen in keinem der drei Abschnitte. ») reste traduite dans le fichier
+et n'est plus employee par personne : elle peut partir avec les quatre entrees,
+ou rester, elle ne gene pas.
+
+#### COUPLE — la chaine allemande N'EST PAS encore dans le code, et c'est voulu
+
+Ces deux phrases sont **absentes du code aujourd'hui**, et ton verificateur doit
+les voir comme telles : les poser dans mon fichier AVANT que `i18n.auto.js` ne
+les porte rougit un banc qui est hors de mon perimetre et qui itere les valeurs
+VIVES, pas une liste figee —
+`src/modules/dateien/__tests__/f4-…test.js:215`
+(`for (const phrase of Object.values(DOKUMENT_REFUS))`) et
+`src/lib/__tests__/wortlaut-263-…test.js` pour `DIMENSION_SATZ`. J'ai donc
+laisse en place, dans les deux cas, un libelle DEJA traduit qui ne mente pas
+(`Aktion fehlgeschlagen` ; `Noch nicht versendet` via `zu_senden`).
+
+Pose les cinq langues sur `bugs947/coordination`, dis-le moi, et je livre le
+meme jour les deux lignes de code qui rendent ces phrases vives. Ce sont deux
+lignes, dans deux de mes fichiers, et elles sont ecrites ci-dessous.
+
+<!-- BUGS947:L05:I18N-COUPLE:DEBUT -->
+
+| de | fr | en | tr | pl | ro |
+|---|---|---|---|---|---|
+| `Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.` | La signature est enregistrée, mais le chemin de retour a échoué. | The signature is saved, but the return path failed. | İmza kaydedildi, ancak geri dönüş başarısız oldu. | Podpis jest zapisany, ale droga powrotna nie powiodła się. | Semnătura este salvată, dar calea de retur a eșuat. |
+| `Heruntergeladen — eine Zustellung ist damit nicht belegt` | Téléchargé : rien ne prouve une remise | Downloaded: no delivery is proven by this | İndirildi: bu bir teslimi kanıtlamaz | Pobrane: to nie dowodzi dostarczenia | Descărcat: aceasta nu dovedește o livrare |
+
+<!-- BUGS947:L05:I18N-COUPLE:FIN -->
+
+Les deux lignes qui les rendent vives, une fois les traductions posees :
+
+| defaut | fichier (le mien) | ce qui change |
 |---|---|---|
-| S033-1 | `src/lib/assistent/abend.js` | `Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.` (remplace la phrase qui pretendait a tort que ces lignes etaient hors de tout abschnitt) |
-| S033-6, S033-7 | `src/lib/assistent/dauerauftraege.js` | `DAUER_REFUS.zu_viele` : `Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.` (phrase neuve) |
-| S050-8 | `src/lib/dokument/objekt.js` | la phrase TAILLEE du refus `rueckweg_fehlgeschlagen` — « Die Unterschrift ist gespeichert, aber der Rückweg … ist fehlgeschlagen. » J'ai pose a la place le libelle generique DEJA traduit (`Aktion fehlgeschlagen`) pour ne pas rougir le banc d'i18n ; le code du refus, lui, est bien distinct, et c'est lui que l'ecran lit. |
-| S058-8, S059-1 | `src/lib/dokument/vertrauen.js` | un etat `umlauf.heruntergeladen` a lui, avec sa phrase et sa pastille. J'ai fait tomber le telechargement sur `zu_senden`, qui est deja traduit et qui ne MENT pas (« reste a envoyer ») ; l'etat dedie dirait mieux (« telecharge »). |
+| S050-8 | `src/lib/dokument/objekt.js` | `DOKUMENT_REFUS.rueckweg_fehlgeschlagen` passe de `"Aktion fehlgeschlagen"` (generique, deja traduit) a `"Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen."`. Le CODE du refus est deja distinct depuis `547f2ef02` — c'est lui que l'ecran lit, et il porte deja `{ grund, unterschrift: "gespeichert" }` : seule la phrase montree reste generique. |
+| S058-8, S059-1 | `src/lib/dokument/vertrauen.js` | un etat `umlauf.heruntergeladen` dans `DIMENSION_SATZ` (l.896-900) avec cette phrase, et les deux branches de `naechsteAktion`/`umlaufDim` (l.1044) qui pointent sur lui au lieu de `zu_senden`. Demande AUSSI la pastille de L08 (§2.2) ; sans elle, l'etat tombe sur la couleur par defaut, ce qui n'est pas faux, juste terne. |
 
 ### 2.2 `src/modules/dateien/components/DokumentAnsicht.jsx` (lot L08)
 
 | defaut | quoi |
 |---|---|
-| S058-8, S059-1 | ligne ~156 : la couleur de pastille d'un etat `heruntergeladen`, si L02 le cree. Sans elle, l'ecran tomberait sur la pastille par defaut. |
+| S058-8, S059-1 | ligne ~156 : la couleur de pastille de l'etat `heruntergeladen`, le jour ou il devient vif (§2.1, bloc COUPLE). Sans elle, l'ecran tombe sur la pastille par defaut — ce qui n'est pas faux, juste terne. |
 
 ### 2.3 `src/lib/__tests__/wortlaut-263-das-vertrauensdossier.test.js` (hors perimetre)
 

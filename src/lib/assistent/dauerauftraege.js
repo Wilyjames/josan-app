@@ -45,7 +45,8 @@ export const DAUER_REFUS = Object.freeze({
   nicht_gefunden: { code: "nicht_gefunden", text: "Dieser Dauerauftrag steht nicht in der Liste." },
   ungelesen: { code: "ungelesen", text: "Die Liste wurde nicht gelesen: es wird nichts überschrieben." },
   //  BUGS-947/S033-6, S033-7 — le plafond se dit, il ne se contourne pas.
-  //  À ROUTER (lot L02) : cinq traductions dans src/i18n.auto.js ; d'ici là,
+  //  À ROUTER (la coordination tient src/i18n.auto.js) : cinq traductions,
+  //  valeurs dans RAPPORT-L05.md §2.1 ; d'ici là,
   //  `tt` rend l'allemand, qui est juste.
   zu_viele: { code: "zu_viele", text: "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue." },
 });
