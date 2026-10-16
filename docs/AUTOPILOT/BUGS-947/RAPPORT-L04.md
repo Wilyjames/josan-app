@@ -1009,10 +1009,20 @@ et non pas seulement ce que le conflit affiche.
     commandes, aucun SHA. **Et a 15h48 le S38 est TOUJOURS rouge** : `3844d9b8c` n'est pas
     ancetre de `origin/bugs947/integration`.
 
-    **CE QUI ARRIVE A CE ROUGE, et ce n'est pas une question technique.** Wilfrid a ordonne un GEL
-    DE PRODUCTION (relaye par la fenetre puis par la coordination, deux relais) : plus aucun
-    deploiement ni ecriture en prod jusqu'a son mot. **Donc ce defaut sera eteint dans l'arbre et
-    restera vivant en production jusqu'a la levee.** Rien de cela n'est a moi — je n'ai jamais
+    **CE QUI ARRIVE A CE ROUGE — ET CE PARAGRAPHE A ETE FAUX PENDANT DEUX HEURES ET DEMIE, PAR UNE
+    FAUTE DE CANAL QUI N'EST PAS LA MIENNE MAIS QUI A FAIT TRAVAILLER LA MIENNE DE TRAVERS.**
+    Wilfrid a ordonne un GEL DE PRODUCTION (relaye par la fenetre puis par la coordination, deux
+    relais) : plus aucun deploiement ni ecriture en prod jusqu'a son mot. **J'ai donc ecrit ici que
+    le defaut resterait vivant en production jusqu'a la levee. LE GEL A ETE LEVE DANS L'INTERVALLE
+    ET LA LEVEE NE M'A PAS ETE RELAYEE** — elle l'a ete a L11 et a L09, qui l'ont citee, pas a moi.
+    Le correctif est deploye, et ce defaut n'est pas reste vivant en production. **La forme a
+    retenir, et elle n'etait dans aucune des dix-neuf de la journee : un interdit se relaie a une
+    liste, sa levee doit se relayer a LA MEME liste. Un canal qui ne tient pas la liste de ses
+    destinataires leve un gel pour les uns et le maintient pour les autres — et ceux qui le
+    tiennent encore travaillent plus mal en croyant bien faire.** Ce qui m'a sauve ici n'est pas
+    une vigilance : c'est que mes seize interdits de depart m'interdisaient DEJA de deployer, donc
+    un gel de plus ne changeait rien a mes gestes. **Il changeait ce que j'ECRIVAIS, et c'est cette
+    ligne-la qu'il a fallu corriger.** Rien de cela n'est a moi — je n'ai jamais
     deploye — mais la qualification technique l'est, et la voici pour qu'il decide sur du concret :
     **c'est un defaut d'infobulle, pas de fonction. Les cinq boutons refusent CORRECTEMENT ; ils
     refusent MUETS.** Aucune donnee perdue, aucune action fausse possible. **Et la condition muette
