@@ -60,6 +60,11 @@ import { useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
   neuerSendeSchluessel, sendeGelungen, todayMitternacht,
+  // BUGS-947 S099-2 — le droit d'ecrire sur le fil d'une ABTEILUNG ne se lit
+  // pas dans la matrice du plan : c'est le LIEN DIRECT avec les hommes qui
+  // tranche, et `darfAbteilungChat` le dit depuis le 12.09. La porte
+  // (`dispoSenden`) le consultait deja ; cet ecran, non.
+  darfAbteilungChat,
   // 05.09.2026 — S61 : le canal de cloche de CE profil Dispo.
   dispoKanal } from "../logic.js";
 import { activeLocale } from "../../../i18n.js";
@@ -73,8 +78,16 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
   // même tort que le S-077 avait payé côté Kasten. `onFokusVerbraucht` rend la
   // main à l'hôte : sans cela, revenir à la liste rouvrirait le fil en boucle.
   fokusKonvId = null, onFokusVerbraucht = null }) {
-  const heute = useMemo(() => todayMitternacht(), []);
-  const faeden = useMemo(() => wochenFaeden(week, heute), [week, heute]);
+  // BUGS-947 S099-1 — « HEUTE » ETAIT CELUI DU MONTAGE. `useMemo(..., [])` ne
+  // se recalcule jamais : un onglet laisse ouvert passe minuit classait encore
+  // ses fils (« heute », « vergangen ») selon la journee de son ouverture,
+  // jusqu'au remontage. Minuit du jour ne coute rien a relire, et un fil mal
+  // date est un fil qu'on cherche : on appelle a chaque rendu. `wochenFaeden`
+  // garde son memo — il depend de `week`, qui est une donnee, et de `heute`,
+  // dont la valeur (un instant de minuit) ne change qu'au passage du jour.
+  const heute = todayMitternacht();
+  const heuteKey = heute instanceof Date ? heute.getTime() : 0;
+  const faeden = useMemo(() => wochenFaeden(week, heute), [week, heuteKey]); // eslint-disable-line react-hooks/exhaustive-deps -- `heute` est une Date NEUVE a chaque rendu : c'est `heuteKey`, son instant, qui dit si la journee a change.
   const michId = (me && me.id) || null;
   const konvIds = useMemo(() => faeden.map((f) => f.id), [faeden]);
   const unread = useSchichtUnread(konvIds, michId);
@@ -197,13 +210,22 @@ function FadenKarte({ faden, ungelesen, tt, onOeffnen }) {
 //  ne le refabrique pas ici.
 // ------------------------------------------------------------
 function FadenMeta({ faden, tt }) {
+  // BUGS-947 S099-3 — UN FIL SANS SEMAINE FAISAIT TOMBER L'ECRAN. `wochenFaeden`
+  // produit toujours `wochentage` et `team` ; le fil d'ABTEILUNG, lui, est
+  // fabrique a la main par `DispoPosteingang` et n'a ni jours de semaine ni
+  // horaire — il n'appartient a aucune Schicht. `faden.wochentage.length`
+  // jetait donc un TypeError et la boite de reception ne s'ouvrait pas du
+  // tout. Un fil n'a pas a porter des champs de Schicht pour etre lu : c'est
+  // ICI que l'absence se lit, une fois, pour les deux formes de fil.
+  const wochentage = faden.wochentage || [];
+  const team = faden.team || [];
   return (
     <div className="kf-item-z">
       {faden.zeitraumLabel && <span className="mono">📅 {faden.zeitraumLabel}</span>}
       {faden.uhrzeit && <span className="mono">⏰ {faden.uhrzeit}</span>}
       {faden.anzahlTage > 1 && <span className="fns">{faden.anzahlTage} {tt("Tage")}</span>}
-      {faden.wochentage.length > 0 && <span className="fns">{faden.wochentage.join(" · ")}</span>}
-      <span className="fns">👥 {faden.team.length} {tt("Mitarbeiter")}</span>
+      {wochentage.length > 0 && <span className="fns">{wochentage.join(" · ")}</span>}
+      <span className="fns">👥 {team.length} {tt("Mitarbeiter")}</span>
     </div>
   );
 }
@@ -226,7 +248,31 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   // sur le message déjà posé au lieu d'en écrire un second.
   const schluesselRef = useRef(null);
 
-  const darf = darfDispoChatSchreiben(drole, schreibRechte) && !nurLesen && !faden.archiviert;
+  // ------------------------------------------------------------
+  //  BUGS-947 S099-2 — LE BUREAU NE POUVAIT PAS REPONDRE A SON PROPRE
+  //  COURRIER.
+  //
+  //  Ce composant sert DEUX fils : celui d'un chantier (la Dispo parle a
+  //  l'equipe planifiee — la matrice du plan tranche) et, depuis le 12.09,
+  //  celui d'une ABTEILUNG (un homme ecrit a la Lohnbuchhaltung, a
+  //  l'Unterkunft, au LN-Management…). Il lisait `darfDispoChatSchreiben`
+  //  pour les deux. Or ce droit est l'union de `plan` et `material` : les
+  //  profils de reception — lohn, fuhrpark, verwaltung, unterkunft, lnb — n'en
+  //  ont aucun des deux. Ils voyaient donc le bandeau « lecture seule » sur
+  //  leur propre boite de reception et ne pouvaient pas repondre a une
+  //  question de paie, alors que la PORTE, elle, acceptait (repository.js :
+  //  `istAbteilungFaden` -> `darfAbteilungChat`). L'ecran etait plus etroit
+  //  que la porte, et c'est l'ecran qu'on voit.
+  //
+  //  Le fil d'Abteilung lit donc son propre droit, celui que la porte lit :
+  //  « celui qui recoit le courrier d'un homme peut lui repondre, et personne
+  //  d'autre » (logic.js#darfAbteilungChat). `nurLesen` et `archiviert`
+  //  gardent le dernier mot dans les deux cas.
+  // ------------------------------------------------------------
+  const darfSchreibenHier = faden.abteilungId
+    ? darfAbteilungChat(drole, faden.abteilungId)
+    : darfDispoChatSchreiben(drole, schreibRechte);
+  const darf = darfSchreibenHier && !nurLesen && !faden.archiviert;
 
   // La cloche part à l'ÉQUIPE du chantier, jamais à celui qui écrit.
   const empfaenger = useMemo(

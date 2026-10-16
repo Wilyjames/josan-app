@@ -179,6 +179,24 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
     // 03.09.2026 · K-1677 — le mot qui qualifie la somme voyage avec elle.
     let fuelModus = {};
+    // ------------------------------------------------------------
+    //  BUGS-947 S140-6 — UN ZERO QUI N'A PAS ETE MESURE N'EST PAS UN ZERO.
+    //
+    //  Le `catch` ci-dessous changeait TOUTE exception de `buildGeld` en
+    //  « 0 € ». Le cockpit de la direction affichait alors « Erlöse 0,00 € ·
+    //  Lohn 0,00 € · Gewinn 0,00 € » exactement comme s'ils avaient ete
+    //  comptes, sans un signe — et c'est le pire des deux mondes : une
+    //  entreprise qui a facture lit qu'elle n'a rien facture, et personne ne
+    //  va chercher la panne. Ce cockpit porte pourtant deja la doctrine qui
+    //  repond (l.296 : « `ub.badge` sans semaine n'est pas un zero mesure :
+    //  c'est le defaut par lequel la lecture n'a pas eu lieu » ; n°450, et
+    //  « nicht gemessen » de `weltFuerKoordination`).
+    //
+    //  Le repli a zero RESTE — les tuiles ne doivent pas tomber — mais il
+    //  cesse d'etre muet : `geldFehler` voyage avec les chiffres, et l'ecran
+    //  dit que l'argent n'a pas pu etre mesure au lieu de le chiffrer a zero.
+    // ------------------------------------------------------------
+    let geldFehler = false;
     try {
       if (data && data.weeks && data.weeks.length) {
         const G = buildGeld(data, fin, { fuelwk });
@@ -196,7 +214,11 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
           baustellen.set(e.baustelle, b);
         }
       }
-    } catch { /* données incomplètes → zéros robustes */ }
+    } catch (e) {
+      // Données incomplètes → zéros robustes, MAIS DECLARES (BUGS-947 S140-6).
+      geldFehler = true;
+      console.warn("[koordination] buildGeld", e);
+    }
 
     const kfz = kfzKostenSumme(fp.kfzKosten);
     const verwaltungKosten = kostenSumme(vw.kostenPositionen);
@@ -266,7 +288,14 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
       verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
-      lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: lohn ? [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 : 0 },
+      // BUGS-947 S140-7 — LES HEURES NE DEPENDENT PAS DU TARIF. `stunden`
+      // etait calcule `lohn ? ... : 0` : quand aucun taux horaire n'est saisi,
+      // `lohn` vaut 0 et la tuile annoncait « 0 h » pour des hommes qui
+      // avaient travaille la semaine entiere. Les heures sont MESUREES
+      // (`stundenJeName`, alimente par `G.valid`), l'argent est CALCULE a
+      // partir d'elles : cacher la mesure parce que le calcul manque, c'est
+      // perdre le seul chiffre qui soit sûr.
+      lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 },
       ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
       statistiker: { gewinn: kennzahlen.gewinn, plus, minus, ohneErloes },
@@ -311,7 +340,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus, welt,
+      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -792,8 +821,16 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
       eingabe: { label: tt("Grund der Löschung (Pflicht)"), pflicht: true },
     });
     if (!a || !a.ok) return;
-    await ko.berichtLoeschen(b.id, a.text);
-    toast && toast(tt("Bericht entfernt"));
+    // BUGS-947 S140-5 — UN REFUS DE SUPPRESSION NE DISAIT RIEN. Les deux
+    // gestes voisins de cette liste (`setzeStatus`, `archivieren`) encaissent
+    // leur erreur et portent un toast ; celui-ci, le seul irreversible, ne
+    // l'avait pas. Une porte qui refuse (droits, mois clos, rapport
+    // introuvable) laissait donc un rejet non capture a la console, et
+    // l'ecran annoncait « Bericht entfernt » pour un rapport toujours la.
+    try {
+      await ko.berichtLoeschen(b.id, a.text);
+      toast && toast(tt("Bericht entfernt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
   // ------------------------------------------------------------

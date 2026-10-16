@@ -489,7 +489,15 @@ async function konvUuid(konvId) {
       uuid = (k && k.id) || null;
     }
   } catch { uuid = null; }
-  konvUuidCache.set(s, uuid);
+  // BUGS-947 S099-6 — UN ECHEC NE SE MET PAS EN CACHE. Le cache servait a ne
+  // pas redemander deux fois le meme uuid ; il memorisait aussi les ECHECS.
+  // Une coupure reseau, un 401 sur une session morte, une ligne pas encore
+  // creee par le trigger : `uuid` vaut null une fois, et pour TOUT LE RESTE DE
+  // LA SESSION ce fil retombe sur le miroir KV. Le bureau et le salarie
+  // ecrivent alors dans deux fils differents sans qu'aucun ecran le dise —
+  // chacun se croit lu. On ne garde que ce qui est VRAI ; une absence se
+  // redemande, elle ne se grave pas.
+  if (uuid) konvUuidCache.set(s, uuid);
   return uuid;
 }
 
@@ -587,6 +595,13 @@ const tables = {
     const supabase = await sb();
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth && auth.user && auth.user.id;
+    // BUGS-947 S099-8 — SANS SESSION, IL N'Y A PAS DE LECTEUR A COMPTER. Les
+    // deux requetes filtraient sur `profil_id = undefined` et `autor_id !=
+    // undefined` : le serveur les refuse, et `bilanz` jetait au lieu de rendre
+    // un compte. Son appelant est la PASTILLE de non-lus — une pastille qui
+    // leve fait tomber l'ecran qui la porte. `alsGelesen`, juste au-dessus,
+    // tient deja cette garde (`if (!uid) return;`) : on tient la meme ici.
+    if (!uid) return { gesamt: 0, ungelesen: 0 };
     const { data: t, error: lesungFehler } = await supabase.from("konversation_teilnehmer")
       .select("letzte_lesung_am").eq("konversation_id", kid).eq("profil_id", uid).maybeSingle();
     if (lesungFehler) throw new Error("bilanz (lesung): " + lesungFehler.message);
@@ -981,7 +996,8 @@ const _chatRepositoryRoh = {
         const nom = clean(m && m.name);
         if (!nom) continue;
         const k = abteilungKonvId(a.id, nom);
-        if (gesehen.has(k)) continue;
+        // BUGS-947 S099-5 — un nom qui ne laisse aucun slug ne designe personne.
+        if (!k || gesehen.has(k)) continue;
         gesehen.add(k); kandidaten.push(k);
       }
     }
@@ -1053,6 +1069,9 @@ const _chatRepositoryRoh = {
     const out = [];
     for (const a of CHAT_ABTEILUNGEN) {
       const konvId = abteilungKonvId(a.id, wer);
+      // BUGS-947 S099-5 — idem : sans slug de personne, l'id serait la boite
+      // commune de tous les noms illisibles. On n'en ouvre aucune.
+      if (!konvId) continue;
       let store;
       try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
       const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);

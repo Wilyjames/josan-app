@@ -504,7 +504,10 @@ const TAA_KPIS = [
   { id: "erledigt", label: "erledigt", farbe: "gruen", feld: "status", wert: "erledigt" },
 ];
 
-function AufgabeFormular({ start, onSave, onClose, akteur }) {
+// BUGS-947 S142-4 — `toast` entre dans ce formulaire : l'echec d'une piece
+// jointe doit se DIRE, et cet ecran n'a pas d'autre surface pour le dire.
+// Son unique appelant (`AlleAufgaben`, plus bas) le recoit deja.
+function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
   const [f, setF] = useState(start);
   const [busy, setBusy] = useState(false);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
@@ -556,14 +559,42 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
         {/* Bloc 26 : pièces jointes — même mécanisme file: que le coin todo. */}
         <label className="lbl taa-breit">{tt("Anhang (optional)")}
           <input className="inp" type="file" accept="image/*,application/pdf"
+            // ------------------------------------------------------------
+            //  BUGS-947 S142-4 — DEUX PIECES JOINTES, UNE SEULE GARDEE, ET UN
+            //  ECHEC MUET.
+            //
+            //  ① `patch({ dateien: [...(f.dateien || []), …] })` lisait le
+            //  `f` CAPTURE au rendu qui a fabrique ce gestionnaire. Deux
+            //  fichiers choisis coup sur coup : le second gestionnaire part
+            //  avec le `f.dateien` d'AVANT le premier (le rendu n'a pas eu
+            //  lieu, l'enregistrement est asynchrone), et sa liste ECRASE la
+            //  premiere piece. Le fichier etait bel et bien enregistre —
+            //  seule la tache l'oubliait. On lit donc l'etat COURANT au
+            //  moment d'ecrire, par le setter fonctionnel : `setF(x => …)`.
+            //
+            //  ② `prepFile` et `saveFile` n'avaient aucun filet : un fichier
+            //  illisible, un quota depasse, une image que le navigateur ne
+            //  decode pas, et le rejet partait non capture. L'homme voyait un
+            //  champ de fichier qui ne montrait rien et aucune raison.
+            // ------------------------------------------------------------
             onChange={async (e) => {
-              const file = e.target.files && e.target.files[0];
+              const feld = e.target;
+              const file = feld.files && feld.files[0];
               if (!file) return;
-              const { prepFile, saveFile } = await import("../../../lib/files.js");
-              const bereit = await prepFile(file, 1400);
-              const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-              await saveFile(id, bereit);
-              patch({ dateien: [...(f.dateien || []), { dateiId: id, name: file.name }] });
+              try {
+                const { prepFile, saveFile } = await import("../../../lib/files.js");
+                const bereit = await prepFile(file, 1400);
+                const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+                await saveFile(id, bereit);
+                setF((x) => ({ ...x, dateien: [...(x.dateien || []), { dateiId: id, name: file.name }] }));
+              } catch (err) {
+                toast && toast(tt(err && err.message ? err.message : "Datei ist leer"), "err");
+              } finally {
+                // BUGS-947 S142-6 — LE CHAMP SE VIDE. Sans cela, choisir LE
+                // MEME fichier apres un echec ne declenche aucun `change` (la
+                // valeur n'a pas bouge) : le second essai ne partait jamais.
+                feld.value = "";
+              }
             }} />
           {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate taa-datei-chip">📎 {d.name}</span>)}</label>
       </div>
@@ -986,7 +1017,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
               );
             })}
           </div>
-          {form && <AufgabeFormular start={form} onSave={save} onClose={() => setForm(null)} akteur={akteur} />}
+          {form && <AufgabeFormular start={form} onSave={save} onClose={() => setForm(null)} akteur={akteur} toast={toast} />}
           {/* UNE rangée de filtres qui replie ; chaque champ porte son étiquette
               VISIBLE (`.lbl`) et une largeur nommée. Les dates gardent la
               largeur d'une date (`.w-datum`) — Wilfrid, 18 h 20. */}
