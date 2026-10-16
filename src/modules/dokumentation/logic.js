@@ -619,13 +619,44 @@ export const MASKE_TEXT = "[Name entfernt]";
 /** Remplace chaque nom de `namen` dans un texte. Jamais de RegExp : un nom
  *  porte des points, des tirets, parfois une parenthèse — une expression
  *  construite à la volée sur une donnée d'utilisateur est une porte ouverte. */
+// 16.10.2026 · BUGS-947 S116-5 — LE MASQUE MANGEAIT LE MILIEU DES MOTS.
+//
+//  `s.split(nom).join(MASKE_TEXT)` remplace la SOUS-CHAINE, sans egard pour
+//  ce qui l'entoure : masquer « Ali » transformait « Alina Weber » en
+//  « [Name entfernt]na Weber ». Le nom d'Alina n'etait donc ni masque ni
+//  intact — il etait MUTILE, dans une piece qui part au client. Et la piece
+//  devenait illisible : « [Name entfernt]na » ne dit meme pas qu'il y avait
+//  la un nom entier. Ce code tourne en production (`buecher/einsatzleitung.js`).
+//
+//  Deux gestes, et aucune RegExp construite sur une donnee d'utilisateur —
+//  la raison ecrite au-dessus tient toujours :
+//   ① on ne remplace qu'une occurrence dont les DEUX voisins ne sont pas des
+//      lettres (ni des chiffres) : « Ali » dans « Alina » est refuse, « Ali »
+//      dans « Ali Demir » et « (Ali) » passent ;
+//   ② les noms LES PLUS LONGS d'abord : sans cela, masquer « Ali » avant
+//      « Ali Demir » laisserait « [Name entfernt] Demir » — le nom de famille
+//      en clair, et plus aucun moyen de l'atteindre.
+const istBuchstabe = (c) => !!c && /[\p{L}\p{N}]/u.test(c);
+
 export function namenMaskieren(text, namen = []) {
   let s = String(text == null ? "" : text);
   if (!s) return s;
-  for (const n of namen) {
-    const nom = clean(n);
-    if (nom.length < 2) continue;   // deux lettres ne sont pas un nom
-    if (s.includes(nom)) s = s.split(nom).join(MASKE_TEXT);
+  const sortiert = (namen || []).map((n) => clean(n)).filter((n) => n.length >= 2)
+    .sort((a, b) => b.length - a.length);   // ② le plus long gagne
+  for (const nom of sortiert) {
+    let i = s.indexOf(nom);
+    while (i !== -1) {
+      // ① les bords : une lettre ou un chiffre collé veut dire qu'on est au
+      //    milieu d'un autre mot, et on ne touche pas au milieu d'un mot.
+      const vor = s[i - 1];
+      const nach = s[i + nom.length];
+      if (istBuchstabe(vor) || istBuchstabe(nach)) {
+        i = s.indexOf(nom, i + 1);
+        continue;
+      }
+      s = s.slice(0, i) + MASKE_TEXT + s.slice(i + nom.length);
+      i = s.indexOf(nom, i + MASKE_TEXT.length);
+    }
   }
   return s;
 }

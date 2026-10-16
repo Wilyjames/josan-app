@@ -46,6 +46,8 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const heute = new Date(stichtag + "T12:00:00");
   const abw = abwesenheitsListe({ antraege, verf: welt.verf || {}, mitarbeiter, heute });
   const ohneAU = krankOhneAU(antraege, heute);
+  // S114-8 : les deux compteurs que le livre remplit en montrant ses items.
+  let auFehltN = 0, antragOffenN = 0;
 
   // ---- les hommes du livre ----
   const namen = new Set();
@@ -93,6 +95,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     }
     for (const x of ohneAU.filter((x) => clean(x.name).toLowerCase() === name.toLowerCase() && ueberlappt(x.von, x.bis, spanne))) {
       if (x.abgeschlossen) continue;
+      auFehltN += 1;  // S114-8 : le compte suit ce que le livre montre
       auff.push(auffaelligkeit({ regel: "AU fehlt", objekt: `${name} · ab ${tagLabel(x.von)}`, tag: x.von, seit: x.von, text: `Krank seit ${x.tage} Tagen ohne Arbeitsunfähigkeitsbescheinigung${x.stufe ? " (Mahnstufe " + (x.stufe.stufe || x.stufe.label || "") + ")" : ""}.` }));
       offen.push({ was: "AU fehlt", objekt: `${name} · ab ${tagLabel(x.von)}`, seit: x.von, wer: name });
     }
@@ -101,6 +104,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     for (const a of meineAntraege) {
       if (!/beantragt|offen|eingereicht/i.test(String(a.status))) continue;
       const seit = dat(a, "createdAt", "ts"); const t = tageZwischen(seit, stichtag);
+      antragOffenN += 1;  // S114-8 : idem
       if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Antrag ohne Entscheidung", objekt: `${name} · ${a.typ || "Antrag"}`, tag: seit, seit, text: `Seit ${t} Tagen ohne Entscheidung (Schwelle ${anfrageTage}).` }));
       offen.push({ was: "Antrag ohne Entscheidung", objekt: `${name} · ${a.typ || "Antrag"}`, seit, wer: "Verwaltung" });
     }
@@ -129,8 +133,15 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     { label: "Pflichtdokumente fehlend", wert: pflichtFehltN },
     { label: "Urlaubstage", wert: urlaubTage },
     { label: "Kranktage", wert: krankTage },
-    { label: "AU fehlend", wert: ohneAU.filter((x) => !x.abgeschlossen).length },
-    { label: "Anträge offen", wert: sonstige.filter((a) => /beantragt|offen|eingereicht/i.test(String(a.status))).length },
+    // 16.10.2026 · BUGS-947 S114-8 — DEUX KENNZAHLEN COMPTAIENT TOUTE LA
+    // MAISON ET TOUS LES TEMPS. « AU fehlend » balayait `ohneAU` entier et
+    // « Antraege offen » tout `sonstige` : ni fokus, ni periode. Les
+    // Auffaelligkeiten et la liste `offen`, elles, ne portent que la personne
+    // retenue et la periode documentee. Un livre tire sur un homme annoncait
+    // donc en tete les AU manquantes de tous les autres. Les deux chiffres se
+    // tiennent desormais DANS les boucles qui poussent les items.
+    { label: "AU fehlend", wert: auFehltN },
+    { label: "Anträge offen", wert: antragOffenN },
   ];
   buch.hinweise.push("Aufenthaltstitel und medizinische Unterlagen erscheinen nur als Art und Datum — nie mit Inhalt.");
   const abgelaufenAm = (tag) => dokumente.filter((d) => { const a = tagVon(d.ablauf || d.gueltigBis); return a && a < tag; }).length;

@@ -46,6 +46,15 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
   const offen = [];
   const anlagen = [];
   let plaetzeGesamt = 0, koepfeEnde = 0, naechte = 0, kostenSoll = 0, bezahlt = 0, ueberfaellig = 0, endend = 0;
+  // 16.10.2026 · BUGS-947 S114-3 et S114-4 — L'OUVERTURE IGNORAIT LE FOKUS.
+  // Les deux postes d'ouverture balayaient `haeuser` et `geplant` ENTIERS,
+  // quand tous les chiffres de l'en-tete (`koepfeEnde`, `ueberfaellig`,
+  // `plaetzeGesamt`…) ne comptent que les maisons MONTREES — celles qui
+  // passent le fokus et le saut d'inactivite. Un livre tire sur une maison
+  // ouvrait donc sur les tetes de toutes les autres, et sa cloture sur une
+  // seule : l'ecart entre les deux bornes ne voulait plus rien dire.
+  // On retient donc les maisons montrees, et l'ouverture se refait sur elles.
+  const gezeigt = [];
 
   for (const u of haeuser.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)))) {
     const zuU = zuordnungen.filter((z) => z.unterkunftId === u.id);
@@ -57,6 +66,7 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     const zahl = (u.zahlungen || []).filter((z) => z && imZeitraum(dat(z, "bezahltAm", "datum", "ts"), spanne));
     const aktiv = bel.length || zuo.length || ver.length || plan.length || zahl.length;
     if (!aktiv && spanne.art !== "jahr") continue;
+    gezeigt.push(u);  // S114-3/S114-4 : la liste que l'ouverture doit lire
     const plaetze = Number(u.plaetze) || 0;
     plaetzeGesamt += plaetze;
     const koepfe = tage.map((t) => { try { return Number(koepfeAm(u, new Date(t + "T12:00:00"), zuordnungen)) || 0; } catch { return 0; } });
@@ -122,10 +132,24 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     { label: "Zahlungen überfällig", wert: ueberfaellig },
     { label: "Verträge enden", wert: endend, sub: `binnen ${VERTRAG_WARNUNG_TAGE} Tagen` },
   ];
-  const koepfeGesamtAm = (t) => haeuser.reduce((s, u) => { try { return s + (Number(koepfeAm(u, new Date(t + "T12:00:00"), zuordnungen)) || 0); } catch { return s; } }, 0);
+  // S114-3 : les tetes se comptent sur les maisons MONTREES.
+  const koepfeGesamtAm = (t) => gezeigt.reduce((s, u) => { try { return s + (Number(koepfeAm(u, new Date(t + "T12:00:00"), zuordnungen)) || 0); } catch { return s; } }, 0);
+  // S114-4 : et les paiements en retard, sur les paiements DE CES maisons.
+  // Deux fautes dans une ligne : aucun fokus, et surtout `dat(z,"faelligAm")`
+  // rend "" quand la date manque — or `"" < spanne.von` est VRAI, donc un
+  // paiement SANS ECHEANCE comptait comme en retard a l'ouverture. Une
+  // echeance absente n'est pas une echeance depassee : elle est absente.
+  const gezeigteIds = new Set(gezeigt.map((u) => u.id));
   buch.eroeffnung = [
     { posten: "Belegte Köpfe", anfang: koepfeGesamtAm(spanne.von), ende: koepfeGesamtAm(spanne.bis <= stichtag ? spanne.bis : stichtag) },
-    { posten: "Zahlungen überfällig", anfang: geplant.filter((z) => dat(z, "faelligAm") < spanne.von && !/bezahlt/i.test(String(z.status)) && !(z.betragSoll > 0 && z.betragIst >= z.betragSoll)).length, ende: ueberfaellig },
+    { posten: "Zahlungen überfällig",
+      anfang: geplant.filter((z) => {
+        if (!gezeigteIds.has(z.unterkunftId)) return false;
+        const f = dat(z, "faelligAm");
+        return !!f && f < spanne.von && !/bezahlt/i.test(String(z.status))
+          && !(z.betragSoll > 0 && z.betragIst >= z.betragSoll);
+      }).length,
+      ende: ueberfaellig },
   ];
   buch.auffaelligkeiten = auff;
   buch.offen = offen;

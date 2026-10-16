@@ -53,8 +53,24 @@ export function vorgaengeAus(fuelreq = {}, { tbZuordnung = {}, fahrzeuge = [] } 
     const belege = tx ? (belegeVonTx.get(tx.id) || []).filter((b) => !b.geloescht) : [];
     const beleg = belege[0] || null;
     const verlust = tx ? verlustVonTx.get(tx.id) || null : null;
-    const lohnabzug = (S.lohnabzuege || []).find((l) => l && (l.belegId === (beleg && beleg.id) || l.transaktionId === (tx && tx.id) || l.anfrageId === a.id)) || null;
-    const rueck = (S.rueckzahlungen || []).find((r) => r && (r.transaktionId === (tx && tx.id) || r.anfrageId === a.id || r.belegId === (beleg && beleg.id))) || null;
+    // 16.10.2026 · BUGS-947 S112-6 — `null === null` RATTACHAIT LE MEME
+    // LOHNABZUG A TOUT LE MONDE. Les tests s'ecrivaient
+    // `l.belegId === (beleg && beleg.id)` : quand il n'y a PAS de Beleg, le
+    // cote droit vaut `null`, et un enregistrement stocke avec `belegId: null`
+    // satisfaisait l'egalite. Le meme Lohnabzug — ou la meme Rueckzahlung —
+    // se retrouvait alors accroche a CHAQUE Vorgang sans Beleg, et de meme
+    // pour `transaktionId: null` sur chaque Vorgang sans transaction. Le livre
+    // montrait une retenue sur salaire la ou il n'y en avait aucune.
+    // Chaque branche exige donc que les DEUX cotes existent ; `anfrageId`, lui,
+    // compare deux valeurs toujours presentes.
+    const lohnabzug = (S.lohnabzuege || []).find((l) => l && (
+      (beleg && l.belegId === beleg.id)
+      || (tx && l.transaktionId === tx.id)
+      || l.anfrageId === a.id)) || null;
+    const rueck = (S.rueckzahlungen || []).find((r) => r && (
+      (tx && r.transaktionId === tx.id)
+      || r.anfrageId === a.id
+      || (beleg && r.belegId === beleg.id))) || null;
     const kfz = kfzVon.get(a.fahrzeugId) || null;
     const anfrageDatum = datumVonX(a, "ts", "createdAt");
     const entscheidungDatum = datumVonX(a, "entschiedenAm", "bearbeitetAm", "angenommenAm", "abgelehntAm") || (tx ? datumVonX(tx, "gesendetAm", "ts", "createdAt") : "");

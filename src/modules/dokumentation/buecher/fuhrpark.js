@@ -66,7 +66,13 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     const aktivitaet = zu.length + pr.length + er.length + ko.length + dok.length + an.length + tk.length + fa.length;
     if (!aktivitaet && fz.status === "stillgelegt") continue;
     aktiv += 1;
-    const kms = pr.map((p) => Number(p.km)).filter((k) => Number.isFinite(k));
+    // 16.10.2026 · BUGS-947 S112-3 — UN RELEVE REVOQUE FAUSSAIT LE KILOMETRAGE.
+    // `kms` prenait TOUS les protocoles de `pr`, les `widerrufen` compris. Un
+    // seul releve errone, revoque precisement PARCE QU'il etait faux, suffisait
+    // a tirer `Math.max - Math.min` et donc le « Kosten je km » du vehicule.
+    // Un protocole revoque n'est plus une mesure : il ne mesure plus rien.
+    const prGueltig = pr.filter((p) => !p.widerrufen);
+    const kms = prGueltig.map((p) => Number(p.km)).filter((k) => Number.isFinite(k));
     const km = kms.length >= 2 ? Math.max(0, Math.max(...kms) - Math.min(...kms)) : null;
     if (km != null) kmGesamt += km;
     const kfz = summe(ko, (k) => k.betrag), erK = summe(er, (e) => e.kosten);
@@ -82,7 +88,9 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
       const alleDatiert = [...pr.map((p) => ({ m: monatVon(dat(p, "ts")), art: "p", p })), ...er.map((e) => ({ m: monatVon(dat(e, "datum", "ts")), art: "e", e })),
         ...ko.map((k) => ({ m: monatVon(dat(k, "datum", "ts")), art: "k", k })), ...tk.map((a) => ({ m: monatVon(dat(a, "ts", "createdAt")), art: "t", a }))];
       const monate = nachMonat(alleDatiert, (x) => x.m + "-01").map(([mo, l]) => {
-        const p = l.filter((x) => x.art === "p").map((x) => Number(x.p.km)).filter(Number.isFinite);
+        // S112-3, meme garde dans le tableau annuel : le km du mois se mesure
+        // sur les protocoles qui valent encore.
+        const p = l.filter((x) => x.art === "p" && !x.p.widerrufen).map((x) => Number(x.p.km)).filter(Number.isFinite);
         return { monat: monatLabelDe(mo), km: p.length >= 2 ? Math.max(...p) - Math.min(...p) : null, protokolle: l.filter((x) => x.art === "p").length,
           ereignisse: l.filter((x) => x.art === "e").length, kosten: summe(l.filter((x) => x.art === "k"), (x) => x.k.betrag) + summe(l.filter((x) => x.art === "e"), (x) => x.e.kosten),
           kraftstoff: summe(l.filter((x) => x.art === "t"), (x) => x.a.betragFreigegeben != null ? x.a.betragFreigegeben : x.a.betrag) };

@@ -115,6 +115,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         // départ du même envoi rend celui déjà fait, au lieu de refaire
         // sonner le destinataire (`dokumentationRepository.senden`).
         sendeRuf: neuerSendeRuf(),
+        // S115-7 : le resultat ENTIER est garde — telecharger et envoyer
+        // remettent CETTE piece-la, sans la reassembler sur des donnees qui
+        // ont peut-etre bouge depuis la lecture (Wortlaut 191).
+        ergebnis: r,
         dok: r.dok,
         abteilung: r.abteilung.label,
         zeitraum: r.spanne.label || r.spanne.schluessel,
@@ -139,7 +143,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     if (!freigegeben) { sagen(AUSGABE_SPERRE_TEXT, "warn"); return; }
     setBusy("pdf");
     try {
-      const r = await dokumentationRepository.erstellen(gemeinsam());
+      const r = await dokumentationRepository.erstellen({ ...gemeinsam(), vorbereitet: vorschau.ergebnis });
       if (mitBelegen) {
         // Décision ⑭ : les pièces partent en ZIP à côté du PDF — le PDF, puis
         // chaque Beleg nommé dans « Anlagen », avec l'inventaire.
@@ -153,6 +157,13 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         await erzeugePremiumPdf(r.dok);
         sagen("Dokumentation heruntergeladen");
       }
+      // S118-1 : la piece est partie entre les mains de quelqu'un ; si le
+      // registre ne l'a pas prise, l'ecran le DIT (K0 : la source qui n'a pas
+      // pu lire se nomme) au lieu de laisser croire a un numero.
+      if (r.archivFehler) sagen(r.archivFehler, "warn");
+      // S115-5 : le telechargement archive la piece — la liste d'en dessous
+      // doit la montrer tout de suite, pas au prochain changement d'Abteilung.
+      ladeArchiv();
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
   };
@@ -168,6 +179,8 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
       await erzeugePremiumPdf(r.varianten.kunde);
       sagen("Bautagebuch für den Auftraggeber heruntergeladen");
+      if (r.archivFehler) sagen(r.archivFehler, "warn");
+      ladeArchiv();   // S115-5
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
   };
@@ -177,7 +190,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     if (!freigegeben) { sagen(AUSGABE_SPERRE_TEXT, "warn"); return; }
     setBusy("senden");
     try {
-      const r = await dokumentationRepository.erstellen(gemeinsam());
+      const r = await dokumentationRepository.erstellen({ ...gemeinsam(), vorbereitet: vorschau.ergebnis });
       // Décision ③ : le Teamleiter reçoit la fassung sans montants quand elle existe.
       const dokFuer = dokumentationRepository.fuerEmpfaenger(r, an);
       // La MÊME pièce que le téléchargement, en data-URL : elle est déposée au
@@ -195,6 +208,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       // il reçoit sa propre clef (deux envois délibérés restent deux envois).
       setVorschau((v) => (v ? { ...v, sendeRuf: neuerSendeRuf() } : v));
       sagen(`Dokumentation an ${res.an.label} gesendet`);
+      // S118-1 : l'envoi a eu lieu, mais le registre a peut-etre refuse la
+      // piece. Elle est alors partie SANS numero : ca se dit, ca ne se tait
+      // pas derriere un « gesendet » (n°158).
+      if (res.archivFehler) sagen(res.archivFehler, "warn");
       ladeArchiv();
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
@@ -268,7 +285,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
 
       <div className="dok-wahl" data-anker="dokumentation.wahl">
         <label className="lbl">{tt("Abteilung")}
-          <JosanWahl className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); zuruecksetzen(); }}>
+          {/* S115-6 : le Fokus est un objet DE l'Abteilung quittee — un nom de
+              Mitarbeiter garde en changeant d'Abteilung filtrerait le livre
+              suivant sur un objet qui ne lui appartient pas. */}
+          <JosanWahl className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); setFokus(""); zuruecksetzen(); }}>
             {meine.map((a) => <option key={a.id} value={a.id}>{a.ikone} {tt(a.label)}</option>)}
           </JosanWahl></label>
         <label className="lbl">{tt("Zeitraum")}

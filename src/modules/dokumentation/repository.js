@@ -980,15 +980,30 @@ const _dokumentationRepositoryRoh = {
         throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte im Feld „Fokus“ den Mitarbeiter eintragen.");
       const teile = buchDef.teile || null;
       const buecher = {}; const labels = {};
+      // 16.10.2026 · BUGS-947 S118-5 — UNE ABTEILUNG QUI TOMBE SE TAISAIT.
+      // Le `catch` ci-dessous n'appelait que `console.warn` et passait a la
+      // suivante : le livre reuni, ses `abschnitte` et la fiche d'archive ne
+      // portaient AUCUNE trace du trou. L'Unternehmensbuch se lisait complet
+      // en etant amput d'une Abteilung — et il est signe, archive, et il part
+      // a la Geschaeftsfuehrung sous cette forme.
+      // La doctrine de la maison existe deja ailleurs pour exactement cela
+      // (`datencenter/repository.js#quellen`, K0 du concept : « une source
+      // illisible SE NOMME »). On la tient ici aussi : la chute entre dans
+      // `fehlend`, et le livre rend une page « nicht verfuegbar » pour cette
+      // Abteilung, avec le motif.
+      const fehlend = [];
       for (const a of ABTEILUNGEN) {
         if (a.id === abteilungId || (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt)) continue;
         if (teile && !teile.includes(a.id)) continue;
         try {
           const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus });
           buecher[a.id] = r.buch; labels[a.id] = a.label;
-        } catch (e) { console.warn("[dokumentation] Unternehmensbuch", a.id, e); }
+        } catch (e) {
+          console.warn("[dokumentation] Unternehmensbuch", a.id, e);
+          fehlend.push({ id: a.id, label: a.label, grund: clean(e && e.message) || "unbekannt" });
+        }
       }
-      buch = buchDef.bauen({ buecher, labels }, { spanne }).buch;
+      buch = buchDef.bauen({ buecher, labels, fehlend }, { spanne }).buch;
       buch.verlauf = { eintraege: [], ausArchiv: 0 };
       abschnitte = buch.objekte.map((o) => ({ titel: o.titel, anzahl: o.bloecke.filter((b) => b.typ === "tabelle").reduce((s, b) => s + (b.zeilen || []).length, 0) }));
     } else if (buchDef) {
@@ -1153,7 +1168,15 @@ const _dokumentationRepositoryRoh = {
   /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit.
    *  12.09.2026 (⑮) : et il ARCHIVE — le numéro et la version entrent dans le Kopf de la pièce. */
   async erstellen(args) {
-    const r = await this.zusammenstellen(args);
+    // S115-7 : la piece REMISE est celle qui a ete LUE (Wortlaut 191). Quand
+    // l'ecran a deja assemble l'apercu, c'est CE document-la qu'on numerote,
+    // qu'on journalise et qu'on rend ; reassembler ici ferait partir une piece
+    // que personne n'a vue, si les donnees ont bouge entre la lecture et le
+    // clic. La copie est deliberee : l'objet de l'appelant n'est pas mute.
+    const vor = args && args.vorbereitet;
+    const r = vor
+      ? { ...vor, varianten: { ...(vor.varianten || {}) } }
+      : await this.zusammenstellen(args);
     try {
       const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: "",
         akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
@@ -1203,7 +1226,13 @@ const _dokumentationRepositoryRoh = {
    *  où `data` est une data-URL.
    */
   async senden({ abteilungId, spanne, an, datei, akteur = null, drole = null,
-    schreibRechte = null, hinweis = "", dok = null, fokus = "", variante = "",
+    // 16.10.2026 · BUGS-947 S118-1 — `variante` n'a plus de defaut "". L'ecran
+    // la passe TOUJOURS, "" comprise, pour dire « la fassung complete » ; avec
+    // un defaut "" on ne pouvait pas distinguer ce choix d'un appelant muet, et
+    // le repli par expression reguliere (plus bas) s'appliquait a un choix
+    // DEJA fait. Un appelant qui ne dit rien laisse `undefined` et garde le
+    // repli ; celui qui dit "" est cru.
+    schreibRechte = null, hinweis = "", dok = null, fokus = "", variante,
     clientRequestId = null } = {}) {
     const fehler = dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
@@ -1235,10 +1264,21 @@ const _dokumentationRepositoryRoh = {
     // 12.09.2026 (⑮) : la pièce envoyée est archivée sous son numéro — avec la
     // fassung reçue (le Teamleiter reçoit celle sans montants, décision ③).
     let archivEintrag = null;
+    // 16.10.2026 · BUGS-947 S118-1 — UNE PIECE PARTAIT SANS NUMERO, SANS
+    // REGISTRE ET SANS UN MOT. La chute de `archivieren` n'etait qu'un
+    // `console.warn` : l'envoi continuait, rendait `archiv: null`, et l'ecran
+    // annoncait « gesendet » comme pour un envoi complet. La decision ⑮ dit
+    // que la piece envoyee EST archivee sous son numero : sans lui, la piece
+    // que le destinataire ouvre n'est rattachable a rien, et personne ne
+    // l'apprend. On ne bloque pas l'envoi — il peut etre urgent, et refuser
+    // d'envoyer parce que le registre est tombe serait pire — mais la chute
+    // VOYAGE avec le resultat, et l'ecran la dit.
+    let archivFehler = null;
     if (dok && dok.titel) {
       try {
         const a = await this.archivieren({ abteilungId, spanne: sp, dok, fokus,
-          variante: variante || (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""),
+          variante: variante !== undefined ? variante
+            : (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""),
           akteur, drole, stand: "vorlaeufig", datei, jetzt: new Date() });
         archivEintrag = a.eintrag;
         // ⑮ : le PDF tendu par l'appelant a pu être dessiné AVANT que l'archive
@@ -1258,7 +1298,10 @@ const _dokumentationRepositoryRoh = {
             if (neuGezeichnet && neuGezeichnet.data) datei = neuGezeichnet;
           }
         }
-      } catch (e) { console.warn("[dokumentation] Archiv beim Senden", e); }
+      } catch (e) {
+        console.warn("[dokumentation] Archiv beim Senden", e);
+        archivFehler = clean(e && e.message) || "unbekannt";   // S118-1
+      }
     }
 
     const { saveFile } = await import("../../lib/files.js");
@@ -1294,7 +1337,8 @@ const _dokumentationRepositoryRoh = {
         datei: datei.name || null, meldung: (meldung && meldung.id) || null,
       },
     });
-    return { dateiId, an: ziel, meldung, titel, archiv: archivEintrag };
+    return { dateiId, an: ziel, meldung, titel, archiv: archivEintrag,
+      ...(archivFehler ? { archivFehler } : {}) };   // S118-1
   },
 
   // ------------------------------------------------------------
