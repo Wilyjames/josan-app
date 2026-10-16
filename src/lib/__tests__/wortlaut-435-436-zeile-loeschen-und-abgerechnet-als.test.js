@@ -62,7 +62,9 @@ describe("Wortlaut 435 · effacer une ligne, effacer une Baustelle", () => {
     expect(APP).toMatch(/data-anker="kasten\.baustelle-loeschen"/);
     // la grille reçoit la porte, et la lecture seule ne la reçoit pas
     expect(APP).toMatch(/onLoeschen=\{nurLesen\?null:\(bi,nurZeile\)=>\{delB\(bi,\{nurZeile:!!nurZeile\}\)/);
-    expect(APP).toMatch(/function WochenboardGrid\(\{[^}]*onLoeschen\}\)/);
+    // 16.10.2026 : la propriete est « la grille RECOIT la porte », pas « elle
+    //  est le dernier parametre » — le Zwilling s est ajoute derriere elle.
+    expect(APP).toMatch(/function WochenboardGrid\(\{[^}]*\bonLoeschen\b/);
   });
 });
 
