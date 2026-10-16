@@ -703,20 +703,57 @@ porte est `toast(msg, type)` et le type vaut **« ok » par defaut**
 reussite. Pour trois des cinq, le succes et l'echec du MEME bouton sont ecrits a
 une ligne d'intervalle.
 
-**Mais l'effet n'est PAS une couleur, contrairement a ce que l'enonce disait, et
-je l'ai verifie avant de l'ecrire** : il n'existe **aucune regle `.toast`, `.ok`
-ou `.err`** dans les feuilles du depot (`grep toast src/index.css src/App.css`
-= 0), et la page construite ne charge qu'une feuille de fontes. Les deux effets
-qui restent sont reels et suffisent :
+**L'EFFET EST TRIPLE**, et le troisieme je l'avais d'abord nie a tort — voir la
+correction nommee juste apres :
 
-| effet | avant | apres |
+| effet | avant (type omis) | apres (`"err"`) |
 | --- | --- | --- |
 | duree a l'ecran (`TOAST_MS`) | **2 600 ms** (`ok`) | **9 000 ms** (`err`) |
+| couleur de fond (`src/styles.js:173`) | fond neutre `rgba(19,26,38,.92)` | **rouge `C.red` #A2332F** |
 | type lisible (`data-typ`, `className`) | `ok` | `err` |
 
-Un export echoue disparaissait donc en 2,6 s, **exactement comme une
-confirmation**. C'est la le dommage, et il est plus defendable que l'argument de
-la couleur.
+Un export echoue disparaissait donc en 2,6 s **et dans la couleur d'une
+confirmation** — les deux a la fois.
+
+**CORRECTION DE MA PROPRE MESURE, ET C'EST LA PLUS INSTRUCTIVE DE MON LOT.**
+J'avais ecrit ici, et porte a la coordination, que **la couleur n'existait pas,
+que rien n'etait peint du tout**, sur la foi d'un `grep toast src/index.css
+src/App.css` = 0 et d'un `index.html` qui ne lie qu'une feuille de fontes.
+**C'etait faux.** La feuille de style de cette maison **n'est pas un `.css`** :
+c'est un **gabarit JavaScript**, `src/styles.js`, importe par
+`src/legacy/App.jsx:15` (`import { C, css, FONT_STACK } from "../styles.js"`).
+Les quatre `.css` du depot (`docs/handbuch/academy.css`, `public/fonts/inter.css`,
+`src/App.css`, `src/index.css`) ne touchent pas l'application. La regle est a
+`src/styles.js:173` :
+
+```
+.toast.warn{background:C.amber}.toast.err{background:C.red}
+```
+
+**Trouvee par L13.** Verifiee par moi, et verifiee jusqu'au bout plutot que
+jusqu'au premier resultat : `src/styles.js:1307` **redefinit**
+`.toast{background:rgba(19,26,38,.92)}` plus loin dans la cascade, ce dont on
+pourrait conclure que la l.173 est morte. **Elle ne l'est pas** — `.toast.err`
+porte deux classes (specificite 0,2,0), `.toast` seul une (0,1,0), et **la
+specificite bat l'ordre**. Le rouge tient. En revanche c'est bien la l.1307 qui
+donne le fond du toast SANS type : entre le `.toast{…}` de la l.172 et celui de
+la l.1307, a specificite egale, **le dernier gagne** — d'ou
+`rgba(19,26,38,.92)` dans la table ci-dessus et non `C.shell` (#0C1826). Aucune
+autre regle du gabarit ne touche `.toast.err`, `.toast.warn` ou `.toast.ok` :
+la l.173 est la seule.
+
+**LA LECON EST SUR L'INSTRUMENT, et elle est de L13** : « un `grep` vide ne
+prouve rien tant qu'on n'a pas montre qu'il aurait trouve quelque chose s'il y
+en avait. » Mon `--include=*.css` ne POUVAIT pas trouver la regle, et j'ai lu
+son silence comme une absence. C'est la meme faute que celle du matin — `ttFor`
+qui rend sa propre clef et ressemble a une confirmation — **dans sa forme la
+plus pure : un instrument qui ne pouvait pas repondre oui.** Et c'est ma propre
+lecon sur l'ordre des gestes prise par l'autre bout : j'ai cherche a VERIFIER
+un enonce qu'on me donnait, au lieu de chercher d'abord **ou vit la chose**.
+
+**Le correctif, lui, ne change pas d'un caractere** : `, "err"` declenche les
+trois effets a la fois, et c'est pourquoi la correction du diagnostic
+n'entraine aucune reprise du code.
 
 **LE GESTE : un `, "err"` et rien d'autre.** Zero clef neuve, zero dictionnaire,
 zero fichier d'un autre lot. L'idiome de la maison etait **deja deux fois dans ce

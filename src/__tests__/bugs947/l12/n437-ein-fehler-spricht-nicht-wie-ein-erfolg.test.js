@@ -5,15 +5,27 @@
 //  CE QUE LE DEFAUT EST VRAIMENT, mesure faite avant de corriger : la
 //  maison appelle `toast(msg, type)` et le type vaut « ok » PAR DEFAUT
 //  (`src/legacy/App.jsx:1209`). Un echec qui omet son type est donc
-//  annonce comme un succes. Et l'effet n'est PAS une couleur — aucune
-//  regle `.toast`, `.ok` ou `.err` n'existe dans les feuilles du depot.
-//  L'effet mesure est double, et il est reel :
+//  annonce comme un succes. L'effet mesure est TRIPLE :
 //
 //    · la DUREE — `TOAST_MS = {ok:2600, warn:7000, err:9000}` : un echec
 //      d'export disparaissait en 2,6 s, comme une reussite, au lieu de
 //      rester 9 s ;
+//    · la COULEUR — `src/styles.js:173` porte
+//      `.toast.warn{background:C.amber}.toast.err{background:C.red}`, donc un
+//      echec sans type restait au fond neutre au lieu du rouge C.red #A2332F ;
 //    · le TYPE LISIBLE — `data-typ` et `className` passent de « ok » a
 //      « err », ce qu'un banc peut lire.
+//
+//  CORRECTION DE MA PROPRE MESURE (16.10, apres coup) : j'avais ecrit ici
+//  qu'aucune regle de couleur n'existait, sur un `grep --include=*.css`
+//  revenu vide. Il revenait vide parce que la feuille de style de cette
+//  maison N'EST PAS un `.css` : c'est un gabarit JavaScript, `src/styles.js`,
+//  importe par `legacy/App.jsx:15`. Les quatre `.css` du depot ne touchent
+//  pas l'application. La regle de la l.173 survit d'ailleurs a la
+//  redefinition de la l.1307 (`.toast{background:rgba(19,26,38,.92)}`)
+//  parce que deux classes (0,2,0) battent une classe (0,1,0) quel que soit
+//  l'ordre. Lecon, de L13 : un `grep` vide ne prouve rien tant qu'on n'a pas
+//  montre qu'il aurait trouve quelque chose s'il y en avait.
 //
 //  POURQUOI CE BANC MESURE LA FORME ET NON LES CINQ LITTERAUX. Le banc
 //  de la maison qui recense n°437 cherche la chaine `toast(String(e.message
