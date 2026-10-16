@@ -509,12 +509,15 @@ n'est plus la.
 Et ce qui reste vivant sur cette meme branche, mesure et non devine :
 
 - **Defaut 44 (`revDate`)** : `lib/dates.js:164` est mot pour mot celui de
-  `0b556f1`. **Et il doit le rester** : L04 a REJETE ce defaut avec une mesure,
-  pas avec un avis — correction posee puis retiree,
-  `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin` ⑧ (« CE QUI NE CHANGE
-  PAS : un jour nu reste l'instant stable que les deux etalons exigent ») et
-  `agenten-zeit-datumsautoritaet` ⑫ tous deux **rouges**. Le refus et sa mesure
-  sont ecrits au-dessus de `revDate`. **J'accepte ce refus** : un jour ecrit
+  `0b556f1`. **Et il ne peut pas changer sans une decision de la maison** : L04
+  a REJETE ce defaut avec une mesure, pas avec un avis — et il a pose **ma**
+  forme (minuit a Berlin) avant de me repondre. Un seul banc la refuse,
+  `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin` ⑧, par sa **premiere**
+  assertion, qui epingle la valeur litterale `2026-10-12T00:00:00.000Z` ; la
+  seconde (le meme instant sous trois fuseaux) et tout `wortlaut-541-k14…` ⑥
+  sont satisfaits. Noms et mesures exacts : **E.7 ③** — ma premiere version de
+  cette ligne citait, sur parole, un banc dont le nom etait faux.
+  **J'accepte ce refus** : un jour ecrit
   doit rendre le meme instant pour tous les lecteurs, sinon le navigateur
   decide au lieu de l'entreprise. Consequence pour la coordination : le defaut
   44 n'est pas mort pour autant, il **change d'adresse** — il vit aux sites
