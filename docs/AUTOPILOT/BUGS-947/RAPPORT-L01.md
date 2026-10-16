@@ -1718,6 +1718,32 @@ faire est de le DIRE, pas de le reparer chez moi.
 
 ---
 
+## LA SEULE REGLE DE METHODE QUE CE LOT A PRODUITE, ECRITE ICI PARCE QUE C'EST LE SEUL ENDROIT DURABLE
+
+Tout le reste de ce rapport est une mesure ou une correction. Ceci est une regle,
+et elle est sortie d'un geste et non d'une idee : j'ai re-joue `eslint .` sur la
+tete du train alors que je l'avais deja mesuree deux heures plus tot, parce que
+**c'etait mon chiffre qui avait retire quatre items du train 2**.
+
+> **La fraicheur exigible d'une mesure est proportionnee a ce qu'elle retire aux
+> autres.**
+
+Une mesure qui ne sert qu'a mon propre rapport peut avoir l'age de mon rapport.
+Une mesure qui **annule le travail de trois autres lots** doit valoir sur la tete
+d'aujourd'hui, et c'est a moi de la refaire — pas a eux de decouvrir qu'on leur a
+retire un item sur un chiffre perime. Le cout est de huit minutes ; le cout de
+l'inverse est qu'un lot reprenne un travail deja fait, ou qu'il ne reprenne pas un
+travail qui restait a faire.
+
+Et la raison pour laquelle cette regle ne se deduit pas des autres : toutes mes
+autres fautes du jour se voyaient en descendant d'un rang, en changeant d'arbre ou
+en montrant qu'un `grep` discrimine. **Celle-la ne se voit nulle part** — une
+mesure perimee qui etait juste reste juste a son heure, et rien dans le resultat ne
+dit qu'elle a cesse de porter. Seul l'USAGE qu'on en fait dit a quelle fraicheur
+elle est tenue.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
