@@ -222,11 +222,39 @@ const _roh = {
     const meineZahl = (await _zahlungenNeu.liste()).filter((z) => z
       && (z.unterkunftId === id || vertragIds.has(z.vertragId)));
 
+    // ------------------------------------------------------------
+    //  BUGS-947 · R1-17 — LA CASCADE OUBLIAIT LES DÉCISIONS.
+    //
+    //  `state:unterkunft_entscheidungen` porte un `unterkunftId` quand
+    //  l'offre choisie était UNE DE NOS MAISONS (`entscheidungFesthalten`).
+    //  La maison partie, ce champ nommait un logement qui n'existe plus :
+    //  un orphelin, et la réévaluation ciblée (`neubewertung.js`) comme la
+    //  préparation de Zuordnung allaient le chercher dans le parc sans
+    //  jamais le trouver.
+    //
+    //  ON MARQUE, ON N'EFFACE PAS. Une décision porte un coût, un auteur et
+    //  un motif : c'est une trace, de la même famille que les contrats et
+    //  les échéances que le n°125 garde exprès. Elle reste lisible et dit
+    //  désormais POURQUOI sa maison a disparu — le nom est recopié dans la
+    //  décision, sinon la ligne ne nommerait plus rien du tout.
+    // ------------------------------------------------------------
+    const entschAlt = await _entscheidungen.liste();
+    const meineEntsch = entschAlt.filter((e) => e && e.unterkunftId === id);
+    if (meineEntsch.length) {
+      const jetzt = new Date().toISOString();
+      await entscheidungSchreiben({
+        entscheidungen: entschAlt.map((e) => (e && e.unterkunftId === id
+          ? { ...e, unterkunftEntfernt: true, unterkunftEntferntAm: jetzt,
+            unterkunftName: clean(e.unterkunftName) || clean(u.name) || null }
+          : e)),
+      });
+    }
+
     await logEreignis({ domaene: "unterkunft", aktion: "geloescht", akteur,
       grund: grund || null,
       details: { geloescht: [u.name], belegungen: (u.belegungen || []).length,
         vertraege: meineVertraege.length, zuordnungen: meineZuord.length,
-        zahlungen: meineZahl.length } });
+        zahlungen: meineZahl.length, entscheidungen: meineEntsch.length } });
     invalidiere();
     // n°315 : la cascade emportait les affectations et laissait la cloche.
     // Les deux `uk-kap` de production le prouvent : elles nomment encore

@@ -450,6 +450,16 @@ const kv = {
     // Les DEUX bornes : re-dater une facture DANS un mois clos y ferait entrer
     // de l'Erlös après la paie, re-dater HORS d'un mois clos l'en sortirait.
     await monatsWache(von); await monatsWache(bis);
+    // BUGS-947 · JOSAN-V2-L09 — ET LES DEUX BORNES DE L'ANCIENNE PÉRIODE. La
+    // phrase au-dessus annonçait les deux sens, le code n'en gardait qu'un :
+    // seule la période NEUVE était contrôlée. Re-dater une facture d'un mois
+    // CLOS vers un mois ouvert passait donc la porte, et le CA du mois payé
+    // baissait après la paie — exactement ce que « l'en sortirait » interdit.
+    // Une garde de mois clos se pose sur l'ANCIENNE valeur comme sur la
+    // nouvelle. Période inchangée : les bornes sont les mêmes qu'au-dessus,
+    // l'appel est un no-op ; `akzeptiert` qui retombe à false sort bien
+    // l'Erlös du mois, et c'est cette garde-ci qui le refuse.
+    if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
     if (vorher && vorher.akzeptiert && !clean(grund))
       throw new Error("Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.");
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");

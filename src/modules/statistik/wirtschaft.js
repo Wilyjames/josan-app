@@ -20,6 +20,34 @@ import { median } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
+/* ------------------------------------------------------------
+ *  BUGS-947 · S189-4 / S190-2 — UN NOMBRE ALLEMAND SE LIT AVEC UN
+ *  ANALYSEUR, PAS AVEC `+x`.
+ *
+ *  Le clavier de la maison écrit « 1.150,50 ». `+"1.150,50"` vaut NaN, et
+ *  `NaN || 0` vaut 0 : les deux écritures du même loyer — avec et sans
+ *  séparateur de milliers — entraient toutes les deux comme ZÉRO, et ce
+ *  zéro était enregistré comme une MESURE (`abschlussBild`, plus bas).
+ *
+ *  La règle, et c'est elle qui compte : une absence et un zéro ne disent
+ *  pas la même chose. Ce qui n'est pas un nombre rend `null`, jamais 0 —
+ *  à l'appelant de refuser d'écrire.
+ * ---------------------------------------------------------- */
+/** « 1.150,50 » · « 1150,50 » · « 1 150,50 » · « 1.150 » · « 1150.50 » → nombre.
+ *  Tout le reste (vide, texte, deux virgules) → `null`. */
+export function zahlDe(roh) {
+  if (roh == null) return null;
+  if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
+  let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  if (!/^-?\d*\.?\d+$/.test(t)) return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
 // ------------------------------------------------------------
 //  §E — L'IDENTIFIANT ÉCONOMIQUE STABLE : un coût = une identité.
 //  kostenart + quellmodul + quellobjektId + zeitraum + baustelleId.
@@ -1178,8 +1206,20 @@ export function aufgabeAusBefund(b) {
  * ---------------------------------------------------------- */
 
 export function abschlussBild({ vorher = null, nachher = null } = {}) {
-  const v = vorher == null || vorher === "" ? null : R2(vorher);
-  const n = nachher == null || nachher === "" ? null : R2(nachher);
+  // BUGS-947 · S189-4 — ICI NAISSAIT LE ZÉRO MESURÉ. `R2(x)` est
+  // `Math.round((+x||0)*100)/100` : « 1.150,50 » comme « 1150,50 » donnaient
+  // `+x = NaN`, donc 0, donc `messbar: true` — et `befundAbschliessen`
+  // enregistrait 0 € comme résultat d'après, sans un mot d'erreur. Un
+  // nombre allemand se lit avec `zahlDe`, et ce qui n'est PAS un nombre
+  // reste `null` : la clôture est alors refusée (« nicht messbar »), au
+  // lieu d'inventer une mesure.
+  const mess = (x) => {
+    if (x == null || x === "") return null;
+    const z = zahlDe(x);
+    return z == null ? null : R2(z);
+  };
+  const v = mess(vorher);
+  const n = mess(nachher);
   if (v == null && n == null)
     return { vorher: null, nachher: null, veraenderung: null, messbar: false,
       satz: "Weder Vorher noch Nachher gemessen — nicht messbar." };

@@ -470,6 +470,29 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
   // ④ Un tour qui n'a pas lu le plan ne conclut rien, et surtout n'efface rien.
   if (!prem.tragfaehig)
     return { anlegen: [], entfernen: [], uebergangen: [], bericht: [], grund: "nicht gelesen" };
+  // ============================================================
+  //  BUGS-947 · S199-2 — ET IL N'EFFACE PAS DAVANTAGE SUR UNE LECTURE
+  //  PARTIELLE.
+  //
+  //  `tragfaehig` ne pèse que le plan et les règles, et c'est juste : ce sont
+  //  les deux sans lesquelles la Prüfung ne calcule rien. Mais le carnet
+  //  d'adresses, les Mitarbeiter et la matrice des distances décident, eux,
+  //  de l'ORIENTATION : sans eux chaque dossier tombe sur
+  //  « angaben_fehlen », donc aucun cas n'est choisi — et la boucle ⑤
+  //  ci-dessous retirait alors TOUS les candidats automatiques avec le motif
+  //  « Nicht mehr im Plan: der Einsatz ist weg ». Le chantier était toujours
+  //  là ; c'est la lecture qui avait raté.
+  //
+  //  Un retrait est un geste irréversible pour la machine (① : un candidat
+  //  retiré ne revient pas tout seul). Donc : tant que les prémisses sont
+  //  INCOMPLÈTES, le tour peut encore INSCRIRE ce qu'il a trouvé, mais il ne
+  //  retire plus rien. On ne touche pas à `tragfaehig`, lu par d'autres : le
+  //  silence porte ici, sur le seul geste destructeur.
+  //
+  //  `praemissen` absent = aucune prétention sur la lecture (les bancs
+  //  purs) : le comportement d'avant tient, mot pour mot.
+  // ============================================================
+  const unvollstaendig = !!praemissen && praemissen.vollstaendig === false;
 
   const vorhanden = new Map();
   for (const k of kandidaten || []) {
@@ -617,7 +640,7 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
 
   // ② Ce que le tour retire : SES propres inscriptions dont le cas a disparu.
   const entfernen = [];
-  for (const [s, k] of vorhanden) {
+  for (const [s, k] of (unvollstaendig ? [] : vorhanden)) {
     if (k.entfernt) continue;
     if (clean(k.quelle) !== "automatisch") continue;
     if (gewaehlt.has(s)) continue;
@@ -637,7 +660,9 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     bericht[u.grund] = b;
   }
   return { anlegen, entfernen, uebergangen,
-    bericht: Object.values(bericht).sort((a, b) => b.anzahl - a.anzahl), grund: "" };
+    bericht: Object.values(bericht).sort((a, b) => b.anzahl - a.anzahl),
+    // S199-2 : le compte rendu DIT pourquoi rien n'a été retiré.
+    grund: unvollstaendig ? "unvollstaendig gelesen" : "" };
 }
 
 // ------------------------------------------------------------

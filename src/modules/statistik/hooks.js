@@ -106,7 +106,7 @@ export function useStatistik() {
     queryFn: async () => {
       // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
       // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
-      const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer] = await Promise.all([
+      const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl] = await Promise.all([
         statistikRepository.uebersicht(),
         verwaltungRepository.uebersicht(),
         fuhrparkRepository.uebersicht(),
@@ -119,6 +119,11 @@ export function useStatistik() {
         // les Verträge font le Soll du mois.
         sGet("state:unterkunft_zuordnungen", {}),
         sGet("state:unterkunft_vertraege", {}),
+        // BUGS-947 · R1-20 : et les VERSEMENTS. La clé sœur des échéances
+        // (§5D) n'était lue que par dokumentation ; le collecteur ignorait
+        // donc le loyer réellement sorti de la caisse sur un mois que ni
+        // contrat ni champ legacy ne chiffre.
+        sGet("state:unterkunft_zahlungen", {}),
       ]);
       const verwaltungKosten = (vw.kostenPositionen || []).map(ausVerwaltung);
       const fuhrparkKosten = kostenAusFuhrpark(fp);
@@ -130,6 +135,7 @@ export function useStatistik() {
         unterkunft: uk, bisMonat: monthKey(new Date()),
         unterkunftZuordnungen: (ukZu && ukZu.zuordnungen) || [],
         unterkunftVertraege: (ukVer && ukVer.vertraege) || [],
+        unterkunftZahlungen: (ukZahl && ukZahl.zahlungen) || [],
         tankbelegZuordnung: tbZuordnung,
         mitarbeiter: (sd && sd.mitarbeiter) || [],
       });
