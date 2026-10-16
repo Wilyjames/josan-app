@@ -50,6 +50,12 @@ qu'ENSEMBLE, et c'est exactement le protocole annonce au §2.1.
 | ma branche + `i18n.auto.js` de `664fe5fd1` | **61 fichiers / 405 tests verts** — les deux bancs ci-dessus, `s8-kette-assistent.test.js` (la troisieme couverture d'i18n qui itere des valeurs vives), et mes 58 bancs |
 | ma branche seule | les memes, moins **6 assertions** dans ces deux fichiers, qui ne nomment QUE mes deux phrases |
 
+**Un seul sur MA branche — mais un SECOND apparait a la fusion avec L03**, et
+il n'est pas de mon fait ni du sien : mon banc `S084-6.test.js` tombe parce que
+`arbzgMessung` ne replie pas les cellules en double avant de mesurer les creux
+de repos. Le geste est chez L03, la mesure est faite dans les deux sens, et
+tout est au **§2.5bis — a lire avant de fusionner.**
+
 Le balayage large couvre les bancs d'i18n et de libelles qui vivent hors de mon
 perimetre et qui accusent mon code : `src/lib/__tests__`,
 `src/modules/dateien/__tests__` et `src/__tests__`. La verification s'est faite
@@ -234,7 +240,76 @@ Les deux fichiers sont hors de mon perimetre, je n'y ai pas touche.
 
 | defaut | quoi |
 |---|---|
-| S084-6 | `ruheLuecken` ne porte que `{ tag, minuten }`, soit le jour de la vacation qui SUIT le creux. On ne peut donc pas designer un creux par ses DEUX bords : le repos qui suit une Schicht parait sous la vacation suivante, qu'il precede. Chaque creux est nomme une fois, ce qui est juste ; porter les deux bords permettrait de le montrer des deux cotes. |
+| S084-6 | `ruheLuecken` ne porte que `{ tag, minuten }`, soit le jour de la vacation qui SUIT le creux. On ne peut donc pas designer un creux par ses DEUX bords : le repos qui suit une Schicht parait sous la vacation suivante, qu'il precede. Chaque creux est nomme une fois, ce qui est juste ; porter les deux bords permettrait de le montrer des deux cotes. **ROUTE ET FAIT par L03 (`vonTag` / `vonVorwoche`), et `tag` a garde son sens exact. Mais ce routage a decouvert autre chose — voir le §2.5bis, a lire avant de fusionner.** |
+
+### 2.5bis `src/lib/arbzg.js` (lot L03) — LA SUITE DU §2.5 : le routage a ete fait, et il a eu une consequence
+
+Ma correction S084-6 est livree et verte sur ma branche. Mais elle repose sur
+une propriete de `arbzgMessung` que L03 change, et **mon banc `S084-6.test.js`
+tombe a la fusion avec `bugs947/l03-lib-paie-plan`** : deux echecs, et aucun
+autre banc des deux lots ne bouge (mesure sur une fusion d'essai jetable, 363
+tests). Ce n'est ni un defaut de ma correction ni un defaut de la sienne.
+
+**La cause.** Le defaut `JOSAN-V2-R06` de L03 garde desormais les creux de repos
+NEGATIFS a zero minute, au lieu de les jeter — ce qui est juste, un
+chevauchement est le pire manquement au repos qui soit. Mais `arbzgMessung` ne
+replie pas les cellules en DOUBLE avant de mesurer : deux Einsaetze du meme
+homme aux memes bornes sont lus comme deux vacations qui se chevauchent, et
+rendent un repos de zero minute **de ce jour contre lui-meme**
+(`vonTag === tag`, `minuten: 0`). Les deux bords ajoutes par L03 sont
+innocents : `tag` garde exactement son sens, et mon filtre de jour marche
+comme avant.
+
+**Pourquoi le geste ne peut pas etre chez moi.** Mesure : la meme vacation
+saisie deux fois et DEUX vacations qui se chevauchent vraiment rendent une
+sortie **identique bit pour bit**. Aucun lecteur en aval ne peut les
+distinguer ; tout filtre qui tuerait le fantome tuerait aussi les vrais
+chevauchements du meme jour, c'est-a-dire un faux vert sur la pire infraction
+au repos. Le discriminant n'existe qu'en amont, la ou les cellules brutes sont
+encore visibles. C'est un argument de necessite, pas de perimetre.
+
+**Que la forme est REELLE, et par la route la plus courte.** `weekEinsaetze`
+rend un Einsatz par (bloc, jour, **ligne d'equipe**)
+(`id: ${week.tag}_${bi}_${d}_${pi}`), tandis que l'horaire et le `sid` vivent
+sur `days[d]`, **partages par toutes les lignes**. Un homme nomme deux fois
+dans l'equipe d'UN SEUL Kasten donne donc deux Einsaetze aux memes bornes et
+au meme `sid` par CONSTRUCTION. Mesure : un plan sain rend un creux de 420 min ;
+la meme semaine avec une ligne d'equipe dupliquee rend **deux infractions au
+repos qui n'existent pas**, en plus de la vraie. Et la maison connait cet etat :
+`App.jsx:7762` le compte (`dayCount`), `10025` le pose (`doppelt`) et `10748`
+l'AFFICHE — pastille ambre « Doppel: 2× », infobulle « Am selben Tag mehrfach
+eingeplant ». Elle le signale, elle ne l'empeche pas.
+
+**Et une route que la pastille ne couvre PAS.** `e.name` vaut
+`abgerechnet || gemeldet` (`effektiveZelle`), alors que `dayCount` compte sur
+`e.gm` SEUL et saute les lignes sans `gemeldet`. Un REMPLACEMENT — Sinan prevu,
+Adel decompte, sur une ligne a cote d'une ligne ou Adel est deja nomme — donne
+donc deux Einsaetze effectifs d'Adel, les memes deux fantomes, et **aucune
+pastille** : `gemeldet` vaut Adel une fois et Sinan une fois. Mesure cote a
+cote : sorties `ruheLuecken` identiques dans les deux cas, pastille a 2 dans le
+premier, a 1 et 1 dans le second. La route silencieuse est la plus banale des
+deux, et c'est un remplacement, pas une anomalie.
+
+**Route a L03** (decision de la coordination : la correction ET son banc dans
+le meme commit, chez lui). Un repliement des segments identiques avant la
+mesure — cle `${tag}|${debut}|${fin}` — couvre les DEUX routes, puisqu'elles
+produisent les memes segments. Mesure sur la fusion d'essai : **363 tests
+verts**, tous les bancs de L03 compris (`JOSAN-V2-R06`,
+`L05-ruheLuecken-zwei-raender`, `S032-3`, `L16-29`), le banc `g2` qui croise
+les deux lectures de la loi, et **mon `S084-6.test.js` inchange** — ce qui est
+la preuve que son attente etait la regle et non la forme de la donnee. Le
+repliement ne masque pas le probleme de double DECOMPTE du cas « remplacement »,
+qui est une affaire de paie et vit ailleurs ; il corrige la lecture du REPOS.
+
+**A verifier, et ce n'est pas a moi :** `arbzgMap` est la jumelle de
+`arbzgMessung` et le commentaire de L03 dit que la correction du defaut 29
+porte « ici ET dans `arbzgMap` ». Si la jumelle porte le meme fantome, le banc
+`g2` qui croise les deux ne le verra jamais, puisque les deux se tromperaient
+pareil. **Deux instruments faux de la meme facon se valident l'un l'autre.**
+
+Je n'ai touche ni a `arbzg.js` (il est a L03) ni a mon banc : s'il redevient
+vert sans etre modifie, c'est la preuve qui compte.
+
 
 ---
 
@@ -481,7 +556,7 @@ Quinze paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
 | S084-3 | LOW | CORRIGE | `d4b503eda` — une gueltigBis non ISO n est pas comparable : elle reste a verifier | — |
 | S084-4 | MEDIUM | CORRIGE | `946115f94` — les groupes du mois exigent que lohnRes nomme CE mois | oui |
 | S084-5 | LOW | CORRIGE | `d4b503eda` — « Schichten an diesem Tag » porte son jour ; tri numerique | — |
-| S084-6 | MEDIUM | CORRIGE | `946115f94` — le repos de CETTE Schicht, nomme une seule fois | oui |
+| S084-6 | MEDIUM | CORRIGE | `946115f94` — le repos de CETTE Schicht, nomme une seule fois. **Son banc tombe a la fusion avec L03, et le geste est chez lui : §2.5bis.** | oui |
 | S092-7 | LOW | CORRIGE | `d4b503eda` — une interruption demandee (interrupted / canceled) n est pas une erreur | — |
 | S092-8 | LOW | CORRIGE | `d4b503eda` — la fin naturelle de la lecture eteint l indicateur (onEnde) | — |
 | S187-7 | MEDIUM | CORRIGE | `946115f94` — « demain » est le lendemain du jour de BERLIN | oui |
