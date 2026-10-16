@@ -495,10 +495,73 @@ ont chacune leur raison (une seule règle de calendrier pour S161-1, un verrou p
 traversé pour S206-8). Pour `ablehnen`, il n'y a même rien à déplacer : le verrou est
 déjà dans son corps, et seul un plafond de l'instrument l'empêche d'être lu.
 
-Le remède côté instrument est routé à L15 : `korpusVon` sait déjà suivre une façade d'une
-ligne jusqu'à son implémentation ; il doit apprendre à suivre une fonction d'appui de la
-même façon — et, pour `ablehnen`, à ne pas laisser un plafond de six décider qu'un verrou
-écrit noir sur blanc n'existe pas.
+### POUR L15 — LE SAUT NE SUFFIT PAS, LE PLAFOND DOIT BOUGER AUSSI
+
+Le remède routé à L15 est « apprendre à suivre une fonction d'appui comme une façade d'une
+ligne ». Il répare les portes ② ③ ④. **Il ne répare pas ①**, et il faut le savoir avant
+d'écrire le correctif, sinon `lnManagementRepository.ablehnen` restera `ohne` après coup et
+passera pour un second défaut.
+
+**Pourquoi.** Cette porte ne souffre d'aucun saut : son verrou est dans son propre corps,
+`managementRepository.js:491`. Ce qui la fait tomber est le plafond de `korpusVon` :
+
+```
+scripts/v10/gardes/gate-sweep.mjs:412-413
+  for (const [fnName, fn] of funktionen || []) {
+    if (geholt >= 6) break;                             // on ne remonte pas la maison entière
+```
+
+**Et l'ordre qui décide des six est l'ordre de la SOURCE.** `hilfsFunktionen`
+(`gate-sweep.mjs:305-323`) construit sa `Map` en balayant le fichier de haut en bas ;
+`korpusVon` prend donc les six premières fonctions d'appui *appelées*, dans l'ordre où
+elles sont DÉCLARÉES. Mesuré sur les deux arbres :
+
+| | les six tirées du corps de `ablehnen` |
+|---|---|
+| base | `tablesAktiv`, `schonSo`, `setRec`, `logEreignis`, `rpcPruefen`, **`lnMonatVerriegelt`** |
+| branche L09 | `tablesAktiv`, `schonSo`, `setRec`, `logEreignis`, **`lnIdFuer`**, `rpcPruefen` |
+
+`lnIdFuer` (ajoutée pour R1-8, déclarée vers la ligne 128) prend un rang avant
+`lnMonatVerriegelt` (vers la ligne 224), qui tombe en septième et sort du corps résolu.
+
+**C'est la vraie fragilité, et elle dépasse mon lot :** le verdict d'une porte peut changer
+parce que quelqu'un a déclaré une fonction sans rapport PLUS HAUT dans le même fichier.
+Aucune ligne de code de la porte n'a bougé, et son contrôle passe de vert à « hors sujet ».
+N'importe quel lot peut donc faire tomber ce contrôle chez un autre, sans le savoir.
+
+**Ce que je suggère, et ce que je déconseille.** Monter 6 → 10 déplacerait la falaise sans
+l'enlever : le prochain appel ajouté la retrouve, et le verdict reste dépendant d'un rang.
+Deux pistes qui enlèvent la dépendance au rang plutôt que de l'élargir :
+
+* **ne jamais laisser le plafond jeter une fonction d'appui dont le corps porte un IDIOME
+  que les onze contrôles lisent** (`IDIOM.monat`, `IDIOM.recht`, `IDIOM.sSet`,
+  `IDIOM.grundPflicht`…). Le plafond garde son rôle — « ne pas remonter la maison
+  entière » — mais il cesse d'arbitrer entre une fonction utile et une fonction neutre ;
+* ou **résoudre par pertinence plutôt que par rang** : trier les candidates en mettant
+  d'abord celles qui portent un idiome, puis appliquer le plafond.
+
+**Le critère de recette, mesurable en quatre commandes.** Après le correctif, et sans
+toucher `src/diagnose/gate-sweep.json` :
+
+```
+node scripts/v10/gardes/gate-sweep.mjs --tor lnManagementRepository.ablehnen
+node scripts/v10/gardes/gate-sweep.mjs --tor rechnungRepository.ablehnen
+node scripts/v10/gardes/gate-sweep.mjs --tor zeitbefundRepository.abwesenheitEintragen
+node scripts/v10/gardes/gate-sweep.mjs --tor zeitbefundRepository.abwesenheitZuruecknehmen
+```
+
+Les quatre doivent rendre `CLOSED MONTH gruen`, et la ligne de preuve doit être celle sur
+laquelle chaque chaîne se termine :
+`managementRepository.js:205` pour ①, `rechnungRepository.js:85` pour ②,
+`zeitbefund/repository.js:152` pour ③ et ④. Un vert qui citerait une autre ligne ne
+prouverait pas le verrou.
+
+Deux détails qui font gagner du temps : `gate-sweep.mjs` **n'écrit rien** (c'est le banc
+qui écrit le registre, la ligne de commande ne fait que montrer), donc `--tor` s'interroge
+sans risque et autant de fois qu'on veut ; et `--tor` imprime le corps résolu sous les
+verdicts, ce qui montre directement quelles fonctions d'appui sont entrées et laquelle
+manque. C'est ainsi que les deux mécanismes ci-dessus ont été séparés, base et branche
+côte à côte.
 
 ---
 
