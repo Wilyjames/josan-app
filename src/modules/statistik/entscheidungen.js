@@ -120,7 +120,7 @@ const _entscheidungen = {
   },
 
   /** §K — chaque pas du cycle est tracé : qui, quand, pourquoi. */
-  async statusSetzen(id, status, akteur, notiz) {
+  async statusSetzen(id, status, akteur, notiz, { clientRequestId = null } = {}) {
     if (!ENTSCHEIDUNG_STATUS.includes(status)) throw new Error("Unbekannter Status.");
     // §K : « Wirkung bestätigt » / « Ohne Wirkung » sont le résultat d'une
     // MESURE (wirkungErfassen), jamais d'un clic de statut.
@@ -131,9 +131,37 @@ const _entscheidungen = {
     const alt = await _entscheidungen.liste();
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Entscheidung nicht gefunden.");
+    // ============================================================
+    //  BUGS-947 · UN SECOND CLIC ECRIVAIT UNE SECONDE LIGNE D'HISTOIRE.
+    //
+    //  Cette porte EMPILE sur `verlauf`, avec un `ts` frappe a l'ecriture :
+    //  rejouee, elle pose deux pas identiques dans le cycle d'une
+    //  decision, a deux horodatages. Le cout est plus bas que chez ses deux
+    //  soeurs de `unterkunft` — une ligne de trace, pas un lit ni un
+    //  loyer — mais la trace est ce sur quoi la maison se relit, et une
+    //  decision qui dit deux fois « Entschieden » ne dit plus quand elle
+    //  l'a ete.
+    //
+    //  LA CLEF VIT SUR LA LIGNE, parce que `verlauf` n'a pas d'autre
+    //  identite : une clef deja vue rend la decision telle qu'elle est,
+    //  sans erreur et sans second pas. Un geste DISTINCT qui repose le meme
+    //  statut plus tard porte une clef neuve et passe — c'est bien le
+    //  rejeu qu'on refuse, pas la repetition voulue.
+    //
+    //  ET LA PAIRE N'EST PAS COMPLETEE ICI, PARCE QU'ELLE N'A PAS DE
+    //  SECONDE MOITIE A TENIR : mesure faite, AUCUN ecran n'appelle cette
+    //  porte aujourd'hui (seuls des bancs le font). Le double clic nu n'a
+    //  donc pas de chemin, et la moitie ecran n'aurait nulle part a vivre.
+    //  La garde est posee pour l'ecran qui viendra, et le jour ou il
+    //  viendra c'est la consigne entiere qui s'applique : clef frappee au
+    //  niveau module, tenue dans un `ref`, effacee au succes seulement.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf && (e.verlauf || []).find((x) => x && x.clientRequestId === ruf);
+    if (schon) return e;
     const neu = { ...e, status,
       verlauf: [...(e.verlauf || []), { status, ts: new Date().toISOString(),
-        von: akteur || null, notiz: clean(notiz) || null }] };
+        von: akteur || null, notiz: clean(notiz) || null, clientRequestId: ruf }] };
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_status", akteur,
       grund: clean(notiz) || null, ref: id, vorher: e.status, nachher: status });

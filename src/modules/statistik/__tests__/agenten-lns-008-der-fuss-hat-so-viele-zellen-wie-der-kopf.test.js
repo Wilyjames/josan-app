@@ -36,12 +36,38 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { rentabilitaetJeBaustelle } from "../logic.js";
 
-/** Le corps de la vue Rentabilität — c'est elle qui compose PDF et Excel. */
+/** Le corps de la vue Rentabilität — c'est elle qui compose PDF et Excel.
+ *
+ *  ============================================================
+ *  BUGS-947 — CETTE FENETRE FAISAIT 9 000 CARACTERES, EN DUR.
+ *
+ *  Elle a rougi sur une correction REUSSIE : un bloc de commentaire ajoute
+ *  au-dessus des exports (la raison mesuree du correctif n 437) a pousse
+ *  `format: [` a +9 148 et `breiten: [` a +9 256 du debut de la vue —
+ *  hors fenetre. Les ancres existaient toujours, a leur place, avec le bon
+ *  contenu : seule la DISTANCE avait change. Les cas ② et ⑤ ont donc
+ *  annonce « un pied au lieu de deux » et « ancre introuvable » pour du
+ *  texte explicatif.
+ *
+ *  C'est la troisieme forme de la meme erreur rencontree dans la journee,
+ *  et la plus discrete : un temoin qui ancre un NUMERO DE LIGNE rougit
+ *  quand une correction deplace ; un temoin qui ancre une ORTHOGRAPHE se
+ *  tait quand une correction soigne ; un temoin qui ancre une FENETRE
+ *  D'OCTETS rougit quand une correction EXPLIQUE. Les trois mesurent
+ *  l'adresse d'une preuve au lieu de la preuve.
+ *
+ *  La fenetre va donc desormais jusqu'au bout de la vue (il n'y a pas
+ *  d'`export function` apres elle dans ce fichier). Rien ne s'y perd, et
+ *  rien ne s'y ajoute en trop : les cas de ce banc le verifient
+ *  eux-memes — ② compte EXACTEMENT deux pieds, et ③ leur impose la
+ *  longueur de l'en-tete. Une fenetre trop large se verrait la.
+ *  ============================================================ */
 const quelle = () => {
   const src = readFileSync(new URL("../components/StatistikBereich.jsx", import.meta.url), "utf8");
   const i = src.indexOf("export function RentabilitaetTab");
   expect(i, "la vue doit exister").toBeGreaterThan(0);
-  return src.slice(i, i + 9000);
+  const j = src.indexOf("\nexport function ", i + 1);
+  return src.slice(i, j > 0 ? j : src.length);
 };
 
 /** Le nombre d'éléments de premier niveau d'un littéral de tableau. */
