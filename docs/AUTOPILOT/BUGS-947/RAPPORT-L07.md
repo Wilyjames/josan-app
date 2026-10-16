@@ -1129,3 +1129,82 @@ pas les decaler de deux heures pour les comparer a une mesure UTC.** C est la
 meme discipline que l etalon n°252, appliquee a nos propres instruments : une
 heure sans son fuseau n est pas une mesure, exactement comme un numero de ligne
 non rejoue n en est pas une.
+
+## SIX PORTES A MOI QUE LA NOUVELLE REGLE DU DOUBLE CLIC ACCUSE — DEUX ONT RAISON, QUATRE NON
+
+Trouve en verifiant si le correctif `1eb4bb1a5` du lot L15 — celui qui rend
+visible a `haeuftAn` un `...` ecrit entre PARENTHESES — toucherait mes portes.
+**Il ne les touche pas** : sur mes **97** portes de la passe Gate Sweep, **zero**
+change, alors que l instrument est demontrablement sensible (il fait basculer
+**cinq** portes ailleurs : `anschlaegeRepository.erstellen`,
+`kanalRepository.senden`, `entscheidungRepository.statusSetzen`,
+`unterkunftRepository.belegen`, `unterkunftRepository.zahlungErfassen`).
+
+Mais la mesure en a sorti autre chose. Sur `integration`, **six de mes portes**
+sont `rot/D1` a la colonne DOUBLE CLICK, alors que la **base n en avait aucune**.
+
+**CE N EST PAS UNE REGRESSION, ET LA PASSE LE DIT ELLE-MEME.** Le fichier
+genere porte une clef `regelGeaendert` que la base n a pas :
+
+> **DOUBLE CLICK** — « une garde d EXISTENCE (`if (!alt) throw`) ne compte plus
+> comme garde de second clic : la condition doit interroger ce que le premier
+> clic a CHANGE. »
+
+J ai failli crier a six regressions en comparant deux etats de la passe. **Ce
+sont deux instruments differents**, et la comparaison ne valait rien — la meme
+faute que trois autres de la journee. Preuve que le code n a pas bouge : les six
+corps de fonction, extraits PAR NOM (et non par fenetre de lignes, qui bougent)
+et compares a `76b259d1c`, sont **identiques caractere pour caractere**. Je n ai
+jamais touche ces six portes.
+
+**LE VERDICT DE LA NOUVELLE REGLE EST PARTAGE, ET LE DISCRIMINANT EST NET.**
+Rejoue, pas lu — un second clic reellement envoye, dans un magasin seme :
+
+| Porte | Second clic, MESURE | Verdict |
+|---|---|---|
+| `fuhrparkRepository.versicherungLoeschen` | rend `{ id, schon: true }` | **regle en tort** |
+| `fuhrparkRepository.fahrzeugDokumentLoeschen` | meme forme : `if (!alt) return { id, schon: true }` | **regle en tort** |
+| `fuhrparkRepository.loeschen` | meme forme : `if (!fz) return { id, geloescht: false }` | **regle en tort** |
+| `fahrgemeinschaftRepository.loeschen` | suppression dure + corbeille | **regle en tort** |
+| `fahrgemeinschaftRepository.geklaert` | **ACCEPTE** — `geklaertAm` re-tamponne | **regle en droit** |
+| `fuhrparkRepository.fahrzeugAnfrageErledigen` | **ACCEPTE** — `antwort` ECRASEE, `erledigtAm` re-tamponne, seconde trace, seconde cloche | **regle en droit** |
+
+**Pourquoi la regle se trompe quatre fois.** Sur une suppression DURE, l absence
+EST ce que le premier clic a change : la garde d existence n est pas un
+substitut affaibli de la garde d etat, **elle EST la garde d etat**. Et trois
+des quatre rendent deja leur acte — `{ schon: true }`, `{ geloescht: false }` —
+ce qui est exactement la doctrine de ce lot : **un geste idempotent rend son
+acte, il ne crie pas.** La regle les accuse de n avoir pas fait ce qu elles font.
+
+**Pourquoi la regle a raison deux fois.** Sur une transition de STATUT, l objet
+SURVIT au premier clic, donc `if (!alt) throw` ne voit rien et le second clic
+passe. Mesure sur `fahrzeugAnfrageErledigen` : premier clic `antwort: "Ja"`,
+second clic `antwort: "NON, finalement"` — **ecrase**, horodatage refait, et une
+seconde cloche part. **Une reponse deja donnee a un salarie, et deja annoncee,
+peut etre retournee en silence par un second clic.** Aucune lecture de
+`alt.status`. C est la meme famille que ma trappe n°2 (`panneMelden`, deux
+cloches pour une panne), et elle n etait pas dans mes 93.
+
+**LE DISCRIMINANT, POUR LE LOT QUI TIENT LA REGLE** : ce n est pas « garde
+d existence contre garde d etat », c est **suppression dure contre transition de
+statut**. Sur la premiere, l existence est l etat. La regle devrait donc exempter
+une porte qui RETIRE son objet du magasin, et ne frapper que celles qui le
+laissent en place avec un statut neuf.
+
+**CE QUE JE N AI PAS FAIT, ET POURQUOI.** Je ne pousse pas le correctif des deux
+vraies. Les six ne sont pas dans mes 93, elles sont apparues par une regle
+arrivee aujourd hui, et la tete de train est partie : changer la semantique de
+deux portes de completion apres le depart, sans que la fenetre le sache, serait
+exactement l elargissement unilateral que ce lot a refuse toute la journee. **Le
+correctif est pret et tient en une ligne par porte** — lire l etat que le
+premier clic a pose, et rendre son acte plutot que de le refaire :
+
+```js
+// fahrzeugAnfrageErledigen
+if (alt.status === "erledigt") return alt;        // apres le if (!alt)
+// geklaert
+if (p.status === "geklaert") return p;            // apres le if (!p)
+```
+
+C est a la coordination de router, et la decision lui appartient. **Mesure et
+correctif sont ici pour qu elle decide sur des faits.**
