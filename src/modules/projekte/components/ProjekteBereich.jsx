@@ -269,7 +269,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       const neu = await projekteRepository.anlegen(f, akteur);
       setNeuOffen(false); setForm({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
       setOffenId(neu.id);
-      toast && toast(tt("Projekt angelegt ✓"));
+      // BUGS-947 · S185-7 — ET QUAND RIEN N'A ÉTÉ CRÉÉ, ON LE DIT. La porte
+      // reconnaît le double clic (même titre, même Projekt-Nr, même Kunde,
+      // écrit à l'instant) et rend le projet qui existe déjà. L'écran
+      // annonçait quand même « Projekt angelegt ✓» : il ouvrait un projet
+      // déjà là en faisant croire qu'il venait de naître.
+      toast && toast(neu && neu.schonVorhanden
+        ? tt("Dieses Projekt gibt es schon — es wird geöffnet, nichts wurde neu angelegt.")
+        : tt("Projekt angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   // Lot 522 : un champ COMPOSÉ (zeitraum, budget, sollStunden, preise,
@@ -343,10 +350,13 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   };
   const erfassen = async (k) => {
     try {
-      await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: k.ref, typ: k.typ,
+      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: k.ref, typ: k.typ,
         betreff: k.betreff, menge: k.menge, einheit: k.einheit, betrag: k.betrag,
         begruendung: begruendung[k.ref] || "" }, akteur);
-      toast && toast(tt("Nachtrag erfasst ✓"));
+      // S186-7 : même règle que le projet — un doublon reconnu se dit.
+      toast && toast(n && n.schonVorhanden
+        ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
+        : tt("Nachtrag erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const statusSetzen = async (n, status) => {
@@ -1034,11 +1044,13 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <button className="btn-ghost sm" onClick={() => setFreiOffen(false)}>{tt("Abbrechen")}</button>
                   <button className="btn-dark" onClick={async () => {
                     try {
-                      await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei",
+                      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei",
                         betreff: frei.betreff, menge: +frei.menge || 0, einheit: frei.einheit,
                         betrag: +frei.betrag || 0, begruendung: frei.begruendung }, akteur);
                       setFreiOffen(false); setFrei({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
-                      toast && toast(tt("Nachtrag erfasst ✓"));
+                      toast && toast(n && n.schonVorhanden
+                        ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
+                        : tt("Nachtrag erfasst ✓"));
                     } catch (e) { toast && toast(e.message, "err"); }
                   }}>⚖ {tt("Erfassen")}</button>
                 </div>
