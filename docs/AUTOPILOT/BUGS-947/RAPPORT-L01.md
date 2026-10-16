@@ -22,6 +22,7 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 | Routes par L10 (S125-7, S125-5) | 2 |
 | Demande de L06 (S178-2, cote appelant) | 1 |
 | Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) |
+| Rouge prealable **trouve par moi**, hors perimetre | 1 (`agenten-bauD-glocke-brett-chat-fragen`, prouve rouge sur la base) |
 
 **Resultat.** 109 defauts nommes **CORRIGES**, annexe R1-25 **CORRIGEE**, les deux
 defauts de L10 et la demande de L06 **CORRIGES**, le rouge prealable **repare chez
@@ -33,9 +34,9 @@ qu'il faudrait y mettre, plus bas.
 | | |
 |---|---|
 | Commits sur la branche | 26 |
-| `App.jsx` lignes remplacees | **294 ajoutees / 294 otees**, 22050 lignes avant comme apres |
+| `App.jsx` lignes remplacees | **298 ajoutees / 298 otees**, 22050 lignes avant comme apres |
 | Fichiers neufs de `src/lib/bugs947/` | 13 |
-| Bancs neufs de `src/__tests__/bugs947/l01/` | 46 fichiers, **355 cas verts** (`TZ=Europe/Berlin`) |
+| Bancs neufs de `src/__tests__/bugs947/l01/` | 47 fichiers, **367 cas verts** (`TZ=Europe/Berlin`) |
 | Bancs hors perimetre reancres (geste autorise par la coordination) | 18 |
 | Commentaires ajoutes dans `App.jsx` | **0** |
 
@@ -47,7 +48,7 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 294  294
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 298  298
 wc -l src/legacy/App.jsx                                            # 22050
 ```
 
@@ -254,6 +255,79 @@ reouvre pas.
 
 ---
 
+## MA RELECTURE ADVERSE — deux questions d'autres lots, deux prises
+
+Commit `6841ea842`. Je l'ecris parce que **les deux questions ont paye**, et
+qu'une des deux a trouve un defaut de moi.
+
+### La question de L02 — « as-tu pose un oubli d'etat PAR SYMETRIE ? »
+
+Mesure, pas souvenir : **20** oublis d'etat sur mes lignes ajoutees, dont **15
+portes tels quels** (ils etaient sur la ligne que je remplacais) et **cinq
+neufs**. Rejoues un par un :
+
+| Oubli neuf | Verdict |
+|---|---|
+| `busy.current=false` (effet de semaine des km) | **c'est la correction elle-meme** : le nœud du n°21 etait que `busy` empechait le calcul de la semaine NEUVE de demarrer. La liberation precede l'acquisition dans le meme bloc synchrone, et un calcul perime sort avant d'y toucher |
+| `planFolgerWartet.current=false` | une **consommation sous garde**, pas une remise a zero. `Lauf` retombe AVANT la lecture, donc un declencheur d'apres court au lieu de poser un drapeau mort : aucun reveil perdu |
+| `setSrc(null)` (Avatar sans identite) | il vient **apres** la lecture du cache et **avant** la requete qui cachait sous une clef `undefined`. Sans lui, la photo du precedent restait sur un avatar anonyme |
+| les deux `setModal(null)` du depot d'une demande | une **idempotence**, pas un refus — la demande EXISTE. Le refus qui jetterait du travail dit son motif, et les deux refus qui doivent laisser le modal ouvert le laissent ouvert (n°124) |
+| le cinquieme | **un vrai defaut de moi** — ci-dessous |
+
+### Mon defaut : un refus MUET que j'ai introduit
+
+Dans `MaChat`, la touche « OK » qui enregistre la modification d'un message
+n'avait **aucune** garde sur la base : elle ecrivait depuis une fermeture perimee
+(`setMsgs(msgs.map(...))`). J'ai pose la mise a jour fonctionnelle et, avec elle,
+une garde :
+
+```js
+if(nurLesen||new Date()-new Date(m.ts)>=30*60000){setEdD(null);return;}
+```
+
+Elle **fermait l'editeur et jetait le texte tape, sans un mot**. L'homme corrige
+son message, appuie sur OK, la fenetre se ferme : il croit avoir enregistre.
+« Un refus muet vaut une panne » est ecrit **dans ce fichier meme** (S38). Les
+deux refus parlent maintenant — `sperrHinweis()` pour la lecture seule, un mot
+propre pour la fenetre expiree — et **l'editeur reste ouvert** : la frappe ne se
+perd plus.
+
+### Et quatre fermetures perimees que j'avais manquees
+
+L'assertion de mon banc neuf en a trouve **quatre autres**, du meme defaut que
+celui que je venais de reparer :
+
+- `13745` — l'editeur de message **cote Dispo**, jumeau exact de celui de `MaChat` ;
+- `13750` et `21396` — la **suppression** d'un message, **apres un `await
+  frage(...)`**. C'est la pire variante : la boite de confirmation reste ouverte
+  des secondes, et tout message arrive pendant ce temps etait **detruit** par le
+  `filter` sur la liste d'avant ;
+- `21354` — l'effet « marquer lu ».
+
+Les quatre passent a la mise a jour fonctionnelle. **Plus aucun
+`setMsgs(msgs…)` dans le fichier** (mesure : 0).
+
+### La question de L08 — « un identifiant a accent ou umlaut ? »
+
+**Aucun.** Zero identifiant non-ASCII dans mes 13 fichiers neufs de
+`src/lib/bugs947/`, zero sur une seule ligne ajoutee a `App.jsx`, zero dans mes
+47 bancs. Les umlauts n'apparaissent que dans des **chaines** allemandes, la
+norme de la maison. Le banc garde le fait sur les **noms declares** de `App.jsx`
+entier (2719 d'entre eux) : un balayage du fichier complet est impossible, parce
+que le texte d'une balise JSX n'est ni une chaine ni un commentaire et que
+« RÜCKFAHRT » y ressemble a un identifiant.
+
+### Un second rouge prealable, qui n'est pas le mien
+
+`src/modules/notifications/__tests__/agenten-bauD-glocke-brett-chat-fragen.test.js`,
+cas « le MOTIF traverse la porte jusqu'au Verlauf (n°158) » : il attend
+`an.loeschen(a.id, r.text)` dans `src/modules/anschlaege/SchwarzesBrett.jsx`.
+**Prouve rouge sur la base** — joue dans un worktree sur `origin/bugs947/base` :
+le meme cas unique tombe, les onze autres passent. Le fichier accuse est hors de
+mon perimetre et je ne l'ai pas touche.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
@@ -284,7 +358,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 
 ## INSERTIONS QUE JE N'AI PAS FAITES — le recalage appartient a la coordination
 
-**Aucune, et le compte le prouve : 294 lignes ajoutees pour 294 otees, 22050 lignes
+**Aucune, et le compte le prouve : 298 lignes ajoutees pour 298 otees, 22050 lignes
 avant comme apres, zero commentaire ajoute.** Les 109 defauts nommes, l'annexe et
 les defauts routes que j'ai pris se sont tous corriges **par remplacement**, parce
 que les regles qui demandaient plusieurs lignes sont parties dans
@@ -611,11 +685,11 @@ ils partagent un site ou une racine.
 
 ```
 git fetch origin && git checkout bugs947/l01-legacy-appjsx && npm ci
-TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 46 fichiers, 355 verts
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 47 fichiers, 367 verts
 npx eslint src/legacy/App.jsx src/lib/bugs947 src/__tests__/bugs947/l01    # zero
 npx vite build                                                            # passe
 wc -l src/legacy/App.jsx                                                  # 22050
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 294  294
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 298  298
 ```
 
 Je n'ai **pas** lance la suite complete (consigne). J'ai en revanche joue, a chaque
