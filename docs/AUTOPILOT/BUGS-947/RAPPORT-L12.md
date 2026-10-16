@@ -627,10 +627,228 @@ les connaitre.
    catalogue ne porte bitte ET Danke : ma clef est la premiere du genre, d'ou
    le detail sur la provenance de chaque moitie.
 
+**UN FAIT MESURE APRES COUP, QUI SERT A QUI POSERA LES QUINZE DE L02.** Les
+quatre clefs de sigle vivent **deja** dans `src/i18n.auto.js` a 5/5 (tete
+`0b584f34e`), et elles ne s'accordent pas entre elles :
+
+| clef | fr, dans le fichier genere |
+| --- | --- |
+| `LN fehlt` | « JP manquant » — sigle **invente** |
+| `LN vorhanden` | « JP présent » — sigle **invente** |
+| `LN-Quote` | « Taux de JP » — sigle **invente** |
+| `LN abgelehnt` | « **LN** refusé » — sigle **allemand garde** |
+
+**La quatrieme applique deja la regle que L09 a tranchee**, et elle est dans le
+meme fichier que les trois qui l'enfreignent. Donc la tranchee « `LN` reste »
+n'a pas a etre introduite : **elle a deja un precedent interne**, et `LN
+abgelehnt` n'aura rien a changer lors de la pose. C'est aussi la mesure qui dit
+que l'intrus est bien `JP`/`DW` et non mon `(LN)` : trois clefs inventent, une
+garde, zero entree explicite n'existe pour `JP` ou `DW` comme sigles.
+
 **DEUX RESERVES QUI APPARTIENNENT A L09**, et qui ne retardent rien : la
 question du sigle ci-dessus, et le tutoiement de `LN fehlt` si la maison veut un
 jour unifier le registre des cloches. Aucune des deux n'a ete aggravee
 aujourd'hui.
+
+**DENOUEMENT (16.10, avant le train 1) — LE SIGLE EST TRANCHE : `LN` RESTE.**
+L09 n'a pas attendu le train 2, et n'a pas tranche par preference : par lecture
+du dictionnaire. J'ai verifie la mesure, et c'est la verification qui compte
+ici, parce que **la facon evidente de la lire est fausse**. `ttFor(l,"LN")` rend
+`"LN"` dans les cinq langues — mais `ttFor(l,"JP")` rend `"JP"` et
+`ttFor(l,"DW")` rend `"DW"`, dans les cinq langues aussi : c'est le **repli
+d'identite**, une clef inconnue se rend elle-meme. Qui lirait la preuve par
+`ttFor` seul « confirmerait » du meme coup DW et JP, qui n'existent nulle part.
+En cherchant l'entree EXPLICITE (`hasOwnProperty` sur `i18n.auto.js`, occurrence
+dans `i18n.js`) :
+
+```
+LN  5/5 · RE 5/5 · ANR 5/5     sigle allemand ecrit a la main comme sa propre traduction
+KW  5/5                        localise : Sem. / Week / Hafta / Tydz. / Săpt.
+JP  0/5 · DW 0/5 · PoW 0/5     AUCUNE entree, nulle part
+```
+
+La regle est donc **posee dans le fichier**, pas deduite : un sigle de TYPE DE
+DOCUMENT reste, une abreviation de CALENDRIER prend sa forme locale. `(LN)` est
+confirme pour une raison inscrite. **Et ca renverse la couture du point 1** :
+l'intrus n'est pas mon `(LN)`, c'est **`Brak DW`** — le seul endroit de tout le
+dictionnaire ou ce document porte un sigle localise, vivant dans une seule
+chaine, la composite de `"LN fehlt"`. Je n'y touche pas et je ne le reclame pas :
+`src/modules/ln/**` est le perimetre de L09, et ce serait un changement de
+chaine EXISTANTE vue par un ouvrier, pas une pose de dette. S'il aligne un jour
+`"LN fehlt"` sur sa propre regle, ma glose devient redondante plutot que
+contradictoire.
+
+**LE BLOC EST POSE.** Train 1, tete `bb0d0ef3e` : les **dix cases sont
+identiques a ce bloc**, verifiees une a une contre la tete fondue. Les deux
+cloches de `hooks.js` parlent desormais polonais de bout en bout — titre ET
+corps. Au meme endroit, les trois clefs R20 du §5.1 sont a 5/5, et le banc
+`agenten-axe-r18-a8` que mon retrait de temoin laissait a 52/55 sur ma branche
+seule est **vert sur la tete fondue** : 28 fichiers, 218 mesures, zero rouge,
+sans que personne ait touche a quoi que ce soit — exactement ce que le §5.1
+annoncait.
+
+### 5.2quater n°437 ET QUATRE VOISINES — CINQ REFUS QUI PARLAIENT COMME DES
+SUCCES (route par la coordination, train 1, mon perimetre)
+
+`src/modules/lohn/components/LohnBereich.jsx`. Trouvees par L13 (lecture a la
+main) et confirmees par L09 (outil borne) ; **leurs cinq numeros de ligne etaient
+ceux d'un blob anterieur au mien** (`74e653e10`, 2362 lignes, contre `a31d3e69a`,
+2688 lignes — 326 lignes d'ecart), et la coordination les a re-mesurees sur ma
+tete avant de me les donner. J'ai re-mesure a mon tour : les cinq formes et le
+blob concordent.
+
+**CE QUE LE DEFAUT EST, mesure avant de corriger et NON repris de l'enonce.** La
+porte est `toast(msg, type)` et le type vaut **« ok » par defaut**
+(`src/legacy/App.jsx:1209`) : un echec qui omet son type est annonce comme une
+reussite. Pour trois des cinq, le succes et l'echec du MEME bouton sont ecrits a
+une ligne d'intervalle.
+
+**L'EFFET EST TRIPLE**, et le troisieme je l'avais d'abord nie a tort — voir la
+correction nommee juste apres :
+
+| effet | avant (type non nomme → `"ok"` par defaut) | apres (`"err"`) |
+| --- | --- | --- |
+| duree a l'ecran (`TOAST_MS`) | **2 600 ms** (`ok`) | **9 000 ms** (`err`) |
+| couleur de fond (`src/styles.js:173`) | fond neutre `rgba(19,26,38,.92)` | **rouge `C.red` #A2332F** |
+| type lisible (`data-typ`, `className`) | `ok` | `err` |
+
+Un export echoue disparaissait donc en 2,6 s **et dans la couleur d'une
+confirmation** — les deux a la fois.
+
+**PRECISION DU MECANISME (L01) : un appel sans type n'entre pas « sans type ».**
+`toast` est declare `useCallback((msg, type = "ok") => …)` : la valeur par
+defaut est posee **des l'entree**, donc la classe est toujours `"toast ok"` et
+jamais `"toast undefined"`. **Et `.toast.ok` n'a AUCUNE regle** dans le gabarit
+(`grep -c 'toast\.ok' src/styles.js` = 0) : « ok » n'est pas un style, c'est
+l'absence de style, d'ou le fond nu de la l.1307 dans la table ci-dessus. Le
+refus n'etait donc pas muet sur son type — **il affirmait le type du succes.**
+
+**CORRECTION DE MA PROPRE MESURE, ET C'EST LA PLUS INSTRUCTIVE DE MON LOT.**
+J'avais ecrit ici, et porte a la coordination, que **la couleur n'existait pas,
+que rien n'etait peint du tout**, sur la foi d'un `grep toast src/index.css
+src/App.css` = 0 et d'un `index.html` qui ne lie qu'une feuille de fontes.
+**C'etait faux.** La feuille de style de cette maison **n'est pas un `.css`** :
+c'est un **gabarit JavaScript**, `src/styles.js`, importe par
+`src/legacy/App.jsx:15` (`import { C, css, FONT_STACK } from "../styles.js"`).
+Les quatre `.css` du depot (`docs/handbuch/academy.css`, `public/fonts/inter.css`,
+`src/App.css`, `src/index.css`) ne touchent pas l'application. La regle est a
+`src/styles.js:173` :
+
+```
+.toast.warn{background:C.amber}.toast.err{background:C.red}
+```
+
+**Trouvee par L13.** Verifiee par moi, et verifiee jusqu'au bout plutot que
+jusqu'au premier resultat : `src/styles.js:1307` **redefinit**
+`.toast{background:rgba(19,26,38,.92)}` plus loin dans la cascade, ce dont on
+pourrait conclure que la l.173 est morte. **Elle ne l'est pas** — `.toast.err`
+porte deux classes (specificite 0,2,0), `.toast` seul une (0,1,0), et **la
+specificite bat l'ordre**. Le rouge tient. En revanche c'est bien la l.1307 qui
+donne le fond du toast SANS type : entre le `.toast{…}` de la l.172 et celui de
+la l.1307, a specificite egale, **le dernier gagne** — d'ou
+`rgba(19,26,38,.92)` dans la table ci-dessus et non `C.shell` (#0C1826).
+
+**ET L'ENUMERATION COMPLETE, parce que deux `grep` differents ont donne deux
+reponses et qu'aucun des deux ne repondait a la question.** Le gabarit porte
+**QUATRE** blocs `.toast{` — l.172, l.1307, **l.5505** (dans la requete media
+mobile, indentee, donc invisible a un `grep '^\.toast{'`) et l.7276. Mais le
+nombre de blocs n'est pas la question : **la question est quelles lignes posent
+un fond sur un selecteur de toast**, et la reponse est anchor-independante et
+complete :
+
+```
+$ grep -n '\.toast' src/styles.js | grep background
+  172  .toast{background:${C.shell};…}
+  173  .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+ 1307  .toast{background:rgba(19,26,38,.92);…}
+```
+
+**TROIS lignes, et pas une de plus.** Les l.5505 (`width`, `text-align`) et
+l.7276 (`border-radius`, `box-shadow`) ne posent aucun fond, donc elles ne
+changent rien au resultat. **Mais c'est la bonne facon de le savoir** : compter
+les blocs depend de l'ancre et de l'indentation, chercher la propriete ne depend
+de rien. **Troisieme forme du meme defaut dans la meme heure, sur le meme
+sujet** : la premiere fois mon instrument ne pouvait pas trouver la regle
+(`--include=*.css`), la deuxieme il repondait a une question plus etroite qu'il
+n'y paraissait (`'^\.toast{'` manque la l.5505). **La parade n'est pas un
+meilleur motif, c'est de chercher la PROPRIETE qui decide plutot que les
+endroits ou elle pourrait etre.**
+
+**LA LECON EST SUR L'INSTRUMENT, et elle est de L13** : « un `grep` vide ne
+prouve rien tant qu'on n'a pas montre qu'il aurait trouve quelque chose s'il y
+en avait. » Mon `--include=*.css` ne POUVAIT pas trouver la regle, et j'ai lu
+son silence comme une absence. C'est la meme faute que celle du matin — `ttFor`
+qui rend sa propre clef et ressemble a une confirmation — **dans sa forme la
+plus pure : un instrument qui ne pouvait pas repondre oui.** Et c'est ma propre
+lecon sur l'ordre des gestes prise par l'autre bout : j'ai cherche a VERIFIER
+un enonce qu'on me donnait, au lieu de chercher d'abord **ou vit la chose**.
+
+**Le correctif, lui, ne change pas d'un caractere** : `, "err"` declenche les
+trois effets a la fois, et c'est pourquoi la correction du diagnostic
+n'entraine aucune reprise du code.
+
+**LE GESTE : un `, "err"` et rien d'autre.** Zero clef neuve, zero dictionnaire,
+zero fichier d'un autre lot. L'idiome de la maison etait **deja deux fois dans ce
+meme fichier** (l.830 et l.1708). Lignes finales, apres pose :
+
+```
+ 981   } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }   (PDF)
+1008   } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }   (Excel)
+1727   } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }   (PDF)
+1981   toast && toast(tt("Kondition nicht gespeichert"), "err");         (setKonfig)
+2143   toast && toast(String((e && e.message) || e), "err");             (vmaRegelSetzen) = n°437
+```
+
+Les numeros n'ont pas bouge : le geste n'ajoute aucune ligne.
+
+**LA l.1981 ETAIT A MOITIE A MON CREDIT ET A MOITIE NON FINIE.** Les deux lots
+avaient cite `toast("Konditionen nicht gespeichert — die Regel bleibt, wie sie
+war.")` ; chez moi cette phrase ne vit plus que **dans un commentaire** (l.1975),
+remplacee au §5.2bis par `tt("Kondition nicht gespeichert")`, clef existante en
+cinq langues. **Mais le geste n'avait pas change de type** : le toast restait
+neutre. Une correction reussie qui laisse le defaut en place — je ne la compte
+pas comme une faute, je la compte comme **non finie**, et elle l'est maintenant.
+
+**LE BANC MESURE LA FORME, PAS LES CINQ LITTERAUX**
+(`src/__tests__/bugs947/l12/n437-ein-fehler-spricht-nicht-wie-ein-erfolg.test.js`).
+Le banc de la maison qui recense n°437 cherche la chaine
+`toast(String(e.message || e));` ; ma ligne ecrivait `String((e && e.message) || e)`
+— **l'orthographe defensive du meme geste** — et passait. Formule de L13 : « un
+banc qui interdit un litteral laisse passer l'orthographe la plus prudente du
+meme defaut ; celui qui ecrit vite se fait prendre, celui qui ecrit
+soigneusement passe — l'inverse de ce qu'un banc doit faire. » Mon banc lit donc
+**l'arbre de syntaxe** (`@babel/parser`, greffon jsx) : **tout `toast(...)` qui
+vit dans un `catch` doit porter son type**, quelle que soit la facon de
+l'ecrire, **et ce type doit etre un de ceux que `TOAST_MS` connait** — un mot
+invente retomberait sur la duree `ok` et rendrait la correction muette. Une
+clause ① verifie en plus que le banc n'a pas perdu son objet (au moins cinq
+toasts de catch trouves), pour qu'un compte tombe a zero ne se lise jamais comme
+une reparation.
+
+**ROUGE SUR LE CODE DE L'AVANT**, avec les cinq lignes nommees : `981, 1008,
+1727, 1981, 2143`. Vert apres. Lint 0 sur les quatre dossiers.
+
+**ET LA MAISON AVAIT DEJA ECRIT CETTE DOCTRINE — je ne l'ai trouvee qu'APRES
+avoir argumente, et c'est l'ordre inverse du bon.**
+`src/modules/unterkunft/__tests__/agenten-konf2-S98-die-warnung-erreicht-den-mann-der-drueckt.test.js`,
+clause ⑤ « LE ROUGE repariert[1]+[2] : **un avertissement vit plus longtemps
+qu'un succes** » :
+
+```js
+expect(ok,   "le succes garde ses 2,6 s — il ne demande rien a personne").toBe(2600);
+expect(warn, "cinq nuits de conflit ne se lisent pas en 2,6 s").toBeGreaterThan(ok * 2);
+expect(err,  "un refus se lit ET se note").toBeGreaterThanOrEqual(warn);
+expect(APP,  "le minuteur lit la table, il ne code plus 2600 en dur")
+  .toContain("TOAST_MS[type]||TOAST_MS.ok");
+```
+
+**Un banc nomme de la maison mesure les trois durees et dit que la duree n'est
+plus la meme pour tous.** La maison avait donc deja decide que **c'est la duree
+qui porte le message**, et non une couleur qui n'existe pas. Mon argument n'est
+pas seulement plus solide que celui de l'enonce : **c'est celui que la maison a
+ecrit**, et aucune des trois sessions de la chaine (moi comprise) ne l'avait
+cherche. **La lecon est sur l'ordre des gestes, pas sur le resultat : la regle
+avait un temoin nomme, et il suffisait de le chercher avant d'argumenter.**
 
 ### 5.3 Une moitie de S164-7
 

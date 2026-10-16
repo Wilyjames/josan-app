@@ -978,7 +978,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       exportSpur("pdf", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "pdf", mk),
         mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
       toast && toast(tt("PDF exportiert"));
-    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+    } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
   const excel = async () => {
     try {
@@ -1005,7 +1005,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       exportSpur("excel", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "xlsx", mk),
         mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
       toast && toast(tt("Excel exportiert"));
-    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+    } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
   return (
@@ -1724,7 +1724,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
         zeitraum: periodenKey(anker, periode),
         zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { toast });
       toast && toast(tt("PDF exportiert"));
-    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+    } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
   const zielMin = verlauf.zielStundenWoche * 60;
 
@@ -1978,7 +1978,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       // d'ailleurs plus juste ici : `setKonfig` enregistre UN champ a la fois
       // (une case, le choix d'arrondi, les Ziel-Wochenstunden). Que la regle
       // d'avant reste intacte n'a pas besoin d'etre dit : rien n'a ete ecrit.
-      toast && toast(tt("Kondition nicht gespeichert"));
+      toast && toast(tt("Kondition nicht gespeichert"), "err");
       return false;
     }
     for (const [k, v] of Object.entries(patch || {}))
@@ -2140,7 +2140,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       setVmaEntwurf(null);
       toast && toast(tt("VMA-Regel gespeichert"));
     } catch (e) {
-      toast && toast(String((e && e.message) || e));
+      toast && toast(String((e && e.message) || e), "err");
     }
   };
 
