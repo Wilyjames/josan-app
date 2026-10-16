@@ -261,6 +261,54 @@ const _roh = {
     const gleicherRuf = ruf && alt.find((e) => e && e.clientRequestId === ruf);
     if (gleicherRuf) return gleicherRuf;
     if (ruf) ein.clientRequestId = ruf;
+    // ============================================================
+    //  16.10.2026 · BUGS-947 — LE REJEU DE L'APPELANT QUI NE FRAPPE AUCUNE
+    //  CLEF. Faux vert nomme par L15 : le registre declare cette porte VERTE
+    //  sur DOUBLE CLICK en citant le verrou de la Freigabe
+    //  (`if (sperre) throw new Error(sperre)`) — or ce verrou rend LA MEME
+    //  chose aux deux clics, il ne distingue pas un rejeu d'une saisie. La
+    //  vraie garde est celle du dessus, et `didem-13` ⑦ MESURE sa limite :
+    //  « sans clef d'emetteur, deux saisies font encore 8 heures ». Les deux
+    //  ecrans de la maison frappent bien leur clef, mais la porte est publique
+    //  et la paie ne peut pas dependre de la politesse de l'appelant.
+    //
+    //  POURQUOI SEULEMENT QUAND IL N'Y A PAS DE CLEF, et c'est le point :
+    //  `didem-13` ⑥ exige l'inverse pour un appelant qui en frappe une —
+    //  « un homme peut faire deux creneaux de bureau le meme jour …
+    //  deux envois = deux clefs = deux lignes » — et il le mesure avec un
+    //  contenu IDENTIQUE (meme 08:00-12:00, meme notiz, deux clefs). Une
+    //  garde de contenu posee sur TOUS les appelants refuserait donc une
+    //  saisie LEGITIME et casserait cette garantie-la. Quand l'emetteur
+    //  frappe sa clef, il prend l'identite du geste a sa charge : deux clefs
+    //  valent deux gestes, et on ne le contredit pas. Quand il n'en frappe
+    //  aucune, il ne nous donne RIEN pour reconnaitre son geste : le seul
+    //  indice qui reste est le contenu, dans une fenetre courte.
+    //
+    //  EGALITE DE CONTENU, ENTIERE : meme homme, meme jour, memes heures
+    //  nettes, memes bornes, meme notiz, meme source. Un seul champ qui
+    //  differe est une saisie differente et passe. La fenetre est d'UNE
+    //  MINUTE, comparee sur des INSTANTS absolus (`Date.parse`), donc le
+    //  verdict ne depend d'aucun fuseau. Une ligne jetee a la corbeille ne
+    //  bloque rien : la ressaisir est une decision, pas un rejeu.
+    //  Et comme la garde du dessus, elle REND la ligne deja ecrite — sans
+    //  erreur a l'appelant, sans seconde ligne, sans seconde trace.
+    // ============================================================
+    if (!ruf) {
+      const jetztMs = Date.parse(ein.ts);
+      const wie = (x) => String(x == null ? "" : x).trim();
+      const gleicherInhalt = Number.isFinite(jetztMs) && alt.find((e) => {
+        if (!e || e.geloescht) return false;
+        if (e.clientRequestId) return false;
+        const dann = Date.parse(e.ts);
+        if (!Number.isFinite(dann) || Math.abs(jetztMs - dann) > 60000) return false;
+        return e.maId === maId && e.datum === datum
+          && +e.stunden === net
+          && wie(e.von) === wie(von) && wie(e.bis) === wie(bis)
+          && wie(e.notiz) === wie(notiz)
+          && (e.quelle == null ? null : e.quelle) === (quelle == null ? null : quelle);
+      });
+      if (gleicherInhalt) return gleicherInhalt;
+    }
     await sSet(BUERO_KEY, [...alt, ein]);
     await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: ein.akteur,
       ref: `${maId}|${datum}`, details: { stunden: net, notiz } });
