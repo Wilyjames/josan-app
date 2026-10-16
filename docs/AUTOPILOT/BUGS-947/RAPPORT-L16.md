@@ -165,7 +165,7 @@ deux lots differents (section E.4).
 | 41 | Champs Verbrauch / Preis impossibles a vider | **VIVANT** | Quatre sites, inchanges : `legacy/App.jsx:12377` et `:18895` (`verbrauch:+e.target.value||8`), `:12381` et `:18899` (`preis:+e.target.value||2`). Test `A#41` compte deux occurrences de chaque | `legacy/App.jsx` (`FuelSec`, `Stammdaten`) → **L01** |
 | 42 | Libelle de periode « Dez–Jan 2026 » | **VIVANT** | `lib/dates.js` (`quartalLabel`) : la branche « deux mois » rend `` `${ml(f[0],f[1])}–${ml(l[0],l[1])} ${l[1]}` `` — **seule l'annee de FIN** est posee. Test `A#42` : une periode 21.12.2026 → 10.01.2027 rend un libelle qui contient `2027` et **pas** `2026` | `lib/dates.js` (`quartalLabel`) → **L04** |
 | 43 | Retour de `addWeek` peu fiable | **VIVANT** | `legacy/App.jsx:2619-2627` : `let created=false;` … `setData(d=>{ … created=true; … });` … `return created?"ok":"existiert";` — l'affectation est toujours **dans l'updater React**, qui ne tourne pas au moment du `return`. L'appelant (l.7757) affiche alors « Woche existiert schon » a tort. Test `A#43` (texte cite) | `legacy/App.jsx:2614` (`addWeek`) → **L01** |
-| 44 | Dates decalees d'un jour a l'ouest de l'UTC | **VIVANT, mais pas la ou je l'avais adresse** — voir E.4 | `lib/dates.js:164` : `revDate` fait toujours `new Date(x)` — minuit UTC pour un `AAAA-MM-JJ`. Memes sites : `buildAbsences` (`lib/woche.js:1142`), anniversaires (`legacy/App.jsx:6350-6353`), `addWeek` (`:2614`), `excelDate`. **Mais `revDate` NE DOIT PAS changer**, et ce n'est pas mon avis : L04 a pose la correction, l'a mesuree et l'a retiree — `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin` ⑧ et `agenten-zeit-datumsautoritaet` ⑫ **rouges**, « un jour nu doit rester un instant stable ». Le refus est ecrit au-dessus de `revDate`. Le defaut vit donc **aux sites d'appel** qui font parler cet instant comme un jour de calendrier, et le remede est celui que L04 prescrit : `berlinTag` / `berlinTageDiff`. Mon test `A#44` n'accuse donc plus rien : c'est le **temoin du contrat de l'etalon**, et il doit rester vert | **sites d'appel** (104 appels de `revDate` hors bancs) : `legacy/App.jsx:2614`/`:6350`/`:7766` → **L01** ; `lib/woche.js:1140` → **L04**. `lib/dates.js:164` : **ne pas toucher** |
+| 44 | Dates decalees d'un jour a l'ouest de l'UTC | **VIVANT, mais pas la ou je l'avais adresse** — voir E.4 | `lib/dates.js:164` : `revDate` fait toujours `new Date(x)` — minuit UTC pour un `AAAA-MM-JJ`. Memes sites : `buildAbsences` (`lib/woche.js:1142`), anniversaires (`legacy/App.jsx:6350-6353`), `addWeek` (`:2614`), `excelDate`. **Mais `revDate` ne peut pas changer sans une decision de la maison**, et ce n'est pas mon avis : L04 a pose **ma** forme (minuit a Berlin par `berlinInstant`), l'a mesuree et l'a retiree. Elle rend bien un instant stable sous trois fuseaux, et elle satisfait `wortlaut-541-k14…` ⑥ ; mais `wortlaut-541-k12…` ⑧ epingle **la valeur litterale** `2026-10-12T00:00:00.000Z` et la refuse, sous Berlin comme ailleurs — un marqueur pose expres « pour que le prochain qui voudra reparer `revDate` trouve le refus ecrit » (E.7 ③). Le refus est ecrit au-dessus de `revDate`. Le defaut vit donc **aux sites d'appel** qui font parler cet instant comme un jour de calendrier, et le remede est celui que L04 prescrit : `berlinTag` / `berlinTageDiff`. Mon test `A#44` n'accuse donc plus rien : c'est le **temoin du contrat de l'etalon**, et il doit rester vert | **sites d'appel** (104 appels de `revDate` hors bancs) : `legacy/App.jsx:2614`/`:6350`/`:7766` → **L01** ; `lib/woche.js:1140` → **L04**. `lib/dates.js:164` : **ne pas toucher** |
 | 55 | Fenetre Krankmeldung bloquee sur « Wird gesendet … » | **CORRIGE** | `legacy/App.jsx:21945` : `await onSubmit(...)` puis, sur la ligne suivante, `sendetRef.current=false; setBusy(false);` — avec le commentaire « un verrou qui ne se rouvre jamais est une seconde panne ». *Residu, hors du defaut nomme : il n'y a pas de `try/finally`, donc un `onSubmit` qui REJETTE laisse encore `busy` a vrai* | — |
 | 56 | Corrections de km manuelles attachees a la mauvaise ligne | **VIVANT** | `legacy/App.jsx:12349` et `:12360` et `:12385` : la cle est toujours `i+"_"+e.name` — **index positionnel** + nom. Apres l'ajout ou la suppression d'un service, la correction passe sur un autre service du meme employe ou disparait. Le correctif demande (`tag_block_nom`) n'est pas fait | `legacy/App.jsx:12320` (`FuelSec`) → **L01** |
 
@@ -769,8 +769,36 @@ exactement cela** — `revDate` rendant minuit **a Berlin** — et il a mesure :
   citais moi-meme — porte **deux** exigences, et la premiere est **litterale** :
   `expect(revDate("2026-10-12").toISOString()).toBe("2026-10-12T00:00:00.000Z")`.
   Il n'epingle pas « un instant stable », il epingle **minuit UTC, valeur
-  exacte**. La seconde exigence (le meme instant sous trois fuseaux) est
-  satisfaite par la proposition ; **la premiere ne peut pas l'etre.**
+  exacte**. La seconde exigence (le meme instant sous trois fuseaux —
+  Berlin / UTC / Auckland, l.155-163) est satisfaite par la proposition ;
+  **la premiere ne peut pas l'etre.** Verifie dans le texte du banc sur
+  `origin/bugs947/l04-lib-donnees`, l.151-164.
+
+**Et la mesure refaite, en direct, distingue DEUX formes — ce que son premier
+refus melangeait.** L04 a rejoue tout `src/lib/__tests__` sous
+`TZ=Europe/Berlin` pour chacune :
+
+| Forme | Rouges ajoutes | Lesquels |
+|---|---|---|
+| **A** — un jour nu lu a minuit **LOCAL** (ce que la maison avait deja essaye) | **2** | `wortlaut-541-k12…` ⑧ **et** `wortlaut-541-k14-die-latenten-paare-zaehlen-berliner-tage.test.js` ⑥ |
+| **B** — un jour nu lu a minuit **A BERLIN** par `berlinInstant` (**ma** proposition) | **1** | `k12` ⑧ seul — **`k14` ⑥ passe** |
+
+`k14` ⑥ (« le MEME INSTANT rend le meme compte sous tous les fuseaux, etalon
+n°252 ») passe parce que la forme B rend bien un instant stable :
+`revDate("2026-03-30")` = `2026-03-29T22:00:00.000Z` sous Berlin, sous UTC et
+sous Los Angeles. **Ma forme est donc strictement meilleure que celle qui avait
+ete refusee** : elle satisfait un des deux etalons qui avaient parle. Le refus
+ne tient plus que sur **une assertion d'un banc**, et elle echoue **sous
+Berlin**, pas seulement hors fuseau.
+
+**Une correction qui vaut pour mon propre rapport.** Ma premiere version de
+cette section citait, sur la parole de L04, un banc
+`agenten-zeit-datumsautoritaet.test.js` « ⑫ ». **Ce fichier n'a aucun test
+numerote** — 34 `it()`, pas un chiffre cercle. La reference etait fausse, L04 l'a
+trouvee en allant chercher la mesure pour moi et l'a corrigee dans `dates.js`
+(`d44f64572`) ; je la corrige ici. La paire reelle est `k12` ⑧ et `k14` ⑥, et je
+l'ai verifiee dans le texte des deux fichiers plutot que sur parole — ce que
+j'aurais du faire la premiere fois.
 
 **Je retire mon regret.** Le refus ne tient pas a l'absence d'outil : il tient a
 un etalon qui fixe la valeur. Et le commentaire de ce banc dit qu'il est la
@@ -778,13 +806,26 @@ un etalon qui fixe la valeur. Et le commentaire de ce banc dit qu'il est la
 L04 ecrit : « je suis ce prochain, et le refus etait ecrit ».
 
 **Ce qui reste a trancher, et ce n'est ni a lui ni a moi** : faire rendre a
-`revDate` minuit a Berlin **defait un etalon**. C'est tenable — *stable* est ce
+`revDate` minuit a Berlin **defait un etalon** — et c'est desormais une decision
+d'**une ligne**, puisqu'un seul banc s'y oppose. C'est tenable — *stable* est ce
 que l'etalon voulait dire — mais cela se decide en le sachant, et le banc ⑧
-doit alors etre retourne et son commentaire reecrit. Sinon, le remede est au
+doit alors etre retourne et son commentaire reecrit. Si elle la prend, **une ligne de plus part avec elle, et elle n'est pas chez
+moi** : `wortlaut-541-k12…` ⑧ est a retourner et son commentaire a reecrire,
+chez **L04**. Je l'inscris ici parce que c'est ma dimension qui le declenche et
+que personne d'autre ne tient les deux bouts.
+
+Sinon, le remede est au
 **site d'appel** (`berlinTag`, `berlinTageDiff`, `isoJahr`, `isoWeek`), ce que
 L04 a deja fait dans `heuteIso`, `heuteMonat`, `dokument/leser.js` et
 `dokument/suche.js`, et ce que L01 a prepare dans
-`lib/bugs947/wochenGeld.js#tagVon`. Nous y sommes arrives separement : ma ligne
+`lib/bugs947/wochenGeld.js#tagVon`. Deux faits mesures qui s'y ajoutent, et qui
+rendent cette voie plus solide qu'au moment de mon rapport : `berlinInstant` /
+`berlinTeile` ne sont plus seulement poses mais **adoptes**
+(`modules/material/logic.js` les importe, huit fois, et ses lecteurs prives ont
+disparu) ; et `isoWeek` **lisait le jour local** — entree « 2026-03-30 », Berlin
+KW 14, UTC KW 14, **Los Angeles KW 13** — ce que L04 a repare en passant par
+`berlinTag` (`9e3ac31a3`). Ce dernier n'etait dans aucune de mes 122 lignes :
+c'est le meme mecanisme que mon defaut 44, trouve par un autre. Nous y sommes arrives separement : ma ligne
 44 dit « le defaut ne meurt pas, il change d'adresse — 104 appels hors bancs »,
 sa prescription dit la meme chose.
 
