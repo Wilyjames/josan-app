@@ -148,6 +148,33 @@ export function kwVonIso(iso) {
   return { kw, jahr, schluessel: `${jahr}-KW${String(kw).padStart(2, "0")}` };
 }
 
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S155-5 / S155-6 — LA SEMAINE ENTIÈRE, EN JOURS.
+//
+//  La clôture documentaire d'une semaine se décidait sur la couverture
+//  AFFICHÉE : les attentes coupées à `von..bis` (les deux bornes de l'écran)
+//  contre les dossiers déjà passés par les filtres de la file. Fermer la
+//  semaine sur un sous-ensemble, c'est fermer sur ce qu'on a sous les yeux.
+//  La clôture a donc besoin des JOURS de la semaine ISO, du lundi au
+//  dimanche, indépendamment de ce que l'écran montre.
+//
+//  Le lundi se trouve par la règle ISO (`(getDay()+6)%7` = 0 le lundi), la
+//  même que `isoJahrVonTag` emploie juste au-dessus — jamais une seconde.
+// ------------------------------------------------------------
+/** `{ von, bis }` — lundi et dimanche, en jours ISO, de la semaine du jour
+ *  donné. Un jour illisible rend `null` : aucune semaine n'est désignée. */
+export function kwSpanne(iso) {
+  const d = tagAusIso(iso);
+  if (!d) return null;
+  const montag = new Date(d.getTime());
+  montag.setHours(12, 0, 0, 0);
+  montag.setDate(montag.getDate() - ((montag.getDay() + 6) % 7));
+  const sonntag = new Date(montag.getTime());
+  sonntag.setDate(sonntag.getDate() + 6);
+  const tag = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+  return { von: tag(montag), bis: tag(sonntag) };
+}
+
 export function monatVonIso(iso) {
   const m = ISO_TAG.exec(txt(iso));
   return m ? `${m[1]}-${m[2]}` : null;

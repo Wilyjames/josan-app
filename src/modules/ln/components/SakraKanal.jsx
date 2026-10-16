@@ -42,14 +42,24 @@ export default function SakraKanal({ data, mich, toast }) {
     setZiele((z) => z.some((x) => (x.id || x.name) === (m.id || m.name)) ? z
       : [...z, { id: m.id || null, name: m.name }]);
   };
+  // 16.10.2026 (BUGS-947 S157-6) — LE TEXTE TAPE NE S'EFFACE PLUS AVANT QUE
+  // LE MESSAGE SOIT PARTI. Le champ etait vide des le premier instant, puis
+  // l'envoi echouait (hors ligne, porte fermee) : la phrase ecrite a la main
+  // etait perdue et personne ne le disait. Le vidage se fait maintenant apres
+  // la reponse de la porte, et un echec rend la phrase a son auteur.
   const senden = async () => {
     const t = txt.trim();
     if (!t) return;
+    try {
+      await kanal.senden(t, {
+        ...(ziele.length ? { an: ziele.length === 1 ? ziele[0] : ziele } : {}),
+        ...(anBaustelle ? { baustelleRef: { baustelle: anBaustelle } } : {}),
+      });
+    } catch (err) {
+      toast && toast(String((err && err.message) || err), "err");
+      return;
+    }
     setTxt("");
-    await kanal.senden(t, {
-      ...(ziele.length ? { an: ziele.length === 1 ? ziele[0] : ziele } : {}),
-      ...(anBaustelle ? { baustelleRef: { baustelle: anBaustelle } } : {}),
-    });
     toast && toast(ziele.length
       ? tt("Nachricht an") + " " + ziele.map((z) => z.name).join(", ") + " " + tt("gesendet")
       : tt("Nachricht an den Sakra-Kanal gesendet"));

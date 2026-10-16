@@ -149,6 +149,22 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const dokumente = dokQ.data || null;
   const liste = useMemo(() => lnManagementListe(week, lnState, sd, dokumente),
     [week, lnState, sd, dokumente]);
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S154-4 — « TOUTES LES SEMAINES » N'EN VOYAIT QU'UNE.
+  //
+  //  `LnPruefPanel` reçoit `alleWochen` et s'en sert pour le
+  //  Mehrerlöspotenzial du §8.1 — « ce qui a été fait et qu'aucun LN ne
+  //  couvre ». L'écran lui passait `mgmt.liste`, c'est-à-dire la SEULE semaine
+  //  affichée : une Schicht réussie de la semaine d'avant, couverte par un LN
+  //  de la semaine d'après, se comptait comme non couverte, et l'inverse. Le
+  //  panneau annonçait donc un potentiel de recette calculé sur sept jours.
+  //
+  //  La liste de toutes les semaines connues se bâtit par la MÊME fonction,
+  //  une semaine après l'autre — aucune seconde règle.
+  // ------------------------------------------------------------
+  const alleWochenListe = useMemo(
+    () => ((data && data.weeks) || []).flatMap((w) => lnManagementListe(w, lnState, sd, dokumente)),
+    [data, lnState, sd, dokumente]);
   // P4-Korr : file par Baustellenbox (1 LN sur un Leistungszeitraum von→bis).
   const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd, dokumente),
     [week, lnState, sd, dokumente]);
@@ -1190,6 +1206,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
 
     return {
       liste,
+      // S154-4 : toutes les semaines, pour le Mehrerlöspotenzial du §8.1.
+      alleWochenListe,
       arbeit: arbeitsliste(liste),
       pruef: pruefliste(liste),
       bilanz: mgmtBilanz(liste),
@@ -1221,8 +1239,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
       rechnungAnrZuordnen,
       rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen,
     };
+    // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le
+    // panneau du §8.1 lit pour le Mehrerlöspotenzial.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen]);
+  }, [liste, alleWochenListe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen]);
 }
 
 // ============================================================
