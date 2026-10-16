@@ -23,6 +23,7 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 | Demande de L06 (S178-2, cote appelant) | 1 |
 | Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) — **corrige par derivation, `3cc9efb8b` ; vert 23/23, rouge 1/23 sur la base** |
 | Rouge prealable **trouve par moi**, hors perimetre | 1 (`agenten-bauD-glocke-brett-chat-fragen`, prouve rouge sur la base) |
+| **Rouge SUR MA TETE, trouve par moi, et qui n'est pas reparable chez moi** | 1 (`src/__tests__/i18n.coverage.test.js`, **5 cas**) — vert sur la base, **rouge chez moi**, **vert a la fusion** avec `f7d435573`. Mes six chaines allemandes neuves sont dans `App.jsx` ; leur moitie dictionnaire est dans `src/i18n.auto.js`, genere et hors perimetre, et la consigne m'interdit d'ajouter des cles i18n. **Ce banc etait invisible a mon rayon derive** : il trouve `App.jsx` en arpentant les repertoires, pas en le citant. Section dediee plus bas |
 
 **Resultat.** 109 defauts nommes **CORRIGES**, annexe R1-25 **CORRIGEE**, les deux
 defauts de L10 et la demande de L06 **CORRIGES**, le rouge prealable **repare chez
@@ -1072,6 +1073,100 @@ Rien de tout ceci n'est a moi a trancher. Les deux seules choses utiles :
 
 ---
 
+## LE TROU DE MON RAYON DERIVE — LES ARPENTEURS, ET LE ROUGE QU'ILS CACHAIENT (16.10)
+
+Ce matin j'ai ecrit que le rayon d'un lot se **derive** de ce qui lit son code, et
+jamais du voisinage de repertoire. C'etait juste, et ma derivation etait
+**incomplete** — d'une facon que le chiffre « 343/343 » ne pouvait pas trahir,
+parce que le chiffre est exact pour ce qu'il mesure.
+
+### Comment je l'ai trouve
+
+Pas par une relecture de ma methode : en **verifiant une ligne d'un relais**. Un
+message de coordination mentionnait « la clef des Ist-Zeiten parle cinq langues ».
+Je suis alle voir si c'etait MA chaine — celle du `title=` que j'ai pose a
+`App.jsx:6462`. C'est la mienne. Et en mesurant, j'ai trouve ceci :
+
+```
+src/__tests__/i18n.coverage.test.js
+  sur la base e551f9635                                 VERT  10/10
+  sur ma tete 7a5305bcc                                 ROUGE  5 / 10  (un cas par langue)
+  sur la fusion f7d435573 + ma tete (c5 et r08 resolus) VERT  10/10
+```
+
+Motif : `Demo laden — bestehende Planung ersetzen?: expected { …(13105) } to have
+property "Demo laden — bestehende Planung ersetzen?"`.
+
+**Vert sur la base, rouge chez moi, vert a la fusion : c'est MON rouge, il est
+reel, et il se dissout a la fusion — mesure, pas espere.**
+
+### La cause, et pourquoi ce n'est pas reparable chez moi
+
+Mes six chaines allemandes neuves vivent dans `App.jsx`. Leur moitie
+**dictionnaire** vit dans `src/i18n.auto.js`, qui est **genere**
+(`scripts/complete-i18n.cjs`) et **hors de mon perimetre** — et la consigne
+m'interdit par ailleurs d'ajouter des cles i18n. Le banc, lui, exige que toute
+chaine visible soit traduite dans les cinq langues. Ma tete, **seule**, ne peut
+donc pas etre verte sur ce banc : la moitie qui le verdit n'est pas a moi.
+
+C'est la raison pour laquelle mon routage i18n etait la bonne reponse, et la
+mesure le confirme a posteriori : les six chaines sont **traduites dans les cinq
+langues** sur la tete d'integration (cinq par `183644205`, la sixieme par
+`f7d435573`), et la fusion rend 10/10.
+
+### Le trou, nomme pour que les autres lots ne le reproduisent pas
+
+`i18n.coverage.test.js` **ne cite pas** `legacy/App.jsx`. Il l'atteint en
+**arpentant les repertoires** (`fs.readdirSync`, l.109). Mon rayon etait derive
+d'un `grep -rln "legacy/App.jsx"` : **il ne peut pas, par construction, voir un
+instrument qui trouve mon fichier en marchant.** Un grep de SYMBOLES ne l'attrape
+pas davantage — ce banc ne nomme aucun symbole de mon lot.
+
+Mesure du trou :
+
+```
+grep -rlE "readdirSync|globSync|fast-glob|from \"glob\"|import\.meta\.glob" \
+  --include="*.test.js" --include="*.test.jsx" --include="*.test.mjs" src scripts
+  → 118 bancs arpentent les sources
+  dont 25 etaient deja dans mes 343 (ils citent aussi App.jsx)
+  → 93 etaient INVISIBLES a mon rayon cite
+```
+
+**Je les ai joues, tous les 93** :
+
+```
+npx vitest run $(les 93) --maxWorkers=1
+  Test Files  1 failed | 91 passed | 1 skipped (93)
+       Tests  5 failed | 1399 passed | 1 skipped (1405)
+    Duration  672.72s
+```
+
+Le seul fichier rouge est `i18n.coverage`, et ses cinq cas sont ceux ci-dessus. Le
+fichier saute est `src/__tests__/lauf4/banc-ankertabelle.test.js`, un
+`describe.skipIf(!AN)` avec `AN = process.env.K2_ANKER === "1"` : il saute **aussi
+sur la base**, mesure, donc il n'est pas a moi. Les quatre autres bancs de la
+famille i18n (`doublons`, `logik`, `material-antraege`, `i18n-tardif`) et
+`seiten-abdeckung` sont verts chez moi : 5 fichiers, 57 cas.
+
+### Ce que ca change pour la consigne de rayon du train 2
+
+La consigne qu'on m'a rapportee est « les deux greps, imports ET symboles,
+l'union ». **Il lui manque un troisieme terme : les arpenteurs.** Ni un grep
+d'import ni un grep de symbole ne les trouve ; il faut les deriver d'un grep sur
+les OUTILS de lecture (`readdirSync`, `globSync`, `fast-glob`, `import.meta.glob`)
+et jouer l'union des trois. Chez moi, le troisieme terme vaut 93 fichiers et
+1405 cas — et il cachait le seul rouge reel de ma tete.
+
+### Et ce que ca change pour « cette tete est bonne a fondre »
+
+Une condition que je n'avais pas donnee ce matin, parce que je ne la connaissais
+pas : **ma tete fondue sur un arbre qui ne porte PAS le dictionnaire est rouge sur
+`i18n.coverage`.** Avec `f7d435573`, elle est verte, mesure faite. Donc : bonne a
+fondre **avec cette tete-la, ou avec une qui porte les six chaines**, et pas sur
+un arbre qui ne les a pas.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
@@ -1086,7 +1181,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 | `src/__tests__/agenten-r22-…:66` | tranche `upd` par son ancienne signature non-async | j'ai prouve que le corps porte toujours `mitarbeiter_geaendert`, `logEreignis`, `adresseAktualisieren`, `schreibFehlerText` |
 | `src/__tests__/bugs947/l16/l16-vivants.test.js:274` | a retirer ou inverser | garde le defaut que je viens de reparer |
 | `src/lib/format.js` | `parseHM` : la regex accepte `25:99` et `08:00xyz` | la vraie borne est dans `src/lib/bugs947/zeit.js` (`istHM`), que `App.jsx` appelle desormais ; la fonction partagee reste a corriger chez elle |
-| `src/i18n.js` (lot L02) | une cle neuve : `"Der Plan hat sich geändert — bitte erneut versuchen."` | je n'ajoute aucune cle i18n (consigne) ; `tt()` retombe sur sa cle, donc le texte s'affiche en allemand en attendant |
+| ~~`src/i18n.js` (lot L02)~~ → **`src/i18n.auto.js`** | **PLUS RIEN A ROUTER — FAIT** : `"Der Plan hat sich geändert — bitte erneut versuchen."` est traduite **dans les cinq langues** depuis `183644205` (« L arbre fondu des seize, ses generateurs rejoues et ses dettes payees »). **Et j'avais nomme le mauvais fichier** : les traductions ne vivent pas dans `src/i18n.js`, qui le dit lui-meme a sa l.2713 (« Les cinq traductions vivent dans `i18n.auto.js`, PAS ici »), mais dans `src/i18n.auto.js`, genere par `scripts/complete-i18n.cjs` | mesure : `grep -cF '"<la chaine>":'` dans `origin/bugs947/integration:src/i18n.auto.js` → **5** |
 | `src/modules/material/hooks.js:56`, `src/modules/material/repository.js:2275` | **a verifier par L06 seulement si** sa garde lit le role en 2e argument | les deux relais ne passent que le premier argument (section 1) |
 | `src/lib/dates.js:59` (L04) | `revDate` : lire un `AAAA-MM-JJ` comme un jour **LOCAL** | minuit UTC fait glisser la date d'un jour a l'ouest de l'UTC (defaut 44). La regle est ecrite et jouee dans `src/lib/bugs947/wochenGeld.js` (`tagVon`) : elle peut y etre remontee telle quelle |
 | `src/lib/lohn.js:752` (L03) | `||` → `??` sur `istToleranz` et `urlaubTage` | un 0 voulu est remplace par le defaut (A.2/L192-193) |
@@ -1094,7 +1189,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 | `src/lib/woche.js:1250` + `src/lib/plan*` (L04) | la clef des Hinweise doit cesser d'etre `${wi}_${bi}` | defaut 5 / X5 : un cote seul perd les notes deja ecrites ; il faut une migration |
 | `src/components/MaSearch.jsx` | ajouter `weekTag: w.tag` (4e site du repli `z.wi`) **et** corriger `e.tag*86400000` l.46 | le 4e site du defaut ne peut etre repare que la ; l'arithmetique en millisecondes casse au changement d'heure |
 | `src/lib/__tests__/b3-qualis-ungelesen-garde.test.js` | l'entree `ecrivain-racine` epingle `nachher` | ancre de texte sur une ligne corrigee |
-| `src/i18n.js` (lot L02) | **quatre textes allemands neufs** : « Demo laden — bestehende Planung ersetzen? », « Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten. », « Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben. », « OK, Demo laden » | je n'ajoute aucune cle i18n (consigne) ; `tt()` retombe sur sa cle, donc l'allemand s'affiche en attendant |
+| ~~`src/i18n.js` (lot L02)~~ → **`src/i18n.auto.js`** | **PLUS RIEN A ROUTER — FAIT, les quatre** : « Demo laden — bestehende Planung ersetzen? », « Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten. », « Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben. », « OK, Demo laden » — **les quatre dans les cinq langues**, depuis `183644205` | meme mesure, **5** pour chacune. Et une cinquieme que je n'avais jamais reclamee, « Monat abgeschlossen — keine Änderung möglich », etait **deja traduite sur la base** : elle n'a jamais eu besoin de routage |
 | la regle `seesAntrag` / `sees`, ecrite **deux fois** | de-dupliquer : une seule autorite | les deux copies divergeaient sur l'exclusion de `lohn` ; j'ai aligne le site de `App.jsx`, la de-duplication n'est pas dans mon perimetre |
 | `src/components/StammdatenZugriff.jsx` (**a creer**) | la section ZUGRIFF absente, et le PIN master fige a 2026 | T5 / X8 : une section ne tient pas sur une ligne. Dans un composant neuf, `App.jsx` ne porte qu'une ligne d'appel — un remplacement, pas une insertion |
 
@@ -1506,13 +1601,32 @@ ils partagent un site ou une racine.
 
 ```
 git fetch origin && git checkout bugs947/l01-legacy-appjsx && npm ci
-TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 48 fichiers, 390 verts
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 49 fichiers, 400 verts
 npx eslint src/legacy/App.jsx src/lib/bugs947 src/__tests__/bugs947/l01    # zero
 npx vite build                                                            # passe
 wc -l src/legacy/App.jsx                                                  # 22050
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 318  318
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 320  320
+```
+
+Et les deux rayons, qu'il faut jouer **tous les deux** — c'est la lecon de la
+section « LE TROU DE MON RAYON DERIVE » :
+
+```
+# rayon CITE : ce qui nomme mon fichier
+grep -rln "legacy/App.jsx" --include="*.test.js" --include="*.test.jsx" \
+     --include="*.test.mjs" src scripts            # 343 fichiers
+npx vitest run $(les 343) --maxWorkers=1           # 343/343, 4930/4930 verts
+
+# rayon ARPENTEUR : ce qui trouve mon fichier en marchant, et qu'aucun
+# grep de chemin ni de symbole n'attrape
+grep -rlE "readdirSync|globSync|fast-glob|from \"glob\"|import\.meta\.glob" \
+     --include="*.test.js" --include="*.test.jsx" --include="*.test.mjs" src scripts
+                                                   # 118, dont 93 hors des 343
+npx vitest run $(les 93) --maxWorkers=1
+  # 91 verts, 1 saute (base aussi), et 1 ROUGE : i18n.coverage, 5 cas
+  # — mon rouge, reel, et vert a la fusion. Section dediee plus haut.
 ```
 
 Je n'ai **pas** lance la suite complete (consigne). J'ai en revanche joue, a chaque
-geste, **les bancs hors perimetre qui nomment les noms que je touchais** — la
-derniere fois, neuf fichiers, 140 cas verts.
+geste, **les bancs hors perimetre qui nomment les noms que je touchais**, puis les
+deux rayons en entier.
