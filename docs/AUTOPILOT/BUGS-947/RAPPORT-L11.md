@@ -665,3 +665,96 @@ confirmations empilent encore deux lignes.
 
 Verifie aussi : le banc du lot L09 (`src/modules/bestaetigung`, 325 mesures)
 reste **vert** — ma signature n'a rien casse chez l'appelant.
+
+---
+
+## 16.10.2026, 14h40 — MON BANC A ETE ROUGE PAR SON PROPRE POIDS
+
+Un timeout de 20 s sur `QUESTIONS-COORDINATION-16-10.test.js`, dans l'arbre
+fondu. Diagnostique par L09, qui a **replique mon outil verbatim dans son bac a
+sable, valide la replique 10/10 sur mes propres cas unitaires avant de mesurer
+quoi que ce soit**, et n'a touche ni a mon banc, ni a mon plafond, ni a
+`--testTimeout` : « un plafond de banc ne monte pas ».
+
+**La reponse mesuree n'a pas bouge d'un cheveu** : son balayage sans limite de
+temps rend **0 identifiant non-ASCII** sur 571 fichiers. Le rouge ne disait
+rien contre la mesure ; il disait que l'instrument n'avait plus le temps de la
+rendre.
+
+### La cause, et elle est a moi
+
+`regexMoeglich()` faisait `out.replace(/\s+$/, "")` — une **copie de tout le
+code deja accumule, a chaque « / » rencontre**. Cout quadratique. Sa table de
+doublement, que j'ai rejouee :
+
+| lignes | Kio | ms |
+|---|---|---|
+| 192 | 4 | 6 |
+| 384 | 8 | 12 |
+| 768 | 15 | 42 |
+| 1536 | 31 | 161 |
+| 3072 | 61 | 646 |
+
+Le temps QUADRUPLE quand la taille double ; et le temoin du meme volume
+(51 Kio) **sans aucun « / »** coute 5 ms. C'est la densite de « / » qui paie,
+pas le volume.
+
+Et ce qui a fait sortir le rouge n'est pas un changement de mon code : **le
+perimetre que je balaye a triple pendant la campagne** — 177 fichiers a la
+base, 571 sur la tete fondue, dont 394 bancs des seize lots. Mon propre banc
+balaye `src/__tests__/bugs947`, donc les bancs de tout le monde : chaque banc
+ajoute par un lot rallongeait ma mesure. **Le franchissement est collectif, la
+faute est a mon instrument.**
+
+### Le remede, nomme par L09 et pose ici
+
+« Garder le dernier caractere non-blanc dans une variable au lieu de rescanner
+`out` ». Pose sous la forme d'une **queue bornee de 24 caracteres** (le plus
+long mot-clef en fait 6, et il faut au moins un caractere avant lui pour que
+`\b` juge juste), tenue **apres retrait des blancs de fin** — exactement ce que
+`out.replace(/\s+$/, "")` rendait, pour que le verdict ne change pas quand
+vingt espaces precedent un « / ».
+
+**Le plafond n'a PAS ete monte.** Ce banc est precisement celui qui interdit
+cela ailleurs.
+
+### Mesures
+
+| | ancien | neuf |
+|---|---|---|
+| `TeamleiterBereich.jsx` (106 Kio), le plus lourd de la maison | **7 501 ms** | **26 ms** |
+| les 193 fichiers de mon perimetre local | **28,4 s** | **0,49 s** |
+| le banc entier (`tests`) | 15,5 s | **0,83 s** |
+
+**Et la sortie est IDENTIQUE octet pour octet sur les 193 fichiers** — verifie
+un par un, ancien contre neuf, avant de garder le correctif. Une correction de
+cout qui changerait une reponse ne serait pas une correction.
+
+Honnetete sur le compromis : sur un fichier a tres faible densite de « / », la
+forme neuve est marginalement plus lente (2 ms contre 4 ms sur 11 Kio), parce
+qu'elle fait un petit travail a chaque caractere au lieu d'un gros travail a
+chaque « / ». C'est 289 fois plus rapide sur le pire cas reel, et c'est le pire
+cas qui decide.
+
+### Deux garde-fous neufs, et les deux mordent
+
+1. **Source** : le juge `regexMoeglich` ne doit plus mentionner l'accumulateur.
+2. **Cout** : `TeamleiterBereich.jsx` doit se lire en moins de 2 s — plafond
+   pose tres large (77 fois le cout mesure, pour qu'une machine lente reste
+   loin dessous) et qui attrape quand meme le defaut par 3,7.
+
+Preuve : la forme fautive reinjectee fait rougir **les deux**, plus le balayage
+lui-meme (36 s). Le banc passe de 20 a 22 mesures.
+
+### Ce que j'en retiens, et c'est la phrase de L09
+
+> « Mon `kontrollen.test.js` ancre un NUMERO DE LIGNE et rougit quand une
+> correction DEPLACE. Le temoin du n°437 ancre une ORTHOGRAPHE et se taira
+> quand une correction SOIGNE. La loi de L10 : un banc qui compte une FORME
+> rougit sur une correction reussie. Et maintenant un TEMPS : le plafond de L11
+> contre 571 fichiers. **Quatre formes, une seule erreur : mesurer l'adresse
+> d'une preuve au lieu de la preuve.** »
+
+Le mien est le seul des quatre dont l'adresse se deplace **sans que personne ne
+touche au code mesure**. C'est pour cela qu'il empirait tout seul, et c'est
+pour cela qu'il devait etre corrige dans le train 1 et pas dans le suivant.
