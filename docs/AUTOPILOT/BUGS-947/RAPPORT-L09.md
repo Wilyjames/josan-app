@@ -379,7 +379,130 @@ les LOW restants, comme demandé.
 
 ---
 
-## ⑫ INTERDITS RESPECTÉS
+## ⑫ GATE SWEEP · CLOSED MONTH — LES QUATRE PORTES QUI NE SONT PLUS REGARDÉES
+
+La coordination a mesuré que la garde « aucune porte ne PERD un contrôle déjà vert »
+échoue sur quatre portes, toutes à moi. **Le verrou du mois clos est intact sur les
+quatre** ; ce qui est perdu, c'est la SURVEILLANCE — le balayage ne les juge plus
+concernées, et leur verdict passe de `gruen` à `ohne`. Voici, porte par porte, ce que
+j'ai changé et la ligne qui prouve que la garde tient.
+
+`src/diagnose/gate-sweep.json` **n'a pas été touché** : une mémoire qui s'aligne sur la
+faute ne garde plus rien.
+
+### Comment le balayage décide — mesuré, pas supposé
+
+`scripts/v10/gardes/gate-sweep.mjs:992` :
+`k["CLOSED MONTH"] = … monatWo ? gruen("", monatWo) : (geduldet ? ohne("M3") : (stoff ? rot("M1") : ohne("M2")))`.
+Le vert vient de `monatWo` — un appel qui matche `IDIOM.monat` (ligne 101 : `istGeschlossen(`,
+`monatGeschlossen(`, `monats?(Tor|Wache|Sperre)…`, `abschlussRepository.fuerMonat|list(`)
+**dans le corps RÉSOLU de la porte**. Et `korpusVon` (ligne 365) ne résout les fonctions
+d'appui du module que depuis le corps de la porte elle-même (`fassade`), **un seul saut**,
+et **six au maximum** : `scripts/v10/gardes/gate-sweep.mjs:413` —
+`if (geholt >= 6) break;`.
+
+Les quatre verdicts sont `ohne` avec le motif **M2** (« Das Tor schreibt weder Datum noch
+Monat noch Betrag ») et non `rot` **M1** : la porte n'est pas accusée de manquer son
+verrou, elle est déclarée hors sujet. Les dix autres contrôles de chacune des quatre
+restent exactement ce qu'ils étaient.
+
+Vérifié sur un arbre de travail détaché à `origin/bugs947/base` : les quatre y sont
+`gruen`, et la ligne de preuve citée est bien celle que la coordination rapporte.
+
+### ① `lnManagementRepository.ablehnen` — le verrou est DANS le corps, et il n'a pas bougé
+
+**Ce n'est pas un saut de trop : c'est le plafond de six.** La ligne du verrou est restée
+telle quelle, dans le corps de la porte, identique à la base :
+
+```
+src/modules/ln/managementRepository.js:491
+    const zuAblehnen = await lnMonatVerriegelt(String(datum || "").slice(0, 7));
+```
+
+et `lnMonatVerriegelt` est inchangée elle aussi — `managementRepository.js:205` :
+`const zu = await abschlussRepository.istGeschlossen(m);`.
+
+Ce qui a changé : **R1-8** m'a fait ajouter `lnIdFuer` (résoudre l'uuid du LN, sans quoi
+`rpcPruefen` sautait toujours `ln_pruefen`), et `ablehnen` l'appelle. Mesuré, les six
+fonctions d'appui que le balayage tire du corps de cette porte étaient, sur la base :
+`tablesAktiv`, `schonSo`, `setRec`, `logEreignis`, `rpcPruefen`, **`lnMonatVerriegelt`** —
+la sixième, donc la dernière admise. Elles sont aujourd'hui : `tablesAktiv`, `schonSo`,
+`setRec`, `logEreignis`, **`lnIdFuer`**, `rpcPruefen` — et `lnMonatVerriegelt`, septième
+par l'ordre de la source, tombe derrière `if (geholt >= 6) break`.
+
+**La garde tient** : elle est à une ligne du corps de la porte, sans aucune résolution à
+faire. Elle est en plus exercée en rouge ET en vert par
+`src/__tests__/bugs947/l09/S159-managementRepository.test.js` et par
+`src/__tests__/agenten-szenario-99-monat-geschlossen-ueberall.test.js` (banc de la base).
+
+### ② `rechnungRepository.ablehnen` — un saut de trop (S161-1)
+
+La chaîne, aujourd'hui, en trois lignes :
+
+```
+src/modules/ln/rechnungRepository.js:247   const zuAb = await rechnungKeyVerriegelt(key);
+src/modules/ln/rechnungRepository.js:115   return tag ? rechnungMonatVerriegelt(tag) : null;
+src/modules/ln/rechnungRepository.js:85    try { zu = !!(await abschlussRepository.istGeschlossen(m)); }
+```
+
+Sur la base, le corps appelait `rechnungMonatVerriegelt(…)` **directement**, donc un seul
+saut suffisait pour atteindre `istGeschlossen` : vert. S161-1 a inséré
+`rechnungKeyVerriegelt` entre les deux, parce que le mois d'une clé doit se lire par
+`montagVonWeekTag` et non par une regex maison qui prenait l'année du dimanche (`29.12-04.01.27`
+demandait « 2027-12 »). Le balayage suit un saut, pas deux.
+
+**La garde tient**, et elle est plus stricte qu'avant : un refus dans un décembre clos est
+désormais refusé, ce qu'il n'était pas. Mesurée dans les deux sens par
+`src/__tests__/bugs947/l09/S154-2-S156-S157-S160-S161-ln.test.js` (« décembre 2025 clos
+refuse le refus d'un Vorschlag de cette semaine », rouge sur le code d'avant).
+
+### ③ `zeitbefundRepository.abwesenheitEintragen` — un saut de trop (S206-8)
+
+```
+src/modules/zeitbefund/repository.js:516   await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
+src/modules/zeitbefund/repository.js:202     await abschlussWachePruefen(await abschlussKontext({ tag: t, rolle, grund, betrifftGeld }));
+src/modules/zeitbefund/repository.js:152   try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+```
+
+Sur la base, le corps appelait `abschlussKontext({ tag: v, … })` directement : un saut,
+vert. S206-8 a inséré `abschlussWacheZeitraum`, parce que ces deux portes écrivent sur une
+PÉRIODE et ne jugeaient que son premier jour — une absence du 28.09 au 03.10 entrait
+entière alors qu'octobre était clos.
+
+**La garde tient, et elle couvre strictement plus** : elle s'applique maintenant à CHAQUE
+mois traversé. Mesurée dans les deux sens par
+`src/__tests__/bugs947/l09/S205-S206-S207-zeitbefund.test.js` (« octobre clos refuse une
+absence du 28.09 au 03.10 », rouge sur le code d'avant ; et « septembre seul, ouvert,
+laisse passer la même absence », qui prouve que le refus vient bien du mois).
+
+### ④ `zeitbefundRepository.abwesenheitZuruecknehmen` — même cause, même chaîne
+
+```
+src/modules/zeitbefund/repository.js:1134  await abschlussWacheZeitraum({ von: weg.von, bis: weg.bis || weg.von, rolle, grund });
+```
+puis les mêmes lignes 202 et 152 que ci-dessus.
+
+**La garde tient** et couvre toute la période de l'Antrag reprise. Mesurée par les deux
+cas voisins du même banc (« la reprise est jugée sur toute la période, elle aussi » et
+« sans mois clos, cette même reprise passe : le refus venait du mois »).
+
+### Ce que je n'ai PAS fait, et pourquoi
+
+Je n'ai pas remis de mot dans le corps des portes pour que le balayage les voie à nouveau.
+Un appel ajouté qui ne change aucun comportement, posé pour satisfaire un motif, est
+exactement le faux vert que ce bloc existe pour attraper — et les trois fonctions d'appui
+ont chacune leur raison (une seule règle de calendrier pour S161-1, un verrou par mois
+traversé pour S206-8). Pour `ablehnen`, il n'y a même rien à déplacer : le verrou est
+déjà dans son corps, et seul un plafond de l'instrument l'empêche d'être lu.
+
+Le remède côté instrument est routé à L15 : `korpusVon` sait déjà suivre une façade d'une
+ligne jusqu'à son implémentation ; il doit apprendre à suivre une fonction d'appui de la
+même façon — et, pour `ablehnen`, à ne pas laisser un plafond de six décider qu'un verrou
+écrit noir sur blanc n'existe pas.
+
+---
+
+## ⑬ INTERDITS RESPECTÉS
 
 Aucun déploiement, aucun `wrangler`, aucun `npm run test:db`, aucun script d'écriture
 ou de remise à zéro (`scripts/db-apply*`, `production-factory-reset`, `scripts/v10/*`),
