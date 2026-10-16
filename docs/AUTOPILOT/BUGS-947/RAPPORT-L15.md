@@ -1962,6 +1962,10 @@ commit ne peut jamais se fermer.
 | `199e01bc5` | Je retire mon correctif : deux bancs qui FONT TOURNER la porte mesurent le contraire de mon critere |
 | `1eb4bb1a5` | Un empilement ecrit `[...(x || [])]` n est plus invisible : deux portes cessent de se declarer remplacantes |
 | `1dc9b3fef` | Un registre ABSENT se lisait « aucune regression » : la comparaison devient audible |
+| `9c9410b6b` | Le recensement que personne n avait fait : 171 verts que le banc contredit |
+| `ab10cd6ce` | Une garde d existence devant une suppression DURE est bien une garde de second clic : huit cellules, pas six |
+| `957749152` | La date ne datait rien : les 171 se partagent par le TEXTE, et un constat du rejeu se ferme |
+| `13db180d3` | Un vert de droit ne se fonde plus sur une garde dont la porte est exclue : cinq faux verts |
 
 ```
 git push -u origin bugs947/l15-gardes-droits
