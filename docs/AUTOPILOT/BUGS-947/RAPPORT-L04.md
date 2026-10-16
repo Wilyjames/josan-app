@@ -388,6 +388,38 @@ vrai avant de repondre.
 | Et ce banc est-il un hasard ? | **Non, c'est un marqueur de refus pose expres.** Son propre commentaire le dit : « Le n°278 et l'etalon n°252 tiennent a cette lecture : on la mesure ici, **pour que le prochain qui voudra "reparer" revDate trouve le refus ecrit.** » Je suis ce prochain, et le refus etait ecrit. |
 | Collateral mesure | Sous `TZ=UTC` et `TZ=America/Los_Angeles`, la proposition fait quatre rouges sur ces deux fichiers au lieu de trois. **Les trois autres sont PRE-EXISTANTS** : mesure sur `origin/bugs947/base` intact, memes noms, meme compte (3 echecs / 39 verts sous UTC comme sous LA). Le quatrieme, ⑧, est le seul que la proposition ajoute — et c'est le marqueur. |
 
+### CORRECTION DU 16.10.2026 — ma note portait un MAUVAIS NOM DE BANC, et la mesure refaite donne raison a L16 sur un point
+
+La fenetre de bureau a demande que je redonne a L16 « les noms des deux bancs qui rougissent ».
+En allant les chercher pour les lui envoyer, j'ai trouve que **ma propre note dans `dates.js`
+nommait `agenten-zeit-datumsautoritaet.test.js` « ⑫ » — or ce fichier n'a AUCUN test numerote.**
+La reference etait fausse. Je l'ai donc rejouee entierement, sur tout `src/lib/__tests__` sous
+`TZ=Europe/Berlin`, et pour CHACUNE des deux formes que la correction peut prendre. Base de
+comparaison : mon code commite rend **1 rouge** (le `quartalLabel` deja route).
+
+| Forme | Rouges | Les bancs ajoutes |
+|---|---|---|
+| **A — jour nu a MINUIT LOCAL** (ce que la maison avait essaye) | 3 | `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin.test.js` ⑧ « CE QUI NE CHANGE PAS — un jour nu reste l'instant stable que les deux etalons exigent » **et** `wortlaut-541-k14-die-latenten-paare-zaehlen-berliner-tage.test.js` ⑥ « LES JOURS RESTANTS — le MEME INSTANT rend le meme compte sous tous les fuseaux (etalon n°252) ». **Ce sont bien « deux etalons d'une meme voix ».** |
+| **B — jour nu a MINUIT A BERLIN**, par `berlinInstant` (ce que L16 propose) | 2 | **k12 ⑧ seul. K14 ⑥ PASSE** — son exigence est precisement l'instant stable, et la forme B la satisfait. |
+
+**Ce que cette correction change, et il faut le dire net : la forme B est strictement meilleure
+que celle que la maison avait refusee, et L16 a raison de la distinguer.** Elle satisfait un des
+deux etalons qui avaient parle. Le refus ne tient plus que sur **UNE assertion d'UN banc** :
+
+```js
+expect(revDate("2026-10-12").toISOString()).toBe("2026-10-12T00:00:00.000Z")
+```
+
+L'etalon n'y epingle pas « un instant stable » — il epingle **minuit UTC, valeur litterale**. La
+seconde assertion de ce meme ⑧ (le meme instant sous trois fuseaux) est satisfaite par la forme B.
+
+**Mon verdict reste REJETE, parce qu'un lot ne leve pas un marqueur d'etalon** — son commentaire
+dit mot pour mot qu'il est la « pour que le prochain qui voudra "reparer" `revDate` trouve le
+refus ecrit ». **Mais ce n'est plus un refus de conception, c'est une decision d'une ligne, et
+elle appartient a la maison.** Si elle la prend, `k12 ⑧` est a retourner avec, et son commentaire
+a reecrire. Note corrigee dans `dates.js` au-dessus de `revDate`, avec les deux formes et les
+noms exacts.
+
 **Donc : `A#44` reste REJETE, et le motif est maintenant plus fort qu'il ne l'etait.** Ce n'est
 plus « la maison a deja essaye autre chose », c'est « j'ai essaye EXACTEMENT ce que L16 propose,
 et l'etalon le refuse dans la zone de la maison elle-meme ». **Si la fenetre de bureau veut
