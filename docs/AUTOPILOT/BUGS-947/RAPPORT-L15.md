@@ -991,16 +991,37 @@ plancher ③  ohne  >= 1546  ->  1552   PASSE (marge 6)
 **Il passe, et aucune descente de plancher n est necessaire** ; ③ echoue pour le
 drehbuch perime, pas pour le plancher.
 
-**LE PIEGE, parce qu il m a eu et qu il aura le suivant** : j avais d abord
-annonce « marge 3 » en lisant le `gruen` du **REGISTRE** (672 portes × 11
-controles = **7392** cases), alors que la clause compte `PRUEF` (**5654**).
-**Deux populations differentes.** Elles donnent par **coincidence** le meme
-`gruen` — 4043 des deux cotes — mais leurs `ohne` valent **3290** et **1552**.
-Donc quiconque verifie mon chiffre sur `ohne` croira qu une des deux mesures est
-cassee. **Deux nombres egaux ne sont pas le meme nombre**, et un plancher doit
-se jouer sur la population de sa clause, pas sur celle qui lui ressemble. (Trouve
-par L16, qui avait fait la meme substitution de son cote ; la mesure ci-dessus
-est rejouee a la source.)
+**LE PIEGE, parce qu il m a eu et qu il aura le suivant — et il a DEUX
+etages.**
+
+**① Deux populations, et le meme `gruen` par coincidence.** J avais annonce
+« marge 3 » en lisant le `gruen` du **REGISTRE** (672 portes × 11 controles =
+**7392** cases), alors que la clause compte `PRUEF` (**5654**). Elles donnent le
+meme `gruen` — 4043 des deux cotes — mais leurs `ohne` valent **3290** et
+**1552**. Donc quiconque verifie mon chiffre sur `ohne` croira qu une des deux
+mesures est cassee. **Deux nombres egaux ne sont pas le meme nombre**, et un
+plancher se joue sur la population de SA clause.
+
+**② Et la population se deplace sous le chiffre.** `PRUEF` grandit avec l arbre,
+donc `gruen` aussi :
+
+```
+arbre simule (ma branche + b326c6b93)   PRUEF 5653 · gruen 4042 · ohne 1552 · rot 59
+tete reelle  9889895da                  PRUEF 5654 · gruen 4043 · ohne 1552 · rot 59
+```
+
+**Un geste de plus, un vert de plus.** Mon 4042 n etait donc **pas** un chiffre
+faux : il etait juste **pour son arbre**, et les deux marges passent (2 et 3).
+L enonce exact de ma faute n est donc pas « j ai remplace un chiffre juste par un
+chiffre juste pris au mauvais endroit », c est : **j avais deux chiffres justes
+pour deux arbres differents, et je les ai traites comme deux candidats pour le
+meme nombre** — en allant chercher l arbitre dans une troisieme population.
+**Un `PRUEF.gruen` sans son arbre ne vaut pas plus qu un nombre sans son
+critere.**
+
+(Les deux etages ont ete trouves par L16, qui avait fait la meme substitution de
+son cote avant de la rectifier ; les mesures ci-dessus sont rejouees a la
+source.)
 
 **Un lot qui crie au loup sans rectifier coute plus qu il ne rapporte** — et un
 chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
