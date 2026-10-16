@@ -1087,3 +1087,103 @@ pour un lecteur local, le refus du MOIS CLOS compté pour une garde de SECOND CL
 passer `abrechnungSetzen` ⑦ à `rot` D1 — **est le sien, et elle le pose elle-même après la
 fusion**. Je n'ai touché ni le balayage ni le registre. Ce qui est écrit ici est la garde
 que son verdict réclamait, pas le verdict.
+
+---
+
+## ⑲ VERDICT DE LA SUITE · `n210` — TÉMOIN RETOURNÉ, ET L ACTION N ÉTAIT PAS LA MIENNE
+
+Item reçu sur l'arbre fusionné (`0531d6c8f`) : « `ln_entfernt` n'est pas du vocabulaire
+commun », avec un remède relayé — « ta nouvelle action doit entrer au vocabulaire `k1676`
+avec ses cinq langues ».
+
+**Verdict : TÉMOIN À RETOURNER.** Et le remède relayé ne s'applique pas, pour deux raisons
+mesurées avant de toucher quoi que ce soit :
+
+1. **L'action n'est pas de moi, et elle n'est pas neuve.**
+   `git log -S"ln_entfernt" origin/bugs947/base..HEAD -- src/` rend **zéro commit**. Le nom
+   existe depuis avant la campagne (`src/modules/verlauf/aktionen.js:585`,
+   « Leistungsnachweis entfernt », et `src/modules/ln/management.js:983` avec son icône 🗑 et
+   sa couleur). Ce qui est neuf, c'est **l'APPEL** : `src/legacy/App.jsx` l'émet désormais
+   depuis le chemin `if(!st)` (ligne 14457 de l'arbre fusionné), qui effaçait `lnState`
+   **sans une ligne de Verlauf**. C'est une réparation de **L01**, commit `7c26c831a`, dans
+   `src/legacy/App.jsx` — hors de mon périmètre, et je n'y ai pas touché.
+2. **Rien n'est à ajouter à un vocabulaire : tout y est déjà.** Le libellé est traduit
+   **cinq fois** dans `src/i18n.auto.js` (et zéro fois dans `src/i18n.js`, où il m'est de
+   toute façon interdit d'écrire — territoire de L02). Les cinq langues sont donc couvertes
+   sans qu'une clé bouge.
+
+Ce qui était périmé — pas faux, périmé — c'est la liste à trois écrite en dur dans le témoin,
+`src/modules/ln/__tests__/n210-…test.js` (mon périmètre) : le legacy journalise maintenant
+une **quatrième** décision.
+
+**CE QUE LA NOUVELLE FORME GARDE — et elle en garde plus qu'avant**, puisque la consigne
+interdit une mise à vide :
+* l'exigence **aval** est inchangée (chaque action de la liste doit avoir un libellé lisible
+  **et** une icône) et `ln_entfernt` y entre, donc le `it.each` le mesure maintenant :
+  **le banc passe de 15 à 16 tests** ;
+* l'exigence **amont** est inchangée (tout ce que le legacy émet doit être **dans** la
+  liste — une action inventée échoue toujours) ;
+* la contre-preuve reste (`ln_zzz_inexistant` retombe sur son identifiant) ;
+* le plancher `>= 4` **reste un plancher** et n'est pas relevé au nombre d'appels du jour :
+  il mesure « le legacy journalise ses décisions », pas « il en a exactement cinq ». Un
+  compte exact rougirait à la prochaine décision tracée sans rien prouver de plus.
+
+**MESURE, le banc joué AVANT et APRÈS sur le legacy FUSIONNÉ** (worktree détaché, le
+`App.jsx` de `0531d6c8f` copié dedans — je n'écris pas dans le fichier de L01) :
+* **avant : 1 rouge / 14 verts**, et c'est exactement le message du verdict
+  (`ln_entfernt n est pas du vocabulaire commun`, ligne 136) ;
+* **après : 16/16**.
+Et sur **ma** branche, dont le legacy ne porte pas encore la ligne de L01 : **16/16** aussi
+— le témoin n'EXIGE pas que l'appel existe, il exige que ce qui est émis soit nommé. Lint
+zéro.
+
+---
+
+## ⑳ `n436` — TÉMOIN RETOURNÉ, FORME DE L07, ET UN BANC QUE JE N AVAIS JAMAIS JOUÉ
+
+Item routé par la fenêtre : « le témoin se retourne chez lui avec le fix prêt de L07
+(`rejects.toThrow` + le magasin non écrit), **crédité à L07**. La garantie d'origine reste
+mot pour mot. »
+
+**Le témoin est `src/modules/dateien/__tests__/n436-der-tankbeleg-verschwand-ohne-papierkorb.test.js`,
+test « une écriture refusée ne se tait plus : elle remonte à l'écran ».**
+
+### Ce que la mesure a appris, et qui n'est pas confortable
+
+Ce témoin était **rouge sur MA branche**, pas seulement sur l'arbre fusionné — et je ne
+l'avais **jamais joué**, parce qu'il vit dans `src/modules/dateien/**`, hors de mon
+périmètre. C'est mon correctif **S159-6** qui l'a fait tourner : `tankbelegDateiLoeschen`
+journalisait « datei_geloescht » et rendait `ok: true` sur un Beleg introuvable ; elle lève
+maintenant `Beleg nicht gefunden` (`managementRepository.js:1086`).
+
+**La leçon vaut mieux que le correctif** : un périmètre dit où j'ÉCRIS, il ne dit pas
+jusqu'où mes écritures se font SENTIR. Les bancs des modules voisins dont mes portes
+touchent les clés (`dateien`, `kraftstoff`) ne sont pas à moi, mais ils me mesurent. Je les
+ai lancés après coup plutôt qu'avant — et c'est la troisième fois ce jour que le même
+travers se présente, après l'ancien instrument du Gate Sweep et l'arbre de L11.
+
+### Pourquoi c'est un témoin à retourner et non une régression
+
+Le **titre** du témoin demandait déjà exactement ce que mon correctif fait : « une écriture
+refusée ne se tait plus : elle remonte à l'écran ». L'ancienne forme — un `await` nu suivi
+d'une seule assertion sur le magasin — ne mesurait que **la moitié de son propre titre** :
+elle vérifiait le magasin intact, jamais que le refus arrivait à l'écran. Elle passait
+précisément **parce que** la porte se taisait.
+
+**CE QUE LA NOUVELLE FORME GARDE — mot pour mot, et une de plus :**
+* le magasin n'est **pas** écrit : `expect(MEM["state:fuelreq"].belege).toBe("kaputt")`,
+  inchangé, au caractère ;
+* le refus **remonte** : `rejects.toThrow()` — ce que le titre exigeait et que personne ne
+  mesurait.
+La forme est celle **préparée par L07**, et le crédit lui reste : je ne l'ai pas réécrite.
+
+**MESURE, le banc joué avant et après, des deux côtés :**
+* ma branche — **avant : 1 rouge / 9 verts ; après : 10/10** ;
+* l'arbre fusionné `0531d6c8f` (worktree détaché) — **avant : 1 rouge / 9 verts ;
+  après : 10/10**.
+Lint zéro.
+
+**Hors périmètre, et je le nomme** : `src/modules/dateien/__tests__/**` n'est pas dans mes
+trois dossiers. Je l'écris sur l'autorisation explicite de la fenêtre relayée par la
+coordination (« le témoin se retourne chez lui »), et le fichier ne contient qu'un témoin —
+aucune ligne de production d'un autre lot n'est touchée.

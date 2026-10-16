@@ -139,8 +139,25 @@ describe("n°436 · une clé, une file — la porte du LN n'écrase plus le Kraf
     const S = await magasin();
     // Un magasin abîmé (belege absent) : la porte ne prétend rien avoir fait.
     MEM["state:fuelreq"] = { ...S, belege: "kaputt" };
-    await lnManagementRepository.tankbelegDateiLoeschen({
-      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR, grund: "Banc: Datei ersetzt" });
+    // ----------------------------------------------------------
+    //  16.10.2026 · BUGS-947 S159-6 — TÉMOIN RETOURNÉ, FORME DE L07.
+    //
+    //  La garantie d'origine ne bouge pas d'un mot : le magasin n'est PAS
+    //  écrit, et le refus REMONTE au lieu de se taire. Ce qui a changé, c'est
+    //  la porte : `tankbelegDateiLoeschen` journalisait « datei_geloescht » et
+    //  rendait `ok: true` sur un Beleg introuvable (le relevé S159-6). Elle
+    //  lève maintenant « Beleg nicht gefunden » — exactement ce que le TITRE
+    //  de ce témoin exigeait depuis le début.
+    //
+    //  L'ancienne forme `await` nue ne mesurait donc que la moitié de son
+    //  propre titre : elle vérifiait le magasin intact, jamais que le refus
+    //  arrivait à l'écran. La nouvelle en mesure DEUX, pas une de moins :
+    //  le refus remonte (`rejects.toThrow`) ET le magasin reste tel quel.
+    //  La forme est celle préparée par L07 ; le crédit lui revient.
+    // ----------------------------------------------------------
+    await expect(lnManagementRepository.tankbelegDateiLoeschen({
+      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR, grund: "Banc: Datei ersetzt" }))
+      .rejects.toThrow();
     expect(MEM["state:fuelreq"].belege).toBe("kaputt");
   });
 });
