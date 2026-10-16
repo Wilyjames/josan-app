@@ -563,10 +563,17 @@ const kv = {
     // les portes de retour (`monatDerAnfrage`), et le doute ne refuse jamais :
     // une Besonderheit sans Schicht passe.
     await monatsTor(monatDerAnfrage(anfrage));
+    // BUGS-947 S152-8 — LA MAISON POSE L IDENTITE, PAS LE CLIENT. `...anfrage`
+    // venait APRES `id`, `status` et `createdAt` : tout ce que l ecran — ou un
+    // appel direct — envoyait sous ces trois noms les ECRASAIT. Une demande
+    // pouvait donc naitre deja « angenommen », avec un `id` choisi, et un
+    // `createdAt` recule ; or `createdAt` est precisement ce qui designe le
+    // mois d une demande sans Schicht (`monatDerAnfrage`), c est-a-dire le mois
+    // dont la cloture la protege. Les trois passent maintenant APRES l etalement.
     const neu = {
+      ...anfrage,
       id: uid(), status: "eingereicht",
       createdAt: new Date().toISOString(),
-      ...anfrage,
       betragVorschlag: anfrage.betragVorschlag == null ? null : rund2(anfrage.betragVorschlag),
       betragFreigegeben: null,
     };
@@ -863,6 +870,24 @@ const kv = {
     // Il partait sans une ligne au Verlauf ; on relit son montant AVANT de
     // le retirer (n°129 : la suppression nomme son objet).
     const alt = (S.belege || []).find((b) => b.id === belegId && b.direkt && !b.geloescht) || null;
+    // ============================================================
+    //  BUGS-947 S153-2 — LA SORTIE N AVAIT NI GARDE DE MOIS NI OBJET.
+    //
+    //  Trois choses, et la premiere est la plus lourde. ① Aucun `monatsTor` :
+    //  retirer un justificatif changeait `kraftstoffProBaustelle` — les Kosten
+    //  d un chantier, que le Statistiker lit pour la rentabilite — dans un
+    //  mois DEJA ARRETE, sans un mot. Sa porte de retour
+    //  (`tankbelegWiederherstellen`) demandait pourtant le mois depuis le
+    //  04.09 : la corbeille n ouvrait que dans un sens.
+    //  ② Un `belegId` inconnu rendait `{ ok: true }` : l ecran annoncait un
+    //  retrait qui n avait pas eu lieu.
+    //  ③ Et le Verlauf lisait `alt.betrag` / `alt.datum`, deux champs qu un
+    //  Tankbeleg DIRECT ne porte pas — il stocke `belegBetrag` et `von`
+    //  (`tankbelegDirektAnlegen`). Le montant d une piece comptable retiree
+    //  etait donc toujours journalise `null`.
+    // ============================================================
+    if (!alt) throw new Error("Tankbeleg nicht gefunden");
+    await monatsTor(monatAus(alt.von || alt.datum) || String(alt.createdAt || "").slice(0, 7));
     const jetzt = new Date().toISOString();
     // ------------------------------------------------------------
     //  17.09.2026 — LA PIÈCE REVIENT AUSSI AVEC SON CHANTIER.
@@ -891,16 +916,19 @@ const kv = {
             zuordnungPapierkorb: zuordnungKorb }
         : b)) });
     try {
+      // BUGS-947 S153-2 ③ : les noms que la piece porte vraiment.
+      const betragAlt = alt.belegBetrag ?? alt.betrag ?? null;
+      const datumAlt = alt.von || alt.datum || null;
       await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_geloescht", ref: belegId,
-        vorher: alt ? (alt.betrag != null ? String(alt.betrag) : (alt.dateiName || null)) : null,
+        vorher: betragAlt != null ? String(betragAlt) : (alt.dateiName || null),
         nachher: null,
         grund: clean(grund) || undefined,
-        dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
-        details: alt ? { betrag: alt.betrag ?? null, liter: alt.liter ?? null,
-          datum: alt.datum || null, quelle: alt.quelle || "postfach",
+        dateien: alt.dateiId ? [alt.dateiId] : undefined,
+        details: { betrag: betragAlt, liter: alt.liter ?? null,
+          datum: datumAlt, quelle: alt.quelle || "postfach",
           fahrzeugId: alt.fahrzeugId || null,
           // La pièce n'est pas détruite : le journal dit OÙ la retrouver.
-          papierkorb: true } : { unbekannt: true } });
+          papierkorb: true } });
     } catch (err) { console.warn("[kraftstoff] Verlauf", err); }
     return { ok: true, papierkorb: true };
   },
@@ -927,7 +955,12 @@ const kv = {
     if (!alt.geloescht) throw new Error("Dieser Tankbeleg liegt nicht im Papierkorb");
     // Le mois de la pièce : celui de sa date, sinon celui de son dépôt. Une
     // pièce comptable qui rentre change une somme — pas dans un mois arrêté.
-    await monatsTor(String(alt.datum || alt.von || alt.createdAt || "").slice(0, 7));
+    // BUGS-947 S153-3 : `slice(0, 7)` sur une date ALLEMANDE rendait
+    // « 07.10.2 » — qui ne passe pas le `^\d{4}-\d{2}$` de `monatsTor`, donc
+    // la garde rendait la main sans rien verifier. Un Tankbeleg date a
+    // l allemande rentrait ainsi dans un mois arrete, avec son montant.
+    // `tankbelegDirektAnlegen` emploie `monatAus` pour exactement ce cas.
+    await monatsTor(monatAus(alt.datum || alt.von) || String(alt.createdAt || "").slice(0, 7));
     const jetzt = new Date().toISOString();
     const revision = { id: uid(), aktion: "wiederhergestellt", vorher: "geloescht",
       nachher: alt.status || "eingereicht", grund: clean(grund),
@@ -1548,7 +1581,25 @@ const kv = {
    *  seulement sur décision explicite (ocrUebernommen), correction manuelle
    *  (betragFinal), sinon la saisie du MA reste. L'écart avec la différence
    *  déjà portée au saldo est rebooké (bewegung 'korrektur'). */
-  async belegPruefen({ belegId, betragFinal, ocrUebernommen, bearbeiter }) {
+  async belegPruefen({ belegId, betragFinal, ocrUebernommen, bearbeiter,
+    rolle = null, schreibRechte = null }) {
+    // ============================================================
+    //  BUGS-947 S147-1 / S152-2 — LA PLUS LOURDE ECRITURE D ARGENT DU MODULE,
+    //  ET ELLE N AVAIT NI DROIT NI NOMBRE.
+    //
+    //  ① Aucune serrure de role, alors que `vorschussFehlend` et
+    //  `pruefungWiederOeffnen` en ont une : la Prüfung FIXE le montant qui
+    //  compte et rebooke la difference au compte du Mitarbeiter. Un homme a qui
+    //  la Geschäftsführung venait de retirer le droit « Kraftstoff » pouvait
+    //  encore corriger des montants et porter des dettes (recit S71).
+    //  ② Et `betragFinal` passait droit dans `rund2` : une valeur non
+    //  numerique y devenait NaN, et ce NaN entrait dans la correction de
+    //  solde — un compte de salarie ne se repare pas d un NaN.
+    // ============================================================
+    const rfBP = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rfBP) throw new Error(rfBP);
+    if (betragFinal != null && !Number.isFinite(+betragFinal))
+      throw new Error("Betrag ist keine Zahl");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
@@ -2448,15 +2499,28 @@ const _kraftstoffRepositoryRoh = {
   async leitstand() { return kv.leitstand(); },
   // Wortlaut 23.07 (8) — cycle Rückzahlung : anfordern (notif kritisch au MA)
   // → erledigt (zurückgezahlt / mit Lohn aufgerechnet, notif au MA).
-  async rueckzahlungAnfordern({ anfrageId, maId, maName, betrag, grund, bearbeiter }) {
+  async rueckzahlungAnfordern({ anfrageId, maId, maName, betrag, grund, bearbeiter,
+    rolle = null, schreibRechte = null }) {
+    // BUGS-947 S152-5 — LE DROIT DEVANT LE MAGASIN, COMME CHEZ `annehmen`.
+    // Reclamer de l argent a un salarie est le geste le plus lourd de ce
+    // module, et c etait l un des deux seuls de la file de l argent sans
+    // serrure de parametre (`annehmen`, `ablehnen`, `vorschussFehlend` en ont
+    // une). Comme partout : sans `rolle`, rien n est juge.
+    const rfRA = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rfRA) throw new Error(rfRA);
     const S = norm(await sGet(FUELREQ_KEY, null));
     if ((S.rueckzahlungen || []).some((r) => r.anfrageId === anfrageId && r.status === "offen"))
       throw new Error("Rückzahlung bereits angefordert");
     // 17.09.2026 (Gate Sweep ④) — réclamer un remboursement pose un montant
     // dû dans le mois de la demande, et sa suite (`rueckzahlungErledigt`)
     // demande déjà ce verrou. Même lecture du mois qu'elle.
+    // BUGS-947 S152-3 : sans l Anfrage, `monatsTor("")` ne verifiait RIEN — un
+    // anfrageId inconnu ou orphelin ouvrait donc une reclamation d argent dans
+    // n importe quel mois, ferme compris. Une reclamation se rattache toujours
+    // a une demande : si elle manque, on ne devine pas son mois, on refuse.
     const aRueck = (S.anfragen || []).find((x) => x.id === anfrageId) || null;
-    await monatsTor(aRueck ? monatDerAnfrage(aRueck) : "");
+    if (!aRueck) throw new Error("Anfrage nicht gefunden");
+    await monatsTor(monatDerAnfrage(aRueck));
     const neu = { id: uid(), anfrageId, maId: maId || null, maName: maName || null,
       betrag: Math.round((+betrag || 0) * 100) / 100, grund: grund || null,
       status: "offen", createdAt: new Date().toISOString(), wer: bearbeiter || null };
@@ -2477,7 +2541,13 @@ const _kraftstoffRepositoryRoh = {
         anfrage: neu.anfrageId || null, grund: neu.grund, wer: neu.wer } });
     return neu;
   },
-  async rueckzahlungErledigen({ id, art }) {
+  async rueckzahlungErledigen({ id, art, rolle = null, schreibRechte = null }) {
+    // BUGS-947 S152-5 — solder une reclamation est une quittance : elle dit
+    // qu on ne redemandera plus rien, et « mit Lohn aufgerechnet » prend
+    // l argent sur la paie. Meme serrure que sa soeur `rueckzahlungAnfordern`
+    // et que `annehmen`. Sans `rolle`, rien n est juge.
+    const rfRE = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rfRE) throw new Error(rfRE);
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = (S.rueckzahlungen || []).find((r) => r.id === id);
     if (!alt) throw new Error("Rückzahlung nicht gefunden");
@@ -2546,7 +2616,20 @@ const _kraftstoffRepositoryRoh = {
     return kv.ablehnen(args);
   },
 
+  // ============================================================
+  //  BUGS-947 S152-6 — LE MAGASIN TRANCHE, PUIS LE SERVEUR APPREND.
+  //
+  //  En mode double ecriture, ces deux portes envoyaient l appel SERVEUR en
+  //  premier, et ses erreurs n etaient que journalisees. Si le magasin local
+  //  refusait ensuite — droit retire, statut deja tranche, mois arrete — la
+  //  table serveur portait la decision et le magasin local ne la portait pas :
+  //  deux verites pour la meme piece d argent, et c est la table que la bascule
+  //  prendra pour reference. `annehmen` et `ablehnen` jugent deja dans cet
+  //  ordre (S71). On ecrit donc d abord LOCALEMENT : si l ecriture leve, le
+  //  serveur n a rien appris, et c est exactement ce qu il faut.
+  // ============================================================
   async belegPruefen(args) {
+    const r = await kv.belegPruefen(args);
     if (dualSchreiben())
       await (async () => {
         const belegUuid = args.belegUuid || await tankbelegUuidFinden(args.belegId);
@@ -2556,10 +2639,11 @@ const _kraftstoffRepositoryRoh = {
           p_ocr_uebernommen: !!args.ocrUebernommen, p_request_id: uid(),
         }, !!belegUuid);
       })().catch((e) => console.error("[kraftstoff] RPC", e));
-    return kv.belegPruefen(args);
+    return r;
   },
 
   async aufrechnungFreischalten(args) {
+    const r = await kv.aufrechnungFreischalten(args);
     if (dualSchreiben())
       await (async () => {
         const mitarbeiterUuid = args.mitarbeiterUuid || await mitarbeiterUuidFinden(args.maId);
@@ -2567,7 +2651,7 @@ const _kraftstoffRepositoryRoh = {
           p_mitarbeiter_id: mitarbeiterUuid, p_an: !!args.an, p_request_id: uid(),
         }, !!mitarbeiterUuid);
       })().catch((e) => console.error("[kraftstoff] RPC", e));
-    return kv.aufrechnungFreischalten(args);
+    return r;
   },
 
   // Relance & chat-transaction : côté serveur, la relance vit dans

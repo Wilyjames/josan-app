@@ -9,7 +9,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
-import { monthKey } from "../../../lib/dates.js";
+import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
@@ -135,6 +135,16 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       gefahr: true,
       okLabel: tt("Ja, freigeben"),
     })) return;
+    // BUGS-947 S146-5 — ZERO BAUSTELLE COCHEE N EST PAS UNE LIBERATION. Quand
+    // la demande sert PLUSIEURS chantiers, l ecran offre de restreindre ; tout
+    // decocher envoyait `freigegebenFuer: []`, et rien dans `tuAnnehmen` ne le
+    // lisait. L argent partait donc libere POUR AUCUN chantier — une depense
+    // qui ne se rattache a rien et que la rentabilite ne retrouve nulle part.
+    // Ne pas restreindre se dit en cochant tout, jamais en ne cochant rien.
+    if ((a.baustellen?.length || 0) > 1 && nurFuer.size === 0) {
+      toast && toast(tt("Mindestens eine Baustelle wählen"), "warn");
+      return;
+    }
     setBusy(true);
     try {
       const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
@@ -543,6 +553,13 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const uk = unterkunftKontext || {};
   const pruefungVon = (a) => {
     if (!a || a.status !== "eingereicht") return null;
+    // BUGS-947 S146-6 — « PAS ENCORE LU » N EST PAS « RIEN ». KraftstoffLeitstand
+    // passe `null` a dessein tant que les listes ne sont pas lues (ou apres un
+    // echec de lecture) ; ici `uk.unterkuenfte` null donnait un lit absent et
+    // `uk.entscheidungen` null une liste vide, donc la carte CONCLUAIT « ni lit
+    // ni decision » — un reproche, ou son absence, affirme sur un trou. Une
+    // Prüfung sans ses deux sources ne se prononce pas.
+    if (!Array.isArray(uk.unterkuenfte) || !Array.isArray(uk.entscheidungen)) return null;
     const tag = tankTagIso(a, weeks);
     const bsRoh = tankBaustelle(a);
     const bs = bsRoh.toLowerCase();
@@ -570,13 +587,28 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const gruppen = gruppierbar(offeneListe);
   // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et
   // Baustellen les plus chers, et ce qu'une Fahrgemeinschaft aurait évité.
-  const heute = new Date();
+  // ============================================================
+  //  BUGS-947 S146-7 — LE MOIS ET LE JOUR SONT CEUX DE BERLIN.
+  //
+  //  Le mois de la prevision, le jour ecoule et la longueur du mois venaient
+  //  tous du `new Date()` LOCAL du navigateur. Un gestionnaire hors d Allemagne
+  //  — ou simplement un poste mal regle — lisait, la nuit du changement de
+  //  mois, la prevision du MAUVAIS MOIS : population d un mois, jour de
+  //  l autre, et un « depassement » annonce sur une division par un jour qui
+  //  n est pas le bon. L entreprise decide, pas le navigateur (etalon n°252) :
+  //  on prend le jour calendaire de Berlin, par `berlinTag` (Intl, jamais un
+  //  decalage ecrit a la main — l heure d ete se deplace).
+  // ============================================================
+  const berlinHeute = berlinTag(new Date()) || "";
+  const monatBerlin = berlinHeute.slice(0, 7) || monthKey(new Date());
+  const tagImMonat = +berlinHeute.slice(8, 10) || new Date().getDate();
+  const tageImMonat = /^\d{4}-\d{2}/.test(monatBerlin)
+    ? new Date(Date.UTC(+monatBerlin.slice(0, 4), +monatBerlin.slice(5, 7), 0)).getUTCDate()
+    : 30;
   // DEFAUT n267 : la population est ce que le mois a ENGAGÉ — le Tankbeleg
   // qui rentre ne fait pas rentrer l'argent parti (voir logic.js).
-  const monatAnfragen = genehmigteDesMonats(sortiert, monthKey(heute));
-  const prognose = kraftstoffPrognose(monatAnfragen, {
-    tagImMonat: heute.getDate(),
-    tageImMonat: new Date(heute.getFullYear(), heute.getMonth() + 1, 0).getDate() });
+  const monatAnfragen = genehmigteDesMonats(sortiert, monatBerlin);
+  const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat });
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">⛽</span>

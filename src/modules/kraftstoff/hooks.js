@@ -101,7 +101,11 @@ export function useFahrzeuge() {
     queryKey: ["kraftstoff", "fahrzeuge"],
     queryFn: () => kraftstoffRepository.fahrzeuge(),
   });
-  return { fahrzeuge: q.data || [], laedt: q.isLoading, gelesen: q.isSuccess };
+  // BUGS-947 S150-5 : `fehler` manquait. `bereit` exige `gelesen`
+  // (`isSuccess`) ; une lecture du parc qui ECHOUE ne rend donc jamais
+  // `gelesen`, et le seul etat que l ecran savait dire etait « laedt ». La
+  // roue tournait pour toujours sur un echec, sans un mot a l homme.
+  return { fahrzeuge: q.data || [], laedt: q.isLoading, gelesen: q.isSuccess, fehler: q.isError };
 }
 
 // ============================================================
@@ -137,8 +141,10 @@ export function useVerbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = 
     }));
   }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent]);
   return {
+    // BUGS-947 S150-5 : l echec de la lecture du PARC compte comme les autres.
+    // Sans lui, `laedt` restait vrai sans fin et l ecran n avait rien a dire.
     wochen, laedt: !bereit,
-    fehler: distQ.isError || regelnQ.isError || ltQ.isError,
+    fehler: distQ.isError || regelnQ.isError || ltQ.isError || fz.fehler,
     regeln: regelnQ.data || null,
   };
 }

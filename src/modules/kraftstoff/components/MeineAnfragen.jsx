@@ -44,6 +44,8 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
   const ref = useRef();
+  // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
+  const ocrLauf = useRef(0);
   // Baustellen servies par cette Tankfüllung (Wortlaut 19.07) : proposées depuis
   // l'Anfrage (multi-Baustelle) ; le MA coche celles réellement servies + trajet réel.
   const belegOpt = (Array.isArray(anfrage.baustellen) && anfrage.baustellen.filter((b) => b.schichtId).length)
@@ -62,10 +64,24 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
       for (const f of files) neue.push(await prepFile(f, 1600));
       const alle = [...fotos, ...neue];
       setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
+      // ============================================================
+      //  BUGS-947 S148-7 — LA LECTURE QUI REVIENT EN DERNIER GAGNAIT.
+      //
+      //  Chaque ajout de fichier relance une lecture OCR, et RIEN ne disait
+      //  laquelle etait la plus recente : une lecture lancee sur deux tickets,
+      //  plus lente, ecrasait en arrivant la lecture des QUATRE. Les valeurs
+      //  perimees — `ocr`, `tickets`, `ungelesen` — partaient ensuite AVEC le
+      //  Beleg (`ocrBetrag`, `ocrTickets`), et le gestionnaire comparait le
+      //  montant saisi a la somme d un autre jeu de tickets.
+      //
+      //  Un compteur de course : seule la derniere lancee a le droit d ecrire.
+      // ============================================================
+      const n = ++ocrLauf.current;
       // OCR en arrière-plan (tesseract.js + pdfjs lazy) — chaque fichier,
       // chaque page, chaque ticket est lu (Bloc 16) ; la SOMME fait le
       // Vorschlag, JAMAIS substituée à la saisie du MA.
       erkenneDateien(alle).then((r) => {
+        if (n !== ocrLauf.current) return;
         setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
     } catch (err) { toast && toast(err.message, "err"); }
   };
@@ -206,10 +222,18 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
   const ref = useRef();
+  // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
+  const ocrLauf = useRef(0);
 
+  // BUGS-947 S148-3 : meme course qu en S148-7, sur l autre formulaire. Une
+  // lecture plus ancienne qui finit en dernier ecrasait `ocr`/`tickets` pour
+  // le jeu de fichiers COURANT, et ces valeurs perimees partaient avec le
+  // Beleg nachgereicht. Seule la derniere lecture lancee ecrit.
   const lesen = (liste) => {
     setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
+    const n = ++ocrLauf.current;
     erkenneDateien(liste).then((r) => {
+      if (n !== ocrLauf.current) return;
       setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
   };
 

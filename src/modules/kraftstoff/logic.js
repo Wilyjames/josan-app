@@ -83,18 +83,36 @@ export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = []
   const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
   const fzById = new Map((fahrzeuge || []).map((f) => [f.id, f]));
 
-  // Regrouper les pleins par véhicule — seuls ceux qui portent un compteur.
+  // ============================================================
+  //  BUGS-947 S151-1 — UN PLEIN SANS COMPTEUR N EST PAS DU CARBURANT PERDU.
+  //
+  //  Les pleins sans `kmStand` etaient ECARTES, et rien d autre. L intervalle
+  //  suivant couvrait alors les DEUX distances — celle d avant le plein muet
+  //  et celle d apres — mais ne comptait que l argent du DERNIER plein. La
+  //  consommation sortait donc trop BASSE, c est-a-dire du bon cote pour que
+  //  personne ne la remarque : un vehicule qui fuit passait pour sobre.
+  //
+  //  La methode du plein a plein ne jette rien : entre deux compteurs connus,
+  //  TOUT le carburant achete a fait ces kilometres. L argent des pleins muets
+  //  rejoint donc l intervalle qui les contient.
+  //
+  //  Un plein muet ne se place dans le temps que s il porte une date. Sans
+  //  dates completes, la liste se range par compteur (voir plus bas) et un
+  //  plein sans compteur n a aucune place : il est alors ecarte comme avant,
+  //  mais COMPTE comme ecarte — un chiffre muet mentirait par omission.
+  // ============================================================
   const jeFahrzeug = new Map();
   for (const b of S.belege || []) {
-    if (!b || b.kmStand == null || !(+b.kmStand > 0)) continue;
+    if (!b) continue;
     const tx = txById.get(b.transaktionId);
     const a = tx && anfById.get(tx.anfrageId);
     const fzId = a && a.fahrzeugId;
     if (!fzId) continue;
     const betrag = b.belegBetrag != null ? +b.belegBetrag : null;
     if (!(betrag > 0)) continue;
+    const km = b.kmStand != null && +b.kmStand > 0 ? +b.kmStand : null;
     if (!jeFahrzeug.has(fzId)) jeFahrzeug.set(fzId, []);
-    jeFahrzeug.get(fzId).push({ km: +b.kmStand, betrag, datum: b.createdAt || null,
+    jeFahrzeug.get(fzId).push({ km, betrag, datum: b.createdAt || null,
       name: (a && a.name) || null });
   }
 
@@ -109,23 +127,37 @@ export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = []
     // publiée comme un fait. On classe par DATE quand toutes les dates sont
     // là ; alors seulement « le compteur recule » veut dire quelque chose.
     const alleDatiert = liste.every((x) => x.datum && !isNaN(new Date(x.datum)));
-    if (alleDatiert) liste.sort((x, y) => new Date(x.datum) - new Date(y.datum));
-    else liste.sort((x, y) => x.km - y.km);
-    let kmSumme = 0, literSumme = 0, eurSumme = 0, verworfen = 0;
+    let verworfen = 0;
+    let reihe;
+    if (alleDatiert) reihe = [...liste].sort((x, y) => new Date(x.datum) - new Date(y.datum));
+    else {
+      // BUGS-947 S151-1 : sans dates completes on ne sait pas OU placer un
+      // plein sans compteur. Il est ecarte — et dit comme tel.
+      verworfen += liste.filter((x) => x.km == null).length;
+      reihe = liste.filter((x) => x.km != null).sort((x, y) => x.km - y.km);
+    }
+    let kmSumme = 0, literSumme = 0, eurSumme = 0;
     const strecken = [];
-    for (let i = 1; i < liste.length; i++) {
-      const km = liste[i].km - liste[i - 1].km;
+    // `zwischen` : l argent des pleins SANS compteur depuis le dernier
+    // compteur connu. Il appartient a l intervalle qui va se fermer.
+    let vorher = null, zwischen = 0;
+    for (const p of reihe) {
+      if (p.km == null) { zwischen += p.betrag; continue; }
+      if (vorher == null) { vorher = p; zwischen = 0; continue; }
+      const km = p.km - vorher.km;
+      const betrag = p.betrag + zwischen;
       // Un compteur qui recule, ou un saut absurde : on écarte l'intervalle
       // au lieu de publier un chiffre faux.
-      if (!(km > 0) || km > VERBRAUCH_MAX_KM) { verworfen++; continue; }
-      const liter = preisEurL > 0 ? liste[i].betrag / preisEurL : null;
+      if (!(km > 0) || km > VERBRAUCH_MAX_KM) { verworfen++; vorher = p; zwischen = 0; continue; }
+      const liter = preisEurL > 0 ? betrag / preisEurL : null;
       kmSumme += km;
-      eurSumme += liste[i].betrag;
+      eurSumme += betrag;
       if (liter != null) literSumme += liter;
-      strecken.push({ vonKm: liste[i - 1].km, bisKm: liste[i].km, km,
-        eur: rund2(liste[i].betrag), liter: liter == null ? null : rund1(liter),
+      strecken.push({ vonKm: vorher.km, bisKm: p.km, km,
+        eur: rund2(betrag), liter: liter == null ? null : rund1(liter),
         lJe100: liter != null && km > 0 ? rund1(liter / km * 100) : null,
-        datum: liste[i].datum, name: liste[i].name });
+        datum: p.datum, name: p.name });
+      vorher = p; zwischen = 0;
     }
     const f = fzById.get(fahrzeugId);
     out.push({
@@ -477,14 +509,47 @@ export function belegDifferenz(belegBetrag, betragGesendet) {
 //  Un VORSCHLAG, jamais appliqué automatiquement. Heuristique :
 //  1) lignes à mot-clé (Summe/Gesamt/Total/Betrag/Zu zahlen/Brutto/EUR),
 //  2) sinon le plus grand montant plausible (0,5 € … 500 €) du texte.
-const BETRAG_RE = /(\d{1,4})[.,](\d{2})(?!\d)/g;
+// ============================================================
+//  BUGS-947 S151-5 — « 1.234,56 » SE LISAIT « 234,56 ».
+//
+//  L ancienne forme, `(\d{1,4})[.,](\d{2})(?!\d)`, n avait aucune garde a
+//  GAUCHE : sur « Summe 1.234,56 EUR » elle ne pouvait pas prendre « 1.234 »
+//  (le 4 qui suit casse le `(?!\d)`), alors elle repartait UN CRAN PLUS LOIN
+//  et prenait « 234,56 ». Le montant rendu etait plausible, donc il passait —
+//  et surtout il passait SOUS la borne de 500 € du Q27, qui existe
+//  precisement pour qu un gros plein de Bus rende un champ VIDE plutot qu un
+//  faux. Le ticket d un plein a 1 234,56 € entrait a 234,56 €, et l ecart
+//  d un millier d euros etait porte au compte de l homme.
+//
+//  La forme neuve : rien ne colle a gauche, les groupes de milliers sont
+//  reconnus comme tels, et leurs points tombent avant la lecture.
+// ============================================================
+const BETRAG_RE = /(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;
 const KEYWORD_RE = /(summe|gesamt|total|betrag|zu zahlen|brutto|zahlen|eur|€)/i;
+
+// ============================================================
+//  BUGS-947 S151-4 — UNE DATE N EST PAS UN MONTANT.
+//
+//  `ocrBetragAusText("Datum 12.05.2026 Betrag")` rendait 12,05. La ligne
+//  porte le mot « Betrag », donc elle etait retenue comme ligne a mot-cle, et
+//  « 12.05 » y avait exactement la forme d un montant. Un ticket dont la date
+//  voisine le mot « Summe » — c est la mise en page de la moitie des
+//  stations — proposait donc le JOUR comme montant du plein, avec l aplomb
+//  d une lecture reussie.
+//
+//  Une date se reconnait a sa forme et s en va AVANT la lecture des montants.
+// ============================================================
+//  La forme est celle de `DATUM_RE` plus bas (le champ « date » du ticket),
+//  separateurs `.` et `/` compris ; elle porte le drapeau global parce qu une
+//  ligne peut en contenir deux (date du plein, date d impression).
+const DATUM_WEG_RE = /\b[0-3]?\d[./][01]?\d[./](?:20\d{2}|\d{2})\b/g;
 
 function betraegeAus(zeile) {
   const out = [];
   let m;
+  const ohneDatum = String(zeile || "").replace(DATUM_WEG_RE, " ");
   BETRAG_RE.lastIndex = 0;
-  while ((m = BETRAG_RE.exec(zeile))) out.push(+(m[1] + "." + m[2]));
+  while ((m = BETRAG_RE.exec(ohneDatum))) out.push(+(m[1].replace(/\./g, "") + "." + m[2]));
   return out;
 }
 

@@ -98,6 +98,17 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
   const [periode, setPeriode] = useState("woche");
   const [anker, setAnker] = useState(
     () => startIso || isoDay(new Date()));
+  // BUGS-947 S149-2 : `useState` ne lit `startIso` qu au PREMIER rendu, et le
+  // parent (legacy/App.jsx) monte ce panneau SANS clef. Choisir une autre
+  // semaine changeait donc `startIso` sans rien changer a l ecran : le recap
+  // restait sur l ancienne periode, et l homme lisait les chiffres de la
+  // semaine d avant sous le titre de celle qu il venait de choisir. On ne peut
+  // pas poser la clef d ici (le montage est hors perimetre) : l ancre suit
+  // `startIso` quand il bouge. Ajustement PENDANT le rendu, pas dans un effet
+  // — c est la forme que React prescrit pour un etat derive d une prop, et
+  // elle evite un rendu peint avec la vieille periode.
+  const [letzterStart, setLetzterStart] = useState(startIso);
+  if (startIso && startIso !== letzterStart) { setLetzterStart(startIso); setAnker(startIso); }
 
   // Tous les Einsätze de toutes les semaines — datés. n°246 : on ne filtre
   // PLUS « mit Auto » ici ; c'est `mitAutoRecap` qui tranche, car une Anfrage

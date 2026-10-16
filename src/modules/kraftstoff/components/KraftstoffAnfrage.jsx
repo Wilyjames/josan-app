@@ -30,6 +30,20 @@ import { heuteIso } from "../../../lib/dates.js";
 // L etape ① juge aussi le motif (lot H2) : la porte vit dans ../stufeFehler.js.
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 
+/** BUGS-947 S146-1 — retirer le detour `weg` et DECALER les verdicts d adresse
+ *  ranges sous « umweg<index> », pour qu aucun verdict ne change d adresse. */
+function umwegStatusOhne(status, weg) {
+  const raus = {};
+  for (const [k, v] of Object.entries(status || {})) {
+    const m = /^umweg(\d+)$/.exec(k);
+    if (!m) { raus[k] = v; continue; }
+    const i = +m[1];
+    if (i === weg) continue;                 // son verdict part avec lui
+    raus["umweg" + (i > weg ? i - 1 : i)] = v;
+  }
+  return raus;
+}
+
 const LEERER_ENTWURF = {
   besonderheit: false, besonderheitGrund: "", motiv: null, schichtId: null, schichtInfo: null,
   startAdresse: "", zielAdresse: "", umwege: [],
@@ -620,7 +634,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {adrChip("umweg" + i)}
               <input className="inp" value={u.grund} placeholder={tt("Warum dieser Umweg? (Pflicht)")}
                 onChange={(e) => patch({ umwege: entwurf.umwege.map((x, j) => j === i ? { ...x, grund: e.target.value } : x) })} />
-              <button className="linkbtn del" onClick={() => patch({ umwege: entwurf.umwege.filter((_, j) => j !== i) })}>
+              {/* BUGS-947 S146-1 : les verdicts d adresse sont ranges sous
+                  « umweg<index> ». Le filtre decalait les DETOURS et laissait
+                  les verdicts en place : apres un retrait, le « geprüft » vert
+                  du detour 2 se lisait a cote de l adresse du detour 3, jamais
+                  verifiee — et l inverse, un « unbekannt » rouge sur une
+                  adresse bonne. Les verdicts se decalent avec eux. */}
+              <button className="linkbtn del" onClick={() => {
+                patch({ umwege: entwurf.umwege.filter((_, j) => j !== i) });
+                setAdressStatus((s) => umwegStatusOhne(s, i));
+              }}>
                 ✕ {tt("entfernen")}
               </button>
             </div>
