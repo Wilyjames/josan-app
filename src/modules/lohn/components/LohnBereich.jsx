@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- BUGS-947 (JOSAN-V2-F18) : `verschiebe` est la navigation PURE de la barre de periode. Elle est exportee pour que le banc l'eprouve sur un ancre au 31 du mois sans monter l'ecran ni la file de requetes. Meme precedent, mot pour mot, que `stellungnahmeLoeschenMitFrage` en tete de notation/components/StellungnahmeBereich.jsx et `kraftstoffModusInfo` en tete de koordination/components/GfCockpit.jsx. */
 // ============================================================
 //  LohnBereich — écran du profil LOHN (P7, PLAN-V2 §7-P7,
 //  docs/ANFORDERUNGEN-WORTLAUT.md §24/§11). Trois onglets :
@@ -247,12 +248,20 @@ function exportSpur(art, ref, { inhalt = null, toast = null } = {}) {
 }
 
 // PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
-function verschiebe(anker, periode, richtung) {
+// BUGS-947 · JOSAN-V2-F18 — `setMonth` sur un ancre au 29/30/31 DEBORDE :
+// depuis le 31.01, `setMonth(+1)` donne le 03.03 (fevrier n'a pas de 31),
+// et la fleche « mois suivant » saute mars. Idem `setFullYear` depuis un
+// 29.02 vers une annee non bissextile. On ramene donc le jour au 1er AVANT
+// de bouger le mois ou l'annee : `periodenKey` ne lit que le mois (monthKey)
+// ou l'annee (getFullYear) pour ces deux periodes, le jour n'y porte rien.
+// Export nomme pour le banc BUGS-947/l12 : le deplacement est une fonction
+// PURE, elle se mesure sans monter l'ecran.
+export function verschiebe(anker, periode, richtung) {
   const d = new Date(anker);
   if (periode === "tag") d.setDate(d.getDate() + richtung);
   else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
-  else if (periode === "monat") d.setMonth(d.getMonth() + richtung);
-  else d.setFullYear(d.getFullYear() + richtung);
+  else if (periode === "monat") { d.setDate(1); d.setMonth(d.getMonth() + richtung); }
+  else { d.setDate(1); d.setFullYear(d.getFullYear() + richtung); }
   return d;
 }
 function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {

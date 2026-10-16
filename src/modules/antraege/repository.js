@@ -1268,6 +1268,24 @@ const kv = {
       throw new Error("Der Tausch steht bereits im Plan — zuerst den Plan zurücknehmen");
     if (a.status === "genehmigt")
       throw new Error("Die Einsatzleitung hat schon entschieden — zuerst die Genehmigung zurücknehmen");
+    // BUGS-947 · JOSAN-V2-R20 — UNE FIN N'EST PAS UNE ATTENTE. La reprise
+    // remet le statut à `kollege` : sur un Antrag ETEINT (`entfallen` — la
+    // Schicht n'a pas lieu, le Mitarbeiter ou le collègue est parti — ou
+    // supprimé), `kollegeAntwort` est toujours gravée, donc rien ne
+    // l'arrêtait : le dossier RESSUSCITAIT en attente d'une réponse que
+    // personne ne doit plus donner. Les deux portes au-dessus ne gardent que
+    // `umgesetzt` et `genehmigt` ; il manquait la fin qui n'est ni un oui ni
+    // un non.
+    if (a.status === "entfallen")
+      throw new Error("Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen");
+    if (a.geloescht)
+      throw new Error("Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen");
+    // …et le refus de la DISPO après un « ja » du collègue est une décision,
+    // pas une absence de réponse : la reprendre ici effacerait ce refus en
+    // silence. Le cas légitime reste `abgelehnt` PAR le collègue (« nein »),
+    // celui que cette fonction a été écrite pour rouvrir.
+    if (a.status === "abgelehnt" && a.kollegeAntwort === "ja")
+      throw new Error("Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen");
     const jetztIso = jetzt();
     const ruecknahme = { antwort: a.kollegeAntwort, kollegeGrund: a.kollegeGrund || null,
       am: a.kollegeAm || null, zurueckAm: jetztIso, zurueckVon: akteur || mitarbeiterId || null,
