@@ -487,7 +487,7 @@ import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js"
 //  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
 // ============================================================
 import { zeitbefundRepository } from "../modules/zeitbefund/repository.js";
-import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";
+import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";import { zeitKanal } from "../lib/bugs947/zeitKanal.js";
 // ============================================================
 //  30.09.2026 · I1 (update 16, Wortlaut 222 / 222 bis) — LE POINT DE LECTURE
 //  UNIQUE DES HEURES, CÂBLÉ.
@@ -2040,13 +2040,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
    *  et le motif est déjà nommé par le module pur. */
   const anwesenDurchZeitbefund=(id,wert,kontext)=>{
     const a=anwesenAuftrag({wochen:zbWochen(),id,wert,
-      akteur:zbAkteur(),rolle:zbRolle(),...(kontext||{})});
+      akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),...(kontext||{})});
     if(a.fehlt){console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
     return zeitbefundRepository[a.befehl](a.args);
   };
   /** L'ordre d'une case d'heures réelles, joué par sa porte. */
   const istDurchZeitbefund=(id,wert)=>{
-    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle()});
+    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session)});
     if(a.fehlt){console.info("[zeitbefund] state:ist bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
     return zeitbefundRepository.istSetzen(a.args);
   };
@@ -8577,12 +8577,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  décalage muet serait exactement la faute qu'on répare.
     // ============================================================
     (async()=>{
-      const namen=[...DUPLIKATION_PIPE_SPEICHER,
+      const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,
         ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")];
       try{
         const gelesen=await Promise.all(namen.map(async k=>[k,await sGet(k,{})]));
         const neu=nachDuplikationReindexieren(
-          {weekTag:week.tag,speicher:Object.fromEntries(gelesen)},bi);
+          {weekTag:week.tag,wi,speicher:Object.fromEntries(gelesen)},bi);
         // Le couple clef/résultat se garde EXPLICITEMENT : retrouver le nom par
         // l'indice supposerait que deux tableaux gardent le même ordre, et cette
         // supposition-là finit toujours par nommer le mauvais magasin.
@@ -8597,7 +8597,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         // Les deux états que CET écran tient en mémoire suivent l'écriture :
         // sans eux, la table des LN et la porte de la Durchführung liraient
         // encore les anciens index jusqu'au prochain chargement.
-        if(setLnState&&neu["state:ln"])setLnState(neu["state:ln"]);
+        if(setLnState&&neu["state:ln"])setLnState(neu["state:ln"]);if(setHinweise&&neu["state:hinweise"])setHinweise(neu["state:hinweise"]);
         if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);
       }catch(e){console.warn("[plan] dup-reindex",e);
         toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}
