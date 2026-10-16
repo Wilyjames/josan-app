@@ -70,6 +70,9 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // même `value` ISO et le même `onChange(e)`.
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { euro, clean } from "../../../lib/format.js";
+// BUGS-947 · S196-3 : l'analyseur de nombres allemands du module. Un prix
+// tapé « 1.200,50 » doit valoir 1200,50 €, ici comme partout ailleurs.
+import { zahlDe } from "../logic.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,
@@ -81,6 +84,9 @@ import {
   suchLinks, suchFiche, aufenthaltDaten, fahrLast, SCHRITT_TEXT, UNTERKUNFT_SCHRITTE,
   kandidatFehler, regelMitKraftstoff, wirtschaftlichkeitsGrenze,
   bestaetigerPruefen, bestaetigungStand, bestaetigungPatch,
+  // BUGS-947 · S196-4 : les nuits se comptent par LEUR autorité, et la carte
+  // comme le dossier la lisent — deux diviseurs faisaient deux prix.
+  naechteRechnen, tageInFolge,
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
 import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
@@ -166,10 +172,13 @@ const geldOder = (betrag, wort) => (betrag == null ? tt(wort) : euro(betrag));
 /** Un nombre saisi, ou `null`. Un champ vide reste vide : il ne devient pas
  *  zéro par un `+""` (la leçon du GeduldigesFeld). */
 function zahlOderNull(v) {
-  const s = clean(v).replace(",", ".");
-  if (!s) return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  // BUGS-947 · S196-3 — « 1.200 » DEVENAIT 1,2 €, ET SANS UN MOT. L'échange
+  // de la seule virgule laissait les points en place : « 1.200 » passait pour
+  // mille deux cents millièmes et « 1.200,50 » devenait « 1.200.50 », donc
+  // `null`. Tout prix tapé avec son séparateur de milliers sortait faux ou
+  // disparaissait, et c'est ce prix-là qui devient le `kostenEuro` d'une
+  // décision. `zahlDe` est l'autorité du module pour cette lecture.
+  return zahlDe(v);
 }
 
 /** Le prix par nuit de l'offre : saisi tel quel, ou tiré du PRIX TOTAL
@@ -304,7 +313,27 @@ export default function UnterkunftEntscheidung({
         routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
         fahrtenProWoche: f.fahrtenProWoche,
         angebot: {
-          preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true),
+          // ============================================================
+          //  BUGS-947 · S196-4 — LA CARTE ET LE DOSSIER NE DIVISAIENT PAS
+          //  PAR LES MÊMES NUITS.
+          //
+          //  Un prix saisi en TOTAL se ramène à la nuit en divisant par les
+          //  nuits. La carte divise par `naechte.naechte`, qui compte les
+          //  nuits supplémentaires de l'arrivée la veille et du départ le
+          //  lendemain ; ici, sans quatrième argument, `preisJeNacht`
+          //  retombait sur `tage − 1`. Deux diviseurs, deux prix par nuit —
+          //  et c'est le `d.unterkunft.betrag` du DOSSIER qui part en
+          //  `kostenEuro` quand on tranche. Le coût enregistré n'était donc
+          //  pas celui que l'homme avait lu avant de décider.
+          //
+          //  Les nuits se comptent une seule fois, par la porte qui en est
+          //  l'autorité (`naechteRechnen`), et les deux côtés la lisent.
+          // ============================================================
+          preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true,
+            naechteRechnen({ tage: tageInFolge(f.tage).laenge,
+              nachtSchicht: f.nachtSchicht === true,
+              anreiseVorabend: !!f.anreiseVorabend,
+              abreiseFolgetag: !!f.abreiseFolgetag }).naechte),
           fixkostenEuro: zahlOderNull(ang.fix) || 0,
           lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
           stornoEuro: zahlOderNull(ang.storno) || 0,
