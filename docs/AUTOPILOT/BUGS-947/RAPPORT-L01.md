@@ -651,18 +651,57 @@ ajouterait du code pour un defaut inexistant. Et le cas **rougit sur `l02-coque`
 (1865 contre 700) : ce n'est pas une interaction entre deux lots, c'est un rouge d'une
 branche que la fusion rend seulement visible.
 
-### La derivation, et elle est VERIFIEE — pas seulement proposee
+### La derivation — TROISIEME VERSION, et les deux premieres sont dans l'histoire pour une raison
 
-    const sorties = [...GATE.matchAll(/supabase\.auth\.signOut\(/g)];
+**FORME DE REFERENCE, a poser telle quelle :**
+
+    const MARQUE = "abmeldungGewollt.current = true;";
+    const ohneKommentare = (t) => t
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/(^|[^:])\/\/.*$/gm, "$1");          // cf. b3-qualis:43
+    const CODE = ohneKommentare(GATE);                 // AVANT de compter — voir ci-dessous
+    const sorties = [...CODE.matchAll(/supabase\.auth\.signOut\(/g)];
     expect(sorties.length, "un nouveau signOut() est apparu : l'armer aussi").toBe(2);
     for (const m of sorties) {
-      const avant = GATE.slice(0, m.index);
-      const i = avant.lastIndexOf("abmeldungGewollt.current = true;");
-      expect(i, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThan(-1);
-      const entre = avant.slice(i + "abmeldungGewollt.current = true;".length);
-      expect(entre, "l'armement est separe de cette sortie par un autre depart")
-        .not.toMatch(/supabase\.auth\.signOut\(|\breturn\b/);
+      const avant = CODE.slice(0, m.index);
+      const k = avant.lastIndexOf(MARQUE);
+      expect(k, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThanOrEqual(0);
+      expect(avant.slice(k + MARQUE.length),
+        "un AUTRE depart s'est glisse entre l'armement et cette sortie")
+        .not.toMatch(/supabase\.auth\.signOut\(/);
     }
+
+**(1) LE TROU QUE L02 A TROUVE ETAIT DANS MON CROQUIS DE MESSAGE, PAS DANS LA FORME
+CONSIGNEE — et je laisse les deux ici parce que la difference est la lecon.** Mon premier
+jet, envoye **avant** de l'avoir joue, s'ecrivait `avant.slice(avant.lastIndexOf(MARQUE))`
+puis `.not.toBe(avant)`. Marque absente → `lastIndexOf` rend `-1` → `slice(-1)` rend **le
+dernier caractere** → different de `avant` → **VERT**. Le garde desarme dans le seul cas
+pour lequel il existe. Mesure des deux formes sur le cas « aucun armement nulle part » :
+
+| forme | cas « aucun armement nulle part » |
+|---|---|
+| mon croquis du premier message | **VERT A TORT** |
+| la forme consignee ici (avec `k >= 0`) | **ROUGE « jamais arme »**, et avec le bon motif |
+
+**C'est pour cela qu'on joue une derivation avant de la laisser poser.** Le croquis aurait
+fait entrer un vert eternel **par le correctif**, pas par le defaut.
+
+**(2) `ohneKommentare` VIENT DE L02, ET JE L'ETENDS — mesure a l'appui.** Sa correction
+blanchit les commentaires **de l'intervalle**. C'est insuffisant : le **COMPTE** balaie le
+texte brut, donc une phrase qui cite l'appel fabrique une sortie imaginaire. C'est le piege
+ou il est tombe en reparant, et sa place de `ohneKommentare` ne l'en protege pas. Mesure,
+en glissant un commentaire qui cite `supabase.auth.signOut()` :
+
+| placement de `ohneKommentare` | sorties comptees | verdicts |
+|---|---|---|
+| sur l'intervalle seulement (sa forme) | **3** | ROUGE « jamais arme » + 2 verts |
+| **sur tout le fichier AVANT de compter** (ci-dessus) | **2** | **vert / vert** |
+
+**(3) J'AI RETIRE MA CLAUSE `\breturn\b`, et c'est L02 qui a raison.** Elle ne rougirait pas
+aujourd'hui (zero `return` dans les deux intervalles, 683 et 505), mais c'est une
+contrainte de **forme** : un `return` legitimement place entre l'armement et la sortie la
+ferait tomber **sans qu'aucun depart cesse d'etre arme**. Un garde ne doit interdire que ce
+qui casse le fait.
 
 **L'ordre compte et il n'est pas decoratif** : l'assertion de COMPTE doit rester AVANT la
 boucle. Sans elle, une troisieme sortie non armee rougirait avec le mauvais motif («
@@ -683,6 +722,18 @@ vais pas livrer une derivation qui le porte.**
 **Ce que la nouvelle forme garde** : chaque sortie est armee, **par SON armement**, et
 aucun autre depart ne s'intercale. Ce qu'elle abandonne : une distance en caracteres, qui
 ne mesurait pas le fait et qui tenait par dix-sept caracteres.
+
+**ET `n338` EST DEJA VERT CHEZ L02 (13/13).** Il a mesure que c'etait **sa** regression, pas
+une interaction : son X9 posait deux `removeItem` **et leur bloc d'explication** entre
+l'armement et la sortie, **+1182 caracteres**. Il les a passes **avant** l'armement, dans
+leur propre `try` — neutre a l'execution — et les ecarts reviennent **exactement** a ceux
+de la base. **Ma phrase « vert sur sa branche, rouge seulement sur l'arbre fondu » etait
+donc fausse quand je l'ai ecrite** ; je l'avais corrigee moi-meme une heure plus tard en
+mesurant `l02-coque` seule (1865 contre 700), et c'est sa mesure a lui qui a tranche.
+Sa position, textuelle : « un vert documente valait mieux qu'un rouge en attente d'un
+correctif que personne ne possede encore. » Donc la forme ci-dessus **ne repare plus un
+rouge** : elle remplace une fenetre de caracteres par le fait, et rend son deplacement de
+lignes inutile — et inoffensif.
 
 **Je ne l'ai pas posee.** Hors perimetre, code d'un autre lot, et personne ne me l'a
 confiee. Si la coordination me la confie, c'est un commit ; sinon elle est ici, prete, et
