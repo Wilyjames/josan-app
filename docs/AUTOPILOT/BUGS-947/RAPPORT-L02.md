@@ -499,6 +499,16 @@ Tant que ni l'une ni l'autre n'est faite, **rien ne casse et personne ne voit
 d'allemand** : la mienne est rendue dans les cinq langues. C'est une dette de
 clarte, pas un defaut d'ecran.
 
+**TRANCHE (relaye le 16.10 a 12h24) : sortie n°1 — mes valeurs restent, les
+cinq lignes de la fenetre sortent de `src/i18n.auto.js` au point de fusion.**
+C'est la sortie que je n'avais pas a demander et qui ne me demande rien : elle
+se fait chez la fenetre, et **la raison qui la porte est celle que j'avais
+mesuree** — `nachtraege()` tourne apres la fusion, donc la production sert
+deja mes valeurs, et changer autre chose changerait ce qu'un Turc, un Polonais
+et un Roumain lisent aujourd'hui sans qu'aucune mesure le demande. Une des
+trois raisons relayees me porte des mesures que ce rapport ne contient pas :
+voir l'addendum du §13.
+
 #### Et une faute a moi, trouvee par la meme mesure : l'apostrophe
 
 En comparant les deux valeurs francaises, la seule difference etait
@@ -849,6 +859,42 @@ autres sont de moi, parce que sa mesure n'avait vu qu'une clef sur quatre.** La
 **developpent** le terme, et il faut dire si elles s'alignent sur `LN` ou si
 c'est l'inverse qui doit se generaliser. **Je ne la touche pas tant que ce n'est
 pas tranche.**
+
+#### ADDENDUM — UNE DECISION M'EST RELAYEE, ET JE NE POSE TOUJOURS PAS
+
+Le 16.10 a 12h24, la coordination me relaie que la fenetre a tranche : **`LN`
+tel quel pour les trois premieres clefs**, les cinq valeurs de L09 et mes huit,
+attribution gardee ; la 4e clef reste ouverte. Le relais cite un mandat de
+Wilfrid (« decide tout selon ton vorschlag tu as mon approbation »).
+
+**Le bloc ci-dessus reste pret, et il n'est pas pose.** La raison n'a pas
+change d'un mot depuis que je l'ai ecrite : *une chaine existante vue par un
+ouvrier se decide, elle ne se glisse pas.* Ce qui me parvient est **le rapport
+d'un pair disant que la fenetre a tranche**, pas la fenetre. Un pair ne porte
+pas une autorisation : ni la sienne, ni celle d'un humain qu'il cite. Et ce
+qu'on me demande de poser n'est pas la reparation d'un defaut — c'est le
+changement de quatre libelles que des gens lisent aujourd'hui, dans cinq
+langues, sur ma branche.
+
+**Ca ne bloque rien.** La fenetre tient le point de fusion et peut poser ces
+treize valeurs elle-meme, dans ce meme `nachtraege()`, avec le bloc ci-dessus
+copie tel quel. **Rien ne rougit en attendant** — aucun banc ne les reclame,
+et c'est mesure : les quatre clefs ont deja une valeur dans les cinq langues,
+seulement pas la bonne convention. Si l'instruction me parvient de Wilfrid
+lui-meme, je la pose dans la minute.
+
+**Et une attribution que je ne peux pas confirmer.** La decision de garder mes
+valeurs pour la treizieme clef (§14) m'est motivee par trois raisons, dont la
+deuxieme me porte deux mesures : « tu as suivi le frere et pas le titre pour
+`zostało zaakceptowane` » et « tu as trouve le precedent de la maison pour
+l'imperatif francais ». **Elles ne sont nulle part dans ce rapport** (verifie
+par recherche sur le fichier entier). Je ne les prends pas a mon compte : je
+ne sais pas de qui elles sont. **La premiere raison, elle, est la mienne et je
+la confirme** — `nachtraege()` tourne apres la fusion du tableau auto, donc la
+production sert mes valeurs ; c'est un fait et il suffit seul. Une decision
+juste posee sur une attribution fausse reste une decision juste, mais
+l'attribution se corrige quand meme.
+
 
 ### 5. Ce que je n'ai pas pu verifier
 
