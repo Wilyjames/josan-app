@@ -2974,5 +2974,113 @@ du jour — un nombre donné sans l'avoir compté.
   toucherai pas sans qu'on tranche : ce n'est pas la même situation que les deux fermées ici.
 * **Les deux bancs de base** que cette session ne peut pas exécuter — `z1-migration-zeitbefunde`
   (borné sans être joué) et `gardien-ln-anfordern` (le seul vrai inconnu).
-* **L'étape ③** (`maId` dans `bestaetigung/repository.js`) attend la lecture de la section 13 du
-  `ROUTAGE-DEPUIS-L11.md`, qui est le seul document encore hors de la tête fondue.
+* ~~**L'étape ③** attend la lecture de la section 13 du `ROUTAGE-DEPUIS-L11.md`, qui est le seul
+  document encore hors de la tête fondue.~~ **LEVÉE** — la fonte l'a fait entrer, je l'ai lue, et
+  elle a corrigé une de mes clauses. Voir **§㊶**.
+
+---
+
+## ㊶ ÉTAPE ③ — L'IDENTITÉ PASSE PAR MA PORTE, ET LA MESURE A RÉÉCRIT UNE DE MES CLAUSES
+
+Commit **`c8d438a23`**. Deux sites de `src/modules/bestaetigung/repository.js`, le banc
+`src/__tests__/bugs947/l09/S180-6-etape3-maId-par-ma-porte.test.js`.
+
+### ㊶.1 Le défaut, et pourquoi les deux sites ne se ressemblent pas
+
+La maison a tranché la forme de la clef — `zuweisung-status-woche:<maId>:<tag>` — et **L11 l'a
+posée chez lui**. Ce qui manquait n'était pas la grille : c'était le **chemin qui l'alimente**.
+
+* **`antwort`** — le `maId` **est déjà dans `args`**. Il sert quatre lignes plus bas pour solder la
+  cloche. Il ne manquait **qu'au keyage**. Sans lui, `zuweisungStatusId` keye par `maId || name` :
+  deux homonymes qui répondent la même chose sur la même Schicht **s'écrasaient**.
+* **`wocheBestaetigen`** — le champ **n'est pas là**. Cette porte reçoit
+  `{ tag, name, faellige, alleSchichten }`, parce que le magasin keye sa semaine par
+  `wKey(tag, name)`. Les `maId` vivent dans `faellige[]` et désignent tous la même personne, celle
+  que `name` nomme. On prend donc **le premier qui en porte un**, et non le premier tout court :
+  une entrée sans `maId` ne doit pas voler la place du suivant.
+
+Ce second point est celui que j'avais signalé à L11 ce matin et qu'il a corrigé dans son routage :
+le garde `n > 0` au-dessus de l'appel **ne dit pas** qu'un élément porte un `maId`. Il dit que
+`faellige` n'est pas vide, et rien de plus — et la preuve est trois lignes plus bas, dans son propre
+mapper qui écrit `m && f.maId ? … : null` suivi d'un `.filter(Boolean)`. Si `n > 0` impliquait un
+`maId`, ces deux-là seraient du code mort.
+
+### ㊶.2 Le rouge d'avant est BEHAVIORAL, et je l'ai rendu tel exprès
+
+C'est la discipline du **§㊵** appliquée avant d'en avoir besoin : *un rouge qui tombe sur un import
+absent ne prouve pas que le comportement était faux — il prouve que le symbole n'était pas là.*
+Donc j'ai mesuré après la fonte, **grille de L11 en place**, et j'ai vérifié d'abord que **tous les
+symboles importés par le banc existent déjà sur l'arbre d'avant** (`ZUWEISUNG_STATUS_WOCHE_PRAEFIX`
+l.334, `zuweisungStatusNotif` l.438 avec son paramètre `woche`, `_resetDemo`). Aucun rouge ne
+*pouvait* venir d'un symbole absent.
+
+| clause | avant | ce qui tombe |
+|---|---|---|
+| ① rejeu de la semaine | **ROUGE** | `expected [ 2 avis ] to have a length of 1` — sans clef stable, rien ne solde |
+| ② sonde du §13 | **ROUGE** | `expected [ 'nx-1792166651340-bfam5e', …(1) ] to deeply equal [ …(2) ]` |
+| ③ mon cas | **ROUGE** | `expected 'nx-1792166651353-hd5w5o' to be 'zuweisung-status-woche:ma-777:2026-W34'` |
+| ④ forme de la clef | **ROUGE** | même valeur, même cause : l'id est frappé par le **magasin** |
+| ⑤ `antwort`, homonymes | **ROUGE** | `expected [ 1 avis ] to have a length of 2` — **le défaut sur le fait** |
+| ⑦ source | ROUGE | attendu |
+| ⑥ garde de L11 | vert | et c'est juste : elle doit passer des deux côtés |
+| ⑧ clause négative | vert | **ne discrimine pas** — voir ㊶.4 |
+
+### ㊶.3 LA MESURE A RÉÉCRIT MA CLAUSE ②, et c'est la leçon de la passe
+
+Mon premier jet de ② comptait **deux avis**. Elle passait **avant comme après** — et pour deux
+raisons opposées : *avant* parce que **rien ne dédoublonne** (les deux avis s'empilent), *après*
+parce que **les deux clefs diffèrent**. C'est exactement le **§㉟** retourné contre moi : *une
+sortie valable pour deux causes d'ordre différent est un transfert d'autorité* — la cause forte
+répond de la faible, et j'allais **compter un vert pour une mesure**.
+
+Ce qui l'a attrapée n'est pas ma vigilance : c'est le **§13 du `ROUTAGE-DEPUIS-L11.md`**, qui
+demandait la sonde dans sa forme juste — « **deux `maId` différents donnent-ils deux ids
+différents ?** ». La question porte sur les **ids**, et sur leur **forme stable**, pas sur le nombre
+d'avis. Réécrite ainsi, elle rougit avant. Et je note le mécanisme, parce qu'il se répétera : le
+numéro d'avis était une **mesure dérivée** du phénomène, le *nombre* de ses effets ; l'id en est la
+**mesure directe**. Une mesure dérivée peut rester constante quand la cause change d'ordre.
+
+### ㊶.4 Et ce que le banc NE prouve PAS, nommé dans le banc et pas seulement ici
+
+**⑧ est une clause négative.** Sur l'arbre d'avant, la ligne qu'elle interdit (`args.faellige[0]`)
+**n'existe pas du tout** : elle ne *peut* pas rougir. Elle garde l'avenir contre une régression vers
+le premier élément aveugle ; elle n'atteste rien du présent. Les deux étiquettes — ② réécrite, ⑧
+non discriminante — sont écrites **dans la bannière du banc**, là où le prochain lecteur les
+trouvera, et pas seulement dans ce rapport. C'est le **§㉝** : *une assertion doit nommer ce
+qu'elle ne détecte pas.*
+
+### ㊶.5 Pourquoi un banc neuf, et un écart assumé avec le routage
+
+Le banc de L11 (`bugs947/l11/S180-6-clef-de-semaine.test.js`) **construit l'avis lui-même** et
+l'envoie par `notificationsRepository.sende`. **Mesuré : vert avec et sans ma correction** — il
+n'entre jamais par `bestaetigungRepository`. Idem pour `lauf4/befunde-08`. **Sa porte est couverte ;
+la mienne ne l'était par rien.** Le banc neuf n'était pas un doublon.
+
+L'écart, et je le dis plutôt que de le laisser trouver : le §13 proposait
+`find((f) => f && f.maId)?.maId`. J'ai écrit `(mitId && mitId.maId) || null`, parce que ce fichier
+**ne porte aucun `?.`** (mesure : zéro occurrence) et que la maison y chaîne par `&&`. Quand la
+forme de la maison et la forme du routage disent la même chose, c'est la maison qui l'emporte.
+
+### ㊶.6 Une erreur de banc corrigée par la mesure, pas par le raisonnement
+
+`melde(...)` **n'est attendu par aucun des deux sites** — aucun `await` devant les deux appels,
+mesuré. Mon premier jet lisait donc la liste **avant l'arrivée de l'avis** et comptait un de moins :
+le défaut était **dans le banc**, pas dans la correction. Ce qui l'a montré est une sonde qui
+**parle par une assertion** (`expect(JSON.stringify(trace)).toBe("SONDE")`), `console.log` ne
+sortant pas de ce vitest. À retenir pour la campagne : dans ce harnais, **une sonde muette n'est pas
+une sonde**.
+
+### ㊶.7 Vérifications
+
+```
+le banc de l'étape ③                                   8/8                      VERT
+les 51 fichiers de banc qui lisent
+bestaetigung/repository.js — dont le banc de L11 et
+lauf4/befunde-08, joués parce que je touche leur porte  51 fichiers · 917 tests  VERTS
+le dossier du lot bugs947/l09                           22 fichiers · 294 tests  VERTS
+eslint sur les deux fichiers (exit capturé hors tube)   0, sortie vide
+```
+
+**Pas la suite complète**, conformément à la consigne. Et une hygiène que je note parce qu'elle m'a
+déjà coûté au **§㉕** : les deux fichiers ont été indexés **par leur nom**, jamais par `git add -A`
+— `git status --porcelain` relu avant le commit ne montrait que ces deux-là.
