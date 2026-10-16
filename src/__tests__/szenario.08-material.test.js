@@ -69,7 +69,7 @@ describe("Szenario 8A — Material : le stock d'un bout à l'autre, seul", () =>
     const basis = (await materialRepository.uebersicht()).inventar.length;
     const artikel = [];
     for (let i = 0; i < 10; i++) {
-      artikel.push(await materialRepository.inventarSpeichern({
+      artikel.push(await materialRepository.inventarSpeichern({ rolle: "material",
         name: `Artikel ${i}`, bestand: 20, kategorie: i < 2 ? "ATWS" : "Sonstiges", minBestand: 5,
       }));
     }
@@ -205,7 +205,7 @@ describe("Szenario 8B — Material × Mitarbeiter : ce qui ne revient pas", () =
     const week = macheWoche();
 
     // ①② trois ATWS remis à Anna → elle est notifiée, elle en répond
-    const atws = await materialRepository.inventarSpeichern({
+    const atws = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "ATWS-Signalgeber", bestand: 10, kategorie: "ATWS", minBestand: 2,
     });
     _resetDemo();

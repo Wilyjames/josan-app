@@ -140,7 +140,7 @@ describe("③ 05 h 30 — le départ : qui monte avec qui", () => {
 // ============================================================
 describe("③ 06 h 15 — le matériel quitte le Lager", () => {
   const lager = async () => {
-    const a = await materialRepository.inventarSpeichern({
+    const a = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "ATWS-Signalgeber", kategorie: "atws", bestand: 12, einheit: "Stk", preis: 320 });
     return a.id;
   };

@@ -362,7 +362,7 @@ describe("D · LN & Rechnung aux limites", () => {
 // ============================================================
 describe("E · Material aux limites", () => {
   const artikelNeu = (extra = {}) =>
-    materialRepository.inventarSpeichern({ name: "Grenz-Artikel", bestand: 10, kategorie: "ATWS", ...extra });
+    materialRepository.inventarSpeichern({ rolle: "material", name: "Grenz-Artikel", bestand: 10, kategorie: "ATWS", ...extra });
   const ausgabe = (artikelId, extra = {}) => materialRepository.bewegungBuchen({
     artikelId, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
     wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot", ...extra });

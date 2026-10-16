@@ -189,7 +189,7 @@ describe("n287 KETTE — du magasin réel jusqu'à l'étiquette et retour", () =
   });
 
   it("AMONT · un article ajouté par l'écran peut créer la collision — elle est vue tout de suite", async () => {
-    const neu = await materialRepository.inventarSpeichern({
+    const neu = await materialRepository.inventarSpeichern({ rolle: "material",
       id: "eigen-gleismagnet", name: "Gleismagnet Reserve", kategorie: "signalmittel", bestand: 2 });
     const { inventar } = await materialRepository.uebersicht();
     expect(matArtikelCode(neu)).toBe("M-MAGNET");
@@ -199,7 +199,7 @@ describe("n287 KETTE — du magasin réel jusqu'à l'étiquette et retour", () =
   });
 
   it("AVAL · chaîne d'impression réelle → logic : ce que l'étiquette porte, le lecteur le rend", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N287-Kegel", kategorie: "sonstiges", bestand: 3, mindest: 0 });
     await materialRepository.qrEinzelKategorieSetzen("sonstiges", true, "banc-n287");
     const { inventar, qrEinzelKategorien } = await materialRepository.uebersicht();
@@ -227,7 +227,7 @@ describe("n287 KETTE — du magasin réel jusqu'à l'étiquette et retour", () =
   });
 
   it("AVAL · le magasin refuse toujours la double sortie de la MÊME unité — la correction n'a rien desserré", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N287-Scheibe", kategorie: "signalmittel", bestand: 5, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "P-N287-BAU", menge: 1, wer: "banc-n287", einheitNr: 1, empfaenger: "P-N287-MA" });

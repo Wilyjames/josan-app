@@ -57,7 +57,7 @@ afterEach(() => vi.restoreAllMocks());
  *  Le seuil est posé à 6 pour que la casse de 3 le franchisse, et elle seule. */
 async function achtStueck({ draussen = 0, mindest = 6 } = {}) {
   const art = await materialRepository.inventarSpeichern(
-    { name: "P-ART-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
+    { rolle: "material", name: "P-ART-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
       bestand: 8, mindest, preis: 148.5 });
   if (draussen) {
     await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",

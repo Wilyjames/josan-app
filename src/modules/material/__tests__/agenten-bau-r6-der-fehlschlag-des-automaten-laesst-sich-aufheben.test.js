@@ -48,7 +48,7 @@ beforeEach(() => {
 
 async function ausgabeAnEinenMann() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "Bohrhammer TE-30", kategorie: "Werkzeug", einheit: "Stück", bestand: 10 });
+    { rolle: "material", name: "Bohrhammer TE-30", kategorie: "Werkzeug", einheit: "Stück", bestand: 10 });
   const bew = await materialRepository.bewegungBuchen(
     { artikelId: art.id, typ: "ausgabe", menge: 2, baustelle: "T12-C",
       uebergabeArt: "depot", wer: "Lager", empfaenger: "Marek" });

@@ -638,9 +638,9 @@ describe("17D — le réseau tombe : ce qu'on voit encore, et ce qu'on ne perd p
     // qui n'arrive jamais, que la fenêtre d'écrasement est la plus grande.
     const { materialRepository } = await import("../modules/material/repository.js");
     await Promise.all([
-      materialRepository.inventarSpeichern({ name: "Offline A", kategorie: "sicherung", einheit: "St" }),
-      materialRepository.inventarSpeichern({ name: "Offline B", kategorie: "sicherung", einheit: "St" }),
-      materialRepository.inventarSpeichern({ name: "Offline C", kategorie: "sicherung", einheit: "St" }),
+      materialRepository.inventarSpeichern({ rolle: "material", name: "Offline A", kategorie: "sicherung", einheit: "St" }),
+      materialRepository.inventarSpeichern({ rolle: "material", name: "Offline B", kategorie: "sicherung", einheit: "St" }),
+      materialRepository.inventarSpeichern({ rolle: "material", name: "Offline C", kategorie: "sicherung", einheit: "St" }),
     ]);
     const inv = (await materialRepository.uebersicht()).inventar.filter((a) => /^Offline /.test(a.name));
     expect(inv, "les trois saisies sont là").toHaveLength(3);

@@ -39,7 +39,7 @@ beforeEach(() => {
   setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
 });
 
-const artikel = () => materialRepository.inventarSpeichern({
+const artikel = () => materialRepository.inventarSpeichern({ rolle: "material",
   name: "Bank-Kegel 750", kategorie: "absperrung", bestand: 20, einheit: "Stück",
 });
 

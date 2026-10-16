@@ -222,7 +222,7 @@ describe("Szenario 14B — entre Dispo : le chantier qui traverse six bureaux", 
     expect(kInfo.belege, "② le Beleg est au dossier du chantier").toHaveLength(1);
 
     // ③ MATERIAL : sortie vers ce chantier, retour partiel
-    const art = await materialRepository.inventarSpeichern({
+    const art = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "ATWS", bestand: 10, kategorie: "ATWS", minBestand: 2,
     });
     await materialRepository.bewegungBuchen({

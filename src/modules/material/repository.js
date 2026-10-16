@@ -697,14 +697,39 @@ const kv = {
    *  l'ecran limitait qui peut ouvrir le formulaire, et un ecran n'est pas une
    *  porte : c'est la lecon de tout ce module.
    *
-   *  LA GARDE EST POSEE ET ELLE JOUE DES QU'UN ROLE LUI EST DONNE. Elle n'est
-   *  pas rendue OBLIGATOIRE ici, et c'est ecrit au rapport pour routage : la
-   *  rendre obligatoire refuserait SOIXANTE-CINQ appels sans role, portes par
-   *  trente-trois fichiers de bancs HORS perimetre et par `src/legacy/App.jsx`
-   *  — qui appartient au lot L01 et qui est le seul appelant de production. Le
-   *  dernier pas est donc : App.jsx passe `{ rolle, schreibRechte }`, les
-   *  bancs recoivent un role, et `rolle` devient Pflicht ici. */
-  async inventarSpeichern(artikel, { rolle, schreibRechte } = {}) {
+   *  OU LE ROLE VOYAGE, ET POURQUOI LA : DANS L'OBJET DE L'ARTICLE, pas en
+   *  deuxieme argument. Les deux relais de cette porte transmettent l'objet
+   *  SANS LE RECONSTRUIRE (`hooks.js#inventarSpeichern`, et la facade `kv.`
+   *  en bas de ce fichier) : ce que l'objet porte arrive donc toujours ici.
+   *  Un deuxieme argument, lui, dependrait de deux relais qui le forwardent
+   *  tous les deux pour toujours — et c'est exactement le piege que ce lot a
+   *  rencontre deux fois (la facade `kv.` laissait tomber le 4e argument
+   *  d'`ausgabeStornieren`, si bien que la garde refusait TOUT LE MONDE).
+   *  Un canal qu'un relais peut perdre n'est pas un canal : c'est une garde
+   *  qui s'eteint en silence.
+   *
+   *  Le deuxieme argument reste LU malgre tout, en repli. Non par gout du
+   *  double chemin, mais parce que l'ignorer serait pire : un appelant qui y
+   *  mettrait son role se croirait garde et passerait sans l'etre. Entre deux
+   *  facons de dire la meme chose et une facon d'etre ignore sans le savoir,
+   *  le choix n'est pas douteux.
+   *
+   *  CE QUI N'EST PAS ECRIT DANS L'ARTICLE : les deux champs servent a la
+   *  garde et ne sont pas persistes — `felder`, juste en dessous, est une
+   *  LISTE BLANCHE et il n'y a aucun `...artikel`.
+   *
+   *  LA GARDE N'EST PAS ENCORE Pflicht, et il reste exactement une chose a
+   *  faire pour qu'elle le soit : 25 appels de bancs, dans 11 fichiers hors
+   *  du perimetre etendu de ce lot, n'envoient aucun role (ils sont nommes au
+   *  rapport). Les 99 appels du perimetre et du perimetre etendu en portent
+   *  un. Le chemin de PRODUCTION, lui, est deja garde : l'ecran envoie
+   *  `rolle: drole || ""`, et la chaine vide n'est pas `null` — elle entre
+   *  donc dans la garde, ou `darfSchreiben` la refuse. */
+  async inventarSpeichern(artikel, opt = {}) {
+    const _a = artikel || {};
+    const _o = opt || {};
+    const rolle = _a.rolle !== undefined ? _a.rolle : _o.rolle;
+    const schreibRechte = _a.schreibRechte !== undefined ? _a.schreibRechte : _o.schreibRechte;
     if (rolle != null) {
       const rechtFehler = materialRechtFehler(rolle, schreibRechte);
       if (rechtFehler) throw new Error(rechtFehler);

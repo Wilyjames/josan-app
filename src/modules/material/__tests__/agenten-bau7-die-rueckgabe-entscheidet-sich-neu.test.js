@@ -44,7 +44,7 @@ beforeEach(() => {
 /** Un homme porte 2 pièces et les rend : une Rückgabe en Prüfung. */
 async function rueckgabeInPruefung() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "Absperrbake", kategorie: "absperrung", einheit: "Stück", bestand: 20 });
+    { rolle: "material", name: "Absperrbake", kategorie: "absperrung", einheit: "Stück", bestand: 20 });
   await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", menge: 2,
     baustelle: BAUSTELLE, uebergabeArt: "direkt", wer: "Lager",
     empfaenger: MANN, empfaengerId: "ma-marek" });

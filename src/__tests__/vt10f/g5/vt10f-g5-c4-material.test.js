@@ -44,7 +44,7 @@ const assertCoherent = (st) => {
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 25, 8, 0, 0), toFake: ["Date"] });
   await weltBauen();
-  ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({
+  ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({ rolle: "material",
     name: "VT10F-G5-C4 Bohrhammer", kategorie: "Werkzeug", einheit: "Stk",
     bestand: 30, mindest: 10, preis: PREIS, standort: "Lager",
   }));

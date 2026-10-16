@@ -18,7 +18,7 @@ const BERND = { id: "ma-bernd", name: "Bernd Klein" };
 const repo = materialRepository;
 
 const artikelNeu = (extra = {}) =>
-  repo.inventarSpeichern({ name: "ATWS-Signalgeber", bestand: 10, kategorie: "ATWS", ...extra });
+  repo.inventarSpeichern({ rolle: "material", name: "ATWS-Signalgeber", bestand: 10, kategorie: "ATWS", ...extra });
 const ausgabeNeu = (artikelId, extra = {}) => repo.bewegungBuchen({
   artikelId, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
   wer: MW, empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot", ...extra,

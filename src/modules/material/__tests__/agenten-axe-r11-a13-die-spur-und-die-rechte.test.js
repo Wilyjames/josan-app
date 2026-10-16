@@ -146,7 +146,7 @@ describe("R11 · A13 — le journal du magasin est complet et il NOMME", () => {
   });
 
   it("l'article lui-meme est un acte : creer, corriger, supprimer laissent leur ligne", async () => {
-    const a = await materialRepository.inventarSpeichern({
+    const a = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-A13 Warnleuchte", kategorie: "signalmittel", bestand: 5, preis: 30,
     });
     expect((await spur("artikel_angelegt"))[0].nachher).toContain("P-A13 Warnleuchte");

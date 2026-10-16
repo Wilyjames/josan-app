@@ -55,7 +55,7 @@ beforeEach(() => {
  *  les 6 transférés vers B. Rendu : l'écriture d'arrivée sur B. */
 async function transferAB() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "P-ART-WESTE", kategorie: "psa", einheit: "Stück",
+    { rolle: "material", name: "P-ART-WESTE", kategorie: "psa", einheit: "Stück",
       bestand: 24, mindest: 5, preis: 18.9 });
   await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
     menge: 6, baustelle: A, wer: LAGER, empfaenger: TRAEGER_A,
@@ -159,7 +159,7 @@ describe("S42 · le Fehlschlag d'un transfert ne remplit pas le Lager", () => {
 
   it("⑧ une sortie ORDINAIRE du Lager, elle, rentre bien au Lager (Bloc 21 intact)", async () => {
     const art = await materialRepository.inventarSpeichern(
-      { name: "P-ART-KEGEL", kategorie: "absperrung", einheit: "Stück", bestand: 10, mindest: 2 });
+      { rolle: "material", name: "P-ART-KEGEL", kategorie: "absperrung", einheit: "Stück", bestand: 10, mindest: 2 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
       menge: 4, baustelle: A, wer: LAGER, empfaenger: TRAEGER_A, uebergabeArt: "depot" });
     await materialRepository.fehlschlagVerbuchen(aus.id, "System", "Nicht abgeholt");

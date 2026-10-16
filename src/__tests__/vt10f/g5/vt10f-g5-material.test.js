@@ -32,7 +32,7 @@ afterAll(() => vi.useRealTimers());
 // ============================================================
 describe("① Material · Inventar — l'article se pose par la porte, pas ailleurs", () => {
   it("inventarSpeichern crée l'article, uebersicht() le rend", async () => {
-    ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({
+    ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({ rolle: "material",
       name: "VT10F-G5 Helm", kategorie: "Schutz", einheit: "Stk",
       bestand: 20, mindest: 5, preis: 12.5, standort: "Lager B01",
     }));

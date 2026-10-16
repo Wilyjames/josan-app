@@ -37,7 +37,7 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); });
 
 const artikel = (bestand = 20) => materialRepository.inventarSpeichern(
-  { name: "Leitkegel L06", kategorie: "absperrung", einheit: "Stück", bestand, preis: 14 });
+  { rolle: "material", name: "Leitkegel L06", kategorie: "absperrung", einheit: "Stück", bestand, preis: 14 });
 
 /** L'etat du magasin pour un article : au Lager, dehors, et ses lignes. */
 async function lage(artId) {
