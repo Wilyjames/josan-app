@@ -926,6 +926,9 @@ de plus), dont un seul en code de production.
 | `ab068ab8d` | Six clauses qui ne pouvaient pas echouer, et trois bancs qui se taisaient sur leur propre saut |
 | `fad5626a2` | Le balayage mesure l ecriture sans garde, et la matrice lui demande au lieu de refaire son travail |
 | `c54eca81b` | Le verrou du mois se lit dans la fonction d appui, et une surveillance qui tombe ne peut plus se taire |
+| `c052fffa3` | Les trois cellules de l arbre d integration : le code avait bouge, et quatre fenetres de l instrument comptaient les commentaires |
+| `01c311c7c` | Mon rapport disait faux sur un point, et je le corrige au lieu de l effacer |
+| `e4de1bf23` | Le corpus d une porte ne depend plus du rang auquel son fichier declare ses aides |
 
 ```
 git push -u origin bugs947/l15-gardes-droits
