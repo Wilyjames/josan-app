@@ -127,6 +127,16 @@ export function mengeZahl(menge) {
 export function normName(s) {
   return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
 }
+/** 16.10.2026 (ordre de Wilfrid) — l'unité se compare par sa famille, pas
+ *  par sa lettre : « m », « Meter », « meter » sont UNE unité ; « Stk »,
+ *  « Stück » aussi. Tout le reste se compare tel quel, en minuscules. */
+export function normEinheit(s) {
+  const e = String(s == null ? "" : s).trim().toLowerCase();
+  if (!e) return "";
+  if (["m", "meter", "mtr", "lfm"].includes(e)) return "meter";
+  if (["stk", "stück", "stueck", "st"].includes(e)) return "stück";
+  return e;
+}
 
 // ============================================================
 //  05.09.2026 · S33, CONFIRMATION KONF2 — QUI EST « EINGEPLANT » SUR CE
@@ -216,13 +226,13 @@ export function matLagerIcon(l) { return l === "buero" ? "🏢" : "🏗"; }
 // übernommen und können anschließend wie jeder andere Artikel ergänzt werden.
 export const MATERIAL_STAMMDATEN = [
   ["std-erdungsgarnitur", "Erdungsgarnitur", "signalmittel", "Erdung"],
-  ["std-atws-zollner", "ATWS Zollner", "atws", "ATWS"],
-  ["std-atws-zollner-td", "ATWS Zollner TD", "atws", "ATWS"],
-  ["std-atws-se", "ATWS SE", "atws", "ATWS"],
-  ["std-atws-se-td", "ATWS SE TD", "atws", "ATWS"],
-  ["std-fa-normal", "FA Normal", "absperrung", "FA"],
-  ["std-fa-magnet", "FA Magnet", "absperrung", "FA"],
-  ["std-fa-weiche", "FA Weiche", "absperrung", "FA"],
+  ["std-atws-zollner", "ATWS Zollner", "atws", "ATWS", "Meter"],
+  ["std-atws-zollner-td", "ATWS Zollner TD", "atws", "ATWS", "Meter"],
+  ["std-atws-se", "ATWS SE", "atws", "ATWS", "Meter"],
+  ["std-atws-se-td", "ATWS SE TD", "atws", "ATWS", "Meter"],
+  ["std-fa-normal", "FA Normal", "absperrung", "FA", "Meter"],
+  ["std-fa-magnet", "FA Magnet", "absperrung", "FA", "Meter"],
+  ["std-fa-weiche", "FA Weiche", "absperrung", "FA", "Meter"],
   ["std-gleismagnet", "Gleismagnet bis 1000 Hz", "signalmittel", "Signalisierung"],
   ["std-el6-signal", "EL6 Signal", "signalmittel", "Signalisierung"],
   ["std-sh2-scheibe", "SH2 Scheibe", "signalmittel", "Signalisierung"],
@@ -239,8 +249,11 @@ export const MATERIAL_STAMMDATEN = [
   ["std-buero-stuhl", "Bürostuhl", "buero_moebel", "Möbel"],
   ["std-buero-tisch", "Besprechungstisch", "buero_moebel", "Möbel"],
   ["std-buero-schrank", "Aktenschrank", "buero_moebel", "Möbel"],
-].map(([id, name, kategorie, gruppe]) => ({
-  id, name, kategorie, gruppe, einheit: "Stück", bestand: 0, mindest: 0,
+].map(([id, name, kategorie, gruppe, einheit]) => ({
+  //  16.10.2026 (ordre de Wilfrid) : « les mêmes Einheiten doivent être dans
+  //  le Lager » — l'ATWS et la FA se planifient en METER (« FA 100 M »,
+  //  « ATWS 130 m »), leurs articles d'usine parlent donc Meter aussi.
+  id, name, kategorie, gruppe, einheit: einheit || "Stück", bestand: 0, mindest: 0,
   preis: 0, standort: kategorie.startsWith("buero_") ? "Büro" : "Lager", notiz: null, stammdatum: true,
 }));
 export function matKategorieLabel(k) {
@@ -2434,10 +2447,18 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
     const k = `${normName(v.name)}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0, jeTag: {} };
+    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set() };
     const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
     geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
     geplant[k].menge = Math.max(...Object.values(geplant[k].jeTag));
+    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
+    //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
+    //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
+    //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
+    //  qui ne parlent pas de la même chose (doctrine de planBedarf : les
+    //  unités ne se mélangent pas).
+    const e1 = clean(v.einheit);
+    if (e1) geplant[k].einheiten.add(normEinheit(e1));
   }
   for (const g of Object.values(geplant)) {
     if (!(g.menge > 0)) continue;
@@ -2450,13 +2471,23 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     const draussenHier = key ? st.jeBaustelle[key] : 0;
     const fehlt = Math.round((g.menge - draussenHier) * 100) / 100;
     if (fehlt <= 0) continue;
+    //  16.10.2026 (ordre de Wilfrid) : la demande parle avec SON unité, et un
+    //  plan qui parle Meter contre un article qui compte Stück ne rend pas un
+    //  chiffre nu — il nomme le désaccord, pour que le Lager se corrige
+    //  (le champ Einheit de l'article est libre) au lieu de comparer faux.
+    const artEinheit = clean(art.einheit) || "Stück";
+    const planEinheiten = [...(g.einheiten || [])].filter(Boolean);
+    const konflikt = planEinheiten.length > 0 && !planEinheiten.every((e2) => e2 === normEinheit(artEinheit));
     push({
       key: `ausgeben_geplant|${art.id}|${normName(g.baustelle)}`,
       typ: "ausgeben_geplant", prioritaet: "mittel",
       artikelId: art.id, artikelName: art.name, baustelle: g.baustelle, menge: fehlt,
+      einheit: artEinheit, einheitKonflikt: konflikt,
       titel: `${art.name} für „${g.baustelle}“ ausgeben`,
-      detail: `Im Plan ${g.menge} vorgesehen, per QR erst ${draussenHier} ausgegeben.`,
-      fakten: [["Baustelle", g.baustelle], ["Im Plan", g.menge], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", fehlt]],
+      detail: konflikt
+        ? `Im Plan ${g.menge} ${planEinheiten.join("/")} vorgesehen — der Artikel führt ${artEinheit}. Einheit angleichen, dann stimmt der Abgleich.`
+        : `Im Plan ${g.menge} ${artEinheit} vorgesehen, per QR erst ${draussenHier} ${artEinheit} ausgegeben.`,
+      fakten: [["Baustelle", g.baustelle], ["Im Plan", `${g.menge} ${konflikt ? planEinheiten.join("/") : artEinheit}`], ["Artikel-Einheit", artEinheit], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", `${fehlt} ${artEinheit}`]],
       aktion: { typ: "ausgabe", artikelId: art.id, baustelle: g.baustelle, menge: fehlt },
     });
   }
