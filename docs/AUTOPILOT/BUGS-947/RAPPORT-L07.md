@@ -1636,3 +1636,57 @@ n avais pas exercee.
 portes exercees pour la premiere liste, deux de plus ici. **Les huit cellules
 que l exemption rend au vert sont donc justes, et cinq sont dans mon
 perimetre.**
+
+## LE TEMOIN DE LA MAISON, CHERCHE APRES COUP — ET IL DONNE DEUX FORMES, PAS UNE
+
+La coordination a tire de trois fautes du jour une consigne juste :
+**chercher le temoin de la maison AVANT d argumenter.** J avais pose mon
+`title=` avant de l entendre ; je suis donc alle le chercher **apres**, ce qui
+est moins bien, et voici ce qu il dit.
+
+**Le temoin le plus proche est dans mon propre module** —
+`fuhrpark/__tests__/agenten-szenario-s11-die-tuer-die-nichts-sagte.test.js`,
+« les deux portes du Fuhrpark qui ne disaient rien ». Il porte la **doctrine
+n°83** :
+
+> **Ce qui refuse une saisie parait a l endroit meme ou on l a saisie.**
+
+Elle vise un refus de **saisie** — un formulaire qui rejette et dont le mot
+s efface dans un toast. Mes cinq boutons ne refusent pas une saisie : ils sont
+**desactives** faute de droit, et le seul endroit ou un controle desactive peut
+parler est son infobulle. C est aussi exactement le remede que le banc qui les
+juge nomme lui-meme (`title={cond ? tt("…") : ""}`), et sa fonction
+`motifIstLeer` precise qu un `title` vide ou nu ne compte pas.
+
+**ET LA MAISON A DEUX FORMES CONFORMES, QU IL FAUT NOMMER POUR CHOISIR :**
+
+| Forme | Ou | Ce qu elle fait |
+|---|---|---|
+| **cacher** | `kraftstoff/components/RevisionKnopf.jsx:28` — `if (!darf) return null;` | le controle n existe pas ; il ne peut pas refuser muettement |
+| **montrer et dire** | `kraftstoff/components/VerbrauchWoche.jsx:98` — `title={!darf ? tt("Keine Berechtigung") : …}` | le controle reste visible et nomme son refus |
+
+**Les deux passent le banc** — un controle absent ne refuse rien. J ai choisi la
+seconde, et la raison tient en une phrase : **cacher convient a un geste de
+revision** (`RevisionKnopf` sert a defaire, et un homme sans droit de revision
+n a pas besoin de savoir que le bouton existe) ; **montrer et dire convient a un
+geste PRIMAIRE** — « Eingabe behalten », « OCR übernehmen », « Korrigieren »,
+« Lohnabzug vorschlagen » sont le travail meme de l ecran. Les cacher
+laisserait l homme chercher une commande que ses collegues ont et qu il ne voit
+pas ; les montrer muettes le laisserait cliquer dans le vide. **La troisieme
+forme — montrer ET dire — est la seule qui ne lui mente pas.**
+
+C est aussi le precedent de mon propre module pour un geste primaire
+(`VerbrauchWoche.jsx:98`), ce qui fait de mon correctif une **application** de
+l idiome et non une invention.
+
+**Et la correction que la coordination a faite sur elle-meme vaut d etre
+gardee**, parce qu elle double mon argument au lieu de l affaiblir : elle
+m avait ecrit que « la couleur des toasts n existe pas », apres un `grep` dans
+`src/*.css` — or cette maison n a **que quatre `.css`**, dont aucun ne touche
+l application : **sa feuille de style est un gabarit JavaScript,
+`src/styles.js`**, ou `.toast.err` vaut `#A2332F` (l.173). Elle l a retire
+elle-meme. **La doctrine du refus est donc ecrite DEUX fois et dans deux
+matieres** — la couleur et la duree pour les toasts (`TOAST_MS` err 9000 contre
+ok 2600, mesure par `unterkunft/…S98:151`), le `title=` pour les boutons. **Un
+refus doit etre RECONNAISSABLE COMME UN REFUS**, et mes cinq boutons le sont
+maintenant.
