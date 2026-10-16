@@ -646,6 +646,30 @@ et non pas seulement ce que le conflit affiche.
 
     **Et le balayage donne une regle de depense, que L16 a precisee.** La verification `git diff base integration -- <fichier>` est **OBLIGATOIRE sur un fichier de bibliotheque partage** et **REDONDANTE sur un fichier a proprietaire unique** : un dossier qu'un seul lot touche ne peut pas recevoir le correctif d'un autre. C'est ce qui a rendu sa consigne juste a lui (`src/__tests__/bugs947/l16/`) et la mienne fausse a moi (`src/lib/dokument/suche.js`, ou L05 avait toute raison de passer). Quand il y a seize conflits et pas le temps de tout mesurer, c'est la que se depense la minute — et les dossiers a proprietaire unique ont paye aujourd'hui leur cout d'organisation.
 
+18. **APRES FUSION (16.10.2026, tete fondue `0f91709b6`) — UNE REGRESSION, ET C'EST MON CORRECTIF QUI A CHASSE CELUI DE L05. Reprise en `0f69d3691`, a picorer.** Mon verdict d'avant-gel disait « `suche.js` se prend EN ENTIER chez l'integration ». **La fusion a pris MA version sur le bloc `BELEGNR`**, et la garde `S056-7` de L05 (introduite par `37353f065`) a disparu de l'arbre.
+
+    Ou vit la regle `ziffern.length >= 4` : `base` 0 · `l05-dokument-assistent` **1** · `b326c6b93` (la tete que j'avais lue) **1** · `integration` courante 0 · **`0f91709b6` 0** · `l16-retournements` 0.
+
+    **La consequence, mesuree et non raisonnee.** Piece rangee sous `belegNr` « RE20260112 » :
+
+    | recherche | `b326c6b93` (regle de L05) | `0f91709b6` (arbre fondu) |
+    |---|---|---|
+    | « R-12 » | **0 — refusee** | **1 — ELLE SORT** |
+    | « RE-20260112 » | 1 | 1 |
+    | « RE-0112 » sur `belegNr` « 0112 » | 1 | 1 |
+
+    Un mot de recherche a deux chiffres ressort une facture qui n'a rien a voir : mon repli `endsWith` retire le prefixe puis accepte n'importe quelle FIN de numero, la ou la regle de L05 exige QUATRE chiffres et un morceau ENTIER du numero d'origine.
+
+    **Et le plus desagreable : sa version reparait DEJA le defaut que j'avais trouve.** La troisieme ligne du tableau le montre — le numero NU se trouve par la recherche prefixee chez elle AUSSI, et son alternance est ordonnee du plus long au plus court comme la mienne. **Les deux correctifs n'etaient donc pas en concurrence : le mien etait seulement moins bon, et il n'apportait rien qu'elle n'avait pas.** Il n'y a aucun arbitrage a faire ici, et reprendre le sien ne coute rien a personne. Je l'ai repris a l'identique sur ma branche, avec un banc qui mesure les deux moities ensemble (piece etrangere refusee, piece trouvable par son propre numero, numero nu toujours trouve) et sa preuve rouge contre le `suche.js` de l'arbre fondu.
+
+    **AUCUN BANC NE L'A VU** : `k3-retrouver-mit-den-woertern-des-hauses` passe 14/14 sur l'arbre fondu. C'est la forme la plus chere d'une regression, celle qui ne rougit nulle part — et c'est la demonstration de ma propre phrase du matin : un conflit se voit, une resolution de conflit non.
+
+    **LA LECON EST CONTRE MOI, ET ELLE COMPLETE CELLE DU MATIN.** J'ai passe la matinee a dire « mesurez ce que l'integration a ajoute depuis la base avant de dire *prends ma version* ». Sur ce bloc precis j'avais trouve un vrai defaut **DU SOCLE** — et je n'ai pas verifie qu'un autre lot l'avait deja mieux repare. **Trouver un defaut reel ne suffit pas : il faut encore mesurer que son correctif est le MEILLEUR DES DEUX.** Ma regle etait incomplete, et c'est ce bloc qui l'a montre.
+
+19. **CE QUI EST BON DANS L'ARBRE FONDU, verifie pour que personne ne le recontrole.** `excel.js` porte mon `sn+"\u0000"+nr` a l'identique (`6507b76f9` est bien arrivee) ; `dates.js` porte `isoWeek` via `berlinTag`, `isoJahr`, `berlinTeile` et `berlinInstant` ; `geo.js` et `eingabePorten.js` sont bons. **Et les QUATRE zones de `leser.js` sont resolues exactement comme demande** — import en union avec `berlinTagEnde`, `tagIso` en `berlinTag(d)`, `tageZwischen` avec la ligne `S051-8` portee, `fuerObjekt` avec `nurTag`/`berlinTagEnde`. **Rien a reprendre sur `leser.js`.** Des cinq de `suche.js`, **quatre ont survecu** (point des milliers dans `RE.betrag` et dans la coupure en mots, retrait du point avant `Number`, `anrGrenze`) : seul le repli `BELEGNR` est tombe, c'est le n°18.
+
+    **Et les six gardes de L16 sont lues une par une dans son fichier** (`2c7a11cb1`, `l16-vivants.test.js`, 39 `it()`) : les six sont fideles. `A#42` porte un vrai demi-cadratin **U+2013** — verifie au codepoint, pas a l'allure. `A.2/LL635-643` fait venir le nom d'**une seule constante**, donc le piege de fixture que j'avais signale ne peut plus se rouvrir. `A.2/L536-540-②` asserte `blatt` ET `netto`, donc une erreur d'ordre ne peut pas se cacher derriere un bon compte. **Une seule remarque rendue, mineure** : dans `LL635-643`, `expect(v[0].name).toBe(NOM)` porte le commentaire « le poste le plus tard porte le nom (n°345) », mais les deux postes portent `NOM` — l'assertion ne peut pas distinguer le plus tard du plus tot. Le banc n'est pas faux, c'est le commentaire qui affirme une mesure que le code ne fait pas ; deux noms differents mais tous deux en ASCII la mesureraient vraiment, sans reveiller le piege de l'umlaut.
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
