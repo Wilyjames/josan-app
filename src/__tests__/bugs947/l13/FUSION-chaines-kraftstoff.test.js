@@ -80,17 +80,43 @@ describe("Chaine ① — le depassement de budget du semis, maillon par maillon"
     const { weeks, ueber, serre } = await monde();
     expect(ueber, "la demande a 180 € doit exister").toBeTruthy();
     expect(serre, "la decision budgetee a 60 € doit exister").toBeTruthy();
-    // Le semis pose `schichtId: null` : le jour ne peut donc venir QUE de
-    // `createdAt`, et `createdAt` est fourni par l appelant. Si la porte du
-    // Tank se met a imposer son horloge, ce jour devient aujourd hui, tombe
-    // hors de la periode de la decision, et la somme retombe a zero.
-    expect(schichtKoordinaten(ueber.schichtId),
-      "le semis ne passe pas de Schicht : le repli sur createdAt est le seul chemin").toBeNull();
+    // ============================================================
+    //  TEMOIN RETOURNE, et il faut dire ce que la nouvelle forme GARDE.
+    //
+    //  Ce maillon exigeait `schichtKoordinaten(ueber.schichtId) === null`,
+    //  en expliquant que « le semis pose `schichtId: null`, donc le repli
+    //  sur `createdAt` est le seul chemin ». C etait vrai, et c etait le
+    //  DEFAUT : j epinglais la faiblesse du decor comme si elle etait une
+    //  propriete a conserver. Le banc passait tant que le calendrier reel
+    //  tombait dans la periode de la mission — il n a pas commence a avoir
+    //  tort le 16.10, il avait tort depuis le debut, et la date l a revele.
+    //
+    //  Le semis NOMME desormais sa Schicht (le jour et le mois se lisent
+    //  d elle, `createdAt` reste celle de la maison, et S152-8 n est pas
+    //  touche). Ce maillon garde donc tout ce qu il mesurait, en PLUS
+    //  FORT — ce n est pas une mise a vide :
+    //   · la demande porte un jour LISIBLE (c etait deja exige) ;
+    //   · ce jour tombe dans la periode de la decision (c etait deja
+    //     exige, et c est lui qui rougissait) ;
+    //   · et ce jour vient maintenant de la SCHICHT, par construction, au
+    //     lieu de dependre d une date que l appelant s etait choisie.
+    //  Ce que je perds est la seule chose qui ne meritait pas d etre
+    //  gardee : la garantie que le decor restait faible.
+    // ============================================================
+    const k = schichtKoordinaten(ueber.schichtId);
+    expect(k, "le semis doit NOMMER la Schicht de la mission").toBeTruthy();
+    const w = weeks.find((x) => x && x.tag === k.tag);
+    expect(w, `aucune semaine du plan ne porte le tag « ${k.tag} »`).toBeTruthy();
     const tag = tankTagIso(ueber, weeks);
     expect(tag, "aucun jour lisible sur la demande").toBeTruthy();
     const von = String(serre.von).slice(0, 10), bis = String(serre.bis).slice(0, 10) || von;
     expect(tag >= von && tag <= bis,
       `le jour ${tag} doit tomber dans ${von} → ${bis}`).toBe(true);
+    // Et le jour ne vient PLUS du depot : la porte horodate a l instant du
+    // semis, et ce jour-la n a aucune raison de tomber dans la mission.
+    const depot = String(ueber.createdAt || "").slice(0, 10);
+    expect(tag, "le jour vient de la Schicht, pas de l horodatage du depot")
+      .not.toBe(depot);
   });
 
   it("maillon 4 — la demande porte la BAUSTELLE de la decision", async () => {

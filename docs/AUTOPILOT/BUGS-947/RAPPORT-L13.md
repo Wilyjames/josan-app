@@ -641,3 +641,90 @@ n'exige pas cette carte) — les autres ne lisent que le **texte** de la source.
 
 **État après cet addendum** : lot L13 **17 fichiers / 239 cas** verts ·
 `w269-*` + `k345-*` de `unterkunft` 10 fichiers / 166 cas verts · lint **0**.
+
+---
+
+## ADDENDUM 4 — le verdict : quatre rouges, **une seule cause**, et elle n'était pas où on la cherchait
+
+La fenêtre m'a rendu deux items du verdict (`0531d6c8f`) avec une hypothèse :
+« la fenêtre de mission est **EN DUR** (12-14.10) dans ton banc et aujourd'hui
+(16.10) tombe dehors — ancre la fenêtre sur le jour du banc », et pour `k345`
+« vérifier si c'est la même fenêtre datée ». **C'est bien la même cause. Ce
+n'est pas la cause annoncée, et le correctif n'est pas celui-là.**
+
+### Ce que la mesure dit, jouée avant
+
+Sur ma branche (`f12e12032`) les deux bancs sont **verts**. Les rouges ne
+vivent que sur l'arbre fondu, donc je l'ai rejoué en lecture seule :
+
+| maillon | état | ce qu'il dit |
+|---|---|---|
+| 1 — les deux demandes existent, 45 € et 180 € | **vert** | créée |
+| 2 — le statut écrit est un statut engagé | **vert** | engagée |
+| 3 — **le jour de la demande est celui de la mission** | **ROUGE** | `le jour 2026-10-16 doit tomber dans 2026-10-12 → 2026-10-14` |
+| 4 — la demande porte la Baustelle de la décision | **vert** | bien placée |
+| 5 — `missionTank` somme 180 € contre 60 € | **ROUGE** | `0` au lieu de `180` |
+| 6 — la décision conforme ne dépasse rien | **ROUGE** | `0` au lieu de `45` |
+| `k345` — « une demande au-dessus du budget doit se voir » | **ROUGE** | `0 au lieu de 1` |
+
+**Un seul maillon casse, trois résultats tombent.** C'est exactement ce pour
+quoi ce banc existe : il nomme le maillon au lieu de rendre un zéro muet.
+
+### Pourquoi « la fenêtre est en dur dans ton banc » est faux
+
+**Mon banc n'a pas de fenêtre à lui.** Il lit celle de la décision du semis
+(`serre.von` / `serre.bis`). Mesuré : les semaines de la démo sont ancrées sur
+le calendrier (`w1.tag = "12.10-18.10.26"`), et la mission de `paarB` court du
+**12 au 14** parce que c'est là que l'homme est au plan. Le **16.10** est
+aujourd'hui, et il y est parce que **S152-8** fait désormais horodater la
+demande par la maison. Les deux bornes sont donc **calculées**, aucune n'est
+écrite dans mon banc — et « ancrer la fenêtre sur le jour du banc » n'a pas
+de cible chez moi : il faudrait déplacer la mission du semis, ou relâcher
+l'assertion. Les deux feraient mentir le banc.
+
+### Le correctif : **RÉGRESSION DU DÉCOR**, réparée à sa source
+
+Le défaut est le semis, `src/lib/demo/unterkunftPruefung.demodata.js` : il
+posait `schichtId: null` **et** une `createdAt` reculée. Il vivait donc de ce
+que S152-8 vient — **à juste titre** — de refermer : un appelant ne choisit
+plus `createdAt`, parce que `createdAt` désigne le mois d'une demande sans
+Schicht, donc le mois dont la clôture la protège. *Rendre ce pouvoir pour
+faire passer un semis rouvrirait un verrou de clôture : non.* C'est la
+rétractation de l'addendum 3, et elle tient.
+
+Le semis dit maintenant ce qu'il devait dire depuis le début : **quelle
+Schicht.** `einsaetzeVon` garde les trois indices qu'il avait déjà sous la
+main (forme lue chez `schichtKoordinaten`), `erstesPaar` fait remonter celle
+du premier jour de la mission, et `demande` passe `schichtId` + `schichtInfo`
+**sans `createdAt`**. Le jour et le mois se lisent de la Schicht ; S152-8
+n'est pas touché d'une ligne.
+
+### Et un **TÉMOIN À RETOURNER**, chez moi, avec ce que la nouvelle forme garde
+
+Mon maillon 3 exigeait `schichtKoordinaten(ueber.schichtId) === null` en
+expliquant que « le semis ne passe pas de Schicht ». **J'épinglais la
+faiblesse du décor comme si elle était une propriété à conserver** — un faux
+evergreen : il passait tant que le calendrier réel tombait dans la mission.
+*Il n'a pas commencé à avoir tort le 16.10 ; il avait tort depuis le début, et
+la date l'a révélé.*
+
+**Ce que la nouvelle forme garde — et ce n'est pas une mise à vide, c'est plus
+fort :** la demande porte un jour **lisible** (déjà exigé) · ce jour tombe
+dans la période de la décision (déjà exigé, et c'est lui qui rougissait) · et
+ce jour vient maintenant de la **Schicht par construction**, plus d'une date
+que l'appelant s'était choisie. Un cas de plus l'épingle : le jour **n'est
+pas** celui de l'horodatage du dépôt. La seule chose perdue est celle qui ne
+méritait pas d'être gardée : la garantie que le décor restait faible.
+
+### Vérifié des deux côtés, avant et après
+
+* **Avant**, arbre fondu : 4 rouges / 24 verts, aux messages cités ci-dessus.
+* **Après**, arbre fondu (S152-8 en place) : **35 / 35 verts**.
+* **Après**, ma branche : `unterkunft` + `kraftstoff` + l13 → **162 fichiers /
+  2087 cas verts** ; les sept bancs qui sèment le monde de démo entier
+  (`seedeDemoOktober`) → **54 / 54** ; **lint 0**.
+
+*Réserve, comme pour `format.js` : le semis n'est pas mon périmètre d'origine.
+La coordination l'a enregistré comme **n'appartenant à personne**, les deux
+items du verdict s'y réduisent, et l'alternative était de falsifier deux
+bancs. Je l'ai donc posé, et je le signale plutôt que de le taire.*
