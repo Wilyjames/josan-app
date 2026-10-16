@@ -977,11 +977,33 @@ personne ne nomme plus se lit comme un travail qui reste a faire.** Le nettoyage
 appartient a la passe des generateurs, pas a une branche dont la base de fusion
 est deja fondue.
 
-**Et une alerte a moi, rabaissee.** J avais signale que le plancher
-`gruen >= 4040` de `kontrollen` ③ avait une **marge zero**. Mesure sur la vraie
-tete : **4043, marge 3. Il passe.** Aucune descente de plancher n est
-necessaire, et ③ echoue pour le drehbuch perime, pas pour le plancher. **Un lot
-qui crie au loup sans rectifier coute plus qu il ne rapporte.**
+**Et une alerte a moi, rabaissee — puis rectifiee une seconde fois, sur la
+METHODE.** J avais signale que le plancher `gruen >= 4040` de `kontrollen` ③
+avait une **marge zero**. Joue sur la population de la clause elle-meme
+(`PRUEF`, dressee depuis les fichiers du Drehbuch), sur la tete `9889895da` :
+
+```
+PRUEF total 5654  ·  gruen 4043  ·  ohne 1552  ·  rot 59
+plancher ③  gruen >= 4040  ->  4043   PASSE (marge 3)
+plancher ③  ohne  >= 1546  ->  1552   PASSE (marge 6)
+```
+
+**Il passe, et aucune descente de plancher n est necessaire** ; ③ echoue pour le
+drehbuch perime, pas pour le plancher.
+
+**LE PIEGE, parce qu il m a eu et qu il aura le suivant** : j avais d abord
+annonce « marge 3 » en lisant le `gruen` du **REGISTRE** (672 portes × 11
+controles = **7392** cases), alors que la clause compte `PRUEF` (**5654**).
+**Deux populations differentes.** Elles donnent par **coincidence** le meme
+`gruen` — 4043 des deux cotes — mais leurs `ohne` valent **3290** et **1552**.
+Donc quiconque verifie mon chiffre sur `ohne` croira qu une des deux mesures est
+cassee. **Deux nombres egaux ne sont pas le meme nombre**, et un plancher doit
+se jouer sur la population de sa clause, pas sur celle qui lui ressemble. (Trouve
+par L16, qui avait fait la meme substitution de son cote ; la mesure ci-dessus
+est rejouee a la source.)
+
+**Un lot qui crie au loup sans rectifier coute plus qu il ne rapporte** — et un
+chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
 
 ## Les commits
 
