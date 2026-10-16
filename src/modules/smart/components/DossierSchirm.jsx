@@ -57,7 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
  *  Mesuré par le banc de rendu, qui monte vraiment la page. C'est la faute que
  *  la maison connaît sous « la loi du pouce ne voit pas les dépliants ».
  *  `ausserhalb` sort donc du pli ; le reste y demeure. */
-function Teil({ titel, anker, leer = false, ausserhalb = null, children }) {
+function TeilInhalt({ titel, anker, leer = false, ausserhalb = null, children }) {
   const [offen, setOffen] = useState(!leer);
   return (
     <section className={`ds-teil${leer ? " ds-leer-teil" : ""}`} data-anker={anker}>
@@ -69,6 +69,23 @@ function Teil({ titel, anker, leer = false, ausserhalb = null, children }) {
       {offen && <div className="ds-inhalt">{children}</div>}
     </section>
   );
+}
+
+/**  BUGS-947/S188-2 — LE PLI RESTAIT CELUI DE LA PREMIÈRE FOIS.
+ *
+ *  `useState(!leer)` ne lit `leer` qu'au premier rendu de la section. Une
+ *  section vide qui se remplit — la source arrive, ou la page passe à un autre
+ *  dossier — restait donc FERMÉE, et une section pleine qui se vide restait
+ *  ouverte sur du vide : l'état d'ouverture ne disait plus ce qu'il annonce
+ *  (« fermée d'office quand elle n'a rien à montrer »).
+ *
+ *  La réponse n'est pas un `useEffect` qui repose l'état — le lint de la maison
+ *  le refuse, et il a raison : c'est un rendu de plus pour rien. C'est une
+ *  IDENTITÉ. Ce qui décide du pli, c'est `leer` ; il devient donc la clé de la
+ *  section, et React la remonte quand il change, avec son pli d'origine. Entre
+ *  deux changements, le clic de la personne reste maître. */
+function Teil(p) {
+  return <TeilInhalt key={p.leer ? "leer" : "voll"} {...p} />;
 }
 
 /** Une section qui n'a pas pu lire sa source. Elle NE DISPARAÎT PAS. */
@@ -368,7 +385,9 @@ export default function DossierSchirm({
             {/* L'auteur et l'heure n'existent que si l'objet les portait :
                 aucune date n'est calculée à partir de rien. */}
             <dt>{tt("Erfasst von")}</dt><dd>{ursprung.autor || tt("nicht angegeben")}</dd>
-            <dt>{tt("Erfasst am")}</dt><dd>{ursprung.zeit || tt("nicht angegeben")}</dd>
+            {/*  BUGS-947/S188-1 : l heure de la maison (Europe/Berlin), comme
+                 partout ailleurs sur cette page — et non l horodatage brut. */}
+            <dt>{tt("Erfasst am")}</dt><dd>{ursprung.zeit ? berlinZeit(ursprung.zeit) : tt("nicht angegeben")}</dd>
             {!!ursprung.grundText && (<><dt>{tt("Grund")}</dt><dd>{ursprung.grundText}</dd></>)}
           </dl>
         ) : null}
@@ -473,7 +492,8 @@ export default function DossierSchirm({
             {aufschub.vertagt && (
               <div className="ds-zeile" data-anker="dossier.vertagt">
                 <span className="ds-text">{tt("Vertagt bis")}</span>
-                <span className="ds-name">{aufschub.vertagt.bis}</span>
+                {/*  S188-1 : le jour de Berlin, pas la chaine ISO. */}
+                <span className="ds-name">{berlinDatum(aufschub.vertagt.bis)}</span>
                 {!!aufschub.vertagt.grund && <span className="ds-grund">{aufschub.vertagt.grund}</span>}
               </div>
             )}
@@ -507,7 +527,8 @@ export default function DossierSchirm({
             <ol className="ds-liste ds-verlauf">
               {verlauf.eintraege.map((v) => (
                 <li key={v.id} className="ds-zeile">
-                  <span className="ds-zeit">{v.ts}</span>
+                  {/*  S188-1 : idem pour chaque ligne du Verlauf. */}
+                  <span className="ds-zeit">{v.ts ? berlinZeit(v.ts) : "—"}</span>
                   <span className="ds-text">{tt(v.aktion)}</span>
                   {!!v.akteur && <span className="ds-name">{v.akteur}</span>}
                   {!!v.grund && <span className="ds-grund">{v.grund}</span>}

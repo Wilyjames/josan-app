@@ -468,8 +468,12 @@ export default function AssistentFrage({
     if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
     setStimmFehler(null);
     setStimmCode(null);
+    //  BUGS-947/S092-8 : la fin naturelle de la lecture eteint l indicateur,
+    //  sinon le bouton « arreter » reste affiche sur une voix qui s est tue.
     const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
-      { sprache, onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); } });
+      { sprache,
+        onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); },
+        onEnde: () => setSpricht(null) });
     setSpricht(ok ? eintrag.id : null);
   };
 

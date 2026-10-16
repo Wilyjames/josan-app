@@ -197,7 +197,16 @@ function nachweiseBis(meine, bis) {
     const s = d && d.stueck ? d.stueck : {};
     const g = txt(s.gueltigBis).slice(0, 10);
     if (txt(s.stand) === "abgelaufen" || txt(s.stand) === "unbekannt") return true;
-    return !!g && g <= bis;
+    //  BUGS-947/S084-3 — « UNE DATE ILLISIBLE COMPTE », DIT LE COMMENTAIRE,
+    //  ET LA COMPARAISON DISAIT AUTRE CHOSE. `g <= bis` est une comparaison de
+    //  TEXTE : une date écrite autrement (« 31.12.2026 ») rendait un résultat
+    //  qui dépendait de son format — « 3 » est plus grand que « 2 », donc
+    //  « 31.12.2026 » > « 2026-11-05 », et la pièce passait pour valable. Ce
+    //  qui n'est pas un jour ISO n'est pas comparable : il reste à vérifier, et
+    //  il compte, exactement comme le commentaire l'annonce.
+    if (!g) return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(g)) return true;
+    return g <= bis;
   });
   return { gelesen: true, liste };
 }

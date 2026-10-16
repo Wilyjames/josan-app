@@ -57,14 +57,36 @@ describe("① la Lage est l'écran d'arrivée, le métier reste atteignable", ()
 });
 
 describe("② les horizons se tirent de la date de la tâche", () => {
-  it("passé et aujourd'hui sont « heute » ; sept jours, la semaine ; trente et un, le mois ; au-delà ou sans date, « ohne »", () => {
+  //  BUGS-947/S083-7, S083-8, S084-1, S083-6 — CE BANC GARDAIT TROIS CHOSES
+  //  FAUSSES, et ce qu'il garde VRAIMENT est intact ci-dessous.
+  //   · La semaine allait jusqu'a aujourd hui+7 et le mois jusqu a +31, tandis
+  //     que la Lage du Mitarbeiter (LAGE_HORIZONTE) les ferme a +6 et +29 :
+  //     une tache sur le bord changeait d horizon selon l ecran ouvert. Sept
+  //     jours, c est aujourd hui et les six suivants.
+  //   · Une tache DATEE au-dela du mois se rangeait sous « ohne_frist », dont
+  //     le mot est « Ohne Datum » : elle avait une date, et l ecran disait le
+  //     contraire. Elle a son horizon, « Später » (mot deja traduit).
+  //   · Un `tag` illisible gagnait contre une `frist` lisible.
+  //  Ce que le banc garde — le passe et aujourd hui pressent aujourd hui, une
+  //  date proche se range par sa distance, et une tache SANS date lisible
+  //  tombe dans « ohne » — est prouve ici, borne par borne.
+  it("le passé et aujourd'hui pressent « heute » ; +6 la semaine, +29 le mois, au-delà « später », sans date « ohne »", () => {
     expect(horizontVon({ tag: "2026-10-05" }, JETZT)).toBe(HORIZONT.HEUTE);
     expect(horizontVon({ tag: "2026-10-07" }, JETZT)).toBe(HORIZONT.HEUTE);
     expect(horizontVon({ tag: "2026-10-10" }, JETZT)).toBe(HORIZONT.WOCHE);
+    //  Les bords, nommés : +6 est encore la semaine, +7 est déjà le mois.
+    expect(horizontVon({ tag: "2026-10-13" }, JETZT)).toBe(HORIZONT.WOCHE);
+    expect(horizontVon({ tag: "2026-10-14" }, JETZT)).toBe(HORIZONT.MONAT);
     expect(horizontVon({ frist: "2026-10-28" }, JETZT)).toBe(HORIZONT.MONAT);
-    expect(horizontVon({ tag: "2026-12-01" }, JETZT)).toBe(HORIZONT.OHNE);
+    //  +29 est encore le mois, +30 est déjà « plus tard ».
+    expect(horizontVon({ tag: "2026-11-05" }, JETZT)).toBe(HORIZONT.MONAT);
+    expect(horizontVon({ tag: "2026-11-06" }, JETZT)).toBe(HORIZONT.SPAETER);
+    expect(horizontVon({ tag: "2026-12-01" }, JETZT)).toBe(HORIZONT.SPAETER);
+    //  SANS date lisible — et seulement là — « ohne ».
     expect(horizontVon({}, JETZT)).toBe(HORIZONT.OHNE);
     expect(horizontVon({ tag: "kein datum" }, JETZT)).toBe(HORIZONT.OHNE);
+    //  Et un `tag` illisible ne cache plus une `frist` qui se lit.
+    expect(horizontVon({ tag: "kein datum", frist: "2026-10-10" }, JETZT)).toBe(HORIZONT.WOCHE);
   });
   it("la Lage range ses phrases par horizon et compte chacun", () => {
     const l = lageFuer("einsatzleiter", welt(), { jetzt: JETZT, erlaubt: ansichtenVon("einsatzleiter") });

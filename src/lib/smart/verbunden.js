@@ -69,7 +69,7 @@ import { DIMENSION_IDS } from "./dimensionen.js";
 import { matNormalisieren, matAnzeige } from "../atws.js";
 import { koepfeAm } from "../../modules/unterkunft/logic.js";
 import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
-import { dayDate, isoDay } from "../dates.js";
+import { dayDate, isoDay, DAYS } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -319,10 +319,22 @@ function schichtenDerBaustelle(welt, name) {
     const k = `${txt(e.weekTag)}|${e.tag}`;
     jeTag.set(k, (jeTag.get(k) || 0) + 1);
   }
-  const eintraege = [...jeTag.entries()].sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([k, n]) => eintrag("Schichten an diesem Tag", {
-      namen: [k.split("|")[0]], zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
-    }));
+  //  BUGS-947/S084-5 — « Schichten an diesem Tag », SANS LE JOUR. Le compte
+  //  est bien fait par semaine ET par jour, mais la ligne ne portait que la
+  //  semaine : les cinq jours d'une même semaine donnaient cinq lignes
+  //  IDENTIQUES, et personne ne pouvait dire laquelle était laquelle. Le jour
+  //  voyage donc avec (son nom, déjà traduit dans la maison), et le tri range
+  //  la semaine puis le jour par son NUMÉRO — « 10 » suivait « 1 » dans un
+  //  tri de texte.
+  const eintraege = [...jeTag.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
+    .map(([k, n]) => {
+      const [woche, tag] = k.split("|");
+      return eintrag("Schichten an diesem Tag", {
+        namen: [woche, DAYS[Number(tag)] || null].filter(Boolean),
+        zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
+      });
+    });
   return gruppe("Schichten", "zwilling", eintraege);
 }
 
