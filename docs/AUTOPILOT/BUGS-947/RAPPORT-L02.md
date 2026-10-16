@@ -518,6 +518,68 @@ deux »). Remplace par une periphrase. **Le garde `b3-qualis`, lui, blanchit les
 commentaires avant de compter** (`ohneKommentare`) — c'est la bonne facon, et
 les deux bancs sont du meme depot.
 
+**RETRACTATION REÇUE DE LA COORDINATION (16.10, apres-midi), et ma position.**
+Elle retire deux de ses phrases : le « site d'appel neuf a `AuthGate.jsx:119` »
+(mesure : `sortFehler` + `sitzungOertlichSchliessen()` existe **mot pour mot sur
+la base** `76b259d1c` ; `128623bdf` n'ajoute **aucun** appel — son `grep -n`
+portait sur la sortie de `git show`, donc sur la ligne 119 **du diff**, et la
+ligne etait une ligne de **contexte** lue comme une addition), et « aucune des
+deux branches seule ne rougit ». Sur ce second point **ma mesure et la sienne
+disent desormais la meme chose** : il rougit sur `l02-coque` seule.
+
+Sa demande est : **ne rien armer, et ne pas defaire l'insertion** en croyant
+reparer un defaut. **Les deux sont respectees, et il faut etre precis sur ce que
+j'ai fait :**
+· **Je n'ai RIEN arme.** Le drapeau etait et reste arme une seule fois, au meme
+  endroit. Aucun armement n'a ete ajoute — ce qui aurait ete construire pour un
+  defaut inexistant.
+· **Je n'ai RIEN defait du correctif X9.** Les deux `removeItem` et leur
+  explication sont entiers ; ils ont **change de place** a l'interieur du meme
+  bloc synchrone, en passant avant l'armement.
+· **Et je garde ce deplacement**, plutot que de rendre ma branche rouge en
+  attendant un correctif de banc que personne ne possede encore : il est
+  **neutre a l'execution** (mesure : tout est synchrone, aucun `await` entre les
+  deux, nettoyer un `sessionStorage` ne depend ni du drapeau ni de `setProfile`
+  — et mes cinq mesures X9 restent vertes), il rend `n338` **13/13**, et la
+  contrainte invisible qu'il accepte est **ecrite dans le fichier**, chiffres et
+  routage compris. Un vert documente valait mieux qu'un rouge en attente.
+
+**ET LE CORRECTIF DE BANC PROPOSE A UN FAUX VERT — mesure avant qu'il ne soit
+pose.** La forme portee est :
+
+```js
+const entre = avant.slice(avant.lastIndexOf("abmeldungGewollt.current = true;"));
+expect(entre, "un signOut() part sans armer abmeldungGewollt").not.toBe(avant);
+```
+
+Si la marque est **absente**, `lastIndexOf` rend **-1** et `slice(-1)` rend **le
+dernier caractere**, pas la chaine entiere. Donc `entre !== avant` **passe** —
+le garde serait **desarme precisement dans le cas pour lequel il existe**
+(« un `signOut()` qui n'arme jamais »). Demonstration jouee :
+
+```
+lastIndexOf = -1   entre = 'e'   entre !== avant -> true   (donc VERT a tort)
+```
+
+Forme qui tient le fait sans ce trou ni la fenetre en caracteres :
+
+```js
+const MARQUE = "abmeldungGewollt.current = true;";
+const k = avant.lastIndexOf(MARQUE);
+expect(k, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThanOrEqual(0);
+const entre = ohneKommentare(avant.slice(k + MARQUE.length));   //  cf. b3-qualis
+expect(entre, "un AUTRE depart s'est glisse entre l'armement et cette sortie")
+  .not.toMatch(/supabase\.auth\.signOut\(/);
+```
+
+Deux precisions mesurees pour qui le posera : le `ohneKommentare` n'est pas un
+ornement — **c'est le piege ou je suis tombe ce matin** (un commentaire citant
+l'appel fabrique un site imaginaire) ; et la clause `\breturn\b` de la forme
+proposee **ne rougirait pas aujourd'hui** (mesure : **zero** `return` dans les
+deux intervalles, 683 et 505 caracteres), mais elle reste une contrainte de
+FORME — un `return` legitimement place entre l'armement et la sortie la ferait
+tomber sans qu'aucun depart cesse d'etre arme.
+
 **A ROUTER AU PROPRIETAIRE DU BANC (`src/lib/__tests__/`, lot L01).** Le cas ⑧
 est **fragile par sa forme**, deux fois :
 · une fenetre en **caracteres** casse au prochain commentaire ajoute la, par
