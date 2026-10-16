@@ -6,15 +6,15 @@ Branche : `bugs947/l03-lib-paie-plan` · base : `origin/bugs947/base` (audit `76
 
 | | Lot L03 | Routes par d autres lots | Total |
 |---|---|---|---|
-| CORRIGE | 63 | 4 | **67** |
+| CORRIGE | 63 | 5 | **68** |
 | REJETE (avec preuve) | 1 | 2 | **3** |
 | NON FAIT | 0 | 0 | **0** |
-| **Total** | **64** | **6** | **70** |
+| **Total** | **64** | **7** | **71** |
 
 Lot L03 : 64 defauts annonces (C-SUR 5, MEDIUM 31, LOW 28) — les 64 sont traites,
-aucun reste. Les 6 defauts routes viennent des lots L16 (4), L10 (1) et L05 (1).
+aucun reste. Les 7 defauts routes viennent des lots L16 (4), L10 (1) et L05 (2).
 
-**Bancs de ce lot** : 34 fichiers, 241 tests, dans `src/__tests__/bugs947/l03/`.
+**Bancs de ce lot** : 35 fichiers, 255 tests, dans `src/__tests__/bugs947/l03/`.
 Tous verts sous `TZ=Europe/Berlin` ET sous `TZ=UTC`. Chaque banc de correction a
 ete verifie ROUGE sur le code precedent avant d etre retenu ; les bancs qui
 CONSTATENT un refus sont nommes comme tels.
@@ -109,6 +109,60 @@ verts sous `TZ=Europe/Berlin`. La suite complete n a pas ete lancee (consigne).
 | A.2 / LL480-L4186 | L16 | `lohn.js:624` (`istEinsatz`) | **REJETE** | voir « Les refus » ③ | `L16-A2-istEinsatz` (constat) |
 | S124-7 | L10 | `nachweis.js` (`gemeldetSetzen`) | **REJETE** | voir « Les refus » ② | `S124-7` (constat) |
 | creux de repos a un seul bord | L05 | `arbzg.js` (`ruheLuecken`) + `planungsAssistent.js` (`arbzgMap`) | CORRIGE | `682bd0f4c` | `L05-ruheLuecken-zwei-raender` |
+| le fantome de JOSAN-V2-R06 (revele a la fusion) | L05 | `arbzg.js` + `planungsAssistent.js` | CORRIGE | `0d0f98283` | `L05-doppelte-schicht-kein-ueberlapp` |
+
+### Le fantome de R06 — ma regression, trouvee par la fusion
+
+Le banc S084-6 de L05, vert chez lui, tombait des que ma branche fondait. Ce
+n etait PAS les deux bords du creux : `vonTag` est un champ AJOUTE, et
+l assertion qui tombait ne lit que `tag`. C etait **JOSAN-V2-R06**, de mon
+premier lot de commits.
+
+R06 est juste — un ecart negatif entre deux services veut dire qu ils se
+chevauchent, et l ancien code le jetait. Mais `weekEinsaetze` fabrique un
+Einsatz par (Kasten, JOUR, LIGNE D EQUIPE) et lit les bornes sur le JOUR
+(`woche.js:780`) : une personne nommee deux fois dans une liste d equipe donne
+donc deux Einsaetze aux memes bornes PAR CONSTRUCTION. R06 y lisait un
+chevauchement. Mesure sur un Kasten lundi 07:00-23:00 / mardi 06:00-14:00, une
+seule ligne en double :
+
+| | equipe saine | une ligne en double (AVANT) |
+|---|---|---|
+| creux | `[420]` | `[0, 420, 0]` — deux faux manquements au repos |
+| `jeTag` | `{0:900, 1:450}` | `{0:1800, 1:900}` — « >10h » sur un mardi de 7 h 30 |
+
+Trois infractions inventees pour une faute de saisie banale, et cela grandit
+avec le nombre de jours de la ligne.
+
+**Le discriminant est la CELLULE, pas les horaires.** Deux ecritures de la meme
+cellule sont une vacation ; la clef ne regarde aucun horaire, donc elle ne peut
+pas confondre une ligne en double avec un vrai chevauchement. Une clef sur des
+bornes EGALES confondrait, elle, une ligne en double avec un homme promis a
+deux chantiers a la meme heure, et tairait la pire des infractions. S y ajoute
+l identite POSEE (`sid`) pour la meme Schicht ecrite dans deux Kaesten.
+
+**La jumelle portait le meme fantome** — `arbzgMap` doublait les minutes du
+jour ET sortait le creux de zero. Le banc G2 ne pouvait pas le voir : deux
+instruments faux de la meme facon se valident l un l autre. La meme reunion y
+est posee.
+
+**Deux routes vers le doublon, et la maison n en surveille qu une.** La
+pastille « Doppel: 2× » compte sur `gemeldet` SEUL (`App.jsx:7762`) ; le nom
+retenu par la mesure vient d `effektiveZelle`, ou `abgerechnet` GAGNE. Un
+REMPLACEMENT — ligne 0 `gemeldet` Adel, ligne 1 `gemeldet` Sinan mais
+`abgerechnet` Adel — ne declenchait AUCUNE pastille et sortait quand meme deux
+manquements au repos. Le quotidien du metier produisait une infraction que rien
+a l ecran n expliquait. Les deux routes sont gardees au banc.
+
+**Ce que la correction ne fait pas**, et c est ecrit dans les deux fichiers :
+qu une personne soit DECOMPTEE deux fois sur la meme case reste un probleme de
+PAIE, intact. On repare la lecture de la loi du repos et du plafond ; on ne
+touche ni au decompte, ni a la pastille, ni a la saisie.
+
+**Fusion d essai**, banc de L05 non modifie, sa branche + la mienne : 36
+fichiers / 260 tests verts. Mon cote seul fait deja passer l assertion que la
+fusion signalait ; les trois autres echecs de son banc attendent SON correctif
+de `verbunden.js`, qui n est pas sur ma branche.
 
 ### Le defaut de L05, et ce qui a tranche
 
