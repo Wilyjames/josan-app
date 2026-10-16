@@ -236,8 +236,24 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         spalte: i % spalten, reihe: Math.floor(i / spalten), zellW, wertMax,
       });
     });
-    const reihen = Math.ceil(kopfZellen.length / spalten);
-    const h = reihen * (ZEILE + 4) + 10;
+    //  BUGS-947/JOSAN-V2-F04 — CHAQUE RANGEE EST HAUTE COMME SA CASE LA PLUS
+    //  HAUTE. La hauteur etait figee a `reihen * (ZEILE + 4) + 10` et chaque
+    //  rangee posee a `reihe * (ZEILE + 4)` : une valeur coupee en trois
+    //  lignes debordait sur la rangee suivante puis hors du cadre, sans qu'un
+    //  seul debordement soit signale — `laengstesWort` ne voit rien quand la
+    //  valeur se coupe proprement. C'est la place du n°452, celle que la
+    //  mesure devait justement garder.
+    const reiheH = [];
+    for (const z of kopfZellen) {
+      reiheH[z.reihe] = Math.max(reiheH[z.reihe] || 0, z.zeilen.length * ZEILE + 4);
+    }
+    let yOff = 0;
+    for (let r = 0; r < reiheH.length; r += 1) {
+      const hoch = reiheH[r] || (ZEILE + 4);
+      for (const z of kopfZellen) if (z.reihe === r) z.yOff = yOff;
+      yOff += hoch;
+    }
+    const h = yOff + 10;
     platz(h);
     bloecke.push({ art: "kopfgitter", seite, y, hoehe: h, zellen: kopfZellen, zellW, spalten });
     y += h;
@@ -588,7 +604,9 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
       doc.roundedRect(RAND, b.y, plan.inhaltW, b.hoehe - 6, 4, 4, "FD");
       for (const z of b.zellen) {
         const x = RAND + 8 + z.spalte * (b.zellW + 6);
-        const yy = b.y + 12 + z.reihe * (ZEILE + 4);
+        //  BUGS-947/JOSAN-V2-F04 — le decalage REEL de la rangee, somme des
+        //  hauteurs au-dessus, et non `reihe * (ZEILE + 4)`.
+        const yy = b.y + 12 + (z.yOff == null ? z.reihe * (ZEILE + 4) : z.yOff);
         setze(FS.feld, true, FARBEN.slate);
         doc.text(z.label, x, yy);
         setze(FS.wert, false, z.wert === ZU_ERGAENZEN_TEXT ? FARBEN.amber : FARBEN.ink);

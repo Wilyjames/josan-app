@@ -60,6 +60,9 @@ export const PLAN_REFUS = Object.freeze({
   mehrere_zeilen: R("mehrere_zeilen", "Mehrere freie Zeilen passen; bitte die Funktion nennen."),
   doppelt: R("doppelt", "Die Person ist an diesem Tag schon eingeplant."),
   tuer_verweigert: R("tuer_verweigert", "Die Prüfung der Einplanung lässt diese Person nicht zu."),
+  //  BUGS-947/JOSAN-V2-R07 — la ligne a bougé entre l'aperçu et le oui. Le
+  //  mutateur ne pose rien, et ce silence se DISAIT « ok ».
+  zeile_belegt: R("zeile_belegt", "Die Zeile ist seitdem belegt; es wurde nichts geschrieben."),
 });
 
 /** Le code d'action de la trace : celui que le plan à la main écrit déjà. */
@@ -233,12 +236,20 @@ export function planSchreibenTuer(h = {}) {
     //  L'écriture : par `updateWeek`, et rien que la cellule jugée. Le
     //  mutateur revérifie que la ligne est toujours libre (le plan a pu
     //  bouger entre l'aperçu et le oui) et ne pose alors rien d'autre.
+    //  BUGS-947/JOSAN-V2-R07 — CE QUI N'A PAS ETE ECRIT NE SE DIT PAS ECRIT.
+    //  Le mutateur sortait en silence quand la ligne n'etait plus libre, et la
+    //  porte continuait : trace schicht_zugewiesen, cloche « Neue Schicht
+    //  zugewiesen », ok:true avec un `geschrieben` mensonger. La personne
+    //  recevait un message pour un einsatz qui n'existait pas.
+    let gesetzt = false;
     h.updateWeek(r.wi, (w) => {
       const z = (((w.blocks || [])[r.bi] || {}).pers || [])[r.pi];
       const cell = z && z.perDay ? z.perDay[r.tag] : null;
       if (!cell || clean(cell.gemeldet) || clean(cell.abgerechnet)) return;
       Object.assign(cell, r.patch);
+      gesetzt = true;
     });
+    if (!gesetzt) wirf(PLAN_REFUS.zeile_belegt);
 
     let spur;
     try {
