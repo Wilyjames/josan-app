@@ -427,6 +427,20 @@ const VOR_WH_TEIL = (k) => `backup:vor_wiederherstellung:t:${k}`;
 async function vorWiederherstellungAblegen(bk) {
   const keys = (bk && bk.keys) || {};
   const noms = Object.keys(keys);
+  // S041-8 — L INDEX D AVANT NOMMAIT UN FILET MELANGE. Les morceaux portent
+  // des noms FIXES (`VOR_WH_TEIL(k)`) : ils ECRASENT ceux du filet precedent.
+  // Si une ecriture tombait au milieu, l ancien index restait debout et
+  // nommait desormais un melange — des morceaux neufs pour les clefs deja
+  // reecrites, les anciens pour le reste — et `vorWiederherstellungVoll`
+  // rendait ce melange comme un etat coherent de la maison. C est le contraire
+  // exact de ce que la note du dessus promet (« un filet coupe au milieu n a
+  // pas d index, donc il se lit comme ABSENT »).
+  //
+  // L index part donc EN PREMIER. Pendant l ecriture des morceaux il n y a
+  // plus de chemin de retour, et c est la verite ; l appelant qui echoue le
+  // DIT (`rueckwegVerloren`, backupWiederherstellen l.1588ff) au lieu de
+  // montrer un retour qui mentirait.
+  await sSet(VOR_WIEDERHERSTELLUNG_KEY, null);
   for (const k of noms) await sSet(VOR_WH_TEIL(k), keys[k] === undefined ? null : keys[k]);
   const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
   await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms });
@@ -1028,6 +1042,15 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   });
   const kvFoto = await sammleBackup();
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
+  // S041-2 — L ECHEC DU PREMIER ETAGE NE SE DISAIT NULLE PART.
+  // `tabellenFotografieren` REND son echec au lieu de lever (contrat du
+  // fichier) ; on continuait donc avec la seule photo du magasin, sans un mot.
+  // Une annulation de ce reset rendra le magasin et PAS les tables, et la
+  // marque de divergence ne tombera qu a ce moment-la — bien trop tard pour
+  // celui qui a appuye. Le motif voyage donc avec la photo ET dans l audit.
+  const tabellenFehler = (tabellenFoto && !tabellenFoto.sicherungId && tabellenFoto.fehler)
+    ? String(tabellenFoto.fehler) : null;
+  if (tabellenFehler) kvFoto.tabellenFehler = tabellenFehler;
   const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, kvFoto);
   // Bloc 27b (audit P12) : l'HISTORIQUE des resets précédents doit survivre —
   // on le lit AVANT le vidage, sinon chaque reset effaçait la trace du
@@ -1097,7 +1120,8 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
     grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
-    ...(behalten ? { backupBehalten: true } : {}) };
+    ...(behalten ? { backupBehalten: true } : {}),
+    ...(tabellenFehler ? { tabellenFehler } : {}) };   // S041-2
   // Les protocoles font partie des contenus opérationnels demandés à vider —
   // MAIS la trace de CETTE remise à zéro doit survivre : sinon l'écran d'audit
   // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
@@ -1124,7 +1148,8 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
       grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
       vorher: anzahl + " Bereiche mit Daten", nachher: "zurückgesetzt",
       details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
-        backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
+        backupAm: backup.erstelltAm, backupBehalten: !!behalten,
+        ...(tabellenFehler ? { tabellenFehler } : {}) } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
   // 05.09.2026, S95 (« Der Knopf »Tabellen«: was er nimmt, was er niemals
   //  nimmt ») — LA REMISE À ZÉRO DES TABLEAUX NE SONNAIT CHEZ PERSONNE.
@@ -1239,7 +1264,12 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
   // contente de l index : c est ici, et ici seulement, qu on paie la maison.
   const backup = await vorWiederherstellungVoll();
   if (!backup) throw new Error("Kein Stand vor einer Wiederherstellung vorhanden — es gibt nichts rückgängig zu machen.");
-  const r = await backupWiederherstellen(backup);
+  // S041-4 — LE RETOUR ETAIT ANONYME. `backupWiederherstellen` prend `wer` et
+  // s en sert pour le journal, pour la memoire du chemin de retour perdu
+  // (`RUECKWEG_VERLOREN_KEY`) et pour les marques de divergence ; appele sans
+  // lui, ces trois traces portaient `null` ou le repli « Wiederherstellung »,
+  // alors que l appelant connait la personne.
+  const r = await backupWiederherstellen(backup, { wer });
   try {
     await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_rueckgaengig",
       akteur: String(wer || "").trim() || null, grund: g,
@@ -1592,7 +1622,20 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   let rueckwegVerloren = null;
   if (schnappschuss) {
     try {
-      await vorWiederherstellungAblegen(await sammleBackup());
+      // S041-5 — LE FILET NE PORTAIT QUE LE MAGASIN. Sans
+      // `tabellenSicherungId`, `letzteWiederherstellungRueckgaengig` rend le
+      // magasin d avant devant les tables d apres — le monde a deux etages
+      // contradictoires que la note du dessous decrit, et la marque de
+      // divergence tombe (l.1883ff) sans que rien n ait pu l eviter. Le geste
+      // le plus lourd de la maison photographie donc les DEUX etages, comme
+      // `dashboardsZuruecksetzen` le fait depuis le 12.09.
+      const filet = await sammleBackup();
+      const fotoVor = await tabellenFotografieren({
+        art: "vor_wiederherstellung", wer, quelle: "backup_wiederherstellen",
+      });
+      if (fotoVor && fotoVor.sicherungId) filet.tabellenSicherungId = fotoVor.sicherungId;
+      else if (fotoVor && fotoVor.fehler) filet.tabellenFehler = String(fotoVor.fehler);
+      await vorWiederherstellungAblegen(filet);
       // Le filet est posé : un motif d'échec d'avant n'a plus rien à dire. On
       // n'écrit que s'il y en avait un (même retenue que la coupure S94).
       try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); }
@@ -1706,11 +1749,21 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   //  photo porte est écrite, jamais effacée.
   // ============================================================
   const totBlobs = [];
-  const blobsDerFamilie = (aktuell, ausDerPhoto, praefix) => {
+  // S041-7 — UNE PHOTO DE PROFIL NEE APRES LA PHOTO SURVIVAIT.
+  // `soll` est la liste des PORTEURS (ids de Mitarbeiter, acces Disposition) ;
+  // pour les fichiers et les conversations c est la bonne question, parce que
+  // l index de la photo nomme les blobs eux-memes. Pour `foto:` non : le
+  // porteur existait DEJA dans la photo, seule l IMAGE est nee depuis. Elle
+  // passait donc la garde et restait debout apres un retour dans le temps.
+  // `sammleBackup` (l.809) ecrit `foto:<id>` des que l image existe : pour
+  // cette famille, « la photo porte la clef » est la question exacte et
+  // complete, et `nurKeys` la pose.
+  const blobsDerFamilie = (aktuell, ausDerPhoto, praefix, nurKeys = false) => {
     const soll = new Set((Array.isArray(ausDerPhoto) ? ausDerPhoto : []).map(String));
     for (const id of (Array.isArray(aktuell) ? aktuell : [])) {
       const k = praefix + id;
-      if (soll.has(String(id)) || k in keys) continue;
+      if (k in keys) continue;
+      if (!nurKeys && soll.has(String(id))) continue;
       totBlobs.push(k);
     }
   };
@@ -1721,12 +1774,12 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   if ("app:stammdaten" in keys) {
     const jetzt = ((await sGet("app:stammdaten", null) || {}).mitarbeiter || []).map((m) => m && m.id).filter(Boolean);
     const dann = (((keys["app:stammdaten"] || {}).mitarbeiter) || []).map((m) => m && m.id).filter(Boolean);
-    blobsDerFamilie(jetzt, dann, "foto:");
+    blobsDerFamilie(jetzt, dann, "foto:", true);
   }
   if ("state:dispoprofiles" in keys) {
     const jetzt = Object.keys(await sGet("state:dispoprofiles", {}) || {}).map((em) => dpAvatarId(em));
     const dann = Object.keys(keys["state:dispoprofiles"] || {}).map((em) => dpAvatarId(em));
-    blobsDerFamilie(jetzt, dann, "foto:");
+    blobsDerFamilie(jetzt, dann, "foto:", true);
   }
   if (totBlobs.length) {
     const erstePlanKlasse = plan.findIndex(([k]) => schreibOrdnung(k) >= 3);
@@ -1933,7 +1986,26 @@ export async function abgebrocheneWiederherstellung() {
 /** L'administrateur a lu la coupure et fait le nécessaire : le bandeau part.
  *  Ce n'est PAS une réparation — la maison reste dans l'état où la coupure
  *  l'a laissée ; c'est l'accusé de lecture, et rien d'autre. */
-export async function wiederherstellungAbbruchQuittieren() {
+export async function wiederherstellungAbbruchQuittieren({ wer } = {}) {
+  // ANNEXE 014 — L ACCUSE DE LECTURE ETAIT ANONYME ET SANS TRACE.
+  // Il efface le bandeau qui dit « la derniere restauration s est coupee » :
+  // apres lui, plus rien dans l ecran ne rappelle que la maison est restee
+  // dans un etat intermediaire. C etait le SEUL geste de ce fichier a ne
+  // porter ni acteur ni ligne de journal — ses voisins (effacement des
+  // protocoles l.1347, remise a zero l.1106, retour l.1242) en portent deux.
+  // Il ne REFUSE toujours rien, et il ne reclame pas de motif : ce n est pas
+  // une garde, c est une lecture. Mais la lecture se signe, et la coupure
+  // qu on vient de declarer lue reste nommee dans le journal.
+  const vorher = await abgebrocheneWiederherstellung();
   await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  try {
+    await logEreignis({ domaene: "system", aktion: "wiederherstellung_abbruch_quittiert",
+      akteur: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || "System",
+      ref: WIEDERHERSTELLUNG_ABBRUCH_KEY,
+      vorher: vorher ? "Abbruch-Hinweis offen" : "kein Hinweis",
+      nachher: "quittiert",
+      details: vorher ? { ts: vorher.ts || null, schluessel: vorher.schluessel || null,
+        geschrieben: vorher.geschrieben ?? null, gesamt: vorher.gesamt ?? null } : null });
+  } catch { /* best effort — le bandeau est parti, la trace est un appui */ }
   return true;
 }
