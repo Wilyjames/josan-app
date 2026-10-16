@@ -3,7 +3,52 @@ import { activeLocale, tt } from "../i18n.js";
 export const DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
 export const DAYS_S=["Mo","Di","Mi","Do","Fr","Sa","So"];
 export const MONATE=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
-export function isoWeek(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()+3-((t.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7);}
+// ============================================================
+//  BUGS-947 · isoWeek (defaut route par le lot L05, 16.10.2026) — LA SEMAINE
+//  SE COMPTAIT SUR L'HORLOGE DE LA MACHINE.
+//
+//  `t.setHours(0,0,0,0)` et `t.getDay()` sont les champs LOCAUX. La maison
+//  ecrit ses lundis en clair (« 2026-03-30 ») et les relit par `revDate`, qui
+//  en fait MINUIT UTC — un instant stable, exige par les deux etalons (voir
+//  l'en-tete du defaut 44, plus bas). Lu a l'OUEST de l'UTC, ce meme instant
+//  tombe la VEILLE, donc parfois dans la semaine PRECEDENTE : le numero de
+//  KW change de valeur selon la machine qui le calcule.
+//
+//  Le lot L05 a du le contourner chez l'appelant, en passant MIDI du jour
+//  voulu (`lib/dokument/suche.js` l.137 : `new Date(d + "T12:00:00")`). Lecon
+//  21 : quand l'appelant doit compenser, la faute n'est pas chez lui.
+//
+//  LA REPARATION NOMME LE FUSEAU, et elle ne calcule rien de neuf : le JOUR
+//  de Berlin vient de `berlinTag` (Intl, jamais un decalage ecrit a la main —
+//  l'heure d'ete se deplace), et l'arithmetique ISO se fait ensuite en UTC,
+//  ou aucun jour ne dure 23 ni 25 heures. C'est mot pour mot la technique de
+//  `berlinTagPlus`.
+//
+//  POURQUOI CELLE-CI SE REPARE ALORS QUE `isoDay` A ETE REFUSEE : `isoDay`
+//  sert aussi de FORMATEUR a des bornes construites en local (`tagStart`,
+//  `tagEnde`), et un banc de l'etalon n°252 l'epingle a ce titre. `isoWeek`
+//  ne formate rien : elle REPOND A UNE QUESTION DE CALENDRIER — « dans quelle
+//  semaine tombe cet instant ? » — et cette question n'a qu'une bonne reponse
+//  pour une entreprise de Thuringe.
+//
+//  MESURE DU 16.10.2026, cinq fuseaux. Sous Berlin, UTC et
+//  America/Los_Angeles : le MEME numero pour les deux formes d'entree, le
+//  jour nu relu par `revDate` comme la Date construite en local. A l'EST de
+//  Berlin (Tokyo, Auckland), une Date construite a MINUIT LOCAL designe un
+//  instant qui, a Berlin, appartient encore a la veille, et `isoWeek` rend
+//  alors la semaine de cette veille — la consequence assumee d'avoir UNE
+//  autorite, la meme que pour `isoDay`, et le depot suppose Europe/Berlin.
+//
+//  Une date illisible rend toujours `NaN`, comme avant.
+// ============================================================
+export function isoWeek(d){
+  const tag=berlinTag(d instanceof Date?d:new Date(d));
+  if(!tag)return NaN;
+  const[j,mo,t]=tag.split("-").map(Number);
+  const x=new Date(Date.UTC(j,mo-1,t));
+  x.setUTCDate(x.getUTCDate()+3-((x.getUTCDay()+6)%7));
+  const w1=new Date(Date.UTC(x.getUTCFullYear(),0,4));
+  return 1+Math.round(((x-w1)/86400000-3+((w1.getUTCDay()+6)%7))/7);}
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
 const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
 export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
