@@ -598,6 +598,42 @@ describe("GATE SWEEP · le balayage lui-même", () => {
 //  ② LA MÉMOIRE — une porte qui perd un contrôle fait rougir la maison.
 // ------------------------------------------------------------
 describe("GATE SWEEP · la mémoire du fichier committé", () => {
+  // ------------------------------------------------------------
+  //  LA MEMOIRE A-T-ELLE ETE LUE ? (mesure de L12, 16.10)
+  //
+  //  `ALT = existsSync(ZIEL) ? JSON.parse(…) : null`, et `verlusteVon` rend
+  //  `[]` des que `alt` est nul. Donc **un registre ABSENT se lit « aucune
+  //  regression »** — la meme reponse que « rien n'a ete perdu », alors que
+  //  c'est « je n'ai rien pu comparer ». Le silence est du cote du fichier
+  //  MANQUANT : un fichier present mais en conflit non resolu fait JETER
+  //  `JSON.parse`, ce qui est bruyant et donc sans danger.
+  //
+  //  Cette clause ne change aucun verdict : elle rend la comparaison AUDIBLE.
+  //  Si quelqu'un efface le registre, elle echoue une fois — la clause
+  //  d'ecriture le regenere dans la meme course, et la passe suivante est
+  //  verte. Une fois, c'est exactement ce qu'il faut : le jour ou la memoire
+  //  manque, personne ne doit lire un vert a la place d'un « je ne sais pas ».
+  // ------------------------------------------------------------
+  it("GARDE — la memoire a bien ETE LUE : un registre absent ne se lit pas « aucune regression »", () => {
+    expect(
+      existsSync(ZIEL),
+      "src/diagnose/gate-sweep.json est absent : la garde des verts perdus ne compare RIEN et "
+      + "rend « aucune regression ». Rejouer ce banc une seconde fois : la clause d'ecriture "
+      + "vient de le regenerer",
+    ).toBe(true);
+    expect(ALT && Array.isArray(ALT.tore), "le registre ne porte pas de portes : rien a comparer")
+      .toBe(true);
+    expect(ALT.tore.length, "le registre est vide").toBeGreaterThan(0);
+    // ET LA MEMOIRE PARLE BIEN DE CET ARBRE : un registre venu d'ailleurs
+    // comparerait des portes qui n'existent pas ici, et ne perdrait jamais rien.
+    const communes = ALT.tore.filter((a) => TORE.some((t) => t.porte === a.porte)).length;
+    expect(
+      communes,
+      "aucune porte du registre ne se retrouve dans le balayage : la memoire ne decrit pas cet "
+      + "arbre, et la garde des verts perdus ne peut rien perdre",
+    ).toBeGreaterThan(0);
+  });
+
   it("GARDE — aucune porte ne PERD un contrôle déjà vert", () => {
     // Quand la RÈGLE a changé, la garde se tait au lieu d'accuser : elle ne
     // compare que deux mesures faites avec le même mètre (voir KRITERIEN).
