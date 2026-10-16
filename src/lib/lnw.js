@@ -476,7 +476,14 @@ export function sakraDesTages(einsaetzeDesTages, benannt = "") {
   const b = txt(benannt);
   const liste = Array.isArray(einsaetzeDesTages) ? einsaetzeDesTages : [];
   if (b && liste.some((e) => txt(e && e.name) === b)) return b;
-  if (b) return b;
+  // DEFAUT S070-4 — UNE SAKRA NOMMEE QUI NE TRAVAILLE PAS CE JOUR-LA N EST
+  // PAS LA SAKRA DU JOUR. La ligne `if (b) return b;` rendait le nom quand
+  // meme : un nom perime ou renomme dans `z.lnw.sakra`, et plus AUCUNE ligne
+  // de la feuille ne portait `sakra: true`. Les colonnes de materiel et la
+  // remarque restaient vides, le jour n entrait pas dans la liste « zu
+  // ergänzen » et rien ne bloquait l envoi — une feuille fausse qui part au
+  // donneur d ordre. Sans sa presence, on retombe sur la premiere fonction
+  // 150/300 du jour, et a defaut sur "" — qui signale et bloque.
   for (const code of ["150", "300"]) {
     const t = liste.find((e) => funktionsCode(e && e.funktion) === code);
     if (t) return txt(t.name);
@@ -535,13 +542,36 @@ export function lnwZeilen(einsaetze, opt = {}) {
       const sb = txt(b && b.name) === sakra ? 0 : 1;
       return sa - sb || txt(a && a.name).localeCompare(txt(b && b.name));
     });
+    let gedruckt = 0;
+    let sakraZeileGedruckt = false;
     for (const e of sortiert) {
       const r = lnwZeile(e, { ...opt, sakraName: sakra });
       if (r.blockiert) blockiert = true;
       // Un même code de fonction manquant ne se répète pas soixante fois : la
       // liste « zu ergänzen » doit se LIRE, pas se subir.
       for (const o of r.offen) merke(o);
-      if (r.zeile.aufnehmen) zeilen.push(r.zeile);
+      if (r.zeile.aufnehmen) {
+        zeilen.push(r.zeile);
+        gedruckt += 1;
+        if (r.zeile.sakra) sakraZeileGedruckt = true;
+      }
+    }
+    // DEFAUT S070-5 — LA SAKRA EST NOMMEE, MAIS SA LIGNE NE S IMPRIME PAS.
+    // `sakraDesTages` lit TOUS les Einsaetze du jour, Storniert et Ausfall
+    // compris, et un Helfer est ecarte du papier (`aufnehmen: false`). Quand
+    // la ligne de la Sakra retenue est l une de celles-la, elle est jetee
+    // apres coup : plus aucune ligne IMPRIMEE ne porte le materiel ni la
+    // remarque, et le jour n etait ni signale ni bloque. On le constate ici,
+    // sur ce qui a VRAIMENT ete pousse, et le motif est celui de la Sakra
+    // manquante — la consequence est la meme, mot pour mot.
+    if (sakra && gedruckt > 0 && !sakraZeileGedruckt) {
+      merke(zuErgaenzenEintrag({
+        feld: `sakra_zeile_${tag}`, label: `Sakra — ${datumDeutsch(tag)}`, pflicht: materialVorhanden,
+        grund: materialVorhanden
+          ? "Für diesen Tag ist keine Sakra benannt; ohne sie trägt keine Zeile das Material und die Bemerkung der Baustelle."
+          : "Für diesen Tag ist keine Sakra benannt. Ohne Material der Baustelle bleibt dadurch keine Spalte leer.",
+      }));
+      if (materialVorhanden) blockiert = true;
     }
   }
   return { zeilen, offen, blockiert, sakren };

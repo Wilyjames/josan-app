@@ -561,13 +561,32 @@ export function sakraSetzen(z, sakra) {
 export function gemeldetSetzen(z, artikel, menge) {
   const a = txt(artikel);
   if (!a) throw new Error("Ohne Artikel lässt sich keine Menge melden");
+  // DEFAUT S075-3 — POSER UNE QUANTITE EFFACAIT LES METRES, ET POUVAIT
+  // DOUBLER LA LIGNE.
+  //
+  //  · `g[i] = { artikel, menge }` remplacait l ENTREE ENTIERE : les metres
+  //    de FA que la Sakra avait deja declares (350 m, par exemple, clause
+  //    238 ⑤) partaient en silence au premier re-reglage de la quantite. Les
+  //    metres sont ce qui est FACTURE sur une feste Absperrung.
+  //  · La recherche comparait le TEXTE BRUT, alors que
+  //    `gemeldetZeileNormalisieren` range les entrees sous l IDENTIFIANT du
+  //    catalogue : poser « SH2 » ou « Sh2-Scheibe » ne retrouvait pas l entree
+  //    rangee sous « sh2 », et une DEUXIEME ligne du meme article s ajoutait.
+  //    Deux lignes du meme article, c est deux quantites du meme article.
+  //
+  // On cherche donc par l identifiant du catalogue, et on ne remplace que ce
+  // qu on vient de poser.
+  const id = (artikelVon(a) || {}).id || a;
   return lnwSetzen(z, (l) => {
     const g = liste(l.gemeldet).slice();
-    const i = g.findIndex((x) => txt(x.artikel) === a);
+    const i = g.findIndex((x) => {
+      const xa = txt(x && x.artikel);
+      return xa === id || ((artikelVon(xa) || {}).id || xa) === id;
+    });
     const m = zahlVon(menge);
     if (m == null) { if (i >= 0) g.splice(i, 1); }
-    else if (i >= 0) g[i] = { artikel: a, menge: m };
-    else g.push({ artikel: a, menge: m });
+    else if (i >= 0) g[i] = { ...g[i], artikel: id, menge: m };
+    else g.push({ artikel: id, menge: m });
     if (g.length) l.gemeldet = g; else delete l.gemeldet;
   });
 }

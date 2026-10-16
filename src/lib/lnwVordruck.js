@@ -418,7 +418,14 @@ export function lnwBlaetter(typ, zeilen) {
 
   // Les jours, croissants. Un jour sans date ne s'invente pas de place : il
   // passe en fin, dans son propre bloc, et reste visible.
-  const tage = [...new Set(liste.map((z) => txt(z && z.datum)))].sort();
+  // DEFAUT S073-1 — LE COMMENTAIRE DISAIT « EN FIN », LE TRI DISAIT « EN
+  // TETE ». `.sort()` compare des chaines : la chaine VIDE passe AVANT toutes
+  // les dates, si bien que le bloc sans date devenait la FEUILLE 1 et portait
+  // `datum: ""` — l en-tete du FWD annonce « Datum = erster Tag des Blattes »,
+  // et la premiere feuille partait donc au donneur d ordre sans date. Le vide
+  // se range explicitement en dernier, et les dates gardent leur ordre.
+  const tage = [...new Set(liste.map((z) => txt(z && z.datum)))]
+    .sort((a, b) => (a === "" ? 1 : 0) - (b === "" ? 1 : 0) || a.localeCompare(b));
   const bloecke = tage.map((t) => ({
     datum: t,
     // Le bloc d'un jour = ses lignes PUIS sa ligne vide (règle 4).
@@ -430,6 +437,20 @@ export function lnwBlaetter(typ, zeilen) {
   const neuesBlatt = () => { akt = { datum: null, zeilen: [], tage: [], ueberlauf: [] }; out.push(akt); return akt; };
 
   for (const b of bloecke) {
+    // DEFAUT S073-2 — LA LIGNE VIDE FAISAIT DEBORDER UN JOUR QUI TENAIT.
+    // Le bloc d un jour vaut ses lignes PLUS une ligne vide (regle 4). Avec
+    // exactement `max` vraies lignes — dix salaries sur un FWD — le bloc en
+    // compte onze, donc il « deborde » : la feuille 2 ne portait QUE la ligne
+    // vide et recevait une marque `ueberlauf`, alors que les dix vraies
+    // lignes tiennent sur UNE feuille. Un faux debordement annonce au
+    // donneur d ordre que la regle « un jour n est jamais coupe » a cede,
+    // alors qu elle tient. Quand les vraies lignes tiennent, c est la ligne
+    // vide de fin qui part : elle sert a separer deux jours, et il n y a
+    // rien a separer en bas d une feuille.
+    if (b.zeilen.length > max && b.zeilen.length - 1 <= max
+      && b.zeilen[b.zeilen.length - 1] === LEERZEILE) {
+      b.zeilen = b.zeilen.slice(0, -1);
+    }
     const passt = akt && akt.zeilen.length + b.zeilen.length <= max;
     if (!passt) neuesBlatt();
     if (b.zeilen.length <= max) {
