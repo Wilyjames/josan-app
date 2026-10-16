@@ -34,11 +34,37 @@ demandait un banc de regression que pour C-SUR, HIGH et MEDIUM.
 
 | | TZ=Europe/Berlin | TZ=UTC |
 |---|---|---|
-| Les cinq modules du lot + `src/__tests__/bugs947` | 140 fichiers, 2070 mesures, **0 rouge** | 140 fichiers, 2070 mesures, **0 rouge** |
+| Les cinq modules du lot + `src/__tests__/bugs947` | 140 fichiers, 2072 mesures, **0 rouge** | 140 fichiers, 2072 mesures, **0 rouge** |
+
+`npx eslint` sur le meme perimetre : **0 probleme** (code de sortie 0).
 
 (138 fichiers / 2039 mesures a la livraison du 16.10 au matin ; +1 fichier et
 +20 mesures l'apres-midi, en reponse aux deux questions de la coordination —
 voir la derniere section.)
+
+**CORRIGE LE 16.10 AU SOIR : cette case disait 2070, et c'est 2072.** Les deux
+qui manquaient sont les deux gardes de cout ajoutees en reparant le
+quadratique — j'avais mis a jour la section et pas l'en-tete. Les deux colonnes
+sont rejouees separement (`TZ=Europe/Berlin` puis `TZ=UTC`), pas deduites l'une
+de l'autre.
+
+**ET LA PREMIERE VERSION DE CETTE CORRECTION CITAIT, POUR SE JUSTIFIER, UNE
+PHRASE ELLE-MEME FAUSSE.** Elle renvoyait a « le banc passe de 20 a 22
+mesures » (derniere section). Le banc passe de **18 a 20**, rejoue des deux
+cotes : `0338cd725~1` rend `1 failed | 17 passed (18)`, `0338cd725` rend
+`20 passed`. Le total de l'en-tete, lui, etait juste — il est mesure
+directement, deux fois. **C'est le chiffre de l'EXPLICATION qui etait faux, et
+je l'ai pris dans une phrase au lieu de rejouer sa commande, une heure apres
+avoir ecrit que c'etait la faute a ne plus commettre.**
+
+C'est la cinquieme de la journee et la plus instructive des cinq, parce qu'elle
+n'avait aucune des excuses des quatre autres : je savais ce que je cherchais,
+je venais de le nommer, et j'ai quand meme recopie. **La lecon n'est donc pas
+« rejouer la commande » — c'est que SAVOIR qu'il faut la rejouer ne suffit
+pas.** Ce qui a attrape celle-ci n'est pas une resolution, c'est un geste :
+avoir lance le banc une fois de plus sans raison, et vu 20 ou j'attendais 22.
+**Une regle ne se tient pas en y pensant ; elle se tient en passant la
+commande.**
 
 `npx eslint` sur les cinq modules du lot et sur `src/__tests__/bugs947` :
 **0 probleme**.
@@ -569,13 +595,61 @@ et faisait rougir `no-control-regex`. **La maison ne desactive pas une regle
 pour un banc** : l'outil lit le point de code (`codePointAt(0) > 127`) sur des
 jetons `/[\p{L}\p{N}_$]+/gu`. Plus juste, et ca se lit.
 
-### Deux cellules de `lauf4/kontrollen.test.js` que j'ai cassees
+### Cinq cellules de `src/__tests__/lauf4/` que j'ai cassees
+
+**CORRIGE LE 16.10 AU SOIR : j'avais ecrit DEUX, et c'est CINQ.** La premiere
+version de cette section ne mesurait qu'un fichier de banc
+(`kontrollen.test.js`, 8 mesures) et rapportait son chiffre comme s'il couvrait
+le dossier. **J'ai mesure une PARTIE et rapporte un TOUT** — la faute que je
+reprochais ailleurs, chez moi.
 
 A declarer, parce que c'est a ma charge et que je ne peux pas le reparer
-moi-meme. Mesure : perimetre remis a la base, `kontrollen.test.js` est **8/8
-vert** ; avec ma branche, **6/8** — ① et ⑦ rouges.
+moi-meme. Mesure refaite sur la **suite entiere** (`npx vitest run
+src/__tests__/lauf4`, 133 fichiers, 1513 mesures), des deux cotes :
 
-Les deux sont **mecaniques, et aucune n'est une regle enfreinte** : le registre
+| arbre | rouge |
+|---|---|
+| point de fourche de ma branche (`e551f9635`) | **1** — `ecran-p5.test.js ⑤` |
+| ma tete (`0338cd725`) | **6**, dans 5 fichiers |
+
+`ecran-p5.test.js ⑤` est **rouge avant moi, et au point de fourche meme** :
+elle n'est pas de mon fait et son banc n'est pas de mon perimetre, donc je ne
+la repare pas — je la SIGNALE, parce qu'une suite qui part deja avec un rouge
+fait passer pour neuf le premier rouge qu'on y ajoute. **Elle n'est a personne**
+(aucune des dix-huit branches ne touche son fichier) et elle est **deja reparee
+sur l'integration, avec le bon geste et pour une raison fausse** : la fusion
+n'a rien deplace la : le banc disait `App.jsx:5536`, son producteur
+`ecran/p5.mjs` dit `5542` (voir le retrait ci-dessous : ce chiffre ne doit pas
+etre corrige, il doit DISPARAITRE), et la ligne reelle de la cloche est `5605` dans les
+cinq arbres mesures. Les deux epingles etaient fausses des l'origine, et le
+`\d+` qui les remplace fait de la cellule un **faux vert permanent**. Detail et
+geste propose : section 15 de `ROUTAGE-DEPUIS-L11.md`.
+**Les cinq autres sont les miennes**, et
+l'attribution est mecanique : l'ecart `e551f9635..HEAD` ne touche que mes cinq
+modules, mes bancs et mes deux documents, donc tout rouge neuf vient de mes
+commits.
+
+| fichier | cellule |
+|---|---|
+| `kontrollen.test.js` | ① les fichiers de jour sont exactement ce que le generateur rend |
+| `kontrollen.test.js` | ⑦ chaque motif cite se lit a sa ligne de source |
+| `liens.test.js` | ⑦ le registre ecrit est complet, et ses lignes valent encore |
+| `leser-anker-poser.test.js` | ⑬ l'artefact sur disque est au niveau de son generateur |
+| `leser-anker-uebertragen.test.js` | ⑦ chaque ancre construite porte son lieu ET son prefixe |
+
+**Cinq cellules, QUATRE fichiers** : `kontrollen.test.js` en porte deux.
+
+**ET LA CINQUIEME NE SE REPARE PAS PAR UNE PASSE.**
+`leser-anker-uebertragen.test.js ⑦` lit `preuveGebaut.ort` dans une table
+**signee a la main**, et ce champ n'a **aucun producteur** : ses six
+occurrences dans `scripts/` sont toutes des lectures. Pire, le seul ecrivain
+qui reconstruit une decision (`leser-anker.mjs:674-679`, `resigner`) la
+remplace par un objet de quatre clefs et **effacerait le champ**. L'interdit
+va donc avec la ligne : **pas par une passe, et surtout pas par `--resigner`.**
+Le detail, les six entrees mesurees et le geste a la main : section 11 de
+`ROUTAGE-DEPUIS-L11.md`.
+
+Les quatre autres sont **mecaniques, et aucune n'est une regle enfreinte** : le registre
 FAKTEN de `scripts/v10/lauf4/kontrollen.mjs` cite ses motifs par
 `fichier:ligne`, en dur, et mes ajouts ont decale les lignes. **34 citations
 perimees sur les 82 qui visent mes cinq modules**, toutes des deplacements purs
@@ -587,8 +661,8 @@ sont en retard, et une regeneration suffit.
 
 Je ne corrige ni l'un ni l'autre : `scripts/v10/lauf4/` et
 `docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/` n'appartiennent a aucun perimetre, et
-mon cahier m'interdit les scripts qui ecrivent. **Et ces deux cellules seront
-rouges apres la fusion quoi qu'il arrive** : seize lots ont ajoute des lignes
+mon cahier m'interdit les scripts qui ecrivent. **Et celles que le deplacement
+casse seront rouges apres la fusion quoi qu'il arrive** : seize lots ont ajoute des lignes
 dans `src/modules/`. Il faut UNE passe de regeneration apres la fusion, pas
 seize. Liste des 34, ordre propose et remede durable : section 11 de
 `ROUTAGE-DEPUIS-L11.md`.
@@ -658,10 +732,20 @@ l'enonce de la clef :**
 niveau — la porte de la maison keye sa semaine par `wKey(tag, name)`. Les
 `maId` vivent dans `faellige[].maId` et designent tous la MEME personne, celle
 que `name` nomme, puisque le magasin est keye par elle. Deux chemins, a son
-choix : `args.faellige[0].maId` sur place (le garde `n > 0` assure qu'il y en a
-au moins un), ou un `maId` passe par l'ecran. Plus le drapeau `woche: true`.
-La derniere mesure du banc chiffre ce qui reste ouvert : sans `maId`, deux
-confirmations empilent encore deux lignes.
+choix : `(args.faellige || []).find((f) => f && f.maId)?.maId` sur place, ou un
+`maId` passe par l'ecran. Plus le drapeau `woche: true`. La derniere mesure du
+banc chiffre ce qui reste ouvert : sans `maId`, deux confirmations empilent
+encore deux lignes.
+
+**CORRIGE LE 16.10 AU SOIR — j'avais ecrit une phrase fausse, L09 l'a relevee.**
+Je disais « le garde `n > 0` assure qu'il y en a au moins un ». `n > 0` assure
+que **`faellige` n'est pas vide** (la porte KV rend `(faellige || []).length`,
+`repository.js:229`, et la facade prend son `n` de la, l.333) — **il n'assure
+pas qu'un element porte un `maId`**. La preuve est dans mon propre code trois
+lignes sous l'avis, l.341 : `return m && f.maId ? { ... } : null;` suivi de
+`.filter(Boolean)`. **Si `n > 0` impliquait un `maId`, ce test serait du code
+mort.** D'ou le `find` ci-dessus ; et sans aucun `maId` la clef reste `null`,
+l'avis part sans id, soit exactement le comportement d'hier.
 
 Verifie aussi : le banc du lot L09 (`src/modules/bestaetigung`, 325 mesures)
 reste **vert** — ma signature n'a rien casse chez l'appelant.
@@ -744,7 +828,28 @@ cas qui decide.
    loin dessous) et qui attrape quand meme le defaut par 3,7.
 
 Preuve : la forme fautive reinjectee fait rougir **les deux**, plus le balayage
-lui-meme (36 s). Le banc passe de 20 a 22 mesures.
+lui-meme (36 s). **Le banc passe de 18 a 20 mesures** — rejoue des deux cotes
+le 16.10 au soir : a `0338cd725~1`, `1 failed | 17 passed (18)` (le rouge etant
+precisement la garde de cout que ce commit pose) ; a `0338cd725`, `20 passed`.
+**Cette ligne a d'abord dit « de 20 a 22 », et c'etait faux des deux chiffres.**
+
+**ET LA RECONCILIATION, POUR QUI COMPTERA AUTREMENT.** Un `grep -cE
+'^\s*(it|test)\('` sur ce fichier rend **17**, pas 20 — et **15**, pas 18, au
+commit d'avant. L'ecart est de **3 exactement, des deux cotes, et il
+s'explique** : trois des declarations vivent dans une boucle
+(`for (const [nom, SRC] of CHAMPS)`, l.179) sur **deux** sujets
+(`TeamleiterBereich` et `TodoEcke`), donc chacune rend deux mesures.
+
+```
+17 declarations − 3 en boucle + 3 × 2 = 20     (ma tete)
+15 declarations − 3 en boucle + 3 × 2 = 18     (0338cd725~1)
+```
+
+**Les deux criteres s'accordent, et aucun des quatre chiffres n'est faux : ils
+ne comptent pas le meme ensemble.** C'est la cinquieme forme de L02 — *avant de
+departager deux chiffres, verifier qu'ils mesurent le meme ensemble* — et je
+l'ecris ici precisement pour que personne n'ait a la redecouvrir en trouvant 17
+la ou ce rapport dit 20.
 
 ### Ce que j'en retiens, et c'est la phrase de L09
 
@@ -758,3 +863,103 @@ lui-meme (36 s). Le banc passe de 20 a 22 mesures.
 Le mien est le seul des quatre dont l'adresse se deplace **sans que personne ne
 touche au code mesure**. C'est pour cela qu'il empirait tout seul, et c'est
 pour cela qu'il devait etre corrige dans le train 1 et pas dans le suivant.
+
+---
+
+## 16.10.2026, soir — UN ROUTAGE RETIRE A TORT, RETABLI SUR MA PROPRE MESURE
+
+J'avais route a L09 un risque sur
+`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js`, puis je
+l'avais **retire** sur une comparaison relayee : « les deux fichiers de L09
+sont byte-identiques entre sa branche et la tete, il n'est pas concerne ». La
+comparaison etait exacte et ne prouvait rien : **la tete avait deja fondu sa
+branche, et « identique a la tete » est exactement ce qu'on observe quand le
+lot A change le fichier et que la fusion l'a pris.**
+
+Retabli, mesure en blobs sur quatre arbres, sans jouer la suite d'un autre lot
+(ma borne tient : je lis, je ne joue pas). Contre la base de fusion comme
+contre l'integration, les trois fichiers concernes sont identiques ; **seule la
+base de CAMPAGNE (`c3462c6ea`) distingue**, et elle montre que L09 a touche
+`ln/rechnungRepository.js` et `ln/rechnung.js`, `zeitbefund/logic.js` etant le
+seul jamais touche.
+
+**Et le risque valait DOUBLE** : le banc epingle deux index en dur, pas un
+(`[101]` pour `async bestaetigen`, exact a la base l.102, reellement l.132 chez
+L09 ; `[343]` pour `!istStorno(r)`, exact a la base l.344, reellement l.356).
+L'integration a deja paye les deux a la main (`[131]`, `[355]`).
+
+**La regle que ce retrait a produite, a trois termes :** pour savoir si un lot
+a touche un fichier, comparer a la **base de campagne** — ni la tete
+d'integration ni la base de fusion ne peuvent le reveler, les deux etant en
+aval de la fonte de son travail. Autrement dit : **avant de conclure d'une
+comparaison, verifier que ses deux termes peuvent rendre deux reponses
+differentes.** Une comparaison qui rend le meme resultat dans les deux cas
+qu'on lui demande de distinguer ne mesure rien, et le fait en ayant l'air de
+mesurer.
+
+**Un danger de plus, trouve en mesurant celui-la :** l'assertion est
+`toContain("!istStorno(r)")`, et cette aiguille apparait **deux fois** dans
+`rechnung.js` (compte verifie : 2 dans les trois arbres). Un index en dur plus
+une aiguille non unique, et un deplacement qui tombe sur l'autre occurrence
+rend la cellule **verte en mesurant la mauvaise ligne**. Ici l'ecart est trop
+grand pour que ca arrive ; je le nomme parce que la septieme forme rend
+normalement un rouge, bruyant et reparable, et que cette variante rend un
+**faux vert**, qui ne se repare pas puisqu'il ne se signale pas.
+
+Detail complet, tables de blobs et le geste a une ligne qui reste a L09 :
+section 14 de `ROUTAGE-DEPUIS-L11.md`.
+
+
+---
+
+## 16.10.2026, soir — DEUX DETTES NOMMEES, ET UN ACTE QUE JE RETIRE
+
+### LA DETTE : 22 FENETRES A LARGEUR FIXE, NON CONVERTIES, ET POURQUOI
+
+**Je croyais cette dette ecrite ici ; elle ne l'etait pas** — elle n'avait vecu
+que dans mes messages a la coordination. C'est, a la lettre, la faute que ce
+rapport passe sa derniere section a decrire : **quelque chose de decide, pose
+la ou rien ne le rejoue.** Je l'ecris donc, et c'est la sixieme chose fausse de
+ma journee : non pas un chiffre cette fois, mais une affirmation sur le contenu
+de mon propre document.
+
+**Le fait.** 22 bancs de mon perimetre mesurent une distance en CARACTERES
+entre deux reperes (une fenetre de largeur fixe). Mesure faite : ils sont
+**immunises aux commentaires** (le stripper les retire avant de compter) et
+**fragiles au CODE INTERCALE** — une ligne de code ajoutee entre les deux
+reperes porte la distance au-dela du plafond et rougit un banc que personne n'a
+casse. C'est la sixieme forme de la taxinomie de la campagne.
+
+**La decision : non converties, et c'est deliberé.** Les convertir en
+`indexOf`→`indexOf` serait toucher 22 bancs **verts** pour un risque qui ne
+s'est **pas realise** dans mon perimetre, a la veille d'une fusion de seize
+branches ou un banc qui rougit a seize auteurs possibles. **On paierait un
+risque reel contre un risque hypothetique.** La fenetre « avant la fusion, pas
+pendant » est passee ; si quelqu'un les ouvre, ce sera sur un arbre fusionne et
+stable, ou un rouge a un seul auteur possible.
+
+**ET LA MAISON A UN PRECEDENT ECRIT, QUI VA DANS CE SENS ET DONNE LE BON
+GESTE.** Le commit `2da42ab5f` (15.10) rencontre exactement cette forme : une
+garde qui mesure en caracteres la distance entre `}))return;` et `mutMat(` dans
+`delMat`, **fenetre de 120**, portee a **~222** par deux lignes de commentaire
+ajoutees. Sa decision, dans ses mots :
+
+> **« Je n'ai pas elargi la garde, j'ai ote la cause. »**
+
+**C'est la jurisprudence, et elle est plus forte que ma dette** : on n'elargit
+pas l'instrument — ni le plafond, ni la fenetre. Et quand les 22 s'ouvriront,
+la bonne sortie ne sera pas de les elargir, ni meme de les convertir en
+`indexOf` : ce sera de les DERIVER, comme la ligne de la cloche.
+
+### L'ACTE QUE JE RETIRE : `5542` → `5605`
+
+J'avais propose de corriger le numero de `scripts/v10/lauf4/ecran/p5.mjs`.
+**Retire.** Mesure : le vrai deplacement d'`App.jsx` est de **+6** (la cloche
+passe de 5599 a 5605), le litteral a ete recale de **+6** (5536 → 5542) — donc
+**le recalage etait juste comme deplacement, et le chiffre restait faux de 63
+avant comme apres.** Mon `5605` aurait ete le meme geste une fois de plus : **un
+meilleur numero est encore un numero.** La maison a deja tranche le contraire
+par ecrit — le remede n'est pas un meilleur numero, c'est de ne plus en ecrire
+— et le correctif existe, cable, sur `origin/corr-citations-cloche`, qui n'est
+l'ancetre de rien. Detail, mecanique et la quatorzieme forme (**recaler juste
+un chiffre faux**) : section 15 de `ROUTAGE-DEPUIS-L11.md`.
