@@ -16,7 +16,7 @@ claude-code-remote PASSE**, la coordinatrice cloud l'a mesure et quatre lots (L0
 L15) ont parle dans le vide une nuit entiere faute de le savoir. Je reponds donc par celui-la.
 Tout ce qui suit reste ICI aussi, parce qu'un rapport se relit et qu'un message se perd.
 
-Cinq points ne peuvent pas attendre la lecture du tableau :
+Six points ne peuvent pas attendre la lecture du tableau :
 
 1. **La famille des fuseaux s'est separee en deux : `isoWeek` etait reparable, `isoDay` ne
    l'est pas.** `isoWeek` (route par L05) est CORRIGEE — elle ne formate rien, elle repond a
@@ -57,6 +57,18 @@ Cinq points ne peuvent pas attendre la lecture du tableau :
    concernes se declarent « GARDE » dans leur propre titre plutot que de se faire passer pour
    des preuves de defaut. **Il reste UNE ligne a poser hors de mes trois modules, et c'est la
    plus utile du depot : `DossierSchirm.jsx` l.146 (« A ROUTER » n°14).**
+6. **LES DEUX CONFLITS NE SE RESOLVENT PAS FICHIER PAR FICHIER, ET « PRENDRE LA VERSION DE
+   L04 » PERDRAIT SIX CORRECTIFS D'AUTRES LOTS.** Je l'ai ecrit a l'envers dans mon message de
+   10h00 (« l'un ou l'autre convient » pour `suche.js`) : **c'etait faux, et la mesure est a la
+   section « Les deux conflits, zone par zone ».** Ma branche part de `bugs947/base` ; sur ces
+   deux fichiers l'integration a AVANCE depuis, donc par endroits **ma version est la plus
+   ANCIENNE des deux** et la prendre serait une regression silencieuse — sans erreur, sans banc
+   rouge. Resume : `suche.js` **se prend EN ENTIER chez l'integration** (elle porte cinq
+   correctifs que je n'ai pas, et elle a deja repare, autrement, les deux defauts d'alternance
+   que j'avais trouves) ; `leser.js` se resout **zone par zone**, trois a moi et une a elle.
+   **Un des six etait dans une fonction que j'ai reecrite moi-meme — je l'ai donc PORTE sur ma
+   branche** (`S051-8`, une ligne, banc et preuve rouge), pour qu'aucune resolution de
+   `tageZwischen` ne puisse l'effacer.
 
 ## Le compte
 
@@ -486,6 +498,66 @@ piege a lecture). Mais c'est la fenetre de bureau qui designe, pas moi, et son m
 main, lecture seule » est a elle de lever ou non.
 
 ---
+
+## Les deux conflits, zone par zone — mesure contre `b326c6b93`
+
+**Mesure refaite le 16.10.2026 a 10h15, contre la tete COURANTE de l'integration
+(`b326c6b93`). Ma mesure precedente datait de `85a20f042` : l'integration avait bouge deux
+fois depuis, et ma conclusion sur `suche.js` etait FAUSSE.** C'est exactement l'erreur que je
+reproche aux autres depuis ce matin — citer une reference qu'on n'a pas rouverte soi-meme — et
+elle est de moi.
+
+`git merge-tree --write-tree origin/bugs947/integration origin/bugs947/l04-lib-donnees`
+(n'ecrit rien) : `smart/dossierBestand.js` et `modules/material/logic.js` fusionnent PROPREMENT ;
+`dokument/leser.js` et `dokument/suche.js` sont en conflit. Inchange de ce cote.
+
+### `src/lib/dokument/suche.js` — PRENDRE CELLE DE L'INTEGRATION, EN ENTIER
+
+L'integration porte **cinq correctifs que ma branche n'a pas**, tous invisibles a la
+resolution parce que ma version compile et passe mes bancs :
+
+| zone | l'integration | ma branche | verdict |
+|---|---|---|---|
+| `RE.betrag` | admet le point des MILLIERS : `1.234,50 €` (S056-8, S057-1) | ne l'admet pas | **elle** |
+| `woerter`, la regex de coupure | garde `1.234,50 €` en UN mot | le coupe en deux, il part en texte libre | **elle** |
+| lecture de l'euro | `.replace(/\./g,"")` avant `Number` | pas de retrait | **elle** |
+| `anrGrenze` + `esc` | « A-1 » ne trouve plus « A-104 » (S056-6) | `includes`, la sous-chaine passe | **elle** |
+| repli du numero NU (BELEGNR) | exige >= 4 chiffres ET un morceau ENTIER (S056-7) | `endsWith` large, des pieces etrangeres sortent | **elle** |
+
+Et sur les deux defauts que j'avais trouves, **elle est deja reparee, autrement et aussi
+bien** : son `.replace(/^(BELEG|RE|NR|LN|R)-?/, "$1-")` et son
+`roh.replace(/^(?:BELEG|RE|NR|LN|R)/, "")` sont tous deux ordonnes du plus LONG au plus court.
+Le correctif de L05 couvre le mien. **Je n'apporte donc qu'UNE chose sur ce fichier, et ce
+n'est pas une reparation** : remplacer l'emprunt de midi (`new Date(d + "T12:00:00")`) et le
+helper local `isoWochenJahr` par `isoWeek(d)` + `isoJahr(d)`. Mesure honnete de ce que ca vaut :
+son `isoWochenJahr` calcule bien l'annee du JEUDI, donc **il est correct**, et pour un jour nu
+passe a midi local les champs locaux donnent le bon jour dans tout fuseau a moins de 12 h.
+C'est une SIMPLIFICATION — une autorite nommee au lieu d'un helper local plus un
+contournement — pas la reparation d'un defaut vivant. **Elle ne vaut pas le risque de perdre
+les cinq : qu'on prenne son fichier, et ma simplification repassera apres le train si la
+maison la veut** (elle demande `isoJahr`, qui n'existe pas encore sur l'integration).
+
+### `src/lib/dokument/leser.js` — ZONE PAR ZONE, trois a moi, une a elle
+
+L'integration n'a ajoute que trois choses a ce fichier depuis la base, et **ma version en
+annulait deux** :
+
+| zone | prendre | pourquoi |
+|---|---|---|
+| l'import, l.40-46 | **UNION** | le mien depuis `dates.js` (`isoJahr, berlinTag, berlinTagPlus`) **ET** le sien `import { berlinTagEnde } from "../../modules/material/logic.js"` avec son commentaire S051-7. Oublier le second casse la compilation du quatrieme bloc. |
+| `tagIso`, l.81 | **MOI** | elle a TOUJOURS `isoDay(d)` sur `b326c6b93` — verifie par moi sur sa tete, pas sur parole. C'est le cas ou « prendre la version de l'arbre » est le mauvais reflexe : ici l'arbre est l'ANCIEN. Mon E1 (`berlinTag(d)`) est la reparation. |
+| `tageZwischen` + `isoWochenSchluessel` | **MOI**, et **c'est deja reconcilie** | sa ligne `if (!a && b) return [b]` (S051-8 : une seule borne est un jour, laquelle que ce soit) vivait DANS la fonction que j'ai reecrite. Ma reecriture l'effacait sans bruit. **Je l'ai portee sur ma branche**, avec son banc et sa preuve rouge : il n'y a plus rien a arbitrer ici. |
+| `fuerObjekt`, l.577 | **ELLE** | S051-7 — un `stichtag` ecrit en JOUR nu vaut « la fin de ce jour-la, a Berlin » (`berlinTagEnde`). **Ma version est le socle pur sur cette fonction : je n'y ai rien touche.** La prendre serait une regression franche, et c'est la zone la plus facile a perdre parce qu'elle est loin des trois autres. |
+
+### Ce que cette mesure dit, et qui n'est pas agreable
+
+Trois des six correctifs en jeu ne se perdraient avec **aucune erreur, aucun banc rouge,
+aucune trace** : une facture a point de milliers redevient du texte libre, « A-1 » retrouve
+« A-104 », une piece datee seulement par son `bis` retombe dans « sans date ». **Un conflit se
+voit ; une resolution fichier-par-fichier d'un conflit, non.** La regle que j'en tire pour moi,
+et elle vaut pour tout lot parti de `base` : avant de dire « prends ma version », mesurer ce
+que l'integration a ajoute depuis la base SUR CE FICHIER — `git diff base integration -- <f>` —
+et non pas seulement ce que le conflit affiche.
 
 ## A ROUTER — ce qui tombe hors de mon perimetre
 
