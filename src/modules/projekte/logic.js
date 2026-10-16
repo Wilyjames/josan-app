@@ -73,7 +73,7 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 export function zahlAusDe(roh) {
   if (roh == null) return null;
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
-  let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
+  let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
   if (!t) return null;
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
   else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");

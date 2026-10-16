@@ -244,12 +244,31 @@ describe("269 · KETTE — les vraies portes et la vraie carte", () => {
   const lt = (anfragen) => ({ laedt: false, anfragen,
     anfrageWiederOeffnen: async () => {}, freigabeKorrigieren: async () => {} });
 
+  // ============================================================
+  //  BUGS-947 L13 — LE DECOR VIVAIT DE LA TOLERANCE DE LA SOURCE.
+  //
+  //  Ces deux cas rendaient `LeitstandAnfragen` SANS `unterkunftKontext`.
+  //  Cela marchait par accident : `pruefungVon` lisait alors `uk.unterkuenfte`
+  //  a `undefined` comme « pas de lit » et `uk.entscheidungen` comme une liste
+  //  vide — donc la Pruefung se prononcait quand meme, et la carte s affichait.
+  //
+  //  La maison a depuis referme ce trou (S146-6) : « pas encore lu » n est pas
+  //  « rien », et une Pruefung sans ses deux sources ne se prononce plus.
+  //  `KraftstoffLeitstand` passe en effet `null` tant que les lectures ne sont
+  //  pas abouties, et de vrais tableaux ensuite. Le decor doit dire la meme
+  //  chose : les deux listes SONT lues, et elles sont vides — c est exactement
+  //  l etat que ces deux cas veulent peindre (aucun lit, aucune decision).
+  //  Rien n est relache ici : la carte reste jugee sur ce qu elle affiche.
+  // ============================================================
+  const UK_GELESEN_LEER = { unterkuenfte: [], entscheidungen: [], regeln: null };
+
   it("⑰ la carte du Leitstand montre l'alerte et le compte d'en-tête, là où l'argent part", () => {
     const weeks = [woche([0, 1, 2, 3, 4])];
     const anfragen = [anfrage(0, 87.5), anfrage(1, 87.5), anfrage(2, 87.5),
       anfrage(3, 87.5, { status: "eingereicht", revisionen: [] })];
     const html = renderToStaticMarkup(createElement(LeitstandAnfragen,
-      { lt: lt(anfragen), fahrzeuge: [], toast: null, weeks, drole: "kraftstoff" }));
+      { lt: lt(anfragen), fahrzeuge: [], toast: null, weeks, drole: "kraftstoff",
+        unterkunftKontext: UK_GELESEN_LEER }));
     expect(html).toContain('data-anker="kraftstoff.anfrage.unterkunft-pruefung"');
     expect(html).toContain('data-anker="kraftstoff.anfragen.unterkunft-hinweise"');
     expect(html).toContain("Tankgeld oder Unterkunft prüfen");
@@ -260,7 +279,8 @@ describe("269 · KETTE — les vraies portes et la vraie carte", () => {
     const weeks = [woche([0])];
     const anfragen = [anfrage(0, 30, { status: "eingereicht", revisionen: [] })];
     const html = renderToStaticMarkup(createElement(LeitstandAnfragen,
-      { lt: lt(anfragen), fahrzeuge: [], toast: null, weeks, drole: "kraftstoff" }));
+      { lt: lt(anfragen), fahrzeuge: [], toast: null, weeks, drole: "kraftstoff",
+        unterkunftKontext: UK_GELESEN_LEER }));
     expect(html).not.toContain("kraftstoff.anfrage.unterkunft-pruefung");
   });
 });

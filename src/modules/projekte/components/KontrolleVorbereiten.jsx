@@ -134,6 +134,15 @@ export default function KontrolleVorbereiten({
   //  suivante. Un même contenu ne déclenche qu'une fois.
   // ------------------------------------------------------------
   const nachgefuehrt = useRef("");
+  /** Libérer la marque du suivi — et SEULEMENT si c'est encore la nôtre. Un
+   *  appel plus récent a pu la remplacer pendant que le nôtre volait ;
+   *  l'effacer alors relancerait SON geste, pas le nôtre.
+   *  Le nom dit « marke » parce que `freigeben` est DÉJÀ PRIS dans ce
+   *  fichier (la porte de la Vorlage, plus bas) : un nom repris est un piège
+   *  muet, et celui-là aurait été une erreur de compilation. */
+  const markeFreigeben = (zeichen) => {
+    if (nachgefuehrt.current === zeichen) nachgefuehrt.current = "";
+  };
   useEffect(() => {
     if (!darfSchreiben || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;
     if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
@@ -156,10 +165,31 @@ export default function KontrolleVorbereiten({
       // vie de l'écran : l'homme devait s'en apercevoir et appuyer sur le
       // bouton. On libère la marque quand rien n'a été écrit : le prochain
       // rendu réessaiera, et le bouton reste là de toute façon.
+      //
+      // ------------------------------------------------------------
+      //  16.10.2026 — ET ON NE LIBÈRE QUE SA PROPRE MARQUE.
+      //
+      //  Relu après la leçon de L02 : « la symétrie apparente est un
+      //  mauvais guide — vérifie que rien n'a ÉCRIT cet état juste avant ton
+      //  oubli ». Appliquée ici, elle trouve un vrai défaut dans ma propre
+      //  correction : `nachgefuehrt.current = zeichen` est écrit DOUZE
+      //  LIGNES AU-DESSUS, juste avant cet appel, et mon oubli était
+      //  INCONDITIONNEL.
+      //
+      //  La course : l'effet part sur la signature Z1 et pose Z1 ; les fils
+      //  de l'hôte (`entwurf`, `aktuellesDokument`, `schonDa`) changent, donc
+      //  l'effet repart sur Z2, pose Z2 et lance un SECOND appel ; puis le
+      //  premier appel échoue — et mon `current = ""` effaçait Z2, la marque
+      //  de l'appel ENCORE EN VOL. Le rendu suivant relançait alors Z2 une
+      //  deuxième fois : exactement le geste double que cette marque existe
+      //  pour empêcher (la phrase est dix-huit lignes plus haut).
+      //
+      //  Un oubli d'état se conditionne à ce que l'état soit encore le SIEN.
+      // ------------------------------------------------------------
       .then((r) => {
-        if (r && r.refus) { nachgefuehrt.current = ""; setRefusText(r.refus.text || ""); }
+        if (r && r.refus) { markeFreigeben(zeichen); setRefusText(r.refus.text || ""); }
       })
-      .catch(() => { nachgefuehrt.current = ""; /* le bouton reste là, et dira le motif */ });
+      .catch(() => { markeFreigeben(zeichen); /* le bouton reste là, et dira le motif */ });
     // Seuls le plan et la version rangée déclenchent ; les fils de l'hôte
     // changent d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
