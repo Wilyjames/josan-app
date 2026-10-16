@@ -116,6 +116,10 @@ export const SATZ = Object.freeze({
   tl_kopf: "Am {datum} sind {zahl} Personen eingeplant.",
   tl_kopf_frei: "Am {datum} sind {zahl} Personen eingeplant und {frei} frei.",
   tl_kopf_eins: "Am {datum} ist eine Person eingeplant.",
+  //  BUGS-947/S035-6 — « und 1 sind frei ». Le verbe de cette phrase est au
+  //  PLURIEL : elle ne va donc que pour deux personnes libres ou plus. Le
+  //  choix de la phrase le dit maintenant (voir `tagesSaetze`), et la phrase
+  //  elle-même ne change pas — ses cinq traductions restent justes.
   tl_kopf_eins_frei: "Am {datum} ist eine Person eingeplant und {frei} sind frei.",
   // — ④ bis : qui PEUT travailler (Wortlaut 327)
   tl_kann_kopf: "Am {datum} können {zahl} Personen arbeiten: weder eingeplant noch abwesend.",
@@ -298,7 +302,17 @@ export function formulieren(ergebnis, sprache = "de") {
     const n = a.geplant.length;
     const freiZahl = Array.isArray(a.frei) ? a.frei.length : null;
     if (a.blick === "kann" && a.kann) { kannSaetze(a, w); return; }
-    satz(!n ? "tl_niemand" : n === 1 ? (freiZahl ? "tl_kopf_eins_frei" : "tl_kopf_eins") : (freiZahl ? "tl_kopf_frei" : "tl_kopf"),
+    //  BUGS-947/S035-6 — « ist eine Person eingeplant und 1 sind frei ». La
+    //  phrase à une personne planifiée porte « sind frei », un pluriel écrit en
+    //  dur : avec UNE seule personne libre, elle devenait fausse. Sa jumelle
+    //  `tl_kopf_frei` (« und {frei} frei ») est elliptique et va pour tous les
+    //  nombres, mais son début (« sind {zahl} Personen ») ne va pas pour une.
+    //  On garde donc la phrase au pluriel pour DEUX personnes libres ou plus,
+    //  et on prend la phrase simple pour une seule : le compte n'est pas perdu,
+    //  `tl_frei` (« Nicht eingeplant ({zahl}): {liste} ») le dit juste après,
+    //  avec les noms. Aucune clé neuve, aucune traduction en dette.
+    const kopfEins = freiZahl >= 2 ? "tl_kopf_eins_frei" : "tl_kopf_eins";
+    satz(!n ? "tl_niemand" : n === 1 ? kopfEins : (freiZahl ? "tl_kopf_frei" : "tl_kopf"),
       { ...w, zahl: n, frei: freiZahl }, "plan", false, { kopf: true });
     for (const p of a.geplant) {
       const fn = p.funktion || t("zu ergänzen");

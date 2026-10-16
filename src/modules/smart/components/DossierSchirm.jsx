@@ -43,7 +43,8 @@ import { quelleWort, schichtWort, herkunftTeile } from "../../../lib/smart/quell
 // Wortlaut 454 : le dossier qui DURE. Son état, ses décisions et ses gestes
 // viennent du registre (`lib/smart/dossierBestand.js`) ; la page ne décide
 // d'aucun geste qu'elle offre, elle montre ceux que la règle rend.
-import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten } from "../../../lib/smart/dossierBestand.js";
+import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten,
+  dossierAufschubBis, dossierMorgen } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
@@ -56,7 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
  *  Mesuré par le banc de rendu, qui monte vraiment la page. C'est la faute que
  *  la maison connaît sous « la loi du pouce ne voit pas les dépliants ».
  *  `ausserhalb` sort donc du pli ; le reste y demeure. */
-function Teil({ titel, anker, leer = false, ausserhalb = null, children }) {
+function TeilInhalt({ titel, anker, leer = false, ausserhalb = null, children }) {
   const [offen, setOffen] = useState(!leer);
   return (
     <section className={`ds-teil${leer ? " ds-leer-teil" : ""}`} data-anker={anker}>
@@ -68,6 +69,23 @@ function Teil({ titel, anker, leer = false, ausserhalb = null, children }) {
       {offen && <div className="ds-inhalt">{children}</div>}
     </section>
   );
+}
+
+/**  BUGS-947/S188-2 — LE PLI RESTAIT CELUI DE LA PREMIÈRE FOIS.
+ *
+ *  `useState(!leer)` ne lit `leer` qu'au premier rendu de la section. Une
+ *  section vide qui se remplit — la source arrive, ou la page passe à un autre
+ *  dossier — restait donc FERMÉE, et une section pleine qui se vide restait
+ *  ouverte sur du vide : l'état d'ouverture ne disait plus ce qu'il annonce
+ *  (« fermée d'office quand elle n'a rien à montrer »).
+ *
+ *  La réponse n'est pas un `useEffect` qui repose l'état — le lint de la maison
+ *  le refuse, et il a raison : c'est un rendu de plus pour rien. C'est une
+ *  IDENTITÉ. Ce qui décide du pli, c'est `leer` ; il devient donc la clé de la
+ *  section, et React la remonte quand il change, avec son pli d'origine. Entre
+ *  deux changements, le clic de la personne reste maître. */
+function Teil(p) {
+  return <TeilInhalt key={p.leer ? "leer" : "voll"} {...p} />;
 }
 
 /** Une section qui n'a pas pu lire sa source. Elle NE DISPARAÎT PAS. */
@@ -131,20 +149,14 @@ function Zustand({ akte, ausAkte }) {
   );
 }
 
-/** Demain, au format de la boîte de date (AAAA-MM-JJ), heure de l'appareil. */
-function morgenTag(jetzt) {
-  const d = jetzt ? new Date(jetzt) : new Date();
-  if (Number.isNaN(d.getTime())) return "";
-  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-  return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`;
-}
-/** Le jour choisi, à six heures du matin, en ISO : la forme que le Kompass compare. */
-const TAG_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const tagAlsIso = (tag) => {
-  const m = TAG_RE.exec(String(tag || ""));
-  if (!m) return "";
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 6, 0, 0, 0).toISOString();
-};
+//  BUGS-947/S187-7, S188-3 — « demain » et « six heures du matin » se
+//  fabriquaient ici avec l'horloge DE L'APPAREIL : sur un poste hors
+//  d'Allemagne, la borne du report changeait de jour de Berlin, et le dossier
+//  revenait la veille ou le lendemain. Les deux sont une règle du dossier, pas
+//  un détail d'écran : elles vivent dans `dossierBestand.js`, qui nomme son
+//  fuseau, et l'écran les appelle.
+const morgenTag = (jetzt) => dossierMorgen(jetzt);
+const tagAlsIso = (tag) => dossierAufschubBis(tag);
 
 const GESTE_WORT = {
   entscheiden: "Entscheiden", aufschieben: "Aufschieben", loesung: "Lösung bestätigen",
@@ -314,7 +326,14 @@ export default function DossierSchirm({
     <div className="ds" data-anker="dossier.schirm">
       {akte && <Zustand akte={akte} ausAkte={!!dossier.ausAkte} />}
       {akte && typeof onGeste === "function" && (
-        <Gesten akte={akte} onGeste={onGeste} traeger={traeger} mitKette={!!mitKette} jetzt={jetzt} />
+        //  BUGS-947/S187-8 — SANS `key`, REACT GARDE L'ÉTAT D'UN AUTRE
+        //  DOSSIER. `Gesten` porte dans son état la question ouverte, le texte
+        //  tapé, la date du report et la quittance. Rendu sans identité, il
+        //  n'était pas remonté quand la page passait au dossier B : la
+        //  question ouverte sur A restait là, avec son texte, et le « Ja »
+        //  l'écrivait SUR B. L'identité du dossier devient la clé.
+        <Gesten key={akte.id || (dossier.kopf && dossier.kopf.id) || "akte"}
+          akte={akte} onGeste={onGeste} traeger={traeger} mitKette={!!mitKette} jetzt={jetzt} />
       )}
       {/* ---- LA TÊTE : le fait, sa dimension, son urgence ---- */}
       <header className={`ds-head ds-${kopf.schwere || "info"}`} data-anker="dossier.kopf">
@@ -366,7 +385,9 @@ export default function DossierSchirm({
             {/* L'auteur et l'heure n'existent que si l'objet les portait :
                 aucune date n'est calculée à partir de rien. */}
             <dt>{tt("Erfasst von")}</dt><dd>{ursprung.autor || tt("nicht angegeben")}</dd>
-            <dt>{tt("Erfasst am")}</dt><dd>{ursprung.zeit || tt("nicht angegeben")}</dd>
+            {/*  BUGS-947/S188-1 : l heure de la maison (Europe/Berlin), comme
+                 partout ailleurs sur cette page — et non l horodatage brut. */}
+            <dt>{tt("Erfasst am")}</dt><dd>{ursprung.zeit ? berlinZeit(ursprung.zeit) : tt("nicht angegeben")}</dd>
             {!!ursprung.grundText && (<><dt>{tt("Grund")}</dt><dd>{ursprung.grundText}</dd></>)}
           </dl>
         ) : null}
@@ -471,7 +492,8 @@ export default function DossierSchirm({
             {aufschub.vertagt && (
               <div className="ds-zeile" data-anker="dossier.vertagt">
                 <span className="ds-text">{tt("Vertagt bis")}</span>
-                <span className="ds-name">{aufschub.vertagt.bis}</span>
+                {/*  S188-1 : le jour de Berlin, pas la chaine ISO. */}
+                <span className="ds-name">{berlinDatum(aufschub.vertagt.bis)}</span>
                 {!!aufschub.vertagt.grund && <span className="ds-grund">{aufschub.vertagt.grund}</span>}
               </div>
             )}
@@ -505,7 +527,8 @@ export default function DossierSchirm({
             <ol className="ds-liste ds-verlauf">
               {verlauf.eintraege.map((v) => (
                 <li key={v.id} className="ds-zeile">
-                  <span className="ds-zeit">{v.ts}</span>
+                  {/*  S188-1 : idem pour chaque ligne du Verlauf. */}
+                  <span className="ds-zeit">{v.ts ? berlinZeit(v.ts) : "—"}</span>
                   <span className="ds-text">{tt(v.aktion)}</span>
                   {!!v.akteur && <span className="ds-name">{v.akteur}</span>}
                   {!!v.grund && <span className="ds-grund">{v.grund}</span>}

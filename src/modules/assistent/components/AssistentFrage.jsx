@@ -454,6 +454,9 @@ export default function AssistentFrage({
     const a = dauerauftragNeu({ satz, rhythmus, person: kontext && kontext.person, jetzt: (jetzt || new Date()).toISOString() });
     if (a.refus) return a.refus;
     const liste = dauerauftragMerken(sp, a);
+    //  BUGS-947/S033-6, S033-7 : « la liste est pleine » n'est pas « la liste
+    //  n'a pas été lue ». Le refus de la porte passe tel quel, avec son motif.
+    if (liste && liste.refus) return liste.refus;
     if (!liste) return { code: "ungelesen", text: "Die Liste wurde nicht gelesen: es wird nichts überschrieben." };
     setDauer(liste);
     return null;
@@ -465,8 +468,12 @@ export default function AssistentFrage({
     if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
     setStimmFehler(null);
     setStimmCode(null);
+    //  BUGS-947/S092-8 : la fin naturelle de la lecture eteint l indicateur,
+    //  sinon le bouton « arreter » reste affiche sur une voix qui s est tue.
     const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
-      { sprache, onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); } });
+      { sprache,
+        onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); },
+        onEnde: () => setSpricht(null) });
     setSpricht(ok ? eintrag.id : null);
   };
 
@@ -720,7 +727,9 @@ export default function AssistentFrage({
                   tour du fil. */}
               {x.f && x.f.art === "antwort" ? (
                 <RueckmeldungLeiste
-                  urteil={urteilFuer(rueckmeldungen, x.text)}
+                  urteil={/* S038-6 : le jugement de CE profil, pas celui du
+                             collegue qui a tenu l appareil avant */
+                    urteilFuer(rueckmeldungen, x.text, kontext && kontext.drole)}
                   kennzahl={i === faden.length - 1
                     ? rueckmeldungKennzahl(rueckmeldungen, { profil: kontext && kontext.drole })
                     : null}

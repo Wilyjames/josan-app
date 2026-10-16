@@ -47,8 +47,21 @@ export const LEERE_WOERTER = Object.freeze(new Set((
  *  l'accent part.
  */
 export function wortNormal(w) {
+  //  BUGS-947/S039-1 — « STRASSE » ET « STRASSE » NE SE RENCONTRAIENT PAS.
+  //  Le repli NFD sépare la lettre de son accent, mais « ß » n'a pas d'accent
+  //  à perdre : il tombait dans le filtre final et « Straße » devenait
+  //  « strae », qui ne ressemble à rien — alors que « Strasse », la même rue
+  //  écrite comme la moitié des manuels l'écrit, donnait « strasse ». Et les
+  //  mots vides du fichier sont écrits en TRANSLITTÉRÉ (« fuer », « ueber »,
+  //  « koennen ») : avec un simple retrait d'accent, « über » rendait « uber »,
+  //  qui n'est dans aucune liste — ces mots vides ne filtraient donc rien.
+  //  On translittère DONC AVANT le repli, à l'allemande, qui est la règle que
+  //  la maison a déjà choisie pour ses propres listes.
   return String(w == null ? "" : w)
     .toLowerCase()
+    .replace(/ß/g, "ss")
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+    .replace(/ł/g, "l").replace(/ı/g, "i")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "");

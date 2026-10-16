@@ -129,6 +129,13 @@ export function dokumentEmpfaenger(einsaetze, sd = null) {
   const proSchicht = new Map();
   for (const e of Array.isArray(einsaetze) ? einsaetze : []) {
     if (!txt(e && e.name)) continue;
+    //  BUGS-947/S057-2 — UNE SCHICHT ANNULEE NE DESIGNE PERSONNE. Le statut
+    //  n'etait lu ni ici, ni par `sakrasDesTeams` : le Sakra d'une Schicht
+    //  annulee devenait destinataire du document, ET il empechait le repli sur
+    //  l'equipe (une Schicht sans Sakra fait repondre toute son equipe —
+    //  sauf que celle-la en avait un, sur une Schicht qui n'a pas eu lieu).
+    //  Meme forme que la regle de la maison, `checkliste.js` l.401 (n°116).
+    if (txt(e.status) === "Storniert") continue;
     const k = `${txt(e.weekTag)}|${e.block}|${e.tag}`;
     if (!proSchicht.has(k)) proSchicht.set(k, []);
     proSchicht.get(k).push(e);
@@ -140,6 +147,15 @@ export function dokumentEmpfaenger(einsaetze, sd = null) {
     const gezaehlt = new Set();
     for (const e of sakras.length ? sakras : team) {
       const name = txt(e.name);
+      //  BUGS-947/S057-3 est REJETE, et voici pourquoi, a l'endroit meme ou on
+      //  irait le corriger : la cle ci-dessous n'est pas « moins tolerante »
+      //  que `gleicherName`, elle lui est IDENTIQUE. `txt` vaut `clean` dans ce
+      //  fichier (l.41), et `namensSchluessel` — la cle que `gleicherName`
+      //  compare — vaut `clean(x).toLowerCase()`. Deux graphies qui se
+      //  resolvent vers la meme fiche ont donc forcement la meme cle, et deux
+      //  lignes portant le meme maId sont impossibles. Tenu par le banc
+      //  src/__tests__/bugs947/l05/S057-3.test.js, pour que la cle et la fiche
+      //  ne puissent plus diverger comme le rapport le craignait.
       const schluessel = name.toLowerCase();
       if (!leute.has(schluessel)) {
         const ma = mitarbeiter.find((m) => m && gleicherName(m.name, name)) || null;

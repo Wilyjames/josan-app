@@ -274,6 +274,14 @@ const WOCHENTAGE = [
   ["sonntag", "dimanche", "sunday", "pazar", "niedziela", "duminica"],
 ];
 
+/** BUGS-947/JOSAN-V2-F03 — la longueur minimale d'une racine de jour pour
+ *  qu'un PREFIXE compte.
+ *  Au-dessous, seul le mot entier decide : « cuma » (vendredi turc) est un
+ *  prefixe de « cumartesi » (samedi), « marti » dort dans « Martin », « joi »
+ *  dans « joint », « sali » dans « Salih ». Six lettres laissent passer les
+ *  formes flechies qui existent vraiment — « montags », « dienstags ». */
+const TAG_STAMM_MIN = 6;
+
 /** « la semaine prochaine », dans les six langues. */
 const NAECHSTE_WOCHE = /\b(nachste woche|kommende woche|semaine prochaine|next week|gelecek hafta|przyszlym tygodniu|saptamana viitoare)\b/;
 /** Les trois traces d'une Schicht nommée par son moment. */
@@ -357,7 +365,13 @@ function nameAus(text, liste) {
       if (re.test(n)) return { wert: k, text: k };
       continue;
     }
-    if (wort.includes(teile[0])) return { wert: k, text: teile[0] };
+    //  BUGS-947/S036-5 — UNE LECTURE EXACTE REND LE NOM DE LA MAISON, pas le
+    //  jeton coupe. `sicher` tombe quand le texte et le nom diffèrent, parce
+    //  que c'est la trace d'un nom reconnu a une lettre pres. Or « Groß »
+    //  donnait le jeton « gross » (le « ß » est ramene a « ss » avant la
+    //  coupure) et « Hanau- » donnait « hanau » : une lecture exacte se
+    //  declarait incertaine. La branche a plusieurs mots rendait deja `k`.
+    if (wort.includes(teile[0])) return { wert: k, text: k };
     const nah = wort.find((m) => fastGleich(m, teile[0]));
     if (nah) return { wert: k, text: nah };
   }
@@ -383,7 +397,15 @@ function alleAusTabelle(tabelle, n, sprache) {
       //  une question « wer ». Un verbe se reconnaît donc par son début, et la
       //  faute n'est pardonnée qu'à partir de six lettres, où la collision
       //  entre deux langues n'existe plus.
-      const treffer = w.find((m) => m === stamm || m.startsWith(stamm)
+      //  BUGS-947/S036-6 — ET LE PREFIXE NE VAUT PAS NON PLUS POUR LES
+      //  RACINES COURTES. « wer » (qui) dort au debut de « werden » : « Was
+      //  werden wir Montag machen » enregistrait un verbe que personne
+      //  n'avait employe, avec `sicher` vrai. Le meme travers vise toutes les
+      //  racines de moins de quatre lettres des six langues : « wo » dans
+      //  « Wochenende », « ev » (maison, turc) dans « evet », « pat » (lit,
+      //  roumain) dans « patron ». Sous quatre lettres, le mot ENTIER decide.
+      const treffer = w.find((m) => m === stamm
+        || (stamm.length >= 4 && m.startsWith(stamm))
         || (stamm.length >= 6 && fastGleich(m, stamm)));
       if (treffer) { out.push({ id, text: treffer, laenge: stamm.length }); break; }
     }
@@ -411,7 +433,17 @@ export function zeitAus(text, jetzt = null) {
   const relativ = relativesDatum(text, jetzt);
   const kw = kwAus(text);
   const uhr = uhrzeitAus(text, d ? d.roh : "");
-  const tagIndex = WOCHENTAGE.findIndex((liste) => liste.some((w) => n.includes(w)));
+  //  BUGS-947/JOSAN-V2-F03 — UN JOUR DE LA SEMAINE EST UN MOT, PAS UNE
+  //  SOUS-CHAINE. `n.includes(w)`
+  //  lisait « marti » dans « Martin », « joi » dans « joint », « sali » dans
+  //  « Salih », et « cuma » (vendredi) dans « cumartesi » (samedi) : la phrase
+  //  gagnait un `wochentag` que personne n'avait dit, donc `hatTag`, donc une
+  //  question TAGESLAGE a la place de celle qui etait posee. On compare des
+  //  mots entiers ; le prefixe ne sert qu'aux racines longues.
+  const tagWorte = mots(n);
+  const tagIndex = WOCHENTAGE.findIndex((liste) => liste.some((w) => tagWorte.some(
+    (t) => t === w || (w.length >= TAG_STAMM_MIN && t.startsWith(w)),
+  )));
   const spur = (SPUR_WORT.find(([, re]) => re.test(n)) || [null])[0];
   const naechste = NAECHSTE_WOCHE.test(n);
   if (!d && !relativ && kw == null && !uhr && tagIndex < 0 && !spur && !naechste) return null;
@@ -529,9 +561,16 @@ export function zuFrage(lesart) {
   const l = lesart || {};
   const zeit = l.zeit || null;
   const hatTag = Boolean(zeit && (zeit.datum || zeit.iso || zeit.wochentag != null));
+  //  BUGS-947/S036-7 — LE GARDE NE GARDAIT RIEN. `lesart || {}` protege d'une
+  //  lecture absente, puis la premiere branche lisait `includes` sur une liste
+  //  de conditions inexistante et mourait aussitot. `lesen` pose toujours
+  //  `bedingungen`, donc seul un appel direct le rencontrait — mais un garde
+  //  qui ne garde pas est pire que pas de garde : la fonction doit DIRE
+  //  qu'elle n'a pas de famille, pas lever un TypeError.
+  const bedingungen = Array.isArray(l.bedingungen) ? l.bedingungen : [];
 
   //  ① LA QUALITÉ. Un écart, une mesure, ou le mot « ouvert » avec un lieu.
-  if (l.objekt === "abweichung" || (l.bedingungen.includes("offen") && l.ort)) {
+  if (l.objekt === "abweichung" || (bedingungen.includes("offen") && l.ort)) {
     return { familie: FAMILIE.ABWEICHUNGEN, parameter: { ort: l.ort || null }, fehlt: [] };
   }
 
@@ -547,7 +586,7 @@ export function zuFrage(lesart) {
   }
 
   //  ③ CE QUI MANQUE À UNE PERSONNE OU À UNE SCHICHT.
-  if (l.verb === "was_fehlt" || (l.bedingungen.includes("unvollstaendig") && l.objekt === "schicht")) {
+  if (l.verb === "was_fehlt" || (bedingungen.includes("unvollstaendig") && l.objekt === "schicht")) {
     return { familie: FAMILIE.WAS_FEHLT, parameter: { person: l.person || null }, fehlt: [] };
   }
 

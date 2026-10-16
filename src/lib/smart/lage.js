@@ -29,14 +29,22 @@ const txt = (v) => String(v == null ? "" : v).trim();
 /** Les quatre horizons de la Lage. « ohne » = la tâche ne porte ni jour ni
  *  échéance ; elle n'est pas « plus tard », elle est « sans date », et l'écran
  *  le dit. */
+//  BUGS-947/S084-1 — « SANS DATE » SE DISAIT D'UNE TÂCHE QUI EN AVAIT UNE.
+//  Au-delà du mois, `horizontVon` rendait `OHNE`, dont le mot est « Ohne
+//  Datum » : une tâche datée du 1er décembre se présentait comme une tâche
+//  sans date, et personne ne pouvait plus la ranger par son échéance. Ce n'est
+//  pas le même fait : un horizon de plus le dit, et son mot est déjà traduit
+//  dans la maison (« Später », celui du report du Kompass).
 export const HORIZONT = Object.freeze({
-  HEUTE: "heute", WOCHE: "woche", MONAT: "monat", OHNE: "ohne_frist",
+  HEUTE: "heute", WOCHE: "woche", MONAT: "monat", SPAETER: "spaeter", OHNE: "ohne_frist",
 });
-export const HORIZONTE = Object.freeze([HORIZONT.HEUTE, HORIZONT.WOCHE, HORIZONT.MONAT, HORIZONT.OHNE]);
+export const HORIZONTE = Object.freeze([HORIZONT.HEUTE, HORIZONT.WOCHE, HORIZONT.MONAT,
+  HORIZONT.SPAETER, HORIZONT.OHNE]);
 export const HORIZONT_WORT = Object.freeze({
   [HORIZONT.HEUTE]: "Heute",
   [HORIZONT.WOCHE]: "Diese Woche",
   [HORIZONT.MONAT]: "Dieser Monat",
+  [HORIZONT.SPAETER]: "Später",
   [HORIZONT.OHNE]: "Ohne Datum",
 });
 
@@ -73,13 +81,26 @@ function tageZwischen(a, b) {
  */
 export function horizontVon(a, jetzt) {
   const heute = tagVon(jetzt);
-  const tag = tagVon(a && (a.tag || a.frist));
+  //  BUGS-947/S083-6 — UN TAG ILLISIBLE CACHAIT UNE FRIST VALABLE. `a.tag ||
+  //  a.frist` choisit la CHAÎNE avant de la lire : un `tag` non vide que
+  //  `tagVon` ne sait pas lire gagnait contre une échéance parfaitement
+  //  lisible, et la tâche tombait « sans date ». On lit les deux, et c'est la
+  //  première LISIBLE qui décide.
+  const tag = tagVon(a && a.tag) || tagVon(a && a.frist);
   if (!heute || !tag) return HORIZONT.OHNE;
   const d = tageZwischen(heute, tag);
   if (d <= 0) return HORIZONT.HEUTE;
-  if (d <= 7) return HORIZONT.WOCHE;
-  if (d <= 31) return HORIZONT.MONAT;
-  return HORIZONT.OHNE;
+  //  BUGS-947/S083-7, S083-8 — DEUX ÉCRANS, DEUX FENÊTRES. Ici la semaine
+  //  allait jusqu'à aujourd'hui+7 et le mois jusqu'à aujourd'hui+31 ; la Lage
+  //  du Mitarbeiter (`lageMitarbeiter.js`, LAGE_HORIZONTE) les ferme à
+  //  `heute + tage - 1`, soit +6 et +29, comme la Vorschau des échéances. Une
+  //  tâche sur le bord changeait donc d'horizon selon l'écran ouvert, sur les
+  //  mêmes données. Sept jours veut dire AUJOURD'HUI ET LES SIX SUIVANTS ;
+  //  trente, aujourd'hui et les vingt-neuf suivants.
+  if (d <= 6) return HORIZONT.WOCHE;
+  if (d <= 29) return HORIZONT.MONAT;
+  //  S084-1 : datée, mais plus loin que le mois. Elle a une date, et on le dit.
+  return HORIZONT.SPAETER;
 }
 
 /** Les règles de la file qui portent une dimension donnée. */
@@ -101,7 +122,11 @@ function zahlAusQuelle(v, { leer = null } = {}) {
   if (v === undefined) return { zahl: null, grund: OHNE_ZAHL.KEINE_QUELLE };
   if (v === null) return { zahl: null, grund: leer || OHNE_ZAHL.SPEICHER_STUMM };
   if (Array.isArray(v)) return { zahl: v.length, grund: null };
-  if (Number.isFinite(+v)) return { zahl: +v, grund: null };
+  //  BUGS-947/S083-5 — `Number.isFinite(+v)` CONVERTIT D'ABORD. La chaîne
+  //  vide, `true` et `false` passaient donc pour des comptes (0, 1 et 0) :
+  //  une source abîmée annonçait « 0 tâche », c'est-à-dire « rien à faire »,
+  //  là où elle ne disait rien du tout. Un compte est un NOMBRE.
+  if (typeof v === "number" && Number.isFinite(v)) return { zahl: v, grund: null };
   return { zahl: null, grund: OHNE_ZAHL.KEINE_QUELLE };
 }
 
@@ -120,7 +145,10 @@ export function lageFuer(profil, welt, opt = {}) {
   const erlaubt = Array.isArray(o.erlaubt) ? o.erlaubt : [];
   const k = kompassFuerProfil(txt(profil), welt, { jetzt, aufschuebe: o.aufschuebe });
 
-  const horizonte = { [HORIZONT.HEUTE]: [], [HORIZONT.WOCHE]: [], [HORIZONT.MONAT]: [], [HORIZONT.OHNE]: [] };
+  //  S084-1 : les seaux viennent de la LISTE des horizons, pour qu'un horizon
+  //  ajouté ne laisse pas `horizonte[...]` à `undefined` et ne fasse pas
+  //  tomber la boucle d'en dessous.
+  const horizonte = Object.fromEntries(HORIZONTE.map((h) => [h, []]));
   if (k.gelesen) {
     for (const a of k.aufgaben) horizonte[horizontVon(a, jetzt)].push(satzVon(a));
   }

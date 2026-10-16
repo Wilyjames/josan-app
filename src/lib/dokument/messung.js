@@ -67,13 +67,25 @@ export function byteBedarf(dateien) {
   const groessen = dateien.map((d) => (d && Number.isFinite(Number(d.groesse)) ? Number(d.groesse)
     : (d && typeof d.data === "string" ? d.data.length : null))).filter((n) => n != null).sort((a, b) => a - b);
   const summe = groessen.reduce((s, n) => s + n, 0);
+  //  S052-1 : la médiane d'une liste TRIÉE — la valeur du milieu, ou la moyenne
+  //  des deux du milieu quand elles sont en nombre pair.
+  const median = (tri) => {
+    const n = tri.length;
+    if (!n) return null;
+    return n % 2 ? tri[(n - 1) / 2] : (tri[n / 2 - 1] + tri[n / 2]) / 2;
+  };
   return {
     gemessen: true,
     anzahl: groessen.length,
     unbekannt: dateien.length - groessen.length,
     summeBytes: summe,
     groessteBytes: groessen.length ? groessen[groessen.length - 1] : null,
-    medianBytes: groessen.length ? groessen[Math.floor(groessen.length / 2)] : null,
+    //  BUGS-947/S052-1 — CE N'ÉTAIT PAS UNE MÉDIANE. Sur un nombre PAIR de
+    //  tailles, `groessen[floor(n/2)]` prend la valeur du HAUT au lieu de la
+    //  moyenne des deux du milieu : [1, 100] rendait 100, c'est-à-dire le
+    //  maximum présenté comme la médiane. La mesure n'est qu'informative, mais
+    //  une mesure qui porte un nom qu'elle ne tient pas ne vaut rien.
+    medianBytes: median(groessen),
     ueberGrenze: groessen.filter((n) => n > PREPFILE_GRENZE).length,
     quelle: txt("data-url-laenge"),
   };

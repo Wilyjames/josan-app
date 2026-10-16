@@ -47,7 +47,10 @@ const RE = {
   anr: /^A-[A-Z0-9][A-Z0-9-]*$/i,
   kw: /^KW\s?(\d{1,2})(?:[/.-](\d{2,4}))?$/i,
   kennzeichen: /^[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d{1,4}[EH]?$/i,
-  betrag: /^(\d{1,6})(?:[.,](\d{1,2}))?\s?€$|^(\d{1,6}),(\d{2})$/,   // sans « € », seulement la virgule : « 01.10 » est un jour
+  //  BUGS-947/S056-8, S057-1 — « 1.234,50 € » est un montant. Le point des
+  //  MILLIERS est admis (`1.234`, `1.234.567`), et retire avant la lecture.
+  //  Sans « € », la virgule reste obligatoire : « 01.10 » est un jour.
+  betrag: /^(\d{1,3}(?:\.\d{3})+|\d{1,6})(?:[.,](\d{1,2}))?\s?€$|^(\d{1,3}(?:\.\d{3})+|\d{1,6}),(\d{2})$/,
   belegNr: /^(?:R|RE|NR|BELEG|LN)[-.:]?\s?\d{2,}$/i,
 };
 
@@ -56,7 +59,9 @@ const RE = {
 function woerter(frage) {
   const s = txt(frage).replace(/\s+/g, " ");
   const out = [];
-  const re = /(AKTE-\d{4}-\d{3,5})|(KW\s?\d{1,2}(?:[/.-]\d{2,4})?)|([A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s\d{1,4}[EH]?)|(\d{1,6}(?:[.,]\d{1,2})?\s€)|("[^"]+")|(\S+)/gi;
+  //  BUGS-947/S056-8 — « 1.234,50 € » doit rester UN mot : coupe en deux, il
+  //  perdait sa famille et partait en texte libre.
+  const re = /(AKTE-\d{4}-\d{3,5})|(KW\s?\d{1,2}(?:[/.-]\d{2,4})?)|([A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s\d{1,4}[EH]?)|(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?\s?€)|(\d{1,6}(?:[.,]\d{1,2})?\s€)|("[^"]+")|(\S+)/gi;
   let m;
   while ((m = re.exec(s))) out.push(m[0].replace(/^"|"$/g, ""));
   return out.filter(Boolean);
@@ -95,12 +100,16 @@ export function sucheVerstehen(frage, { personen = [] } = {}) {
     if (RE.kennzeichen.test(w)) { out.push({ wort: w, art: SUCH_ART.KENNZEICHEN, wert: w.toUpperCase().replace(/\s+/g, "") }); continue; }
     const b = RE.betrag.exec(w);
     if (b) {
-      const euro = b[1] || b[3];
+      const euro = String(b[1] || b[3]).replace(/\./g, "");
       const cent = b[1] ? (b[2] || "0") : b[4];
       out.push({ wort: w, art: SUCH_ART.BETRAG, wert: Number(euro) * 100 + Number(String(cent).padEnd(2, "0")) });
       continue;
     }
-    if (RE.belegNr.test(w)) { out.push({ wort: w, art: SUCH_ART.BELEGNR, wert: w.toUpperCase().replace(/[\s.:]/g, "").replace(/^(R|RE|NR|BELEG|LN)-?/, "$1-") }); continue; }
+    //  BUGS-947/S056-7 — L'ORDRE DE L'ALTERNANCE COMPTE. `(R|RE|…)` essaie
+    //  « R » d'abord : « RE-0112 » devenait « R-E-0112 », et le prefixe retire
+    //  plus bas laissait « E0112 » au lieu de « 0112 ». Le prefixe le plus
+    //  LONG passe donc devant.
+    if (RE.belegNr.test(w)) { out.push({ wort: w, art: SUCH_ART.BELEGNR, wert: w.toUpperCase().replace(/[\s.:]/g, "").replace(/^(BELEG|RE|NR|LN|R)-?/, "$1-") }); continue; }
     if (RE.anr.test(w)) { out.push({ wort: w, art: SUCH_ART.ANR, wert: w.toUpperCase() }); continue; }
     const fc = /^\d{3}$/.test(w) || /^[A-ZÄÖÜ]{2,6}$/.test(w) ? funktionsCode(w) : null;
     if (fc) { out.push({ wort: w, art: SUCH_ART.FUNKTION, wert: fc }); continue; }
@@ -109,9 +118,30 @@ export function sucheVerstehen(frage, { personen = [] } = {}) {
   return out;
 }
 
+/** L'ANNEE D'UNE SEMAINE ISO : celle de son jeudi.
+ *  BUGS-947/JOSAN-V2-F05 et JOSAN-V2-R13 — la KW 1 de 2026 commence le
+ *  29.12.2025 et la
+ *  KW 53 de 2026 finit le 03.01.2027. Comparer l'annee du CALENDRIER faisait
+ *  rater la piece du 29.12.2025 sur « KW 1/2026 », et en sortir une sur
+ *  « KW 53/2027 », une semaine qui n'existe pas. */
+const isoWochenJahr = (d) => {
+  const t = new Date(d);
+  if (Number.isNaN(t.getTime())) return null;
+  t.setHours(0, 0, 0, 0);
+  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+  return t.getFullYear();
+};
+
 /** Les jours d'une entrée sur l'axe de la prestation (`leistung`). */
 const tageVon = (e) => (e && e.leistung && Array.isArray(e.leistung.tage) && e.leistung.tage.length
   ? e.leistung.tage : [e && e.leistung && e.leistung.von, e && e.leistung && e.leistung.bis].filter(Boolean));
+
+/** Les caractères à échapper dans un motif. */
+const esc = (v) => txt(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** La frontière d'une A-Nummer : ni lettre, ni chiffre, ni tiret autour.
+ *  BUGS-947/S056-6 — sans elle, « A-1 » trouvait « A-104 ». */
+const anrGrenze = (wert) => new RegExp(`(^|[^A-Z0-9-])${esc(wert)}(?![A-Z0-9-])`);
 
 /** Une famille trouve-t-elle CETTE entrée ? Rend le champ qui a trouvé, ou
  *  `null`. `kontext` porte ce qui n'est pas dans l'entrée : l'A-Nummer et la
@@ -128,13 +158,18 @@ function trifft(e, t, kontext) {
     case SUCH_ART.ANR: {
       const kaesten = zeiger.filter((z) => z.ziel.art === "kasten").map((z) => z.ziel.id);
       if (kaesten.some((k) => txt(kontext.anrVonKasten(k)).toUpperCase() === t.wert)) return "kasten.anr";
-      if (frei.toUpperCase().includes(t.wert)) return "name";
-      if (textDerPiece && textDerPiece.toUpperCase().includes(t.wert)) return "text";
+      //  BUGS-947/S056-6 — « A-1 » trouvait « A-104 » : une sous-chaine n'est
+      //  pas une A-Nummer. Le mot doit commencer et finir sur une coupure.
+      if (anrGrenze(t.wert).test(frei.toUpperCase())) return "name";
+      if (textDerPiece && anrGrenze(t.wert).test(textDerPiece.toUpperCase())) return "text";
       return null;
     }
     case SUCH_ART.KW: {
       const tage = tageVon(e);
-      if (tage.some((d) => { const dt = new Date(d + "T12:00:00"); return isoWeek(dt) === t.wert.kw && (!t.wert.jahr || dt.getFullYear() === t.wert.jahr); })) return "leistung";
+      if (tage.some((d) => {
+        const dt = new Date(d + "T12:00:00");
+        return isoWeek(dt) === t.wert.kw && (!t.wert.jahr || isoWochenJahr(dt) === t.wert.jahr);
+      })) return "leistung";
       return null;
     }
     case SUCH_ART.KENNZEICHEN: {
@@ -148,7 +183,16 @@ function trifft(e, t, kontext) {
       return null;
     case SUCH_ART.BELEGNR: {
       const roh = t.wert.replace(/-/g, "");
-      if (txt(a.belegNr).toUpperCase().replace(/[\s.:-]/g, "") === roh || txt(a.belegNr).toUpperCase().replace(/[\s.:-]/g, "").endsWith(roh.replace(/^(R|RE|NR|BELEG|LN)/, ""))) return "belegNr";
+      const nr = txt(a.belegNr).toUpperCase();
+      const flach = nr.replace(/[\s.:-]/g, "");
+      if (flach === roh) return "belegNr";
+      //  BUGS-947/S056-7 — « R-12 » devenait « 12 », et « RE20260112 » finit
+      //  par « 12 » : des pieces etrangeres sortaient. Le numero NU ne vaut
+      //  que s'il porte au moins quatre chiffres ET qu'il est un morceau
+      //  entier du numero d'origine, sur ses propres coupures.
+      const ziffern = roh.replace(/^(?:BELEG|RE|NR|LN|R)/, "");
+      if (ziffern.length >= 4 && (flach === ziffern
+        || nr.split(/[\s.:-]+/).filter(Boolean).includes(ziffern))) return "belegNr";
       if (textDerPiece && textDerPiece.toUpperCase().replace(/[\s.:-]/g, "").includes(roh)) return "text";
       return null;
     }

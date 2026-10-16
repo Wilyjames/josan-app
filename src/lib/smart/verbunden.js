@@ -69,7 +69,7 @@ import { DIMENSION_IDS } from "./dimensionen.js";
 import { matNormalisieren, matAnzeige } from "../atws.js";
 import { koepfeAm } from "../../modules/unterkunft/logic.js";
 import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
-import { dayDate, isoDay } from "../dates.js";
+import { dayDate, isoDay, DAYS } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -319,10 +319,22 @@ function schichtenDerBaustelle(welt, name) {
     const k = `${txt(e.weekTag)}|${e.tag}`;
     jeTag.set(k, (jeTag.get(k) || 0) + 1);
   }
-  const eintraege = [...jeTag.entries()].sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([k, n]) => eintrag("Schichten an diesem Tag", {
-      namen: [k.split("|")[0]], zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
-    }));
+  //  BUGS-947/S084-5 — « Schichten an diesem Tag », SANS LE JOUR. Le compte
+  //  est bien fait par semaine ET par jour, mais la ligne ne portait que la
+  //  semaine : les cinq jours d'une même semaine donnaient cinq lignes
+  //  IDENTIQUES, et personne ne pouvait dire laquelle était laquelle. Le jour
+  //  voyage donc avec (son nom, déjà traduit dans la maison), et le tri range
+  //  la semaine puis le jour par son NUMÉRO — « 10 » suivait « 1 » dans un
+  //  tri de texte.
+  const eintraege = [...jeTag.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
+    .map(([k, n]) => {
+      const [woche, tag] = k.split("|");
+      return eintrag("Schichten an diesem Tag", {
+        namen: [woche, DAYS[Number(tag)] || null].filter(Boolean),
+        zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
+      });
+    });
   return gruppe("Schichten", "zwilling", eintraege);
 }
 
@@ -515,9 +527,27 @@ function fahrzeugDerPerson(welt, name) {
 //  écrit ici : un banc qui garde un chiffre périmé est un banc qui ment le
 //  jour où la loi change.
 // ------------------------------------------------------------
+//  BUGS-947/S084-6 — LE REPOS DE CETTE SCHICHT, PAS CELUI DE TOUTE LA SEMAINE.
+//  `arbzgMessung` mesure la SEMAINE d'une personne : tous les creux y sont, y
+//  compris ceux de ses autres vacations. Le volet les versait tous dans le
+//  dossier de CETTE Schicht — un repos trop court du jeudi s'affichait sous la
+//  Schicht du lundi — et, quand deux Einsätze de la même personne portaient le
+//  même `sid` (une vacation coupée en deux cellules), la mesure était refaite
+//  et les MÊMES creux poussés deux fois : « Ruhezeit unter der Grenze » en
+//  double, avec les mêmes minutes.
+//
+//  Un creux porte le jour de la vacation qui le SUIT (arbzg.js l.155 :
+//  `{ tag: seg[i].tag, minuten }`). On ne garde donc que les creux du jour de
+//  cette Schicht : c'est le repos qui la précède, celui que la loi attache à
+//  elle. Le repos qui la SUIT paraît sous la vacation suivante, qu'il précède —
+//  chaque creux est nommé une fois, sous la Schicht qu'il retient.
+//  À ROUTER (hors de mon lot) : tant que `ruheLuecken` ne porte que le jour de
+//  la vacation d'arrivée, on ne peut pas désigner le creux par ses DEUX bords ;
+//  l'enrichir appartient à src/lib/arbzg.js (lots L03/L04).
 function ruhezeitDerSchicht(welt, sid) {
   if (!hat(welt, "weeks")) return ungelesen("Ruhezeit", "radar", "quelle_fehlt");
   const eintraege = [];
+  const schon = new Set();
   let gemessen = false;
   for (const w of welt.weeks || []) {
     if (!w) continue;
@@ -528,6 +558,10 @@ function ruhezeitDerSchicht(welt, sid) {
       gemessen = true;
       for (const l of m.ruheLuecken || []) {
         if (l.minuten >= ARBZG_MINUTEN.ruhe) continue;   // la loi est tenue
+        if (String(l.tag) !== String(e.tag)) continue;    // un creux d'un autre jour
+        const schluessel = `${txt(w.tag)}|${txt(e.name)}|${l.tag}|${l.minuten}`;
+        if (schon.has(schluessel)) continue;
+        schon.add(schluessel);
         eintraege.push(eintrag("Ruhezeit unter der Grenze", {
           namen: [txt(e.name)], zahl: l.minuten,
           ziel: { view: "plan", anker: "wochenplan.gitter" },
@@ -1025,17 +1059,39 @@ const lohnZeilenDesMonats = (welt) => lohnZeilenAus({
   sd: hat(welt, "stammdaten") ? welt.stammdaten : null,
 });
 
+/**  BUGS-947/S084-4 — LA PAIE D'UN AUTRE MOIS N'EST PAS CELLE DE CE MOIS.
+ *
+ *  La branche `art: "monat"` vérifiait la forme du mois demandé (`AAAA-MM`)
+ *  puis ne le passait à personne : les deux groupes lisaient `welt.lohnRes`,
+ *  QUEL QUE SOIT le mois qu'il porte. L'écran ouvert sur octobre montrait donc
+ *  les personnes et les anomalies de septembre, sous le titre d'octobre, sans
+ *  un mot. Un chiffre faux sous le bon titre est pire qu'un chiffre absent.
+ *
+ *  Le résultat de paie NOMME son mois (`berechneLohnMonat` rend
+ *  `{ monat, rows, … }`, lohn/logic.js l.469). On le compare. Un résultat qui ne
+ *  le nomme pas n'est pas rapprochable : il vaut « pas lu », jamais « c'est
+ *  sûrement celui-là ». */
+const lohnResPasst = (welt, monat) => {
+  const m = txt(monat);
+  const res = welt && welt.lohnRes;
+  return !!m && !!res && typeof res === "object" && txt(res.monat) === m;
+};
+
 /** LE MOIS : les personnes décomptées. */
-function personenDesMonats(welt) {
-  if (!hat(welt, "lohnRes") || !hat(welt, "lohnabzuege")) return ungelesen("Personen des Monats", "zwilling", "quelle_fehlt");
+function personenDesMonats(welt, monat) {
+  if (!hat(welt, "lohnRes") || !hat(welt, "lohnabzuege") || !lohnResPasst(welt, monat)) {
+    return ungelesen("Personen des Monats", "zwilling", "quelle_fehlt");
+  }
   const namen = new Set(lohnZeilenDesMonats(welt).map((z) => txt(z.name)).filter(Boolean));
   return gruppe("Personen des Monats", "zwilling", namen.size
     ? [eintrag("Personen mit Lohnzeilen", { zahl: namen.size, ziel: { view: "lohn", anker: null } })] : []);
 }
 
 /** LE MOIS : les anomalies du Prüfassistent, par type, sur tout le mois. */
-function anomalienDesMonats(welt) {
-  if (!hat(welt, "lohnRes") || !hat(welt, "lohnabzuege")) return ungelesen("Anomalien des Monats", "radar", "quelle_fehlt");
+function anomalienDesMonats(welt, monat) {
+  if (!hat(welt, "lohnRes") || !hat(welt, "lohnabzuege") || !lohnResPasst(welt, monat)) {
+    return ungelesen("Anomalien des Monats", "radar", "quelle_fehlt");
+  }
   const jeTyp = new Map();
   for (const a of lohnAnomalien(lohnZeilenDesMonats(welt), welt.lohnRegeln || null, welt.jetzt || null)) {
     const t = txt(a.typ) || "Abweichung";
@@ -1218,8 +1274,8 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
 
   if (art === "monat" && /^\d{4}-\d{2}$/.test(monat)) {
     return { objekt: { art, monat }, gruppen: [
-      personenDesMonats(welt),
-      anomalienDesMonats(welt),
+      personenDesMonats(welt, monat),
+      anomalienDesMonats(welt, monat),
       aufgabenZu(welt, profil, (e) => /^lohn/.test(txt(e.regel))),
       ...nochNicht("monat"),
     ] };
