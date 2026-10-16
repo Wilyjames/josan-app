@@ -1288,16 +1288,70 @@ qui nomme autre chose ; deux lignes sur 2 insertions / 2 suppressions dans ce
 fichier, invisibles dans le titre. **Un `git log --oneline` sur ce fichier
 affiche un titre qui parle de conges.**
 
-> **La regle complete : `git log -S<le litteral>`, pas `git log <le fichier>`.
-> Un titre de commit est une etiquette, et une etiquette n'est pas derivee du
-> contenu — donc, par la loi de la section 15, elle ne CASSE pas quand le
-> contenu bouge : elle MENT.**
+**ET CETTE REGLE NE SUFFIT PAS NON PLUS — CORRIGE LE 16.10 AU SOIR, APRES
+MESURE DES QUATRE VARIANTES.** J'avais ecrit ici que la regle complete etait
+`git log -S<le litteral>` au lieu de `git log <le fichier>`. **Passee telle
+quelle, elle n'aurait toujours pas trouve le remede.** Les quatre variantes,
+jouees depuis ma tete :
 
-C'est la meme faute que tout ce document decrit, un etage plus haut : **chercher
-l'adresse d'un changement (son titre) au lieu du changement (son contenu).**
-Et la sortie est la meme : deriver. `git log -S` cherche le texte dans les
-diffs ; il trouve les deux commits, et il les trouve meme quand leurs titres
-parlent d'autre chose.
+```
+(a) git log --oneline -- <le fichier>
+      4 commits : 1898c66f2 (un merge), cdd7ae912 « …les Urlaub… », d8723f987, c9936f6de
+      le remede : ABSENT
+(b) git log --oneline -S'App.jsx:5542' -- <le fichier>            ← MA regle "complete"
+      cdd7ae912  SEUL.            le remede : ABSENT
+(c) git log --oneline --all -- <le fichier>
+      c1866c35f · 2da42ab5f EN TETE, puis 1898c66f2, cdd7ae912, …
+(d) git log --oneline -S'App.jsx:5542' --all -- <le fichier>      ← LA COMPLETE
+      2da42ab5f · cdd7ae912, et rien d'autre
+```
+
+> **Le drapeau decisif n'est pas `-S`, c'est `--all`.** `-S` RESSERRE une
+> liste ; **`--all` FRANCHIT la frontiere d'ascendance.** Sans lui, `git log`
+> ne parcourt que l'ascendance de la tete courante, et `2da42ab5f` n'est
+> ancetre de rien dans la campagne.
+>
+> **La commande complete : `git log -S<le litteral> --all -- <le fichier>`.**
+
+### IL Y A DONC DEUX MECANISMES, ET J'EN AVAIS NOMME UN SEUL
+
+J'avais attribue l'invisibilite du remede au **titre** du commit. **Le titre
+explique pourquoi personne n'a DOUTE ; il n'explique pas pourquoi personne ne
+pouvait VOIR.**
+
+| mecanisme | effet | ce qui le franchit |
+|---|---|---|
+| **sans `--all`** | le remede est **inatteignable** | `--all`, et **rien d'autre** : aucune discipline de lecture ne franchit une frontiere de graphe |
+| **le titre trompeur** | le seul commit visible ne signale rien, donc on ne cherche pas plus loin | lire le DIFF et non le titre (`-S`, `git show`) |
+
+**Les deux ensemble font un angle mort parfait : ce qu'on peut voir ne dit rien,
+et ce qui dirait quelque chose est hors de portee.** Le premier est le plus
+grave, et c'est celui que j'avais manque.
+
+Ce que je garde entier de mon analyse, parce que c'est le second mecanisme et
+qu'il est reel : **un titre de commit est une ETIQUETTE, et une etiquette n'est
+pas derivee du contenu — donc, par la loi de la section 15, elle ne CASSE pas
+quand le contenu bouge : elle MENT.** C'est la meme faute que tout ce document
+decrit, un etage plus haut : **chercher l'adresse d'un changement (son titre)
+au lieu du changement (son contenu).** Et la sortie est la meme : deriver.
+
+### ET LA FORME QUE CES DEUX CORRECTIONS PRODUISENT, SUR LES COMMANDES
+
+La commande gagnante portait `--all`. Elle m'a ete decrite comme « `git log -S`
+sur deux fichiers » — sans `--all`. Je l'ai reformulee en « passer `git log`
+dessus » — sans `-S`. **Deux degradations en serie sur la seule commande qui
+ait sauve quelque chose aujourd'hui, et aucune n'etait un oubli de chiffre :
+c'etaient des oublis d'OPTION.**
+
+> **Une commande se recopie comme un chiffre, et ses drapeaux sont la partie
+> qui ne se verifie pas a la lecture du resultat.** Quand elle a marche, on en
+> garde le verbe et on perd les options — **et la version amputee marche
+> AUSSI, sur un domaine plus petit, sans le dire.** C'est la sixieme forme
+> appliquee aux outils : **une commande sans ses drapeaux ne casse pas, elle
+> repond moins.**
+
+C'est pour cela que les commandes de ce document sont ecrites **entieres**, avec
+leurs drapeaux et leur sortie, et jamais paraphrasees.
 
 ### SEIZIEME FORME, ECRITE PAR LA MAISON CONTRE SON PROPRE REMEDE
 
