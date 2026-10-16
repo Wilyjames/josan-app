@@ -461,3 +461,136 @@ d'ici lisent le **texte** des sources, et un glyphe littéral posé entre deux
 **État après ces deux réponses** : lot L13 **16 fichiers / 232 cas** verts ·
 statistik 55 / 728 · unterkunft 78 / 1067 · projekte + notation 40 / 571 ·
 lint **0**.
+
+---
+
+## ADDENDUM 3 — j'ai pu lire le vrai arbre de fusion. Une rétractation et une désignation.
+
+L'addendum 1 portait une limite que j'avais écrite moi-même : les deux rouges
+n'étaient pas reproductibles sur ma branche, **je les avais simulés**. La
+coordination a ouvert `origin/bugs947/integration` (tête `1c0908036`) ; je l'ai
+lue **en lecture seule**, dans un arbre détaché, sans toucher à une ligne du
+périmètre d'autrui. **La limite est levée** : les deux rouges sont désormais
+reproduits sur le vrai code, et l'un des deux est **réparé chez moi**.
+
+### ① k345 — JE RETIRE MES DEUX CORRECTIFS. Le code a raison, c'est le décor qui a tort.
+
+Mon diagnostic était juste **au maillon près** : l'intégration porte bien
+`const neu = { ...anfrage, id: uid(), status: "eingereicht", createdAt: new Date().toISOString(), … }`
+là où la base avait `{ id, status, createdAt, ...anfrage, … }`. Rejoué dans
+l'arbre d'intégration, mon banc de maillons rend mot pour mot
+« *le jour 2026-10-16 doit tomber dans 2026-10-12 → 2026-10-14* » au maillon 3,
+maillons 1, 2 et 4 verts, et le banc d'origine tombe sur son
+`expected +0 to be 1`. *Créée, et plus comptée* : la variante muette, confirmée.
+
+**Mais les deux correctifs que j'avais joints sont faux, et il faut que ce soit
+écrit.** Le changement est le correctif **délibéré S152-8**, *« LA MAISON POSE
+L'IDENTITÉ, PAS LE CLIENT »*, et son commentaire dit exactement pourquoi : `id`,
+`status` et `createdAt` passent **après** l'étalement pour qu'un appelant ne
+puisse plus les choisir — *« or `createdAt` est précisément ce qui désigne le
+mois d'une demande sans Schicht (`monatDerAnfrage`), c'est-à-dire le mois dont
+la clôture la protège »*. Une demande pouvait naître déjà `angenommen`, avec un
+`id` choisi et un `createdAt` reculé **dans un mois clos**.
+
+Mes deux propositions — remettre le spread en dernier, ou
+`createdAt: clean(anfrage.createdAt) || new Date().toISOString()` — **rendaient
+l'une et l'autre ce pouvoir à l'appelant. Elles rouvraient le verrou.** Un rouge
+de banc ne se paie pas avec la réouverture d'une clôture. *Je les retire, et
+c'est moi qui les avais envoyées.*
+
+**Le vrai correctif est dans le décor, et il ne demande rien à kraftstoff.** Le
+semis (`src/lib/demo/unterkunftPruefung.demodata.js`, **hors de mon
+périmètre**) dépose sa demande avec `schichtId: null` **et** une `createdAt`
+reculée : il vivait de ce que S152-8 vient de fermer. Ce qu'il doit faire à la
+place — porter une **vraie `schichtId`**, celle de la Schicht du plan qu'il
+vient d'utiliser :
+
+* `einsaetzeVon` itère déjà `blocks` puis `pers` puis le jour : les trois
+  indices sont sous la main. Il suffit de les garder —
+  `schichtId: \`${week.tag}_${bi}_${Number(t)}_${pi}\`` — et de faire remonter
+  celui du jour `tage[0]` par `erstesPaar` ;
+* dans `demande`, `schichtId: paar.schichtId` et
+  `schichtInfo: { datum: paar.von, baustelle: paar.baustelle }`, **et plus de
+  `createdAt`** — la maison la pose.
+
+`tankTagIso` lit alors le jour de la **Schicht** (`schichtKoordinaten`), et
+`monatDerAnfrage` lit le mois de `schichtInfo.datum` (son `monatAus` accepte
+l'ISO) : le fait redevient visible **sans rendre un gramme de pouvoir sur la
+date de dépôt**. Les deux formats sont vérifiés chez leurs producteurs, pas
+devinés.
+
+**Mesuré, pas affirmé** : `src/__tests__/bugs947/l13/k345-le-jour-vient-de-la-schicht.test.js`,
+**7 cas**, dans mon périmètre et sans toucher au semis. Il tient la règle aux
+trois temps : le décor d'avant (date reculée → comptée), **le rouge**
+(`createdAt` posée par la maison → `gezaehlt: 0`, `freigegebenEuro: 0`,
+`ueberBudget: false` — et c'est littéralement le 0 au lieu de 1), et **le
+correctif à router** (vraie `schichtId` → comptée de nouveau, `createdAt`
+identique dans les deux cas). Il porte la rétractation en tête, pour que
+personne ne retrouve mon mauvais conseil sans son démenti.
+
+*Au passage, ce rouge a découvert un trou qui était le mien, déjà corrigé :
+`freigegebenEuro` rendait `0` aussi bien pour « rien dépensé » que pour
+« aucune demande dans la fenêtre que je contrôle ». `gezaehlt` / `ausserhalb` /
+`fensterLeer` le disent maintenant, et le banc ci-dessus le vérifie : sur le
+cas rouge, `fensterLeer` est `true`.*
+
+### ② w269 ⑰ — désigné, et RÉPARÉ chez moi : le décor vivait de la tolérance de la source
+
+L'addendum 1 ne contenait qu'une **exclusion** — *ce n'est pas moi* — et je
+l'avais dit. Voici la désignation.
+
+D'abord ce qui est **sain** : une sonde temporaire sur l'arbre d'intégration
+donne `pruefung.aktiv = true`, `stufe = hoch`, `tankDerWoche` sommant 350 € sur
+4 jours, `planTageAufBaustelle` rendant ses cinq jours. **La couche pure est
+intacte** — mon module n'a rien éteint. `offen` est `a.status === "eingereicht"`,
+inchangé depuis la base.
+
+Le maillon est `pruefungVon`, dans `LeitstandAnfragen.jsx`, et c'est encore un
+**correctif délibéré** : S146-6, *« PAS ENCORE LU N'EST PAS RIEN »*, qui ajoute
+
+```js
+if (!Array.isArray(uk.unterkuenfte) || !Array.isArray(uk.entscheidungen)) return null;
+```
+
+**et il a raison** : `KraftstoffLeitstand` passe `null` tant que les lectures ne
+sont pas abouties, et une Prüfung sans ses deux sources ne doit pas se
+prononcer — sinon la carte conclut « ni lit ni décision » sur un trou.
+
+Or **le cas ⑰ rendait l'écran sans `unterkunftKontext` du tout.** Il marchait
+par accident : `uk.unterkuenfte` à `undefined` se lisait « pas de lit » et
+`uk.entscheidungen` « liste vide », donc la Prüfung se prononçait quand même.
+**C'est la loi de L10, mot pour mot : une correction qui resserre une source
+fait tomber les décors qui vivaient de son repli.**
+
+**Et ce décor est dans mon périmètre** (`src/modules/unterkunft/__tests__/`) :
+je ne l'ai donc pas routé, je l'ai réparé. Les cas ⑰ et ⑱ passent maintenant
+`unterkunftKontext: UK_GELESEN_LEER` — `{ unterkuenfte: [], entscheidungen: [],
+regeln: null }` : *les deux listes **sont** lues, et elles sont vides*, ce qui
+est exactement l'état que ces deux cas veulent peindre. **Rien n'est relâché** :
+la carte reste jugée sur ce qu'elle affiche, les quatre assertions de ⑰ sont
+intactes, et ⑱ continue d'exiger l'absence — il la mesure même mieux, puisque
+l'absence vient désormais des seuils et non d'un contexte manquant.
+
+**Vérifié des deux côtés, pas déduit** : 19 / 19 vert sur ma branche, **et
+19 / 19 vert dans l'arbre d'intégration**, avec le garde S146-6 en place et sans
+qu'une ligne de kraftstoff soit touchée. *Le rouge ② est désamorcé.*
+
+J'ai balayé le reste : seuls deux autres bancs rendent `LeitstandAnfragen`
+(`src/__tests__/audit-schirm-rendu.test.js`, qui le monte par son hook et
+n'exige pas cette carte) — les autres ne lisent que le **texte** de la source.
+**Aucun autre décor ne vit de ce repli.**
+
+### Ce qui reste à autrui, et ce que je n'ai pas fait
+
+* **k345** : le semis `src/lib/demo/unterkunftPruefung.demodata.js` est hors de
+  mon périmètre — je ne l'ai pas touché, ni dans l'arbre d'intégration (une
+  ressource partagée ne se patche pas pour éprouver un conseil : la règle se
+  mesure chez moi, et c'est ce que fait le banc ci-dessus).
+* **Je n'ai rien poussé sur `bugs947/integration`** et n'ai créé aucune PR.
+  L'arbre détaché a été retiré après lecture.
+* Restent ouverts et non tranchés par moi : les deux lignes de
+  `src/modules/dokumentation/repository.js` (L08 a été saisi), et l'unification
+  de `zahlAusDe` dans `src/lib/format.js`.
+
+**État après cet addendum** : lot L13 **17 fichiers / 239 cas** verts ·
+`w269-*` + `k345-*` de `unterkunft` 10 fichiers / 166 cas verts · lint **0**.
