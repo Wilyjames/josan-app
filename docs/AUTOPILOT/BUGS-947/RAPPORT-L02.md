@@ -335,6 +335,131 @@ posee **en ligne** dans `AuthGate.jsx`, et le deplacement se route. En
 attendant, sa mesure lit la **source** du fichier livre, comme le tick du 02.09
 avait du le faire pour exactement la meme raison.
 
+### 9. `b3-qualis` — TEMOIN A RETOURNER, mesure, et ce n'est PAS mon perimetre
+
+Route a moi apres la fusion, sous l'intitule « l'ancre *ecrivain-racine*
+n'existe plus dans l'hote — 0 occurrence ». **Mesure faite, verdict rendu, et
+la correction appartient a quelqu'un d'autre** — les deux faits sont dans cette
+section parce qu'un refus sans sa preuve n'existe pas.
+
+**VERDICT : TEMOIN A RETOURNER.** Pas une regression.
+
+**OU VIVENT LES DEUX FICHIERS, et c'est la que la route se corrige :**
+
+| Fichier | A qui |
+|---|---|
+| le banc : `src/lib/__tests__/b3-qualis-ungelesen-garde.test.js` | `src/lib/**` — **hors de mon perimetre** |
+| l'hote : `src/legacy/App.jsx` | **lot L01** ; son propre en-tete le dit : « L'HÔTE (`src/legacy/App.jsx`) N'EST PAS À MOI » |
+
+Ni l'un ni l'autre n'est a moi (`src/AuthGate.jsx`, `src/i18n.js`,
+`src/components/**`, `src/modules/schale/**`, et mes bancs). **Et c'est L01 qui
+a fait le changement** — mesure : la nouvelle forme de la ligne 2000 n'existe
+que sur `bugs947/l01-legacy-appjsx` et sur les deux branches de retournement de
+L16 ; **L01 avait deja route cette entree de banc dans son propre rapport**
+(« l'entree `ecrivain-racine` epingle `nachher` »). Je ne touche donc ni au
+banc ni a l'hote, et je rends la mesure complete pour que son proprietaire
+l'applique en une minute.
+
+**LE BANC JOUE AVANT ET APRES, puisque c'est le geste qui distingue les deux
+cas :**
+
+| Arbre | Resultat |
+|---|---|
+| `origin/bugs947/base` et ma branche | **23 / 23 vertes** |
+| `origin/bugs947/integration` (`0531d6c8f`) | **1 echec / 22 vertes** — la SEULE assertion qui tombe est « chaque ancre `vorher` est UNIQUE dans l'hote, ou deja remplacee », sur `ecrivain-racine` |
+
+Le reste du banc passe **y compris** « HÔTE · la table appliquee ne laisse
+AUCUNE faute » : le balayage des cinq fautes sur l'hote est donc **propre**.
+Ce n'est pas le code qui tombe, c'est **une forme epinglee**.
+
+**POURQUOI ZERO OCCURRENCE.** Sur la base, la ligne portait **exactement** le
+`nachher` de la table — le cliquet s'etait deja vide, `schonDa` valait vrai.
+L01 a ensuite reecrit la ligne :
+
+```js
+//  base  (= le `nachher` que le banc epingle, au caractere pres)
+const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais écrire un registre « pas lu »
+
+//  integration (L01)
+const setQualis=(v)=>{const n=typeof v==="function"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : …
+    frisch.current.qualis=n;setQualisS(n);spiegelSchreiben("state:qualis",n);
+```
+
+`schonDa` compare `text.includes(l.nachher.split("\n")[0])` — **la premiere
+ligne litterale du remplacement**. Elle a change, donc ni `n === 1` ni
+`schonDa`. C'est le piege que L07 a nomme ce matin : **« une clause qui cite la
+FORME EXACTE du correctif peut GELER son defaut. Demandez la PROPRIETE, pas la
+forme. »**
+
+**CE QUE LA NOUVELLE FORME GARDE — nomme, et mesure, jamais une mise a vide.**
+J'ai rejoue les deux formes mot pour mot sur la propriete que B3 defend
+(« `setQualis` n'ecrit JAMAIS un registre qui n'est pas une liste ») :
+
+| Entree | ancienne forme | nouvelle forme |
+|---|---|---|
+| `null` (pas lu) | refuse | refuse |
+| `undefined` | refuse | refuse |
+| un objet | refuse | refuse |
+| une liste | **ecrit** | **ecrit** |
+| une fonction qui rend une liste | **refuse — et c'est un ECART** | **ecrit** |
+| une fonction qui rend `null` | refuse | refuse |
+
+1. **La garde B3 est intacte** : `if(!Array.isArray(n))return;` — « pas lu » ne
+   devient jamais « lu et vide ». Rien n'est desarme, rien n'est vide.
+2. **Elle porte desormais sur un ensemble STRICTEMENT PLUS LARGE** : le test
+   court sur la valeur **resolue** `n`, donc une fonction qui rend autre chose
+   qu'une liste est refusee **aussi**. L'ancienne forme, elle, refusait la
+   fonction **en bloc** : un `setQualis(prev => […])` valide etait **perdu en
+   silence** (ligne 5 du tableau). C'est un defaut que la nouvelle forme ferme,
+   et c'est la famille meme des ecritures a liste perimee que L01 a eliminees
+   dans ce fichier.
+3. **Elle tient `frisch.current.qualis` au pas de ce qui est ecrit** — la
+   reference de lecture fraiche qui empeche de reecrire une liste perimee
+   par-dessus le magasin, exactement le defaut que le commentaire de l'hote
+   decrit a la ligne 18630 (l'archivage des Nachweise DEFAIT par le geste
+   suivant).
+
+**LE CORRECTIF A APPLIQUER, et par qui.** Il est dans le **banc**
+(`src/lib/__tests__/`), pas dans l'hote : l'hote est juste. Et il ne faut
+**pas** se contenter de recopier la nouvelle ligne dans `nachher` — ce serait
+regeler la forme, le piege une seconde fois. Pour cette entree, la detection
+« deja posee » doit devenir une **propriete** : l'hote porte un
+`const setQualis=(v)=>{` dont le corps refuse un non-tableau (`!Array.isArray(`
+suivi d'un `return;`) **avant** d'atteindre
+`spiegelSchreiben("state:qualis"`. Forme possible, a poser par le proprietaire
+de `src/lib/__tests__/` :
+
+```js
+//  `ecrivain-racine` : on ne compare plus une ligne, on exige la propriete.
+const racine = text.slice(text.indexOf("const setQualis=(v)=>{"));
+const corps  = racine.slice(0, racine.indexOf('spiegelSchreiben("state:qualis"'));
+const tientB3 = /!Array\.isArray\(/.test(corps) && /\breturn\s*;/.test(corps);
+```
+
+**CE QUE JE N'AI PAS FAIT, ET POURQUOI.** Je n'ai modifie ni le banc ni l'hote.
+La consigne est explicite (« si une correction demande de toucher un fichier
+hors perimetre, ne le fais pas : note-le au rapport et la coordination route »),
+et ici s'ajoute une raison de fond : **l'hote est la propriete d'un lot qui l'a
+reecrit volontairement et qui avait signale cette entree lui-meme.** Une
+correction de ma main sur son fichier, ou sur un banc de `src/lib/`, serait un
+conflit de fusion pose a sa place.
+
+### 10. `src/i18n.auto.js` — verification apres QUATRE poses : aucune perte
+
+La fenetre m'a demande si l'une de mes clefs avait pu etre **ecrasee** dans le
+va-et-vient du jour (mes douze, les six de L12, quinze nees des refus parlants,
+et la traduction du `statistiker` fondue depuis `coordination`). **Mesure sur la
+tete finale `0531d6c8f`, 13 clefs × 5 langues = 65 valeurs** (les douze de L01
+plus celle de S007-2), comparees une par une a ce que `ttFor` rend chez moi :
+
+```
+absentes : 0   differentes : 0
+=> AUCUNE PERTE : les 65 sont posees et identiques aux miennes
+```
+
+**Rien de mon cote n'est une quatrieme perte de fusion.** Et `i18n.coverage`
+est a 10/10 sur cette tete, ce qui ferme la derniere ligne de ma section 1.
+
 ### 5. Ce que je n'ai pas pu verifier
 
 Les onze defauts donnes « lecture » par l'audit vivent dans des composants
