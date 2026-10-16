@@ -128,6 +128,41 @@ disait « rien ne manque » sans dire ce qui avait ete trouve : il faut nommer l
 champ, sa valeur et sa provenance, pour que la prochaine fois le banc dise de
 quoi il parle.
 
+## Les deux relectures adverses demandees par la coordination (lecons de L02 et L08)
+
+Rejoue, pas repondu de memoire — c etait la consigne, et elle a paye.
+
+OUBLIS D ETAT AJOUTES (lecon de L02 : « la symetrie apparente est un mauvais
+guide »). Balayage de toutes mes lignes ajoutees sous `src/modules` pour
+`setX(null|""|[]|false|0)`, `ref.current = …`, `splice`, `= null` : cinq
+occurrences, dont DEUX ne sont pas de moi (`setBearb(null)` du bouton
+« Abbrechen » de `DistanzKorrektur` existe sur la base aux deux endroits ;
+elle n apparait dans mon diff que parce que j ai ajoute `disabled={laeuft}` sur
+la meme ligne — verifie sur `origin/bugs947/base`). Les trois miennes :
+
+| Ligne | Jugement | Mesure |
+|---|---|---|
+| `finally { setLaeuft(false); }` (S122-8) | Juste, et NECESSAIRE : un refus ne doit pas laisser la porte close. | Mesuree : « la porte se rouvre apres un refus — on peut reessayer » (`S122-8.test.js`). |
+| `geschriebene.splice(0, paket.length)` (S123-6) | Juste. Le piege de cette famille serait un compteur qui lirait `geschriebene.length` apres le vidage : verifie, le bilan lit quatre compteurs independants (`geschrieben`, `geschaetzt`, `nichtGefunden`, `aufgegeben`), jamais la longueur de la liste. | Mesuree (`S123-6`, `S123-3`). |
+| `setEigenerStatus("")` sur le bascule du selecteur (S124-4) | Juste, et c est le scenario MEME du defaut : la cle de ligne empeche le selecteur de se deplacer, elle n empeche pas le MOT, puisque `eigenerStatus` est un seul etat partage. | N ETAIT PAS MESUREE : en retirant la ligne, les 1035 cas du module restaient verts. Mesure ajoutee (`S124-4.test.js`, « le mot a demi ecrit ne voyage pas vers l autre article ») ; sans la ligne, le banc rougit — verifie. |
+
+Et le cas ou j etais exactement dans la situation de L02, en sens inverse :
+S125-8. Trois formulaires voisins de `SchichtDetail` se vidaient
+INCONDITIONNELLEMENT ; je n ai pas copie cette symetrie, je l ai rendue
+conditionnelle au verdict aux trois endroits. La symetrie etait la, et c etait
+elle qui avait tort.
+
+IDENTIFIANTS NON ASCII (lecon de L08). Balayage de toutes mes lignes ajoutees,
+commentaires, chaines, litteraux de gabarit et textes JSX retires : AUCUN
+identifiant accentue. Les trois seules occurrences non ASCII hors chaine sont un
+commentaire JSDoc (`PlanKonflikte.jsx` l.80), un commentaire JSX
+(`AssistentPanel.jsx` l.538) et un MOTIF d expression reguliere dans un de mes
+bancs. Ce motif-la m a fait relire l assertion qui le portait, et elle mesurait
+trop peu : `/vorzuschlagen|Vorschläge/` passait si l un OU l autre mot se lisait
+n importe ou dans le fichier — donc aussi apres la disparition du texte des
+propositions. Elle nomme desormais le texte exact et verifie qu il vit AILLEURS
+que dans l etat vide du besoin (`S121-7.test.js`).
+
 ## Fuseau horaire
 
 Le conteneur tourne en UTC, le depot suppose Europe/Berlin. Tous les lancements de banc ont
