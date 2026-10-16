@@ -248,7 +248,7 @@ LA MESURE, de bout en bout :
 | `4607b4ea8` | Le rapport du lot, et des bancs qui ne dependent plus du fuseau de la machine |
 | `c9f82f852` | L'assistant de planification ne propose plus un homme que le Nachweis a fait reculer, ne mesure plus sur une date illisible, et ne confond plus un jour au repos avec une saisie incomplete (S077-5, S077-6, S077-7 — `src/lib/planung/**`, ajoute a mon perimetre par la coordination) |
 | `8f595a656` | Les quatre bancs de regression qui manquaient encore a un C-SUR et a trois MEDIUM (R15, S066-8, S093-3, S139-2), et le second constat neuf sur la chaine |
-| *(ce commit)* | L hote des chaines n efface plus le dossier que le geste vient de rendre : une REGRESSION que j avais introduite en fermant S139-2, trouvee en repondant a la question de L02 sur les oublis d etat, et le banc a moi qui l epinglait, corrige |
+| `dc7bbce23` | L hote des chaines n efface plus le dossier que le geste vient de rendre : une REGRESSION que j avais introduite en fermant S139-2, trouvee en repondant a la question de L02 sur les oublis d etat, et le banc a moi qui l epinglait, corrige |
 
 ## Interdits respectes
 
