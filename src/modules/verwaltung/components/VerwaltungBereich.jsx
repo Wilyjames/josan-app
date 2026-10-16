@@ -832,7 +832,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
               {" "}<b>{tt("Vorschau")} :</b>{" "}
               {warnungTageParsen(form.warnungTage).length
                 ? warnungTageParsen(form.warnungTage).map((n) => "J-" + n).join(" · ")
-                : "J-30 · J-7"}
+                : tt("J-30 · J-7")}
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
@@ -877,8 +877,8 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                   {warnungTageParsen(t.warnungTage).length
                     ? warnungTageParsen(t.warnungTage).map((n) => (
                       <span key={n} className="kf-chip blau" style={{ marginRight: 4 }}>{"J-" + n}</span>))
-                    : <><span className="kf-chip blau" style={{ marginRight: 4 }}>J-30</span>
-                      <span className="kf-chip blau">J-7</span></>}
+                    : <><span className="kf-chip blau" style={{ marginRight: 4 }}>{tt("J-30")}</span>
+                      <span className="kf-chip blau">{tt("J-7")}</span></>}
                 </td>
                 <td data-lbl={tt("Pflicht (sperrt alles)")}>
                   {/* 05.09.2026, premium — la bascule DIT enfin qu'elle est

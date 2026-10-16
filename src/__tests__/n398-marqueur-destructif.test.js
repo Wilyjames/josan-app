@@ -199,6 +199,10 @@ describe("n398 · la porte 4 des migrations : motifs et marqueur ne se lisent pa
       return;
     }
     expect(ERG, "un PowerShell repond : les quatre clauses devaient jouer la regle").not.toBe(null);
-    expect(Object.keys(ERG).sort(), "les trois jeux de fixtures ont tous rendu").toEqual(["a", "b", "c"]);
+    //  16.10.2026, premiere course sur une machine AVEC PowerShell : le cache
+    //  joue QUATRE jeux (a, b, c et le jeu combine abc) — la liste ecrite dans
+    //  le conteneur sans PowerShell n en comptait que trois, et personne ne
+    //  l avait encore mesuree ici.
+    expect(Object.keys(ERG).sort(), "les quatre jeux de fixtures ont tous rendu").toEqual(["a", "abc", "b", "c"]);
   });
 });

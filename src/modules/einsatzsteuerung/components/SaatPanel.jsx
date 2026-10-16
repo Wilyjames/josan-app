@@ -381,11 +381,11 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={akteSaen}
         title={`${SAAT_AKTE.person} · ${SAAT_AKTE.fname}`}>
-        {laeuft === "akte" ? "…" : "Personalakte säen (P-)"}
+        {laeuft === "akte" ? "…" : tt("Personalakte säen (P-)")}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={aktePurgieren}
         title={`${SAAT_AKTE.person} · ${SAAT_AKTE.fname}`}>
-        {laeuft === "akte-purge" ? "…" : "Personalakte purgieren (P-)"}
+        {laeuft === "akte-purge" ? "…" : tt("Personalakte purgieren (P-)")}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={purgieren}>
         {laeuft === "purge" ? "…" : tt("Purgieren")}

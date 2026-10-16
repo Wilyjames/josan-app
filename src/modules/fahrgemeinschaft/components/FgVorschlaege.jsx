@@ -271,7 +271,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     autrement. Texte allemand sans tt : aucune clef existante
                     ne le porte. */}
                 {v.abfahrtEmpfohlen && <span className="wchip slate" title={tt("empfohlene Abfahrt (Fahrzeit + 15 min Puffer)")}>🚪 {v.abfahrtEmpfohlen}
-                  {v.abfahrtVortag ? (v.abfahrtTageVorher > 1 ? ` (−${v.abfahrtTageVorher} Tage)` : " (Vortag)") : ""}</span>}
+                  {v.abfahrtVortag ? (v.abfahrtTageVorher > 1 ? ` (−${v.abfahrtTageVorher} Tage)` : tt("(Vortag)")) : ""}</span>}
                 {v.simulation && <span className="wchip amber" title={tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)")}>{tt("Simulation")}</span>}
                 <span className="wchip slate">{1 + (v.mitfahrer || []).length} 👥</span>
               </div>

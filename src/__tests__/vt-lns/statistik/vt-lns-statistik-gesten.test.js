@@ -893,7 +893,13 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
       "../../../modules/statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
     const i = src.indexOf("export function RentabilitaetTab");
     expect(i, "RentabilitaetTab doit exister").toBeGreaterThan(0);
-    return src.slice(i, i + 9000);
+    //  16.10.2026 : la fenetre etait de 9000 octets et le composant a grandi
+    //  (BUGS-947) — le pied `summe:` est sorti de la fenetre et le banc a
+    //  compte ZERO pied au lieu de deux. Une fenetre fixe est une dette
+    //  (loi de L13) : la borne se DERIVE — du debut du composant au composant
+    //  suivant, quel que soit son poids.
+    const fin = src.indexOf("export function", i + 1);
+    return src.slice(i, fin === -1 ? src.length : fin);
   };
   /** Le nombre d'éléments de premier niveau d'un littéral de tableau. */
   const felder = (src, start) => {

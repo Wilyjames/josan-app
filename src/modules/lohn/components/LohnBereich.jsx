@@ -1400,7 +1400,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               const h = satzHerkunft(sd || {}, A.maId, r.funktion);
               if (h.art === "kein_satz") return null;
               return (<div className="fns" style={{ opacity: .75 }}>
-                {eur(h.satz)}/h
+                {eur(h.satz)}{tt("/h")}
                 {h.art === "fest"
                   ? <> · {tt("fest")}</>
                   : <> · {eur(h.grund)} {tt("geerbt")}

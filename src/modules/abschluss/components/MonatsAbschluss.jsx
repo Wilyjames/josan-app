@@ -460,7 +460,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                     nom du menu « System-Health » ne se traduit pas (il est ecrit
                     ainsi dans les cinq langues), mais le deux-points colle a lui
                     faisait passer un JSXText entier hors de tt(). */}
-                {" · "}{tt("Wiederherstellen")}{": "}System-Health
+                {" · "}{tt("Wiederherstellen")}{": "}{tt("System-Health")}
               </div>}
             {ab.verlauf && ab.verlauf.length > 1 &&
               <div className="fns" style={{ marginTop: 6, color: C.slate }}>

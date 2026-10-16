@@ -124,7 +124,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                     <td data-lbl={tt("Baustelle")}>{z.baustelle || "—"}</td>
                     <td data-lbl={tt("Stand")}><span className={"kf-chip " + (ST_FARBE[z.st] || "grau")}>
                       {tt(ST_WORT[z.st] || z.st)}</span></td>
-                    <td data-lbl={tt("Kanal")}>{z.quelle === "whatsapp" ? "💬 WhatsApp" : z.quelle === "telefon" ? "☎ " + tt("Telefon") : "📱 App"}</td>
+                    <td data-lbl={tt("Kanal")}>{z.quelle === "whatsapp" ? tt("💬 WhatsApp") : z.quelle === "telefon" ? "☎ " + tt("Telefon") : tt("📱 App")}</td>
                     {/* Le fait que la Personalakte n'avait pas : la signature
                         n'est pas toujours celle de l'homme. */}
                     <td className="b" data-lbl={tt("wer hat bestätigt")}>{z.stellvertretend
@@ -146,7 +146,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                 <div key={r.id || (r.tag + "/" + (r.schichtKey || ""))} className="kf-item">
                   <div className="kf-item-h">
                     <b className="kf-item-t">{r.tag} · {tt(ST_WORT[r.antwort] || r.antwort || "—")}</b>
-                    <span className="kf-chip grau">{r.quelle || "whatsapp"}</span>
+                    <span className="kf-chip grau">{r.quelle || tt("whatsapp")}</span>
                     <span className="grow" />
                     <span>🖊 {r.erfasst_von || "—"}</span>
                   </div>
