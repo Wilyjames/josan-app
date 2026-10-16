@@ -163,7 +163,45 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
           belege: Array.isArray(r.belege) ? r.belege.slice() : [],
         });
       }
-      jeFall.get(key).schichten.push({ tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId, ergebnis: r.ergebnis });
+      const f = jeFall.get(key);
+      // S104-1 : chaque vacation porte DESORMAIS son propre `blockierend`.
+      // C'etait la piece manquante : le radar jugeait un jour avec un drapeau
+      // de cas, et un cas n'a pas de jour.
+      f.schichten.push({ tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId,
+        ergebnis: r.ergebnis, blockierend: r.blockierend === true });
+      // 16.10.2026 · BUGS-947 S104-1 — LE CAS EST ECRIT UNE FOIS ET N'EST
+      // JAMAIS REVU : cree sur la premiere vacation decouverte, il gardait
+      // `ergebnis`, `blockierend` et `frist` de ce seul jour, les suivantes
+      // n'ajoutant que leur ligne a `schichten`.
+      //
+      // CE QUE LE RAPPORT D'AUDIT EN CONCLUAIT N'EST PAS REPRODUCTIBLE SUR CE
+      // MOTEUR, et c'est mesure (banc S104-1, « l'invariant ») : pour un
+      // (homme, code) donne, toutes les vacations d'un cas s'accordent
+      // forcement, pour trois raisons qui tiennent ensemble —
+      //  · `deckungLage` ne passe JAMAIS `bekanntAm`, donc l'ensemble des
+      //    pieces candidates ne depend pas du jour juge : « fehlt »,
+      //    « abgelehnt » et « konflikt » sont les memes tous les jours ;
+      //  · `anforderungenAusTypen` pose `blockierend: true` sur CHAQUE
+      //    exigence, donc le blocage d'une vacation ne depend que de son
+      //    resultat ;
+      //  · le seul resultat qui bouge avec le jour est « abgelaufen », et son
+      //    voisin « gedeckt » n'ouvre aucun cas : les jours d'un cas sont donc
+      //    tous « abgelaufen », avec la meme echeance.
+      //
+      // On tient quand meme les trois champs a jour, parce que l'invariant
+      // ci-dessus n'est ecrit NULLE PART dans ce fichier : il suffirait d'un
+      // `bekanntAm` passe au moteur, d'un regime par fonction ou d'une
+      // exigence non bloquante pour que le cas se mette a mentir. Le geste est
+      // sans effet aujourd'hui (le banc le mesure) et il n'invente aucune
+      // echelle de gravite : `blockierend` est un OU, `frist` garde la plus
+      // proche, et `ergebnis` ne change que pour adopter celui de la vacation
+      // qui FERME la porte quand la premiere ne la fermait pas.
+      if (r.blockierend === true && !f.blockierend) {
+        f.blockierend = true;
+        f.ergebnis = r.ergebnis;
+      }
+      const neueFrist = r.fehlend && r.fehlend[0] && r.fehlend[0].bis ? r.fehlend[0].bis : null;
+      if (neueFrist && (!f.frist || neueFrist < f.frist)) f.frist = neueFrist;
     }
   }
   const faelle = [...jeFall.values()].sort((a, b) => a.ersteSchicht.tag.localeCompare(b.ersteSchicht.tag) || a.person.localeCompare(b.person));
@@ -206,8 +244,19 @@ export function radarAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle) || !lage.heute) return null;
   const heute = new Set();
   for (const f of lage.faelle) {
-    if (!f.blockierend) continue;
-    if (f.schichten.some((s) => s.tag === lage.heute)) heute.add(f.maId);
+    // 16.10.2026 · BUGS-947 S104-1 — LE RADAR JUGEAIT UN JOUR AVEC UN DRAPEAU
+    // DE CAS. Il demandait `f.blockierend` (le cas) PUIS une vacation au jour
+    // dit (le jour) : deux mesures de deux objets differents. Comme le cas
+    // gardait le drapeau de sa PREMIERE vacation et ne le reprenait jamais,
+    // un homme dont la piece n'etait pas encore arrivee au premier jour de la
+    // fenetre (« fehlt », qui ne bloque pas sous le regime `nur_abgelaufen`)
+    // mais echue pour aujourd'hui (« abgelaufen », qui bloque) sortait du
+    // radar sans erreur ni trace. L'inverse etait vrai aussi : un cas devenu
+    // bloquant un autre jour aurait compte pour aujourd'hui.
+    // La question du radar est « aujourd'hui, une porte est-elle fermee ? » :
+    // elle se pose donc a la VACATION D'AUJOURD'HUI, qui porte maintenant son
+    // propre drapeau.
+    if (f.schichten.some((s) => s.tag === lage.heute && s.blockierend === true)) heute.add(f.maId);
   }
   return heute.size;
 }
