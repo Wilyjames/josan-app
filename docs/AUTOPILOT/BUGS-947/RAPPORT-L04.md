@@ -720,7 +720,20 @@ et non pas seulement ce que le conflit affiche.
 
 20. **DEUX OUTILS DE METHODE ACQUIS APRES COUP, ET AUCUN DES DEUX N'EST DE MOI.**
 
-    **① POUR MESURER UN ARBRE QU'ON NE POSSEDE PAS : LE FABRIQUER, PAS LE DEPOSER.** J'ai mesure les resolutions de conflit par copie-execution-restauration sur `src/lib/dokument/suche.js` — legitime, c'est mon fichier, et j'ai verifie l'arbre propre a chaque fois. **Mais ca ne se generalise pas** : la meme mesure sur un fichier qui n'est pas a moi m'aurait oblige a le toucher. **L16 a fait mieux** : il construit l'arbre d'essai par `git merge-tree` puis `git commit-tree` et le lit par `git cat-file`, sans jamais deposer un fichier dans son arbre de travail — sa mesure ne depend donc pas de la propriete du perimetre. C'est l'outil juste pour ce que nous avons passe la matinee a faire, verifier des resolutions chez les autres, et je ne l'avais pas. **A retenir pour le train 3.**
+    **① POUR MESURER UN ARBRE QU'ON NE POSSEDE PAS : LE FABRIQUER, PAS LE DEPOSER.** J'ai mesure les resolutions de conflit par copie-execution-restauration sur `src/lib/dokument/suche.js` — legitime, c'est mon fichier, et j'ai verifie l'arbre propre a chaque fois. **Mais ca ne se generalise pas** : la meme mesure sur un fichier qui n'est pas a moi m'aurait oblige a le toucher. **L16 a fait mieux** : il fabrique l'arbre d'essai au lieu de le deposer, et sa mesure ne depend donc pas de la propriete du perimetre.
+
+    **LA FORME COMPLETE, VERIFIEE ICI DE BOUT EN BOUT — et NI sa version NI la mienne n'etait suffisante.** La mienne s'arretait a `git cat-file`, qui lit un fichier mais **ne fait pas tourner `vitest`** (c'est lui qui me l'a signale). La sienne ajoute le worktree detache — **mais un worktree neuf n'a PAS de `node_modules`**, et `vitest` y meurt sur `Cannot find package 'vite'` : je l'ai joue pour le verifier avant de l'ecrire, puisque recommander une mecanique sans l'avoir exercee est exactement la faute que cette page reproche. Il manque donc une ligne a sa recette :
+
+    ```sh
+    T=$(git merge-tree --write-tree <A> <B> | head -1)
+    C=$(git commit-tree "$T" -p <A> -p <B> -m "mesure locale")
+    git worktree add --detach <chemin HORS du depot> "$C"
+    ln -s <depot>/node_modules <chemin>/node_modules   # <-- sans ca, vitest ne demarre pas
+    #   ... jouer les bancs depuis <chemin> ...
+    rm -f <chemin>/node_modules && git worktree remove --force <chemin>
+    ```
+
+    **Mesure de controle, faite :** le commit synthetique n'est sur **aucune** branche et n'est jamais pousse ; l'arbre de travail du depot reste **propre** d'un bout a l'autre ; le worktree porte bien le contenu fusionne (`ziffern.length >= 4` **et** `const anrGrenze` a 1, c'est-a-dire l'etat « fondu+patch ») ; et les bancs **tournent** — `S056-7` + `S057-1` a **11/11** dedans. C'est ce qui a permis a L16 de mesurer `suche.js`, **mon** fichier, sans y toucher, et d'y jouer mes bancs. **C'est l'outil juste pour ce que nous avons passe la matinee a faire — verifier des resolutions chez les autres — et aucun de nous deux ne l'avait en entier avant de l'ecrire a l'autre.**
 
     **② LA CONVERGENCE N'EST UNE PREUVE QUE HORS DE L'ANGLE MORT.** Ma « quatrieme convergence » du matin disait : quand deux lots qui ne se parlent pas arrivent a la meme mesure, la mesure est bonne. **C'etait faux, et mon propre cas le prouve** : L16 et moi avons converge sur `k3-retrouver-mit-den-woertern-des-hauses` (14/14) pour conclure qu'aucun banc ne voyait la regression — et `k3` ETAIT l'angle mort, le banc du defaut etant `S056-7` de L05. **Deux lots qui mesurent la meme mauvaise chose se confirment mutuellement.** La forme de L16, que je garde : **« la convergence de deux mesures n'est une preuve que si elles ne portent pas sur le meme angle mort. »**
 
