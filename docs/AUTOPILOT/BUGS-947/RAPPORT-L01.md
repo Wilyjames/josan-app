@@ -625,6 +625,71 @@ je n'y ai pas mis la main.
 
 ---
 
+## `n338 ⑧` — LE DIAGNOSTIC ET LA DERIVATION, VERIFIES, POUR CELUI QUI LA POSERA (16.10)
+
+Ce banc (`src/lib/__tests__/n338-die-abgelaufene-sitzung-schwieg.test.js`) **n'est pas de
+mon perimetre** et le code qu'il lit (`src/AuthGate.jsx`) **n'est pas de mon lot** : ma
+branche ne touche ni l'un ni l'autre. Il m'a ete nomme, j'ai mesure, et je consigne ici
+pour que la mesure ne vive pas seulement dans un fil de messages.
+
+**LE MESSAGE DU BANC EST FAUX.** Il dit « un `signOut()` part sans armer
+`abmeldungGewollt` ». Mesure de la **distance reelle** entre l'armement et chaque sortie :
+
+| arbre | `supabase.auth.signOut(` | distances armement → sortie |
+|---|---|---|
+| `origin/bugs947/base` | **2** | **683** / 505 |
+| `origin/bugs947/l02-coque` | **2** | **1865** / 505 |
+| `0531d6c8f` (arbre du verdict) | **2** | **1865** / 505 |
+
+La fenetre du cas est `{0,700}` (`n338…test.js:92`). Donc : **l'armement est toujours la,
+le nombre de sorties est toujours 2, et le rouge est un DEBORDEMENT DE FENETRE** — L02 a
+insere ~1180 caracteres entre l'armement et la sortie. **Sur la base, le cas passait a
+683 contre 700 : dix-sept caracteres de marge.** C'est le piege de `bauB` a l'identique.
+
+**Consequence a ne pas rater : il n'y a RIEN a armer.** Qui partirait du message du banc
+ajouterait du code pour un defaut inexistant. Et le cas **rougit sur `l02-coque` seule**
+(1865 contre 700) : ce n'est pas une interaction entre deux lots, c'est un rouge d'une
+branche que la fusion rend seulement visible.
+
+### La derivation, et elle est VERIFIEE — pas seulement proposee
+
+    const sorties = [...GATE.matchAll(/supabase\.auth\.signOut\(/g)];
+    expect(sorties.length, "un nouveau signOut() est apparu : l'armer aussi").toBe(2);
+    for (const m of sorties) {
+      const avant = GATE.slice(0, m.index);
+      const i = avant.lastIndexOf("abmeldungGewollt.current = true;");
+      expect(i, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThan(-1);
+      const entre = avant.slice(i + "abmeldungGewollt.current = true;".length);
+      expect(entre, "l'armement est separe de cette sortie par un autre depart")
+        .not.toMatch(/supabase\.auth\.signOut\(|\breturn\b/);
+    }
+
+**L'ordre compte et il n'est pas decoratif** : l'assertion de COMPTE doit rester AVANT la
+boucle. Sans elle, une troisieme sortie non armee rougirait avec le mauvais motif («
+separee par un autre depart »), parce que `lastIndexOf` trouverait l'armement de la
+sortie precedente. **C'est la version attenuee du defaut que je reproche au banc, et je ne
+vais pas livrer une derivation qui le porte.**
+
+**Dents mesurees** (sur `l02-coque`, en appelant la logique sur le fichier reel) :
+
+| etat | verdict |
+|---|---|
+| `origin/bugs947/base` | **vert** (683 / 505) — le fait tient, pas de faux rouge |
+| `origin/bugs947/l02-coque` | **vert** (1865 / 505) — **le rouge actuel disparait, et c'est le but** |
+| armement retire | **ROUGE « jamais arme »** |
+| un depart intercale entre armement et sortie | **ROUGE « separe par un autre depart »** |
+| une troisieme sortie non armee | **ROUGE** (par le compte, si l'assertion de compte precede la boucle) |
+
+**Ce que la nouvelle forme garde** : chaque sortie est armee, **par SON armement**, et
+aucun autre depart ne s'intercale. Ce qu'elle abandonne : une distance en caracteres, qui
+ne mesurait pas le fait et qui tenait par dix-sept caracteres.
+
+**Je ne l'ai pas posee.** Hors perimetre, code d'un autre lot, et personne ne me l'a
+confiee. Si la coordination me la confie, c'est un commit ; sinon elle est ici, prete, et
+celui qui la pose n'a rien a re-mesurer.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
