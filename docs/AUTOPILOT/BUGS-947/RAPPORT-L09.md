@@ -1136,3 +1136,54 @@ interdit une mise à vide :
 Et sur **ma** branche, dont le legacy ne porte pas encore la ligne de L01 : **16/16** aussi
 — le témoin n'EXIGE pas que l'appel existe, il exige que ce qui est émis soit nommé. Lint
 zéro.
+
+---
+
+## ⑳ `n436` — TÉMOIN RETOURNÉ, FORME DE L07, ET UN BANC QUE JE N AVAIS JAMAIS JOUÉ
+
+Item routé par la fenêtre : « le témoin se retourne chez lui avec le fix prêt de L07
+(`rejects.toThrow` + le magasin non écrit), **crédité à L07**. La garantie d'origine reste
+mot pour mot. »
+
+**Le témoin est `src/modules/dateien/__tests__/n436-der-tankbeleg-verschwand-ohne-papierkorb.test.js`,
+test « une écriture refusée ne se tait plus : elle remonte à l'écran ».**
+
+### Ce que la mesure a appris, et qui n'est pas confortable
+
+Ce témoin était **rouge sur MA branche**, pas seulement sur l'arbre fusionné — et je ne
+l'avais **jamais joué**, parce qu'il vit dans `src/modules/dateien/**`, hors de mon
+périmètre. C'est mon correctif **S159-6** qui l'a fait tourner : `tankbelegDateiLoeschen`
+journalisait « datei_geloescht » et rendait `ok: true` sur un Beleg introuvable ; elle lève
+maintenant `Beleg nicht gefunden` (`managementRepository.js:1086`).
+
+**La leçon vaut mieux que le correctif** : un périmètre dit où j'ÉCRIS, il ne dit pas
+jusqu'où mes écritures se font SENTIR. Les bancs des modules voisins dont mes portes
+touchent les clés (`dateien`, `kraftstoff`) ne sont pas à moi, mais ils me mesurent. Je les
+ai lancés après coup plutôt qu'avant — et c'est la troisième fois ce jour que le même
+travers se présente, après l'ancien instrument du Gate Sweep et l'arbre de L11.
+
+### Pourquoi c'est un témoin à retourner et non une régression
+
+Le **titre** du témoin demandait déjà exactement ce que mon correctif fait : « une écriture
+refusée ne se tait plus : elle remonte à l'écran ». L'ancienne forme — un `await` nu suivi
+d'une seule assertion sur le magasin — ne mesurait que **la moitié de son propre titre** :
+elle vérifiait le magasin intact, jamais que le refus arrivait à l'écran. Elle passait
+précisément **parce que** la porte se taisait.
+
+**CE QUE LA NOUVELLE FORME GARDE — mot pour mot, et une de plus :**
+* le magasin n'est **pas** écrit : `expect(MEM["state:fuelreq"].belege).toBe("kaputt")`,
+  inchangé, au caractère ;
+* le refus **remonte** : `rejects.toThrow()` — ce que le titre exigeait et que personne ne
+  mesurait.
+La forme est celle **préparée par L07**, et le crédit lui reste : je ne l'ai pas réécrite.
+
+**MESURE, le banc joué avant et après, des deux côtés :**
+* ma branche — **avant : 1 rouge / 9 verts ; après : 10/10** ;
+* l'arbre fusionné `0531d6c8f` (worktree détaché) — **avant : 1 rouge / 9 verts ;
+  après : 10/10**.
+Lint zéro.
+
+**Hors périmètre, et je le nomme** : `src/modules/dateien/__tests__/**` n'est pas dans mes
+trois dossiers. Je l'écris sur l'autorisation explicite de la fenêtre relayée par la
+coordination (« le témoin se retourne chez lui »), et le fichier ne contient qu'un témoin —
+aucune ligne de production d'un autre lot n'est touchée.
