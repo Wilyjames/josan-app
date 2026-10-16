@@ -7,10 +7,10 @@
 //  lecteur partait chercher une signature qui etait la. Un refus dit SON
 //  motif, pas celui du voisin.
 //
-//  NOTE : le libelle du nouveau code est volontairement le generique
-//  « Aktion fehlgeschlagen », deja traduit dans les cinq langues. La phrase
-//  taillee pour ce cas demanderait cinq cles neuves dans src/i18n.auto.js,
-//  hors de ce lot ; c'est note au rapport, a router.
+//  Le libelle est la phrase TAILLEE pour ce cas : elle dit les DEUX faits a la
+//  fois — la signature est enregistree, le retour a echoue. Les cinq
+//  traductions ont ete routees a la coordination (rapport §2.1) et posees dans
+//  src/i18n.auto.js sur bugs947/coordination (664fe5fd1), donc la cle est vive.
 import { describe, it, expect } from "vitest";
 import { DOKUMENT_REFUS, refus } from "../../../lib/dokument/objekt.js";
 
@@ -24,6 +24,18 @@ describe("S050-8 — un echec du retour n'est pas une signature manquante", () =
 
   it("le motif de l'echec ne parle PAS d'une signature manquante", () => {
     expect(DOKUMENT_REFUS.rueckweg_fehlgeschlagen).not.toMatch(/Ohne Unterschrift/);
+  });
+
+  //  Le generique « Aktion fehlgeschlagen » ne disait que la moitie de
+  //  l'histoire : il laissait croire que rien n'avait abouti, alors que la
+  //  signature etait rangee. La phrase taillee dit les deux faits.
+  it("le motif dit que la signature est gardee ET que le retour a echoue", () => {
+    const t = DOKUMENT_REFUS.rueckweg_fehlgeschlagen;
+    expect(t).toMatch(/Unterschrift/);
+    expect(t).toMatch(/gespeichert/);
+    expect(t).toMatch(/R(ü|ue)ckweg/);
+    expect(t).toMatch(/fehlgeschlagen/);
+    expect(t).not.toBe("Aktion fehlgeschlagen");
   });
 
   it("le refus porte sa cause ET dit que la signature est rangee", () => {

@@ -212,13 +212,14 @@ export const DOKUMENT_REFUS = {
   //  pour TOUTE panne du chemin de retour (le tirage du PDF, la cloche), alors
   //  que la signature venait d'être enregistrée : le motif envoyait chercher
   //  une signature qui était là. Un refus dit SON motif, pas celui du voisin.
-  //  Le texte est volontairement le libellé GÉNÉRIQUE déjà traduit dans les
-  //  cinq langues : `extra.grund` porte la cause, et `extra.unterschrift`
-  //  dit que la signature, elle, est bien rangée. La phrase taillée pour ce
-  //  cas (« Die Unterschrift ist gespeichert, aber der Rückweg … ist
-  //  fehlgeschlagen. ») demanderait cinq clés neuves dans `src/i18n.auto.js`,
-  //  qui n'appartient pas à ce lot : c'est noté au rapport, à router.
-  rueckweg_fehlgeschlagen: "Aktion fehlgeschlagen",
+  //  Le texte est la phrase TAILLÉE pour ce cas : elle dit les deux faits à la
+  //  fois — la signature est enregistrée, le retour a échoué. `extra.grund`
+  //  porte la cause technique, et `extra.unterschrift` reste le fait rangé.
+  //  Les cinq traductions ont été routées à la coordination (rapport §2.1) et
+  //  posées dans `src/i18n.auto.js` sur `bugs947/coordination` (664fe5fd1) :
+  //  `tt()` rend donc cette clé dans les six langues.
+  rueckweg_fehlgeschlagen:
+    "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.",
   // 01.10.2026 · Wortlaut 312 — qui peut rendre le document au manager.
   rueckweg_nur_beteiligte:
     "Nur wer dieses Dokument erhalten oder unterschrieben hat, kann es an den Leistungsnachweis-Manager zurückgeben.",

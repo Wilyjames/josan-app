@@ -874,7 +874,7 @@ export const DIMENSIONEN = Object.freeze(["inhalt", "unterschriften", "umlauf", 
 export const DIMENSION_LAGEN = Object.freeze({
   inhalt: ["entwurf", "zu_ergaenzen", "freigegeben", "ersetzt", "nicht_gemessen"],
   unterschriften: ["zone_offen", "digital_erfasst", "papier_zu_pruefen", "papier_geprueft", "nicht_gemessen"],
-  umlauf: ["zu_senden", "app_gesendet", "app_geoeffnet", "teilen_angefragt", "nicht_gemessen"],
+  umlauf: ["zu_senden", "app_gesendet", "app_geoeffnet", "teilen_angefragt", "heruntergeladen", "nicht_gemessen"],
   rueckgabe: ["erwartet", "teilweise_erhalten", "vollstaendig_erhalten", "nicht_gemessen"],
   kontrolle: ["zu_pruefen", "korrektur_angefordert", "angenommen", "abgelehnt", "nicht_gemessen"],
 });
@@ -897,6 +897,13 @@ export const DIMENSION_SATZ = Object.freeze({
   "umlauf.app_gesendet": "In der App versendet",
   "umlauf.app_geoeffnet": "In der App geöffnet",
   "umlauf.teilen_angefragt": "Teilen angefragt — eine Zustellung ist damit nicht belegt",
+  //  BUGS-947/S058-8 + S059-1 — LA SITUATION PROPRE DU TÉLÉCHARGEMENT. Un
+  //  tirage local n'est ni un envoi dans l'app ni « rien n'est parti » : la
+  //  pièce EST sortie, mais hors de toute trace de remise. « zu_senden »
+  //  disait vrai sur l'app et faux sur le fait. Les cinq traductions sont
+  //  posées (coordination 664fe5fd1) ; la phrase reprend celle de
+  //  `teilen_angefragt`, qui nomme déjà cette absence de preuve.
+  "umlauf.heruntergeladen": "Heruntergeladen — eine Zustellung ist damit nicht belegt",
   "umlauf.nicht_gemessen": "Umlauf nicht gemessen",
   "rueckgabe.erwartet": "Rückgabe erwartet",
   "rueckgabe.teilweise_erhalten": "Teilweise zurück — es fehlt noch etwas",
@@ -1036,12 +1043,12 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
       //  Tout ce qui n'etait pas TEILEN devenait « app_gesendet »,
       //  HERUNTERLADEN compris : l'ecran affichait « In der App versendet »
       //  d'une piece que l'app n'avait jamais envoyee. Un telechargement tombe
-      //  donc sur « zu_senden » — « Noch nicht versendet », qui est vrai : rien
-      //  n'est parti par l'app. Le fait lui-meme reste dans la preuve (`weg`,
-      //  `am`, `von`), et `naechsteAktion` ne s'en sert pas : elle juge sur la
-      //  marque de distribution, pas sur cette situation.
+      //  donc sur sa situation propre, « heruntergeladen », qui dit le fait
+      //  sans promettre une remise. Le fait lui-meme reste dans la preuve
+      //  (`weg`, `am`, `von`), et `naechsteAktion` ne s'en sert pas : elle juge
+      //  sur la marque de distribution, pas sur cette situation.
       ? dim("umlauf", verteilt.weg === VERTEIL_WEG.TEILEN ? "teilen_angefragt"
-        : verteilt.weg === VERTEIL_WEG.HERUNTERLADEN ? "zu_senden" : "app_gesendet",
+        : verteilt.weg === VERTEIL_WEG.HERUNTERLADEN ? "heruntergeladen" : "app_gesendet",
         { am: verteilt.am, von: verteilt.von, weg: verteilt.weg, dateiId: verteilt.dateiId })
       : dim("umlauf", "nicht_gemessen", null))
     : umlauf.geoeffnet
@@ -1053,9 +1060,9 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
           : umlauf.heruntergeladen
             //  BUGS-947/S059-1 — `weg` n'etait jamais relu quand le libelle se
             //  composait, donc un simple telechargement s'affichait « In der
-            //  App versendet ». Il tombe sur « zu_senden », et le fait reste
-            //  dans la preuve.
-            ? dim("umlauf", "zu_senden", { am: umlauf.heruntergeladen.am, von: umlauf.heruntergeladen.von, weg: VERTEIL_WEG.HERUNTERLADEN })
+            //  App versendet ». Il tombe sur « heruntergeladen », et le fait
+            //  reste dans la preuve.
+            ? dim("umlauf", "heruntergeladen", { am: umlauf.heruntergeladen.am, von: umlauf.heruntergeladen.von, weg: VERTEIL_WEG.HERUNTERLADEN })
             : dim("umlauf", "zu_senden", null);
 
   // ---- RETOUR ---- « Le retour reste distinct de la complétude totale »
