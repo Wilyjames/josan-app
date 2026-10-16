@@ -1299,6 +1299,26 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   // fait survivre au vidage dans `dashboardsZuruecksetzen` (l.245-248), et
   // RESET-SEPTEMBER.md le dit : « un journal qu'on efface ne prouve plus rien ».
   const auditVorher = await dashboardResetAudit();
+  // JOSAN-V2-R11 — LA GARDE PARLAIT APRES LE MENAGE.
+  // Les deux refus « journal a moitie vide » vivaient APRES le vidage de
+  // `state:eventlog` et `state:eventlog_archiv` : quand ils partaient, une
+  // partie du journal etait deja effacee, et le `throw` emportait en plus
+  // l'entree d'audit et la ligne de Verlauf. Un refus qui a deja detruit n'est
+  // pas un refus. Les deux lectures et les deux controles passent donc AVANT
+  // la premiere ecriture : ou tout part, ou rien ne part.
+  const archiv = await archivScheiben();
+  if (archiv.abgeschnitten) {
+    throw new Error("effacement refusé : les tranches du journal archivé "
+      + "dépassent le plafond de lecture du serveur (" + archiv.zeilen.length + " lues) ; "
+      + "en effacer une partie laisserait un journal à moitié vide sans le dire");
+  }
+  const live = await liveScheiben();
+  if (live.abgeschnitten) {
+    throw new Error("effacement refusé : les tranches de la fenêtre vive du "
+      + "journal dépassent le plafond de lecture du serveur ("
+      + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
+      + "journal à moitié vide sans le dire");
+  }
   await sSet("state:eventlog", []);
   await sSet("state:eventlog_archiv", []);
   // 08.10.2026 · clause 480 — ET LES TRANCHES DE JOUR, SINON L'EFFACEMENT
@@ -1311,24 +1331,11 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   // administrateur, avec son motif, après une sauvegarde, et tracé juste en
   // dessous. Ce n'est pas une purge d'ancienneté — la maison n'en fait pas.
   {
-    const { zeilen, abgeschnitten } = await archivScheiben();
-    if (abgeschnitten) {
-      throw new Error("effacement refusé : les tranches du journal archivé "
-        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
-        + "en effacer une partie laisserait un journal à moitié vide sans le dire");
-    }
-    for (const z of zeilen) await sSet(z.key, []);
+    for (const z of archiv.zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
     // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, sinon l'effacement ment de
     // la même façon : l'écran d'historique se rouvrirait plein après un geste
     // qui promet le vide. Le compteur repart à zéro avec elles.
-    const live = await liveScheiben();
-    if (live.abgeschnitten) {
-      throw new Error("effacement refusé : les tranches de la fenêtre vive du "
-        + "journal dépassent le plafond de lecture du serveur ("
-        + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
-        + "journal à moitié vide sans le dire");
-    }
     for (const z of live.zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }

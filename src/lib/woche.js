@@ -1,5 +1,5 @@
 import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js";
-import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus } from "./dates.js";
+import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
 // F1 (28.09.2026) : l'identité d'une Schicht, et update 15 : les Box d'un ATWS.
@@ -1137,9 +1137,17 @@ export function ruheVerstoesse(data,fromD,toD){
 //  ni casse, ni accents.
 // ============================================================
 const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
+// JOSAN-V2-L03 — L'HEURE D'HIVER MANGEAIT LE DERNIER JOUR DE L'ABSENCE.
+// `new Date("2026-10-27")` rend minuit UTC, soit 02:00 locale ; la boucle
+// avance ensuite en heure LOCALE, en gardant 02:00. Au passage a l'heure
+// d'hiver ce 02:00 recule d'une heure de MOINS que la borne `bis`, et le
+// dernier jour tombait hors du `d<=e` : la personne malade etait comptee
+// presente. Les deux bornes se lisent donc en jour LOCAL (`tagStart`), comme
+// partout ailleurs dans la maison, et la boucle marche de minuit a minuit.
 export function buildAbsences(antraege){const map=new Map();
   antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank")&&a.status==="genehmigt"&&a.von).forEach(a=>{
-    const s=new Date(a.von),e=new Date(a.bis||a.von);
+    const s=tagStart(a.von),e=tagStart(a.bis||a.von);
+    if(!s||!e)return;
     for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(absKey(a.name,d),a.typ==="krank"?"Krank":(a.art||"Abwesend"));});
   return map;}
 export const isAbsent=(abs,name,date)=>date?abs.get(absKey(name,date)):null;

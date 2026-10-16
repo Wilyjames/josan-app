@@ -1711,6 +1711,15 @@ function zusatzFusionieren(bestehend, importiert) {
     const v = (a && a[feld]) || (b && b[feld]) || "";
     if (v) out[feld] = v;
   }
+  // JOSAN-V2-R12 — LE VOLET DOCUMENTAIRE DU JOUR PARTAIT AU REIMPORT.
+  // Cette fusion ne garde que ce qu'elle NOMME, et `z.lnw` — pose par l'ecran
+  // et conserve par `zusatzNormalisieren` (woche.js, clause 231) — n'y etait
+  // pas : un second import de la meme semaine effacait le Leistungsnachweis du
+  // jour sans un mot. C'est exactement la perte silencieuse contre laquelle le
+  // commentaire de `zusatzNormalisieren` met en garde. L'import n'en produit
+  // JAMAIS, comme `einweisung` : celui de la maison passe tel quel.
+  if (a && a.lnw) out.lnw = a.lnw;
+  else if (b && b.lnw) out.lnw = b.lnw;
   return zusatzNormalisieren(out);
 }
 
