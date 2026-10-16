@@ -195,59 +195,69 @@ describe("S066-8 · une etape defaite ne garde pas son ancien oui", () => {
     expect((await log("kette_schritt_zurueckgezogen")).length).toBe(1);
   });
 
-  it("un NOUVEAU oui est bien pris en compte : ce n'est plus le oui qui manque", async () => {
-    // La correction ne ferme pas la porte, elle la fait frapper. Ce que mesure
-    // ce banc, c'est que le second oui PORTE : le refus qui suit ne parle plus
-    // du oui manquant.
-    await etappeEinsErledigt();
-    const w = await wocheLesen();
-    await K.schrittZurueckziehen({ ketteId: ID, schritt: "plan_ersetzen",
-      grund: "Falsche Zelle erwischt.", woche: w });
-    await K.freigeben({ ketteId: ID, schritte: ["plan_ersetzen"] });
-    expect(schrittStand((await K.holen(ID)), "plan_ersetzen").freigabe,
-      "le nouveau oui n'a pas ete pose").toBeTruthy();
-
-    const w2 = await wocheLesen();
-    const r = await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen", woche: w2, ...LAGE });
-    expect(r.refus.code).not.toBe("ohne_freigabe");
-  });
-
-  it("CONSTAT NEUF, hors de mon lot : apres un retour, l'etape ne se rejoue PLUS", async () => {
+  it("ORDRE 2 · un NOUVEAU oui, et l'etape SE REJOUE — l'ecran redemande l'accord", async () => {
     // ------------------------------------------------------------
-    //  Trouve en ecrivant le banc de S066-8, et NON CORRIGE : ce n'est pas un
-    //  defaut de mon lot, et le reparer changerait la semantique de l'accord.
-    //  Je le mesure donc TEL QU'IL EST, pour que la mesure existe le jour ou
-    //  la maison le reprend, et je le nomme dans RAPPORT-L14.md.
+    //  CES DEUX CAS MESURAIENT L INVERSE, ET C ETAIT VOULU. Ils epinglaient un
+    //  cul-de-sac que j avais trouve en ecrivant le banc de S066-8 et que je
+    //  n avais PAS corrige : hors de mon fichier de lot, et la correction
+    //  evidente aurait re-valide la lage en silence. Je l avais donc mesure TEL
+    //  QU IL ETAIT, en ecrivant : « le jour ou la maison change ce
+    //  comportement, ce cas rougit et on vient le lire — c est voulu. »
+    //  **Wilfrid a tranche le 16.10.2026 : c est ce jour-la.** Les deux cas
+    //  portent maintenant la regle.
     //
-    //  Ce qui se passe : `schrittAusfuehren` reussi reecrit `kette.basis` sur
-    //  la lage d'APRES le remplacement (repository.js L866). Le retour
-    //  (`schrittZurueckziehen`) remet la cellule comme avant mais ne touche
-    //  PAS `basis`. La signature enregistree decrit donc un plan qui n'existe
-    //  plus, et `schrittAusfuehrbar` refuse `basis_veraendert` a chaque essai.
-    //  `vorbereiten` ne la repose pas non plus : des que la chaine est
-    //  commencee, elle garde sa base (L649). Defaire puis refaire l'etape 1
-    //  est donc impossible dans ce dossier, et le motif affiche parle d'un
-    //  changement de lage alors que la lage est revenue a son point de depart.
+    //  LE CUL-DE-SAC : l aller reposait `kette.basis` sur la lage d APRES le
+    //  geste ; le retour remettait la cellule comme avant mais pas `basis`. La
+    //  signature decrivait un plan qui n existait plus, `schrittAusfuehrbar`
+    //  refusait `basis_veraendert` a chaque essai, et `vorbereiten` ne reposait
+    //  pas la base une fois la chaine commencee. Defaire puis refaire etait
+    //  impossible, et le motif affiche parlait d un changement de lage alors
+    //  que la lage etait revenue a son point de depart.
     //
-    //  Ce refus est ANTERIEUR a ma correction : `basis` ne depend pas de
-    //  `freigabe`. Avant S066-8 l'utilisateur tombait dessus directement,
-    //  l'ancien oui ayant survecu ; apres, il tombe d'abord sur le oui
-    //  manquant, puis sur celui-ci. La correction ne l'a ni cree ni aggrave.
+    //  POURQUOI CELA NE DESSERRE RIEN : la base est reposee, MAIS l etape
+    //  repart avec `freigabe: null` (S066-8). Il faut donc un oui NEUF, donne
+    //  sur la lage telle qu elle est maintenant. C est la voie que j avais
+    //  recommandee contre celle qui aurait affaibli la garde — et le cas
+    //  suivant mesure que la garde mord toujours sans ce oui.
     // ------------------------------------------------------------
     await etappeEinsErledigt();
     const w = await wocheLesen();
-    await K.schrittZurueckziehen({ ketteId: ID, schritt: "plan_ersetzen",
+    const zu = await K.schrittZurueckziehen({ ketteId: ID, schritt: "plan_ersetzen",
       grund: "Falsche Zelle erwischt.", woche: w });
+    expect(zu.art).toBe("zurueckgezogen");
+
+    // LA BASE EST REPOSEE sur la lage d apres le retour, et elle est TRACEE :
+    // sans cette trace, un accord couvrirait une lage introuvable.
+    const trace = (await log("kette_schritt_zurueckgezogen"))[0];
+    expect(trace.details.basis_neu, "la base reposee ne se lit pas au journal").toBeTruthy();
+
+    // Et le oui a bien saute : c est ce qui empeche la re-validation silencieuse.
+    expect(schrittStand((await K.holen(ID)), "plan_ersetzen").freigabe).toBeNull();
+
+    // LE REJEU ABOUTIT, avec un oui neuf.
     await K.freigeben({ ketteId: ID, schritte: ["plan_ersetzen"] });
     const r = await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen",
       woche: await wocheLesen(), ...LAGE });
-    expect(r.refus.code).toBe("basis_veraendert");
-    // Et rouvrir le dossier ne repose pas la base : la chaine est commencee.
-    await K.vorbereiten({ kette: KETTE_ABWESENHEIT, kontext: KONTEXT });
-    await K.freigeben({ ketteId: ID, schritte: ["plan_ersetzen"] });
-    const r2 = await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen",
+    expect(r.art, "l'etape defaite ne se rejoue toujours pas").toBe("erledigt");
+  });
+
+  it("ORDRE 2 · et SANS oui neuf, la garde mord toujours : aucune re-validation muette", async () => {
+    // LE POINT QUI FAIT QUE LA CORRECTION N EST PAS UN ASSOUPLISSEMENT.
+    // Reposer la base SEULE aurait laisse passer l ancien accord. Ici on
+    // repose la base et on retire le oui : le rejeu immediat est donc refuse,
+    // et il est refuse POUR LA BONNE RAISON — le oui manque, pas la lage.
+    await etappeEinsErledigt();
+    const w = await wocheLesen();
+    await K.schrittZurueckziehen({ ketteId: ID, schritt: "plan_ersetzen",
+      grund: "Falsche Zelle erwischt.", woche: w });
+    const r = await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen",
       woche: await wocheLesen(), ...LAGE });
-    expect(r2.refus.code).toBe("basis_veraendert");
+    expect(r.refus.code).toBe("ohne_freigabe");
+    expect(r.refus.code, "le motif parle encore d'une lage qui n'a pas bouge")
+      .not.toBe("basis_veraendert");
+    // Et la garde de base n'a pas ete desarmee pour autant : une lage qui
+    // bouge VRAIMENT (un collegue qui ecrit ailleurs) la reveille. Mesure a
+    // part dans les bancs S3 de la maison, qui restent verts.
   });
 });
 

@@ -931,9 +931,12 @@ const _kettenRoh = {
       const bericht = await planungRepository.writeWeekZusammengefuehrt(txt((k.kontext || {}).weekTag), zu.woche);
       if (!(bericht && (bericht.gespeichert || bericht.unveraendert)))
         return { art: "fehlgeschlagen", fehler: { code: "plan_nicht_gespeichert" } };
+      const zurueckWoche = (bericht && bericht.woche) || zu.woche;
       r = { ok: true, ergebnis: { tor: "planungRepository.writeWeekZusammengefuehrt",
         zurueck: true, vorher: zu.vorher, nachher: zu.nachher },
-        woche: (bericht && bericht.woche) || zu.woche };
+        woche: zurueckWoche,
+        // LA BASE SE REPOSE AUSSI AU RETOUR — voir le bloc du dessous.
+        neueBasis: basisSignatur(planLage(zurueckWoche, k.kontext || {})) };
     } else if (code === "bestaetigung_anfordern") {
       const { notificationsRepository } = await import("../../modules/notifications/repository.js");
       const nid = ausfuehrungsSchluessel(k.id, code);
@@ -959,8 +962,35 @@ const _kettenRoh = {
     const frisch = nurListe(await sGet(KETTEN_KEY, null));
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UNE ÉTAPE
+    //  DÉFAITE NE SE REJOUAIT PLUS JAMAIS DANS SON DOSSIER.
+    //
+    //  MESURÉ en écrivant le banc de S066-8. L'aller repose `kette.basis` sur
+    //  la lage d'APRÈS le geste (`fuehrePlanErsatz`, et c'était juste : la
+    //  garde reprochait sinon à l'accord un changement que l'accord avait
+    //  autorisé). Le RETOUR, lui, remet la cellule exactement comme elle était
+    //  — c'est sa promesse — mais ne touchait PAS `basis`. La signature
+    //  enregistrée décrivait donc un plan qui n'existe plus, et
+    //  `schrittAusfuehrbar` refusait `basis_veraendert` à chaque essai.
+    //  `vorbereiten` ne la repose pas non plus : dès que la chaîne est
+    //  commencée, elle garde sa base. Défaire puis refaire était donc
+    //  IMPOSSIBLE, et le motif affiché parlait d'un changement de lage alors
+    //  que la lage était revenue à son point de départ.
+    //
+    //  POURQUOI REPOSER LA BASE NE DESSERRE RIEN, ET C'EST TOUT LE POINT. La
+    //  reposer SEULE re-validerait la lage en silence : l'ancien accord
+    //  passerait. Mais l'étape repart à « zu_genehmigen » AVEC `freigabe: null`
+    //  (S066-8) : il faut donc un oui NEUF, donné sur la lage telle qu'elle est
+    //  maintenant. L'écran redemande l'accord — c'est la voie choisie contre
+    //  celle qui aurait affaibli la garde. Et la base reposée se LIT au
+    //  journal : sans cette ligne, un accord couvrirait une lage que personne
+    //  ne pourrait retrouver.
+    // ------------------------------------------------------------
+    const neueBasis = r && r.neueBasis ? r.neueBasis : null;
     const neu = {
       ...kFrisch, geaendertAm: am,
+      ...(neueBasis ? { basis: neueBasis } : null),
       // S066-8 (BUGS-947) : l'étape repartait à « zu_genehmigen » en GARDANT son
       //  ancien oui (`freigabe`). Or `schrittAusfuehrbar` ne demande qu'un
       //  `freigabe` posé : une étape défaite se rejouait donc sans qu'on la
@@ -974,7 +1004,8 @@ const _kettenRoh = {
     await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x)));
     await spure({ aktion: "kette_schritt_zurueckgezogen", akteur: person,
       rolle: DROLE_LABEL[rolle] || rolle, ref: id, vorher: "erledigt", nachher: "zu_genehmigen",
-      grund: txt(grund), details: { kette: kFrisch.kette, schritt: code, rang } });
+      grund: txt(grund), details: { kette: kFrisch.kette, schritt: code, rang,
+        ...(neueBasis ? { basis_neu: neueBasis } : null) } });
     return { art: "zurueckgezogen", schritt: code, ergebnis: r.ergebnis,
       ...(r.woche ? { woche: r.woche } : null),
       kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
