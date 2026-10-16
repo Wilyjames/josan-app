@@ -23,6 +23,8 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 | Demande de L06 (S178-2, cote appelant) | 1 |
 | Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) — **corrige par derivation, `3cc9efb8b` ; vert 23/23, rouge 1/23 sur la base** |
 | Rouge prealable **trouve par moi**, hors perimetre | 1 (`agenten-bauD-glocke-brett-chat-fragen`, prouve rouge sur la base) |
+| **Rouge SUR MA TETE n°2, trouve par moi, NON FAIT par interdit** | 1 (`src/__tests__/lauf4/liens.test.js`, **2 cas**) — vert sur la base, **rouge chez moi**, **vert a la fusion**. Le code est juste ; c'est une **citation `App.jsx:12707` qui est morte sur place**, le prop `msgs` etant devenu inutilise. Le remede est `node scripts/v10/lauf4/liens.mjs`, **un script qui ecrit**, nomme dans mes interdits : je ne le lance pas. Coordonnees et remede dans sa section |
+| **Rouge SUR MA TETE, trouve par moi, et qui n'est pas reparable chez moi** | 1 (`src/__tests__/i18n.coverage.test.js`, **5 cas**) — vert sur la base, **rouge chez moi**, **vert a la fusion** avec `f7d435573`. Mes six chaines allemandes neuves sont dans `App.jsx` ; leur moitie dictionnaire est dans `src/i18n.auto.js`, genere et hors perimetre, et la consigne m'interdit d'ajouter des cles i18n. **Ce banc etait invisible a mon rayon derive** : il trouve `App.jsx` en arpentant les repertoires, pas en le citant. Section dediee plus bas |
 
 **Resultat.** 109 defauts nommes **CORRIGES**, annexe R1-25 **CORRIGEE**, les deux
 defauts de L10 et la demande de L06 **CORRIGES**, le rouge prealable **repare chez
@@ -33,12 +35,12 @@ qu'il faudrait y mettre, plus bas.
 
 | | |
 |---|---|
-| Commits sur la branche | 26 |
-| `App.jsx` lignes remplacees | **318 ajoutees / 318 otees**, 22050 lignes avant comme apres |
+| Commits sur la branche | 46 |
+| `App.jsx` lignes remplacees | **320 ajoutees / 320 otees**, 22050 lignes avant comme apres |
 | Fichiers neufs de `src/lib/bugs947/` | 14 |
-| Bancs neufs de `src/__tests__/bugs947/l01/` | 48 fichiers, **390 cas verts** (`TZ=Europe/Berlin`) |
-| Bancs hors perimetre reancres (geste autorise par la coordination) | 18 |
-| Commentaires ajoutes dans `App.jsx` | **0** |
+| Bancs neufs de `src/__tests__/bugs947/l01/` | 49 fichiers, **400 cas verts** (`TZ=Europe/Berlin`) |
+| Bancs hors perimetre reancres (geste autorise par la coordination) | **23** — compte exact, il corrige les « 12 », « 16 » et « 18 » que j'ai annonces tour a tour |
+| Commentaires ajoutes dans `App.jsx` | **0** — et voici la mesure exacte, plus forte que le chiffre : **17 commentaires de fin de ligne du cote `+`, 17 du cote `-`**. Un seul differe, et c'est une REECRITURE, pas un ajout : `// la semaine en cours ne se predit pas elle-meme` → `// ni la semaine en cours, ni les suivantes`, parce que la garde trois caracteres a sa gauche exclut desormais aussi les semaines SUIVANTES et que l'ancien texte aurait menti sur le code qu'il commente. Zero ligne ajoutee, zero citation deplacee |
 
 Chaque commit, pris seul, montre autant de lignes ajoutees que de lignes otees.
 Toute regle qui demandait plusieurs lignes est partie dans un fichier neuf de
@@ -48,8 +50,16 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 318  318
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 320  320
 wc -l src/legacy/App.jsx                                            # 22050
+
+# et la preuve qu'aucun commentaire n'a ete AJOUTE, plutot que ma parole :
+git diff -U0 origin/bugs947/base..HEAD -- src/legacy/App.jsx \
+  | grep '^+' | grep -oE '//.*$' | sed 's/[[:space:]]*$//' | sort > /tmp/plus
+git diff -U0 origin/bugs947/base..HEAD -- src/legacy/App.jsx \
+  | grep '^-' | grep -oE '//.*$' | sed 's/[[:space:]]*$//' | sort > /tmp/moins
+wc -l /tmp/plus /tmp/moins          # 17 et 17
+comm -23 /tmp/plus /tmp/moins       # un seul : la reecriture ci-dessus
 ```
 
 ---
@@ -568,11 +578,21 @@ vraie des deux cotes. Je le dis parce que la lecon du matin tient ici aussi : un
 derivation qui passe partout peut etre une garde morte, et il faut l'avoir verifie
 pour avoir le droit de l'ecrire.
 
-### UN NEUVIEME, QUE PERSONNE NE M'AVAIT NOMME ET QUE MA PASSE LARGE A SORTI
+### UN NEUVIEME ROUGE QUE MA PASSE LARGE A SORTI — ET CE N'ETAIT PAS UN DEFAUT
 
 Je m'etais engage a dire si ma passe large sur `src/lib/__tests__` et
-`src/lib/navigation/__tests__` sortait quoi que ce soit. **Elle a sorti un rouge, et
-il est a moi.**
+`src/lib/navigation/__tests__` sortait quoi que ce soit. **Elle a sorti un rouge, sur
+du code a moi.**
+
+> **CORRECTION DE MA QUALIFICATION, ET ELLE VIENT DE L10.** J'avais ecrit ici « un
+> neuvieme rouge, **et il est a moi** », ce qui laisse lire un defaut. **Ce n'en etait
+> pas un.** Il l'a execute sur `0531d6c8f` et nomme correctement : **c'est mon
+> correctif qui a RENFORCE la garde**, et le banc, ancre sur un texte exact,
+> « **rougit quand le code qu'il protege devient meilleur — il accuse une regression la
+> ou il y a un progres** ». Sa formule, sous son nom. Et sa remarque sur la ligne que je
+> viens de corriger vaut d'etre gardee entiere : « **un lot qui s'accuse d'un defaut
+> qu'il n'a pas fausse le registre autant qu'un lot qui en cache un.** » C'est pour
+> cela que cette ligne change, et pas pour me menager.
 
 `src/lib/__tests__/b3-qualis-ungelesen-garde.test.js`, cas « HOTE · chaque ancre
 `vorher` est UNIQUE dans l'hote, ou deja remplacee » : l'ancre **`ecrivain-racine`**
@@ -653,23 +673,49 @@ branche que la fusion rend seulement visible.
 
 ### La derivation — TROISIEME VERSION, et les deux premieres sont dans l'histoire pour une raison
 
-**FORME DE REFERENCE, a poser telle quelle :**
+**FORME DE REFERENCE — QUATRIEME VERSION, et c'est la derniere parce qu'elle n'a plus
+de motif faux :**
 
     const MARQUE = "abmeldungGewollt.current = true;";
     const ohneKommentare = (t) => t
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/(^|[^:])\/\/.*$/gm, "$1");          // cf. b3-qualis:43
-    const CODE = ohneKommentare(GATE);                 // AVANT de compter — voir ci-dessous
+    const CODE = ohneKommentare(GATE);                 // AVANT de compter — voir (2)
     const sorties = [...CODE.matchAll(/supabase\.auth\.signOut\(/g)];
     expect(sorties.length, "un nouveau signOut() est apparu : l'armer aussi").toBe(2);
+    let depuis = 0;
     for (const m of sorties) {
-      const avant = CODE.slice(0, m.index);
-      const k = avant.lastIndexOf(MARQUE);
-      expect(k, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThanOrEqual(0);
-      expect(avant.slice(k + MARQUE.length),
-        "un AUTRE depart s'est glisse entre l'armement et cette sortie")
-        .not.toMatch(/supabase\.auth\.signOut\(/);
+      // LE SEGMENT PROPRE A CETTE SORTIE : de la sortie precedente a celle-ci.
+      // C'est ce qui rend le motif VRAI — voir (4).
+      const segment = CODE.slice(depuis, m.index);
+      expect(segment.lastIndexOf(MARQUE),
+        "cette sortie n'a pas d'armement qui lui soit propre").toBeGreaterThanOrEqual(0);
+      depuis = m.index + m[0].length;
     }
+
+**(4) POURQUOI UNE QUATRIEME VERSION : L02 A TROUVE UN MOTIF FAUX DANS LA TROISIEME, ET
+IL A RAISON.** La troisieme cherchait l'armement par `lastIndexOf` sur **tout le prefixe**.
+Si on retire le **second** des deux armements, elle remonte jusqu'a l'armement de la sortie
+**precedente**, l'intervalle contient alors l'autre `signOut`, et c'est la clause « un AUTRE
+depart s'est glisse » qui tombe — **alors que la cause reelle est que cette sortie n'a plus
+d'armement a elle**. Mesure :
+
+| etat | forme 3 (prefixe entier) | forme 4 (segment propre) |
+|---|---|---|
+| intact | vert / vert | vert / vert |
+| **second armement ote** | R: **« autre depart » — MOTIF FAUX** | R: « pas d'armement propre » |
+| premier armement ote | R: « jamais arme » | R: « pas d'armement propre » |
+| aucun armement | R / R « jamais arme » | R / R « pas d'armement propre » |
+| commentaire citant l'appel | 2 sorties, vert / vert | 2 sorties, vert / vert |
+| troisieme sortie non armee | 3 sorties, R « autre depart » | 3 sorties, R « pas d'armement propre » |
+
+**C'est MA PROPRE RESERVE appliquee a ma propre forme par quelqu'un d'autre.** J'avais
+declare le defaut pour le cas de l'ordre des assertions ; je ne l'avais pas vu pour le cas
+du second armement. **Et le remede n'est pas un libelle : c'est le SEGMENT.** En bornant la
+recherche a l'intervalle entre la sortie precedente et celle-ci, le motif devient vrai par
+construction — et la clause « un autre depart » **disparait**, parce qu'aucune autre sortie
+ne peut se trouver dans un segment ainsi borne. **Une assertion de moins, et plus un seul
+motif qui mente.**
 
 **(1) LE TROU QUE L02 A TROUVE ETAIT DANS MON CROQUIS DE MESSAGE, PAS DANS LA FORME
 CONSIGNEE — et je laisse les deux ici parce que la difference est la lecon.** Mon premier
@@ -681,7 +727,7 @@ pour lequel il existe. Mesure des deux formes sur le cas « aucun armement nulle
 | forme | cas « aucun armement nulle part » |
 |---|---|
 | mon croquis du premier message | **VERT A TORT** |
-| la forme consignee ici (avec `k >= 0`) | **ROUGE « jamais arme »**, et avec le bon motif |
+| les formes consignees ici (3 et 4) | **ROUGE**, et avec le bon motif |
 
 **C'est pour cela qu'on joue une derivation avant de la laisser poser.** Le croquis aurait
 fait entrer un vert eternel **par le correctif**, pas par le defaut.
@@ -701,7 +747,8 @@ en glissant un commentaire qui cite `supabase.auth.signOut()` :
 aujourd'hui (zero `return` dans les deux intervalles, 683 et 505), mais c'est une
 contrainte de **forme** : un `return` legitimement place entre l'armement et la sortie la
 ferait tomber **sans qu'aucun depart cesse d'etre arme**. Un garde ne doit interdire que ce
-qui casse le fait.
+qui casse le fait. **En forme 4 la question ne se pose plus du tout** : il n'y a plus
+d'assertion sur le contenu de l'intervalle.
 
 **L'ordre compte et il n'est pas decoratif** : l'assertion de COMPTE doit rester AVANT la
 boucle. Sans elle, une troisieme sortie non armee rougirait avec le mauvais motif («
@@ -741,6 +788,783 @@ celui qui la pose n'a rien a re-mesurer.
 
 ---
 
+## LE RAYON DE MON LOT, DERIVE AU LIEU D'ETRE DEVINE — ET LES DEUX ROUGES QU'IL A SORTIS (16.10)
+
+**Mon rayon etait faux, et c'est la plus grosse omission de mon lot.** J'avais joue des
+**REPERTOIRES** — ceux ou vivaient les bancs que je venais de toucher — et j'appelais ca
+une « passe large ». Le rayon correct d'un lot dont l'unique source est lue **comme du
+texte** se derive :
+
+    grep -rln "legacy/App.jsx" --include="*.test.js" --include="*.test.jsx" --include="*.test.mjs" src/ scripts/
+      → 343 fichiers de banc LISENT src/legacy/App.jsx
+
+| | |
+|---|---|
+| bancs qui lisent `App.jsx` | **343** |
+| joues avant cette passe | **108** |
+| **jamais joues** | **235** |
+
+La cause est celle que L09 a nommee pour son propre lot : **rayon choisi par intuition de
+voisinage au lieu d'etre derive des imports.** Chez moi c'etait pire, parce que mon lot n'a
+qu'UN fichier source : le rayon derive n'est pas un raffinement, **c'est la seule
+definition correcte.** Et j'avais ecrit, une heure avant de le mesurer, « il n'y a plus une
+seule mesure de chez moi qui attende d'etre dite » — vrai pour les mesures **prises**, et
+c'est exactement le genre de phrase que cette journee a appris a ne pas croire.
+
+**Resultat de la passe des 343 : `2 fichiers / 8 cas` rouges sur `4930`. Les deux sont a
+moi, et aucun n'est un defaut du code.**
+
+### ① `agenten-widerlegt-r08-kopie-und-kasten-tuer` — 7 cas : le banc EXECUTE mon code, et il manquait deux noms
+
+Ce banc ne lit pas mon fichier, **il l'execute** : il prend la source de `copyWeek` et de
+`dupB` **verbatim** et l'evalue avec un `new Function(...deps)`. Deux identifiants que j'ai
+introduits n'etaient pas dans son `deps` :
+
+| identifiant | d'ou il vient chez moi | ce que le banc voyait |
+|---|---|---|
+| `kopierRef` | la **garde d'idempotence** de `copyWeek` (`App.jsx:2729`) — un second passage sur le meme `tag` ne re-persiste pas | `ReferenceError: kopierRef is not defined` × 6 |
+| `wi` | la **cascade de reindexation** de `dupB` (`App.jsx:8585`), tache tranchee par la fenetre | `ReferenceError: wi is not defined` **avale par le `catch` du semis** — le banc n'en voyait que la consequence : « le LN du voisin a SUIVI son Kasten » rendait `undefined` |
+
+**Le second est le plus instructif de la journee** : l'erreur etait **invisible**. Le
+`catch` du semis l'avalait, le banc rougissait sur une **consequence** (un LN qui ne suit
+pas), et le motif etait introuvable depuis le message. Un rouge dont la cause est masquee
+par un filet que j'ai moi-meme pose ailleurs.
+
+**Le remede est celui que le banc documente lui-meme, trois fois, dans ses propres
+commentaires** : « les deux portes de production sont injectees telles quelles, **sinon la
+source levait “is not defined”** ». J'ai donc injecte les deux, avec leur motif :
+`kopierRef: { current: null }` — la vraie forme d'un `useRef(null)`, **neuf a chaque
+`bank()`**, puisque chaque cas copie une fois et que la garde ne doit rien retenir du cas
+precedent — et `wi: 0`, puisque le banc ne monte qu'**une** semaine. **Rien n'est
+affaibli : on donne au contexte synthetique ce que le contexte reel a.** **15 / 15 vert**,
+et **vert sur la base aussi** (deux noms inutilises n'y changent rien).
+
+### ② `c5-die-kette-der-integration` — 1 cas : L'ANCRE GARDAIT LA FAUTE QUE SON TITRE INTERDIT
+
+C'est le cas le plus net de la famille du jour, et il est pire que les autres.
+
+· **Titre du cas** : « le compteur de menu ne compte pas **ZERO** sur une lecture non
+  faite ». **Titre du describe** : « un inconnu n'est jamais montre comme un fait ».
+· **Son commentaire** : « un `|| []` ici aurait peint un menu calme sur une lecture qui n'a
+  pas eu lieu ».
+· **Son ancre** : `/dokBadgeQ\.data===undefined\?0/`.
+
+**Ce `0` EST un menu calme sur une lecture qui n'a pas eu lieu.** Le `|| []` que le
+commentaire interdit et le `?0` que l'ancre exige peignent la meme chose par le meme
+chemin. **L'ancre gardait donc la faute qu'elle nommait, et elle etait verte dessus.**
+
+Chez moi, la lecture non faite rend **`undefined`**, et `fileZaehler` met
+`f.postfach = null` tant que la liste n'est pas lue (`App.jsx:4409`, `:4603`) : l'ecran
+**n'affiche rien** au lieu d'un zero rassurant. **Temoin retourne par derivation** — on
+capture la branche « non lue » et on exige qu'elle **ne rende pas un nombre**, puis on
+verifie que l'inconnu **voyage jusqu'au menu** au lieu de s'arreter a la ligne.
+
+**Dents mesurees : la derivation est ROUGE SUR LA BASE**, avec le bon motif — « une lecture
+non faite est rendue comme un NOMBRE : expected '0' not to match /^\d+$/ ». **L'ancienne
+ancre ne pouvait pas rougir la ; la nouvelle y rougit.**
+
+### LA RE-PASSE, APRES LES DEUX CORRECTIFS : **343 / 343 fichiers, 4930 / 4930 cas, ZERO ROUGE**
+
+Je m'etais interdit d'ecrire « tout vert » avant d'avoir la mesure. **Elle est tombee :**
+
+    npx vitest run <les 343 lecteurs de legacy/App.jsx> --maxWorkers=2
+      Test Files  343 passed (343)
+      Tests      4930 passed (4930)
+
+**C'est le premier chiffre de mon lot qui couvre tout ce qui lit mon fichier.** Les trois
+mesures que j'avais donnees avant lui — 49 fichiers / 400 cas du lot, 53 de la famille
+`b3`, 264 fichiers / 3817 cas de « la passe large » — restent vraies **pour ce qu'elles
+mesuraient**, et aucune ne repondait a la question « mes 320 lignes ont-elles casse
+quelque chose ». **Celle-ci y repond.**
+
+### Ce que cette passe change dans ma facon de rendre
+
+Le rayon d'un lot **se derive de ce qui lit son code**, jamais du voisinage de ses
+fichiers. Pour un lot dont la source est lue comme du texte, la commande est au-dessus et
+elle prend trois secondes. **Je l'ai apprise d'un message de la coordination marque « pour
+information, je ne te le demande pas »** — comme l'ouverture du second fichier `b3`. Les
+deux plus grosses corrections de ma journee viennent de la, et ca vaut d'etre ecrit.
+
+---
+
+## LA FUSION AVEC LA TETE DU TRAIN 1 — UN CONFLIT, ET UN ROUGE QUE PERSONNE NE VOIT ENCORE (16.10)
+
+**Je n'ai rien fusionne et rien pousse en dehors de ma branche.** Ce qui suit est
+une MESURE faite dans un arbre jetable
+(`git worktree add --detach … origin/bugs947/integration` puis `git merge` de ma
+tete), parce que j'ai dit que je rapporterais tout rouge « avec sa cause ET sa
+course ». La decision sur chacun des deux points appartient a la fenetre.
+
+### Le compte exact, et il corrige ce que j'ai dit plus tot
+
+J'ai ecrit plus tot « zero fichier non-docs dehors », puis « douze », puis
+« un troisieme banc hors perimetre », et le rapport portait « 18 ». Les quatre
+etaient faux. Mesure :
+
+```
+git diff --name-only origin/bugs947/base...HEAD \
+  | grep -v -e '^src/legacy/App.jsx$' -e '^src/lib/bugs947/' \
+            -e '^src/__tests__/bugs947/l01/' -e '^docs/'
+```
+
+→ et le filtre ci-dessus est lui-meme fautif : il ote `^src/lib/`, qui contient
+sept bancs. Le compte exact, filtre sur les seuls fichiers NEUFS de
+`src/lib/bugs947/`, est **vingt-trois** fichiers de banc hors
+`src/legacy/App.jsx`. De ces vingt-trois, **quatre** divergent encore de la tete fusionnee `bb0d0ef3e`, parce que
+les deux cotes les ont touches : `s19`, `r08`, `ln-akzeptanz`, `c5`. Un seul est
+en **conflit** textuel (`c5`) ; les trois autres fusionnent proprement — et c'est
+precisement le danger du second point.
+
+### 1. `c5-die-kette-der-integration.test.js` — le conflit, et la resolution OFFERTE
+
+`git merge-tree origin/bugs947/integration origin/bugs947/l01-legacy-appjsx` ne
+rapporte qu'un conflit, celui-la. Les deux cotes ont repare le meme cas
+(« le compteur de menu ne compte pas ZERO sur une lecture non faite ») au meme
+endroit, et **chaque commentaire porte la moitie du diagnostic** :
+
+- la sienne : le canal « pas mesure » de `menueZaehler` est la clef a `null`,
+  rendre `undefined` seul ne suffisait pas ;
+- la mienne : l'ancre d'avant epinglait `dokBadgeQ.data===undefined?0`, et ce `0`
+  est exactement ce que le TITRE du cas interdit — elle gardait la faute qu'elle
+  nommait, et elle etait VERTE dessus sur la base, depuis toujours.
+
+Ma branche porte desormais (`24185ce13`) une version qui garde **les deux**, et
+dont la forme reste une CAPTURE et non deux litteraux (`?void 0` ferait tomber un
+litteral et passerait ici). Dents : **ROUGE sur la base `e551f9635`**, 1/31, motif
+« une lecture non faite est rendue comme un NOMBRE », recu `"0"` ; **VERT 31/31**
+sur ma branche ; `eslint` 0. **Ce n'est pas une decision, c'est une offre** : si la
+fenetre garde sa forme a litteraux, le commit se jette sans rien perdre —
+`App.jsx` n'est pas touche.
+
+### 2. `agenten-widerlegt-r08-kopie-und-kasten-tuer.test.js` — LE ROUGE QUE LA FUSION FABRIQUE EN SILENCE
+
+Celui-la n'est **pas** en conflit : `git` le fusionne tout seul, sans rien dire.
+Et le resultat est casse. Mesure, dans l'arbre fusionne :
+
+```
+npx eslint …/agenten-widerlegt-r08-…test.js
+  206:7  error  Duplicate key 'kopierRef'  no-dupe-keys
+  375:7  error  Duplicate key 'wi'         no-dupe-keys
+npx vitest run …/agenten-widerlegt-r08-…test.js
+  × CE QUE LA GARDE NEUVE TIENT — l'updateur rejoue ne persiste … QU'UNE copie
+  AssertionError: et la garde retient le tag qu'elle vient de copier:
+    expected null to be '31.08-06.09.26'
+```
+
+**La cause**, et elle est a moitie la mienne : nous avons chacun injecte la
+dependance que le code de production reclamait, elle en DECLARANT
+`const kopierRef = { current: null }` puis en l'exposant (`return {… kopierRef}`),
+moi en posant une cle litterale `kopierRef: { current: null }` dans le meme objet.
+Apres fusion l'objet porte **deux cles du meme nom** : en JavaScript la seconde
+gagne, donc la production ecrit dans un objet que **personne ne relit**, et son
+cas a elle lit le premier, reste a `null`. Rien n'est casse dans `App.jsx` — c'est
+un artefact de fusion pur, invisible au `merge-tree`, et il ne se voit qu'en
+jouant l'arbre fusionne. Idem pour `wi: 0`, injecte des deux cotes avec la MEME
+valeur : inoffensif a l'execution, mais `eslint` est rouge sur ce fichier.
+(Precision que je dois a la mesure de la section suivante : le lint du train est
+DEJA rouge sans ca, pour vingt erreurs qui ne sont a personne de nous. Ce que la
+fusion ajoute, ce sont deux erreurs de plus **dans un fichier qui etait propre**
+— et un cas faux-rouge, ce que les vingt autres ne font pas.)
+
+**La course**, verifiee : retirer MA cle en double des deux endroits, et garder sa
+declaration a elle. Chaque moitie de diagnostic est conservee — son commentaire
+reste mot pour mot, et la moitie que je portais (l'ADRESSE de la garde,
+`App.jsx l.2729` pour `kopierRef`, `App.jsx l.8585` pour le site d'appel de
+`nachDuplikationReindexieren({weekTag,wi,speicher},bi)`) descend en une clause
+dans le sien. Resultat mesure dans l'arbre fusionne : **`eslint` 0** et
+**16/16 vert**.
+
+Et le cas a bien des DENTS apres la resolution, ce qui n'allait pas de soi : avec
+la garde rendue morte dans l'arbre fusionne
+(`kopierRef.current=tag` → `kopierRef.current=null`, le marqueur reste donc le
+`skipIf` ne saute pas), il rougit sur le bon motif —
+« UNE seule ecriture persistee, pas deux : expected [ …(2) ] to have a length of
+1 but got 2 ». La mutation a ete retiree apres mesure.
+
+Le fichier resolu, joue et vert, est consigne tel quel a
+`/tmp/claude-0/-home-user-josan-app/76038150-cd54-5864-8a4a-a3c3eb35035c/scratchpad/r08-resolu.test.js`.
+**Je ne l'ai pas pousse** : sur ma branche seule, retirer mon injection rend les
+six cas de ce `describe` rouges, puisque la declaration qui la remplace est dans
+sa moitie a elle. La resolution n'existe que DANS la fusion, et la fusion n'est
+pas a moi.
+
+### 3. Les deux autres divergences, mesurees aussi — et celles-la vont bien
+
+`s19` et `ln-akzeptanz` fusionnent sans conflit **et** sans degat : dans l'arbre
+fusionne, les quatre fichiers divergents jouent **73 cas + 16 = vert**, et
+`eslint` sur les quatre rend **0** une fois `r08` resolu. Je le dis parce que
+c'est une mesure et non une esperance : avant la resolution, le meme `eslint`
+rendait 1 avec deux `no-dupe-keys`, et le meme `vitest` rendait 1 rouge sur 74.
+
+### Le rayon derive, rejoue APRES la resolution de c5
+
+Parce que j'ai dit que je rapporterais tout rouge de ce rayon « avec sa cause ET
+sa course », et qu'une edition de banc ne se declare pas sans etre rejouee :
+
+```
+npx vitest run $(tr '\n' ' ' < rayon-reel.txt) --maxWorkers=1
+  Test Files  343 passed (343)
+       Tests  4930 passed (4930)
+    Duration  475.78s
+```
+
+**343/343 fichiers, 4930/4930 cas, zero rouge.** Le compte de cas est identique a
+celui d'avant l'edition (4930), ce qui est le resultat attendu et non une
+coincidence : `c5` passe de 31 cas a 31 cas — j'ai remplace la forme d'un cas, je
+n'en ai ni ajoute ni retire.
+
+### `npm run lint` N'EST PAS A ZERO, ET IL NE L'ETAIT PAS AVANT MOI — je corrige ma propre formule
+
+J'ai ecrit « lint zero » plusieurs fois. Le rapport, lui, a toujours porte la
+commande exacte que j'avais jouee (`npx eslint src/legacy/App.jsx src/lib/bugs947
+src/__tests__/bugs947/l01`, plus bas), et celle-la rend bien **0**. Mais
+`npm run lint`, c'est `eslint .` sur TOUT le depot, et je ne l'avais pas joue en
+entier. Je l'ai joue. Il rend **exit 1** :
+
+```
+npx eslint .      # sur ma tete 32f8e1185
+  ✖ 23 problems (20 errors, 3 warnings)
+```
+
+Et la question qui compte n'est pas le chiffre, c'est **a qui il est**. Mesure, et
+non supposition — le meme `eslint .` joue dans l'arbre de travail sur la base
+intacte `e551f9635` :
+
+```
+npx eslint .      # sur origin/bugs947/base
+  ✖ 23 problems (20 errors, 3 warnings)
+diff <(lint sur la base) <(lint sur ma tete)
+  → une seule ligne de difference, et c'est le CHEMIN dans la note de Babel
+    sur la taille d'App.jsx. Les 20 erreurs et les 3 avertissements sont
+    IDENTIQUES MOT POUR MOT.
+```
+
+Croisement des fichiers, pour ne pas m'en remettre a la lecture :
+
+```
+comm -12 <(les 16 fichiers lint-rouges) <(les fichiers de mon diff)
+  → vide
+```
+
+**Aucun des seize fichiers lint-rouges n'est touche par mon lot.** Les vingt
+erreurs sont d'avant la campagne : six `no-unused-vars`, cinq `no-undef` sur
+`process` dans des bancs, un `no-control-regex`, et huit
+`Cannot call impure function during render` dans quatre composants
+(`UnbestaetigtBoard.jsx`, `StellungnahmeBereich.jsx`, `VerwaltungBereich.jsx`,
+`Zeiterfassung.jsx`) — ces huit-la ne sont pas du style, c'est la regle React qui
+dit qu'un rendu appelle une fonction impure, et aucun lot de BUGS-947 ne les
+porte dans son perimetre.
+
+Donc, dit proprement : **le lot L01 rend `eslint` 0 sur tout ce qu'il touche, et
+il n'ajoute aucune erreur de lint ; il ne rend pas `npm run lint` vert, parce que
+`npm run lint` etait deja rouge avant lui, a l'identique.**
+
+### ET LA PHRASE QUE J'AVAIS MISE ICI ETAIT FAUSSE — je la retire et je dis pourquoi
+
+J'avais ecrit, a cette place : « si la condition de fin de la campagne est "lint
+zero" au sens de `npm run lint`, alors elle n'est tenable par AUCUN lot sans un
+travail hors perimetre sur ces seize fichiers », et j'avais appele ces vingt
+erreurs « une dette de maison anterieure a la campagne ». **La premiere moitie est
+fausse, et la seconde est vraie de la dette mais fausse de son sort.** Mesure :
+
+```
+npm run lint   (= eslint .)
+  base e551f9635                                exit 1    20 erreurs + 3 avertissements
+  ma tete 007db762b                             exit 1    les memes, identiques
+  origin/bugs947/integration                    EXIT 0    zero, zero
+  fusion integration + ma tete (c5, r08 resolus) EXIT 0
+```
+
+**La condition est non seulement tenable : elle est DEJA TENUE sur la tete du
+train.** La campagne a paye cette dette. Et les huit
+`Cannot call impure function during render` que j'avais attribues a « quatre
+composants dans aucun perimetre de lot » sont **fermes, les quatre, le 16.10
+entre 01:51 et 05:06** :
+
+| Fichier | Commit | Heure |
+|---|---|---|
+| `src/modules/notation/components/StellungnahmeBereich.jsx` | `c1652930e` | 16.10 01:51 |
+| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | `929520ba5` | 16.10 01:56 |
+| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | `f2b360ee7` | 16.10 03:52 |
+| `src/modules/zeitbefund/components/Zeiterfassung.jsx` | `ef3a1796d` | 16.10 05:06 |
+
+**L'idiome, nomme pour que personne ne le re-derive** : la frappe de la clef
+d'idempotence **sort du corps du composant et monte au MODULE**. Mot pour mot dans
+`StellungnahmeBereich.jsx` : « Au MODULE : le corps d'un composant ne doit rien
+tirer d'impur (`react-hooks/purity`), et cette frappe n'a jamais eu lieu pendant
+un rendu de toute facon », puis
+`const neueObjRufKlef = () => "r-" + Math.random()… + Date.now()…`. Les huit
+erreurs etaient **le meme idiome a huit endroits**.
+
+**Comment je me suis trompe, parce que c'est la lecon et pas l'erreur** : j'ai
+joue `eslint .` sur la base et sur ma branche, les deux identiques, et j'ai
+generalise a toute la maison **sans jouer la tete du train**. C'est exactement la
+faute que je passe la journee a nommer ailleurs — **un chiffre vrai sous un
+perimetre que je n'ai pas dit.** Un `eslint .` de plus, sur un troisieme arbre,
+suffisait.
+
+### Ce que je demande, et ce que je ne demande pas
+
+Rien de tout ceci n'est a moi a trancher. Les deux seules choses utiles :
+1. `c5` — prendre ma version, la sienne, ou un melange ; le conflit doit etre
+   resolu a la main de toute facon ;
+2. `r08` — **celle-la n'a pas d'alerte**. Si personne ne la resout, le train part
+   avec un banc lint-rouge et un cas faux-rouge, et le motif affiche
+   (« expected null to be '31.08-06.09.26' ») envoie chercher un defaut dans
+   `App.jsx` qui n'existe pas.
+
+---
+
+## LE TROU DE MON RAYON DERIVE — LES ARPENTEURS, ET LE ROUGE QU'ILS CACHAIENT (16.10)
+
+Ce matin j'ai ecrit que le rayon d'un lot se **derive** de ce qui lit son code, et
+jamais du voisinage de repertoire. C'etait juste, et ma derivation etait
+**incomplete** — d'une facon que le chiffre « 343/343 » ne pouvait pas trahir,
+parce que le chiffre est exact pour ce qu'il mesure.
+
+### Comment je l'ai trouve
+
+Pas par une relecture de ma methode : en **verifiant une ligne d'un relais**. Un
+message de coordination mentionnait « la clef des Ist-Zeiten parle cinq langues ».
+Je suis alle voir si c'etait MA chaine — celle du `title=` que j'ai pose a
+`App.jsx:6462`. C'est la mienne. Et en mesurant, j'ai trouve ceci :
+
+```
+src/__tests__/i18n.coverage.test.js
+  sur la base e551f9635                                 VERT  10/10
+  sur ma tete 7a5305bcc                                 ROUGE  5 / 10  (un cas par langue)
+  sur la fusion f7d435573 + ma tete (c5 et r08 resolus) VERT  10/10
+```
+
+Motif : `Demo laden — bestehende Planung ersetzen?: expected { …(13105) } to have
+property "Demo laden — bestehende Planung ersetzen?"`.
+
+**Vert sur la base, rouge chez moi, vert a la fusion : c'est MON rouge, il est
+reel, et il se dissout a la fusion — mesure, pas espere.**
+
+### La cause, et pourquoi ce n'est pas reparable chez moi
+
+Mes six chaines allemandes neuves vivent dans `App.jsx`. Leur moitie
+**dictionnaire** vit dans `src/i18n.auto.js`, qui est **genere**
+(`scripts/complete-i18n.cjs`) et **hors de mon perimetre** — et la consigne
+m'interdit par ailleurs d'ajouter des cles i18n. Le banc, lui, exige que toute
+chaine visible soit traduite dans les cinq langues. Ma tete, **seule**, ne peut
+donc pas etre verte sur ce banc : la moitie qui le verdit n'est pas a moi.
+
+C'est la raison pour laquelle mon routage i18n etait la bonne reponse, et la
+mesure le confirme a posteriori : les six chaines sont **traduites dans les cinq
+langues** sur la tete d'integration (cinq par `183644205`, la sixieme par
+`f7d435573`), et la fusion rend 10/10.
+
+### Le trou, nomme pour que les autres lots ne le reproduisent pas
+
+`i18n.coverage.test.js` **ne cite pas** `legacy/App.jsx`. Il l'atteint en
+**arpentant les repertoires** (`fs.readdirSync`, l.109). Mon rayon etait derive
+d'un `grep -rln "legacy/App.jsx"` : **il ne peut pas, par construction, voir un
+instrument qui trouve mon fichier en marchant.** Un grep de SYMBOLES ne l'attrape
+pas davantage — ce banc ne nomme aucun symbole de mon lot.
+
+Mesure du trou :
+
+```
+grep -rlE "readdirSync|globSync|fast-glob|from \"glob\"|import\.meta\.glob" \
+  --include="*.test.js" --include="*.test.jsx" --include="*.test.mjs" src scripts
+  → 118 bancs arpentent les sources
+  dont 25 etaient deja dans mes 343 (ils citent aussi App.jsx)
+  → 93 etaient INVISIBLES a mon rayon cite
+```
+
+**Je les ai joues, tous les 93** :
+
+```
+npx vitest run $(les 93) --maxWorkers=1
+  Test Files  1 failed | 91 passed | 1 skipped (93)
+       Tests  5 failed | 1399 passed | 1 skipped (1405)
+    Duration  672.72s
+```
+
+Le seul fichier rouge est `i18n.coverage`, et ses cinq cas sont ceux ci-dessus. Le
+fichier saute est `src/__tests__/lauf4/banc-ankertabelle.test.js`, un
+`describe.skipIf(!AN)` avec `AN = process.env.K2_ANKER === "1"` : il saute **aussi
+sur la base**, mesure, donc il n'est pas a moi. Les quatre autres bancs de la
+famille i18n (`doublons`, `logik`, `material-antraege`, `i18n-tardif`) et
+`seiten-abdeckung` sont verts chez moi : 5 fichiers, 57 cas.
+
+### Ce que ca change pour la consigne de rayon du train 2
+
+La consigne qu'on m'a rapportee est « les deux greps, imports ET symboles,
+l'union ». **Il lui manque un troisieme terme : les arpenteurs** — et, je l'ai
+trouve apres, **un quatrieme : le parcours indirect**, qui a sa section juste
+en dessous. Ni un grep
+d'import ni un grep de symbole ne les trouve ; il faut les deriver d'un grep sur
+les OUTILS de lecture (`readdirSync`, `globSync`, `fast-glob`, `import.meta.glob`)
+et jouer l'union des trois. Chez moi, le troisieme terme vaut 93 fichiers et
+1405 cas — et il cachait le seul rouge reel de ma tete.
+
+### Et ce que ca change pour « cette tete est bonne a fondre »
+
+Dit d'abord trop etroitement, puis mesure : **ma tete, SEULE, est rouge sur deux
+choses** — `i18n.coverage` (5 cas) et `eslint .` (20 erreurs) — **et les deux
+viennent de moities qui ne sont pas dans mon perimetre et que la tete du train
+porte deja.** Fondue, elle est verte sur les deux : `eslint .` **exit 0** et
+`i18n.coverage` **10/10**, mesures sur la fusion avec `f7d435573`, `c5` et `r08`
+resolus.
+
+Donc la formule juste n'est pas « verte sauf condition » : **elle est verte a sa
+place, et rouge isolee pour des raisons qui sont le decoupage en lots, pas des
+defauts.** Un lot dont la moitie dictionnaire et la moitie composants vivent
+ailleurs ne peut pas etre vert seul, et ce n'est pas une dette : c'est la forme du
+decoupage.
+
+---
+
+## UN FICHIER SUIVI QU'UN BANC REECRIT, TROUVE DANS MON PROPRE `git status` (16.10)
+
+Hors perimetre, donne par courtoisie, et **borne** : ce n'est PAS la cause des
+cellules qui bougent, et je le prouve plutot que de le supposer.
+
+En nettoyant mon arbre apres avoir joue les 93 arpenteurs, `git status` portait une
+ligne que je n'avais pas ecrite :
+
+```
+ M src/diagnose/seiten-abdeckung.json      183 insertions(+), 183 deletions(-)
+```
+
+`src/__tests__/seiten-abdeckung.test.js` **reecrit un fichier suivi** quand on le
+joue. Trois mesures, et la troisieme est celle qui compte :
+
+1. **Ce n'est pas ma branche.** Joue dans l'arbre de travail sur la base intacte
+   `e551f9635`, le meme banc produit le meme fichier. Compares apres neutralisation
+   du seul `erzeugtAm` : **identiques**. Mon lot ne deplace rien dans ce registre.
+2. **Le fichier commis est perime, sur la base elle-meme.** Il dit avoir lu
+   `12 158 426` octets avec l'empreinte de lecteur `c987a29d`, genere le
+   `15.10 05:58`. Le rejeu lit `15 095 425` octets — **memes 21 fichiers, memes
+   6 774 lignes** — et rend l'empreinte `a51f7011`. La cause est datee : le
+   lecteur `scripts/v10/lauf4/register-spalten.mjs` a change le **15.10 a 10:18**
+   (`9b33cf28c`, « clef par empreinte de contenu, collision FORCEE, 28 -> 28 »),
+   **apres** la derniere ecriture du JSON (`c5dec37da`, 15.10 08:00). Personne ne
+   l'a regenere depuis.
+3. **Et ce changement de lecteur ne bouge AUCUN verdict.** Compare cellule par
+   cellule entre la version commise et le rejeu : **767 lignes des deux cotes,
+   zero clef en plus ou en moins, et ZERO cellule dont le `stand` change**, au
+   banc comme a l'ecran. Les sommes sont identiques au chiffre :
+   `banc {pass 250, fail 318, nichtGespielt 199}`, `ecran {pass 2, nichtGespielt 765}`,
+   `beideGruen 2`. Les 183 lignes qui changent sont du **detail de preuve**
+   (octets lus, empreinte, champs `beweis`), pas du jugement.
+
+### Et ils sont TROIS, pas un — mesure complete apres les deux rayons
+
+Jouer les deux rayons a reecrit **trois** fichiers suivis, pas un :
+
+| Fichier | Banc qui l'ecrit |
+|---|---|
+| `src/diagnose/seiten-abdeckung.json` | `src/__tests__/seiten-abdeckung.test.js` |
+| `src/diagnose/flex-zeilen.json` | `src/__tests__/flex-zeilen.sweep.test.js` |
+| `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` | `src/__tests__/v10.loi.test.js` |
+
+**Les trois sont reecrits a l'identique sur la base**, joues la-bas : meme fichier,
+meme contenu. `flex-zeilen.json` est identique au caractere hors horodatage. Et
+`WORTLAUT-ABDECKUNG.md` a **une seule cellule qui differe**, et c'est une bonne
+nouvelle plutot qu'une dette :
+
+```
+-  | 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 30 | — |
++  | 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 32 | — |
+```
+
+**La clause 249 de la maison est mieux couverte apres mon lot : 30 → 32.** Dit
+proprement, parce que les deux chiffres ne mesurent pas la meme chose : **32 est le
+compte de la TABLE**, par son propre detecteur ; mon compte independant de l'idiome
+`GeduldigesFeld` est **13 → 14 dans `App.jsx`** et **121 → 124 dans tout `src`**
+(les deux autres etant dans mes fichiers neufs). Je ne pretends pas que ce soit le
+meme nombre — je donne les deux avec leur source.
+
+**J'ai rendu les trois fichiers a leur etat commis** (`git checkout -- .`) : rien
+de tout ca n'est dans mes commits.
+
+Donc, dit pour que ca serve sans induire en erreur : il existe un mecanisme par
+lequel un fichier de registre suivi change **sans que personne l'ait voulu** — il
+suffit de jouer son banc, et il y en a au moins trois — et quelqu'un qui commiterait ce diff distraitement
+aurait l'air d'avoir deplace le registre. Mais **ce mecanisme-la n'a deplace
+aucune cellule**, mesure faite : ce n'est pas la piste des 47. Ce qu'il faudrait,
+et ce n'est pas a moi : regenerer et commiter le JSON une fois, pour que jouer le
+banc cesse de salir l'arbre de tout le monde.
+
+---
+
+## LE QUATRIEME TERME DU RAYON — LE PARCOURS INDIRECT, ET LE ROUGE QU'IL SORT (16.10)
+
+Le troisieme terme (les arpenteurs) cherche les bancs qui **arpentent eux-memes**.
+Il laisse passer le cas ou le banc n'arpente pas : **il importe un module qui
+arpente.** Mesure :
+
+```
+# modules NON-test qui arpentent les sources
+grep -rlE "readdirSync|globSync|fast-glob|import\.meta\.glob" \
+  --include="*.js" --include="*.mjs" --include="*.cjs" --include="*.jsx" src scripts \
+  | grep -vE "\.test\.|__tests__"                      → 85 modules
+
+# bancs qui importent l'un d'eux ET qui sont hors des 343 ET hors des 93
+                                                        → 67 fichiers
+```
+
+**Joues, les 67 :**
+
+```
+Test Files  1 failed | 65 passed | 1 skipped (67)
+     Tests  2 failed | 997 passed | 1 skipped (1000)
+```
+
+### Le filtre que L04 ajoute a ce terme, et ce qu'il coute chez moi : UN fichier
+
+L04 a mesure le meme terme chez lui et lui a ajoute un filtre que ma description ne
+portait pas : **il faut filtrer les arpenteurs sur CE QU'ILS BALAYENT.** Un banc
+qui n'importe qu'un arpenteur balayant `scripts/` n'a jamais vu mon fichier. Chez
+lui, sans ce filtre, 81 bancs neufs au lieu de 51 — **30 faux positifs**.
+
+Mesure chez moi, parce qu'une correction venue d'ailleurs se joue avant de
+s'accepter :
+
+```
+arpenteurs en tout                                         85
+  pouvant atteindre src/ (ou la racine, ou sans indice)     80
+  balayant SEULEMENT docs/ ou scripts/                       5
+
+mes 67
+  n'important QUE des arpenteurs incapables de voir src/     1
+  gardant au moins un arpenteur qui peut voir src/          66
+```
+
+**Un seul faux positif** : `src/__tests__/v10.be-passwort-ausnahme.test.js`, qui
+n'importe que `scripts/v10/oeil/vt2609-passwort-ausnahme.mjs`, lequel ne balaye que
+`scripts/`. Ma population aurait du etre **66**, pas 67. Le resultat ne bouge pas —
+jouer un banc de trop coute du temps, pas une conclusion — et le rouge trouve n'est
+pas touche.
+
+**Et voici ce que la comparaison de nos deux chiffres apprend aux autres lots, qui
+vaut mieux que le filtre tout seul : le rendement du filtre depend de la PROFONDEUR
+de la cible du lot.** Ma cible est `src/legacy/App.jsx`, sous `src`, que la plupart
+des arpenteurs balayent en entier : le filtre m'ote 1 sur 67. Sa cible est
+`src/lib`, un sous-arbre plus etroit : il lui ote 30 sur 81. **Un lot dont les
+fichiers sont dans une racine largement balayee n'a presque rien a gagner a ce
+filtre ; un lot dont la cible est un sous-arbre etroit a tout a y gagner.** C'est
+la question a se poser avant de le poser.
+
+**Et la limite de ma propre mesure, dite** : mon classement garde par prudence les
+arpenteurs **sans aucun litteral de chemin** et ceux qui balayent la racine. Mes
+**5** sont donc un **plancher** : une lecture plus serree de chaque module pourrait
+en trouver davantage. Je donne le chiffre avec son critere, pas a la place.
+
+### Le rouge, et il est a moi
+
+`src/__tests__/lauf4/liens.test.js`, cas ⑦ et ⑪, **meme cause unique** :
+
+```
+AssertionError: registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs
+  + "backup.dashboardsZuruecksetzen>kv:state:msgs : la ligne src/legacy/App.jsx:12707 ne lit pas"
+```
+
+**Ce que j'ai fait, et c'est correct** : `App.jsx:12777` portait
+`setMsgs([...(msgs||[]),...add]);` — la lecture d'un `msgs` **de fermeture**, c'est
+a dire perime, exactement la faute que les onze enveloppes de setter corrigent. Je
+l'ai remplacee par `setMsgs(p=>[...(p||[]),...add]);`. Le `msgs` du composant
+devenait **inutilise** — verifie sur tout le corps, lignes **12707 a 13067, zero
+occurrence** — donc je l'ai ote de la signature, ligne **12707**.
+
+**Ce que ca casse, et ce n'est pas le code** : le registre des liens
+(`docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json`) **citait la ligne 12707 comme
+le lecteur de `kv:state:msgs`**. Elle ne le lit plus. Le code est juste ; **c'est
+la citation qui est perimee** — et c'est precisement le risque que la regle du lot
+nomme (« 27 222 citations `App.jsx:<n>` »). J'ai tenu le COMPTE de lignes
+invariant, donc aucune citation n'a GLISSE ; mais une citation peut aussi mourir
+**sur place**, quand la ligne citee cesse de porter ce pour quoi elle etait citee.
+**C'est une seconde facon de casser une citation, et je ne l'avais pas nommee.**
+
+### Les trois arbres, parce qu'un rouge sans sa course n'est pas un rouge
+
+```
+base e551f9635                                   VERT  11/11
+ma tete 48f8833be                                ROUGE  2 / 11
+fusion f7d435573 + ma tete (c5, r08 resolus)     VERT  11/11
+```
+
+**Vert a la fusion**, et pour une raison mesuree et non esperee :
+`LIENS-LAUF-4.json` sur `origin/bugs947/integration` **ne cite plus
+`App.jsx:12707`** (`git show origin/bugs947/integration:<le registre> | grep -o
+"App.jsx:12707"` → rien). Le registre a deja ete regenere en amont apres une
+premiere fonte de mon code.
+
+### NON FAIT, avec ses coordonnees et son remede
+
+Le banc dit lui-meme quoi faire : **`node scripts/v10/lauf4/liens.mjs`**. C'est un
+script **qui ecrit**, et les interdits de mon lot le nomment (« les scripts qui
+ecrivent ou remettent a zero »). **Je ne le lance pas.** Coordonnees exactes, pour
+qui a le droit :
+
+| Quoi | Ou |
+|---|---|
+| le lien perime | `backup.dashboardsZuruecksetzen>kv:state:msgs` |
+| la ligne qu'il cite | `src/legacy/App.jsx:12707` (signature de `WhatsAppExport`) |
+| ce qui a change | le prop `msgs` est ote, devenu inutilise par le passage de `setMsgs(...)` a `setMsgs(p=>...)` a la l.12777 |
+| le remede | `node scripts/v10/lauf4/liens.mjs`, qui reecrit `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` |
+| deja fait en amont ? | **oui**, le registre de `origin/bugs947/integration` ne cite plus cette ligne |
+
+### Et `gate-sweep.test.js`, puisqu'il m'a ete signe
+
+Il m'a ete rapporte que « `gate-sweep.test.js` n'etant pas dans tes 343, tes 4930
+ne dependent pas de l'ordre du registre ». La premiere moitie est exacte — il ne
+cite pas `legacy/App.jsx`. La seconde ne s'en deduit pas : il **importe**
+`gate-sweep.mjs`, `register-spalten.mjs` et `g8-bildschirm-je-tuer.mjs`, qui
+arpentent. Il est donc dans ce quatrieme terme. **Mesure : il est VERT sur ma
+tete.** La conclusion tient donc — mais elle tient maintenant pour une raison
+jouee, et plus par une non-citation.
+
+---
+
+## LE DEFAUT DES TOASTS, REFUTE DANS `App.jsx` PAR ENUMERATION COMPLETE (16.10)
+
+Un relais m'a apporte un defaut qui **nomme deux lignes de mon fichier** :
+`TOAST_MS={ok:2600,warn:7000,err:9000}` a `App.jsx:3734` et
+`TOAST_MS[type]||TOAST_MS.ok` a `:1211`, avec cette consequence : « **un export
+echoue disparaissait comme une confirmation** », 2 600 ms au lieu de 9 000, et dans
+la couleur neutre de la coque au lieu du rouge.
+
+**Verifie a la source. La mecanique est entiere et juste, et le defaut ne se
+reproduit pas dans `App.jsx`.**
+
+### La mecanique, les trois lignes
+
+```
+App.jsx:3734   export const TOAST_MS={ok:2600,warn:7000,err:9000};
+App.jsx:1211   setTimeout(…,TOAST_MS[type]||TOAST_MS.ok);
+App.jsx:3326   <div className={"toast "+t.type} data-typ={t.type}>
+styles.js:173  .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+```
+
+Un toast de type `err` prend donc **9 000 ms** et **le rouge**. Le `||TOAST_MS.ok`
+n'est pas un defaut : c'est le repli d'un appel **sans type**, et un appel sans
+type est une confirmation.
+
+### L'enumeration, parce qu'un refus doit porter sa mesure
+
+J'ai compte **tous** les appels `toast(` de `App.jsx`, en lisant les arguments par
+comptage de parentheses et non par une regex a vue :
+
+```
+appels avec un 2e argument (donc un type)        243
+appels sans 2e argument (donc "ok", 2 600 ms)    110
+                                          total  353
+```
+
+Puis j'ai sorti **tous** ceux dont le texte parle d'un echec, d'un refus ou d'un
+non-enregistrement, avec leur type. **Les 62 sont typees : `err` ou `warn`. Aucune
+n'est sans type.** Y compris le cas exact que le relais nomme :
+
+```
+App.jsx:825    "Export fehlgeschlagen: "+e.message,"err"        → 9 000 ms, rouge
+```
+
+Et les quatre appels **sans type** dont le texte contient le mot « Export » sont
+**des reussites** : `"Excel exportiert"` (:3311), `"Lohn-CSV exportiert"` (:16446),
+`"DATEV-Export erstellt"` (:16497), `"CSV exportiert"` (:17161). **2 600 ms et fond
+neutre pour une confirmation : c'est ce qu'on veut.**
+
+Les trois seuls appels sans type dont le TEXTE contient un mot negatif sont, eux
+aussi, **des confirmations d'un geste voulu** — `"Status gesetzt: fehlt"` (:14458),
+`"Abgelehnt — Uploader informiert"` (:14503), et `"✓ Abgelehnt — die
+Einsatzplanung wurde informiert"` (:19839, qui porte un ✓). **Un refus enregistre
+est une reussite ; c'est l'enregistrement qu'on confirme, pas le refus.**
+
+### Le seul endroit discutable, dit plutot que tu, et il est delibere
+
+Deux sites rendent un non-enregistrement en `warn` (7 s, ambre) plutot qu'en `err` :
+
+```
+App.jsx:7699   .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+App.jsx:11305  .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+App.jsx:11307  .catch(err=>{…toast(tt("Die Auswahl wurde nicht gespeichert")+": "+…,"err");});
+```
+
+La regle est **lisible et constante** : une ecriture **refusee** (`!r.ok`) rend
+`warn`, une exception **levee** rend `err`, avec son message. Ce n'est pas un
+oubli, c'est une distinction — et 7 s en ambre n'est pas « disparaitre comme une
+confirmation ».
+
+### Deux choses de plus, mesurees apres coup, et l'une renforce le rejet
+
+**① Le type par DEFAUT, que je n'avais pas donne et qui rend le repli doublement
+inutile.** `App.jsx:1209` :
+
+```
+const toast=useCallback((msg,type="ok")=>{const id=uid();
+```
+
+**Le parametre a une valeur par defaut.** Un appel sans type entre donc avec
+`type="ok"` **des la porte** : la classe posee a `:3326` est toujours
+`"toast ok"`, **jamais `"toast undefined"`** (et `.undefined` n'est style nulle
+part : 0 occurrence dans `src/styles.js`). Le `||TOAST_MS.ok` de `:1211` est une
+**seconde bretelle sur le meme pantalon** — il ne peut servir que si quelqu'un
+passe une chaine inconnue. Donc le « defaut » qu'on m'a apporte n'est pas seulement
+absent des appels : il est **impossible par construction a l'entree**.
+
+**② Une correction a l'enumeration des blocs `.toast` qu'on m'a relayee.** Il m'a
+ete rapporte « trois blocs » dans `src/styles.js`, dont le troisieme (l.7276) sans
+`background`. **Il y en a QUATRE**, et le quatrieme manquait au compte :
+
+```
+172   .toast{background:${C.shell};…}                  ← pose un fond
+1307  .toast{background:rgba(19,26,38,.92);…}          ← pose un fond
+5505  .toast{width:100%;text-align:center}             ← DANS UN @media, oublie du compte
+7276  .toast{border-radius;box-shadow;animation-…}     ← verifie jusqu'a son '}' : aucun fond
+173   .toast.warn{…}  .toast.err{background:${C.red}}  ← specificite 0,2,0
+```
+
+**La conclusion relayee survit** : `5505` et `7276` ne posent aucun fond, donc a
+specificite egale (0,1,0) l'ordre tranche entre `172` et `1307` et le fond d'un
+toast sans type est bien `rgba(19,26,38,.92)` ; et **rien apres `173` n'egale ni ne
+depasse 0,2,0, donc le rouge de `.toast.err` tient** — mesure, et c'est ce qui
+compte pour mon rejet. Mais l'avertissement doit se lire « **un CINQUIEME bloc qui
+poserait un fond changerait le resultat** », et un bloc dans un `@media` ne
+s'ordonne de toute facon pas par simple position de source.
+
+### ③ Et ce que ma l.1209 fait au defaut des AUTRES, verifie avant de le laisser circuler
+
+On m'a relaye, comme un mecanisme tire de ma ligne et porte a six lots, que les
+onze sites des trois modules « n'etaient pas sans type : ils ENTRAIENT COMME UN
+SUCCES ». **L'inference est juste, et je l'ai mesuree plutot que de la laisser
+tenir sur un raisonnement, parce qu'elle sort de mon fichier :**
+
+```
+definitions de `toast` dans App.jsx                     1   (la l.1209, et aucune autre)
+definitions de `toast` dans lohn / statistik / unterkunft  0 / 0 / 0
+sites `toast={toast}` dans App.jsx                      40
+sites `toast={props.toast}` dans App.jsx                34
+.toast.ok dans src/styles.js                             0
+```
+
+**Il n'existe qu'UNE fonction `toast` dans toute la maison** ; les trois modules
+n'en definissent aucune et la recoivent en prop. Donc un appel sans type **depuis
+un module** passe par `(msg,type="ok")` et ressort **type `ok`** : 2 600 ms. Et
+comme `.toast.ok` n'est style nulle part, un `ok` retombe sur le fond de base
+`.toast` — **celui d'une confirmation**.
+
+**La severite des onze est donc pire que « disparait trop vite » : un refus avait
+la duree ET la couleur d'une confirmation**, et les deux par la meme ligne, la
+mienne. Mon rejet pour `App.jsx` et leur mesure pour les trois modules se touchent
+exactement la : **la ligne 1209 est ce qui rend mon fichier sain — tous ses appels
+d'echec sont types — et ce qui rendait les leurs trompeurs.** Le correctif de L12
+et L13 est inchange ; c'est sa description qui gagne son mecanisme.
+
+### Ce que je NE dis pas
+
+**Je n'ai mesure que `App.jsx`.** Si un autre module enveloppe `toast` et perd le
+type en route, le defaut y est peut-etre reel — ce n'est pas mon perimetre et je ne
+l'ai pas joue. Ce que je signe : **dans `App.jsx`, les 353 appels sont enumeres, et
+aucune annonce d'echec n'est sans type.** Le defaut, pour cette partie, est
+**REJETE avec son motif**, et le motif est un compte complet et non une lecture.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
@@ -755,7 +1579,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 | `src/__tests__/agenten-r22-…:66` | tranche `upd` par son ancienne signature non-async | j'ai prouve que le corps porte toujours `mitarbeiter_geaendert`, `logEreignis`, `adresseAktualisieren`, `schreibFehlerText` |
 | `src/__tests__/bugs947/l16/l16-vivants.test.js:274` | a retirer ou inverser | garde le defaut que je viens de reparer |
 | `src/lib/format.js` | `parseHM` : la regex accepte `25:99` et `08:00xyz` | la vraie borne est dans `src/lib/bugs947/zeit.js` (`istHM`), que `App.jsx` appelle desormais ; la fonction partagee reste a corriger chez elle |
-| `src/i18n.js` (lot L02) | une cle neuve : `"Der Plan hat sich geändert — bitte erneut versuchen."` | je n'ajoute aucune cle i18n (consigne) ; `tt()` retombe sur sa cle, donc le texte s'affiche en allemand en attendant |
+| ~~`src/i18n.js` (lot L02)~~ → **`src/i18n.auto.js`** | **PLUS RIEN A ROUTER — FAIT** : `"Der Plan hat sich geändert — bitte erneut versuchen."` est traduite **dans les cinq langues** depuis `183644205` (« L arbre fondu des seize, ses generateurs rejoues et ses dettes payees »). **Et j'avais nomme le mauvais fichier** : les traductions ne vivent pas dans `src/i18n.js`, qui le dit lui-meme a sa l.2713 (« Les cinq traductions vivent dans `i18n.auto.js`, PAS ici »), mais dans `src/i18n.auto.js`, genere par `scripts/complete-i18n.cjs` | mesure : `grep -cF '"<la chaine>":'` dans `origin/bugs947/integration:src/i18n.auto.js` → **5** |
 | `src/modules/material/hooks.js:56`, `src/modules/material/repository.js:2275` | **a verifier par L06 seulement si** sa garde lit le role en 2e argument | les deux relais ne passent que le premier argument (section 1) |
 | `src/lib/dates.js:59` (L04) | `revDate` : lire un `AAAA-MM-JJ` comme un jour **LOCAL** | minuit UTC fait glisser la date d'un jour a l'ouest de l'UTC (defaut 44). La regle est ecrite et jouee dans `src/lib/bugs947/wochenGeld.js` (`tagVon`) : elle peut y etre remontee telle quelle |
 | `src/lib/lohn.js:752` (L03) | `||` → `??` sur `istToleranz` et `urlaubTage` | un 0 voulu est remplace par le defaut (A.2/L192-193) |
@@ -763,7 +1587,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 | `src/lib/woche.js:1250` + `src/lib/plan*` (L04) | la clef des Hinweise doit cesser d'etre `${wi}_${bi}` | defaut 5 / X5 : un cote seul perd les notes deja ecrites ; il faut une migration |
 | `src/components/MaSearch.jsx` | ajouter `weekTag: w.tag` (4e site du repli `z.wi`) **et** corriger `e.tag*86400000` l.46 | le 4e site du defaut ne peut etre repare que la ; l'arithmetique en millisecondes casse au changement d'heure |
 | `src/lib/__tests__/b3-qualis-ungelesen-garde.test.js` | l'entree `ecrivain-racine` epingle `nachher` | ancre de texte sur une ligne corrigee |
-| `src/i18n.js` (lot L02) | **quatre textes allemands neufs** : « Demo laden — bestehende Planung ersetzen? », « Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten. », « Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben. », « OK, Demo laden » | je n'ajoute aucune cle i18n (consigne) ; `tt()` retombe sur sa cle, donc l'allemand s'affiche en attendant |
+| ~~`src/i18n.js` (lot L02)~~ → **`src/i18n.auto.js`** | **PLUS RIEN A ROUTER — FAIT, les quatre** : « Demo laden — bestehende Planung ersetzen? », « Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten. », « Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben. », « OK, Demo laden » — **les quatre dans les cinq langues**, depuis `183644205` | meme mesure, **5** pour chacune. Et une cinquieme que je n'avais jamais reclamee, « Monat abgeschlossen — keine Änderung möglich », etait **deja traduite sur la base** : elle n'a jamais eu besoin de routage |
 | la regle `seesAntrag` / `sees`, ecrite **deux fois** | de-dupliquer : une seule autorite | les deux copies divergeaient sur l'exclusion de `lohn` ; j'ai aligne le site de `App.jsx`, la de-duplication n'est pas dans mon perimetre |
 | `src/components/StammdatenZugriff.jsx` (**a creer**) | la section ZUGRIFF absente, et le PIN master fige a 2026 | T5 / X8 : une section ne tient pas sur une ligne. Dans un composant neuf, `App.jsx` ne porte qu'une ligne d'appel — un remplacement, pas une insertion |
 
@@ -1175,13 +1999,32 @@ ils partagent un site ou une racine.
 
 ```
 git fetch origin && git checkout bugs947/l01-legacy-appjsx && npm ci
-TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 48 fichiers, 390 verts
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 49 fichiers, 400 verts
 npx eslint src/legacy/App.jsx src/lib/bugs947 src/__tests__/bugs947/l01    # zero
 npx vite build                                                            # passe
 wc -l src/legacy/App.jsx                                                  # 22050
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 318  318
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 320  320
+```
+
+Et les deux rayons, qu'il faut jouer **tous les deux** — c'est la lecon de la
+section « LE TROU DE MON RAYON DERIVE » :
+
+```
+# rayon CITE : ce qui nomme mon fichier
+grep -rln "legacy/App.jsx" --include="*.test.js" --include="*.test.jsx" \
+     --include="*.test.mjs" src scripts            # 343 fichiers
+npx vitest run $(les 343) --maxWorkers=1           # 343/343, 4930/4930 verts
+
+# rayon ARPENTEUR : ce qui trouve mon fichier en marchant, et qu'aucun
+# grep de chemin ni de symbole n'attrape
+grep -rlE "readdirSync|globSync|fast-glob|from \"glob\"|import\.meta\.glob" \
+     --include="*.test.js" --include="*.test.jsx" --include="*.test.mjs" src scripts
+                                                   # 118, dont 93 hors des 343
+npx vitest run $(les 93) --maxWorkers=1
+  # 91 verts, 1 saute (base aussi), et 1 ROUGE : i18n.coverage, 5 cas
+  # — mon rouge, reel, et vert a la fusion. Section dediee plus haut.
 ```
 
 Je n'ai **pas** lance la suite complete (consigne). J'ai en revanche joue, a chaque
-geste, **les bancs hors perimetre qui nomment les noms que je touchais** — la
-derniere fois, neuf fichiers, 140 cas verts.
+geste, **les bancs hors perimetre qui nomment les noms que je touchais**, puis les
+deux rayons en entier.
