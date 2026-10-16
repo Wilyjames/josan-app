@@ -38,7 +38,7 @@ qu'il faudrait y mettre, plus bas.
 | Fichiers neufs de `src/lib/bugs947/` | 14 |
 | Bancs neufs de `src/__tests__/bugs947/l01/` | 49 fichiers, **400 cas verts** (`TZ=Europe/Berlin`) |
 | Bancs hors perimetre reancres (geste autorise par la coordination) | **23** — compte exact, il corrige les « 12 », « 16 » et « 18 » que j'ai annonces tour a tour |
-| Commentaires ajoutes dans `App.jsx` | **0** |
+| Commentaires ajoutes dans `App.jsx` | **0** — et voici la mesure exacte, plus forte que le chiffre : **17 commentaires de fin de ligne du cote `+`, 17 du cote `-`**. Un seul differe, et c'est une REECRITURE, pas un ajout : `// la semaine en cours ne se predit pas elle-meme` → `// ni la semaine en cours, ni les suivantes`, parce que la garde trois caracteres a sa gauche exclut desormais aussi les semaines SUIVANTES et que l'ancien texte aurait menti sur le code qu'il commente. Zero ligne ajoutee, zero citation deplacee |
 
 Chaque commit, pris seul, montre autant de lignes ajoutees que de lignes otees.
 Toute regle qui demandait plusieurs lignes est partie dans un fichier neuf de
@@ -50,6 +50,14 @@ Verification mecanique, a rejouer :
 ```
 git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 320  320
 wc -l src/legacy/App.jsx                                            # 22050
+
+# et la preuve qu'aucun commentaire n'a ete AJOUTE, plutot que ma parole :
+git diff -U0 origin/bugs947/base..HEAD -- src/legacy/App.jsx \
+  | grep '^+' | grep -oE '//.*$' | sed 's/[[:space:]]*$//' | sort > /tmp/plus
+git diff -U0 origin/bugs947/base..HEAD -- src/legacy/App.jsx \
+  | grep '^-' | grep -oE '//.*$' | sed 's/[[:space:]]*$//' | sort > /tmp/moins
+wc -l /tmp/plus /tmp/moins          # 17 et 17
+comm -23 /tmp/plus /tmp/moins       # un seul : la reecriture ci-dessus
 ```
 
 ---
@@ -950,8 +958,11 @@ gagne, donc la production ecrit dans un objet que **personne ne relit**, et son
 cas a elle lit le premier, reste a `null`. Rien n'est casse dans `App.jsx` — c'est
 un artefact de fusion pur, invisible au `merge-tree`, et il ne se voit qu'en
 jouant l'arbre fusionne. Idem pour `wi: 0`, injecte des deux cotes avec la MEME
-valeur : inoffensif a l'execution, mais `eslint` est rouge, donc le lint du train
-l'est aussi.
+valeur : inoffensif a l'execution, mais `eslint` est rouge sur ce fichier.
+(Precision que je dois a la mesure de la section suivante : le lint du train est
+DEJA rouge sans ca, pour vingt erreurs qui ne sont a personne de nous. Ce que la
+fusion ajoute, ce sont deux erreurs de plus **dans un fichier qui etait propre**
+— et un cas faux-rouge, ce que les vingt autres ne font pas.)
 
 **La course**, verifiee : retirer MA cle en double des deux endroits, et garder sa
 declaration a elle. Chaque moitie de diagnostic est conservee — son commentaire
@@ -982,6 +993,72 @@ fusionne, les quatre fichiers divergents jouent **73 cas + 16 = vert**, et
 `eslint` sur les quatre rend **0** une fois `r08` resolu. Je le dis parce que
 c'est une mesure et non une esperance : avant la resolution, le meme `eslint`
 rendait 1 avec deux `no-dupe-keys`, et le meme `vitest` rendait 1 rouge sur 74.
+
+### Le rayon derive, rejoue APRES la resolution de c5
+
+Parce que j'ai dit que je rapporterais tout rouge de ce rayon « avec sa cause ET
+sa course », et qu'une edition de banc ne se declare pas sans etre rejouee :
+
+```
+npx vitest run $(tr '\n' ' ' < rayon-reel.txt) --maxWorkers=1
+  Test Files  343 passed (343)
+       Tests  4930 passed (4930)
+    Duration  475.78s
+```
+
+**343/343 fichiers, 4930/4930 cas, zero rouge.** Le compte de cas est identique a
+celui d'avant l'edition (4930), ce qui est le resultat attendu et non une
+coincidence : `c5` passe de 31 cas a 31 cas — j'ai remplace la forme d'un cas, je
+n'en ai ni ajoute ni retire.
+
+### `npm run lint` N'EST PAS A ZERO, ET IL NE L'ETAIT PAS AVANT MOI — je corrige ma propre formule
+
+J'ai ecrit « lint zero » plusieurs fois. Le rapport, lui, a toujours porte la
+commande exacte que j'avais jouee (`npx eslint src/legacy/App.jsx src/lib/bugs947
+src/__tests__/bugs947/l01`, plus bas), et celle-la rend bien **0**. Mais
+`npm run lint`, c'est `eslint .` sur TOUT le depot, et je ne l'avais pas joue en
+entier. Je l'ai joue. Il rend **exit 1** :
+
+```
+npx eslint .      # sur ma tete 32f8e1185
+  ✖ 23 problems (20 errors, 3 warnings)
+```
+
+Et la question qui compte n'est pas le chiffre, c'est **a qui il est**. Mesure, et
+non supposition — le meme `eslint .` joue dans l'arbre de travail sur la base
+intacte `e551f9635` :
+
+```
+npx eslint .      # sur origin/bugs947/base
+  ✖ 23 problems (20 errors, 3 warnings)
+diff <(lint sur la base) <(lint sur ma tete)
+  → une seule ligne de difference, et c'est le CHEMIN dans la note de Babel
+    sur la taille d'App.jsx. Les 20 erreurs et les 3 avertissements sont
+    IDENTIQUES MOT POUR MOT.
+```
+
+Croisement des fichiers, pour ne pas m'en remettre a la lecture :
+
+```
+comm -12 <(les 16 fichiers lint-rouges) <(les fichiers de mon diff)
+  → vide
+```
+
+**Aucun des seize fichiers lint-rouges n'est touche par mon lot.** Les vingt
+erreurs sont d'avant la campagne : six `no-unused-vars`, cinq `no-undef` sur
+`process` dans des bancs, un `no-control-regex`, et huit
+`Cannot call impure function during render` dans quatre composants
+(`UnbestaetigtBoard.jsx`, `StellungnahmeBereich.jsx`, `VerwaltungBereich.jsx`,
+`Zeiterfassung.jsx`) — ces huit-la ne sont pas du style, c'est la regle React qui
+dit qu'un rendu appelle une fonction impure, et aucun lot de BUGS-947 ne les
+porte dans son perimetre.
+
+Donc, dit proprement : **le lot L01 rend `eslint` 0 sur tout ce qu'il touche, et
+il n'ajoute aucune erreur de lint ; il ne rend pas `npm run lint` vert, parce que
+`npm run lint` etait deja rouge avant lui, a l'identique.** Si la condition de fin
+de la campagne est « lint zero » au sens de `npm run lint`, alors elle n'est
+tenable par AUCUN lot sans un travail hors perimetre sur ces seize fichiers, et
+c'est a la coordination de dire si elle le veut et de qui.
 
 ### Ce que je demande, et ce que je ne demande pas
 
