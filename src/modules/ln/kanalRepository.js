@@ -147,8 +147,16 @@ export const kanalRepository = seriellesRepository(SAKRA_KANAL_KEY, _kanalReposi
 //  deux Sakras répondent, la Geschäftsführung appuie. Idempotent (ne seed
 //  qu'une fois, repérable au flag `demo` du 1er message).
 // ============================================================
-export function seedeDemoSakraKanal(data) {
-  const store = sGet(SAKRA_KANAL_KEY, { messages: [] });
+// 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L05 — LE SEED DE DEMONSTRATION
+// EFFACAIT LE CANAL. `sGet` rend une promesse : `store` etait un objet
+// Promise, `Array.isArray(store.messages)` valait faux — donc la garde
+// d'idempotence ne voyait JAMAIS le flag `demo` — et `(s && s.messages) || []`
+// rendait la liste vide. Chaque appel du seed reecrivait donc le magasin avec
+// les quatre seuls messages de demonstration : tout le fil etait perdu. La
+// fonction est desormais asynchrone ; ses appelants ne lisent pas sa valeur,
+// et le rendu de la promesse ne change donc rien chez eux.
+export async function seedeDemoSakraKanal(data) {
+  const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
   const apply = (s) => {
     if (s && Array.isArray(s.messages) && s.messages.some((m) => m.demo)) return s; // déjà semé
     const sakras = sakraNamenAus(data);
@@ -169,7 +177,7 @@ export function seedeDemoSakraKanal(data) {
     return { ...(s || {}), messages: [...((s && s.messages) || []), ...messages] };
   };
   const neu = apply(store);
-  if (neu !== store) sSet(SAKRA_KANAL_KEY, neu);
+  if (neu !== store) await sSet(SAKRA_KANAL_KEY, neu);
   invalidate();
   return neu;
 }

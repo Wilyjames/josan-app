@@ -196,9 +196,17 @@ export function tageZwischen(von, bis) {
   const a = tagAusIso(von);
   const b = tagAusIso(bis);
   if (!a || !b || b < a) return [];
+  // 16.10.2026 (BUGS-947 S160-2) — ET IL S'ARRETE VRAIMENT. La boucle
+  // s'arretait a 400 et rendait la liste COUPEE, sans un signal : la
+  // couverture et le libelle « bis » se calculaient ensuite sur une periode
+  // qui n'etait pas celle du LN. Le commentaire ci-dessus promet le
+  // contraire. Une periode aberrante rend donc `[]`, comme une periode a
+  // l'envers : elle n'est pas une periode, et aucun compte n'en sort.
+  const spanne = Math.round((b.getTime() - a.getTime()) / 86400000) + 1;
+  if (spanne > MAX_TAGE_JE_LN) return [];
   const out = [];
   const lauf = new Date(a.getTime());
-  while (lauf <= b && out.length < MAX_TAGE_JE_LN) {
+  while (lauf <= b) {
     out.push(isoVonTag(lauf));
     lauf.setDate(lauf.getDate() + 1);
   }
@@ -1110,6 +1118,27 @@ const STAND_RANG = [ERWARTUNG_STAND.IN_VORBEREITUNG, ERWARTUNG_STAND.RUECKLAUF_E
   ERWARTUNG_STAND.PRUEFUNG_ERWARTET, ERWARTUNG_STAND.GEDECKT];
 
 /**
+ *  16.10.2026 · BUGS-947 S159-8 — UN LN REFUSE NE COUVRE RIEN.
+ *
+ *  `deckung` rangeait TOUS les dossiers dans les listes couvrantes, refus
+ *  compris ; `deckungsStandVon` rendait alors PRUEFUNG_ERWARTET des qu'une
+ *  piece — papier ou digitale — existait, meme refusee. L'attente ne devenait
+ *  donc JAMAIS `LN_FEHLT` : la prestation confirmee sans Nachweis valable
+ *  sortait de la file, et la cloture de la semaine la comptait couverte.
+ *
+ *  Les trois formes du refus, dans les deux flux : le controle du Postfach
+ *  (`kontrolle.stand`), l'etat du document (`zustand`) et le dernier etat du
+ *  flux classique (`klassischZustand`).
+ */
+export function dossierAbgelehnt(d) {
+  if (!d) return false;
+  if (d.kontrolle && d.kontrolle.stand === KONTROLLE_ABGELEHNT) return true;
+  if (d.zustand === Z_ABGELEHNT) return true;
+  if (txt(d.klassischZustand) === "abgelehnt") return true;
+  return false;
+}
+
+/**
  *  `einheitRegeln` — LA RÈGLE CLIENT/MODÈLE QUI FIXE L'UNITÉ DU LN, quand
  *  quelqu'un l'a posée : `{ [kunde]: "Schicht" | "Schichtgruppe" | "Zeitraum" }`.
  *  C'est un arbitrage de Wilfrid (§15, « l'unité de LN attendue par
@@ -1164,7 +1193,12 @@ export function deckung(erwartungen, dossiers, { ausnahmen = null, zeiger = null
     const ueberTag = liste.filter((d) => d.zeitraumBestaetigt
       && txt(d.baustelleKey) && txt(d.baustelleKey) === txt(e.baustelleKey)
       && Array.isArray(d.tage) && d.tage.includes(e.datum));
-    const deckende = [...new Map([...(direkt || []), ...ueberTag].map((d) => [d.id, d])).values()];
+    const alleKandidaten = [...new Map([...(direkt || []), ...ueberTag].map((d) => [d.id, d])).values()];
+    // S159-8 : un refus ne couvre pas — mais il ne disparait pas non plus de
+    // l'attente : il se NOMME a cote (`abgelehnte`), pour que l'ecran puisse
+    // dire pourquoi la prestation reste decouverte.
+    const abgelehnte = alleKandidaten.filter(dossierAbgelehnt);
+    const deckende = alleKandidaten.filter((d) => !dossierAbgelehnt(d));
     const ausnahme = ausnahmeIdx.get(e.sid) || null;
     let stand = e.stand;
     if (ausnahme) stand = ERWARTUNG_STAND.AUSNAHME;
@@ -1177,6 +1211,7 @@ export function deckung(erwartungen, dossiers, { ausnahmen = null, zeiger = null
       // Une acceptation qui attend son réexamen se NOMME sur l'attente : la
       // prestation n'est plus couverte, et la raison se lit à côté.
       neuZuPruefen: deckende.filter((d) => d.neuPruefen).map((d) => d.id),
+      abgelehnte: abgelehnte.map((d) => d.id),
       vorgeschlagen: vorschlagJeSid.get(e.sid) || [],
     });
   }
@@ -1254,8 +1289,25 @@ export function postfachQuellen(lesung, deckungsStand = null) {
     zeit: d.empfangAm || null, autor: null,
     grund: d.aktion.grund || null,
   });
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S160-1 — « SCAN SANS ZUORDNUNG » N'EST PAS
+  //  « PLAN PAS LU ».
+  //
+  //  Un depot du flux classique tient sa periode ET son chantier de la cle
+  //  positionnelle du PLAN. Sans plan lu (`kaesten` null), il sort donc avec
+  //  `baustelleKey` et `zeitraumBestaetigt` vides — et il passait ce filtre :
+  //  la file annoncait des scans non ranges la ou la maison n'avait
+  //  simplement rien mesure. « null = nicht gemessen, jamais zero » (§6) : si
+  //  un seul depot classique est en jeu sans le plan, le compte n'est pas
+  //  mesurable. Sans aucun depot classique, le plan ne change rien et les
+  //  documents se mesurent comme avant.
+  // ------------------------------------------------------------
+  const planGelesen = !!(lesung.quellen && lesung.quellen.plan === "gelesen");
+  const hatKlassische = D.some((d) => d.herkunft === HERKUNFT_KLASSISCH);
   return {
-    lnScanOhneZuordnung: D.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).map(kurz),
+    lnScanOhneZuordnung: planGelesen || !hatKlassische
+      ? D.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).map(kurz)
+      : null,
     lnFreigabeOhneEmpfaenger: D.filter((d) => d.aktion.code === AKTION.EMPFAENGER_WAEHLEN).map(kurz),
     lnUnterschriftFehlt: D.filter((d) => d.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN).map(kurz),
     lnRuecklaufZuPruefen: D.filter((d) => d.aktion.code === AKTION.PRUEFEN).map(kurz),

@@ -532,7 +532,18 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
       hinweis: "Keine Rechnung zugeordnet — Rechnung ausstehend, nicht 0 €." };
   }
   const nummern = [...new Set(treffer.map((r) => clean(r.nummer)).filter(Boolean))];
-  const mitBetrag = treffer.filter((r) => Number.isFinite(Number(r.betrag)));
+  // 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L13 — UNE SOMME ABSENTE N'EST
+  // PAS ZERO EURO. `Number(null)` et `Number("")` valent 0, et 0 est fini :
+  // une facture sans montant passait donc pour une facture a 0 euro, le total
+  // s'affichait comme mesure, et l'avertissement « Betrag unbekannt » ne
+  // sortait jamais. Le fichier le dit lui-meme deux lignes plus haut :
+  // « jamais 0, qui se lirait comme une mesure ».
+  const hatBetrag = (r) => {
+    const v = r && r.betrag;
+    if (v == null || String(v).trim() === "") return false;
+    return Number.isFinite(Number(v));
+  };
+  const mitBetrag = treffer.filter(hatBetrag);
   const betrag = mitBetrag.length === treffer.length
     ? mitBetrag.reduce((s, r) => s + Number(r.betrag), 0) : null;
   const deckt = treffer.some((r) => {
