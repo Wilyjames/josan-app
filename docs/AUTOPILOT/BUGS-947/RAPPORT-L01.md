@@ -1441,11 +1441,42 @@ ma tete 48f8833be                                ROUGE  2 / 11
 fusion f7d435573 + ma tete (c5, r08 resolus)     VERT  11/11
 ```
 
-**Vert a la fusion**, et pour une raison mesuree et non esperee :
-`LIENS-LAUF-4.json` sur `origin/bugs947/integration` **ne cite plus
-`App.jsx:12707`** (`git show origin/bugs947/integration:<le registre> | grep -o
-"App.jsx:12707"` → rien). Le registre a deja ete regenere en amont apres une
-premiere fonte de mon code.
+**Vert a la fusion**, et la raison est bonne — **mais ma premiere preuve etait
+nulle, et je la remplace.**
+
+**Ce que j'avais donne (deux fois) :**
+`git show origin/bugs947/integration:<le registre> | grep -o "App.jsx:12707"` → rien.
+**Cette preuve ne vaut RIEN** : le meme grep sur la **base** rend aussi **rien**.
+Le registre ne stocke pas la chaine `"App.jsx:12707"` — il stocke `datei` et
+`zeile` dans des champs separes, et c'est le banc qui compose le message a
+l'execution. **Mon grep n'avait donc aucun pouvoir discriminant : il rendait 0 des
+deux cotes.** C'est exactement la regle de L13 retournee contre moi — *un `grep`
+vide ne prouve rien tant qu'on n'a pas montre qu'il aurait trouve quelque chose
+s'il y en avait*.
+
+**La preuve juste, par les champs** : l'entree
+`backup.dashboardsZuruecksetzen>kv:state:msgs` porte une liste `lecteurs`, et il
+suffit de la lire des deux cotes.
+
+```
+BASE                                        INTEGRATION
+  Cockpit          l.6249                     Cockpit          l.6249
+  WhatsAppExport   l.12707   ← LE LECTEUR     (absent)
+  Antraege         l.13083                     Antraege        l.13083
+  MsgsView         l.13574                     MsgsView        l.13574
+  LNView           l.14228                     LNView          l.14228
+  MatTeamMsg       l.15278                     MatTeamMsg      l.15278
+  MaterialView     l.15335                     MaterialView    l.15335
+  MaChat           l.21336                     MaChat          l.21336
+  → HUIT lecteurs                            → SEPT lecteurs
+```
+
+**Huit lecteurs sur la base, sept sur l'integration, et le seul retire est
+exactement `WhatsAppExport` a la ligne 12707** — les sept autres inchanges, memes
+lignes. Le registre a donc bien ete regenere en amont apres une premiere fonte de
+mon code, et il ne reclame plus cette lecture. **Conclusion identique, preuve
+remplacee** : la premiere etait un grep qui ne pouvait rien trouver, la seconde est
+une comparaison de champs qui montre la difference et son contenu.
 
 ### NON FAIT, avec ses coordonnees et son remede
 
