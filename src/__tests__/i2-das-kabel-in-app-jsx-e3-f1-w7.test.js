@@ -295,6 +295,19 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
 //  CE QUE CE BANC NE DIT PAS, ET IL LE DIT
 // ------------------------------------------------------------
 describe("I2 · la limite de cette mesure", () => {
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · R1-2 — UNE LIMITE SE MESURE, ELLE NE SE DECLARE
+  //  PAS. `expect(true).toBe(true)` etait un commentaire deguise en clause :
+  //  le jour ou quelqu'un monterait vraiment un composant dans ce fichier, la
+  //  phrase « aucun pixel n'est mesure ici » serait devenue fausse et rien
+  //  n'aurait rougi. On mesure donc la limite elle-meme : ce fichier LIT la
+  //  source, et il ne monte rien.
+  //
+  //  LE MOTIF EST CONSTRUIT PAR MORCEAUX A DESSEIN : ecrit en un seul
+  //  litteral, il se trouverait LUI-MEME dans la source du fichier et la
+  //  clause rougirait toute seule (le piege mesure au lot L02 le 16.10 : un
+  //  temoin qui recopie son propre motif).
+  // ============================================================
   it("aucun pixel n'est mesuré ici : la recette d'écran reste due", () => {
     // Ce dépôt n'a ni jsdom ni testing-library pour App.jsx (18 000 lignes,
     // plus de cent modules montés) : ce banc lit la SOURCE. La preuve d'écran
@@ -302,6 +315,18 @@ describe("I2 · la limite de cette mesure", () => {
     // qui peint son tableau, la section des fonctions sous la table des
     // Mitarbeiter — reste à faire au navigateur, sur staging. « Un banc n'est
     // pas un navigateur » : ce fichier ne dit PASS que de ce qu'il a lu.
-    expect(true).toBe(true);
+    const eigen = readFileSync(new URL(import.meta.url), "utf8");
+    // On juge ce que le fichier IMPORTE, pas ce qu'il raconte : les mots
+    // « jsdom » et « testing-library » sont dans sa prose deux lignes plus
+    // haut, precisement pour dire qu'il ne s'en sert pas. Un banc qui monte
+    // un composant doit importer un moteur de rendu ; c'est cette ligne-la
+    // qui le trahit, et elle ne peut pas se trouver dans un commentaire.
+    const importe = (eigen.match(/^\s*import[^\n]*$/gm) || []).join("\n");
+    const moteur = new RegExp(["@testing" + "-library", "jsdom",
+      "enzyme", "react-dom/", "/client\"", "happy-dom"].join("|"));
+    expect(moteur.test(importe),
+      "ce banc importe un moteur de rendu : sa phrase sur la limite n'est plus vraie").toBe(false);
+    // Et il lit bien la source, sinon il ne mesure rien du tout.
+    expect(APP.length, "App.jsx n'est pas lu par ce banc").toBeGreaterThan(100000);
   });
 });
