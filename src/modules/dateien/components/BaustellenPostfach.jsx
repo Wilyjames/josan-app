@@ -1046,11 +1046,21 @@ export default function BaustellenPostfach(props) {
     if (!kannSchreiben || !kasten) return;
     const summe = rechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     const nrn = rechnungen.map((r) => r.nr).filter(Boolean).join(", ") || clean(kasten.rechnr) || "—";
+    // 16.10.2026 · BUGS-947 S100-8 — LA BOITE NE COMPTAIT QUE LE REGISTRE.
+    // Une recette saisie a la main vit dans `fin.rechnungen` (defaut n°278,
+    // bloc ci-dessus) et s'affiche sur CETTE page : la boite annoncait donc
+    // un montant plus petit, ou aucun, a cote d'une ligne 🧾 bien visible.
+    // Elle ne les ADDITIONNE pas pour autant — `aufheben` ne touche que la
+    // Zuordnung du registre, les manuelles restent entieres. Les ajouter a
+    // `summe` dirait qu'elles disparaissent : ce serait un second defaut.
+    // Elles sont NOMMEES a part, avec ce qui leur arrive : rien.
+    const manuellSumme = manuelleRechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte exige depuis le
     // 17.09. Avec `eingabe`, la boîte répond `{ ok, text }`.
     const a = await frage({
       titel: tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?"),
-      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eur(summe) : ""}`,
+      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eur(summe) : ""}`
+        + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eur(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
       details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),

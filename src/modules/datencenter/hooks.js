@@ -145,9 +145,19 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
   // donc du mauvais cote du voile.
   const alleSichtbar = useMemo(() => nurSichtbareKategorien(alle, drole), [alle, drole]);
   const zahlen = useMemo(() => bearbBilanz(meineAktive), [meineAktive]);
+  // 16.10.2026 · BUGS-947 S104-2 — LE BADGE COMPTAIT CE QU'IL NE MONTRAIT
+  // PAS. Ce nombre partait de la liste BRUTE : il comptait les pieces
+  // confidentielles retirees (paie, sante) qu'aucun profil non habilite ne
+  // peut voir. Deux consequences, et la seconde est la vraie : le badge
+  // annoncait « 🗑 3 » puis la corbeille ouverte n'en montrait qu'une, et un
+  // NOMBRE disait tout de meme qu'il existe trois pieces de plus. Un nombre
+  // est une information : le voile de n°468 le couvre aussi. Il est compte
+  // par le MEME filtre que la liste ouverte (`meine` ci-dessus), pour que le
+  // badge et la liste ne puissent plus se contredire.
   const imPapierkorb = useMemo(
-    () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }).length,
-    [roh, einst.dokumente]
+    () => (nurMeine ? nurMeineKategorien : nurSichtbareKategorien)(
+      wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }), drole).length,
+    [roh, einst.dokumente, nurMeine, drole]
   );
   const zaehler = useMemo(() => zaehleNachKategorie(meine), [meine]);
   const sichtbar = useMemo(() => {
@@ -172,7 +182,10 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
   }, [meine, kategorie, einst, nurOffen]);
 
   return {
-    laedt: einstQ.isLoading || quellenQ.isLoading,
+    // S104-3 : la couche de suivi (`statusQ`) est l'une des trois lectures
+    // dont cet ecran depend — son chargement comptait pour rien, et l'ecran
+    // se declarait pret en affichant des Stand vides.
+    laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading,
     alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,
@@ -194,7 +207,13 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
     einst,
     sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),
     kategorienSetzen: (ids) => datencenterRepository.einstellungenSpeichern({ kategorien: ids }),
-    refresh: () => { einstQ.refetch(); quellenQ.refetch(); },
+    // S104-3 : « rafraichir » relisait deux magasins sur trois. Le Stand et
+    // la note d'une piece (`state:dateien_status`) restaient a leur ancienne
+    // valeur jusqu'au prochain rafraichissement que react-query decidait
+    // lui-meme — et `standSetzen` appelle justement `refresh()` sur un refus,
+    // pour repeindre la colonne sur l'etat REEL : sans cette troisieme
+    // relecture, le geste refuse restait peint.
+    refresh: () => { einstQ.refetch(); quellenQ.refetch(); statusQ.refetch(); },
     // WORTLAUT 455, LOT D : les magasins bruts et la couche de suivi, pour que
     // les trois regards lisent par le lecteur commun SANS relire les sources.
     quellen: quellenQ.data || null,

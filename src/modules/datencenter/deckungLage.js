@@ -99,7 +99,15 @@ function personVon(e, mitarbeiter) {
   const liste = Array.isArray(mitarbeiter) ? mitarbeiter : [];
   if (e.maId) {
     const m = liste.find((x) => x && txt(x.id) === e.maId);
-    return m ? { id: txt(m.id), name: txt(m.name) || e.name } : { id: e.maId, name: e.name };
+    // 16.10.2026 · BUGS-947 S103-8 — LE COMMENTAIRE DISAIT `null`, LE CODE
+    // RENDAIT UNE PERSONNE. Une pièce portant un `maId` que l'effectif ne
+    // connaît plus (homme parti, identifiant d'un autre magasin) levait des
+    // cas de couverture pour quelqu'un qui n'existe pas : « Krankmeldung
+    // fehlt » sur une ligne sans personne, impossible à régler puisqu'il n'y
+    // a personne à qui demander. La branche du NOM, juste en dessous, rendait
+    // déjà `null` dans le même cas. `ohnePerson` compte ces pièces (plus bas)
+    // : elles ne disparaissent pas du récit, elles cessent d'accuser.
+    return m ? { id: txt(m.id), name: txt(m.name) || e.name } : null;
   }
   const gleich = liste.filter((x) => x && txt(x.name).toLowerCase() === e.name.toLowerCase());
   return gleich.length === 1 ? { id: txt(gleich[0].id), name: txt(gleich[0].name) } : null;

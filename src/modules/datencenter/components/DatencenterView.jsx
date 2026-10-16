@@ -245,11 +245,18 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       titel: tt("Aus dem Datencenter entfernen?"), text: d && d.name,
       details: tt("Die Originaldatei und alle Daten der App bleiben unverändert."),
     })) return;
-    await dz.dokumentSetzen(d.id, { geloescht: true }, akteur);
+    // 16.10.2026 · BUGS-947 S102-6 — LE REFUS MUET, TROIS FOIS.
+    // `dokumentSetzen` rend `null` quand la matrice refuse le profil, et
+    // jette quand le magasin tombe. Les trois gestes de la couche document
+    // ignoraient les deux : le toast de succes partait quand MEME, et la
+    // chute devenait une promesse non tenue sans un mot dans la console.
+    // Le voisin `standSetzen` fait deja le geste honnete — c'est le meme,
+    // avec les memes deux clefs deja traduites dans les cinq langues.
+    if (!await schichtSetzen(d.id, { geloescht: true })) return;
     toast && toast(tt("Aus dem Datencenter entfernt — Daten der App unverändert."));
   };
   const wiederherstellen = async (d) => {
-    await dz.dokumentSetzen(d.id, { geloescht: false }, akteur);
+    if (!await schichtSetzen(d.id, { geloescht: false })) return;   // S102-6
     toast && toast(tt("Wiederhergestellt"));
   };
   // ------------------------------------------------------------
@@ -348,8 +355,28 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
     }
   };
+  // S102-6 : l'ecriture de la couche document, DITE. Rend true quand elle a
+  // vraiment eu lieu ; sur refus ou sur chute, repeint l'ecran sur l'etat REEL
+  // et nomme le motif. Meme forme que `standSetzen` juste au-dessus.
+  const schichtSetzen = async (id, patch) => {
+    try {
+      const r = await dz.dokumentSetzen(id, patch, akteur);
+      if (!r) {
+        dz.refresh();
+        toast && toast(`${tt("Speichern fehlgeschlagen")} — ${tt("Keine Berechtigung")}`, "warn");
+        return false;
+      }
+      return true;
+    } catch (e) {
+      dz.refresh();
+      toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
+      return false;
+    }
+  };
   const bearbeitenSpeichern = async () => {
-    await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie }, akteur);
+    // S102-6 : le refus garde la boite OUVERTE — fermer sur un refus ferait
+    // croire que le nom est change.
+    if (!await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
     setBearbeiten(null);
     toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   };
@@ -612,7 +639,15 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td data-l={tt("Von")}>{d.wer || "—"}</td>
                     <td className="no-print" data-l={tt("Stand")}>
+                      {/* 16.10.2026 · BUGS-947 S102-7 — LA CORBEILLE AVAIT
+                          ENCORE SON MENU. Les lignes du Papierkorb portent le
+                          MEME balisage que les lignes vivantes : on pouvait y
+                          changer le Stand d'une piece RETIREE du centre. Rien
+                          de grave n'etait ecrit (la couche de suivi seule),
+                          mais un controle pose sur une piece absente est un
+                          controle qui ne veut rien dire. */}
                       <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
+                        disabled={!!dz.papierkorb}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
@@ -708,7 +743,14 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           montrer un stand périmé après une écriture d'un collègue. */}
       {pruefen &&
         <DokumentPruefDialog
-          dok={dz.sichtbar.find((x) => x.id === pruefen.id) || pruefen}
+          /* 16.10.2026 · BUGS-947 S102-8 — `dz.sichtbar` est filtre par la
+             sous-chaine du champ de recherche. Une piece trouvee par le
+             TEXTE seul (WORTLAUT 455 : `zeilen` part de `sichtbarOhneSuche`)
+             n'y est pas, et la boite retombait sur l'instantane `pruefen`,
+             fige au moment du clic : la note et le Stand changes juste avant
+             n'y paraissaient pas. `dz.meine` est la liste du DROIT, sans le
+             filtre de recherche — le voile de n°468 y tient (hooks.js). */
+          dok={dz.meine.find((x) => x.id === pruefen.id) || pruefen}
           akteur={akteur}
           onStand={(id, st, wer, notiz) => dz.bearbStatusSetzen(id, st, wer, notiz)}
           onAnfordern={(d, wer, notiz) => dz.unterlageAnfordern(d, wer, notiz)}

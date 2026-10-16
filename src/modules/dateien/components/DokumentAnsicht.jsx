@@ -795,7 +795,11 @@ export default function DokumentAnsicht({
       { sammelverantwortlicher: clean(sammel) || null, einsaetze, profile });
     if (melde(r)) return;
     // 07.10.2026 — « gesendet an 1 Personen » : le nombre décide du mot.
-    const anzahl = (r && r.gesendet) || gewaehlt.length;
+    // 16.10.2026 · BUGS-947 S101-2 — ZERO EST UN NOMBRE. La porte qui rend
+    // `gesendet: 0` (personne n'a de compte app, par exemple) tombait dans le
+    // `||` et le toast annoncait le nombre de COCHES : « gesendet an 3
+    // Personen » quand pas une seule cloche n'etait partie.
+    const anzahl = r && typeof r.gesendet === "number" ? r.gesendet : gewaehlt.length;
     toast && toast(`${tt("In der App gesendet an")} ${anzahl} ${tt(anzahl === 1 ? "Person" : "Personen")}`);
   });
 
