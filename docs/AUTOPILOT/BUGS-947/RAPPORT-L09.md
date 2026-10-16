@@ -1665,7 +1665,11 @@ ici la bonne comparaison et le mauvais **couple**.
 
 ### ㉖.2 Ce qui est rouge sur ma tête — joué, pas déduit
 
-`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js` : **2 échecs / 26 tests.**
+`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js` : **2 échecs / 12 tests.**
+
+*(Corrigé de ma main : mon premier relevé écrivait « 2 échecs / 26 », et 26 était le total des
+DEUX fichiers joués dans la même commande. `befunde-02` seul fait 12 tests. Le nombre d'échecs
+et leur cause ne bougent pas ; le dénominateur était à moi et il était faux.)*
 
 ```
 befunde-02:99    expect(REPO_SRC.split("\n")[101]).toContain("async bestaetigen({ key, nr, betrag")
