@@ -1394,6 +1394,57 @@ paie, et cette fois la lecon est neuve : *avant de fabriquer un etat pour une
 mesure, regarder si la maison ne l'a pas deja pose — et si elle l'a pose, le
 mesurer plutot que le refaire.*
 
+#### POURQUOI LA MAISON NE L'AVAIT PAS VU : le banc du n°337 demande si les signes sont LA, pas s'ils sont LES BONS
+
+La maison a deja un banc sur cette famille, et un bon :
+`n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js` — « le
+dictionnaire a pris aux mots leurs signes ». Il a ete ecrit sur une mesure en
+production (`Angajati neplanificabili` au lieu de `Angajați`), il pinne un
+plafond de candidats par langue (`{ fr: 9, tr: 13, pl: 9, ro: 6 }`) et il
+refuse qu'ils se multiplient. **Il est vert, et il l'etait avant moi.**
+
+Mesure de la raison, dans son propre code :
+
+```js
+const DIAC = /[À-ÖØ-öø-ÿĀ-ſȘșȚțİıĞğŞş]/;      //  Șș ET Şş, les deux conventions
+…
+for (const [cle, val] of entrees) {
+  if (DIAC.test(val)) continue;               //  la valeur porte UN signe : on passe
+```
+
+`Ā-ſ` couvre U+0100–U+017F, donc `Ş` (U+015E), `ş` (U+015F) et `ţ` (U+0163) ;
+et `Șș`, `Țț` y sont nommes en plus. **Les deux conventions comptent comme
+« des signes ».** Une valeur roumaine ecrite entierement a la turque porte
+donc des signes, passe la porte, et n'est jamais candidate. Mes 21 valeurs
+portent toutes au moins une cedille : **aucune n'a jamais pu entrer dans le
+compte du n°337**, et c'est pourquoi son plafond ne bouge pas d'un cran apres
+ma correction — verifie, `25 / 25 vertes`, le plafond `ro` vaut toujours 6.
+
+Le n°337 ecrit de lui-meme qu'il est le n°336 « d'un cran plus profond » :
+*« là ce n'était pas la clé qui manquait, c'est le mot qui était faux »*. Ce
+qui suit est le cran suivant, et il se dit dans les memes termes : **ce
+n'etait pas le signe qui manquait, c'est le signe qui n'etait pas le sien.**
+
+| Banc | La question qu'il pose | Ce qui lui echappe |
+|---|---|---|
+| `i18n.coverage` | la clef est-elle **presente** ? | une valeur presente et mal ecrite |
+| `n336` | idem, sur son lot | idem |
+| `n337` | la valeur porte-t-elle **des** signes ? | une valeur qui porte les signes **d'une autre langue** |
+| `i18n-alphabets` (section H) | les signes sont-ils **ceux de cette langue** ? | une lettre **perdue** dans un mot (`artık` → `artk`) |
+
+Chaque ligne du tableau est la precedente d'un cran plus profond, et chacune
+nomme ce qu'elle laisse a la suivante. La derniere colonne de la derniere
+ligne est la seule qui n'ait pas encore de banc — et l'en-tete du banc H le
+dit en propres termes plutot que de laisser croire le contraire.
+
+**Une derniere chose, et elle est a router :** le balayage du n°337 lit
+`auto[langue]`, le tableau BRUT, et non `ttFor`. Une valeur curee dans
+`nachtraege()` lui reste donc invisible : son plafond compte ce que le fichier
+contient, pas ce qu'un ecran rend. Ca ne change rien aujourd'hui (mes 21
+valeurs n'etaient pas dans son compte, voir ci-dessus), mais le jour ou une
+cure portera sur une valeur SANS signes, son plafond restera a 6 alors que
+l'ecran sera repare. Le banc n'est pas a moi ; le fait est mesure et pose ici.
+
 #### Les 21 valeurs, une par ligne
 
 | | Clef allemande | `i18n.auto.js` | Valeur curee |

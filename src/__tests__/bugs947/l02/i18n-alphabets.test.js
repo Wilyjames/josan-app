@@ -31,6 +31,14 @@
 //  `artk` reste dans l'alphabet turc. Celle-là, c'est une relecture qui
 //  l'attrape, et c'est ainsi qu'elle a été attrapée.
 //
+//  CE QUE LA MAISON MESURAIT DEJA, ET CE QU'ELLE NE MESURAIT PAS. Le banc
+//  `n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen` demande si une
+//  valeur porte DES signes ; son `DIAC` accepte `Şş` et `Șș` ensemble, si
+//  bien qu'une phrase roumaine ecrite entierement a la turque passe sa porte
+//  sans etre candidate. Ce banc-ci pose la question d'un cran plus profond :
+//  les signes sont-ils CEUX DE CETTE LANGUE ? (Mesure : 21 valeurs de
+//  `src/i18n.auto.js` repondaient non — voir RAPPORT-L02.md, RELECTURE I.)
+//
 //  TROIS FOIS L'INSTRUMENT A MENTI AVANT DE DIRE VRAI, toujours par le même
 //  `i` sans point :
 //    · un déséchappement par `unicode_escape` (qui re-encode tout le fichier
