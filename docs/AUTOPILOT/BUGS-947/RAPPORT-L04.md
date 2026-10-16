@@ -776,6 +776,79 @@ et non pas seulement ce que le conflit affiche.
 
     **Hors de mon perimetre — `i18n.auto.js` et `lib/roles.js` ne sont pas a moi, je n'y ai pas touche.** Route a la coordination avec la mesure ; elle fond `7f3df4d23`. **Et la raison pour laquelle son propre controle ne pouvait pas le trouver vaut d'etre gardee, c'est elle qui la donne** : son controle portait sur DIX-SEPT refs — les seize lots et l'arbre — et la branche qui portait la piece manquante etait la dix-huitieme, la sienne. **« Un controle qui ne regarde pas toutes ses sources ne peut pas dire *rien ne manque* ; il peut dire *rien ne manque parmi ce que je regarde*. »** D'ou la procedure que L16 en tire pour clore un train, et qui est la vraie valeur de ce n°21 : **lister les refs poussees qui ne sont PAS ancetres de la tete finale, et lire leur diff.** Ici, une ref et un commit — et un defaut visible par cinq populations d'utilisateurs.
 
+22. **LE TROISIEME TERME DU RAYON — LES ARPENTEURS. Mesure faite, sa forme et son arbre avec
+    elle, et le chiffre que j'avais annonce etait un sous-compte.** La consigne du train 2 dit
+    que le rayon d'un changement a trois termes — les imports, les symboles, **et les
+    arpenteurs**, ces bancs qui lisent les sources en les BALAYANT et qui voient donc un
+    fichier sans jamais le nommer. Je n'avais jamais compte les miens. Je refusais de signer
+    « zero rouge sur mon perimetre » avant de l'avoir fait ; c'est fait.
+
+    **La forme, celle de L01, mot pour mot — c'est elle qui compte, pas mon resultat :**
+
+    ```
+    grep -rlE "readdirSync|globSync|fast-glob|from \"glob\"|import\.meta\.glob" \
+         --include="*.test.*" src scripts
+    ```
+
+    | | sur ma branche |
+    |---|---|
+    | bancs arpenteurs dans tout le depot | **117** |
+    | ... dont ceux qui balayent `src/lib` | **53** |
+    | ... dont ceux qui NOMMENT un de mes 36 `src/lib/*.js` modifies | **39** |
+    | **... qui me voient SANS me nommer — mes aveugles** | **14** |
+
+    **ET LA PREMIERE CHOSE QUE CETTE MESURE M'A APPRISE EST CONTRE MOI : ma propre forme
+    sous-comptait le denominateur.** J'avais ecrit `--include='*.test.js'` et trouve **113**.
+    La forme de L01 dit `*.test.*` et ajoute `from "glob"` : elle en trouve **117**. Les quatre
+    manques sont `verdrahtung-lauf3.test.mjs`, `l3-recours-datiert.test.mjs`,
+    `agenten-datumfeld.test.jsx` et `agenten-responsive-planung.test.jsx` — **lus un par un,
+    aucun des quatre ne balaye `src/lib`**, donc 53 et 14 tiennent et le reste de la mesure
+    n'est pas touche. Mais la lecon est la meme que celle du n°18 : **une extension de fichier
+    ecrite trop etroit ne rend pas une erreur, elle rend un chiffre plus petit** — et un
+    chiffre plus petit se lit comme une bonne nouvelle.
+
+    **LE VERT QUE JE NE RENDS PAS, PARCE QU'IL NE MESURE RIEN.** Les 14 aveugles joues **sur ma
+    branche** : `Test Files 14 passed (14) / Tests 141 passed (141)`. **Cette mesure est
+    invalide comme preuve** — ma branche porte le `m4-rejeu-des-presumes` DE LA BASE
+    (blob `8da0324e6`), l'integration en porte un autre (blob `9208f8918`). Jouer mes
+    aveugles chez moi, c'est les jouer contre un banc que l'arbre de fusion n'a plus.
+    C'est exactement la faute du n°18 — mesurer contre le mauvais arbre — et je ne la refais
+    pas, meme quand le resultat m'arrange.
+
+    **LA MESURE QUI COMPTE — sur la tete d'integration, par la recette du n°20** (worktree
+    detache sur un commit synthetique, hors depot, `node_modules` en lien symbolique ; rien de
+    pousse, rien d'ecrit dans le depot). Critere de l'arbre plutot que SHA, comme convenu ce
+    midi : **la tete d'`origin/bugs947/integration` dont le sujet est « La loi des trois
+    bandes : Frueh 06-14, Spaet 14-22, Nacht 22-06 »** (au moment de la mesure `70ae1603e`,
+    et c'est encore elle a l'ecriture de cette ligne).
+
+    ```
+    × 2026-11-26 — 6 cas rejoues dans le monde de la veille
+    × 2026-11-27 — 5 cas rejoues dans le monde de la veille
+    × 2026-11-30 — 3 cas rejoues dans le monde de la veille
+    FAIL  src/__tests__/lauf4/m4-rejeu-des-presumes.test.js
+    Test Files  1 failed | 13 passed (14)
+         Tests  3 failed | 138 passed (141)
+    ```
+
+    **Treize verts, un rouge, et ce rouge est deja arbitre** : les trois cas de
+    `m4-rejeu-des-presumes` sont ceux dont la fenetre corrige l'attente de Drehbuch perimee.
+    **Aucun rouge nouveau sur mes 14 aveugles.** Donc : le troisieme terme du rayon ne
+    decouvre rien contre L04 — mais il ne le decouvre que parce qu'il a ete joue, et la
+    difference entre « rien » et « pas regarde » est toute la valeur de la consigne.
+
+    **Et c'est une confirmation INDEPENDANTE de L09, sur une AUTRE tete que la sienne** :
+    il avait etabli le meme rouge sur `f7d435573` / `bb0d0ef3e`, je l'etablis sur la tete
+    « trois bandes ». Deux arbres differents, le meme banc, les memes trois cas — ce n'est
+    donc pas un artefact de l'arbre de l'un ni de l'autre.
+
+    **Ce que je signe, a cette granularite et pas plus large** : sur la tete d'integration
+    nommee ci-dessus, les 14 bancs qui balayent `src/lib` sans nommer mes fichiers sont verts
+    sauf `m4-rejeu-des-presumes`, dont les trois cas sont ceux de l'arbitrage en cours. Je ne
+    dis pas « zero rouge sur mon perimetre » — je dis quelle population a ete jouee, sur quel
+    arbre, avec quelle forme d'enumeration, et ce qu'elle a rendu. Les 39 qui me nomment
+    relevent du terme « symboles », deja couvert plus haut ; les 53 moins 39 sont ces 14.
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
