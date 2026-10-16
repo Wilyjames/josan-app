@@ -1,6 +1,6 @@
 # RAPPORT L01 — `src/legacy/App.jsx`
 
-Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
+Branche : `bugs947/l01-legacy-appjsx`. Base : **`e551f9635`** (le sha, pas la ref : `origin/bugs947/base` a bouge le 16.10 a 03:25, section dediee plus bas).
 
 > **CE RAPPORT SERT AUSSI DE BOITE AUX LETTRES.** Cette session de nuage ne peut
 > pas ecrire aux autres sessions (`SendMessage` rend : « this cloud session cannot
@@ -920,7 +920,7 @@ precisement le danger du second point.
 
 ### 1. `c5-die-kette-der-integration.test.js` — le conflit, et la resolution OFFERTE
 
-`git merge-tree origin/bugs947/integration origin/bugs947/l01-legacy-appjsx` ne
+`git merge-tree <la tete d'integration> origin/bugs947/l01-legacy-appjsx` ne
 rapporte qu'un conflit, celui-la. Les deux cotes ont repare le meme cas
 (« le compteur de menu ne compte pas ZERO sur une lecture non faite ») au meme
 endroit, et **chaque commentaire porte la moitie du diagnostic** :
@@ -1034,7 +1034,7 @@ non supposition — le meme `eslint .` joue dans l'arbre de travail sur la base
 intacte `e551f9635` :
 
 ```
-npx eslint .      # sur origin/bugs947/base
+npx eslint .      # sur origin/bugs947/base = e551f9635
   ✖ 23 problems (20 errors, 3 warnings)
 diff <(lint sur la base) <(lint sur ma tete)
   → une seule ligne de difference, et c'est le CHEMIN dans la note de Babel
@@ -1074,12 +1074,19 @@ fausse, et la seconde est vraie de la dette mais fausse de son sort.** Mesure :
 npm run lint   (= eslint .)
   base e551f9635                                exit 1    20 erreurs + 3 avertissements
   ma tete 007db762b                             exit 1    les memes, identiques
-  origin/bugs947/integration                    EXIT 0    zero, zero
+  origin/bugs947/integration = f7d435573        EXIT 0    zero, zero
+  origin/bugs947/integration = 8d847a275        EXIT 0    zero, zero   (re-mesure)
   fusion integration + ma tete (c5, r08 resolus) EXIT 0
 ```
 
 **La condition est non seulement tenable : elle est DEJA TENUE sur la tete du
-train.** La campagne a paye cette dette. Et les huit
+train** — et sur **deux** points de sa lignee, pas un. J'ai re-joue `eslint .` sur
+la tete du moment `8d847a275` (f7d435573 en est un ancetre, verifie) : **exit 0**
+la aussi. Je l'ai refait parce que la tete d'integration a avance au moins trois
+fois pendant la journee et que **c'est moi la source du chiffre qui a retire
+quatre items du train 2** : une affirmation qui annule le travail de trois lots
+doit valoir sur la tete d'aujourd'hui, pas seulement sur celle d'il y a deux
+heures. La campagne a paye cette dette. Et les huit
 `Cannot call impure function during render` que j'avais attribues a « quatre
 composants dans aucun perimetre de lot » sont **fermes, les quatre, le 16.10
 entre 01:51 et 05:06** :
@@ -1156,7 +1163,7 @@ donc pas etre verte sur ce banc : la moitie qui le verdit n'est pas a moi.
 
 C'est la raison pour laquelle mon routage i18n etait la bonne reponse, et la
 mesure le confirme a posteriori : les six chaines sont **traduites dans les cinq
-langues** sur la tete d'integration (cinq par `183644205`, la sixieme par
+langues** sur la tete d'integration **`f7d435573`** (cinq par `183644205`, la sixieme par
 `f7d435573`), et la fusion rend 10/10.
 
 ### Le trou, nomme pour que les autres lots ne le reproduisent pas
@@ -1494,7 +1501,7 @@ qui a le droit :
 | la ligne qu'il cite | `src/legacy/App.jsx:12707` (signature de `WhatsAppExport`) |
 | ce qui a change | le prop `msgs` est ote, devenu inutilise par le passage de `setMsgs(...)` a `setMsgs(p=>...)` a la l.12777 |
 | le remede | `node scripts/v10/lauf4/liens.mjs`, qui reecrit `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` |
-| deja fait en amont ? | **oui**, le registre de `origin/bugs947/integration` ne cite plus cette ligne |
+| deja fait en amont ? | **oui**, le registre de `origin/bugs947/integration` **a `f7d435573`** ne cite plus cette ligne (preuve par champs, plus bas) |
 
 ### Et `gate-sweep.test.js`, puisqu'il m'a ete signe
 
