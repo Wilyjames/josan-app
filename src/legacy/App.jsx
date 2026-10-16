@@ -5790,7 +5790,7 @@ function Dispo(props){
           {dfVolet==="board"&&<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
             ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen} mutiereAnwesen={props.mutiereAnwesen}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>}
-          {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung"
+          {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung" heute={isoDay(new Date())}
             drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast}
@@ -5882,7 +5882,7 @@ function Dispo(props){
               EUROS ». `saetzeCent` porte le Grundlohn de chaque homme, en
               centimes ; sans lui l'écran écrivait « unbekannt » pour l'argent
               — un manque, pas un faux, et la clause le nomme. */}
-          {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" drole={drole}
+          {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast}
@@ -16956,7 +16956,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         clôture du mois n avait aucun hôte. Elle se fait dans « Monat &
         Statistik » (MonatsAbschluss, mode « monat ») : cette porte y MÈNE,
         elle ne ferme rien elle-même, un mois se ferme avec sa photo. */}
-    {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn"
+    {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn" heute={isoDay(new Date())}
       onMonatAbschliessen={oeffneZiel?(m)=>{oeffneZiel({view:"monat",monat:m});}:null}
       drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
       anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}

@@ -43,7 +43,7 @@ import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 30.09.2026 : le jour d'un Kasten se lit « 30.09.2026 » (berlinDatum, comme au
 // Lohn) ; `tag` reste la clé ISO de toutes les portes du zeitbefund.
-import { isoDay, berlinDatum } from "../../../lib/dates.js";
+import { berlinDatum } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
@@ -158,10 +158,15 @@ export default function Zeiterfassung({
   const freigabeFehler = istFreigabeRolleFehler(drole);
   const darfFreigeben = darf && !freigabeFehler;
   const refusFreigeben = !darf ? refus : (freigabeFehler ? tt(freigabeFehler) : "");
-  // Le jour se fige à l'ouverture de l'écran : sans ce `useMemo`, chaque rendu
-  // appellerait `new Date()` et la vue du Sakra changerait de jour au milieu
-  // d'une saisie — à minuit, sous le doigt de quelqu'un.
-  const heuteIso = useMemo(() => clean(heute) || isoDay(new Date()), [heute]);
+  // 16.10.2026, verdict corrigé de la campagne : LE JOUR VIENT DE L'HÔTE.
+  // Le repli `isoDay(new Date())` rendait la garde SAKRA_OHNE_TAG
+  // inatteignable depuis la production — un jour toujours plein ne peut pas
+  // manquer, et une garde qui ne PEUT PAS rougir n'est pas une garde. La vue
+  // qui exige le jour (`nurHeute`) reçoit donc la prop, ou l'obstacle nommé.
+  // Le gel sous le doigt reste au bon endroit : l'hôte du Sakra passe un
+  // jour VALIDÉ (`sakraHeute.tag`), qui ne bascule pas à minuit au milieu
+  // d'une saisie ; les autres vues ignorent le jour dans la règle.
+  const heuteIso = useMemo(() => clean(heute), [heute]);
 
   // ---- l'état de l'écran ----
   const [marken, setMarken] = useState([]);

@@ -1315,7 +1315,7 @@ export default function LnManagementView(props) {
               tient, et quatre silences donnent « nicht gemessen ».
               ============================================================ */}
           <div data-anker="ln-praesenz-zeit">
-            <Zeiterfassung week={week} sicht="ln" drole={drole}
+            <Zeiterfassung week={week} sicht="ln" heute={isoDay(new Date())} drole={drole}
               schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
               anwesen={props.anwesen != null ? props.anwesen : null}
               ist={props.ist != null ? props.ist : null}

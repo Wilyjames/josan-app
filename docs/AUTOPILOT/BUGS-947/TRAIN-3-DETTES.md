@@ -5,7 +5,13 @@ rang, son motif et son périmètre ; elle n'en sort que jouée ou rayée avec
 cause. Les éléments viennent des rapports des lots (L01–L16), des verdicts de
 la coordinatrice cloud et des mesures de la fenêtre du bureau.
 
-## 1 · Zeiterfassung : le repli du jour masque une garde
+## 1 · Zeiterfassung : le repli du jour masque une garde — JOUÉE le 16.10 au soir
+
+**Sortie du registre le soir même, sur ordre de Wilfrid (« corrige ») :** le
+repli est supprimé (`heuteIso = clean(heute)`), les cinq montages passent le
+jour, et le témoin `z5-le-jour-vient-de-l-hote` tient les trois termes — la
+source sans repli, chaque montage de production avec `heute=`, et le chemin
+de production qui fait rougir la garde. Détail d’origine conservé ci-dessous.
 
 **Rang (corrigé par la coordinatrice, 16.10) : affichage dans quatre vues,
 PLUS une garde inatteignable dans la cinquième.** Pas urgent — aucune
