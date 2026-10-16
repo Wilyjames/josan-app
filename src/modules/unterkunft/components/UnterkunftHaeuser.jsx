@@ -751,12 +751,33 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   <label>{tt("Monat")}
                     {/* S54 : changer de mois change le RESTE — le champ suit,
                         sinon la boîte proposerait le reste d'un autre mois. */}
+                    {/* ============================================================
+                        BUGS-947 · LA CINQUIEME EXIGENCE (L09) — UNE CLEF GARDEE
+                        APRES UN ECHEC NE DOIT PAS SURVIVRE A UN CHANGEMENT DE
+                        CONTENU.
+
+                        La clef du geste survit a un echec, pour qu'une reprise
+                        reste LE MEME versement. Mais si l'ecriture a reussi au
+                        magasin pendant que sa reponse s'est perdue (reprise de
+                        `seriellesRepository`, coupure), l'ecran a dit « echec »
+                        et la clef est encore la. L'homme corrige alors le
+                        montant, reclique — et la porte, voyant une clef DEJA
+                        VUE, rend le versement deja ecrit : l'ecran annonce ✓ et
+                        la correction est avalee en silence. De l'argent faux,
+                        sans un mot.
+
+                        Changer le mois ou le montant, c'est donc declarer un
+                        AUTRE versement : la clef se relache. Un geste repris a
+                        l'identique garde la sienne.
+                        ============================================================ */}
                     <input className="inp" type="month" value={zahlung.monat}
-                      onChange={(e) => setZahlung({ ...zahlung, monat: e.target.value,
-                        betrag: String(restMieteFuerMonat(u, e.target.value, zahlungen, vertraege)) })} /></label>
+                      onChange={(e) => { zahlungRufRef.current = "";
+                        setZahlung({ ...zahlung, monat: e.target.value,
+                          betrag: String(restMieteFuerMonat(u, e.target.value, zahlungen, vertraege)) }); }} /></label>
                   <label>{tt("Betrag €")}
                     <input className="inp" type="number" step="0.01" value={zahlung.betrag}
-                      onChange={(e) => setZahlung({ ...zahlung, betrag: e.target.value })} /></label>
+                      onChange={(e) => { zahlungRufRef.current = "";
+                        setZahlung({ ...zahlung, betrag: e.target.value }); }} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setZahlung(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.zahlung.speichern"

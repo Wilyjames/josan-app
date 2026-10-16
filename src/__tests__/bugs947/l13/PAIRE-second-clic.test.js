@@ -232,4 +232,29 @@ describe("⑤ LA MOITIE ECRAN — la frappe est HORS DU RENDU, et le lint n'y ch
   it("un geste NEUF repart d'une clef vide : un second versement VOULU n'est pas avale", () => {
     expect(ECRAN).toMatch(/zahlungRufRef\.current = "";\s*\n\s*setZahlung\(\{ unterkunftId: u\.id/);
   });
+
+  it("CINQUIEME EXIGENCE — changer le mois OU le montant relache la clef", () => {
+    // ============================================================
+    //  La clef survit a un echec, pour qu'une reprise reste LE MEME
+    //  versement. Mais si l'ecriture a REUSSI au magasin pendant que sa
+    //  reponse s'est perdue, l'ecran a dit « echec » et la clef est encore
+    //  la : l'homme corrige le montant, reclique, et la porte rend le
+    //  versement DEJA ECRIT. L'ecran annonce ✓ et la correction est avalee.
+    //  De l'argent faux, sans un mot.
+    //
+    //  Donc : changer le contenu DECLARE un autre versement. L'exigence
+    //  vient de L09 (`SakraKanal.jsx`, une phrase modifiee est un geste
+    //  neuf) et c'est un cas special de la regle generale — un geste non
+    //  repetable garde sa clef tant que c'est LE MEME geste, et pas une
+    //  seconde apres.
+    // ============================================================
+    const champs = ECRAN.slice(ECRAN.indexOf("{zahlung && zahlung.unterkunftId === u.id"),
+      ECRAN.indexOf("{zahlung && zahlung.unterkunftId === u.id") + 2600);
+    // Les DEUX champs modifiables : le mois et le montant.
+    const relaches = (champs.match(/zahlungRufRef\.current = "";/g) || []).length;
+    expect(relaches, "le mois ET le montant relachent la clef").toBe(2);
+    // et chaque relachement precede bien son `setZahlung`
+    expect(champs).toMatch(/onChange=\{\(e\) => \{ zahlungRufRef\.current = "";\s*\n\s*setZahlung\(\{ \.\.\.zahlung, monat:/);
+    expect(champs).toMatch(/onChange=\{\(e\) => \{ zahlungRufRef\.current = "";\s*\n\s*setZahlung\(\{ \.\.\.zahlung, betrag:/);
+  });
 });
