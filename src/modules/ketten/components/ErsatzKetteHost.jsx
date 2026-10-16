@@ -61,6 +61,27 @@ export default function ErsatzKetteHost({
   // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
   // dépend de sa forme, sinon il relirait la porte sans fin.
   const kontextSchluessel = JSON.stringify(kontext || {});
+  // ------------------------------------------------------------
+  //  S139-2 (BUGS-947) — LE DOSSIER DE LA SCHICHT D AVANT RESTAIT A L ECRAN,
+  //  ET SON IDENTIFIANT PILOTAIT LES GESTES DE LA NOUVELLE.
+  //
+  //  L effet d ouverture n appelait `setKette` QUE lorsque `holen` trouvait une
+  //  chaine. Pour un contexte neuf qui n en a pas, l ancienne `kette` et son
+  //  `dossier` restaient affiches — et c est `kette.id` qui part dans `onJa`,
+  //  `onSchrittAusfuehren` et `onSchrittZurueckziehen`. Un oui donne devant
+  //  l ecran d une Schicht partait sur le dossier d une AUTRE.
+  //
+  //  LA REMISE A ZERO SE FAIT AU RENDU, et non dans l effet : dans l effet, elle
+  //  n arriverait qu apres la lecture de la porte, et un clic dans cette fenetre
+  //  irait encore au mauvais dossier. Au rendu, l ecran ne montre jamais le
+  //  dossier d un autre contexte, pas meme un instant. (C est aussi la forme que
+  //  la regle `react-hooks/set-state-in-effect` de la maison impose.)
+  // ------------------------------------------------------------
+  const [lageGesehen, setLageGesehen] = useState(`${ketteCode}|${kontextSchluessel}`);
+  if (`${ketteCode}|${kontextSchluessel}` !== lageGesehen) {
+    setLageGesehen(`${ketteCode}|${kontextSchluessel}`);
+    setKette(null); setDossier(null); setFehler("");
+  }
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
   // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.
   useEffect(() => {
@@ -72,9 +93,22 @@ export default function ErsatzKetteHost({
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
       if (da && !da.refus) { setKette(da); await dossierLesen(da.id); }
+      else { setKette(null); setDossier(null); }   // S139-2 : rien ici, rien a l ecran
     })().catch((e) => console.warn("[kette] Hôte", e));
     return () => { lebt = false; };
   }, [kontextSchluessel, ketteCode, drole, dossierLesen]);
+
+  // S139-3 (BUGS-947) : les gestes n avaient aucun verrou. Un double clic
+  //  envoyait DEUX appels a la porte — le magasin en refuse ou en ignore le
+  //  second (les clefs d execution sont idempotentes), mais l ecran ne le
+  //  retenait pas, et l utilisateur voyait passer un refus pour un geste qu il
+  //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
+  const [laeuft, setLaeuft] = useState(false);
+  const mitVerrou = (fn) => (fn ? async (...a) => {
+    if (laeuft) return;
+    setLaeuft(true);
+    try { await fn(...a); } finally { setLaeuft(false); }
+  } : null);
 
   const nachGeste = async (r) => {
     if (!sag(r)) { if (r && r.kette) setKette(r.kette); return; }
@@ -96,20 +130,21 @@ export default function ErsatzKetteHost({
           fait encore rien, chaque étape attend SON oui. */}
       {ende && !kette && (
         <div className="kf-item" data-anker="kette.dossier-oeffnen">
-          <button type="button" className="btn-prim" onClick={async () => nachGeste(await kettenRepository.vorbereiten({
-            kette: ketteCode, kontext, von, drole }))}>{tt(oeffnenLabel)}</button>
+          <button type="button" className="btn-prim" disabled={laeuft}
+            onClick={mitVerrou(async () => nachGeste(await kettenRepository.vorbereiten({
+              kette: ketteCode, kontext, von, drole })))}>{tt(oeffnenLabel)}</button>
         </div>)}
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
-        onErsatzWaehlen={ende ? null : async (name) => nachGeste(await kettenRepository.vorbereiten({
-          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name }, von, drole }))}
-        onStart={id && !ende ? async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole })) : null}
-        onJa={id ? async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole })) : null}
-        onSchrittAusfuehren={id ? async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
-          ketteId: id, schritt: code, von, drole, woche, darfEingeplant })) : null}
-        onSchrittZurueckziehen={id ? async (code) => nachGeste(await kettenRepository.schrittZurueckziehen({
-          ketteId: id, schritt: code, grund: tt("Zurückgezogen"), von, drole, woche })) : null}
+        onErsatzWaehlen={ende ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
+          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name }, von, drole })))}
+        onStart={id && !ende ? mitVerrou(async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole }))) : null}
+        onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
+        onSchrittAusfuehren={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
+          ketteId: id, schritt: code, von, drole, woche, darfEingeplant }))) : null}
+        onSchrittZurueckziehen={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittZurueckziehen({
+          ketteId: id, schritt: code, grund: tt("Zurückgezogen"), von, drole, woche }))) : null}
       />
     </div>
   );

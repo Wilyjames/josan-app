@@ -446,7 +446,18 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
             bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("massnahme")} />
           : null}
-        {!geschlossen && !n.wirksamkeit && !offeneMassnahmen.length && massnahmen.length
+        {/* S093-7 (BUGS-947) — APRES UN « NON », LE BOUTON NE REVENAIT JAMAIS.
+            La porte exigeait `!n.wirksamkeit`, et AUCUN geste de cet ecran ne
+            remet ce champ a zero : une fois la verification concluant NON, le
+            dossier ne pouvait plus etre verifie DEPUIS CET ECRAN, et
+            `schliessen` refusait pour toujours (wirksamkeit_fehlgeschlagen).
+            Le magasin, lui, accepte une nouvelle verification : il n a jamais
+            refuse d ecraser un verdict (`wirksamkeitPruefen`). C etait donc
+            l ecran qui fermait la seule issue. Le bouton revient des que le
+            verdict n est pas « wirksam », et avec JOSAN-V2-R10 le dossier
+            reclame lui-meme ce second controle. */}
+        {!geschlossen && (!n.wirksamkeit || n.wirksamkeit.wirksam !== true)
+          && !offeneMassnahmen.length && massnahmen.length
           ? <Geste anker="nk.geste.wirksamkeit" wort="Wirksamkeit prüfen" stark
             titel={tt("Mit Nachweis festhalten, ob die Maßnahme gewirkt hat — sie kann auch NICHT gewirkt haben.")}
             bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
@@ -626,7 +637,14 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
   }
 
   if (geste === "erklaerung") {
-    const wahl = (mitarbeiter || []).find((m) => (m.name || m.id) === verantwortlich) || null;
+    // S094-1 (BUGS-947) : l option portait `m.name || m.id` et le `find`
+    //  rapprochait sur cette valeur. Deux salaries homonymes — frequent sur un
+    //  chantier, et la maison en a — faisaient toujours partir la question au
+    //  PREMIER des deux : un homme devait s expliquer sur l ecart d un autre,
+    //  et celui qu on voulait interroger n etait jamais prevenu. Les clefs
+    //  d option se percutaient par-dessus. L option porte donc l IDENTIFIANT,
+    //  qui est unique, et le nom reste ce qu on LIT.
+    const wahl = (mitarbeiter || []).find((m) => m && m.id === verantwortlich) || null;
     return (
       <PanelRahmen anker="nk.panel.erklaerung" titel="Erklärung anfordern" senden="Frage senden"
         busy={busy} onAbbrechen={onAbbrechen}
@@ -638,8 +656,8 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
         <Feld label="Person" anker="nk.panel.erklaerung-person">
           <JosanWahl className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>
             <option value="">{tt("Person wählen")}</option>
-            {(mitarbeiter || []).map((m) => (
-              <option key={m.id || m.name} value={m.name || m.id}>{m.name || m.id}</option>))}
+            {(mitarbeiter || []).filter((m) => m && m.id).map((m) => (
+              <option key={m.id} value={m.id}>{m.name || m.id}</option>))}
           </JosanWahl>
         </Feld>
         <Feld label="Frage" anker="nk.panel.erklaerung-frage">
