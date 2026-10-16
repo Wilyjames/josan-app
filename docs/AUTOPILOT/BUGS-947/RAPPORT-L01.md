@@ -33,11 +33,11 @@ qu'il faudrait y mettre, plus bas.
 
 | | |
 |---|---|
-| Commits sur la branche | 26 |
-| `App.jsx` lignes remplacees | **318 ajoutees / 318 otees**, 22050 lignes avant comme apres |
+| Commits sur la branche | 46 |
+| `App.jsx` lignes remplacees | **320 ajoutees / 320 otees**, 22050 lignes avant comme apres |
 | Fichiers neufs de `src/lib/bugs947/` | 14 |
-| Bancs neufs de `src/__tests__/bugs947/l01/` | 48 fichiers, **390 cas verts** (`TZ=Europe/Berlin`) |
-| Bancs hors perimetre reancres (geste autorise par la coordination) | 18 |
+| Bancs neufs de `src/__tests__/bugs947/l01/` | 49 fichiers, **400 cas verts** (`TZ=Europe/Berlin`) |
+| Bancs hors perimetre reancres (geste autorise par la coordination) | **23** — compte exact, il corrige les « 12 », « 16 » et « 18 » que j'ai annonces tour a tour |
 | Commentaires ajoutes dans `App.jsx` | **0** |
 
 Chaque commit, pris seul, montre autant de lignes ajoutees que de lignes otees.
@@ -48,7 +48,7 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 318  318
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 320  320
 wc -l src/legacy/App.jsx                                            # 22050
 ```
 
@@ -874,6 +874,124 @@ fichiers. Pour un lot dont la source est lue comme du texte, la commande est au-
 elle prend trois secondes. **Je l'ai apprise d'un message de la coordination marque « pour
 information, je ne te le demande pas »** — comme l'ouverture du second fichier `b3`. Les
 deux plus grosses corrections de ma journee viennent de la, et ca vaut d'etre ecrit.
+
+---
+
+## LA FUSION AVEC LA TETE DU TRAIN 1 — UN CONFLIT, ET UN ROUGE QUE PERSONNE NE VOIT ENCORE (16.10)
+
+**Je n'ai rien fusionne et rien pousse en dehors de ma branche.** Ce qui suit est
+une MESURE faite dans un arbre jetable
+(`git worktree add --detach … origin/bugs947/integration` puis `git merge` de ma
+tete), parce que j'ai dit que je rapporterais tout rouge « avec sa cause ET sa
+course ». La decision sur chacun des deux points appartient a la fenetre.
+
+### Le compte exact, et il corrige ce que j'ai dit plus tot
+
+J'ai ecrit plus tot « zero fichier non-docs dehors », puis « douze », puis
+« un troisieme banc hors perimetre », et le rapport portait « 18 ». Les quatre
+etaient faux. Mesure :
+
+```
+git diff --name-only origin/bugs947/base...HEAD \
+  | grep -v -e '^src/legacy/App.jsx$' -e '^src/lib/bugs947/' \
+            -e '^src/__tests__/bugs947/l01/' -e '^docs/'
+```
+
+→ et le filtre ci-dessus est lui-meme fautif : il ote `^src/lib/`, qui contient
+sept bancs. Le compte exact, filtre sur les seuls fichiers NEUFS de
+`src/lib/bugs947/`, est **vingt-trois** fichiers de banc hors
+`src/legacy/App.jsx`. De ces vingt-trois, **quatre** divergent encore de la tete fusionnee `bb0d0ef3e`, parce que
+les deux cotes les ont touches : `s19`, `r08`, `ln-akzeptanz`, `c5`. Un seul est
+en **conflit** textuel (`c5`) ; les trois autres fusionnent proprement — et c'est
+precisement le danger du second point.
+
+### 1. `c5-die-kette-der-integration.test.js` — le conflit, et la resolution OFFERTE
+
+`git merge-tree origin/bugs947/integration origin/bugs947/l01-legacy-appjsx` ne
+rapporte qu'un conflit, celui-la. Les deux cotes ont repare le meme cas
+(« le compteur de menu ne compte pas ZERO sur une lecture non faite ») au meme
+endroit, et **chaque commentaire porte la moitie du diagnostic** :
+
+- la sienne : le canal « pas mesure » de `menueZaehler` est la clef a `null`,
+  rendre `undefined` seul ne suffisait pas ;
+- la mienne : l'ancre d'avant epinglait `dokBadgeQ.data===undefined?0`, et ce `0`
+  est exactement ce que le TITRE du cas interdit — elle gardait la faute qu'elle
+  nommait, et elle etait VERTE dessus sur la base, depuis toujours.
+
+Ma branche porte desormais (`24185ce13`) une version qui garde **les deux**, et
+dont la forme reste une CAPTURE et non deux litteraux (`?void 0` ferait tomber un
+litteral et passerait ici). Dents : **ROUGE sur la base `e551f9635`**, 1/31, motif
+« une lecture non faite est rendue comme un NOMBRE », recu `"0"` ; **VERT 31/31**
+sur ma branche ; `eslint` 0. **Ce n'est pas une decision, c'est une offre** : si la
+fenetre garde sa forme a litteraux, le commit se jette sans rien perdre —
+`App.jsx` n'est pas touche.
+
+### 2. `agenten-widerlegt-r08-kopie-und-kasten-tuer.test.js` — LE ROUGE QUE LA FUSION FABRIQUE EN SILENCE
+
+Celui-la n'est **pas** en conflit : `git` le fusionne tout seul, sans rien dire.
+Et le resultat est casse. Mesure, dans l'arbre fusionne :
+
+```
+npx eslint …/agenten-widerlegt-r08-…test.js
+  206:7  error  Duplicate key 'kopierRef'  no-dupe-keys
+  375:7  error  Duplicate key 'wi'         no-dupe-keys
+npx vitest run …/agenten-widerlegt-r08-…test.js
+  × CE QUE LA GARDE NEUVE TIENT — l'updateur rejoue ne persiste … QU'UNE copie
+  AssertionError: et la garde retient le tag qu'elle vient de copier:
+    expected null to be '31.08-06.09.26'
+```
+
+**La cause**, et elle est a moitie la mienne : nous avons chacun injecte la
+dependance que le code de production reclamait, elle en DECLARANT
+`const kopierRef = { current: null }` puis en l'exposant (`return {… kopierRef}`),
+moi en posant une cle litterale `kopierRef: { current: null }` dans le meme objet.
+Apres fusion l'objet porte **deux cles du meme nom** : en JavaScript la seconde
+gagne, donc la production ecrit dans un objet que **personne ne relit**, et son
+cas a elle lit le premier, reste a `null`. Rien n'est casse dans `App.jsx` — c'est
+un artefact de fusion pur, invisible au `merge-tree`, et il ne se voit qu'en
+jouant l'arbre fusionne. Idem pour `wi: 0`, injecte des deux cotes avec la MEME
+valeur : inoffensif a l'execution, mais `eslint` est rouge, donc le lint du train
+l'est aussi.
+
+**La course**, verifiee : retirer MA cle en double des deux endroits, et garder sa
+declaration a elle. Chaque moitie de diagnostic est conservee — son commentaire
+reste mot pour mot, et la moitie que je portais (l'ADRESSE de la garde,
+`App.jsx l.2729` pour `kopierRef`, `App.jsx l.8585` pour le site d'appel de
+`nachDuplikationReindexieren({weekTag,wi,speicher},bi)`) descend en une clause
+dans le sien. Resultat mesure dans l'arbre fusionne : **`eslint` 0** et
+**16/16 vert**.
+
+Et le cas a bien des DENTS apres la resolution, ce qui n'allait pas de soi : avec
+la garde rendue morte dans l'arbre fusionne
+(`kopierRef.current=tag` → `kopierRef.current=null`, le marqueur reste donc le
+`skipIf` ne saute pas), il rougit sur le bon motif —
+« UNE seule ecriture persistee, pas deux : expected [ …(2) ] to have a length of
+1 but got 2 ». La mutation a ete retiree apres mesure.
+
+Le fichier resolu, joue et vert, est consigne tel quel a
+`/tmp/claude-0/-home-user-josan-app/76038150-cd54-5864-8a4a-a3c3eb35035c/scratchpad/r08-resolu.test.js`.
+**Je ne l'ai pas pousse** : sur ma branche seule, retirer mon injection rend les
+six cas de ce `describe` rouges, puisque la declaration qui la remplace est dans
+sa moitie a elle. La resolution n'existe que DANS la fusion, et la fusion n'est
+pas a moi.
+
+### 3. Les deux autres divergences, mesurees aussi — et celles-la vont bien
+
+`s19` et `ln-akzeptanz` fusionnent sans conflit **et** sans degat : dans l'arbre
+fusionne, les quatre fichiers divergents jouent **73 cas + 16 = vert**, et
+`eslint` sur les quatre rend **0** une fois `r08` resolu. Je le dis parce que
+c'est une mesure et non une esperance : avant la resolution, le meme `eslint`
+rendait 1 avec deux `no-dupe-keys`, et le meme `vitest` rendait 1 rouge sur 74.
+
+### Ce que je demande, et ce que je ne demande pas
+
+Rien de tout ceci n'est a moi a trancher. Les deux seules choses utiles :
+1. `c5` — prendre ma version, la sienne, ou un melange ; le conflit doit etre
+   resolu a la main de toute facon ;
+2. `r08` — **celle-la n'a pas d'alerte**. Si personne ne la resout, le train part
+   avec un banc lint-rouge et un cas faux-rouge, et le motif affiche
+   (« expected null to be '31.08-06.09.26' ») envoie chercher un defaut dans
+   `App.jsx` qui n'existe pas.
 
 ---
 
