@@ -10,7 +10,7 @@
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean, summe,
-  korrekturenAus, monatLabelDe, tagMitWochentag, istDetail,
+  korrekturenAus, monatLabelDe, tagMitWochentag, istDetail, schwelle,
 } from "./_gemeinsam.js";
 
 export const FG_DOMAENEN = ["fahrgemeinschaft"];
@@ -25,7 +25,7 @@ const mitfahrerNamen = (f) => ((f && f.mitfahrer) || []).map((m) => clean(m && t
 export function fahrtenbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "fahrgemeinschaft", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const fahrten = (welt.fahrten || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f), f.kennzeichen, ...mitfahrerNamen(f)));
   const fgs = (welt.fahrgemeinschaften || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f), ...mitfahrerNamen(f)));
   const vorschlaege = (welt.vorschlaege || []).filter((v) => v && imZeitraum(v.datum, spanne) && fokusPasst(fokus, v.baustelle, fahrerName(v)));

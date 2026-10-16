@@ -13,7 +13,7 @@ import { isoDay } from "../../../lib/dates.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, jaNein,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, schwelle,
 } from "./_gemeinsam.js";
 
 export const LN_DOMAENEN = ["ln", "lnanfrage", "lnklaerung", "sakra", "rechnung"];
@@ -30,8 +30,8 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
   const anfragen = (welt.anfragen || []).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
   const zuordnung = welt.rechnungZuordnung || {};
-  const lnTage = Number(schwellen.lnTage) || 7;
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const lnTage = schwelle(schwellen.lnTage, 7);
+  const problemTage = schwelle(schwellen.problemTage, 7);
 
   // ---- par chantier : les jours de la période, LN et RE ----
   const jeBs = new Map();

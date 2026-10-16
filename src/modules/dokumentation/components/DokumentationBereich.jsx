@@ -442,7 +442,17 @@ export default function DokumentationBereich({ drole = "", akteur = "",
                 <td>{tagLabel(String(e.erstelltAm || "").slice(0, 10))}</td><td>{e.von || "—"}</td>
                 <td>{e.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</td>
                 <td className="fns">{(e.unterschied || []).join(" · ")}</td>
-                <td>{e.dateiId ? <button className="btn-ghost sm" onClick={() => archivOeffnen(e)}>📄 {tt("Öffnen")}</button> : <span className="fns">{tt("Datei nicht mehr im Speicher")}</span>}</td>
+                {/* 16.10.2026 · BUGS-947 S117-5 — DEUX MANQUES DIFFERENTS
+                    DISAIENT LA MEME PHRASE. Une entree sans `dateiId` peut
+                    venir de deux histoires : la piece a ete deposee puis a
+                    disparu du magasin, ou son depot a ECHOUE au moment de
+                    l'archivage (`archivieren` pose alors `dateiFehler`).
+                    Elles ne se reglent pas pareil — la seconde se refait en
+                    retelechargeant la piece. Deux clefs deja traduites dans
+                    les cinq langues le disent, au lieu d'une seule. */}
+                <td>{e.dateiId
+                  ? <button className="btn-ghost sm" onClick={() => archivOeffnen(e)}>📄 {tt("Öffnen")}</button>
+                  : <span className="fns">{e.dateiFehler ? tt("Speichern fehlgeschlagen") : tt("Datei nicht mehr im Speicher")}</span>}</td>
               </tr>))}</tbody>
           </table></div>}
       </details>

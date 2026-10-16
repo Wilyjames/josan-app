@@ -14,7 +14,7 @@ import { POSTEN, defizitAnalyse } from "../../statistik/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
-  korrekturenAus,
+  korrekturenAus, schwelle,
 } from "./_gemeinsam.js";
 
 export const ST_DOMAENEN = ["statistik"];
@@ -27,7 +27,7 @@ const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${Ma
 export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "statistik", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const rent = welt.rent || { zeilen: [], summe: {} };
   const zeilen = (rent.zeilen || []).filter((z) => z && fokusPasst(fokus, z.baustelle, z.kunde));
   const regeln = welt.regeln || {};

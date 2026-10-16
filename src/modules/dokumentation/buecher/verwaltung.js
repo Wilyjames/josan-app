@@ -15,7 +15,7 @@ import { abwesenheitsListe, krankOhneAU } from "../../abwesenheit/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
-  korrekturenAus, anlage, anlagenSammeln, personName,
+  korrekturenAus, anlage, anlagenSammeln, personName, schwelle,
 } from "./_gemeinsam.js";
 
 export const VW_DOMAENEN = ["verwaltung", "antraege", "dateien", "stammdaten", "abwesenheit"];
@@ -41,8 +41,8 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const antraege = (welt.antraege || []).filter(Boolean);
   const sonstige = (welt.sonstige || []).filter(Boolean);
   const mitarbeiter = (welt.mitarbeiter || []).filter(Boolean);
-  const dokTage = Number(schwellen.dokumentTage) || 30;
-  const anfrageTage = Number(schwellen.anfrageTage) || 5;
+  const dokTage = schwelle(schwellen.dokumentTage, 30);
+  const anfrageTage = schwelle(schwellen.anfrageTage, 5);
   const heute = new Date(stichtag + "T12:00:00");
   const abw = abwesenheitsListe({ antraege, verf: welt.verf || {}, mitarbeiter, heute });
   const ohneAU = krankOhneAU(antraege, heute);
@@ -52,7 +52,19 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   // ---- les hommes du livre ----
   const namen = new Set();
   const nameVon = (o) => personName(o) || (o && o.maId ? clean((mitarbeiter.find((m) => m.id === o.maId) || {}).name) : "");
-  for (const d of dokumente) if (imZeitraum(dat(d, "ts", "createdAt", "datum"), spanne) || (d.ablauf && tageZwischen(stichtag, tagVon(d.ablauf)) != null && tageZwischen(stichtag, tagVon(d.ablauf)) <= dokTage)) namen.add(nameVon(d));
+  // 16.10.2026 · BUGS-947 S115-3 — L'APPARTENANCE AU LIVRE LISAIT UN SEUL
+  // DES DEUX CHAMPS D'ÉCHÉANCE. Partout ailleurs dans ce fichier l'échéance
+  // d'une pièce se lit `d.ablauf || d.gueltigBis` (l.73 pour le statut, l.147
+  // pour `abgelaufenAm`) : une pièce qui n'a QUE `gueltigBis` et qui expire
+  // bientôt ne faisait donc pas entrer son porteur dans le livre du jour ou
+  // de la semaine — alors que le poste d'ouverture, lui, la comptait comme
+  // échue. Le livre se contredisait d'une ligne à l'autre.
+  const ablaufVon = (d) => tagVon((d && d.ablauf) || (d && d.gueltigBis));
+  for (const d of dokumente) {
+    const a = ablaufVon(d);
+    const bald = a && tageZwischen(stichtag, a) != null && tageZwischen(stichtag, a) <= dokTage;
+    if (imZeitraum(dat(d, "ts", "createdAt", "datum"), spanne) || bald) namen.add(nameVon(d));
+  }
   for (const s of schulungen) if (imZeitraum(dat(s, "datum", "ts"), spanne)) namen.add(nameVon(s));
   for (const a of antraege) if (ueberlappt(a.von, a.bis, spanne) || imZeitraum(dat(a, "createdAt", "ts"), spanne)) namen.add(clean(a.name));
   for (const a of sonstige) if (imZeitraum(dat(a, "createdAt", "ts"), spanne)) namen.add(clean(a.name));
@@ -145,9 +157,30 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   ];
   buch.hinweise.push("Aufenthaltstitel und medizinische Unterlagen erscheinen nur als Art und Datum — nie mit Inhalt.");
   const abgelaufenAm = (tag) => dokumente.filter((d) => { const a = tagVon(d.ablauf || d.gueltigBis); return a && a < tag; }).length;
+  // S115-1 : ouvert AU JOUR dit, et non « encore ouvert aujourd'hui ».
+  const OFFEN_STATUS = /beantragt|offen|eingereicht/i;
+  const antragOffenAm = (tag) => sonstige.filter((a) => {
+    const auf = dat(a, "createdAt", "ts");
+    if (!auf || auf > tag) return false;
+    const zu = dat(a, "entschiedenAm", "bearbeitetAm");
+    if (zu) return zu > tag;
+    return OFFEN_STATUS.test(String(a.status));
+  }).length;
   buch.eroeffnung = [
     { posten: "Dokumente abgelaufen", anfang: abgelaufenAm(spanne.von), ende: abgelaufenAm(spanne.bis <= stichtag ? spanne.bis : stichtag) },
-    { posten: "Anträge ohne Entscheidung", anfang: sonstige.filter((a) => dat(a, "createdAt", "ts") < spanne.von && /beantragt|offen|eingereicht/i.test(String(a.status))).length, ende: sonstige.filter((a) => dat(a, "createdAt", "ts") <= spanne.bis && /beantragt|offen|eingereicht/i.test(String(a.status))).length },
+    // 16.10.2026 · BUGS-947 S115-1 — « OUVERT AU DÉBUT » SE MESURAIT AVEC LE
+    // STATUT D'AUJOURD'HUI. Deux fautes dans la même ligne :
+    //  ① une demande déposée AVANT la période et décidée PENDANT disparaissait
+    //     du compte d'ouverture — elle était bien ouverte au matin du premier
+    //     jour, et le livre annonçait qu'elle ne l'était pas, donc l'écart
+    //     « anfang → ende » ne racontait plus le mouvement de la période ;
+    //  ② une demande SANS DATE comptait comme ouverte au début : `"" < von`
+    //     est vrai. Un objet qu'on ne sait pas situer n'était pas ouvert ce
+    //     jour-là, on ne sait simplement pas.
+    // « Ouvert au jour T » se mesure donc à T : déposée (et DATÉE) au plus
+    // tard T, et pas encore décidée à T — la date de décision décide, le
+    // statut n'étant que son reflet d'aujourd'hui.
+    { posten: "Anträge ohne Entscheidung", anfang: antragOffenAm(spanne.von), ende: antragOffenAm(spanne.bis) },
   ];
   buch.auffaelligkeiten = auff;
   buch.offen = offen;

@@ -9,7 +9,7 @@ import { projektIst, budgetStand } from "../../projekte/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
-  korrekturenAus,
+  korrekturenAus, schwelle,
 } from "./_gemeinsam.js";
 
 export const PJ_DOMAENEN = ["projekte"];
@@ -22,7 +22,7 @@ const OFFEN = /erfasst|pruefung|eingereicht/i;
 export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "projekte", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
-  const anfrageTage = Number(schwellen.anfrageTage) || 5;
+  const anfrageTage = schwelle(schwellen.anfrageTage, 5);
   const projekte = (welt.projekte || []).filter(Boolean);
   const nachtraege = (welt.nachtraege || []).filter(Boolean);
   const kataloge = welt.kataloge || {};

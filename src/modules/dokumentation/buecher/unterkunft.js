@@ -13,7 +13,7 @@ import { koepfeAm, monatsKostenAm, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AU
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen, tagPlus,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
-  korrekturenAus, anlage, anlagenSammeln, monateDer, personName,
+  korrekturenAus, anlage, anlagenSammeln, monateDer, personName, schwelle,
 } from "./_gemeinsam.js";
 
 export const UK_DOMAENEN = ["unterkunft"];
@@ -22,12 +22,23 @@ const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis &
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
 
 /** Les jours de la période, au plus 400 (une année entière tient). */
+// 16.10.2026 · BUGS-947 S114-5 — LE PLAFOND COUPAIT LE COMPTE SANS LE DIRE.
+// Le garde-fou (400 tours) protège contre une `spanne` malformée — une
+// boucle sur les jours ne doit jamais devenir infinie — mais il s'arrêtait
+// EN SILENCE : une période plus longue qu'un an et demi sous-comptait les
+// nuits et l'Auslastung, et rien dans la pièce ne le signalait. Le plafond
+// est relevé à 4000 jours (onze ans : au-delà, c'est une `spanne` cassée,
+// pas une période) et il se NOMME quand il est atteint (K0), pour que le
+// lecteur sache que le chiffre est tronqué.
+const TAGE_MAX = 4000;
 function tageDer(spanne) {
   const out = [];
   let t = spanne.von; let schutz = 0;
-  while (t <= spanne.bis && schutz++ < 400) { out.push(t); t = tagPlus(t, 1); }
+  while (t <= spanne.bis && schutz++ < TAGE_MAX) { out.push(t); t = tagPlus(t, 1); }
   return out;
 }
+/** Le plafond a-t-il coupé le balayage ? (S114-5) */
+const tageGekappt = (spanne, tage) => tage.length >= TAGE_MAX && tage[tage.length - 1] < spanne.bis;
 
 /**
  *  @param welt  { unterkunft: { unterkuenfte }, zuordnungen, vertraege, zahlungen, verlauf }
@@ -39,7 +50,7 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
   const zuordnungen = (welt.zuordnungen || []).filter(Boolean);
   const vertraege = (welt.vertraege || []).filter(Boolean);
   const geplant = (welt.zahlungen || []).filter(Boolean);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const tage = tageDer(spanne);
   const objekte = [];
   const auff = [];
@@ -121,6 +132,12 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
 
   buch.objekte = objekte;
   buch.leer = !objekte.length;
+  // S114-5 : si le garde-fou a coupé le balayage des jours, la pièce le DIT —
+  // les nuits et l'Auslastung ci-dessous ne portent alors que sur les jours
+  // parcourus, et un chiffre tronqué qui ne s'annonce pas est un mensonge.
+  if (tageGekappt(spanne, tage)) {
+    buch.hinweise.push(`Der Zeitraum ist länger als ${TAGE_MAX} Tage: Nächte und Auslastung sind nur bis ${tagLabel(tage[tage.length - 1])} gezählt.`);
+  }
   buch.kennzahlen = [
     { label: "Häuser", wert: objekte.length },
     { label: "Plätze", wert: plaetzeGesamt },

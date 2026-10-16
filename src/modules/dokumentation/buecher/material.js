@@ -16,7 +16,7 @@ import { artikelStand, materialVerlauf, MAT_ABGANG, mengeZahl, normName } from "
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe, jaNein,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
 } from "./_gemeinsam.js";
 
 export const MAT_DOMAENEN = ["material"];
@@ -38,8 +38,8 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const nachId = new Map(inventar.map((a) => [a.id, a]));
   const nameVon = (id) => (nachId.get(id) || {}).name || String(id || "—");
   const einheitVon = (id) => (nachId.get(id) || {}).einheit || "";
-  const maTage = Number(schwellen.materialTage) || 30;
-  const pruefTage = Number(schwellen.ausgabePruefungTage) || 3;
+  const maTage = schwelle(schwellen.materialTage, 30);
+  const pruefTage = schwelle(schwellen.ausgabePruefungTage, 3);
 
   const bisVon = bewegungen.filter((b) => tagVon(b.ts) < spanne.von);
   const bisEnde = bewegungen.filter((b) => tagVon(b.ts) <= spanne.bis);

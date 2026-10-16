@@ -934,12 +934,22 @@ const _dokumentationRepositoryRoh = {
     if (!["master", "chefin"].includes(clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
     const fehler = schwellenFehler(werte);
     if (fehler) throw new Error(fehler);
-    const alt = (await sGet(DOKU_REGELN_KEY, null)) || {};
-    const neu = { ...((alt && alt.schwellen) || {}) };
-    for (const [k, v] of Object.entries(werte || {})) {
-      if (v == null || v === "") delete neu[k]; else neu[k] = Number(v);
-    }
-    await sSet(DOKU_REGELN_KEY, { ...alt, schwellen: neu, ts: new Date().toISOString(), akteur: clean(akteur) || null });
+    // 16.10.2026 · BUGS-947 S118-4 — LIRE, FONDRE, ÉCRIRE, SANS FILE. Deux
+    // administrateurs réglant deux seuils différents au même instant : chacun
+    // lisait l'état d'avant, y fondait SON seuil, et le second écrasait le
+    // premier — un réglage perdu sans un mot. C'est la même faute que le
+    // compteur du registre (`archivieren`, plus bas) et elle se répare de la
+    // même façon : la relecture ET l'écriture dans `sSeriell`, sur la clef
+    // concernée, pour que la fonte porte sur ce que l'autre vient d'écrire.
+    const { alt, neu } = await sSeriell(DOKU_REGELN_KEY, async () => {
+      const a = (await sGet(DOKU_REGELN_KEY, null)) || {};
+      const n = { ...((a && a.schwellen) || {}) };
+      for (const [k, v] of Object.entries(werte || {})) {
+        if (v == null || v === "") delete n[k]; else n[k] = Number(v);
+      }
+      await sSet(DOKU_REGELN_KEY, { ...a, schwellen: n, ts: new Date().toISOString(), akteur: clean(akteur) || null });
+      return { alt: a, neu: n };
+    });
     await spure({ aktion: "dokumentation_regeln_geaendert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
       vorher: JSON.stringify((alt && alt.schwellen) || {}), nachher: JSON.stringify(neu), details: { schwellen: neu } });
     return { schwellen: schwellen(neu), roh: neu };
@@ -1181,12 +1191,20 @@ const _dokumentationRepositoryRoh = {
       const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: "",
         akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
       r.dok = a.dok; r.archiv = a.eintrag; r.archivNeu = a.neu;
-      if (r.varianten && r.varianten.kunde) {
+    } catch (e) { console.warn("[dokumentation] Archiv", e); r.archivFehler = String((e && e.message) || e); }
+    // 16.10.2026 · BUGS-947 S117-8 — LES DEUX ARCHIVAGES PARTAGEAIENT UN SEUL
+    // `try`. Une chute sur la variante client posait `archivFehler` alors que
+    // la pièce PRINCIPALE était déjà numérotée et `r.archiv` déjà rempli :
+    // l'écran annonçait un échec d'archivage pour une pièce bien rangée, et
+    // la variante client restait sans numéro sans que son propre motif soit
+    // nommé. Deux pièces, deux registres, deux motifs (K0).
+    if (r.varianten && r.varianten.kunde) {
+      try {
         const k = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.varianten.kunde, fokus: clean(args && args.fokus), variante: "kunde",
           akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
         r.varianten.kunde = k.dok; r.archivKunde = k.eintrag;
-      }
-    } catch (e) { console.warn("[dokumentation] Archiv", e); r.archivFehler = String((e && e.message) || e); }
+      } catch (e) { console.warn("[dokumentation] Archiv Kunde", e); r.archivKundeFehler = String((e && e.message) || e); }
+    }
     // 23.09.2026 (Gate Sweep ⑦) — LE MÊME LIVRE, PRODUIT DEUX FOIS, SE NOMME.
     // Le second clic sur « Erstellen » ne crée pas de seconde version : le
     // registre reconnaît l'empreinte et rend la pièce déjà numérotée
@@ -1373,7 +1391,15 @@ const _dokumentationRepositoryRoh = {
     }
     const verzeichnis = postfachVerzeichnis({ art: "dokumentation", titel: dok.titel, stuecke: zeilen,
       erstelltVon: { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || drole || "—" } });
-    try { dateien["000_Inhaltsverzeichnis.pdf"] = await pdfBytes(verzeichnis); } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
+    // 16.10.2026 · BUGS-947 S118-2 — L'INVENTAIRE S'ÉCRIVAIT SOUS UN NOM NU.
+    // La pièce principale se nomme `archivName(basis + ".pdf", 0, gesehen)`,
+    // soit `000_<basis>.pdf` : un `dok.dateiname` valant exactement
+    // « Inhaltsverzeichnis.pdf » aurait donné le MÊME nom, et l'inventaire
+    // aurait écrasé le PDF du livre dans le ZIP — silencieusement, puisqu'un
+    // objet n'a qu'une clef par nom. Les noms générés ne prennent jamais
+    // cette forme aujourd'hui ; c'est une garde, et elle ne coûte rien : le
+    // même `gesehen` qui dédoublonne les Belege s'en charge.
+    try { dateien[archivName("Inhaltsverzeichnis.pdf", 0, gesehen)] = await pdfBytes(verzeichnis); } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
     const { daten, motor } = await zipBauen(dateien, jetzt);
     const name = basis + "_mit-Belegen.zip";
     await spure({ aktion: "dokumentation_mit_belegen", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,

@@ -14,7 +14,7 @@
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, fmtH, clean, rund2, summe,
-  korrekturenAus, monateDer, monatLabelDe,
+  korrekturenAus, monateDer, monatLabelDe, schwelle,
 } from "./_gemeinsam.js";
 
 export const LOHN_DOMAENEN = ["lohn", "abschluss", "buero"];
@@ -32,7 +32,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   const stichtag = stichtagVon(spanne, jetzt);
   const monate = monateDer(spanne);
   const heuteMonat = stichtag.slice(0, 7);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const freigaben = Object.values(welt.freigaben || {}).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
   const abschluss = welt.abschluss || {};

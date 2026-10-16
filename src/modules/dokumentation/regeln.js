@@ -33,7 +33,17 @@ export const SCHWELLEN = [
 export const SCHWELLEN_STANDARD = Object.fromEntries(SCHWELLEN.map((s) => [s.id, s.standard]));
 
 /** Les seuils effectifs : le standard, recouvert par ce que la Geschäftsführung
- *  a réglé — nombre fini et positif seulement. */
+ *  a réglé — tout nombre fini et NON NÉGATIF, zéro compris.
+ *
+ *  16.10.2026 · BUGS-947 S117-3 — LE COMMENTAIRE DISAIT « POSITIF » ET LE
+ *  CODE ACCEPTAIT ZÉRO. C'est le commentaire qui avait tort, et non le code :
+ *  zéro est un réglage qui a un sens — « alerte-moi dès le jour même » au
+ *  lieu de « sept jours avant » — et `schwellenFehler` ne refuse d'ailleurs
+ *  que les négatifs, donc l'écran le laisse régler. Passer à `v > 0` aurait
+ *  RETIRÉ ce réglage à la Geschäftsführung pour faire taire un commentaire.
+ *  Ce qui le trahissait vraiment vit en aval : les livres lisaient
+ *  `Number(schwellen.x) || 7`, et zéro y retombait sur le standard (S112-7,
+ *  corrigé par `buecher/_gemeinsam.js#schwelle`). */
 export function schwellen(einstellungen = null) {
   const out = { ...SCHWELLEN_STANDARD };
   const roh = (einstellungen && typeof einstellungen === "object") ? einstellungen : {};

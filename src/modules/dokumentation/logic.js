@@ -39,12 +39,40 @@
 //  complet, et il est vide.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { isoDay, isoWeek, monthLabel, revDate } from "../../lib/dates.js";
+import { isoDay, isoWeek, monthLabel, revDate, berlinTag, BERLIN_TZ } from "../../lib/dates.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { DROLE_LABEL, istProfil, schreibRollen } from "../../lib/roles.js";
 
 /** Le domaine de droits de ce module dans `SCHREIB_BEREICHE` (lib/roles.js). */
 export const DOKU_BEREICH = "dokumentation";
+
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S110-4 — L'HEURE D'UNE PIÈCE EST CELLE DE LA
+//  MAISON, PAS CELLE DU LECTEUR.
+//
+//  Les trois formateurs d'heure de ce module (`FORMAT.zeit` ici, `zeitVon`
+//  dans `buecher/_gemeinsam.js`, `uhrzeit` dans `buch.js`) lisaient
+//  `getHours()/getMinutes()`, c'est-à-dire le fuseau de l'APPAREIL. Une même
+//  documentation téléchargée à Berlin et à Varsovie portait deux
+//  « Datenstand » différents pour le même instant, et deux heures
+//  différentes sur chaque ligne du Verlauf — alors que la pièce est un
+//  document d'entreprise, archivé sous un numéro, et que l'étalon n°252 veut
+//  que l'entreprise décide, jamais le navigateur.
+//
+//  La technique est celle de `berlinTag` (lib/dates.js) : Intl, jamais un
+//  décalage écrit à la main, parce que l'heure d'été se déplace. Sous
+//  TZ=Europe/Berlin — le fuseau que ce dépôt suppose — rien ne change ; ce
+//  qui change, c'est que le code le NOMME au lieu d'en hériter.
+// ------------------------------------------------------------
+const BERLIN_ZEIT_FMT = new Intl.DateTimeFormat("de-DE", { timeZone: BERLIN_TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+/** `HH:MM` d'un horodatage, À BERLIN, ou "". */
+export function berlinZeit(wert) {
+  const d = revDate(wert);
+  if (!d || Number.isNaN(d.getTime())) return "";
+  return BERLIN_ZEIT_FMT.format(d).replace(/^24:/, "00:");
+}
+/** Le jour d'un horodatage, À BERLIN, ou "" — pour les en-têtes de pièce. */
+export const berlinTagVon = (wert) => berlinTag(wert) || "";
 
 // ------------------------------------------------------------
 //  LES PÉRIODES — « par jour, par mois ou par an ».
@@ -106,8 +134,18 @@ export function periodeSpanne({ art = "tag", datum = null } = {}, jetzt = new Da
   // On lit ce qui est DONNÉ, du plus précis au plus large.
   const mJahr = /^(\d{4})/.exec(roh);
   const jahr = mJahr ? mJahr[1] : heute.slice(0, 4);
+  // 16.10.2026 · BUGS-947 S115-8 — LE MOIS N'ÉTAIT JAMAIS BORNÉ. « 2026-13 »
+  // donnait `von: 2026-13-01` et `bis: 2027-01-31` : une fenêtre dont la
+  // borne basse est un jour qui n'existe pas, et plus large que le mois
+  // qu'elle prétend porter. Le champ date de l'écran ne produit pas cela —
+  // c'est pourquoi personne ne l'avait vu — mais cette fonction est aussi
+  // appelée depuis les portes (`senden`, `monatArchivieren`) et depuis le
+  // Fokus d'une adresse. Un mois hors 1..12 n'est pas un mois : on retombe
+  // sur celui d'aujourd'hui, comme le fait déjà toute date illisible
+  // (contrat ci-dessus : « jamais null »).
   const mMonat = /^(\d{4})-(\d{1,2})/.exec(roh);
-  const monat = mMonat ? zwei(Number(mMonat[2])) : heute.slice(5, 7);
+  const monatN = mMonat ? Number(mMonat[2]) : 0;
+  const monat = monatN >= 1 && monatN <= 12 ? zwei(monatN) : heute.slice(5, 7);
   const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (a === "tag" ? heute : `${jahr}-${monat}-01`);
 
   if (a === "tag") return { art: a, von: tag, bis: tag, schluessel: tag, label: tagLabel(tag) };
@@ -319,10 +357,8 @@ export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = 
 // ------------------------------------------------------------
 const FORMAT = {
   datum: (v) => tagLabel(tagVon(v)) || "",
-  zeit: (v) => {
-    const d = revDate(v);
-    return d ? `${zwei(d.getHours())}:${zwei(d.getMinutes())}` : "";
-  },
+  // S110-4 : l'heure de la maison (Europe/Berlin), nommée.
+  zeit: (v) => berlinZeit(v),
   // n°91 : aucun euro ne se compose à la main — un seul formateur pour toute
   // la maison (`lib/format.js#euro`). Un montant absent rend "" et non
   // « 0,00 € » : c'est ce qui permet à `tabelleAus` de voir une colonne vide.
@@ -829,8 +865,17 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
       ["Hinterlegt von", "wer"], ["Bemerkung", "notiz"]],
     objekte: (stuecke || []).map((s, i) => ({ ...s, nr: String(i + 1) })),
   });
+  // 16.10.2026 · BUGS-947 S117-1 — LE TROISIÈME APPELANT N'AVAIT PAS DE NOM.
+  // `repository.js#archivMitBelegen` passe `art: "dokumentation"` ; cette
+  // fonction ne connaissait que « fahrzeug », et tout le reste retombait sur
+  // « Baustellen-Postfach ». Le ZIP « mit Belegen » d'une documentation
+  // portait donc un inventaire intitulé « Baustellen-Postfach » et un fichier
+  // `Josan_Postfach_Baustelle_…pdf` : un mauvais nom sur une pièce d'archive,
+  // qui se range sous un numéro et que quelqu'un ouvrira dans dix ans.
+  const istDoku = art === "dokumentation";
   return neuesDokument({
-    titel: art === "fahrzeug" ? "Fahrzeugpostfach" : "Baustellen-Postfach",
+    titel: istDoku ? "Inhaltsverzeichnis der Dokumentation"
+      : art === "fahrzeug" ? "Fahrzeugpostfach" : "Baustellen-Postfach",
     untertitel: clean(titel),
     meta: [
       ["Stücke", String((stuecke || []).length)],
@@ -841,7 +886,7 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
         + "Datei im Archiv; die Nummer am Dateinamen ist die Nummer in dieser Liste.", "hinweis"),
       t.block,
     ],
-    dateiname: `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`
+    dateiname: (istDoku ? "Josan_Dokumentation_" : `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`)
       .concat(clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier", ".pdf"),
   });
 }

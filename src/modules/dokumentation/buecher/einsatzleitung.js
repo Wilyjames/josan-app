@@ -36,7 +36,7 @@ import {
   neuesBuch, objekt, tabelle, absatz, untertitel, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, zeitVon, fokusPasst, tagVon, tagLabel, imZeitraum, fmtH, clean, namenMaskieren,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
-  vonN, jaNein,
+  vonN, jaNein, schwelle,
 } from "./_gemeinsam.js";
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
@@ -179,7 +179,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   const buch = neuesBuch({ abteilungId: sicht === "bestaetigung" ? "bestaetigung" : sicht === "durchfuehrung" || eigen ? "durchfuehrung" : "einsatzleitung", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
   const detail = istDetail(spanne);
-  const lnTage = Number(schwellen.lnTage) || 7;
+  const lnTage = schwelle(schwellen.lnTage, 7);
 
   let alle = schichtenDerPeriode(welt, spanne);
   let maskieren = [];
