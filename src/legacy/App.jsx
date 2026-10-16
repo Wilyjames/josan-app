@@ -20457,7 +20457,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");
         setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},120);
   },[schichtZiel&&schichtZiel.t]);
-  const[istOpen,setIstOpen]=useState({});
+  const[istOpen,setIstOpen]=useState({});const istTipp=useRef({});
   // M6 (U-ZE-10) : la vue Sakra MONTRE les fils de la case, elle n'en ouvre
   // aucun (le Mitarbeiter ne pose pas de Klärung : `onKlaerung` reste absent,
   // et son bouton porte déjà le motif). `undefined` → `null`.
@@ -21050,14 +21050,14 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                       ses heures (elle part au Lohn). L'entrée est inerte ;
                       l'heure déjà déclarée reste lue juste à gauche. */}
                   <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
-                  {istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";
+                  {istOpen[e.id]&&(()=>{const tipp=istTipp.current[e.id]||(istTipp.current[e.id]={});let v=tipp.von!=null?tipp.von:((rec&&rec.von)||e.von||"");let b2=tipp.bis!=null?tipp.bis:((rec&&rec.bis)||e.bis||"");
                     return(<span className="ist-form" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
                       {/* 04.09.2026, règle (3) : ni <label> ni en-tête de colonne ici —
                           le placeholder était la SEULE étiquette, et il disparaît à
                           la frappe. `aria-label` la rend permanente. */}
-                      <input className="inp cell w-zeit num" aria-label={tt("von")} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;}}/>
-                      <input className="inp cell w-zeit num" aria-label={tt("bis")} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;}}/>
-                      <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
+                      <input className="inp cell w-zeit num" aria-label={tt("von")} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;tipp.von=v;}}/>
+                      <input className="inp cell w-zeit num" aria-label={tt("bis")} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;tipp.bis=b2;}}/>
+                      <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));delete istTipp.current[e.id];setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
               {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
               {geplanteSchicht(e)&&<button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}} {...gesperrt}
