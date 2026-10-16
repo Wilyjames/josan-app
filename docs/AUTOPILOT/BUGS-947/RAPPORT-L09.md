@@ -2024,3 +2024,53 @@ déjà avant moi.**
 `gardien-ln-anfordern-pglite.test.js` (celui-là ancre `postfach.js:248`, fichier que j'ai bien
 modifié — **sa borne, elle, n'est PAS démontrable sans le jouer**). Deux items, et la différence
 entre eux est exactement ce qui fait qu'un trou se route : **l'un est borné, l'autre pas.**
+
+---
+
+## ㉚ LA FAUSSE ACCUSATION DU README, REPRODUITE CHEZ MOI — ET LE TEST QUI LA FERME SANS ARBITRER AUCUNE BASE
+
+La coordination généralise mon quatrième terme : *« ce n'est pas "en général", c'est "toujours, pour
+tous les lots de cette campagne" »*, les seize forkant à `e551f9635` tandis que la base a avancé à
+`c3462c6ea`. Elle rapporte que **L01** semblait ôter douze lignes de la rectification de Wilfrid sur
+`docs/AUTOPILOT/BUGS-947/README.md` (`3 12`, zéro commit de lui), et qu'elle avait porté ça comme
+**son** cas avant de le corriger.
+
+**Je l'ai reproduit chez moi, et c'est le même `3 12` au chiffre près :**
+
+```
+ma branche diffée contre la TÊTE de la base c3462c6ea   →   3  12   docs/.../README.md
+ma branche diffée contre mon POINT DE FOURCHE e551f9635 →   (rien)
+mes commits sur ce fichier                              →   aucun
+
+blobs :  point de fourche fd7e61d58  =  ma branche fd7e61d58
+         tête de la base  0bdb89330  =  intégration 0bdb89330
+```
+
+**Donc la généralisation tient, et elle a maintenant deux instances indépendantes.** Les douze
+lignes ne sont pas ôtées : **elles sont ajoutées par la base après ma fourche**, et mon côté n'a
+simplement rien à en dire.
+
+### ㉚.1 Et le test qui ferme la question sans choisir de base
+
+Toute cette journée a tourné autour de *quelle base comparer* — quatre versions, chacune fausse d'un
+cran. **Mais pour la question précise « ma branche défait-elle X ? », aucune base n'est nécessaire :
+on calcule l'arbre fondu et on lit le fichier dedans.**
+
+```
+$ git merge-tree --write-tree HEAD origin/bugs947/integration
+9a08e4a0d79a52e795a33996bc2fd8cf5f4a524d
+
+$ git rev-parse --short 9a08e4a0d:docs/AUTOPILOT/BUGS-947/README.md
+0bdb89330          ← la version RECTIFIÉE
+```
+
+**Le fichier qui sort de la fusion est la rectification de Wilfrid. Ma branche ne la défait pas, et
+ce n'est pas un raisonnement : c'est l'octet du résultat.**
+
+> **La règle, et c'est la seule de la journée qui n'ait pas besoin du débat sur les bases :**
+> *« ma branche défait-elle X ? » se répond en calculant l'arbre fondu et en lisant X dedans.* Un
+> `diff` répond toujours à la question « qu'est-ce qui diffère de ce point-là », jamais à « qu'est-ce
+> qui sortira ». **Pour une inquiétude sur un effacement, le diff est l'instrument qui ne voit pas
+> la famille du défaut** — c'est mon ㉓ appliqué à `git` plutôt qu'à `eslint`.
+
+Et ça vaut pour les quinze autres branches, au même prix : une commande, un blob, pas d'arbitrage.
