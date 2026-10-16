@@ -85,4 +85,47 @@ describe("BUGS-947 L04 · S062 · l import Excel ne perd plus ni chiffre ni pers
     expect(z.brutto).toBe(1469.13);
     expect(z.eingNetto, "payee en entier : le net est encaisse").toBe(1234.56);
   });
+
+  // ⑥ A.2/L536-540-② — SIGNALE PAR LE LOT L16 LE 16.10.2026, et c etait la
+  // seule moitie de sa liste qui vivait encore chez moi. Je ne l avais pas vue
+  // en corrigeant ① (le nombre tape en texte) : les deux defauts etaient
+  // nommes par la MEME ligne de son rapport, et je n ai traite que le premier.
+  //
+  // `seen` etait cree HORS de la boucle sur les feuilles, donc le dedoublonnage
+  // des numeros portait sur tout le classeur. Un registre de factures se tient
+  // une feuille PAR ANNEE — la colonne « Jahr » est la, et chaque ligne rendue
+  // porte deja son `blatt` — et la numerotation RECOMMENCE a chaque exercice.
+  // Mesure sur le code d avant : deux feuilles « 2025 » et « 2026 » portant
+  // chacune une « RE-0001 » -> UNE SEULE ligne rendue. Pas d erreur, pas de
+  // total faux a l ecran : une facture simplement absente du registre lu.
+  //
+  // Monde INVENTE : ni client, ni chantier reels.
+  it("⑥ A.2/L536-540-② — le meme numero sur DEUX feuilles donne DEUX lignes", () => {
+    const tete = ["Nummer", "Objekt", "Baustelle", "Kunde", "Netto", "Brutto",
+      "Eingegangenes Brutto", "Status", "Leistungszeitraum", "Datum", "Fälligkeit", "Jahr", "Offen"];
+    const ligne = (nr, bst, netto, jahr) =>
+      [nr, "", bst, "", netto, null, null, "offen", "", "", "", jahr, null];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,
+      XLSX.utils.aoa_to_sheet([tete, ligne("RE-0001", "Chantier A (invente)", 100, 2025)]), "2025");
+    XLSX.utils.book_append_sheet(wb,
+      XLSX.utils.aoa_to_sheet([tete, ligne("RE-0001", "Chantier B (invente)", 2500, 2026)]), "2026");
+    const r = parseRegister(wb);
+    expect(r.length, "la facture de 2026 n est plus jetee").toBe(2);
+    expect(r.map((z) => z.blatt)).toEqual(["2025", "2026"]);
+    expect(r.map((z) => z.netto), "et c est bien l argent des deux exercices").toEqual([100, 2500]);
+  });
+
+  it("⑥ bis — mais un numero doublé DANS une feuille reste jeté, comme avant", () => {
+    // Le dedoublonnage intra-feuille sert : une ligne d en-tete repetee, une
+    // ligne doublee par un copier-coller. Il ne change pas d un caractere.
+    const tete = ["Nummer", "Netto", "Baustelle", "Jahr"];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([tete,
+      ["RE-7", 10, "Chantier A (invente)", 2026],
+      ["RE-7", 99, "Chantier A bis (invente)", 2026]]), "2026");
+    const r = parseRegister(wb);
+    expect(r.length).toBe(1);
+    expect(r[0].netto, "la PREMIERE gagne, comme avant").toBe(10);
+  });
 });

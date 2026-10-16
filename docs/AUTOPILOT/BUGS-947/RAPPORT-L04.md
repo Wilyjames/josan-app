@@ -73,7 +73,8 @@ Cinq points ne peuvent pas attendre la lecture du tableau :
 | Routes par L05 (`isoWeek`, `berlinInstant`) | 2 | 0 | 0 |
 | Perimetre etendu — l'adoption, et ce qu'elle a mis au jour | 4 | 0 | 0 |
 | Questions de L02 et L08, rejouees sur mon code | 2 | 0 | 0 |
-| **Total** | **88** | **12** | **0** |
+| `A.2/L536-540-②`, trouve par L16 en verifiant ma mesure | 1 | 0 | 0 |
+| **Total** | **89** | **12** | **0** |
 
 `berlinInstant` est maintenant **ADOPTE** : `src/modules/material/logic.js` l'importe au lieu
 de le reecrire, et ses trois lecteurs prives ont ete supprimes. La fondation est habitee.
@@ -361,6 +362,7 @@ qu'il datait d'avant son commit `7dd7631c3`.**
 | `A.2/LL657-659 nextShifts` | plus de Schicht en 1970 | **A RETOURNER.** Un lundi illisible ne produit plus de Schicht. |
 | `A#51 parseRegister` | une facture `bezahlt` sans brut encaisse rend **1000** au lieu de 0 | **A RETOURNER.** C'est ma correction, et je confirme l'intention : la regle testait `brutto>0` AVANT tout, donc un brut connu avec la colonne « eingegangenes brutto » vide rendait un encaisse de zero sur une facture payee. Desormais, quand `eingB` vaut 0, c'est le STATUT qui tranche — comme il le faisait deja quand le brut manquait. |
 | `A.2/L536-540-①` | « 1.234,56 » rend **1234.56** au lieu de 0 | **A RETOURNER.** Verifie a l'instant : `deZahl("1.234,56")` → `1234.56`. Le point de milliers allemand n'est plus lu comme un separateur decimal. |
+| `A.2/L536-540-②` | deux feuilles, meme numero → **deux lignes** | **A RETOURNER, et ce defaut VIVAIT encore chez moi il y a une heure.** C'est L16 qui l'a vu en mesurant sur l'arbre d'integration — « la seule moitie de ta liste qui reste ». Il avait raison, et la cause est a moi : **les deux defauts etaient nommes par la MEME ligne de son rapport et je n'avais traite que le premier.** Mesure et correction ci-dessous. |
 | `A.2/L249 normTel` | « +49 (0)151 2345678 » rend **491512345678** | **A RETOURNER.** Verifie a l'instant. C'est S064-7 : un numero national allemand ne commence jamais par zero, donc ce zero-la est toujours l'interurbain, et « 490151… » etait un numero qu'aucun reseau ne joint — un lien tel:/WhatsApp mort SANS erreur. |
 
 **Sur `A#42`, l'ambiguite que la coordinatrice releve dans mon rapport n'en est pas une, et je la
@@ -369,6 +371,37 @@ code — `quartalLabel` des lundis 29.12.2025 / 05.01.2026 → « **Dez 2025–J
 banc de caracterisation de `src/lib/__tests__/dates.test.js`, mon n°1) ; des lundis 28.12.2026 /
 04.01.2027 → « **Dez 2026–Jan 2027** » (c'est `A#42`, mon n°10). **Les deux sont justes pour
 leurs propres donnees.** L16 mesure la seconde : il a raison.
+
+### `A.2/L536-540-②` — un numero de facture reutilise sur une autre feuille etait jete EN SILENCE
+
+Signale par L16 le 16.10.2026, apres qu'il ait verifie ma mesure de `A#44` en lisant le code
+plutot qu'en me citant. **Il a trouve ce que je n'avais pas vu**, et le motif de mon oubli est
+instructif : `A.2/L536-540` nommait DEUX defauts dans la meme ligne de son rapport, j'ai corrige
+le ① (l'argent tape en texte, `deZahl`) et je n'ai pas relu la ligne jusqu'au bout.
+
+`parseRegister` (`src/lib/excel.js`) creait son `seen` **HORS de la boucle sur les feuilles** :
+le dedoublonnage des numeros portait donc sur tout le classeur. Or un registre de factures se
+tient **une feuille par exercice** — la colonne « Jahr » est la, chaque ligne rendue porte deja
+son `blatt`, donc la maison sait que les feuilles sont distinctes — et **la numerotation des
+factures RECOMMENCE a chaque annee.**
+
+**Mesure sur le code d'avant**, deux feuilles « 2025 » et « 2026 » portant chacune une
+« RE-0001 », la seconde de 2 500 EUR :
+
+```
+lignes lues : 1
+   2025 RE-0001 Chantier A (invente) 100 EUR
+>>> LA LIGNE DE 2026 EST JETEE EN SILENCE — 2500 EUR perdus
+```
+
+Pas d'erreur, pas de total faux affiche a l'ecran : **une facture simplement absente du registre
+lu.** C'est le pire mode de panne de la maison — celui qui ne se plaint pas.
+
+**Corrige** : la clef du `seen` porte le nom de la feuille devant (separateur `\u0000`, qu'aucun
+nom de feuille ni numero de facture ne peut contenir). **Le dedoublonnage INTRA-feuille ne change
+pas d'un caractere** — il sert, pour une ligne d'en-tete repetee ou une ligne doublee par un
+copier-coller — et le banc l'epingle aussi (⑥ bis : la PREMIERE gagne, comme avant). Bancs
+`S062-excel.test.js` ⑥ et ⑥ bis, le ⑥ joue ROUGE sur le code d'avant (« expected 1 to be 2 »).
 
 ### `A#44 revDate` — J'AI RE-MESURE SA PROPOSITION, PAS CELLE QUE J'AVAIS REFUSEE
 

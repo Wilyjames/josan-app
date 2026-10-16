@@ -319,6 +319,19 @@ export function parseZeitraum(v){
   const m1=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
   if(m1){const d=new Date(+m1[3],+m1[2]-1,+m1[1]);return{von:d,bis:d};}
   const d=revDate(s);return d?{von:d,bis:d}:{von:null,bis:null};}
+// A.2/L536-540-② (route par L16, mesure du 16.10.2026) — `seen` ETAIT GLOBAL
+// AUX FEUILLES, ET UN NUMERO REUTILISE SUR UNE AUTRE FEUILLE ETAIT JETE EN
+// SILENCE. Un registre de factures se tient une feuille PAR ANNEE — la colonne
+// « Jahr » est la, et chaque ligne rendue porte deja son `blatt` : la maison
+// sait donc que les feuilles sont distinctes. Or la numerotation des factures
+// RECOMMENCE a chaque exercice. Mesure : deux feuilles « 2025 » et « 2026 »
+// portant chacune une « RE-0001 », la seconde de 2 500 EUR -> `parseRegister`
+// rendait UNE ligne. Pas d'erreur, pas de total faux affiche : une facture
+// simplement absente du registre lu.
+// La dedoublonnage INTRA-feuille, lui, sert (une ligne d'en-tete repetee, une
+// ligne doublee) : il est garde mot pour mot, la clef porte seulement le nom
+// de la feuille devant. Separateur `\u0000`, qu'aucun nom de feuille ni
+// numero de facture ne peut contenir.
 export function parseRegister(wb){
   const rows=[];const seen=new Set();
   wb.SheetNames.forEach(sn=>{const ws=wb.Sheets[sn];if(!ws||!ws["!ref"])return;
@@ -335,7 +348,8 @@ export function parseRegister(wb){
       const g=(name)=>{const c=map[name];if(c==null)return null;
         const cell=ws[XLSX.utils.encode_cell({r,c})];return cell?(cell.v??null):null;};
       const nr=clean(String(g("nummer")??""));
-      if(!nr||nr==="Nummer"||seen.has(nr))continue;
+      const vu=sn+"\u0000"+nr;
+      if(!nr||nr==="Nummer"||seen.has(vu))continue;
       // S062-2 : l'argent passe par le lecteur de nombre, plus par `+`.
       const netto=geldAusZelle(g("netto"));
       const bst=clean(String(g("baustelle")??""));
@@ -355,7 +369,7 @@ export function parseRegister(wb){
         :(status.startsWith("bez")?netto:0);
       const z=parseZeitraum(g("leistungszeitraum"));
       const dd=(v)=>{const d=v instanceof Date?v:revDate(v);return d&&!isNaN(d)?d.toISOString():null;};
-      seen.add(nr);
+      seen.add(vu);
       rows.push({nr,anr:clean(String(g("objekt")??"")),von:z.von?z.von.toISOString():null,bis:z.bis?z.bis.toISOString():null,
         netto,brutto,eingB,eingNetto,offen:geldAusZelle(g("offen")),status,
         kunde:clean(String(g("kunde")??"")),baustelle:bst,
