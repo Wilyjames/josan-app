@@ -730,8 +730,10 @@ et non pas seulement ce que le conflit affiche.
     git worktree add --detach <chemin HORS du depot> "$C"
     ln -s <depot>/node_modules <chemin>/node_modules   # <-- sans ca, vitest ne demarre pas
     #   ... jouer les bancs depuis <chemin> ...
-    rm -f <chemin>/node_modules && git worktree remove --force <chemin>
+    git worktree remove --force <chemin>
     ```
+
+    **`| head -1` n'est pas cosmetique** : des qu'il y a conflit, `merge-tree` ecrit plus que l'oid, et sans lui `commit-tree` recoit n'importe quoi. **Et le `rm -f <chemin>/node_modules` que j'avais mis avant le retrait est RETIRE de la recette** : L16 m'a signale que ses retraits de la journee se sont tous faits avec le lien en place, et **je l'ai joue pour le verifier avant de le croire** — `git worktree remove --force` avec le lien present retire le dossier, `git worktree list` ne montre plus que l'arbre principal, **et le `node_modules` du depot reste INTACT** (le retrait ne suit pas le lien symbolique). Sa remarque etait juste et son motif aussi : laisser la ligne ferait croire qu'elle est NECESSAIRE, et quelqu'un la voyant absente ailleurs conclurait a un bug. **Une precaution inutile dans une recette est une desinformation a retardement.**
 
     **Mesure de controle, faite :** le commit synthetique n'est sur **aucune** branche et n'est jamais pousse ; l'arbre de travail du depot reste **propre** d'un bout a l'autre ; le worktree porte bien le contenu fusionne (`ziffern.length >= 4` **et** `const anrGrenze` a 1, c'est-a-dire l'etat « fondu+patch ») ; et les bancs **tournent** — `S056-7` + `S057-1` a **11/11** dedans. C'est ce qui a permis a L16 de mesurer `suche.js`, **mon** fichier, sans y toucher, et d'y jouer mes bancs. **C'est l'outil juste pour ce que nous avons passe la matinee a faire — verifier des resolutions chez les autres — et aucun de nous deux ne l'avait en entier avant de l'ecrire a l'autre.**
 
