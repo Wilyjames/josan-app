@@ -188,10 +188,43 @@ describe("MIGRATIONEN · Q15 — les taux horaires ont leur propre serrure", () 
     // sommes par chantier) a sa propre branche, pour que le statistiker et le
     // projektmanager la lisent sans porter `lohn.select` (qui leur ouvrait
     // les bulletins). Le reste du CASE est recopié tel quel.
+    //
+    // 16.10.2026 · BUGS-947 (L15) — ET CE BANC EPINGLAIT UN NOM DE FICHIER.
+    //
+    // Il affirmait `datei === "20261009150000_…"`. Toute migration qui
+    // REDEFINIT legitimement ce predicat le faisait donc rougir, en accusant
+    // du SQL correct — la meme maladie qu'une citation par numero de ligne :
+    // il ne mesurait pas le verrou, il mesurait QUI l'avait pose en dernier.
+    // C'est arrive avec la T2 du 16.10 (`app_state_lesematrix`), qui recopie
+    // les quatre branches nommees OCTET POUR OCTET, dans le MEME ORDRE, et
+    // n'ajoute qu'un etage avant le repli final.
+    //
+    // CE BANC NOMME DONC MAINTENANT CE QUE LA DERNIERE DEFINITION GARDE, et
+    // plus qui l'a ecrite. C'est plus fort que le nom de fichier : le nom ne
+    // disait rien du contenu.
     const { datei, korpus } = letzteDefinition("app_state_lesbar");
-    expect(datei).toBe("20261009150000_lohnkosten_ohne_die_ganze_paie.sql");
-    expect(korpus.indexOf("'state:lohnkosten'")).toBeLessThan(korpus.indexOf("app_state_ist_lohn"));
+    expect(datei, "aucune migration ne definit plus app_state_lesbar").toMatch(/^\d{14}_.*\.sql$/);
+    // ① LES QUATRE SERRURES NOMMEES, chacune sur SA permission.
+    expect(korpus).toMatch(/'state:lohnsaetze'\s*\n?\s*then\s+public\.authorize\('lohnsatz\.select'\)/);
     expect(korpus).toContain("public.authorize('personalkosten.select')");
+    expect(korpus).toMatch(/app_state_ist_lohn\(p_key\)\s*then\s+public\.authorize\('lohn\.select'\)/);
+    expect(korpus).toMatch(/app_state_ist_personal\(p_key\)\s*then\s+public\.authorize\('personal\.select'\)/);
+    // ② L'ORDRE, qui EST la regle : `state:lohnkosten` AVANT le LIKE de la
+    //    paie, sinon les sommes par chantier retombent sur `lohn.select` et
+    //    le statistiker — qui ne l'a plus depuis le 09.10 — perd son ecran.
+    expect(korpus.indexOf("'state:lohnkosten'")).toBeLessThan(korpus.indexOf("app_state_ist_lohn"));
+    // ③ ET TOUT ETAGE AJOUTE APRES LES QUATRE NE PEUT RIEN RETIRER : il ne
+    //    parle que lorsqu'il a un verdict (`is not null`), et le repli reste
+    //    `else true`. Sans cette clause, une migration future pourrait glisser
+    //    un refus sec apres les quatre serrures et vider un ecran en silence —
+    //    une lecture refusee ne leve pas, elle rend zero ligne.
+    const apresLesQuatre = korpus.slice(korpus.indexOf("app_state_ist_personal"));
+    const etagesEnPlus = apresLesQuatre.split(/\bwhen\b/).slice(1);
+    for (const e of etagesEnPlus) {
+      expect(e, `un etage ajoute apres les quatre serrures ne retombe pas sur le repli : ${e.trim().slice(0, 80)}`)
+        .toMatch(/is\s+not\s+null/);
+    }
+    expect(korpus).toMatch(/else\s+true\s+end/);
   });
 
   it("12.09 — et cette dernière définition normalise le nom avant de le juger", () => {
