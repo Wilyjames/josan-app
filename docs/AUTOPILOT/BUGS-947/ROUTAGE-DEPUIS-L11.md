@@ -1548,3 +1548,99 @@ suspendues a l'ordre dans lequel seize branches entrent dans `App.jsx`. Un
 recalage avant la fonte serait a refaire ; une derivation, non.
 
 Aucun de ces fichiers n'est de mon perimetre : je mesure et je route.
+
+---
+
+## 18. LA FUSION A DEMONTRE LA SECTION 15 SUR L'ARBRE DEPLOYE
+
+Ajoute le 16.10 au soir, apres la fusion. L'integration deployee est
+`cc74a289c`, et `corr-citations-cloche` y a ete fondue en dernier. **La demonstration
+est faite, et elle n'a demande aucun raisonnement : il suffit de lire les memes
+trois lignes sur deux arbres.**
+
+| | fourche `e551f9635` | deploye `cc74a289c` | la citation | verdict |
+|---|---|---|---|---|
+| `App.jsx` | 22 050 lignes | **22 061** | — | +11 |
+| la cloche — **DERIVEE** | 5 605 | **5 601** | aucune | **a suivi. Rien a recaler.** |
+| `lage.bilanz-tor` | 5 714 | **5 710** | `5653` | **faux de 57** (etait 61, puis 55) |
+| `bilanzSichtbar` | 4 613 | **4 609** | `4552` | **faux de 57** (etait 61, puis 55) |
+
+```
+$ git show cc74a289c:scripts/v10/lauf4/ecran/p5.mjs | grep -c 'App\.jsx:[0-9]'
+0
+$ git show cc74a289c:src/__tests__/lauf4/ecran-p5.test.js | sed -n '100,105p'
+    const zitiert = Number((/App\.jsx:(\d+)/.exec(UEBERALL.cloche.weg) || [])[1]);
+    expect(zitiert, …).toBe(echt);
+    // et le numero n'est PLUS un litteral dans l'instrument : il n'y a donc rien
+    // a recaler apres une fonte, et aucun arbre ne peut le rendre faux.
+    expect(readFileSync(…p5.mjs…)).not.toMatch(/App\.jsx:\d/);
+```
+
+**Le commentaire de la maison dit exactement ce que l'arbre deploye prouve :
+« il n'y a donc rien a recaler apres une fonte ».** Une citation derivee a
+suivi un deplacement de 11 lignes sans que personne n'y touche ; douze
+citations stockees ont **change de mensonge** sans changer d'une lettre.
+
+### TROISIEME DATE, TROISIEME ECART UNIFORME — la these est etablie
+
+**55/55, puis 61/61, puis 57/57.** Trois arbres, trois valeurs, et **a chaque
+fois les deux citations d'`App.jsx` sont fausses du MEME nombre.**
+
+> **Ce n'est donc pas « la verite d'une citation par adresse est fonction du
+> hasard ». C'est : l'erreur est REPRODUCTIBLE, et personne ne rejoue la
+> reproduction.** Une erreur systematique se mesure en une passe ; un hasard ne
+> se mesure pas du tout. **C'est une meilleure nouvelle, pour une conclusion
+> pratique identique** — ce qui est le signe qu'elle est juste.
+
+Et la consequence pour le train 3, qui tient dans une ligne : **une passe de
+DERIVATION, pas douze recalages.** Un recalage de 57 serait juste aujourd'hui
+et faux a la prochaine poussee — exactement le +6 de `cdd7ae912`, la
+quatorzieme forme, une troisieme fois.
+
+Le plus urgent des douze reste celui qui parle : `p5-juger-les-mesures.mjs:359`
+envoie un operateur a `App.jsx:4552`, **qui est maintenant a 4609. Le conseil
+mente de 57 au lieu de 61, et il mente toujours au moment ou quelqu'un le
+suit.**
+
+### ET UN DERNIER ETAGE DE LA MEME FAUTE, SUR `-S` LUI-MEME
+
+`-S` cherche une **chaine litterale**, pas une expression. Le banc contient le
+texte `App\.jsx:5536` — avec une barre inverse, puisque c'est une expression
+reguliere **ecrite dans le code**. Donc :
+
+```
+$ git log --oneline -S'App.jsx:5536'  --all -- <le banc>     0      <- le motif tel qu'on le LIT
+$ git log --oneline -S'App\.jsx:5536' --all -- <le banc>     2      <- le texte tel qu'il est ECRIT
+$ git log --oneline -S'5536'          --all -- <le banc>     1      <- temoin positif
+$ git log --oneline -S'5542'          --all -- <le banc>     0      <- la conclusion, etayee
+```
+
+**Un zero rendu par la premiere ligne ne veut rien dire.** Et la faute est
+encore la meme, un etage plus bas : **chercher le texte tel qu'on le LIT au
+lieu du texte tel qu'il est ECRIT.** Une expression reguliere se lit
+`App.jsx:5536` et s'ecrit `App\.jsx:5536`.
+
+> **Donc un zero de `-S` se rend TOUJOURS avec son temoin positif, et le
+> temoin passe AVANT le plancher du depot** : la cause proche (un motif qui ne
+> peut rien trouver) se teste en une commande, la cause lointaine (un depot
+> superficiel) en deux lignes. **Verifier la lointaine sans la proche, c'est
+> etayer un zero sur la seule cause qu'on avait deja en tete.**
+
+### UNE PROPRIETE DE LA CAMPAGNE, A INSCRIRE
+
+Trois conteneurs cloud mesures — le mien, celui de la coordination, celui de
+L09 — portent **la meme frontiere `eafc5e85d` au 12.07.2026**. Le poste de la
+fenetre, lui, a un depot complet, **et c'est lui qui a vu `corr-citations-cloche`.**
+
+> **Une campagne a seize lots en conteneurs superficiels ne peut pas,
+> structurellement, decouvrir un remede plus vieux que son provisionnement.**
+> Ce n'est pas une negligence de lecteur : c'est une propriete de la machine.
+> Les deux lignes d'auto-controle de la section 16 sont ce qui rend cette
+> propriete VISIBLE au lieu de silencieuse.
+
+**Et nos comptes de `-S` ci-dessus ne concordent pas d'un conteneur a
+l'autre** (2 et 1 chez moi, 3 et 2 chez la coordination) — **ce qui est la
+meme propriete en train de se montrer** : `--all` ne franchit que les refs
+qu'on possede. Les deux mesures sont justes, chacune sur son jeu de refs. **Ce
+n'est pas un desaccord a departager, c'est la troisieme chose que ces deux
+lignes etaient la pour dire.**
