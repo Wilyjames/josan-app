@@ -6503,7 +6503,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6725,6 +6725,12 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
                   title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
                   onClick={e=>{e.stopPropagation();onDuplizieren(c.bi,d);}}>⧉</button>}
+                {/* 16.10.2026 : le Zwilling d UN jour d UN Kasten (ordre de
+                    Wilfrid) — meme brouillon, perimetre d une seule case. */}
+                {onZwilling&&<button type="button" className="wm-dup" data-anker="wochenplan.zwilling-tag"
+                  title={tt("Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+                  aria-label={tt("Zwilling")+" · "+tt(DAYS[d])}
+                  onClick={e=>{e.stopPropagation();onZwilling(c.bi,d);}}>⟳</button>}
                 {onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
@@ -6841,6 +6847,14 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
             {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
               title={tt("Sollbesetzung der Baustelle festlegen")}
               onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
+            {/* 16.10.2026, ordre de Wilfrid : « le einsatzleiter veut un bouton
+                de reprogrammation, un zwilling, juste pour un baustelle precis ».
+                Le Zwilling ouvre le brouillon du Planungsassistent sur CETTE
+                ligne seule : les autres chantiers ne sont pas touches, et rien
+                ne s ecrit sans le oui, ligne par ligne. */}
+            {onZwilling&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.zwilling"
+              title={tt("Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+              onClick={e=>{e.stopPropagation();onZwilling(L.kopf.bi,null);}}>⟳ {tt("Zwilling")}</button>}
             {/* Wortlaut 435 : « on doit egalement pouvoir löschen un baustelle
                 ..on doit pouvoir löschen une ligne ». Les deux portees, sur
                 la ligne meme : cette semaine seule, ou la Baustelle partout. */}
@@ -7697,6 +7711,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               .catch(err=>console.warn("[barem]",err));};
   const[baremOffen,setBaremOffen]=useState(false);
   const[adrOffen,setAdrOffen]=useState(false);
+  // 16.10.2026, ordre de Wilfrid — LE ZWILLING : le Planungsassistent
+  // enregistre sa porte dans ce ref ; le clic de la grille l appelle (un
+  // brouillon sur UNE Baustelle ou UN jour d un Kasten).
+  const zwillingRef=useRef(null);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
   // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
   // hook est legal dans ce composant. La version precedente reconstruisait
@@ -11219,6 +11237,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         une ligne acceptee passe par `setP`, la porte de cet ecran, avec ses
         gardes ; une ligne posee se retire par la meme porte. */}
     <PlanungsPanel falteK="assistent" telefon={telefon} week={week} ctxFuer={assistCtx} gewichte={gewichte}
+      onZwillingBereit={(tor)=>{zwillingRef.current=tor;}}
       stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
       onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,
         /* Wortlaut 378 : un REMPLACEMENT (ligne de conflit de la porte,
@@ -11846,6 +11865,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </>),
     plan:(<>
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+      onZwilling={nurLesen?null:(bi,d)=>{
+        // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
+        const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
+        const tor=zwillingRef.current;
+        if(tor)tor({bi,d:d==null?null:d,baustelle:name});
+        try{const z=document.querySelector('[data-anker="planung.panel"]');if(z)z.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){console.warn("[plan] zwilling",e);}
+      }}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
       onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}
       vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun}/>

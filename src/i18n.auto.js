@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling : rejouer cette Baustelle — rien ne s'inscrit sans ton oui",
+    "Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling : rejouer ce jour — rien ne s'inscrit sans ton oui",
     "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Aucune heure réelle saisie — il n'y a rien à confirmer.",
     "Dein Leistungsnachweis wurde akzeptiert": "Ton attestation de prestation (LN) a été acceptée",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "téléverse l'attestation de prestation (LN) dans l'app. Merci !",
@@ -13709,6 +13711,8 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Rentabilité par chantier · Répartition des coûts (suggestions) · Modèle de coûts · Analyse du déficit",
   },
   "en": {
+    "Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: replay this site — nothing is entered without your yes",
+    "Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: replay this day — nothing is entered without your yes",
     "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "No actual hours recorded — there is nothing to confirm.",
     "Dein Leistungsnachweis wurde akzeptiert": "Your proof-of-work sheet (LN) was accepted",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "please upload the proof-of-work sheet (LN) in the app. Thanks!",
@@ -27396,6 +27400,8 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Profitability per construction site · Cost allocation (suggestions) · Cost model · Deficit analysis",
   },
   "tr": {
+    "Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: bu şantiyeyi yeniden kurgula — onayın olmadan hiçbir şey yazılmaz",
+    "Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: bu günü yeniden kurgula — onayın olmadan hiçbir şey yazılmaz",
     "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Kayıtlı gerçek saat yok — onaylanacak bir şey yok.",
     "Dein Leistungsnachweis wurde akzeptiert": "Hizmet belgen (LN) kabul edildi",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "lütfen hizmet belgesini (LN) uygulamaya yükle. Teşekkürler!",
@@ -41083,6 +41089,8 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "İnşaat sahası başına karlılık · Maliyet tahsisi (öneriler) · Maliyet modeli · Açık analizi",
   },
   "pl": {
+    "Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: rozegraj tę budowę na nowo — nic nie zapisze się bez twojej zgody",
+    "Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: rozegraj ten dzień na nowo — nic nie zapisze się bez twojej zgody",
     "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Brak zarejestrowanych godzin rzeczywistych — nie ma nic do potwierdzenia.",
     "Dein Leistungsnachweis wurde akzeptiert": "Twoje potwierdzenie pracy (LN) zostało zaakceptowane",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "prześlij proszę potwierdzenie pracy (LN) w aplikacji. Dzięki!",
@@ -54776,6 +54784,8 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Rentowność na plac budowy · Alokacja kosztów (sugestie) · Model kosztów · Analiza deficytu",
   },
   "ro": {
+    "Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: rejoacă acest șantier — nimic nu se înscrie fără da-ul tău",
+    "Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen": "Zwilling: rejoacă această zi — nimic nu se înscrie fără da-ul tău",
     "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Nicio oră efectivă înregistrată — nu este nimic de confirmat.",
     "Dein Leistungsnachweis wurde akzeptiert": "Dovada ta de prestație (LN) a fost acceptată",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "încarcă te rog dovada de prestație (LN) în aplicație. Mulțumesc!",

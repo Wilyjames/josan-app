@@ -18,7 +18,7 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
@@ -73,6 +73,12 @@ export default function PlanungsPanel({
   // Wortlaut 455, lot F : ce que l'onglet Einstellungen lit et les portes
   // qu'il peut ouvrir. `null` : l'onglet dit ce qu'il ne lit pas.
   einstellungen = null,
+  //  16.10.2026, ordre de Wilfrid — LE ZWILLING : la grille appelle la porte
+  //  que ce panneau enregistre ici ({ bi, d|null, baustelle }). Meme brouillon,
+  //  perimetre d une Baustelle ou d un jour d un Kasten ; rien ne s ecrit
+  //  sans le oui. Un ref et pas un etat : l ordre est un GESTE, il se
+  //  consomme dans le gestionnaire du clic, jamais dans un effet.
+  onZwillingBereit = null,
   // Wortlaut 474 : au téléphone en portrait (l'hôte le dit), le panneau est
   // une ligne de la rangée des dépliants qui ouvre son tiroir ; « Woche
   // vorschlagen » vit alors dans le tiroir. L'hôte lui passe aussi `falteK`,
@@ -135,6 +141,22 @@ export default function PlanungsPanel({
     const L = week ? zeilenBilden(week).find((x) => x.kaesten.some((k) => k.bi === bi)) : null;
     return L ? L.kaesten.map((k) => k.bi) : [bi];
   };
+  //  16.10.2026 · ORDRE DE WILFRID — LE ZWILLING DU KASTEN. Le bouton vit sur
+  //  la ligne et sur la carte du jour (WochenboardGrid) ; la grille appelle la
+  //  porte enregistrée ici, et c'est le MÊME brouillon que « Woche
+  //  vorschlagen », sur le périmètre demandé : les autres chantiers ne sont
+  //  pas touchés, rien ne s'écrit sans le oui, ligne par ligne. L'effet ne
+  //  fait qu'EXPOSER la porte (un système extérieur) — le setState vit dans
+  //  le gestionnaire du clic, côté grille.
+  useEffect(() => {
+    if (typeof onZwillingBereit !== "function") return undefined;
+    onZwillingBereit((o) => {
+      if (!o) return;
+      if (o.d != null) vorschlagen({ art: "schicht", tage: [o.d], kaesten: [o.bi], d: o.d, baustelle: o.baustelle || "" });
+      else vorschlagen({ art: "baustelle", kaesten: linieVon(o.bi), baustelle: o.baustelle || "" });
+    });
+    return () => { onZwillingBereit(null); };
+  });
   // Les jours qui ont un poste ouvert : « Tag vorschlagen » ne s'offre que là.
   const offeneTage = new Set(liste.gemessen ? liste.punkte.filter((p) => p.art === ZU_TUN.OFFEN).map((p) => p.d) : []);
 
