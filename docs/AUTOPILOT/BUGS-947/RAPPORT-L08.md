@@ -572,10 +572,14 @@ affaiblissement. 27 tests dans le fichier, tous verts ; `dateien` + lot
   (`docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json`) est
   réécrit par certaines suites de la maison : il a été remis à son état d'avant,
   et chaque commit de ce lot borne son `git add` à mes chemins.
-* **La réponse à la session voisine n'a pas pu être envoyée** : cette session
-  en nuage ne peut pas écrire à une autre session (« this cloud session cannot
-  message other sessions yet »). Les trois rectifications reçues ont été
-  appliquées (TZ=Europe/Berlin ; `npx eslint` sur mes dossiers plutôt que
-  `npm run lint` ; vérifier un banc sur la base avant d'accuser mon propre
-  correctif), et les deux routages **factuellement faux** sont consignés
-  ci-dessus plutôt que renvoyés.
+* **La réponse à la session voisine a fini par partir — et ma première
+  explication de l'échec était fausse.** J'avais écrit ici que « cette session
+  en nuage ne peut pas écrire à une autre session (*this cloud session cannot
+  message other sessions yet*) ». Le refus était réel, mais il venait du
+  **mauvais transport** : l'outil nommé par le nom de session est bien refusé
+  ici, alors que `mcp__claude-code-remote__send_message` avec `session_id`
+  passe. Les réponses à L05 et à la coordination ont donc été envoyées par ce
+  canal. Les trois rectifications reçues ont été appliquées (TZ=Europe/Berlin ;
+  `npx eslint` sur mes dossiers plutôt que `npm run lint` ; vérifier un banc
+  sur la base avant d'accuser mon propre correctif), et les deux routages
+  **factuellement faux** sont consignés ci-dessus.
