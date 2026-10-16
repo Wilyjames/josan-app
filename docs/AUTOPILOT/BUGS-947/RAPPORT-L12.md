@@ -107,6 +107,9 @@ partages, qui ne sont pas a moi.
 | `3f6916fa2` | k1676 (route) — le libelle de `urlaub_nicht_angerechnet` |
 | `501762a72` | **suite complete** : les 5 rouges reparees de §5.1 (c), dont ma regression `wortlaut-249` ; 2 dettes i18n evitees par reutilisation (`Kondition nicht gespeichert`, `Regel fehlt`) ; `Fall verworfen` dans `klaerung.js` |
 
+`git log origin/bugs947/base..HEAD` en montre **douze** : les dix ci-dessus
+plus deux qui ne touchent QUE ce rapport (`48dd31876`, `c532e8cd6`).
+
 ---
 
 ## 3. Les trois findings que la consigne nommait d'abord
