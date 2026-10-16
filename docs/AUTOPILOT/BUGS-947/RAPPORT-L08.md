@@ -551,6 +551,73 @@ affaiblissement. 27 tests dans le fichier, tous verts ; `dateien` + lot
 578 verts ; `dokumentation`, `datencenter`, `phasec`, `projekte` 911 verts ;
 `npx eslint` propre sur mes dossiers.
 
+## Deux lignes prises pour le lot L13 — et la mesure du propriétaire
+
+La fenêtre de bureau a **demandé** (pas ordonné, et le non était recevable)
+que les deux lignes de L13 dans `src/modules/dokumentation/repository.js`
+soient posées par le lot qui tient ce fichier. **Prises.** C'est mon
+périmètre, c'est mon banc, c'est mon commit, et deux lignes chez le
+propriétaire valent mieux qu'un contournement chez le visiteur.
+
+### Ce que le propriétaire voit et que le visiteur ne voyait pas
+
+**① Le diagnostic de L13 est à moitié faux, et je le dis avec des chiffres.**
+Sa phrase était : « **R1-16 et R1-20 n'atteignent PAS** le rapport de
+rentabilité de la Dokumentation ». Mesuré sur `origin/bugs947/integration`
+(tête `1c0908036`, seul arbre où le lecteur de L13 existe), fixture à trois
+maisons — une vivante avec un versement sur un mois sans Soll, une supprimée
+avec un contrat, une supprimée dont la seule trace est un versement :
+
+| régime | positions | total |
+|---|---|---|
+| **sans** `unterkunftZahlungen` (l'état actuel) | **3** | **1 500 €** |
+| **avec** | **5** | **2 243 €** |
+| perdues en ajoutant la clé | **0** | — |
+
+Les **trois** positions déjà présentes sans la clé sont **toutes** R1-16 :
+`unterkunft:h-sup-vertrag:2026-03/04/05`, « Unterkunft gelöscht · Meier ».
+**R1-16 atteint donc déjà cet écran**, parce qu'il est porté par
+`unterkunftVertraege` — que ce point d'appel chargeait et passait depuis
+toujours (`verwaist` se construit depuis les Verträge, `sammler.js` l.575 sur
+l'intégration). Ce qui manquait est l'**Ist**, et lui seul : les deux
+positions ajoutées sont `unterkunft:ist:h-viv:2026-04` (410 €, R1-20) et
+`unterkunft:ist:h-sup-zahlung:2026-04` (333 €, le sous-cas de R1-16 alimenté
+par `istJeHaus.keys()` — une maison supprimée **sans contrat**).
+
+Donc le constat prioritaire de sa tranche — « supprimer une maison efface son
+loyer des coûts alors que ses contrats et ses paiements restent » — n'était
+**pas** à moitié réparé sur cet écran : la part **contrats** y était déjà
+réparée, c'est la part **paiements** qui manquait. 743 € sur 2 243, pas la
+moitié d'un constat. Le trou est réel ; il n'a pas la forme annoncée. Et
+`perdues = 0` : l'évaluation du risque de L13 (« nul pour les autres
+domaines ») est confirmée, mesurée et non pas crue.
+
+**② La séquence, que le visiteur ne pouvait pas voir depuis son arbre.** Sur
+**cette** branche, `abgeleiteteKosten` n'a **pas** de paramètre
+`unterkunftZahlungen` — il est ajouté par L13, et son correctif est déjà sur
+l'intégration. Les deux lignes sont donc **inertes ici** (une clé inconnue
+d'une destructuration est ignorée) et **vivantes dès la fusion**. C'est
+mesuré, pas supposé : le quatrième cas du banc appelle le collecteur avec et
+sans la clé sur cette branche et compare les sorties — **identiques au
+caractère**. Zéro risque de régression, et une seule raison de ne pas poser
+un banc de comportement de bout en bout ici : il serait **vert pour la
+mauvaise raison**. Ce banc-là appartient à L13, chez le lecteur.
+
+### Le banc
+
+`src/__tests__/bugs947/l08/L13-unterkunft-zahlungen.test.js`, quatre cas.
+Les trois premiers lisent le **corps de `LESER.statistik` borné à lui seul** —
+une assertion portée sur tout le fichier passerait à cause de
+`LESER.unterkunft`, qui lit cette même clé depuis toujours : exactement le
+faux vert à éviter. **Mesuré sur l'ancien code : 3 échecs sur 4**, le
+quatrième étant la mesure de non-régression, qui doit passer dans les deux
+états. Le quatrième cas vérifie aussi la **forme** du passage : les deux
+sœurs lisent `.zuordnungen` / `.vertraege` dans un magasin-objet, donc un
+tableau passé brut serait éternellement vide.
+
+Vert : 1 066 tests sur `dokumentation` + `statistik` + le lot ; `npx eslint`
+propre.
+
 ## Notes de méthode
 
 * **Le texte a été vérifié avant chaque modification.** Quand la ligne citée ne
