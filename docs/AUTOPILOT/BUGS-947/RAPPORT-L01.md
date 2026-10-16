@@ -18,10 +18,11 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 |---|---|
 | Defauts nommes dans `L01-legacy-appjsx.md` | 109 |
 | Annexe R1-25 | 1 |
-| Routes par L16 (section de routage, lignes L01) | 38 — **29 faits, 9 NON FAIT avec leurs coordonnees** |
+| Routes par L16 (section de routage, lignes L01) | 38 — **31 faits, 7 NON FAIT avec leurs coordonnees** |
 | Routes par L10 (S125-7, S125-5) | 2 |
 | Demande de L06 (S178-2, cote appelant) | 1 |
-| Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) |
+| Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) — **corrige par derivation, `3cc9efb8b` ; vert 23/23, rouge 1/23 sur la base** |
+| Rouge prealable **trouve par moi**, hors perimetre | 1 (`agenten-bauD-glocke-brett-chat-fragen`, prouve rouge sur la base) |
 
 **Resultat.** 109 defauts nommes **CORRIGES**, annexe R1-25 **CORRIGEE**, les deux
 defauts de L10 et la demande de L06 **CORRIGES**, le rouge prealable **repare chez
@@ -33,9 +34,9 @@ qu'il faudrait y mettre, plus bas.
 | | |
 |---|---|
 | Commits sur la branche | 26 |
-| `App.jsx` lignes remplacees | **291 ajoutees / 291 otees**, 22050 lignes avant comme apres |
-| Fichiers neufs de `src/lib/bugs947/` | 12 |
-| Bancs neufs de `src/__tests__/bugs947/l01/` | 45 fichiers, **333 cas verts** (`TZ=Europe/Berlin`) |
+| `App.jsx` lignes remplacees | **318 ajoutees / 318 otees**, 22050 lignes avant comme apres |
+| Fichiers neufs de `src/lib/bugs947/` | 14 |
+| Bancs neufs de `src/__tests__/bugs947/l01/` | 48 fichiers, **390 cas verts** (`TZ=Europe/Berlin`) |
 | Bancs hors perimetre reancres (geste autorise par la coordination) | 18 |
 | Commentaires ajoutes dans `App.jsx` | **0** |
 
@@ -47,7 +48,7 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 291  291
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 318  318
 wc -l src/legacy/App.jsx                                            # 22050
 ```
 
@@ -141,9 +142,11 @@ tic s'enchainent. Les neuf enveloppes passent par lui. `setX(p=>…)` est donc
 
 ### 4. Deux « temoins » : tu avais raison de me corriger, et j'ai ecrit mes propres gardes
 
-A#16 (`saveIst` et minuit) recopie la garde au lieu de l'appeler, et A#5-① est
+A#16 (`saveIst` et minuit) recopiait la garde au lieu de l'appeler, et A#5-① est
 entierement simule : verts avant comme apres ma reparation. Je n'ai pas attendu leur
-rouge. Mes gardes a moi, qui appellent le vrai code ou citent le vrai texte, sont
+rouge. **Corrige le 16.10 : L16 a depuis reecrit `A#16` pour qu'il cite la ligne
+d'`App.jsx`, et ce cas rougit maintenant sur ma branche — le temoin est redevenu une
+garde. Voir la correction de ma mesure plus bas.** Mes gardes a moi, qui appellent le vrai code ou citent le vrai texte, sont
 dans `src/__tests__/bugs947/l01/`, et **je les ai verifiees rouges sur la base avant
 de corriger**.
 
@@ -254,6 +257,238 @@ reouvre pas.
 
 ---
 
+## MA RELECTURE ADVERSE — deux questions d'autres lots, deux prises
+
+Commit `6841ea842`. Je l'ecris parce que **les deux questions ont paye**, et
+qu'une des deux a trouve un defaut de moi.
+
+### La question de L02 — « as-tu pose un oubli d'etat PAR SYMETRIE ? »
+
+Mesure, pas souvenir : **20** oublis d'etat sur mes lignes ajoutees, dont **15
+portes tels quels** (ils etaient sur la ligne que je remplacais) et **cinq
+neufs**. Rejoues un par un :
+
+| Oubli neuf | Verdict |
+|---|---|
+| `busy.current=false` (effet de semaine des km) | **c'est la correction elle-meme** : le nœud du n°21 etait que `busy` empechait le calcul de la semaine NEUVE de demarrer. La liberation precede l'acquisition dans le meme bloc synchrone, et un calcul perime sort avant d'y toucher |
+| `planFolgerWartet.current=false` | une **consommation sous garde**, pas une remise a zero. `Lauf` retombe AVANT la lecture, donc un declencheur d'apres court au lieu de poser un drapeau mort : aucun reveil perdu |
+| `setSrc(null)` (Avatar sans identite) | il vient **apres** la lecture du cache et **avant** la requete qui cachait sous une clef `undefined`. Sans lui, la photo du precedent restait sur un avatar anonyme |
+| les deux `setModal(null)` du depot d'une demande | une **idempotence**, pas un refus — la demande EXISTE. Le refus qui jetterait du travail dit son motif, et les deux refus qui doivent laisser le modal ouvert le laissent ouvert (n°124) |
+| le cinquieme | **un vrai defaut de moi** — ci-dessous |
+
+### Mon defaut : un refus MUET que j'ai introduit
+
+Dans `MaChat`, la touche « OK » qui enregistre la modification d'un message
+n'avait **aucune** garde sur la base : elle ecrivait depuis une fermeture perimee
+(`setMsgs(msgs.map(...))`). J'ai pose la mise a jour fonctionnelle et, avec elle,
+une garde :
+
+```js
+if(nurLesen||new Date()-new Date(m.ts)>=30*60000){setEdD(null);return;}
+```
+
+Elle **fermait l'editeur et jetait le texte tape, sans un mot**. L'homme corrige
+son message, appuie sur OK, la fenetre se ferme : il croit avoir enregistre.
+« Un refus muet vaut une panne » est ecrit **dans ce fichier meme** (S38). Les
+deux refus parlent maintenant — `sperrHinweis()` pour la lecture seule, un mot
+propre pour la fenetre expiree — et **l'editeur reste ouvert** : la frappe ne se
+perd plus.
+
+### Et quatre fermetures perimees que j'avais manquees
+
+L'assertion de mon banc neuf en a trouve **quatre autres**, du meme defaut que
+celui que je venais de reparer :
+
+- `13745` — l'editeur de message **cote Dispo**, jumeau exact de celui de `MaChat` ;
+- `13750` et `21396` — la **suppression** d'un message, **apres un `await
+  frage(...)`**. C'est la pire variante : la boite de confirmation reste ouverte
+  des secondes, et tout message arrive pendant ce temps etait **detruit** par le
+  `filter` sur la liste d'avant ;
+- `21354` — l'effet « marquer lu ».
+
+Les quatre passent a la mise a jour fonctionnelle. **Plus aucun
+`setMsgs(msgs…)` dans le fichier** (mesure : 0).
+
+### La question de L08 — « un identifiant a accent ou umlaut ? »
+
+**Aucun.** Zero identifiant non-ASCII dans mes 13 fichiers neufs de
+`src/lib/bugs947/`, zero sur une seule ligne ajoutee a `App.jsx`, zero dans mes
+47 bancs. Les umlauts n'apparaissent que dans des **chaines** allemandes, la
+norme de la maison. Le banc garde le fait sur les **noms declares** de `App.jsx`
+entier (2719 d'entre eux) : un balayage du fichier complet est impossible, parce
+que le texte d'une balise JSX n'est ni une chaine ni un commentaire et que
+« RÜCKFAHRT » y ressemble a un identifiant.
+
+### Un second rouge prealable, qui n'est pas le mien
+
+`src/modules/notifications/__tests__/agenten-bauD-glocke-brett-chat-fragen.test.js`,
+cas « le MOTIF traverse la porte jusqu'au Verlauf (n°158) » : il attend
+`an.loeschen(a.id, r.text)` dans `src/modules/anschlaege/SchwarzesBrett.jsx`.
+**Prouve rouge sur la base** — joue dans un worktree sur `origin/bugs947/base` :
+le meme cas unique tombe, les onze autres passent. Le fichier accuse est hors de
+mon perimetre et je ne l'ai pas touche.
+
+---
+
+## DEUX TACHES TRANCHEES PAR LA FENETRE, ET CE QU'ELLES ONT FAIT SORTIR
+
+### Tache 1 — `A#5-②` : `dupB` donne enfin l'index de SEMAINE (`79043b3e6`)
+
+Fait. `dupB` lit et reecrit `state:hinweise` dans la meme cascade, passe `wi` dans
+le plan, et l'etat que **cet ecran** tient en memoire suit l'ecriture — comme les
+deux lignes voisines le font deja pour `state:ln` et `state:durchfuehrung`. Sans ce
+dernier point la table des notes lirait les anciens index jusqu'au prochain
+chargement.
+
+**L'ordre des deux moities, mesure.** `DUPLIKATION_HINWEIS_SPEICHER` **n'est pas
+encore sur cette branche** (il est sur `origin/bugs947/integration`). L'importer
+avant qu'il existe casserait mon build. La fonction de L04 rend **intact** tout
+magasin qu'elle ne connait pas : sur cette branche l'ecriture est donc un
+aller-retour sans effet — **jamais une ecriture fausse** — et elle devient juste le
+jour ou sa moitie arrive. Mon banc joue **les deux etats** et passe dans les deux.
+
+> **DETTE DECLAREE.** Le nom `"state:hinweise"` est ecrit en **litteral** dans
+> `App.jsx`. Quand la liste de L04 sera sur la base, cette ligne doit devenir
+> `...DUPLIKATION_HINWEIS_SPEICHER` : une liste recopiee divergerait au premier
+> magasin ajoute, et le commentaire voisin le dit deja. C'etait le seul choix qui
+> laissait le build passer **avant** et **apres** la fusion.
+
+### Tache 2 — `S206-5` : le site nomme ne peut pas le faire, et voici ce qui etait vraiment faux (`79043b3e6`)
+
+La decision demande que `App.jsx ~2050` pose la provenance. **Mesure : ce n'est pas
+faisable a ce site**, et mon banc garde la mesure. Le repli « bleibt beim alten
+Schreiber » est atteint **exactement** quand `istAuftrag` rend `fehlt`, et il ne le
+rend que dans deux cas — aucune clef, ou **aucune Schicht pour cette clef dans les
+semaines chargees**. Dans les deux cas il n'existe aucune Schicht a laquelle
+accrocher une provenance : elle vit sur une entree du sidecar clefee par l'identite
+de la Schicht. Le repli ne peut donc pas en poser une, et l'inventer dans `App.jsx`
+recopierait la forme du sidecar, qui n'est pas de mon perimetre.
+
+**Ce qui etait vraiment faux, trouve en mesurant ce site.** Les deux portes du
+Zeitbefund prennent un `kanal` et le posent dans la provenance
+(`quellen.ist.kanal`, `quellen.praesenz.kanal`) ; leur defaut est
+`"einsatzleiter"` — et **aucun appelant de `App.jsx` ne le passait**. Toute heure
+reelle etait donc enregistree comme venant de l'**Einsatzleitung** : celle qu'un
+Mitarbeiter saisit sur son propre ecran comme celle que le Lohn-Manager pose dans
+son decompte. La provenance existait, et elle nommait la mauvaise plume. Ce n'est
+pas un ornement : c'est elle que la reprise « nach Plan » interroge pour savoir si
+elle a le droit d'effacer une case, et c'est elle que les ecrans montrent pour dire
+a qui demander.
+
+La regle est **derivee** de deux vocabulaires existants (`KANAELE` et la session de
+`App.jsx`), pas inventee, et elle vit dans `src/lib/bugs947/zeitKanal.js` :
+Mitarbeiter → `"sakra"` ; Disposition dont le `drole` **est** un canal connu
+(`lohn`, `lnb`, `einsatzleiter`) → celui-la ; tout le reste garde
+`"einsatzleiter"`, c'est-a-dire exactement le defaut d'aujourd'hui. **`nach_plan` et
+`import` ne sont jamais rendus** : ce sont les canaux des ecritures en masse, et
+aucune session humaine ne doit pouvoir s'en reclamer — sinon une saisie a la main se
+deguiserait en remplissage automatique et la reprise l'effacerait. C'est S206-5 vu
+par l'autre bout. Une Disposition ne peut pas non plus se reclamer de `"sakra"`.
+
+### Le blocage de L09 sur les setters est leve, et sa mesure etait a moitie juste (`c9acd386b`)
+
+Sa parole : « `setConf` et `setMsgs` ne sont pas des setters React… L01 doit
+d'abord rendre ces deux setters capables de la recevoir. » **Exact pour `setConf`,
+deja faux pour `setMsgs`** : `setMsgs` passe par `frischerWert` depuis mon lot
+MEDIUM, et `frischerWert` **resout** une fonction avant d'ecrire
+(`lib/bugs947/frischerWert.js:42`). `setConf`, lui, passait `v` tel quel a
+`confAnwenden` : une fonction aurait ete rangee **comme valeur** dans l'etat React,
+dans la porte des Bestaetigungen et dans le miroir. C'est fait ; le `vorher` du
+miroir devient la valeur **fraiche** sur laquelle la projection a ete batie.
+
+### Six semis de demo partaient sans filet, pas trois (`bc955d569`)
+
+L11 nommait « trois `await` manquants ». Mesure : **six** de ces fonctions sont deja
+`async` sur cette branche et **aucune** n'etait ni attendue ni rattrapee, **aux deux
+sites**. Un semis qui echouait nommait son echec a personne.
+
+**Pourquoi ce n'est pas un `await`, et c'est probablement d'ou vient le compte de
+trois** : le premier site est le callback d'un `useEffect` **synchrone**. Un effet
+React ne doit pas etre async — il rendrait une promesse la ou React attend une
+fonction de nettoyage. On ne peut donc pas y attendre quoi que ce soit sans
+restructurer le bloc, c'est-a-dire sans **inserer** des lignes. Les six nomment
+desormais leur echec. Cinq autres deviennent `async` quand les moities de L05 et
+L11 arrivent : ici elles sont synchrones, donc un `.catch` planterait
+(`undefined.catch`) — elles restent nues et le banc garde ce fait, pour que
+personne ne « complete » la liste trop tot.
+
+### Le `await` du second site est POSE, et ce qu'il reparait n'etait pas ce que je croyais
+
+Tranche par la fenetre, relaye par la coordination le 16.10 : « le `await` des six
+semis de `useDemo` : OUI, qu'il le pose avec son banc avant midi. » Pose aux
+**six** lignes du site `useDemo` (`App.jsx:3018`, `:3020`, `:3029`, `:3030`,
+`:3031`, `:3032`), par simple prefixe — **lignes constantes, aucun commentaire
+ajoute**.
+
+**En l'ecrivant j'ai vu ce que le `await` repare vraiment, et ce n'est pas seulement
+du confort de sequencement.** Les six resolvaient **apres** le
+`toast("Demo geladen — alle Rollen & Szenarien aktiv…")` : la maison annoncait «
+tous les roles & scenarios actifs » pendant que le chat, les fichiers,
+l'Unterkunft, la Fahrgemeinschaft, le Buero et la Klaerung LN etaient **encore en
+vol**. Et surtout ils resolvaient apres `await import("../lib/demoWeltRest.js")
+… seedeDemoRest(d)`, alors que le commentaire d'a cote dit lui-meme que le semis
+d'octobre vient **apres celui du reste parce qu'il « lit ce qu il a pose »**. Six
+semis non attendus enfreignaient ce meme contrat en silence. L'ordre est maintenant
+celui du texte.
+
+Le `.catch` est conserve sur chaque ligne, donc `await x.catch(…)` **ne jette
+jamais** : un semis qui echoue previent et la suite continue. C'est ce que le
+fichier promettait deja, et c'est joue dans le banc.
+
+**Le premier site reste non attendu, et c'est garde comme un fait** : le rappel de
+son `useEffect` est synchrone, et le rendre `async` lui ferait rendre une promesse
+la ou React attend une fonction de nettoyage — impossible sans inserer.
+
+**Et j'ai trouve une GARDE MORTE dans mon propre banc en y ajoutant ces cas.** Le cas
+« et aucun des six n'est laisse nu » construisait sa regex avec `"\\\\("`, soit un
+antislash **litteral** suivi d'une ouverture de groupe : elle ne pouvait matcher
+aucun appel JavaScript. Mesure avant correction : la forme cassee rend **0 sur la
+base aussi**, donc le cas passait avant la reparation comme apres — **il ne gardait
+rien**. La forme juste rend **2 sur la base** (les deux sites, nus) et **0** ici.
+C'est la quatrieme fois que je me trompe contre moi-meme sur ce lot, et la
+quatrieme fois que je l'ecris.
+
+### LE BANC DE L16 ET MON LOT — mesure, PUIS CORRECTION DE MA MESURE (16.10)
+
+L02 a prevenu que `A#46` ne peut pas detecter sa propre reparation et qu'il fallait
+chercher d'autres cas de la meme forme. **Mesure faite** : j'ai joue
+`src/__tests__/bugs947/l16/l16-vivants.test.js` (pris sur `origin/bugs947/integration`,
+joue dans mon arbre puis retire, non commis) contre mon `App.jsx` repare. Resultat :
+**14 verts, 1 rouge.**
+
+| Cas | Verdict reel | Pourquoi |
+|---|---|---|
+| `A#17/#21/#33/#41/#43/#45/#53/#54` | **ROUGE — juste** | ancres de texte : il voit mes huit reparations |
+| `A#16` | **FAUX VERT, structurellement permanent** | il **recopie** la garde dans une lambda locale (`gardeDeSaveIst`) et ne lit jamais `App.jsx`. J'ai remplace `parseHM` par `istHM` dans `saveIst` ; ce cas restera vert quoi qu'on fasse |
+| `A#5-②` | **FAUX VERT, structurellement permanent** | il n'interroge que `[...DUPLIKATION_PIPE_SPEICHER, ...DUPLIKATION_SCHICHT_SPEICHER]`. L04 a ajoute une **troisieme** liste, donc l'assertion reste vraie pour toujours — et il ne voit pas du tout mon volet appelant. L16 l'a reconnu lui-meme |
+| `A#5-①` | **FAUX VERT** | entierement simule, il ne lit pas `App.jsx` (L04 l'avait dit) |
+| `A#44` | vert — **et c'est juste** | `revDate` est toujours casse dans `lib/dates.js`, qui n'est pas de mon perimetre |
+
+**CORRECTION DU 16.10, ET ELLE EST DE MOI : J'AI MESURE UNE VERSION PERIMEE DE SON
+FICHIER.** `integration` transporte `l16-vivants.test.js` dans sa version a **15**
+cas, celle d'AVANT le commit `7dd7631c3` de L16. C'est celle-la que j'ai jouee, et
+**mes verdicts ci-dessus restent vrais POUR ELLE** — ce qui n'est pas sans objet,
+puisque c'est la version qu'une fusion fera tourner tant qu'`integration` ne porte
+pas `7dd7631c3`. Mais sur sa version d'aujourd'hui (**39** cas), L16 a mesure et
+me corrige :
+
+| Cas | Sur sa version d'aujourd'hui | Ce que cela change pour moi |
+|---|---|---|
+| `A#16` | **ROUGE** — il cite desormais la ligne d'`App.jsx` | il voit bien ma reparation `istHM`. Mon « faux vert structurellement permanent » ne vaut plus que pour la version a 15 cas |
+| `A#5-①` | **VERT, et a juste titre** — il cite `const hk=\`${wi}_${bi}\``, `setWi(Math.min(…))` et le re-tri d'`addWeek` | la clef est toujours positionnelle sur `integration` : ce vert mesure un fait vrai, il n'est pas aveugle |
+| `A#5-②` | **FAUX VERT confirme** | L16 me donne raison ; il part avec les retournements de son fichier |
+| `A#44` | vert, **declare temoin** | d'accord des deux cotes |
+
+**Donc ma conclusion « le defaut 16 et les deux volets du defaut 5 n'ont aucun
+detecteur » EST FAUSSE et je la retire.** Elle ne vaut plus que pour `A#5-②`. Un lot
+qui attend le rouge d'`A#5-②` attendra toujours ; les deux autres sont couverts.
+Mes propres bancs les couvrent de toute facon (`istHM` dans
+`src/lib/bugs947/zeit.js` et son banc ; le volet `dupB` dans
+`l09-s206-5-provenance-et-canal.test.js`), et le fichier de L16 est a lui : les
+retournements sont les siens.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
@@ -261,7 +496,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 
 | Fichier | Ce qu'il faut y faire | Pourquoi |
 |---|---|---|
-| `src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js` | fenetre `{0,120}` → `{0,400}` ; `{0,80}` → `{0,400}` | rouge prealable ; les deux assertions du cas sont contradictoires (section 2) |
+| ~~`src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js`~~ | **PLUS RIEN A ROUTER — FAIT, et mieux que propose** | **16.10 : cette ligne etait PERIMEE et elle a fait relayer une tache deja faite.** J'avais ecrit ici un elargissement de fenetre (`{0,120}`→`{0,400}`) ; `3cc9efb8b` (06:06) a fait autre chose et de mieux : les DEUX distances du cas sont **derivees** — le dernier argument de `mutMat` est lu en comptant les parentheses, et les positions sont comparees au lieu d'etre bornees. Mesure : **rouge 1/23 sur `origin/bugs947/base`** (arbre de travail sur la base intacte), **vert 23/23 sur ma branche**. Mon propre banc `src/__tests__/bugs947/l01/rouge-prealable-delMat.test.js` (`2bd66e9eb`) garde le fait |
 | `src/__tests__/agenten-bauD-…:136` | epingle la ligne defectueuse de F02 | le banc garde le defaut, pas la regle |
 | `src/__tests__/d2-sakra-…:168` | epingle l'ancien `setMsgs` | **ce banc DECRIVAIT le defaut et nommait le remede** : il doit etre retourne |
 | `src/__tests__/n419-…:26` | epingle l'ancien memo `heute` | ancre de texte sur une ligne corrigee |
@@ -282,9 +517,72 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 
 ---
 
+## LA FAMILLE `isoDay` — CE QUE L16 ET L07 ME PRETENT, MESURE CHEZ MOI (16.10)
+
+L16 me nomme dans le remede alternatif au `revDate` de `lib/dates.js` : « ce que L01
+a prepare dans `lib/bugs947/wochenGeld.js#tagVon` — PRET A ETRE REMONTE », et il le
+met dans la meme phrase que `heuteIso`, `heuteMonat`, `dokument/leser.js` et
+`dokument/suche.js`. **C'est exact pour une moitie et faux pour l'autre, et la
+difference compte pour la decision d'une ligne qui est chez la fenetre.**
+
+**Ce qui est exact.** `tagVon` (`src/lib/bugs947/wochenGeld.js:83`) est remontable
+TEL QUEL : il n'a **aucune dependance** (une regex locale et `new Date(a,m-1,j)`), il
+est joue, et il rend ce que `revDate` refuse de rendre — un `AAAA-MM-JJ` nu lu comme
+un jour **LOCAL**. C'est le remede du **defaut 44**, cote **LECTURE**.
+
+**Ce qui est faux.** `isoDay` est l'autre sens — **ECRITURE** : une `Date` vers
+`AAAA-MM-JJ`. `tagVon` n'en est pas le remede et ne l'a jamais ete. Si cette piece
+est portee a la fenetre comme « le remede au site d'appel » de la famille `isoDay`,
+elle fait decider sur une equivalence qui n'existe pas. **Et le remede d'`isoDay`
+n'est pas a inventer : `berlinTag` EXISTE DEJA, `src/lib/dates.js:199`, par `Intl`,
+avec son raisonnement ecrit** (« Intl, jamais un decalage ecrit a la main, parce que
+l'heure d'ete se deplace »).
+
+**Une precision sur la mesure de L07, et elle change le compte.** `isoDay` ne lit
+**pas** l'horloge : il lit la **ZONE DU POSTE**, par `getFullYear/getMonth/getDate`
+sur la `Date` qu'on lui donne. Ce qui lit l'horloge, ce sont ses appelants qui lui
+passent `new Date()`. Chez moi, mesure :
+
+| mesure dans `src/legacy/App.jsx` | compte |
+|---|---|
+| `isoDay(` en tout | **76** |
+| `isoDay(new Date())` exactement — « quel jour sommes-nous ? » | **26** |
+| `isoDay(new Date(…))` avec un argument | 8 |
+| `isoDay(revDate(…))` — aller-retour lecture puis ecriture | **3** (`:4910`, `:8145`, `:15185`) |
+
+**Consequence pour le cout de la decision : « remedier au site d'appel » n'est pas un
+mot chez moi, c'est 26 remplacements** — alors que `heuteIso` existe deja
+(`src/lib/dates.js:84`, `()=>isoDay(new Date())`) et que mes 26 sites le **recopient**
+au lieu de l'appeler. Un seul mot dans `heuteIso` (ou dans `isoDay`) repare les 26
+d'un coup **si** les 26 passent par lui ; tant qu'ils ne passent pas par lui, aucun
+mot dans `lib/` ne les atteint. C'est la vraie forme du choix, et elle n'est pas
+dans mon perimetre de decision.
+
+**`src/legacy/App.jsx:15185`, que L07 nomme comme son second appelant hors
+perimetre, est bien chez moi** — `startIso={isoDay(revDate(week.monday))}`. Ce que
+j'y mesure, pour que la fenetre ne le croie pas en train de saigner :
+
+- `monday` est ecrit `m.toISOString()` d'un **minuit LOCAL** (`App.jsx:2618`, `:2640`,
+  `:2722`). A Berlin en ete cela donne `…T22:00:00.000Z`.
+- `isoDay(revDate(monday))` relu **dans la meme zone** rend le bon lundi. Relu **en
+  UTC** — c'est-a-dire dans ce conteneur, ou dans n'importe quel export serveur — il
+  rend **la veille**.
+- Il n'y a **pas** de piege d'heure d'ete ici : les accesseurs locaux de `Date`
+  appliquent le decalage de l'instant, pas celui d'aujourd'hui. J'ai verifie avant
+  de l'ecrire, pour ne pas preter a cette ligne un defaut qu'elle n'a pas.
+
+Donc : **defaut latent, pas defaut vif en production** ; il mord des que l'ecrivain
+et le lecteur ne sont pas dans la meme zone. Les trois sites sont nommes ci-dessus.
+**Je ne les ai pas touches** : ils ne sont dans aucune des 114 lignes de mon lot, et
+la racine (`lib/dates.js`) est hors de mon perimetre — une correction chez moi seul
+laisserait les 73 autres appels dans l'etat ou ils sont. Un mot et les 3, ou les 26,
+partent en un commit a lignes constantes.
+
+---
+
 ## INSERTIONS QUE JE N'AI PAS FAITES — le recalage appartient a la coordination
 
-**Aucune, et le compte le prouve : 291 lignes ajoutees pour 291 otees, 22050 lignes
+**Aucune, et le compte le prouve : 318 lignes ajoutees pour 318 otees, 22050 lignes
 avant comme apres, zero commentaire ajoute.** Les 109 defauts nommes, l'annexe et
 les defauts routes que j'ai pris se sont tous corriges **par remplacement**, parce
 que les regles qui demandaient plusieurs lignes sont parties dans
@@ -360,8 +658,9 @@ verifie le texte avant chaque geste.
 | A.2/L1998 | **DISPARU** — le libelle « ohne Zuschlage » que L16 cite n'est pas attache a ce montant dans ce fichier (ses 6 occurrences sont un commentaire de demo et trois sous-titres de Stammdaten) ; rien a corriger, et je ne touche pas a un texte qui dit vrai | — |
 | A.2/L192-193 (sites App) | les replis `\|\|` qui mangent un 0 voulu : les sites de `App.jsx` sont faits | `bd82a7d6c` |
 | 44 (sites App) | `revDate` rend minuit UTC : les sites de `App.jsx` qui comparaient des jours locaux sont faits, et mon fichier neuf `wochenGeld.js` ne s'appuie plus sur lui | `a2296c6b3`, `cbd9dbbbf` |
+| **X11 / T11** | renommer un employe le detachait de son plan, de ses confirmations, de son **Zeitbefund** et de ses demandes — voir le detail plus bas, y compris mes deux diagnostics faux | *(ce commit)* |
 
-### NON FAIT — et pourquoi, et quoi y mettre (9)
+### NON FAIT — et pourquoi, et quoi y mettre (8)
 
 Ce ne sont pas des insertions qui manquent : ce sont des regles qui **sortent de ce
 fichier**. Les faire a moitie serait pire que de ne pas les faire, et je le dis pour
@@ -370,7 +669,6 @@ chacune.
 | L16 | Pourquoi NON FAIT | Ce qu'il faut y mettre |
 |---|---|---|
 | **5 / X5** — Hinweise indexes par la POSITION de la semaine (`${wi}_${bi}`) | la clef est ecrite dans `App.jsx:9917` **et lue** dans `lib/woche.js:1250` et `lib/plan*`. Changer un seul cote perd toutes les notes deja ecrites ; changer les deux demande une MIGRATION des clefs existantes, qui n'est le lot de personne aujourd'hui | une clef par **identite** : `${week.tag}_${block.id}`. Il faut (a) un `id` stable sur le bloc, (b) une lecture qui accepte l'ancienne clef en repli le temps d'une migration, (c) une migration unique qui reecrit `state:hinweise`. C'est un geste coordonne L01 + L04, pas une ligne |
-| **X11** — renommer un employe casse tous ses liens | `Stammdaten.upd(id,"name",v)` (`App.jsx:18445-18481`) ecrit le nom et pose une ligne de Verlauf. Le nom est la clef dans **cinq** autres endroits : `perDay.gemeldet` (dans CHAQUE document de semaine du depot), `antraege[].name`, les clefs `${tag}_${nom}` de `conf` et de `wa`, `absences`, `msgs[].maId`. Une propagation partielle est la pire issue : le plan renomme et les clefs `conf`/`wa` restees sur l'ancien nom, ce sont les **confirmations perdues en silence** | une migration unique en `src/lib/`, appelee par UNE ligne de `upd` : elle reecrit les six familles dans la meme transaction logique et echoue entiere. Elle doit ecrire dans le depot (`planungRepository.writeWeek` pour chaque semaine) — donc elle a besoin d'un accord, pas d'un lot |
 | **X17 / A.2/L~3420** — deux sources dans l'ecran Finanzen | `agg()` (`App.jsx:11095`) compte sur l'Ist (`G.netBy`), `proMonat` / `proWoche` / `totNet` (`:17090`, `:17114`) comptent sur le plan (`e.net`). **Les deux sont defendables** : les series veulent ce qui est planifie, les tableaux de periode veulent ce qui a ete fait. Choisir seul, c'est changer des chiffres que des gens lisent chaque mois sans que personne l'ait demande | une **decision**, puis une seule autorite. Si c'est l'Ist : `proMonat`/`proWoche`/`totNet` appellent `istFuer`. Si c'est le plan : `agg()` lit `e.net`. Dans les deux cas l'ecran doit **dire** laquelle des deux il montre — c'est ce qui manque le plus |
 | **T5 / X8** — la section ZUGRIFF est annoncee trois fois et n'existe pas, le PIN master est fige a 2026 | une section absente ne se corrige **que par insertion** : un `<Sec>` ne tient pas sur une ligne, et une ligne inseree ici deplace quatorze mille citations. C'est le seul cas du lot ou la regle de recalage mord vraiment | la section va dans un **composant neuf** (`src/components/StammdatenZugriff.jsx`), et `App.jsx` ne porte qu'une ligne : `{isAdmin&&<StammdatenZugriff sd={sd} setStammdaten={setStammdaten} dispoPin={…}/>}` — un remplacement, pas une insertion. Le PIN master doit y devenir un champ, et son defaut cesser d'etre une annee en dur. **Coordonnees : `App.jsx:18192-19470` (le balayage des `<Sec>` de `Stammdaten`), l'appel va apres la derniere `<Sec>` de la famille « acces »** |
 | **A.2/LL954** — la session ne stocke que le nom, deux homonymes se partagent une fiche | les **six** points d'entree posent `setSession({role:"ma",name:…})` sans id. Ajouter l'id aux six est facile ; le probleme est que la session est **relue** ailleurs par son `name`, y compris dans du stockage deja ecrit chez les gens. Une session a l'ancienne forme doit continuer de fonctionner | `setSession({role:"ma",id:m.id,name:m.name})` aux six sites, **et** une lecture qui prefere l'`id` et retombe sur le nom quand il n'y a pas d'id. La lecture est hors de `App.jsx` : geste coordonne |
@@ -379,13 +677,89 @@ chacune.
 | **44** (le site partage) | `lib/dates.js:59` : `revDate` fait `new Date(x)`, donc minuit **UTC** pour un jour nu. A Berlin rien ne se voit ; a l'ouest de l'UTC la date glisse d'un jour. **Hors perimetre** | lire un `AAAA-MM-JJ` comme un jour LOCAL (`new Date(y,m-1,d)`), et garder l'instant d'un horodatage complet. J'ai ecrit exactement cette regle dans `src/lib/bugs947/wochenGeld.js` (`tagVon`) pour ne pas batir une regle d'argent sur le defaut : **elle est prete a etre remontee dans `lib/dates.js` telle quelle**, chez L04 |
 | **`App.jsx:4349`** (hors partie A, signale par L16) | `ROLE_TOPICS[drole]||Object.keys(TOPICS)` donne les six sujets, dont `lohn`, a un `drole` inconnu. Deux bancs **hors de mon perimetre** epinglent le TEXTE EXACT de cette ligne et sont **verts sur la base** | le remplacement est ecrit en section 5 de ce rapport. Un seul geste coordonne : la ligne chez L01, les deux ancres chez L04 et au niveau du depot |
 
+#### X11 — FAIT, apres deux diagnostics faux de ma part
+
+**C'est la correction dont je suis le moins fier du chemin, donc je l'ecris en
+entier.** Je l'ai classee NON FAIT deux fois, pour deux raisons differentes, et
+les deux etaient fausses.
+
+**Faux n°1 : « la liste de L16 ».** J'ai repris sa liste de six familles sans la
+mesurer. Deux de ses coupables n'en sont pas : `absences` **n'est pas un magasin**
+(`abs` DERIVE d'`antraege` par `buildAbsences`, `lib/woche.js:1140` — il suit tout
+seul), et `msgs[].maId` est un **identifiant**, pas un nom. Idem pour `anwesen`,
+`psaq`, `verf` (clefes par id d'Einsatz) et `noten` (`noten[m.id]`). En revanche
+L16 avait **manque** le plus grave : le **Zeitbefund** de la Durchfuehrung,
+`dwKey(tag,nom)`, qui porte la decision prise sur chaque Schicht.
+
+**Faux n°2 : « le magasin du Zeitbefund est en lecture seule ».** `shared` porte
+bien `durchfuehrung` sans setter, et j'en ai conclu un blocage. **Il n'y en a
+pas** : `setDurchfuehrung` existe (`lib/woche.js:46`, le cache du module) et le
+magasin s'ecrit par `sSet("state:durchfuehrung", …)` — les deux sont dans la
+portee haute de `App.jsx`, c'est-a-dire chez moi (`App.jsx:1151` le fait deja).
+C'est exactement le genre de diagnostic inexact que j'ai reproche a la
+coordination sur `bauB`. Je le signale pour qu'on ne me croie pas sur parole la
+prochaine fois.
+
+**La mesure juste, magasin par magasin :**
+
+| Magasin | Clef | Migre ? |
+|---|---|---|
+| `data.weeks[*].blocks[*].pers[*].perDay[*]` | `.gemeldet` / `.abgerechnet` portent le **nom** | oui, **ligne par ligne**, via `updateWeek` (qui persiste la semaine) |
+| `conf` | `wKey(tag,nom)` | oui, par **recopie** |
+| `waState` | le meme `wKey` | oui, par **recopie** |
+| `durchfuehrung` (le **Zeitbefund**) | `dwKey(tag,nom)` | oui, par **recopie** + `sSet` + les deux ecritures d'etat |
+| `antraege[].name` | le nom | oui — et `abs` suit tout seul |
+| `msgs`, `anwesen`, `psaq`, `verf`, `noten` | identifiants | **rien a faire** |
+| `qualis` | `q.maId === maId` **ou** `slug(nom)` (repli ancien) | **rien a faire** : depuis n°155 les Scheine portent l'identifiant |
+
+**AUCUNE ETAPE NE PEUT PERDRE UNE DECISION** — c'est la seule facon de faire une
+migration a cinq magasins sans transaction. Les trois cartes a clefs sont
+**recopiees** sous la clef neuve et **l'ancienne reste en place** : si
+l'application tombe au milieu, les deux noms repondent, rien n'est orphelin, et
+la clef restante est inerte puisque plus personne ne porte l'ancien nom. Une clef
+de destination deja occupee n'est **jamais** ecrasee. Le plan et les demandes ne
+portent qu'un nom : ils sont remplaces, et un echec les laisse dans l'etat
+d'aujourd'hui — jamais dans un etat pire.
+
+**LES HOMONYMES SONT LA LIMITE, ET ELLE EST DITE A L'ECRAN.** `conf`, `waState` et
+`durchfuehrung` sont clefes par le nom : deux homonymes y partagent **deja** une
+seule case (c'est A.2/LL954, qui n'est pas de ce lot). Quand l'ancien **ou** le
+nouveau nom est porte par quelqu'un d'autre, la valeur de cette case est
+genuinement ambigue — la recopier donnerait a l'un les decisions de l'autre. Le
+geste **refuse alors d'y toucher**, migre ce qui est sans ambiguite (le plan,
+ligne par ligne, ou `maId` tranche l'homonymie) et **le dit** : « *Name geaendert.
+Bestaetigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen
+getragen — bitte die Koordination.* » Dans le cas ordinaire il dit l'inverse, avec
+le compte de ce qui a suivi. Un demi-geste annonce vaut mieux qu'un geste entier
+qui se trompe de personne.
+
+**Une seule autorite pour la clef.** `personenSchluessel(tag,nom)` est **verifiee
+egale** a `wKey` **et** a `dwKey` dans le banc, sur trois jeux de valeurs, casse
+et espaces compris. Deux fabricants d'une meme clef finissent toujours par
+diverger (n°319, n°323) : ici le banc l'interdit.
+
+**Ou c'est ecrit :** la regle entiere est dans `src/lib/bugs947/umbenennen.js`
+(fichier neuf, pur, sans aucune ecriture). `App.jsx` ne porte que **quatre lignes
+remplacees** : l'import (l.71), l'applicateur et son entree dans `shared`
+(l.3066), la destructuration de `Stammdaten` (l.18192), et l'appel dans `upd`
+(l.18464). Les quatre etaient **libres d'ancre** (balayage de tout `src`), et le
+banc `agenten-r22` tranche `upd` par son **nom**, pas par son texte.
+
+**Mesure de non-regression** (au-dela de mes 46 fichiers) : les trois familles de
+bancs des magasins que je reecris — `modules/durchfuehrung`,
+`modules/bestaetigung`, `modules/zeitbefund` — **76 fichiers, 1069 cas verts** ;
+plus les bancs des homonymes et des demandes (`n321`, `n345`,
+`agenten-plan-abgerechnet-und-homonyme`, `agenten-szenario-s34`, `n430`,
+`modules/antraege`) — **57 fichiers, 708 cas verts**.
+
 ### Le banc de L16 rougira, et c'est voulu
 
 `src/__tests__/bugs947/l16/l16-vivants.test.js` **n'existe pas sur cette branche**
 (L16 ne l'a pas encore poussee ici), donc je n'ai rien pu y faire. Quand il
-arrivera, **quatre de ses cas deviendront rouges par ma faute et c'est la preuve que
-la reparation a eu lieu** : `A#16`, `A#5-①`, `A#44`, et le cas groupe
-`A#17/#21/#33/#41/#43/#45/#53/#54`. L16 ecrit lui-meme que ce fichier est **a lui** :
+arrivera, **plusieurs de ses cas deviendront rouges par ma faute et c'est la preuve
+que la reparation a eu lieu** : le cas groupe `A#17/#21/#33/#41/#43/#45/#53/#54`, et
+`A#16` depuis que L16 l'a reecrit (`7dd7631c3`). `A#5-①` et `A#44` restent verts a
+juste titre — ils mesurent des faits qui ne sont pas de mon perimetre. L16 ecrit lui-meme que ce fichier est **a lui** :
 « le lot qui repare retire ou retourne le test ». Ce dossier est hors de mon
 perimetre et je ne l'ai pas touche — c'est a router.
 
@@ -536,11 +910,11 @@ ils partagent un site ou une racine.
 
 ```
 git fetch origin && git checkout bugs947/l01-legacy-appjsx && npm ci
-TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 45 fichiers, 333 verts
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 48 fichiers, 390 verts
 npx eslint src/legacy/App.jsx src/lib/bugs947 src/__tests__/bugs947/l01    # zero
 npx vite build                                                            # passe
 wc -l src/legacy/App.jsx                                                  # 22050
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 291  291
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 318  318
 ```
 
 Je n'ai **pas** lance la suite complete (consigne). J'ai en revanche joue, a chaque

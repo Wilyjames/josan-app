@@ -111,7 +111,18 @@ describe("S026-1 — la fenetre de 30 minutes est verifiee a l'enregistrement", 
   const l = APP.slice(APP.lastIndexOf("\n", i) + 1, APP.indexOf("\n", i));
 
   it("l'OK rejuge la fenetre, et la lecture seule", () => {
-    expect(l).toContain("if(nurLesen||new Date()-new Date(m.ts)>=30*60000){setEdD(null);return;}");
+    // 16.10.2026 — CE CAS EPINGLAIT LE LITTERAL de la garde, et la garde a
+    // grandi : ses deux refus DISENT maintenant leur motif et laissent
+    // l'editeur ouvert, parce que la refermer jetait la frappe sans un mot
+    // (voir relecture-oubli-d-etat-et-refus-muet.test.js). Le FAIT garde est
+    // le meme : les deux conditions sont rejugees A L'ENREGISTREMENT, et
+    // aucune des deux ne laisse passer une ecriture.
+    expect(l).toContain("if(nurLesen)return sperrHinweis();");
+    expect(l).toContain("new Date()-new Date(m.ts)>=30*60000");
+    const iN = l.indexOf("nurLesen"), iW = l.indexOf("30*60000"), iS = l.indexOf("setMsgs(");
+    expect(iN).toBeGreaterThan(-1);
+    expect(iW, "la fenetre n'est plus jugee ici").toBeGreaterThan(iN);
+    expect(iS, "un refus peut encore atteindre l'ecriture").toBeGreaterThan(iW);
   });
 
   it("et l'ecriture est fonctionnelle", () => {
