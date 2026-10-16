@@ -19,7 +19,8 @@ et ce fichier. **Aucun fichier hors de ce périmètre n'a été modifié.**
 | NON FAIT | **0** |
 | En plus : défauts de la partie C reroutés par la coordination | **4** (JOSAN-V2-L05, L06, L11, L13) |
 | En plus : constat HORS LISTE trouvé au Gate Sweep ⑧, corrigé dans mon périmètre (§㉓) | **1** (`kanalRepository.senden`) |
-| Total traité | **79** |
+| En plus : **travail d'après-train**, routé après la fonte | **3** — les deux lectures d'horloge en portée de rendu de `UnbestaetigtBoard` (§㊵) et l'étape ③ du `maId` de semaine (§㊶) |
+| Total traité | **82** |
 
 Répartition du lot : C-SÛR 2 · HIGH 1 · MEDIUM 41 · LOW 27 · annexe partie B 3.
 
@@ -27,11 +28,16 @@ Répartition du lot : C-SÛR 2 · HIGH 1 · MEDIUM 41 · LOW 27 · annexe partie
 
 ```
 TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l09 --maxWorkers=1
-    → 17 fichiers, 248 mesures, toutes vertes
+    → 22 fichiers, 294 mesures, toutes vertes
+      (17 fichiers / 248 mesures avant le train 3 ; les cinq bancs neufs et
+       leurs 46 mesures sont ceux des §㉙, §㊵ et §㊶)
 
 TZ=Europe/Berlin npx vitest run src/modules/ln src/modules/bestaetigung \
                                 src/modules/zeitbefund --maxWorkers=1
-    → 104 fichiers, 1634 mesures, toutes vertes
+    → 104 fichiers, 1635 mesures, toutes vertes
+      (1634 avant le train 3 ; la mesure de plus est RE-RELEVÉE et non
+       déduite — un nombre que je n'ai pas compté n'entre pas dans ce
+       rapport, c'est la faute que j'ai déjà commise cinq fois ici)
 
 npx eslint src/modules/ln src/modules/bestaetigung src/modules/zeitbefund \
            src/__tests__/bugs947/l09
@@ -2688,3 +2694,508 @@ l'écrivant :**
 *« App.jsx illisible n'est PAS une cloche absente »* — avec `git log` dans le rôle de
 `clocheZeile()`. **Le remède a la même forme que le sien : faire voyager le motif avec le résultat**,
 ce qui est précisément ce que font les deux lignes d'auto-contrôle du ㊱.2.
+
+---
+
+## ㊳ LA FUSION EST FAITE — ET `git log -S` SAUTE LES FUSIONS, CE QUE PERSONNE N'AVAIT DIT
+
+### ㊳.1 L'état de ma livraison, vérifié
+
+```
+$ git log --oneline cc74a289c..HEAD | wc -l            →  14 commits dehors
+$ git diff --name-only cc74a289c...HEAD                →  docs/AUTOPILOT/BUGS-947/RAPPORT-L09.md
+                                                           (ce fichier SEUL)
+$ src/modules/ln/kanalRepository.js    intégration 6e23d5d10  =  moi 6e23d5d10
+$ src/modules/ln/components/SakraKanal.jsx            72560bfa0  =  72560bfa0
+```
+
+**Mon code est entièrement dans l'arbre déployé. Ce qui reste dehors est ce rapport, et rien
+d'autre.** Ma signature du ㉟ tient donc à la lettre : **zéro ligne d'application de ma part depuis
+la décision de ne pas séparer les deux `doppelt`**, et la porte déployée porte les deux `return`
+avec le résidu nommé.
+
+### ㊳.2 Leur zéro de `-S`, reproduit chez moi — et la cause est plus précise que « le point »
+
+```
+$ B=src/__tests__/lauf4/ecran-p5.test.js
+  -S'App.jsx:5536'                    →  0
+  -S'App\.jsx:5536'                   →  2        ← la vraie
+  -S'5536'                            →  1
+  -S'5542'                            →  0
+  -S'App.jsx:5536' --pickaxe-regex    →  0        ← la regex ne sauve pas non plus
+```
+
+**La cause exacte : dans un banc, l'adresse vit à l'intérieur d'un littéral de regex** —
+`toMatch(/App\.jsx:5536/)` — **donc les octets du fichier portent la contre-oblique.** Chercher la
+forme lisible par un humain (`App.jsx:5536`) ne peut pas la rencontrer, et `--pickaxe-regex` échoue
+aussi, parce que la contre-oblique est un **vrai caractère dans la botte de foin**.
+
+> **Donc : quand ce qu'on cherche vit dans une regex, on cherche les OCTETS, pas l'adresse.** Et
+> leur filet général attrape le cas sans qu'on ait à savoir pourquoi : **tout zéro de `-S` se rend
+> avec son témoin positif.**
+
+### ㊳.3 🚨 ET VOICI CE QUE PERSONNE N'AVAIT DIT : `-S` SAUTE LES FUSIONS
+
+```
+$ git log --format=%h -S'App\.jsx:5536' --all -- $B | sort -u | wc -l        →   2
+$ git log --format=%h -S'App\.jsx:5536' -m --all -- $B | sort -u | wc -l     →  78
+```
+
+**Les 76 de plus sont toutes des fusions** (`Merge remote-tracking branch 'origin/lauf4-k9-ecran'`,
+`LAUF 4 : integre …`, `Train 1, la tête qui part`…). Par défaut, `git log -S` ne lit **pas** le diff
+d'un commit de fusion.
+
+**Et pour une fois ce n'est pas un piège : c'est le bon réglage pour la question qu'on posait.** Le
+défaut rend les deux commits qui ont **écrit** la chose — l'auteur du lot K9 et le remède de Wilfrid
+— et tait les 76 qui l'ont seulement **transportée**. Mais il faut le savoir, parce que les deux
+questions sont différentes :
+
+```
+« qui a ÉCRIT ce littéral ? »        →  git log -S …          (défaut : les auteurs)
+« par où a-t-il VOYAGÉ ? »           →  git log -S … -m       (les fusions comprises)
+```
+
+**Un dépôt qui intègre par fusions — celui-ci, soixante-seize fois — répond donc deux choses très
+différentes à deux variantes d'une commande qu'on croit unique.** Quatrième terme de la série, après
+`-S`, `--all` et le plancher.
+
+### ㊳.4 Et une faute à moi dans la mesure même, attrapée par moi
+
+**Mon premier essai a rendu `--diff-merges=1 → 678` et `-m → 79`, et j'ai failli les rapporter comme
+des nombres de commits.** Ce ne sont pas des commits : **`--diff-merges` allume la sortie de diff**,
+donc mon `wc -l` comptait des lignes de diff. Refait avec `--format=%h` et `sort -u` : **2 et 78.**
+
+C'est, pour la cinquième fois aujourd'hui, la même faute — **j'ai lu un nombre sans vérifier la
+forme de la sortie qui le produisait.** Mon ㉗ disait *lire le reçu et pas le verdict* ; ici je n'ai
+pas regardé **de quoi le nombre était le compte.** Et la pente était la même : le gros chiffre
+rendait ma trouvaille plus spectaculaire.
+
+### ㊳.5 Ce que je ne peux pas expliquer, et que je n'invente pas
+
+Leurs comptes sont **3** et **2** là où les miens sont **2** et **1**. J'ai vérifié que je possède
+`cc74a289c`, que ma ref d'intégration pointe plus loin (`785b0ffe1`, une fusion de L11), et que les
+deux commits auteurs sont les mêmes. **Je ne sais pas d'où vient leur unité de plus, et je ne lui
+donne pas de cause.** C'est peut-être un ref qu'ils ont et que je n'ai pas, peut-être un moment de
+fetch différent — **mais « peut-être » n'est pas une mesure, et l'écart est à eux de nommer s'il
+compte.** Ce que je peux dire : la conclusion que nous partageons (`-S'5542'` → 0, le littéral n'a
+jamais existé dans ce banc) tombe pareil des deux côtés.
+
+### ㊳.6 Le cas positif de mon troisième terme, mesuré par la fenêtre
+
+La fenêtre écrit que **son dépôt local est complet, et que c'est lui qui a vu `corr-citations-cloche`.**
+
+```
+trois conteneurs cloud  :  is-shallow = true  ·  frontière eafc5e85d  ·  12.07.2026  (identiques)
+la fenêtre              :  dépôt complet
+```
+
+**Donc le remède n'était pas trouvable depuis une session cloud par propriété de la machine, et il
+l'était depuis la fenêtre par la même propriété.** Ce n'est plus une hypothèse : la réciproque est
+mesurée. **À inscrire pour la prochaine campagne : une campagne à seize lots en session cloud ne
+peut pas, structurellement, découvrir un remède plus vieux que son provisionnement — seule la
+fenêtre voit tout le dépôt.**
+
+---
+
+## ㊴ L'ÉCART QUE J'AVAIS REFUSÉ D'EXPLIQUER A SA CAUSE — ET C'EST UNE PRÉSENCE ÉLAGUÉE, PAS UNE ABSENCE
+
+Mon ㊳.5 disait : *« leurs comptes sont 3 et 2, les miens 2 et 1. Je ne sais pas d'où vient leur
+unité de plus et je ne lui donne pas de cause… "peut-être" n'est pas une mesure. »* **La
+coordination l'a trouvée, et elle est reproductible chez moi au premier essai :**
+
+```
+                        défaut   --full-history
+-S'App\.jsx:5536'          2          3          ← leur chiffre
+-S'5536'                   1          2          ← leur chiffre
+-S'5542'                   0          0          ← la conclusion partagée, sous les quatre drapeaux
+
+le commit rendu par --full-history :
+  bb0d0ef3e  2026-10-16  « Train 1, la tete qui part : les huit reprises finales… »
+  $ git cat-file -e bb0d0ef3e   → présent
+  $ git show --numstat bb0d0ef3e -- <le banc>   →  4  1   ← il l'a bien modifié
+```
+
+**`git log -- <chemin>` applique la simplification d'historique par défaut** : à une fusion, quand
+le résultat est identique à l'un des parents pour ce chemin, les commits de l'autre parent sont
+**élagués du journal de ce fichier**. La fenêtre a pris le côté de Wilfrid sur `ecran-p5.test.js`,
+donc `bb0d0ef3e` a disparu du journal **alors qu'il est là et qu'il a bien touché le fichier**.
+
+> **Et l'explication de mon écart n'est ni un ref, ni un fetch, ni le plancher — les trois causes
+> que j'avais énumérées comme « peut-être ». C'est que la fusion a élagué le commit ENTRE leur
+> mesure et la mienne.** Mon refus d'inventer une cause était juste ; mes trois hypothèses étaient
+> toutes fausses. **Ne pas choisir parmi des hypothèses fausses valait mieux que d'en choisir une.**
+
+### ㊴.1 Le partage des zéros prend un troisième rang — et il n'est pas du même genre
+
+```
+MENACÉ par le PLANCHER         git log … (sans borne)         « personne » = « personne depuis le 12 juillet »
+MENACÉ par la SIMPLIFICATION   git log … -- <chemin>          « personne » = « personne du côté que la fusion a gardé »
+MENACÉ par la CHAÎNE           git log -S'<lu, pas écrit>'    « personne » = « pas sous cette orthographe »
+SAIN                           diff A..B · log A..B · rev-parse A:<f> · merge-tree
+```
+
+**Le deuxième est le seul des trois qui bouge sans que personne touche au dépôt ni à la commande :
+il suffit qu'on fonde.** Les deux autres se contrôlent par les deux lignes du ㊱.2 et par un témoin
+positif ; **celui-là se contrôle par un drapeau — `--full-history`.** La prescription complète :
+
+```
+git log -S'<le texte tel qu'il est ÉCRIT>' --all --full-history -- <fichier>
+git log -S'<un témoin présent>'            --all --full-history -- <fichier>   # l'instrument sait-il trouver ?
+git rev-parse --is-shallow-repository
+git config --get remote.origin.fetch
+```
+
+### ㊴.2 Et mon ㉟ passe de deux causes à quatre, dont une est une PRÉSENCE
+
+```
+« aucun commit ne contient ce littéral »  ←  jamais écrit                         FAIT
+                                          ←  écrit avant le plancher              ABSENCE DE MESURE
+                                          ←  écrit du côté qu'une fusion a élagué PRÉSENCE MASQUÉE
+                                          ←  écrit sous une autre orthographe     MAUVAISE QUESTION
+                              une seule sortie : une liste vide
+```
+
+**Quatre causes, une valeur** — mon ㉟ avec quatre termes au lieu de deux. Et la troisième est d'une
+espèce à part, qu'il faut nommer séparément : **les trois autres disent « je n'ai pas vu » ; celle-là
+dit « il n'y a pas » à propos d'une chose qui est là.** Un transfert d'autorité où la cause forte
+n'est pas seulement une supposition mais **une affirmation fausse**.
+
+### ㊴.3 L'état, et ce qui reste
+
+```
+intégration 785b0ffe1, déployée
+RAPPORT-L09.md : ABSORBÉ          ← ce rapport est dans l'arbre
+non-ancêtre, tous lots confondus : L11, 1 commit, ROUTAGE-DEPUIS-L11.md
+```
+
+**Mon lot est entièrement dans la tête déployée : le code, les bancs, le rapport.** Ce qui reste de
+moi est dans la liste du train 3 que porte le document de L11, sous deux formes et deux seules :
+
+* **l'item `kanalRepository` comme DÉCISION** — interroger une fois avec l'ancienne clef avant d'en
+  frapper une neuve, et dire à l'homme laquelle des deux choses s'est produite (㉟) ;
+* **le partage des zéros**, auquel il faut maintenant ajouter ce troisième rang.
+
+Et les deux items que je n'ai pas levés restent nommés et non levés : les deux lectures d'horloge en
+portée de rendu (`UnbestaetigtBoard.jsx:69` et `:193`), `Zeiterfassung.jsx:164` à demander, et les
+deux bancs de base que cette session ne peut pas exécuter — **dont un, `z1-migration-zeitbefunde`,
+borné sans être joué, et l'autre, `gardien-ln-anfordern`, le seul vrai inconnu.**
+
+---
+
+## ㊵ APRÈS-TRAIN · LES DEUX LECTURES D'HORLOGE SONT FERMÉES — ET C'ÉTAIT MON PROPRE REMÈDE, LAISSÉ À MOITIÉ
+
+Le gel levé, les deux cellules que je gardais ouvertes depuis ce matin
+(`UnbestaetigtBoard.jsx:69` et `:193`) redevenaient du travail. Elles sont fermées, commit
+`81030f7e3`, périmètre `src/modules/bestaetigung/**` plus un banc neuf.
+
+### ㊵.1 Ce que c'était, et la part qui m'accuse
+
+```
+stundenBisNaechste(z, monday)     lisait new Date() elle-même   → appelée depuis le JSX
+vergangen(e)                      lisait new Date() elle-même   → appelée deux fois dans le rendu
+```
+
+Deux effets, et le second se voyait à l'écran :
+
+1. **rien ne rappelait l'écran quand l'heure passait** — le barème d'escalade (`relanceStufe`) et le
+   « c'est passé » restaient figés sur l'instant du dernier rendu, jusqu'à ce qu'autre chose
+   redessine ;
+2. **les deux lectures pouvaient se contredire dans la même passe**, de part et d'autre d'une
+   seconde : « encore le temps » pour une Schicht marquée terminée ailleurs sur le même écran.
+
+> **Et c'est exactement le défaut S096-7, que j'ai corrigé ce matin UN ÉTAGE PLUS HAUT** — `hooks.js`,
+> `useMinutenTakt`, avec le bandeau *« deux listes lisaient l'heure, et rien ne les recalculait quand
+> elle passait »* — **et que j'ai laissé ici.** J'ai écrit le remède et je n'ai pas regardé si la
+> maladie vivait ailleurs dans le même module. **Un remède qui ne cherche pas ses autres porteurs
+> n'est pas fini.**
+
+### ㊵.2 Le remède est celui de la maison, et je n'en ai inventé aucun
+
+```
+jetzt = new Date() en paramètre        ← l'idiome de auMahnungen et des autres règles pures
+le batteur d'une minute de hooks.js    ← EXPORTÉ, pas recopié : un second batteur aurait donné
+                                         deux horloges à un seul écran
+UN SEUL instant par passe              ← partagé par l'escalade et par le « c'est passé »
+eslint-disable-next-line … -- rappelé par la minute   ← la forme employée 4 fois dans mon hooks.js
+```
+
+**Et le lint a corrigé une erreur de domicile que j'avais commise** : j'avais d'abord exporté
+`stundenBisNaechste` **depuis le fichier de composant**, et
+`react-refresh/only-export-components` l'a refusé. **Il avait raison, et pas seulement
+mécaniquement : une règle pure n'habite pas un fichier d'écran.** Elle vit désormais chez
+`versionierung.js`, à côté de `relanceStufe` **qui la consomme**. C'est la deuxième fois aujourd'hui
+qu'un instrument m'apprend quelque chose que je n'avais pas vu — après le ㉓ où j'avais pris le
+mauvais.
+
+### ㊵.3 Le banc tombe sur le code d'avant — et j'ai dû isoler un rouge émoussé
+
+```
+worktree détaché sur 9e1400982, checkout --force, status vérifié VIDE   (ma règle du ㊴)
+
+premier essai                 →  10 rouges / 10, mais SIX tombaient sur l'import
+                                 « stundenBisNaechste is not a function »  ← rouge émoussé
+
+l'ANCIENNE fonction posée telle quelle, seulement EXPORTÉE :
+                              →  9 rouges / 10, et les échecs sont des VALEURS :
+                                 « expected -58.6 to be 24 »
+                                 « expected 'keine' to be 'el_alarm' »
+seule ④ passe                 →  la seule vraie garde : sans instant donné, l'horloge réelle
+```
+
+**Un rouge qui tombe sur un import absent ne prouve pas que le comportement était faux ; il prouve
+que le symbole n'était pas là.** Isoler les deux a coûté une manipulation et ça valait le coup :
+c'est la différence entre « mon banc est rouge avant » et « mon banc mesure le défaut ».
+
+**Et l'isolement a exposé une inexactitude de mon premier jet** : j'avais étiqueté ⑤ et ⑥
+**« GARDE »**, et elles tombent — parce que la règle qu'elles mesurent n'est atteignable que par la
+porte neuve. **Étiquettes corrigées : une seule vraie garde, ④.** Une garde qui rougit n'est pas une
+garde ; c'est une clause rouge mal nommée, et mal nommée elle aurait fait croire à une régression.
+
+### ㊵.4 Ce que ce banc NE prouve pas, écrit dans son propre bandeau
+
+**Il démontre que l'instant n'arrivait pas par la porte. Il ne démontre pas les deux effets à
+l'écran** — l'écran figé, et les deux lectures qui se contredisent. Ceux-là se lisent dans la
+structure du code. **Les démontrer demanderait de monter l'écran avec une horloge feinte, ce que ce
+banc ne fait pas**, et je préfère l'écrire que de laisser dix clauses vertes suggérer plus qu'elles
+ne mesurent.
+
+### ㊵.5 Vérifications, et un chiffre que j'ai corrigé en le vérifiant
+
+```
+mes bancs de lot                                      21 fichiers · 286 tests  VERTS
+les bancs du dépôt qui lisent versionierung.js ou
+UnbestaetigtBoard — joués parce que j'ai DÉPLACÉ
+une fonction, dont n464-eine-const-vor-ihrer-zeile    32 fichiers · 460 tests  VERTS
+lint sur mes trois modules                            0
+```
+
+**Pas la suite complète**, conformément à la consigne. Et un détail que je corrige plutôt que de le
+laisser passer : **j'ai d'abord annoncé 33 fichiers, par comptage à l'œil d'une liste. Le compte est
+32**, vérifié par `wc -l`. Aucune conséquence sur le verdict ; c'est néanmoins exactement la faute
+du jour — un nombre donné sans l'avoir compté.
+
+### ㊵.6 Ce qui reste, sans arrondi
+
+* **`Zeiterfassung.jsx:164` est À DEMANDER et non à fermer.** Je ne l'ai pas touché, et je ne le
+  toucherai pas sans qu'on tranche : ce n'est pas la même situation que les deux fermées ici.
+* **Les deux bancs de base** que cette session ne peut pas exécuter — `z1-migration-zeitbefunde`
+  (borné sans être joué) et `gardien-ln-anfordern` (le seul vrai inconnu).
+* ~~**L'étape ③** attend la lecture de la section 13 du `ROUTAGE-DEPUIS-L11.md`, qui est le seul
+  document encore hors de la tête fondue.~~ **LEVÉE** — la fonte l'a fait entrer, je l'ai lue, et
+  elle a corrigé une de mes clauses. Voir **§㊶**.
+
+---
+
+## ㊶ ÉTAPE ③ — L'IDENTITÉ PASSE PAR MA PORTE, ET LA MESURE A RÉÉCRIT UNE DE MES CLAUSES
+
+Commit **`c8d438a23`**. Deux sites de `src/modules/bestaetigung/repository.js`, le banc
+`src/__tests__/bugs947/l09/S180-6-etape3-maId-par-ma-porte.test.js`.
+
+### ㊶.1 Le défaut, et pourquoi les deux sites ne se ressemblent pas
+
+La maison a tranché la forme de la clef — `zuweisung-status-woche:<maId>:<tag>` — et **L11 l'a
+posée chez lui**. Ce qui manquait n'était pas la grille : c'était le **chemin qui l'alimente**.
+
+* **`antwort`** — le `maId` **est déjà dans `args`**. Il sert quatre lignes plus bas pour solder la
+  cloche. Il ne manquait **qu'au keyage**. Sans lui, `zuweisungStatusId` keye par `maId || name` :
+  deux homonymes qui répondent la même chose sur la même Schicht **s'écrasaient**.
+* **`wocheBestaetigen`** — le champ **n'est pas là**. Cette porte reçoit
+  `{ tag, name, faellige, alleSchichten }`, parce que le magasin keye sa semaine par
+  `wKey(tag, name)`. Les `maId` vivent dans `faellige[]` et désignent tous la même personne, celle
+  que `name` nomme. On prend donc **le premier qui en porte un**, et non le premier tout court :
+  une entrée sans `maId` ne doit pas voler la place du suivant.
+
+Ce second point est celui que j'avais signalé à L11 ce matin et qu'il a corrigé dans son routage :
+le garde `n > 0` au-dessus de l'appel **ne dit pas** qu'un élément porte un `maId`. Il dit que
+`faellige` n'est pas vide, et rien de plus — et la preuve est trois lignes plus bas, dans son propre
+mapper qui écrit `m && f.maId ? … : null` suivi d'un `.filter(Boolean)`. Si `n > 0` impliquait un
+`maId`, ces deux-là seraient du code mort.
+
+### ㊶.2 Le rouge d'avant est BEHAVIORAL, et je l'ai rendu tel exprès
+
+C'est la discipline du **§㊵** appliquée avant d'en avoir besoin : *un rouge qui tombe sur un import
+absent ne prouve pas que le comportement était faux — il prouve que le symbole n'était pas là.*
+Donc j'ai mesuré après la fonte, **grille de L11 en place**, et j'ai vérifié d'abord que **tous les
+symboles importés par le banc existent déjà sur l'arbre d'avant** (`ZUWEISUNG_STATUS_WOCHE_PRAEFIX`
+l.334, `zuweisungStatusNotif` l.438 avec son paramètre `woche`, `_resetDemo`). Aucun rouge ne
+*pouvait* venir d'un symbole absent.
+
+| clause | avant | ce qui tombe |
+|---|---|---|
+| ① rejeu de la semaine | **ROUGE** | `expected [ 2 avis ] to have a length of 1` — sans clef stable, rien ne solde |
+| ② sonde du §13 | **ROUGE** | `expected [ 'nx-1792166651340-bfam5e', …(1) ] to deeply equal [ …(2) ]` |
+| ③ mon cas | **ROUGE** | `expected 'nx-1792166651353-hd5w5o' to be 'zuweisung-status-woche:ma-777:2026-W34'` |
+| ④ forme de la clef | **ROUGE** | même valeur, même cause : l'id est frappé par le **magasin** |
+| ⑤ `antwort`, homonymes | **ROUGE** | `expected [ 1 avis ] to have a length of 2` — **le défaut sur le fait** |
+| ⑦ source | ROUGE | attendu |
+| ⑥ garde de L11 | vert | et c'est juste : elle doit passer des deux côtés |
+| ⑧ clause négative | vert | **ne discrimine pas** — voir ㊶.4 |
+
+### ㊶.3 LA MESURE A RÉÉCRIT MA CLAUSE ②, et c'est la leçon de la passe
+
+Mon premier jet de ② comptait **deux avis**. Elle passait **avant comme après** — et pour deux
+raisons opposées : *avant* parce que **rien ne dédoublonne** (les deux avis s'empilent), *après*
+parce que **les deux clefs diffèrent**. C'est exactement le **§㉟** retourné contre moi : *une
+sortie valable pour deux causes d'ordre différent est un transfert d'autorité* — la cause forte
+répond de la faible, et j'allais **compter un vert pour une mesure**.
+
+Ce qui l'a attrapée n'est pas ma vigilance : c'est le **§13 du `ROUTAGE-DEPUIS-L11.md`**, qui
+demandait la sonde dans sa forme juste — « **deux `maId` différents donnent-ils deux ids
+différents ?** ». La question porte sur les **ids**, et sur leur **forme stable**, pas sur le nombre
+d'avis. Réécrite ainsi, elle rougit avant. Et je note le mécanisme, parce qu'il se répétera : le
+numéro d'avis était une **mesure dérivée** du phénomène, le *nombre* de ses effets ; l'id en est la
+**mesure directe**. Une mesure dérivée peut rester constante quand la cause change d'ordre.
+
+### ㊶.4 Et ce que le banc NE prouve PAS, nommé dans le banc et pas seulement ici
+
+**⑧ est une clause négative.** Sur l'arbre d'avant, la ligne qu'elle interdit (`args.faellige[0]`)
+**n'existe pas du tout** : elle ne *peut* pas rougir. Elle garde l'avenir contre une régression vers
+le premier élément aveugle ; elle n'atteste rien du présent. Les deux étiquettes — ② réécrite, ⑧
+non discriminante — sont écrites **dans la bannière du banc**, là où le prochain lecteur les
+trouvera, et pas seulement dans ce rapport. C'est le **§㉝** : *une assertion doit nommer ce
+qu'elle ne détecte pas.*
+
+### ㊶.5 Pourquoi un banc neuf, et un écart assumé avec le routage
+
+Le banc de L11 (`bugs947/l11/S180-6-clef-de-semaine.test.js`) **construit l'avis lui-même** et
+l'envoie par `notificationsRepository.sende`. **Mesuré : vert avec et sans ma correction** — il
+n'entre jamais par `bestaetigungRepository`. Idem pour `lauf4/befunde-08`. **Sa porte est couverte ;
+la mienne ne l'était par rien.** Le banc neuf n'était pas un doublon.
+
+L'écart, et je le dis plutôt que de le laisser trouver : le §13 proposait
+`find((f) => f && f.maId)?.maId`. J'ai écrit `(mitId && mitId.maId) || null`, parce que ce fichier
+**ne porte aucun `?.`** (mesure : zéro occurrence) et que la maison y chaîne par `&&`. Quand la
+forme de la maison et la forme du routage disent la même chose, c'est la maison qui l'emporte.
+
+**TRANCHÉ PAR LA COORDINATION sous mandat, le 16.10 au soir : je garde ma forme**, et le motif
+qu'elle en donne vaut mieux que le mien, parce qu'il est général — *une correction qui introduit un
+idiome que le fichier n'emploie pas crée une seconde dette pour rembourser la première*. Le `?.` du
+routage était un raccourci pour dire « prends le `maId` s'il y en a un », pas une exigence de forme ;
+l'exigence était le **prédicat** `find((f) => f && f.maId)`, et celui-là je l'ai gardé mot pour mot.
+La substance de L11, l'idiome du fichier.
+
+**ET J'AI MESURÉ SON REÇU AVANT DE L'INSCRIRE, parce que le verdict était en ma faveur** — c'est
+précisément le cas où le §㉗ dit de lire le reçu et non le verdict. Deux de ses trois nombres sont
+faux, et **les deux affaiblissent sa propre conclusion** :
+
+| son chiffre | ma mesure | ce qui l'a produit |
+|---|---|---|
+| `&&` → **38** | occurrences → **46** | `grep -c` compte les **lignes** qui en portent, pas les occurrences. 38 est exact — comme compte de lignes. |
+| « **huit** autres fichiers du module : 0 partout » | **dix** autres fichiers hors bancs, `?.` = 0 dans les dix | deux fichiers manquaient au dénominateur |
+| `?.` → **0** | **0** | juste, et c'est le seul chiffre qui discrimine |
+
+Le verdict ne bouge donc pas : zéro contre quarante-six, et zéro dans les dix autres. Mais c'est
+**la même faute que j'ai commise cinq fois dans ce rapport** — un nombre lu sans vérifier ce qui l'a
+produit (`--diff-merges` qui allume le diff et fait compter des lignes pour des commits, `$?` pris
+après un tube, un glob de noms de fichiers pris pour un compte d'imports, deux comptages à l'œil).
+`grep -c` compte des lignes ; `grep -o | wc -l` compte des occurrences. Je le rends à la
+coordination, parce qu'un reçu qui circule faux est pire qu'un reçu qu'on n'a pas donné.
+
+### ㊶.6 Une erreur de banc corrigée par la mesure, pas par le raisonnement
+
+`melde(...)` **n'est attendu par aucun des deux sites** — aucun `await` devant les deux appels,
+mesuré. Mon premier jet lisait donc la liste **avant l'arrivée de l'avis** et comptait un de moins :
+le défaut était **dans le banc**, pas dans la correction. Ce qui l'a montré est une sonde qui
+**parle par une assertion** (`expect(JSON.stringify(trace)).toBe("SONDE")`), `console.log` ne
+sortant pas de ce vitest. À retenir pour la campagne : dans ce harnais, **une sonde muette n'est pas
+une sonde**.
+
+### ㊶.7 Vérifications
+
+```
+le banc de l'étape ③                                   8/8                      VERT
+les 51 fichiers de banc qui lisent
+bestaetigung/repository.js — dont le banc de L11 et
+lauf4/befunde-08, joués parce que je touche leur porte  51 fichiers · 917 tests  VERTS
+le dossier du lot bugs947/l09                           22 fichiers · 294 tests  VERTS
+eslint sur les deux fichiers (exit capturé hors tube)   0, sortie vide
+```
+
+**Pas la suite complète**, conformément à la consigne. Et une hygiène que je note parce qu'elle m'a
+déjà coûté au **§㉕** : les deux fichiers ont été indexés **par leur nom**, jamais par `git add -A`
+— `git status --porcelain` relu avant le commit ne montrait que ces deux-là.
+
+### ㊶.8 L'état de la remise, mesuré contre la tête qui existe MAINTENANT
+
+La coordination a signalé à la fenêtre que mon code est dehors. Je l'ai vérifié moi-même, et avec
+l'instrument qui répond à la question posée :
+
+```
+git merge-base --is-ancestor HEAD origin/bugs947/integration  →  NON
+git merge-base --is-ancestor HEAD origin/v2-socle             →  NON
+```
+
+**Ce qui est dehors : DEUX commits de code** (`c8d438a23` l'étape ③, `81030f7e3` les deux lectures
+d'horloge), **6 fichiers, 428 insertions, 34 retraits**. La coordination en annonçait trois : le
+troisième (`9d4519a88`) est ma **fusion** de la tête d'intégration, qui n'apporte aucune ligne de
+moi. Les quatre autres commits hors d'elle ne touchent que ce rapport.
+
+**Et la tête d'intégration a BOUGÉ depuis ma fusion** — `2bb2ced2b` → `d0499fd86`.
+
+> **RETRAIT, LE MÊME SOIR, ET C'EST MA FAUTE LA PLUS INSTRUCTIVE DE LA PASSE.** J'avais écrit ici
+> que le « fusion propre » qu'on m'avait rapporté *portait sur une tête qui n'existe plus*. **Je ne
+> pouvais pas le savoir, et je l'ai pourtant écrit comme une mesure.** La coordination a mesuré
+> qu'elle avait bien travaillé sur `d0499fd86`, et je n'ai aucun moyen de la contredire : son
+> message ne nommait pas de tête, et le seul chiffre qu'il donnait ne discrimine pas — mesuré,
+> `git diff --numstat <base>...HEAD -- src/` rend **428 insertions et 34 retraits contre les deux
+> têtes**, l'ancienne comme la nouvelle. **Il n'existait donc aucun reçu capable de trancher, et
+> j'ai quand même nommé une cause parce qu'elle allait bien.**
+>
+> C'est exactement ce que j'avais refusé de faire au **§㊳**, quand mon écart de 2 contre 3 n'avait
+> pas d'explication mesurable : j'avais écrit *« peut-être n'est pas une mesure »* et laissé le
+> trou ouvert — et c'était le seul geste juste disponible. Ici j'ai bouché le trou avec une
+> hypothèse plausible. **Le mécanisme est le même que mes sept occurrences d'unité, à un étage
+> au-dessus : ne pas vérifier ce qui a produit un nombre, ou ne pas vérifier ce qui a produit une
+> CAUSE.** La seule phrase que je pouvais écrire était : *je ne sais pas contre quelle tête vous
+> avez mesuré ; voici ma mesure contre celle d'aujourd'hui.*
+
+Ce qui suit reste vrai et c'est la seule chose que je mesurais réellement — re-mesuré contre la tête
+d'aujourd'hui, et pas par un `diff` : un `diff` dit ce qui diffère d'un point, **jamais ce qui
+sortira** de la fusion (c'est le §㉓) :
+
+```
+git merge-tree --write-tree origin/bugs947/integration HEAD
+    → code 0 · 0 CONFLICT · arbre c398d4a27
+
+puis, pour chacun de mes six fichiers :
+git rev-parse c398d4a27:<fichier>  ==  git rev-parse HEAD:<fichier>
+    → IDENTIQUE pour les six
+```
+
+Donc la fusion ne défait rien de ce que j'ai écrit, y compris le `repository.js` de l'étape ③ que la
+tête a touché de son côté. **Rien à faire ici : la fusion est le geste de la fenêtre, pas le mien
+— on ne fusionne pas dans `v2-socle` depuis un lot.**
+
+Et l'erreur de compte de la coordination (trois commits de code au lieu de deux) a une cause qu'elle
+a mesurée elle-même et qui appartient à la classe du §㊶.8 bis : **sur une fusion,
+`git show --numstat` rend le diff COMBINÉ**, et ma fusion paraît alors porter un volume qui n'est
+les lignes de personne. Son diagnostic est juste ; son chiffre, non, et je l'ai mesuré :
+
+| | |
+|---|---|
+| `git show --numstat 9d4519a88 -- src/` \| `wc -l` | **952** (dont 29 lignes d'en-tête de commit) |
+| les mêmes rangées sans l'en-tête (`--format=`) | **923** |
+| `git diff --numstat 9d4519a88^1 9d4519a88 -- src/` | **923 RANGÉES, donc 923 FICHIERS** |
+
+**923 est un compte de FICHIERS.** Elle l'a rapporté comme « 923 lignes » — *dans la phrase même
+qui diagnostiquait la confusion d'unité*. Neuvième occurrence de la classe aujourd'hui, et la plus
+démonstrative de toutes : **nommer la classe ne protège pas de la classe.** Seule la vérification
+mécanique protège, et c'est précisément pourquoi la règle doit être un déclencheur et non une
+maxime — ce que je lui ai reproché sur sa vingt-cinquième forme et qui vaut ici contre elle comme
+contre moi. Elle l'a vérifié de sa main et déclaré dans l'heure.
+
+**ET LA DÉCOMPOSITION QUI SERT VRAIMENT, pour qui fusionnera** — parce qu'un diffstat de fusion
+n'est l'apport de personne, mais ses deux côtés le sont :
+
+```
+git diff --shortstat 9d4519a88^1 9d4519a88 -- src/
+    → 923 fichiers, 68747 insertions, 4477 retraits
+      = ce que L'INTÉGRATION m'a apporté (ce que j'ai reçu)
+
+git diff --shortstat 9d4519a88^2 9d4519a88 -- src/
+    →   4 fichiers,   199 insertions,   31 retraits
+      = ce que J'APPORTAIS et qu'elle n'avait pas (ce que je tenais déjà)
+```
+
+**Aucun des deux n'est « l'apport de ma fusion ».** Et c'est le second qu'il faut lire pour savoir
+ce que ma branche ajoutait au moment de la fonte : quatre fichiers, pas neuf cent vingt-trois.

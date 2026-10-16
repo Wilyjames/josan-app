@@ -22,7 +22,6 @@ import { maByName } from "../../../lib/lohn.js";
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
-import { dayDate } from "../../../lib/dates.js";
 // 07.10.2026 — LE MÊME FABRICANT QUE L'ÉCRAN D'ENVOI. La relance écrivait son
 // propre texte : jour, heure, chantier, et rien d'autre. Or celui qu'on relance
 // est précisément celui qui n'a pas encore lu son plan.
@@ -32,9 +31,10 @@ import { planErinnerung, spracheVon } from "../../../lib/planNachricht.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // §3.4 — l'escalade des relances, pilotée par le temps qui reste ;
 // et les quatre canaux par lesquels une réponse peut arriver.
-import { relanceStufe, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
+import { relanceStufe, stundenBisNaechste, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { sKey, wKey, schichtEnde, farbeFuer } from "../logic.js";
+import { useMinutenTakt } from "../hooks.js";
 import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js";
 // 16.10.2026 · BUGS-947 S095-7/S095-8 — la projection v1 se bâtit sur ce que
 // le MAGASIN porte, pas sur la copie que ce rendu-ci a reçue en props.
@@ -52,32 +52,6 @@ const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.bau
 const ST_WORT = { bestaetigt: "bestätigt", offen: "offen", pendeln: "unsicher",
   geaendert: "neu zu bestätigen", abgelehnt: "abgelehnt" };
 
-// §3.4 (Konzept Optimierung 08.08) — L'ESCALADE SUIT LE TEMPS QUI RESTE,
-// pas le nombre de rappels déjà envoyés. À six heures du départ, un premier
-// silence est plus grave que trois silences à deux semaines. On cherche donc
-// la Schicht non confirmée la PLUS PROCHE, et c'est elle qui commande.
-const stundenBisNaechste = (z, monday) => {
-  if (!monday) return null;
-  const alle = [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])];
-  let min = null;
-  for (const e of alle) {
-    const d = dayDate(monday, e.tag);
-    if (!d) continue;
-    const m = String(e.uhrzeit || "").match(/^\s*(\d{1,2})[:.](\d{2})/);
-    const start = new Date(d);
-    start.setHours(m ? +m[1] : 0, m ? +m[2] : 0, 0, 0);
-    const h = (start - new Date()) / 3600000;
-    // « Une durée illisible (NaN) fait dire "noch früh genug" à l'escalade »
-    // (02.09.2026, agents) — la SOURCE du NaN est ici : une date de jour
-    // illisible et le calcul n'aboutit pas, sans que rien ne le vérifie. Une
-    // durée qu'on n'a pas su calculer ne commande pas le barème : on l'écarte
-    // du minimum (le garde-fou de `relanceStufe` la lit désormais comme
-    // « durée inconnue », pas comme « encore le temps »).
-    if (!Number.isFinite(h)) continue;
-    if (min == null || h < min) min = h;
-  }
-  return min == null ? null : Math.round(min * 10) / 10;
-};
 const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
   einfach: "grau", keine: "gruen" };
 // ------------------------------------------------------------
@@ -158,6 +132,17 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // `href={waLink(tel, erinnerText(z))}` est évalué LIGNE PAR LIGNE. Le hook
   // vit au-dessus du `if (!week) return null` — un hook derrière un retour
   // conditionnel change d'ordre entre deux rendus.
+  // 16.10.2026 · BUGS-947 (apres-train) — UN SEUL INSTANT POUR TOUTE LA PASSE.
+  // Le batteur est celui de `useBestaetigung` (S096-7) : une minute suffit,
+  // c'est la finesse de la regle. Il fait deux choses que le `new Date()` nu
+  // ne faisait pas — il RAPPELLE l'ecran quand l'heure passe, et il donne le
+  // meme instant a l'escalade et au « c'est passe », qui se contredisaient
+  // quand les deux lectures tombaient de part et d'autre d'une seconde.
+  const minute = useMinutenTakt();
+  // `minute` n'est pas lu par le corps : c'est le SIGNAL d'invalidation, et
+  // c'est la forme que `hooks.js` emploie quatre fois pour la meme raison.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- rappele par la minute
+  const jetzt = useMemo(() => new Date(), [minute]);
   const planEins = useMemo(() => weekEinsaetze(week).filter(geplanteSchicht), [week]);
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
@@ -190,7 +175,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, name));   // n°320
   // §3.4 — après la fin de la Schicht, le Mitarbeiter ne peut plus répondre :
   // ce qu'on inscrit alors, on l'inscrit À SA PLACE. Motif obligatoire.
-  const vergangen = (e) => { const en = schichtEnde(e, week.monday); return !!en && new Date() > en; };
+  const vergangen = (e) => { const en = schichtEnde(e, week.monday); return !!en && jetzt > en; };
 
   // ---- Projection v1 (state:conf) : la clé v1 garde son écrivain historique
   //      (setConf legacy). Le VERT vient des impacts de la commande — cet
@@ -605,7 +590,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                   pas : il se remplace, quel que soit le délai. */}
               {(() => {
                 const rel = relanceStufe({
-                  stundenBisStart: stundenBisNaechste(z, week && week.monday),
+                  stundenBisStart: stundenBisNaechste(z, week && week.monday, jetzt),
                   bestaetigt: false, abgelehnt: (z.abgelehnt || []).length > 0,
                   ersatzKandidaten: ersatzFuer(z) });
                 // « keine » a DEUX sens : encore le temps (rien à dire), ou
