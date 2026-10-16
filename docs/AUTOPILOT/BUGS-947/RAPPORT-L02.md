@@ -676,6 +676,107 @@ pas une **distance**. C'est la consigne que la fenetre vient d'adopter sur mon
 **Je n'ai pas touche au banc** : il est hors de mon perimetre, et c'est mon
 fichier qui s'est range.
 
+### 12. La forme 4 de L01 est meilleure que la mienne — joue sur SIX etats
+
+Elle ne renomme pas mon motif faux : **elle supprime la mecanique qui le rendait
+necessaire.** Le segment est **borne par la sortie precedente**, donc aucune
+autre sortie ne peut s'y trouver, donc **la clause « un autre depart s'est
+glisse » disparait** — une assertion de moins, et plus un seul motif qui mente.
+
+```js
+let depuis = 0;
+for (const m of sorties) {
+  const segment = code.slice(depuis, m.index);          //  de la sortie PRECEDENTE a celle-ci
+  expect(segment.lastIndexOf(MARQUE), "cette sortie n'a pas d'armement qui lui soit propre")
+    .toBeGreaterThanOrEqual(0);
+  depuis = m.index + m[0].length;
+}
+```
+
+Joue — et **avec un etat que ma table n'avait pas**, `B'` (c'est le premier
+armement qu'on retire, pas le second) :
+
+| Etat | forme 4, texte brut | **forme 4 + blanchiment avant le compte** | attendu |
+|---|---|---|---|
+| **A** intact | vert | vert | vert |
+| **B** armement de la 2e retire | ROUGE (pas son propre armement) | ROUGE (idem) | ROUGE |
+| **B'** armement de la 1re retire | ROUGE (idem) | ROUGE (idem) | ROUGE |
+| **C** aucun armement nulle part | ROUGE (idem) | ROUGE (idem) | ROUGE |
+| **D** marque a l'index 0 | vert | vert | vert |
+| **F** un commentaire cite l'appel | **ROUGE (compte=3) — FAUX** | **vert** | vert |
+
+**Deux conclusions, et aucune des deux n'est a une seule personne :**
+1. **Sa forme est strictement meilleure que la mienne** — une assertion de moins,
+   et le **bon motif dans les quatre etats rouges**, y compris `C` ou la mienne
+   disait « jamais arme » et la sienne dit « pas son propre armement », ce qui
+   est vrai dans les deux cas mais uniforme chez elle. Et elle couvre `B'`, que
+   **ma table ne jouait meme pas** : troisieme incompletude de ma propre mesure
+   dans cette affaire.
+2. **Le blanchiment AVANT le compte reste indispensable** : la forme 4 seule
+   rougit encore sur `F`. **Sa mecanique plus mon placement — il faut les deux**,
+   et c'est exactement ce que chacun avait vu de l'autre.
+
+Sa phrase, qui est la bonne : « **un libelle juste pose sur une mecanique fausse
+reste une mecanique fausse.** » Mon diagnostic du motif faux etait exact ; son
+remede retire la cause au lieu de renommer l'effet.
+
+### 13. `LN fehlt` et ses voisines — cinq sigles inventes, et la mesure est PLUS LARGE que celle qu'on m'a portee
+
+Route par L09 **apres le train**, comme une mesure et une proposition, pas comme
+un item — et explicitement « au dictionnaire et a son generateur, territoire de
+L02 ». Je l'ai **refaite**, et elle est plus large que ce qu'on m'a decrit.
+
+On m'a porte : **une** chaine, `LN fehlt`, cinq sigles inventes. Mesure :
+**quatre clefs allemandes, SEIZE valeurs**, et **trois conventions qui se
+contredisent** dans le meme dictionnaire.
+
+| Clef allemande | fr | en | tr | pl | ro |
+|---|---|---|---|---|---|
+| `LN fehlt` | JP manquant | PoW missing | HB eksik | Brak DW | DP lipsă |
+| `LN vorhanden` | JP présent | PoW present | HB mevcut | DW obecny | DP prezentă |
+| `LN-Quote` | Taux de JP | PoW rate | HB oranı | Wskaźnik DW | Rata DP |
+| `LN abgelehnt — Eskalation (…)` | **JP** refusé | *Proof of performance* rejected | *Hizmet kanıtı* reddedildi | *Dowód* odrzucony | *Dovadă* respinsă |
+
+**Les trois conventions :** le sigle **invente** (16 valeurs) · le terme
+**developpe** (la 4e clef, dans quatre langues) · et **`LN` tel quel**, qui est
+l'usage massif de la maison — **~100 a 121 valeurs par langue** l'ecrivent ainsi.
+Les sigles `JP`, `PoW`, `HB`, `DW`, `DP` **n'existent nulle part ailleurs** que
+dans ces 16 valeurs : l'ouvrier qui lit « Brak DW » n'a **aucun** autre ecran ou
+ce sigle apparaisse.
+
+**JE NE LE POSE PAS, et la raison de L09 tient — mais UNE de ses deux raisons
+tombe, et c'est technique.** Il a decline en partie parce qu'une retouche a la
+main dans `src/i18n.auto.js` serait **ecrasee par la passe des generateurs**.
+**C'est juste pour ce fichier-la, et ca ne s'applique pas a la route qui passe
+par mon perimetre** : `nachtraege()`, dans `src/i18n.js`, tourne **APRES**
+`Object.assign(I18N[lang], I18N_AUTO[lang])` — un correctif pose la **survit a
+toute regeneration**, et c'est la raison d'etre documentee de cette fonction.
+**L'obstacle du generateur n'est donc pas un obstacle ici.**
+
+**Mais son autre raison, elle, est entiere et decide :** « une chaine existante
+vue par un ouvrier : **elle se decide, elle ne se glisse pas**. » Changer quatre
+libelles que des gens lisent aujourd'hui est une decision de produit, pas une
+reparation de defaut — et aucun defaut du lot L02 ne la demande. **Donc je
+mesure, je prepare, et j'attends que la fenetre tranche.**
+
+**PRET A POSER dans `nachtraege()` si la fenetre choisit `LN` tel quel** (la
+convention majoritaire de la maison) :
+
+```js
+Object.assign(I18N.fr,{"LN fehlt":"LN manquant","LN vorhanden":"LN présent","LN-Quote":"Taux de LN"});
+Object.assign(I18N.en,{"LN fehlt":"LN missing","LN vorhanden":"LN present","LN-Quote":"LN rate"});
+Object.assign(I18N.tr,{"LN fehlt":"LN eksik","LN vorhanden":"LN mevcut","LN-Quote":"LN oranı"});
+Object.assign(I18N.pl,{"LN fehlt":"Brak LN","LN vorhanden":"LN obecny","LN-Quote":"Wskaźnik LN"});
+Object.assign(I18N.ro,{"LN fehlt":"LN lipsă","LN vorhanden":"LN prezentă","LN-Quote":"Rata LN"});
+```
+
+Les cinq premieres valeurs sont celles que L09 avait preparees ; **les huit
+autres sont de moi, parce que sa mesure n'avait vu qu'une clef sur quatre.** La
+4e clef (`LN abgelehnt`) demande une decision de plus : trois langues y
+**developpent** le terme, et il faut dire si elles s'alignent sur `LN` ou si
+c'est l'inverse qui doit se generaliser. **Je ne la touche pas tant que ce n'est
+pas tranche.**
+
 ### 5. Ce que je n'ai pas pu verifier
 
 Les onze defauts donnes « lecture » par l'audit vivent dans des composants
