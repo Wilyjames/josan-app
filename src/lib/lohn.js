@@ -728,6 +728,28 @@ const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 //    quelles, et valent `""` quand il n'y en avait aucune.
 //  · LA PROPOSITION RESTE LISIBLE. Elle voyage sous `istRec.vorschlag`
 //    (zeitbefund/abrechnung.js) et n'est jamais écrasée.
+// BUGS-947 / L16 · A.2 — DEFAUT REFUSE (route par le lot L16), MOTIF ICI.
+// L16 demande une garde sur le NOM : `istEinsatz` applique `istRec` sans
+// verifier que le releve appartient a cette personne. Trois mesures le
+// refusent (banc src/__tests__/bugs947/l03/L16-A2-istEinsatz) :
+//  ① LE RELEVE NE TRAVERSE JAMAIS D UNE PERSONNE A L AUTRE. `istFuer`
+//    (modules/zeitbefund/leser.js) est la SEULE porte qui fournit `istRec` en
+//    production — tous les appelants de `lohnVoll` passent par elle. Elle
+//    range par CASE (`e.id`, repli `eKey(weekTag, block, tag, pi)`), la case
+//    d UNE personne, et l identite du Befund porte `p:<personne>`
+//    (`zeitbefundId`), vide sans personne. Mesure : le releve de la ligne 0
+//    rend `null` pour la ligne 1 de la meme Schicht le meme jour.
+//  ② UNE LIGNE SANS NOM EST PAYEE ZERO PAR CONSTRUCTION. `lohnVoll` lit
+//    `lohnStamm(sd, e.name)` : sans nom, pas de taux, donc `grund = 0`, et
+//    `zuschlaegeFuer` rend une liste vide (`!rate`). Les heures d une ligne
+//    anonyme n achetent rien.
+//  ③ LA GARDE SERAIT INERTE AUJOURD HUI ET UN PIEGE DEMAIN. Le releve rendu
+//    par la porte ne porte AUCUN champ `name` (L16 le mesure lui-meme :
+//    legacy/App.jsx:20564 n en ecrit pas). Une garde sur `istRec.name` ne
+//    ferait donc rien — et le jour ou un nom y serait ecrit, une simple
+//    variante de graphie ferait SILENCIEUSEMENT tomber une Abrechnung reelle
+//    au profit du plan. Une perte d argent sans erreur, exactement la famille
+//    que ce lot repare.
 export function istEinsatz(e,istRec){
   const abr=istRec&&istRec.abrechnung?istRec.abrechnung:null;
   if(e&&abr&&Number.isInteger(abr.minuten)&&abr.minuten>=0){
