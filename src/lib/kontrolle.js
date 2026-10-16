@@ -565,7 +565,12 @@ export function kontrolleVorbereiten({
     "plan", KONTROLLE_VERSIONSKONFLIKT.quelle);
 
   // ---- section 1 : identité, lieu, responsables ----
-  const namen = eindeutig([...tg.map((d) => titel[d]), ...titel]).filter((n) => n !== "—");
+  // DEFAUTS S069-1, S069-2 et S069-3 — LE NOM DE LA BAUSTELLE VIENT DES JOURS
+  // CHOISIS, ET D AUCUN AUTRE. Le repli `...titel` versait les titres de TOUS
+  // les jours du Kasten apres ceux des jours retenus : quand les jours de la
+  // visite n avaient pas de nom, celui d un autre jour remplissait
+  // « Baustelle » au lieu que le manque soit signale.
+  const namen = eindeutig(tg.map((d) => titel[d])).filter((n) => n !== "—");
   if (namen.length) felder.baustelle = feldWert(namen[0], "plan", "Wochenplan");
   else fehlt("baustelle", "baustelle", true);
 
@@ -590,7 +595,16 @@ export function kontrolleVorbereiten({
     const z = zusatzVon(b, d);
     return z && z.eigentum ? z.eigentum.firma : "";
   }));
-  if (eigentuemer.length === 1 && eigentuemer[0] === "josan") {
+  // DEFAUT S069-4 — `eindeutig` JETTE LES VIDES, DONC LES JOURS SANS MESURE.
+  // Un seul jour marque « josan » parmi des jours sans Zusatz laissait
+  // `eigentuemer` a `["josan"]`, et toute la visite passait JOSAN. C est
+  // exactement le « JAMAIS un defaut » que la ligne au-dessus promet : la
+  // marque ne vaut pour la visite que si CHAQUE jour retenu la porte.
+  const alleTageJosan = tg.length > 0 && tg.every((d) => {
+    const z = zusatzVon(b, d);
+    return !!(z && z.eigentum && clean(z.eigentum.massnahme) === "josan");
+  });
+  if (alleTageJosan) {
     felder.ausfuehrende_firma = feldWert("Josan GmbH", "plan", "Zusatz der Schicht");
     felder.massnahme_eigentum = feldWert("JOSAN", "plan", "Zusatz der Schicht");
   } else if (eigentuemer.includes("fremd")) {
@@ -700,8 +714,12 @@ export function kontrolleVorbereiten({
   if (!personal.length) fehlt("personal", "kein_personal");
 
   const matZeilen = Array.isArray(b.mat) ? b.mat : [];
+  // DEFAUT S069-5 — `Number("")` ET `Number(null)` VALENT ZERO, DONC LUNDI.
+  // Une ligne de materiel sans jour se rangeait donc au premier jour de la
+  // semaine, et apparaissait dans une visite qui ne la concernait pas. Un
+  // jour absent n est pas lundi : la ligne sort.
   const massnahmen = matZeilen
-    .filter((m) => m && tg.includes(Number(m.tag)))
+    .filter((m) => m && m.tag !== "" && m.tag != null && tg.includes(Number(m.tag)))
     .map((m) => ({
       gegenstand: clean(m.name) || null,
       menge: clean(m.menge) || null,
@@ -735,13 +753,20 @@ export function kontrolleVorbereiten({
     }
   }
   // Le téléphone de la Sicherungsaufsicht, quand les Stammdaten le portent.
+  // DEFAUT S069-6 — `sakras` porte UNE ENTREE PAR JOUR retenu : sur une
+  // visite de cinq jours tenue par la meme Sakra, la liste des contacts
+  // portait cinq fois le meme nom et le meme numero. Le meme couple
+  // nom+telephone ne s inscrit qu une fois.
+  const sakraGesehen = new Set();
   for (const s of sakras) {
-    if (clean(s.tel)) {
-      kontakte.push({
-        art: "Sicherungsaufsicht", name: clean(s.name), tel: clean(s.tel),
-        ort: null, zeit: null, datum: null,
-      });
-    }
+    if (!clean(s.tel)) continue;
+    const schluessel = `${clean(s.name)}|${clean(s.tel)}`;
+    if (sakraGesehen.has(schluessel)) continue;
+    sakraGesehen.add(schluessel);
+    kontakte.push({
+      art: "Sicherungsaufsicht", name: clean(s.name), tel: clean(s.tel),
+      ort: null, zeit: null, datum: null,
+    });
   }
 
   const sids = tg.map((d) => {
@@ -789,7 +814,10 @@ export function kontrollierbareTage(week, bi) {
     const dt = dayDate(week.monday, d);
     out.push({
       tag: d,
-      name: clean(titel[d]) || clean(titel.find(Boolean)) || "",
+      // DEFAUT S069-7 — « — » EST VRAI. `titel.find(Boolean)` rendait le
+      // tiret d un autre jour comme nom de Baustelle ; un tiret n est pas un
+      // nom, et le repli doit l enjamber.
+      name: clean(titel[d]) || titel.map(clean).find((t) => t && t !== "—") || "",
       datum: datDE(dt) || "",
       iso: isoDay(dt) || "",
       uhrzeit: T ? clean(T.uhrzeit) : "",
@@ -806,12 +834,19 @@ export function kontrollierbareTage(week, bi) {
 export function schonVorbereitet(dokumente, { baustelle, tage } = {}) {
   if (!Array.isArray(dokumente)) return [];
   const bk = clean(baustelle);
-  const tg = Array.isArray(tage) ? tage.map(Number) : [];
+  // DEFAUT S069-8 — LA MEME PORTEE NE DEPEND PAS DE L ORDRE DE SAISIE.
+  // Les jours se comparaient position par position, sans tri ni dedoublement :
+  // un appelant qui passait [3, 1] ne retrouvait pas le controle enregistre
+  // sur [1, 3], et l ecran annoncait « aucun controle deja prepare ».
+  // `kontrolleVorbereiten` range deja ses jours (trie, dedoublonne) avant de
+  // les enregistrer : on les range ici de la meme facon, des deux cotes.
+  const ordnen = (liste) => [...new Set(liste.map(Number))].sort((x, y) => x - y);
+  const tg = Array.isArray(tage) ? ordnen(tage) : [];
   return dokumente.filter((d) => {
     if (!d || d.vorlage !== KONTROLLE_VORLAGE_ID) return false;
     if (bk && clean(d.baustelle) !== bk) return false;
     if (!tg.length) return true;
-    const dt = d.zeitraum && Array.isArray(d.zeitraum.tage) ? d.zeitraum.tage.map(Number) : null;
+    const dt = d.zeitraum && Array.isArray(d.zeitraum.tage) ? ordnen(d.zeitraum.tage) : null;
     return !!dt && dt.length === tg.length && dt.every((x, i) => x === tg[i]);
   });
 }

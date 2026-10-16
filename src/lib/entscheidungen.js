@@ -1003,6 +1003,37 @@ const TAG_MS = 24 * STUNDE;
 const DE_DATUM = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/;
 const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
 
+// MINUIT A BERLIN, NOMME. Le fuseau de la machine n a pas voix au chapitre :
+// un conteneur en UTC et un navigateur a Berlin doivent ranger la meme
+// Schicht au meme instant. Le decalage se MESURE par Intl pour le jour en
+// question — jamais « +01:00 » ecrit a la main, qui serait faux six mois sur
+// douze (meme porte que `berlinTeile`, dates.js).
+const BERLIN_TZ = "Europe/Berlin";
+const BERLIN_FMT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: BERLIN_TZ, hour12: false,
+  year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit",
+});
+/** Le decalage de Berlin, en millisecondes, a l instant donne. */
+function berlinVersatz(ms) {
+  const p = {};
+  for (const x of BERLIN_FMT.formatToParts(new Date(ms))) if (x.type !== "literal") p[x.type] = x.value;
+  // Certaines versions d ICU ecrivent minuit « 24 » : le modulo le ramene.
+  const alsWaereEsUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  return alsWaereEsUtc - ms;
+}
+/** L instant du premier moment du jour donne, A BERLIN. */
+function berlinMitternacht(jahr, monat, tag) {
+  const grob = Date.UTC(jahr, monat - 1, tag);
+  const v1 = berlinVersatz(grob);
+  let ms = grob - v1;
+  // La nuit de bascule change le decalage entre les deux instants : une
+  // seconde mesure suffit, et elle ne depend d aucune valeur ecrite ici.
+  const v2 = berlinVersatz(ms);
+  if (v2 !== v1) ms = grob - v2;
+  return ms;
+}
+
 function alsZeit(v) {
   if (!v) return null;
   if (v instanceof Date) {
@@ -1016,15 +1047,16 @@ function alsZeit(v) {
   const de = DE_DATUM.exec(s);
   if (de) {
     const jahr = de[3].length === 2 ? 2000 + Number(de[3]) : Number(de[3]);
-    const d0 = new Date(jahr, Number(de[2]) - 1, Number(de[1]));
+    const monat = Number(de[2]), tag = Number(de[1]);
     // Le 31.02 ne rentre pas : une date qui se replie sur un autre jour
     // n est pas une date.
-    if (d0.getFullYear() !== jahr || d0.getMonth() !== Number(de[2]) - 1
-      || d0.getDate() !== Number(de[1])) return null;
-    return d0.getTime();
+    const probe = new Date(Date.UTC(jahr, monat - 1, tag));
+    if (probe.getUTCFullYear() !== jahr || probe.getUTCMonth() !== monat - 1
+      || probe.getUTCDate() !== tag) return null;
+    return berlinMitternacht(jahr, monat, tag);
   }
   const iso = ISO_TAG.exec(s);
-  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+  if (iso) return berlinMitternacht(Number(iso[1]), Number(iso[2]), Number(iso[3]));
   const d = new Date(s);
   const t = d.getTime();
   return Number.isNaN(t) ? null : t;

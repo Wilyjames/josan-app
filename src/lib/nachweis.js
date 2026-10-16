@@ -199,8 +199,18 @@ const setzen = (o, feld, wert) => { if (wert !== "" && wert != null) o[feld] = w
  */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
-  const s = txt(v).replace(",", ".");
+  let s = txt(v);
   if (!s) return null;
+  // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
+  // On ne remplacait que la PREMIERE virgule : « 1.234,5 » devenait
+  // « 1.234.5 », donc NaN, donc une quantite effacee sans un mot, et
+  // « 1.500 » se lisait 1,5. En allemand le point groupe les milliers par
+  // TROIS, et la virgule seule porte les decimales :
+  //   · une virgule presente → les points sont des milliers, on les ote ;
+  //   · sinon, un groupage strict (1.000, 1.234, 1.000.000) → milliers ;
+  //   · tout autre point (8.5, 0.1) reste une decimale.
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }

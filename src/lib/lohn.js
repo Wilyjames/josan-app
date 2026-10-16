@@ -122,6 +122,66 @@ export const ZUSCHLAG_DEF={regeln:[
  feiertage:["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-05-14","2026-05-25","2026-10-03","2026-12-25","2026-12-26"]};
 export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiertag:"Feiertage",immer:"Immer"};
 // ============================================================
+//  DEFAUT S073-3 — LE FEIERTAGSZUSCHLAG S ARRETAIT AU 31.12.2026.
+//
+//  `ZUSCHLAG_DEF.feiertage` est un TABLEAU ECRIT A LA MAIN, et il ne porte
+//  que 2026. Avec la configuration par defaut, le 01.01.2027 — un jour ferie
+//  paye 125 % — ne portait AUCUN Zuschlag, sans un message : la ligne de paie
+//  etait simplement plus basse. Mesure a la main sur l exemple de l en-tete :
+//  10 h a 14,00 EUR font 140,00 EUR de Grundlohn, et le Feiertagszuschlag a
+//  125 % vaut 175,00 EUR — c est donc 175,00 EUR qui manquaient a UN homme
+//  pour UN jour.
+//
+//  LE TABLEAU RESTE LE MAITRE QUAND IL PARLE. La liste s edite dans les
+//  reglages : une annee que la maison a ecrite n est jamais recalculee, meme
+//  pour en retirer un jour. Le calcul ne sert qu aux annees dont la liste ne
+//  dit RIEN — sinon on ecraserait une decision.
+//
+//  Les neuf jours feries valables dans toute l Allemagne : quatre dates
+//  fixes, cinq accrochees a Paques. L arithmetique se fait en UTC parce que
+//  seule la DATE est en jeu (meme raison que `berlinTagPlus`, dates.js) : en
+//  heure locale, la nuit du changement d heure dure 23 h et un « +39 jours »
+//  tomberait a cote.
+// ============================================================
+/** Le dimanche de Paques d une annee, en millisecondes UTC (Meeus/Gauss). */
+function osterSonntagUtc(jahr){
+  const a=jahr%19,b=Math.floor(jahr/100),c=jahr%100;
+  const d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+  const h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4;
+  const l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  const monat=Math.floor((h+l-7*m+114)/31),tag=((h+l-7*m+114)%31)+1;
+  return Date.UTC(jahr,monat-1,tag);
+}
+/** Les neuf jours feries nationaux allemands d une annee, en « AAAA-MM-JJ ».
+ *  Le tableau de `ZUSCHLAG_DEF.feiertage` pour 2026 en sort a l identique —
+ *  c est la verification que porte le banc. */
+export function deutscheFeiertage(jahr){
+  const j=Number(jahr);
+  if(!Number.isInteger(j)||j<1900||j>2200)return[];
+  const TAG=86400000,o=osterSonntagUtc(j);
+  const iso=(ms)=>new Date(ms).toISOString().slice(0,10);
+  return[
+    iso(Date.UTC(j,0,1)),      // Neujahr
+    iso(o-2*TAG),              // Karfreitag
+    iso(o+1*TAG),              // Ostermontag
+    iso(Date.UTC(j,4,1)),      // Tag der Arbeit
+    iso(o+39*TAG),             // Christi Himmelfahrt
+    iso(o+50*TAG),             // Pfingstmontag
+    iso(Date.UTC(j,9,3)),      // Tag der Deutschen Einheit
+    iso(Date.UTC(j,11,25)),    // 1. Weihnachtstag
+    iso(Date.UTC(j,11,26)),    // 2. Weihnachtstag
+  ].sort();
+}
+/** Les jours feries a retenir pour UNE annee : ceux que la maison a ecrits
+ *  quand elle en a ecrit, le calcul sinon. */
+export function feiertageFuerJahr(liste,jahr){
+  const j=Number(jahr);
+  const eigene=(Array.isArray(liste)?liste:[]).map(x=>String(x==null?"":x).trim()).filter(Boolean);
+  if(!Number.isInteger(j))return eigene;
+  const praefix=`${String(j).padStart(4,"0")}-`;
+  return eigene.some(x=>x.startsWith(praefix))?eigene:eigene.concat(deutscheFeiertage(j));
+}
+// ============================================================
 //  05.09.2026 · DÉCISION 3 (les 26 du matin) — UNE RÈGLE DE ZUSCHLAG PORTE
 //  SA DATE D'EFFET.
 //
@@ -527,10 +587,27 @@ export function zuschlaegeFuer(sd,e,date,rate){
   if(!e.von||!e.bis||!rate||!e.net)return{list:[],sum:0};
   const a=parseHM(e.von),b0=parseHM(e.bis);
   if(a==null||b0==null)return{list:[],sum:0};
+  // DEFAUT S073-6 — « 25:99 » N EST PAS UNE HEURE, ICI NON PLUS.
+  // `netMinutes` refuse deja une borne impossible, mais `zuschlaegeFuer`
+  // appelait `parseHM` sans jamais poser la question : « 25:99-99:99 »
+  // fabriquait une fenetre de 4 380 minutes et autant de minutes majorees.
+  if(!echteUhrzeit(a)||!echteUhrzeit(b0))return{list:[],sum:0};
   let brut=b0-a;if(brut<=0)brut+=1440;
-  const ratio=e.net/brut;
-  const fey=new Set(Z.feiertage||[]);
+  // DEFAUTS S073-5 et S073-7 — LE RAPPORT NE DEPASSE JAMAIS UN.
+  // `istEinsatz` pose `net = abrechnung.minuten` et GARDE les anciens
+  // von/bis : le decompte du Lohn-Manager porte des MINUTES, pas une plage.
+  // Le rapport `net/brut` passait alors au-dessus de 1 — 600 minutes
+  // decomptees contre une plage de 240 donnent 2,5 — et chaque minute de la
+  // fenetre se multipliait par 2,5 : une Schicht 22:00-02:00 (240 min, donc
+  // 4 h de nuit au plus) rendait DIX heures de Nachtzuschlag. Au taux de
+  // l en-tete, 14,00 EUR a 25 %, c est 35,00 EUR factures au lieu de
+  // 14,00 EUR. Le rapport sert a REDUIRE la fenetre quand on a travaille
+  // moins que la plage ; il ne l etire pas.
+  const ratio=Math.min(1,e.net/brut);
   const base=revDate(date);
+  // S073-3 : les jours feries de l ANNEE DE LA SCHICHT, pas d un tableau
+  // arrete a 2026.
+  const fey=new Set(feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null));
   const res=[];
   const REGELN=Z.regeln||[];
   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
@@ -541,7 +618,10 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // parcourt donc la liste avec sa position, et `lohnartFuerRegel` tranche.
   for(let ri=0;ri<REGELN.length;ri++){
     const r=REGELN[ri];
-    if(!r.aktiv||!(+r.proz))continue;
+    // DEFAUT S073-8 — une entree `null` dans `regeln` (config abimee, import
+    // ancien) faisait lever un TypeError en pleine paie. Une regle illisible
+    // ne se calcule pas, et elle n emporte pas les autres avec elle.
+    if(!r||!r.aktiv||!(+r.proz))continue;
     if(ausserKraft.has(ri))continue;
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
@@ -660,7 +740,17 @@ export function lohnVoll(sd,e,date,istRec){
 // Pausenregel (konfigurierbar in Stammdaten): frei wählbare Stufen "ab X Std Arbeit -> Y Min Pause"
 export let PAUSENREGEL=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
 export const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
-export const normPausen=(arr)=>(Array.isArray(arr)&&arr.length)?arr.map(r=>({h:+r.h||0,min:Math.max(0,Math.round(+r.min||0))})).filter(r=>r.h>0).sort((a,b)=>a.h-b.h):PAUSE_DEF();
+// DEFAUT S074-1 — UNE LISTE QUI SE VIDE AU FILTRE N EST PAS UNE REGLE.
+// Le `.length` etait teste AVANT le filtre : `[{h:0,min:30}]` passait la
+// garde, ressortait vide, et `pauseMinFor` rendait alors zero pour toute
+// duree — aucune pause retranchee, donc des minutes payees en trop sur
+// chaque Schicht. La liste se filtre d abord ; si rien ne reste, c est la
+// regle de la maison qui tient, comme pour une liste absente.
+export const normPausen=(arr)=>{
+  const o=(Array.isArray(arr)?arr:[])
+    .map(r=>({h:+(r&&r.h)||0,min:Math.max(0,Math.round(+(r&&r.min)||0))}))
+    .filter(r=>r.h>0);
+  return o.length?o.sort((a,b)=>a.h-b.h):PAUSE_DEF();};
 export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);}
 export function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
 // Wortlaut 04.08 : les clés par fonction (barèmes, PSA, listes de fonctions
@@ -742,14 +832,23 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),
   funktionsZusaetze:(sd&&sd.funktionsZusaetze)||{},
   baustellenAdr:(sd&&sd.baustellenAdr)||{},
-  verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
+  // DEFAUT S074-2 — ZERO EST UNE VALEUR, PAS UNE ABSENCE. `||` transformait
+  // un prix ou une consommation deliberement poses a 0 (vehicule electrique,
+  // carburant fourni par le client) en 2 EUR et 8 l/100 km : un cout de
+  // carburant invente sur une ligne qui devait rester a zero.
+  verbrauch:(sd&&sd.verbrauch)??8,preis:(sd&&sd.preis)??2,
   // n°292 : la liste normalisée porte TOUJOURS son numéro de Lohnart — une
   // config écrite avant le Wortlaut 159 le reçoit ici, par identité ou par
   // rang, et tous ses lecteurs voient le même numéro.
   zuschlaege:{regeln:mitFestenLohnarten((sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln),
     feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
-  chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)||40,
-  istToleranz:(sd&&sd.istToleranz)||15,urlaubTage:(sd&&sd.urlaubTage)||25,pausenregel:pr};};
+  // DEFAUT S074-3 — MEME FAUTE SUR TROIS REGLAGES OU ZERO SE CHOISIT.
+  // `istToleranz: 0` veut dire « aucune tolerance, tout ecart se voit » et
+  // devenait 15 minutes ; `zielStunden: 0` (un contrat sur appel) devenait 40
+  // et fabriquait un deficit d heures ; `urlaubTage: 0` devenait 25 jours de
+  // conge. Trois reglages ou le zero est un choix, et ou `||` le niait.
+  chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)??40,
+  istToleranz:(sd&&sd.istToleranz)??15,urlaubTage:(sd&&sd.urlaubTage)??25,pausenregel:pr};};
 // Wortlaut 04.08 : le CODE fait foi, plus l'orthographe. 150/175 = le Sakra
 // de l'équipe (300 SAS se sécurise lui-même : il n'est pas le Sakra du chantier).
 export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="175";};
