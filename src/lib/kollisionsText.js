@@ -56,6 +56,9 @@ const FESTE_SCHLUESSEL = {
   "state:fuhrpark": "Fuhrpark",
   "state:unterkunft": "Unterkunft",
   "state:material": "Material",
+  // S067-1 : `saat.js` ecrit `state:personalakte` ; une collision sur cette
+  // clef montrait la clef brute a qui n'ecrit pas de code.
+  "state:personalakte": "Personalakte",
   // 05.09.2026 (verificateur de la vague « front-end premium ») — LA CLEF
   // NOMMEE N'EXISTAIT PAS. Cette table promet, quinze lignes plus haut, de « ne
   // mapper QUE ce dont on est sur ». Elle portait pourtant une clef « dateien »

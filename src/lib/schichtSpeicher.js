@@ -80,6 +80,14 @@ export function nachZeilenLoeschungReindexieren(plan, bi, pi) {
         let wertNeu = sv;
         if (sv && typeof sv === "object" && sv.schichtKey) {
           const rv = zeileNachLoeschung(sv.schichtKey, b, p);
+          // S080-1 / S080-2 — LA CLEF INTERIEURE NOMMAIT LE SUIVANT.
+          // Seul « verschoben » etait reecrit. Quand `sv.schichtKey` designe la
+          // ligne EFFACEE (« weg »), le souvenir restait, avec une clef qui
+          // nomme desormais la personne qui a pris la place — un constat, une
+          // confirmation ou un materiel attribues a quelqu'un d'autre. Un
+          // souvenir dont le sujet n'existe plus s'en va, exactement comme
+          // s'en va celui dont la clef EXTERIEURE est « weg » (l.79).
+          if (rv.art === "weg") { zahl.entfernt++; anders = true; continue; }
           if (rv.art === "verschoben") wertNeu = { ...sv, schichtKey: rv.key };
         }
         if (r.art === "verschoben") { zahl.verschoben++; anders = true; }

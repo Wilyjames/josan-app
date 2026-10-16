@@ -1980,32 +1980,57 @@ export async function verlorenerRueckweg() {
 
 export async function abgebrocheneWiederherstellung() {
   const a = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
-  return (a && typeof a === "object") ? a : null;
+  // ANNEXE 014 : une coupure LUE n est plus un bandeau. Elle reste ecrite
+  // (`quittierterAbbruch`), elle ne reclame plus l ecran.
+  return (a && typeof a === "object" && !a.quittiert) ? a : null;
 }
 
 /** L'administrateur a lu la coupure et fait le nécessaire : le bandeau part.
  *  Ce n'est PAS une réparation — la maison reste dans l'état où la coupure
- *  l'a laissée ; c'est l'accusé de lecture, et rien d'autre. */
+ *  l'a laissée ; c'est l'accusé de lecture, et rien d'autre.
+ *
+ *  ANNEXE 014 — L ACCUSE DE LECTURE EFFACAIT CE QU IL ACCUSAIT, SANS CONTROLE
+ *  ET SANS SIGNATURE.
+ *
+ *  Il posait `null` sur la clef : apres lui, plus rien dans la maison ne
+ *  disait qu une restauration s etait coupee au milieu, ni quand, ni sur
+ *  quelle clef, ni qui l avait lu. C etait le seul geste de ce fichier a ne
+ *  porter ni acteur ni trace, quand ses trois voisins (effacement des
+ *  protocoles, remise a zero, annulation d une restauration) en portent deux.
+ *  Un fait grave ne s efface pas PARCE QU ON L A LU.
+ *
+ *  IL NE DEVIENT PAS UNE GARDE, ET NE RECLAME TOUJOURS AUCUN MOTIF : ce n est
+ *  pas une reparation, c est une lecture. Mais la lecture se SIGNE et la
+ *  coupure SURVIT, marquee `quittiert: {am, wer}`. Le bandeau part — c est le
+ *  travail du geste, et `abgebrocheneWiederherstellung` le tient en rendant
+ *  `null` pour une coupure quittancee. La sauvegarde et la Diagnose, elles,
+ *  gardent le fait et son accuse de lecture.
+ *
+ *  LE LECTEUR EXISTE AVANT L ECRITURE (piege du lot L04) :
+ *  `abgebrocheneWiederherstellung` ci-dessous lit `quittiert`, et
+ *  `quittierterAbbruch` le rend a qui veut le fait entier. */
 export async function wiederherstellungAbbruchQuittieren({ wer } = {}) {
-  // ANNEXE 014 — L ACCUSE DE LECTURE ETAIT ANONYME ET SANS TRACE.
-  // Il efface le bandeau qui dit « la derniere restauration s est coupee » :
-  // apres lui, plus rien dans l ecran ne rappelle que la maison est restee
-  // dans un etat intermediaire. C etait le SEUL geste de ce fichier a ne
-  // porter ni acteur ni ligne de journal — ses voisins (effacement des
-  // protocoles l.1347, remise a zero l.1106, retour l.1242) en portent deux.
-  // Il ne REFUSE toujours rien, et il ne reclame pas de motif : ce n est pas
-  // une garde, c est une lecture. Mais la lecture se signe, et la coupure
-  // qu on vient de declarer lue reste nommee dans le journal.
-  const vorher = await abgebrocheneWiederherstellung();
-  await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
-  try {
-    await logEreignis({ domaene: "system", aktion: "wiederherstellung_abbruch_quittiert",
-      akteur: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || "System",
-      ref: WIEDERHERSTELLUNG_ABBRUCH_KEY,
-      vorher: vorher ? "Abbruch-Hinweis offen" : "kein Hinweis",
-      nachher: "quittiert",
-      details: vorher ? { ts: vorher.ts || null, schluessel: vorher.schluessel || null,
-        geschrieben: vorher.geschrieben ?? null, gesamt: vorher.gesamt ?? null } : null });
-  } catch { /* best effort — le bandeau est parti, la trace est un appui */ }
+  const vorher = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  if (!vorher || typeof vorher !== "object") {
+    // Rien d ouvert : on ne fabrique pas un accuse de lecture pour une coupure
+    // qui n existe pas (F2 : aucune valeur inventee).
+    await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+    return true;
+  }
+  await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, {
+    ...vorher,
+    quittiert: { am: new Date().toISOString(),
+      wer: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null },
+  });
   return true;
 }
+
+/** La coupure quittancee, avec son accuse de lecture — ou `null`. Soeur de
+ *  `abgebrocheneWiederherstellung`, qui ne rend que ce qui est ENCORE ouvert :
+ *  ici on rend le fait qu une restauration s est coupee ET qu un
+ *  administrateur l a lu, pour la Diagnose et pour la sauvegarde. */
+export async function quittierterAbbruch() {
+  const a = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  return (a && typeof a === "object" && a.quittiert) ? a : null;
+}
+

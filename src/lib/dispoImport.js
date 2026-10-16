@@ -1630,9 +1630,16 @@ function zeilenZuordnen(week) {
  */
 export function dispoLesen(workbook, fenster = {}) {
   const wb = workbook || {};
-  const von = revDate(fenster && fenster.von) || null;
-  const bis = revDate(fenster && fenster.bis) || null;
-  const rahmen = { von: von ? isoDay(von) : "", bis: bis ? isoDay(bis) : "", fehlt: !von && !bis };
+  // S050-2 — LES BORNES FAISAIENT UN ALLER-RETOUR DE FUSEAU POUR RIEN.
+  // `revDate("2026-03-30")` rend MINUIT UTC ; `isoDay` relit ensuite ce meme
+  // instant en heure LOCALE : a l'ouest d'UTC la borne reculait d'un jour, et
+  // une semaine entiere sortait ou entrait dans la fenetre sans un mot. Ces
+  // bornes sont des JOURS, pas des instants : `isoZuDatum` les lit comme des
+  // jours locaux, et la comparaison reste celle de chaines ISO.
+  const von = isoZuDatum(fenster && fenster.von) || null;
+  const bis = isoZuDatum(fenster && fenster.bis) || null;
+  const rahmen = { von: von && !isNaN(von) ? isoDay(von) : "", bis: bis && !isNaN(bis) ? isoDay(bis) : "",
+    fehlt: !(von && !isNaN(von)) && !(bis && !isNaN(bis)) };
   const wochen = [], uebersprungen = [], absenzen = [];
   for (const e of dispoErkennen(wb)) {
     if (rahmen.fehlt) { uebersprungen.push({ blatt: e.blatt, tag: e.tag, grund: "kein Zeitraum" }); continue; }
