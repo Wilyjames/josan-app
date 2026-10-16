@@ -20,24 +20,41 @@ huit C-SUR, le HIGH, les trente MEDIUM, le defaut refuse (son banc EST sa
 preuve) et dix-huit LOW. Chacun a ete joue contre le fichier d'avant, tire de
 `origin/bugs947/base`, et chacun y est ROUGE.
 
-Verification, dans l'ordre de la consigne §6 :
+Verification, dans l'ordre de la consigne §6, mesuree le 16.10.2026 :
 
 ```
 TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l05 --maxWorkers=1
-    → 58 fichiers, 260 tests, verts
+    → 58 fichiers, 263 tests, verts
 TZ=Europe/Berlin npx vitest run src/lib/dokument/__tests__ src/modules/dateien/__tests__ \
     src/lib/assistent/__tests__ src/modules/assistent/__tests__ \
     src/lib/smart/__tests__ src/modules/smart/__tests__ --maxWorkers=1
-    → 170 fichiers, 1861 tests, verts (bancs de mon lot compris)
+    → 170 fichiers, 1864 tests (bancs de mon lot compris) : 1863 verts,
+      UN rouge, et c'est le couple d'i18n du §2.1 — voir juste dessous
 npx eslint src/lib/dokument src/lib/assistent src/lib/smart src/modules/smart \
     src/modules/assistent src/__tests__/bugs947
     → zero probleme
 ```
 
-Un balayage plus large a aussi ete joue, pour attraper les bancs d'i18n et de
-libelles qui vivent hors de mon perimetre et qui accusent mon code :
-`src/lib/__tests__`, `src/__tests__/_sonde.test.js` et
-`src/__tests__/i18n-tardif-*.test.js` — **260 fichiers, 3767 tests, verts**.
+### LE SEUL ROUGE DE CETTE BRANCHE, ET IL EST VOULU
+
+`src/modules/dateien/__tests__/f4-dokument-ansicht-charte-und-sprachen.test.js`
+et `src/lib/__tests__/wortlaut-263-das-vertrauensdossier.test.js` portent
+**six assertions** qui reclament les cinq langues des deux phrases livrees par
+`98e483b5c`. Ces traductions sont dans `src/i18n.auto.js` sur
+`bugs947/coordination` (**`664fe5fd1`**) : un fichier hors de mon perimetre,
+que la consigne §3 m'interdit de commiter. Les deux moities ne sont donc vertes
+qu'ENSEMBLE, et c'est exactement le protocole annonce au §2.1.
+
+| ce qui est dans l'arbre | balayage large |
+|---|---|
+| ma branche + `i18n.auto.js` de `664fe5fd1` | **61 fichiers / 405 tests verts** — les deux bancs ci-dessus, `s8-kette-assistent.test.js` (la troisieme couverture d'i18n qui itere des valeurs vives), et mes 58 bancs |
+| ma branche seule | les memes, moins **6 assertions** dans ces deux fichiers, qui ne nomment QUE mes deux phrases |
+
+Le balayage large couvre les bancs d'i18n et de libelles qui vivent hors de mon
+perimetre et qui accusent mon code : `src/lib/__tests__`,
+`src/modules/dateien/__tests__` et `src/__tests__`. La verification s'est faite
+en posant temporairement le fichier de la coordination dans l'arbre, puis
+`git checkout -- src/i18n.auto.js` : **je ne l'ai pas commis.**
 
 ### Le lint n'etait PAS a zero sur la base
 
@@ -66,8 +83,12 @@ est le reste d'une correction dont la moitie est livree.
 
 ### 2.1 `src/i18n.auto.js` (tenu par la coordination, branche `bugs947/coordination`)
 
-Quatre phrases allemandes de mon perimetre attendent leurs cinq langues. Les
-valeurs sont ci-dessous, dans deux blocs delimites et lisibles par programme.
+Quatre phrases allemandes de mon perimetre demandaient leurs cinq langues.
+**Elles les ont toutes les quatre depuis le 16.10.2026** : la coordination les a
+posees dans `src/i18n.auto.js` sur `bugs947/coordination` (`664fe5fd1`, 20
+lignes, un fichier). Les valeurs restent ci-dessous, dans les deux blocs
+delimites et lisibles par programme, pour que la verification reste jouable des
+deux cotes.
 Le vocabulaire est celui que le depot emploie DEJA : `Auftraege` se rend par
 « travaux / jobs / gorevler / zadania / sarcini » (cf. « Die Auftragsliste wurde
 nicht gelesen. »), `Daueraufträge` par « ordres permanents / standing orders /
@@ -78,8 +99,15 @@ cinq langues (cf. « Teilen angefragt — eine Zustellung ist damit nicht belegt
 
 #### ACTIF — la chaine allemande est deja celle que le code passe a `tt()`
 
-Verifiable : `abendSaetze(...).find((x) => x.id === "ohne_zeit").text` et
-`DAUER_REFUS.zu_viele.text`, sur `bugs947/l05-dokument-assistent`.
+**Les QUATRE y sont maintenant** : les deux dernieres ont rejoint ce bloc le
+16.10.2026, quand la coordination a pose leurs traductions (`664fe5fd1`) et que
+j'ai livre les deux lignes de code qui les rendent vives (`98e483b5c`). Le bloc
+COUPLE ci-dessous est donc VIDE, et c'est son etat normal desormais.
+
+Verifiable sur `bugs947/l05-dokument-assistent`, une expression par ligne :
+`abendSaetze(...).find((x) => x.id === "ohne_zeit").text` ·
+`DAUER_REFUS.zu_viele.text` · `DOKUMENT_REFUS.rueckweg_fehlgeschlagen` ·
+`DIMENSION_SATZ["umlauf.heruntergeladen"]`.
 
 <!-- BUGS947:L05:I18N:DEBUT -->
 
@@ -87,6 +115,8 @@ Verifiable : `abendSaetze(...).find((x) => x.id === "ohne_zeit").text` et
 |---|---|---|---|---|---|
 | `Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.` | Certains travaux ne portent pas d'heure lisible ; ils ne peuvent être rattachés à aucun jour. | Some jobs carry no readable time; they cannot be assigned to any day. | Bazı görevlerde okunabilir bir saat yok; hiçbir güne atanamıyorlar. | Niektóre zadania nie mają czytelnej godziny; nie można ich przypisać do żadnego dnia. | Unele sarcini nu au o oră lizibilă; nu pot fi atribuite niciunei zile. |
 | `Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.` | Il y a déjà trop d'ordres permanents en cours. Termines-en un, et le nouveau passera. | There are already too many standing orders running. End one, then the new one will go through. | Zaten çalışan çok fazla kalıcı talimat var. Birini bitir, sonra yenisi geçer. | Jest już za dużo działających zleceń stałych. Zakończ jedno, wtedy nowe przejdzie. | Există deja prea multe comenzi permanente în desfășurare. Încheie una, apoi trece cea nouă. |
+| `Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.` | La signature est enregistrée, mais le chemin de retour a échoué. | The signature is saved, but the return path failed. | İmza kaydedildi, ancak geri dönüş başarısız oldu. | Podpis jest zapisany, ale droga powrotna nie powiodła się. | Semnătura este salvată, dar calea de retur a eșuat. |
+| `Heruntergeladen — eine Zustellung ist damit nicht belegt` | Téléchargé : rien ne prouve une remise | Downloaded: no delivery is proven by this | İndirildi: bu bir teslimi kanıtlamaz | Pobrane: to nie dowodzi dostarczenia | Descărcat: aceasta nu dovedește o livrare |
 
 <!-- BUGS947:L05:I18N:FIN -->
 
@@ -95,43 +125,97 @@ L'ancienne phrase de `abend.js`
 et n'est plus employee par personne : elle peut partir avec les quatre entrees,
 ou rester, elle ne gene pas.
 
-#### COUPLE — la chaine allemande N'EST PAS encore dans le code, et c'est voulu
+#### COUPLE — LIVRE. Les traductions sont posees, les deux lignes de code aussi
 
-Ces deux phrases sont **absentes du code aujourd'hui**, et ton verificateur doit
-les voir comme telles : les poser dans mon fichier AVANT que `i18n.auto.js` ne
-les porte rougit un banc qui est hors de mon perimetre et qui itere les valeurs
-VIVES, pas une liste figee —
+**Etat au 16.10.2026 : les deux moities sont en place.** La coordination a pose
+les cinq langues des deux phrases dans `src/i18n.auto.js` sur
+`bugs947/coordination`, commit **`664fe5fd1`** (20 lignes, un fichier), et j'ai
+livre le meme jour les deux lignes de code qui les rendent vives, commit
+`98e483b5c` sur `bugs947/l05-dokument-assistent`.
+
+Ces deux phrases etaient **absentes du code** jusque-la, et c'etait voulu : les
+poser avant que `i18n.auto.js` ne les porte rougit deux bancs hors de mon
+perimetre qui iterent les valeurs VIVES, pas une liste figee —
 `src/modules/dateien/__tests__/f4-…test.js:215`
 (`for (const phrase of Object.values(DOKUMENT_REFUS))`) et
-`src/lib/__tests__/wortlaut-263-…test.js` pour `DIMENSION_SATZ`. J'ai donc
-laisse en place, dans les deux cas, un libelle DEJA traduit qui ne mente pas
-(`Aktion fehlgeschlagen` ; `Noch nicht versendet` via `zu_senden`).
+`src/lib/__tests__/wortlaut-263-…test.js:993-1010` pour `DIMENSION_SATZ`.
+J'avais donc laisse, dans les deux cas, un libelle DEJA traduit qui ne mente
+pas (`Aktion fehlgeschlagen` ; `Noch nicht versendet` via `zu_senden`).
 
-Pose les cinq langues sur `bugs947/coordination`, dis-le moi, et je livre le
-meme jour les deux lignes de code qui rendent ces phrases vives. Ce sont deux
-lignes, dans deux de mes fichiers, et elles sont ecrites ci-dessous.
+**LA CONSEQUENCE, MESUREE DANS LES DEUX SENS — a lire avant de fusionner.** Ma
+branche SEULE ne porte pas `i18n.auto.js` (hors perimetre, consigne §3), donc
+les deux moities ne sont vertes qu'ENSEMBLE. Mesure, le 16.10.2026, sur
+`src/lib/__tests__/wortlaut-263-…test.js` et
+`src/modules/dateien/__tests__/f4-…test.js` :
+
+| ce qui est en place | resultat |
+|---|---|
+| ma branche + `i18n.auto.js` de `664fe5fd1` | **61 fichiers / 405 tests verts** (les deux bancs ci-dessus, `s8-kette-assistent`, et mes 58 bancs) |
+| ma branche SEULE, `i18n.auto.js` de la base | **6 assertions rouges / 113** : `fr, en, tr, pl, ro` sur « chaque phrase des dimensions… » (chacune nomme `Heruntergeladen — eine Zustellung ist damit nicht belegt`), et « les neuf motifs de refus se disent dans les cinq langues » (qui nomme `Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.`) |
+
+Les six assertions ne nomment QUE mes deux phrases, et rien d'autre : le couple
+est exact et reciproque. **Fusionner `664fe5fd1` dans le meme lot que ma branche
+les eteint toutes les six.** Je n'ai pas commis `i18n.auto.js` : la verification
+ci-dessus s'est faite en posant temporairement le fichier de la coordination
+dans l'arbre, puis `git checkout -- src/i18n.auto.js`.
+
+**Ce bloc est volontairement VIDE depuis le 16.10.2026.** Ses deux phrases ont
+rejoint le bloc ACTIF ci-dessus : elles sont dans le code (`98e483b5c`) et dans
+`i18n.auto.js` (`664fe5fd1`). Ton verificateur demandait les chaines de ce bloc
+ABSENTES du code et celles du bloc ACTIF PRESENTES ; les deux sens restent donc
+vrais, sans rien changer chez toi. Le bloc reste en place, vide, pour le cas ou
+une phrase neuve de mon perimetre aurait de nouveau besoin d'attendre ses
+traductions.
 
 <!-- BUGS947:L05:I18N-COUPLE:DEBUT -->
 
 | de | fr | en | tr | pl | ro |
 |---|---|---|---|---|---|
-| `Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.` | La signature est enregistrée, mais le chemin de retour a échoué. | The signature is saved, but the return path failed. | İmza kaydedildi, ancak geri dönüş başarısız oldu. | Podpis jest zapisany, ale droga powrotna nie powiodła się. | Semnătura este salvată, dar calea de retur a eșuat. |
-| `Heruntergeladen — eine Zustellung ist damit nicht belegt` | Téléchargé : rien ne prouve une remise | Downloaded: no delivery is proven by this | İndirildi: bu bir teslimi kanıtlamaz | Pobrane: to nie dowodzi dostarczenia | Descărcat: aceasta nu dovedește o livrare |
 
 <!-- BUGS947:L05:I18N-COUPLE:FIN -->
 
-Les deux lignes qui les rendent vives, une fois les traductions posees :
+Les deux lignes qui les rendent vives — **livrees** dans `98e483b5c` :
 
-| defaut | fichier (le mien) | ce qui change |
+| defaut | fichier (le mien) | ce qui a change |
 |---|---|---|
-| S050-8 | `src/lib/dokument/objekt.js` | `DOKUMENT_REFUS.rueckweg_fehlgeschlagen` passe de `"Aktion fehlgeschlagen"` (generique, deja traduit) a `"Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen."`. Le CODE du refus est deja distinct depuis `547f2ef02` — c'est lui que l'ecran lit, et il porte deja `{ grund, unterschrift: "gespeichert" }` : seule la phrase montree reste generique. |
-| S058-8, S059-1 | `src/lib/dokument/vertrauen.js` | un etat `umlauf.heruntergeladen` dans `DIMENSION_SATZ` (l.896-900) avec cette phrase, et les deux branches de `naechsteAktion`/`umlaufDim` (l.1044) qui pointent sur lui au lieu de `zu_senden`. Demande AUSSI la pastille de L08 (§2.2) ; sans elle, l'etat tombe sur la couleur par defaut, ce qui n'est pas faux, juste terne. |
+| S050-8 | `src/lib/dokument/objekt.js` l.221 | `DOKUMENT_REFUS.rueckweg_fehlgeschlagen` passe de `"Aktion fehlgeschlagen"` (generique) a `"Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen."`. Le CODE du refus etait deja distinct depuis `547f2ef02` et portait deja `{ grund, unterschrift: "gespeichert" }` ; seule la phrase montree restait generique — elle ne disait que la moitie de l'histoire, en laissant croire que rien n'avait abouti. Banc `S050-8.test.js` : une assertion de plus, qui exige les DEUX faits dans la phrase et refuse le generique. |
+| S058-8, S059-1 | `src/lib/dokument/vertrauen.js` l.877, l.900, l.1044, l.1058 | un etat `heruntergeladen` ajoute a `DIMENSION_LAGEN.umlauf` (vocabulaire FERME : un etat non declare rougit `wortlaut-263:865`), sa phrase dans `DIMENSION_SATZ`, et les DEUX branches du telechargement qui pointent sur lui au lieu de `zu_senden` — la marque de distribution (l.1044) et le journal de circulation (l.1058). `zu_senden` disait vrai sur l'app (« rien n'est parti par l'app ») et faux sur le fait (la piece EST sortie) ; la phrase propre dit vrai sur les deux. Bancs `S058-8.test.js` / `S059-1.test.js` : l'assertion negative (`not.toBe("app_gesendet")`) est devenue positive, et un test de plus garde le vocabulaire ferme et l'unicite de la phrase. |
+
+**Reste a router apres ca : la pastille de L08 (§2.2), et ce n'est pas un
+agrement.** `DIM_CHIP` rend `"slate"` par defaut, et `slate` n'est pas une
+couleur fade : par la charte 4B, c'est l'ENONCE « ceci n'a pas ete mesure ».
+Un telechargement, lui, est mesure. Avant ma ligne il tombait sur `zu_senden`
+→ `amber` ; il tombe desormais sur le defaut `slate`, qui **contredit le texte
+juste au-dessus de lui**, dans le vocabulaire meme de la maison. Aucun banc ne
+couple les deux listes, donc rien ne rougit : c'est un ecran qui se dedit en
+silence, ce qui est pire qu'un banc rouge. `"heruntergeladen": "amber"` le
+remet d'aplomb. **Jamais `green`**, dans aucun cas : rien ne prouve une remise.
+La coordination a fait de cette pastille un **bloquant de deploiement**, et
+c'est le bon niveau.
 
 ### 2.2 `src/modules/dateien/components/DokumentAnsicht.jsx` (lot L08)
 
 | defaut | quoi |
 |---|---|
-| S058-8, S059-1 | ligne ~156 : la couleur de pastille de l'etat `heruntergeladen`, le jour ou il devient vif (§2.1, bloc COUPLE). Sans elle, l'ecran tombe sur la pastille par defaut — ce qui n'est pas faux, juste terne. |
+| S058-8, S059-1 | ligne 153-160, `DIM_FARBE` : ajouter `"heruntergeladen": "amber"`. **BLOQUANT POUR LE DEPLOIEMENT** (decision de la coordination, 16.10.2026). L'etat est vif depuis `98e483b5c` (§2.1), donc la ligne manque MAINTENANT. `DIM_CHIP` rend `"slate"` par defaut, et `slate` n'est pas une couleur fade : par la charte 4B, c'est l'ENONCE « ceci n'a pas ete mesure ». Un telechargement est mesure. L'ecran peindrait donc, sous une phrase qui dit le fait, une pastille qui dit qu'il n'y a pas de fait — il se dedit lui-meme. Avant, le telechargement tombait sur `zu_senden` → `amber`. `amber` le remet d'aplomb. **Jamais `green`** : rien ne prouve une remise (le faux vert du §3.4). Aucun banc ne couple `DIMENSION_LAGEN` a `DIM_FARBE` : rien ne rougira pour prevenir, et c'est precisement pourquoi cette ligne est ecrite ici en clair. |
+
+### 2.2bis `src/__tests__/seiten-abdeckung.test.js` + `src/diagnose/seiten-abdeckung.json` (hors perimetre)
+
+Ce n'est pas un defaut de ma liste, c'est un **piege de mesure** que j'ai
+rencontre en jouant un balayage large, et qui vaut pour les seize lots :
+
+**ce banc ECRIT dans un fichier SUIVI PAR GIT.** Le jouer salit
+`src/diagnose/seiten-abdeckung.json` — 183 lignes changees, dont `erzeugtAm`,
+`leserEmpreinte` et des compteurs d'octets. Un lot qui mesure large, puis fait
+`git add -A` ou `git commit -a`, **emporte ce fichier dans son paquet sans
+l'avoir voulu**, et deux lots qui le font se marchent dessus a la fusion.
+
+Je l'ai remis en etat par `git checkout -- src/diagnose/seiten-abdeckung.json`
+et je n'ai jamais `git add` autre chose que des chemins nommes un par un. A
+router comme une consigne a toute la campagne, pas comme une correction :
+soit le banc ecrit ailleurs (hors de l'arbre suivi), soit le fichier sort du
+suivi, soit la consigne §6 dit de ne pas jouer `src/__tests__` en balayage.
+Les deux fichiers sont hors de mon perimetre, je n'y ai pas touche.
 
 ### 2.3 `src/lib/__tests__/wortlaut-263-das-vertrauensdossier.test.js` (hors perimetre)
 
@@ -169,6 +253,12 @@ nom dans TOUT le depot avant de les poser :
 | `wochenImJahr`, `kwGibtEs` | `src/lib/assistent/faktenraum.js` | noms libres. |
 | `tagDeutsch` | `src/lib/assistent/handbuch.js` | nom libre. |
 
+Et une valeur neuve dans un vocabulaire ferme, cherchee de la meme facon :
+
+| nouvelle valeur | ou | verification |
+|---|---|---|
+| `"heruntergeladen"` dans `DIMENSION_LAGEN.umlauf` (`vertrauen.js`, `98e483b5c`) | une SITUATION de la dimension « Umlauf » | Le mot existe deja dans le MEME fichier comme `UMLAUF_ART.HERUNTERGELADEN` (l.582) : un `art` du journal de circulation. Ce n'est pas une collision mais le MEME fait, nomme pareil des deux cotes, et les deux vocabulaires ne se touchent pas — on lit `e.art` sur un evenement du journal, et `D.umlauf.lage` sur la dimension. Les cles de `DIMENSION_SATZ` sont prefixees (`umlauf.heruntergeladen`), donc aucune cle ne se recouvre. Je l'ai verifie plutot que suppose : tout le depot ne lit la chaine `"zu_senden"` / `"heruntergeladen"` comme une SITUATION qu'en deux endroits, `DIMENSION_LAGEN`/`DIMENSION_SATZ` ici et `DIM_FARBE` chez L08 (§2.2). `naechsteAktion` ne lit jamais `D.umlauf.lage` — elle juge sur la marque de distribution. |
+
 ---
 
 ## 4. BANCS EXISTANTS DEPLACES — quatre, et chacun prouve autrement
@@ -202,7 +292,16 @@ desormais prouve, et plus largement qu'avant.
 
 2. **Je n'ai pas joue la suite complete** (`npm test`, 445 fichiers) : la
    consigne §6 l'interdit. Les bancs des six repertoires que j'ai touches, plus
-   `src/lib/__tests__` et les bancs d'i18n, sont verts.
+   `src/lib/__tests__` et les trois couvertures d'i18n, sont verts — la seule
+   rougeur est le couple du §2.1, et elle est mesuree dans les deux sens. Le
+   balayage le plus large que j'aie joue (260 fichiers / 3767 tests, verts)
+   datait du 15.10.2026, AVANT `98e483b5c` ; je ne l'ai pas rejoue entier
+   apres, parce qu'il traverse
+   `src/__tests__`, dont un banc ecrit dans un fichier suivi (§2.2bis). Ce que
+   j'ai rejoue apres `98e483b5c` et qui est vert : mes six repertoires (138
+   fichiers / 1469 tests), mes bancs (58 / 263), les six dirs de la consigne §6
+   (170 / 1864, moins le couple), et les trois couvertures d'i18n avec le
+   fichier de la coordination (61 / 405).
 
 3. **S092-7 et S092-8 (la voix) ne se jouent pas au banc** : `speechSynthesis`
    n'existe pas sous Node et aucun banc de la maison ne le simule. Les deux
@@ -212,6 +311,19 @@ desormais prouve, et plus largement qu'avant.
 
 4. **Aucune verification a l'ecran**, pour aucun defaut : pas de deploiement, pas
    de base de production, conformement a la consigne §5.
+
+5. **Ma branche SEULE est rouge sur deux bancs d'i18n, et c'est le couple du
+   §2.1.** Six assertions, dans
+   `src/lib/__tests__/wortlaut-263-das-vertrauensdossier.test.js` et
+   `src/modules/dateien/__tests__/f4-dokument-ansicht-charte-und-sprachen.test.js`,
+   demandent les cinq langues des deux phrases livrees par `98e483b5c`. Ces
+   traductions sont dans `src/i18n.auto.js` sur `bugs947/coordination`
+   (`664fe5fd1`), fichier hors de mon perimetre que je n'ai donc pas commis.
+   **Mesure dans les deux sens** : avec ce fichier dans l'arbre, 61 fichiers /
+   405 tests verts ; sans lui, exactement ces six assertions rouges, et elles
+   ne nomment que mes deux phrases. Fusionner `664fe5fd1` dans le meme lot que
+   ma branche les eteint toutes les six. C'est la seule rougeur que ma branche
+   porte, et elle est voulue, mesuree et reciproque.
 
 ---
 
@@ -248,7 +360,7 @@ sujet (commit `f135d1b32`).
 
 ## 7. LES LIVRAISONS
 
-Treize paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
+Quinze paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
 
 | commit | ce qu'il repare |
 |---|---|
@@ -264,7 +376,10 @@ Treize paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
 | `946115f94` | Le moteur SMART repond sur le mois demande, la semaine de Berlin, le fait exact et le repos de cette Schicht |
 | `fee433b15` | L'assistant ne devine plus un jour, un mois ni un verbe, et le papier ne perd plus une ligne en silence |
 | `d4b503eda` | Un horizon pour ce qui vient plus tard, le meme bord sur les deux ecrans, et une voix qui dit quand elle a fini |
-| (ce commit) | Les deux derniers bancs MEDIUM (S056-7, S057-1), l'ordre de l'alternance des prefixes de numero, et ce rapport |
+| `9abff5acd` | Les deux derniers bancs MEDIUM (S056-7, S057-1), l'ordre de l'alternance des prefixes de numero, et ce rapport |
+| `dd0bf5a0f` | Les cinq langues de mes quatre phrases, dans un bloc lisible par programme (§2.1) |
+| `98e483b5c` | Les deux phrases taillees de S050-8 / S058-8 / S059-1, vives maintenant que la coordination a pose leurs traductions (`664fe5fd1`) |
+| (ce commit) | Ce rapport : le bloc COUPLE du §2.1 passe a LIVRE, avec la mesure dans les deux sens, et la pastille du §2.2 devient une attente du jour |
 
 ---
 
@@ -309,7 +424,7 @@ Treize paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
 | S039-1 | LOW | CORRIGE | `fee433b15` — le repli translittere a l allemande AVANT de retirer les accents | — |
 | S050-5 | LOW | CORRIGE | `547f2ef02` — sans `von`, zuordnen refuse au lieu d ecrire sans trace de decision | oui |
 | S050-6 | LOW | CORRIGE | `547f2ef02` — une Fassung deja partie garde son ausgabe ; le journal le dit | oui |
-| S050-8 | LOW | CORRIGE | `547f2ef02` — la signature gardee et le rueckweg manque se disent par leur propre code | oui |
+| S050-8 | LOW | CORRIGE | `547f2ef02` le code propre du refus, puis `98e483b5c` sa phrase taillee — la signature gardee ET l echec du retour, dits ensemble | oui |
 | S051-2 | MEDIUM | CORRIGE | `547f2ef02` — une Fassung distribuee n a qu une suite (garde schon_nachfolger) | oui |
 | S051-6 | LOW | CORRIGE | `fee433b15` — le refus nomme la DERNIERE signature posee dans une zone client | — |
 | S051-7 | MEDIUM | CORRIGE | `3e807170e` — un jour nu veut dire la FIN de ce jour a Berlin | oui |
@@ -344,8 +459,8 @@ Treize paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
 | S058-3 | MEDIUM | CORRIGE | `1b4a0d28b` — meme correctif que S058-2, meme lecture | oui |
 | S058-6 | LOW | CORRIGE | `1b4a0d28b` — une ouverture ancienne au nom seul se rapproche de la meme personne | oui |
 | S058-7 | LOW | CORRIGE | `1b4a0d28b` — une demande faite sur v1 ne reste pas ouverte sur v2 | oui |
-| S058-8 | MEDIUM | CORRIGE | `1b4a0d28b` — un telechargement ne se dit plus « In der App versendet » | oui |
-| S059-1 | MEDIUM | CORRIGE | `1b4a0d28b` — meme correctif que S058-8, meme etat | oui |
+| S058-8 | MEDIUM | CORRIGE | `1b4a0d28b` un telechargement ne se dit plus « In der App versendet », puis `98e483b5c` son etat propre `heruntergeladen` au lieu de `zu_senden` | oui |
+| S059-1 | MEDIUM | CORRIGE | `1b4a0d28b` + `98e483b5c` — meme correctif que S058-8, meme etat | oui |
 | S059-2 | MEDIUM | CORRIGE | `f135d1b32` — une A-Nummer courte ne se trouve plus DANS une longue | oui |
 | S059-4 | LOW | CORRIGE | `f135d1b32` — un zeiger sans `ziel` ne fait plus tomber la passe entiere | oui |
 | S059-5 | MEDIUM | CORRIGE | `f135d1b32` — une plage porte TOUS ses jours (borne a 180) | oui |
