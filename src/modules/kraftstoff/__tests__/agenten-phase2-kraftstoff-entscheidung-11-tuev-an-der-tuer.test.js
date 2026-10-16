@@ -37,12 +37,18 @@ import { kraftstoffRepository } from "../repository.js";
 import { FUHRPARK_KEY } from "../../fuhrpark/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { tuevAnfrageSperre, tuevAnfrageSperrText, TUEV_ANFRAGE_HINWEIS } from "../../fuhrpark/logic.js";
+import { berlinTag } from "../../../lib/dates.js";
 
-/** Une date relative à AUJOURD'HUI, en ISO — jamais un littéral figé. */
-const tag = (versatz) => {
-  const d = new Date(Date.now() + versatz * 86400000);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+/** Une date relative à AUJOURD'HUI, en ISO — jamais un littéral figé.
+ *
+ *  BUGS-947 (16.10.2026) — ET « AUJOURD HUI » EST CELUI DE L ENTREPRISE. Les
+ *  trois accesseurs `getFullYear`/`getMonth`/`getDate` lisent l horloge DU
+ *  POSTE : sous TZ=America/Los_Angeles, `tag(0)` nommait le jour d HIER a
+ *  Berlin, et la clause ② reprochait a la serrure d avoir refuse un TUV
+ *  « du jour » qui, a Berlin, etait celui de la veille. La serrure lit le
+ *  jour de Berlin, nomme (etalon n°252) : la fixture le nomme aussi. La
+ *  promesse mesuree ne bouge pas — elle vaut sous n importe quel fuseau. */
+const tag = (versatz) => berlinTag(new Date(Date.now() + versatz * 86400000));
 /** La même date, telle que l'homme la LIT (n°26c-date). */
 const tagDe = (versatz) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag(versatz));

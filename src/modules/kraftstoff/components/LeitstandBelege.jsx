@@ -54,7 +54,15 @@ function RevisionsVerlauf({ beleg }) {
 }
 
 // ---------- Prüfung : saisie MA vs OCR côte à côte ----------
-function BelegPruefung({ a, belegPruefen, toast }) {
+function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte }) {
+  // BUGS-947 S147-1 : les boutons de Prüfung ne regardaient que `busy`. Un
+  // homme a qui la surcharge des Stammdaten venait de retirer le droit
+  // « Kraftstoff » pouvait encore corriger des montants et porter des dettes
+  // au compte d un salarie. Le droit se juge ici avec la surcharge, comme
+  // `darfRevidieren` deux cents lignes plus bas, et il VOYAGE jusqu a la porte
+  // (le magasin le juge aussi depuis S147-1).
+  const darf = darfSchreiben("kraftstoff", drole, schreibRechte || null);
+  const recht = { rolle: drole, schreibRechte: schreibRechte || null };
   const b = a.beleg;
   const abw = ocrAbweichung(b);
   // n°242 : ce que l'OCR n'a pas su trancher — lu ici, devant la décision.
@@ -66,7 +74,7 @@ function BelegPruefung({ a, belegPruefen, toast }) {
   const pruefe = async (args, meldung) => {
     setBusy(true);
     try {
-      const r = await belegPruefen({ belegId: b.id, ...args });
+      const r = await belegPruefen({ belegId: b.id, ...args, ...recht });
       toast && toast(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}`
         + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : ""));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -162,20 +170,20 @@ function BelegPruefung({ a, belegPruefen, toast }) {
             </div>))}
         </div>}
       <div className="kf-lt-akt no-print">
-        <button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
+        <button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy || !darf} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
         </button>
         {b.ocrBetrag != null &&
-          <button className="btn-ghost sm" disabled={busy}
+          <button className="btn-ghost sm" disabled={busy || !darf}
             onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>
             🔍 {tt("OCR übernehmen")} ({euro(b.ocrBetrag)})
           </button>}
-        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy}
+        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy || !darf}
           onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
         {korrOffen && <>
           <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
             value={korrektur} placeholder={tt("Betrag €")} onChange={(e) => setKorrektur(e.target.value)} />
-          <button className="bst-ok" disabled={busy || !String(korrektur).trim()}
+          <button className="bst-ok" disabled={busy || !darf || !String(korrektur).trim()}
             onClick={() => {
               const v = parseFloat(String(korrektur).replace(",", "."));
               if (!(v >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
@@ -212,7 +220,11 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
   // bouton mort quand la fenetre ne s'ouvre pas.
   const [verlustAn, setVerlustAn] = useState(false);
   const [verlustGrund, setVerlustGrund] = useState("");
-  const darfVerlust = drole === "kraftstoff" || drole === "master";
+  // BUGS-947 S147-2 : cette ligne etait une liste de roles ECRITE EN DUR, donc
+  // aveugle a la surcharge des Stammdaten — alors que `darfRevidieren`, cinq
+  // lignes plus haut, la lit. Le meme ecran obeissait a deux regles de droit :
+  // un droit retire fermait la reprise et laissait ouvert le Belegverlust.
+  const darfVerlust = darfRevidieren;
   const verlustErfassen = async () => {
     setBusy(true);
     try {
@@ -339,7 +351,8 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       {phase === "beleg_erhalten" && a.beleg &&
         <RevisionsVerlauf beleg={a.beleg} />}
       {phase === "beleg_erhalten" && a.beleg &&
-        <BelegPruefung a={a} belegPruefen={lt.belegPruefen} toast={toast} />}
+        <BelegPruefung a={a} belegPruefen={lt.belegPruefen} toast={toast}
+          drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
@@ -379,6 +392,14 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
   const phasen = nachPhasen(lt.anfragen);
   const salden = saldenListe(lt);
   const [verlaufVon, setVerlaufVon] = useState(null);
+  // BUGS-947 S147-3 : les deux commandes d argent de la section des SOLDES
+  // (proposer une retenue sur salaire, ouvrir l Aufrechnung) n avaient ni
+  // controle de droit ni verrou d occupation. Le droit se lit avec la
+  // surcharge, comme partout ailleurs sur cet ecran ; et un seul geste court
+  // a la fois par compte — le magasin lit puis ecrit le KV sans verrou, donc
+  // deux clics au meme instant passaient tous les deux.
+  const darfRevidieren = darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null);
+  const [lohnBusy, setLohnBusy] = useState(null);
   // n248 : le Verlauf de la perte se lit par transaction — c'est la que la
   // carte le montre.
   const verlustVon = new Map((lt.belegverluste || []).map((v) => [v.transaktionId, v]));
@@ -508,13 +529,17 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
           </button>
           <label className={"kf-frei-tgl no-print" + (s.aufrechnung ? " on" : "")}>
             <input type="checkbox" checked={s.aufrechnung}
+              disabled={!darfRevidieren || lohnBusy === s.maId}
               onChange={async (e) => {
+                const an = e.target.checked;
+                setLohnBusy(s.maId);
                 try {
-                  await lt.aufrechnungFreischalten({ maId: s.maId, an: e.target.checked });
-                  toast && toast(e.target.checked
+                  await lt.aufrechnungFreischalten({ maId: s.maId, an });
+                  toast && toast(an
                     ? `✓ ${tt("Aufrechnung freigeschaltet")} — ${s.name}`
                     : `${tt("Aufrechnung gestoppt")} — ${s.name}`);
                 } catch (err) { toast && toast(err.message, "err"); }
+                setLohnBusy(null);
               }} />
             {tt("Aufrechnung")}
           </label>
@@ -526,12 +551,21 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
             return offen
               ? <span className="kf-chip amber" title={tt("Wartet auf die Lohnbuchhaltung")}>
                   ⏳ {tt("Lohnabzug vorgeschlagen")}: {euro(offen.betrag)}</span>
-              : <button className="btn-ghost sm" onClick={async () => {
-                  try {
-                    const r = await lt.lohnabzugVorschlagen({ maId: s.maId, maName: s.name, bearbeiter: wer });
-                    toast && toast(`✓ ${tt("An die Lohnbuchhaltung gemeldet")} — ${euro(r.betrag)}`);
-                  } catch (err) { toast && toast(err.message, "err"); }
-                }}>💶 {tt("Vom Lohn abziehen")}</button>;
+              // BUGS-947 S147-3 : ces deux commandes n avaient ni controle de
+              // droit ni verrou d occupation. Le magasin refuse bien une
+              // SECONDE proposition « vorgeschlagen », mais il lit puis ecrit
+              // le KV sans verrou : deux clics au meme instant passaient tous
+              // les deux. Le droit se juge comme ailleurs sur cet ecran, et le
+              // bouton se tait pendant que la demande court.
+              : <button className="btn-ghost sm" disabled={!darfRevidieren || lohnBusy === s.maId}
+                  onClick={async () => {
+                    setLohnBusy(s.maId);
+                    try {
+                      const r = await lt.lohnabzugVorschlagen({ maId: s.maId, maName: s.name, bearbeiter: wer });
+                      toast && toast(`✓ ${tt("An die Lohnbuchhaltung gemeldet")} — ${euro(r.betrag)}`);
+                    } catch (err) { toast && toast(err.message, "err"); }
+                    setLohnBusy(null);
+                  }}>💶 {tt("Vom Lohn abziehen")}</button>;
           })()}
           {verlaufVon === s.maId && <div className="kf-saldozeile-verlauf">
             {s.bewegungen.map((b) => (

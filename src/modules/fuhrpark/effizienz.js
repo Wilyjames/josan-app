@@ -254,6 +254,54 @@ export function effizienzLuecken(daten = {}) {
   return Object.keys(EFFIZIENZ_LUECKEN).filter((k) => d[k] == null).map((k) => EFFIZIENZ_LUECKEN[k]);
 }
 
+// ============================================================
+//  BUGS-947 S137-6 — UN JOUR D AFFECTATION N EST PAS UN MOIS ENTIER.
+//
+//  La lecture d avant posait `einsatzTage = periodeTage` des qu UNE Zuordnung
+//  TOUCHAIT le mois : une voiture affectee le 30 comptait 100 % d utilisation,
+//  exactement comme celle qui a roule les trente jours. Deux consequences, et
+//  les deux faussent le conseil :
+//    . « kaum genutzt » (−25 points, le seul critere qui dit de rendre une
+//      voiture) ne pouvait PLUS JAMAIS se declencher pour un vehicule affecte ;
+//    . et `periodeTage` valait 30 pour tous les mois — fevrier comme juillet —
+//      donc le taux lui-meme etait faux.
+//
+//  On compte donc les jours du mois que les Zuordnungen COUVRENT reellement
+//  (union : deux affectations qui se chevauchent ne comptent pas double), et
+//  la periode est le vrai nombre de jours du mois. Sans mois lisible, rien ne
+//  change : le parametre `periodeTage` reste le repli, et l absence de mois
+//  rendait deja zero.
+// ============================================================
+
+/** Le nombre de jours d un mois `YYYY-MM`, ou `null` si ce n est pas un mois. */
+export function monatsTage(monat) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat || ""));
+  if (!m) return null;
+  const mm = +m[2];
+  if (mm < 1 || mm > 12) return null;
+  return new Date(Date.UTC(+m[1], mm, 0)).getUTCDate();
+}
+
+/** Les jours de `monat` couverts par au moins une Zuordnung de ce vehicule. */
+export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) {
+  const belegt = new Set();
+  for (const z of zuordnungen || []) {
+    if (!z || z.fahrzeugId !== fahrzeugId) continue;
+    const von = String(z.von || "");
+    // Une Zuordnung sans debut ne dit pas quand elle commence : on n invente
+    // pas une couverture qu elle n affirme pas.
+    if (!von) continue;
+    const bis = String(z.bis || "");
+    for (let d = 1; d <= tageImMonat; d++) {
+      const iso = `${monat}-${String(d).padStart(2, "0")}`;
+      if (von > iso) continue;
+      if (bis && bis < iso) continue;
+      belegt.add(d);
+    }
+  }
+  return belegt.size;
+}
+
 /**
  * Les `daten` de chaque vehicule pour un mois `YYYY-MM`.
  *  @returns {Object<string, {periodeTage, einsatzTage, kostenMonat, pannen}>}
@@ -261,6 +309,7 @@ export function effizienzLuecken(daten = {}) {
 export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzKosten = [],
   zuordnungen = [], monat = "", periodeTage = 30 } = {}) {
   const daten = {};
+  const tageImMonat = monatsTage(monat);
   for (const f of fahrzeuge || []) {
     const eig = (ereignisse || []).filter((e) => e.fahrzeugId === f.id
       && String(e.datum || "").slice(0, 7) === monat);
@@ -268,11 +317,13 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
       && String(k.datum || "").slice(0, 7) === monat);
     const kostenMonat = eig.reduce((s, e) => s + (+e.kosten || 0), 0)
       + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
-    const zugeordnet = (zuordnungen || []).filter((z) => z.fahrzeugId === f.id
-      && String(z.von || "").slice(0, 7) <= monat
-      && (!z.bis || String(z.bis).slice(0, 7) >= monat)).length > 0;
-    daten[f.id] = { periodeTage, einsatzTage: zugeordnet ? periodeTage : 0,
-      kostenMonat, pannen: eig.filter((e) => e.typ === "panne").length };
+    const pannen = eig.filter((e) => e.typ === "panne").length;
+    daten[f.id] = tageImMonat
+      ? { periodeTage: tageImMonat,
+        einsatzTage: einsatzTageImMonat(zuordnungen, f.id, monat, tageImMonat),
+        kostenMonat, pannen }
+      // Sans mois lisible on ne sait rien des jours : le repli d avant.
+      : { periodeTage, einsatzTage: 0, kostenMonat, pannen };
   }
   return daten;
 }

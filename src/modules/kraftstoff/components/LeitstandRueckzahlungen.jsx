@@ -4,7 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -12,7 +12,7 @@ import { dateLabel } from "../../../lib/dates.js";
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
-import { rueckzahlungsFaelle, belegdifferenzFaelle } from "../logic.js";
+import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
@@ -20,7 +20,13 @@ import { frage } from "../../../lib/frage.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
 import RevisionKnopf from "./RevisionKnopf.jsx";
 
-export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, durchfuehrungNicht }) {
+export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
+  durchfuehrungNicht, wer = "", schreibRechte = null }) {
+  // BUGS-947 S147-8 : la porte du depot refuse bien une seconde Rueckzahlung
+  // ouverte pour la meme Anfrage, mais sa lecture et son ecriture ne sont pas
+  // atomiques : deux clics VRAIMENT simultanes passent tous les deux. L ecran
+  // ferme le seul chemin qu il controle — le sien.
+  const [busy, setBusy] = useState(null);
   const faelle = useMemo(
     () => rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),
     [lt.anfragen, weeks, lt.rueckzahlungen, durchfuehrungNicht]);
@@ -61,13 +67,21 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
     });
     if (!q || !q.ok) return;
     try {
+      setBusy(r.id);
       await lt.vorschussFehlend({ transaktionId: txId,
         grund: (q.text || "").trim()
           || tt("Rückzahlung nicht erfolgt — als fehlendes Geld gebucht"),
-        akteur: r.bearbeiter || "Kraftstoff", rolle: drole });
+        // BUGS-947 S147-7 — LA TRACE NOMMAIT « Kraftstoff », JAMAIS PERSONNE.
+        // `r.bearbeiter` n existe pas : une Rueckzahlung range la personne
+        // sous `wer`. L expression retombait donc TOUJOURS sur la chaine
+        // « Kraftstoff », et le Verlauf d une dette qui finira coupee au
+        // salaire ne disait pas QUI l avait posee. L ecran passe l homme
+        // courant, comme le fait `LeitstandBelege`.
+        akteur: wer || r.wer || "Kraftstoff", rolle: drole, schreibRechte });
       await lt.rueckzahlungErledigen({ id: r.id, art: tt("fehlendes Geld gebucht") });
       toast && toast("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { setBusy(null); }
   };
   // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
   // liste recopiée à l'écran. Le magasin refuse de toute façon.
@@ -81,16 +95,22 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
     .sort((a, b) => String(b.erledigtAm || "").localeCompare(String(a.erledigtAm || ""))).slice(0, 12);
 
   const anfordern = async (f) => {
+    if (busy) return;
+    setBusy(f.anfrage.id);
     try {
       await lt.rueckzahlungAnfordern({ anfrageId: f.anfrage.id, maId: f.anfrage.maId,
         maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel) });
       toast && toast("✓ " + tt("Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { setBusy(null); }
   };
   const erledigen = async (r, art) => {
+    if (busy) return;
+    setBusy(r.id);
     try { await lt.rueckzahlungErledigen({ id: r.id, art });
       toast && toast("✓ " + tt("Rückzahlung verbucht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { setBusy(null); }
   };
 
   return (
@@ -113,7 +133,8 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
                   <span>📅 {f.anfrage.createdAt ? dateLabel(new Date(f.anfrage.createdAt)) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-prim fp-einst-btn" onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>
+                  <button className="btn-prim fp-einst-btn" disabled={!!busy}
+                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>
                 </div>
               </div>
             ))}
@@ -190,10 +211,16 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
                   <span className="kf-chip grau">📅 {dateLabel(new Date(r.createdAt))}</span>
                 </div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-ghost sm" onClick={() => erledigen(r, tt("zurückgezahlt"))}>✓ {tt("Zurückgezahlt")}</button>
-                  <button className="btn-ghost sm" onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"))}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
-                  {(drole === "kraftstoff" || drole === "master") &&
-                    <button className="btn-ghost sm" title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
+                  <button className="btn-ghost sm" disabled={!!busy}
+                    onClick={() => erledigen(r, tt("zurückgezahlt"))}>✓ {tt("Zurückgezahlt")}</button>
+                  <button className="btn-ghost sm" disabled={!!busy}
+                    onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"))}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
+                  {/* BUGS-947 S147-5 : le MEME predicat que la porte du depot —
+                      l ecran ne montre pas un bouton qui refusera, et ne cache
+                      pas une porte que la maison a ouverte par surcharge. */}
+                  {darfFehlendesGeldBuchen(drole, schreibRechte) &&
+                    <button className="btn-ghost sm" disabled={!!busy}
+                      title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
                       onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}
                 </div>
               </div>

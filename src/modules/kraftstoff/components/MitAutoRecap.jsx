@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay, DAYS_S, dateLabel, revDate } from "../../../lib/dates.js";
+import { dayDate, berlinTag, DAYS_S, dateLabel, revDate } from "../../../lib/dates.js";
 import { mitAutoRecap, istGenehmigt, periodenKey, periodenLabel } from "../logic.js";
 // 04.09.2026 — RÈGLE (2) DE WILFRID · audit C-5. La forme UNIQUE d'une tuile
 // ouvrable de la maison (role="button" + tabIndex + Enter/Espace) : une seule
@@ -19,12 +19,31 @@ import { frage } from "../../../lib/frage.js";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]];
 
+// ------------------------------------------------------------
+//  BUGS-947 · periodenKey / isoDay (16.10.2026) — LE JOUR D UN INSTANT SE LIT
+//  A BERLIN, PAS SUR LA MACHINE.
+//
+//  LA RACINE N EST PAS ICI. `lib/dates.js#isoDay` lit `getFullYear`/
+//  `getMonth`/`getDate`, donc l horloge DU POSTE : un jour du plan, stocke a
+//  minuit UTC, se relit comme la VEILLE a l ouest de Greenwich. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-31", 0))` rend
+//  « 2026-08-30 ». Le correctif d un seul mot vit dans `lib/dates.js`, qui
+//  n est pas dans le perimetre de ce lot — il est route a la coordination.
+//
+//  CE QUI EST FAIT ICI : les lectures de CE module nomment Europe/Berlin
+//  (`berlinTag`, deja exporte par `lib/dates.js`), de sorte que les jours du
+//  plan et les clefs de periode de ce module disent tous la meme chose sous
+//  n importe quel fuseau. C est ce qui rend vert, sous les trois fuseaux, le
+//  banc `w416-verbrauch-schaetzung` (« le depart suit le lit du soir ») —
+//  rouge sur la base sous Los Angeles — et les cinq clauses de
+//  `agenten-bauE-kachel-beleg-fehlt`.
+// ------------------------------------------------------------
 function verschoben(iso, periode, richtung) {
   const d = revDate(iso) || new Date();
   if (periode === "tag") d.setDate(d.getDate() + richtung);
   else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
   else d.setMonth(d.getMonth() + richtung, 1);
-  return isoDay(d);
+  return berlinTag(d);
 }
 
 function AnfrageChips({ z, onBeleg }) {
@@ -97,7 +116,18 @@ function AnfrageChips({ z, onBeleg }) {
 export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null }) {
   const [periode, setPeriode] = useState("woche");
   const [anker, setAnker] = useState(
-    () => startIso || isoDay(new Date()));
+    () => startIso || berlinTag(new Date()));
+  // BUGS-947 S149-2 : `useState` ne lit `startIso` qu au PREMIER rendu, et le
+  // parent (legacy/App.jsx) monte ce panneau SANS clef. Choisir une autre
+  // semaine changeait donc `startIso` sans rien changer a l ecran : le recap
+  // restait sur l ancienne periode, et l homme lisait les chiffres de la
+  // semaine d avant sous le titre de celle qu il venait de choisir. On ne peut
+  // pas poser la clef d ici (le montage est hors perimetre) : l ancre suit
+  // `startIso` quand il bouge. Ajustement PENDANT le rendu, pas dans un effet
+  // — c est la forme que React prescrit pour un etat derive d une prop, et
+  // elle evite un rendu peint avec la vieille periode.
+  const [letzterStart, setLetzterStart] = useState(startIso);
+  if (startIso && startIso !== letzterStart) { setLetzterStart(startIso); setAnker(startIso); }
 
   // Tous les Einsätze de toutes les semaines — datés. n°246 : on ne filtre
   // PLUS « mit Auto » ici ; c'est `mitAutoRecap` qui tranche, car une Anfrage
@@ -108,7 +138,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
       schichtId: e.id, name: e.name, baustelle: e.baustelle,
       uhrzeit: e.uhrzeit, funktion: e.funktion, tag: e.tag,
       auto: !!e.auto, zaehlt: e.wirk.zaehlt,
-      datumIso: isoDay(dayDate(w.monday, e.tag)) || null,
+      datumIso: berlinTag(dayDate(w.monday, e.tag)) || null,
     }))), [weeks]);
 
   const { zeilen, summe } = useMemo(

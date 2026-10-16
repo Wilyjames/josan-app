@@ -10,12 +10,13 @@
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
+import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
 // son âge. Voir le pavé devant `tankbelegMahnungen`.
-import { berlinDatum } from "../../lib/dates.js";
+import { berlinDatum, berlinTag } from "../../lib/dates.js";
 import { tagEnde } from "../../lib/ladeplan.js";
 
 // 03.09 (17 h 30) : les refus de l'entrée 76 portaient leur ADRESSE D'EXEMPLE
@@ -30,6 +31,35 @@ import { activeLocale, tt } from "../../i18n.js";
 // ({ ziele:[{baustelleKey,baustelle}…] }, écrite par le LN-Management —
 // Zeitraum/A-Nr) ou legacy mono ({ baustelleKey }). Toujours normaliser,
 // sinon un Beleg multi restait « pauschal » (coûts comptés DEUX fois).
+// ------------------------------------------------------------
+//  BUGS-947 S147-5 — QUI BOUCHE « FEHLENDES GELD », ET QUI LE DECIDE.
+//
+//  Le bouton de l ecran portait sa propre liste de roles en dur
+//  (`drole === "kraftstoff" || drole === "master"`), et la porte du depot
+//  aussi : la surcharge SCHREIBRECHTE des Stammdaten — la decision de la
+//  maison, lue partout ailleurs par `darfSchreiben` — n etait regardee ni
+//  d un cote ni de l autre. Un role a qui l entreprise avait nommement
+//  donne le domaine `kraftstoff` voyait la porte lui rester fermee, sans
+//  qu aucun ecran puisse le dire.
+//
+//  CE QUI NE BOUGE PAS : le Wortlaut 34 (« seul le Tank-Manager tranche »).
+//  Sans surcharge, la liste reste kraftstoff + master — la liste STANDARD du
+//  domaine ajoute `chefin`, et ce n est pas a un releve d audit LOW
+//  d ouvrir cette porte-la. La surcharge, elle, est la decision ECRITE de
+//  l entreprise : quand elle nomme des roles pour `kraftstoff`, elle est
+//  suivie. Une surcharge vide ou sans profil valable n est pas une decision
+//  (`schreibRollen` la jette) : on reste alors sur le Tank-Manager.
+//
+//  Un seul predicat pour les DEUX cotes : l ecran ne montre jamais un
+//  bouton que la porte refusera, et ne cache jamais une porte ouverte.
+// ------------------------------------------------------------
+export function darfFehlendesGeldBuchen(rolle, schreibRechte = null) {
+  if (rolle === "kraftstoff" || rolle === "master") return true;
+  const roh = schreibRechte && schreibRechte.kraftstoff;
+  if (!Array.isArray(roh) || !roh.filter(istProfil).length) return false;
+  return darfSchreiben("kraftstoff", rolle, schreibRechte);
+}
+
 export function zuordnungZiele(z) {
   if (!z) return [];
   if (Array.isArray(z.ziele)) return z.ziele.filter((x) => x && x.baustelleKey);
@@ -83,18 +113,36 @@ export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = []
   const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
   const fzById = new Map((fahrzeuge || []).map((f) => [f.id, f]));
 
-  // Regrouper les pleins par véhicule — seuls ceux qui portent un compteur.
+  // ============================================================
+  //  BUGS-947 S151-1 — UN PLEIN SANS COMPTEUR N EST PAS DU CARBURANT PERDU.
+  //
+  //  Les pleins sans `kmStand` etaient ECARTES, et rien d autre. L intervalle
+  //  suivant couvrait alors les DEUX distances — celle d avant le plein muet
+  //  et celle d apres — mais ne comptait que l argent du DERNIER plein. La
+  //  consommation sortait donc trop BASSE, c est-a-dire du bon cote pour que
+  //  personne ne la remarque : un vehicule qui fuit passait pour sobre.
+  //
+  //  La methode du plein a plein ne jette rien : entre deux compteurs connus,
+  //  TOUT le carburant achete a fait ces kilometres. L argent des pleins muets
+  //  rejoint donc l intervalle qui les contient.
+  //
+  //  Un plein muet ne se place dans le temps que s il porte une date. Sans
+  //  dates completes, la liste se range par compteur (voir plus bas) et un
+  //  plein sans compteur n a aucune place : il est alors ecarte comme avant,
+  //  mais COMPTE comme ecarte — un chiffre muet mentirait par omission.
+  // ============================================================
   const jeFahrzeug = new Map();
   for (const b of S.belege || []) {
-    if (!b || b.kmStand == null || !(+b.kmStand > 0)) continue;
+    if (!b) continue;
     const tx = txById.get(b.transaktionId);
     const a = tx && anfById.get(tx.anfrageId);
     const fzId = a && a.fahrzeugId;
     if (!fzId) continue;
     const betrag = b.belegBetrag != null ? +b.belegBetrag : null;
     if (!(betrag > 0)) continue;
+    const km = b.kmStand != null && +b.kmStand > 0 ? +b.kmStand : null;
     if (!jeFahrzeug.has(fzId)) jeFahrzeug.set(fzId, []);
-    jeFahrzeug.get(fzId).push({ km: +b.kmStand, betrag, datum: b.createdAt || null,
+    jeFahrzeug.get(fzId).push({ km, betrag, datum: b.createdAt || null,
       name: (a && a.name) || null });
   }
 
@@ -109,23 +157,37 @@ export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = []
     // publiée comme un fait. On classe par DATE quand toutes les dates sont
     // là ; alors seulement « le compteur recule » veut dire quelque chose.
     const alleDatiert = liste.every((x) => x.datum && !isNaN(new Date(x.datum)));
-    if (alleDatiert) liste.sort((x, y) => new Date(x.datum) - new Date(y.datum));
-    else liste.sort((x, y) => x.km - y.km);
-    let kmSumme = 0, literSumme = 0, eurSumme = 0, verworfen = 0;
+    let verworfen = 0;
+    let reihe;
+    if (alleDatiert) reihe = [...liste].sort((x, y) => new Date(x.datum) - new Date(y.datum));
+    else {
+      // BUGS-947 S151-1 : sans dates completes on ne sait pas OU placer un
+      // plein sans compteur. Il est ecarte — et dit comme tel.
+      verworfen += liste.filter((x) => x.km == null).length;
+      reihe = liste.filter((x) => x.km != null).sort((x, y) => x.km - y.km);
+    }
+    let kmSumme = 0, literSumme = 0, eurSumme = 0;
     const strecken = [];
-    for (let i = 1; i < liste.length; i++) {
-      const km = liste[i].km - liste[i - 1].km;
+    // `zwischen` : l argent des pleins SANS compteur depuis le dernier
+    // compteur connu. Il appartient a l intervalle qui va se fermer.
+    let vorher = null, zwischen = 0;
+    for (const p of reihe) {
+      if (p.km == null) { zwischen += p.betrag; continue; }
+      if (vorher == null) { vorher = p; zwischen = 0; continue; }
+      const km = p.km - vorher.km;
+      const betrag = p.betrag + zwischen;
       // Un compteur qui recule, ou un saut absurde : on écarte l'intervalle
       // au lieu de publier un chiffre faux.
-      if (!(km > 0) || km > VERBRAUCH_MAX_KM) { verworfen++; continue; }
-      const liter = preisEurL > 0 ? liste[i].betrag / preisEurL : null;
+      if (!(km > 0) || km > VERBRAUCH_MAX_KM) { verworfen++; vorher = p; zwischen = 0; continue; }
+      const liter = preisEurL > 0 ? betrag / preisEurL : null;
       kmSumme += km;
-      eurSumme += liste[i].betrag;
+      eurSumme += betrag;
       if (liter != null) literSumme += liter;
-      strecken.push({ vonKm: liste[i - 1].km, bisKm: liste[i].km, km,
-        eur: rund2(liste[i].betrag), liter: liter == null ? null : rund1(liter),
+      strecken.push({ vonKm: vorher.km, bisKm: p.km, km,
+        eur: rund2(betrag), liter: liter == null ? null : rund1(liter),
         lJe100: liter != null && km > 0 ? rund1(liter / km * 100) : null,
-        datum: liste[i].datum, name: liste[i].name });
+        datum: p.datum, name: p.name });
+      vorher = p; zwischen = 0;
     }
     const f = fzById.get(fahrzeugId);
     out.push({
@@ -477,14 +539,47 @@ export function belegDifferenz(belegBetrag, betragGesendet) {
 //  Un VORSCHLAG, jamais appliqué automatiquement. Heuristique :
 //  1) lignes à mot-clé (Summe/Gesamt/Total/Betrag/Zu zahlen/Brutto/EUR),
 //  2) sinon le plus grand montant plausible (0,5 € … 500 €) du texte.
-const BETRAG_RE = /(\d{1,4})[.,](\d{2})(?!\d)/g;
+// ============================================================
+//  BUGS-947 S151-5 — « 1.234,56 » SE LISAIT « 234,56 ».
+//
+//  L ancienne forme, `(\d{1,4})[.,](\d{2})(?!\d)`, n avait aucune garde a
+//  GAUCHE : sur « Summe 1.234,56 EUR » elle ne pouvait pas prendre « 1.234 »
+//  (le 4 qui suit casse le `(?!\d)`), alors elle repartait UN CRAN PLUS LOIN
+//  et prenait « 234,56 ». Le montant rendu etait plausible, donc il passait —
+//  et surtout il passait SOUS la borne de 500 € du Q27, qui existe
+//  precisement pour qu un gros plein de Bus rende un champ VIDE plutot qu un
+//  faux. Le ticket d un plein a 1 234,56 € entrait a 234,56 €, et l ecart
+//  d un millier d euros etait porte au compte de l homme.
+//
+//  La forme neuve : rien ne colle a gauche, les groupes de milliers sont
+//  reconnus comme tels, et leurs points tombent avant la lecture.
+// ============================================================
+const BETRAG_RE = /(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;
 const KEYWORD_RE = /(summe|gesamt|total|betrag|zu zahlen|brutto|zahlen|eur|€)/i;
+
+// ============================================================
+//  BUGS-947 S151-4 — UNE DATE N EST PAS UN MONTANT.
+//
+//  `ocrBetragAusText("Datum 12.05.2026 Betrag")` rendait 12,05. La ligne
+//  porte le mot « Betrag », donc elle etait retenue comme ligne a mot-cle, et
+//  « 12.05 » y avait exactement la forme d un montant. Un ticket dont la date
+//  voisine le mot « Summe » — c est la mise en page de la moitie des
+//  stations — proposait donc le JOUR comme montant du plein, avec l aplomb
+//  d une lecture reussie.
+//
+//  Une date se reconnait a sa forme et s en va AVANT la lecture des montants.
+// ============================================================
+//  La forme est celle de `DATUM_RE` plus bas (le champ « date » du ticket),
+//  separateurs `.` et `/` compris ; elle porte le drapeau global parce qu une
+//  ligne peut en contenir deux (date du plein, date d impression).
+const DATUM_WEG_RE = /\b[0-3]?\d[./][01]?\d[./](?:20\d{2}|\d{2})\b/g;
 
 function betraegeAus(zeile) {
   const out = [];
   let m;
+  const ohneDatum = String(zeile || "").replace(DATUM_WEG_RE, " ");
   BETRAG_RE.lastIndex = 0;
-  while ((m = BETRAG_RE.exec(zeile))) out.push(+(m[1] + "." + m[2]));
+  while ((m = BETRAG_RE.exec(ohneDatum))) out.push(+(m[1].replace(/\./g, "") + "." + m[2]));
   return out;
 }
 
@@ -823,31 +918,55 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
 //  CENTIME (sommes en centimes entiers, jamais de flottant cumulé).
 export const PERIODEN = ["tag", "woche", "monat", "jahr"];
 
-function kwJahr(d) {
-  // Année ISO de la semaine = année du jeudi de cette semaine.
-  const t = new Date(d);
-  t.setHours(0, 0, 0, 0);
-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-  return t.getFullYear();
-}
-
 const p2 = (x) => String(x).padStart(2, "0");
 
-/** Clé de regroupement triable pour une période donnée. */
+// ------------------------------------------------------------
+//  BUGS-947 · periodenKey (releve du lot L06, 16.10.2026) — LE BERICHT
+//  CHANGEAIT DE CHIFFRES SELON LE FUSEAU DU POSTE.
+//
+//  CE QUI ETAIT MESURE. Toute cette fonction lisait l horloge de la MACHINE :
+//  `new Date(iso)` puis `getFullYear`, `getMonth`, `getDate`, `getDay`,
+//  `setHours`. Sous TZ=America/Los_Angeles, quatre clauses de `logic.test.js`
+//  tombent — et pas parce que les bancs seraient fragiles : le resultat est
+//  FAUX. Deux exemples mesures :
+//    · `periodenKey("2026-07-01", "monat")` rend « 2026-06 ». Le 1er juillet
+//      a minuit UTC est encore le 30 JUIN a Los Angeles, et le Bericht du
+//      mois de juillet ne trouve plus une seule Fahrt de juillet.
+//    · `periodenKey("2026-07-13", "woche")` rend « 2026-W28 ». Le lundi
+//      devient le dimanche d avant, donc la semaine PRECEDENTE : tout le
+//      volet « besondere Fahrten » de la semaine se vide.
+//  Sous Berlin et sous UTC les memes appels sont justes. Un chiffre
+//  d entreprise qui n est juste que si le poste est a Berlin n est pas juste :
+//  c est l etalon n°252 — l entreprise decide, pas le navigateur.
+//
+//  CE QUI EST FAIT. Le jour de Berlin est nomme une fois (`berlinTag`, qui
+//  passe par `Intl` avec `timeZone: "Europe/Berlin"`), et les quatre periodes
+//  en decoulent. La semaine ISO se calcule ensuite en UTC, ou aucun jour ne
+//  dure 23 ni 25 heures : seule la DATE est en jeu, et aucun accesseur local
+//  ne subsiste. `kwJahr` a disparu avec eux — l annee ISO est celle du jeudi,
+//  et ce jeudi est maintenant calcule en UTC, donc il la porte lui-meme.
+//
+//  Les bancs qui accusaient cette fonction n ont PAS ete touches : effacer la
+//  mesure n aurait pas repare le defaut. Ils sont verts sous les trois
+//  fuseaux depuis la correction.
+// ------------------------------------------------------------
+/** Clé de regroupement triable pour une période donnée — jour de BERLIN. */
 export function periodenKey(iso, periode) {
-  const d = new Date(iso);
-  if (!iso || isNaN(d)) return null;
-  if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  const tag = berlinTag(iso);
+  if (!iso || !tag) return null;
+  if (periode === "tag") return tag;
+  if (periode === "monat") return tag.slice(0, 7);
   if (periode === "woche") {
-    const t = new Date(d);
-    t.setHours(0, 0, 0, 0);
-    t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-    const w1 = new Date(t.getFullYear(), 0, 4);
-    const kw = 1 + Math.round(((t - w1) / 86400000 - 3 + ((w1.getDay() + 6) % 7)) / 7);
-    return `${kwJahr(d)}-W${p2(kw)}`;
+    const [y, m, t0] = tag.split("-").map(Number);
+    // Le jeudi de la semaine ISO, en UTC : il porte l annee ISO.
+    const t = new Date(Date.UTC(y, m - 1, t0));
+    t.setUTCDate(t.getUTCDate() + 3 - ((t.getUTCDay() + 6) % 7));
+    const jahr = t.getUTCFullYear();
+    const w1 = new Date(Date.UTC(jahr, 0, 4));
+    const kw = 1 + Math.round(((t - w1) / 86400000 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7);
+    return `${jahr}-W${p2(kw)}`;
   }
-  if (periode === "monat") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
-  return String(d.getFullYear());
+  return tag.slice(0, 4);
 }
 
 /** Libellé humain d'une clé de période. */
@@ -1325,7 +1444,12 @@ export function pauschalKraftstoff(fuelreq, { kaesten = [], tankbelegZuordnung =
   const S = fuelreq || {};
   const anfragen = Array.isArray(S.anfragen) ? S.anfragen : [];
   const txByAnfrage = new Map((S.transaktionen || []).map((t) => [t.anfrageId, t]));
-  const belegByTx = new Map((S.belege || []).map((b) => [b.transaktionId, b]));
+  // BUGS-947 S151-2 : un Beleg EFFACE gardait sa Zuordnung, et cette
+  // Zuordnung sortait sa demande du pot pauschal — l argent d une piece qui
+  // n existe plus manquait au chantier. Ce qui est efface ne compte plus,
+  // ici comme partout ailleurs dans ce module.
+  const belegByTx = new Map((S.belege || []).filter((b) => b && !b.geloescht)
+    .map((b) => [b.transaktionId, b]));
   const Z = tankbelegZuordnung || {};
   const pool = [];
   for (const a of anfragen) {

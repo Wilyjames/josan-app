@@ -1,0 +1,427 @@
+# RAPPORT L07 — fahrzeuge (kraftstoff · fuhrpark · fahrgemeinschaft)
+
+**Branche :** `bugs947/l07-fahrzeuge` · **Base :** `origin/bugs947/base` (= 76b259d1c)
+**Perimetre tenu :** `src/modules/kraftstoff/**`, `src/modules/fuhrpark/**`,
+`src/modules/fahrgemeinschaft/**`, plus mes clauses dans
+`src/__tests__/bugs947/l07/`. **Aucun fichier hors de ce perimetre n a ete
+modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
+
+## Le compte
+
+| | |
+|---|---|
+| Defauts du fichier de lot | **93** (C-SUR 1 · HIGH 1 · MEDIUM 32 · LOW 57 · annexe partie B 2) |
+| CORRIGES | **92** |
+| REJETES AVEC PREUVE | **1** (S134-7 — la preuve est dans la table, et une clause la porte) |
+| NON FAIT | **0** |
+| **Reste** | **0** |
+| En plus du fichier de lot | 3 defauts de la partie C reroutes par la coordination (deja faits), 1 releve du lot L06 (`periodenKey`), 3 defauts trouves en chemin, 1 lecteur d octet trouve en chemin (S134-2 etendu), **34 rouges de la base sous un autre fuseau** |
+
+## Les preuves, en un bloc
+
+| Mesure | Resultat |
+|---|---|
+| `TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l07` | **177 clauses, 0 rouge** |
+| `TZ=UTC` (meme chemin) | **177 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (meme chemin) | **177 clauses, 0 rouge** |
+| `TZ=Europe/Berlin` sur les trois dossiers `__tests__` du lot + mes clauses | **1890 clauses, 0 rouge** |
+| `TZ=UTC` (idem) | **1890 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (idem) | **1890 clauses, 0 rouge** |
+| `npx eslint` sur mes trois modules et mes clauses | **0 probleme** |
+
+Le dossier de clauses compte **treize fichiers**, un par paquet, **177
+clauses en tout**. Chacun a ete verifie ROUGE sur le code d avant (`git stash
+-- src/modules`, puis rejeu ; le nombre entre parentheses est le nombre de
+clauses rouges avant le correctif) :
+
+| Fichier | Clauses | Rouges avant |
+|---|---|---|
+| `JOSAN-V2-F17.test.js` | 3 | 3 |
+| `S133-2.test.js` | 4 | 3 |
+| `S133-7-mois-cloture.test.js` | 12 | 6 |
+| `S131-S132-ecrans-fg.test.js` | 8 | 7 |
+| `S132-6-S133-3.test.js` | 7 | 4 |
+| `S131-S133-low-fg.test.js` | 16 | 10 |
+| `S136-S138-fuhrpark.test.js` | 22 | 13 |
+| `S136-1-S137-waechter.test.js` | 13 | — (durcie au paquet `0f6f5dafb`) |
+| `S134-S136-fuhrpark-low.test.js` | 9 | 8 (la 9e est la preuve du rejet de S134-7, verte des deux cotes a dessein) |
+| `S151-S153-kraftstoff.test.js` | 19 | 15 |
+| `S146-S150-ecrans-kraftstoff.test.js` | 15 | 13 |
+| `S151-S153-kraftstoff-low.test.js` | 19 | 13 |
+| `S145-S150-ecrans-kraftstoff-low.test.js` | 32 | 26 |
+
+**Je n ai pas joue la suite complete** (consigne 7), ni `npm run lint` en
+entier : la base porte 23 problemes de lint qui ne sont pas de moi (releve de
+la coordination). `npx eslint` sur mon perimetre est a zero.
+
+## Les paquets pousses
+
+| Commit | Ce qu il porte |
+|---|---|
+| `527fcd155` | C-SUR + HIGH : le vehicule prive part avec la demande, le covoiturage part du lit |
+| `d73b2d0a2` | fahrgemeinschaft : le mois cloture tient les DEUX dates, le second clic rend son acte |
+| `1c5d23f60` | fuhrpark : l argent ne passe plus sans droit ni chiffre, une panne une cloche |
+| `34ab96261` | kraftstoff MEDIUM : l OCR ne lit plus une date pour un montant, les portes demandent le droit |
+| `93e2106c9` | fahrgemeinschaft LOW |
+| `b7ca99a58` | fuhrpark LOW : les petites portes retrouvent une bouche |
+| `8e413ac83` | kraftstoff : le depot ecrit dans les champs que ses pieces portent |
+| `24043c70c` | kraftstoff : les ecrans cessent de mentir, le mois cesse de dependre du poste |
+| `0f6f5dafb` | les 34 rouges de la base sous un autre fuseau |
+
+## Un defaut par ligne
+
+| Gravite | Id | Verdict | Commit | Note |
+|---|---|---|---|---|
+| C-SUR | JOSAN-V2-F17 | CORRIGE | `527fcd155` | `privatFahrzeug` n etait dans aucune charge de `einreichen` : il part maintenant a cote de `fahrzeugId`, et il est null des qu un vehicule de la maison est choisi. |
+| HIGH | S133-2 | CORRIGE | `527fcd155` | `fahrgemeinschaftEmpfehlung` prend un parametre `unterkuenfte` et passe par `startpunktVon` : un homme loge part de son lit du soir, plus de sa zone de domicile. Compatible avec les appelants qui ne le donnent pas. |
+| MEDIUM | S131-4 | CORRIGE | `d73b2d0a2` | `fahrerName` n est copie que si un conducteur est choisi, sinon vide — plus de nom fantome sur une Fahrt sans conducteur. |
+| MEDIUM | S131-5 | CORRIGE | `d73b2d0a2` | `FgProbleme` recoit `schreibRechte` et juge par `darfSchreiben("fahrgemeinschaft", …)`. |
+| MEDIUM | S131-7 | CORRIGE | `d73b2d0a2` | le bouton « klaren » est derriere `darfIchSchreiben` — un role en lecture ne voit plus une porte qui le refusera. |
+| MEDIUM | S132-1 | CORRIGE | `d73b2d0a2` | `FgSzenarien` recoit une clef qui porte la selection ET la date : changer de jour remonte le volet au lieu de garder l ancien scenario. |
+| MEDIUM | S132-3 | CORRIGE | `d73b2d0a2` | `if (!ma)` avant `fahrerWechseln` : on ne nomme plus un conducteur introuvable. |
+| MEDIUM | S132-4 | CORRIGE | `d73b2d0a2` | la recherche de la Schicht compare aussi le NOM du conducteur (`gleicherName`), avec repli quand il n y en a pas. |
+| MEDIUM | S132-6 | CORRIGE | `d73b2d0a2` | l indicateur ecarte les propositions deja tranchees (`schonEntschieden`) de `frei`, `potenzialKm` et `vorschlaege`. |
+| MEDIUM | S133-3 | CORRIGE | `d73b2d0a2` | `if (!weg.length && !ohnePlatz.length) continue;` — un cas sans rien a montrer n entre plus au menu. |
+| MEDIUM | S136-1 | CORRIGE | `1c5d23f60` | un `verlassen` en `useRef` : apres Abbrechen, `tuSpeichern` ne touche plus l ecran, et l horloge d attente meurt dans un `finally`. |
+| MEDIUM | S136-7 | CORRIGE | `1c5d23f60` | `zahl` distingue le point MILLIER du point DECIMAL : « 1.234,56 » vaut 1234,56. |
+| MEDIUM | S137-2 | CORRIGE | `1c5d23f60` | la meme clef nomme l expiration : l etat « abgelaufen » ne se confond plus avec un etage. |
+| MEDIUM | S137-3 | CORRIGE | `1c5d23f60` | les clefs n entrent au cache qu APRES que `sendeAlle` a tenu. |
+| MEDIUM | S137-6 | CORRIGE | `1c5d23f60` | `monatsTage` + `einsatzTageImMonat` : un jour d affectation n est plus un mois entier, et le mois a sa vraie longueur. |
+| MEDIUM | S137-8 | CORRIGE | `1c5d23f60` | `zuordnungPeriodeFehler` refuse une remise ouverte qui commencerait AVANT une periode ouverte existante ; un `grund` la leve, comme le veut la regle §IV. |
+| MEDIUM | S138-2 | CORRIGE | `1c5d23f60` | `panneStatusSetzen` demande le droit en parametre, comme ses trois voisines. |
+| MEDIUM | S138-3 | CORRIGE | `1c5d23f60` | `leer()` : une estimation vide ne part plus a la Leitung comme un zero. |
+| MEDIUM | S138-6 | CORRIGE | `1c5d23f60` | `monatsWache` lit aussi la date ANCIENNE : un Ereignis ou une ligne de cout d un mois arrete ne se corrige ni ne sort plus. |
+| MEDIUM | S146-1 | CORRIGE | `34ab96261` | `umwegStatusOhne` redecale les verdicts d adresse quand un detour est retire : un « unbekannt » ne se pose plus sur une autre adresse. |
+| MEDIUM | S146-5 | CORRIGE | `34ab96261` | une demande multi-Baustelle sans aucune case cochee est refusee avec son mot. |
+| MEDIUM | S146-6 | CORRIGE | `34ab96261` | `pruefungVon` rend null si les listes ne sont pas des listes : plus de jet sur une forme inattendue. |
+| MEDIUM | S147-1 | CORRIGE | `34ab96261` | `belegPruefen` demande le droit (ecran ET depot) et refuse un montant qui n est pas un nombre. |
+| MEDIUM | S148-3 | CORRIGE | `34ab96261` | un compteur de course : seule la derniere lecture OCR lancee a le droit d ecrire (formulaire « nachreichen »). |
+| MEDIUM | S148-7 | CORRIGE | `34ab96261` | meme compteur de course sur le formulaire « einreichen » : une lecture perimee ne part plus avec le Beleg. |
+| MEDIUM | S149-2 | CORRIGE | `34ab96261` | ajustement d etat au rendu : changer de semaine change l ancre du recap (pas un `useEffect` — la maison l interdit ici). |
+| MEDIUM | S150-5 | CORRIGE | `34ab96261` | `useFahrzeuge` rend `fehler`, et le hook de la semaine le propage. |
+| MEDIUM | S151-1 | CORRIGE | `34ab96261` | un plein SANS compteur ne jette plus son argent : son montant rejoint l intervalle qui le ferme, et ce qui ne se compte pas est dit « verworfen ». |
+| MEDIUM | S151-4 | CORRIGE | `34ab96261` | une DATE n est plus lue comme un montant par l OCR. |
+| MEDIUM | S151-5 | CORRIGE | `34ab96261` | « 1.234,56 » n est plus lu « 234,56 » : la borne de 500 EUR du Q27 reprend son sens. |
+| MEDIUM | S152-5 | CORRIGE | `34ab96261` | `rueckzahlungAnfordern` et `rueckzahlungErledigen` demandent le droit, comme `annehmen`. |
+| MEDIUM | S152-8 | CORRIGE | `34ab96261` | `...anfrage` passe AVANT `id`/`status`/`createdAt` : une demande ne nait plus acceptee, ni dans le mois de son choix. |
+| MEDIUM | S153-2 | CORRIGE | `34ab96261` | la sortie de corbeille a une garde de mois, un objet (plus de `{ok:true}` sur un id inconnu) et un Verlauf qui lit les champs portes. |
+| MEDIUM | S153-3 | CORRIGE | `34ab96261` | une date ALLEMANDE ne fait plus taire la garde du retour (`monatAus` au lieu de `slice(0,7)`). |
+| LOW | S131-6 | CORRIGE | `93e2106c9` | le compte de l en-tete inclut `erkannt.length` : le titre ne promet plus moins qu il montre. |
+| LOW | S132-2 | CORRIGE | `93e2106c9` | `Promise.allSettled` remplace la boucle qui s arretait au premier refus ; ce qui n a pas pu partir est compte et dit en un seul toast. |
+| LOW | S132-5 | CORRIGE | `93e2106c9` | `statusSetzen` passe AVANT `fgProblemRepository.melden` : on ne signale pas un probleme sur un etat qui n a pas ete pose. |
+| LOW | S132-7 | CORRIGE | `93e2106c9` | la presence se juge sur l id ET le nom (`daIds` + `istDa`) : un trou n est pas une absence. |
+| LOW | S132-8 | CORRIGE | `93e2106c9` | les deux fusions tournent jusqu au point fixe, avec liaison simple : plus de grappe decidee par son seul premier element. |
+| LOW | S133-4 | CORRIGE | `93e2106c9` | `statusSetzen` refuse de ressusciter un refus : une proposition rejetee revient par « Ablehnung aufheben », avec motif. |
+| LOW | S133-5 | CORRIGE | `93e2106c9` | `mitfahrtAbsagen` verifie l appartenance : on ne decommande que pour quelqu un qui part vraiment. |
+| LOW | S133-6 | CORRIGE | `d73b2d0a2` | `stornoKaskade` ecarte les Fahrten d un mois ferme — elle saute, elle ne jette pas : c est un geste best-effort. |
+| LOW | S133-7 | CORRIGE | `d73b2d0a2` | `_fahrgemeinschaften.aendern` garde aussi la date NEUVE : une FG ne se deplace plus DANS un mois ferme. |
+| LOW | S134-1 | CORRIGE | `b7ca99a58` | l id de l octet du Fahrzeugpostfach est garde tant que l envoi n a pas abouti : un second essai reecrit le meme octet au lieu d en abandonner un derriere lui. |
+| LOW | S134-2 | CORRIGE | `b7ca99a58` | les DEUX `oeffnen` sont gardes — et les deux AUTRES lecteurs d octet du meme ecran, trouves en chemin (`anhangOeffnen`, `rechnungOeffnen`), aussi. |
+| LOW | S134-3 | CORRIGE | `b7ca99a58` | `fahrzeugDokumentLoeschen` dit son refus : le document ne reste plus en place en silence. |
+| LOW | S134-7 | **REJETE** | `b7ca99a58` | Le defaut demande de renommer `data-label` en `data-lbl` sur les cellules de WartungTab, au motif que seule `td[data-lbl]:before` porte un `content`. PREUVE DU CONTRAIRE, trois pieces : (1) `src/styles.js` l.5286 pose `.tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label)}` — regle posee PLUS BAS que celle que le releve cite (l.5207), donc gagnante ; (2) le banc de la maison `src/modules/fuhrpark/__tests__/agenten-responsive-fahrten.test.jsx` l.141 EXIGE `data-label=` sur chaque cellule d un tableau-carte ; (3) le meme banc l.305 epingle la regle CSS sur `data-label`. Appliquer le correctif demande rendrait ce banc ROUGE. Les cellules gardent donc `data-label`. Clause de preuve : S134-S136-fuhrpark-low.test.js ⑦. |
+| LOW | S135-1 | CORRIGE | `b7ca99a58` | les trois destructeurs (Ereignis, Versicherung, Kfz-Kosten) nomment leur refus. |
+| LOW | S135-2 | CORRIGE | `b7ca99a58` | `setForm(prev => …)` : ce qui est tape pendant le depot du fichier n est plus ecrase. |
+| LOW | S135-4 | CORRIGE | `b7ca99a58` | « Kosten schatzen » lit le montant AVANT la porte et refuse NaN comme le vide (phrase existante de `i18n.js`). |
+| LOW | S136-2 | CORRIGE | `b7ca99a58` | le toast du formulaire vehicule porte la meme phrase de repli que le champ : plus de toast vide, plus de jet dans le catch. |
+| LOW | S136-3 | CORRIGE | `b7ca99a58` | le mois est calcule hors du `useMemo` et compte dans ses dependances. |
+| LOW | S136-8 | CORRIGE | `1c5d23f60` | `if (!fp.fahrzeuge) return;` — la sentinelle ne lit plus une flotte absente. |
+| LOW | S137-1 | CORRIGE | `1c5d23f60` | la clef de la cloche TUV porte la date et l etage : un TUV change replace l avis au lieu d en empiler un second. |
+| LOW | S137-7 | CORRIGE | `1c5d23f60` | les CINQ lecteurs de jour du module passent par `tageBisBerlin` — le jour est celui de Berlin, NOMME (voir la section « fuseau » plus bas). |
+| LOW | S138-4 | CORRIGE | `1c5d23f60` | la cloche de Zuordnung part APRES `sSet` : on n apprend plus un changement qui n a pas eu lieu. |
+| LOW | S138-7 | CORRIGE | `1c5d23f60` | le droit passe devant la garde du mois : un appelant sans droit n apprend plus qu un mois est ferme. |
+| LOW | S145-1 | CORRIGE | `24043c70c` | `DateiLink` a un `catch` : un refus de lecture debloque la decision au lieu de la geler derriere « Beleg zuerst oeffnen ». |
+| LOW | S145-2 | CORRIGE | `24043c70c` | la Schicht du jour se relit a chaque rendu : plus celle de la veille apres minuit. |
+| LOW | S145-3 | CORRIGE | `24043c70c` | la marque du refus TUEV vit dans le brouillon (localStorage) : « une fois par vehicule et par date » survit au remontage et au F5. |
+| LOW | S145-5 | CORRIGE | `24043c70c` | une Schicht ABSENTE du plan renvoie au choix, en le DISANT — elle ne passe plus la porte du Bloc 17. |
+| LOW | S145-8 | CORRIGE | `24043c70c` | les ids des documents derivent de la clef du brouillon : un second essai reecrit les memes octets. |
+| LOW | S146-2 | CORRIGE | `24043c70c` | le brouillon est relu quand l identite arrive : il ne s ecrit plus sous la clef « ? » puis par-dessus celui de l homme. |
+| LOW | S146-3 | CORRIGE | `24043c70c` | le cache des relances note ce qui est VRAIMENT parti : un envoi echoue repart. |
+| LOW | S146-7 | CORRIGE | `34ab96261` | le mois et le jour de la prevision sont ceux de Berlin (`berlinTag`), et la longueur du mois est la vraie. |
+| LOW | S146-8 | CORRIGE | `24043c70c` | la clef de la carte porte le statut et le montant libere : le formulaire de revision s ouvre sur la decision, plus sur le premier montage. |
+| LOW | S147-2 | CORRIGE | `34ab96261` | `darfVerlust` suit `darfRevidieren` : une seule autorite pour la perte de justificatif. |
+| LOW | S147-3 | CORRIGE | `34ab96261` | les deux commandes d argent des soldes sont derriere `darfRevidieren` et un `lohnBusy` par personne. |
+| LOW | S147-5 | CORRIGE | `24043c70c` | un seul predicat (`darfFehlendesGeldBuchen`) pour l ecran et la porte : la surcharge SCHREIBRECHTE est lue, et sans elle le Wortlaut 34 tient mot pour mot. |
+| LOW | S147-7 | CORRIGE | `24043c70c` | la trace porte l homme COURANT : `r.bearbeiter` n existe pas sur une Rueckzahlung (le champ est `wer`). |
+| LOW | S147-8 | CORRIGE | `24043c70c` | un `busy` desarme anfordern et erledigen pendant l envoi, et retombe dans un `finally`. |
+| LOW | S148-5 | CORRIGE | `24043c70c` | les ids des tickets sont gardes tant que l envoi n a pas abouti (« nachreichen »). |
+| LOW | S148-6 | CORRIGE | `24043c70c` | le `onClick` async est garde : une piece qui ne s ouvre pas le DIT. |
+| LOW | S149-1 | CORRIGE | `24043c70c` | les ids des tickets sont gardes tant que l envoi n a pas abouti (« einreichen »). |
+| LOW | S149-3 | CORRIGE | `24043c70c` | une marque de lecture par visiteur et par fil (localStorage) : le point rouge s eteint, et un fil deja lu ne se rouvre pas tout seul. |
+| LOW | S149-5 | CORRIGE | `24043c70c` | le jour entre dans la clef de requete de « ma semaine ». |
+| LOW | S149-6 | CORRIGE | `24043c70c` | les semaines sont lues de la plus RECENTE d abord, et une semaine illisible est sautee au lieu de rejeter toute la requete. |
+| LOW | S149-7 | CORRIGE | `24043c70c` | un REFUS se dit, et se dit AVANT l absence : l ecran n affirme plus « Keine Woche im Plan » quand il n a rien pu lire. |
+| LOW | S149-8 | CORRIGE | `24043c70c` | meme clef avec le jour, second site. |
+| LOW | S150-1 | CORRIGE | `24043c70c` | la semaine se choisit des que la liste arrive, selon la MEME regle que l initialisateur. |
+| LOW | S150-3 | CORRIGE | `24043c70c` | meme repli, second site du meme volet. |
+| LOW | S151-2 | CORRIGE | `8e413ac83` | `belegByTx` ecarte les Belege effaces : une piece supprimee ne retient plus sa demande hors du pot pauschal. |
+| LOW | S151-7 | CORRIGE | `8e413ac83` | le seuil est controle APRES l arrondi : 0,04 ne s ecrit plus en 0, que le lecteur rendrait en 20 % standard. |
+| LOW | S151-8 | CORRIGE | `8e413ac83` | le Verlauf lit `betragVorschlag` — le champ que l Anfrage porte vraiment (acceptation ET refus). |
+| LOW | S152-1 | CORRIGE | `8e413ac83` | la trace du Belegverlust lit `name` a defaut de `maName` : elle nomme l homme. |
+| LOW | S152-2 | CORRIGE | `34ab96261` | `belegPruefen` refuse un montant final qui n est pas un nombre. |
+| LOW | S152-3 | CORRIGE | `34ab96261` | un `anfrageId` inconnu ne saute plus la garde du mois : la porte le dit. |
+| LOW | S152-4 | CORRIGE | `8e413ac83` | les huit replis de gardes de mois passent par `monatAus`, qui nomme Berlin. |
+| LOW | S152-6 | CORRIGE | `34ab96261` | `belegPruefen` et `aufrechnungFreischalten` appellent le KV AVANT la RPC : la verite d abord. |
+| LOW | S152-7 | CORRIGE | `8e413ac83` | `monatAus` relit un INSTANT au jour de Berlin : un depot du 30.09 a 22:30 UTC appartient a octobre. |
+| LOW | S153-5 | CORRIGE | `8e413ac83` | `gleicheMa` : quand les deux cotes portent un id, c est l id qui tranche ; le nom ne sert que la ou il est seul. |
+| ANNEXE | R1-26 | CORRIGE | `8e413ac83` | `fahrzeug_id` ne lit plus le seul champ que rien n ecrit. Quand l id du vehicule EST un uuid, il part ; sinon la maison DIT ce qu elle n a pas pu envoyer. CORRECTION PARTIELLE ASSUMEE, motif en clair plus bas. |
+| ANNEXE | R1-27 | CORRIGE | `1c5d23f60` | la cloche en double de `panneMelden` est retiree : une file par cle, un seul ecrivain par evenement. |
+---
+
+## Les trois defauts de la partie C reroutes par la coordination
+
+Ils ne sont pas dans mon fichier de lot : le classeur prefixait « src/ » et
+ils sont tombes dans le lot fourre-tout L14. La coordination me les a
+renvoyes. **Les trois etaient deja faits** — ils etaient decrits dans mon
+brief de depart sous forme de consignes, et mon premier paquet de
+fahrgemeinschaft s intitule « le mois cloture tient les deux dates, le second
+clic rend son acte ». Je n y ai pas retouche ; ils sont nommes ici, comme
+demande, parce qu un defaut repare mais absent du rapport compte comme non
+fait au moment de la fusion.
+
+| Id | Ou | Verdict | Commit |
+|---|---|---|---|
+| **JOSAN-V2-L07** (P1) | `src/modules/fahrgemeinschaft/repository.js` · `durchgefuehrtSetzen` | **CORRIGE** — `await monatSperrePruefen(fg.datum, …)` : les economies d un mois deja paye ne changent plus. La garde nomme les deux sens (« Als durchgefuhrt markieren » / « Durchfuhrung zurucknehmen »). | `d73b2d0a2` |
+| **JOSAN-V2-L08** (P1) | `src/modules/fahrgemeinschaft/repository.js` · `_fahrten.aendern` | **CORRIGE** — la garde porte aussi `patch.datum` : une Fahrt ne se deplace plus DANS un mois cloture. La meme garde a ete posee sur `_fahrgemeinschaften.aendern` (c est le S133-7 de mon lot) : les deux surfaces, pas une. | `d73b2d0a2` |
+| **JOSAN-V2-L12** (P2) | `src/modules/fahrgemeinschaft/repository.js` · `bestaetigen` | **CORRIGE** — la recherche de la FG deja confirmee (par `quelleVorschlagId`) passe AVANT `pruefeKollision` : le second clic rend la confirmation deja posee. Une operation idempotente rend son acte, elle ne crie pas. | `d73b2d0a2` |
+
+Clauses : `src/__tests__/bugs947/l07/S133-7-mois-cloture.test.js` (12 clauses,
+6 rouges avant) — elle couvre les deux dates sur les deux `aendern`, la garde
+de `durchgefuehrtSetzen`, l idempotence de `bestaetigen` (« zweit.id ===
+erst.id » ET « un seul equipage »), et le `stornoKaskade` silencieux.
+
+---
+
+## LE FUSEAU — ce qui a ete mesure, et LA RACINE QUI VOUS REVIENT
+
+C est le theme central de la campagne, et le piege que la coordination m a
+nomme : **un correctif qui n est juste que parce que la machine est a Berlin
+n est pas un correctif.** J ai donc mesure sur TROIS fuseaux, de part et
+d autre de Greenwich, et sur la base INTACTE (`origin/bugs947/base`, dans un
+arbre de travail separe).
+
+### Mesure sur la base intacte, mes trois modules
+
+| Fuseau | Clauses | Rouges |
+|---|---|---|
+| `Europe/Berlin` | 1711 | **0** |
+| `UTC` | 1711 | **0** |
+| `America/Los_Angeles` | 1711 | **34** |
+
+Ces 34 ne sont pas des bancs fragiles. Un banc fragile verdit sous Berlin et
+rougit ailleurs sans que le code soit en cause ; ici le code rend un resultat
+**FAUX** sous un autre fuseau, parce qu il lit l horloge de la machine au lieu
+de nommer Europe/Berlin. Deux chiffres mesures, pour qu on n ait pas a me
+croire :
+
+- `periodenKey("2026-07-01", "monat")` rendait **`2026-06`**. Le Bericht du
+  mois de juillet ne trouvait plus une seule Fahrt de juillet.
+- `periodenKey("2026-07-13", "woche")` rendait **`2026-W28`** : le lundi
+  devenait le dimanche d avant, donc la semaine PRECEDENTE, et tout le volet
+  « besondere Fahrten » de la semaine se vidait.
+
+### Mesure sur cette branche
+
+**1890 clauses, 0 rouge, sous les trois fuseaux.** Les 34 sont corrigees,
+aucune n a ete silencee, et aucune nouvelle n a ete introduite (verification
+des deux cotes, fuseau par fuseau, avant et apres chaque paquet).
+
+### LA RACINE EST HORS DE MON PERIMETRE — A ROUTER
+
+```
+src/lib/dates.js, ligne 15
+export function isoDay(d){return d instanceof Date&&!isNaN(d)
+  ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`
+  : "";}
+```
+
+`getFullYear` / `getMonth` / `getDate` lisent l horloge **du poste**. Un jour
+du plan est stocke a minuit UTC : a l ouest de Greenwich il se relit comme la
+**VEILLE**. Mesure :
+
+| Fuseau | `isoDay(dayDate("2026-08-31", 0))` |
+|---|---|
+| `Europe/Berlin` | `2026-08-31` |
+| `UTC` | `2026-08-31` |
+| `America/Los_Angeles` | **`2026-08-30`** |
+
+**Le correctif est d un seul mot : `isoDay` doit rendre `berlinTag(d)`, que le
+meme fichier exporte deja** (`src/lib/dates.js` l.199, via `Intl` avec
+`timeZone: "Europe/Berlin"`). Je n y ai pas touche — `src/lib/dates.js` n est
+pas dans mon perimetre, et la consigne 3 est explicite. **Mais c est la racine
+commune de tous les « defauts de fuseau » de cette campagne**, et elle est lue
+par tous les lots : rien que dans mes trois modules j ai compte **25 appels**
+d `isoDay`. Si chaque lot contourne chez lui, la maison finit avec seize
+contournements et la racine intacte. Un seul mot chez vous vaut mieux.
+
+En attendant, **mes trois modules nomment leur fuseau** : c est ce qui rend
+vert, sous les trois fuseaux, le banc `w416-verbrauch-schaetzung` (« le depart
+suit le lit du soir ») — qui etait **ROUGE SUR LA BASE** — et les cinq clauses
+de `agenten-bauE-kachel-beleg-fehlt`. Quand la racine sera reparee, ces
+lectures continueront de marcher a l identique : `berlinTag` est exactement ce
+que `isoDay` doit devenir.
+
+### Ce que j ai change pour le fuseau, dans mon perimetre
+
+| Fichier | Ce qui est nomme |
+|---|---|
+| `kraftstoff/logic.js` · `periodenKey` | le jour de Berlin une fois (`berlinTag`), les quatre periodes en decoulent, la semaine ISO calculee en UTC. `kwJahr` a disparu avec les accesseurs locaux : l annee ISO est celle du jeudi, et ce jeudi la porte. |
+| `kraftstoff/logic.js` · `monatAus` | un INSTANT (forme avec heure) est relu au jour de Berlin ; un jour ECRIT EN CLAIR n a pas de fuseau et ne se deplace pas. |
+| `kraftstoff/verbrauchSchaetzung.js` | 4 lectures de jour (`schichtDesTages`, `planFahrten`, `tagDerAnfrage`, `wochenTage`). |
+| `kraftstoff/components/MitAutoRecap.jsx` | 3 lectures de jour. |
+| `kraftstoff/components/LeitstandAnfragen.jsx` | le mois et le jour de la prevision (S146-7, deja au paquet `34ab96261`). |
+| `fuhrpark/logic.js` | `tageBisBerlin` remplace `tagAnfang`, et les CINQ lecteurs y passent : `tuevInfo`, `tuevWartungInfo`, `ereignisZeitlage`, `tuevMeldungStufen`, `fuehrerscheinStatus`. Les deux derniers coupaient la fin du jour SUR LE POSTE (`+ "T23:59:59"`). |
+| `fahrgemeinschaft/` | `logic.js` (3), `menue.js` (1), `repository.js` (1), `FahrgemeinschaftBereich.jsx` (2). |
+
+**Mon premier correctif de S137-7 etait a moitie juste, et je le dis.** Il
+lisait « une date nue est un JOUR » — ce qui etait le defaut a reparer — mais
+il le lisait en heure LOCALE. Sous Los Angeles, un TUV echu de la veille se
+lisait « dringend » au lieu de « abgelaufen ». C est exactement le piege que
+la coordination m avait nomme, et je suis tombe dedans au premier tour. Le
+paquet `0f6f5dafb` le corrige et mes propres clauses ont ete durcies en
+consequence.
+
+---
+
+## Les bancs existants que j ai corriges — NEUF, aucun affaibli
+
+La regle que j ai suivie est celle que la coordination a validee sur mon
+`agenten-axe-r14` : **on corrige la FORME, on garde ou on renforce
+l INTENTION, et le motif s ecrit sur place, dans le banc.** Jamais un seuil
+baisse, jamais une clause retiree.
+
+| Banc | Ce qui a change | Pourquoi ce n est pas un affaiblissement |
+|---|---|---|
+| `fahrgemeinschaft/__tests__/agenten-axe-r14-a3-a5-a6-a7-leben-raender.test.js` | la clause du double `bestaetigen` attend `zweit.id === erst.id` au lieu d une Kollision | elle garde « un seul equipage » ET exige en plus l egalite des identites : une operation idempotente doit rendre SON acte. **Clause validee par la coordination comme le modele a suivre.** |
+| `fuhrpark/__tests__/agenten-konf2-S45-die-letzte-tuer-des-rueckwegs.test.js` | compte de portes gardees **monte** 18 → 19 | le texte de la clause dit lui-meme qu il faut le monter a la main quand une porte s ajoute, jamais l adoucir. J ai ajoute une porte (S138-2). |
+| `fuhrpark/__tests__/agenten-r12-tuev-stufen.test.js` | la clause ⑨ vise la nouvelle clef deterministe | elle ajoute une clause : aucun hasard, aucune horloge dans la clef. |
+| `fuhrpark/__tests__/lot-g-455-die-effizienz-in-der-fahrzeugliste.test.jsx` | octobre compte 31 jours, plus 30 | la clause mesurait un mois de 30 jours en octobre : c etait la fixture qui etait fausse, pas la promesse. |
+| `fuhrpark/__tests__/repository.test.js` et `.../agenten-r12-periode-spur.test.js` | deux fixtures de remise utilisent le jour courant | elles posaient une date ANTERIEURE a l instant que `zuordnen` estampille, ce que la nouvelle regle §IV de S137-8 refuse a juste titre. |
+| `fuhrpark/__tests__/agenten-konf2-S46-der-weg-hinaus-aus-der-stille.test.js` | la regex d Abbrechen accepte `verlassenUndSchliessen` | la promesse (« on peut sortir ») est intacte ; seul le nom du gestionnaire a change (S136-1). |
+| `kraftstoff/__tests__/n139-mehrere-belege-je-anfrage.test.js` | la clause ⑧ vise la nouvelle boucle de depot | elle exige toujours que CHAQUE document soit depose et que la liste complete voyage, et exige **en plus** que l identifiant soit REJOUABLE (S145-8). |
+| `kraftstoff/__tests__/agenten-r15-monatsschnitt.test.js` | la clause KETTE vise la coupe de Berlin, plus la coupe « locale » | elle garde tout : une seule coupe, la meme pour les deux surfaces, jamais sur le texte UTC. Elle exige **en plus** qu aucun accesseur de l horloge locale ne subsiste dans `periodenKey`. |
+| `fuhrpark/__tests__/agenten-axe-r15...`, `agenten-axe-r12-a1-a15`, `agenten-axe-r12-a5-a6`, `agenten-szenario-s44`, `fahrgemeinschaft/__tests__/smart-s5`, `kraftstoff/__tests__/agenten-phase2-...-11-tuev-an-der-tuer` | la FIXTURE nomme Berlin (`berlinTag`, ou un decalage `+02:00` sur l instant) | **les six avaient la meme faiblesse** : elles construisaient « aujourd hui », « le soir du 31 » ou « le jour J » avec les accesseurs LOCAUX. Tant que le code lisait aussi l heure locale, les deux erreurs s annulaient. Le code nommant Berlin, la fixture doit le nommer. La promesse mesuree ne bouge pas d un mot — elle vaut maintenant sous **n importe quel** fuseau, ce qui est PLUS exigeant qu avant. |
+
+**Un banc que je n ai PAS touche, exprès :** `agenten-bauE-kachel-beleg-fehlt`
+et `w416-verbrauch-schaetzung`. Ils accusaient `isoDay` ; j ai repare le code
+de mon module, pas la mesure. Ils sont verts parce que le code est juste, pas
+parce que la clause a ete adoucie.
+
+---
+
+## Trouve en chemin — hors du fichier de lot
+
+Quatre choses que l audit ne nomme pas et que j ai reparees, parce qu elles
+etaient dans mon perimetre et de la meme famille que ce qu on me demandait.
+
+| Nom que je leur donne | Ou | Quoi | Commit |
+|---|---|---|---|
+| **L07-MOIS-2** | `fahrgemeinschaft/repository.js` · `durchgefuehrtSetzen` | (= le JOSAN-V2-L07 que la coordination m a renvoye ensuite) aucune garde de mois : les economies d un mois deja paye changeaient | `d73b2d0a2` |
+| **L07-MOIS-1** | `fahrgemeinschaft/repository.js` · `_fahrten.aendern` | (= JOSAN-V2-L08) seule l ANCIENNE date etait gardee | `d73b2d0a2` |
+| **L07-IDEM-1** | `fahrgemeinschaft/repository.js` · `bestaetigen` | (= JOSAN-V2-L12) la Kollision avant l idempotence | `d73b2d0a2` |
+| **S134-2 (etendu)** | `fuhrpark/components/FuhrparkBereich.jsx` | l audit nomme DEUX lecteurs d octet nus ; il y en avait **quatre** dans le meme ecran (`anhangOeffnen`, `rechnungOeffnen`). Les quatre sont gardes, et une clause verifie qu il n en reste aucun. | `b7ca99a58` |
+
+---
+
+## A ROUTER — ce qui sort de mon perimetre
+
+| Fichier | Ce qu il faut y faire | Pourquoi je ne l ai pas fait |
+|---|---|---|
+| **`src/lib/dates.js` l.15 · `isoDay`** | rendre `berlinTag(d)` | hors perimetre. **C est la racine du fuseau pour toute l application** — voir la section « fuseau » ci-dessus, avec la mesure. Priorite : c est un seul mot et il repare 25 appels rien que chez moi. |
+| **`src/i18n.js`** | **UNE** phrase neuve a traduire ×6 : `"Daten konnten nicht geladen werden."` | les clefs d i18n sont au lot L02 (consigne de CONSIGNES.md). La phrase s affiche correctement en allemand sans entree (`tt()` rend la chaine telle quelle) ; les cinq autres langues retombent sur l allemand jusqu a la traduction. Elle sert le S149-7 (« un refus se dit, il ne se deguise pas en absence »). Toutes mes autres phrases reutilisent un libelle existant — notamment `"Bitte Betrag angeben."` pour S135-4 et `"Diese Schicht ist nicht mehr im Plan — bitte neu wählen."`, cette derniere composee de mots deja presents. |
+| `src/legacy/App.jsx` l.15185 | `isoDay(revDate(week.monday))` — **meme racine de fuseau**, un appelant de plus | seul L01 y ecrit (consigne de CONSIGNES.md). Je l ai lu pour comprendre le montage de `MitAutoRecap` : il le monte **sans `key`**, ce qui est la cause exacte du S149-2 que j ai repare dans le composant. Le correctif d `isoDay` dans `lib/dates.js` suffira a reparer cette ligne aussi, sans y toucher. |
+
+**Table de correspondance v1 ↔ uuid des vehicules (R1-26) :** elle n existe
+pas dans ce depot. `fuhrparkRepository.liste()` ne rend aucun uuid, et les
+fiches de vehicules portent des ids v1 (« fz-caddy »). J ai donc fait ce qui
+pouvait l etre dans mon perimetre : quand l id EST deja un uuid il part, et
+quand il ne l est pas **la maison DIT ce qu elle n a pas pu envoyer** — meme
+patron que `rpcBeleg` pour `transaktion_uuid` et que `fuhrpark/repository.js`
+l.1590 pour la Zuordnung. Le champ ne part plus TOUJOURS vide, et le silence
+s arrete. **La correspondance arrive avec la bascule tables** : c est la meme
+attente que pour `schicht_id`, deux lignes plus bas dans le meme payload.
+Rien a router de ma part, mais la limite est assumee et ecrite, pas cachee.
+
+---
+
+## Ce que mes clauses mesurent, et ce qu elles ne peuvent pas mesurer
+
+L environnement de test de cette maison est **`node`** (`vite.config.js`) :
+pas de DOM, pas de jsdom. Un grand nombre des defauts LOW de ce lot vivent
+dans le **rendu d un composant React**. Pour ceux-la, mes clauses lisent la
+**SOURCE** — c est l idiome de la maison elle-meme
+(`agenten-datumfeld.test.jsx`, `agenten-responsive-fahrten.test.jsx`,
+`agenten-konf2-S45...`). Je le dis ici sans le maquiller : **une assertion de
+source prouve que le geste est ecrit, pas qu il se produit a l ecran.**
+
+Ce qui peut etre rejoue pour de vrai l est, et c est la majorite de ce qui
+compte : toutes les gardes de mois, tous les controles de droit, l idempotence
+de `bestaetigen`, la cloche unique de `panneMelden`, la lecture des nombres
+allemands, l OCR, la consommation plein-a-plein, `periodenKey` sous trois
+fuseaux, `gleicheMa`, `pauschalKraftstoff`, le seuil de consommation,
+`darfFehlendesGeldBuchen` **et la porte du depot qui le cite**, les cinq
+lecteurs de jour du fuhrpark en valeurs absolues, et le trieur de semaines de
+`VerbrauchMeineWoche` (extrait de la source et rejoue).
+
+Pour deux cas j ai rejoue l EXPRESSION exacte prise dans la source, faute de
+pouvoir rendre le composant : la garde de S135-4 (avec le `zahl` de cet ecran,
+ce qui prouve que `NaN` et `null` passaient) et le decalage des verdicts
+d adresse de S146-1.
+
+---
+
+## Les interdits
+
+Respectes, sans exception : **aucun deploiement**, aucun `wrangler`, aucun
+`npm run test:db`, aucun script qui ecrit ou remet a zero, **aucun plafond ni
+seuil de banc monte** (le seul compte qui monte, 18 → 19 portes gardees, est
+celui que la clause elle-meme ordonne de monter a la main quand une porte
+s ajoute), aucune fusion dans `v2-socle`, aucun `push --force`, **aucune PR
+ouverte**. La base de production n a pas ete touchee. Messages de commit en
+ASCII sans accents, chacun fini par la ligne `Co-Authored-By`.
+
+Rien d autre n a ete ecrit dans `docs/AUTOPILOT/BUGS-947/` que ce fichier.
+
+## Verification des noms neufs (piege relaye par la coordination)
+
+Avant d exporter quoi que ce soit, j ai cherche le nom dans tout le depot. Mes
+trois exports neufs — `darfFehlendesGeldBuchen` (kraftstoff/logic.js),
+`monatsTage` et `einsatzTageImMonat` (fuhrpark/effizienz.js) — **n existent
+nulle part ailleurs**. Deux locaux non exportes portent un nom deja pris
+ailleurs, sans collision possible : `UUID_RE` (aussi `const` local dans
+`notifications/notifyForm.js`, meme expression) et `tageBisBerlin` /
+`nachKw` / `gelesenLesen` / `gelesenSchreiben` / `umwegStatusOhne`, tous
+locaux a leur fichier. Et je suis bien un appelant de `schichtLage` :
+`kraftstoff/repository.js` l.420 fait `const lage = await schichtLage(id)` —
+c est l asynchrone de `data/schichtTor.js`, correctement attendu. Rien a
+reparer de ce cote.
+
+L autre piege (un argument qui tombe en silence dans une facade) s est
+presente une fois : `vorschussFehlend` prend desormais `schreibRechte`. Sa
+facade est `({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)`
+dans `hooks.js` — le champ voyage dans `a`, donc il arrive. Verifie avant de
+pousser : 746 bancs kraftstoff verts.
+
+## Un mot sur une porte que je n ai PAS ouverte
+
+S147-5 demandait de faire lire la surcharge `SCHREIBRECHTE` par la porte
+`vorschussFehlend`. Je l ai fait — **mais sans elargir la porte par defaut.**
+La liste STANDARD du domaine `kraftstoff` est
+`["master", "chefin", "kraftstoff"]`, alors que la porte etait ecrite
+`rolle === "kraftstoff" || rolle === "master"`, et le fichier porte en clair
+la raison : **Wortlaut 34, « seul le Tank-Manager tranche »**. Brancher
+`darfSchreiben` tel quel aurait donne a la Geschaftsfuhrung le droit de bucher
+un « fehlendes Geld » — ce n est pas a un releve d audit LOW d ouvrir cette
+porte-la. Donc : **sans surcharge, rien ne change** ; avec une surcharge qui
+NOMME des roles, la decision ecrite de l entreprise est suivie. Et l ecran
+cite le MEME predicat que la porte, pour ne jamais montrer un bouton qui
+refusera ni cacher une porte que la maison a ouverte.
+
+## Aucun blocage
+
+Rien n est reste en suspens, rien n attend une decision pour etre fini. La
+seule chose que je n ai pas pu faire est **repondre a la coordination par
+message** : cette session en nuage n a pas le droit d ecrire a une autre
+session (« this cloud session cannot message other sessions yet »). Tout ce
+que j aurais envoye est dans ce rapport — en particulier la racine
+`src/lib/dates.js#isoDay`, qui est le point le plus utile de tout ce document
+pour les quinze autres lots.

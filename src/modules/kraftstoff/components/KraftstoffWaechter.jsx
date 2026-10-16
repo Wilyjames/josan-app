@@ -46,16 +46,21 @@ export default function KraftstoffWaechter({ aktiv = true }) {
     // Le cache de SESSION : ce que cet onglet a déjà posé ne se repose pas.
     // 24.09.2026 · n°453 — il ne juge plus que l'IDENTIFIANT, seul porteur de
     // l'étage, donc seul fait dont le changement doit réveiller la cloche.
-    const lot = meldungen.filter((m) => {
-      if (gesendet.current.has(m.id)) return false;
-      gesendet.current.add(m.id);
-      return true;
-    });
+    // BUGS-947 S146-3 — LE CACHE SE REMPLISSAIT AVANT L ENVOI. L id entrait
+    // dans `gesendet` au moment du TRI, et le `catch` plus bas ne fait que
+    // journaliser : un envoi echoue etait donc marque « deja pose », et cet
+    // onglet ne le reposait JAMAIS — la relance du Tankbeleg ne partait plus
+    // du tout tant que l onglet vivait. Le cache note ce qui est VRAIMENT
+    // parti, apres que la file l a accepte.
+    const lot = meldungen.filter((m) => !gesendet.current.has(m.id));
     // n°266 — SORTIE (§11.1) : le Beleg arrivé fait taire sa relance, et
     // l'étage franchi remplace le précédent au lieu de s'y ajouter (Wortlaut
     // §39 : pas de doublons). Le garde plus haut assure que la source existe.
     (async () => {
-      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      if (lot.length) {
+        await notificationsRepository.sendeAlle(lot);
+        for (const m of lot) gesendet.current.add(m.id);
+      }
       await notificationsRepository.raeumeAuf({ praefix: "ks-beleg-mahnung:",
         typen: ["tankbeleg_mahnung"], sollIds: soll });
     })().catch((e) => console.warn("[kraftstoff] Mahnungen", e));

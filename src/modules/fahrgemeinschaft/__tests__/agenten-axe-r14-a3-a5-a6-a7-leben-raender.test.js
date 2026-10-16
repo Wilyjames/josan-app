@@ -174,10 +174,19 @@ describe("R14 · A6 — le meme geste deux fois", () => {
   it("LA DOUBLE ACCEPTATION d'une proposition ne fabrique pas deux equipages", async () => {
     const [v] = await fgVorschlagRepository.speichern({ datum: TAG, baustelle: ZIEL,
       vorschlaege: [EQUIPAGE()] }, "EL");
-    await fahrgemeinschaftenRepository.bestaetigen({ ...v }, "EL");
-    // Le second clic (l'ecran n'a pas encore rafraichi) : refus nomme.
-    await expect(fahrgemeinschaftenRepository.bestaetigen({ ...v }, "EL"))
-      .rejects.toThrow(/Schon in einer bestätigten Fahrgemeinschaft/);
+    const erst = await fahrgemeinschaftenRepository.bestaetigen({ ...v }, "EL");
+    // BUGS-947 — LE SECOND CLIC REND SON ACTE, IL NE CRIE PAS. Cette clause
+    // attendait un refus nomme (« Schon in einer bestätigten
+    // Fahrgemeinschaft ») : c'etait la Kollision des regles 9/10 qui se
+    // declenchait, parce que l idempotence de `bestaetigen` vivait DERRIERE
+    // elle — et la piece que le premier clic venait de poser est justement une
+    // FG confirmee du meme jour avec le meme equipage. L'ecran montrait donc a
+    // l'homme une erreur de regle pour un geste qu'il avait deja reussi, et
+    // l'invitait a « d'abord s'y desinscrire ». L idempotence passe devant :
+    // le second clic rend la MEME piece. Ce que la clause garde, et qui est
+    // tout son objet, ne change pas : un seul equipage.
+    const zweit = await fahrgemeinschaftenRepository.bestaetigen({ ...v }, "EL");
+    expect(zweit.id).toBe(erst.id);
     expect(await fahrgemeinschaftenRepository.liste()).toHaveLength(1);
   });
 

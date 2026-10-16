@@ -20,19 +20,43 @@ export default function FuhrparkWaechter() {
   const gesendet = useRef(new Set());
 
   useEffect(() => {
-    if (!fp.fahrzeuge || !fp.fahrzeuge.length) return;
+    // ============================================================
+    //  BUGS-947 S136-8 — UNE FLOTTE VIDE RESTE UNE FLOTTE A RANGER. Le garde
+    //  d entree sortait aussi sur `![]` : quand le DERNIER vehicule etait
+    //  supprime, `raeumeAuf` ne tournait plus et les relances TÜV du disparu
+    //  restaient dans les cloches (son `loeschen` ne les retire pas non plus).
+    //  On ne sort donc que tant que la liste n est pas LUE.
+    // ============================================================
+    if (!fp.fahrzeuge) return;
     // On rassemble d'abord, on envoie ensuite EN UN LOT : avec vingt véhicules
     // à deux destinataires, la boucle relisait quarante fois la même liste.
     const lot = [];
     const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
+    const neueKeys = [];
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
       for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f)) {
-        const key = `fz-tuev:${f.id}:${stufe}`;
+        // ============================================================
+        //  BUGS-947 S137-2 / S137-1 — LA CLE DISAIT MOINS QUE LA CLOCHE.
+        //
+        //  S137-2 : une TÜV PERIMEE rend `stufe` 7 (le dernier etage,
+        //  logic.js#tuevMeldungStufen) — exactement la cle de l etage « moins
+        //  d une semaine » deja posee dans le cache. La version « TÜV ist
+        //  ABGELAUFEN », celle qui est critique, ne partait donc JAMAIS dans
+        //  une session qui avait deja vu passer l etage 7.
+        //
+        //  S137-1 : et la cle ne portait pas la DATE. Une TÜV repoussee puis
+        //  echue a nouveau dans la meme session — ou corrigee a une date plus
+        //  proche — ne donnait aucune cloche neuve.
+        //
+        //  La cle porte donc ce que la cloche dit : le vehicule, sa date, et
+        //  l etat (etage franchi, ou perime).
+        // ============================================================
+        const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
         const empfaenger = ["dispo:fuhrpark", "dispo:chefin"];
         for (const an of empfaenger) soll.push(`${key}:${an}`);
         if (gesendet.current.has(key)) continue;
-        gesendet.current.add(key);
+        neueKeys.push(key);
         const text = tage < 0
           ? `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV ist ABGELAUFEN (${f.tuevBis}).`
           : `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV läuft ${STUFE_TEXT[stufe]} ab (${f.tuevBis}).`;
@@ -57,6 +81,13 @@ export default function FuhrparkWaechter() {
     // garde ci-dessus), donc une famille absente du soll est vraiment réglée.
     (async () => {
       if (lot.length) await notificationsRepository.sendeAlle(lot);
+      // BUGS-947 S137-3 — LE CACHE NE RETIENT QUE CE QUI EST PARTI. Les cles
+      // etaient posees dans `gesendet` AVANT l envoi, et le `catch` ne faisait
+      // qu avertir la console : un envoi echoue n etait donc plus jamais
+      // retente de la session — la cloche la plus critique de ce module se
+      // perdait sur un reseau d une seconde. Elles n entrent qu apres le
+      // succes ; une prochaine passe de l effet reessaiera.
+      for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
     })().catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge]);

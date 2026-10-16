@@ -150,11 +150,18 @@ describe("S46/KONF2 · ① UNE ÉCRITURE SANS RÉPONSE NE REND JAMAIS LA MAIN", 
 //  ② L'ÉCRAN — LA SORTIE EXISTE, ET ELLE NE MENT PAS.
 // ============================================================
 describe("S46/KONF2 · ② PASSÉ LA FRIST, LA CARTE REND LA MAIN", () => {
+  // BUGS-947 S136-1 : la sortie passe desormais par `verlassenUndSchliessen`,
+  // qui LEVE LE DRAPEAU d abandon avant de fermer — sans quoi l ecriture qui
+  // revenait apres coup fermait le formulaire ALORS ouvert chez le parent. La
+  // clause garde exactement son objet : la sortie n est plus l otage de `busy`
+  // seul. Elle nomme donc la fermeture par ce que fait le geste, pas par un
+  // seul nom de fonction.
+  const FERMETURE = "(?:schliessen|verlassenUndSchliessen)";
   it("« Abbrechen » ne meurt plus avec `busy` seul — il revit dans le silence", () => {
     expect(BLOC_FORM, "« Abbrechen » est encore l'otage de `busy`")
-      .toMatch(/disabled=\{busy && !wartet\}[^>]*onClick=\{schliessen\}/);
+      .toMatch(new RegExp(`disabled=\\{busy && !wartet\\}[^>]*onClick=\\{${FERMETURE}\\}`));
     expect(BLOC_FORM, "l'ancien `disabled={busy}` est resté sur la sortie")
-      .not.toMatch(/disabled=\{busy\}[^>]*onClick=\{schliessen\}/);
+      .not.toMatch(new RegExp(`disabled=\\{busy\\}[^>]*onClick=\\{${FERMETURE}\\}`));
   });
 
   it("le bouton d'ENVOI, lui, reste mort pendant l'envoi — on n'écrit pas deux fois par-dessus", () => {
