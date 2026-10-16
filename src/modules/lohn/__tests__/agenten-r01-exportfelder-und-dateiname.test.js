@@ -60,7 +60,34 @@ describe("R01 · KETTE · le nom des fichiers de paie", () => {
   // mesure du gabarit litteral n'a plus d'objet — on mesure l'inverse.
   it("① la sixieme porte passe elle aussi par lohnDateiname", () => {
     expect(SRC).not.toContain("`Josan_Verlauf_${name}_${periode}.csv`");
-    expect(SRC).toContain('lohnDateiname(`Verlauf_${name}`, "monat", periodenKey(anker, periode))');
+    // ============================================================
+    //  16.10.2026 · BUGS-947 / L12 (S163-4) — LA MESURE SUIT LA CLÉ, PAS SON
+    //  TEXTE.
+    //
+    //  Cette clause citait l'appel mot pour mot, troisième argument compris :
+    //  `periodenKey(anker, periode)`. Or ce que la réparation du 02.09 avait
+    //  à tenir est écrit juste au-dessus d'elle — « la sixième porte passe
+    //  par lohnDateiname » — et la clause ② nomme le reste : le nom porte la
+    //  PÉRIODE, pas le MODE d'affichage, et deux mois du même homme sortent
+    //  sous deux noms distincts.
+    //
+    //  S163-4 a mesuré que `periodenKey(anker, periode)` était la période
+    //  ANCRÉE pendant que `csvVerlauf` écrit TOUTE la série : le fichier
+    //  portait le nom d'un seul mois et contenait douze rangées. La clé est
+    //  donc devenue `spanne`, la borne des rangées QUI PARTENT, avec
+    //  `periodenKey(anker, periode)` en repli quand il n'en part aucune.
+    //
+    //  LA PROMESSE EST TENUE, ET PLUS LARGEMENT : la porte des noms est
+    //  toujours la seule à nommer ce fichier, la clé est toujours une clé de
+    //  PÉRIODE (jamais `periode` nu), et le témoin du journal porte DÉSORMAIS
+    //  LA MÊME VARIABLE que le nom du fichier — ce que deux expressions
+    //  identiques ne garantissaient pas. C'est la clause ② qui le vérifie.
+    // ============================================================
+    expect(SRC).toContain('lohnDateiname(`Verlauf_${name}`, "monat", spanne)');
+    expect(SRC, "la clé reste une clé de période, en repli")
+      .toContain("periodenKey(anker, periode)");
+    expect(SRC, "et jamais le MODE d'affichage tout nu")
+      .not.toMatch(/lohnDateiname\(`Verlauf_\$\{name\}`, "monat", periode\)/);
     // Un seul endroit nomme les fichiers du Lohn — sinon la regle se reperd.
     // (La DEFINITION de ladeCsv n'est pas un appel : elle nomme son parametre
     // `name`, et l'inclure faisait echouer la mesure sans rien mesurer.)
@@ -77,7 +104,12 @@ describe("R01 · KETTE · le nom des fichiers de paie", () => {
   // comme le temoin voisin, et passe par la porte des noms qui nettoie. On
   // mesure donc le nom PRODUIT, pas le texte de la source.
   it("② deux mois du meme homme sortent sous deux noms distincts et propres", () => {
-    expect(SRC).toContain("zeitraum: periodenKey(anker, periode)");
+    // S163-4 : le témoin et le nom du fichier portent la MÊME variable — une
+    // seule clé pour les deux, donc ils ne peuvent plus diverger. Avant, deux
+    // expressions identiques pouvaient être modifiées séparément.
+    expect(SRC).toContain("zeitraum: spanne");
+    expect(SRC, "et la clé se fabrique une seule fois")
+      .toMatch(/const spanne = keys\.length/);
     const aout = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-08");
     const sept = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-09");
     expect(aout).not.toBe(sept);

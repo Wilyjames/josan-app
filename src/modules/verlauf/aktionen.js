@@ -807,6 +807,22 @@ export const AKTION_LABEL = {
   tausch_umgesetzt: "Tausch umgesetzt",
   transfer: "Material umgelagert",
   urlaub_jahreswechsel: "Urlaub — Jahreswechsel gebucht",
+  // 16.10.2026 · BUGS-947 / L12 (défaut 9 de L16, routé) — LE CODE QUI DIT
+  // QU'UNE ABSENCE N'A PAS MANGÉ DE CONGÉS PAYÉS.
+  //
+  //  Le formulaire d'absence offre quatre natures ; une seule touche le solde
+  //  des congés PAYÉS. `urlaubVerbuchen` ne les distinguait pas : trois jours
+  //  de Fortbildung prenaient trois jours de congés, en silence. La porte
+  //  écrit désormais la demande avec `tage: 0` et trace CE fait-là — sans
+  //  quoi le journal ne montrerait qu'un trou, et l'on ne saurait pas si la
+  //  porte a décidé de ne rien compter ou si elle a oublié de compter.
+  //
+  //  Il ne se replie sur AUCUN voisin : `urlaub_verbucht` dirait l'inverse de
+  //  ce qui s'est passé au solde, et c'est précisément le genre d'écart entre
+  //  le journal et le magasin que cette campagne a corrigé ailleurs (S092-4).
+  //  Les cinq traductions sont dues à `src/i18n.auto.js`, qui n'est pas de ce
+  //  lot : elles sont nommées au rapport L12.
+  urlaub_nicht_angerechnet: "Abwesenheit nicht auf den Urlaubsanspruch angerechnet",
   urlaub_storniert: "Urlaub storniert",
   urlaub_uebertrag_verfallen: "Urlaubsübertrag verfallen",
   urlaub_verbucht: "Urlaub verbucht",

@@ -997,6 +997,57 @@ export function urlaubAnspruchAnzeige(konto, standard = null) {
   return { wert: null, ausVertrag: false };
 }
 
+// ============================================================
+//  BUGS-947 (L16 · défaut 9, en partage avec L01) — UNE FORTBILDUNG
+//  DÉCOMPTAIT DES CONGÉS PAYÉS.
+//
+//  Le formulaire d'absence offre QUATRE natures (`art`) : « Urlaub »,
+//  « Unbezahlt frei », « Fortbildung », « Sonstiges ». Une seule se prend
+//  sur le solde de congés payés. L'approbation, elle, ne regardait que
+//  `typ === "urlaub"` : trois jours de formation ou de congé sans solde
+//  retiraient trois jours de vacances à l'homme, en silence, et personne ne
+//  recompte un solde plausible.
+//
+//  CETTE LECTURE EST LE JUGE, et elle est DÉLIBÉRÉMENT CONSERVATRICE :
+//   · nature NON DITE (`null`, `""`) → anrechenbar. C'est le comportement
+//     d'hier, et des dizaines d'appelants ne la nomment pas encore.
+//   · nature CONNUE et non payée → jamais anrechenbar.
+//   · nature INCONNUE (faute de frappe, libellé d'une version future)
+//     → anrechenbar. On ne cesse pas de décompter sur un mot qu'on ne
+//     comprend pas : un solde trop HAUT laisserait partir des jours qui ne
+//     sont pas dus, et l'on ne change de comportement que là où l'on SAIT.
+//  La comparaison se fait sur le libellé nettoyé et en bas de casse, pour
+//  que «  Fortbildung  » et « fortbildung » soient le même mot.
+// ============================================================
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 / L12 — UNE SEULE LISTE, ET ELLE EXISTAIT DÉJÀ.
+//
+//  J'avais écrit ici un second `URLAUB_ARTEN`, de même contenu que celui de
+//  `modules/antraege/logic.js` (l.235), qui est l'autorité : c'est « l'écriture
+//  que le magasin garde », elle alimente `antragDetailTeile` et elle sort par
+//  `antraege/index.js`. Deux listes pour une seule question se séparent au
+//  premier ajout — une nature d'absence ajoutée au formulaire sans l'être ici,
+//  et `istUrlaubAnrechenbar` la déclarerait « inconnue donc anrechenbar » : la
+//  Fortbildung recommencerait à manger des congés payés, ce que le défaut 9
+//  vient précisément de fermer. Elle est donc REPRISE, pas recopiée.
+//
+//  Le précédent de la direction de l'import est dans ce fichier même
+//  (`einTagEineKategorie`, venu de `../lohn/nachweis.js`), et `antraege/logic.js`
+//  ne lit rien de la Verwaltung : aucun cycle.
+// ------------------------------------------------------------
+export { URLAUB_ARTEN } from "../antraege/logic.js";
+const URLAUB_NICHT_ANGERECHNET = new Set([
+  "unbezahlt frei", "unbezahlt", "unbezahlter urlaub",
+  "fortbildung", "weiterbildung", "schulung",
+  "sonstiges", "sonstige",
+]);
+/** La nature d'absence se prend-elle sur le solde de congés PAYÉS ? */
+export function istUrlaubAnrechenbar(art) {
+  const a = clean(String(art == null ? "" : art)).toLowerCase();
+  if (!a) return true;
+  return !URLAUB_NICHT_ANGERECHNET.has(a);
+}
+
 /** Jours de congé À DÉCOMPTER pour une demande : les jours OUVRÉS de la
  *  période (samedi et dimanche ne se prennent pas sur le solde).
  *  Wortlaut/usage allemand : Urlaubstage = Werktage.

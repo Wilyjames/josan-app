@@ -140,9 +140,20 @@ const rolleFehler = (rolle, schreibRechte) => (!rolle
 // 03.09.2026 (R05) : le mois où l'on est — le mois par défaut d'une condition
 // de Bürolohn posée sans mois nommé. Même définition qu'`abschluss/
 // repository.js#laufenderMonat` : une seule façon de dire « maintenant ».
+// BUGS-947 · S161-5 — ce mois-là se lisait dans le fuseau DU POSTE
+// (`getFullYear`/`getMonth`). Sur un appareil hors d'Allemagne, la nuit du
+// changement de mois, une condition de Bürolohn posée sans mois nommé
+// atterrissait dans le mois d'à côté — et une condition décide d'un taux
+// horaire. Une frontière de mois ne se franchit pas à cause d'un fuseau :
+// `Intl`, l'étalon n°252 de la maison, jamais un décalage écrit à la main
+// (l'heure d'été se déplace). « en-CA » rend « AAAA-MM-JJ ».
+const BERLIN_MONAT_FMT = new Intl.DateTimeFormat("en-CA",
+  { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit" });
 const laufenderMonat = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const p = {};
+  for (const t of BERLIN_MONAT_FMT.formatToParts(new Date()))
+    if (t.type !== "literal") p[t.type] = t.value;
+  return `${p.year}-${p.month}`;
 };
 
 // Bloc 15 : un mois clôturé n'accepte plus AUCUNE écriture Büro.
@@ -341,6 +352,15 @@ const _roh = {
     // mois d'arrivée AUTANT que dans son mois de départ : les deux doivent
     // être ouverts, sinon un mois clos se ferait modifier par la bande.
     const neuDatum = datum != null && String(datum).trim() ? String(datum).trim() : e.datum;
+    // BUGS-947 · S161-7 — UNE DATE ILLISIBLE PASSAIT LES DEUX VERROUS ET
+    // SORTAIT LA LIGNE DE TOUS LES MOIS. `neuDatum` n'était que `trim()` :
+    // « 1.2.26 » donne le mois « 1.2.26 », que `wennOffen` ne reconnaît pas
+    // (aucun enregistrement de clôture à ce nom) et que `freigabeSperre`
+    // ignore. Les deux gardes répondaient donc OUI, la ligne était écrite…
+    // et plus aucun mois ne la trouvait : ses heures disparaître de la paie
+    // sans un mot. Une date se nomme comme la maison la nomme.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(neuDatum))
+      throw new Error(tt("Datum ungültig"));
     await wennOffen(String(e.datum).slice(0, 7));
     if (String(neuDatum).slice(0, 7) !== String(e.datum).slice(0, 7))
       await wennOffen(String(neuDatum).slice(0, 7));
@@ -382,7 +402,13 @@ const _roh = {
         id: `buero-bearbeitet:${e.id}:${jetzt}`,
         titel: tt("Büro-Stunden korrigiert"),
         text: `${e.datum} · ${e.stunden} h → ${neu.datum} · ${net} h — ${neu.korrigiert.grund}`,
-        ziel: { view: "lohn" } });
+        // BUGS-947 · R1-4 — `view: "lohn"` N'EXISTE PAS POUR UN SALARIÉ. Cette
+        // cloche part à `ma:<id>` : l'application du Mitarbeiter n'a pas de vue
+        // Lohn, et le lien ne menait nulle part. Les deux cloches voisines de
+        // ce même fichier (`pruefen`, `monatPruefen`) visent déjà
+        // `tab: "stunden"`, « l'onglet que l'application Mitarbeiter connaît » :
+        // on vise le même, puisqu'il s'agit des mêmes heures.
+        ziel: { tab: "stunden" } });
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
@@ -390,7 +416,7 @@ const _roh = {
 
   // ---------- Bloc 15 : « saisir, corriger, VALIDER les heures » ----------
   /** La validation du Lohn-Managers — seules les heures VALIDÉES font foi. */
-  async pruefen(id, akteur) {
+  async pruefen(id, akteur, rolle = null, schreibRechte = null) {
     // Même défaut, même réparation que `eintragen` : lire `alle()` pour que
     // la corbeille traverse l'écriture, et garder EXPLICITEMENT la question
     // que `liste()` posait en silence (une ligne jetée ne se valide pas) —
@@ -398,7 +424,28 @@ const _roh = {
     const alt = await _roh.alle();
     const e = alt.find((x) => x.id === id && !x.geloescht);
     if (!e) throw new Error("Eintrag nicht gefunden");
+    // BUGS-947 · S161-8 — LA VALIDATION N'AVAIT QU'UN SEUL DES TROIS VERROUS.
+    // Elle est le geste qui FAIT COMPTER ces heures pour la paie (« seules
+    // les heures VALIDÉES font foi », Bloc 15) : c'est de l'argent. Elle ne
+    // demandait que `wennOffen` — le mois clos —, là où `bearbeiten`, sa
+    // voisine, en demande TROIS : le profil, le mois clos et la Freigabe.
+    //
+    //  ① LE PROFIL, selon l'idiome déjà écrit dans ce fichier
+    //    (`loeschen` l.269, `wiederherstellen` l.295) : facultatif, et quand
+    //    l'écran le nomme, il tranche. Quinze appelants de la maison passent
+    //    encore `(id, akteur)` ; une garde inconditionnelle les refuserait
+    //    tous et ne dirait rien de vrai sur eux.
+    //  ② LA FREIGABE : une fois la paie de cet homme LIBÉRÉE sur ce mois, le
+    //    chiffre annoncé au salarié ne bouge plus — et valider des heures
+    //    jusque-là non validées les fait entrer dans ce chiffre. Même
+    //    autorité unique que partout ailleurs (`lohnRepository.freigabeSperre`),
+    //    jamais une règle rejouée ici.
+    if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))
+      throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
     await wennOffen(String(e.datum).slice(0, 7));
+    const sperre = await lohnRepository.freigabeSperre({
+      monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
+    if (sperre) throw new Error(sperre);
     const neu = { ...e, geprueft: { von: akteur || "Lohnbüro", ts: new Date().toISOString() } };
     await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await logEreignis({ domaene: "lohn", aktion: "buero_geprueft", akteur: neu.geprueft.von,
@@ -518,7 +565,7 @@ const _roh = {
         id: `buero-pruefung-aufgehoben:${e.id}`,
         titel: tt("Entscheidung zurückgenommen") + " — " + tt("Büro-Stunden"),
         text: `${e.datum} · ${e.stunden} h — ${neu.gepruefetZurueck.grund}`,
-        ziel: { view: "lohn" } });
+        ziel: { tab: "stunden" } });   // R1-4 : même correction, mêmes heures
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;

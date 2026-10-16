@@ -224,7 +224,34 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // inscrite après paiement n'est plus une dette, c'est une place libre où un
   // motif neuf se rangerait demain sans faire rougir personne. Les cinq
   // dernières dettes de `timeline.js` sont maintenant traduites elles aussi.
-  const OHNE_UEBERSETZUNG = [];
+  // 16.10.2026 · BUGS-947 / L12 (JOSAN-V2-R20) — TROIS MOTIFS NEUFS, ET LEUR
+  // DETTE NOMMÉE, par le mécanisme que ce banc a lui-même établi le 03.09.
+  //
+  // R20 a mesuré que `tauschKollegeAntwortZuruecknehmen` ne gardait QUE le cas
+  // `genehmigt` : une réponse de collègue se reprenait sur un Antrag ENTFALLEN
+  // (la Schicht n'existe plus), sur un Antrag à la CORBEILLE, et après un REFUS
+  // de l'Einsatzleitung — trois reprises qui réécrivaient `kollegeAntwort` sur
+  // une pièce que plus personne n'attendait. Les trois refus sont VISIBLES par
+  // le collègue (`toast(tt(e.message))`), ils entrent donc dans le champ de ce
+  // garde.
+  //
+  // Leur traduction vit dans `src/i18n.auto.js`, HORS du périmètre du lot L12
+  // (`modules/lohn`, `modules/verwaltung`, `modules/antraege`) : les trois ×
+  // cinq traductions sont rendues à la coordination, et le rapport du lot les
+  // route. Même régime que toutes les dettes ci-dessus, payees depuis : la
+  // liste ne peut que RÉTRÉCIR, chacune DOIT en sortir le jour où elle est
+  // payée (clause `ohne.sort()`), et un motif NEUF non déclaré fait rougir ce
+  // banc sur-le-champ.
+  //
+  // Le quatrième refus de la même campagne (S091-7, la coupe héritée qui se
+  // défait) N'EST PAS ici : il emploie « kein Vorschuss », le mot que
+  // `vorschussAbzugFehler` porte déjà, déjà traduit. Une dette qu'on peut ne
+  // pas contracter ne se déclare pas.
+  const OHNE_UEBERSETZUNG = [
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen",
+  ];
 
   it("LA LOI DU REFUS EN SIX LANGUES : tous les motifs du magasin sont traduits", () => {
     const meldungen = deutscheMeldungen();

@@ -22,6 +22,10 @@ import {
   // pas dans l'écran : la plus RÉCEMMENT déposée en tête, ici comme chez le
   // Mitarbeiter (`antraegeVon`), la corbeille et les check-ins.
   nachEingangAbsteigend,
+  // 16.10.2026 · BUGS-947 (S091-2) — l'heure murale de Berlin → l'instant.
+  // Voir `CheckinKorrektur#los` plus bas : la valeur d'un `datetime-local`
+  // est une heure MURALE, sans fuseau.
+  berlinWandMs,
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
@@ -368,10 +372,34 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
   const [busy, setBusy] = useState(false);
   if (!darfSchreiben("durchfuehrung", drole)) return null;
 
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S091-2) — « 06:00 » EST SIX HEURES À BERLIN,
+  //  PAS DANS LE FUSEAU DU NAVIGATEUR.
+  //
+  //  `new Date("2026-09-01T06:00")` — la valeur brute d'un `datetime-local`,
+  //  sans suffixe de fuseau — est lue par la norme comme une heure LOCALE :
+  //  celle de la machine qui affiche l'écran. Sur un navigateur de la
+  //  Disposition qui n'est pas réglé sur Berlin, l'instant écrit était
+  //  décalé d'une à plusieurs heures.
+  //
+  //  Ce n'est pas un affichage : cette correction RETIRE l'ancien point de
+  //  Puenktlichkeit et pose le nouveau (§2.6). Le décalage entrait donc dans
+  //  la note du salarié — une correction qui PUNIT au lieu de réparer. Et il
+  //  décidait aussi du mois de paie vérifié par le verrou de la porte
+  //  (S092-1) : un mois arrêté pouvait être visé sans que la clôture le sache.
+  //
+  //  Le placeholder du motif juste en dessous dit l'intention sans ambiguïté :
+  //  « Ankunft war 06:00 » — l'heure du chantier, donc l'heure allemande.
+  //  `berlinWandMs` (logic.js) la convertit en instant en NOMMANT
+  //  Europe/Berlin, hiver et été.
+  // ============================================================
   const los = async () => {
+    const g = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(String(am || "").trim());
+    const ms = g ? berlinWandMs(g[1], +g[2], +g[3]) : null;
+    if (ms == null) { toast && toast(tt("Neue Uhrzeit fehlt oder ist unlesbar"), "err"); return; }
     setBusy(true);
     try {
-      await sa.checkinKorrigieren({ checkinId: c.id, amNeu: new Date(am).toISOString(),
+      await sa.checkinKorrigieren({ checkinId: c.id, amNeu: new Date(ms).toISOString(),
         grund, akteur: drole, rolle: drole });
       toast && toast("↩ " + tt("Check-in korrigiert"));
       setOffen(false); setAm(""); setGrund("");
