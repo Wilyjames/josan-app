@@ -20,6 +20,10 @@ import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/g
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
 import { mappeVerwerfen } from "./lib/unterwegs-mappe.js";
+// BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
+// module et jamais recopiees : un nom en dur divergerait au premier
+// renommage, et la demonstration survivrait de nouveau en silence.
+import { DEMO_KEY, AUFTRAG_KEY } from "./lib/tutorial/welt.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
@@ -376,6 +380,12 @@ export default function AuthGate() {
   // ============================================================
   const abmeldungGewollt = useRef(false);
   const sitzungWarDa = useRef(false);
+  // BUGS-947 · L16 #37 — POUR QUI LE PROFIL EN PLACE A-T-IL ETE LU.
+  // Le `user.id` de la derniere session pour laquelle l'effet de chargement
+  // est parti. Il distingue les deux evenements qui arrivent par la MEME
+  // porte : le renouvellement de jeton (meme personne, toutes les heures) et
+  // le changement de compte (une autre personne).
+  const profilFuer = useRef(null);
   // S70 — l echeance du veilleur de la porte d entree (voir `login`). Un
   // `ref` : elle traverse le rendu sans le declencher, et l ecran doit
   // pouvoir l eteindre depuis la meme passe synchrone que la reponse.
@@ -515,6 +525,33 @@ export default function AuthGate() {
   // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
   useEffect(() => {
     if (!session) return;
+    // ============================================================
+    //  BUGS-947 · L16 #37 — L'APP TOURNAIT UN INSTANT AVEC LE PROFIL DE
+    //  L'HOMME D'AVANT.
+    //
+    //  Cet effet commence par `if (!session) return;` et ne posait AUCUN
+    //  `setProfile(undefined)` avant la lecture (il n'y en avait que sur les
+    //  chemins d'erreur). `zustandBeiNeuerSitzung` conserve `ok` a dessein.
+    //  Entre deux sessions — un autre compte se connecte dans le meme onglet,
+    //  un appareil partage change de main — l'app tournait donc avec le role,
+    //  les droits et le monde du PRECEDENT le temps d'un aller-retour serveur.
+    //  Sur une application qui porte des salaires, c'est une fuite de droits.
+    //
+    //  ET POURQUOI ON NE REMET PAS SIMPLEMENT `undefined`. Le renouvellement
+    //  de jeton passe par le MEME evenement, toutes les heures, en pleine
+    //  session. Remettre `undefined` a chaque fois demonterait l'app sous les
+    //  doigts de quelqu'un qui saisit — c'est le choix documente plus haut
+    //  (« Un profil DEJA lu, lui, reste : on ne demonte pas l'app toutes les
+    //  heures »), et il reste juste. On distingue donc les deux cas par le
+    //  `user.id` : la MEME personne garde son profil, une AUTRE ne le voit
+    //  jamais.
+    // ============================================================
+    const werJetzt = (session.user && session.user.id) || null;
+    if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
+      setProfile(undefined); setZustand("laedt");
+      setWelt(null); weltRef.current = null;   // 14.10 — le monde est celui d'un compte, pas de l'onglet
+    }
+    profilFuer.current = werJetzt;
     let cancel = false;
     let erledigt = false;            // un fait est tombé — le veilleur peut dormir
     let durchDenNotausgang = false;  // on est entré par la mémoire de l'appareil
@@ -804,6 +841,24 @@ export default function AuthGate() {
         const k = sessionStorage.key(i);
         if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);
       }
+      // ----------------------------------------------------------
+      //  BUGS-947 · L16 X9 — LA DEMONSTRATION SURVIVAIT A LA DECONNEXION.
+      //  Ce depart nettoyait la memoire hors ligne, le monde, la Mappe et
+      //  tous les `josan_drole*` — mais jamais `josan_demo`, que seul
+      //  `setDemoMode` (legacy/App.jsx) ecrit et efface. Le Mitarbeiter
+      //  suivant, dans le MEME onglet, arrivait donc en mode demonstration :
+      //  il voyait des donnees d'exercice en croyant voir les siennes, et ses
+      //  gestes ne partaient nulle part. Sur un appareil de chantier qui
+      //  passe de main en main, c'est la journee de quelqu'un qui disparait.
+      //
+      //  L'ORDRE DE MISSION PART AVEC ELLE. `auftragSetzen` ecrit les DEUX
+      //  clefs ensemble ; n'en effacer qu'une laisserait un ordre orphelin,
+      //  relu au prochain demarrage dans le vrai monde. `ANGEBOTEN_KEY`, lui,
+      //  reste : « le Tutorial a deja ete propose » est une memoire de
+      //  l'APPAREIL, pas de la session.
+      // ----------------------------------------------------------
+      sessionStorage.removeItem(DEMO_KEY);
+      sessionStorage.removeItem(AUFTRAG_KEY);
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
@@ -840,7 +895,14 @@ export default function AuthGate() {
     // fonction ne peut pas repartir, et le doigt ne peut pas la rappeler.
     if (busy) return;
     if (!email.trim()) { setErr(tt("Bitte zuerst deine E-Mail eingeben.")); return; }
-    setErr(""); setBusy(true);
+    // BUGS-947 · S007-1 — LA PHRASE DE SUCCES SURVIVAIT A L ECHEC SUIVANT.
+    // `setErr("")` nettoyait l erreur, jamais `info`. Apres un premier envoi
+    // reussi (`setInfo(...)` plus bas), un second clic tombe sur le
+    // rate-limit d auth : l ecran montrait alors les DEUX phrases cote a cote
+    // — « une E-Mail a ete envoyee » et « trop de tentatives ». La personne
+    // qui attend son lien lit la premiere et ne sait plus laquelle est vraie.
+    // Les deux lignes se vident donc ENSEMBLE, avant la requete.
+    setErr(""); setInfo(""); setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
     if (error) setErr(anmeldeFehlerText(error));
@@ -893,7 +955,21 @@ export default function AuthGate() {
     // dans l'application au lieu du formulaire.
     if (sortFehler) { sitzungOertlichSchliessen(); setSession(null); }
     setBusy(false);
-    setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
+    // BUGS-947 · S007-2 — LA PHRASE DE SUCCES MENTAIT QUAND LA PORTE GLOBALE
+    // AVAIT ECHOUE. La sortie est GLOBALE a dessein (decision de Wilfrid du
+    // 24.09, ecrite plus haut) : qui reinitialise son mot de passe l a perdu,
+    // ou craint qu un autre le connaisse, donc TOUTE session ouverte avec
+    // l ancien mot de passe doit tomber avec lui. Quand `signOut({ scope:
+    // "global" })` est rejete — verrou de navigateur tenu par un autre
+    // onglet, reseau coupe, serveur muet — seules les lignes ci-dessus
+    // tombent, et elles ne ferment QUE CET APPAREIL. Les sessions des autres
+    // appareils restent ouvertes avec l ancien mot de passe, et l ecran
+    // disait quand meme « Passwort gesetzt » tout court : la personne repart
+    // en croyant avoir referme toutes les portes. Elle est desormais
+    // prevenue, et ce qui lui reste a faire est nomme.
+    setInfo(sortFehler
+      ? tt("Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.")
+      : tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };
 
   // ============================================================
