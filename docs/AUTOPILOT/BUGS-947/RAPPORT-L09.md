@@ -1752,6 +1752,12 @@ Les dix-sept autres citants (sans ancre de ligne) sont déjà dans mon rayon à 
 
 ### ㉖.5 Je ne répare pas, et le routage est précis
 
+**[corrigé le 16.10.2026 — voir ㉗ : « routage » est le mot de trop.** La réparation existe déjà sur
+l'intégration et le banc n'a jamais bougé sur ma branche, donc à la fusion ma branche ne dit rien de
+ce fichier : **il n'y a rien à router.** Ce qui reste exact ci-dessous : la réparation, ses deux
+indices, et le fait qu'une main les a pris tous les deux. Et l'attribution de la cause tient — la
+base de campagne est VERTE avec son propre banc, mesuré en ㉗.]**
+
 `src/__tests__/lauf4/**` n'est pas dans mon périmètre, et la consigne est explicite : une correction
 qui exige un fichier hors périmètre **ne se fait pas**, elle se note et la coordination route. Donc
 voici la réparation, prête, non appliquée par moi :
@@ -1793,3 +1799,93 @@ opposées, et c'est pour ça qu'il faut les distinguer plutôt que les compter e
 
 **Reste chez moi, inchangé** : `befunde-02` est rouge sur ma branche et je ne le répare pas — hors
 périmètre, routé, déjà réparé à l'arrivée. Et `gardien-ln-anfordern-pglite` est l'inconnue nommée.
+
+---
+
+## ㉗ LA PREUVE PAR SOUSTRACTION SUR QUATRE CELLULES — ET LE PIÈGE OÙ JE SUIS TOMBÉ EN LA FAISANT ÉTAIT LE MIEN
+
+La coordination a corrigé mon ㉖ sur un point de fond : *« ton rouge ne vient pas d'un changement de
+source non fondu ; ta branche porte une copie PÉRIMÉE du banc »*, et m'a montré que **contre la base
+de fusion entre ma branche et l'intégration (`0a2a1a1be`, qui est l'un de mes propres commits), mes
+quatre fichiers sont identiques des trois côtés.** C'est exact, et ça dit que mon travail est fondu
+depuis longtemps. J'ajoute la ligne qu'ils n'avaient pas imprimée et qui tranche :
+
+```
+FICHIER                                base-campagne  base-fusion   l09         integration
+ln/rechnungRepository.js               6da7e7e97   →   a5b8bdbc0  =  a5b8bdbc0 = a5b8bdbc0
+ln/rechnung.js                         5b971c056   →   8abea4226  =  8abea4226 = 8abea4226
+zeitbefund/adapter.js                  fa532a469   →   3351e4283  =  3351e4283 = 3351e4283
+zeitbefund/logic.js                    42e517cb1   =   42e517cb1  =  42e517cb1 = 42e517cb1
+befunde-02 (LE BANC)                   e7250cb1c   =   e7250cb1c  =  e7250cb1c ≠ ca49b2a68
+```
+
+**Le banc n'a jamais bougé sur ma branche ; il a bougé chez eux seuls.** Donc à la fusion ma branche
+ne dit rien de ce fichier et la tête garde sa version réparée — ce que `git merge-tree` confirmait
+déjà. **Rien à router, et sur ce point ils ont raison contre ma formulation du ㉖.**
+
+### ㉗.1 Les quatre cellules, jouées
+
+Mais « rien à router » ne dit pas *à qui est la cause*. Deux bases répondent à deux questions, donc
+j'ai croisé **source × banc** dans un worktree détaché, pour ne pas salir ma branche une seconde
+fois après le ㉕ :
+
+| source | banc | verdict |
+|---|---|---|
+| base de campagne | banc de la base (`e7250cb1c`) | **12/12 VERT** |
+| ma branche | banc de la base (`e7250cb1c`) | **2 rouges / 12** |
+| ma branche | banc de l'intégration (`ca49b2a68`) | **12/12 VERT** |
+| intégration | banc de l'intégration | vert (mesuré par eux) |
+
+**La première cellule tranche la question de la cause.** À la base de campagne, `async bestaetigen`
+vit **ligne 102** et `!istStorno(r)` **ligne 344** — exactement ce que le banc demande. **Les ancres
+étaient SAINES avant moi.** Mes corrections les ont déplacées à **132** et **356**, et la main de
+l'intégration a réancré sur **`[131]`** et **`l[355]`** — mes deux lignes, au numéro près.
+
+**Donc les deux lectures sont vraies et aucune n'annule l'autre :**
+
+* **la cause est mon décalage** — la base le prouve en vert, et L11 avait prédit la condition au mot ;
+* **le mécanisme du rouge de ma branche aujourd'hui est la copie périmée du banc** — la troisième
+  cellule le prouve en vert sur ma propre source ;
+* **et le prix a été payé par une main qui n'avait pas le défaut** — le commentaire « déplacée par la
+  fusion » le dit, et les deux numéros le confirment.
+
+Ce que je retire de mon ㉖ : la phrase qui laissait croire qu'il restait une réparation à appliquer.
+Ce que je maintiens : **l'attribution.** `befunde-02` n'est pas un rouge de l'arbre, c'est un rouge
+**de mon décalage**, réparé ailleurs.
+
+### ㉗.2 LE PIÈGE OÙ JE SUIS TOMBÉ EN FAISANT CETTE MESURE — ET IL ÉTAIT À MOI
+
+**J'ai d'abord cru avoir prouvé que la base était DÉJÀ ROUGE**, donc que le défaut n'était pas le
+mien du tout. J'ai failli envoyer ce renversement. Il était faux, et voici pourquoi :
+
+> J'avais écrasé le banc du worktree avec celui de l'intégration pour la troisième cellule. Puis
+> j'ai fait `git checkout --detach <base-de-campagne>` dans le même worktree. **Le blob du banc est
+> identique à la base et sur ma branche (`e7250cb1c`) : git a donc considéré mon écrasement comme
+> une modification locale sans conflit et l'a PORTÉE à travers le checkout.** La « base rouge »
+> était en réalité **le banc de l'intégration sur la source de la base**.
+
+**Et le démenti était écrit dans le message d'échec depuis le début** : le reçu était
+`'    await logEreignis({'`, qui est la ligne **132** du fichier de la base — une ligne que seul le
+banc réancré (`[131]`) va chercher. **Un banc de la base n'aurait jamais lu cette ligne.** J'ai
+lu le verdict et pas le reçu.
+
+C'est la troisième variante de la famille du jour, et les trois sont maintenant chez moi ou passées
+par moi :
+
+```
+le mauvais instrument            — il ne voyait pas la famille du défaut      (㉓)
+la bonne commande, mauvaise date — git status contre l'arbre, pas la branche  (㉕)
+la bonne comparaison, mauvais couple — une tête qui a déjà fondu le lot       (㉖, et elle n'était pas de moi)
+le bon arbre, CONTAMINÉ par mon propre geste précédent — un checkout qui
+porte une modification locale parce que le blob est identique des deux côtés  (㉗, celle-ci)
+```
+
+**Et la règle qui en sort, que j'aurais dû appliquer sans qu'on me la dise** : un worktree de mesure
+se remet à zéro **de force** entre deux cellules (`checkout --force` + `status` vide vérifié), parce
+qu'un `checkout` ordinaire **conserve** ce qu'on y a écrit quand le fichier ne change pas entre les
+deux commits. Un arbre de mesure n'est propre que si on l'a VU propre.
+
+**Corollaire plus large, et c'est lui que je garde** : *quand un verdict renverse une conclusion en
+ma faveur, c'est précisément là qu'il faut lire le reçu et pas le verdict.* Le ㉓ disait « le
+soulagement choisit l'instrument » ; ici le soulagement a choisi **de ne pas lire la ligne reçue**.
+Deux fois la même pente, et la seconde après l'avoir nommée.
