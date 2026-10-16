@@ -1932,12 +1932,14 @@ const kv = {
       // retirer son retour fait descendre le Lager SOUS ZERO — du stock
       // detruit a partir de rien, le miroir exact du defaut de S176-7.
       //
-      // On pese donc le stand SANS cette contre-ecriture, et on refuse avec le
-      // mot que les quatre portes de l'ARGENT emploient deja.
+      // La question est celle de `stornoAufheben`, mot pour mot : les pieces
+      // que cette contre-ecriture a fait rentrer sont-elles ENCORE au Lager ?
+      // (`artikelStand.imLager` est plancher a zero depuis la decision des 245
+      // du 02.09 — un stand « sans la ligne » ne descendrait donc jamais sous
+      // zero et ne mesurerait rien. On compare la QUANTITE au disponible.)
       if (rueck) {
-        const ohne = S.bewegungen.filter((b) => b.id !== rueck.id);
-        const standOhne = artikelStand(artikel, ohne, { verbrauch: S.verbrauch });
-        if (standOhne.imLager < 0)
+        const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+        if ((zahl(rueck.menge) || 0) > stand.imLager)
           throw new Error("Diese Menge ist nicht im Lager verfügbar");
       }
       bewegungId = rueck ? rueck.id : null;
@@ -2174,10 +2176,13 @@ const kv = {
     const gestrichen = new Set([altRueck && altRueck.id, altStrittig && altStrittig.id].filter(Boolean));
     const ohneAlt = gestrichen.size ? S.bewegungen.filter((b) => !gestrichen.has(b.id)) : S.bewegungen;
     // Le reliquat d'un TRANSFERT n'a jamais touche le comptoir : il ne pese
-    // donc pas sur le plafond du Lager (meme regle que S176-7).
+    // donc pas sur le plafond du Lager (meme regle que S176-7). Et la question
+    // est celle de `stornoAufheben` : les pieces que cette contre-ecriture a
+    // fait rentrer sont-elles encore au Lager ? (`imLager` est plancher a
+    // zero, donc on compare la QUANTITE au disponible, pas un stand negatif.)
     if (altRueck && !altRueck.transferId && !altStrittig) {
-      const standOhne = artikelStand(artikel, ohneAlt, { verbrauch: S.verbrauch });
-      if (standOhne.imLager < 0)
+      const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+      if ((zahl(altRueck.menge) || 0) > standJetzt.imLager)
         throw new Error("Diese Menge ist nicht im Lager verfügbar");
     }
     const zurueck = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;

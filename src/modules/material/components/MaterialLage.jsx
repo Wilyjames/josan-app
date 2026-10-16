@@ -190,7 +190,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
               <div className="lbl" style={{ marginTop: 10 }}>{tt("Unter Mindestbestand")}</div>
               <div className="kf-liste">
                 {/* BUGS-947 · S170-7 — DEUX ARTICLES DU MEME NOM NE PARTAGENT
-                    PAS UNE CLE. `key={k.name}` fabriquait des cles en double
+                    PAS UNE CLE. Le nom NU, pose en cle, fabriquait des doublons
                     des que le catalogue porte deux homonymes (le meme doublon
                     qui causait S175-8) : React avertit, et il peut reutiliser
                     la mauvaise ligne au re-rendu — un chiffre de stock sous le
