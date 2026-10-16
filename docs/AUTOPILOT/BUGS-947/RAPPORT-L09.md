@@ -381,6 +381,52 @@ les LOW restants, comme demandé.
 
 ## ⑫ GATE SWEEP · CLOSED MONTH — LES QUATRE PORTES QUI NE SONT PLUS REGARDÉES
 
+> ### ⚠ CORRECTION DU 16.10.2026, APRÈS MESURE SUR L'ARBRE D'INTÉGRATION
+>
+> **Ce que cette section conclut est FAUX sur l'arbre qui compte, et je le dis avant de
+> la laisser lire.** Tout ce qui suit a été mesuré avec le `gate-sweep.mjs` que portent
+> la base et ma branche. L'arbre d'intégration (`origin/bugs947/integration`, tête
+> `1c0908036`) porte un **instrument réparé** — `+666 / −28` lignes, dont
+> `JOSAN-V2-003` (« le balayage ne voyait que les `.js` », si bien qu'un module dont
+> seul l'écran interroge le verrou recevait `ohne`) et `JOSAN-V2-004`. Avec cet
+> instrument, **mes quatre portes sont VERTES**, et leurs lignes de preuve nomment mes
+> propres fonctions d'appui :
+> `managementRepository.js:491`, `rechnungRepository.js:115` (`rechnungKeyVerriegelt`),
+> `zeitbefund/repository.js:202` (`abschlussWacheZeitraum`),
+> `dossierRepository.js:139` et `:194`.
+>
+> **Le bilan de mon lot sur le contrôle CLOSED MONTH, 672 portes de part et d'autre,
+> instrument réparé des deux côtés — base contre ma branche : `+7` portes qui GAGNENT
+> le verrou (`ohne → gruen`), ZÉRO vert perdu, ZÉRO rouge.** Les sept :
+> `lnManagementRepository.alsErhalten`, `.boxAkzeptieren`, `.boxManuellZuordnen`,
+> `.lnHochladen`, `.zeitraumAlleZuordnen` (par `lnMonatVerriegeltFuer` et
+> `lnZeitraumVerriegelt`, `managementRepository.js:230` et `:236`), plus
+> `rechnungRepository.aufheben` et `.vorschlagWiederherstellen` (S161-2, deux portes de
+> facture qui n'avaient AUCUN verrou du mois sur la base). La digue monte de sept
+> portes ; elle n'en perd pas quatre.
+>
+> Les deux autres mesures qui séparent les causes, pour qu'on ne me croie pas sur
+> parole : **mêmes sources (base), ancien instrument → réparé : 2 portes `ohne → gruen`,
+> aucun vert perdu** ; **même instrument réparé, base → intégration : 20 portes
+> `ohne → gruen`, aucun vert perdu, aucun rouge.** Les seize lots n'ont fait que
+> renforcer ce contrôle.
+>
+> **Ce qui reste vrai de l'analyse ci-dessous** : le mécanisme décrit (un saut de
+> façade, et un plafond de six qui admet les six PREMIÈRES fonctions d'appui dans
+> l'ordre de DÉCLARATION) existe bel et bien dans l'ancien instrument, et le plafond
+> `if (geholt >= 6) break` vit toujours dans le réparé (`:522`). La CLASSE de risque —
+> un rang de déclaration qui décide d'un verdict — tient donc.
+> **Ce qui n'est plus vrai** : mes quatre portes n'en sont plus la démonstration. Le
+> motif rendu par l'ancien instrument sur les cinq portes, vérifié un par un
+> (`--tor`), est d'ailleurs toujours le même — « Das Tor schreibt weder Datum noch Monat
+> noch Betrag » — c'est-à-dire que l'ancien instrument ne cherchait même pas le verrou :
+> il jugeait la porte HORS SUJET. **L15 ne doit donc pas dépenser un geste sur mon cas**,
+> et la parole que la coordination lui a portée en mon nom est à lire avec cette
+> correction. Je l'ai signalée à la coordination le 16.10.
+>
+> `src/diagnose/gate-sweep.json` reste intouché, et aucun plafond n'a été monté : la
+> correction ci-dessus est une MESURE, pas une retouche de l'instrument.
+
 La coordination a mesuré que la garde « aucune porte ne PERD un contrôle déjà vert »
 échoue sur quatre portes, toutes à moi. **Le verrou du mois clos est intact sur les
 quatre** ; ce qui est perdu, c'est la SURVEILLANCE — le balayage ne les juge plus
@@ -649,3 +695,62 @@ Limite assumée : la mesure de L08 à l'échelle du dépôt n'a pas été reconf
 dépouilleur laisse debout les littéraux de regex et le texte JSX, ce qui rend une passe
 globale bruyante. Sur le périmètre de ce lot c'est sans effet, puisqu'il n'en sort aucun
 jeton porteur de lettre.
+
+---
+
+## ⑮ LES DEUX TRANCHES RENDUES PAR LA FENÊTRE DE BUREAU (16.10.2026)
+
+Les deux questions que ce lot avait remontées à la coordination — parce qu'elles
+tranchaient une RÈGLE et non un défaut — sont revenues décidées. Les deux dans le sens
+recommandé ici.
+
+### Tranche 1 · `S206-5` — la réserve est validée telle quelle
+
+Parole de la fenêtre, rapportée par la coordination : « `S206-5` : la réserve de L09 est
+VALIDÉE telle quelle. Le volet provenance (`App.jsx ~2050`) entre dans la file de L01. »
+
+Donc : les lignes dont la provenance a été écrite AVANT cette correction ne portent pas
+de bornes, et pour elles la Rücknahme garde l'ancienne règle (le canal seul) — sans quoi
+elle casserait pour tout l'existant. La CAUSE s'éteint chez L01 (`App.jsx ~2050` écrit
+`state:ist` en direct sans mettre `quellen.ist` à jour) au lieu que le symptôme se
+durcisse ici. Rien à changer dans ce lot : `spiegelEintragWennGleich`
+(`zeitbefund/repository.js:283`) reste tel qu'il est, garde comprise.
+
+### Tranche 2 · la règle de calendrier — « LE MOIS DU JOUR PARTOUT »
+
+Parole de la fenêtre : « **LE MOIS DU JOUR PARTOUT.** La recommandation de L09 est
+acceptée, et **c'est moi qui défais ma propre instruction `JOSAN-V2-L06`** : sa vraie
+cible était l'année fausse (2027-12 pour une semaine à cheval), et "le mois et l'année
+du JOUR prouvé" la corrige aussi. **L09 peut réécrire `monatGeschlossen` dans ce sens,
+avec un banc sur la clé `28.09-04.10|jeudi`.** »
+
+Ce qui est fait, `src/modules/ln/dossierRepository.js` :
+`monatGeschlossen` n'a plus de règle de calendrier à elle. Elle appelle
+**`lnMonatAusKey`** (`ln/logic.js:60`), la fonction unique de la maison, qui porte les
+deux règles d'un coup — l'année se déduit du mois du lundi, et le mois est celui du JOUR
+que la clé désigne. Les imports `montagVonWeekTag` / `isoDay` disparaissent du fichier
+avec la copie qu'ils servaient. Une clé de box (`…|box`) y garde le mois du lundi, et une
+clé illisible rend toujours `null` — le doute ne refuse jamais, comme le contrat l'écrit.
+
+Le défaut que cela éteint, mesuré : sur `28.09-04.10.26|0|3` — jeudi 1er octobre 2026 —
+`lnRepository.einreichen` jugeait **2026-10** (S161-4) et cette serrure **2026-09**. Le
+même Nachweis appartenait à deux mois selon la porte qui le regardait : octobre clos
+n'empêchait pas de l'archiver, septembre clos l'en empêchait.
+
+Banc : quatre tests de plus dans
+`src/__tests__/bugs947/l09/partie-C-L05-L06-L11-L13.test.js`, sur la clé que la fenêtre a
+nommée — octobre clos ferme ce jeudi ; septembre clos ne le ferme PAS ; les deux portes
+jugent le même mois pour la même clé ; et l'année fausse reste réparée (le 01.01.2026
+d'une semaine de lundi 2025 est en janvier 2026, là où la regex d'origine demandait
+2026-12). **Mesure avec et sans** — worktree détaché à HEAD, la nouvelle version du banc
+posée sur l'ancien code : **4 rouges sur 4 nouveaux tests, 13 verts**, donc aucun banc
+existant n'a été mis en sourdine ; avec la correction, **17/17 vert**. Le verdict ne vient
+pas du fuseau ambiant : `TZ=UTC`, `TZ=Pacific/Auckland` et `TZ=America/Los_Angeles`
+rendent 17/17 aussi. Les quatre bancs voisins qui touchent cette porte restent verts
+(96/96 : `e3-lndossier-kette-portes-und-recette`, `m4-rejeu-des-presumes`,
+`ecran-schritte`, `S154-2-S156-S157-S160-S161-ln`). Lint : zéro sur les deux fichiers.
+
+Un titre de test a été rendu exact au passage : « une semaine ordinaire est inchangée »
+affirmait prouver « le mois du lundi » alors que son jour (mardi 29.09) tombe dans le
+même mois que le lundi — il ne tranchait rien entre les deux règles. Il le dit maintenant,
+et les quatre nouveaux tests tranchent.
