@@ -154,23 +154,23 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // apparaitre un rouge D1 qui est juste). Cette ligne part le jour ou ce
     // remede est pose.
     "durchfuehrungRepository.setzen#DOUBLE CLICK (fiche sans bloc doppel)",
-    // 16.10.2026 (L15, `korpusOhneRang`) — CELLE-CI EST L INVERSE DE LA
-    // PRECEDENTE : UNE GARDE REELLE, RETROUVEE.
+    // 16.10.2026 (L15) — CETTE LISTE EST UN SOUS-ENSEMBLE, ET ELLE ROUILLE.
     //
-    // Mesuree sur l'arbre FUSIONNE (essai local de fusion de ma branche sur
-    // la tete d'integration, registre reengendre par son banc) : la porte
-    // lisait `ohne` M2 — « hors sujet » — alors que son verrou du mois etait
-    // INTACT, dans `lnMonatVerriegeltFuer`. Elle sortait du corpus parce que
-    // le plafond des fonctions d'appui se remplissait par RANG DE
-    // DECLARATION. Son ④ est maintenant vert et cite le verrou lui-meme.
+    // Mesure sur la tete d'integration `9889895da` : le generateur ne nomme
+    // plus que QUATRE entrees, et trois des lignes declarees ci-dessus n'en
+    // font pas partie — les deux CLOSED MONTH de `durchfuehrungRepository` et
+    // de `kontrolleRepository`, dont les fiches ont recu leur bloc depuis.
+    // `OHNE_GARDE_BEKANNT` est dans le meme cas : `schreibtOhneGarde` rend
+    // `[]` sur cette tete.
     //
-    // Sa fiche de faits n'a jamais eu de bloc `monat` : elle n'en avait pas
-    // besoin tant que l'instrument ne voyait pas son verrou. DONC, ici, le
-    // remede est bien D'ECRIRE LE BLOC (l'essai, le refus attendu, son motif,
-    // sa ligne de source), puis de rejouer la chaine du Drehbuch, puis de
-    // retirer cette ligne — a l'inverse de l'entree juste au-dessus, ou il ne
-    // faut RIEN ecrire parce que le vert est faux.
-    "lnManagementRepository.akzeptieren#CLOSED MONTH (fiche sans bloc monat)",
+    // Elles ne font rien rougir — la clause ne refuse qu'une entree NEUVE, et
+    // c'est voulu : un manque repare doit laisser le banc vert. Mais une ligne
+    // que PERSONNE ne nomme plus se lit, trois mois apres, comme un travail
+    // qui reste a faire. J'en avais ajoute une quatrieme
+    // (`lnManagementRepository.akzeptieren#CLOSED MONTH`, mesuree sur un essai
+    // de fusion contre `b326c6b93`) et je l'ai RETIREE en mesurant sur la
+    // vraie tete : un autre lot avait ecrit le bloc entre-temps. La passe des
+    // generateurs devrait faire le meme nettoyage sur les trois autres.
   ];
 
   it("② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas", () => {
