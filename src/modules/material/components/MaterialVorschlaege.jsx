@@ -16,7 +16,12 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import ContactActions from "../../../components/ContactActions.jsx";
-import { materialVorschlaege } from "../logic.js";
+import { materialVorschlaege, geplanteNamenAuf, normName } from "../logic.js";
+// BUGS-947 · S178-8 — les deux portes de `bewegungBuchen` ont besoin du PLAN
+// du jour : quels chantiers existent encore, et qui y est prevu. `weeks` est
+// deja la ; il manquait les deux lectures. Memes autorites que l'ecran de
+// suivi (`MaterialVerfolgung.jsx`), pas une seconde regle.
+import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 // 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4) sur la
 // préparation d'une sortie de matériel ; l'action ouvre la Checkliste du
 // chantier par la porte de la phase C, toujours montée.
@@ -48,13 +53,39 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
     if (status === "akzeptiert" && onAktion && (v.aktion.typ === "ausgabe" || v.aktion.typ === "rueckgabe")) {
       onAktion(v); return;
     }
+    // BUGS-947 · S178-8 — LE PLAN DU JOUR, LU AVANT LA QUESTION.
+    // Les deux portes de `bewegungBuchen` ont besoin de savoir quels chantiers
+    // existent encore et si le receveur y est prevu. Ce chemin ne leur passait
+    // ni l'un ni l'autre : une proposition nee avant la suppression d'un
+    // Kasten se bookait sur un chantier que plus rien ne nomme. Memes
+    // autorites que l'ecran de suivi, pas une seconde regle.
+    const gueltigeBaustellen = aktiveBaustellenNamen(weeks);
+    const empfaengerGeplant = clean(v.empfaenger)
+      ? geplanteNamenAuf(weeks, v.baustelle, mitarbeiter)
+        .some((n) => normName(n) === normName(v.empfaenger))
+      : null;
+    let abweichungGrund = null;
     if (status === "akzeptiert") {
-      if (!await frage({
+      // Un receveur NON prevu sur ce chantier reste possible — la porte exige
+      // alors un motif (`bewegungBuchen`, regle du Bloc 20). La boite le
+      // demande donc ICI, exactement comme le formulaire de transfert le fait
+      // deja : sinon la porte refuserait un geste que l'ecran a promis, et le
+      // magasinier n'aurait aucun champ pour y repondre.
+      const a = await frage({
         titel: v.titel, gefahr: false, text: v.detail,
         details: `${tt("Baustelle")}: ${v.baustelle || "—"}\n${tt("Menge")}: ${v.menge || "—"}\n\n`
           + tt("Erst nach Ihrer Bestätigung werden Bestand, QR-Verfolgung und Einsatzplanung aktualisiert."),
         okLabel: tt("Übernehmen"),
-      })) return;
+        ...(empfaengerGeplant === false
+          ? { eingabe: { label: tt("Warum NICHT ein Eingeplanter? (Pflicht)"), pflicht: true,
+            platzhalter: tt("Warum NICHT ein Eingeplanter? (Pflicht)") } }
+          : {}),
+      });
+      if (!a || (typeof a === "object" && !a.ok)) return;
+      if (empfaengerGeplant === false) {
+        abweichungGrund = clean(a && a.text);
+        if (!abweichungGrund) return;
+      }
     }
     // 04.09.2026, DÉCISION DE LA SESSION (sur la règle 1 de Wilfrid) : une
     // décision non destructrice mais IMPORTANTE, prise d'un seul clic avec son
@@ -72,7 +103,8 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
     }
     setBusy(true);
     try {
-      await mat.vorschlagEntscheiden({ vorschlag: v, status, wer, notiz, empfaenger: v.empfaenger });
+      await mat.vorschlagEntscheiden({ vorschlag: v, status, wer, notiz,
+        empfaenger: v.empfaenger, gueltigeBaustellen, empfaengerGeplant, abweichungGrund });
       toast && toast(status === "akzeptiert" ? "✓ " + tt("Vorschlag übernommen") : tt("Vorschlag abgelehnt"));
       setAblehnenId(null); setMotiv("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
