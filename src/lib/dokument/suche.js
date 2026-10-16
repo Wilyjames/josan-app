@@ -121,19 +121,6 @@ export function sucheVerstehen(frage, { personen = [] } = {}) {
   return out;
 }
 
-/** L'ANNEE D'UNE SEMAINE ISO : celle de son jeudi.
- *  BUGS-947/JOSAN-V2-F05 et JOSAN-V2-R13 — la KW 1 de 2026 commence le
- *  29.12.2025 et la
- *  KW 53 de 2026 finit le 03.01.2027. Comparer l'annee du CALENDRIER faisait
- *  rater la piece du 29.12.2025 sur « KW 1/2026 », et en sortir une sur
- *  « KW 53/2027 », une semaine qui n'existe pas. */
-const isoWochenJahr = (d) => {
-  const t = new Date(d);
-  if (Number.isNaN(t.getTime())) return null;
-  t.setHours(0, 0, 0, 0);
-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-  return t.getFullYear();
-};
 
 /** Les jours d'une entrée sur l'axe de la prestation (`leistung`). */
 const tageVon = (e) => (e && e.leistung && Array.isArray(e.leistung.tage) && e.leistung.tage.length
