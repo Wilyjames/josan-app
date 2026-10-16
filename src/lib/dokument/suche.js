@@ -165,11 +165,27 @@ function trifft(e, t, kontext) {
       return null;
     case SUCH_ART.BELEGNR: {
       const roh = t.wert.replace(/-/g, "");
-      // MEME PIEGE, DEUXIEME FOIS, et c'est ici qu'il se voyait : le repli
-      // `endsWith` retirait « R » de « RE0112 » et cherchait donc « E0112 ».
-      // Une piece rangee sous le numero NU (« 0112 ») etait introuvable par
-      // la recherche « RE-0112 ». Le plus long passe devant.
-      if (txt(a.belegNr).toUpperCase().replace(/[\s.:-]/g, "") === roh || txt(a.belegNr).toUpperCase().replace(/[\s.:-]/g, "").endsWith(roh.replace(/^(RE|R|NR|BELEG|LN)/, ""))) return "belegNr";
+      //  BUGS-947/S056-7 (L05, `37353f065`) — JE RETIRE MA PROPRE VERSION ICI,
+      //  ET C'EST MESURE. J'avais corrige l'alternance de ce repli (« RE0112 »
+      //  dont on retirait « R » pour chercher « E0112 »), ce qui etait un vrai
+      //  defaut DU SOCLE. Mais L05 avait deja repare le meme site, mieux : son
+      //  alternance est ordonnee du plus long au plus court COMME la mienne, et
+      //  elle porte en plus la garde que la mienne n'a pas — le numero NU ne
+      //  vaut que s'il a au moins QUATRE chiffres et qu'il est un morceau
+      //  ENTIER du numero d'origine. Sans cette garde, mon `endsWith` large
+      //  laisse sortir des pieces etrangeres. Mesure, piece `RE20260112` :
+      //      recherche « R-12 »  ->  version L05 : 0 resultat (refusee)
+      //                          ->  ma version  : 1 resultat (ELLE SORT)
+      //  Et sa version trouve DEJA le numero nu (`belegNr:"0112"` par la
+      //  recherche « RE-0112 » : 1 resultat chez elle aussi), donc la reprendre
+      //  ne me coute rien du tout. Les deux correctifs n'etaient pas en
+      //  concurrence : le mien etait seulement moins bon.
+      const nr = txt(a.belegNr).toUpperCase();
+      const flach = nr.replace(/[\s.:-]/g, "");
+      if (flach === roh) return "belegNr";
+      const ziffern = roh.replace(/^(?:BELEG|RE|NR|LN|R)/, "");
+      if (ziffern.length >= 4 && (flach === ziffern
+        || nr.split(/[\s.:-]+/).filter(Boolean).includes(ziffern))) return "belegNr";
       if (textDerPiece && textDerPiece.toUpperCase().replace(/[\s.:-]/g, "").includes(roh)) return "text";
       return null;
     }
