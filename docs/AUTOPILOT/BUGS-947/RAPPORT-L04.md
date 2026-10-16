@@ -759,7 +759,20 @@ et non pas seulement ce que le conflit affiche.
 
     **C'est exactement la classe que L16 avait nommee** — « une branche dont le dernier commit arrive apres la coupe se perd sans bruit » — et c'est sa deuxieme occurrence mesuree de la journee apres ma propre garde `S056-7`. Le remede est de fondre `7f3df4d23`, ou de retraduire la chaine courte ; **la premiere voie est plus sure, la traduction existe deja en cinq langues et elle est faite.**
 
-    **CE QUE JE N'AI PAS MESURE, ET JE LE DIS PLUTOT QUE DE LE SUPPOSER** : je n'ai PAS etabli qu'aucun banc ne garde la completude des cinq langues. Beaucoup de fichiers citent `i18n.auto`, et trancher demanderait une passe que ce n'est pas a moi de faire. **Je ne repete donc pas l'erreur de mon n°18** : je ne dis pas « aucun banc ne le voit », je dis que je ne l'ai pas verifie. **Hors de mon perimetre — `i18n.auto.js` et `lib/roles.js` ne sont pas a moi, je n'y touche pas.** Route a la coordination avec la mesure.
+    **CE QUE JE N'AVAIS PAS MESURE — ET QUE J'AI MESURE DEPUIS, AVANT ET APRES, parce que la fenetre allait agir sur mon routage.** J'avais ecrit que je n'etablissais PAS qu'aucun banc ne garde la completude des cinq langues, et que je ne repeterais pas l'erreur du n°18 en concluant. **La mesure est faite maintenant, par la technique du n°20 (worktree detache sur un commit synthetique, jamais pousse) :**
+
+    | | `integration` seule | **integration + `coordination`** |
+    |---|---|---|
+    | conflit de fusion | — | **aucun** (arbre `998f862a4`) |
+    | clef COURTE au dictionnaire | **0** | **5 langues** |
+    | `roles.js` emet la COURTE | oui | **oui** — le volet code de l'integration est garde |
+    | ma garde `ziffern.length >= 4` | 1 | **1** |
+    | mon repli large `endsWith` | 0 | **0** |
+    | **les CINQ bancs `i18n*`** | **38 / 38 VERTS** | **38 / 38 VERTS** |
+
+    **Donc le remede est la BRANCHE** — pas un fichier, pas un hunk : fondre `coordination` comble le trou et ne coute rien, le volet code de l'integration et ma propre garde survivent tous les deux. **Et les cinq bancs `i18n` sont VERTS DES DEUX COTES : ils sont donc aveugles a ce trou.** Ce n'est pas une preuve qu'aucun banc au monde ne le voit — c'est la mesure exacte de ce que les bancs i18n de la maison couvrent, et ils ne couvrent pas une clef emise sans traduction. **Je le dis a cette granularite et pas plus large**, parce que c'est precisement la forme que mon n°18 avait ratee.
+
+    **Hors de mon perimetre — `i18n.auto.js` et `lib/roles.js` ne sont pas a moi, je n'y ai pas touche.** Route a la coordination avec la mesure ; elle fond `7f3df4d23`. **Et la raison pour laquelle son propre controle ne pouvait pas le trouver vaut d'etre gardee, c'est elle qui la donne** : son controle portait sur DIX-SEPT refs — les seize lots et l'arbre — et la branche qui portait la piece manquante etait la dix-huitieme, la sienne. **« Un controle qui ne regarde pas toutes ses sources ne peut pas dire *rien ne manque* ; il peut dire *rien ne manque parmi ce que je regarde*. »** D'ou la procedure que L16 en tire pour clore un train, et qui est la vraie valeur de ce n°21 : **lister les refs poussees qui ne sont PAS ancetres de la tete finale, et lire leur diff.** Ici, une ref et un commit — et un defaut visible par cinq populations d'utilisateurs.
 
 ## Les pieges du lot, et ce qu'ils ont donne
 
