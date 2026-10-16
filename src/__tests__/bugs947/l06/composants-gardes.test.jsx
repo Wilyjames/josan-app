@@ -187,7 +187,14 @@ describe("S174-5 · MaterialVorschlaege — deux porteurs, deux cles", () => {
 describe("S174-6 / S174-7 · MaterialWaechter — elle ne se rendort plus", () => {
   it("S174-6 · un refus remet la signature a null, donc le tour suivant rejoue", () => {
     expect(WAECHTER).toMatch(/\.catch\(\(e\) => \{/);
-    expect(WAECHTER).toMatch(/zuletzt\.current = null;/);
+    // L'oubli est CONDITIONNEL : il ne rend la signature a `null` que si
+    // elle est encore celle de CE tour. Un tour plus recent a pu en poser une
+    // autre entre-temps, et l'effacer a l'aveugle jetterait son ecriture —
+    // au prix d'un rejeu redondant, inoffensif ici, mais la justesse de cette
+    // ligne ne doit pas dependre de la garantie d'un module voisin.
+    expect(WAECHTER).toMatch(/if \(zuletzt\.current === signatur\) zuletzt\.current = null;/);
+    expect(WAECHTER, "l'oubli n'est jamais inconditionnel")
+      .not.toMatch(/\n\s*zuletzt\.current = null;/);
     expect(WAECHTER, "et le motif se voit encore").toMatch(/console\.warn\("\[material\] waechter", e\)/);
   });
 
