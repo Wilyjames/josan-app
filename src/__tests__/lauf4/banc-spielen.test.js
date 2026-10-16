@@ -59,9 +59,14 @@ const BEFUNDE = {
   // une pose RÉELLE (`M03-B01` à 20:00-23:00, une Schicht que le J0 ne porte
   // pas), et c'est elle qui montre le journal muet.
   "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
-  // Deux saisies du même Bürotag, en vol ou rejouées, font deux lignes payables :
-  // la porte n'a aucune garde de doublon (src/modules/lohn/buero.js:226-229).
-  "2026-11-26|lohn|buero-eintragen|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
+  // 16.10.2026 — CE CONSTAT EST FERMÉ (BUGS-947, L12), et il quitte la liste
+  // par le haut, comme le précédent du 14.10 : « l'entrée est RETIRÉE de la
+  // liste, pas mise à vide — un écart nommé est un écart qui existe, et
+  // celui-ci n'existe plus. » Deux saisies du même Bürotag ne font plus deux
+  // lignes payables : la porte porte sa garde de rejeu (clientRequestId quand
+  // l'émetteur frappe une clef, égalité de contenu entière dans la minute
+  // quand il n'en frappe aucune — buero.js, bloc « eintragen »), et les
+  // témoins didem-13 et banc-doublon mesurent désormais la fermeture.
   // 14.10.2026 — CE CONSTAT EST FERMÉ (constat M4 ⑧), et il quitte donc la
   // liste par le haut : la confirmation rejouée renvoyait une seconde cloche à
   // l'Einsatzleitung parce que l'avis partait SANS id stable. Il en porte un
@@ -75,9 +80,13 @@ const BEFUNDE = {
   // constat ② de `banc-doublon`.
   // (l'entrée est RETIRÉE de la liste, pas mise à vide : un écart nommé est un
   //  écart qui existe, et celui-ci n'existe plus.)
-  // Le registre dit M2 (« n'écrit ni date ni montant ») ; la porte exige un motif
-  // pour une Schicht d'un mois clos : c'est le registre qui se trompe.
-  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["CLOSED MONTH"],
+  // 16.10.2026 — CET ÉCART EST FERMÉ PAR L'INSTRUMENT (BUGS-947, L15 + L10) :
+  // le registre disait M2 parce que le balayage ne voyait pas korrekturKontext
+  // (la sœur du mois) ; monatSoeur la lui montre, la fiche porte le bloc monat
+  // de L10 (motif absent AVEC rôle autorisé, la seule variante qui isole le
+  // mois), et l'essai rend désormais le refus que la porte a toujours rendu.
+  // L'entrée est RETIRÉE de la liste, pas mise à vide : un écart nommé est un
+  // écart qui existe, et celui-ci n'existait que dans l'instrument.
 };
 
 let TAG1 = null; let TAG2 = null;
@@ -152,10 +161,13 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
         expect(fehlKontrollen(z), z.id).toEqual([...bekannt].sort());
       } else expect(z.verdict, `${z.id} : ${z.motif}`).toBe("PASS");
     }
-    // 14.10.2026 : 10 → 11 PASS, 4 → 3 FAIL. UN geste a changé de couleur, et
-    // un seul : `schicht-bestaetigen-essai|M01`, dont la cloche a reçu son id
-    // stable (constat M4 ⑧). Les trois autres écarts n'ont pas bougé.
-    expect(TAG1.summe).toEqual({ PASS: 11, FAIL: 3 });
+    // 14.10.2026 : 10 → 11 PASS (la cloche de schicht-bestaetigen a reçu son
+    // id stable). 16.10.2026 : 11 → 13 PASS, 3 → 1 FAIL — DEUX écarts fermés
+    // par BUGS-947 : buero-eintragen (la garde de rejeu de L12) et
+    // durchfuehrung|M01 (l'instrument voyait M2 là où la porte refusait ; le
+    // monatSoeur de L15 et le bloc de L10 rendent l'essai juste). Le seul FAIL
+    // restant est schicht-setzen|M03-B01, le journal muet de la pose (AUDIT).
+    expect(TAG1.summe).toEqual({ PASS: 13, FAIL: 1 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {

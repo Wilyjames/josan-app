@@ -92,8 +92,12 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
     const un = await bueroRepository.eintragen({ ...SAISIE });
     await bueroRepository.eintragen({ ...SAISIE, id: un.id });
     const l = await lignes();
-    expect(l.length, `${LIGNE} : l'id rendu n'est pas la clef de l'envoi`).toBe(2);
-    expect(l[0].id).not.toBe(l[1].id);
+    // 16.10.2026 (BUGS-947, L12) — RETOURNÉE : l'id rendu n'est toujours pas
+    // une clef, mais la porte garde désormais les envois SANS clef par
+    // l'égalité de contenu entière dans la minute. Le même contenu renvoyé,
+    // id rendu ou pas, rend la ligne déjà écrite.
+    expect(l.length, `${LIGNE} : le même contenu sans clef ne double plus`).toBe(1);
+    expect(l[0].id).toBe(un.id);
   });
 
   it("③ LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UNE ligne de 4 heures", async () => {
@@ -134,6 +138,10 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
     // `BueroTab.jsx` (liste ANC, jeton attendu). Voir `TABLEAU/D-IDEM.md`.
     await deuxFois(bueroRepository.eintragen, SAISIE);
     const l = await lignes();
-    expect(somme(l, "stunden"), `${PORTE} : sans clef d'émetteur, deux saisies font encore ${somme(l, "stunden")} heures`).toBe(8);
+    // 16.10.2026 (BUGS-947, L12) — RETOURNÉE : l'avant ne subsiste plus. Sans
+    // clef d'émetteur, deux saisies du même contenu dans la minute rendent la
+    // même ligne (égalité de contenu entière, instants absolus, sans fuseau) ;
+    // la clause ⑥ garde l'autre moitié : deux clefs restent deux lignes.
+    expect(somme(l, "stunden"), `${PORTE} : sans clef d'émetteur, le même contenu ne double plus`).toBe(4);
   });
 });

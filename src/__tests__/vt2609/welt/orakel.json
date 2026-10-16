@@ -6350,8 +6350,8 @@
       "bis": "2026-11-30"
     },
     "zuordnungAufheben": {
-      "ergebnis": "accepté",
-      "motif": null
+      "ergebnis": "refusé",
+      "motif": "Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
     },
     "oktoberSchliessen": {
       "monat": "2026-10",

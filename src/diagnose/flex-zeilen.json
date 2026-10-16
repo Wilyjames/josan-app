@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T23:02:50.938Z",
+ "erzeugtAm": "2026-10-16T08:59:56.503Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
   "reihen": 467,
@@ -22,7 +22,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/smart/components/DossierSchirm.jsx",
-   "zeile": 386,
+   "zeile": 407,
    "reihe": "ds-zeile",
    "spalte": "ds-text",
    "knoepfe": 1,

@@ -2,7 +2,7 @@
  "_": "L'inventaire de l'app, relu sur le code d'aujourd'hui (scripts/v10/lauf4/app-struktur-4.mjs, LAUF 4, Wortlaut 540). Chaque élément est une chose à couvrir par un geste du Drehbuch, au banc et à l'écran, sauf les clauses de procédure et les clauses remplacées, tenues à part. deckung-plan.mjs le lit.",
  "version": 4,
  "quellen": {
-  "abdeckungErzeugt": "2026-10-16T05:35:09.361Z",
+  "abdeckungErzeugt": "2026-10-16T08:49:37.808Z",
   "p5Erzeugt": "2026-09-30",
   "gateSweepErzeugt": "2026-10-16T08:09:36.115Z",
   "ersteKlausel": 195,

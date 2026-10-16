@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Affectation sans date : on ne sait pas si elle existait déjà à la date de référence",
     "Globale Demo AUSSCHALTEN?": "Désactiver la démo GLOBALE ?",
     "Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt.": "Tous les utilisateurs retravailleront alors en exploitation réelle — chaque saisie compte.",
     "Ausschalten": "Désactiver",
@@ -13704,6 +13705,7 @@ export default {
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Téléchargé : rien ne prouve une remise",
   },
   "en": {
+    "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Assignment without a date: it is not known whether it already existed at the reference date",
     "Globale Demo AUSSCHALTEN?": "Switch OFF the global demo?",
     "Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt.": "All users will then work in live operation again — every entry counts.",
     "Ausschalten": "Switch off",
@@ -27386,6 +27388,7 @@ export default {
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Downloaded: no delivery is proven by this",
   },
   "tr": {
+    "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Tarihsiz atama: referans tarihinde zaten mevcut olup olmadığı bilinmiyor",
     "Globale Demo AUSSCHALTEN?": "Genel demo KAPATILSIN mı?",
     "Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt.": "Tüm kullanıcılar yeniden gerçek işletimde çalışır — her giriş sayılır.",
     "Ausschalten": "Kapat",
@@ -41068,6 +41071,7 @@ export default {
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "İndirildi: bu bir teslimi kanıtlamaz",
   },
   "pl": {
+    "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Przypisanie bez daty: nie wiadomo, czy istniało już w dniu odniesienia",
     "Globale Demo AUSSCHALTEN?": "WYŁĄCZYĆ globalne demo?",
     "Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt.": "Wszyscy użytkownicy znów pracują w trybie rzeczywistym — każdy wpis się liczy.",
     "Ausschalten": "Wyłącz",
@@ -54756,6 +54760,7 @@ export default {
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Pobrane: to nie dowodzi dostarczenia",
   },
   "ro": {
+    "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Atribuire fără dată: nu se știe dacă exista deja la data de referință",
     "Globale Demo AUSSCHALTEN?": "DEZACTIVAȚI demo-ul global?",
     "Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt.": "Toți utilizatorii vor lucra din nou în regim real — fiecare introducere contează.",
     "Ausschalten": "Dezactivează",
