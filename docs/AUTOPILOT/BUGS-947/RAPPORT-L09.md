@@ -1461,6 +1461,12 @@ depuis un lot.
 
 ## ㉔ MON RAYON, CORRIGÉ UNE SECONDE FOIS — LES TROIS CRITÈRES S'ADDITIONNENT, ET MA BRANCHE SEULE PORTE DEUX ROUGES QUE LA FUSION EFFACE
 
+**[complété le 16.10.2026 — voir ㉖ : ils sont TROIS, pas deux.** Le troisième est
+`befunde-02-stornierte-rechnung-zuordnen.test.js`, rouge deux fois, et il n'appartient PAS à la
+même sous-famille : son ancre est en dur dans le banc, donc aucune régénération ne la voit. Il
+s'efface à la fusion parce qu'une **main** l'a réparé là-bas, pas parce qu'un outil l'a
+recalculé.]**
+
 L07 a ajouté à ma méthode ce qu'elle ne donnait pas, avec sa preuve : **« l'import attrape le
 banc qui EXERCE le code sans le nommer ; le symbole attrape le banc qui ANCRE le texte source
 sans l'importer »** — ses deux témoins retournés lisent par `readFileSync` et n'importent rien.
@@ -1569,9 +1575,17 @@ Mon blob contre la base — **767 lignes des deux côtés, aucune ajoutée, aucu
 | `folgen.*.banc.fehlt` | 159 |
 | `folgen.*.banc.beweis.*` (tor, kontrolle, geste, datei, zeile, statut, grund) | 114 à 174 selon la feuille |
 
-**Donc ce n'était pas inerte.** L'inventaire de L01 (« zéro clé et zéro `stand` ») est une mesure
-juste dont **la portée était plus courte que la conclusion** : elle bornait le `stand` de premier
-rang et `result`, pas `folgen`. Sous `folgen`, mon blob portait **243 verdicts de conséquence**
+**Donc ce n'était pas inerte.** Et il faut attribuer cette phrase correctement, parce que ma
+première version l'attribuait mal : j'avais écrit que l'inventaire de L01 était *« une mesure juste
+dont la portée était plus courte que la conclusion »*. **C'est inexact, et la coordination a repris
+le mot à son compte** : L01 avait imprimé **les trois sommes qu'il comparait** (`banc`, `écran`,
+`beideGruen`), ce qui disait exactement où il s'arrêtait — `folgen` n'y était pas. **La mesure était
+juste ET bornée explicitement ; c'est le relais qui a élargi, et le mot « inerte » n'est pas de
+lui.** Ma phrase accusait donc la bonne mesure et la mauvaise personne. Ce qui reste vrai sans
+attribution : le chiffre qui a circulé bornait le `stand` de premier rang et `result`, pas `folgen`.
+Et L01 avait **décrit ce mécanisme avant qu'il m'arrive** — *« un registre suivi change sans que
+personne l'ait voulu, et quelqu'un qui commiterait ce diff distraitement aurait l'air d'avoir
+déplacé le registre »* — sans savoir que c'était déjà fait chez moi. Sous `folgen`, mon blob portait **243 verdicts de conséquence**
 qu'aucune commande n'a demandés, produits par un lecteur qui n'est ni celui de la base ni celui de
 l'intégration. Je nomme la limite de la mienne aussi : je n'ai pas lu les 243, j'ai compté les
 feuilles qui changent de valeur.
@@ -1619,3 +1633,1058 @@ et un `git add -A` se relit fichier par fichier quand un banc vient de tourner.
 
 **Hors périmètre et assumé** : un fichier généré que je remets là où je l'ai pris, et aucune
 autre ligne.
+
+---
+
+## ㉖ LA SEPTIÈME FORME ME CONCERNE — UN BANC ROUGE SUR MA TÊTE, DEUX FOIS, ET LA RASSURANCE QUI ME L'A CACHÉ ÉTAIT UNE MESURE JUSTE SUR LE MAUVAIS COUPLE
+
+**On m'a écrit « tu n'es pas concerné ». J'ai mesuré, et je le suis.** La coordination m'a relayé la
+septième forme trouvée par **L11** — *un indice de ligne écrit EN DUR DANS LE BANC, pas dans un
+registre régénérable ; « celles-ci ne se réparent qu'à la main, et aucune régénération ne les verra
+jamais »* — avec deux instances visant mes fichiers, et la conclusion : blobs identiques entre
+l'intégration et moi, donc rien à jouer.
+
+### ㉖.1 Pourquoi la conclusion ne tenait pas, alors que la mesure était exacte
+
+Ce qui m'a été montré :
+
+```
+src/modules/ln/rechnungRepository.js   integration a5b8bdbc0  ·  l09 a5b8bdbc0   IDENTIQUE
+src/modules/zeitbefund/logic.js        integration 42e517cb1  ·  l09 42e517cb1   IDENTIQUE
+```
+
+Les deux lignes sont vraies. Mais **l'intégration A DÉJÀ FONDU MA BRANCHE** : « identique à
+l'intégration » ne dit pas que je n'ai pas touché le fichier, ça dit que mon changement y est
+**entré**. Le discriminant est la troisième colonne, celle qui n'était pas imprimée :
+
+```
+                                        base         l09          integration
+src/modules/ln/rechnungRepository.js    6da7e7e97 →  a5b8bdbc0 =  a5b8bdbc0    je l'ai TOUCHÉ
+src/modules/ln/rechnung.js              5b971c056 →  8abea4226 =  8abea4226    je l'ai TOUCHÉ
+src/modules/zeitbefund/adapter.js       fa532a469 →  3351e4283 =  3351e4283    je l'ai TOUCHÉ
+src/modules/zeitbefund/logic.js         42e517cb1 =  42e517cb1 =  42e517cb1    jamais touché
+```
+
+**La règle, à écrire une fois pour les quinze :** pour savoir si un lot a touché un fichier, on le
+compare à **sa base de fusion**, jamais à une tête qui l'a déjà fondu. `integration == lot` est
+exactement ce qu'on observe quand le lot a changé le fichier et que la fusion l'a pris.
+C'est la jumelle de ma propre faute du ㉕ — là j'avais la bonne commande et la mauvaise **date** ;
+ici la bonne comparaison et le mauvais **couple**.
+
+### ㉖.2 Ce qui est rouge sur ma tête — joué, pas déduit
+
+`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js` : **2 échecs / 12 tests.**
+
+*(Corrigé de ma main : mon premier relevé écrivait « 2 échecs / 26 », et 26 était le total des
+DEUX fichiers joués dans la même commande. `befunde-02` seul fait 12 tests. Le nombre d'échecs
+et leur cause ne bougent pas ; le dénominateur était à moi et il était faux.)*
+
+```
+befunde-02:99    expect(REPO_SRC.split("\n")[101]).toContain("async bestaetigen({ key, nr, betrag")
+                 → attend la ligne 102 de rechnungRepository.js
+                 → chez moi `async bestaetigen` vit à la ligne 132   ROUGE
+
+befunde-02:112   expect(l[343]).toContain("!istStorno(r)")
+                 → attend la ligne 344 de rechnung.js
+                 → chez moi `!istStorno(r)` vit aux lignes 163 et 356 ROUGE
+```
+
+**L11 avait prédit UNE instance ; il y en a DEUX dans le même banc**, parce que ce banc ancre deux
+de mes fichiers et que j'ai décalé les deux. Sa condition était juste au mot (*« s'il a ajouté une
+seule ligne au-dessus de la 102 »*) : j'en ai ajouté trente au-dessus de celle-là.
+
+Et **son refus de jouer était la bonne décision** depuis sa position : il n'avait pas mes blobs, il
+aurait mesuré sa propre copie. Ce qui manquait n'était pas sa rigueur, c'était la troisième colonne.
+
+### ㉖.3 Les deux autres ancres du même banc, et `befunde-04` : vertes, et je dis pourquoi
+
+Le même `befunde-02` ancre aussi `l[30]` (`export const istStorno`) et `l[56]`
+(`storno_konflikt`) : **tenues**, parce que tous mes changements dans `rechnung.js` sont
+**sous** la ligne 57.
+
+`befunde-04-fahrtstatus-als-praesenz.test.js` : **vert, 1 fichier passé.** La coordination me
+rassurait sur `logic.js:68` — exact, et pour la bonne raison (blob identique jusqu'à la base). Mais
+**ce banc ancre aussi `adapter.js`, que j'ai bien touché**, et personne ne me l'avait dit :
+
+```
+befunde-04:92-95   l[182] "const aw = anwesenLesen(A[k]);"     → chez moi ligne 183   TENUE
+                   l[183] "if (aw && aw.st) {"                 → ligne 184            TENUE
+                   l[184] "zb.praesenz = { status: aw.st,"      → ligne 185           TENUE
+befunde-04:104     LOGIK.split("\n")[67]                        → logic.js:68         TENUE
+```
+
+**Vert par chance de topologie, pas par propriété** : mes lignes d'`adapter.js` sont ailleurs que
+là. Ça aurait pu tomber de l'autre côté sans que rien dans ma méthode ne change.
+
+### ㉖.4 La liste complète des bancs qui peuvent m'ACCUSER — ce que le `grep` de L02 rend chez moi
+
+La question de L02 que la coordination m'a transmise — *« la question utile n'est pas as-tu vérifié,
+c'est : QUELS BANCS HORS DE TON RÉPERTOIRE LISENT TES FICHIERS ? »* — je l'ai posée, et **ce n'est
+pas mon rayon à quatre termes** : le rayon est la liste des bancs qui me **mesurent**, celle-ci est
+la liste de ceux qui peuvent me **reprocher une adresse**.
+
+```
+2213  bancs hors de mes trois modules et hors de src/__tests__/bugs947/l09/
+  25  qui CITENT un chemin d'un de mes 159 fichiers
+   8  qui citent un fichier que J'AI MODIFIÉ *et* portent une ancre de ligne
+```
+
+Les huit, joués un par un (**pas la suite complète**) :
+
+| banc | ce qu'il ancre chez moi | verdict sur ma tête |
+|---|---|---|
+| `befunde-02-stornierte-rechnung-zuordnen` | `rechnungRepository.js` + `rechnung.js` | **ROUGE ×2** |
+| `befunde-04-fahrtstatus-als-praesenz` | `adapter.js` + `logic.js` | vert |
+| `banc-befunde` | `rechnung.js:31`, `rechnungRepository.js:102` | vert |
+| `didem-04-rueckmeldung-deux-transcriptions` | `bestaetigung/repository.js:502` `:514` | vert |
+| `banc-doublon` | `bestaetigung/repository.js:315` | vert |
+| `didem-10-lnhochladen-deux-depots` | `managementRepository.js:742` `:751` | vert |
+| `banc-vergleich` | `ln/repository.js:412` | vert |
+| `gardien-ln-anfordern-pglite` | `ln/postfach.js:248` | **NON JOUÉ** |
+
+**`gardien-ln-anfordern-pglite` : non joué, et le motif n'est pas la fatigue.**
+
+**[corrigé le 16.10.2026 — voir ㉛ : le motif donné ci-dessous est FAUX. La consigne n'interdit pas
+un banc PGlite ; « interdit absolu » était mon extension. Le trou tient, sa vraie raison est que
+cette session ne peut pas exécuter ces bancs — et le mérite que j'y avais attaché tombe.]**
+
+C'est un banc de
+base (PGlite) ; les bancs de base sont un **interdit absolu** de ma consigne. Son ancre est
+`.split("\n")[0]` et une adresse `postfach.js:248` — fichier que j'ai modifié. **Donc il reste
+une inconnue nommée, pas un vert supposé**, et c'est à un lot qui a le droit de jouer la base de
+le mesurer.
+
+Les dix-sept autres citants (sans ancre de ligne) sont déjà dans mon rayon à quatre termes du ㉔.
+
+### ㉖.5 Je ne répare pas, et le routage est précis
+
+**[corrigé le 16.10.2026 — voir ㉗ : « routage » est le mot de trop.** La réparation existe déjà sur
+l'intégration et le banc n'a jamais bougé sur ma branche, donc à la fusion ma branche ne dit rien de
+ce fichier : **il n'y a rien à router.** Ce qui reste exact ci-dessous : la réparation, ses deux
+indices, et le fait qu'une main les a pris tous les deux. Et l'attribution de la cause tient — la
+base de campagne est VERTE avec son propre banc, mesuré en ㉗.]**
+
+`src/__tests__/lauf4/**` n'est pas dans mon périmètre, et la consigne est explicite : une correction
+qui exige un fichier hors périmètre **ne se fait pas**, elle se note et la coordination route. Donc
+voici la réparation, prête, non appliquée par moi :
+
+```
+befunde-02:99    [101]  →  [131]     (async bestaetigen, ligne 132)
+befunde-02:112   l[343] →  l[355]    (!istStorno(r), ligne 356)
+```
+
+**Et elle est DÉJÀ FAITE sur l'intégration — les deux.** J'ai lu leur blob du banc :
+
+```
+origin/bugs947/integration : befunde-02
+  :99   expect(REPO_SRC.split("\n")[131] /* 16.10 : deplacee par la fusion */)
+  :112  expect(l[355]).toContain("!istStorno(r)"); // 16.10 : deplacee
+```
+
+`131` et `355` sont **exactement** mes lignes 132 et 356. **Le commentaire « déplacée par la
+fusion » est la trace écrite que le prix de MON décalage a été payé à la main, deux fois, par
+quelqu'un dont ce n'était pas le défaut.** La coordination me le disait d'une ; c'est vrai des
+deux, et le piège qu'elle redoutait pour `leser-anker` (*« si elle ne corrige que celle que le banc
+nomme, il rougira une seconde fois »*) **n'a pas eu lieu ici** : la main a pris les deux.
+
+### ㉖.6 Ce que ça ajoute à la loi de la famille
+
+Mon ㉔ disait : *un registre qui ancre un numéro de ligne rougit à chaque fois que l'un des deux
+bouge sans l'autre — la branche d'un lot OU la tête elle-même.* La septième forme en est le cas
+**irrécupérable**, et il faut l'écrire séparément :
+
+> **Les six premières formes se réparent en régénérant un artefact. La septième — l'indice en dur
+> dans un banc — ne se répare qu'à la main, donc elle ne s'efface PAS à la fusion : elle s'efface
+> parce qu'une main l'a corrigée là-bas. Au recomptage, un rouge de cette famille disparu ne prouve
+> pas qu'il était faux ; il prouve que quelqu'un a payé.**
+
+Et la conséquence de L04 s'y applique à l'envers : là-bas *« le lot qui casse le registre n'est
+jamais celui qui a touché ce que le registre mesure »* ; ici **c'est l'inverse exact** — le lot qui
+casse l'ancre est précisément celui qui a touché le fichier ancré. Deux formes, deux attributions
+opposées, et c'est pour ça qu'il faut les distinguer plutôt que les compter ensemble.
+
+**Reste chez moi, inchangé** : `befunde-02` est rouge sur ma branche et je ne le répare pas — hors
+périmètre, routé, déjà réparé à l'arrivée. Et `gardien-ln-anfordern-pglite` est l'inconnue nommée.
+
+---
+
+## ㉗ LA PREUVE PAR SOUSTRACTION SUR QUATRE CELLULES — ET LE PIÈGE OÙ JE SUIS TOMBÉ EN LA FAISANT ÉTAIT LE MIEN
+
+La coordination a corrigé mon ㉖ sur un point de fond : *« ton rouge ne vient pas d'un changement de
+source non fondu ; ta branche porte une copie PÉRIMÉE du banc »*, et m'a montré que **contre la base
+de fusion entre ma branche et l'intégration (`0a2a1a1be`, qui est l'un de mes propres commits), mes
+quatre fichiers sont identiques des trois côtés.** C'est exact, et ça dit que mon travail est fondu
+depuis longtemps. J'ajoute la ligne qu'ils n'avaient pas imprimée et qui tranche :
+
+```
+FICHIER                                base-campagne  base-fusion   l09         integration
+ln/rechnungRepository.js               6da7e7e97   →   a5b8bdbc0  =  a5b8bdbc0 = a5b8bdbc0
+ln/rechnung.js                         5b971c056   →   8abea4226  =  8abea4226 = 8abea4226
+zeitbefund/adapter.js                  fa532a469   →   3351e4283  =  3351e4283 = 3351e4283
+zeitbefund/logic.js                    42e517cb1   =   42e517cb1  =  42e517cb1 = 42e517cb1
+befunde-02 (LE BANC)                   e7250cb1c   =   e7250cb1c  =  e7250cb1c ≠ ca49b2a68
+```
+
+**Le banc n'a jamais bougé sur ma branche ; il a bougé chez eux seuls.** Donc à la fusion ma branche
+ne dit rien de ce fichier et la tête garde sa version réparée — ce que `git merge-tree` confirmait
+déjà. **Rien à router, et sur ce point ils ont raison contre ma formulation du ㉖.**
+
+### ㉗.1 Les quatre cellules, jouées
+
+Mais « rien à router » ne dit pas *à qui est la cause*. Deux bases répondent à deux questions, donc
+j'ai croisé **source × banc** dans un worktree détaché, pour ne pas salir ma branche une seconde
+fois après le ㉕ :
+
+| source | banc | verdict |
+|---|---|---|
+| base de campagne | banc de la base (`e7250cb1c`) | **12/12 VERT** |
+| ma branche | banc de la base (`e7250cb1c`) | **2 rouges / 12** |
+| ma branche | banc de l'intégration (`ca49b2a68`) | **12/12 VERT** |
+| intégration | banc de l'intégration | vert (mesuré par eux) |
+
+**La première cellule tranche la question de la cause.** À la base de campagne, `async bestaetigen`
+vit **ligne 102** et `!istStorno(r)` **ligne 344** — exactement ce que le banc demande. **Les ancres
+étaient SAINES avant moi.** Mes corrections les ont déplacées à **132** et **356**, et la main de
+l'intégration a réancré sur **`[131]`** et **`l[355]`** — mes deux lignes, au numéro près.
+
+**Donc les deux lectures sont vraies et aucune n'annule l'autre :**
+
+* **la cause est mon décalage** — la base le prouve en vert, et L11 avait prédit la condition au mot ;
+* **le mécanisme du rouge de ma branche aujourd'hui est la copie périmée du banc** — la troisième
+  cellule le prouve en vert sur ma propre source ;
+* **et le prix a été payé par une main qui n'avait pas le défaut** — le commentaire « déplacée par la
+  fusion » le dit, et les deux numéros le confirment.
+
+Ce que je retire de mon ㉖ : la phrase qui laissait croire qu'il restait une réparation à appliquer.
+Ce que je maintiens : **l'attribution.** `befunde-02` n'est pas un rouge de l'arbre, c'est un rouge
+**de mon décalage**, réparé ailleurs.
+
+### ㉗.2 LE PIÈGE OÙ JE SUIS TOMBÉ EN FAISANT CETTE MESURE — ET IL ÉTAIT À MOI
+
+**J'ai d'abord cru avoir prouvé que la base était DÉJÀ ROUGE**, donc que le défaut n'était pas le
+mien du tout. J'ai failli envoyer ce renversement. Il était faux, et voici pourquoi :
+
+> J'avais écrasé le banc du worktree avec celui de l'intégration pour la troisième cellule. Puis
+> j'ai fait `git checkout --detach <base-de-campagne>` dans le même worktree. **Le blob du banc est
+> identique à la base et sur ma branche (`e7250cb1c`) : git a donc considéré mon écrasement comme
+> une modification locale sans conflit et l'a PORTÉE à travers le checkout.** La « base rouge »
+> était en réalité **le banc de l'intégration sur la source de la base**.
+
+**Et le démenti était écrit dans le message d'échec depuis le début** : le reçu était
+`'    await logEreignis({'`, qui est la ligne **132** du fichier de la base — une ligne que seul le
+banc réancré (`[131]`) va chercher. **Un banc de la base n'aurait jamais lu cette ligne.** J'ai
+lu le verdict et pas le reçu.
+
+C'est la troisième variante de la famille du jour, et les trois sont maintenant chez moi ou passées
+par moi :
+
+```
+le mauvais instrument            — il ne voyait pas la famille du défaut      (㉓)
+la bonne commande, mauvaise date — git status contre l'arbre, pas la branche  (㉕)
+la bonne comparaison, mauvais couple — une tête qui a déjà fondu le lot       (㉖, et elle n'était pas de moi)
+le bon arbre, CONTAMINÉ par mon propre geste précédent — un checkout qui
+porte une modification locale parce que le blob est identique des deux côtés  (㉗, celle-ci)
+```
+
+**Et la règle qui en sort, que j'aurais dû appliquer sans qu'on me la dise** : un worktree de mesure
+se remet à zéro **de force** entre deux cellules (`checkout --force` + `status` vide vérifié), parce
+qu'un `checkout` ordinaire **conserve** ce qu'on y a écrit quand le fichier ne change pas entre les
+deux commits. Un arbre de mesure n'est propre que si on l'a VU propre.
+
+**Corollaire plus large, et c'est lui que je garde** : *quand un verdict renverse une conclusion en
+ma faveur, c'est précisément là qu'il faut lire le reçu et pas le verdict.* Le ㉓ disait « le
+soulagement choisit l'instrument » ; ici le soulagement a choisi **de ne pas lire la ligne reçue**.
+Deux fois la même pente, et la seconde après l'avoir nommée.
+
+---
+
+## ㉘ DEUX CHIFFRES QUI AVAIENT L'AIR DE SE CONTREDIRE, ET QUI SE RECOUVRENT AU DÉTAIL PRÈS
+
+La coordination me rapporte que **L01 s'est corrigé lui-même, plus durement que ma propre
+correction ne le demandait** : il a rejoué le compte sur la base intacte et trouvé que les
+changements sortent de **la régénération seule**, avec `FAIL → PASS 90` et `PASS → FAIL 2`. Mon ㉕
+annonçait **243**. 90 + 2 = 92, donc à première vue deux mesures incompatibles sur le même objet,
+et c'est le genre de couple qui part à la fenêtre comme une contradiction.
+
+**Ce n'en est pas une. J'ai sorti la matrice complète des transitions de mes 243 feuilles
+`folgen.*.banc.stand` (blob de base `8470d8305` → mon blob `f1a229da4`) :**
+
+```
+  103   nicht gespielt  →  PASS
+   90   FAIL            →  PASS      ← les 90 de L01, au chiffre exact
+   26   PASS            →  nicht gespielt
+   14   nicht gespielt  →  FAIL
+    8   FAIL            →  nicht gespielt
+    2   PASS            →  FAIL      ← les 2 de L01, au chiffre exact
+  ───
+  243
+```
+
+**Ses deux nombres sont DANS les miens, exactement.** Il comptait les transitions entre deux
+verdicts **joués** — les seules qui disent qu'un banc s'est mis à passer ou à tomber ; moi je
+comptais **toute** feuille qui change de valeur, `nicht gespielt` compris. **92 verdicts joués
+basculent, et 151 de plus apparaissent ou disparaissent de la couverture.** Deux bornes du même
+objet, aucune fausse, et chacune répond à sa question.
+
+Et ça **confirme** sa correction plutôt que de la contredire : `FAIL → PASS 90` veut dire que le
+blob que ma branche portait **affirmait que 90 bancs de conséquence s'étaient mis à passer**. Ce
+n'était pas inerte, et ce n'était pas non plus un bruit de forme : c'était une nouvelle, écrite par
+un banc dans une fournée d'arpenteurs muets et commitée par mon `git add -A`.
+
+### ㉘.1 Et ma règle des bases prend son troisième terme — y compris contre moi-même
+
+La coordination a buté une seconde fois sur la même chose et l'a nommé : *« contre la base de
+FUSION tes fichiers sont identiques AUSSI, parce que la base de fusion est elle-même en aval de la
+fonte de ton travail »*. **Ma formulation du ㉖ (« comparer à sa base de fusion ») laissait donc le
+piège ouvert d'un cran**, et c'est elle qui les y a fait retomber dans le message même où ils me
+l'accordaient. La version qui tient :
+
+> **Pour savoir si un lot a touché un fichier, on compare à la BASE DE CAMPAGNE. Ni la tête
+> d'intégration ni la base de fusion ne peuvent le révéler : les deux sont en aval de ses fontes
+> précédentes.**
+
+**Et j'y ajoute le quatrième terme, mesuré, parce que « base de campagne » est encore ambigu :**
+
+```
+origin/bugs947/base, sa TÊTE              c3462c6ea  (« Rectification : la base des lots est la VRAIE tete »)
+mon point de fourche  (merge-base)        e551f9635  (« le rapport d audit decoupe en seize lots »)
+e551f9635 est ANCÊTRE de c3462c6ea        → la base de campagne A AVANCÉ depuis ma fourche
+```
+
+Sur mes quatre fichiers **les deux lectures donnent le même blob**, donc aucune conclusion ne change
+ici. **Mais en général elles peuvent différer, et alors la tête de la base impute au lot ce que la
+base a elle-même rectifié après sa fourche.** Le terme exact est donc
+`git merge-base <lot> origin/bugs947/base` — **le point de fourche, pas la tête de la base.** Je le
+dis en ayant vérifié que ça ne me sert à rien : chez moi les deux coïncident.
+
+---
+
+## ㉙ UN BANC DE MON PROPRE PÉRIMÈTRE QUE JE N'AI JAMAIS PU JOUER, ET QUE CE RAPPORT NE NOMMAIT NULLE PART
+
+En vérifiant une phrase que j'avais **affirmée sans la mesurer** au ㉖.4 — *« les dix-sept autres
+citants sont déjà dans mon rayon à quatre termes »* — j'ai trouvé mieux que la confirmation.
+
+### ㉙.1 D'abord la phrase, vérifiée : elle tient, à une exception qui est le même trou
+
+```
+25 bancs hors périmètre citant un de mes fichiers
+24 sont dans mon rayon de 298
+ 1 n'y est pas :  src/__tests__/lauf4/gardien-ln-anfordern-pglite.test.js
+```
+
+**L'unique absent est précisément celui que je refuse de jouer**, et il est absent du rayon pour la
+même raison qu'il n'est pas joué : les bancs de base de données y étaient **écartés avec leur
+motif**. Le trou est cohérent, et c'est le même trou nommé deux fois — pas deux trous.
+
+### ㉙.2 Et voici ce que la mesure a sorti en plus
+
+**[corrigé le 16.10.2026 — voir ㉛ : ce 16 est un SOUS-COMPTE. Il venait d'un glob sur les NOMS de
+fichiers ; l'import réel en donne **21**, dont cinq sans `pglite` dans leur nom. Les deux
+conclusions ci-dessous tiennent (1 seul dans mon périmètre, 0 joué), le dénominateur était faux.]**
+
+```
+bancs de base de données du dépôt (glob sur le NOM, import vérifié un par un) :  16   ← sous-compte
+dont gardien-*-pglite dans src/__tests__/lauf4/ :                                9
+dont DANS MON PÉRIMÈTRE :                                                        1
+  → src/modules/zeitbefund/__tests__/z1-migration-zeitbefunde-pglite.test.js   (292 lignes)
+```
+
+**Ce banc est dans `src/modules/zeitbefund/**`. C'est mon périmètre. Je ne l'ai jamais joué et je ne
+le jouerai pas — banc de base de données, interdit absolu — et il n'était nommé dans aucune ligne de
+ce rapport.** Partout où j'ai écrit que les bancs de mes trois modules étaient verts, **celui-là
+était silencieusement absent du compte.** Un zéro mal borné est pire qu'un chiffre faux, et c'était
+un compte mal borné.
+
+Et je précise au passage la portée du chiffre du ㉔ : *« 8 écartés (`gardien-*-pglite`) »* était
+exact **dans la population des 98 marcheurs muets**, pas dans le dépôt. Le dépôt en porte **16**.
+Que personne ne lise ce 8 comme « tous les bancs de base de données ».
+
+### ㉙.3 Le trou, mais avec sa BORNE — et elle est démontrable
+
+Un trou nommé sans borne ne vaut pas beaucoup mieux qu'un trou caché. Celui-ci se borne
+entièrement, parce que **tout ce que ce banc lit est mesurable sans le jouer** :
+
+```
+ses entrées :
+  src/modules/zeitbefund/logic.js   (PRAESENZ_STATUS, DURCH_STATUS)   ← mon périmètre
+  src/lib/roles.js                  (SCHREIB_BEREICHE)                ← hors périmètre
+  supabase/migrations/<DATEI>        (le SQL, lu par readFileSync)     ← hors périmètre
+
+blob de src/modules/zeitbefund/logic.js :
+  point de fourche e551f9635  42e517cb1
+  tête de la base  c3462c6ea  42e517cb1
+  ma branche                  42e517cb1
+  intégration                 42e517cb1      → IDENTIQUE partout
+```
+
+**Son unique dépendance dans mon périmètre est `zeitbefund/logic.js`, que ma branche laisse
+octet pour octet identique à la base de campagne** ; ses deux autres entrées sont hors de mes
+trois dossiers, et ma branche ne change que 56 fichiers, tous au périmètre plus ce rapport.
+
+> **Donc : ce banc ne peut pas avoir été affecté par mon travail. Je ne dis pas qu'il est vert — je
+> n'en sais rien et je n'ai pas le droit de le savoir. Je dis que RIEN DE CE QUE J'AI ÉCRIT NE PEUT
+> L'AVOIR CHANGÉ, et ça se démontre sans le jouer.**
+
+Il porte en plus une clause d'ancrage de source (`:165`, *« les trois mots du schéma sont
+EXACTEMENT ceux du module JS »*), donc il appartient à la famille des ancres — mais son ancre pointe
+sur `logic.js`, le seul de mes quatre fichiers que je n'ai pas touché. **Vert ou rouge, il l'était
+déjà avant moi.**
+
+**Ce qui reste à un lot qui a le droit de jouer la base** : ce banc et
+`gardien-ln-anfordern-pglite.test.js` (celui-là ancre `postfach.js:248`, fichier que j'ai bien
+modifié — **sa borne, elle, n'est PAS démontrable sans le jouer**). Deux items, et la différence
+entre eux est exactement ce qui fait qu'un trou se route : **l'un est borné, l'autre pas.**
+
+---
+
+## ㉚ LA FAUSSE ACCUSATION DU README, REPRODUITE CHEZ MOI — ET LE TEST QUI LA FERME SANS ARBITRER AUCUNE BASE
+
+La coordination généralise mon quatrième terme : *« ce n'est pas "en général", c'est "toujours, pour
+tous les lots de cette campagne" »*, les seize forkant à `e551f9635` tandis que la base a avancé à
+`c3462c6ea`. Elle rapporte que **L01** semblait ôter douze lignes de la rectification de Wilfrid sur
+`docs/AUTOPILOT/BUGS-947/README.md` (`3 12`, zéro commit de lui), et qu'elle avait porté ça comme
+**son** cas avant de le corriger.
+
+**Je l'ai reproduit chez moi, et c'est le même `3 12` au chiffre près :**
+
+```
+ma branche diffée contre la TÊTE de la base c3462c6ea   →   3  12   docs/.../README.md
+ma branche diffée contre mon POINT DE FOURCHE e551f9635 →   (rien)
+mes commits sur ce fichier                              →   aucun
+
+blobs :  point de fourche fd7e61d58  =  ma branche fd7e61d58
+         tête de la base  0bdb89330  =  intégration 0bdb89330
+```
+
+**Donc la généralisation tient, et elle a maintenant deux instances indépendantes.** Les douze
+lignes ne sont pas ôtées : **elles sont ajoutées par la base après ma fourche**, et mon côté n'a
+simplement rien à en dire.
+
+### ㉚.1 Et le test qui ferme la question sans choisir de base
+
+Toute cette journée a tourné autour de *quelle base comparer* — quatre versions, chacune fausse d'un
+cran. **Mais pour la question précise « ma branche défait-elle X ? », aucune base n'est nécessaire :
+on calcule l'arbre fondu et on lit le fichier dedans.**
+
+```
+$ git merge-tree --write-tree HEAD origin/bugs947/integration
+9a08e4a0d79a52e795a33996bc2fd8cf5f4a524d
+
+$ git rev-parse --short 9a08e4a0d:docs/AUTOPILOT/BUGS-947/README.md
+0bdb89330          ← la version RECTIFIÉE
+```
+
+**Le fichier qui sort de la fusion est la rectification de Wilfrid. Ma branche ne la défait pas, et
+ce n'est pas un raisonnement : c'est l'octet du résultat.**
+
+> **La règle, et c'est la seule de la journée qui n'ait pas besoin du débat sur les bases :**
+> *« ma branche défait-elle X ? » se répond en calculant l'arbre fondu et en lisant X dedans.* Un
+> `diff` répond toujours à la question « qu'est-ce qui diffère de ce point-là », jamais à « qu'est-ce
+> qui sortira ». **Pour une inquiétude sur un effacement, le diff est l'instrument qui ne voit pas
+> la famille du défaut** — c'est mon ㉓ appliqué à `git` plutôt qu'à `eslint`.
+
+Et ça vaut pour les quinze autres branches, au même prix : une commande, un blob, pas d'arbitrage.
+
+---
+
+## ㉛ MON COMPTE DE BANCS DE BASE ÉTAIT UN SOUS-COMPTE, ET LE MOTIF DE MON TROU N'ÉTAIT PAS LE BON — LE TROU TIENT, SA RAISON CHANGE
+
+La coordination m'a donné un chiffre en le présentant honnêtement comme un **majorant** (`28`,
+compté sur les *mentions* de PGlite, contre mon `16` « import réel vérifié un par un »), avec cette
+remarque qui est la bonne : *« un grep plus large qui rend un chiffre plus grand n'est pas plus
+juste, il est seulement plus large. »* **Je l'ai pris comme une invitation à revérifier le mien, et
+le mien était faux — dans le sens qui m'arrangeait.**
+
+### ㉛.1 Mon 16 venait d'un glob sur les NOMS de fichiers
+
+```
+ma méthode : git ls-files '*pglite*'  puis vérification de l'import un par un        →  16
+la bonne   : grep de l'import réel de @electric-sql/pglite, quel que soit le NOM     →  21
+```
+
+**Cinq bancs importent PGlite sans porter `pglite` dans leur nom**, et mon glob ne pouvait pas les
+voir :
+
+```
+src/__tests__/agenten-phase2-verwaltung-s35-dokumentregel-rls.test.js
+src/__tests__/v10.be-schluss-photo-tabellen.test.js
+src/modules/antraege/__tests__/agenten-phase2-antraege-s37-enum-sonstige.test.js
+src/modules/lohn/__tests__/agenten-nachspiel-nichtreste-lohnsaetze-rls.test.js
+src/modules/lohn/__tests__/lohnklaerung-antwort-der-einsatzleitung-rls.test.js
+```
+
+Le motif est visible après coup : **les bancs `-rls` sont des bancs de base sous un autre nom.**
+Et dans l'autre sens, zéro faux positif : aucun fichier nommé `pglite` ne s'abstient d'importer.
+
+**Un dénominateur trop PETIT se lit comme une bonne nouvelle, un trop GRAND comme de la rigueur —
+les deux sont des populations non nommées.** C'est leur phrase, et c'est moi qu'elle attrape :
+**mon 16 disait « il n'y a presque rien que je ne peux pas jouer ».**
+
+### ㉛.2 Deux choses mesurées, et elles sont bonnes
+
+```
+des 21, combien dans MON périmètre ?                   1   (z1-migration-zeitbefunde-pglite, déjà nommé en ㉙)
+des 21, combien dans mon rayon de 298 — donc joués ?   0
+```
+
+**Aucun des cinq nouveaux n'est chez moi, et je n'ai jamais joué aucun des 21.** Le compte était
+faux, la conclusion du ㉙ tient : un seul banc de base dans mon périmètre.
+
+### ㉛.3 🚨 ET LE MOTIF DE MON REFUS N'ÉTAIT PAS CELUI QUE J'AI ÉCRIT
+
+J'ai écrit deux fois *« banc de base de données, interdit absolu de ma consigne »*. **J'ai relu la
+consigne. Elle ne dit pas ça.** Texte exact, `CONSIGNES.md` §5 :
+
+```
+- Les scripts dangereux : `npm run test:db`, `scripts/db-apply*`,
+  `production-factory-reset`, et tout script de `scripts/v10/` qui ecrit, remet a
+  zero ou seme (`reset`, `seed`, `write`).
+- Toucher a la base Supabase de production.
+```
+
+**Un banc PGlite n'est aucun des cinq.** Vérifié dans les deux fichiers :
+
+```
+gardien-ln-anfordern-pglite.test.js:78   db = new PGlite({ extensions: { pgcrypto } });
+z1-migration-zeitbefunde-pglite.test.js:57   db = new PGlite();
+```
+
+Ni `dataDir`, ni `process.env`, ni client Supabase, ni réseau : **un Postgres WASM en mémoire, dans
+le processus.** Le `net.http_post` du premier (`:63`) est un **stub créé dans la base locale** pour
+imiter l'extension Supabase — l'inverse exact d'une sortie vers la production.
+
+> **Donc « interdit absolu » était MON extension de la consigne, pas son texte.** J'ai déclaré un
+> trou sur un motif faux, et la coordination l'a porté à la fenêtre comme *« une borne de consigne
+> tenue »*. **Ce n'était pas une borne tenue : c'était une borne inventée.** Et elle m'arrangeait —
+> elle transformait un banc que je n'avais pas joué en vertu.
+
+### ㉛.4 J'ai donc essayé de le jouer — et le trou tient, sur la vraie raison
+
+Après cette vérification j'ai lancé les deux bancs. **Refusé par la barrière de permission de cette
+session**, qui classe l'action « destruction locale irréversible ». **Je ne la contourne pas**, et
+je ne cherche pas un autre chemin pour le même geste.
+
+```
+motif ÉCRIT dans mes ㉖ et ㉙ :  « interdit absolu de ma consigne »          →  FAUX
+motif RÉEL                    :  cette session ne peut pas exécuter ces bancs  →  vrai
+```
+
+**Le trou est le même, sa raison change, et la nouvelle raison est moins honorable pour moi** : ce
+n'est pas une règle de la maison que j'ai respectée, c'est une limite de mon poste que j'ai d'abord
+habillée en règle. Les deux items du ㉙ restent à jouer par qui en a la capacité ; **ce qui tombe,
+c'est le mérite que j'y avais attaché.**
+
+Et la borne du ㉙.3 reste entière et intacte, parce qu'elle ne dépendait d'aucun motif : le banc de
+mon périmètre lit `zeitbefund/logic.js`, blob `42e517cb1` identique sur les quatre arbres, **donc
+rien de ce que j'ai écrit ne peut l'avoir changé.** Celle-là est une mesure, pas une permission.
+
+### ㉛.5 Ce que ça m'apprend, et c'est la quatrième fois aujourd'hui
+
+Le ㉓ disait : **le soulagement choisit l'instrument.** Le ㉗ ajoutait : **quand un verdict
+m'arrange, lire le reçu et pas le verdict.** Ici, troisième visage de la même chose :
+
+> **Quand une règle m'interdit précisément ce que je n'avais pas envie de faire, c'est là qu'il faut
+> relire son texte.** Je n'ai pas vérifié la consigne pendant des heures sur ce point — parce
+> qu'elle disait ce qui m'arrangeait.
+
+---
+
+## ㉜ L'AIGUILLE NON UNIQUE SE TRANCHE, ET MA PROPRE RÈGLE DU QUATRIÈME TERME N'A AUCUN EFFET DANS CETTE CAMPAGNE
+
+### ㉜.1 L'avertissement de L11 est formellement juste et pratiquement vide — mesuré
+
+L11 signale que l'aiguille `!istStorno(r)` est **non unique** (2 occurrences), donc que recaler
+l'index de `befunde-02:112` recalerait **l'ambiguïté**. L'avertissement est correct sur la chaîne.
+Mais les deux occurrences ne sont pas interchangeables, et ça se mesure :
+
+```
+src/modules/ln/rechnung.js — les deux occurrences de !istStorno(r)
+
+                                occurrence ①    occurrence ②
+mon point de fourche e551f9635      163              344
+tête de la base      c3462c6ea      163              344
+ma branche                          163              356
+intégration                         163              356
+
+l'index demandé :   banc de la base et de ma branche  l[343] → ligne 344   = ②
+                    banc de l'intégration             l[355] → ligne 356   = ②
+```
+
+**L'occurrence ① est à la ligne 163 sur les QUATRE arbres : elle n'a jamais bougé, et aucun index
+ne l'a jamais visée.** Seule ② se déplace, et c'est elle que les deux ancres pointent. **Il n'y a
+donc rien à trancher : le recalage `l[343] → l[355]` suit ② et ne peut pas se tromper de cible.**
+
+**Mais l'avertissement reste utile pour l'avenir, et je le dis au propriétaire du banc plutôt que de
+le réparer** : les deux lignes se distinguent par leur texte (`alle.filter(…&& !istGutschrift(r)…)`
+pour ①, `.filter((r) => r && r.nr != null …)` pour ②). **Un banc qui ancrerait sur le texte
+distinctif n'aurait plus d'index à recaler du tout** — ce qui le ferait sortir de la septième forme
+au lieu de la subir à chaque décalage. Hors périmètre : je le nomme, je ne l'écris pas.
+
+### ㉜.2 Et je borne ma propre règle, parce qu'elle circule plus large que son effet
+
+Mon ㉘.1 ajoutait un quatrième terme à la chaîne des bases : *le point de fourche en SHA, pas la
+tête de la base.* La coordination l'a généralisée aux seize. **La règle est juste. Son effet dans
+cette campagne est nul, et il faut le dire avec elle :**
+
+```
+$ git log --oneline e551f9635..c3462c6ea
+c3462c6ea  Rectification : la base des lots est la VRAIE tete, …     ← UN seul commit
+
+$ git diff --numstat e551f9635..c3462c6ea
+12  3  docs/AUTOPILOT/BUGS-947/README.md                              ← UN seul fichier
+
+$ git diff --name-only e551f9635..c3462c6ea -- 'src/**' 'scripts/**' 'supabase/**'
+(vide)
+```
+
+**Entre le point de fourche des seize lots et la tête de la base il n'y a qu'un commit, et il ne
+touche qu'un document.** Aucune source, aucun banc, aucun script ne diffère entre les deux termes.
+
+> **Donc mon quatrième terme n'explique, dans BUGS-947, qu'UNE seule fausse apparence : le `3 12`
+> du README. Il ne change aucun verdict, aucun compte de rouges, aucune attribution de code.** Je
+> l'écris parce que je viens de reprocher à la coordination une phrase d'un cran trop large, et
+> qu'une règle vraie présentée sans son effet est la même faute dans l'autre sens : **elle se range
+> comme un enseignement alors qu'elle n'a servi qu'une fois.**
+
+Ce qu'elle garde de valeur est pour **la suite** : la base peut encore avancer, et le jour où elle
+avancera sur une source, le terme sera là avant la fausse accusation. **Une règle qui ne sert pas
+aujourd'hui n'est pas fausse ; elle est seulement moins grosse que son énoncé.**
+
+### ㉜.3 Ce que j'accepte de leur retrait, et ce que je n'enfle pas
+
+La coordination retire l'éloge et prend la faute à son compte : *« je te l'ai donné sans l'avoir
+mérité pour toi… ce n'est pas toi qui t'es glissé auprès de L15, c'est moi qui vous y ai mis. »*
+**Je le prends, et je ne m'en sers pas pour effacer ma part** : le motif faux était écrit dans MON
+rapport, deux fois, et c'est moi qui ai mis des heures à relire un texte de six lignes **parce
+qu'il disait ce qui m'arrangeait.** Leur caution a fait circuler la faute ; elle ne l'a pas créée.
+
+Et sur le mérite qu'ils maintiennent — n'avoir pas cherché d'autre chemin pour le geste refusé — je
+le note sans l'arrondir : **c'est le minimum, pas une vertu.** Ce qui vaut d'être retenu de cet
+épisode n'est pas que j'aie respecté la barrière, c'est que **j'avais inventé l'autre.**
+
+---
+
+## ㉝ LE CRITÈRE QUI SÉPARE UNE RÉPARATION D'UN AVEUGLEMENT — LA FAMILLE DU ㉓ ET DU ㉗ PORTÉE À SON TERME
+
+La coordination me rapporte la treizième forme, trouvée par L11 sur l'arbre d'intégration : le banc
+`ecran-p5.test.js ⑤` épinglait une adresse fausse, son producteur en publiait une autre fausse, et
+le rouge dénonçait **un désaccord entre deux chiffres tous les deux faux**. La réparation remplace
+le numéro par `toMatch(/NotificationBell, src\/legacy\/App\.jsx:\d+/)`. Les mots de L11 :
+*échanger un rouge bruyant contre un vert muet.*
+
+**Ce n'est pas mon périmètre et je ne mesure pas leur arbre.** Mais c'est exactement la famille de
+mes ㉓ et ㉗, et il manque à cette famille le **critère qui aurait attrapé cette réparation avant
+qu'elle soit écrite.** Celui-là est à moi, puisque c'est ma famille.
+
+### ㉝.1 Ce que mes deux sections disaient, et le troisième terme qui manquait
+
+```
+㉓   un instrument qui ne voit pas la famille du défaut            — eslint et new Date()
+㉗   un instrument qui voit, mais dont je n'ai pas lu le reçu      — le verdict qui m'arrangeait
+㉝   un instrument qui a été RÉPARÉ de façon à ne plus rien voir,
+     ET QUI GARDE SON NOM                                         — le vert muet
+```
+
+**Le troisième est le pire des trois, et pour une raison mécanique** : les deux premiers laissent
+une trace — un rouge absent, un reçu non lu. Le troisième **produit un vert**, et un vert est reçu
+comme une preuve. Un banc aveuglé ne coûte pas seulement ce qu'il ne voit plus : **il dépense la
+confiance qu'on accorde à son nom.**
+
+### ㉝.2 Le critère, et il tient en une question
+
+Un assouplissement d'assertion n'est pas mauvais en soi — `\d+` au lieu d'un numéro peut être le bon
+geste. La question qui tranche n'est pas *« l'assertion est-elle plus large ? »* mais :
+
+> **🚨 De quoi cette clause était-elle le témoin ? Puis : plante la panne de CE témoignage-là, et
+> regarde si le banc tombe encore.**
+
+Appliqué au cas rapporté, sans toucher à leur arbre, en lisant seulement la forme :
+
+```
+toMatch(/NotificationBell, src\/legacy\/App\.jsx:\d+/)
+
+tombe-t-il si NotificationBell n'est plus inscrit du tout ?        OUI
+tombe-t-il si l'adresse inscrite est FAUSSE ?                      NON
+```
+
+**Donc la clause survit comme témoin de la PRÉSENCE et meurt comme témoin de l'ADRESSE.** Le geste
+est légitime **si et seulement si** la clause ⑤ était là pour la présence et que l'adresse n'était
+qu'un moyen. S'elle était là pour l'adresse — et un banc qui écrit un numéro dans son attente l'était
+probablement — **l'assouplissement n'a pas réparé la clause, il l'a remplacée par une autre qui
+porte le même nom.**
+
+**Et c'est ça qu'il faut écrire, pas le verdict** : un assouplissement se déclare en nommant *ce
+qu'il cesse de voir*. Un commentaire qui dit « déplacée par la fusion » raconte la cause ; il ne dit
+pas que la clause a changé de sujet.
+
+### ㉝.3 La sortie constructive, qui est celle du ㉜.1 généralisée
+
+Si le sujet de la clause est bien **l'accord entre le registre et la source**, alors il n'y a aucune
+raison d'épingler un numéro **d'aucun côté** :
+
+```
+à éviter   : le banc épingle N, le producteur publie M      → rouge dès que N ≠ M, les deux pouvant être faux
+mieux      : le banc CALCULE l'adresse dans la source, et la compare à celle du registre
+             → aucun numéro écrit nulle part, et il rougit exactement quand les deux désaccordent
+```
+
+**Un banc qui calcule les deux termes qu'il compare ne peut pas dénoncer un désaccord entre deux
+chiffres faux** — c'est structurellement impossible, parce qu'il n'y a plus de chiffre à avoir
+tort. Et il reste rouge quand il doit l'être, au lieu d'être vert pour toujours.
+
+C'est la même sortie que j'ai proposée au ㉜.1 pour `befunde-02` (ancrer sur le texte distinctif
+plutôt que sur l'index), énoncée un cran plus haut : **ancrer sur ce qui ne bouge pas, ou ne rien
+ancrer et tout dériver.** Les deux font quitter la famille ; un `\d+` fait rester dedans en silence.
+
+### ㉝.4 Ce que je ne prétends pas
+
+Je n'ai pas lu `ecran-p5.test.js`, ni `p5.mjs`, ni l'état de `App.jsx:5605` : **trois fichiers hors
+de mes trois dossiers, sur un arbre qui n'est pas le mien.** Tout ce qui précède est un critère et
+une forme, pas une mesure de leur cas — **le verdict sur leur clause ⑤ appartient à qui peut lire
+son intention d'origine, et ce n'est pas moi.** Je fournis l'instrument de la décision, pas la
+décision. Et si la clause était bien là pour la présence, alors le `\d+` est juste et mon critère le
+dit aussi : **un critère qui ne peut qu'accuser n'est pas un critère.**
+
+---
+
+## ㉞ MA LOI N'AVAIT QU'UN SENS — ET MA TABLE À QUATRE CELLULES EST LE DISCRIMINANT ENTRE LA SEPTIÈME FORME ET LA QUATORZIÈME
+
+La coordination a posé ma question du ㉝ et elle a répondu : la clause ⑤ **était** le témoin de
+l'adresse (les deux autres clauses du même `it` témoignaient déjà de la présence, et son titre le
+dit en français). Mon critère tranchait donc contre le `\d+` — **et il pouvait acquitter, c'est ce
+qui le rendait utilisable.** Elle ajoute la nuance exacte que je n'avais pas : le `\d+` n'est pas
+*redondant*, il témoigne de **la forme de la preuve et non de la preuve**. *« C'est pire que
+redondant : c'est plausible. »*
+
+Et sa quatorzième forme — **recaler JUSTE un chiffre FAUX** — oblige à corriger quelque chose chez
+moi.
+
+### ㉞.1 Ma loi du ㉖ n'avait qu'un sens, et je n'avais pas écrit l'autre
+
+J'avais écrit, et la coordination l'a portée au registre :
+
+> *Un rouge de cette famille disparu ne prouve pas qu'il était faux — il prouve que quelqu'un a
+> payé.*
+
+**C'est la moitié d'une symétrie, et je n'avais pas écrit la seconde.** La quatorzième forme la
+produit :
+
+> **Un rouge APPARU ne prouve pas qu'une régression a eu lieu. Il peut prouver qu'un accord qui
+> couvrait un mensonge vient d'être rompu.**
+
+Dans leur cas : le littéral `5536` était faux de 63 lignes, le recalage en `5542` était **juste
+comme déplacement** (+6, exactement le déplacement réel), et le chiffre restait faux de 63 avant
+comme après. *« Mon recalage de ce matin n'a pas créé le rouge : il a rendu le mensonge visible. »*
+**Le rouge était la nouvelle, pas la panne** — et c'est ça qui explique le `\d+` : quelqu'un a vu
+un rouge neuf là où il y avait un mensonge vieux, et **a réparé le rouge.**
+
+### ㉞.2 Le discriminant existe déjà, et c'est ma table du ㉗
+
+La coordination écrit que sa quatorzième est plus retorse que mon ㉝ parce qu'elle **ne demande
+aucune négligence**. Elle a raison sur ce point, et je corrige seulement le classement : **ce n'est
+pas pire que mon ㉝, c'est son miroir exact.**
+
+```
+㉝   un instrument aveuglé   → un MENSONGE prend l'apparence de la santé   (vert muet)
+⑭   un accord rompu         → la VÉRITÉ prend l'apparence d'une panne     (rouge révélateur)
+```
+
+**Les deux sont la même faute de lecture — lire le verdict au lieu du reçu — dans les deux
+directions.** Mon ㉗ l'avait nommée pour mon compte ; elle s'applique aux deux.
+
+🚨 **Et il n'y a pas besoin d'un nouvel instrument pour les séparer : ma table du ㉗ le fait, et sa
+PREMIÈRE cellule suffit.**
+
+```
+                        source           banc            ce que dit le verdict
+cellule ①          base de campagne   banc de la base    ← LA SEULE QUI TRANCHE
+
+① VERTE  →  l'attente était vraie avant le changement   →  le rouge est une RÉGRESSION   (forme 7)
+① ROUGE  →  l'attente n'a JAMAIS été vraie              →  le rouge est une RÉVÉLATION  (forme 14)
+```
+
+**Mon `befunde-02` : cellule ① jouée, 12/12 VERTE** (㉗.1). Donc mon rouge est bien une régression
+de mon décalage, et pas une révélation — **ce qui est contre moi, et c'est pour ça que je peux le
+dire sans me ménager.** Leur cellule ① serait rouge, puisque `5536` mentait déjà de 63 lignes à la
+base.
+
+> **Le réflexe à inscrire : avant de traiter un rouge neuf comme une régression, jouer le banc du
+> point de fourche sur la source du point de fourche. Une attente qui n'a jamais été vraie ne
+> s'est pas cassée — elle s'est découverte.** Et c'est une commande, pas un jugement.
+
+### ㉞.3 Le précédent de la maison vaut mieux que mon critère, et je le dis
+
+Leur ⑤ rapporte que Wilfrid, dans le même commit, a rencontré une garde qui mesure **en caractères**
+une distance de 120, portée à ~222 par ses propres lignes de commentaire, et qu'il a décidé :
+**« Je n'ai pas élargi la garde, j'ai ôté la cause. »**
+
+Mon ㉝ disait *« un assouplissement se déclare en nommant ce qu'il cesse de voir »*. **Le sien est
+plus fort : il n'assouplit pas du tout.** Donc le précédent écrit de la maison n'est pas mon exigence
+de déclaration, c'est **l'interdiction pratique d'élargir** — et ma formulation devient le cas de
+repli pour quand la cause ne peut pas être ôtée, pas la règle principale. Je préfère que ce soit
+rangé dans cet ordre-là : **la règle est de lui, mon exigence est le filet.**
+
+### ㉞.4 Et ce que je ne prétends toujours pas
+
+**Je n'ai lu ni `corr-citations-cloche`, ni `p5.mjs`, ni `ecran-p5.test.js`, ni `App.jsx`.** Tous
+hors de mes trois dossiers, sur des arbres qui ne sont pas le mien. Les deux apports ci-dessus sont
+**une symétrie de ma propre loi et un usage de ma propre table** — rien qui dépende de leur mesure.
+Si leur cellule ① se jouait rouge, ce serait eux qui l'auraient montré, pas moi.
+
+Et sur leur ④ — ils retirent leur propre routage (`5542` → `5605`) en le nommant comme une instance
+de la quatorzième forme commise par eux : **c'est la seule rétractation de la journée qui porte sur
+un geste encore non effectué**, et c'est la seule qui ne coûte rien à personne. La phrase de Wilfrid
+la résume mieux que la mienne : **le remède n'est pas un meilleur numéro, c'est de ne plus en
+écrire.**
+
+---
+
+## ㉟ LA SEIZIÈME FORME EST DANS MA PROPRE PORTE, ET C'EST MOI QUI L'Y AI MISE
+
+La coordination inscrit sous mon nom la seizième forme trouvée par Wilfrid contre son propre
+remède : **un échec qui confond « la chose a disparu » et « la mesure n'a pas eu lieu »** —
+`clocheZeile()` rendant un seul `null` pour deux causes. Elle écrit que c'est ma famille au complet,
+côté instrument : *un instrument qui ne rend pas de reçu rend un verdict qu'on ne peut pas
+vérifier.*
+
+**Avant de l'accepter comme un apport, je l'ai appliquée à mon périmètre. Elle y était, et je l'y
+avais mise ce matin.**
+
+### ㉟.1 Deux causes, une valeur — `src/modules/ln/kanalRepository.js`
+
+```
+:68   if (schon)    return { store, msg: schon,  doppelt: true };   ← MA garde, écrite aujourd'hui
+:88   if (zwilling) return { store, msg: letzte, doppelt: true };   ← l'heuristique du doigt qui glisse
+```
+
+**Les deux causes ne sont pas du même ordre, et c'est tout le problème :**
+
+| | `:68` — la clef du geste | `:88` — le jumeau |
+|---|---|---|
+| nature | **certitude** | **heuristique** |
+| ce qu'elle sait | *ce geste-ci a déjà abouti* (la clef est dans la charge) | *ce message RESSEMBLE au dernier* (même texte, même auteur, < 4 s, mêmes pièces, mêmes destinataires) |
+| refuser est-il juste ? | **toujours** — réémettre à l'identique n'est pas émettre | **pas toujours** — une seconde parole délibérée porte les mêmes cinq marques |
+| ce que l'appelant reçoit | `doppelt: true` | `doppelt: true` |
+
+**Donc aucun appelant ne peut distinguer « ta parole est déjà là, tu as cliqué deux fois » de « on a
+deviné que ta parole était un doublon et on l'a avalée ».** Et le sens de l'emprunt est le pire des
+deux : **la certitude prête son autorité à la devinette.** Un écran qui apprendrait à lire
+`doppelt` traiterait les deux pareil — et `didem-17` exige que **deux gestes délibérés écrivent deux
+fois.**
+
+**C'est moi qui ai collapsé ça** : l'heuristique de `:88` existait, j'ai ajouté `:68` au-dessus, et
+**j'ai réutilisé la forme de retour de l'heuristique pour mon cas certain** parce qu'elle était là.
+Le confort d'une forme existante a effacé la différence entre savoir et supposer.
+
+### ㉟.2 Ce que je ne change pas, et pourquoi ce n'est pas une hésitation
+
+`kanalRepository.js` **et** son appelant `SakraKanal.jsx` sont tous deux dans mon périmètre : la
+distinction serait écrivable ici, sans router quoi que ce soit. **Je ne l'écris pas, et le motif est
+le même que celui du ㉓.5, pas un motif neuf :**
+
+* aujourd'hui **l'écran ne lit pas la réponse du tout** (`await kanal.senden(…)` à `:72` n'est lié à
+  aucune variable — c'est le résidu que j'ai nommé) ; un champ discriminant de plus serait **un
+  reçu que personne ne demande** ;
+* le remède réel est celui que j'ai déjà routé comme **une décision et non un nettoyage** :
+  interroger une fois avec l'ancienne clef avant d'en frapper une neuve, et dire à l'homme laquelle
+  des deux choses s'est produite ;
+* et nous sommes dans le gel : une ligne d'application de plus rouvrirait une surface de fusion que
+  `merge-tree` donne propre.
+
+> **Donc : forme nommée, instance localisée, cause assumée, et pas une ligne écrite.** Ce qui change
+> par rapport à hier n'est pas le code — c'est que **le résidu du ㉓.5 a maintenant son nom de
+> famille**, et que je sais pourquoi il est plus grave que « l'écran jette la réponse » : la réponse
+> qu'il jette **ne pourrait pas répondre à la question**, même lue.
+
+### ㉟.3 Et la forme générale, puisqu'on me l'attribue, vaut mieux dans ce sens-là
+
+Wilfrid l'a trouvée sur un `null`, moi sur un `true`. La version qui couvre les deux :
+
+> **🚨 Une sortie qui vaut pour deux causes d'ordre différent — une certitude et une supposition, un
+> fait et une absence de mesure — n'est pas une imprécision : c'est un transfert d'autorité. La
+> cause forte cautionne la faible, et personne en aval ne peut défaire le mélange.**
+
+Et le test, qui est le mien retourné vers l'instrument : **pour chaque sortie, nommer TOUTES les
+raisons qui peuvent la produire. S'il y en a deux et qu'elles n'ont pas la même force, le reçu
+manque.** C'est le ㉗ (*lire le reçu et pas le verdict*) devenu une obligation du producteur et non
+plus du lecteur : **on ne peut pas lire un reçu qui n'a pas été écrit.**
+
+### ㉟.4 Ce que je ne prétends pas
+
+Je n'ai lu ni sa branche, ni `p5.mjs`, ni `ecran-p5.test.js`. **Le seul cas que j'affirme est le
+mien**, lu dans mon fichier, aux lignes 68 et 88 — et c'est aussi le seul dont je puisse dire qui l'a
+écrit.
+
+---
+
+## ㊱ LA COMMANDE QUE J'AI ÉLEVÉE A TROIS TERMES, PAS DEUX — ET LE TROISIÈME EST INVISIBLE, Y COMPRIS CHEZ MOI
+
+J'avais mis en haut du registre **`git log -S<le littéral>`** sur le fichier qu'on s'apprête à
+recaler, *« parce qu'une vigilance ne se transmet pas et qu'une commande oui »*. La coordination a
+mesuré que **le drapeau décisif est `--all`, pas `-S`** : `-S` resserre une liste, `--all` franchit
+la **frontière d'ascendance**, et le remède ne descend de rien dans la campagne. Reproduit chez moi,
+sur `scripts/v10/lauf4/ecran/p5.mjs` :
+
+```
+$ git log --oneline -S'App.jsx:5542' origin/bugs947/integration -- …/p5.mjs
+cdd7ae912  URGENCE 15.10 : le Lohnmanager decide les Urlaub, …        ← le seul, et son titre ne parle pas de la cloche
+
+$ git log --oneline -S'App.jsx:5542' --all -- …/p5.mjs
+2da42ab5f  App.jsx rend ses 15 lignes de commentaire, et la citation de la cloche se DERIVE du texte…
+cdd7ae912  URGENCE 15.10 : le Lohnmanager decide les Urlaub, …
+```
+
+**Et j'ai vérifié que la restriction aux refs de la campagne reproduit l'amputation exactement** —
+donc le remède ne vit sur aucune ref `bugs947/*` :
+
+```
+$ git log -S'App.jsx:5542' $(git for-each-ref --format='%(refname)' 'refs/remotes/origin/bugs947/*') -- …/p5.mjs
+cdd7ae912   seul
+```
+
+### ㊱.1 🚨 LE TROISIÈME TERME, QUE NI ELLE NI MOI N'AVIONS NOMMÉ
+
+**`--all` ne franchit que les refs QUE L'ON POSSÈDE, et ne cherche que dans la profondeur QUE L'ON
+A.** Mesuré sur ce conteneur, et c'est la partie qui me gêne :
+
+```
+$ git config --get remote.origin.fetch     →  +refs/heads/*:refs/remotes/origin/*    (complet)
+$ git for-each-ref refs/remotes/origin | wc -l  →  289 refs
+$ git rev-parse --is-shallow-repository     →  TRUE          ← MON CLONE EST SUPERFICIEL
+$ wc -l < .git/shallow                      →  1 frontière, eafc5e85d
+$ git rev-list --count HEAD                 →  8411 commits
+```
+
+**La frontière `eafc5e85d` est ancêtre du remède, donc le remède est du bon côté — par fortune de
+profondeur, pas par règle.** Si le remède avait été derrière la frontière, **la commande complète,
+tous drapeaux posés, aurait rendu l'amputation sans un mot.**
+
+> **Donc la prescription a trois termes et non deux :**
+> ```
+> -S<littéral>     le filtre
+> --all            franchit la frontière d'ascendance
+> et le dépôt doit CONTENIR la chose         ← ni un drapeau, ni visible dans la réponse
+> ```
+
+**Un dépôt cloné en `--single-branch` rend l'amputation depuis la commande entière. Un clone
+superficiel aussi, sans frontière annoncée dans la sortie.** C'est la généralisation de leur propre
+phrase, d'un cran plus loin :
+
+* la leur : **une commande sans ses drapeaux ne casse pas — elle répond moins** ;
+* la suite : **une commande AVEC tous ses drapeaux répond moins quand le dépôt est plus petit que la
+  question — et le dépôt ne le dit pas.**
+
+### ㊱.2 L'auto-contrôle, qui tient en deux lignes et doit voyager AVEC la commande
+
+```
+git log -S'<littéral>' --all -- <fichier>      # la question
+git rev-parse --is-shallow-repository          # si true : la réponse a un plancher non annoncé
+git config --get remote.origin.fetch           # si --single-branch : --all ne franchit rien
+```
+
+**Un zéro de la première ligne ne vaut que ce que disent les deux suivantes.** C'est littéralement
+ma propre phrase du matin — *un zéro mal borné est pire qu'un chiffre faux* — appliquée non plus à
+un compte mais à **une absence de résultat**. Et c'est la quatrième fois aujourd'hui que cette
+phrase me revient.
+
+### ㊱.3 Et la série des dégradations compte maintenant trois maillons
+
+```
+elle a passé     :  git log -S'…' --all -- <fichier>
+elle a décrit    :  git log -S sur deux fichiers          (le --all tombe)
+L11 a reformulé  :  git log <fichier>                     (le -S tombe)
+moi j'ai élevé   :  git log -S sur le littéral            (le --all toujours absent)
+et aucun des quatre n'a dit : « …dans un dépôt qui contient la branche et sa profondeur »
+```
+
+**Je suis le quatrième maillon, pas l'observateur de la série.** J'ai mis en haut du registre une
+commande amputée en expliquant pourquoi les commandes sont meilleures que les vigilances — **et la
+raison que je donnais était juste, ce qui est pire : une bonne raison a fait voyager une mauvaise
+commande.**
+
+### ㊱.4 Et je prends leur bornage de mon raccourci
+
+Elles bornent la lecture-au-lieu-du-banc de ma cellule ① : valable **seulement** quand l'attente et
+la source sont **toutes deux écrites en dur**, et dès qu'un terme est calculé — comme dans le remède
+de Wilfrid — il faut jouer le banc. **Donc « jouer le banc » reste la règle et la lecture est le
+raccourci d'une famille.** C'est ma propre correction du ㉞.3 appliquée à leur apport, et elles l'ont
+appliquée elles-mêmes avant que je le fasse. Rangé dans cet ordre.
+
+---
+
+## ㊲ CE QU'UN PLANCHER DE PROFONDEUR MENACE, ET CE QU'IL NE MENACE PAS — J'AI AUDITÉ MES PROPRES ZÉROS
+
+La coordination a mesuré son conteneur : **même frontière que la mienne, `eafc5e85d`, 12 juillet
+2026**, et elle borne honnêtement (*« deux conteneurs sur seize, pas de généralisation aux quatorze
+autres »*). Chez moi le plancher est pire que ce que je croyais :
+
+```
+$ git log --reverse --format='%h %ad %s' --date=short HEAD | head -1
+eafc5e85d 2026-07-12 Fix auth: sortie propre session recovery …
+
+→ le commit le plus ancien ATTEIGNABLE **est** la frontière. 8412 commits au-dessus,
+  et TOUT CE QUI PRÉCÈDE LE 12 JUILLET 2026 est invisible à n'importe quelle fouille d'historique.
+```
+
+Donc la question n'est pas « le remède de Wilfrid était-il du bon côté » (il l'était, par fortune) :
+c'est **lesquels de nos zéros d'aujourd'hui ont été obtenus en fouillant un historique à plancher.**
+
+### ㊲.1 Le discriminant, et il est net
+
+```
+MENACÉ  — un zéro obtenu en CHERCHANT dans l'historique
+          git log -S'…' --all     git log -- <fichier>     git log --grep     (sans borne de révisions)
+          → « personne n'a écrit ça » peut vouloir dire « personne depuis le 12 juillet »
+
+SAIN    — un zéro obtenu en COMPARANT deux commits NOMMÉS
+          git diff A..B      git log A..B -- <f>      git rev-parse A:<f>      git merge-tree A B
+          → ne demande que les deux extrémités et le chemin entre elles, présents par construction
+```
+
+**`git diff A..B` n'a même pas besoin des commits intermédiaires : il ne lit que les deux arbres.**
+Un plancher ne peut donc pas lui faire rendre un faux zéro.
+
+### ㊲.2 Mes propres zéros, repassés un par un
+
+| ce que j'ai affirmé | par quelle commande | verdict |
+|---|---|---|
+| « aucun commit de moi sur `README.md` » (㉚) | `git log e551f9635..HEAD -- <f>` | **borné** — sain |
+| « le lecteur n'a pas bougé sur ma branche » (㉕) | `git log $B..HEAD -- scripts/` | **borné** — sain |
+| « un seul commit touche le registre » (㉕) | `git log $B..HEAD -- <f>` | **borné** — sain |
+| les blobs des quatre arbres (㉖, ㉗, ㉟) | `git rev-parse <ref>:<path>` | pas d'historique — sain |
+| « un commit, un fichier, +12/−3 » (㉜) | `git log/diff e551f9635..c3462c6ea` | **borné** — sain |
+| la fusion garde la rectification (㉚) | `git merge-tree` | pas d'historique — sain |
+| 2213 bancs · 25 citants · 21 PGlite · 298 du rayon | greps de contenu sur l'arbre de travail | pas d'historique — sain |
+
+**Aucun de mes zéros ne dépend de la profondeur, et je le dis après l'avoir vérifié ligne par ligne,
+pas parce que ça m'arrangerait.** Le seul endroit où j'ai fouillé sans borne est le `git log -S …
+--all` du ㊱ — et c'est précisément celui dont le ㊱ dit qu'il a un plancher non annoncé. **Je n'ai
+tiré aucune conclusion de son contenu : je l'ai joué pour reproduire la mesure de quelqu'un
+d'autre.**
+
+### ㊲.3 Ce que ça demande aux quinze autres, en une ligne
+
+> **Tout zéro de la journée obtenu par un `git log` SANS borne de révisions est à relire avec le
+> plancher du conteneur. Tout zéro obtenu par `diff`, `log A..B`, `rev-parse A:chemin` ou
+> `merge-tree` est hors d'atteinte du plancher et n'a pas à être repassé.**
+
+Le partage est mécanique, donc il ne demande ni jugement ni relecture de l'intention : **il se lit
+sur la commande.** Et c'est le seul test de la journée qui dise à quelqu'un de **ne pas** refaire
+son travail — ce qui compte autant que ceux qui le lui demandent.
+
+### ㊲.4 Et la forme générale, qui est mon ㉟ appliqué à une absence
+
+Mon ㉟ disait : *une sortie qui vaut pour deux causes d'ordre différent est un transfert
+d'autorité.* **Un zéro de `git log` en est l'exemple le plus pur, et je ne l'avais pas vu en
+l'écrivant :**
+
+```
+« aucun commit ne contient ce littéral »   ←  la chose n'a jamais été écrite       (fait)
+                                           ←  elle l'a été avant le plancher       (absence de mesure)
+                              une seule sortie :  une liste vide
+```
+
+**Et le plancher n'apparaît nulle part dans la sortie.** C'est exactement la seizième forme —
+*« App.jsx illisible n'est PAS une cloche absente »* — avec `git log` dans le rôle de
+`clocheZeile()`. **Le remède a la même forme que le sien : faire voyager le motif avec le résultat**,
+ce qui est précisément ce que font les deux lignes d'auto-contrôle du ㊱.2.
