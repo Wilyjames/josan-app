@@ -862,17 +862,17 @@ const I={
 };
 
 // ---------- UI Atoms ----------
-function Ring({pct,size=64,color=C.prim,label}){const r=(size-8)/2;const c=2*Math.PI*r;
+function Ring({pct,size=64,color=C.prim,label}){const r=(size-8)/2;const c=2*Math.PI*r;const p=Math.min(1,Math.max(0,+pct||0));
   return(<div className="ring-wrap"><svg width={size} height={size}>
     <circle cx={size/2} cy={size/2} r={r} stroke={C.lineSoft} strokeWidth="7" fill="none"/>
     <circle cx={size/2} cy={size/2} r={r} stroke={color} strokeWidth="7" fill="none" strokeLinecap="round"
-      strokeDasharray={c} strokeDashoffset={c*(1-pct)} transform={`rotate(-90 ${size/2} ${size/2})`} style={{transition:"stroke-dashoffset .5s"}}/>
-    <text x="50%" y="52%" dominantBaseline="middle" textAnchor="middle" fontSize={size*0.24} fontWeight="800" fill={C.ink}>{Math.round(pct*100)}%</text>
+      strokeDasharray={c} strokeDashoffset={c*(1-p)} transform={`rotate(-90 ${size/2} ${size/2})`} style={{transition:"stroke-dashoffset .5s"}}/>
+    <text x="50%" y="52%" dominantBaseline="middle" textAnchor="middle" fontSize={size*0.24} fontWeight="800" fill={C.ink}>{Math.round(p*100)}%</text>
   </svg>{label&&<span className="ring-label">{label}</span>}</div>);}
-function Spark({values,color=C.prim,h=44,fmt}){const max=Math.max(1,...values);const bw=100/Math.max(1,values.length);
+function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?values:[];const vs=roh.map(x=>Math.max(0,+x||0));const max=Math.max(1,...vs);const bw=100/Math.max(1,vs.length);
   return(<svg className="spark" viewBox="0 0 100 40" preserveAspectRatio="none" style={{height:h}}>
-    {values.map((v,i)=><rect key={i} x={i*bw+bw*0.15} width={bw*0.7} y={40-(v/max)*36-2} height={(v/max)*36+2} rx="1.5" fill={color} opacity={0.35+0.65*(v/max)}>
-      <title>{fmt?fmt(v,i):String(Math.round(v*10)/10)}</title></rect>)}
+    {vs.map((v,i)=><rect key={i} x={i*bw+bw*0.15} width={bw*0.7} y={40-(v/max)*36-2} height={(v/max)*36+2} rx="1.5" fill={color} opacity={0.35+0.65*(v/max)}>
+      <title>{fmt?fmt(roh[i],i):String(Math.round((+roh[i]||0)*10)/10)}</title></rect>)}
   </svg>);}
 // 30.09.2026 · P5 (clause 232) — UNE SECTION PEUT PORTER SON ANCRE. Le
 // registre des pages exige qu'une recette puisse viser la PORTE d'un écran,
@@ -938,7 +938,7 @@ function Avatar({id,name,size=44}){
   const[src,setSrc]=useState(FOTO[id]??null);
   useEffect(()=>{let on=true;
     if(FOTO[id]!==undefined){setSrc(FOTO[id]);return;}
-    if(!id){return;}
+    if(!id){setSrc(null);return;}
     sGet("foto:"+id,null).then(v=>{FOTO[id]=v;if(on)setSrc(v);});
     return()=>{on=false;};},[id]);
   // 05.09.2026 · S07 (KONF2) — LES DEUX MOITIÉS DU MÊME ORNEMENT DISENT
@@ -1997,8 +1997,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  prestations. Sans cette invalidation, un Schein ajouté ici n'apparaissait
   //  là-bas qu'au balayage global des quinze secondes : « immédiatement » ne
   //  veut pas dire « dans un quart de minute » (n°39).
-  const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais écrire un registre « pas lu »
-    setQualisS(v);spiegelSchreiben("state:qualis",v);
+  const setQualis=(v)=>{const n=typeof v==="function"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu »
+    frisch.current.qualis=n;setQualisS(n);spiegelSchreiben("state:qualis",n);
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
   const setLnState=(v)=>{const n=frischerWert(frisch,"lnState",v);setLnStateS(n);spiegelSchreiben("state:ln",n);};
@@ -4406,7 +4406,7 @@ function Dispo(props){
   //  c'est exactement le n°450.
   // ============================================================
   const dokBadgeQ=useQuery({queryKey:DOKUMENTE_QK,queryFn:()=>dokumentAblage.liste()});
-  const dokOffen=dokBadgeQ.data===undefined?0
+  const dokOffen=dokBadgeQ.data===undefined?undefined
     :(dokBadgeQ.data||[]).filter(d=>offenePflicht(d).length>0).length;
   const kundenOffen=(()=>{
     const sd=data&&data.stammdaten;if(!sd)return 0;
@@ -4600,7 +4600,7 @@ function Dispo(props){
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
     anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau,
     koSchale.gelesen,koSchale.entscheidungen]);
-  const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
+  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt);if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // ============================================================
   // 08.10.2026 · Wortlaut 455, lot C — CE QUE LA LAGE ET LE TIROIR LISENT EN PLUS.
@@ -5631,13 +5631,13 @@ function Dispo(props){
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
         favoriten={merk.favoriten} zuletzt={merk.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
         onClose={()=>setSucheOpen(false)}
-        onNavigate={(v,z)=>{if(!v)return;
-          if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
+        onNavigate={(v,z)=>{if(!v||!go(v))return;
+
           // n°300 : la loupe a RÉSOLU l'unité que l'homme a tapée — la jeter
           // ici rouvrirait l'article « sur aucune unité », et le mot
           // « Nr. 002 » du résultat serait décoratif.
           if(z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}
-          if(!go(v))return;
+          if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
           if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
           // N3 : la chose trouvée s'ouvre elle-même.
           if(z&&z.baustelleKey)phaseCOeffnen({schirm:"akte",baustelleKey:z.baustelleKey});
@@ -7289,7 +7289,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       }});
     return schichten;};
   const tagesKosten=(b,d,dd)=>{
-    const team=(b.pers||[]).filter(p=>{const pd=p.perDay[d];
+    const team=(b.pers||[]).filter(p=>{const pd=(p.perDay||[])[d]||{};
       return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
     if(!team.length)return null;
     const vma=vmaRegel(data.stammdaten);
@@ -7322,7 +7322,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const preisL=+data.stammdaten.preis||0;
     let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[];
     team.forEach(p=>{
-      const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
+      const pd=(p.perDay||[])[d]||{};const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
       const satz=rateFor(data.stammdaten,m.id,pd.funktion,dd)||0;
       if(satz>0)satzTreffer++;
       lohnS+=satz*(minB/60);
@@ -9595,7 +9595,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // S13 — LE MOIS CLOS REFUSE LA CELLULE. C'est la porte qui écrit le NOM
     // d'un homme sur un jour : elle fabrique la paie. Aucune exception, pas
     // même la colonne « mit Auto » — un mois clôturé est clôturé pour tous.
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return false;
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     // SEULES l'affectation et la fonction se simulent : ce sont les deux
     // champs que `AKTION_ART` sait nommer. Le reste (auto, notes) continue
@@ -9620,7 +9620,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         // Et la semantique est meilleure : changer la fonction d'une cellule
         // reste valide tant que c'est LA MEME PERSONNE qui l'occupe.
         const a=aktion({art,bi,pi,tag:d,wert:v,vorher:zelle.gemeldet||""});
-        if(a){simAn(a);return;}
+        if(a){simAn(a);return false;}
       }
     }
     // W5 · 30.09.2026, clause 241 ③ — LE RETOUR MUET SUR LE PRÉFIXE EST PARTI.
@@ -9638,7 +9638,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
-    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return;}
+    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;}
     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
     // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
     // (la trace) l'exige : qui a mis qui, où, quel jour.
@@ -9716,7 +9716,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     uebMerken(bi,d,"person:"+pi);
     (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);
       // Wortlaut 374 (§5.7) : la case dupliquée est adaptée dès qu'une personne change.
-      if(f!=="auto"&&w.blocks[bi].days[d])markeSetzen(w.blocks[bi].days[d],"kopiertVon",null);});};
+      if(f!=="auto"&&w.blocks[bi].days[d])markeSetzen(w.blocks[bi].days[d],"kopiertVon",null);});return true;};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ③ — `nameEntgangen` EST PARTI, ET SON MOTIF
   //  EST RESTÉ.
@@ -11787,8 +11787,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // chaque action dans la simulation qu'on est en train de vider, et
             // rien ne serait jamais applique. Le defaut aurait ete silencieux —
             // l'ecran aurait affiche « 3/3 uebernommen » sans qu'une cellule bouge.
-            const anwendbar=plan.anwendbar.map(v=>v.aktion);
-            const bericht=uebernahmeBericht(plan,tt);
+            const eintraege=plan.anwendbar||[];const getan=[],verweigert=[];
+            const anwendbar=eintraege.map(v=>v.aktion);
             simAus.current=true;           // synchrone : c'est ce qui compte
             setSim(null);                  // asynchrone : pour le prochain rendu
             // U6.4 · UNE SEULE NOTIFICATION PAR PERSONNE.
@@ -11805,15 +11805,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // Detourner le registre plutot que d'ajouter un drapeau a `setP` :
             // le registre EXISTE pour ca — empecher un doublon — et on lui
             // demande exactement son metier, a une autre echelle.
-            const buendel=benachrichtigungenBuendeln(plan);
+            let buendel;
             anwendbar.forEach(a=>{if(a.art!==AKTION_ART.ZUWEISEN)return;
               const mm=maByName(data.stammdaten,clean(a.wert));
               if(mm)zuweisNotifiziert.current.add(`${week.tag}:${a.bi}:${a.tag}:${mm.id}`);});
             try{
-            anwendbar.forEach(a=>{
+            eintraege.forEach((ev,ix)=>{const a=anwendbar[ix];
               const f=a.art===AKTION_ART.FUNKTION?"funktion":"gemeldet";
-              setP(a.bi,a.pi,a.tag,f,a.art===AKTION_ART.ENTFERNEN?"":a.wert);});
-            }finally{simAus.current=false;}
+              (setP(a.bi,a.pi,a.tag,f,a.art===AKTION_ART.ENTFERNEN?"":a.wert)!==false?getan:verweigert).push(ev);});
+            }finally{simAus.current=false;buendel=benachrichtigungenBuendeln({...plan,anwendbar:getan});}
             // LE MESSAGE GROUPE, apres coup : on ne previent que de ce qui est
             // REELLEMENT passe. Prevenir de ce qu'on s'apprete a faire ferait
             // partir un message pour une action qu'un verrou peut encore
@@ -11826,7 +11826,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {wi,weekTag:week.tag}),
                 text:`${benachrichtigungText(bd,tt)} — ${tt("bitte bestätigen.")}`});
             }
-            toast(bericht,plan.anwendbar.length===plan.gesamt?"ok":"warn");}}>
+            toast(uebernahmeBericht({...plan,anwendbar:getan,gesperrt:[...(plan.gesperrt||[]),...verweigert]},tt),getan.length===plan.gesamt?"ok":"warn");}}>
           {tt("Übernehmen")}</button>
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div></DispoFalte>);
