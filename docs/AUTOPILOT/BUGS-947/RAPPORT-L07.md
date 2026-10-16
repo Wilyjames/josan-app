@@ -234,7 +234,13 @@ croire :
 aucune n a ete silencee, et aucune nouvelle n a ete introduite (verification
 des deux cotes, fuseau par fuseau, avant et apres chaque paquet).
 
-### LA RACINE EST HORS DE MON PERIMETRE — A ROUTER
+### LA RACINE — MA PROPOSITION A ETE REFUSEE AVEC SA MESURE, ET LE REFUS EST MEILLEUR QUE MA PROPOSITION
+
+**Cette section a ete reecrite le 16.10.2026, avant le gel.** Je laisse ce que
+j avais mesure, puis ce qui me l a corrige, parce que la correction est plus
+instructive que mon constat.
+
+**Ce que j avais mesure, et qui reste vrai :**
 
 ```
 src/lib/dates.js, ligne 15
@@ -243,32 +249,63 @@ export function isoDay(d){return d instanceof Date&&!isNaN(d)
   : "";}
 ```
 
-`getFullYear` / `getMonth` / `getDate` lisent l horloge **du poste**. Un jour
-du plan est stocke a minuit UTC : a l ouest de Greenwich il se relit comme la
-**VEILLE**. Mesure :
-
 | Fuseau | `isoDay(dayDate("2026-08-31", 0))` |
 |---|---|
 | `Europe/Berlin` | `2026-08-31` |
 | `UTC` | `2026-08-31` |
 | `America/Los_Angeles` | **`2026-08-30`** |
 
-**Le correctif est d un seul mot : `isoDay` doit rendre `berlinTag(d)`, que le
-meme fichier exporte deja** (`src/lib/dates.js` l.199, via `Intl` avec
-`timeZone: "Europe/Berlin"`). Je n y ai pas touche — `src/lib/dates.js` n est
-pas dans mon perimetre, et la consigne 3 est explicite. **Mais c est la racine
-commune de tous les « defauts de fuseau » de cette campagne**, et elle est lue
-par tous les lots : rien que dans mes trois modules j ai compte **25 appels**
-d `isoDay`. Si chaque lot contourne chez lui, la maison finit avec seize
-contournements et la racine intacte. Un seul mot chez vous vaut mieux.
+**Ce que je proposais — `isoDay` doit rendre `berlinTag(d)` — EST REFUSE, et le
+refus est ecrit et mesure sur l arbre d integration** (`src/lib/dates.js:61-92`).
+Je l ai lu, et je retire ma proposition sans reserve. Sa raison, qui ne m etait
+pas accessible depuis mon perimetre :
 
-En attendant, **mes trois modules nomment leur fuseau** : c est ce qui rend
-vert, sous les trois fuseaux, le banc `w416-verbrauch-schaetzung` (« le depart
-suit le lit du soir ») — qui etait **ROUGE SUR LA BASE** — et les cinq clauses
-de `agenten-bauE-kachel-beleg-fehlt`. Quand la racine sera reparee, ces
-lectures continueront de marcher a l identique : `berlinTag` est exactement ce
-que `isoDay` doit devenir.
+> **`isoDay` sert DEUX familles d entrees.** Des **INSTANTS** (`new Date()`, le
+> minuit UTC de `revDate`, et donc `dayDate`) et des **BORNES CONSTRUITES EN
+> LOCAL** (`tagStart`, `tagEnde`, `new Date(j,m,t)`). Nommer Berlin est juste
+> pour la premiere et **faux pour la seconde** ; lire en local est l inverse. Et
+> **rien dans la valeur recue ne dit de laquelle il s agit.** La delegation rend
+> ROUGE le banc de l etalon n°252 lui-meme
+> (`agenten-zeit-datumsautoritaet`, « tagStart / tagEnde ramenent un jour ISO aux
+> bornes LOCALES ») : `isoDay(tagEnde("2026-08-11"))` rendrait « 2026-08-12 »,
+> parce que 23:59 UTC vaut 01:59 a Berlin le lendemain.
 
+C est mesure, et c est juste. **Une fonction ne peut pas nommer un fuseau pour
+les deux familles.** Mon « correctif d un seul mot » aurait casse l etalon qu il
+pretendait servir — c est le meme travers que mes deux correctifs trop larges du
+troisieme tour, et ca fait la troisieme fois de la journee : **une reparation
+juste pour le cas qu on regarde peut etre fausse pour celui qu on ne regarde
+pas.**
+
+**J ai verifie que les deux constats tiennent ensemble**, parce qu un refus
+n annule pas une mesure. Mon exemple passait par `dayDate` (`dates.js:53`), qui
+part de `revDate(mon)` — c est-a-dire `new Date("2026-08-31")`, **minuit UTC** —
+puis decale avec `setDate(getDate()+t)`. **`dayDate` appartient donc a la famille
+des INSTANTS**, pas a celle des bornes locales : mon site est bien fautif, et
+`isoDay` n est pas le bon endroit pour le reparer.
+
+**Et la reformulation du lot L14 est meilleure que la mienne — je la reprends
+telle quelle :** « **un jour nu entre dans la maison comme MINUIT UTC
+(`new Date("2026-01-01")`) et est ensuite relu avec des accesseurs LOCAUX. Une
+Date batie depuis ses parties, ou une date allemande, traversent sans dommage.
+C est une frontiere d ENTREE, pas un formateur.** » Et le lot L01 corrige
+justement ma formule : `isoDay` ne lit pas l horloge, il lit **la zone du
+poste** ; ce sont ses APPELANTS qui lui passent `new Date()`.
+
+**LA MAISON AVAIT DEJA TRANCHE OU METTRE LA REPARATION, ET C EST OU JE L AVAIS
+MISE** : au **site d appel**, par `berlinTag` — mes 25 appels. Il n y a donc
+**rien a router de ce cote**, et j ai retire `src/lib/dates.js` de ma table de
+routage. La surface des 92 sites restants, les 26 copies de `heuteIso` chez L01
+et les `isoDay(revDate(...))` latents vont au chantier d apres, avec l audit des
+`revDate` — decision de la fenetre, et elle est bonne : le train ne grossit pas a
+deux heures du gel.
+
+**Ce qui reste donc de ma contribution sur ce point, et c est deja beaucoup :**
+le patron est confirme (`berlinTag` / `heuteIso` au site d appel), mes 25 appels
+le suivent, et **34 rouges de la base sous un autre fuseau sont cures dans mon
+perimetre, zero introduit** — mesure sur la base intacte, dans un arbre separe.
+
+### Ce que j ai change pour le fuseau, dans mon perimetre
 ### Ce que j ai change pour le fuseau, dans mon perimetre
 
 | Fichier | Ce qui est nomme |
@@ -349,9 +386,8 @@ chiffre ne voudrait rien dire.
 
 | Fichier | Ce qu il faut y faire | Pourquoi je ne l ai pas fait |
 |---|---|---|
-| **`src/lib/dates.js` l.15 · `isoDay`** | rendre `berlinTag(d)` | hors perimetre. **C est la racine du fuseau pour toute l application** — voir la section « fuseau » ci-dessus, avec la mesure. Priorite : c est un seul mot et il repare 25 appels rien que chez moi. |
 | **`src/i18n.js`** | **UNE** phrase neuve a traduire ×6 : `"Daten konnten nicht geladen werden."` | les clefs d i18n sont au lot L02 (consigne de CONSIGNES.md). La phrase s affiche correctement en allemand sans entree (`tt()` rend la chaine telle quelle) ; les cinq autres langues retombent sur l allemand jusqu a la traduction. Elle sert le S149-7 (« un refus se dit, il ne se deguise pas en absence »). Toutes mes autres phrases reutilisent un libelle existant — notamment `"Bitte Betrag angeben."` pour S135-4 et `"Diese Schicht ist nicht mehr im Plan — bitte neu wählen."`, cette derniere composee de mots deja presents. |
-| `src/legacy/App.jsx` l.15185 | `isoDay(revDate(week.monday))` — **meme racine de fuseau**, un appelant de plus | seul L01 y ecrit (consigne de CONSIGNES.md). Je l ai lu pour comprendre le montage de `MitAutoRecap` : il le monte **sans `key`**, ce qui est la cause exacte du S149-2 que j ai repare dans le composant. Le correctif d `isoDay` dans `lib/dates.js` suffira a reparer cette ligne aussi, sans y toucher. |
+| `src/legacy/App.jsx` l.15185 | `isoDay(revDate(week.monday))` — meme famille | seul L01 y ecrit (consigne de CONSIGNES.md). Je l ai lu pour comprendre le montage de `MitAutoRecap` : il le monte **sans `key`**, ce qui est la cause exacte du S149-2 que j ai repare dans le composant. **Rectification du 16.10 : L01 l a mesure et c est un defaut LATENT, pas vif** — et il precise, a juste titre, qu il n y a pas de piege d heure d ete, « les accesseurs locaux appliquent le decalage DE L INSTANT, pas celui d aujourd hui ». **Va donc au chantier post-train avec la surface des 92 sites, par decision de la fenetre — plus rien a faire ici.** |
 | **`src/lib/assistent/handbuch.js` l.243** | `const stände = new Set();` — un identifiant declare avec un umlaut, **en code de production** | hors perimetre. Il ne casse rien aujourd hui (JavaScript accepte ce nom, il n est pas exporte), mais le lot L08 a signale ce genre de nom comme « le seul du depot » : il y en a **neuf**, listes dans la section « identifiants accentues » ci-dessous, dont celui-ci est le seul hors des bancs. |
 | **`src/__tests__/v10.be-semoire.test.js` l.1203-1204** (clause ⑩) | remplacer une assertion qui gele la FORME de mon code par la meme assertion sur sa PROPRIETE — patch exact ci-dessous | hors perimetre (`src/__tests__/` hors `bugs947/l07/`). **C est une regression A MOI** : verte sur la base (81/81), rouge sur ma branche (80/81). La clause exige litteralement `for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }`, or mon S145-8 a remplace ce `uid()` neuf-a-chaque-tentative par des ids DERIVES de la clef du brouillon. **Son intention est intacte** — les pieces s enregistrent toujours avant `einreichen` — c est sa forme litterale qui est perimee. Je ne corrige pas un banc hors de mon perimetre sans y etre autorise ; le patch est pret. |
 | **`src/__tests__/lauf500.familie06.test.js` l.249** (clause S144) | une seule ligne, un seul mot : `S.anfragen.find((a) => a.id === "a1")` devient `S.anfragen.find((a) => a.id === r.anfrage.id)` | hors perimetre. **C est ma regression aussi** : verte sur la base (35/35), rouge chez moi (34/35) — et c est un PLANTAGE, pas un texte : `Cannot read properties of undefined (reading 'belegVerlust')`. Son montage appelle `einreichen({ id: "a1", … })` et mon S152-8 fait desormais poser l id par la maison. **Tout le reste du fichier est deja agnostique** : il lit `a.id` ou `r.anfrage.id` partout ailleurs — cette ligne est la seule a avoir recopie « a1 » en dur. J ai mesure le rayon : dans TOUT le depot, `lauf500.familie06.test.js` est **le seul** fichier qui choisisse l id d une demande (deux appels, dont un qui attend un refus). Le durcissement ne casse donc qu une ligne, et elle est a reparer, pas a contourner. |
@@ -715,9 +751,12 @@ de la Schicht (`schichtKoordinaten` + `weeks`) au lieu du depot, et
 sans rendre un gramme de pouvoir sur la date de depot.**
 
 Deux remarques a moi, en plus de sa recette :
-· `tankTagIso` finit par `isoDay(d)` — **encore la racine du fuseau**
-  (`src/lib/dates.js:15`). Le jour de la Schicht se lit donc a l horloge du
-  poste. Une raison de plus pour ce seul mot.
+· `tankTagIso` finit par `isoDay(d)` — **meme famille de frontiere d entree**
+  (`src/lib/dates.js:15`). Le jour de la Schicht se lit donc avec des accesseurs
+  locaux. **Ce n est PAS a reparer dans `isoDay`** (voir la section du fuseau :
+  la delegation a `berlinTag` est refusee, avec sa mesure) : c est un site
+  d appel de plus pour le chantier post-train, dans `src/modules/unterkunft/`,
+  hors de mon perimetre.
 · et une fois le semis corrige, **plus aucun appelant du depot ne choisit le
   `createdAt` d une demande** : je l ai verifie, le seul autre site qui choisit
   quelque chose a `einreichen` est un banc (`lauf500.familie06`, l id — voir la
@@ -897,6 +936,13 @@ nomme le transport qui marche — `mcp__claude-code-remote__send_message` vers
 `session_01DUSECQxABFvcnZSe45qApd` — et c est par la que mes reponses sont
 parties. **Mais le rapport reste la source** : un defaut repare mais absent de
 ce fichier compte comme non fait au moment de la fusion, donc tout ce que j ai
-envoye par message est aussi ecrit ici — en particulier la racine
-`src/lib/dates.js#isoDay`, qui est le point le plus utile de tout ce document
-pour les quinze autres lots.
+envoye par message est aussi ecrit ici.
+
+Un mot sur ce que j ai cru etre « le point le plus utile de ce document » : je
+nommais `src/lib/dates.js#isoDay` comme la racine a reparer d un mot. **La
+fenetre l a refuse avec sa mesure, et elle a raison** — `isoDay` sert deux
+familles d entrees, et la delegation casse l etalon n°252 lui-meme. Ce qui
+reste utile, et qui l est vraiment, c est le PATRON : **`berlinTag` /
+`heuteIso` AU SITE D APPEL**, que mes 25 appels suivent et qui cure 34 rouges
+de base sans en introduire un. La formulation juste de la racine est celle du
+lot L14 : **une frontiere d ENTREE, pas un formateur.**
