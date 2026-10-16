@@ -16,6 +16,33 @@
 
 const text = (v) => String(v == null ? "" : v).trim();
 
+/** Un nombre tel qu'un clavier allemand l'ecrit — ou NaN.
+ *
+ *  JOSAN-V2-F07 et S061-2 — MEME DEFAUT, DEUX RELEVES.
+ *  `Number(t.replace(",", "."))` ne remplacait que la PREMIERE virgule et ne
+ *  voyait jamais le point comme separateur de milliers. « 1.500 » devenait 1,5
+ *  sans un mot : un resultat faux, pas un refus.
+ *
+ *  La regle de la maison :
+ *   - le point n'est un separateur de milliers que s'il est suivi d'exactement
+ *     trois chiffres et que l'entier ne commence pas par zero (« 1.500 » vaut
+ *     mille cinq cents, « 0.500 » reste un demi) ;
+ *   - sinon le point et la virgule sont la decimale (« 37.5 » et « 37,5 ») ;
+ *   - tout ce qui reste ambigu — deux virgules, un point et une virgule hors
+ *     forme milliers — rend NaN, et la porte refuse AVEC son motif plutot que
+ *     de poser un nombre que personne n'a tape.
+ */
+const DE_MILLIERS = /^[+-]?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/;
+const DE_SCHLICHT = /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/;
+
+export function deZahl(wert) {
+  const t = text(wert);
+  if (!t) return NaN;
+  if (DE_MILLIERS.test(t)) return Number(t.replace(/\./g, "").replace(",", "."));
+  if (!DE_SCHLICHT.test(t)) return NaN;
+  return Number(t.replace(",", "."));
+}
+
 /** Un nombre ATTENDU, jugé une fois la frappe finie.
  *
  *  `leerErlaubt` (par défaut vrai) : un champ vidé reste VIDE. Il ne devient
@@ -29,7 +56,7 @@ export function zahlUrteil(wert, opt = {}) {
   const { min, max, ganz = false, leerErlaubt = true, motiv = "Bitte eine Zahl eingeben" } = opt;
   const t = text(wert);
   if (!t) return leerErlaubt ? "" : motiv;
-  const n = Number(t.replace(",", "."));
+  const n = deZahl(t);
   if (!Number.isFinite(n)) return motiv;
   if (ganz && !Number.isInteger(n)) return motiv;
   if (min != null && n < min) return motiv;
@@ -43,7 +70,7 @@ export function zahlUrteil(wert, opt = {}) {
 export function zahlWert(wert) {
   const t = text(wert);
   if (!t) return "";
-  const n = Number(t.replace(",", "."));
+  const n = deZahl(t);
   return Number.isFinite(n) ? n : "";
 }
 

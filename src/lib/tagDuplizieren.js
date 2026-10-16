@@ -114,12 +114,23 @@ export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBE
     else if (ueber && !Q.z) delete Z.z;
     kopiert.infos = true;
   }
-  if (ueber) Object.assign(Z, VERLEBT_TAG);
+  // S086-1 — UNE COPIE DE MATERIEL SEUL EFFACAIT LE VECU DU JOUR CIBLE.
+  // `VERLEBT_TAG` remet a vide le statut, le « kritisch », le LN, le LO et le
+  // RE : c'est juste quand le jour cible devient un AUTRE jour planifie, donc
+  // quand les infos ou l'equipe sont copiees. En mode « ecraser » avec la
+  // seule part MATERIEL cochee, le jour cible gardait son plan et perdait son
+  // vecu — un LN et un statut effaces par une copie de deux casques.
+  if (ueber && (t.infos || t.team)) Object.assign(Z, VERLEBT_TAG);
 
   // Les marques : le jour est planifié ; les deux réponses d'information
   // suivent la part « infos » ; la case dit d'où elle vient.
+  // S086-1, suite : « planifie » et « copie de » ne se posent que si une part
+  // a vraiment ete choisie. Aucune part cochee ne copie rien, et ne doit donc
+  // rien affirmer sur le jour cible.
+  const etwasGewaehlt = t.infos || t.team || t.material;
   const mq = markenVon(Q);
-  const mz = { ...markenVon(Z), geplant: true, kopiertVon: kopiertVon == null ? von : kopiertVon };
+  const mz = { ...markenVon(Z),
+    ...(etwasGewaehlt ? { geplant: true, kopiertVon: kopiertVon == null ? von : kopiertVon } : {}) };
   if (t.infos) for (const k of ["ohneMaterial", "ohneFahrzeug"]) {
     if (ueber) { if (mq[k]) mz[k] = true; else delete mz[k]; }
     else if (mq[k] && !mz[k]) mz[k] = true;

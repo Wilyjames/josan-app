@@ -1630,9 +1630,16 @@ function zeilenZuordnen(week) {
  */
 export function dispoLesen(workbook, fenster = {}) {
   const wb = workbook || {};
-  const von = revDate(fenster && fenster.von) || null;
-  const bis = revDate(fenster && fenster.bis) || null;
-  const rahmen = { von: von ? isoDay(von) : "", bis: bis ? isoDay(bis) : "", fehlt: !von && !bis };
+  // S050-2 — LES BORNES FAISAIENT UN ALLER-RETOUR DE FUSEAU POUR RIEN.
+  // `revDate("2026-03-30")` rend MINUIT UTC ; `isoDay` relit ensuite ce meme
+  // instant en heure LOCALE : a l'ouest d'UTC la borne reculait d'un jour, et
+  // une semaine entiere sortait ou entrait dans la fenetre sans un mot. Ces
+  // bornes sont des JOURS, pas des instants : `isoZuDatum` les lit comme des
+  // jours locaux, et la comparaison reste celle de chaines ISO.
+  const von = isoZuDatum(fenster && fenster.von) || null;
+  const bis = isoZuDatum(fenster && fenster.bis) || null;
+  const rahmen = { von: von && !isNaN(von) ? isoDay(von) : "", bis: bis && !isNaN(bis) ? isoDay(bis) : "",
+    fehlt: !(von && !isNaN(von)) && !(bis && !isNaN(bis)) };
   const wochen = [], uebersprungen = [], absenzen = [];
   for (const e of dispoErkennen(wb)) {
     if (rahmen.fehlt) { uebersprungen.push({ blatt: e.blatt, tag: e.tag, grund: "kein Zeitraum" }); continue; }
@@ -1711,6 +1718,15 @@ function zusatzFusionieren(bestehend, importiert) {
     const v = (a && a[feld]) || (b && b[feld]) || "";
     if (v) out[feld] = v;
   }
+  // JOSAN-V2-R12 — LE VOLET DOCUMENTAIRE DU JOUR PARTAIT AU REIMPORT.
+  // Cette fusion ne garde que ce qu'elle NOMME, et `z.lnw` — pose par l'ecran
+  // et conserve par `zusatzNormalisieren` (woche.js, clause 231) — n'y etait
+  // pas : un second import de la meme semaine effacait le Leistungsnachweis du
+  // jour sans un mot. C'est exactement la perte silencieuse contre laquelle le
+  // commentaire de `zusatzNormalisieren` met en garde. L'import n'en produit
+  // JAMAIS, comme `einweisung` : celui de la maison passe tel quel.
+  if (a && a.lnw) out.lnw = a.lnw;
+  else if (b && b.lnw) out.lnw = b.lnw;
   return zusatzNormalisieren(out);
 }
 

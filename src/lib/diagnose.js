@@ -109,7 +109,11 @@ export function diagnose(daten = {}) {
     const summeCt = ohne.reduce((s, k) => s + (+k.betragCt || 0), 0);
     out.push(ohne.length
       ? befund("kosten_ohne_zuordnung", "fehler",
-        `${ohne.length} Kostenposition(en) ohne Baustelle (${euro(Math.round(summeCt / 100))})`,
+        // S048-1 / S048-6 — `euro()` prend des EUROS et en affiche deux
+        // decimales ; le `Math.round` pose avant lui jetait les centimes. 149 ct
+        // s'ecrivaient « 1,00 € » et 40 ct « 0,00 € » : un montant faux dans la
+        // phrase meme qui reproche a la Statistik d'etre fausse.
+        `${ohne.length} Kostenposition(en) ohne Baustelle (${euro(summeCt / 100)})`,
         { art: "fachlich", betroffen: ohne.map((k) => k.id),
           aktion: "Zuordnung nachtragen — die Statistik ist sonst falsch" })
       : befund("kosten_ohne_zuordnung", "hinweis", "alle Kosten zugeordnet"));
@@ -204,6 +208,12 @@ export function diagnose(daten = {}) {
   // ⑨ clés invalides — technique
   wenn("Schlüssel", d.schluesselListe, () => {
     const prefixe = d.erlaubtePrefixe || [];
+    // S048-3 — SANS LA LISTE DES PREFIXES, IL N'Y A RIEN A COMPARER, et
+    // l'ecran affichait pourtant « alle Schlüssel folgen dem Schema ». Meme
+    // regle que ⑤ depuis le 24.09 : un contrôle qui a besoin de DEUX entrees
+    // refuse de juger sans elles. Une liste de clefs VIDE, elle, reste un vert
+    // honnete : zero clef hors schema est une mesure, pas une abstention.
+    if (d.schluesselListe.length && !prefixe.length) { nichtGeprueft.push("Schlüssel"); return; }
     const falsch = prefixe.length
       ? d.schluesselListe.filter((k) => !prefixe.some((p) => String(k).startsWith(p)))
       : [];
@@ -224,17 +234,31 @@ export function diagnose(daten = {}) {
   // ⑪ incohérences de rôles — MÉTIER : un droit ne se donne pas tout seul
   wenn("Rollen", d.rollen, () => {
     const falsch = [];
+    // S048-3 (seconde moitie) — « Rollen stimmig » SANS LA MATRICE DES ROLES
+    // PERMIS. Le test du role de trop ne se declenche que si `erlaubteRollen`
+    // est non vide ; quand AUCUN compte ne la porte, seule la moitie « keine
+    // Rolle » a ete mesuree, et le vert annoncait les deux. La moitie mesurable
+    // reste mesuree — ne plus rien dire d'un compte sans role serait perdre un
+    // vrai constat — et la moitie manquante se DIT.
+    let matrixGesehen = false;
+    let konten = 0;
     for (const r of d.rollen) {
       if (!r) continue;
+      konten += 1;
       const erlaubt = new Set(r.erlaubteRollen || []);
+      if (erlaubt.size > 0) matrixGesehen = true;
       const zuviel = (r.rollen || []).filter((x) => erlaubt.size > 0 && !erlaubt.has(x));
       if (zuviel.length) falsch.push(`${r.konto}: ${zuviel.join(", ")}`);
       if (!(r.rollen || []).length) falsch.push(`${r.konto}: keine Rolle`);
     }
+    const ohneMatrix = konten > 0 && !matrixGesehen;
+    if (ohneMatrix) nichtGeprueft.push("Rollen-Matrix");
     out.push(falsch.length
       ? befund("rollen", "fehler", `${falsch.length} Konto/Konten mit unstimmigen Rollen`,
         { art: "fachlich", betroffen: falsch, aktion: "von der Leitung prüfen lassen" })
-      : befund("rollen", "hinweis", "Rollen stimmig"));
+      : befund("rollen", "hinweis", ohneMatrix
+        ? "jedes Konto hat eine Rolle — die erlaubten Rollen fehlen"
+        : "Rollen stimmig"));
   });
 
   // ============================================================
@@ -293,15 +317,33 @@ export function diagnose(daten = {}) {
 
 /** Deux Schichten du même jour se chevauchent-elles ? Sans horaire des
  *  deux côtés, on ne conclut pas : deux Schichten sans heure ne prouvent
- *  aucune contradiction. */
+ *  aucune contradiction.
+ *
+ *  S048-5 / S048-7 — LA NUIT N'ETAIT JAMAIS UN CONFLIT. Les minutes se
+ *  comparaient brutes, sans voir qu'une Schicht dont `bis` est AVANT `von`
+ *  franchit minuit. Pour 22:00–06:00 contre 23:00–02:00, `a1 (1320) < b2 (120)`
+ *  est faux : deux hommes au meme instant a deux endroits, et le controle ③
+ *  disait « keine Zeitkonflikte ». La nuit est le poste le plus frequent de la
+ *  maison ; c'etait le cas le moins mesure.
+ *
+ *  Une Schicht qui franchit minuit est donc etiree sur le lendemain, et comme
+ *  les deux portent la meme date de debut, on compare aussi la seconde decalee
+ *  d'un jour dans les deux sens : 05:00–13:00 et 22:00–06:00 se touchent bien
+ *  entre minuit et six heures. */
 function ueberschneidet(a, b) {
   const min = (t) => {
     const m = String(t || "").match(/(\d{1,2})[:.](\d{2})/);
     return m ? +m[1] * 60 + +m[2] : null;
   };
-  const a1 = min(a.von), a2 = min(a.bis), b1 = min(b.von), b2 = min(b.bis);
+  const a1 = min(a.von), b1 = min(b.von);
+  let a2 = min(a.bis), b2 = min(b.bis);
   if (a1 == null || a2 == null || b1 == null || b2 == null) return false;
-  return a1 < b2 && b1 < a2;
+  if (a2 <= a1) a2 += 1440;
+  if (b2 <= b1) b2 += 1440;
+  const trifft = (x1, x2, y1, y2) => x1 < y2 && y1 < x2;
+  return trifft(a1, a2, b1, b2)
+    || trifft(a1, a2, b1 + 1440, b2 + 1440)
+    || trifft(a1, a2, b1 - 1440, b2 - 1440);
 }
 
 /**

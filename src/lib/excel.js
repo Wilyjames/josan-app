@@ -20,6 +20,63 @@ export const cellV=(ws,a)=>ws[a]?(ws[a].v??ws[a].w??""):"";
 export const addr=(c,r)=>XLSX.utils.encode_cell({c:c-1,r:r-1});
 export const vv=(ws,c,r)=>clean(cellV(ws,addr(c,r)));
 export function sheetMaxRow(ws){const ref=ws["!ref"];if(!ref)return 520;return XLSX.utils.decode_range(ref).e.r+1;}
+// ------------------------------------------------------------
+//  S062-2 / S062-4 — UNE CELLULE TAPEE A LA MAIN VALAIT ZERO.
+//
+//  Le classeur rend un NOMBRE quand la cellule est numerique — le cas normal,
+//  et il ne change pas. Mais une colonne collee depuis un courriel, ou une
+//  cellule mise en « texte » par le comptable, rend la CHAINE « 1.234,56 ».
+//  `+"1.234,56"` vaut NaN, `NaN||0` vaut 0 : la facture entrait a zero euro,
+//  sans une ligne de journal. Meme chose pour la consommation et le prix du
+//  carburant en S7/S8 (« 8,5 » devenait NaN, donc l'ancienne valeur restait).
+//
+//  Un seul lecteur, ici : le point est un separateur de milliers quand il est
+//  suivi d'exactement trois chiffres, la virgule est la decimale. Ce qui ne se
+//  lit pas rend NaN, et l'appelant decide quoi en faire.
+// ------------------------------------------------------------
+export function zahlAusZelle(v){
+  if(typeof v==="number")return Number.isFinite(v)?v:NaN;
+  if(v instanceof Date)return NaN;
+  const t=clean(v==null?"":String(v)).replace(/\s/g,"").replace(/[€%]/g,"");
+  if(!t)return NaN;
+  if(/^[+-]?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/.test(t))return Number(t.replace(/\./g,"").replace(",","."));
+  if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(t))return NaN;
+  return Number(t.replace(",","."));
+}
+/** Le meme lecteur, avec zero pour « illisible » — la forme que les colonnes
+ *  d'argent du registre employaient deja (`+g(...)||0`). */
+const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;};
+
+// ------------------------------------------------------------
+//  S062-8 — « 0000 » ETAIT UN MOT DE PASSE PUBLIC.
+//
+//  Le PIN de connexion d'un salarie importe valait les quatre derniers
+//  chiffres de son telephone — et « 0000 » quand aucun telephone n'etait
+//  donne. `legacy/App.jsx` l.3296 retombe de son cote sur le MEME « 0000 »
+//  pour une fiche sans PIN : un compte sans telephone s'ouvrait donc avec
+//  quatre zeros, pour qui connaissait un nom.
+//
+//  Un PIN qu'on ne devine pas prend sa place. Il est tire du generateur du
+//  navigateur quand il existe (`crypto.getRandomValues`), sinon de
+//  `Math.random` — ce second cas n'est PAS une garantie cryptographique, et
+//  c'est encore sans comparaison meilleur qu'une constante.
+//
+//  CE QUI RESTE A FAIRE, ET QUI N'EST PAS DANS CE FICHIER : retirer le repli
+//  « 0000 » de la porte de connexion (`legacy/App.jsx` l.3296) et exiger un
+//  changement a la premiere ouverture. Sans cela, une fiche posee par un autre
+//  chemin garde l'ancien trou. C'est signale a la coordination.
+// ------------------------------------------------------------
+export function neuePin(){
+  const c=globalThis.crypto;
+  if(c&&typeof c.getRandomValues==="function"){
+    const a=new Uint32Array(1);
+    // Le rejet des restes evite le biais du modulo : 2^32 n'est pas un
+    // multiple de 10 000, et les 1 296 premiers tirages seraient plus probables.
+    const grenze=Math.floor(4294967296/10000)*10000;
+    for(let i=0;i<64;i++){c.getRandomValues(a);if(a[0]<grenze)return String(a[0]%10000).padStart(4,"0");}
+  }
+  return String(Math.floor(Math.random()*10000)).padStart(4,"0");
+}
 export function pickVal(ws,b,r,label){
   let v=vv(ws,b+4,r);if(v&&v!==label)return v;
   for(let o=0;o<=8;o++){const x=vv(ws,b+o,r);if(x&&x!==label)return x;}
@@ -31,18 +88,24 @@ export function parseWorkbook(wb){
   // de la maison que par une valeur lue dans une cellule.
   const blatt={stammdaten:false,verbrauch:null,preis:null};
   const sd=wb.Sheets["Stammdaten"];
-  if(sd){for(let r=4;r<=220;r++){const name=clean(cellV(sd,`H${r}`));
+  // S062-3 / S062-6 — L'IMPORT S'ARRETAIT A LA LIGNE 220, L'EXPORT NON.
+  // `exportWorkbook` ecrit `4+i` sans plafond ; au-dela de 217 salaries, un
+  // aller-retour par le classeur en PERDAIT en silence. On lit donc jusqu'ou
+  // la feuille va vraiment, sans jamais descendre sous l'ancien plafond.
+  if(sd){const sdMax=Math.max(220,sheetMaxRow(sd));for(let r=4;r<=sdMax;r++){const name=clean(cellV(sd,`H${r}`));
     if(name){const tel=normTel(cellV(sd,`J${r}`));
       const gebRaw=cellV(sd,`T${r}`);
       const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw));
-      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||"0000",
+      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||neuePin(),
         // 16.09.2026 : la langue reste VIDE quand la cellule l'est. Le « de » par
         // défaut se pose à la fusion, et seulement pour une fiche NOUVELLE —
         // sinon un classeur sans colonne U remettait chaque Mitarbeiter en allemand.
         geburtstag:geb||"",sprache:clean(cellV(sd,`U${r}`)).toLowerCase(),
         notfallName:clean(cellV(sd,`V${r}`)),notfallTel:normTel(cellV(sd,`W${r}`))});}}
-    const v=Number(cellV(sd,"S7")),p=Number(cellV(sd,"S8"));if(v)stammdaten.verbrauch=v;if(p)stammdaten.preis=p;
-    blatt.stammdaten=true;blatt.verbrauch=v||null;blatt.preis=p||null;}
+    // S062-4 : « 8,5 » tape a la main n'est plus NaN, donc plus ignore.
+    const v=zahlAusZelle(cellV(sd,"S7")),p=zahlAusZelle(cellV(sd,"S8"));
+    if(Number.isFinite(v)&&v)stammdaten.verbrauch=v;if(Number.isFinite(p)&&p)stammdaten.preis=p;
+    blatt.stammdaten=true;blatt.verbrauch=(Number.isFinite(v)&&v)||null;blatt.preis=(Number.isFinite(p)&&p)||null;}
   const names=wb.SheetNames.filter(n=>/^\d\d\.\d\d-\d\d\.\d\d\.\d\d$/.test(n));
   for(const wn of names){const ws=wb.Sheets[wn];
     let monday=cellV(ws,"C4");if(typeof monday==="number")monday=excelDate(monday);
@@ -273,18 +336,28 @@ export function parseRegister(wb){
         const cell=ws[XLSX.utils.encode_cell({r,c})];return cell?(cell.v??null):null;};
       const nr=clean(String(g("nummer")??""));
       if(!nr||nr==="Nummer"||seen.has(nr))continue;
-      const netto=+g("netto")||0;
+      // S062-2 : l'argent passe par le lecteur de nombre, plus par `+`.
+      const netto=geldAusZelle(g("netto"));
       const bst=clean(String(g("baustelle")??""));
       if(!netto&&!bst)continue;
-      const brutto=+g("brutto")||0;
-      const eingB=+g("eingegangenes brutto")||0;
+      const brutto=geldAusZelle(g("brutto"));
+      const eingB=geldAusZelle(g("eingegangenes brutto"));
       const status=clean(String(g("status")??"")).toLowerCase();
-      const eingNetto=brutto>0?Math.round(eingB*netto/brutto*100)/100:(status.startsWith("bez")?netto:0);
+      // Defaut 51 de l'ancienne main (route par L16) — UNE FACTURE PAYEE
+      // ENTRAIT AVEC UN ENCAISSE DE ZERO. La regle testait `brutto>0` avant
+      // tout : avec un brut connu mais la colonne « eingegangenes brutto »
+      // VIDE, le calcul proportionnel rendait 0 et le repli sur le statut
+      // n'etait jamais atteint. Une facture « bez. » comptait donc pour zero
+      // euro encaisse. C'est l'ENCAISSE qui commande le calcul proportionnel ;
+      // sans lui, le statut tranche, comme il le faisait deja sans brut.
+      const eingNetto=eingB>0&&brutto>0
+        ?Math.round(eingB*netto/brutto*100)/100
+        :(status.startsWith("bez")?netto:0);
       const z=parseZeitraum(g("leistungszeitraum"));
       const dd=(v)=>{const d=v instanceof Date?v:revDate(v);return d&&!isNaN(d)?d.toISOString():null;};
       seen.add(nr);
       rows.push({nr,anr:clean(String(g("objekt")??"")),von:z.von?z.von.toISOString():null,bis:z.bis?z.bis.toISOString():null,
-        netto,brutto,eingB,eingNetto,offen:+g("offen")||0,status,
+        netto,brutto,eingB,eingNetto,offen:geldAusZelle(g("offen")),status,
         kunde:clean(String(g("kunde")??"")),baustelle:bst,
         datum:dd(g("datum")),faellig:dd(g("fälligkeit")),jahr:+g("jahr")||null,blatt:sn});}});
   return rows;}

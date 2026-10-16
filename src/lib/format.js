@@ -137,7 +137,14 @@ export const schluesselKarteNormalisieren=(karte)=>{
     const i=k.indexOf("_");
     const nk=i<0?k:`${k.slice(0,i)}_${namensSchluessel(k.slice(i+1))}`;
     if(nk!==k)geaendert=true;
-    if(!(nk in neu)||String(karte[k])>String(neu[nk]))neu[nk]=karte[k];
+    // S064-3 — `String(v)` rend « [object Object] » pour TOUT objet : deux
+    // valeurs en collision se comparaient egales, et c'etait la PREMIERE
+    // lue qui restait, a l'envers de ce que le commentaire ci-dessus promet.
+    // On compare la forme JSON, qui distingue les objets et garde exactement
+    // l'ordre lexicographique des chaines (meme guillemet de tete des deux
+    // cotes) : les cartes reelles, dont les valeurs sont des chaines
+    // « horodatage|canal », ne changent pas de vainqueur.
+    if(!(nk in neu)||JSON.stringify(karte[k])>JSON.stringify(neu[nk]))neu[nk]=karte[k];
   }
   return geaendert?neu:karte;
 };
@@ -213,9 +220,21 @@ export const prozent=(n)=>{
 export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
-export const fmtH=(min)=>`${Math.floor((min||0)/60)}:${String((min||0)%60).padStart(2,"0")}`;
+// S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
+// un negatif et `%` garde le signe du dividende. Le signe se lit AVANT le
+// calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
+export const fmtH=(min)=>{const n=min||0,s=n<0?"-":"",a=Math.abs(n);
+  return `${s}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}`;};
 export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);return s;}
+export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";
+  if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);
+  // S064-7 — LE ZERO INTERURBAIN SURVIVAIT A L'INDICATIF. La forme que les
+  // cartes de visite ecrivent, « +49 (0)170 1234567 », perd ses parentheses au
+  // nettoyage et laisse « 490170… » : un numero qu'aucun reseau ne joint, donc
+  // un lien tel:/WhatsApp mort SANS erreur. Un numero national allemand ne
+  // commence jamais par zero : ce zero-la est toujours l'interurbain.
+  if(/^490/.test(s))s=s.replace(/^490+/,"49");
+  return s;}
 
 /** Formate un numéro canonique pour l'écran sans changer sa valeur stockée.
  * Les numéros allemands sont rendus sous la forme `+49 170 123 4567` ; les
@@ -225,8 +244,34 @@ export function formatTel(t){
   const d=normTel(t);if(!d)return"";
   const gruppen=(rest)=>{const out=[];while(rest.length>4){out.push(rest.slice(0,3));rest=rest.slice(3);}if(rest)out.push(rest);return out.join(" ");};
   if(d.startsWith("49")&&d.length>2){const national=d.slice(2);const vor=national.slice(0,Math.min(3,national.length));const rest=national.slice(vor.length);return `+49 ${vor}${rest?" "+gruppen(rest):""}`;}
-  const land=d.length>10?d.slice(0,2):d.slice(0,1);const rest=d.slice(land.length);
+  const land=landesVorwahl(d);const rest=d.slice(land.length);
   return `+${land}${rest?" "+gruppen(rest):""}`;
+}
+
+// S064-8 — L'INDICATIF SE DEVINAIT A LA LONGUEUR. `d.length>10?2:1` donnait
+// deux chiffres a tout numero long : un portable americain « +1 212 555 0123 »
+// s'affichait « +12 125 550 123 », un indicatif qui n'existe pas. Et la maison
+// parle roumain, polonais et turc (40, 48, 90) : elle lit ces numeros-la.
+//
+// La regle de l'UIT (E.164) se dit en trois lignes et ne devine rien : les
+// zones 1 et 7 ont un indicatif d'UN chiffre, la liste des indicatifs a DEUX
+// chiffres est close (celle-ci), tout le reste en a trois.
+const VORWAHL_2 = new Set([
+  "20", "27",
+  "30", "31", "32", "33", "34", "36", "39",
+  "40", "41", "43", "44", "45", "46", "47", "48", "49",
+  "51", "52", "53", "54", "55", "56", "57", "58",
+  "60", "61", "62", "63", "64", "65", "66",
+  "81", "82", "84", "86",
+  "90", "91", "92", "93", "94", "95", "98",
+]);
+/** L'indicatif pays d'un numero canonique (chiffres seuls, sans « + »). */
+export function landesVorwahl(d){
+  const s=String(d||"").replace(/[^0-9]/g,"");
+  if(!s)return"";
+  if(s[0]==="1"||s[0]==="7")return s.slice(0,1);
+  if(VORWAHL_2.has(s.slice(0,2)))return s.slice(0,2);
+  return s.slice(0,Math.min(3,s.length));
 }
 // ============================================================
 //  TEST 9 · DÉFAUT n°167 — LE LIEN WHATSAPP ÉTAIT CONSTRUIT SUR UN NUMÉRO BRUT.

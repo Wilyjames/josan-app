@@ -80,7 +80,7 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   //  Miroir du S-087 : là, le libellé annonçait PLUS que la règle. Ici, moins.
   // ============================================================
   einsatzleiter:"Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
-  statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+  statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
   fuhrpark:"Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
   verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
@@ -1780,9 +1780,24 @@ export const DOKUMENTREGEL_ROLLEN = ["master", "chefin", "teamleiter", "verwaltu
 export const darfDokumentRegel = (drole) =>
   DOKUMENTREGEL_ROLLEN.includes(String(drole == null ? "" : drole).trim());
 
+/** S078-7 — LE DOMAINE DEMANDE, ET SEULEMENT S'IL EST A NOUS. Un objet
+ *  litteral repond pour « constructor », « toString » ou « valueOf » : la
+ *  question se pose donc sur les clefs PROPRES, une seule fois, pour les trois
+ *  portes qui la posaient. */
+const bereichDef = (bereich) =>
+  (typeof bereich === "string" && Object.hasOwn(SCHREIB_BEREICHE, bereich))
+    ? SCHREIB_BEREICHE[bereich] : null;
+
 /** Liste effective pour un domaine : surcharge si valable, sinon standard. */
 export function schreibRollen(bereich, overrides) {
-  const def = SCHREIB_BEREICHE[bereich];
+  // S078-7 — `SCHREIB_BEREICHE["constructor"]` RENDAIT `Object`.
+  // Un objet litteral porte la chaine des prototypes : « constructor »,
+  // « toString », « valueOf » passaient la garde `!def`, puis
+  // `[...def.standard]` levait un TypeError sur `undefined`. Les appelants
+  // d'aujourd'hui passent des constantes internes — et c'est exactement
+  // pourquoi cela se repare maintenant, avant qu'un nom de domaine ne vienne
+  // d'une saisie ou d'un reglage.
+  const def = bereichDef(bereich);
   if (!def) return [];
   const roh = overrides && overrides[bereich];
   // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
@@ -1791,6 +1806,34 @@ export function schreibRollen(bereich, overrides) {
   if (!Array.isArray(roh) || !roh.length) return [...def.standard];
   const gueltig = roh.filter(istProfil);
   if (!gueltig.length) return [...def.standard]; // surcharge inexploitable
+  // ============================================================
+  //  BUGS-947 · S078-6 — REJETE, ET LA MESURE DU REFUS.
+  //
+  //  LE CONSTAT : `schreibRollen` ne rajoute que `master`, donc une surcharge
+  //  ancienne ou ecrite a la main — qui n'est pas passee par
+  //  `schreibRechteFehler` — peut retirer chefin ou teamleiter, alors que
+  //  `unentziehbar` (Q9) promet qu'ils gardent leur droit.
+  //
+  //  CE QUI EST REFUSE : rajouter ici les profils de `unentziehbar`. Wilfrid
+  //  a tranche la question dans le commit bb017ec2c (03.09.2026), celui qui
+  //  POSE Q9 : il a ajoute Q9 a la section « validation a la saisie » de
+  //  `src/lib/__tests__/schreibrechte.test.js` (l.74-77) et laisse, DANS LE
+  //  MEME COMMIT, le banc « …et un autre se la voir retirer » (l.32-36) exiger
+  //  `darfSchreiben("plan","teamleiter",{plan:["einsatzleiter"]}) === false`.
+  //  Mesure du 16.10.2026, la correction posee : ce banc devient ROUGE.
+  //  Et la section « garde-fous : on ne doit jamais pouvoir verrouiller
+  //  l'application » du meme fichier nomme `master` SEUL comme non retirable
+  //  de la liste effective.
+  //
+  //  LA MAISON A DONC DEUX ETAGES, VOULUS : la PORTE D'ENTREE refuse de
+  //  retirer un profil indecochable (Q9, `schreibRechteFehler` plus bas), et
+  //  la LISTE EFFECTIVE obeit a ce qui est ECRIT — « la decision de la
+  //  direction s'applique », le titre du banc. Rajouter les profils ici
+  //  reviendrait a passer par-dessus une decision rangee dans le magasin, et
+  //  le Wortlaut dit l'inverse (« la regle d'acces et d'ecriture en detail du
+  //  tableau de planification peut etre changee par l'administrateur, le
+  //  geschaeftsfuehrer ou le chef d'equipe »).
+  // ============================================================
   return gueltig.includes("master") ? gueltig : ["master", ...gueltig];
 }
 
@@ -1831,13 +1874,13 @@ export function schreibRechteAktuell() { return SCHREIBRECHTE_AKTUELL; }
  *  droits gardent le leur, mais seulement la ou le STANDARD les porte deja :
  *  proteger n est pas elargir. */
 export function unentziehbar(bereich) {
-  const def = SCHREIB_BEREICHE[bereich];
+  const def = bereichDef(bereich);   // S078-7, meme garde
   if (!def) return [];
   return DARF_RECHTE_AENDERN.filter((r) => (def.standard || []).includes(r));
 }
 
 export function schreibRechteFehler(bereich, rollen) {
-  if (!SCHREIB_BEREICHE[bereich]) return "Unbekannter Bereich";
+  if (!bereichDef(bereich)) return "Unbekannter Bereich";   // S078-7, meme garde
   if (!Array.isArray(rollen)) return "Rollenliste fehlt";
   if (!rollen.length) return "Mindestens eine Rolle wählen — eine leere Liste ändert nichts (Standard bleibt).";
   const unbekannt = rollen.filter((r) => !istProfil(r));

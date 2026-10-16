@@ -43,7 +43,17 @@ function urteilen(z, text, pruefen) {
     // motif — jamais une bulle par touche.
     return { ...z, text, refus: String(motif), urteile, meldungen: [...z.meldungen, { art: "refus", motiv: String(motif) }] };
   }
-  return { ...z, text, refus: "", urteile, schreibungen: [...z.schreibungen, text] };
+  // S065-5 — LA MEME VALEUR S'ECRIVAIT DEUX FOIS.
+  // `urteilen` posait la valeur dans `schreibungen` sans toucher a `extern`.
+  // Le choix dans la liste juge donc tout de suite (une ecriture), puis la
+  // sortie du champ compare `z.text` a `z.extern` — toujours l'ancienne
+  // valeur — et juge une SECONDE fois : taper « Anna » avec la proposition
+  // ["Anna"] puis quitter le champ rendait `schreibungen` = ["Anna","Anna"].
+  // Une valeur acceptee EST desormais la valeur du champ : `extern` la suit,
+  // et la garde « rien n'a change » du commit fait son travail.
+  // `GeduldigesFeld.jsx` l.90 compensait deja de son cote ; lecon 21 : quand
+  // l'appelant doit compenser, la faute n'est pas chez lui.
+  return { ...z, text, extern: text, refus: "", urteile, schreibungen: [...z.schreibungen, text] };
 }
 
 /** Un pas de la mécanique.

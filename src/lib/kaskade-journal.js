@@ -156,7 +156,22 @@ async function journalSchreiben(wandeln) {
  *  KASKADE_JOURNAL_ARCHIV dernières fermées. */
 const beschneiden = (liste) => {
   const offen = liste.filter((e) => e && e.offen);
-  const zu = liste.filter((e) => e && !e.offen);
+  // S066-4 — « LES VINGT DERNIERES » SE COMPTAIT PAR POSITION, PAS PAR DATE.
+  // `absichtSchliessen` remplace l'entree EN PLACE (l.275) : une intention
+  // ouverte depuis longtemps, puis fermee, reste a sa vieille place et tombe
+  // du bord au premier rangement — pendant que vingt fermetures plus anciennes
+  // restent. L'archive se range donc par instant de FERMETURE ; ce qui n'en a
+  // pas garde l'ordre d'arrivee, derriere.
+  const zu = liste.filter((e) => e && !e.offen)
+    .map((e, i) => [e, i])
+    .sort((a, b) => {
+      const ta = Date.parse((a[0] && a[0].beendetAm) || "") , tb = Date.parse((b[0] && b[0].beendetAm) || "");
+      const va = Number.isFinite(ta), vb = Number.isFinite(tb);
+      if (va && vb) return ta - tb || a[1] - b[1];
+      if (va !== vb) return va ? 1 : -1;   // sans date : plus vieux que tout ce qui est date
+      return a[1] - b[1];
+    })
+    .map(([e]) => e);
   return [...offen, ...zu.slice(-KASKADE_JOURNAL_ARCHIV)];
 };
 

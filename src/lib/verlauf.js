@@ -615,8 +615,15 @@ const ZUGRIFF_GESEHEN_MAX = 400;
  *  déjà écrit pour cette minute. Ne jette jamais. */
 export async function zugriffVerweigert(
   { domaene, porte, rolle, grund } = {}, jetzt = new Date()) {
+  // S087-5 — LA MARQUE SURVIVAIT A L'ECHEC. `ZUGRIFF_GESEHEN.add` passait
+  // AVANT `logEreignis` ; si celui-ci jetait, le `catch` rendait `null` mais la
+  // marque restait, et le MEME refus etait saute pour tout le reste de la
+  // minute — un refus d'acces jamais journalise, sur le registre qui sert
+  // justement a les compter. La clef est donc declaree hors du `try` et retiree
+  // quand rien n'a pu etre ecrit.
+  let schluessel = null;
   try {
-    const schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
+    schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
     if (ZUGRIFF_GESEHEN.has(schluessel)) return null;
     const log = await sGet(EVENTLOG_KEY, []);
     const schon = (Array.isArray(log) ? log : []).some((e) =>
@@ -629,7 +636,11 @@ export async function zugriffVerweigert(
       rolle: rolle || null, ref: porte || null, grund: grund || null,
       details: { domaene: domaene || null, porte: porte || null, rolle: rolle || null, schluessel },
     });
-  } catch (e) { console.warn("[zugriff_verweigert]", e); return null; }
+  } catch (e) {
+    if (schluessel) ZUGRIFF_GESEHEN.delete(schluessel);
+    console.warn("[zugriff_verweigert]", e);
+    return null;
+  }
 }
 
 // ============================================================
