@@ -133,20 +133,33 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         if (p && p.start && koords[p.start] === null && !ungeo.some((x) => gleicherName(x.name, p.name)))
           ungeo.push({ ...p, grund: "Adresse nicht auffindbar — Adresse prüfen" });
       r.adressePruefen = [...r.adressePruefen, ...ungeo];
-      for (const p of r.adressePruefen) {
-        fgProblemRepository.melden({ typ: "adresse_pruefen",
-          text: `${p.name}: ${p.grund}` }, akteur, { still: true }).catch(() => {});
-      }
-      // Un LOT pour toutes les adresses douteuses — une seule lecture.
-      if (r.adressePruefen.length) notificationsRepository.sendeAlle(
-        r.adressePruefen.map((p) => ({ id: `fg-adr:${p.maId || p.name}`,
-          an: "dispo:verwaltung", typ: "fahrgemeinschaft_adresse_pruefen",
-          prioritaet: "info", titel: tt("Adresse prüfen") + `: ${p.name}`,
-          text: p.grund, ziel: { view: "stamm" } }))).catch(() => {});
+      // ============================================================
+      //  BUGS-947 S132-2 — UN ECHEC INVISIBLE N EST PAS UN BEST-EFFORT.
+      //
+      //  Les deux envois etaient lances sans attendre et leurs rejets avales
+      //  (`.catch(() => {})`), puis le ✓ s affichait de toute facon. Une
+      //  « Adresse prüfen » qui n atteint pas la Verwaltung n atteint
+      //  personne : l homme reste sans adresse utilisable et l ecran a dit que
+      //  tout allait bien. Ils restent best-effort — ils ne font pas echouer
+      //  l analyse — mais on les ATTEND, et le toast dit quand ils ont manque.
+      // ============================================================
+      const nebenwege = await Promise.allSettled([
+        ...r.adressePruefen.map((p) => fgProblemRepository.melden({ typ: "adresse_pruefen",
+          text: `${p.name}: ${p.grund}` }, akteur, { still: true })),
+        // Un LOT pour toutes les adresses douteuses — une seule lecture.
+        ...(r.adressePruefen.length ? [notificationsRepository.sendeAlle(
+          r.adressePruefen.map((p) => ({ id: `fg-adr:${p.maId || p.name}`,
+            an: "dispo:verwaltung", typ: "fahrgemeinschaft_adresse_pruefen",
+            prioritaet: "info", titel: tt("Adresse prüfen") + `: ${p.name}`,
+            text: p.grund, ziel: { view: "stamm" } })))] : []),
+      ]);
+      const stumm = nebenwege.filter((x) => x.status === "rejected").length;
       await fgVorschlagRepository.speichern({ datum, baustelle: gewaehlt,
         vorschlaege: r.vorschlaege }, akteur);
       setLetzteAnalyse(r);
-      toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`);
+      toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`
+        + (stumm ? ` · ⚠ ${stumm}× ${tt("Hinweis nicht zugestellt")}` : ""),
+        stumm ? "warn" : undefined);
     } catch (e) { toast && toast(e.message, "err"); }
     setLaeuft(false);
   };
@@ -579,9 +592,17 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         eingabe: { label: tt("Problem"), pflicht: true }, okLabel: tt("Melden") });
                       if (!a || !a.ok || !String(a.text).trim()) return;
                       const text = a.text;
+                      // BUGS-947 S132-5 : `melden` courait EN PREMIER, et il
+                      // pose un cas plus des cloches aux deux profils qui en
+                      // repondent. Si `statusSetzen` echouait ensuite — mois
+                      // arrete, droit retire — le signalement et ses cloches
+                      // existaient deja, pour une Fahrgemeinschaft restee
+                      // « Bestätigt », et le toast d erreur n en disait rien.
+                      // On change l etat d abord : rien n est annonce qui ne
+                      // soit acquis.
                       try {
-                        await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text }, akteur);
                         await fahrgemeinschaftenRepository.statusSetzen(f.id, "Problem", akteur, text);
+                        await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text }, akteur);
                         toast && toast(tt("Problem gemeldet"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>⚠ {tt("Problem melden")}</button>}

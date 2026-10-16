@@ -1129,6 +1129,17 @@ const _fahrgemeinschaften = {
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     await monatSperrePruefen(fg.datum, "Status setzen");
+    // ============================================================
+    //  BUGS-947 S133-4 — UN REFUS NE SE LEVE QUE PAR SA PORTE.
+    //
+    //  `statusSetzen` acceptait « Bestätigt » sans regarder d ou l on vient.
+    //  Une Fahrgemeinschaft REFUSEE pouvait donc ressusciter ici, sans motif,
+    //  en gardant son `ablehnGrund` — un equipage confirme qui porte encore
+    //  la raison pour laquelle on l avait refuse. `ablehnungAufheben` existe
+    //  pour cela : elle exige un motif, efface le refus et le trace.
+    // ============================================================
+    if (status === "Bestätigt" && fg.status === "Abgelehnt")
+      throw new Error("Ein abgelehnter Vorschlag wird über „Ablehnung aufheben“ zurückgeholt — mit Grund.");
     // revenir en « Bestätigt » rejoue les règles 9/10 — le monde a pu changer.
     if (status === "Bestätigt") pruefeKollision(alt, fg, id);
     const neu = { ...fg, status };
@@ -1257,6 +1268,19 @@ const _fahrgemeinschaften = {
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     const wer = maId || norm2(name);
     if (!wer) throw new Error("Wer sagt ab?");
+    // ============================================================
+    //  BUGS-947 S133-5 — ON NE DECOMMANDE QUE POUR SOI.
+    //
+    //  Aucun controle d appartenance : n importe quel `maId` ou nom faisait
+    //  passer la Fahrgemeinschaft en « Problem » et y ecrivait une absage au
+    //  nom de quelqu un qui n en fait pas partie. L equipage recevait
+    //  l annonce qu un inconnu « ne peut pas venir », la planification
+    //  reorganisait une voiture pour rien, et la fiche portait un refus
+    //  attribue a un homme qui n avait rien dit.
+    // ============================================================
+    const dabei = [fg.fahrer, ...(fg.mitfahrer || [])].some((p) => p
+      && ((maId && p.maId && p.maId === maId) || (clean(name) && gleicherName(p.name, name))));
+    if (!dabei) throw new Error("Diese Person fährt in dieser Fahrgemeinschaft nicht mit.");
     await monatSperrePruefen(fg.datum, "Mitfahrt absagen");
     const empfangen = { ...(fg.empfangen || {}) };
     delete empfangen[wer];
