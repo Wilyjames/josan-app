@@ -508,7 +508,15 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             // n°114 : la LISTE lit le même cadre que la vue ouverte — la leçon
             // du n°109(b) juste au-dessus vaut aussi pour les avenants.
             const pStand = budgetStand(p, pIst, nachtraege.filter((n) => n.projektId === p.id));
-            const offenN = nachtraege.filter((n) => n.projektId === p.id && ["erfasst", "eingereicht"].includes(n.status)).length;
+            // BUGS-947 · JOSAN-V2-L16 (C-SUR) — « PRÜFUNG » N'ÉTAIT PAS
+            // COMPTÉ OUVERT. Le circuit du §9.3 est erfasst → pruefung →
+            // eingereicht → genehmigt/abgelehnt → abgerechnet : un Nachtrag
+            // EN RELECTURE est aussi peu réglé qu'un Nachtrag saisi, et le
+            // compte de la carte le sautait. Un projet dont tous les
+            // avenants étaient en Prüfung affichait « 0 offen » pendant que
+            // la vue ouverte en listait trois.
+            const offenN = nachtraege.filter((n) => n.projektId === p.id
+              && ["erfasst", "pruefung", "eingereicht"].includes(n.status)).length;
             const genehmigtEur = nachtraege.filter((n) => n.projektId === p.id && ["genehmigt", "abgerechnet"].includes(n.status))
               .reduce((s, n) => s + (n.betrag || 0), 0);
             // Le Soll de la Maßnahme (heures commandées) et l'écart que la

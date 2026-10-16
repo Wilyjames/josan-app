@@ -96,9 +96,32 @@ export function unterkunftNochDa({ entscheidung, unterkuenfte, zuordnungen = [],
   const u = unterkuenfte.find((x) => x && x.id === e.unterkunftId);
   if (!u) return { pruefbar: true, da: false, warum: "gelöscht" };
   const tag = clean(heute) ? new Date(`${clean(heute)}T12:00:00`) : new Date();
-  const stand = unterkunftStatus(u, zuordnungen, tag);
-  if (["Beendet", "Nicht verfügbar"].includes(stand))
-    return { pruefbar: true, da: false, warum: stand };
+  // ============================================================
+  //  BUGS-947 · S198-7 — ON NE REGARDAIT QUE AUJOURD'HUI.
+  //
+  //  Cette porte répond « le logement est-il encore disponible POUR LA
+  //  PÉRIODE ? », et ne sondait `unterkunftStatus` qu'au jour courant. Une
+  //  maison dont le `verfuegbarBis` tombe À L'INTÉRIEUR du séjour rendait
+  //  donc `da: true` : la réévaluation ne rouvrait pas le dossier, et
+  //  l'homme arrivait sur un logement qui avait fermé entre-temps.
+  //
+  //  On sonde donc les deux bouts du séjour en plus d'aujourd'hui, et le
+  //  premier état décidé qui ferme la porte l'emporte. « Voll » n'en fait
+  //  PAS partie, et c'est voulu : une maison pleine n'est pas une maison
+  //  perdue — l'homme y a sa place, elle est comptée dans sa capacité (la
+  //  phrase est quatre lignes plus bas et ne change pas).
+  // ============================================================
+  const tage = [tag];
+  for (const d of [e.von, e.bis]) {
+    if (!clean(d)) continue;
+    const t = new Date(`${clean(d).slice(0, 10)}T12:00:00`);
+    if (!isNaN(t)) tage.push(t);
+  }
+  for (const t of tage) {
+    const s = unterkunftStatus(u, zuordnungen, t);
+    if (["Beendet", "Nicht verfügbar"].includes(s))
+      return { pruefbar: true, da: false, warum: s };
+  }
   // Une maison PLEINE n'est pas une maison perdue : l'homme y a sa place, elle
   // est comptée dans la capacité. On ne juge donc que la disparition et les
   // deux états que le concept §5A appelle décidés.

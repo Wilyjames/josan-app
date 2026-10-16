@@ -475,7 +475,22 @@ const _roh = {
             // couvrait à partir de ce jour : le séjour recommence demain ? Non —
             // le jour part ; s'il restait des jours après, la période repart au lendemain.
             aktionen.push({ aktion: "tag_entfernt", haus: u.name, vorher: `${b.von}→${b.bis || "offen"}` });
-            if (!b.bis || b.bis === datum) { wegBelegungen.push(b.id); return []; }
+            // ============================================================
+            //  BUGS-947 · JOSAN-V2-L10 (C-SUR) — RETIRER LE PREMIER JOUR
+            //  D'UN SÉJOUR OUVERT EFFAÇAIT TOUT LE SÉJOUR.
+            //
+            //  `!b.bis` veut dire « fin inconnue, le séjour court toujours » —
+            //  pas « séjour d'un seul jour ». La condition confondait les
+            //  deux : décocher le premier jour d'une occupation ouverte la
+            //  SUPPRIMAIT, avec toutes ses nuits suivantes, et le loyer de
+            //  ces nuits disparaissait des coûts. Le geste de la colonne de
+            //  l'Einsatztabelle est censé retirer UN jour.
+            //
+            //  Un séjour d'un seul jour, c'est `b.bis === datum` — et c'est
+            //  le seul cas où il ne reste rien. Le séjour ouvert, lui, repart
+            //  au lendemain, comme la branche d'en dessous le fait déjà.
+            // ============================================================
+            if (b.bis === datum) { wegBelegungen.push(b.id); return []; }
             const morgen = new Date(datum + "T12:00:00"); morgen.setDate(morgen.getDate() + 1);
             return [{ ...b, von: morgen.toISOString().slice(0, 10) }];
           }

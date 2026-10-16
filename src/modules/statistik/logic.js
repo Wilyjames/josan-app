@@ -1568,8 +1568,29 @@ export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
     if (isNaN(start.getTime())) { out.push(kp); continue; }
     const bis = kp.guelltigBis ? new Date(kp.guelltigBis + "T23:59:59") : null;
     const isoLocal = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    // ============================================================
+    //  BUGS-947 · JOSAN-V2-L01 (C-SUR) — LE 31 DÉBORDAIT SUR LE MOIS SUIVANT.
+    //
+    //  `new Date(an, mois + i, 31)` ne refuse pas un jour qui n'existe pas :
+    //  il DÉBORDE. Un coût mensuel daté du 31 janvier donnait donc, pour
+    //  i = 1, le « 31 février » — c'est-à-dire le 3 mars. Résultat, mesuré
+    //  sur le calendrier : février ne portait AUCUNE occurrence, mars en
+    //  portait DEUX (celle du 3 et celle du 31), et le décalage se
+    //  propageait. Un loyer payé douze fois se lisait onze fois, avec un
+    //  mois double et un mois vide — et c'est la marge mensuelle de deux
+    //  chantiers qui changeait.
+    //
+    //  Le jour se PLAFONNE au dernier jour du mois visé : le 31 devient le
+    //  28 (ou le 29), puis le 31 de nouveau là où le mois en a 31. La règle
+    //  est celle de toute échéance mensuelle, et c'est ce que `new Date(an,
+    //  mois + 1, 0)` donne sans table écrite à la main.
+    // ============================================================
+    const tagImMonat = start.getDate();
     for (let i = 0; i < maxSteps; i++) {
-      const d = new Date(start.getFullYear(), start.getMonth() + i * step, start.getDate(), 12);
+      const jahr = start.getFullYear();
+      const monat = start.getMonth() + i * step;
+      const letzter = new Date(jahr, monat + 1, 0, 12).getDate();
+      const d = new Date(jahr, monat, Math.min(tagImMonat, letzter), 12);
       if (bis && d > bis) break;
       // MÊME id que la ligne source → la décision de Zuordnung s'applique à
       // chaque occurrence (decisions[kp.id]). Seul le datum change.

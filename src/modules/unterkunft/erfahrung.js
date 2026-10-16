@@ -137,9 +137,26 @@ export function istBilanz({ entscheidung = null, anfragen = [], weeks = [], heut
       text: plan == null ? "keine Prognose gespeichert"
         : `Tank geplant ${euro(plan)} · bezahlt ${euro(tankIst)}` };
   }
-  const uIst = e.istUnterkunftEuro != null && Number.isFinite(Number(e.istUnterkunftEuro))
+  // ============================================================
+  //  BUGS-947 · S197-8 — LA CHAÎNE VIDE PASSAIT POUR UN COÛT DE ZÉRO.
+  //
+  //  `Number("")` vaut 0, et 0 est fini : un `istUnterkunftEuro` à "" (le
+  //  champ du Rückblick laissé vide, ou un enregistrement d'avant) passait
+  //  le test et devenait un coût RÉEL de 0 €, source « ist ». Le logement
+  //  était alors compté gratuit, l'économie réelle s'en trouvait gonflée du
+  //  prix entier du séjour, et la ligne affirmait tenir ce chiffre du
+  //  TERRAIN. Le repli sur `kostenEuro` — le prix de l'offre, ce qu'on sait
+  //  vraiment — ne se déclenchait jamais.
+  //
+  //  Une absence n'est pas un zéro : "" et `null` disent tous deux « non
+  //  renseigné », et un vrai 0 saisi (un logement offert par le client)
+  //  reste un vrai 0.
+  // ============================================================
+  const istGesagt = e.istUnterkunftEuro != null && e.istUnterkunftEuro !== ""
+    && Number.isFinite(Number(e.istUnterkunftEuro));
+  const uIst = istGesagt
     ? Number(e.istUnterkunftEuro) : (e.kostenEuro != null ? Number(e.kostenEuro) : null);
-  const uQuelle = e.istUnterkunftEuro != null ? "ist" : (e.kostenEuro != null ? "angebot" : null);
+  const uQuelle = istGesagt ? "ist" : (e.kostenEuro != null ? "angebot" : null);
   const istGesamt = uIst == null ? null : rund2(uIst + tankIst);
   const ersparnisIst = p && istGesamt != null ? rund2(p.pendelnEuro - istGesamt) : null;
   const geplant = p ? p.ersparnisEuro : null;

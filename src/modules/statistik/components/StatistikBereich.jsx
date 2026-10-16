@@ -195,8 +195,31 @@ function verschiebe(anker, periode, richtung) {
   const d = new Date(anker);
   if (periode === "tag") d.setDate(d.getDate() + richtung);
   else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
-  else if (periode === "monat") d.setMonth(d.getMonth() + richtung);
-  else d.setFullYear(d.getFullYear() + richtung);
+  else if (periode === "monat") {
+    // ============================================================
+    //  BUGS-947 · JOSAN-V2-L17 (C-SUR) — LE 31 SAUTAIT UN MOIS, OU NE
+    //  BOUGEAIT PAS.
+    //
+    //  `setMonth` garde le jour, et un jour qui n'existe pas dans le mois
+    //  visé DÉBORDE. Ancré au 31 janvier, « › » visait le 31 février,
+    //  c'est-à-dire le 3 mars : février était INATTEIGNABLE, et le clic
+    //  suivant ramenait au 3 avril. Ancré au 31 mars, « ‹ » visait le 31
+    //  février, donc le 3 mars : le bouton ne changeait pas de mois, et
+    //  l'homme cliquait sans que l'écran bouge.
+    //
+    //  Un pas de MOIS se compte en mois : on pose le premier du mois avant
+    //  de changer, et le jour ne peut plus déborder. L'ancre ne sert qu'à
+    //  nommer la période (`periodenKey` → « AAAA-MM »), donc le jour
+    //  n'emporte aucune information ici.
+    // ============================================================
+    d.setDate(1);
+    d.setMonth(d.getMonth() + richtung);
+  } else {
+    // Même piège, un cran plus haut : le 29 février d'une année bissextile
+    // devient le 1er mars l'année suivante. L'ancre ne nomme qu'une année.
+    d.setDate(1);
+    d.setFullYear(d.getFullYear() + richtung);
+  }
   return d;
 }
 
