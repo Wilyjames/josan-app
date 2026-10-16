@@ -187,12 +187,39 @@ describe("L16 · partie A — VIVANTS prouves en jouant la fonction accusee", ()
     expect(semaineLuePourLaNote.tag).not.toBe("KW10");
   });
 
-  it("A#5-② — la duplication d'un Kasten ne reindexe pas state:hinweise", () => {
+  //  ② le volet MAGASIN : `state:hinweise` n'est dans aucune des deux
+  //     familles que la duplication rejoue. C'est la moitie `lib/` du
+  //     defaut, et elle appartient a L04.
+  it("A#5-② — aucune des deux familles rejouees a la duplication ne porte state:hinweise", () => {
     const reindexesParDupB = [...DUPLIKATION_PIPE_SPEICHER, ...DUPLIKATION_SCHICHT_SPEICHER];
     expect(reindexesParDupB).toContain("state:ln");           // temoin : la liste est bien celle-la
     expect(reindexesParDupB).not.toContain("state:hinweise");  // et la note n'y est pas
     // La suppression, elle, la reindexe — la preuve est dans la source.
     expect(lies("../../../lib/baustelleCascade.js")).toContain('schreibe("state:hinweise", remapHinweise(');
+  });
+
+  // ----------------------------------------------------------
+  //  A#5-③ — LE VOLET APPELANT, et c'est lui qui decide.
+  //
+  //  Mesure du 16.10.2026 sur `origin/bugs947/l04-lib-donnees` (30a0beed0) :
+  //  L04 a fait sa moitie — une TROISIEME liste,
+  //  `DUPLIKATION_HINWEIS_SPEICHER`, parce que `state:hinweise` est indexe
+  //  `${wi}_${bi}` et qu'ajouter le nom aux deux autres listes n'aurait rien
+  //  fait (`pipeKeyVerschieben` rend intacte une clef sans barre verticale).
+  //  Son commentaire le dit : l'index de SEMAINE est necessaire et
+  //  « l'appelant doit le donner (plan.wi) ».
+  //
+  //  Or l'appelant, c'est `dupB` dans `legacy/App.jsx` — chez L01. Il ne lit
+  //  que les deux familles a clef `tag|bi`, et il ne passe PAS `wi`. Tant que
+  //  ce test est vert, la liste de L04 existe sans servir : la note de
+  //  chantier reste sur le mauvais chantier apres une duplication.
+  // ----------------------------------------------------------
+  it("A#5-③ — dupB ne lit pas state:hinweise et ne passe pas l'index de semaine", () => {
+    expect(APP).toContain("const namen=[...DUPLIKATION_PIPE_SPEICHER,\n        ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!==\"state:conf2\")];");
+    const appel = tranche(APP, "const neu=nachDuplikationReindexieren(", "const paare=");
+    expect(appel).toContain("{weekTag:week.tag,speicher:Object.fromEntries(gelesen)}");
+    expect(appel).not.toMatch(/\bwi\s*:/);                 // l'index de semaine n'est pas donne
+    expect(APP).not.toContain("DUPLIKATION_HINWEIS_SPEICHER");
   });
 
   // ----------------------------------------------------------

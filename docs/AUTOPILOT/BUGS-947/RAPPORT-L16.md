@@ -69,26 +69,29 @@ cherche pas deux fois :
 
 ## Preuves executables
 
-`src/__tests__/bugs947/l16/l16-vivants.test.js` — **38 tests, tous verts**
+`src/__tests__/bugs947/l16/l16-vivants.test.js` — **39 tests, tous verts**
 sur la base, dans les deux fuseaux :
 
 ```
 TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l16 --maxWorkers=1
 ```
 
-Trente-six prouvent qu'un defaut est VIVANT (ils **rougiront** quand son lot
+Trente-sept prouvent qu'un defaut est VIVANT (ils **rougiront** quand son lot
 le reparera : c'est voulu, c'est leur role de garde). Deux prouvent une
 reparation (1 et A.2/LL238-240, `netMinutes`), pour qu'elle ne soit pas refaite.
 
-**Un defaut = un test, sans exception.** Seize tests APPELLENT la fonction
-accusee et constatent le resultat faux ; vingt citent la LIGNE accusee la ou
-rien ne se monte ici — treize dans un composant React de `legacy/App.jsx`
-(22 050 lignes, ni DOM ni Supabase), six dans la fonction Deno
-`admin-accounts`, une dans `AuthGate.jsx#signOut`. Aucun test ne couvre deux
-defauts : quinze lots travaillent en parallele, et un test partage aurait
-rougi au premier correctif en masquant l'etat des autres. Les 36 tests
-epinglent **35 des 65 VIVANT** (deux tests pour la ligne A.2/L536-540, qui
-porte deux defauts independants).
+**Un defaut = un test, sans exception.** Quatorze tests FONT TOURNER le code
+de la maison et constatent le resultat faux ; vingt-trois citent la ligne, la
+liste ou la clef accusee la ou rien ne se monte ici — quatorze dans un
+composant React de `legacy/App.jsx` (22 050 lignes, ni DOM ni Supabase), six
+dans la fonction Deno `admin-accounts`, une dans `AuthGate.jsx#signOut`, une
+sur les listes de `lib/baustelleCascade.js`, une qui reconstruit la clef
+positionnelle de `state:hinweise`. Aucun test ne couvre deux defauts : quinze
+lots travaillent en parallele, et un test partage aurait rougi au premier
+correctif en masquant l'etat des autres. Les 37 tests epinglent **35 des 65
+VIVANT** : deux tests pour la ligne A.2/L536-540, qui porte deux defauts
+independants, et trois pour le defaut 5, qui a trois visages dont deux chez
+deux lots differents (section E.4).
 
 ---
 
@@ -307,11 +310,22 @@ la paie).
 
 ## D.3 Deux routages a confirmer avant de lancer un lot
 
-- **Defaut 5 (Hinweise).** Le correctif propre est **une ligne chez L04** —
-  ajouter `"state:hinweise"` a la liste que la duplication rejoue
-  (`lib/baustelleCascade.js:299`) — et **non** une reecriture de `dupB` chez
-  L01. Mais la cle reste positionnelle : X5 (addWeek/copyWeek) demande, lui,
-  un travail chez L01. Les deux ne se remplacent pas.
+- **Defaut 5 (Hinweise) — mon premier routage etait FAUX, et la mesure le
+  dit.** J'avais ecrit ici que le correctif etait « une ligne chez L04 »
+  (ajouter `"state:hinweise"` a la liste que la duplication rejoue). **Non.**
+  Mesure du 16.10.2026 sur `origin/bugs947/l04-lib-donnees` (30a0beed0) : L04 a
+  fait sa moitie et a explique pourquoi la mienne ne marchait pas —
+  `state:hinweise` est indexe `${wi}_${bi}`, une **troisieme** forme de clef, et
+  `pipeKeyVerschieben` rend intacte une clef qui ne porte pas de barre
+  verticale ; le nom ajoute a l'une des deux listes n'aurait **rien** deplace.
+  L04 a donc pose une troisieme liste (`DUPLIKATION_HINWEIS_SPEICHER`) et un
+  parametre `plan.wi`, en ecrivant que **« l'appelant doit le donner »**.
+  L'appelant est `dupB` (`legacy/App.jsx:8584`) : il ne lit que les deux
+  familles a clef `tag|bi` et ne passe pas `wi`. **La moitie restante est donc
+  bien chez L01**, et sans elle la liste de L04 existe sans servir. Test
+  `A#5-③` : il reste vert tant que ce dernier geste manque. Et la cle reste
+  positionnelle par ailleurs : X5 (addWeek/copyWeek) est un travail L01
+  distinct — les deux ne se remplacent pas.
 - **A.2/L192-193 et A.2/L~3800-3810** sont deux lignes que la passe 2 avait
   explicitement **rejetees** (« 0 jamais saisi » ; « master et chefin sont des
   admins egaux par conception ») et que l'annexe A.2 repose. Le code n'a pas
@@ -336,7 +350,7 @@ sur leur ligne et redite ici :
   donc non compte comme VIVANT — signale pour que L01 le voie en passant.
 
 Aucun verdict de ce rapport ne s'appuie sur un banc rouge preexistant ni sur
-le lint : les 38 tests de `src/__tests__/bugs947/l16/` sont verts sur la base,
+le lint : les 39 tests de `src/__tests__/bugs947/l16/` sont verts sur la base,
 sous `TZ=Europe/Berlin` **et** sous `TZ=UTC`.
 
 ---
@@ -346,16 +360,16 @@ sous `TZ=Europe/Berlin` **et** sous `TZ=UTC`.
 ## E.1 Bancs rouges d'avant : aucun n'a servi ici
 
 Je n'ai joue **aucun banc existant** pour trancher : les 122 verdicts viennent
-du texte du code, cite ligne par ligne, et des 38 tests neufs de ce lot. Je
+du texte du code, cite ligne par ligne, et des 39 tests neufs de ce lot. Je
 n'ai donc **croise aucun rouge d'avant**, et je n'en nomme aucun — la liste
 complete vient de la suite de reference de la coordination. Les deux listes se
 croisent, elles ne se confondent pas : un rouge d'avant n'est pas une preuve
 qu'un defaut de la partie A a survecu, et aucune de mes preuves n'en depend.
 
-## E.2 Les 38 tests de ce lot rougiront — c'est leur role
+## E.2 Les 39 tests de ce lot rougiront — c'est leur role
 
 `src/__tests__/bugs947/l16/l16-vivants.test.js` **epingle l'etat actuel** :
-trente-six de ses tests passent **parce que** le defaut est encore la. Quand un lot
+trente-sept de ses tests passent **parce que** le defaut est encore la. Quand un lot
 repare, le test correspondant **devient rouge**. Ce n'est pas une regression,
 c'est la preuve que la reparation a eu lieu. Le lot qui repare **retire ou
 retourne le test de ce fichier** en meme temps que sa correction — il est a
@@ -372,7 +386,8 @@ Correspondance test → lot, pour que personne ne cherche :
 | `A#42` | 42 | L04 |
 | `A#44` | 44 | L04 (puis L01) |
 | `A#5-①` | 5 | L01 |
-| `A#5-②` | 5 / X5 | L04 |
+| `A#5-②` | 5 (volet magasin) | L04 |
+| `A#5-③` | 5 (volet appelant `dupB`) | L01 |
 | `A#29` | 29 | L03 |
 | `A.2/LL635-643` | A.2 LL635-643 | L04 |
 | `A.2/LL657-659` | A.2 LL657-659 | L04 |
@@ -404,6 +419,8 @@ Correspondance test → lot, pour que personne ne cherche :
 | `A#56` | 56 | L01 |
 | `X9` | X9 | L02 |
 | `A#1`, `A.2/LL238-240` | 1, A.2 LL238-240 | — (gardes : doivent rester verts) |
+
+**39 tests** depuis la mesure du 16.10 (section E.4) : `A#5-③` s'est ajoute.
 
 Trente VIVANT de la partie D n'ont **pas** de test ici, et c'est dit sans
 detour : ce sont ceux dont la preuve est une matrice d'acces (X7/T2, T5, X8),
@@ -457,3 +474,48 @@ coordonne** — la ligne chez L01, les deux ancres chez L04 (`lib/`) et au
 niveau du depot — et non un correctif de lot. Ce n'est pas un defaut de la
 partie A : je le nomme parce que c'est exactement le genre de travail que la
 coordination doit router et que personne d'autre ne verra.
+
+## E.4 Mesure du 16.10.2026 sur la branche de L04 — six defauts de ma liste sont repares
+
+La coordination m'a demande si mes gardes tenaient encore face au travail d'un
+autre lot. Je ne l'ai pas suppose, je l'ai mesure : worktree **detache** de
+`origin/bugs947/l04-lib-donnees` (30a0beed0), mon seul fichier de tests copie
+dedans, suite jouee en `TZ=Europe/Berlin`, worktree retire. **Rien d'ecrit,
+rien de fusionne, aucune branche touchee.** Resultat : **6 rouges / 32 verts**.
+
+Un rouge ici est une **bonne** nouvelle : mon test accusait un defaut, et il
+n'est plus la.
+
+| Mon test | Ce que L04 a fait | Verdict a porter |
+|---|---|---|
+| `A#42` | `quartalLabel` rend « Dez 2026–Jan 2027 » | **repare** — test a retourner |
+| `A.2/LL635-643` | `ruheVerstoesse` signale le chevauchement (`if(gap<11&&…)`) | **repare** — test a retourner |
+| `A.2/LL657-659` | `nextShifts` refuse le jour illisible (`if(!d)return null`) | **repare** — test a retourner |
+| `A#51` | `parseRegister` rend 1000 au lieu de 0 sur une facture `bezahlt` | **repare** — test a retourner |
+| `A.2/L536-540-①` | « 1.234,56 » rend 1234.56 | **repare** — test a retourner |
+| `A.2/L249` | `normTel("+49 (0)151 …")` rend `491512345678` | **repare** — test a retourner |
+
+Et ce qui reste vivant sur cette meme branche, mesure et non devine :
+
+- **Defaut 44 (`revDate`)** : `lib/dates.js:164` est mot pour mot celui de
+  `0b556f1` — `new Date(x)`, donc minuit UTC pour un jour du calendrier. Non
+  touche, alors que L04 a par ailleurs pose `berlinInstant` / `berlinTeile` :
+  le remede existe maintenant chez lui. C'est le defaut le plus transversal de
+  ma liste (il nourrit 1, 4, 6, 19). Si L04 l'a **rejete**, la raison doit etre
+  ecrite quelque part — elle ne l'est pas dans le code.
+- **A.2/L536-540-②** : un numero de facture reutilise sur une AUTRE feuille est
+  toujours jete en silence (`seen` global aux feuilles). La moitie « nombre
+  allemand » de cette ligne est reparee, pas celle-la.
+- **Defaut 5** : voir D.3. L04 a fait sa moitie, et le dernier geste
+  (`dupB` doit passer `plan.wi` et lire `state:hinweise`) est chez **L01**.
+  `A#5-③` est la pour qu'il ne se perde pas entre les deux lots.
+
+**Qui retourne les six.** Le fichier de tests est dans
+`src/__tests__/bugs947/l16/` — le seul endroit de `src/` ou mon mandat
+m'autorise a ecrire. Je peux donc les retourner, et je recommande que personne
+d'autre n'y touche, pour ne pas collisionner avec mes pousses. Mais un test
+retourne n'est VERT que sur une branche qui **porte** la correction : ma
+branche part de `bugs947/base`, ou les six defauts sont vivants. Le retournement
+se fait donc **apres** la fusion de L04 (ou sur une branche qui la porte), en un
+seul commit, mesure avant d'etre pousse. Fait avant, il laisserait six rouges a
+dessein dans un chantier a seize lots — un piege a lecture, pas une preuve.
