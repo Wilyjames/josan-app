@@ -1263,13 +1263,26 @@ const kv = {
   //  qu'il n'a jamais eu lieu physiquement, et l'`audit` du module garde les
   //  DEUX lignes — celle du Fehlschlag et celle de sa levée.
   // ============================================================
-  async fehlschlagAufheben(id, wer, grund) {
+  async fehlschlagAufheben(id, wer, grund, { rolle, schreibRechte } = {}) {
+    // BUGS-947 · S176-7 — LES TROIS GARDES DE SON JUMEAU, QUI MANQUAIENT.
+    //
+    // `stornoAufheben` est le frere jumeau de cette porte (le commentaire de
+    // son en-tete le dit : « meme forme, memes refus »), et il porte TROIS
+    // gardes que celle-ci n'avait pas : le DROIT, le MOIS CLOS, et surtout le
+    // PLAFOND DU LAGER. Lever le Fehlschlag remet la marchandise dehors ; si
+    // le stock rendu par la contre-ecriture a ete RESSORTI entre-temps, la
+    // lever le compte deux fois dehors — du stock fabrique a partir de rien.
+    // La porte ne verifiait que l'EXISTENCE de la contre-ecriture, jamais son
+    // integrite vis-a-vis du Lager d'aujourd'hui.
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
     if (!alt.fehlgeschlagen) return alt; // idempotent — pas de trace pour un non-geste
     if (alt.storniert)
       throw new Error("Diese Ausgabe wurde storniert — der Fehlschlag lässt sich nicht mehr aufheben");
+    await monatSperrePruefen(alt.fehlgeschlagenTs || alt.ts, "Fehlschlag aufheben");
     if (!clean(grund)) throw new Error("Der Grund der Aufhebung ist Pflicht");
     // Le mouvement compensatoire doit être encore là ET intact : si le
     // matériel a bougé depuis (rendu pour de bon, transféré), on ne le
@@ -1293,6 +1306,19 @@ const kv = {
     const wegIds = new Set([rueck.id, ...(strittigZurueck ? [strittigZurueck.id] : [])]);
     const ts = new Date().toISOString();
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    // BUGS-947 · S176-7 — LE PLAFOND DU LAGER, exactement comme
+    // `stornoAufheben` : lever le Fehlschlag REMET la marchandise dehors, elle
+    // doit donc encore etre au Lager. Le stand courant compte la
+    // contre-ecriture ; si elle n'y tient plus, un autre mouvement l'a
+    // consommee entre-temps, et la lever compterait les pieces deux fois.
+    // Une contre-ecriture qui ne rend rien au Lager (celle d'un TRANSFERT,
+    // qui repose la marchandise sur la Baustelle source) ne passe pas par ce
+    // plafond : elle n'a jamais touche le comptoir.
+    if (!strittigZurueck) {
+      const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+      if ((zahl(rueck.menge) || 0) > stand.imLager)
+        throw new Error("Diese Menge ist nicht im Lager verfügbar");
+    }
     const befreit = { ...alt };
     delete befreit.fehlgeschlagen; delete befreit.fehlgeschlagenGrund;
     delete befreit.fehlgeschlagenVon; delete befreit.fehlgeschlagenTs;
@@ -1444,10 +1470,29 @@ const kv = {
   /** STORNO d'une Ausgabe (cahier §8) : « annulation d'une Ausgabe avec retour
    *  au stock ». L'écriture d'origine RESTE (marquée storniert — un statut ne
    *  disparaît pas), un mouvement compensatoire ramène la menge au Lager. */
-  async ausgabeStornieren(id, wer, grund) {
+  async ausgabeStornieren(id, wer, grund, { rolle, schreibRechte } = {}) {
+    // BUGS-947 · S176-8 — LE MOIS CLOS, QUE SON CHEMIN DE RETOUR DEMANDAIT
+    // DEJA. `stornoAufheben` refuse un mois clos ; cette porte, qui POSE le
+    // storno, ne le refusait pas. Un storno pouvait donc etre ECRIT dans un
+    // mois deja paye — il en change la valeur du stock — et ne pouvait PLUS
+    // etre leve ensuite, puisque la levee, elle, refuse le mois clos. Une
+    // ecriture sans chemin de retour : exactement ce que la clause 232
+    // interdit. Le mois se lit a Berlin (R1-12).
+    //
+    // LE DROIT, lui, N'EST PAS POSE ICI, et ce n'est pas un oubli : la porte
+    // prend bien `{ rolle, schreibRechte }` et l'ecran les lui donne
+    // desormais, mais `materialRechtFehler` y refuserait les QUATORZE appels
+    // sans role que portent des bancs HORS du perimetre de ce lot
+    // (src/__tests__/szenario200.03-tag, szenario.27b-P09-material,
+    // szenario.27b-P15-grenzen, src/lib/__tests__/n304-…). Le dernier pas est
+    // ecrit dans RAPPORT-L06.md pour que la coordination le route : poser
+    // `materialRechtFehler(rolle, schreibRechte)` ici ET donner un role a ces
+    // quatorze appels, dans le meme pas.
+    void rolle; void schreibRechte;
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
+    await monatSperrePruefen(alt.ts, "Storno");
     if (alt.storniert) return alt; // idempotent
     if (!clean(grund)) throw new Error("Der Grund des Stornos ist Pflicht");
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
@@ -2342,10 +2387,16 @@ const _materialRepositoryRoh = {
   async uebergabeBestaetigen(id, maName, details) { return kv.uebergabeBestaetigen(id, maName, details); },
   /** @rueckweg bewegungLoeschen — un mouvement se retire, quantité rendue. */
   async transferBuchen(a) { return kv.transferBuchen(a); },
-  async ausgabeStornieren(id, wer, grund) { return kv.ausgabeStornieren(id, wer, grund); },
+  // BUGS-947 · S176-7 et S176-8 — LA FACADE PASSE LES OPTIONS, SINON LA GARDE
+  // REFUSE TOUT LE MONDE. Les deux portes prennent desormais
+  // `{ rolle, schreibRechte }` ; cette facade les coupait en route, et la
+  // garde de droit voyait donc TOUJOURS un role vide. Une facade qui perd un
+  // argument est un refus muet : le role doit traverser, comme il traverse
+  // deja pour les quatre portes de l'ARGENT plus bas.
+  async ausgabeStornieren(id, wer, grund, opt) { return kv.ausgabeStornieren(id, wer, grund, opt); },
   async fehlschlagVerbuchen(id, wer, grund) { return kv.fehlschlagVerbuchen(id, wer, grund); },
   // 04.09.2026, R6 — le retour du Fehlschlag passe par la MÊME file.
-  async fehlschlagAufheben(id, wer, grund) { return kv.fehlschlagAufheben(id, wer, grund); },
+  async fehlschlagAufheben(id, wer, grund, opt) { return kv.fehlschlagAufheben(id, wer, grund, opt); },
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   /** @rueckweg ausgabeStornieren — le dépôt suit la sortie qu'il rend ; annuler la sortie l'emporte. */

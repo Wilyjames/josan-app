@@ -144,7 +144,9 @@ describe("S42 · le Fehlschlag d'un transfert ne remplit pas le Lager", () => {
     const { artId, aus } = await transferAB();
     await materialRepository.fehlschlagVerbuchen(aus.id, "System", "Nicht angekommen");
     await materialRepository.fehlschlagAufheben(aus.id, LAGER,
-      "Yılmaz hatte sie doch — Foto nachgereicht");
+      // BUGS-947 · S176-7 — la porte de retour demande le droit, comme son
+      // frere jumeau `stornoAufheben` : le banc le lui donne.
+      "Yılmaz hatte sie doch — Foto nachgereicht", { rolle: "material" });
     const { art, stand, u } = await lage(artId);
     expect(art.bestand).toBe(24);
     expect(stand.jeBaustelle[B], "la remise redevient ce qu'elle était").toBe(6);
