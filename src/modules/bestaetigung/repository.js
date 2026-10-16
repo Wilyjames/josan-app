@@ -85,6 +85,11 @@ function antwortRechtFehler(name) {
 }
 
 export const ERINNER_KEY = "state:erinner";       // relances par TAG_Name (stufe = 1 + länge)
+// 16.10.2026 · BUGS-947 (F09/S098-3) — la fenêtre dans laquelle deux appels
+// de relance comptent pour UN SEUL geste. Une minute : le double-clic, le F5
+// pendant l'envoi et le rejeu hors-ligne tiennent dedans ; deux relances
+// réellement décidées à une minute d'intervalle, non.
+export const REJEU_FENSTER_MS = 60000;
 
 export function bestaetigungBackend() {
   if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
@@ -432,13 +437,37 @@ const _bestaetigungRepositoryRoh = {
   // fois, à l'écran qui efface la rangée (`delPersonenZeile`, App.jsx), et il
   // arrive ici ; sans lui, la porte refuse d'effacer une réponse. Une rangée
   // dont rien ne part (seuls des décalages) n'a rien à justifier.
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 R2-47 — LA GARDE NE COUVRAIT QU'UN SEUL CHEMIN.
+  //
+  //  Le Gate Sweep lisait `if (r.zahl.entfernt && !sauberGrund)` et comptait le
+  //  contrôle MISSING REASON comme VERT. Le banc, lui, le relevait FAIL
+  //  (BEWEIS-BANC-2026-12-10 l.6 : « sans grund, l'écriture passe »), parce que
+  //  cette condition ne regarde QUE le chemin où une réponse part. Les deux
+  //  autres passaient sans motif : celui qui ne fait que DÉCALER — une
+  //  Bestätigung change de clé, donc de rangée, et la décision d'un homme
+  //  change de place sans que personne dise pourquoi — et celui qui ne trouve
+  //  rien à faire, qui rendait « ok ».
+  //
+  //  Règle de Wilfrid pour cette campagne : une écriture refusée faute de motif
+  //  l'est sur TOUS les chemins de la fonction. Le motif se demande une fois, à
+  //  l'écran qui efface la rangée (`delPersonenZeile`, App.jsx l.9390-9398, qui
+  //  pose « leere Zeile » quand la rangée ne porte aucun nom) : aucun appel de
+  //  l'app n'arrive ici sans lui.
+  // ------------------------------------------------------------
   /** Rend `{ verschoben, entfernt }`, ou `{ ..., refus: "ohne_grund" }`. */
   async zeileEntfernt(tag, bi, pi, grund = "") {
     if (!tag) return { verschoben: 0, entfernt: 0 };
     const sauberGrund = String(grund ?? "").trim();
+    // BUGS-947 R2-47 (voir le bloc au-dessus) : le motif d'abord, sur TOUS
+    // les chemins — y compris le simple décalage et le « rien à faire ».
+    if (!sauberGrund) return { verschoben: 0, entfernt: 0, refus: "ohne_grund" };
     const conf2 = await sGet(CONF2_KEY, {});
     const r = nachZeilenLoeschungReindexieren({ weekTag: tag, speicher: { [CONF2_KEY]: conf2 || {} } }, bi, pi);
     if (!r.geaendert.length) return r.zahl;
+    // La garde d'origine reste en place : elle est CITÉE par le registre
+    // (gate-sweep.json, contrôle MISSING REASON) et par le banc du Wortlaut
+    // 456 ③. Elle est désormais couverte par celle du dessus.
     if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" };
     await sSet(CONF2_KEY, r.speicher[CONF2_KEY]);
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
@@ -567,7 +596,15 @@ const _rueckRepositoryRoh = {
     for (const n of namen || []) {
       const k = wKey(tag, n);
       const bisher = neu[k] || [];
-      if (bisher.includes(ts)) continue; // rejeu du même geste : un seul cran
+      // 16.10.2026 · BUGS-947 JOSAN-V2-F09 / S098-3 — LE REJEU N'EST PAS
+      // SEULEMENT L'INSTANT EXACT. La comparaison portait sur l'horodatage à
+      // la milliseconde : deux appels du même geste (double-clic sur le lien
+      // WhatsApp de la ligne, qui n'a aucun verrou `busy`, F5 pendant l'envoi,
+      // retry hors-ligne rejoué) tombent presque jamais sur la MÊME
+      // milliseconde — ils empilaient donc deux crans pour un homme relancé
+      // une seule fois, et `stufeFuer` sautait à l'escalade Teamleiter. La
+      // règle de Wilfrid parle du GESTE : on dédoublonne sur une FENÊTRE.
+      if (bisher.some((b) => Math.abs(Date.parse(ts) - Date.parse(b)) < REJEU_FENSTER_MS)) continue;
       neu[k] = [...bisher, ts];
       erinnert.push(n);
     }

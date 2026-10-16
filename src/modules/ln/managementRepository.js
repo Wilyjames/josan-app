@@ -15,11 +15,14 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
-import { LN_KEY } from "./repository.js";
+// 16.10.2026 · BUGS-947 R1-8 / R1-9 — les deux portes du monde « tables »
+// vivent dans `ln/repository.js` : la résolution de l'uuid depuis la clé v1 et
+// le miroir du sidecar v2kv. Ce module les ignorait toutes les deux.
+import { LN_KEY, lnIdFinden, spiegleLnRec } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { lnRecAkzeptiert } from "./logic.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
@@ -98,7 +101,36 @@ async function setRec(key, rec) {
   const ln = await sGet(LN_KEY, {});
   const neu = { ...ln, [key]: rec };
   await sSet(LN_KEY, neu);
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 R1-9 — LA DÉCISION N'ARRIVAIT PAS AU MIROIR.
+  //
+  //  Toutes les portes de ce magasin écrivent par ici, et ici on n'écrivait
+  //  que le KV. `ln/repository.js` appelle `spiegleLnRec` après CHACUNE de ses
+  //  écritures (dépôt l.283, retrait l.296) précisément parce que, sous le
+  //  backend « tables », `listeAusTabellen` sert le sidecar `v2kv` : laissé
+  //  périmé, il rendait l'état d'AVANT la décision — une acceptation ou un
+  //  refus du LN-Management disparaissait des lectures, et le Nachweis
+  //  réapparaissait « à prüfen » comme si personne ne l'avait jugé.
+  //
+  //  Le miroir porte son propre `.catch` : l'attendre ne peut pas faire
+  //  échouer la décision, et il ne coûte rien quand le double écriture est
+  //  éteinte (le cas de la production aujourd'hui).
+  // ------------------------------------------------------------
+  if (dualSchreiben()) await spiegleLnRec(key, rec);
   return neu;
+}
+
+/** 16.10.2026 · BUGS-947 R1-8 — L'UUID DU LN POUR LES RPC P4.
+ *
+ *  `rpcPruefen` était appelée avec `rec.lnId`, et AUCUN code de la maison
+ *  n'écrit ce champ : l'id était donc toujours absent, `rpcPruefen` sortait
+ *  sur son garde-fou (« ln_id fehlt ») et `ln_pruefen` ne partait jamais. Le
+ *  rec de l'écran garde la priorité s'il porte un id un jour ; sinon on le
+ *  résout depuis la clé, exactement comme `einreichen` le fait déjà. */
+export async function lnIdFuer(key, rec) {
+  const ausRec = rec && rec.lnId;
+  if (ausRec) return ausRec;
+  return lnIdFinden(key);
 }
 
 // ---- RPC P4 best-effort (skip tant que l'id table n'est pas mappé) ----
@@ -257,7 +289,7 @@ const _lnManagementRepositoryRoh = {
     const schonGeprueft = await schonSo(key, { st: "geprueft" });
     if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
     if (tablesAktiv())
-      await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
+      await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "geprueft",
@@ -436,7 +468,7 @@ const _lnManagementRepositoryRoh = {
         < ((schonAbgelehnt.rec || {}).anzahlAblehnungen || 0));
     if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false };
     if (tablesAktiv())
-      await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
+      await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const anzahl = ((rec && rec.anzahlAblehnungen) || 0) + 1;
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),

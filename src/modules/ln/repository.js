@@ -194,8 +194,13 @@ const kv = {
 /** Clé v1 `${tag}|${bi}|${d}` → uuid du LN en table. Deux chemins : le LN
  *  backfillé porte source_key 'kv:<clé>' ; un LN créé par le trigger serveur
  *  (à la planification d'un Sakra) n'a que son schicht_id → on passe par le
- *  source_key canonique du Schicht. null si absent : la RPC se saute. */
-async function lnIdFinden(key) {
+ *  source_key canonique du Schicht. null si absent : la RPC se saute.
+ *
+ *  16.10.2026 · BUGS-947 R1-8 — EXPORTÉ. Le LN-Management passait
+ *  `rec.lnId` à ses RPC, et PERSONNE n'écrit ce champ : l'id était toujours
+ *  absent, donc `ln_pruefen` toujours sauté. Il se résout ici, depuis la clé,
+ *  et c'est le seul endroit de la maison qui sait le faire. */
+export async function lnIdFinden(key) {
   const teile = String(key || "").split("|");
   if (teile.length < 3) return null;
   const d = teile.pop(), bi = teile.pop(), tag = teile.join("|");
@@ -232,8 +237,12 @@ async function rpcEinreichen({ lnId, dateiId }) {
 /** TABLES → map v1 `${tag}|${bi}|${d}` → rec. Le rec est repris TEL QUEL
  *  depuis v2kv (P9k) : aucune perte du canal d'arrivée. Une ligne créée par
  *  le trigger serveur (LN demandé à la planification d'un Sakra) n'a pas de
- *  v2kv → rec reconstruit depuis le statut v2. */
-async function listeAusTabellen() {
+ *  v2kv → rec reconstruit depuis le statut v2.
+ *
+ *  16.10.2026 · BUGS-947 R1-9 — EXPORTÉ pour être MESURABLE : c'est ce
+ *  lecteur-là qui servait le `v2kv` périmé quand le LN-Management écrivait
+ *  sans jamais appeler le miroir. */
+export async function listeAusTabellen() {
   const supabase = await sb();
   const { data, error } = await supabase.from("leistungsnachweise")
     .select("status,eingereicht_am,v2kv,source_key,schichten!inner(source_key)");
@@ -362,9 +371,17 @@ export const lnRepository = seriellesRepository(LN_KEY, _lnRepositoryRoh, { nurL
   wache: torWache("ln"),
 });
 
-/** Aligne le sidecar v2kv (et le statut v2) sur le rec v1 — fire-and-forget. */
-function spiegleLnRec(key, rec) {
-  (async () => {
+/** Aligne le sidecar v2kv (et le statut v2) sur le rec v1 — fire-and-forget.
+ *
+ *  16.10.2026 · BUGS-947 R1-9 — EXPORTÉ, et il REND sa promesse. Le
+ *  LN-Management écrivait le KV sans jamais appeler ce miroir : avec le
+ *  backend « tables », `listeAusTabellen` servait le `v2kv` d'avant la
+ *  décision, et une acceptation ou un refus disparaissait des lectures. La
+ *  promesse rendue porte déjà son `.catch` — l'attendre ne peut pas faire
+ *  échouer l'action métier, seulement la rendre déterministe pour qui veut
+ *  relire derrière. */
+export function spiegleLnRec(key, rec) {
+  return (async () => {
     const lnId = await lnIdFinden(key);
     if (!lnId) return; // pas encore en table : le backfill le reprendra
     const supabase = await sb();
