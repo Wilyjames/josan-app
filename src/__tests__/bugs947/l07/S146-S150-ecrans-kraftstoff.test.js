@@ -145,14 +145,18 @@ describe("S147-1 / S147-2 / S147-3 — un seul droit par ecran", () => {
       .not.toMatch(/darfVerlust = drole === "kraftstoff"/);
   });
 
+  // 16.10.2026, SECOND TOUR — cette clause gelait le verrou sous sa forme
+  // fautive : UN etat compare par `maId`, que la seconde ligne de solde
+  // ecrasait. Elle demande desormais la serrure PAR LIGNE (`lohnLaeuft`).
+  // Le detail se mesure dans L07-VERROUS-second-tour.
   it("S147-3 — les deux commandes des soldes ont droit ET verrou", () => {
     const i = LT_BELEGE.indexOf("lohnabzugVorschlagen({");
     expect(i).toBeGreaterThan(0);
     const davor = LT_BELEGE.slice(Math.max(0, i - 700), i);
-    expect(davor).toMatch(/disabled=\{!darfRevidieren \|\| lohnBusy === s\.maId\}/);
+    expect(davor).toMatch(/disabled=\{!darfRevidieren \|\| lohnLaeuft\(s\.maId\)\}/);
     const j = LT_BELEGE.indexOf("aufrechnungFreischalten({");
     const davor2 = LT_BELEGE.slice(Math.max(0, j - 700), j);
-    expect(davor2).toMatch(/disabled=\{!darfRevidieren \|\| lohnBusy === s\.maId\}/);
+    expect(davor2).toMatch(/disabled=\{!darfRevidieren \|\| lohnLaeuft\(s\.maId\)\}/);
   });
 });
 

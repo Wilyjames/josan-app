@@ -193,16 +193,23 @@ describe("S147-7 / S147-8 — la trace nomme l homme, et le bouton se desarme", 
       "le parent le lui donne").toMatch(/wer=\{wer\} schreibRechte=\{schreibRechte\}/);
   });
 
+  // 16.10.2026, SECOND TOUR — cette clause ne demandait la garde d entree qu a
+  // DEUX portes sur trois, et acceptait une liberation nue `setBusy(null)`.
+  // C est precisement par la que passait le defaut : `alsFehlend` partait sans
+  // garde et son `finally` liberait le verrou d une AUTRE porte. La clause est
+  // donc RESSERREE — les TROIS portes, et une liberation qui ne rend que ce
+  // qu elle a pris. Le detail se mesure dans L07-VERROUS-second-tour.
   it("S147-8 : les trois portes de cet ecran se desarment pendant l envoi", () => {
     expect(SRC).toMatch(/const \[busy, setBusy\] = useState\(null\);/);
-    for (const fn of ["anfordern", "erledigen"])
+    for (const fn of ["alsFehlend", "anfordern", "erledigen"])
       expect(SRC, `${fn} doit refuser un second appel concurrent`)
         .toMatch(new RegExp("const " + fn + " = async \\([^)]*\\) => \\{\\s*\\n\\s*if \\(busy\\) return;"));
     const knoepfe = SRC.match(/disabled=\{!!busy\}/g) || [];
     expect(knoepfe.length, "anfordern, zurueckgezahlt, aufgerechnet, fehlendes Geld")
       .toBeGreaterThanOrEqual(4);
-    // Et l etat retombe TOUJOURS, succes comme refus.
-    expect((SRC.match(/finally \{ setBusy\(null\); \}/g) || []).length).toBeGreaterThanOrEqual(3);
+    // Et l etat retombe TOUJOURS, succes comme refus — par `gib`, qui ne rend
+    // que SA serrure, jamais celle que la porte voisine tient encore.
+    expect((SRC.match(/finally \{ gib\([^)]*\); \}/g) || []).length).toBeGreaterThanOrEqual(3);
   });
 });
 

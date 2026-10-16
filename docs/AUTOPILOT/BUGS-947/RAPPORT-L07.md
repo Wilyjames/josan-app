@@ -21,16 +21,16 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 
 | Mesure | Resultat |
 |---|---|
-| `TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l07` | **185 clauses, 0 rouge** |
-| `TZ=UTC` (meme chemin) | **185 clauses, 0 rouge** |
-| `TZ=America/Los_Angeles` (meme chemin) | **185 clauses, 0 rouge** |
-| `TZ=Europe/Berlin` sur les trois dossiers `__tests__` du lot + mes clauses | **1896 clauses, 0 rouge** |
-| `TZ=UTC` (idem) | **1896 clauses, 0 rouge** |
-| `TZ=America/Los_Angeles` (idem) | **1896 clauses, 0 rouge** |
+| `TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l07` | **194 clauses, 0 rouge** |
+| `TZ=UTC` (meme chemin) | **194 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (meme chemin) | **194 clauses, 0 rouge** |
+| `TZ=Europe/Berlin` sur les trois dossiers `__tests__` du lot + mes clauses | **1905 clauses, 0 rouge** |
+| `TZ=UTC` (idem) | **1905 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (idem) | **1905 clauses, 0 rouge** |
 | `npx eslint` sur mes trois modules et mes clauses | **0 probleme** |
 | `npm run build` (construction de production) | **passe** — `vite build` + les deux scripts d apres-coup ; les trois avertissements `INEFFECTIVE_DYNAMIC_IMPORT` pre-existent et ne touchent aucun de mes fichiers |
 
-Le dossier de clauses compte **quatorze fichiers**, **185 clauses en tout**. Chacun a ete verifie ROUGE sur le code d avant (`git stash
+Le dossier de clauses compte **quinze fichiers**, **194 clauses en tout**. Chacun a ete verifie ROUGE sur le code d avant (`git stash
 -- src/modules`, puis rejeu ; le nombre entre parentheses est le nombre de
 clauses rouges avant le correctif) :
 
@@ -50,6 +50,7 @@ clauses rouges avant le correctif) :
 | `S151-S153-kraftstoff-low.test.js` | 19 | 13 |
 | `S145-S150-ecrans-kraftstoff-low.test.js` | 32 | 26 |
 | `L07-RELAIS-du-droit.test.js` | 6 | 4 (elle nomme les quatre portes) |
+| `L07-VERROUS-second-tour.test.js` | 9 | **9** (voir « second tour » plus bas) |
 
 **Je n ai pas joue la suite complete** (consigne 7), ni `npm run lint` en
 entier : la base porte 23 problemes de lint qui ne sont pas de moi (releve de
@@ -70,6 +71,7 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | `0f6f5dafb` | les 34 rouges de la base sous un autre fuseau |
 | `ea70ccdd6` | le rapport |
 | `8363986b6` | le relais du droit : quatre serrures posees mais non nourries |
+| (ce paquet) | second tour : deux de MES verrous, repares avec la regle du lot L02 |
 
 ## Un defaut par ligne
 
@@ -142,10 +144,10 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | LOW | S146-7 | CORRIGE | `34ab96261` | le mois et le jour de la prevision sont ceux de Berlin (`berlinTag`), et la longueur du mois est la vraie. |
 | LOW | S146-8 | CORRIGE | `24043c70c` | la clef de la carte porte le statut et le montant libere : le formulaire de revision s ouvre sur la decision, plus sur le premier montage. |
 | LOW | S147-2 | CORRIGE | `34ab96261` | `darfVerlust` suit `darfRevidieren` : une seule autorite pour la perte de justificatif. |
-| LOW | S147-3 | CORRIGE | `34ab96261` | les deux commandes d argent des soldes sont derriere `darfRevidieren` et un `lohnBusy` par personne. |
+| LOW | S147-3 | CORRIGE | `34ab96261` + `SECOND-TOUR` | les deux commandes d argent des soldes sont derriere `darfRevidieren` et une serrure **par ligne de solde** (`lohnLaeuft`). Mon premier correctif n avait qu UN etat compare par `maId` : la seconde ligne ecrasait la premiere. **Second tour** — voir la section dediee. |
 | LOW | S147-5 | CORRIGE | `24043c70c` | un seul predicat (`darfFehlendesGeldBuchen`) pour l ecran et la porte : la surcharge SCHREIBRECHTE est lue, et sans elle le Wortlaut 34 tient mot pour mot. |
 | LOW | S147-7 | CORRIGE | `24043c70c` | la trace porte l homme COURANT : `r.bearbeiter` n existe pas sur une Rueckzahlung (le champ est `wer`). |
-| LOW | S147-8 | CORRIGE | `24043c70c` | un `busy` desarme anfordern et erledigen pendant l envoi, et retombe dans un `finally`. |
+| LOW | S147-8 | CORRIGE | `24043c70c` + `SECOND-TOUR` | un `busy` desarme **les trois** portes pendant l envoi et retombe dans un `finally` qui ne rend que SA serrure. Mon premier correctif laissait `alsFehlend` sans garde d entree et prenait le verrou apres la boite de dialogue. **Second tour** — voir la section dediee. |
 | LOW | S148-5 | CORRIGE | `24043c70c` | les ids des tickets sont gardes tant que l envoi n a pas abouti (« nachreichen »). |
 | LOW | S148-6 | CORRIGE | `24043c70c` | le `onClick` async est garde : une piece qui ne s ouvre pas le DIT. |
 | LOW | S149-1 | CORRIGE | `24043c70c` | les ids des tickets sont gardes tant que l envoi n a pas abouti (« einreichen »). |
@@ -332,6 +334,7 @@ etaient dans mon perimetre et de la meme famille que ce qu on me demandait.
 | **`src/lib/dates.js` l.15 · `isoDay`** | rendre `berlinTag(d)` | hors perimetre. **C est la racine du fuseau pour toute l application** — voir la section « fuseau » ci-dessus, avec la mesure. Priorite : c est un seul mot et il repare 25 appels rien que chez moi. |
 | **`src/i18n.js`** | **UNE** phrase neuve a traduire ×6 : `"Daten konnten nicht geladen werden."` | les clefs d i18n sont au lot L02 (consigne de CONSIGNES.md). La phrase s affiche correctement en allemand sans entree (`tt()` rend la chaine telle quelle) ; les cinq autres langues retombent sur l allemand jusqu a la traduction. Elle sert le S149-7 (« un refus se dit, il ne se deguise pas en absence »). Toutes mes autres phrases reutilisent un libelle existant — notamment `"Bitte Betrag angeben."` pour S135-4 et `"Diese Schicht ist nicht mehr im Plan — bitte neu wählen."`, cette derniere composee de mots deja presents. |
 | `src/legacy/App.jsx` l.15185 | `isoDay(revDate(week.monday))` — **meme racine de fuseau**, un appelant de plus | seul L01 y ecrit (consigne de CONSIGNES.md). Je l ai lu pour comprendre le montage de `MitAutoRecap` : il le monte **sans `key`**, ce qui est la cause exacte du S149-2 que j ai repare dans le composant. Le correctif d `isoDay` dans `lib/dates.js` suffira a reparer cette ligne aussi, sans y toucher. |
+| **`src/lib/assistent/handbuch.js` l.243** | `const stände = new Set();` — un identifiant declare avec un umlaut, **en code de production** | hors perimetre. Il ne casse rien aujourd hui (JavaScript accepte ce nom, il n est pas exporte), mais le lot L08 a signale ce genre de nom comme « le seul du depot » : il y en a **neuf**, listes dans la section « identifiants accentues » ci-dessous, dont celui-ci est le seul hors des bancs. |
 
 **Table de correspondance v1 ↔ uuid des vehicules (R1-26) :** elle n existe
 pas dans ce depot. `fuhrparkRepository.liste()` ne rend aucun uuid, et les
@@ -456,12 +459,142 @@ NOMME des roles, la decision ecrite de l entreprise est suivie. Et l ecran
 cite le MEME predicat que la porte, pour ne jamais montrer un bouton qui
 refusera ni cacher une porte que la maison a ouverte.
 
+## SECOND TOUR — LA LECON DU LOT L02, APPLIQUEE A MES PROPRES LIGNES
+
+La coordination a relaye ce que L02 avait trouve chez lui : il avait ajoute
+`setWelt(null); weltRef.current = null;` **par symetrie** avec un endroit
+voisin, et ces deux lignes detruisaient ce que la porte venait d ecrire — un
+compte sans droit de Disposition passait de REFUSE a **SILENCIEUSEMENT
+ADMIS**. La question m a ete posee en ces termes : « as-tu ajoute un oubli d
+etat — un `setX(null)`, un `ref.current = null`, une remise a zero — parce qu
+un endroit VOISIN le faisait ? Ne reponds pas de memoire : rejoue. »
+
+**Je l ai rejoue.** J ai extrait de mon diff toutes les lignes AJOUTEES qui
+remettent un etat a sa valeur vide :
+
+```
+git diff origin/bugs947/base..HEAD -- src/modules | grep '^+' \
+  | grep -E 'current = null|set[A-Z][A-Za-z]*\((null|\[\]|""|\{\}|false|0)\)'
+```
+
+**Treize lignes** (et non dix-sept : le compte brut de la coordination
+comptait aussi des lignes deplacees, pas ajoutees). J ai verifie chacune
+contre la regle de L02 — *est-ce que quelque chose a ECRIT cet etat juste
+avant mon oubli ?* Onze sont des remises a zero d un BROUILLON apres un
+enregistrement reussi, ou des mises a zero d un compteur de course : rien n y
+ecrit apres elles. **Deux etaient de vrais defauts, de la meme famille que
+celui de L02 : un oubli qui detruit ce qu un autre ecrivain vient de poser.**
+Les deux sont dans des verrous que j avais poses moi-meme a la ronde
+precedente.
+
+### S147-8 — `LeitstandRueckzahlungen.jsx`
+
+| | |
+|---|---|
+| **Ce que j avais pose** | un verrou `busy` par Rueckzahlung, pris dans chaque porte, rendu dans un `finally` |
+| **Le defaut, premier volet** | `alsFehlend` n avait **aucune garde d entree** (`if (busy) return;`). Elle pouvait donc partir pendant qu `anfordern` ou `erledigen` courait — et son `finally { setBusy(null) }` liberait alors le verrou de **L AUTRE**. Les trois boutons se rearmaient en pleine volee, exactement ce que ce verrou existe pour empecher. |
+| **Le defaut, second volet** | son `setBusy(r.id)` etait pose **APRES** la boite de dialogue, qui exige un motif obligatoire **multiligne**. Pendant tout le temps de la saisie — plusieurs secondes, un homme qui tape — le verrou valait `null` et les deux autres boutons restaient armes sur la MEME Rueckzahlung. |
+| **Ce que ca coute** | un double chemin sur la meme dette : `rueckzahlungErledigen` passe une fois en « zurückgezahlt » et une fois en « fehlendes Geld gebucht », et `vorschussFehlend` ecrit la dette au compte carburant d un homme qui a peut-etre deja rembourse. |
+| **Le correctif** | la garde d entree sur **les trois** portes ; le verrou pris **AVANT** la boite (l annulation sort par le `finally`, qui le rend) ; et une liberation qui ne rend **que ce qu elle a pris** : `const gib = (id) => setBusy((b) => (b === id ? null : b));` |
+
+La derniere precaution est redondante tant que les trois gardes tiennent ;
+elle supprime la **classe entiere** de defauts si une quatrieme porte s ajoute
+un jour sans garde. C est exactement la forme que L02 aurait voulue chez lui.
+
+### S147-3 — `LeitstandBelege.jsx`
+
+| | |
+|---|---|
+| **Ce que j avais pose** | `const [lohnBusy, setLohnBusy] = useState(null);` et deux controles grises par `lohnBusy === s.maId` |
+| **Le defaut** | **un seul** etat pour un ecran qui a **une ligne de solde par Mitarbeiter**. Toucher une seconde ligne ecrasait le `maId` de la premiere : le controle de la premiere **se rearmait alors que sa demande courait encore**, et la premiere qui finissait posait `null` et liberait les deux. |
+| **Le defaut, second volet** | la liberation n etait pas dans un `finally`, mais apres le `catch` : elle etait atteinte, mais un `toast` qui jette (il est optionnel, donc appele derriere `toast &&`) laissait le controle grise **pour toujours** jusqu au remontage. |
+| **Ce que ca coute** | `lohnabzugVorschlagen` propose deux fois le meme abattement sur le salaire d un homme. Le magasin lit puis ecrit le KV sans verrou — c est ecrit en clair dans le fichier — donc rien en aval ne rattrape le doublon. |
+| **Le correctif** | un **ENSEMBLE** : `useState(() => new Set())`, `lohnLaeuft/lohnNimm/lohnGib`, chaque ligne tient sa propre serrure, chaque main ne rend que la sienne (`if (!b.has(maId)) return b;`), et la liberation passe dans un `finally`. |
+
+### La mesure
+
+`src/__tests__/bugs947/l07/L07-VERROUS-second-tour.test.js` — **9 clauses**,
+**les 9 rouges sur le code d avant** (`git stash` des deux composants, rejeu,
+puis `git stash pop`). Elle lit la source pour la FORME du verrou (garde,
+ordre de la prise par rapport a la boite, `finally`) et **rejoue a la lettre**
+les deux reducteurs pour la SEMANTIQUE — la sequence exacte du defaut :
+« `anfordern` court sur r2, `alsFehlend` finit sur r1 » doit laisser r2
+verrouille ; « on touche la seconde ligne pendant que la premiere court » doit
+laisser les deux verrouillees. Les deux clauses de rejeu **exigent aussi que
+la source porte les reducteurs a la lettre**, sinon elles mesureraient autre
+chose que l ecran.
+
+Un detail de methode : mes commentaires de motif **citent le code d avant**
+(`lohnBusy === s.maId`, `setBusy(null)`). Une clause qui cherche l ABSENCE de
+l ancien code tombait donc sur ma propre explication — je m etais deja fait
+prendre a ce piege plus tot dans ce lot. Les clauses d absence lisent donc le
+**code seul**, et une derniere clause interdit qu un motif de fin de ligne
+cite l ancienne forme, ce qui les rendrait aveugles sans qu on le voie.
+
+### Deux clauses du premier tour RESSERREES (aucune affaiblie)
+
+Mes propres clauses du premier tour gelaient le verrou **sous sa forme
+fautive** — c est par la que le defaut avait survecu :
+
+| Clause | Ce qu elle demandait | Ce qu elle demande maintenant |
+|---|---|---|
+| `S145-S150-ecrans-kraftstoff-low.test.js` · S147-8 | la garde d entree sur **deux** portes sur trois, et `finally { setBusy(null); }` | la garde sur **les trois**, et `finally { gib(...) }` — une liberation qui ne rend que sa serrure |
+| `S146-S150-ecrans-kraftstoff.test.js` · S147-3 | `disabled={!darfRevidieren \|\| lohnBusy === s.maId}` | `disabled={!darfRevidieren \|\| lohnLaeuft(s.maId)}` — la serrure PAR LIGNE |
+
+Le motif est ecrit en place, dans les deux fichiers. **Aucun seuil n a ete
+baisse, aucun banc n a ete rendu plus permissif** : les deux clauses demandent
+strictement plus qu avant.
+
+## LES IDENTIFIANTS ACCENTUES (question du lot L08)
+
+L08 demande : « as-tu introduit un identifiant avec un caractere accentue ou
+un umlaut ? » **Non — et j ai mesure, pas repondu de memoire.**
+
+J ai passe un depouilleur a etat (blocs `/* */`, commentaires de ligne,
+chaines simples, doubles et gabarits) sur **les 59 fichiers de mon diff**,
+puis scanne les SITES DE DECLARATION (`const`/`let`/`var`/`function`/`class`,
+parametres, cles raccourcies) a la recherche d un caractere hors ASCII.
+
+**Dans mes 59 fichiers : aucun.** Mes noms neufs sont tous en ASCII
+(`darfFehlendesGeldBuchen`, `monatsTage`, `einsatzTageImMonat`,
+`tageBisBerlin`, `nachKw`, `lohnLaeuft`, `lohnNimm`, `lohnGib`, `nimm`,
+`gib`, `codeSeul`, `porte`, …) — y compris les `ae/oe/ue` ecrits en clair la
+ou l allemand aurait mis un umlaut (`laeuft`, `Rueckzahlung`, `monatsWache`).
+Les accents ne vivent que dans les **commentaires** et dans les **chaines
+d interface** (ou ils sont justes et attendus).
+
+**En revanche la mesure contredit un point du releve de L08** (« le seul du
+depot »). Le meme depouilleur, passe sur tout le depot, trouve **neuf**
+identifiants declares avec un accent ou un umlaut, tous hors de mon
+perimetre, tous verifies ligne a ligne :
+
+| Fichier:ligne | Declaration |
+|---|---|
+| `src/lib/assistent/handbuch.js:243` | `const stände = new Set();` — **seul en code de production** |
+| `src/__tests__/lauf4/befunde-04-fahrtstatus-als-praesenz.test.js:178` | `const posé = (zb) => ({ ...zb,` |
+| `src/__tests__/lauf4/d2-waisenzeile-nichts-angehakt.test.js:72` | `const ignorés = new Set([...])` |
+| `src/__tests__/lauf4/d2-waisenzeile-nichts-angehakt.test.js:89` | `const trouvés = [];` |
+| `src/__tests__/vt2609/hauswahl-doublure-dom.js:222` | `const hülle = new Elt("div", ...)` |
+| `src/modules/datencenter/__tests__/agenten-phase2-lohn-entscheidung-28-die-lohndatei-im-zentrum.test.js:80` | `const stände = dokumente.map(...)` |
+| `src/modules/material/__tests__/agenten-r11-lagerwert-und-schnellfeld.test.js:150` | `const malformé = inventarArtikelFehler(...)` |
+| `src/modules/notation/__tests__/agenten-axe-r20-t-frontieres-die-nachbarn-und-das-geld.test.js:74` | `const posé = await notationRepository.bewertungEinmalig({` |
+| `src/modules/notation/__tests__/n206-das-schema-aenderte-sich-spurlos.test.js:47` | `const barème = (p) => notationRepository.regelnSpeichern(...)` |
+
+Aucun n est exporte, donc aucun ne casse rien aujourd hui : JavaScript accepte
+ces noms. Mais si le depot veut la regle « identifiants en ASCII », **il y en
+a neuf a reprendre, pas un**, et un seul est en code de production. **Je ne
+les touche pas : ils sont hors de mon perimetre** — c est a router.
+
 ## Aucun blocage
 
-Rien n est reste en suspens, rien n attend une decision pour etre fini. La
-seule chose que je n ai pas pu faire est **repondre a la coordination par
-message** : cette session en nuage n a pas le droit d ecrire a une autre
-session (« this cloud session cannot message other sessions yet »). Tout ce
-que j aurais envoye est dans ce rapport — en particulier la racine
+Rien n est reste en suspens, rien n attend une decision pour etre fini.
+
+Sur le canal de retour : l outil natif de messagerie entre sessions refuse
+(« this cloud session cannot message other sessions yet »). La coordination a
+nomme le transport qui marche — `mcp__claude-code-remote__send_message` vers
+`session_01DUSECQxABFvcnZSe45qApd` — et c est par la que mes reponses sont
+parties. **Mais le rapport reste la source** : un defaut repare mais absent de
+ce fichier compte comme non fait au moment de la fusion, donc tout ce que j ai
+envoye par message est aussi ecrit ici — en particulier la racine
 `src/lib/dates.js#isoDay`, qui est le point le plus utile de tout ce document
 pour les quinze autres lots.
