@@ -1551,6 +1551,206 @@ effacement conditionnel (**ne doit pas** l etre — (a) et (b)).
 | exemption retiree entierement | **rouge** (4 clauses) |
 | condition (c) retiree (n importe quel retrait suffit) | **rouge** |
 
+## LES 171 DATENT-ELLES ? LA DATE NE DECIDE PAS, LE TEXTE DECIDE
+
+L13 m a propose le 16.10 un partage des 171 **par la date** : 17 vivantes, 155
+perimees, au motif que les temoins du banc ont ete produits pour la derniere
+fois par `b4a4678d8` (15/10 07:01) et que les dates internes des traces
+(`2026-11-26`, `2026-12-16`...) sont un calendrier simule qui ne date rien.
+La seconde moitie de sa remarque est juste et importante. **Le partage qu il
+en tire ne tient pas**, et la raison est arithmetique, pas doctrinale.
+
+### Pourquoi la date ne separe rien ici
+
+J ai demande aux fichiers de temoins leur vraie date — celle du commit qui les
+a produits, pas celle qu ils portent dans leur nom :
+
+| temoin cite par les cellules | produit par | le |
+|---|---|---|
+| `BEWEIS-BANC-2026-11-26.jsonl` | `cd4c3f077` | 15/10 05:52 |
+| `BEWEIS-BANC-2026-12-04.jsonl` | `74fdce5d3` | 15/10 06:25 |
+| `BEWEIS-BANC-2026-12-14.jsonl` | `b4a4678d8` | 15/10 07:01 |
+| `BEWEIS-BANC-2026-12-16.jsonl` | `b4a4678d8` | 15/10 07:01 |
+
+Les quatre messages de commit nomment **le meme socle : `12d5b06e7`**. Les 171
+cellules ne citent donc pas des mesures d ages differents : elles citent **un
+seul rejeu, joue sur un seul arbre**, etale sur soixante-dix minutes d une
+seule matinee. Trier ces temoins par leur date revient a trier par le rang
+d ecriture dans un meme relevé. Il n y a pas de 17 contre 155 a trouver la.
+
+La question qui, elle, decide, est celle-ci : **le texte que le banc a mesure
+a-t-il bouge depuis `12d5b06e7` ?** Si non, le banc et le balayage parlent du
+MEME texte, et le desaccord est a expliquer aujourd hui. Si oui, le `FAIL`
+date d une autre porte et ne peut etre lu ni comme vivant ni comme eteint.
+
+### La mesure, en trois tas
+
+| les 171, contre le socle `12d5b06e7` | |
+|---|---|
+| fichier **byte-identique** au socle | **90** |
+| fichier change, mais **la porte intacte** | **37** |
+| **la porte elle-meme a change** | **43** |
+| indecidable (methode non isolable par mon extracteur) | 1 |
+| **ce qui reste a expliquer (minorant)** | **127** |
+
+### Les 43 : ce n est pas l age, c est la CORRECTION
+
+Les 43 ne sont pas perimees par le temps qui passe. Elles sont perimees
+**parce que quelqu un a repare la porte entre le rejeu et aujourd hui**, et la
+reparation est exactement celle que le controle interroge. Toutes les 43
+tombent sur `DOUBLE CLICK` / `IDEMPOTENCE` (ou sur un `AUDIT` /
+`NOTIFICATION` / `CLOSED MONTH` porte par la meme porte), et tous leurs
+fichiers ont recu `clientRequestId` apres le socle :
+
+| fichier | `clientRequestId` au socle | sur ma tete |
+|---|---|---|
+| `src/modules/fuhrpark/repository.js` | 0 | 28 |
+| `src/modules/verwaltung/repository.js` | 0 | 16 |
+| `src/modules/zeitbefund/repository.js` | 0 | 15 |
+| `src/lib/audit/nichtkonformitaeten.js` | 0 | 9 |
+| `src/modules/anschlaege/repository.js` | 0 | 6 |
+| `src/modules/material/repository.js` | 0 | 5 |
+| `src/modules/statistik/repository.js` | 0 | 5 |
+| `src/modules/lohn/buero.js` | 0 | 4 |
+| `src/modules/bestaetigung/repository.js` | 0 | 4 |
+| `src/modules/koordination/repository.js` | 10 | 15 |
+| `src/modules/notation/repository.js` | 5 | 10 |
+| `src/modules/ln/managementRepository.js` | 1 | 5 |
+| `src/modules/kraftstoff/repository.js` | 21 | 25 |
+
+Leur `FAIL` date de la porte NON corrigee. Elles sont **a remesurer**, et
+l attente raisonnable est qu elles soient eteintes — mais une attente n est
+pas une mesure, et aucune de ces 43 ne doit etre portee comme resolue avant
+le rejeu.
+
+### Ce qui ferme la reserve evidente
+
+Un texte de porte intact ne prouverait rien si la machinerie SOUS la porte
+avait bouge : le refus de droit ne vit pas dans la porte, il vit dans
+`mitWache`. J ai donc regarde :
+
+- `src/lib/torwache.js` : **change** depuis le socle — `838923c4a`, 25 lignes
+  ajoutees, **0 ligne de code** (`+` hors commentaire : 0 ; `-` : 0). La garde
+  est donc, a l execution, identique a celle du rejeu.
+- `src/lib/storage.js`, `src/lib/recht-gedaechtnis.js` : byte-identiques.
+
+### Et la limite, dite avant qu on me la dise
+
+Un texte de porte identique ne prouve pas que TOUT son chemin d execution est
+identique, ni que la fixture du Drehbuch n a pas bouge. **127 est un minorant
+de ce qui reste a expliquer, pas un score.** La seule chose qui tranche les
+171 d un coup est un rejeu du banc sur l arbre d aujourd hui. Le rejeu se
+lance **un jour par processus**, et il ECRIT sous
+`docs/AUTOPILOT/VT2609/LAUF-4/` par defaut :
+
+```
+K2_JOUR=2026-11-28 npx vitest run src/__tests__/lauf4/banc-jourjeu.test.js
+```
+
+`K2_AUS=<dossier>` detourne les temoins ailleurs, et c est la seule forme sous
+laquelle je peux le jouer moi-meme sans rien ecrire dans le depot. Les 171
+citent **19 jours** differents (25 le 28.11, 25 le 03.12, 21 le 26.11, puis la
+queue) : il n y a pas de jour unique qui les tranche.
+
+### Les 171 par controle
+
+| controle | cellules | dont fichier byte-identique au socle |
+|---|---|---|
+| `IDEMPOTENCE` | 47 | 23 |
+| `DOUBLE CLICK` | 41 | 19 |
+| `CLOSED MONTH` | 22 | 13 |
+| `AUDIT` | 18 | 9 |
+| `NOTIFICATION` | 17 | 9 |
+| `GOOD ACTOR` | 10 | 3 |
+| `LIVE RIGHT REMOVED` | 6 | 5 |
+| `RUCKWEG` | 6 | 6 |
+| `WRONG ACTOR` | 3 | 3 |
+| `MISSING REASON` | 1 | 0 |
+
+Les deux premieres lignes sont celles que `clientRequestId` a touchees : c est
+la que vivent 36 des 43 portes corrigees. Les quatre dernieres — droits et
+chemin de retour — n ont presque rien de corrige dessous, et ce sont celles
+qui portent le moins de bruit : **15 cellules de droit ou de retour en
+desaccord sur un texte qui n a pas bouge.** Si quelqu un ne doit regarder que
+dix-neuf cellules demain, ce sont ces quinze, plus les quatre `MISSING
+REASON` / indecidables.
+
+### LE ROUGE QUE PERSONNE N AVAIT VU : MON PROPRE LOT AVAIT REDDI UN BANC DU REJEU
+
+En cherchant a verifier le minorant ci-dessus, j ai lance le banc qui JOUE le
+26.11 (`src/__tests__/lauf4/banc-spielen.test.js`). **Il etait rouge sur ma
+tete, et vert sur `origin/v2-socle`** — mesure faite dans un arbre de travail
+detache sur `76b259d1c`, meme commande, meme `TZ=Europe/Berlin` :
+
+| | `banc-spielen.test.js` |
+|---|---|
+| `origin/v2-socle` (`76b259d1c`) | **164 / 164 verts** |
+| ma tete, avant correction | **1 rouge** sur 164 |
+
+Personne ne l avait vu parce que ce banc ne tourne pas au passage ordinaire :
+il joue un jour entier et prend 88 secondes. **Et la cause est a moi.** Mon
+lot elargit le Gate Sweep ; or le rejeu du lot K2 IMPORTE le Gate Sweep
+(`scripts/v10/lauf4/banc/pruefer.mjs` joue ses controles). Un elargissement de
+l instrument ne s arrete donc pas au registre : il traverse tout ce qui
+CONSOMME l instrument. La lecon, pour les lots qui suivent : **quand on touche
+`gate-sweep.mjs`, le banc du balayage ne suffit pas, il faut jouer le rejeu.**
+
+### Ce que le rouge disait, et pourquoi il etait une BONNE nouvelle
+
+Le banc du rejeu epingle les ecarts de l app mesures le 11.10 (`BEFUNDE`,
+geste par geste, controle par controle) et **rougit le jour ou l un
+disparait** — son en-tete le dit : « il faut alors le retirer de la liste et
+le dire au compte rendu ». C est exactement ce qui est arrive :
+
+| `2026-11-26\|einsatzleiter\|durchfuehrung\|M01` · CLOSED MONTH | |
+|---|---|
+| epingle le 11.10 comme | `FAIL` — « le registre dit M2, la porte exige un motif : c est le registre qui se trompe » |
+| `origin/v2-socle` : la cellule | `ohne` (**M2**), sans citation |
+| ma tete : la cellule | **`gruen`**, et elle cite `repository.js:157` |
+
+La porte n a pas bouge d une ligne : `durchfuehrungRepository.setzen` appelait
+deja `korrekturKontext` (`src/modules/durchfuehrung/repository.js:247`), qui lit
+le verrou du mois (`abschlussRepository.istGeschlossen`, l.157) et passe la
+main a `korrekturPruefen`. **C est le BALAYAGE qui ne savait pas le voir** —
+il ne lisait que les `.js` et declarait la question sans objet faute de
+trouver le verrou. Mon elargissement aux fichiers que l ecran interroge lui a
+rendu la vue. Le constat du 11.10 est donc **ferme**, et ferme par le haut :
+l entree quitte `BEFUNDE` avec sa raison et ses deux mesures ecrites dedans,
+et le compte du jour passe de `{PASS: 11, FAIL: 3}` a `{PASS: 12, FAIL: 2}`.
+
+**Le banc en sort PLUS STRICT, pas plus permissif** : sans l entree, il exige
+desormais `PASS` sur ce geste, donc il rougira le jour ou le registre se
+remettrait a dire M2. Et la somme reste ce qu elle est — une consequence de
+l ensemble verifie geste par geste au-dessus, jamais la mesure : deux gestes
+qui changeraient de couleur en sens contraires laisseraient la somme immobile
+et feraient rougir la boucle, pas le compte.
+
+### Et ce que ce rouge prouve du chapitre precedent
+
+Il prouve, sur un cas, ce que le partage par la date ne pouvait pas voir : le
+rejeu joue sur l arbre d AUJOURD HUI ne rend pas les memes verdicts que celui
+du 15/10. Une cellule a bel et bien change de couleur — et dans le sens du
+progres. **C est l argument pour rejouer, et c est aussi la raison de ne pas
+porter les 127 comme un score.**
+
+### `src/modules/ln/kanalRepository.js` : les « 20 cellules a redater »
+
+Le coordinateur m a demande de redater les 20 cellules de ce fichier en
+rebalayant ce seul fichier. Trois faits, dans l ordre ou ils annulent la
+demande :
+
+1. `git diff 12d5b06e7 HEAD -- src/modules/ln/kanalRepository.js` est **vide**.
+   Le fichier est byte-identique au socle du rejeu : il n y a rien a redater.
+2. Sur ma tete, ce fichier ne porte **pas** 20 cellules contredites mais
+   **une** : `kanalRepository.senden` / `GOOD ACTOR`, banc `FAIL`, motif
+   « refuse au bon acteur (lnb) ». Les 20 sont ses cellules mesurees, tous
+   verdicts confondus.
+3. Surtout : **un rebalayage ne peut rien redater, par construction.** Le
+   balayage lit la SOURCE ; les dates vivent dans les temoins
+   `BEWEIS-BANC-*.jsonl`, et seul un rejeu les reecrit. Rebalayer aurait
+   produit un chiffre neuf et une date vieille, c est-a-dire exactement la
+   faute que ce chapitre corrige.
+
 ## Les commits
 
 Les commits de FOND. Une correction qui ne fait que rectifier un numero dans

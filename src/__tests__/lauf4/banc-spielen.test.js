@@ -75,9 +75,25 @@ const BEFUNDE = {
   // constat ② de `banc-doublon`.
   // (l'entrée est RETIRÉE de la liste, pas mise à vide : un écart nommé est un
   //  écart qui existe, et celui-ci n'existe plus.)
-  // Le registre dit M2 (« n'écrit ni date ni montant ») ; la porte exige un motif
-  // pour une Schicht d'un mois clos : c'est le registre qui se trompe.
-  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["CLOSED MONTH"],
+  // Le registre disait M2 (« n'écrit ni date ni montant ») ; la porte exige un
+  // motif pour une Schicht d'un mois clos : c'était le registre qui se trompait.
+  //
+  // 16.10.2026 · BUGS-947 · L15 — CE CONSTAT EST FERMÉ, et il quitte la liste
+  // par le haut, comme l'exige l'en-tête de ce banc. Ce n'est pas la porte qui
+  // a changé : `durchfuehrungRepository.setzen` appelait déjà
+  // `korrekturKontext` (repository.js:247), qui lit le verrou du mois
+  // (`abschlussRepository.istGeschlossen`, l.157) et passe la main à
+  // `korrekturPruefen`. C'est le BALAYAGE qui ne savait pas le voir : il ne
+  // lisait que les fichiers `.js` des modules et jugeait la question sans
+  // objet (« M2 ») faute de trouver le verrou. Depuis que le balayage lit
+  // aussi ce que l'écran interroge, la cellule CLOSED MONTH de cette porte
+  // est VERTE et cite la bonne ligne. Mesure des deux côtés, le 16.10 :
+  //   origin/v2-socle (76b259d1c) : CLOSED MONTH = `ohne` (M2), sans citation
+  //   cette tête                  : CLOSED MONTH = `gruen`, cite l.157
+  // L'entrée est RETIRÉE, pas mise à vide : un écart nommé est un écart qui
+  // existe, et celui-ci n'existe plus. Le banc devient par là PLUS STRICT —
+  // il exige désormais `PASS` sur ce geste, donc il rougira le jour où le
+  // registre se remettrait à dire M2.
 };
 
 let TAG1 = null; let TAG2 = null;
@@ -155,7 +171,14 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // 14.10.2026 : 10 → 11 PASS, 4 → 3 FAIL. UN geste a changé de couleur, et
     // un seul : `schicht-bestaetigen-essai|M01`, dont la cloche a reçu son id
     // stable (constat M4 ⑧). Les trois autres écarts n'ont pas bougé.
-    expect(TAG1.summe).toEqual({ PASS: 11, FAIL: 3 });
+    //
+    // 16.10.2026 · BUGS-947 · L15 : 11 → 12 PASS, 3 → 2 FAIL. UN geste, et un
+    // seul, à nouveau : `durchfuehrung|M01`, dont la cellule CLOSED MONTH ne
+    // se dit plus sans objet (voir la fermeture écrite dans BEFUNDE). Le
+    // compte est ici une CONSÉQUENCE de l'ensemble vérifié au-dessus, jamais
+    // la mesure elle-même : si deux gestes changeaient de couleur en sens
+    // contraires, la somme ne bougerait pas et la boucle, elle, rougirait.
+    expect(TAG1.summe).toEqual({ PASS: 12, FAIL: 2 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
