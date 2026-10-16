@@ -66,7 +66,7 @@ function mitWacheRepositories() {
         const korpus = objektKorpus(text, m[1]);
         if (!korpus) continue;
         const nurLesen = new Set(
-          [...(m[2].match(/nurLesen\s*:\s*\[([^\]]*)\]/) || [, ""])[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+          [...((m[2].match(/nurLesen\s*:\s*\[([^\]]*)\]/) || ["", ""])[1]).matchAll(/"([^"]+)"/g)].map((x) => x[1]));
         const porten = [...korpus.matchAll(/^ {2}(async\s+)?([A-Za-z_$][\w$]*)\s*\(/gm)]
           .map((x) => ({ name: x[2], asyn: Boolean(x[1]) }))
           .filter((x) => !nurLesen.has(x.name));
