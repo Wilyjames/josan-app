@@ -1029,10 +1029,19 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
     // Un document ARCHIVÉ est clos : c'est une décision, prise par la porte
     // d'état, et elle ne se relit pas comme « à contrôler ».
     : (d.zustand === Z_ARCHIVIERT ? { von: null, am: null, beweise: null } : null);
+  //  BUGS-947/JOSAN-V2-F06 — LA DERNIERE DES DEUX DECISIONS DECIDE, ce que le
+  //  commentaire ci-dessus promet et que le code ne tenait pas : les demandes
+  //  ouvertes etaient lues AVANT l'acceptation, donc une demande du matin
+  //  bloquait pour toujours l'acceptation du soir. Ne restent ouvertes que les
+  //  demandes posterieures a la derniere acceptation.
+  const letzteAnnahme = kontrollEntscheidungen.filter((e) => e.art === D_ANGENOMMEN).pop() || null;
+  const angenommenAm = letzteAnnahme ? txt(letzteAnnahme.am) : null;
+  const offeneAnfragen = anfragen === null ? null
+    : (angenommenAm ? anfragen.filter((a) => txt(a.am) > angenommenAm) : anfragen);
   const kontrolle = d.zustand === Z_ABGELEHNT
     ? dim("kontrolle", "abgelehnt", { zustand: d.zustand })
-    : anfragen !== null && anfragen.length
-      ? dim("kontrolle", "korrektur_angefordert", { anfragen: anfragen.map((a) => ({ art: a.art, von: a.von, am: a.am, grund: a.grund })) })
+    : offeneAnfragen !== null && offeneAnfragen.length
+      ? dim("kontrolle", "korrektur_angefordert", { anfragen: offeneAnfragen.map((a) => ({ art: a.art, von: a.von, am: a.am, grund: a.grund })) })
       : angenommen
         ? dim("kontrolle", "angenommen", { von: angenommen.von, am: angenommen.am, beweise: angenommen.beweise })
         : (rueck || pieceRueck || d.zustand === Z_ZURUECK || d.zustand === Z_UNTERSCHRIEBEN)

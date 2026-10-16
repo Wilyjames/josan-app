@@ -274,6 +274,13 @@ const WOCHENTAGE = [
   ["sonntag", "dimanche", "sunday", "pazar", "niedziela", "duminica"],
 ];
 
+/** La longueur minimale d'une racine de jour pour qu'un PREFIXE compte.
+ *  Au-dessous, seul le mot entier decide : « cuma » (vendredi turc) est un
+ *  prefixe de « cumartesi » (samedi), « marti » dort dans « Martin », « joi »
+ *  dans « joint », « sali » dans « Salih ». Six lettres laissent passer les
+ *  formes flechies qui existent vraiment — « montags », « dienstags ». */
+const TAG_STAMM_MIN = 6;
+
 /** « la semaine prochaine », dans les six langues. */
 const NAECHSTE_WOCHE = /\b(nachste woche|kommende woche|semaine prochaine|next week|gelecek hafta|przyszlym tygodniu|saptamana viitoare)\b/;
 /** Les trois traces d'une Schicht nommée par son moment. */
@@ -411,7 +418,16 @@ export function zeitAus(text, jetzt = null) {
   const relativ = relativesDatum(text, jetzt);
   const kw = kwAus(text);
   const uhr = uhrzeitAus(text, d ? d.roh : "");
-  const tagIndex = WOCHENTAGE.findIndex((liste) => liste.some((w) => n.includes(w)));
+  //  UN JOUR DE LA SEMAINE EST UN MOT, PAS UNE SOUS-CHAINE. `n.includes(w)`
+  //  lisait « marti » dans « Martin », « joi » dans « joint », « sali » dans
+  //  « Salih », et « cuma » (vendredi) dans « cumartesi » (samedi) : la phrase
+  //  gagnait un `wochentag` que personne n'avait dit, donc `hatTag`, donc une
+  //  question TAGESLAGE a la place de celle qui etait posee. On compare des
+  //  mots entiers ; le prefixe ne sert qu'aux racines longues.
+  const tagWorte = mots(n);
+  const tagIndex = WOCHENTAGE.findIndex((liste) => liste.some((w) => tagWorte.some(
+    (t) => t === w || (w.length >= TAG_STAMM_MIN && t.startsWith(w)),
+  )));
   const spur = (SPUR_WORT.find(([, re]) => re.test(n)) || [null])[0];
   const naechste = NAECHSTE_WOCHE.test(n);
   if (!d && !relativ && kw == null && !uhr && tagIndex < 0 && !spur && !naechste) return null;
