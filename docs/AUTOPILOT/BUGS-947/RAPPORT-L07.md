@@ -17,7 +17,7 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 | **Reste** | **0** |
 | En plus du fichier de lot | 3 defauts de la partie C reroutes par la coordination (deja faits — ce sont aussi les 3 que L14 me rend, voir sa section), 1 releve du lot L06 (`periodenKey`), 3 defauts trouves en chemin, 1 lecteur d octet trouve en chemin (S134-2 etendu), **34 rouges de la base sous un autre fuseau**, **4 serrures posees mais non nourries** (voir « le relais du droit ») |
 | **Mes propres defauts, trouves en me relisant** | **4**, tous reels, tous mesures, tous repares : 2 verrous (S147-8, S147-3 — la regle du lot L02) et 2 correctifs TROP LARGES que le lot L13 a mesures a la fusion (S152-8, S146-6). **Quatre de mes clauses du premier tour gelaient la forme fautive** ; les quatre sont resserrees, aucune affaiblie. |
-| **Rouges que je laisse, et pourquoi** | **0**. Il y en a eu **3**, tous hors de mon perimetre, tous a moi, tous routes **avec leur correctif verifie** ; les trois sont fermes et aucun n est paye par un affaiblissement. `v10.be-semoire` ⑩ et `lauf500.familie06` l.249 sont **retournes de ma main**, sous la levee ciblee de la coordination, dans le commit `3d3a169a6` — voir la section « LES DEUX TEMOINS RETOURNES » pour ce que chaque nouvelle forme GARDE. `k345` est **repare a la source par le lot L13**, dans son semis de demonstration ; la recette est la sienne, je ne l ai que mesuree (12/13 → 13/13) et la coordination m a dit de ne rien poster pour lui. Un quatrieme rouge, `n436 dateien`, s est revele n etre pas le mien : il tient au `throw` neuf du lot L09, et il est parti chez lui avec son patch de temoin. **Rayon mesure** : j ai joue les **68 fichiers de bancs** du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen`. |
+| **Rouges que je laisse, et pourquoi** | **0**. Il y en a eu **3**, tous hors de mon perimetre, tous a moi, tous routes **avec leur correctif verifie** ; les trois sont fermes et aucun n est paye par un affaiblissement. `v10.be-semoire` ⑩ et `lauf500.familie06` l.249 sont **retournes de ma main**, sous la levee ciblee de la coordination, dans le commit `3d3a169a6` — voir la section « LES DEUX TEMOINS RETOURNES » pour ce que chaque nouvelle forme GARDE. `k345` est **repare a la source par le lot L13**, dans son semis de demonstration ; la recette est la sienne, je ne l ai que mesuree (12/13 → 13/13) et la coordination m a dit de ne rien poster pour lui. Un quatrieme rouge, `n436 dateien`, s est revele n etre pas le mien : il tient au `throw` neuf du lot L09, et il est parti chez lui avec son patch de temoin. **Rayon mesure** : j ai joue les **128 fichiers de bancs** du depot qui touchent l un de mes trois modules — 68 autour de `kraftstoffRepository` / `LeitstandAnfragen`, et **60 de plus autour de `fuhrpark` / `fahrgemeinschaft` que ce premier rayon ne voyait pas** (1417 clauses, 1 rouge, et il n est pas a moi). |
 
 ## Les preuves, en un bloc
 
@@ -30,6 +30,7 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 | `TZ=UTC` (idem) | **1926 clauses, 0 rouge** |
 | `TZ=America/Los_Angeles` (idem) | **1926 clauses, 0 rouge** — et une mesure a verifier : la passe de Los Angeles a rendu **une clause de plus** que les deux autres (1912 contre 1911) au tour precedent. Un compte de clauses qui depend du fuseau ambiant veut dire qu une clause du depot est engendree sous condition. **Je rejoue les trois passes en comparant les TITRES** pour nommer laquelle ; ce n est pas un rouge, mais ca ne doit pas rester sans nom. |
 | Les 68 fichiers de bancs du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen` | **1585 clauses, 3 rouges** — les trois routes ci-dessous, aucun autre |
+| Les **60 fichiers de plus** qui touchent `fuhrpark` ou `fahrgemeinschaft` et que ce rayon-la ne voyait pas | **1417 clauses, 1 rouge, et il n est pas a moi** — voir « LE RAYON QUE JE N AVAIS PAS FERME ». Le rayon reel de L07 est donc de **128 fichiers**, pas 68. |
 | `npx eslint` sur mes trois modules et mes clauses | **0 probleme** |
 | `npm run build` (construction de production) | **passe** — `vite build` + les deux scripts d apres-coup ; les trois avertissements `INEFFECTIVE_DYNAMIC_IMPORT` pre-existent et ne touchent aucun de mes fichiers |
 
@@ -1032,3 +1033,55 @@ Pour memoire, la base a bouge de `76b259d1c` a `c3462c6ea` : la difference est
 **entierement documentaire** (`git diff --name-only 76b259d1c..origin/bugs947/base`
 filtre de `^docs/` ne rend aucune ligne), donc toutes les mesures de la journee
 bornees sur l une ou l autre restent valides.
+
+## LE RAYON QUE JE N AVAIS PAS FERME
+
+Ce rapport se vantait, plus haut, d avoir mesure « les 68 fichiers de bancs du
+depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen` ». C etait vrai
+et c etait une demi-mesure, et c est le lot L09 qui m a donne la phrase qui la
+nomme, sans savoir qu elle me visait :
+
+> **Un perimetre dit ou j ECRIS, il ne dit pas jusqu ou mes ecritures se font
+> SENTIR.**
+
+Il l a trouvee en decouvrant que son `n436` etait rouge **sur sa branche aussi**,
+et pas seulement dans l arbre fondu : il ne l avait jamais joue parce que le
+banc vit dans `src/modules/dateien/**`, hors de ses dossiers. J ecris dans
+**trois** modules — `kraftstoff`, `fuhrpark`, `fahrgemeinschaft` — et mon rayon
+n en couvrait qu un.
+
+**Le rayon complet, ferme.** Les bancs hors de mes dossiers qui lisent
+`fuhrparkRepository`, `fahrgemeinschaftenRepository`, `modules/fuhrpark`,
+`modules/fahrgemeinschaft`, `FuhrparkBereich`, `panneMelden` ou
+`durchgefuehrtSetzen` sont **80** ; moins les 68 deja joues, **60 fichiers que je
+n avais jamais passes sous mes mains**. Joues sur ma tete, `TZ=Europe/Berlin` :
+
+```
+60 fichiers · 1417 clauses vertes · 1 rouge
+```
+
+**Le rayon reel de L07 est donc de 128 fichiers de bancs, pas 68.**
+
+**L unique rouge, et pourquoi il n est pas a moi** —
+`src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js`,
+clause C6 (« le materiel d un mois clos `mutMat` porte desormais la garde, et
+les trois gestes lui donnent le `tag` ») :
+
+| Etat | Resultat |
+|---|---|
+| base `c3462c6ea` | **22 / 23 ROUGE** — rouge AVANT moi |
+| ma tete `3cb1c79fe` | **22 / 23 ROUGE** — le meme, inchange |
+| `integration` `0531d6c8f` | **23 / 23 vert** — deja ferme dans l arbre fondu |
+
+Trois choses en decoulent. C est un rouge **de base**, donc pas une regression
+de la campagne. Il lit `delMat` a `src/legacy/App.jsx:9808` et `mutMat` a
+`:8092` — **le fichier exclusif du lot L01** — et il porte sur le **materiel**,
+le domaine du lot L06 : a aucun moment il n est a moi, et je n y touche pas. Et
+il est deja **vert** sur `integration`, donc L01 ou L06 l a ferme : il n y a
+rien a router. Il est consigne ici pour que la mesure soit complete, et pour que
+personne n ait a se demander, s il ressort d un balayage, s il vient de L07.
+
+**Resultat net : zero rouge imputable a L07 dans la moitie du rayon que je
+n avais pas mesuree.** Et la lecon, qui vaut au-dela de ce lot : le rayon de
+consequences ne se deduit pas du perimetre d ecriture, il se CALCULE — on part
+des symboles qu on a touches, pas des dossiers qu on s est vu attribuer.
