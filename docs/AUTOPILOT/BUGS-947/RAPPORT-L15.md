@@ -234,6 +234,8 @@ est ecrite, et c est ce qui la rend sans effet tant que personne ne l arme.
 
 | ce qu on lit | ce que ca veut dire | ce qu il faut faire |
 |---|---|---|
+| **la requete n a pas repondu** (timeout, « Keine Verbindung », erreur de connexion) | **RIEN DU TOUT.** Ce n est pas « la migration n est pas appliquee » : c est « je n ai pas mesure » | **ne rien conclure et ne rien appliquer** ; noter l heure, attendre, rejouer. Voir l encadre sous ce tableau |
+| **une reponse VIDE sur `app_state_lesematrix` ou `..._schalter`** pendant une bascule | ambigu : la table est vide, ou la lecture n a pas abouti | **ne rien armer** ; rejouer hors fenetre d exploitation, puis comparer les deux lectures |
 | les trois versions, objets presents, `scharf = false` | **l etat voulu** | rien ; armer T2 cle par cle quand les ecrans sont mesures |
 | versions presentes, un objet `null` | une migration posterieure a recouvert | **ne rien armer** ; retrouver la definition qui recouvre |
 | `20261016091000` absente | T2 jamais appliquee | l appliquer **seule**, verifier, et elle arrive DESARMEE |
@@ -243,6 +245,40 @@ est ecrite, et c est ce qui la rend sans effet tant que personne ne l arme.
 **Rien de tout ceci n est joue par moi. Les requetes sont en LECTURE SEULE** —
 quatre `select`, aucun `update`, aucune migration — **et meme celles-la, je ne
 les lance pas : la borne est la consigne, pas la prudence.**
+
+> #### 16.10, EN SOIREE — UNE MESURE PORTE SON HEURE, COMME UNE ADRESSE PORTE SON ARBRE
+>
+> Mon tableau ci-dessus avait **cinq lignes et un trou** : les cinq supposent
+> toutes que **la requete a repondu**. Le trou n a pas ete trouve par un
+> instrument, il a ete trouve par le monde. Fait rapporte par la coordination :
+>
+> ```
+> ~16h00 -> 17h22 (heure de Berlin) — la PROD a subi des vagues de latence
+>   REST declare UNHEALTHY, timeouts de 15-20 s, « Keine Verbindung » chez les
+>   utilisateurs. PostgREST relance ; puis l instance passee de MICRO a SMALL
+>   sur le bestaetigung explicite de Wilfrid (une a deux minutes de coupure,
+>   la coupure ATTENDUE de la bascule). PROD SEULE — le staging reste Micro.
+>   FERMEE a 17h22 : cinq services sains, REST en 0,4-0,8 s.
+> ```
+>
+> **Jouee dans cette fenetre, ma ligne 3 se lisait a l envers** : un `select`
+> sur `schema_migrations` qui expire aurait ete lu « `20261016091000` absente »,
+> et le tableau aurait alors dit **« l appliquer seule »** — c est-a-dire
+> re-poser une migration deja posee, sur la base de rien. Et une reponse vide
+> sur `app_state_lesematrix` pendant la bascule aurait ressemble **exactement**
+> a la panne silencieuse que ma question ③ cherche.
+>
+> **UN TIMEOUT N EST PAS UN VERDICT.** La regle generale, et elle depasse ce
+> chapitre : **une fenetre d exploitation est une POPULATION TEMPORELLE.** Une
+> mesure prise pendant une bascule est juste sur une population qu elle n a pas
+> nommee — c est la meme faute qu une adresse citee sans son arbre, avec
+> **l heure au lieu de l arbre**. Donc : toute mesure sur la base **s ecrit avec
+> son heure et son monde**, et une mesure dont on ne sait pas si elle est tombee
+> dans une fenetre se rejoue au lieu de se croire.
+>
+> La declaration que ce rapport relaie plus haut (« posees ce matin, une a une,
+> chacune relue apres pose ») est **anterieure** a cette fenetre, et n en porte
+> donc pas le bruit.
 
 ### Pourquoi la premiere est armee et la seconde non
 
@@ -1434,6 +1470,41 @@ Et une faute de cette forme-la est plus couteuse que celle de ce matin : crier
 au loup fait perdre du temps, **confirmer un faux vert laisse un defaut vivant**
 et fait re-deriver une fenetre dans le mauvais sens.
 
+### ⑪ LA FRONTIERE DE LA REGLE DE LA PAIRE, TROUVEE PAR L13 — ET QUI CORRIGE CE QUE J AI ECRIT ICI
+
+Ma conclusion de ce chapitre etait : **la moitie magasin seule ne suffit pas, la
+PAIRE suffit** (clef frappee au niveau du module, tenue dans un `useRef`,
+effacee au seul succes). Elle vaut pour `anschlaegeRepository.erstellen`, et
+j ai refuse deux fois d en faire un mot d un seul terme dans l instrument.
+**J avais raison de refuser le mot, et pour une raison de plus que je n avais
+pas vue** : L13 a mesure qu appliquee **mecaniquement**, la paire **casse un
+ecran de L09** — `didem-17` y exige qu un second geste identique soit une
+SECONDE ecriture, ce qu une clef tenue dans un `ref` et effacee au seul succes
+interdirait.
+
+La regle ne se corrige donc pas en se durcissant, elle se corrige en posant
+d abord **la question du monde** :
+
+> **UN SECOND GESTE IDENTIQUE EST-IL JAMAIS LEGITIME ?**
+> · **Oui** -> clef **par appel**, et c est le BOUTON desactive qui protege du
+>   double clic (deux gestes voulus restent deux ecritures).
+> · **Non** -> clef **dans le `ref`**, effacee au seul succes (un rejeu ne doit
+>   jamais aboutir deux fois).
+
+C est la meme forme que la lecon de L07 ecrite au chapitre de l exemption : la
+question n est pas « le magasin empile-t-il ? » mais **« le second clic
+re-decide-t-il quelque chose qu un acteur ou un lecteur verra ? »** Ici, elle se
+retourne : il y a des portes ou un acteur VEUT re-decider, et les lui interdire
+est un defaut, pas une garde.
+
+**Ce que ca change pour mon instrument, et ca reste train 2** : un mot qui
+verdirait `.clientRequestId ===` ne peut pas etre pose en bloc, parce que la
+forme CORRECTE differe d une porte a l autre selon une question a laquelle le
+code ne repond pas tout seul. Porte par porte, et un abaissement du compte de
+rouges d un instrument d audit est **un faux negatif en puissance** — la raison
+de L09, meilleure que la mienne : un faux negatif autorise un zero tranquille,
+un faux positif ne fait perdre que du temps.
+
 ## LE RECENSEMENT QUE PERSONNE N AVAIT FAIT : 171 VERTS QUE LE BANC CONTREDIT
 
 Piste donnee par L13 le 16.10 : sur ma tete, onze des seize rouges de son
@@ -1533,6 +1604,35 @@ pour de vrai sur six portes de `fuhrpark`/`fahrgemeinschaft`. **Posee sur
 l accord explicite de Wilfrid**, et il le fallait : c est la seule correction de
 ce lot qui **ABAISSE** un compte de rouges, et c est la direction dont l erreur
 se paie en defaut vivant.
+
+### LA RAISON AU-DESSUS DE LA REGLE, ET ELLE VIENT DE L07 QUI S EST CORRIGE
+
+Ma condition (c) est la forme **mecanique** d une phrase que L07 a ecrite apres
+avoir REJOUE les deux portes que mon diff lui opposait. Il avait soutenu que
+`mitfahrtAbsagen` et `empfangZurueckziehen` etaient correctement `D4` « parce
+qu elles ecrivent dans une table clef par `wer` » ; il l a retire avec sa
+mesure, et sa mesure signe mes huit cellules :
+
+```
+mitfahrtAbsagen       1er clic  {"m2":{"ts":"…43.418Z","grund":"malade"}}
+                      2e clic   ACCEPTE -> {"m2":{"ts":"…43.432Z","grund":"deuxieme fois"}}
+empfangZurueckziehen  2e clic   REFUSE — « Fuer diese Person liegt keine Zusage vor. »
+```
+
+Ses mots, qu il faut lire **avant** mes trois conditions : « **La FORME DU
+MAGASIN etait bien idempotente. L ACTE ne l etait pas. J ai lu la forme du
+magasin et conclu sur l acte, SANS REJOUER.** » Et la generalisation :
+
+> **Un magasin peut etre idempotent pendant que l ACTE ne l est pas. Ecraser une
+> clef ressemble a un remplacement DANS LA DONNEE et constitue une
+> RE-DECISION DANS LE MONDE. La question n est pas « le magasin empile-t-il ? »
+> mais LE SECOND CLIC RE-DECIDE-T-IL QUELQUE CHOSE QU UN ACTEUR OU UN LECTEUR
+> VERRA ?**
+
+C est exactement ce que (c) mesure sans le dire : exiger que **ce qui est
+retire soit l objet meme que la garde a teste**, c est demander si le second
+clic re-decide la MEME chose — et non une autre, comme l entree d un membre
+dans un covoiturage dont la garde ne parlait pas.
 
 ### Ce que la regle disait, et ce qui etait faux
 
