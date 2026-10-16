@@ -11,7 +11,7 @@ Branche `bugs947/l15-gardes-droits`, base `origin/bugs947/base` (= `76b259d1c`).
 | REJETE | 0 |
 | NON FAIT | 3 (JOSAN-V2-012 en partie, R3-54, R2-60 hors quart) |
 | En plus du lot | 8 (JOSAN-V2-004, T2 lecture app_state, escalades admin-accounts, le trou de la garde de memoire du Gate Sweep, et les quatre de la derniere porte : fenetre de 40 lignes, carte qui jugeait au nom, citation par numero de ligne, fenetres qui comptaient les commentaires) |
-| Migrations ecrites, NON APPLIQUEES | 2 (`20261016090000`, 755 lignes ; `20261016091000`, 168 lignes) |
+| Migrations ecrites | 2 (`20261016090000`, 755 lignes ; `20261016091000`, 168 lignes). **Je n en ai applique aucune** ; elles ont ete posees le 16.10 par une autre fenetre — voir le chapitre suivant, qui dit par qui, dans quel etat, et ce que j ai verifie moi-meme. |
 | Bancs neufs | 6 fichiers dans `src/__tests__/bugs947/l15/` |
 | Mes bancs | verts, sur ma branche ET sur l arbre des seize lots (`gate-sweep.test.js` 30/30 des deux cotes) |
 | Lint de mes fichiers | 0 probleme |
@@ -19,6 +19,59 @@ Branche `bugs947/l15-gardes-droits`, base `origin/bugs947/base` (= `76b259d1c`).
 | Seuils ou plafonds deplaces | **AUCUN**, nulle part. Un seul aurait du bouger : il est nomme plus bas et laisse intact. |
 
 ## CE QUE WILFRID DOIT JOUER LUI-MEME
+
+> ### 16.10, EN FIN DE JOURNEE — CE CHAPITRE EST DEPASSE PAR LES FAITS, ET C EST UNE BONNE NOUVELLE
+>
+> **Les deux migrations sont posees.** L information vient de la coordination,
+> qui relaie la fenetre qui les a jouees : « Les trois migrations SONT
+> appliquees ET inscrites (`supabase_migrations.schema_migrations`) sur
+> STAGING ET PROD — par moi, ce matin, une a une, staging d abord, chacune
+> relue apres pose. T1 (`090000`) posee et **ARMEE** ; T2 (`091000`) posee et
+> **DESARMEE A DESSEIN** (`update app_state_matrix_schalter set scharf =
+> false`), l armement se fera clef par clef. » La troisieme, `20261016150000`,
+> n est pas de mon lot et n est pas dans mon arbre.
+>
+> **Ce n est pas ma mesure, et je ne la maquille pas en mesure.** Ma borne de
+> consigne n a pas bouge : je n ai interroge aucune base, donc je rapporte
+> cela comme une DECLARATION, avec son auteur. Celui qui tient les
+> identifiants peut la contre-mesurer en une requete : les quatre sont plus
+> bas, au chapitre « SONT-ELLES APPLIQUEES ? », avec le tableau de decision
+> des cinq reponses possibles. Elles gardent tout leur sens : un rapport qui
+> dit quoi demander sert encore quand quelqu un a deja repondu — il dit si la
+> reponse est complete.
+>
+> **CE QUE J AI VERIFIE MOI-MEME, DANS LA SOURCE, ET QUI FERME LE POINT
+> SILENCIEUX.** J avais nomme un seul risque dont la panne ne leve rien et ne
+> vide aucun ecran a l oeil : T2 desarmee pendant que le client croit les
+> clefs gardees. Mesure faite dans **mon propre fichier**
+> `20261016091000_bugs947_t2_app_state_lesen_sensible_schluessel.sql` :
+>
+> - `scharf` ne commande QU UNE chose : `app_state_lese_urteil`, a sa l.109,
+>   `when not m.scharf then null`.
+> - et dans `app_state_lesbar`, les branches sont, DANS CET ORDRE :
+>   `state:lohnsaetze`, **`state:lohnkosten`**, `app_state_ist_lohn`,
+>   `app_state_ist_personal`, **puis** `app_state_lese_urteil(p_key) is not
+>   null`, puis `else true`.
+>
+> Donc T2 desarmee rend `null` a la **cinquieme** branche, qui echoue sur son
+> `is not null` et tombe dans `else true` : **l etage est totalement inerte,
+> et il ne peut pas toucher la branche `lohnkosten`, qui est la deuxieme.**
+> Mes deux inquietudes ne peuvent pas se croiser — la matrice de lecture est
+> sans effet, et la lecture legitime des couts est vivante. C est la mesure
+> que je n avais pas faite, et la coordination l a faite de son cote sur
+> `0b584f34e` : deux lectures, meme conclusion.
+>
+> **Ce qui reste, et il est mince** : que la definition VIVANTE dans chaque
+> base egale celle du fichier. La source ne peut pas le dire ; seul le « chacune
+> relue apres pose » de la fenetre le dit. La requete qui le trancherait est
+> la troisieme du chapitre « SONT-ELLES APPLIQUEES ? ».
+>
+> **Les etapes ci-dessous restent ecrites telles quelles**, pour deux raisons :
+> elles disent dans quel ORDRE on pose ces deux migrations si l on doit le
+> refaire (un autre monde, un rejeu, un retour en arriere), et l etape 4 — le
+> desarmement sans revert — est la manoeuvre de secours si une ecriture
+> legitime se ferme. Ne pas re-jouer les etapes 2 et 5 sur un monde ou elles
+> sont deja posees.
 
 Je n ai applique aucune migration, lance aucun `npm run test:db`, aucun
 `scripts/db-apply`, et touche aucune base. Les deux migrations sont ecrites et
@@ -89,6 +142,143 @@ permission, leur ordre, la normalisation du nom, le `else true` — et un etage
 ajoute apres les quatre doit se terminer par `is not null` pour ne pas retomber
 sur le repli. Verifie dans les deux sens, avec deux temoins qui les font bien
 echouer. 37/37 vert.
+
+### LA QUESTION QUE PERSONNE N AVAIT POSEE EN ONZE HEURES : SONT-ELLES APPLIQUEES ?
+
+**Mes bancs prouvent que les migrations sont JUSTES et COMPOSABLES. Ils ne
+prouvent pas qu elles sont APPLIQUEES.** Ce sont deux choses, et la seconde ne
+se mesure pas depuis le depot.
+
+Les trois migrations de la campagne sont **dans l arbre deploye** — mesure faite
+sur `f7d435573` : 132 migrations, les trois presentes. **Mais un deploiement de
+FRONT n applique aucune migration SQL.** Le constat de la fenetre parle d un
+`dist`, d un `index-….js` et d une version ; **pas un mot sur la base.**
+
+**ET LE SILENCE TOMBE DES DEUX COTES** — c est pour ca que la question compte
+plus que son apparence administrative :
+
+ · **T2 non appliquee** : le resserrement n est pas la. `app:stammdaten` et
+   `state:finanzen` restent lisibles par la porte REST a tout compte connecte,
+   **pendant que plus rien dans le code ne le signale**. Rien ne casse, rien ne
+   s affiche.
+ · **T2 appliquee et armee sans mesure** : une lecture refusee **rend ZERO
+   LIGNE**, jamais une erreur. Donc une lecture legitime **ne montre rien**, et
+   ca ressemble a « pas de donnees ». C est la panne muette decrite plus haut.
+
+**Aucun banc du depot ne peut voir ni l un ni l autre, parce que le fait n est
+pas dans le depot.**
+
+#### CE QUE JE N AI PAS FAIT, ET POURQUOI C EST UN FAIT ET PAS UNE LACUNE
+
+**Je n ai pas mesure l etat de la base, et je ne le mesurerai pas** : la
+consigne de ce lot est explicite — aucune commande qui touche une base, aucune
+migration appliquee, `npm run test:db` et `scripts/db-apply` exclus. **Ce n est
+pas un manque d outillage, c est une borne.** La mesure appartient a qui detient
+les droits, et la voici, prete a jouer.
+
+#### LES TROIS QUESTIONS, DANS L ORDRE, AVEC CE QU IL FAUT JOUER
+
+**① LES TROIS MIGRATIONS SONT-ELLES APPLIQUEES ?** Supabase tient la liste
+lui-meme :
+
+```sql
+select version, name
+  from supabase_migrations.schema_migrations
+ where version in ('20261016090000', '20261016091000', '20261016150000')
+ order by version;
+```
+
+Trois lignes = appliquees. Moins de trois = la reponse est dans ce qui manque.
+**A jouer sur PROD et sur STAGING separement** : les deux mondes ne se
+deduisent pas l un de l autre.
+
+**② ET LES OBJETS SONT-ILS REELLEMENT LA ?** Une entree de table de migrations
+dit qu une migration a tourne, pas que son objet a survecu a une migration
+posterieure :
+
+```sql
+select to_regclass('public.app_state_matrix_schalter')      as t1_schalter,
+       to_regclass('public.app_state_lesematrix')            as t2_matrice,
+       to_regprocedure('public.app_state_matrix_urteil(text)') as t1_urteil,
+       to_regprocedure('public.app_state_lese_urteil(text)')   as t2_urteil;
+```
+
+Un `null` quelque part = l objet n est pas la, quoi que dise la table.
+
+**③ ET LE PREDICAT REND-IL CE QUE MON BANC MESURE EN PGLITE ?** Mon banc joue
+la chaine sur un moteur **neuf**. La vraie base a une **histoire** : une
+definition posterieure peut avoir recouvert la mienne.
+
+```sql
+select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure);
+```
+
+**Le point a verifier dans ce texte, et c est le seul qui soit silencieux :**
+la branche `state:lohnkosten` doit etre **AVANT** `app_state_ist_lohn`, sans
+quoi elle est morte (`app_state_ist_lohn` reconnait aussi `state:lohnkosten`) et
+**le statistiker et le projektmanager perdent une lecture legitime, en
+silence** — voir la section sur `state:lohnkosten` plus haut.
+
+**ET L ETAT DES DEUX INTERRUPTEURS, qui decide si quoi que ce soit mord :**
+
+```sql
+select * from public.app_state_matrix_schalter;          -- T1 : arme ou non
+select grundschluessel, permission, scharf, notiz        -- T2 : cle par cle
+  from public.app_state_lesematrix order by grundschluessel;
+```
+
+T2 doit montrer **`scharf = false` sur ses deux lignes** : c est ainsi qu elle
+est ecrite, et c est ce qui la rend sans effet tant que personne ne l arme.
+
+#### LA DECISION, SELON CE QUE LES QUATRE REQUETES RENDENT
+
+| ce qu on lit | ce que ca veut dire | ce qu il faut faire |
+|---|---|---|
+| **la requete n a pas repondu** (timeout, « Keine Verbindung », erreur de connexion) | **RIEN DU TOUT.** Ce n est pas « la migration n est pas appliquee » : c est « je n ai pas mesure » | **ne rien conclure et ne rien appliquer** ; noter l heure, attendre, rejouer. Voir l encadre sous ce tableau |
+| **une reponse VIDE sur `app_state_lesematrix` ou `..._schalter`** pendant une bascule | ambigu : la table est vide, ou la lecture n a pas abouti | **ne rien armer** ; rejouer hors fenetre d exploitation, puis comparer les deux lectures |
+| les trois versions, objets presents, `scharf = false` | **l etat voulu** | rien ; armer T2 cle par cle quand les ecrans sont mesures |
+| versions presentes, un objet `null` | une migration posterieure a recouvert | **ne rien armer** ; retrouver la definition qui recouvre |
+| `20261016091000` absente | T2 jamais appliquee | l appliquer **seule**, verifier, et elle arrive DESARMEE |
+| `app_state_lesbar` sans la branche `lohnkosten` avant `ist_lohn` | **une lecture legitime est deja fermee** | corriger la definition **avant** toute autre chose |
+| `scharf = true` sur une cle | quelqu un l a armee | verifier l ecran qui lit cette cle, ou desarmer |
+
+**Rien de tout ceci n est joue par moi. Les requetes sont en LECTURE SEULE** —
+quatre `select`, aucun `update`, aucune migration — **et meme celles-la, je ne
+les lance pas : la borne est la consigne, pas la prudence.**
+
+> #### 16.10, EN SOIREE — UNE MESURE PORTE SON HEURE, COMME UNE ADRESSE PORTE SON ARBRE
+>
+> Mon tableau ci-dessus avait **cinq lignes et un trou** : les cinq supposent
+> toutes que **la requete a repondu**. Le trou n a pas ete trouve par un
+> instrument, il a ete trouve par le monde. Fait rapporte par la coordination :
+>
+> ```
+> ~16h00 -> 17h22 (heure de Berlin) — la PROD a subi des vagues de latence
+>   REST declare UNHEALTHY, timeouts de 15-20 s, « Keine Verbindung » chez les
+>   utilisateurs. PostgREST relance ; puis l instance passee de MICRO a SMALL
+>   sur le bestaetigung explicite de Wilfrid (une a deux minutes de coupure,
+>   la coupure ATTENDUE de la bascule). PROD SEULE — le staging reste Micro.
+>   FERMEE a 17h22 : cinq services sains, REST en 0,4-0,8 s.
+> ```
+>
+> **Jouee dans cette fenetre, ma ligne 3 se lisait a l envers** : un `select`
+> sur `schema_migrations` qui expire aurait ete lu « `20261016091000` absente »,
+> et le tableau aurait alors dit **« l appliquer seule »** — c est-a-dire
+> re-poser une migration deja posee, sur la base de rien. Et une reponse vide
+> sur `app_state_lesematrix` pendant la bascule aurait ressemble **exactement**
+> a la panne silencieuse que ma question ③ cherche.
+>
+> **UN TIMEOUT N EST PAS UN VERDICT.** La regle generale, et elle depasse ce
+> chapitre : **une fenetre d exploitation est une POPULATION TEMPORELLE.** Une
+> mesure prise pendant une bascule est juste sur une population qu elle n a pas
+> nommee — c est la meme faute qu une adresse citee sans son arbre, avec
+> **l heure au lieu de l arbre**. Donc : toute mesure sur la base **s ecrit avec
+> son heure et son monde**, et une mesure dont on ne sait pas si elle est tombee
+> dans une fenetre se rejoue au lieu de se croire.
+>
+> La declaration que ce rapport relaie plus haut (« posees ce matin, une a une,
+> chacune relue apres pose ») est **anterieure** a cette fenetre, et n en porte
+> donc pas le bruit.
 
 ### Pourquoi la premiere est armee et la seconde non
 
@@ -495,6 +685,18 @@ et c est la meme cause : la fiche a ete ecrite quand le controle etait muet.
 
 ## DETAILS QUI COUTENT DU TEMPS A QUI NE LES SAIT PAS
 
+- **UN MESSAGE DE COMMIT NE SE PASSE PAS A UN SHELL AVEC DES ACCENTS GRAVES.**
+  Mon commit `4a6a9c563` porte trois trous : `git commit -m "... `scharf` ..."`
+  en guillemets doubles fait **executer** ce qui est entre accents graves, et
+  trois noms de fonction ont disparu du message. Il ne se repare pas — un
+  commit pousse ne se reecrit pas (`push --force` est interdit ici), donc la
+  phrase exacte est **ici**, et pas dans le journal :
+  « `scharf` ne commande QU UNE chose, `app_state_lese_urteil` (l.109, *when
+  not m.scharf then null*), et dans `app_state_lesbar` les branches sont dans
+  cet ordre... ». La parade, pour les lots suivants : **toujours
+  `git commit -F -` avec un here-document QUOTE** (`<<'MSG'`), jamais `-m`
+  entre guillemets doubles. Le fond du constat, lui, est intact au chapitre
+  « CE QUE WILFRID DOIT JOUER LUI-MEME », qui est le texte que Wilfrid lit.
 - **`FAELLE_KEY` nomme DEUX cles differentes** dans deux modules. Toute
   derivation de la matrice doit resoudre les constantes **par fichier**, en
   suivant les imports. `_matrix-aus-dem-code.js` le fait ; une table globale
@@ -1067,7 +1269,992 @@ source.)
 **Un lot qui crie au loup sans rectifier coute plus qu il ne rapporte** — et un
 chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
 
+## LE CONSTAT DE L11 : CE QUI ETAIT VRAI, CE QUE J AI CONFIRME A TORT, ET LE DEFAUT QUI SE CACHAIT DESSOUS
+
+Arrive de L11 par la coordination le 16.10, apres la fusion des seize lots. Sur
+l arbre fondu, `anschlaegeRepository.erstellen` IDEMPOTENCE tombait a `ohne` /
+`I0`, alors que la porte porte la garde de Wilfrid du 15.10 (forme (a),
+`clientRequestId` frappee par l appelant). L alternative posee par la fenetre :
+« soit le critere ne voit plus une clef REELLE, soit la composition a casse le
+corps ».
+
+**Aucune des deux branches n etait la reponse, et j ai confirme la mauvaise.**
+
+### ① LA PARTIE MECANIQUE DU CONSTAT EST JUSTE
+
+Verifiee avec le motif **importe** du fichier, pas recopie :
+
+    la garde (l.90, trouvee par son TEXTE) ...... AUCUN MATCH
+    les quatre lignes ensemble .................. AUCUN MATCH
+    ".id ===" .................................... MATCH
+
+`kennungStabil` n accepte l adresse que sous la forme `\.id\s*===` : le point
+doit toucher `id`. La garde ecrit `x.clientRequestId === ruf`. Et la boucle est
+bien fermee — j ai verifie la seule chose qui pouvait encore rendre ce verdict
+legitime : la clef est **posee sur la piece** (l.105, `clientRequestId: ruf`),
+donc elle sera bien retrouvee au rejeu suivant.
+
+### ② CE QUE J AI CONFIRME A TORT, ET CE QUI M A ARRETE
+
+**J ai repondu a la coordination « verdict confirme : faux `ohne`, la fenetre
+peut remettre IDEMPOTENCE sur le geste ».** Puis j ai pose le correctif —
+`rufKlefWo`, un comportement en cinq conditions et non une regex plus large —
+mesure QUATRE cellules de mouvement, 35 clauses de banc au vert, les 7392
+cellules comparees une a une par un worktree.
+
+**Et ensuite j ai fait tourner `src/__tests__/lauf4`. Deux clauses rougissaient,
+toutes deux datees du 16.10.2026, BUGS-947, ecrites pendant cette campagne :**
+
+    banc-doublon.test.js:94        expect(k.IDEMPOTENCE.stand).toBe("rot")
+    didem-13-buerotag....test.js:69  expect(r.idempotence).toBe("rot")
+
+Les deux portent sur `bueroRepository.eintragen` et disent la meme chose en
+clair : « **l ecart s est ferme du cote de l INSTRUMENT, pas de la porte — elle
+pose toujours deux lignes, et ③ le mesure encore** ». Et le meme banc existe
+pour la porte de L11 :
+
+    didem-19-anschlag-deux-annonces.test.js:45
+      expect(a.length, `${PORTE} : sans clef, ${a.length} annonce(s) pour un clic`).toBe(2)
+
+**SANS CLEF, DEUX ANNONCES POUR UN CLIC.** Mesure, pas lecture.
+
+**La faute exacte de mon verdict.** La garde de Wilfrid est **CONDITIONNELLE A
+LA COOPERATION DE L APPELANT** : `clientRequestId = null` par defaut, et
+`const gleicherRuf = ruf && ...find(...)`. Pas de clef, pas de garde. Or le
+danger que ⑧ surveille est le DOUBLE CLIC — precisement le cas ou personne ne
+frappe de clef. Mon critere repondait « **il existe** un chemin idempotent » ;
+la question de ⑧ est « **un rejeu empile-t-il** ». Les deux bancs du 16.10
+tranchent cette doctrine, et ils tranchent contre moi.
+
+**J ai donc REVERTE le correctif** (`cb9ef74a6` annule). Un vert qui fait
+rougir deux bancs qui mesurent le contraire est un faux vert : **c est la
+mesure qui tranche, jamais le motif.**
+
+### ③ CE QUE JE GARDE DU CORRECTIF REVERTE : SON ARITHMETIQUE
+
+Elle reste vraie et elle servira a qui reprendra la question. La correction
+« evidente » etait d accepter `\.\w*Id\s*===`. **Mesure faite AVANT d elargir :
+22 portes non-vertes comparent un champ `.<x>Id ===`, et DIX-NEUF sont des
+FILTRES** — `x.maId === maId` veut dire « trouve la ligne de cet homme », puis
+la porte la MODIFIE et l ecrit. Dix-neuf faux verts pour en recuperer un :
+**un nom de champ ne dit pas si un rejeu empile.** Ce calcul a servi deux fois
+dans la journee, et la seconde fois il m a fait rejeter mon propre elargissement
+(voir ⑥).
+
+### ④ LE DEFAUT REEL, TROUVE EN CHERCHANT POURQUOI — ET IL VA DANS L AUTRE SENS
+
+`ohne I0` ne veut pas dire « pas mesure ». Sa legende dit, mot pour mot :
+
+> `I0: "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze
+> Karte): eine Wiederholung ersetzt, sie häuft nichts an"`
+
+**UNE REPETITION REMPLACE, ELLE N EMPILE RIEN.** Le registre DECLARAIT donc
+remplacante une porte que le banc de la maison mesure empilante. La cause est
+mesuree :
+
+    la ligne :  const alle = [...((store && store.items) || []), a];
+    le motif :  anhaengen: /\[\s*\.\.\.[A-Za-z_$]|\.push\s*\(|\.concat\s*\(|.../
+    verdict  :  AUCUN MATCH — le `...` est suivi d une PARENTHESE, pas d une lettre
+
+**L idiome defensif `[...(x || []), neuf]` rend l empilement INVISIBLE**, et
+quand `haeuftAn` est faux, ⑧ ne peut plus rendre que `ohne I0` : la porte sort
+du controle **en se declarant remplacante**. C est un faux `ohne` qui **CACHE**
+un defaut, l inverse d un faux rouge qui en invente un — et c est le plus
+couteux des deux, parce que personne ne vient le chercher.
+
+Mesure sur les 672 portes : **39 portes ecrivent leur empilement entre
+parentheses.** Trente-sept sont deja vertes en ⑧ (leur vert vient d ailleurs,
+et `haeuftAn` ne sert que dans la branche non-verte). **DEUX etaient `ohne`
+I0 :** `anschlaegeRepository.erstellen` et `kanalRepository.senden` — toutes
+deux empilantes, toutes deux declarees remplacantes.
+
+### ⑤ LE CORRECTIF POSE, ET SA MESURE
+
+`IDIOM.anhaengenGeklammert` (`/\[\s*\.\.\.\s*\(/`), lu **par ⑧ seul**. Six
+cellules bougent, **toutes de `ohne` vers `rot`** :
+
+| cellule | avant | apres |
+|---|---|---|
+| `anschlaegeRepository.erstellen` ⑧ | `ohne` I0 | **`rot` I2** |
+| `kanalRepository.senden` ⑧ | `ohne` I0 | **`rot` I2** |
+| `entscheidungRepository.statusSetzen` ⑦ | `ohne` D4 | **`rot` D1** |
+| `entscheidungRepository.wirkungErfassen` ⑦ | `ohne` D4 | **`rot` D1** |
+| `unterkunftRepository.belegen` ⑦ | `ohne` D4 | **`rot` D1** |
+| `unterkunftRepository.zahlungErfassen` ⑦ | `ohne` D4 | **`rot` D1** |
+
+Verts **INCHANGES a 4011**, rouges **61 -> 67**, `ohne` **3320 -> 3314**. Aucun
+vert perdu, aucun gagne : le diff des 7392 cellules le montre au lieu de le
+croire.
+
+**Les quatre rouges de ⑦ sont lus a la main avant d etre gardes**, parce qu un
+rouge accuse un fichier qui n est pas le mien. D4 dit « la porte remplace la cle
+ENTIERE par la valeur recue », donc un second clic ne change rien. Or
+`statusSetzen` fait `verlauf: [...(e.verlauf || []), {...}]` et `belegen` fait
+`belegungen: [...(u.belegungen || []), b]` : elles **fusionnent avec l etat
+d avant** et n ont aucune garde de second clic. **D4 etait faux, D1 est vrai.**
+
+### ⑥ ET POURQUOI ⑪ NE LIT PAS LA MEME CHOSE — LE MEME CALCUL QUE PLUS HAUT
+
+La premiere version portait la lecture dans `haeuftAnGanz`, donc dans ⑪ aussi.
+**Mesure : 25 cellules, dont DIX-SEPT qui passent de `ohne` R2 a VERT.** Et ces
+verts sont faux, parce que l appariement de ⑪ (racine du nom + un champ ecrit en
+commun) rend alors des soeurs qui ne defont rien :
+
+    anschlaegeRepository.erstellen        <- lesungZuruecknehmen
+      (qui defait une QUITTANCE DE LECTURE, pas l annonce ; la vraie soeur est `loeschen`)
+    fuhrparkRepository.fahrzeugAnfrageStellen  <- fahrzeugDokumentLoeschen
+    unterkunftRepository.belegen          <- loeschen
+      (supprimer la maison n est pas defaire un sejour)
+
+**Dix-sept faux verts pour deux faux `ohne` : c est exactement le calcul qui
+m avait fait rejeter l elargissement aux noms en `...Id`.** La meme regle doit
+rendre le meme verdict quand c est MA correction qui est en cause.
+
+Le fichier tient **deja** les deux lectures separees a dessein — `haeuftAn` pour
+⑧ (filtre par segment d ecriture) et `haeuftAnGanz` pour ⑪, avec le commentaire
+qui dit pourquoi. Le correctif suit ce partage au lieu de l abolir.
+**L APPARIEMENT DE ⑪ EST DONC UN DEFAUT NOMME ET NON CORRIGE** : il apparie sur
+la racine de six lettres du premier mot plus un champ ecrit en commun, et cela
+suffit a apparier `erstellen` avec `lesungZuruecknehmen`. Le corriger demande sa
+propre mesure, et il faut le faire AVANT d elargir la lecture de l empilement a
+⑪ — sinon le registre gagne dix-sept verts qui ne prouvent rien.
+
+### ⑦ LE FAUX ROUGE SYMETRIQUE, FERME DU MEME COUP
+
+Un ensemble **LU** defensivement — `[...(x || [])][0]` — aurait mordu sur le
+nouveau motif et serait devenu un empilement imaginaire. `ohneLesung` l ote donc
+aussi, comme il otait deja `[...liste][0]`. Verifie : la mesure reste a SIX
+cellules, pas une de plus. Et le banc en porte le temoin.
+
+### ⑧ LE BANC : 33 -> 35 CLAUSES
+
+ · **Le constat lui-meme est epingle** : `IDIOM.anhaengen.test(EMPILE)` doit
+   rendre `false`. Le jour ou cette affirmation tombe, c est que la lecture
+   d avant a ete elargie — et la lecture separee de ⑧ n a plus de raison
+   d etre, ce que le message de la clause dit.
+ · **Deux temoins ecrits dans le banc**, passes a `kontrollenVon` : une porte
+   qui empile entre parentheses avec une identite frappee a l ecriture doit
+   rendre `rot` **I2** (et surtout pas `ohne` I0) ; une porte qui LIT entre
+   parentheses et remet la carte entiere doit garder son `ohne` **I0**.
+ · **Les deux portes reelles sont epinglees par la NATURE**, jamais par un
+   numero de ligne, avec dans le message ce qu il faut mesurer si leur corps
+   change — une garde **INCONDITIONNELLE** serait une autre histoire.
+ · **Et le banc de la maison qui fonde ce rouge est cite par son TEXTE** : la
+   clause lit `didem-19-anschlag-deux-annonces.test.js` et exige que la phrase
+   « sans clef … annonce(s) pour un clic » y soit encore. **C est ce banc qui
+   tranche, pas mon motif** — s il disparait, mon rouge perd son fondement et
+   la clause le dit.
+
+### ⑨ CE QUE LA FENETRE DOIT SAVOIR
+
+1. **Ne pas remettre IDEMPOTENCE sur `aushang-veroeffentlichen|brett` sur la foi
+   de mon verdict d avant.** Si sa revendication v3 decrit un rejeu **AVEC la
+   clef**, elle est fondee, et le geste doit NOMMER la clef ; si elle decrit un
+   double clic nu, `didem-19:45` mesure deux annonces et la revendication ne
+   tient pas. **C est la revendication qui doit dire laquelle des deux elle
+   decrit.**
+2. La cellule du registre ne passe pas de `ohne` a `gruen` : elle passe de
+   `ohne` a **`rot`**. Son `m4-rejeu` rouge n est peut-etre pas un rouge a faire
+   tomber, mais un rouge a nommer.
+
+### ⑩ LA LECON DE METHODE, QUI EST A MOI
+
+**J ai repondu a un pair avant de faire tourner les bancs qui FONT TOURNER le
+code.** J avais mon banc au vert et 7392 cellules mesurees — et la reponse
+etait quand meme fausse, parce que les deux bancs qui m auraient arrete sont
+dans `src/__tests__/lauf4`, que je n avais pas joues. **Un instrument qui lit la
+source ne bat pas un banc qui execute la porte.** L ordre est : mesurer, jouer
+les bancs qui executent, puis repondre. Pas l inverse.
+
+Et une faute de cette forme-la est plus couteuse que celle de ce matin : crier
+au loup fait perdre du temps, **confirmer un faux vert laisse un defaut vivant**
+et fait re-deriver une fenetre dans le mauvais sens.
+
+### ⑪ LA FRONTIERE DE LA REGLE DE LA PAIRE, TROUVEE PAR L13 — ET QUI CORRIGE CE QUE J AI ECRIT ICI
+
+Ma conclusion de ce chapitre etait : **la moitie magasin seule ne suffit pas, la
+PAIRE suffit** (clef frappee au niveau du module, tenue dans un `useRef`,
+effacee au seul succes). Elle vaut pour `anschlaegeRepository.erstellen`, et
+j ai refuse deux fois d en faire un mot d un seul terme dans l instrument.
+**J avais raison de refuser le mot, et pour une raison de plus que je n avais
+pas vue** : L13 a mesure qu appliquee **mecaniquement**, la paire **casse un
+ecran de L09** — `didem-17` y exige qu un second geste identique soit une
+SECONDE ecriture, ce qu une clef tenue dans un `ref` et effacee au seul succes
+interdirait.
+
+La regle ne se corrige donc pas en se durcissant, elle se corrige en posant
+d abord **la question du monde** :
+
+> **UN SECOND GESTE IDENTIQUE EST-IL JAMAIS LEGITIME ?**
+> · **Oui** -> clef **par appel**, et c est le BOUTON desactive qui protege du
+>   double clic (deux gestes voulus restent deux ecritures).
+> · **Non** -> clef **dans le `ref`**, effacee au seul succes (un rejeu ne doit
+>   jamais aboutir deux fois).
+
+C est la meme forme que la lecon de L07 ecrite au chapitre de l exemption : la
+question n est pas « le magasin empile-t-il ? » mais **« le second clic
+re-decide-t-il quelque chose qu un acteur ou un lecteur verra ? »** Ici, elle se
+retourne : il y a des portes ou un acteur VEUT re-decider, et les lui interdire
+est un defaut, pas une garde.
+
+**Ce que ca change pour mon instrument, et ca reste train 2** : un mot qui
+verdirait `.clientRequestId ===` ne peut pas etre pose en bloc, parce que la
+forme CORRECTE differe d une porte a l autre selon une question a laquelle le
+code ne repond pas tout seul. Porte par porte, et un abaissement du compte de
+rouges d un instrument d audit est **un faux negatif en puissance** — la raison
+de L09, meilleure que la mienne : un faux negatif autorise un zero tranquille,
+un faux positif ne fait perdre que du temps.
+
+## LE RECENSEMENT QUE PERSONNE N AVAIT FAIT : 171 VERTS QUE LE BANC CONTREDIT
+
+Piste donnee par L13 le 16.10 : sur ma tete, onze des seize rouges de son
+perimetre sont `rot` **avec `banc = PASS`** — le code accuse pendant que le banc
+qui FAIT TOURNER la porte passe. Il avait raison de me le signaler, et la vraie
+mesure est plus large que sa piste, **et surtout elle penche de l autre cote.**
+
+### Le recensement des trois colonnes, sur les 7392 cellules
+
+Le registre porte depuis le 13.10 trois colonnes par cellule : **CODE** (ce que
+le balayage lit dans la source), **BANC** (ce que le rejeu du geste mesure) et
+**ECRAN**. Elles existent precisement pour que les desaccords SE VOIENT.
+**Personne ne les avait comptes.**
+
+| | |
+|---|---|
+| `gruen` / banc `PASS` | 1922 |
+| `gruen` / banc `BLOCKED` | 1865 |
+| `ohne` / banc `nicht gespielt` | 1568 |
+| `ohne` / banc `BLOCKED` | 838 |
+| `ohne` / banc `PASS` | 559 |
+| `ohne` / banc `FAIL` | 185 |
+| **`gruen` / banc `FAIL`** | **171** |
+| `ohne` / banc `ohne Objekt` | 164 |
+| `gruen` / banc `nicht gespielt` | 53 |
+| **`rot` / banc `PASS`** | **38** |
+| `rot` / banc `BLOCKED` | 23 |
+| `rot` / banc `FAIL` | 6 |
+
+Sur les **362** echecs de banc du registre, **171 tombent sur une cellule que le
+CODE declare VERTE.**
+
+### POURQUOI C EST LE CHIFFRE QUI COMPTE, ET PAS LES 38
+
+Ma journee a tranche la doctrine une fois, a mes frais : **un instrument qui LIT
+la source ne bat pas un banc qui EXECUTE la porte.** J ai retire mon correctif
+d idempotence parce que deux bancs mesuraient le contraire de mon critere.
+
+**La meme regle, appliquee a ces 171, en fait 171 CANDIDATS FAUX VERTS** — et un
+faux vert coute un defaut vivant, la ou un faux rouge coute du temps. Les 38
+`rot` / `PASS` que L13 a vus sont l autre cote, le moins cher des deux.
+
+Et les motifs du banc ne sont pas generiques : **ils nomment la question du
+controle lui-meme.** Mesure par controle, avec le motif tel qu il est ecrit :
+
+| controle | cellules | ce que le banc ecrit |
+|---|---|---|
+| ⑧ IDEMPOTENCE | 47 | « le geste rejoue change le monde : … » |
+| ⑦ DOUBLE CLICK | 41 | « deux appels en vol n egalent pas un appel : … » |
+| ⑨ AUDIT | 18 | « aucune entree au journal » / « le motif … n est pas au journal » |
+| ⑤ MISSING REASON | 1 | « sans grund, l ecriture passe » |
+| ④ CLOSED MONTH | 22 | (motif a lire porte par porte) |
+| ⑩ NOTIFICATION | 17 | (idem) |
+| ① GOOD ACTOR | 10 | (idem) |
+| ③ LIVE RIGHT REMOVED | 6 | (idem) |
+| ⑪ RÜCKWEG | 6 | (idem) |
+| ② WRONG ACTOR | 3 | (idem) |
+
+**CENT SEPT de ces cellules portent un motif qui EST la question de leur propre
+controle** (⑧ 47, ⑦ 41, ⑨ 18, ⑤ 1). Pour celles-la, le desaccord n est pas
+interpretable autrement : le code dit « la garde est la », le banc a rejoue le
+geste et **le monde a change**. Les 64 autres demandent la lecture porte par
+porte — un `FAIL` sur ④ ou ⑩ peut venir d un geste tombe pour une autre raison.
+
+### CE QUE CE CHIFFRE EST, ET CE QU IL N EST PAS
+
+**C est un RECENSEMENT DE DESACCORDS, pas 171 defauts confirmes.** Chacun est
+une question a trancher en rejouant SON geste contre le code d aujourd hui, et
+trois issues sont possibles pour chaque : le code a raison et la preuve de banc
+est perimee ; le banc a raison et le vert est faux ; ou le geste echoue pour une
+raison etrangere au controle. **Mon propre `rufKlefWo` de ce matin etait une
+instance de la deuxieme** — c est le seul des 171 que j aie tranche, et il m a
+coute une retractation pour l avoir devine au lieu de le mesurer.
+
+**La provenance est lisible, et c est ce qui rend le recensement utilisable** :
+`herkunft` = lecteur `scripts/v10/lauf4/register-spalten.mjs`, empreinte
+`b196f192`, fenetre du **26.11 au 16.12**, **21 fichiers de banc, 6774 lignes,
+15 Mo lus**. Un `FAIL` peut donc etre vieux ; il n est pas anonyme.
+
+### CE QUE JE NE FAIS PAS, ET CE QUI EST PRET
+
+**Je ne touche a aucune des 171.** Trancher une cellule demande de rejouer son
+geste, et trancher 107 demande un lot. **Ce qui est fait, et qui manquait, c est
+le CHIFFRE et sa decomposition** : la maison savait que les colonnes pouvaient
+se contredire, elle ne savait pas combien de fois ni ou.
+
+**La requete tient en dix lignes** et se rejoue sur n importe quelle tete : lire
+`src/diagnose/gate-sweep.json`, et pour chaque cellule comparer `stand` a
+`banc.stand`. **Elle ne demande ni balayage ni banc** — le registre porte deja
+les trois colonnes. C est la mesure la moins chere de ce rapport et la plus
+grosse.
+
+## L EXEMPTION DE LA SUPPRESSION DURE : SIX ANNONCEES, HUIT MESUREES
+
+Constat de **L07**, et il l a mesure par EXECUTION — il a envoye le second clic
+pour de vrai sur six portes de `fuhrpark`/`fahrgemeinschaft`. **Posee sur
+l accord explicite de Wilfrid**, et il le fallait : c est la seule correction de
+ce lot qui **ABAISSE** un compte de rouges, et c est la direction dont l erreur
+se paie en defaut vivant.
+
+### LA RAISON AU-DESSUS DE LA REGLE, ET ELLE VIENT DE L07 QUI S EST CORRIGE
+
+Ma condition (c) est la forme **mecanique** d une phrase que L07 a ecrite apres
+avoir REJOUE les deux portes que mon diff lui opposait. Il avait soutenu que
+`mitfahrtAbsagen` et `empfangZurueckziehen` etaient correctement `D4` « parce
+qu elles ecrivent dans une table clef par `wer` » ; il l a retire avec sa
+mesure, et sa mesure signe mes huit cellules :
+
+```
+mitfahrtAbsagen       1er clic  {"m2":{"ts":"…43.418Z","grund":"malade"}}
+                      2e clic   ACCEPTE -> {"m2":{"ts":"…43.432Z","grund":"deuxieme fois"}}
+empfangZurueckziehen  2e clic   REFUSE — « Fuer diese Person liegt keine Zusage vor. »
+```
+
+Ses mots, qu il faut lire **avant** mes trois conditions : « **La FORME DU
+MAGASIN etait bien idempotente. L ACTE ne l etait pas. J ai lu la forme du
+magasin et conclu sur l acte, SANS REJOUER.** » Et la generalisation :
+
+> **Un magasin peut etre idempotent pendant que l ACTE ne l est pas. Ecraser une
+> clef ressemble a un remplacement DANS LA DONNEE et constitue une
+> RE-DECISION DANS LE MONDE. La question n est pas « le magasin empile-t-il ? »
+> mais LE SECOND CLIC RE-DECIDE-T-IL QUELQUE CHOSE QU UN ACTEUR OU UN LECTEUR
+> VERRA ?**
+
+C est exactement ce que (c) mesure sans le dire : exiger que **ce qui est
+retire soit l objet meme que la garde a teste**, c est demander si le second
+clic re-decide la MEME chose — et non une autre, comme l entree d un membre
+dans un covoiturage dont la garde ne parlait pas.
+
+### Ce que la regle disait, et ce qui etait faux
+
+`zweiterKlickZustand` (JOSAN-V2-004, pose par ce lot le matin) : « une condition
+qui ne teste QUE la presence n a rien mesure du premier clic ». **Vrai d une
+transition de statut. FAUX d une suppression DURE** : quand le premier clic
+RETIRE la piece du magasin, **l absence EST ce qu il a change**, et la garde
+d existence n est pas un substitut affaibli de la garde d etat — **elle EST la
+garde d etat**. Trois des portes rendent meme leur acte (`{ schon: true }`,
+`{ geloescht: false }`) : la regle les accusait de ne pas faire ce qu elles font.
+
+### LES TROIS CONDITIONS, ET CHACUNE VIENT D UNE MESURE
+
+**(a) la garde interroge la piece TROUVEE PAR LA CLEF** — une variable liee par
+une recherche (`const alt = …find(…)`) ou par une lecture de membre
+(`const bisher = (fg.empfangen || {})[wer]`) — **et non un parametre d entree**.
+Sans (a), les trois portes de `zeitbefund` seraient exemptees : leur garde est
+`if (!id) throw`, une validation d appel qui ne dit rien du premier clic.
+
+**(b) le retrait est INCONDITIONNEL** : une ligne qui porte un `else` repose une
+valeur juste a cote (`if (wert == null) delete neu[s]; else neu[s] = wert`), et
+ce n est pas une suppression.
+
+**(c) le retrait porte sur LA PIECE QUE LA GARDE A CHERCHEE.** Cette condition
+manquait a ma premiere pose, et **c est mon propre diff des 7392 cellules qui l
+a trouvee, pas une relecture** : deux portes de `fahrgemeinschaft` passaient au
+vert parce qu elles cherchent la FAHRGEMEINSCHAFT (`if (!fg) throw`) et retirent
+la confirmation d un MEMBRE (`delete empfangen[wer]`) — **deux pieces
+differentes**. Au second clic la fahrgemeinschaft est toujours la, et
+`mitfahrtAbsagen` re-ecrit son absage, son journal **et sa cloche**. La garde
+doit retirer **ce qu elle n a pas trouve**.
+
+### LES HUIT CELLULES, VERIFIEES UNE PAR UNE
+
+| porte | avant | garde citee | le retrait |
+|---|---|---|---|
+| `fuhrparkRepository.versicherungLoeschen` | `rot` D1 | `if (!alt) return { id, schon: true }` | `versicherungen.filter(x => x.id !== id)` |
+| `fuhrparkRepository.fahrzeugDokumentLoeschen` | `rot` D1 | idem | `dokumente.filter(…)` |
+| `fuhrparkRepository.loeschen` | `rot` D1 | `if (!fz) return { id, geloescht: false }` | `fahrzeuge.filter(…)` |
+| `fahrgemeinschaftRepository.loeschen` | `rot` D1 | `if (!f) return false` | `alt.filter(x => x.id !== id)` |
+| `projekteRepository.loeschen` | `rot` D1 | `if (!p) { schonWeg = true; return; }` | `alle.filter(x => x.id !== id)` |
+| `anschlaegeRepository.lesungZuruecknehmen` | `rot` D1 | `if (!wann) throw …` | `delete rest[leserId]` (meme clef) |
+| `koordinationRepository.entscheidungZuruecknehmen` | `rot` D1 | `if (!alt) throw …` | `S.entscheidungen.filter(…)` (meme liste) |
+| `fahrgemeinschaftenRepository.empfangZurueckziehen` | `ohne` D4 | `if (!bisher) throw …` | `delete empfangen[wer]` (meme clef) |
+
+**Verts 4011 -> 4019. Rouges 67 -> 60. `ohne` 3314 -> 3313.** Diff des 7392
+cellules, cellule par cellule : **rien d autre ne bouge**.
+
+**ET LES DEUX VRAIS ROUGES DE L07 RESTENT ROUGES** —
+`fgProblemRepository.geklaert` et `fuhrparkRepository.fahrzeugAnfrageErledigen`,
+tous deux `rot` D1 apres l exemption. **C est le test d une regle d exemption :
+perdre les faux sans perdre les vrais.** Les trois `zeitbefund` restent rouges
+aussi, et `mitfahrtAbsagen` reste `ohne` D4.
+
+### J AVAIS ANNONCE SIX, L INSTRUMENT EN MESURE HUIT
+
+**Et c est la lecon de la journee qui me retombe dessus une fois de plus.** Mon
+balayage preparatoire — fait a la main, avant d ecrire le code — annoncait SIX
+portes. L instrument en bouge HUIT, et les deux de plus sont **dues** :
+
+ · `koordinationRepository.entscheidungZuruecknehmen` : mon motif jetable
+   exigeait le `!==` directement dans les parametres de la flechette, et la
+   ligne ecrit `clean(x.id) !== kennung` ;
+ · `fahrgemeinschaftenRepository.empfangZurueckziehen` : elle etait `ohne` D4,
+   et **mon balayage preparatoire ne regardait que les cellules `rot`.**
+
+**Un chiffre annonce avant que l instrument ne tourne n est pas une mesure, c
+est une estimation** — et je l ai relaye comme un chiffre. Les deux cellules
+sont lues et justes, mais le nombre a change entre l annonce et la pose, et
+c est exactement ce que j ai reproche a trois autres lots aujourd hui.
+
+### LE BANC : 36 -> 37 CLAUSES, ET DEUX MUTATIONS
+
+Trois temoins ecrits dans le banc et passes a `kontrollenVon` : la suppression
+dure (**doit** etre verte), la garde d une piece avec le retrait d une AUTRE
+(**ne doit pas** l etre — c est (c)), et la validation de parametre avec
+effacement conditionnel (**ne doit pas** l etre — (a) et (b)).
+
+| mutation de l instrument | le banc ? |
+|---|---|
+| exemption retiree entierement | **rouge** (4 clauses) |
+| condition (c) retiree (n importe quel retrait suffit) | **rouge** |
+
+## LES 171 DATENT-ELLES ? LA DATE NE DECIDE PAS, LE TEXTE DECIDE
+
+L13 m a propose le 16.10 un partage des 171 **par la date** : 17 vivantes, 155
+perimees, au motif que les temoins du banc ont ete produits pour la derniere
+fois par `b4a4678d8` (15/10 07:01) et que les dates internes des traces
+(`2026-11-26`, `2026-12-16`...) sont un calendrier simule qui ne date rien.
+La seconde moitie de sa remarque est juste et importante. **Le partage qu il
+en tire ne tient pas**, et la raison est arithmetique, pas doctrinale.
+
+### Pourquoi la date ne separe rien ici
+
+J ai demande aux fichiers de temoins leur vraie date — celle du commit qui les
+a produits, pas celle qu ils portent dans leur nom :
+
+| temoin cite par les cellules | produit par | le |
+|---|---|---|
+| `BEWEIS-BANC-2026-11-26.jsonl` | `cd4c3f077` | 15/10 05:52 |
+| `BEWEIS-BANC-2026-12-04.jsonl` | `74fdce5d3` | 15/10 06:25 |
+| `BEWEIS-BANC-2026-12-14.jsonl` | `b4a4678d8` | 15/10 07:01 |
+| `BEWEIS-BANC-2026-12-16.jsonl` | `b4a4678d8` | 15/10 07:01 |
+
+Les quatre messages de commit nomment **le meme socle : `12d5b06e7`**. Les 171
+cellules ne citent donc pas des mesures d ages differents : elles citent **un
+seul rejeu, joue sur un seul arbre**, etale sur soixante-dix minutes d une
+seule matinee. Trier ces temoins par leur date revient a trier par le rang
+d ecriture dans un meme relevé. Il n y a pas de 17 contre 155 a trouver la.
+
+La question qui, elle, decide, est celle-ci : **le texte que le banc a mesure
+a-t-il bouge depuis `12d5b06e7` ?** Si non, le banc et le balayage parlent du
+MEME texte, et le desaccord est a expliquer aujourd hui. Si oui, le `FAIL`
+date d une autre porte et ne peut etre lu ni comme vivant ni comme eteint.
+
+### La mesure, en trois tas
+
+| les 171, contre le socle `12d5b06e7` | |
+|---|---|
+| fichier **byte-identique** au socle | **90** |
+| fichier change, mais **la porte intacte** | **37** |
+| **la porte elle-meme a change** | **43** |
+| indecidable (methode non isolable par mon extracteur) | 1 |
+| **ce qui reste a expliquer (minorant)** | **127** |
+
+### Les 43 : ce n est pas l age, c est la CORRECTION
+
+Les 43 ne sont pas perimees par le temps qui passe. Elles sont perimees
+**parce que quelqu un a repare la porte entre le rejeu et aujourd hui**, et la
+reparation est exactement celle que le controle interroge. Toutes les 43
+tombent sur `DOUBLE CLICK` / `IDEMPOTENCE` (ou sur un `AUDIT` /
+`NOTIFICATION` / `CLOSED MONTH` porte par la meme porte), et tous leurs
+fichiers ont recu `clientRequestId` apres le socle :
+
+| fichier | `clientRequestId` au socle | sur ma tete |
+|---|---|---|
+| `src/modules/fuhrpark/repository.js` | 0 | 28 |
+| `src/modules/verwaltung/repository.js` | 0 | 16 |
+| `src/modules/zeitbefund/repository.js` | 0 | 15 |
+| `src/lib/audit/nichtkonformitaeten.js` | 0 | 9 |
+| `src/modules/anschlaege/repository.js` | 0 | 6 |
+| `src/modules/material/repository.js` | 0 | 5 |
+| `src/modules/statistik/repository.js` | 0 | 5 |
+| `src/modules/lohn/buero.js` | 0 | 4 |
+| `src/modules/bestaetigung/repository.js` | 0 | 4 |
+| `src/modules/koordination/repository.js` | 10 | 15 |
+| `src/modules/notation/repository.js` | 5 | 10 |
+| `src/modules/ln/managementRepository.js` | 1 | 5 |
+| `src/modules/kraftstoff/repository.js` | 21 | 25 |
+
+Leur `FAIL` date de la porte NON corrigee. Elles sont **a remesurer**, et
+l attente raisonnable est qu elles soient eteintes — mais une attente n est
+pas une mesure, et aucune de ces 43 ne doit etre portee comme resolue avant
+le rejeu.
+
+### Ce qui ferme la reserve evidente
+
+Un texte de porte intact ne prouverait rien si la machinerie SOUS la porte
+avait bouge : le refus de droit ne vit pas dans la porte, il vit dans
+`mitWache`. J ai donc regarde :
+
+- `src/lib/torwache.js` : **change** depuis le socle — `838923c4a`, 25 lignes
+  ajoutees, **0 ligne de code** (`+` hors commentaire : 0 ; `-` : 0). La garde
+  est donc, a l execution, identique a celle du rejeu.
+- `src/lib/storage.js`, `src/lib/recht-gedaechtnis.js` : byte-identiques.
+
+### Et la limite, dite avant qu on me la dise
+
+Un texte de porte identique ne prouve pas que TOUT son chemin d execution est
+identique, ni que la fixture du Drehbuch n a pas bouge. **127 est un minorant
+de ce qui reste a expliquer, pas un score.** La seule chose qui tranche les
+171 d un coup est un rejeu du banc sur l arbre d aujourd hui. Le rejeu se
+lance **un jour par processus**, et il ECRIT sous
+`docs/AUTOPILOT/VT2609/LAUF-4/` par defaut :
+
+```
+K2_JOUR=2026-11-28 npx vitest run src/__tests__/lauf4/banc-jourjeu.test.js
+```
+
+`K2_AUS=<dossier>` detourne les temoins ailleurs, et c est la seule forme sous
+laquelle je peux le jouer moi-meme sans rien ecrire dans le depot. Les 171
+citent **19 jours** differents (25 le 28.11, 25 le 03.12, 21 le 26.11, puis la
+queue) : il n y a pas de jour unique qui les tranche.
+
+### Les 171 par controle
+
+| controle | cellules | dont fichier byte-identique au socle |
+|---|---|---|
+| `IDEMPOTENCE` | 47 | 23 |
+| `DOUBLE CLICK` | 41 | 19 |
+| `CLOSED MONTH` | 22 | 13 |
+| `AUDIT` | 18 | 9 |
+| `NOTIFICATION` | 17 | 9 |
+| `GOOD ACTOR` | 10 | 3 |
+| `LIVE RIGHT REMOVED` | 6 | 5 |
+| `RUCKWEG` | 6 | 6 |
+| `WRONG ACTOR` | 3 | 3 |
+| `MISSING REASON` | 1 | 0 |
+
+Les deux premieres lignes sont celles que `clientRequestId` a touchees : c est
+la que vivent 36 des 43 portes corrigees. Les quatre dernieres — droits et
+chemin de retour — n ont presque rien de corrige dessous, et ce sont celles
+qui portent le moins de bruit : **15 cellules de droit ou de retour en
+desaccord sur un texte qui n a pas bouge.** Si quelqu un ne doit regarder que
+dix-neuf cellules demain, ce sont ces quinze, plus les quatre `MISSING
+REASON` / indecidables.
+
+### LE ROUGE QUE PERSONNE N AVAIT VU : MON PROPRE LOT AVAIT REDDI UN BANC DU REJEU
+
+En cherchant a verifier le minorant ci-dessus, j ai lance le banc qui JOUE le
+26.11 (`src/__tests__/lauf4/banc-spielen.test.js`). **Il etait rouge sur ma
+tete, et vert sur `origin/v2-socle`** — mesure faite dans un arbre de travail
+detache sur `76b259d1c`, meme commande, meme `TZ=Europe/Berlin` :
+
+| | `banc-spielen.test.js` |
+|---|---|
+| `origin/v2-socle` (`76b259d1c`) | **164 / 164 verts** |
+| ma tete, avant correction | **1 rouge** sur 164 |
+
+Personne ne l avait vu parce que ce banc ne tourne pas au passage ordinaire :
+il joue un jour entier et prend 88 secondes. **Et la cause est a moi.** Mon
+lot elargit le Gate Sweep ; or le rejeu du lot K2 IMPORTE le Gate Sweep
+(`scripts/v10/lauf4/banc/pruefer.mjs` joue ses controles). Un elargissement de
+l instrument ne s arrete donc pas au registre : il traverse tout ce qui
+CONSOMME l instrument. La lecon, pour les lots qui suivent : **quand on touche
+`gate-sweep.mjs`, le banc du balayage ne suffit pas, il faut jouer le rejeu.**
+
+### Ce que le rouge disait, et pourquoi il etait une BONNE nouvelle
+
+Le banc du rejeu epingle les ecarts de l app mesures le 11.10 (`BEFUNDE`,
+geste par geste, controle par controle) et **rougit le jour ou l un
+disparait** — son en-tete le dit : « il faut alors le retirer de la liste et
+le dire au compte rendu ». C est exactement ce qui est arrive :
+
+| `2026-11-26\|einsatzleiter\|durchfuehrung\|M01` · CLOSED MONTH | |
+|---|---|
+| epingle le 11.10 comme | `FAIL` — « le registre dit M2, la porte exige un motif : c est le registre qui se trompe » |
+| `origin/v2-socle` : la cellule | `ohne` (**M2**), sans citation |
+| ma tete : la cellule | **`gruen`**, et elle cite `repository.js:157` |
+
+La porte n a pas bouge d une ligne : `durchfuehrungRepository.setzen` appelait
+deja `korrekturKontext` (`src/modules/durchfuehrung/repository.js:247`), qui lit
+le verrou du mois (`abschlussRepository.istGeschlossen`, l.157) et passe la
+main a `korrekturPruefen`. **C est le BALAYAGE qui ne savait pas le voir** —
+il ne lisait que les `.js` et declarait la question sans objet faute de
+trouver le verrou. Mon elargissement aux fichiers que l ecran interroge lui a
+rendu la vue. Le constat du 11.10 est donc **ferme**, et ferme par le haut :
+l entree quitte `BEFUNDE` avec sa raison et ses deux mesures ecrites dedans,
+et le compte du jour passe de `{PASS: 11, FAIL: 3}` a `{PASS: 12, FAIL: 2}`.
+
+**Le banc en sort PLUS STRICT, pas plus permissif** : sans l entree, il exige
+desormais `PASS` sur ce geste, donc il rougira le jour ou le registre se
+remettrait a dire M2. Et la somme reste ce qu elle est — une consequence de
+l ensemble verifie geste par geste au-dessus, jamais la mesure : deux gestes
+qui changeraient de couleur en sens contraires laisseraient la somme immobile
+et feraient rougir la boucle, pas le compte.
+
+### Et ce que ce rouge prouve du chapitre precedent
+
+Il prouve, sur un cas, ce que le partage par la date ne pouvait pas voir : le
+rejeu joue sur l arbre d AUJOURD HUI ne rend pas les memes verdicts que celui
+du 15/10. Une cellule a bel et bien change de couleur — et dans le sens du
+progres. **C est l argument pour rejouer, et c est aussi la raison de ne pas
+porter les 127 comme un score.**
+
+### `src/modules/ln/kanalRepository.js` : les « 20 cellules a redater »
+
+Le coordinateur m a demande de redater les 20 cellules de ce fichier en
+rebalayant ce seul fichier. Trois faits, dans l ordre ou ils annulent la
+demande :
+
+1. `git diff 12d5b06e7 HEAD -- src/modules/ln/kanalRepository.js` est **vide**.
+   Le fichier est byte-identique au socle du rejeu : il n y a rien a redater.
+   **ET CETTE PHRASE EST VRAIE DE MA BRANCHE, PAS DE L ARBRE QUI FOND** — la
+   coordination me l a signale, et c est juste. Les blobs, mesures :
+
+   | arbre | `kanalRepository.js` |
+   |---|---|
+   | `12d5b06e7` (socle du rejeu) | `cdb9520dd` |
+   | `origin/v2-socle` | `cdb9520dd` |
+   | **ma tete** | `cdb9520dd` — identique, rien a redater **ici** |
+   | `origin/bugs947/integration` | **`3901d2639`** — le fichier A change la-bas |
+
+   Donc : qui mesure ce fichier sur l arbre d integration doit le remesurer, et
+   ma phrase ne le dispense de rien. **Une adresse sans son arbre, encore — et
+   cette fois c est la mienne.**
+
+   **En revanche, la RAISON qu on m a donnee de ce changement est fausse, et je
+   la corrige au lieu de la relayer** : on me dit « c est L09 qui y a pose la
+   moitie magasin `clientRequestId` ». Mesure : `git show
+   origin/bugs947/integration:src/modules/ln/kanalRepository.js | grep -c
+   clientRequestId` rend **0**. Ce que l integration y a pose est **l inverse
+   d une clef d appelant** : elle RESSERRE la garde du jumeau de 4 secondes en
+   lui ajoutant deux empreintes, celle des pieces jointes
+   (`dateienSchluessel`) et celle des destinataires (`zielSchluessel`), si bien
+   qu un second message avec une autre piece ou un autre destinataire n est
+   plus avale comme un doublon.
+
+   **Et c est pourquoi mon epinglage TIENT sur l arbre fusionne, verifie avant
+   la fusion et non apres** : la ligne qui empile est toujours la-bas
+   (`[...((store && store.messages) || []), msg]`, l.72), et la garde resserree
+   laisse donc PLUS de gestes devenir de vraies ecritures, pas moins. Mon
+   `kanalRepository.senden` ⑧ = `rot` n est pas seulement conserve, il est
+   renforce. Ma clause de banc l epingle par la NATURE, pas par le numero de
+   ligne : c est exactement le cas pour lequel je l avais ecrite comme ca.
+2. Sur ma tete, ce fichier ne porte **pas** 20 cellules contredites mais
+   **une** : `kanalRepository.senden` / `GOOD ACTOR`, banc `FAIL`, motif
+   « refuse au bon acteur (lnb) ». Les 20 sont ses cellules mesurees, tous
+   verdicts confondus.
+3. Surtout : **un rebalayage ne peut rien redater, par construction.** Le
+   balayage lit la SOURCE ; les dates vivent dans les temoins
+   `BEWEIS-BANC-*.jsonl`, et seul un rejeu les reecrit. Rebalayer aurait
+   produit un chiffre neuf et une date vieille, c est-a-dire exactement la
+   faute que ce chapitre corrige.
+
+### LA FUSION AVEC L INTEGRATION : DEUX CONFLITS, ET LEQUEL GAGNE
+
+Mesure du 16.10 contre `origin/bugs947/integration` (`70ae1603e`) :
+`origin/v2-socle` passe **sans conflit** ; l integration en donne **deux**.
+
+**1. `src/diagnose/gate-sweep.json`** — le conflit deja connu, et la
+resolution ne change pas : prendre un cote au hasard, puis **rejouer le
+banc**, qui reecrit le fichier. Ne jamais lancer le producteur sur un
+fichier qui porte encore des marqueurs de conflit : il rend « Tests no
+tests » et on croit a un banc muet.
+
+**2. `src/__tests__/lauf4/banc-spielen.test.js`** — celui-la est neuf, et
+c est une bonne nouvelle : **l integration a ferme LE MEME constat que moi,
+de son cote, et elle en credite ma propre regle.** Son texte dit « CET ECART
+EST FERME PAR L INSTRUMENT (BUGS-947, L15 + L10) : le registre disait M2
+parce que le balayage ne voyait pas `korrekturKontext` ; `monatSoeur` la lui
+montre ». Deux arbres, deux redactions, un seul diagnostic.
+
+**C est SON cote qui gagne a la fusion, et pas le mien.** Elle ferme DEUX
+ecarts la ou j en ferme un, parce qu elle porte en plus la garde de rejeu de
+L12 dans `src/modules/lohn/buero.js` — l egalite de contenu entiere dans la
+minute pour un appelant qui ne frappe aucune clef (100 lignes que ma tete n a
+pas). Les sommes ne sont donc pas en desaccord, elles decrivent deux arbres :
+
+| | `banc-spielen.test.js` ② |
+|---|---|
+| ma tete (sans la garde de L12) | `{PASS: 12, FAIL: 2}` — juste ici |
+| l integration (avec) | `{PASS: 13, FAIL: 1}` — juste la-bas |
+| l arbre fusionne | `{PASS: 13, FAIL: 1}` |
+
+Donc : `git checkout --theirs src/__tests__/lauf4/banc-spielen.test.js`, et
+**verifier en rejouant le banc sur l arbre fusionne** au lieu de le croire.
+Le seul `FAIL` qui doit rester est `schicht-setzen|M03-B01` (le journal muet
+de la pose, AUDIT).
+
+## CINQ FAUX VERTS DE DROIT : LA GARDE NE COUVRAIT PAS CES PORTES
+
+Ce constat n est pas venu d une relecture. Il est venu du rouge du rejeu
+raconte plus haut : en remontant la chaine, j ai relu la cellule qui avait
+bouge, et j ai vu a cote d elle une contradiction que le registre portait
+**a un champ de distance**.
+
+### Le defaut, en deux lignes du registre
+
+```
+materialRepository.uebersicht :
+  ohneGarde: true                 <- la porte n a PAS de garde
+  GOOD ACTOR: gruen               <- ... et le vert cite « wache: torWache("material", { »
+```
+
+`seriellesRepository` et `torWache` portent DEUX listes d exclusion, et mon
+lot les avait deja nommees toutes les deux dans le rapport :
+
+- `ohneWache` (dans `torWache`) : la file garde la methode, le droit non ;
+- `nurLesen` (dans `seriellesRepository`) : la methode sort de la file **ET
+  de la garde**.
+
+L instrument, lui, n en ecartait qu une : `wache` rendait `null` pour une
+methode nommee dans `ohneWache`, et rendait la garde pour une methode nommee
+dans `nurLesen`. Or les trois controles de droit lisent `tor.wache` **en
+premier** et rendent vert sur sa seule declaration. Une porte declaree
+« lecture seule » qui ECRIT recevait donc trois verts de droit sur une garde
+qui ne la couvre pas.
+
+**Et ce n est pas une regex trop courte.** La declaration qui tranche etait
+deja lue, deux champs plus haut, par `ohneGarde`. Il manquait que le verdict
+en DECOULE. C est mot pour mot la consigne de la maison : deriver le verdict
+du comportement, pas mieux chiffrer la regex.
+
+### Les deux portes, et ce qu elles ecrivent vraiment
+
+| porte | declaree | ce qu elle ecrit |
+|---|---|---|
+| `materialRepository.uebersicht` | `nurLesen: ["uebersicht"]` (repository.js:2343) | `kv.uebersicht` fait `await sSet(MATERIAL_KEY, neu)` quand le fond des stammdaten a bouge (l.216) |
+| `chatRepository.abteilungPosteingang` | `nurLesen: [... , "abteilungPosteingang"]` (repository.js:1141) | `chatIndexEintragen(konvId)` repare l index **et l ecrit** |
+
+Les deux ecrivent dans `app_state` sans qu aucun droit soit demande — ni au
+navigateur, ni a la base. C est le meme defaut que mon rapport nomme plus
+haut sous « une ecriture que la porte ne juge pas » : ici l instrument le
+MESURE au lieu de le couvrir d un vert.
+
+### La mesure, cellule par cellule sur les 7392
+
+J avais annonce SIX cellules avant de lancer l instrument. Il en a mesure
+**CINQ**. Un chiffre annonce avant que l instrument ne tourne est une
+estimation, et c est la deuxieme fois aujourd hui que je l ecris :
+
+| cellule | avant | apres |
+|---|---|---|
+| `materialRepository.uebersicht` · GOOD ACTOR | `gruen` | **`rot` (A1)** |
+| `materialRepository.uebersicht` · WRONG ACTOR | `gruen` | **`rot` (W1)** |
+| `materialRepository.uebersicht` · LIVE RIGHT REMOVED | `gruen` | `ohne` (V1) |
+| `chatRepository.abteilungPosteingang` · WRONG ACTOR | `gruen` | **`rot` (W1)** |
+| `chatRepository.abteilungPosteingang` · LIVE RIGHT REMOVED | `gruen` | `ohne` (V1) |
+
+| | avant | apres |
+|---|---|---|
+| `gruen` | 4019 | **4014** |
+| `rot` | 60 | **63** |
+| `ohne` | 3313 | **3315** |
+| portes | 672 | 672 |
+
+**La sixieme a TENU, et c est elle qui prouve que la regle ne rougit pas en
+bloc** : `chatRepository.abteilungPosteingang` · GOOD ACTOR reste vert, parce
+qu il recoit `drole` dans sa signature — la porte sait qui agit meme sans la
+garde. Et les **38 autres** verts de droit portes par les 26 portes marquees
+`ohneGarde` ne bougent pas non plus : leur preuve n est pas la garde mais un
+predicat DANS leur corps (`darfDateien(drole)`, `planRechtFehler`,
+`wache("korrekturAnfordern")`). Un elargissement qui aurait simplement
+rougi tout `ohneGarde` aurait rougi **38 fois a tort**.
+
+**Aucune tolerance, expres.** `duldung` (W0 / W2) ne s ouvre que pour
+`ohneWache`, la liste qui dit « la file garde, le droit non ». `nurLesen` dit
+autre chose : « cette methode ne doit rien ecrire ». Quand elle ecrit, la
+declaration est FAUSSE, et tolerer le vert cacherait exactement ce qu on
+cherche.
+
+### Le banc : 38 clauses, un INVARIANT et non une liste
+
+La clause neuve n epingle pas deux portes par leur nom : elle enonce la regle
+comme un invariant du registre — **aucune cellule de droit verte, sur une
+porte marquee `ohneGarde`, ne cite la declaration d une garde**. Une porte qui
+arriverait demain avec la meme forme la fait rougir sans qu on la nomme. Et
+parce qu une clause qui ne mesure rien ne prouve rien, elle verifie aussi
+qu elle a de quoi mordre : au moins une porte `ohneGarde` existe (26), et au
+moins un vert de droit y subsiste sur son corps (38).
+
+| mutation de l instrument | le banc ? |
+|---|---|
+| la ligne `nurLesen` retiree de `wache` | **rouge**, et sur cette seule clause (37 / 38) |
+
+Les trois controles declarent leur changement de regle dans `REGEL_GEAENDERT`
+avec le mot `nurLesenGarde`, present dans l empreinte du moteur : sans ce
+lien, une ligne de banc suffirait a excuser n importe quelle perte de vert.
+
+## DIX CLAUSES ROUGES QUE MON ELARGISSEMENT A OUVERTES, ET QUE JE NE FERME PAS
+
+C est le point ou je m arrete et ou je l ecris, comme la consigne l exige.
+**Aucun seuil n a ete touche, aucune clause n a ete affaiblie ni mise de
+cote.** Ce qui suit est la mesure, et le partage de ce qui est a qui.
+
+### La mesure, des deux cotes
+
+| `npx vitest run src/__tests__/lauf4 src/__tests__/gate-sweep.test.js` | rouges |
+|---|---|
+| `origin/v2-socle` (`76b259d1c`) | **1** |
+| ma tete | **11** |
+
+Le seul rouge du socle est `ecran-p5.test.js` ⑤ — il attend `App.jsx:5536` et
+la cloche se lit `App.jsx:5542`. **Il n est pas a moi** : il est rouge sur le
+socle avec le meme arbre et la meme commande, et c est un numero de ligne
+epingle qui a derive. Il reste dix.
+
+### Et ces dix ne datent pas d aujourd hui
+
+Verifie avant et apres le changement de ce chapitre precedent : **le compte
+ne bouge pas**, les memes dix clauses rougissent. Elles sont arrivees avec
+l elargissement du lot **deja pousse** (`jsxGesehen`, `fassadeSchreibt`,
+`monatSoeur`, `appuiOhneFenster`), et personne ne les avait vues parce que
+ces bancs ne tournent pas au passage ordinaire : le jeu d un jour coute 88
+secondes, le jeu complet cinq minutes.
+
+### Ce que chacune dit, et a qui elle est
+
+| clause | n | ce qu elle dit | regenerable ? |
+|---|---|---|---|
+| `kontrollen.test.js` ① | 1 | les fichiers de jour ne sont plus ce que le generateur rend | **oui**, par son outil |
+| `kontrollen.test.js` ③ | 1 | 14 couples porte/controle n ont plus d essai | **non** : il manque des FAITS |
+| `konversion-1-7.test.js` ⑦ | 1 | 73 gestes du lot `v3` declarent un controle qui n est plus vert | **non** : le lot `v3` n est pas ecrit par cet outil |
+| `konversion-8-14.test.js` ② | 7 | les fichiers de jour 8 a 14, meme cause | **non**, meme raison |
+
+**La premiere se ferme en une commande** — et j ai verifie qu elle se ferme,
+puis j ai REVERTE :
+
+```
+node scripts/v10/lauf4/kontrollen.mjs           # 15 fichiers reecrits
+node scripts/v10/lauf4/kontrollen.mjs --pruefen # « 15 fichier(s) a regenerer » aujourd hui
+```
+
+Je ne la livre pas, et voici pourquoi : la regeneration touche **15 fichiers
+generes que tous les lots relisent**, et elle ne rend pas l arbre vert — elle
+echange le rouge ① contre le rouge ⑤ de `kontrollen.test.js` (le mauvais
+acteur et le droit retire des essais neufs). Livrer une reecriture de 1617
+lignes qui laisse autant de rouges serait du bruit pour les autres lots, pas
+un progres. L outil **dit** la staleness en une seconde ; c est un signal
+fidele, et il appartient a qui tient ce lot de le lever dans le meme
+mouvement que les FAITS ci-dessous.
+
+### Les FAITS qui manquent, nommes
+
+Apres regeneration, 14 couples restent sans essai :
+
+| couple | pourquoi |
+|---|---|
+| `materialRepository.uebersicht` × **les onze controles** | la porte vient d ENTRER dans la population des portes d ecriture (`fassadeSchreibt`, 513 -> 514). Le generateur n a pas sa fiche de FAITS : ni objet, ni acteur, ni phrase de refus — et pour cause, **elle n a pas de garde** |
+| `chatRepository.abteilungPosteingang` · LIVE RIGHT REMOVED | la cellule est passee a `ohne` (V1) : le generateur n y place plus d essai |
+| `durchfuehrungRepository.setzen` · CLOSED MONTH | la cellule est passee de `ohne` (M2) a `gruen` : l essai « sans objet » n a plus lieu d etre, le vrai essai reste a ecrire |
+| `kontrolleRepository.setzen` · CLOSED MONTH | idem |
+
+**Et la question de fond n est pas la mienne a trancher** : comment la
+campagne essaie-t-elle une porte qui ECRIT sans qu aucun droit soit demande ?
+Les onze controles parlent tous du droit et du refus ; une porte sans garde
+n a pas de refus a produire. Deux reponses sont defendables — lui donner une
+garde (c est corriger l app), ou donner au generateur une forme d essai pour
+« ecrit sans garde » (c est corriger la campagne) — et c est une decision de
+Wilfrid, pas un trou que je comble en remplissant une table de FAITS.
+
+### Ce qui est deja ferme de mon cote
+
+- `gate-sweep.test.js` : **38 / 38**, et deux mutations verifiees.
+- `banc-spielen.test.js` : **164 / 164**, apres fermeture du constat `durchfuehrung|M01` par le haut.
+- Le registre : **regenere par son banc seul**, jamais a la main.
+
+## « DONNE-LEUR UNE GARDE » : LES VINGT-SIX, ET POURQUOI DEUX SEULEMENT SONT SANS DISCUSSION
+
+La reponse a ma question est arrivee par la coordination, qui relaie la
+fenetre, qui relaie Wilfrid : **« Oui, donne-leur une garde : une porte qui
+ecrit demande un droit. »** C est « corriger l application », pas l instrument.
+
+**Je l enregistre avec sa chaine : DEUX RELAIS entre lui et moi**, et ce n est
+donc pas Wilfrid me parlant. La coordination le dit elle-meme et me laisse le
+choix de demander le mot directement. Je ne le demande pas, pour une raison
+precise : **rien n est a poser avant le train 2**, et ce chapitre n est pas une
+pose. Il ne fait que ce que personne ne m a demande et que mon instrument sait
+faire seul : **dire combien de portes sont concernees, et lesquelles ne le sont
+pas.** Si la conception devait devenir une pose, elle se redemande.
+
+### D abord, mon propre chiffre etait vieux
+
+J ai relaye deux fois « vingt-trois methodes sur onze cles de `app_state` ».
+**Remesure, en fin de journee : VINGT-SIX methodes sur DOUZE cles.** Le chiffre
+dormait dans un commentaire de `gate-sweep.mjs` depuis le debut du lot, il a
+vieilli avec les elargissements, et **personne ne l a remesure — moi le
+premier, qui l ai pourtant cite.** Le commentaire porte maintenant sa date.
+C est la meme regle que ce matin, appliquee a moi : un chiffre qu on cite sans
+le refaire est une estimation qui se deguise en mesure.
+
+### Et les vingt-six ne sont PAS une seule population
+
+C est le point qui change la conception. Le partage se lit dans le verdict
+`WRONG ACTOR` de chaque porte — autrement dit dans la question « un droit
+est-il demande ici ? », a laquelle mon instrument a deja repondu :
+
+| famille | n | ce que ca veut dire | une garde d acteur ? |
+|---|---|---|---|
+| `WRONG ACTOR` **vert** | **7** | le droit est **deja demande dans leur propre corps** (`darfDateien(drole)`, `planRechtFehler`, `wache("korrekturAnfordern")`, `darfBerichteLesen`) | **non : rien a faire** |
+| `ohne` **W0** | **9** | « cascade : cette porte est appelee par une autre porte qui a DEJA verifie le droit — l appel est VERIFIE, pas affirme » | **non : la casser** |
+| `ohne` **W2** | **5** | « porte systeme ou cascade nommee (migration, valeurs par defaut, storno) : elle suit une decision prise et verifiee ailleurs » | **non, sauf a juger cette tolerance fausse** |
+| `ohne` **W3** / **W4** | **3** | une FESTSTELLUNG (`geoeffnet`, `heruntergeladen`) et un droit qui suit une TATSACHE du document | **non : « refuser de constater, c est faire taire le dossier sur ce qui a eu lieu »** |
+| **`rot` W1** | **2** | **aucun droit demande, aucune tolerance** | **OUI, et sans discussion** |
+
+Les deux de la derniere ligne sont exactement celles que `nurLesenGarde` vient
+de rougir : **`materialRepository.uebersicht`** et
+**`chatRepository.abteilungPosteingang`**. Elles ecrivent, personne ne demande
+leur droit, et aucune tolerance de la maison ne les couvre.
+
+**Donc « vingt-trois portes a corriger » n etait pas le travail.** Le travail
+sans discussion est **DEUX**. Les quatorze de `W0`/`W2` demandent une decision
+AVANT un correctif, et ce n est pas la meme question : leur droit est demande
+**chez l appelant**, et la tolerance de la maison le dit depuis longtemps.
+Poser une garde d acteur sur `fuhrparkRepository.mitarbeiterEntfernt` ne
+protegerait rien — elle est appelee par la cascade de l Austritt, qui a deja
+juge — et **fermerait la cascade**. Les trois de `W3`/`W4` sont le cas ou la
+garde serait un defaut : un dossier doit pouvoir enregistrer qu une vue a ete
+ouverte, meme par qui n a rien le droit de decider.
+
+### Ce que je propose, et ce que je ne propose pas
+
+**Les deux `W1`, au train 2** : elles ecrivent dans `state:material` et dans
+l index du chat, et leur ecriture est une REPARATION (le fond des stammdaten
+recopie, l index du fil reinscrit), pas une decision d acteur. Deux formes sont
+possibles et je ne choisis pas a la place de qui posera :
+
+1. **sortir l ecriture de la lecture** — la reparation devient sa propre porte,
+   gardee, appelee par qui a le droit ; la lecture redevient une lecture, et le
+   `nurLesen` qu elle declare redevient vrai. C est la forme qui rend les cinq
+   cellules vertes **pour la bonne raison**.
+2. **garder la porte** (`torWache`), en acceptant qu une lecture puisse etre
+   refusee a qui n a pas le droit d ECRIRE — ce qui est un changement de
+   comportement d ecran, pas une garde de plus.
+
+**Je recommande la premiere**, et la raison est celle du lot : une lecture
+refusee ne leve pas, elle rend zero ligne, donc la seconde forme **vide un
+ecran en silence** le jour ou le droit manque. La premiere ne peut pas faire ca.
+
+**Les quatorze de `W0`/`W2` : une question, pas un correctif.** La tolerance
+`W0` de la maison affirme que l appelant a verifie — et elle le **mesure**
+(`rufer` : un autre fichier de CODE joue cette porte, jamais un ecran). La
+question a poser n est donc pas « leur donner une garde ? » mais : **chaque
+appelant de ces quatorze est-il lui-meme garde ?** Ca, mon instrument peut le
+mesurer, et c est un travail de train 2 que je peux prendre si on me le
+demande.
+
+### Ce qui ne bouge pas, et c est voulu
+
+**L instrument ne change pas.** Les trois controles de droit continueront de
+dire ce qu ils disent tant qu une garde n est pas posee : deux rouges `W1`, des
+tolerances nommees ailleurs. **Mon registre mesurera donc l avancement
+lui-meme, porte par porte, et personne n aura a me croire sur parole.** C est
+la seule chose que je demande a un instrument au moment ou une decision de
+produit est prise sur sa mesure.
+
 ## Les commits
+
+Les commits de FOND. Une correction qui ne fait que rectifier un numero dans
+ce tableau n y figure pas : un tableau qui court apres son propre numero de
+commit ne peut jamais se fermer.
 
 | | |
 |---|---|
@@ -1091,7 +2278,15 @@ chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
 | `b4d5a3747` | Mon plancher etait juste par coincidence : deux populations differentes donnaient le meme nombre |
 | `2639e06be` | Mon 4042 n etait pas faux : la population bouge avec l arbre, et mon rapport enregistrait une faute qui n a pas eu lieu |
 | `51bf918e3` | Les deux bancs epinglaient le NOM DU FICHIER de la derniere definition : ils nomment maintenant ce qu elle garde |
-| _ce commit-ci_ | La verification de `state:lohnkosten` entre dans le rapport que Wilfrid lit avant de jouer les migrations |
+| `6a282ff59` | La verification de `state:lohnkosten` entre dans le rapport que Wilfrid lit avant de jouer les migrations |
+| `cb9ef74a6` | Un correctif d idempotence pose, puis **retire** : voir les deux lignes suivantes |
+| `199e01bc5` | Je retire mon correctif : deux bancs qui FONT TOURNER la porte mesurent le contraire de mon critere |
+| `1eb4bb1a5` | Un empilement ecrit `[...(x || [])]` n est plus invisible : deux portes cessent de se declarer remplacantes |
+| `1dc9b3fef` | Un registre ABSENT se lisait « aucune regression » : la comparaison devient audible |
+| `9c9410b6b` | Le recensement que personne n avait fait : 171 verts que le banc contredit |
+| `ab10cd6ce` | Une garde d existence devant une suppression DURE est bien une garde de second clic : huit cellules, pas six |
+| `957749152` | La date ne datait rien : les 171 se partagent par le TEXTE, et un constat du rejeu se ferme |
+| `13db180d3` | Un vert de droit ne se fonde plus sur une garde dont la porte est exclue : cinq faux verts |
 
 ```
 git push -u origin bugs947/l15-gardes-droits
