@@ -34,6 +34,11 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
+// BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
+// `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
+// porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
+// lieu de couper une chaine ISO UTC.
+import { berlinTag } from "../../lib/dates.js";
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
@@ -157,8 +162,24 @@ function materialRechtFehler(rolle, schreibRechte) {
   return darfSchreiben("material", clean(rolle), schreibRechte) ? null
     : "Nur die Materialverwaltung darf eine Buchung korrigieren";
 }
+/** BUGS-947 · R1-12 — LE MOIS SE LIT A BERLIN, JAMAIS PAR UN `slice` SUR UTC.
+ *
+ *  Une Ausgabe saisie le 1er a 00:30 a Berlin porte le `ts` UTC
+ *  `2026-09-30T22:30Z` : `slice(0,7)` rendait « 2026-09 » et interrogeait le
+ *  verrou du MAUVAIS mois. Septembre clos refusait une ecriture d'octobre ;
+ *  octobre clos la laissait passer. Les deux sens sont faux.
+ *
+ *  Un JOUR NU (« 2026-10-01 », la forme de `schicht.tag`) est deja un jour de
+ *  Berlin : il garde son mois tel quel. Un instant est converti. */
+function monatVonBerlin(datum) {
+  const s = String(datum == null ? "" : datum).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s.slice(0, 7);
+  if (/^\d{4}-\d{2}$/.test(s)) return s;
+  const tag = berlinTag(s);
+  return tag ? tag.slice(0, 7) : s.slice(0, 7);
+}
 async function monatSperrePruefen(datum, was) {
-  const m = String(datum || "").slice(0, 7);
+  const m = monatVonBerlin(datum);
   if (!/^\d{4}-\d{2}$/.test(m)) return;
   let geschlossen;
   try { geschlossen = await abschlussRepository.istGeschlossen(m); }
@@ -682,6 +703,23 @@ const kv = {
     // prochain demarrage de le recreer. L'ecran nomme deja tout ce qui
     // disparait ; il manquait le mot qui dit POURQUOI on l'a voulu.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+    // BUGS-947 · R1-14 — UN MOIS CLOS NE SE REECRIT PAS PAR UNE SUPPRESSION.
+    //
+    // Cette cascade emporte TOUS les mouvements de l'article et toutes ses
+    // Rueckgaben. Les mouvements portent de l'argent : les retirer change la
+    // valeur du stock et les chiffres d'un mois DEJA PAYE, et la porte le
+    // faisait sans un mot — du materiel et des couts disparaissaient d'un
+    // bilan clos. Les autres portes de correction de ce fichier demandent
+    // toutes `monatSperrePruefen` ; celle-ci, la plus large, ne le demandait
+    // pas. Elle le demande pour CHAQUE mois touche, et elle REFUSE : une
+    // suppression qui touche un mois clos ne se fait pas en silence.
+    const betroffen = [...new Set([
+      ...(S.bewegungen || []).filter((b) => b && b.artikelId === id)
+        .map((b) => monatVonBerlin(b.ts)),
+      ...(S.rueckgaben || []).filter((r) => r && r.artikelId === id)
+        .map((r) => monatVonBerlin(r.ts)),
+    ].filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort();
+    for (const m of betroffen) await monatSperrePruefen(m, "Artikel löschen");
     const tomb = (alt && alt.stammdatum) || String(id).startsWith("std-")
       ? [...(S.geloeschteStammdaten || []), id] : (S.geloeschteStammdaten || []);
     const mit = S.bewegungen.filter((b) => b.artikelId === id).length;

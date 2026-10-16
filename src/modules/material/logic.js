@@ -905,7 +905,14 @@ export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new 
   const stand = artikelStand(artikel, bewegungen);
   const bs = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(futur.baustelle));
   const geplant = mengeZahl(futur.menge) || 0;
-  return { ...futur, menge: Math.max(0, Math.round((geplant - (bs ? stand.jeBaustelle[bs] : 0)) * 100) / 100) || geplant };
+  // BUGS-947 · S176-1 — ZERO RESTANT N'EST PAS « RIEN DE CALCULE ».
+  // Le repli `|| geplant` jouait sur la valeur 0 : les 8 pieces planifiees
+  // etaient DEJA dehors sur ce chantier, le reste valait 0, et le formulaire
+  // QR reproposait 8 — une seconde sortie entiere, en silence. Le repli ne
+  // sert plus que quand la Baustelle ne porte rien du tout.
+  return { ...futur, menge: bs
+    ? Math.max(0, Math.round((geplant - stand.jeBaustelle[bs]) * 100) / 100)
+    : geplant };
 }
 
 /** État courant d'un article d'après ses bewegungen : combien au Lager, dehors,

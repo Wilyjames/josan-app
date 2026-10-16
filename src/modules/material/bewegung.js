@@ -352,9 +352,16 @@ export function bewegungenLesen(liste) {
 export function ereignisSchluessel(b) {
   if (!b) return null;
   if (b.ereignisId) return "e:" + norm(b.ereignisId);
+  // BUGS-947 · S169-1 — LE STORNO FAIT PARTIE DE L'EMPREINTE.
+  // Mesure : une Ausgabe stornierte puis RESAISIE a l'identique (meme article,
+  // meme Schicht, meme quantite, meme acteur) portait la MEME empreinte que la
+  // ligne annulee. L'entdoublement gardait la PREMIERE — la stornierte —, et
+  // `schichtBilanz` passe les lignes `storniert` : la saisie valide
+  // disparaissait du bilan sans un mot, la forme materielle du n°450. Deux
+  // faits opposes ne sont pas le meme evenement : le drapeau les separe.
   return ["f", b.typ, b.schluessel, b.einheitNr == null ? "" : b.einheitNr,
     schichtSchluessel(b.schicht) || "", b.menge == null ? "" : b.menge,
-    norm(b.einheit), norm(b.akteur)].join("|");
+    norm(b.einheit), norm(b.akteur), b.storniert ? "s" : ""].join("|");
 }
 
 /**
