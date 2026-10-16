@@ -176,7 +176,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // porte, sinon une ligne lue dans l'entrée elle-même.
   const ficheVonEintrag = (e) => {
     const ids = (e && e.herkunft && e.herkunft.quelleIds) || [];
-    const zeile = dz.alle.find((d) => ids.includes(d.id));
+    // 16.10.2026 · BUGS-947, famille S103-7 — par `alleSichtbar`, jamais par
+    // la liste brute : une fiche est la piece ENTIERE, et ce regard ouvrait
+    // celle d'une Lohnabrechnung ou d'une Krankmeldung a qui n'y a pas droit.
+    const zeile = dz.alleSichtbar.find((d) => ids.includes(d.id));
     details(zeile || { id: ids[0] || e.wurzel, name: e.name, kategorie: e.kategorie,
       datum: e.anzeige ? e.anzeige.datum : null, bezug: e.anzeige ? e.anzeige.bezug : "",
       dateiId: Array.isArray(e.dateien) && e.dateien[0] ? e.dateien[0].dateiId : null });
@@ -221,7 +224,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     return () => clearTimeout(t);
   }, [zielWartet]);
   if (zielWartet && !dz.laedt) {
-    const zeile = dz.alle.find((d) => empreinte(String(d.id)) === zielWartet);
+    // 16.10.2026 · BUGS-947, famille S103-7 — MEME GARDE ICI, et elle compte
+    // double : ce chemin rouvre une fiche depuis L'ADRESSE (clause 407), donc
+    // depuis un lien qu'un collegue a pu transmettre. Sans le voile, le lien
+    // d'une piece de paie ouvrait cette piece a n'importe quel profil.
+    const zeile = dz.alleSichtbar.find((d) => empreinte(String(d.id)) === zielWartet);
     if (zeile) { setZielWartet(null); setAnsicht({ dok: zeile, datei: null }); }
     else if (zielAbgelaufen === zielWartet) { setZielWartet(null); setZielFehltNr((n) => n + 1); }
   }
@@ -559,11 +566,16 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           {!dz.laedt && !zeilen.length &&
             <div className="empty vw-leer">
               <span className="empty-ic">🗄</span>
-              {!dz.alle.length ? tt("Noch keine Dokumente vorhanden.")
+              {/* 16.10.2026 · BUGS-947, famille S103-7 — le COMPTE aussi passe
+                  par le voile. « Ganzes Haus » ouvre `nurSichtbareKategorien`
+                  (n°468) : annoncer `alle.length` promettait des pieces de
+                  paie et de sante que le clic ne rendait pas, et ce seul
+                  chiffre disait deja qu'elles existent. */}
+              {!dz.alleSichtbar.length ? tt("Noch keine Dokumente vorhanden.")
                 : !dz.meine.length ? (
                   <>{tt("In deinem Bereich liegt nichts.")}{" "}
                     <button className="btn-ghost sm" onClick={() => dz.setNurMeine(false)}>
-                      🗄 {tt("Ganzes Haus zeigen")} ({dz.alle.length})</button></>
+                      🗄 {tt("Ganzes Haus zeigen")} ({dz.alleSichtbar.length})</button></>
                 ) : tt("Kein Dokument passt zur Suche.")}</div>}
 
           {/* 04.09.2026 (ronde responsive) — SEPT COLONNES NE TIENNENT PAS

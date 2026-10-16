@@ -135,6 +135,15 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
   const meineAktive = useMemo(
     () => (nurMeine ? nurMeineKategorien(aktive, drole) : nurSichtbareKategorien(aktive, drole)),
     [aktive, nurMeine, drole]);
+  // 16.10.2026 · BUGS-947, famille S103-7 — CE QUE CE PROFIL A LE DROIT DE
+  // VOIR, sans egard pour le bouton « Mein Bereich / Ganzes Haus ». `meine`
+  // melange deux questions : le DOMAINE (un reglage d'ecran) et le DROIT (le
+  // voile de n°468). Les lecteurs qui cherchent UNE piece par son identifiant
+  // — la fiche rouverte par son adresse, le regard qui renvoie a sa ligne — ou
+  // qui AFFICHENT UN COMPTE n'ont que faire du domaine : ils ont besoin du
+  // droit, et rien d'autre. Ils lisaient `alle`, la liste brute, et tombaient
+  // donc du mauvais cote du voile.
+  const alleSichtbar = useMemo(() => nurSichtbareKategorien(alle, drole), [alle, drole]);
   const zahlen = useMemo(() => bearbBilanz(meineAktive), [meineAktive]);
   const imPapierkorb = useMemo(
     () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }).length,
@@ -164,7 +173,7 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {})
 
   return {
     laedt: einstQ.isLoading || quellenQ.isLoading,
-    alle, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
+    alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,
     // 03.09.2026 — K-1725 : l'écran connaît déjà son profil (`drole`), il le
