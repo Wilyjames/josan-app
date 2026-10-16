@@ -1011,3 +1011,79 @@ déjà écrit en tête de ce rapport — **`npm run lint` est rouge sur la base*
 3 avertissements à ma mesure, dont une part dans `src/__tests__/lauf4/`, qui n'appartient à
 aucun lot). Les trois qui étaient miennes sont corrigées. Sur mes propres dossiers,
 `npx eslint` rend **zéro**.
+
+---
+
+## ⑱ ORDRE AVANT MIDI — LA GARDE DE REJEU DE `abrechnungSetzen` (deux clics, deux lignes de paie)
+
+Ordre reçu de la fenêtre de bureau le 16.10 : le `rot` D1 que L15 publie sur
+`zeitbefundRepository.abrechnungSetzen` est **un vrai défaut de paie**, le fichier est dans
+le périmètre de ce lot (`src/modules/zeitbefund/**`), la garde de rejeu est donc à moi, avec
+son banc, avant midi. **Posée.**
+
+### Le défaut, et pourquoi il coûte de l'argent
+
+Mesure de L15 au Gate Sweep ⑦, relue ici : la porte empile `korrekturen` avec un
+`id: rid()` **frappé à l'écriture** et ne compare rien entre sa relecture (`:784`) et son
+écriture (`:796`). Un envoi rejoué — la file hors-ligne qui repart à la reconnexion, un
+second clic qui passe sous `laeuft`, une recette qui se relance — écrivait donc une
+**seconde ligne de décompte** : identifiant neuf, `version` incrémenté, seconde cloche aux
+trois regards de la clause 222, et **deux écarts en euros au lieu d'un**. Sur la paie.
+
+### Ce qui rend le relevé indiscutable : l'asymétrie dans le même module
+
+Le remède n'est pas une invention, c'est **l'idiome de ce magasin**, et
+`abrechnungSetzen` en était **la seule porte privée** :
+
+| porte | la clef de l'envoi | l'écran la frappe |
+|---|---|---|
+| `melden` | `repository.js:529` | `Zeiterfassung.jsx:399` |
+| `korrigieren` | `:640` | (ses appelants) |
+| `abrechnungNachtragen` | `:933` | `Zeiterfassung.jsx:423` |
+| **`abrechnungSetzen`** | **absente** | **absente** |
+
+Et c'est le Nachtrag — le geste d'**après** la clôture, plus rare — qui était protégé,
+tandis que le décompte ordinaire, celui qui commande la paie tous les jours, ne l'était pas.
+
+### Ce qui est écrit
+
+`src/modules/zeitbefund/repository.js` — la signature accepte `clientRequestId`, la garde
+est posée **après** toutes les gardes de la maison (profil, motif, mois clos) et la clef se
+range **dans l'entrée**, sans quoi la relecture ne la reverrait jamais. Même forme, au mot,
+que ses trois voisines. `src/modules/zeitbefund/components/Zeiterfassung.jsx` — `abrechnen`
+frappe `neuerRuf()`, comme `nachtragen` quatre lignes plus haut.
+
+**Sans clef, le comportement est exactement celui d'hier** : un appelant qui n'en envoie pas
+n'est pas puni, et la garde ne transforme jamais un geste refusé en geste accepté.
+
+### La mesure
+
+`src/__tests__/bugs947/l09/abrechnungSetzen-rejeu.test.js`, sept tests qui exigent les deux
+sens : même clef rejouée → **une** ligne et l'entrée déjà écrite rendue ; deux clefs
+différentes → **deux** lignes (deux décomptes délibérés restent deux écritures) ; aucune
+clef → le comportement d'hier ; la clef rangée dans l'entrée ; et deux refus qu'une clef ne
+doit pas ouvrir (mois clos, profil sans droit de paie).
+
+**Avec la correction : 7/7**, et 7/7 aussi sous `TZ=UTC` et `TZ=Pacific/Auckland`.
+**Sans : 3 rouges** — le défaut lui-même, la clef non rangée, l'écran qui ne la frappe pas —
+et **4 verts**, c'est-à-dire que les comportements qui ne devaient PAS changer n'ont pas
+changé. Les bancs voisins de la paie restent verts : **143/143**
+(`e4-der-lohnmanager-rechnet-die-stunden-ab`, `e4-kette-vom-befund-bis-zum-lohn`,
+`d-lohn-entscheidungen-40-46`, `S205-S206-S207-zeitbefund`). Lint zéro.
+
+### Un faux négatif de banc, noté parce qu'il peut mordre n'importe qui
+
+La première version de ce banc mesurait un magasin **vide** sur un code correct :
+`ZEITBEFUND_KEY` était importée de `repository.js`, **qui ne la ré-exporte pas**. Un import
+absent vaut `undefined` **en silence**, et `sGet(undefined, {})` rend `{}`. Le banc aurait
+donc pu être déclaré « rouge avant, rouge après » et le défaut jugé inexistant. La clef vit
+dans `logic.js:50`, et le banc le dit maintenant en commentaire. C'est la même famille que
+le piège du nom déjà pris : **rien ne prévient, et la mesure a l'air de fonctionner.**
+
+### Ce qui reste à L15 et n'est pas pris ici
+
+Son remède sur le Gate Sweep — retirer les deux faux verts de ⑦ (`korrekturKontext` pris
+pour un lecteur local, le refus du MOIS CLOS compté pour une garde de SECOND CLIC) et faire
+passer `abrechnungSetzen` ⑦ à `rot` D1 — **est le sien, et elle le pose elle-même après la
+fusion**. Je n'ai touché ni le balayage ni le registre. Ce qui est écrit ici est la garde
+que son verdict réclamait, pas le verdict.

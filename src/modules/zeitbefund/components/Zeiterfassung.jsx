@@ -433,7 +433,10 @@ export default function Zeiterfassung({
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
       satzCentProStunde: satzFuer(saetzeCent, z),
-      akteur, rolle: drole });
+      // 16.10.2026 · BUGS-947 — LA CLEF DE L'ENVOI, comme pour le Nachtrag
+      // juste au-dessus. Sans elle, un envoi rejoue ecrivait une SECONDE
+      // ligne de decompte : deux clics, deux lignes de paie.
+      akteur, rolle: drole, clientRequestId: neuerRuf() });
     sage(tt("Abrechnung eingetragen."));
   });
 

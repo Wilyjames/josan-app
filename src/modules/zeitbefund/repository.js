@@ -745,7 +745,7 @@ const _roh = {
   // ============================================================
   async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
     beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
-    akteur, rolle } = {}) {
+    akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten });
@@ -769,6 +769,41 @@ const _roh = {
     if (kontext && kontext.nachMonatsabschluss)
       throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
 
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 — DEUX CLICS FAISAIENT DEUX LIGNES DE PAIE.
+    //
+    //  Mesure de L15 au Gate Sweep ⑦ : cette porte empile `korrekturen` avec
+    //  un `id: rid()` FRAPPE A L'ECRITURE, et ne compare rien entre sa
+    //  relecture et son ecriture. Un envoi rejoue — la file hors-ligne qui
+    //  repart a la reconnexion, un second clic qui passe sous `laeuft`, une
+    //  recette qui se relance — ecrivait donc une SECONDE ligne de decompte,
+    //  avec un identifiant neuf, un `version` incremente, une seconde cloche
+    //  aux trois regards, et deux ecarts en euros au lieu d'un. Sur la paie.
+    //
+    //  ET ELLE ETAIT LA SEULE DE CE MAGASIN SANS CETTE GARDE. Quatre portes
+    //  voisines portent deja l'idiome (`melden` l.529, `korrigieren` l.640,
+    //  `abrechnungNachtragen` l.933, et le canal l.540) ; l'ecran, lui,
+    //  frappait deja la clef pour le Nachtrag (`Zeiterfassung.jsx` l.423,
+    //  `neuerRuf()`) et pas pour le decompte. La garde manquait a l'endroit
+    //  ou elle valait le plus cher.
+    //
+    //  MEME FORME QUE SES VOISINES, AU MOT : la clef est frappee par
+    //  l'EMETTEUR a chaque geste et voyage dans la charge ; une clef deja vue
+    //  rend l'ecriture DEJA FAITE, sans erreur rendue a l'appelant et sans
+    //  second effet ; deux decomptes DELIBERES restent deux ecritures, parce
+    //  qu'ils portent deux clefs. Et elle passe APRES toutes les gardes
+    //  (profil, motif, mois clos) : elle ne transforme jamais un geste refuse
+    //  en geste accepte. Sans clef, le comportement est EXACTEMENT celui
+    //  d'hier — un appelant qui n'en envoie pas n'est pas puni.
+    // ------------------------------------------------------------
+    const ruf = clean(clientRequestId) || null;
+    if (ruf) {
+      const zAlt = (await sGet(ZEITBEFUND_KEY, {}))[id] || null;
+      const schon = ((zAlt && zAlt.korrekturen) || [])
+        .find((n) => n && n.clientRequestId === ruf);
+      if (schon) return schon;
+    }
+
     const abr = minutenZahl(minuten);
     const vor = minutenZahl(vorschlagMinuten);
     const satz = (typeof satzCentProStunde === "number"
@@ -790,6 +825,7 @@ const _roh = {
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
       version, akteur: clean(akteur) || null, rolle: clean(rolle) || null,
+      clientRequestId: ruf,
       ts: jetztIso(), gesehen: null, gesehenVon: null, zurueckgenommen: null };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
