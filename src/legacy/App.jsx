@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum, inWoche } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { istHM } from "../lib/bugs947/zeit.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum, inWoche } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { istHM } from "../lib/bugs947/zeit.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
@@ -1288,7 +1288,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       setSession({role:"dispo",drole:ein.drole});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
-      if(kontoWelt!==WELT_MA){if(onWeltVerweigert)onWeltVerweigert("kein_dispo");return;} // 14.10 — jamais la Disposition
+      if(kontoWelt!==WELT_MA){routedRef.current=true;if(onWeltVerweigert)onWeltVerweigert("kein_dispo");return;} // 14.10 — jamais la Disposition
       // 05.09.2026 · S26 — MÊME RÈGLE QUE L'ÉCRAN DE REPLI (`maOhneAkte`,
       // plus bas) : une seule copie du choix, dans lib/profil-laden.js.
       // `routedRef` ne se ferme QUE sur une fiche trouvée — le jour où la
@@ -8360,11 +8360,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // La boîte de la maison remplace le confirm() du navigateur — celui-ci
   // disparaît dans une WebView native, et ne peut pas dire CE QU'ON PERD.
   const delSchichtAusfuehren=(bi,d)=>{
-    const b=week.blocks[bi];if(!b)return;
+    const b=week.blocks[bi];if(!b)return false;
     // S99 — la garde est REDITE ici : ce point d'entrée est rappelé par la
     // boîte de confirmation (`loeschFrage.onOk`), donc par un tick différent
     // de celui du clic. Entre les deux, la clôture du mois a pu tomber.
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return false;
     // Un MA confirmé retiré par la suppression du jour doit être prévenu —
     // même trou de synchro que delP/setP (audit 23.07, « Aus Schicht entfernt »).
     // W5 (30.09.2026, clause 241 ①) : la personne EFFECTIVE de chaque ligne,
@@ -11217,9 +11217,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         const nMa=Object.values(maWerte).filter(v=>clean(v)).length;
         if(nMa)setStammdaten({...data.stammdaten,mitarbeiter:liste});
         const bi=Object.keys(bauWerte).filter(k=>clean(bauWerte[k]));
-        if(bi.length)mut(w=>{for(const k of bi)w.blocks[+k].addr=clean(bauWerte[k]);});
+        const biOffen=bi.filter(k=>{const b0=week&&week.blocks[+k];if(!b0)return false;for(let d0=0;d0<7;d0++)if(tagGeplant(b0.days[d0])&&tagGesperrt(d0))return false;return true;});if(biOffen.length)mut(w=>{for(const k of biOffen)w.blocks[+k].addr=clean(bauWerte[k]);});
         setAdrOffen(false);
-        toast(`${nMa} ${tt("Startadressen")} · ${bi.length} ${tt("Baustellen-Adressen")}`,"ok");}}/>}
+        toast(`${nMa} ${tt("Startadressen")} · ${biOffen.length} ${tt("Baustellen-Adressen")}`,"ok");}}/>}
     {saatSichtbar(drole)&&<DispoFalte k="saat" telefon={telefon} titel={tt("🌱 SAAT")}><SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/></DispoFalte>}
@@ -11304,7 +11304,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           wer:drole||"dispo",abIso:isoDay(new Date()),clientRequestId:ruf||null},drole||"dispo")
           .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
             else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[STRATEGIE.BENUTZERDEFINIERT]),"ok");})
-          .catch(err=>console.warn("[barem]",err));}}/>}
+          .catch(err=>{console.warn("[barem]",err);toast(tt("Die Auswahl wurde nicht gespeichert")+": "+((err&&err.message)||String(err)),"err");});}}/>}
     {/* U5.3 · LES TRAJETS DE LA SEMAINE, PAR CHANTIER.
         Le Kasten dit le cout d UNE journee ; celui-ci dit ou part l argent
         des DEPLACEMENTS sur la semaine. `fahrtPosten` nomme chaque poste par
@@ -12064,7 +12064,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       text={loeschFrage.text} details={loeschFrage.details}
       okLabel={tt("OK, Schicht löschen")}
       onAbbrechen={()=>setLoeschFrage(null)}
-      onOk={()=>{const f=loeschFrage;setLoeschFrage(null);delSchichtAusfuehren(f.bi,f.d);
+      onOk={()=>{const f=loeschFrage;setLoeschFrage(null);if(delSchichtAusfuehren(f.bi,f.d)===false)return;
         toast(`🗑 ${tt("Schicht gelöscht")} — ${f.titel}`);}}/>}
     <div className="print-title">{tt("Einsatzplan ·")} {weekLabel(week)} {tt("· Josan-Bahnbetrieb")}</div>
     {/* n°152 : deux personnes du même nom donnaient DEUX options identiques —
@@ -12404,7 +12404,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
       <tr className="totrow2"><td colSpan="4" className="b">{tt("Summe (Hin & Rück)")}</td>
         <td className="r b">{tot.km?tot.km.toFixed(1):"–"}</td>
         <td className="r b">{tot.km?tot.l.toFixed(1):"–"}</td>
-        <td className="r pet">{tot.km?euro(tot.c):"–"}</td></tr></tbody></table></div>
+        <td className="r pet">{tot.c?euro(tot.c):"–"}</td></tr></tbody></table></div>
       {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} {tt("Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).")}</div>}
       </>
       :<Empty>{tt("Kein Auto-Einsatz.")}</Empty>}
@@ -13098,8 +13098,8 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
   // Partagés entre la décision normale et la saisie téléphonique (n°103).
   const urlaubGenehmigtWirkung=(a)=>{
-    const m=maByName(data&&data.stammdaten,a.name);
-    if(!m)return;
+    const m=(a.maId&&(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===a.maId)))||maByName(data&&data.stammdaten,a.name);
+    if(!m){toast(tt("Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht"),"err");return;}
     // ============================================================
     //  03.09.2026 (14 h) — LA LIBÉRATION NE PART PLUS AVANT SA CAUSE.
     //
@@ -13365,7 +13365,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
           :(r?"Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)":"Antrag storniert — Konto NICHT geändert");
       }
     }
-    toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="rueckfrage"?"Rückfrage — wartet auf den Mitarbeiter":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen");
+    toast((status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="rueckfrage"?"Rückfrage — wartet auf den Mitarbeiter":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen")+(status!=="storniert"&&stornoSatz!=="Antrag storniert"?" — "+stornoSatz.replace("Antrag storniert — ",""):""));
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
     if(a)logEreignis({domaene:"antraege",aktion:"antrag_"+status,
@@ -13596,7 +13596,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   const visF=(m)=>vis(m)&&(!fTopic||msgTopic(m)===fTopic);
   const unreadOf=(id)=>msgs.filter(m=>m.maId===id&&m.from==="ma"&&!m.rd&&visF(m)).length;
   const unreadTopic=(t)=>msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)===t).length;
-  const lastOf=(id)=>msgs.filter(x=>x.maId===id&&visF(x)).slice(-1)[0];
+  const lastOf=(id)=>msgs.filter(x=>x.maId===id&&visF(x)).reduce((a,b)=>(!a||String(b.ts)>String(a.ts))?b:a,undefined);
   const list=mas
     .filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))
     .map(m=>({m,u:unreadOf(m.id),last:lastOf(m.id)}))
@@ -13606,8 +13606,8 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   const selMa=mas.find(m=>m.id===sel);
   useEffect(()=>{if(!sel)return;
     if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
-      setMsgs(msgs.map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
-  },[sel,msgs.length]);
+      setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
+  },[sel,msgs]);
   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
   // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
   // notifications centrales quand ils reçoivent les messages ». Le même tort
@@ -13787,7 +13787,7 @@ function LohnView({data,lohn,setLohn,toast}){
       // savait rien. Sa fiche de paie l'attendait sans que personne le lui
       // dise ; il devait penser à aller regarder. Une paie, ça se signale.
       notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",
-        id:"lohn:"+sel+":"+monat,
+        id:"lohn:"+sel+":"+monat+":"+fid,
         titel:tt("Deine Lohnabrechnung ist da"),
         text:`${monthLabel(monat)} — ${pf.name}`,
         ziel:{tab:"profil"}}).catch(e=>console.warn("[lohn] Notif",e));
@@ -13801,7 +13801,7 @@ function LohnView({data,lohn,setLohn,toast}){
     // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
     details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
     setLohn(lohn.filter(x=>x.id!==l.id));await sSet("file:"+l.fileId,null);};
-  const grouped={};lohn.forEach(l=>{(grouped[l.name]=grouped[l.name]||[]).push(l);});
+  const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
@@ -13919,7 +13919,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
     const a=vorher==null||vorher===""?"—":String(vorher);
     const b=nachher==null||nachher===""?"—":String(nachher);
     if(a===b)return;
-    try{logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b});}catch{/* le journal ne bloque jamais une saisie */}};
+    logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b}).catch(e=>console.warn("[lohn] journal",e));};
   const spur=(k,aktion,ref)=>({
     onFocus:e=>{vorherRef.current[k]=e.target.value;},
     onBlur:e=>{const v0=vorherRef.current[k];
@@ -14501,9 +14501,9 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     lnNotify(r,false,motiv);
     lnLog(r,"ln_abgelehnt",motiv);
     toast(tt("Abgelehnt — Uploader informiert"));};
-  const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
+  const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;
     const f=await getFile(r.rec.fileId);
-    if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");
+    if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
     downloadDataUrl(lnName(r.title,r.dd,f.name),f.data);};
   // S06 (KONF2) : on n'annonce que ce qu'on peut envoyer. Une ligne sans
   // Sakra NI équipe nommée (celles que la table montre depuis aujourd'hui,
@@ -14648,7 +14648,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     {seg==="verlauf"&&<Sec n="⟲" t={`LN-VERLAUF — ALLE WOCHEN (${verlauf.length})`}>
       {verlauf.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("Status")}</th><th>{tt("von")}</th><th/></tr></thead>
-        <tbody>{verlauf.sort((a,b)=>b.tag.localeCompare(a.tag)).map((v,i)=>(<tr key={i}>
+        <tbody>{verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag))).map((v,i)=>(<tr key={i}>
           <td className="mono">{v.tag}</td><td>{tt(DAYS_S[v.d])} {v.dd?dateLabel(v.dd):""}</td>
           <td className="b">{v.title}</td><td>{stChip(v.rec)}</td>
           <td className="fns">{v.rec.wer||""}</td>
@@ -14811,22 +14811,22 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
     if(!await frage({titel:tt("LN-Dateien endgültig löschen?"),
       text:`${list.length} ${tt("Datei(en) der Woche")} ${tag}`,
       details:tt("Status & Namen bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
-    const ns={...lnState};
-    for(const x of list){await sSet("file:"+x.rec.fileId,null);
-      ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}
-    setLnState(ns);toast(`Woche ${tag}: Speicher freigegeben`);};
+    const ns={};let fehler=null;
+    try{for(const x of list){await sSet("file:"+x.rec.fileId,null);
+      ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}}catch(e){fehler=e;}
+    setLnState(p=>({...(p||{}),...ns}));if(fehler)toast(tt("Nicht gespeichert")+": "+((fehler&&fehler.message)||String(fehler)),"err");else toast(`Woche ${tag}: Speicher freigegeben`);};
   const freigebenAU=async()=>{if(!auAlt.length)return;
     if(!await frage({titel:tt("AU-Dateien endgültig löschen?"),text:`${auAlt.length} ${tt("Datei(en)")}`,
       details:tt("Anträge & Entscheidungen bleiben.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
-    for(const a of auAlt)await sSet("file:"+a.fileId,null);
-    setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
-    toast(tt("AU-Dateien freigegeben"));};
+    const weg=new Set();let fehlerAU=null;
+    try{for(const a of auAlt){await sSet("file:"+a.fileId,null);weg.add(a.id);}}catch(e){fehlerAU=e;}
+    setAntraege(p=>(p||[]).map(a=>weg.has(a.id)?{...a,fileId:null,freigegeben:true}:a));if(fehlerAU)toast(tt("Nicht gespeichert")+": "+((fehlerAU&&fehlerAU.message)||String(fehlerAU)),"err");else toast(tt("AU-Dateien freigegeben"));};
   const freigebenLohn=async()=>{if(!lohnD.length)return;
     if(!await frage({titel:tt("Lohnabrechnungs-Dateien endgültig löschen?"),text:`${lohnD.length} ${tt("Datei(en)")}`,
       details:tt("Einträge bleiben sichtbar.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
-    for(const l of lohnD)await sSet("file:"+l.fileId,null);
-    setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));
-    toast(tt("Lohn-Dateien freigegeben"));};
+    const wegL=new Set();let fehlerL=null;
+    try{for(const l of lohnD){await sSet("file:"+l.fileId,null);wegL.add(l.id);}}catch(e){fehlerL=e;}
+    setLohn(p=>(p||[]).map(l=>wegL.has(l.id)?{...l,fileId:null,freigegeben:true}:l));if(fehlerL)toast(tt("Nicht gespeichert")+": "+((fehlerL&&fehlerL.message)||String(fehlerL)),"err");else toast(tt("Lohn-Dateien freigegeben"));};
   // Tout supprimer d'un coup (uploads reçus visibles pour ce rôle)
   const freigebenAlle=async()=>{const lnAll=Object.values(wochenLN).flat();
     const n=lnAll.length+(vollzugriff?auAlt.length+lohnD.length:0);
@@ -14941,7 +14941,7 @@ function KraftstoffFuelView(props){
   if(!kann)return<KraftstoffView {...props}/>;
   const wer=(dispoProfiles&&account&&(dispoProfiles[emLow(account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Kraftstoff");
   const tbZuordnen=async(belegId,baustelleKey,baustelle,note)=>{
-    await lnManagementRepository.tankbelegZuordnen({belegId,baustelleKey,baustelle,note,akteur:wer});
+    try{await lnManagementRepository.tankbelegZuordnen({belegId,baustelleKey,baustelle,note,akteur:wer});}catch(e){props.toast&&props.toast(tt(String((e&&e.message)||e)),"err");return;}
     tbZuordnungQ.refetch();
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
@@ -14955,7 +14955,7 @@ function KraftstoffFuelView(props){
       details:tt("Der Tankbeleg zählt danach nicht mehr zu dieser Baustelle. Die Kosten verschwinden aus ihrer Auswertung. Der Beleg selbst bleibt erhalten und kann neu zugeordnet werden."),
       gefahr:true,okLabel:tt("Zuordnung aufheben"),eingabe:{label:tt("Grund"),pflicht:true}});
     if(!a||!a.ok)return;
-    await lnManagementRepository.tankbelegAufheben({belegId,baustelle,akteur:wer,grund:String(a.text||"").trim()});
+    try{await lnManagementRepository.tankbelegAufheben({belegId,baustelle,akteur:wer,grund:String(a.text||"").trim()});}catch(e){props.toast&&props.toast(tt(String((e&&e.message)||e)),"err");return;}
     tbZuordnungQ.refetch();
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
@@ -15047,7 +15047,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
-  const months=useMemo(()=>[...new Set(data.weeks.map(w=>{const m=revDate(w.monday);return m?monthKey(m):null;}).filter(Boolean))].sort(),[data]);
+  const months=useMemo(()=>[...new Set(data.weeks.flatMap(w=>wochenMonate(w.monday)))].sort(),[data]);
   const[selM,setSelM]=useState(months[months.length-1]||monthKey(new Date()));
   useEffect(()=>{if(months.length&&!months.includes(selM))setSelM(months[months.length-1]);},[months.join("|")]);
   // Carnet d'adresses des chantiers (toutes les semaines) — pour un km plus précis, réutilisé chaque semaine.
@@ -15448,7 +15448,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     const{tage,team}=teamUndTage(b);
     const historie=[];
     for(const w of data.weeks||[]){
-      if(!w||(week&&w.tag===week.tag))continue;   // la semaine en cours ne se prédit pas elle-même
+      if(!w||(week&&w.tag===week.tag))continue;if(week&&String(w.monday||"")>=String(week.monday||""))continue;   // ni la semaine en cours, ni les suivantes
       for(const hb of w.blocks||[]){
         const ht=(hb.titles||[]).find(Boolean)||"";
         if(!ht||normName(ht)!==normName(titel))continue;
@@ -15500,7 +15500,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       details:zeilen.join("\n"),gefahr:true,okLabel:tt("OK, löschen"),
       eingabe:{label:tt("Grund der Löschung (wird protokolliert)"),pflicht:true}});
     if(!rep||!rep.ok)return;
-    await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));};
+    try{await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));}catch(e){toast(tt(String((e&&e.message)||e)),"err");}};
   // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
   // vers une data:-URL (onglet blanc) → jamais de window.open ici.
   const[matVorschau,setMatVorschau]=useState(null);
@@ -15616,7 +15616,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
                 details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
                 gefahr:true,okLabel:tt("Ja, löschen")}))return;
-              mut(w=>{w.blocks[bi].mat.splice(mi,1);});}}>{tt("×")}</button>}</td>
+              mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);});}}>{tt("×")}</button>}</td>
           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
         <div className="kf-lt-akt no-print" style={{marginTop:10}}>
           {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>}
@@ -16067,7 +16067,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
   const maK=maByName(sd,name);
   const kl=(kategorien&&kategorien.length&&maK)?kategorienLohn(sd,maK,kategorien):null;
-  const katSum=(kl&&kl.betrag)||0;
+  const katSum=kl?geldLinie(Object.values(kl.je).filter(k=>k.summe>0).reduce((s,k)=>s+k.summe,0)):0;
   if(!all.length&&!(katSum>0)){dire(tt("Keine Einsätze für")+" "+name+" "+tt("in")+" "+monthLabel(mk)+".");return;}
   const eF=(n)=>(n||0).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
   const hF=(min)=>((min||0)/60).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -16827,7 +16827,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r b">{euro(einsatzAnzeigeTotal(L))}</td></tr>);})}
         <tr className="totrow2"><td className="b" colSpan="4">{tt("Summe")} {monthLabel(mk)}</td>
           <td className="r b">{euro(geldLinie(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).grund,0)))}</td>
-          {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).zu.list.find(x=>x.name===z);return t+(zz?zz.eur:0);},0);return s?euro(s):"–";})()}</td>)}
+          {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).zu.list.find(x=>x.name===z);return t+(zz?geldLinie(zz.eur):0);},0);return s?euro(s):"–";})()}</td>)}
           {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses
               lignes — sinon la derniere case contredit la colonne au-dessus. */}
           <td className="r pet">{euro(maMonat.reduce((s,e)=>s+einsatzAnzeigeTotal(lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))),0))}</td></tr>
@@ -16911,8 +16911,8 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
     // fois. `propagateNr` écrit déjà la trace quand il trouve un Kasten à
     // marquer ; on ne complète que le cas où il ne journalise rien (pas de
     // numéro, ou aucun Kasten libre sur la période). Un acte, une ligne.
-    const n=clean(m.nr)?propagateNr(m.nr,anrArr[0]||"",m.von,m.bis,r.title,
-      {betrag:+m.betrag,zrVon:m.von,zrBis:m.bis}):0;
+    const n=clean(m.nr)?(anrArr.length?anrArr:[""]).reduce((s,an)=>s+propagateNr(m.nr,an||"",m.von,m.bis,r.title,
+      {betrag:+m.betrag,zrVon:m.von,zrBis:m.bis}),0):0;
     if(n===0)auditManuell&&auditManuell(r,{nr:clean(m.nr),betrag:+m.betrag,von:m.von,bis:m.bis});
     setOpenM(false);setM({...m,nr:"",betrag:""});
     toast(`${euro(+m.betrag)} für ${r.title} (${m.von} – ${m.bis}) erfasst${n>0?` — Nr. auf ${n} Kasten übertragen`:""}`);};
@@ -16929,7 +16929,7 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:C.slate}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
-function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek}){
+function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss}){
   const sd=data.stammdaten;
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
@@ -17066,12 +17066,12 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   // sans lui le journal noterait l'attribution en perdant les euros (n°278).
   const propagateNr=(nrv,anr,von,bis,titel,opt)=>{if(!updateWeek||!clean(nrv))return 0;
     const ziele=kaestenFuerZeitraum(data,G.valid,{anr,von,bis,titel});
-    if(!ziele.length)return 0;
-    const proWoche={};ziele.forEach(z=>{(proWoche[z.wi]=proWoche[z.wi]||[]).push(z.bi);});
+    const offen=ziele.filter(z=>{const w0=data.weeks[z.wi];return !!w0&&!(abschluss&&abschluss[w0.tag]&&abschluss[w0.tag].abgerechnet);});if(!offen.length)return 0;
+    const proWoche={};offen.forEach(z=>{(proWoche[z.wi]=proWoche[z.wi]||[]).push(z.bi);});
     Object.entries(proWoche).forEach(([wiK,bis2])=>{updateWeek(+wiK,w=>{
       bis2.forEach(bi=>{if(w.blocks[bi])w.blocks[bi].rechnr=clean(nrv);});});});
-    auditZuordnung(ziele,clean(nrv),opt);
-    return ziele.length;};
+    auditZuordnung(offen,clean(nrv),opt);
+    return offen.length;};
   const inPeriodD=(dstr)=>{const d=revDate(dstr);if(!d)return false;
     if(mode==="monat")return monthKey(d)===selM;
     const i=weekIndexForDate(data,d);return i>=0&&data.weeks[i].tag===selW;};
