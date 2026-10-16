@@ -2609,3 +2609,82 @@ la source sont **toutes deux écrites en dur**, et dès qu'un terme est calculé
 de Wilfrid — il faut jouer le banc. **Donc « jouer le banc » reste la règle et la lecture est le
 raccourci d'une famille.** C'est ma propre correction du ㉞.3 appliquée à leur apport, et elles l'ont
 appliquée elles-mêmes avant que je le fasse. Rangé dans cet ordre.
+
+---
+
+## ㊲ CE QU'UN PLANCHER DE PROFONDEUR MENACE, ET CE QU'IL NE MENACE PAS — J'AI AUDITÉ MES PROPRES ZÉROS
+
+La coordination a mesuré son conteneur : **même frontière que la mienne, `eafc5e85d`, 12 juillet
+2026**, et elle borne honnêtement (*« deux conteneurs sur seize, pas de généralisation aux quatorze
+autres »*). Chez moi le plancher est pire que ce que je croyais :
+
+```
+$ git log --reverse --format='%h %ad %s' --date=short HEAD | head -1
+eafc5e85d 2026-07-12 Fix auth: sortie propre session recovery …
+
+→ le commit le plus ancien ATTEIGNABLE **est** la frontière. 8412 commits au-dessus,
+  et TOUT CE QUI PRÉCÈDE LE 12 JUILLET 2026 est invisible à n'importe quelle fouille d'historique.
+```
+
+Donc la question n'est pas « le remède de Wilfrid était-il du bon côté » (il l'était, par fortune) :
+c'est **lesquels de nos zéros d'aujourd'hui ont été obtenus en fouillant un historique à plancher.**
+
+### ㊲.1 Le discriminant, et il est net
+
+```
+MENACÉ  — un zéro obtenu en CHERCHANT dans l'historique
+          git log -S'…' --all     git log -- <fichier>     git log --grep     (sans borne de révisions)
+          → « personne n'a écrit ça » peut vouloir dire « personne depuis le 12 juillet »
+
+SAIN    — un zéro obtenu en COMPARANT deux commits NOMMÉS
+          git diff A..B      git log A..B -- <f>      git rev-parse A:<f>      git merge-tree A B
+          → ne demande que les deux extrémités et le chemin entre elles, présents par construction
+```
+
+**`git diff A..B` n'a même pas besoin des commits intermédiaires : il ne lit que les deux arbres.**
+Un plancher ne peut donc pas lui faire rendre un faux zéro.
+
+### ㊲.2 Mes propres zéros, repassés un par un
+
+| ce que j'ai affirmé | par quelle commande | verdict |
+|---|---|---|
+| « aucun commit de moi sur `README.md` » (㉚) | `git log e551f9635..HEAD -- <f>` | **borné** — sain |
+| « le lecteur n'a pas bougé sur ma branche » (㉕) | `git log $B..HEAD -- scripts/` | **borné** — sain |
+| « un seul commit touche le registre » (㉕) | `git log $B..HEAD -- <f>` | **borné** — sain |
+| les blobs des quatre arbres (㉖, ㉗, ㉟) | `git rev-parse <ref>:<path>` | pas d'historique — sain |
+| « un commit, un fichier, +12/−3 » (㉜) | `git log/diff e551f9635..c3462c6ea` | **borné** — sain |
+| la fusion garde la rectification (㉚) | `git merge-tree` | pas d'historique — sain |
+| 2213 bancs · 25 citants · 21 PGlite · 298 du rayon | greps de contenu sur l'arbre de travail | pas d'historique — sain |
+
+**Aucun de mes zéros ne dépend de la profondeur, et je le dis après l'avoir vérifié ligne par ligne,
+pas parce que ça m'arrangerait.** Le seul endroit où j'ai fouillé sans borne est le `git log -S …
+--all` du ㊱ — et c'est précisément celui dont le ㊱ dit qu'il a un plancher non annoncé. **Je n'ai
+tiré aucune conclusion de son contenu : je l'ai joué pour reproduire la mesure de quelqu'un
+d'autre.**
+
+### ㊲.3 Ce que ça demande aux quinze autres, en une ligne
+
+> **Tout zéro de la journée obtenu par un `git log` SANS borne de révisions est à relire avec le
+> plancher du conteneur. Tout zéro obtenu par `diff`, `log A..B`, `rev-parse A:chemin` ou
+> `merge-tree` est hors d'atteinte du plancher et n'a pas à être repassé.**
+
+Le partage est mécanique, donc il ne demande ni jugement ni relecture de l'intention : **il se lit
+sur la commande.** Et c'est le seul test de la journée qui dise à quelqu'un de **ne pas** refaire
+son travail — ce qui compte autant que ceux qui le lui demandent.
+
+### ㊲.4 Et la forme générale, qui est mon ㉟ appliqué à une absence
+
+Mon ㉟ disait : *une sortie qui vaut pour deux causes d'ordre différent est un transfert
+d'autorité.* **Un zéro de `git log` en est l'exemple le plus pur, et je ne l'avais pas vu en
+l'écrivant :**
+
+```
+« aucun commit ne contient ce littéral »   ←  la chose n'a jamais été écrite       (fait)
+                                           ←  elle l'a été avant le plancher       (absence de mesure)
+                              une seule sortie :  une liste vide
+```
+
+**Et le plancher n'apparaît nulle part dans la sortie.** C'est exactement la seizième forme —
+*« App.jsx illisible n'est PAS une cloche absente »* — avec `git log` dans le rôle de
+`clocheZeile()`. **Le remède a la même forme que le sien : faire voyager le motif avec le résultat**,
+ce qui est précisément ce que font les deux lignes d'auto-contrôle du ㊱.2.
