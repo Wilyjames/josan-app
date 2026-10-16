@@ -2415,6 +2415,16 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
 
   // 3) Ausgeben geplant — le plan prévoit du matériel non (assez) sorti en QR,
   //    pour une Baustelle dont l'Einsatz n'est pas encore terminé.
+  //  16.10.2026 · ORDRE DE WILFRID — « quand un même matériel est dans un même
+  //  chantier sur une semaine, le Materialmanager ne doit pas hochzählen :
+  //  10 Sh2 Scheibe à Frankfurt de lundi à vendredi, c'est 10, pas 50 —
+  //  ce sont les mêmes 10 qui restent au chantier ».
+  //  C'est la règle que planBedarf (bewegung.js) tient déjà : VORHALTUNG —
+  //  les répétitions d'un séjour ne valent pas sept sorties, la demande est
+  //  le MAXIMUM des jours, jamais la somme. Le radar additionnait encore :
+  //  on plie désormais PAR JOUR (deux Kästen du même chantier le même jour
+  //  s'additionnent — deux équipes, deux lots), puis le besoin de la
+  //  Baustelle est le plus gros jour.
   const geplant = {};
   for (const v of materialVerlauf(weeks)) {
     if (!v.name || !v.baustelle || v.status === "im Lager") continue;
@@ -2424,8 +2434,10 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
     const k = `${normName(v.name)}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0 };
-    geplant[k].menge += mengeZahl(v.menge) || 0;
+    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0, jeTag: {} };
+    const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
+    geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
+    geplant[k].menge = Math.max(...Object.values(geplant[k].jeTag));
   }
   for (const g of Object.values(geplant)) {
     if (!(g.menge > 0)) continue;
