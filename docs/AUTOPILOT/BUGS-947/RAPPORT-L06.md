@@ -488,3 +488,107 @@ modifie — et les trois qui mesuraient un refus de MOTIF mesurent toujours le
 motif, pas le droit (§4·B). Les 11 fichiers qui restent sans role sont **hors**
 des globs que la coordination a verifies : je les ai comptes et nommes, pas
 touches.
+
+---
+
+## 9. LA SUITE COMPLETE, jouee sur cette branche
+
+Commande : celle que `vite.config.js` nomme « la commande de reference du
+verdict de deploiement », `npx vitest run`, **sans surcharge** — donc avec son
+`maxWorkers: 4`, valeur MESUREE (trois courses comparees le 20.08) que le
+commentaire du defaut n°285 interdit de relever sans nouvelle mesure. Sous
+`TZ=Europe/Berlin`. Duree : **863 s**.
+
+| | |
+|---|---|
+| Fichiers | **9 tombes · 2313 verts · 4 ignores** (2326) |
+| Cas | **7 tombes · 32496 verts · 21 ignores** (32524) |
+
+**LE COMPTE N'EST PAS 445, ET J'AVAIS ECRIT LE CONTRAIRE.** La suite collecte
+**2326 fichiers de bancs et 32524 cas**. Le « 445 » de la consigne de campagne
+designe autre chose que les fichiers de bancs. Je l'avais annonce comme le
+compte de la suite : c'etait faux, et le chiffre juste est celui-ci.
+
+**CE QUE CETTE COURSE MESURE, ET CE QU'ELLE NE MESURE PAS.** Elle porte sur
+cette branche, qui ne contient que le lot L06. Elle repond a « mes corrections,
+dont 36 fichiers de bancs hors de mon module, cassent-elles quelque chose
+parmi les deux mille autres ? ». **Elle n'est pas le verdict de deploiement de
+la campagne** : celui-la demande l'arbre d'integration, qui porte les douze
+lots.
+
+### Le classement : rouge d'avant, ou rouge de mon fait
+
+Methode : les 9 fichiers rejoues **deux fois en isolation** — une fois sur
+cette branche, une fois avec mes 14 sources ramenees a `origin/bugs947/base`.
+On ne rejoue que les fichiers tombes, jamais la suite entiere : meme verdict,
+une fraction du cout. Et on compare **a perimetre egal** (9 seuls contre 9
+seuls), parce que 9 fichiers joues dans 2326 ne se comportent pas comme 9
+fichiers joues seuls.
+
+**ROUGES D'AVANT — 6 cas, 5 fichiers, identiques sur la base et chez moi. Rien
+a voir avec ce lot :**
+
+| Fichier | Cas | Le code accuse |
+|---|---|---|
+| `modules/antraege/…agenten-szenario-s19-recht-entzogen-lohnwoche` | « AVANT le retrait (08:00) : la Lohnbuchhaltung coupe » · « 09:30, le droit rendu » | `antraege` |
+| `__tests__/agenten-bauB-app-material-monatsschloss-und-rollen` | « `mutMat` porte desormais la garde, et les trois gestes lui donnent le `tag` » | **`src/legacy/App.jsx#delMat` → lot L01** |
+| `modules/notifications/…agenten-bauD-glocke-brett-chat-fragen` | « le MOTIF traverse la porte jusqu'au Verlauf (n°158) » | `anschlaege` |
+| `__tests__/lauf4/ecran-p5` | « ③ apres la sauvegarde ET apres le controle, l'ecran verifie CE QU'IL VIENT DE FAIRE retenir » | registre d'ecrans |
+| `components/__tests__/band-nennt-was-wartet-n404-suite` | « ⑤ la cloche est sur chaque ecran, et sa ligne porte sa preuve » | `components` |
+
+**`agenten-bauB` TRANCHE LA QUESTION QUE LA COORDINATION AVAIT LAISSEE
+OUVERTE.** Ce banc croise App.jsx et material, et elle devait decider a qui il
+revient. La mesure le dit : il tombe **identiquement** sur la base et sur ma
+branche, donc mon lot n'y est pour rien ; et ce qu'il lit est **App.jsx** (le
+contenu rendu commence par l'en-tete d'App.jsx). Son attendu veut que dans
+`delMat`, la question du mois clos **precede** l'ecriture (`…}))return;` puis
+`mutMat(`) et que les trois gestes passent le `tag`. **Il est a L01.**
+
+**ROUGES DE MON FAIT — 3 cas, 2 fichiers, UNE SEULE CAUSE, et elle est
+mecanique :**
+
+| Fichier | Cas |
+|---|---|
+| `__tests__/lauf4/liens` | « ⑦ le registre ecrit est complet, et ses lignes valent encore dans le code d'aujourd'hui » |
+| `__tests__/lauf4/kontrollen` | « ① les fichiers de jour sont exactement ce que le generateur rend » · « ⑦ chaque motif cite se lit a sa ligne de source » |
+
+Ce sont des bancs de **registre genere** : ils comparent des fichiers generes
+et commites (`src/diagnose/*.json`, le registre des liens) a ce que leur
+generateur rend du code d'aujourd'hui. Mon lot a ajoute des lignes dans
+`repository.js`, `hooks.js` et `MaterialVerfolgung.jsx` : les lignes epinglees
+par le registre ne pointent plus au bon endroit. **Aucune assertion de logique
+n'est en cause** — le banc `liens` le dit lui-meme : « registre en retard sur
+le code : relancer `node scripts/v10/lauf4/liens.mjs` ».
+
+**POURQUOI JE NE LE REPARE PAS, et ce n'est pas un refus de travail.** Le
+remede est de rejouer `scripts/v10/lauf4/liens.mjs` et
+`scripts/v10/lauf4/kontrollen.mjs`. Ce sont des **scripts d'ecriture**
+(`writeFileSync`, `mkdirSync`, et `unlinkSync` pour le second), ce que mes
+interdits nomment explicitement, et ils ecrivent dans `src/diagnose/**` et le
+registre des liens — **hors de mon perimetre**, a deux titres.
+
+**ET C'EST UN FAIT DE CAMPAGNE, PAS UN FAIT DE L06.** Tout lot qui deplace un
+numero de ligne dans son module produira exactement ces deux rouges. Apres la
+fusion des douze lots, **une seule course de ces deux generateurs sur l'arbre
+d'integration les couvre tous**. Les relancer lot par lot serait douze fois le
+meme travail, et douze registres qui se contredisent.
+
+**DEUX FICHIERS DE PLUS, de la meme famille, tombes UNIQUEMENT dans la suite
+complete et verts en isolation** : `lauf4/kontrollen-motif` et
+`lauf4/invariant-refus-motif-plein`. Ils lisent les memes artefacts generes,
+que d'autres bancs **reecrivent en cours de course** — d'ou un verdict qui
+depend de l'ordre. Meme famille, meme remede : une course des generateurs sur
+l'arbre final.
+
+### Les artefacts que la suite laisse derriere elle
+
+La course a reecrit six fichiers generes qui ne sont pas de mon lot :
+`src/diagnose/{gate-sweep,seiten-abdeckung,flex-zeilen}.json`,
+`docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`,
+`docs/AUTOPILOT/VT10F/WELT-DUMP.json`,
+`docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json`.
+Leur seul changement de fond est un horodatage. **Je les ai tous remis a leur
+etat d'origine** : les commiter mettrait le travail d'autres lots dans cette
+branche, reduit a un changement d'heure, et ferait mentir le §1 qui affirme
+qu'aucun fichier hors perimetre n'est modifie. Qui lance la suite complete
+doit regarder `git status` avant de committer.
