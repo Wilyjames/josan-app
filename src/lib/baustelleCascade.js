@@ -246,14 +246,27 @@ function remapEinsatzMap(obj, plan) {
   return out;
 }
 
+// S042-7 — LA CLEF A TROIS SEGMENTS N'ETAIT NI REINDEXEE NI SUPPRIMEE.
+// `/^.+\|\d+$/` exige que la chaine FINISSE sur l'indice : « KW12|3|2 », la
+// forme `tag|bi|d` que portent `state:elkontrolle` et les LN du jour, n'y
+// entrait pas, alors que `remapPipeKey` et `pipeKeyVerschieben` la traitent
+// tous les deux (`(.+?)\|(\d+)(\|.*)?`). Une decision de controle restait donc
+// sur l'ancien indice, qui nomme un autre Kasten apres le decalage.
+const PIPE_KEY_FORM = /^.+?\|\d+(\|.*)?$/;
+
 function remapRefRecord(value, plan) {
   if (!value || typeof value !== "object") return value;
   const key = value.baustelleKey || value.kastenKey || value.key;
-  if (key && /^.+\|\d+$/.test(String(key))) {
+  if (key && PIPE_KEY_FORM.test(String(key))) {
     const nk = remapPipeKey(key, plan);
     if (nk == null) return null;
+    // S042-6 — LA TROISIEME ECRITURE MANQUAIT. Quand la seule reference est
+    // `value.key`, `nk` etait bien calcule puis JETE : l'objet rendu ne
+    // reecrivait que `baustelleKey` ou `kastenKey`, et `key` restait sur
+    // l'ancien indice, qui apres le decalage nomme un autre Kasten.
     return { ...value, ...(value.baustelleKey ? { baustelleKey: nk } : {}),
-      ...(value.kastenKey ? { kastenKey: nk } : {}) };
+      ...(value.kastenKey ? { kastenKey: nk } : {}),
+      ...(!value.baustelleKey && !value.kastenKey && value.key ? { key: nk } : {}) };
   }
   if (value.tag && /^b\d+:t\d+(?::p\d+)?$/.test(String(value.schichtKey || ""))) {
     const oldBi = Number(String(value.schichtKey).match(/^b(\d+)/)[1]);
@@ -298,6 +311,23 @@ function remapRefRecord(value, plan) {
  *  déjà (l.731). Une clé de plus ici, et elle est réindexée des deux côtés. */
 export const DUPLIKATION_PIPE_SPEICHER = ["state:ln", "state:rechnungzuordnung",
   "state:baustellenfotos", "state:dateien_status", "state:elkontrolle"];
+// ------------------------------------------------------------
+//  Defaut 5 de l'ancienne main (route par L16) — LES NOTES DE CHANTIER
+//  N'ETAIENT PAS REINDEXEES A LA DUPLICATION.
+//
+//  `state:hinweise` est indexe `${wi}_${bi}` : l'index de SEMAINE, pas son
+//  tag. C'est une TROISIEME forme de clef, et c'est pour cela qu'ajouter le
+//  nom a l'une des deux listes ci-dessus n'aurait rien fait — `pipeKeyVerschieben`
+//  rend intacte une clef qui ne porte pas de barre verticale, donc la note
+//  serait restee exactement ou elle etait, avec le nom en plus dans la liste.
+//  La suppression, elle, reindexe deja (`remapHinweise`).
+//
+//  L'INDEX DE SEMAINE EST DONC NECESSAIRE, et l'appelant doit le donner
+//  (`plan.wi`). Sans lui, cette famille passe INTACTE : deviner la semaine
+//  deplacerait les notes d'une AUTRE semaine, ce qui est pire que de ne rien
+//  faire. Le volet appelant (`dupB`, legacy/App.jsx) appartient au lot L01.
+// ------------------------------------------------------------
+export const DUPLIKATION_HINWEIS_SPEICHER = ["state:hinweise"];
 //  `DUPLIKATION_SCHICHT_SPEICHER`, les magasins indexés `<weekTag>_<name>` →
 //  `b<bi>:t<d>[:p<pi>]`. 08.10.2026 (Wortlaut 456 ③) : la liste vit dans lib/schichtSpeicher.js,
 //  module léger sans import, pour que le repository des Bestätigungen la lise
@@ -325,7 +355,8 @@ function refRecordVerschieben(value, weekTag, bi) {
   let out = value;
   for (const feld of ["baustelleKey", "kastenKey"]) {
     const k = out[feld];
-    if (k && /^.+\|\d+$/.test(String(k))) {
+    // S042-7, second site : meme garde trop etroite qu'a `remapRefRecord`.
+    if (k && PIPE_KEY_FORM.test(String(k))) {
       const nk = pipeKeyVerschieben(k, weekTag, bi);
       if (nk !== k) out = { ...out, [feld]: nk };
     }
@@ -355,6 +386,10 @@ export function nachDuplikationReindexieren(plan, bi) {
   const weekTag = String((plan && plan.weekTag) || "");
   const speicher = (plan && plan.speicher) || {};
   const index = Number(bi);
+  // L'index de SEMAINE, pour `state:hinweise` seul. Optionnel : absent, cette
+  // famille n'est pas touchee (voir `DUPLIKATION_HINWEIS_SPEICHER`).
+  const wiRoh = plan && plan.wi;
+  const wi = wiRoh != null && Number.isInteger(Number(wiRoh)) && Number(wiRoh) >= 0 ? Number(wiRoh) : null;
   const out = {};
   if (!weekTag || !Number.isInteger(index) || index < 0) return { ...speicher };
   for (const [name, wert] of Object.entries(speicher)) {
@@ -362,6 +397,17 @@ export function nachDuplikationReindexieren(plan, bi) {
       const neu = {};
       for (const [k, v] of Object.entries(wert || {}))
         neu[pipeKeyVerschieben(k, weekTag, index)] = refRecordVerschieben(v, weekTag, index);
+      out[name] = neu;
+      continue;
+    }
+    if (DUPLIKATION_HINWEIS_SPEICHER.includes(name)) {
+      if (wi == null) { out[name] = wert; continue; }
+      const neu = {};
+      for (const [k, v] of Object.entries(wert || {})) {
+        const m = String(k).match(/^(\d+)_(\d+)$/);
+        if (!m || Number(m[1]) !== wi) { neu[k] = v; continue; }
+        neu[`${wi}_${nachDuplikation(m[2], index)}`] = v;
+      }
       out[name] = neu;
       continue;
     }
@@ -632,6 +678,14 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     "state:unterkunft", "state:unterkunft_zuordnungen",
     "state:fahrgemeinschaften", "state:fahrgemeinschaft_vorschlaege",
     "state:fahrgemeinschaft_probleme", "state:projekte",
+    // R1-15 (annexe B) — LES DEUX MAGASINS DE L'EINSATZSTEUERUNG MANQUAIENT.
+    // `state:steuerfaelle` range ses fils sous `fall:<art>:<baustelle>:<datum>`
+    // et `state:distanzmatrix` ses cases sous `dist:<art>:<von>:<nach>` : le
+    // nom du chantier est DANS la clef, pas dans un champ, donc ni
+    // `hatBaustellenFeld` ni aucune des familles existantes ne pouvait les
+    // voir. Un chantier supprime laissait son fil de reponses et ses
+    // kilometrages derriere lui.
+    "state:steuerfaelle", "state:distanzmatrix",
     BAUSTELLE_DELETE_AUDIT_KEY];
   const geladen = new Map(await Promise.all(LESE_KEYS.map(async (k) => [k, await sGet(k, null)])));
   const lese = (k, def) => { const v = geladen.get(k); return (v === null || v === undefined) ? def : v; };
@@ -751,7 +805,21 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const entscheidungen = Object.fromEntries(Object.entries(material.vorschlagEntscheidungen || {})
     .filter(([k, v]) => !String(k).split("|").some((seg) => planNamen(plan).includes(norm(seg)))
       && !hatBaustellenFeld(v, plan)));
+  // R1-13 (annexe B) — DEUX TIROIRS DU MEME MAGASIN RESTAIENT EN ARRIERE.
+  // `state:material` porte cinq listes (repository.js : inventar, bewegungen,
+  // rueckgaben, verbrauch, nichtErhalten) ; la cascade n'en reecrivait que
+  // trois. Un Verbrauch (`schicht.baustelle`) et une mesprise « nicht
+  // erhalten » (`baustelle`) continuaient donc de nommer un chantier
+  // supprime : le radar du magasinier et le stand par chantier les lisaient
+  // encore. Meme regle stricte par champ metier que partout ailleurs ici.
+  const matVerbrauch = (material.verbrauch || []).filter((x) => {
+    const del = hatBaustellenFeld(x, plan); if (del) removed.push(x); return !del;
+  });
+  const matNichtErhalten = (material.nichtErhalten || []).filter((x) => {
+    const del = hatBaustellenFeld(x, plan); if (del) removed.push(x); return !del;
+  });
   await schreibe("state:material", { ...material, bewegungen: matBew, rueckgaben: matRueck,
+    verbrauch: matVerbrauch, nichtErhalten: matNichtErhalten,
     vorschlagEntscheidungen: entscheidungen, audit: matAudit });
 
   // ============================================================
@@ -869,6 +937,34 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   }
   await schreibe("state:hinweise", remapHinweise(lese("state:hinweise", {}), plan));
 
+  // R1-15 (annexe B) — LES DEUX MAGASINS DONT LA CLEF PORTE LE NOM.
+  // `state:steuerfaelle` = { faeden: { "fall:<art>:<baustelle>:<datum>": [...] } }
+  // `state:distanzmatrix` = { eintraege: { "dist:<art>:<von>:<nach>": {...} } }
+  // Le chantier n'y est pas un CHAMP, il est un SEGMENT de la clef : aucune
+  // des familles ci-dessus ne pouvait le voir. La normalisation est celle que
+  // ces clefs emploient (`schluesselTeil` : minuscules, espaces compactes,
+  // deux-points remplaces par un tiret), pas celle de ce fichier — comparer
+  // avec la mauvaise laisserait passer tout nom accentue.
+  {
+    const segmentTeil = (v) => String(v == null ? "" : v).trim().toLowerCase()
+      .replace(/\s+/g, " ").replace(/:/g, "-");
+    const totenSegmente = new Set(planNamen(plan).concat(
+      [plan && plan.baustelle, ...((plan && plan.baustellen) || [])].filter(Boolean),
+    ).map(segmentTeil).filter(Boolean));
+    const nenntToten = (key) => String(key).split(":").slice(2)
+      .some((seg) => totenSegmente.has(segmentTeil(seg)));
+    for (const [key, feld] of [["state:steuerfaelle", "faeden"], ["state:distanzmatrix", "eintraege"]]) {
+      const alt = lese(key, null);
+      if (!alt || typeof alt !== "object" || !alt[feld] || typeof alt[feld] !== "object") continue;
+      const neu = {};
+      for (const [k, v] of Object.entries(alt[feld])) {
+        if (nenntToten(k) || hatBaustellenFeld(v, plan)) { removed.push(v); continue; }
+        neu[k] = v;
+      }
+      await schreibe(key, { ...alt, [feld]: neu });
+    }
+  }
+
   for (const key of ["state:tankbelegzuordnung"]) {
     const alt = lese(key, {}); const neu = {};
     for (const [id, value] of Object.entries(alt || {})) {
@@ -889,7 +985,12 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     for (const [sk, sv] of Object.entries(value.schichten || {})) {
       const m = sk.match(/^b(\d+)(:t\d+(?::p\d+)?)$/); if (!m) { schichten[sk] = sv; continue; }
       const oldBi = Number(m[1]); if (map.entfernen.has(oldBi)) continue;
-      schichten[`b${map.indexMap.get(oldBi)}${m[2]}`] = sv;
+      // S043-3 — SANS GARDE, « bundefined:t3 » ET LA CONFIRMATION EST PERDUE.
+      // Un indice de bloc perime ou hors plage ne figure pas dans `indexMap` :
+      // `b${undefined}` fabriquait une clef que personne ne relit plus. La
+      // branche Durchfuehrung, juste dessous, garde deja ce cas ; conf2 non.
+      const nb = map.indexMap.get(oldBi);
+      schichten[nb == null ? sk : `b${nb}${m[2]}`] = sv;
     }
     if (Object.keys(schichten).length) conf2Neu[wk] = { ...value, schichten };
   }
@@ -920,6 +1021,7 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // (b_<slug(tag)>_b<bi>[, s_…_t<d>, d_<basis>_<paar>]) — même réindexation que
   // conf2, sinon les fils GLISSENT vers une autre équipe après une suppression.
   // Fil d'une Baustelle supprimée → purgé (cascade documentée).
+  let chatIndexImLot = false;
   const chatIndex = lese("state:chatindex", []);
   if (Array.isArray(chatIndex) && chatIndex.length) {
     const parseKonv = (id) => {
@@ -953,13 +1055,20 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     const ziele = new Set(aktionen.map((a) => a.nach).filter(Boolean));
     await Promise.all(aktionen.filter((a) => !ziele.has(a.von)).map((a) => sSet("chat:konv:" + a.von, null)));
     await Promise.all(aktionen.filter((a) => a.nach && a.store != null).map((a) => sSet("chat:konv:" + a.nach, a.store)));
-    if (aktionen.length) await schreibe("state:chatindex", indexNeu);
+    if (aktionen.length) { await schreibe("state:chatindex", indexNeu); chatIndexImLot = true; }
   }
   // BRANCHE ① — les fils sont deplaces ou vides. Un index vide est une branche
   // FAITE : « rien a faire » n'est pas « pas fait ». (`state:chatindex` lui-meme
   // part avec le lot, branche ④ — c'est la seule ecriture de cette branche qui
   // ne lui appartient pas, et elle est idempotente.)
-  await zweigFertig("chat");
+  //
+  // S043-7 — ELLE ETAIT MARQUEE FAITE AVANT QUE SON INDEX SOIT ECRIT. Les
+  // `chat:konv:*` partent ici, en direct ; `state:chatindex`, lui, part avec le
+  // LOT, bien plus bas. Entre les deux, la branche etait deja declaree faite :
+  // si le lot tombait sur cette clef, l'index continuait de nommer les fils
+  // qu'on vient de vider, et la reprise SAUTAIT la branche puisqu'elle etait
+  // marquee. Elle attend donc son lot (plus bas, apres `lotSchreiben`).
+  if (!chatIndexImLot) await zweigFertig("chat");
 
   // Klärungen LN⇄Einsatzleitung vivent sur {weekTag, bi, tag} — même
   // réindexation que conf2/Durchführung, sinon une Klärung GLISSERAIT sur le
@@ -1273,6 +1382,14 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // quel, c'est ce qui rend la branche rejouable.
   if (gescheitert.length) await zweigFiel("speicher", new Error(gescheitert.map((g) => g.key).join(", ")));
   else await zweigFertig("speicher", zuSchreiben.length);
+  // S043-7, suite — la branche chat se prononce ICI quand son index etait dans
+  // le lot : faite si l'index est parti, TOMBEE sinon, pour que la reprise la
+  // rejoue au lieu de la sauter.
+  if (chatIndexImLot) {
+    const indexFiel = gescheitert.some((g) => g.key === "state:chatindex");
+    if (indexFiel) await zweigFiel("chat", new Error("state:chatindex"));
+    else await zweigFertig("chat");
+  }
   // ------------------------------------------------------------
   //  BRANCHE ⑤ — LA CLOCHE `material`, ET ELLE PART APRES LA PURGE.
   //  `state:notifv2` vient d'etre reecrit par le lot ci-dessus, a partir de
@@ -1388,9 +1505,14 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
       //  jette pas pour un refus du serveur (il rend `{ data, error }`) ; il ne
       //  jette que pour le reseau, et c est cela seul qu on voulait absorber.
       try {
-        await supabase.rpc("baustellen_loeschlauf_schliessen", {
+        // S043-6 — LE REFUS DU SERVEUR PASSAIT INAPERCU. `await` sur un
+        // constructeur Supabase ne JETTE pas pour un refus : il rend
+        // `{ error }`, que ce `try` ne pouvait pas voir. Le passage de
+        // suppression restait donc ouvert sans que rien ne le dise.
+        const { error: se } = (await supabase.rpc("baustellen_loeschlauf_schliessen", {
           p_lauf_id: laufId, p_kaesten: noms.length, p_vollstaendig: true, p_unvollstaendig: [],
-        });
+        })) || {};
+        if (se) console.warn("[cascade] loeschlauf_schliessen", se);
       } catch { /* refermer le passage est un appui ; son echec ne defait pas la suppression */ }
       await zweigFertig("tabellen", tabellenZeilen);
     }
@@ -1501,7 +1623,17 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     indexzeilen: indexZeilen.length,
     // R08 (03.09.2026, K-1690/K-1691) : ce que le lot n'a PAS réussi à écrire.
     // Vide = suppression complète ; non vide = suppression PARTIELLE, nommée.
-    unvollstaendig: gescheitert.map((g) => g.key), vollstaendig: gescheitert.length === 0,
+    // S043-8 — « vollstaendig: true » ALORS QUE LES TABLES N'ETAIENT PAS
+    // TOUCHEES. `vollstaendig` ne se calculait que sur le lot KV ; quand la
+    // branche `tabellen` tombait (`tabellenZeilen === null`, « je n'ai pas pu
+    // regarder »), seul le nom de l'action changeait, et l'audit affirmait
+    // quand meme une suppression ENTIERE. Il ne l'affirme plus.
+    // La dette du second etage se dit dans SON champ : `unvollstaendig` est la
+    // liste des CLEFS du lot que le serveur a refusees (K-1690), et y glisser
+    // le nom d'une branche ferait lire « state:tabellen » a qui la relit.
+    unvollstaendig: gescheitert.map((g) => g.key),
+    tabellenOffen: tabellenZeilen === null,
+    vollstaendig: gescheitert.length === 0 && tabellenZeilen !== null,
     // R08 (03.09.2026, K-1690) : traversé mais IDENTIQUE, donc jamais envoyé —
     // et `geschrieben`, le nombre de magasins réellement partis sur le réseau.
     unveraendert, geschrieben: zuSchreiben.length,
@@ -1821,17 +1953,31 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   (await Promise.all(QUELLEN_FUER_WAISEN.map((key) => sGet(key, null))))
     .forEach((v) => sammleBaustellenWerte(v, kandidaten));
   kandidaten.forEach((name)=>{ if (aktiv.has(norm(name))) kandidaten.delete(name); });
-  const namen = [...kandidaten].filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  // S042-4 — DEUX ECRITURES DU MEME CHANTIER COMPTAIENT POUR DEUX. Le
+  // detecteur (`verwaisteBaustellenFinden`) dedoublonne par `waisenEindeutig` ;
+  // le nettoyeur, non. « T4-Bau » et « t4-bau » etaient donc traites et
+  // RAPPORTES comme deux chantiers, la ou l'ecran n'en montrait qu'un.
+  const namen = waisenEindeutig([...kandidaten].filter(Boolean)).sort((a,b)=>a.localeCompare(b));
   if (!namen.length) return { namen: [], kaesten: 0, bereiche: 0, dateien: 0 };
 
   const backup = await sammleBackup();
   await sSet(AUTO_RESET_BACKUP_KEY, backup);
   const plan = baustellenLoeschplan(weeks, { baustellen: namen });
-  const ergebnis = await baustelleSidecarsLoeschen(plan,
-    { wer, drole, grund: "Verwaiste Baustellendaten manuell bereinigt" });
+  // S042-5 — LE PLAN RESTAIT SALE QUAND LE MENAGE TOMBAIT. `writeWeek` ne
+  // partait qu'APRES `baustelleSidecarsLoeschen` : si celui-ci jetait, les
+  // Kaesten vides restaient dans le plan, et le geste n'avait servi a rien
+  // sans le dire. Le nettoyage des sidecars se REJOUE (branches journalisees) ;
+  // la remise au propre du plan, non — elle part donc dans tous les cas, et
+  // le refus du menage remonte ensuite, intact.
+  let ergebnis = null, fehler = null;
+  try {
+    ergebnis = await baustelleSidecarsLoeschen(plan,
+      { wer, drole, grund: "Verwaiste Baustellendaten manuell bereinigt" });
+  } catch (e) { fehler = e; }
   await Promise.all(plan.weeks
     .filter((w) => (plan.maps.get(w.tag) || { entfernen: new Set() }).entfernen.size)
     .map((w) => planungRepository.writeWeek(w.tag, w)));
   queryClient.invalidateQueries();
+  if (fehler) throw fehler;
   return { ...ergebnis, namen, kaesten: plan.refs.length, backupAm: backup.erstelltAm };
 }
