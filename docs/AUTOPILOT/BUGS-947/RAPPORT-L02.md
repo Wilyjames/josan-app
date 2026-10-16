@@ -57,6 +57,7 @@ changements. Chaque ligne porte son renvoi.
 | Bancs de L16 (`l16-vivants.test.js`) joues contre ma branche | **15 / 15 verts** — voir §6 : aucun ne rougit, et c'est un fait sur `A#46` |
 | Le 13e (S032-1), joue sur la base | **3 echecs sur 13** |
 | Bancs existants du lecteur (`wortlaut-475`, `-507`, `-510`, `-513`) | **92 / 92 verts** apres S032-1 |
+| `audit-knopf-ohne-grund` (S38), qui balaie TOUS les `.jsx` de l'arbre — donc les miens | **3 / 3 verts sur ma branche** : aucun bouton de mon perimetre ne refuse sans dire pourquoi. Il est rouge sur l'integration, et ce rouge n'est pas le mien (voir RELECTURE K) |
 | Le 14e (les 12 textes de L01), joue sur ma tete d'avant | **16 echecs sur 22** |
 | Le 15e (les alphabets des cinq langues) | **16 vertes, et vertes aussi sur la base** : c'est une digue, pas un temoin de defaut — son rouge est prouve par un temoin en memoire (RELECTURE · H) |
 | Le 16e (les 21 valeurs roumaines ecrites a la turque), joue sur la base | **2 echecs sur 10** — `expected 'Şantier (nume)' to be 'Șantier (nume)'` (RELECTURE · I) |
@@ -1915,6 +1916,61 @@ journee a verifier les nombres des autres, et la derive etait dans mon propre
 livrable, entre deux sections que j'avais ecrites moi-meme.** Ce qui l'a
 trouvee n'est pas une relecture — c'est d'avoir decide que mes donnees routees
 devaient passer sous mes propres bancs.
+
+### K. UN ROUGE QU'ON M'A ANNONCE, ET QUI N'EST PAS LE MIEN — MAIS J'AI FAILLI CONTREDIRE UN COMPTE JUSTE
+
+La coordination m'annonce que `audit-knopf-ohne-grund` (S38) est rouge sur la
+tete d'integration. **Ce banc balaie TOUS les `.jsx` de l'arbre**, donc
+`src/AuthGate.jsx`, `src/components/**` et `src/modules/schale/**` : un rouge
+peut etre le mien, et la regle de la campagne est qu'un rouge preexistant est a
+moi quand le code accuse est dans mon perimetre.
+
+**Mesure : 3 / 3 vertes sur ma branche.** Aucun bouton de mon perimetre ne
+refuse sans dire pourquoi. Le rouge de l'integration n'est pas le mien.
+
+#### ET J'AI FAILLI CONTREDIRE UN COMPTE JUSTE, PAR MA PROPRE FAUTE DE METHODE
+
+On me donne deux nombres : « `Keine Berechtigung` apparait **5 fois** sur la
+branche de L07 et **0 fois** sur l'integration ». Ma premiere mesure a rendu
+**6 et 6** — et j'ai failli ecrire que le compte etait a l'envers.
+
+```
+$ git grep -c 'Keine Berechtigung' origin/bugs947/integration -- src/modules/kraftstoff
+  6        (5 dans un fichier de BANC + 1 dans VerbrauchWoche.jsx:98, l'idiome preexistant)
+```
+
+**Les deux comptes sont justes, et ils ne comptent pas la meme chose.** Le
+leur : **les cinq `title=` que L07 AJOUTE** (`LeitstandBelege.jsx` l.173, 177,
+181, 186, 584 — verifiees une par une sur sa branche). Le mien : **la chaine
+n'importe ou dans le module**, bancs compris. Son fix n'est pas fondu —
+`3844d9b8c` n'est pas ancetre de l'integration, verifie — donc « 0 fois » est
+exact pour SA mesure, et « 6 » est exact pour la mienne.
+
+**C'est ma propre cinquieme forme retournee contre moi, pour la deuxieme fois
+de la journee** : *avant de departager deux chiffres, verifier qu'ils mesurent
+le meme ensemble.* Je l'ai appliquee aux autres toute la journee et j'ai failli
+l'oublier ici, sur un compte qui n'etait pas le mien et que j'allais corriger.
+
+#### LE SEUL FAIT A ROUTER : LE NOM DE BRANCHE N'EXISTE PAS
+
+```
+$ git fetch origin bugs947/l07-kraftstoff
+  fatal: couldn't find remote ref bugs947/l07-kraftstoff
+$ git grep -c 'Keine Berechtigung' origin/bugs947/l07-kraftstoff -- src/modules/kraftstoff
+  0        ← PAS « zero occurrence » : zero parce que la REFERENCE n'existe pas
+```
+
+La branche de L07 est **`origin/bugs947/l07-fahrzeuge`**. Et `git grep` sur une
+reference qui n'existe pas **ne leve pas** : il rend zero, en silence. C'est
+la cinquieme forme de la campagne dans sa variante la plus traitre —
+*l'instrument lisait bien, le sujet n'existait pas* — et c'est la deuxieme fois
+de la journee qu'elle frappe par un nom (apres `f7d435573`, annonce deploye et
+absent du depot).
+
+Et son commit porte l'horloge que la coordination vient d'adopter :
+`3844d9b8c 2026-10-16T14:56:18+02:00`. **Un horodatage de commit se place sur
+n'importe laquelle des seize horloges ; une heure murale ne se place sur
+aucune.**
 
 ### Ce que la relecture n'a PAS trouve
 
