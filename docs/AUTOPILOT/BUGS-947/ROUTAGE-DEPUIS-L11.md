@@ -1324,3 +1324,83 @@ est meilleur que celui que j'avais propose. Ce qui s'ajoute : **le symptome,
 lui, est deja partout** (`cdd7ae912` est ancetre des quatre arbres), donc la
 cellule est rouge sur tout ce qui descend de lui et le restera jusqu'a ce
 transport.
+
+---
+
+## 17. COORDINATION — UNE SECONDE INSTANCE, NON REMEDIEE, ET LA TAILLE DE LA
+## POPULATION
+
+Ajoute le 16.10 au soir, apres mesure. La cellule des sections 15 et 16 n'est
+pas seule, et la seconde instance n'a **aucun** remede en route.
+
+### Les trois citations d'une MEME ligne de registre
+
+`scripts/v10/lauf4/harmonie/p5-ancres-vivantes.mjs:89` et cinq documents du
+LAUF 4 citent la meme ligne de table. Mesure sur mon arbre :
+
+| ce qui est cite | ou c'est cite | ou ca vit vraiment | verdict |
+|---|---|---|---|
+| `lage.bilanz-tor` | `App.jsx:5653` | **5714** | **faux de 61** — 5653 est au milieu d'un commentaire |
+| `bilanzSichtbar = aufLage && …` | `App.jsx:4552` | **4613** | **faux de 61** — 4552 est au milieu d'un commentaire |
+| `bilanz.tor` | `BilanzWoche.jsx:38` | **38** | **JUSTE** |
+
+**Deux mensonges et une verite sur la meme ligne** — et la verite est celle qui
+ne cite pas `App.jsx`.
+
+### ET ELLES N'ONT JAMAIS ETE JUSTES — la preuve, qui change le remede
+
+| arbre | `lage.bilanz-tor` | `bilanzSichtbar` | ecart aux citations (5653 / 4552) |
+|---|---|---|---|
+| `8e878fdbc` | 5708 | 4607 | **55 et 55** |
+| `76b259d1c`, `e551f9635`, integration | 5714 | 4613 | **61 et 61** |
+
+**Trois choses se lisent dans cette table, et les trois comptent :**
+
+1. **Les citations n'ont jamais designe leur objet** — faux de 55 avant, de 61
+   maintenant. **Donc un recalage de +61 serait la quatorzieme forme** (recaler
+   juste un chiffre faux) : il rendrait le chiffre vrai aujourd'hui en gardant
+   la forme qui l'a rendu faux, et le prochain deplacement recommencerait.
+2. **L'ecart est UNIFORME par groupe** : les deux citations d'`App.jsx` sont
+   fausses du meme nombre, aux deux dates. Ce n'est donc pas « le hasard » :
+   c'est une derivation faite une fois contre un arbre qui a bouge depuis, et
+   **la population entiere se mesure en une passe.**
+3. **Le deplacement entre les deux arbres est de +6 — le MEME +6 que la
+   cloche** (section 16). Une seule edition d'`App.jsx` a deplace les deux
+   familles ; la cloche l'a rougie parce qu'un recalage avait rompu son accord,
+   celles-ci dorment parce que rien ne les compare a quoi que ce soit.
+
+### LA TAILLE, MESUREE, AVEC CE QUE MON CRITERE NE DIT PAS
+
+Balayage de `scripts/` et `docs/AUTOPILOT/VT2609/LAUF-4/` :
+
+```
+citations App.jsx:<n> distinctes :  1901,  dans 372 fichiers
+visant au-dela du fichier        :     0   (App.jsx fait 22 051 lignes)
+visant une ligne VIDE            :    19
+visant un COMMENTAIRE            :   489
+```
+
+**508 citations sur 1901 visent une ligne vide ou un commentaire.** Le critere
+est non ambigu, et voici ce qu'il NE dit PAS, parce qu'un chiffre sans sa borne
+est la faute de cette journee : **il ne juge pas les 1393 autres** — elles
+peuvent etre justes ou fausses, mon balayage ne le sait pas ; et une poignee
+des 508 peut citer un commentaire **a dessein**. **Le plancher sur est donc :
+au moins plusieurs centaines, et la population a juger est de 1901 dans 372
+fichiers.** Je ne donne pas de taux.
+
+### CE QUI EST A ROUTER
+
+**Rien a recaler.** Le remede est celui de `2da42ab5f`, applique a cette
+famille : **deriver la ligne du texte cite**, et nommer la cause quand le texte
+a disparu (seizieme forme). Pour ces trois citations, les textes a chercher sont
+`data-anker="lage.bilanz-tor"`, `const bilanzSichtbar=aufLage` et
+`data-anker="bilanz.tor"` — tous les trois uniques dans leur fichier, **donc la
+derivation s'applique sans ambiguite ici** (ce qui n'etait pas le cas de la
+cloche : voir la table des remedes de la section 15, qui dit lequel ou).
+
+Et l'ordre que ca impose, qui n'est pas le mien a donner mais que la mesure
+rend evident : **le bon numero n'existe qu'APRES la fonte** — 1901 citations
+suspendues a l'ordre dans lequel seize branches entrent dans `App.jsx`. Un
+recalage avant la fonte serait a refaire ; une derivation, non.
+
+Aucun de ces fichiers n'est de mon perimetre : je mesure et je route.
