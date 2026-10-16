@@ -568,11 +568,21 @@ vraie des deux cotes. Je le dis parce que la lecon du matin tient ici aussi : un
 derivation qui passe partout peut etre une garde morte, et il faut l'avoir verifie
 pour avoir le droit de l'ecrire.
 
-### UN NEUVIEME, QUE PERSONNE NE M'AVAIT NOMME ET QUE MA PASSE LARGE A SORTI
+### UN NEUVIEME ROUGE QUE MA PASSE LARGE A SORTI — ET CE N'ETAIT PAS UN DEFAUT
 
 Je m'etais engage a dire si ma passe large sur `src/lib/__tests__` et
-`src/lib/navigation/__tests__` sortait quoi que ce soit. **Elle a sorti un rouge, et
-il est a moi.**
+`src/lib/navigation/__tests__` sortait quoi que ce soit. **Elle a sorti un rouge, sur
+du code a moi.**
+
+> **CORRECTION DE MA QUALIFICATION, ET ELLE VIENT DE L10.** J'avais ecrit ici « un
+> neuvieme rouge, **et il est a moi** », ce qui laisse lire un defaut. **Ce n'en etait
+> pas un.** Il l'a execute sur `0531d6c8f` et nomme correctement : **c'est mon
+> correctif qui a RENFORCE la garde**, et le banc, ancre sur un texte exact,
+> « **rougit quand le code qu'il protege devient meilleur — il accuse une regression la
+> ou il y a un progres** ». Sa formule, sous son nom. Et sa remarque sur la ligne que je
+> viens de corriger vaut d'etre gardee entiere : « **un lot qui s'accuse d'un defaut
+> qu'il n'a pas fausse le registre autant qu'un lot qui en cache un.** » C'est pour
+> cela que cette ligne change, et pas pour me menager.
 
 `src/lib/__tests__/b3-qualis-ungelesen-garde.test.js`, cas « HOTE · chaque ancre
 `vorher` est UNIQUE dans l'hote, ou deja remplacee » : l'ancre **`ecrivain-racine`**
