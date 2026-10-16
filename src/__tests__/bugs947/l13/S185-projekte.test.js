@@ -42,15 +42,16 @@ describe("S185-2 — zero est zero, et « 1,5 » vaut un et demi", () => {
   });
 
   it("l'ancienne regle `+x || 1` confondait les trois cas", () => {
-    // Le defaut, mesure sur l'expression d'avant :
-    expect(+"0" || 1).toBe(1);        // un zero saisi comptait UNE unite
-    expect(+"1,5" || 1).toBe(1);      // la demi-unite s'evaporait
-    expect(+"" || 1).toBe(1);         // non dit : comportement VOULU, garde
+    // Le defaut, mesure sur l'expression d'avant, telle quelle :
+    const alt = (m) => +m || 1;
+    expect(alt("0")).toBe(1);        // un zero saisi comptait UNE unite
+    expect(alt("1,5")).toBe(1);      // la demi-unite s'evaporait
+    expect(alt("")).toBe(1);         // non dit : comportement VOULU, garde
     // La nouvelle, cas par cas :
-    const q = (m) => { const z = zahlDe(m); return z == null ? 1 : z; };
-    expect(q("0")).toBe(0);
-    expect(q("1,5")).toBe(1.5);
-    expect(q("")).toBe(1);
+    const neu = (m) => { const z = zahlDe(m); return z == null ? 1 : z; };
+    expect(neu("0")).toBe(0);
+    expect(neu("1,5")).toBe(1.5);
+    expect(neu("")).toBe(1);
   });
 });
 

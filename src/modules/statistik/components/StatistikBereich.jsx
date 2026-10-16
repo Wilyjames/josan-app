@@ -425,20 +425,35 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     setBusy(true);
     // Une reprise EN MASSE ne doit pas franchir le verrou du mois : les
     // positions d'un mois clos sont sautées et NOMMÉES, jamais avalées.
-    let uebernommen = 0; const gesperrt = [];
-    try {
-      for (const kp of offen) {
-        // S59 : la serrure de la paie ne retient qu'un coût de paie.
-        try { await monatsWache(kp.datum, kp.kategorie || null); }
-        catch { gesperrt.push(kp); continue; }
+    // ============================================================
+    //  BUGS-947 · S188-6 — UNE PANNE AU MILIEU EFFAÇAIT LE DÉCOMPTE.
+    //
+    //  Le `try` enveloppait TOUTE la boucle : si `kostenZuordnen` jetait sur
+    //  la septième position, le message final ne partait jamais et l'homme ne
+    //  lisait que l'erreur. Les six premières étaient pourtant DÉCIDÉES, et
+    //  écrites : il ne savait pas lesquelles, ni s'il devait recliquer (au
+    //  risque de rien, la porte étant idempotente, mais il ne le sait pas).
+    //
+    //  Chaque position porte donc son propre `try` — comme le verrou du mois
+    //  juste au-dessus le faisait déjà — et le toast part TOUJOURS, avec les
+    //  trois comptes : repris, sautés (mois clos), échoués. Le geste de masse
+    //  rend compte de lui-même.
+    // ============================================================
+    let uebernommen = 0; const gesperrt = []; const fehler = [];
+    for (const kp of offen) {
+      // S59 : la serrure de la paie ne retient qu'un coût de paie.
+      try { await monatsWache(kp.datum, kp.kategorie || null); }
+      catch { gesperrt.push(kp); continue; }
+      try {
         await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
           akteur: akteurName(drole), drole, datum: kp.datum, kategorie: kp.kategorie || null });
         uebernommen++;
-      }
-      toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
-        + (gesperrt.length ? ` · ⚠ ${gesperrt.length} ${tt("im abgeschlossenen Monat übersprungen")}` : ""),
-      gesperrt.length ? "err" : undefined);
-    } catch (e) { toast && toast(String(e.message || e), "err"); }
+      } catch (e) { fehler.push({ kp, text: String((e && e.message) || e) }); }
+    }
+    toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
+      + (gesperrt.length ? ` · ⚠ ${gesperrt.length} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
+      + (fehler.length ? ` · ✕ ${fehler.length} ${tt("fehlgeschlagen")}: ${fehler[0].text}` : ""),
+    gesperrt.length || fehler.length ? "err" : undefined);
     setBusy(false);
   };
 

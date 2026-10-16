@@ -1172,11 +1172,38 @@ export function rentabilitaetJeBaustelle({
   // n°86 : chaque part est un PRORATA. Plus aucune part égale — sauf
   // `gleichverteilung`, dont c'est justement le nom.
   let verteiltCt = 0;
+  // S191-6 : « active » = le chantier a tourné dans la période. C'est la même
+  // mesure que les trois autres clés emploient (`tage`, `anzahl`) — un
+  // chantier qui n'apparaît que par un coût n'a ni l'une ni l'autre.
+  const istAktiv = (r) => (+r.tage || 0) > 0 || (+r.anzahl || 0) > 0;
+  const aktivRows = rows.filter(istAktiv);
   rows.forEach((r) => {
     const tagePart = Math.round(tagePoolCt * sTage.anteil(r));
     const umsatzPart = Math.round(umsatzPoolCt * sUmsatz.anteil(r));
     const schichtenPart = Math.round(schichtenPoolCt * sSchichten.anteil(r));
-    const gleichPart = rows.length ? Math.round(gleichPoolCt / rows.length) : 0;
+    // ============================================================
+    //  BUGS-947 · S191-6 — LA PART ÉGALE ALLAIT AUSSI AUX SPECTATEURS.
+    //
+    //  `rows` ne contient pas que les chantiers qui ont tourné : la boucle du
+    //  matériel ci-dessus et `verteileKostenPositionen` y CRÉENT une ligne
+    //  pour un chantier qui n'existe dans la période que par un coût direct
+    //  ou par une part de Pauschale (chantier arrêté, Schicht stornierte).
+    //  Un tel chantier n'a ni jour ni Einsatz — donc aucune part de `tage`,
+    //  `umsatz` ni `schichten` — et il recevait pourtant une part ÉGALE
+    //  pleine, prise aux chantiers qui ont vraiment travaillé.
+    //
+    //  Le commentaire d'au-dessus porte déjà la règle, mot pour mot : « Un
+    //  chantier à part nulle reste à zéro, toujours », et « on le donne à
+    //  celui qui PORTE la charge, jamais à un spectateur ». `gleichPart`
+    //  était la seule des quatre à ne pas la suivre.
+    //
+    //  Le diviseur devient donc le nombre de lignes ACTIVES. Aucune active :
+    //  le pool égal ne se répartit sur personne, et `pauschal.gesamt`
+    //  continue de dire ce qui n'a pas trouvé preneur (même règle que le
+    //  résidu, dix lignes plus bas).
+    // ============================================================
+    const gleichPart = aktivRows.length && istAktiv(r)
+      ? Math.round(gleichPoolCt / aktivRows.length) : 0;
     r.pauschalCt = tagePart + umsatzPart + schichtenPart + gleichPart;
     verteiltCt += r.pauschalCt;
   });

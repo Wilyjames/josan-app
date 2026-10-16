@@ -790,7 +790,12 @@ async function tUpsert(table, row, konflikt = "source_key") {
 //  Aucun comportement ne change : une `function` déclarée est hissée, et rien
 //  ici ne lit la façade.
 // ============================================================
-export function seedeDemoStatistik(jetzt = new Date()) {
+/** BUGS-947 · S192-3 — `async`, parce que `sSet` l'est. L'écriture n'était
+ *  pas attendue : `invalidateQueries` repartait aussitôt, donc le refetch
+ *  pouvait relire le magasin d'AVANT le semis, et un échec d'écriture se
+ *  perdait sans un mot. Données de démo seulement — mais un semis à moitié
+ *  posé rend un écran de démo incohérent, et personne ne sait pourquoi. */
+export async function seedeDemoStatistik(jetzt = new Date()) {
   const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
   const zuordnungen = {
     "kp-6": { status: "bestaetigt", baustelle: null, ts: jetzt.toISOString() },
@@ -803,7 +808,7 @@ export function seedeDemoStatistik(jetzt = new Date()) {
       baustelle: "Güterbahnhof Karlsruhe", verteilungsregel: "direkt",
       erstelltRolle: "statistiker", eigen: true, createdAt: jetzt.toISOString() },
   ];
-  sSet(STATISTIK_KEY, { zuordnungen, eigeneKosten });
+  await sSet(STATISTIK_KEY, { zuordnungen, eigeneKosten });
   try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
 }
 

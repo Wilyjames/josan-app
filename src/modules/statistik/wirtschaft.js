@@ -250,7 +250,30 @@ export function projektZeitraeume({ projekte = [], zeilen = [], heute = new Date
       const trifft = zugeordnet.has(k)
         || (clean(z.anr) && anrs.has(norm(z.anr)))
         || (titel && k === titel);
-      if (trifft) by[k] = { tageGelaufen: gelaufen, tageRest: rest };
+      if (!trifft) continue;
+      // ============================================================
+      //  BUGS-947 · S192-5 — LE DERNIER PROJET DE LA LISTE GAGNAIT.
+      //
+      //  `by[k] = …` écrasait : quand DEUX projets en cours touchent la même
+      //  Baustelle (un projet-cadre et un lot, deux tronçons d'une même
+      //  rue), la Prognose de ce chantier prenait les jours du projet lu en
+      //  DERNIER. Autrement dit elle dépendait de l'ordre de
+      //  `state:projekte` — une prévision qui change quand on réordonne une
+      //  liste n'est pas une prévision — et rien ne le signalait.
+      //
+      //  ON FUSIONNE, et dans le sens qui ne raccourcit rien : le plus de
+      //  jours DÉJÀ courus (la base du taux journalier est la plus large) et
+      //  le plus de jours RESTANTS (l'engagement le plus long). Et le cas se
+      //  NOMME, comme `budgetAbweichung` nomme les siens : `projekte` compte
+      //  ceux qui ont contribué, pour qu'un écran puisse le dire au lieu de
+      //  servir un chiffre dont personne ne connaît la source.
+      // ============================================================
+      const da = by[k];
+      by[k] = da
+        ? { tageGelaufen: Math.max(da.tageGelaufen, gelaufen),
+          tageRest: Math.max(da.tageRest, rest),
+          projekte: (da.projekte || 1) + 1, mehrdeutig: true }
+        : { tageGelaufen: gelaufen, tageRest: rest, projekte: 1 };
     }
   }
   return by;

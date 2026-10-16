@@ -71,17 +71,15 @@ export function kostenAusFuhrpark(fp = {}) {
   const bereitsGebucht = new Set((fp.kfzKosten || []).flatMap((k) => [k.versicherungId, k.quelleId].filter(Boolean)));
   const versicherungen = (fp.versicherungen || [])
     .filter((v) => !bereitsGebucht.has(v.id))
-    .map((v) => {
+    .flatMap((v) => {
       const f = fahrzeuge.get(v.fahrzeugId);
       const beitrag = Number(v.beitrag) || 0;
       const beitragBisJanuar = Number(v.beitragBisJanuar) || 0;
-      return {
-        id: `fuhrpark:versicherung:${v.id}`,
+      const gesamt = beitrag + beitragBisJanuar;
+      const grund = {
         kategorie: "steuern",
         kategorieFrei: null,
         bezeichnung: `Kfz-Versicherung ${f?.kennzeichen || v.kennzeichen || ""}`.trim(),
-        betrag: beitrag + beitragBisJanuar,
-        datum: v.bis || v.von || null,
         von: v.von || null,
         bis: v.bis || null,
         baustelle: null,
@@ -94,10 +92,64 @@ export function kostenAusFuhrpark(fp = {}) {
         kostenAufschluesselung: { beitrag, beitragBisJanuar },
         eigen: false,
       };
-    })
-    .filter((k) => k.betrag > 0);
+      // ============================================================
+      //  BUGS-947 · S191-5 — UNE PRIME D'UN AN TOMBAIT TOUT ENTIÈRE SUR UN
+      //  SEUL MOIS.
+      //
+      //  La position ne portait qu'un `datum` (`v.bis`, sinon `v.von`), et
+      //  la répartition écarte toute position dont le `datum` sort de la
+      //  période (`verteileKostenPositionen`, `kostenInventar`). Une prime
+      //  courant du 01.01 au 31.12 pesait donc, en vue MENSUELLE, 100 % sur
+      //  décembre et 0 % sur les onze autres mois : la marge de décembre
+      //  plongeait, celle des autres mois était flattée, et rien ne le
+      //  disait. `von`/`bis` étaient là, personne ne les lisait.
+      //
+      //  La prime se répartit donc PAR MOIS COUVERT, comme le loyer d'une
+      //  Unterkunft le fait déjà (`sammler.js` : une position par mois,
+      //  `datum: monat + "-01"`, id stable). La somme des parts fait la
+      //  prime : en vue annuelle, rien ne change d'un centime.
+      //
+      //  ET SEULEMENT QUAND IL Y A UNE PÉRIODE À RÉPARTIR : sans `von`, ou
+      //  dans un seul mois, la position reste UNE, avec son id d'avant —
+      //  c'est le cas courant, et on ne le touche pas.
+      // ============================================================
+      const monate = monateZwischen(v.von, v.bis);
+      if (gesamt <= 0) return [];
+      if (monate.length < 2)
+        return [{ ...grund, id: `fuhrpark:versicherung:${v.id}`, betrag: gesamt,
+          datum: v.bis || v.von || null }];
+      // Les centimes se répartissent sans se perdre : le dernier mois porte
+      // le reste, donc la somme des parts est EXACTEMENT la prime.
+      const cent = Math.round(gesamt * 100);
+      const teil = Math.floor(cent / monate.length);
+      return monate.map((monat, i) => ({ ...grund,
+        id: `fuhrpark:versicherung:${v.id}:${monat}`,
+        bezeichnung: `${grund.bezeichnung} · ${monat}`,
+        betrag: (i === monate.length - 1 ? cent - teil * (monate.length - 1) : teil) / 100,
+        datum: monat + "-01",
+        anteilVon: monate.length,
+      })).filter((k) => k.betrag > 0);
+    });
 
   return [...kfzKosten, ...versicherungen];
+}
+
+/** Les mois « AAAA-MM » que couvre une période, bornes comprises. Rend []
+ *  dès qu'une borne manque ou ne se lit pas : sans période, rien à répartir
+ *  (BUGS-947 · S191-5). Borne dure de 20 ans, comme `monateImBereich`. */
+export function monateZwischen(von, bis) {
+  const a = String(von || "").slice(0, 7);
+  const b = String(bis || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(b) || b < a) return [];
+  const out = [];
+  let [j, m] = a.split("-").map(Number);
+  for (let i = 0; i < 240; i++) {
+    const mm = `${j}-${String(m).padStart(2, "0")}`;
+    out.push(mm);
+    if (mm >= b) break;
+    m++; if (m > 12) { m = 1; j++; }
+  }
+  return out;
 }
 
 export function useStatistik() {

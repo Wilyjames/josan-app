@@ -70,7 +70,25 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   const zurueck = rueckgabenJeSchluessel(bewegungen);
   const out = [];
 
-  for (const b of bewegungen) {
+  // ============================================================
+  //  BUGS-947 · S192-4 — « LES PLUS ANCIENNES » ÉTAIT L'ORDRE DU TABLEAU.
+  //
+  //  La ligne ci-dessous dit « on impute d'abord les retours sur les sorties
+  //  les plus anciennes », et la boucle parcourait `bewegungen` dans l'ORDRE
+  //  DU TABLEAU. Tant que le magasin est écrit dans l'ordre chronologique,
+  //  cela coïncide ; dès qu'un import, une correction ou une migration
+  //  intercale une sortie, le retour s'impute sur la mauvaise — et le coût
+  //  atterrit à une autre DATE, donc dans un autre MOIS et parfois sur un
+  //  autre exercice. Les totaux restent justes, le calendrier non.
+  //
+  //  On trie par `ts`, sur une COPIE : l'appelant garde son tableau. Et par
+  //  `localeCompare` d'une chaîne ISO, qui ordonne comme le temps sans
+  //  construire une Date par élément.
+  // ============================================================
+  const nachZeit = [...bewegungen]
+    .sort((a, b) => String(a && a.ts || "").localeCompare(String(b && b.ts || "")));
+
+  for (const b of nachZeit) {
     if (!b || b.typ !== "ausgabe") continue;
     const preis = preisVon.get(b.artikelId) || 0;
     if (nurMitPreis && !(preis > 0)) continue;
