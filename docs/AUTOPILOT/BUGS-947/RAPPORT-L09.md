@@ -3199,3 +3199,119 @@ git diff --shortstat 9d4519a88^2 9d4519a88 -- src/
 
 **Aucun des deux n'est « l'apport de ma fusion ».** Et c'est le second qu'il faut lire pour savoir
 ce que ma branche ajoutait au moment de la fonte : quatre fichiers, pas neuf cent vingt-trois.
+
+---
+
+## ㊷ `Zeiterfassung.jsx:164` EST TRANCHÉ — ET LA MESURE AJOUTE UN TERME AU VERDICT
+
+La coordination a tranché sous mandat : **la ligne 164 ne change pas**, le défaut n'est pas le gel
+mais l'**asymétrie** entre un appelant qui passe le jour et quatre qui ne le passent pas, et le
+remède (passer `heute` par prop dans les quatre autres montages) vit dans `App.jsx` (L01) et
+`LnManagementView.jsx` — **hors de mon périmètre**. Je ne touche donc rien, et c'est la quatrième
+fois que je tiens cette borne sur cette ligne.
+
+**J'ai mesuré son reçu, parce que le verdict me donnait raison** (§㉗), et parce que c'est la claim
+« le repli n'atteint ni une écriture ni une garde » qui fixe le **rang** de la dette : si elle est
+fausse, quelqu'un déprioriserait un défaut d'écriture.
+
+### ㊷.1 Ce qui tient, mesuré
+
+```
+les cinq montages, prop `heute=` cherché dans le bloc JSX ENTIER (pas la seule
+première ligne — un prop peut vivre sur une ligne de continuation) :
+    App.jsx:5793   durchfuehrung   heute= : 0
+    App.jsx:5885   lohn            heute= : 0
+    App.jsx:16930  lohn            heute= : 0
+    App.jsx:20842  sakra           heute= : 1   ← le seul
+    LnManagementView.jsx:1318  ln   heute= : 0
+
+l'écriture : `zeitbefundRepository.melden(… heute: heuteIso …)` à la l.329 est
+DANS `if (sicht === "sakra")` (l.328) — et `sakra` est le seul montage qui passe
+le jour. Donc le repli ne nourrit JAMAIS une écriture. ✔ sa conclusion tient.
+
+la garde, pour les quatre autres vues : `SICHT_REGEL` donne `nurHeute: false`
+pour `durchfuehrung`, `ln`, `lohn` ; `sichtHindernis` ne lit `heute` que sous
+`r.nurHeute`. Donc `heute` n'est pas consulté dans ces quatre vues. ✔ tient.
+```
+
+Ses deux numéros de ligne diffèrent des miens de 29 (`16959`/`20871` contre `16930`/`20842`) : elle
+a mesuré sur `7b854de90`, moi sur ma tête fondue. **Ce n'est pas une erreur, c'est la septième forme
+— un numéro de ligne n'est vrai que sur l'arbre où il a été lu.**
+
+### ㊷.2 CE QUI NE TIENT PAS : pour `sakra`, le repli n'épargne pas la garde — IL LA TUE
+
+```
+$ sichtHindernis — appelants de PRODUCTION :  DEUX
+    Zeiterfassung.jsx:266   sichtHindernis({ sicht, heute: heuteIso, eigenesTeam })
+    zeiterfassung.js:194    if (sichtHindernis({ sicht, heute, eigenesTeam })) return [];
+                            ← DANS `zeilenAus`, avec son propre paramètre `heute = ""`
+
+$ et ce que `zeilenAus` reçoit en production — un seul appelant :
+    Zeiterfassung.jsx:267   zeilenAus({ …, heute: heuteIso, … })
+
+$ SAKRA_OHNE_TAG — toutes ses occurrences dans src/ :
+    zeiterfassung.js:106   sa définition
+    zeiterfassung.js:118   son UNIQUE site de retour
+    z2-schirm-vier-tueren-eine-wahrheit.test.js:190-191   un BANC, qui appelle
+                           `sichtHindernis` en direct avec `heute: ""`
+```
+
+> **CORRIGÉ PAR LA COORDINATION, ET MA FAUTE EST DANS LA MESURE QUI CORRIGEAIT LA SIENNE.** J'avais
+> écrit ici *« appelants de production : UN SEUL »*. Il y en a **deux** : le second vit dans
+> `zeilenAus`, au cœur du fichier de règles. **Le mécanisme de mon erreur mérite d'être nommé, parce
+> qu'il est le dixième cas de la classe du jour et qu'il est de la même famille que le `head -8` de
+> la coordination : j'ai cherché les appelants avec `grep -v "zeiterfassung.js:"` pour écarter la
+> DÉFINITION — et ce filtre a emporté un SITE D'APPEL qui vivait dans le même fichier.** Un filtre
+> qui retire plus que son nom ne dit. La commande juste n'a pas de `-v` du tout : on lit les douze
+> lignes et on nomme chacune.
+>
+> **Et la correction me renforce au lieu de m'affaiblir, ce qui ne m'excuse pas** : les DEUX sites
+> reçoivent `heuteIso`, puisque le seul appelant de production de `zeilenAus` est la l.267 du même
+> écran. La garde est donc morte **deux fois par la même cause**, et le paramètre à défaut
+> `heute = ""` de `zeilenAus` n'est exercé par aucun chemin. Un lecteur qui trouverait le second
+> site pourrait croire qu'il échappe au repli : il n'y échappe pas.
+>
+> S'y ajoute `zeilenAus:201` — `if (regel.nurHeute && zb.tag !== heuteIso) continue;` — qui est
+> l'effet d'affichage **écrit noir sur blanc** : pour `sakra`, le jour gelé filtre les lignes
+> montrées. Ce n'était pas une déduction.
+
+La garde s'écrit `if (r.nurHeute && !String(heute || "").slice(0, 10)) return SAKRA_OHNE_TAG;` :
+elle teste la **présence**, pas la valeur. Et `heuteIso` **n'est jamais vide**, puisque le repli
+`isoDay(new Date())` rend toujours un jour. **Donc `SAKRA_OHNE_TAG` est INATTEIGNABLE depuis la
+production.** Le seul endroit où ce message existe est un banc qui contourne le composant.
+
+Le repli n'« épargne » donc pas la garde : **il se tient devant elle.** Dans la seule vue où la
+garde s'applique, elle est morte.
+
+### ㊷.3 Et elle est morte DEUX FOIS, ce qui est exactement mon §㉟
+
+```
+sakraHeute (App.jsx:20680) rend soit `null`, soit `{ tag: isoDay(dd), … }` avec
+`dd` déjà validé (`if(!dd||…)continue`). Et le montage est gardé en amont :
+    App.jsx:20830   {sakraHeute&&<div …
+```
+
+Donc `heute` arrive toujours comme un jour réel — **pour une raison structurelle (la porte
+`sakraHeute &&`) ET pour une raison de repli (`isoDay(new Date())`)**. Deux causes d'ordre
+différent pour la même sortie : **la cause forte répond de la faible.** La porte structurelle fait
+que personne ne remarque que le repli masquerait la garde si la porte tombait.
+
+**Conséquence nommée, et c'est le terme que j'ajoute à son verdict :** le jour où quelqu'un retire
+la porte `sakraHeute &&`, ou monte `sakra` depuis un autre endroit, **l'écran montrera le jour de
+l'horloge machine là où la garde devait parler** — et le commentaire de `sichtHindernis` dit
+précisément que cette garde existe pour que l'écran ne montre pas « rien » en silence, mais écrive
+son motif dans `.empty-grund`. *Une garde devant laquelle se tient un repli n'est pas une garde.*
+C'est le pendant de ma loi du §㊵ : **une garde qui rougit n'est pas une garde — et une garde qui ne
+PEUT PAS rougir n'en est pas une non plus.**
+
+### ㊷.4 Ce que ça change, et ce que ça ne change pas
+
+* **Son verdict d'action est inchangé et je l'applique : je ne touche pas la ligne 164.** Le remède
+  est hors de mon périmètre.
+* **Son rang « affichage » est incomplet** : la dette a un second terme, *une garde qu'aucun chemin
+  de production n'atteint*. Pas urgent — aucune écriture fausse, aucun refus faux **aujourd'hui** —
+  mais ce n'est pas du seul affichage, et qui relira la dette doit le savoir.
+* **Et son remède est MEILLEUR qu'elle ne le dit :** passer `heute` par prop dans les quatre autres
+  montages permet de supprimer le repli, et **supprimer le repli rend la garde atteignable**. Le
+  remède ne répare pas seulement une asymétrie d'affichage : il **ressuscite un verdict**. C'est
+  l'argument le plus fort pour le faire, et il n'était pas dans le verdict.
