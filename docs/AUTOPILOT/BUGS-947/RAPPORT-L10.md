@@ -448,3 +448,40 @@ forme fait qu une panne de renumerotation se tairait. Je n ai pas touche
 `nachDuplikationReindexieren` ne lit que `weekTag`, `speicher` et `bi`
 (`baustelleCascade.js:354-359`) — il ignore ce champ, mais la reference doit
 exister pour que la source s evalue.
+
+## Train 2 — le banc `messung-k1730` (16.10.2026) · correctif de L12, pose par L10
+
+**Verdict : TEMOIN A RETOURNER. Le banc gardait la mauvaise fonction, et il est
+devenu rouge en disant la verite.** Le diagnostic et le remplacement sont de
+**L12**, credites a lui dans le banc ; `src/modules/durchfuehrung/__tests__/`
+est mon perimetre, et il a refuse d y toucher sans le lot — « modifier le banc
+d un autre lot sans son lot, c est exactement ce que la regle de perimetre
+empeche ».
+
+**Je ne me suis pas fie a son 3/3 : j ai verifie chaque premisse.**
+
+| premisse de L12 | ma mesure |
+|---|---|
+| `ttFor` faisait une recherche EXACTE sur la base | **confirme** : `i18n.js:2831-2832`, `return (d&&d[String(str)]!=null)?d[String(str)]:str;` |
+| unifie sur `ausWoerterbuch` a l integration | **confirme** : `i18n.js:3046-3047`, et c est **S010-6**, le correctif delibere d un autre lot pour un vrai defaut (`ttFor` est ce qui ecrit dans la langue de QUELQU UN D AUTRE) |
+| `« Grund (Meldung) »` absente du catalogue des deux cotes | **confirme** : zero dans `i18n.js` et `i18n.auto.js`, sur ma branche comme a l integration |
+| **`tt` rendait DEJA `Base (Meldung)` sur la base** | **confirme par execution** : `tt("Grund (Meldung)")` = `"Base (Meldung)"` tandis que `ttFor("fr", …)` rendait la clef intacte |
+| le catalogue porte bien la clef desambiguisee | **confirme** : `fr` a `Grund` (la collision que K-1730 nomme) et `Grund:` (sa traduction), et **pas** `Grund (Meldung)` |
+
+**Donc la clause etait verte sur une fausse assurance** : elle mesurait `ttFor`
+la ou l ecran passe par `tt`. `ttFor` n est **pas** reverti — ce serait
+restaurer cette fausse assurance (consigne de L12, suivie).
+
+| banc joue | arbre | resultat |
+|---|---|---|
+| AVANT | ma branche | 3 verts |
+| AVANT | `0531d6c8f` | **1 rouge / 2 verts** — `expected 'Base (Meldung)' to be 'Grund (Meldung)'` |
+| APRES | `0531d6c8f` | **3 verts** |
+| APRES | ma branche | 3 verts |
+
+**Et la nouvelle assertion porte quelque chose** : verifiee en la cassant, comme
+L12 l avait fait — en posant `"Grund (Meldung)"` au catalogue `fr`, la clause
+rougit (`expected true to be false`) ; catalogue rendu intact ensuite, `git
+status` propre. Les deux autres clauses ne bougent pas : `« Grund » → Base` (la
+collision que ce banc existe pour nommer) et `« Grund: »` qui porte sa
+traduction. **Le vrai sujet du banc est intact.**
