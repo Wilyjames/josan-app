@@ -211,8 +211,16 @@ export default function DokumentLeser({
       // neuve s'ouvrait au milieu de la feuille précédente, agrandie, alors
       // que les boutons (`blaettern`) la posent à la largeur de l'écran et
       // en haut. Deux gestes pour le même acte, deux résultats.
-      else if (e.key === "PageDown") { setIdx((i) => Math.min(i + 1, Math.max(0, liste.length - 1))); setModus(LESER_ZOOM.AUTO); }
-      else if (e.key === "PageUp") { setIdx((i) => Math.max(0, i - 1)); setModus(LESER_ZOOM.AUTO); }
+      // Et le PAS SE COMPTE DEPUIS LA PAGE MONTREE, pas depuis un `idx`
+      // perime. La borne du F23 protege la LECTURE ; sans elle ici, la
+      // touche partait encore de l'index d'avant : sur un `idx` de 5 devenu
+      // hors liste, PageUp donnait 4, que la borne ramenait a la meme page
+      // affichee — la touche avait l'air MORTE jusqu'a ce que l'index
+      // revienne dans la liste, alors que PageDown, lui, retombait tout de
+      // suite par son `Math.min`. Deux touches, deux comportements, pour le
+      // meme index abime.
+      else if (e.key === "PageDown") { setIdx((i) => Math.min(leserSeiteSicher(i, liste.length) + 1, Math.max(0, liste.length - 1))); setModus(LESER_ZOOM.AUTO); }
+      else if (e.key === "PageUp") { setIdx((i) => Math.max(0, leserSeiteSicher(i, liste.length) - 1)); setModus(LESER_ZOOM.AUTO); }
     };
     window.addEventListener("keydown", taste);
     return () => window.removeEventListener("keydown", taste);

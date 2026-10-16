@@ -57,8 +57,12 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
     // LE DOIGT EST POSÉ : le pad est donc forcément visible, et `offsetWidth`
     // dit enfin la vérité. C'est le dernier instant où l'on peut corriger une
     // image de fond née à 0 sans effacer quoi que ce soit.
-    const { ctx: gemessen } = padMessen(canvasRef.current, height, leerRef.current, dpr());
-    const ctx = gemessen || canvasRef.current.getContext("2d");
+    // `frisch`, pas `gemessen` : c'est le CONTEXTE que `padMessen` rend, et le
+    // meme objet de retour porte aussi un booleen nomme `gemessen`. Un premier
+    // jet de cette ligne liait le contexte sous ce nom-la, et le prochain
+    // lecteur aurait pu ecrire `if (gemessen)` en croyant lire le drapeau.
+    const { ctx: frisch } = padMessen(canvasRef.current, height, leerRef.current, dpr());
+    const ctx = frisch || canvasRef.current.getContext("2d");
     const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
     canvasRef.current.setPointerCapture && canvasRef.current.setPointerCapture(e.pointerId);
   };
