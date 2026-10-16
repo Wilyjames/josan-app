@@ -634,13 +634,44 @@ export function missionTank({ anfrage = null, anfragen = [], weeks = [], maId = 
   const woche = tagIso ? periodenKey(tagIso + "T12:00:00", "woche") : null;
   const bs = clean(baustelle).toLowerCase();
   let freigegeben = 0, ausgezahlt = 0;
+  // ============================================================
+  //  BUGS-947 · 16.10.2026 — ZÉRO EURO ET « AUCUNE DEMANDE TROUVÉE » NE SE
+  //  DISAIENT PAS AUTREMENT, ET C'EST UN SILENCE.
+  //
+  //  TROUVÉ À LA FUSION DE LA CAMPAGNE, par un banc du semis de
+  //  démonstration qui comptait 0 dépassement au lieu de 1. La cause
+  //  immédiate était chez kraftstoff (le jour d'une demande), mais elle a
+  //  découvert un trou qui est le MIEN : `freigegebenEuro` rend `0` quand
+  //  la somme est nulle ET quand AUCUNE demande n'est tombée dans la
+  //  période. En aval, `neubewertung` compare `0 > budget` — faux — et
+  //  conclut « dans le budget », sans un mot. Le dossier se tait.
+  //
+  //  Or ce n'est pas la même chose. « Il n'a rien demandé » est un fait
+  //  tranquille et fréquent. « Il a des demandes sur ce chantier, mais
+  //  aucune dans la période que je contrôle » veut dire que je regarde la
+  //  mauvaise fenêtre — une Schicht déplacée, une mission re-datée, un jour
+  //  illisible — et là, « dans le budget » est un mensonge. Cela n'attend
+  //  aucune panne d'un autre module pour arriver : il suffit qu'une Schicht
+  //  bouge.
+  //
+  //  On compte donc ce qu'on a vu : `gezaehlt` (les demandes retenues) et
+  //  `ausserhalb` (celles de ce même homme sur ce même chantier, lisibles et
+  //  comptables, mais HORS de la période). Deux nombres, aucun seuil, aucune
+  //  règle neuve — et `freigegebenEuro` ne change pas d'un centime pour ceux
+  //  qui l'affichent.
+  // ============================================================
+  let gezaehlt = 0, ausserhalb = 0;
   for (const a of anfragen || []) {
     if (!zaehlt(a) || !derselbe(a, maId, maName) || (anfrage && a.id === anfrage.id)) continue;
     if (bs && tankBaustelle(a).toLowerCase() !== bs) continue;
     const t = tankTagIso(a, weeks);
     if (!t) continue;
     const drin = e ? (t >= von && t <= bis) : (woche && periodenKey(t + "T12:00:00", "woche") === woche);
-    if (!drin) continue;
+    if (!drin) {
+      if (GENEHMIGT_STATUS.includes(a.status)) ausserhalb += 1;
+      continue;
+    }
+    gezaehlt += 1;
     if (GENEHMIGT_STATUS.includes(a.status)) freigegeben = rund2(freigegeben + betragDerAnfrage(a));
     if (AUSGEZAHLT_STATUS.includes(a.status)) ausgezahlt = rund2(ausgezahlt + betragDerAnfrage(a));
   }
@@ -653,6 +684,10 @@ export function missionTank({ anfrage = null, anfragen = [], weeks = [], maId = 
   return {
     zeitraum: e ? { von, bis, quelle: "unterkunft" } : { woche, quelle: "woche" },
     freigegebenEuro: freigegeben, ausgezahltEuro: ausgezahlt, diese: rund2(diese),
+    // Ce que la somme a VU. `fensterLeer` : la période ne contient aucune
+    // demande, alors que cet homme en a sur ce chantier — la somme ne vaut
+    // donc pas « rien dépensé », elle vaut « je regarde ailleurs ».
+    gezaehlt, ausserhalb, fensterLeer: gezaehlt === 0 && ausserhalb > 0,
     mitDieserEuro: mitDieser, budgetEuro: budget,
     budgetTeile: tb ? { anreise: tb.anreiseEuro, lokal: tb.lokaleFahrtenEuro, abreise: tb.abreiseEuro } : null,
     ueberBudget: budget != null && mitDieser > budget + 0.004,

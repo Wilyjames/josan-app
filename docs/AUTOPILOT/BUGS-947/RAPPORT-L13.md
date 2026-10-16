@@ -229,3 +229,140 @@ Banc commun : `l13/C-SUR-routes.test.js`, 18 cas.
   couverts, en deux lots pour `unterkunft`.
 * **Aucun plafond, aucun seuil, aucun banc n'a été levé** pour faire passer
   quoi que ce soit. *Les digues de la maison ne montent jamais.*
+
+---
+
+## ADDENDUM — les deux bancs tombés à la fusion
+
+Deux bancs de `src/modules/unterkunft/__tests__/` étaient **verts sur la base
+et verts sur ma branche seule**, et sont tombés à l'intégration. Les deux ont
+été instruits ; **aucun des deux ne vient de mes corrections**, et aucun n'a
+été fait taire.
+
+### ① `k345-der-demo-samen-doppelt-nichts.test.js` — « une demande au-dessus du budget doit se voir » : `expected +0 to be 1`
+
+**La question posée : la demande n'est plus créée, ou n'est plus comptée ?**
+Réponse : **elle est créée, et elle n'est plus comptée** — la variante muette,
+la pire des deux.
+
+La preuve, et elle est reproductible. Le fait gardé passe par six maillons,
+dont cinq appartiennent à kraftstoff. Le maillon qui casse est le **jour** de
+la demande :
+
+* le semis pose la demande avec `schichtId: null` et
+  `createdAt: ${paarB.von}T08:00:00.000Z` (`src/lib/demo/unterkunftPruefung.demodata.js`) ;
+* faute de Schicht, `tankTagIso` ne peut lire le jour **que** de `createdAt` ;
+* `missionTank` n'additionne que les demandes dont ce jour tombe dans
+  `[von, bis]` de la décision ;
+* `kraftstoffRepository.einreichen` écrit aujourd'hui
+  `{ createdAt: new Date().toISOString(), ...anfrage }` — le spread **après**,
+  donc le `createdAt` de l'appelant gagne (`src/modules/kraftstoff/repository.js`
+  ~L567-569).
+
+**J'ai simulé l'inversion de ces deux lignes** (le changement le plus naturel
+du monde : *l'horloge de la maison décide d'un horodatage, pas l'appelant*) et
+j'obtiens **le message d'erreur à l'identique**, `expected +0 to be 1`, avec
+**ce seul cas rouge** — le cas voisin qui mesure `[45, 180]` et le statut
+`angenommen` reste vert, exactement comme à la fusion. Le `createdAt` devient
+le jour du jour, tombe hors de la période de la décision, `missionTank` somme
+**0**, et 0 n'est pas un dépassement : le dossier se tait.
+
+**Ce n'est pas mon code.** Les six maillons sont `einreichen`/`annehmen`
+(`modules/kraftstoff/repository.js`), `GENEHMIGT_STATUS`, `betragDerAnfrage`,
+`schichtKoordinaten`, `periodenKey` (`modules/kraftstoff/logic.js`) et le semis
+(`src/lib/demo/`). **Aucun n'est dans mon périmètre, et aucun de mes 70
+correctifs n'y touche.** Le branchement ⑥ `budget_ueber` de `neubewertung.js`
+est indépendant du branchement ⑤ que S198-7 a modifié (vérifié ligne à ligne :
+pas de court-circuit), et `istBilanz` ne rend `tankIstEuro` que de
+`missionTank` — la partie que S197-8 a touchée est le coût du **logement**, pas
+le Tank. **À router au lot qui tient `src/modules/kraftstoff/**`.**
+
+*Si c'est bien `createdAt` : le correctif est de remettre le spread en dernier,
+ou de nommer explicitement `createdAt: clean(anfrage.createdAt) || new Date().toISOString()`
+— un appelant qui déclare le jour de sa mission a une raison de le faire, et le
+semis de démonstration n'est pas le seul.*
+
+### ② `w269-tankgeld-oder-unterkunft.test.js` ⑰ — l'ancre `kraftstoff.anfrage.unterkunft-pruefung` manquante
+
+**Ce n'est pas mon écran, et ce n'est pas mon code non plus.** L'ancre est
+posée par `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` L320, sous
+la condition `offen && pruefung && pruefung.aktiv`.
+
+Mon seul changement sur ce chemin est **S200-1**, qui ne touche que le **repli**
+de `plan` (quand le plan n'est pas chargé). Deux preuves qu'il n'est pas en
+cause :
+
+1. **Dans le cas ⑰ le plan EST chargé** (`woche([0,1,2,3,4])`), donc la branche
+   du plan est prise et mon repli n'est pas exécuté.
+2. **`aktiv` y vient du SEUIL, pas du repos.** Le rendu de ⑰ porte la pastille
+   « Hinweis » et ses deux raisons sont « Tank diese Woche: 350,00 € für 4
+   Tag(e) » et « Eine Unterkunft lohnt sich bis… » — **aucune raison de repos**.
+   Or `schwelle = Math.max(tank.tage, plan.tage) >= 2 && Math.max(tank.summe,
+   pendeln) >= 150`, et `tank.tage = 4` et `tank.summe = 350` suffisent **à eux
+   seuls**. Le plan ne peut donc pas éteindre cette alerte.
+3. Vérifié par l'expérience : **S200-1 et S199-8 retirés, le banc est aussi
+   19/19 vert**. Mes corrections ne sont ni nécessaires ni suffisantes à ce cas.
+
+Ce qui peut éteindre `aktiv` ici, c'est `tank.*` — bâti sur le vocabulaire des
+demandes de kraftstoff (`zaehlt`, `betragDerAnfrage`, `schichtKoordinaten`,
+`periodenKey`) — ou la porte `offen` de la carte elle-même. **À router à L07.
+Je n'ai pas touché son module.**
+
+### Ce que j'ajoute pour que la prochaine fusion ne soit plus muette
+
+`src/__tests__/bugs947/l13/FUSION-chaines-kraftstoff.test.js`, **8 cas**. Il ne
+mesure **pas** le résultat : il mesure **chaque maillon**, nommé. Vérifié en
+simulant la panne : il rend alors
+« *le jour 2026-10-16 doit tomber dans 2026-10-12 → 2026-10-14* » au maillon 3,
+en laissant verts les maillons 1, 2 et 4 — donc « la demande existe, avec son
+montant, son statut et sa Baustelle ; c'est son JOUR qui est faux ». Un zéro
+muet devient une phrase. Il explique les deux bancs d'origine, il ne les
+remplace pas : les deux restent en place, inchangés.
+
+### Le décor du banc ① est-il réel ? — et le VRAI silence qu'il a découvert
+
+La question posée par la coordination (geste ③ de sa méthode) mérite les deux
+moitiés de la réponse.
+
+**Le décor est en partie irréel, et ce n'est pas à moi de le réparer.** Le
+semis déclare le jour de la mission à travers `createdAt` — un champ qui veut
+dire *« quand la demande a été déposée »* — en s'appuyant sur le repli de
+`tankTagIso`, lequel existe pour les **Besonderheiten** (les demandes sans
+Schicht, où le jour du dépôt est le seul jour disponible), pas pour *déclarer*
+un jour de mission. Si L07 décide que l'horloge de la maison impose
+l'horodatage, ce choix se défend — et c'est alors le **semis** qu'il faut
+corriger, en donnant à la demande une vraie `schichtId` (ou un
+`schichtInfo.datum`), ce à quoi ressemblent d'ailleurs les données réelles.
+`src/lib/demo/unterkunftPruefung.demodata.js` est **hors de mon périmètre**.
+
+**Mais le rouge cachait un vrai silence, et celui-là est le mien.** En suivant
+la chaîne j'ai trouvé que `missionTank` rend `freigegebenEuro: 0` dans **deux
+situations différentes** : l'homme n'a rien demandé, ou **aucune** de ses
+demandes ne tombe dans la période contrôlée. En aval, `neubewertung` comparait
+`0 > budget` — faux — et concluait « dans le budget » **sans un mot**. Il
+suffit qu'une Schicht soit déplacée ou une mission re-datée pour que le
+contrôle du budget porte sur une fenêtre vide et se taise : **aucune panne d'un
+autre lot n'est nécessaire**. Un contrôle qui n'a pas eu lieu et qui se
+présente comme fait vaut un dépassement invisible.
+
+Corrigé, dans mon périmètre :
+
+* `missionTank` rend maintenant ce que la somme a **vu** — `gezaehlt` (les
+  demandes retenues), `ausserhalb` (celles du même homme sur le même chantier,
+  lisibles et comptables, mais hors de la période) et `fensterLeer`. Aucun
+  seuil, aucune règle neuve, et `freigegebenEuro` ne change pas d'un centime
+  pour les écrans qui l'affichent.
+* `neubewertung` ⑥ dit le doute quand la fenêtre est vide — dans
+  `nichtVergleichbar`, **pas** dans `aenderungen` : la règle de la maison
+  tient (« une demande conforme au budget ne relance pas tout le dossier »), un
+  doute ne rouvre pas un dossier, il empêche seulement l'écran de laisser
+  croire que c'est vérifié.
+
+C'est exactement la règle de la campagne — *une absence et un zéro ne disent
+pas la même chose* — appliquée à la somme du Tank.
+
+**Aucune assertion n'a été retirée d'aucun banc.** Les deux bancs tombés à la
+fusion sont **inchangés**, et `FUSION-chaines-kraftstoff.test.js` ajoute **15
+cas** qui NOMMENT : six maillons pour la chaîne ①, deux pour la chaîne ②, et
+sept pour la fenêtre vide — dont un (« des demandes HORS de la période et
+aucune dedans : le doute SE DIT ») vérifié rouge sans le correctif.

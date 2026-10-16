@@ -36,6 +36,7 @@
 //  reste un geste d'homme.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
+import { missionTank } from "./tankgeld.js";
 import { istBilanz } from "./erfahrung.js";
 import { unterkunftStatus, kapazitaetsBilanz } from "./logic.js";
 
@@ -55,6 +56,9 @@ export const AENDERUNG_TEXT = Object.freeze({
 export const UNVERGLEICHBAR_TEXT = Object.freeze({
   nicht_gespeichert: "von der Entscheidung nicht gespeichert",
   nicht_gelesen: "Quelle nicht gelesen",
+  // BUGS-947, 16.10.2026 — la fenêtre ne porte aucune demande, alors que cet
+  // homme en a sur ce chantier : la somme ne dit pas « rien dépensé ».
+  kein_tank_im_zeitraum: "keine Tank-Anfrage im Zeitraum der Entscheidung — außerhalb liegen welche",
 });
 
 const aktiv = (e) => !!e && !e.zurueckgenommen;
@@ -194,8 +198,27 @@ export function neubewertung({ entscheidung = null, fall = null, unterkuenfte = 
   else {
     const b = istBilanz({ entscheidung: e, anfragen, weeks: weeks || [], heute });
     const bezahlt = b && b.tankIstEuro != null ? Number(b.tankIstEuro) : null;
+    // ============================================================
+    //  BUGS-947, 16.10.2026 — UN ZÉRO NE VALAIT PAS « DANS LE BUDGET ».
+    //
+    //  `0 > budget` est faux, donc rien ne se disait — ni dépassement, ni
+    //  doute. Mais une somme de zéro a deux causes bien différentes : il n'a
+    //  rien demandé (tranquille, fréquent, et rien à dire), ou la période que
+    //  je contrôle ne contient aucune de ses demandes alors qu'il en a sur ce
+    //  chantier (une Schicht déplacée, une mission re-datée). Dans le second
+    //  cas, se taire affirme un contrôle qui n'a pas eu lieu.
+    //
+    //  Cela entre dans `nichtVergleichbar`, pas dans `aenderungen` : la règle
+    //  de la maison tient — « une demande conforme au budget ne relance pas
+    //  tout le dossier » — et un doute ne doit pas rouvrir un dossier. Il doit
+    //  seulement empêcher l'écran de laisser croire que c'est vérifié.
+    // ============================================================
+    const m = missionTank({ anfragen, weeks, maId: clean(e.mitarbeiterId),
+      maName: clean(e.mitarbeiterName), baustelle: clean(e.baustelle),
+      entscheidung: { ...e, wahl: "unterkunft" } });
     if (bezahlt == null) taub("budget_ueber", "nicht_gelesen");
     else if (bezahlt > budget) sage("budget_ueber", euro(budget), euro(bezahlt));
+    else if (m.fensterLeer) taub("budget_ueber", "kein_tank_im_zeitraum");
   }
 
   return {
