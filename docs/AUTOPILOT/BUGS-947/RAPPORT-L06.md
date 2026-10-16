@@ -17,17 +17,27 @@ son TEXTE avant modification.)
 | REJETE | 0 |
 | NON FAIT | 0 |
 
-**QUATRE DE CES CINQ ROUTAGES SONT DEPUIS FERMES.** La coordination a etendu
-le perimetre de ce lot aux fichiers de bancs qui appelaient mes portes sans
-role, et L01 a pousse le role sur l'appel de production. Resultat : **S177-1,
-S177-2 et S176-8 portent desormais leur garde de DROIT**, et **S178-2 ferme le
-chemin de production**. Il reste **deux choses, nommees en §4** : les cinq
-traductions de S177-4, et 25 appels de bancs hors du perimetre etendu pour
-rendre S178-2 Pflicht. Les deux sont nommees la-bas avec leur fichier, leur
-compte exact et le geste qui les ferme : **aucune n'est un demi-travail
-silencieux**, et aucune n'attend que quelqu'un la redecouvre.
+**LES CINQ ROUTAGES SONT FERMES.** La coordination a etendu le perimetre de ce
+lot — d'abord aux bancs qui appelaient mes portes sans role, puis aux onze
+derniers fichiers — et L01 a pousse le role sur l'appel de production.
+**S177-1, S177-2 et S176-8 portent leur garde de DROIT. S178-2 est Pflicht.**
+**S177-4 est ecrite, verifiee verte, et livree en patch** : sa phrase n'etait
+traduite que sur la branche de coordination, et la commettre ici aurait rendu
+rouge le banc des six langues (§4·D).
 
-**Tests :** 153 cas neufs dans `src/__tests__/bugs947/l06/` (9 fichiers), dont
+**DEUX CHOSES DEMANDENT UN GESTE QUI N'EST PAS LE MIEN, et aucune des deux
+n'attend que quelqu'un la redecouvre :**
+
+1. **L'ORDRE DE FUSION.** Cette branche fusionnee **avant** celle de L01
+   refuserait l'enregistrement d'un article en production : la garde est
+   Pflicht ici, et c'est App.jsx — chez L01 — qui envoie le role. §4·C.
+2. **UNE COLLISION CHEZ L01**, trouvee en simulant la fusion : son banc epingle
+   le texte exact des signatures de la base, que mon lot a changees. Deux de
+   ses cas rougiront. Son intention reste juste ; le correctif exact est en
+   §4·C, et je n'ai pas touche son banc.
+
+**Tests :** 153 cas neufs dans `src/__tests__/bugs947/l06/` (9 fichiers), plus
+les 6 du patch S177-4 quand il entrera, dont
 **92 rouges sur le code d'avant** — les neuf fichiers echouent tous sur la base.
 Ce chiffre est MESURE, pas deduit : les 14 sources du module ramenees a
 `origin/bugs947/base`, mes bancs laisses tels quels, 92 cas sur 153 tombent.
@@ -121,7 +131,7 @@ trouvee en chemin et prouvee de la meme facon.
 | S177-1 | CORRIGE | `84522f8ec` + `94cfdf291` — verrou PAR HOMME via `traegerBestand`/`positionsTraeger`, le mois clos, **et le DROIT** : 21 appels hors perimetre ont recu leur role (perimetre etendu, §4·A) | `RV` (3) + `DP` (4) |
 | S177-2 | CORRIGE | `84522f8ec` + `587c671bf` + `94cfdf291` — le plafond du Lager, le mois clos, **et le DROIT** — qui n'etait en fait bloque par rien : cette porte n'a aucun appelant hors perimetre (§4·A) | `RV` (3) + `DP` (3) |
 | S177-3 | CORRIGE | `84522f8ec` — abaisser une `rueckgabe` ne prend plus du stock a un Lager qui ne l'a pas | `RV` (2) |
-| S177-4 | CORRIGE (voir §4·D) | `84522f8ec` + `587c671bf` — plafond du Lager sur `altRueck`, et refus si elle est storniert/fehlgeschlagen. **Le cas « menge deja corrigee » attend ses cinq traductions** : la liste de dette du banc des six langues est plafonnee a deux entrees, et un plafond de banc ne se monte pas. Phrase + traductions pretes en §4·D | couvert par les bancs existants de `annahmeKorrigieren` |
+| S177-4 | CORRIGE (voir §4·D) | `84522f8ec` + `587c671bf` — plafond du Lager sur `altRueck`, et refus si elle est storniert/fehlgeschlagen. **Le cas « menge deja corrigee » est ecrit et VERIFIE VERT**, livre en patch (`L06-S177-4-apres-i18n.patch`) : sa phrase n'est traduite que sur la branche de coordination, et la commettre ici rendrait rouge le banc des six langues | les bancs existants + 6 mesures dans le patch |
 | S178-6 | CORRIGE | `84522f8ec` — la decision porte le FAIT (`gebucht`), plus seulement le mot | `RV` (3) |
 | S178-7 | CORRIGE | `84522f8ec` — passer a `abgelehnt` apres une buchung est REFUSE : un refus ne peut pas defaire une sortie, le Storno est le vrai chemin de retour | `RV` |
 
@@ -149,7 +159,7 @@ trouvee en chemin et prouvee de la meme facon.
 | S177-5 | CORRIGE | `ab15aea8e` — les deux `sSet` partent, puis sont attendues ensemble avant `invalidateQueries` ; un appelant qui n'attend pas voit `MEM` comme avant | les 83 bancs du semis restent verts |
 | S177-7 | CORRIGE | `84522f8ec` — `const g = zahl(geplant); if (g != null && g !== menge)` : « nicht gemessen » n'est plus un ecart | `RV` (2) |
 | S178-1 | CORRIGE | `84522f8ec` — l'ID tranche, puis la ligne VIVANTE, puis la derniere retiree | `RV` (2) |
-| S178-2 | CORRIGE (voir §4·C) | `ab15aea8e` + `4461997c6` — la garde lit le role **dans l'objet de l'article**, le canal qu'aucun relais ne peut perdre. **Le chemin de production est ferme** (`rolle: drole \|\| ""` entre dans la garde et s'y fait refuser). Le Pflicht attend 11 fichiers hors perimetre etendu | `DP` (9) |
+| S178-2 | CORRIGE | `ab15aea8e` + `4461997c6` + `5c31f2c96` — la garde lit le role **dans l'objet de l'article**, le canal qu'aucun relais ne peut perdre, **et le role est Pflicht** : les 124 appels du depot en portent un. ⚠ demande la branche de L01 pour App.jsx (§4·C) | `DP` (9) |
 | S178-3 | CORRIGE | `84522f8ec` — `einheitZahl` : un numero illisible est « aucune unite », plus un NaN | `RV` (3) |
 | S178-4 | CORRIGE | `84522f8ec` — `berlinTag(new Date())` au lieu du jour UTC | `RV` |
 | S178-5 | CORRIGE | `84522f8ec` — doublon de S178-4, meme ligne | `RV` |
@@ -220,114 +230,141 @@ que ce pouvoir est vrai **jusqu'a la porte**, et pas seulement sur l'ecran.
 auraient mesure, et le motif n'aurait plus ete garde par personne. Ils ont
 recu le role et **gardent leur sujet**.
 
-### C · Le DROIT sur `inventarSpeichern` — S178-2 → **le chemin de PRODUCTION est ferme ; le Pflicht attend 11 fichiers**
+### C · Le DROIT sur `inventarSpeichern` — S178-2 → **FAIT, le role est Pflicht**
 
 **LE ROLE VOYAGE DANS L'OBJET DE L'ARTICLE, pas en deuxieme argument.** C'est
 la forme que L01 a poussee, et c'est la bonne. Mes deux relais transmettent
 l'objet **sans le reconstruire** (`hooks.js`, et la facade `kv.`) : ce que
-l'objet porte arrive donc toujours a la porte. Un deuxieme argument, lui,
-dependrait de deux relais qui le forwardent **tous les deux, pour toujours** —
-et c'est exactement le piege que ce lot a rencontre deux fois. **Un canal
-qu'un relais peut perdre n'est pas un canal : c'est une garde qui s'eteint en
-silence.**
-
-Le deuxieme argument reste **lu en repli**. Non par gout du double chemin,
-mais parce que l'ignorer serait pire : un appelant qui y mettrait son role se
-croirait garde et passerait sans l'etre. Entre deux facons de dire la meme
-chose et une facon d'etre ignore sans le savoir, le choix n'est pas douteux.
+l'objet porte arrive donc toujours a la porte. Un deuxieme argument dependrait
+de deux relais qui le forwardent **tous les deux, pour toujours** — le piege
+que ce lot a rencontre deux fois. **Un canal qu'un relais peut perdre n'est pas
+un canal : c'est une garde qui s'eteint en silence.** Le deuxieme argument
+reste **lu en repli**, parce que l'ignorer serait pire : un appelant qui y
+mettrait son role se croirait garde et passerait sans l'etre.
 
 **RECTIFICATION A CE QUE L01 M'A SIGNALE.** Des deux relais qu'il a cites, **un
-seul** perd encore un deuxieme argument. La facade `kv.` de `repository.js` le
-transmet depuis une correction anterieure de ce lot — c'est meme ce defaut-la
-qui avait fait refuser tout le monde, Materialverwaltung comprise. Celui qui le
-perd est `hooks.js`, et c'est justement le chemin de l'ecran : **son
-raisonnement tient entierement**, seule la liste etait a jour d'une version.
+seul** perd encore un deuxieme argument. La facade `kv.` le transmet depuis une
+correction anterieure de ce lot — c'est meme ce defaut-la qui avait fait
+refuser tout le monde, Materialverwaltung comprise. Celui qui le perd est
+`hooks.js`, et c'est justement le chemin de l'ecran : **son raisonnement tient
+entierement**, seule la liste etait d'une version en retard.
 
-**LE CHEMIN REEL EST GARDE DES MAINTENANT, sans attendre le Pflicht.** L'ecran
-envoie `rolle: drole || ""`, et **la chaine vide n'est pas `null`** : elle
-franchit donc le `rolle != null` et `darfSchreiben` la refuse. Un ecran sans
-role ne passe plus. C'est la seule des quatre gardes dont la part manquante
-etait le chemin de production, et cette part est faite.
+**LE ROLE EST Pflicht.** La coordination a joint les onze derniers fichiers au
+perimetre ; les **25** appels qui restaient portent leur role, les **124**
+appels du depot en portent un, et la garde a perdu son `if (rolle != null)`.
+Le cas de banc qui disait « sans role du tout, la porte passe ENCORE » dit
+maintenant le contraire — c'est la meme ligne, retournee.
 
-**CE QUI RESTE POUR LE Pflicht — mesure, pas estime :** **25 appels dans 11
-fichiers** hors du perimetre etendu n'envoient aucun role. Les **99** appels du
-perimetre et du perimetre etendu en portent un desormais.
+**TROIS APPELS QUE MON AUDIT N'AVAIT PAS VUS.** Dans
+`lauf4/didem-08-inventar-bestand-10-devient-20`, la porte est passee **PAR
+REFERENCE** a un helper `deuxFois(fn, obj)` : le role devait entrer dans
+l'objet remis au helper, pas apres le nom de la porte. Mon script d'audit
+cherchait `inventarSpeichern` **suivi d'une parenthese** — une porte passee par
+reference lui etait invisible. **Ce sont les bancs qui les ont trouves, pas
+moi.** J'ai verifie ensuite les deux autres usages par reference du depot
+(`agenten-be-mat3`, `n158`) : tous deux remplacent la porte par un stub ou
+lisent la source, aucun ne l'appelle.
 
-| Fichier hors perimetre etendu | Appels |
-|---|---|
-| `src/__tests__/n158-kein-akt-ohne-spur.test.js` | 4 |
-| `src/__tests__/lauf4/didem-08-inventar-bestand-10-devient-20.test.js` | 4 |
-| `src/__tests__/lauf500.familie20.test.js` | 3 |
-| `src/__tests__/lauf500.familie16.test.js` | 3 |
-| `src/__tests__/agenten-szenario-s41-die-stumme-sperre-der-ausgabe.test.js` | 3 |
-| `src/__tests__/lauf500.querschnitt.test.js` | 2 |
-| `src/__tests__/agenten-konf2-S41-die-zweite-tote-sitzung.test.js` | 2 |
-| `src/__tests__/lauf500.familie07.test.js` | 1 |
-| `src/__tests__/interaktion.material-empfaenger.test.js` | 1 |
-| `src/lib/__tests__/n159-wer-ist-nicht-was.test.js` | 1 |
-| `src/lib/__tests__/s4-kompass-und-nicht-erhalten.test.js` | 1 |
+#### ⚠ L'ORDRE DE FUSION N'EST PAS INDIFFERENT
 
-Ces onze **ne sont pas dans les globs que la coordination a verifies**, donc je
-ne les ai pas touches. Le jour ou ils recoivent un role, le Pflicht est **une
-ligne** (retirer le `if (rolle != null)`), et le banc dit laquelle : le cas
-`« CE QUI RESTE : sans role du tout, la porte passe ENCORE »` de
-`droits-des-portes.test.js` passe de `.resolves` a `.rejects`.
+`src/legacy/App.jsx` doit passer `rolle: drole || ""`. C'est **L01** qui le
+pose (`c9f21c733` sur sa branche) et **ce n'est pas sur cette branche-ci**, qui
+ne touche pas App.jsx. Donc : **cette branche fusionnee AVANT celle de L01
+refuserait l'enregistrement d'un article en production.** L01 d'abord, ou les
+deux ensemble.
 
-### D · La contre-ecriture dont la MENGE a ete corrigee — S177-4 → **la phrase et ses cinq traductions, pretes a poser**
+J'ai verifie cet etat de fusion plutot que de le supposer : App.jsx de L01 pose
+dans mon arbre, son banc joue. **Et cette simulation a trouve une collision que
+ni lui ni moi ne pouvions voir seuls.**
 
-Ce qui est fait : le plafond du Lager, et le refus quand `altRueck` est
-`storniert`/`fehlgeschlagen` (avec une phrase **deja traduite**, reutilisee
-expres). Ce qui manque : refuser aussi quand sa `menge` a ete corrigee. **Le
-stock est deja tenu** par le plafond ; c'est la **trace** qui manque — on
-dement encore en silence la correction d'un autre.
+#### ⚠ COLLISION A CORRIGER CHEZ L01 — son banc rougira a la fusion
 
-**ET CELA NE PEUT PAS PASSER PAR LA DETTE : j'ai essaye, et le banc a eu
-raison de m'arreter.** Le banc des six langues
-(`agenten-axe-r11-a8-die-sechs-sprachen-des-lagers`) prevoit bien un chemin
-pour un correcteur qui ne possede pas `src/i18n*.js` — la liste
-`DETTE_SANS_UEBERSETZUNG`, employee deux fois par mes predecesseurs, chaque
-fois avec un bloc de commentaire qui nomme qui, quand et pourquoi. J'ai pose la
-condition et inscrit la phrase dans cette liste, par ce chemin-la. **Le banc a
-refuse : la liste est plafonnee a DEUX entrees en dur** (`toHaveLength(2)`,
-l. 244). Y ajouter la phrase aurait demande de **monter ce plafond**, ce qui
-est interdit — et ce plafond a raison, c'est lui qui empeche la dette de
-dormir. **J'ai donc tout retire** : la condition et l'entree de dette.
+`src/__tests__/bugs947/l01/l06-inventarSpeichern-rolle.test.js` epingle le
+**texte exact des signatures de la BASE**, que mon lot a legitimement changees
+(le `opt` de la facade EST une de mes corrections — le piege n°1). Deux de ses
+sept cas tombent :
 
-Second detail, appris de la meme facon : ce banc lit la **source** au motif
-`new Error("…")` **sans distinguer le code du commentaire**. Citer la phrase en
-exemple dans un commentaire la fait compter comme une phrase emise. Le
-commentaire laisse en place dans `annahmeKorrigieren` **decrit** donc la
-condition sans recopier la phrase.
+| Son cas | Ce qu'il epingle | Pourquoi il tombe |
+|---|---|---|
+| « repository.js passe le premier argument tel quel » | `/async inventarSpeichern\(a\)\s*\{\s*return kv\.inventarSpeichern\(a\);/` | ma facade est `(a, opt)` — elle transmet AUSSI le 2e argument |
+| « le magasin ne range que des champs nommes » | `REPO.indexOf("async inventarSpeichern(artikel)")` | ma porte est `(artikel, opt = {})` |
 
-**L'ORDRE EST IMPOSE, ET C'EST LE BON : les traductions d'abord, la ligne
-ensuite.** La voici, prete a lire par programme.
+**Son INTENTION est juste dans les deux cas, et elle est meme mieux servie
+qu'avant** : la facade forwarde desormais le deuxieme argument, donc aucun
+appelant ne peut etre silencieusement non garde. Il suffit de desserrer les
+deux motifs pour qu'ils tolerent le second parametre :
 
-```json
-{
-  "de": "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern",
-  "fr": "La quantité de cette contre-écriture a déjà été corrigée — cette réception ne se modifie plus",
-  "en": "The quantity of this counter-entry has already been corrected — this acceptance can no longer be changed",
-  "tr": "Bu karşı kaydın miktarı daha önce düzeltilmiş — bu kabul artık değiştirilemez",
-  "pl": "Ilość tego zapisu przeciwstawnego została już poprawiona — tego odbioru nie można już zmienić",
-  "ro": "Cantitatea acestei contra-înregistrări a fost deja corectată — această recepție nu se mai poate modifica"
-}
+```js
+// au lieu de /async inventarSpeichern\(a\)\s*\{\s*return kv\.inventarSpeichern\(a\);/
+expect(REPO).toMatch(/async inventarSpeichern\(a(?:,\s*opt)?\)\s*\{\s*return kv\.inventarSpeichern\(a(?:,\s*opt)?\);/);
+
+// au lieu de REPO.indexOf("async inventarSpeichern(artikel)")
+const i = REPO.search(/async inventarSpeichern\(artikel[^)]*\)/);
 ```
 
-Le vocabulaire suit ce que `src/i18n.auto.js` emploie **deja** pour ces deux
-mots, verifie cle par cle plutot que choisi : `Gegenbuchung` → *contre-écriture*
-/ *counter-entry* / *karşı kayıt* / *zapis przeciwstawny* / *contra-înregistrare*
-(cle « Die Gegenbuchung dieses Stornos ist nicht mehr da … ») ; `Annahme` →
-*réception* / *acceptance* / *kabul* / *odbiór* / *recepție* (cle « Annahme
-korrigieren »). La tournure « — … ne se modifie plus » reprend celle du cas
-voisin deja en place, `altStrittig` : « … wurde bereits verbucht — diese
-Annahme lasst sich nicht mehr korrigieren ».
+Je n'ai pas touche son banc : il est a lui.
 
-**Les deux gestes, quand les traductions seront posees :**
-① les cinq lignes ci-dessus entrent dans les cinq blocs de langue de
-`src/i18n.auto.js` ; ② la condition entre dans `annahmeKorrigieren`, juste
-apres le refus `storniert || fehlgeschlagen` — un `altRueck` sans `transferId`
-et portant `mengeKorrigiertTs` jette la phrase allemande. **Rien a ajouter a la
-liste de dette** : la phrase etant traduite, elle n'y a plus rien a faire.
+### D · La contre-ecriture dont la MENGE a ete corrigee — S177-4 → **ecrite, VERIFIEE, et en attente d'un seul geste de fusion**
+
+**Ce qui est fait** : le plafond du Lager, et le refus quand `altRueck` est
+`storniert`/`fehlgeschlagen`. **Ce qui manquait** : refuser aussi quand sa
+`menge` a ete corrigee par un tiers. Le stock etait tenu ; c'est la **trace**
+qui manquait — on dementait en silence la correction d'un autre.
+
+**J'AI ESSAYE PAR LA DETTE, ET LE BANC A EU RAISON DE M'ARRETER.** Le banc des
+six langues prevoit un chemin pour un correcteur qui ne possede pas
+`src/i18n*.js` : la liste `DETTE_SANS_UEBERSETZUNG`, employee deux fois par mes
+predecesseurs. J'ai pose la condition et inscrit la phrase dans cette liste.
+**Le banc a refuse : la liste est plafonnee a DEUX entrees en dur**
+(`toHaveLength(2)`, l. 244). Y ajouter la phrase aurait demande de **monter ce
+plafond**, ce qui est interdit — et ce plafond a raison, c'est lui qui empeche
+la dette de dormir. **J'ai tout retire.** *Un plafond qui gene est souvent un
+plafond qui travaille.*
+
+**Seconde chose apprise de la meme facon, et elle vaut pour toute la maison :**
+ce banc lit la **source** au motif `new Error("…")` **sans distinguer le code
+du commentaire**. Une phrase citee en exemple dans un commentaire compte comme
+une phrase emise. Il a raison, et c'est bon a savoir.
+
+**LES TRADUCTIONS SONT POSEES** par la coordination (`329694862`), et je les ai
+**verifiees langue par langue en evaluant le dictionnaire**, pas en lisant le
+diff : les en-tetes de hunks donnaient l'impression d'un decalage d'un bloc
+(la traduction francaise semblait tomber dans le bloc anglais). Elles sont
+justes — les insertions sont en FIN de chaque bloc, pas au debut du suivant.
+
+| Langue | Presente | Distincte de l'allemand |
+|---|---|---|
+| fr, en, tr, pl, ro | oui | oui |
+
+**LA CORRECTION EST ECRITE ET VERTE — mais pas sur cette branche, et voici
+pourquoi.** Les traductions vivent sur `bugs947/coordination`, pas ici. Si je
+commettais la condition sur cette branche, la phrase deviendrait une **phrase
+visible non traduite** et le banc des six langues **rougirait** — et je ne peux
+pas la mettre dans la liste de dette (plafond). Je ne reprends pas non plus le
+commit i18n de la coordination dans ma branche : `src/i18n.auto.js` n'est pas a
+moi.
+
+**Elle est donc livree en patch applicable**, verifiee verte dans un arbre
+portant `329694862` (13 cas verts : mes 6 mesures neuves + les 8 du banc des
+six langues, dont le cas « la dette ne grandit pas ») :
+
+```
+docs/AUTOPILOT/BUGS-947/L06-S177-4-apres-i18n.patch
+```
+
+**Le geste, pour la coordination — l'un ou l'autre :**
+- ① pousser `329694862` sur `bugs947/l06-material`, et je commets la condition
+  dans l'heure ; **ou**
+- ② `git apply docs/AUTOPILOT/BUGS-947/L06-S177-4-apres-i18n.patch` sur la
+  branche qui porte deja l'i18n.
+
+Le patch contient deux choses et rien d'autre : la condition dans
+`annahmeKorrigieren` (un `altRueck` sans `transferId` et portant
+`mengeKorrigiertTs` jette la phrase allemande), et son banc,
+`S177-4-menge-corrigee.test.js`, 6 mesures qui comptent les pieces des deux
+cotes du refus et verifient que la porte voisine — une contre-ecriture
+**intacte** — se dement toujours comme avant. **Rien a ajouter a la liste de
+dette** : la phrase est traduite.
 
 ### E · Le toast du storno partiel — S173-1 / S173-2 → **reste tel quel, decision de la coordination**
 
@@ -391,10 +428,13 @@ Un troisieme banc du perimetre a change d'attendu, et ce n'est pas un fuseau :
   perimetre — **les deux mondes `vt10f` et `vt2609` en entier** (596 cas, 54
   fichiers verts, 2 ignores) ainsi que les 21 suites dont j'ai touche un appel
   (530 cas verts).
-- **Le Pflicht de `inventarSpeichern`.** Pose a moitie par construction : la
-  garde lit le role, le chemin de production est ferme, mais `rolle` n'est pas
-  encore obligatoire. Ce n'est pas un doute sur la mesure — c'est un etat
-  assume, chiffre en §4·C, avec le banc qui dit ou retourner la mesure.
+- **La production avec App.jsx.** Le Pflicht est pose et verifie, et j'ai
+  simule l'etat de fusion en posant l'App.jsx de L01 dans mon arbre pour jouer
+  son banc. Mais je n'ai pas vu tourner l'ecran reel : aucun deploiement. Ce
+  que je sais, je le sais par les bancs et par la source.
+- **S177-4 sur cette branche.** Le patch est verifie vert dans un arbre portant
+  l'i18n de la coordination, pas ici : ici la phrase n'est pas traduite, donc
+  la condition n'y est pas. C'est un etat assume et nomme, pas un oubli.
 - **L'ecran reel.** Aucun deploiement, aucune session navigateur. Les gardes
   d'interface (`disabled`, drapeaux d'occupation, `useEffect`) sont mesurees
   sur la SOURCE, comme les autres bancs d'ecran de ce module le font deja
