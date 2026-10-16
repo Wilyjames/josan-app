@@ -470,10 +470,26 @@ export default function AssistentFrage({
     setStimmCode(null);
     //  BUGS-947/S092-8 : la fin naturelle de la lecture eteint l indicateur,
     //  sinon le bouton « arreter » reste affiche sur une voix qui s est tue.
+    //
+    //  BUGS-947/S092-9 — UN OUBLI D'ETAT NE DOIT ETEINDRE QUE CE QU'IL A
+    //  ALLUME. `onEnde` et `onFehler` faisaient `setSpricht(null)` SANS
+    //  CONDITION. Or `vorlesen` appelle `cancel()` en entrant (stimme.js) :
+    //  lire B pendant que A parle fait tomber A, et le moteur livre l'`onend`
+    //  de A de facon ASYNCHRONE — donc APRES la ligne qui vient d'ecrire
+    //  `setSpricht(B.id)` juste en dessous. Le gestionnaire de A, qui ne
+    //  connait que A, eteignait alors l'indicateur de B : la voix de B parlait
+    //  et l'ecran affichait « ne parle pas » (bouton 🔊, `aria-pressed` faux).
+    //  S092-7 avait pose cette garde sur `onerror` (il ignore `interrupted` et
+    //  `canceled`) et PAS sur `onend` : la meme garde manquait de l'autre cote.
+    //  On la pose donc ici, par l'IDENTITE : chaque lecture n'eteint que SON
+    //  entree, et un gestionnaire perime laisse l'etat du suivant intact.
+    const nurMeines = () => setSpricht((p) => (p === eintrag.id ? null : p));
     const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
       { sprache,
-        onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); },
-        onEnde: () => setSpricht(null) });
+        //  Le motif, lui, se montre meme s'il arrive en retard : c'est un fait
+        //  observe. Seul l'indicateur « qui parle » est garde par l'identite.
+        onFehler: (grund) => { setStimmFehler(grund); nurMeines(); },
+        onEnde: nurMeines });
     setSpricht(ok ? eintrag.id : null);
   };
 
