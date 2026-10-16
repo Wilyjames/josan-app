@@ -34,7 +34,11 @@ demandait un banc de regression que pour C-SUR, HIGH et MEDIUM.
 
 | | TZ=Europe/Berlin | TZ=UTC |
 |---|---|---|
-| Les cinq modules du lot + `src/__tests__/bugs947` | 138 fichiers, 2039 mesures, **0 rouge** | 138 fichiers, 2039 mesures, **0 rouge** |
+| Les cinq modules du lot + `src/__tests__/bugs947` | 140 fichiers, 2070 mesures, **0 rouge** | 140 fichiers, 2070 mesures, **0 rouge** |
+
+(138 fichiers / 2039 mesures a la livraison du 16.10 au matin ; +1 fichier et
++20 mesures l'apres-midi, en reponse aux deux questions de la coordination —
+voir la derniere section.)
 
 `npx eslint` sur les cinq modules du lot et sur `src/__tests__/bugs947` :
 **0 probleme**.
@@ -48,10 +52,15 @@ chiffre :
   l.48, `'process' is not defined` (la configuration plate ne declare que
   `globals.browser`). **Repare**, par l'idiome de la maison
   (`new URL(..., import.meta.url)`).
-* `npx eslint src` sur l'arbre ACTUEL : **19 problemes**, tous hors de mon
-  perimetre (`datencenter`, `zeitbefund` et voisins ; pour l'essentiel
+* `npx eslint src` sur l'arbre ACTUEL : **19 erreurs, 0 avertissement**, toutes
+  hors de mon perimetre. Rangees par lot qui les porte, avec leurs deux
+  remedes, dans **`ROUTAGE-DEPUIS-L11.md`** : 5 a L09 (`bestaetigung`,
+  `zeitbefund`, `ln`), 3 a L12 (`verwaltung`, `lohn`), 2 a L13 (`notation`),
+  1 a L05 (`lib/dokument`), et 8 dans `src/__tests__/lauf4/`, qu'aucun des
+  seize perimetres ne couvre — a la coordination. Dix d'entre elles sont
   `react-hooks/purity` sur `Math.random` et `Date.now` appeles pendant le
-  rendu). **A router.**
+  rendu (l'idiome `clientRequestId`), les neuf autres sont des `process` non
+  declare et des variables mortes.
 
 La coordination annoncait 23 problemes sur la base. Je n'ai pas cherche a
 reconcilier l'ecart : il n'est pas dans mon perimetre, et les deux chiffres
@@ -95,6 +104,14 @@ ensemble.
 
 Sept endroits du depot, plus une dette de donnees. Aucun n'a ete touche.
 
+> **Le mot est passe** : ces huit points sont repris, adresses au lot qui les
+> porte et avec le correctif a appliquer, dans
+> **`docs/AUTOPILOT/BUGS-947/ROUTAGE-DEPUIS-L11.md`** — un fichier que L11
+> ecrit seul, pour qu'il se fonde sans conflit quand les seize branches seront
+> reunies. Le plus important est le point 1 : **un seul mot a ajouter dans
+> `src/modules/bestaetigung/repository.js` (lot L09)**, sans lequel la seconde
+> moitie de S180-6 reste ouverte.
+
 1. **`src/legacy/App.jsx` l.1479 et l.3019** — n'attendent pas
    `seedeDemoAnschlaege`, devenue asynchrone (L04). Elles ne sont pas plus mal
    qu'avant ; un `await` leur donnerait la garantie. **Lot L01.**
@@ -115,9 +132,8 @@ Sept endroits du depot, plus une dette de donnees. Aucun n'a ete touche.
 6. **`src/lib/demo/altSchirme.demodata.js`** — porte des ids de fils
    d'Abteilung batis sur le nom. Il faudrait le suivre si la moitie non
    reparee de S099-5 etait reprise (voir plus bas).
-7. **Les 19 problemes eslint de la base hors perimetre** — `datencenter`,
-   `zeitbefund` et voisins (`react-hooks/purity` sur `Math.random` et
-   `Date.now` appeles pendant le rendu, pour l'essentiel).
+7. **Les 19 erreurs eslint de la base hors perimetre** — fichier par fichier,
+   rangees par lot, avec leurs deux remedes : voir `ROUTAGE-DEPUIS-L11.md`.
 
 Et une dette de donnees, qui n'est pas un fichier :
 
@@ -433,3 +449,219 @@ par les bancs existants du module (seuls des LOW).
 | S195-3 | LOW | CORRIGE | e7bab805c | banc de module |
 | S195-4 | LOW | CORRIGE | e7bab805c | banc de module |
 | 004 | B | REJETE | deja ferme : `seriellesRepository` + `clientRequestId` tiennent la course, prouve par 7 mesures dont 2 et 10 departs concurrents. Reste declare : la clef vit SUR l annonce, donc `.slice(-MAX)` l evince | B004-anschlaege-erstellen.test.js |
+
+---
+
+## 16.10.2026, apres-midi — les deux questions de la coordination, mesurees
+
+La coordination a relaye deux questions de la fenetre de bureau. Je n'ai pas
+repondu de memoire : j'ai rejoue. Les deux reponses tiennent dans un banc neuf,
+`src/__tests__/bugs947/l11/QUESTIONS-COORDINATION-16-10.test.js` (18 mesures).
+
+**Et la question 1 a trouve un defaut chez moi — pas dans le code livre, dans
+un de mes propres bancs.** C'est le resultat le plus utile de la journee.
+
+### Le defaut que la question a trouve : une mesure qui passait a vide
+
+`JOSAN-V2-F19-F21.test.jsx` retirait les commentaires de `TodoEcke.jsx` avec
+la forme gourmande `/\/\*[\s\S]*?\*\//g` avant d'y chercher une forme fautive.
+Or `TodoEcke.jsx` porte, l.299 et l.705 :
+
+```jsx
+<input className="inp" type="file" accept="image/*,application/pdf"
+```
+
+Le `/*` de ce **litteral** ouvre un faux commentaire. Le retrait non gourmand
+avale alors tout jusqu'au `*/` suivant — **l.299 a 507, puis l.705 a 834**.
+
+Mesure : **10 915 caracteres de vrai code disparaissaient** (23 678 restants
+sur 34 593). Et les trois appels que la mesure F19 cherche justement a ne PAS
+voir memorises — `bereichZaehler(td.meine, new Date());`, `meinArbeitstag`,
+`offeneFristen` — tombaient **dans la zone mangee**. Une assertion
+`.not.toContain(...)` sur un texte qui ne contient plus la zone passe toujours.
+**Deux mesures negatives de ce banc ne mesuraient rien.**
+
+Preuve que la mesure etait aveugle, et qu'elle ne l'est plus : j'ai reinjecte
+la forme fautive (`useMemo(() => bereichZaehler(td.meine, new Date()), [td.meine])`)
+dans `TodoEcke.jsx`, puis demande aux deux retraits ce qu'ils voyaient.
+
+| | la forme gourmande voit le defaut | la forme ligne-par-ligne le voit |
+|---|---|---|
+| defaut reinjecte | **non** | **oui** |
+
+Le banc, avec la nouvelle forme, passe au ROUGE sur 3 mesures. `TodoEcke.jsx`
+a ete restaure aussitot (aucun diff).
+
+Corrige : retrait des seuls commentaires **en debut de ligne** plus la forme
+JSX `{/* … */}`, et un `describe` de garde-fou qui epingle les deux faits —
+la forme gourmande laisse au moins 8 000 caracteres de moins, et le code que
+les deux mesures cherchent est bien encore la. Les 4 autres bancs du lot qui
+utilisent encore la forme gourmande ont ete **mesures un par un** : aucun ne
+lit un fichier porteur du poison (`notifications/repository.js`,
+`chat/repository.js`, `todo/AufgabePanel.jsx` n'ont aucun `/*` dans un
+litteral ; `JOSAN-V2-F16` lit une TRANCHE de `TeamleiterBereich.jsx`,
+l.1287-1413, qui ne contient pas l'`accept=`). Ils restent justes.
+
+C'est le quatrieme piege que j'avais signale le matin, **confirme chez moi
+par la mesure** : un banc qui lit la source doit retirer les commentaires, et
+ce retrait a besoin de son propre garde-fou.
+
+### Question 1 — « as-tu ajoute un oubli d'etat par symetrie ? »
+
+Le comptage brut annonce **17** chez moi. Mesure faite ligne par ligne sur
+`git diff origin/bugs947/base...HEAD` : **17 lignes de cette forme, dont 3
+seulement en code de production**. Les 14 autres sont des `afterEach` de banc
+(`setVerlaufAkteur(null)`, `setDemo(false)`, `_resetDemo()`) et des
+commentaires qui **citent** la forme fautive pour l'expliquer.
+
+Les trois vraies :
+
+1. **`zuletzt.current = null`** — `koordination/components/KoordinationWaechter.jsx:89`
+   (S140-8). Elle n'oublie **que dans le `.catch`**, et l'etat qu'elle oublie
+   est celui que la ligne d'au-dessus venait d'ecrire : elle le defait expres,
+   pour qu'une escalade perdue dans un echec d'ecriture **se rejoue**. Ce
+   n'est donc pas le cas de L02 : rien d'autre n'ecrit cet etat (mesure : il
+   n'y a que **2** ecritures de `zuletzt.current` dans tout le fichier).
+   Le risque reel n'est pas la perte, c'est **la sonnerie en double au tour
+   suivant**. Rejoue, pour de vrai, sur le magasin en memoire : le second
+   envoi du meme lot ne pose **aucune cloche de plus**, ne rajeunit **aucun**
+   `created_at`, et n'ecrit **aucune** seconde ligne de Verlauf. Preuve que la
+   mesure n'est pas complaisante : en desactivant la de-duplication de
+   `sendeAlle` (`if (false && meldungUnveraendert(...))`), elle passe au
+   ROUGE. Et l'oubli reste utile : une escalade dont le TEXTE a change passe,
+   elle, et **remplace** au lieu d'empiler.
+2. et 3. **`feld.value = ""`** — `koordination/components/TeamleiterBereich.jsx:609`
+   (S142-6) et `todo/components/TodoEcke.jsx:727` (S194-3). **La 3 a bel et
+   bien ete ecrite PAR SYMETRIE avec la 2** : c'est exactement le geste que
+   L02 incrimine, donc c'est celle-la qu'il fallait mesurer. Verdict : les
+   deux cas sont identiques et tiennent. Ce que l'homme perdrait si l'oubli
+   etait de trop vit dans `f.dateien`, ecrit par `setF((x) => …)` **avant**,
+   dans le `try` ; le vidage est dans le `finally`, il ne touche que la valeur
+   du `<input type="file">`, et **rien ne relit `feld.value` ni `feld.files`
+   apres** (mesure). Sans ce vidage, rechoisir LE MEME fichier apres un echec
+   ne declenche aucun `change` et le second essai ne part jamais.
+
+Et dans l'autre sens, le cas de L02 **a bel et bien existe chez moi, mais en
+defaut a corriger, pas en regression a introduire** : S140-3,
+`koordination/components/Entscheidungsfeld.jsx:603`. Un `setFehler("")`
+inconditionnel en fin de flux effacait la phrase que `melden` venait d'ecrire
+quatre lignes plus haut (« Die Aufgabe ist geschrieben; der Gesprächsfaden
+wurde nicht geöffnet. »). L'homme voyait la boite se fermer et rien d'autre.
+Corrige en `if (!fadenFehlt) setFehler("")` : on ne n'efface que quand il n'y
+a rien a dire. **La porte venait d'ecrire** — la meme mesure que L02, au mot
+pres.
+
+### Question 2 — « un identifiant a accent ou a umlaut ? »
+
+**Zero**, dans tout le perimetre : **191 fichiers** balayes (les cinq modules
+du lot + `src/__tests__/bugs947`).
+
+L'outil ne se croit pas sur parole : il **prouve d'abord qu'il sait voir le cas
+de L08**. Il trouve `prüfen` dans `const prüfen = 1; prüfen();` et dans
+`o.geprüft`, il ne crie pas sur un umlaut qui dort dans une chaine, un
+commentaire, une regex, un gabarit, un **gabarit imbrique** (le cas qui faisait
+crier mon premier essai) ou du texte JSX, et il crie bien sur un umlaut dans
+le `${…}` d'un gabarit. Les 6 occurrences que mon premier outil signalait
+etaient **toutes** des faux positifs de ce genre, relus a la main un par un.
+
+Note de forme : la classe `[^\u0000-\u007F]` porte des caracteres de controle
+et faisait rougir `no-control-regex`. **La maison ne desactive pas une regle
+pour un banc** : l'outil lit le point de code (`codePointAt(0) > 127`) sur des
+jetons `/[\p{L}\p{N}_$]+/gu`. Plus juste, et ca se lit.
+
+### Deux cellules de `lauf4/kontrollen.test.js` que j'ai cassees
+
+A declarer, parce que c'est a ma charge et que je ne peux pas le reparer
+moi-meme. Mesure : perimetre remis a la base, `kontrollen.test.js` est **8/8
+vert** ; avec ma branche, **6/8** — ① et ⑦ rouges.
+
+Les deux sont **mecaniques, et aucune n'est une regle enfreinte** : le registre
+FAKTEN de `scripts/v10/lauf4/kontrollen.mjs` cite ses motifs par
+`fichier:ligne`, en dur, et mes ajouts ont decale les lignes. **34 citations
+perimees sur les 82 qui visent mes cinq modules**, toutes des deplacements purs
+(la ligne est identique octet pour octet, elle a juste change de numero : par
+exemple `nichtMeins`, cite a `chat/logic.js:862`, se lit maintenant l.929).
+Pour ① les 39 differences du premier jour sont des numeros de ligne que le
+generateur RE-DERIVE : il rend deja les bons, ce sont les fichiers de jour qui
+sont en retard, et une regeneration suffit.
+
+Je ne corrige ni l'un ni l'autre : `scripts/v10/lauf4/` et
+`docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/` n'appartiennent a aucun perimetre, et
+mon cahier m'interdit les scripts qui ecrivent. **Et ces deux cellules seront
+rouges apres la fusion quoi qu'il arrive** : seize lots ont ajoute des lignes
+dans `src/modules/`. Il faut UNE passe de regeneration apres la fusion, pas
+seize. Liste des 34, ordre propose et remede durable : section 11 de
+`ROUTAGE-DEPUIS-L11.md`.
+
+### `anschlaegeRepository.erstellen#IDEMPOTENCE` n'est pas de moi
+
+La coordination m'a rapporte que la fenetre de bureau attribue a mon correctif
+le passage de cette cellule a `gruen`. Mesure : non. La garde `clientRequestId`
+d'`erstellen` est **dans la base**, datee « 15.10.2026 (LAUF 4, D-IDEM — forme
+(a), tranchee par Wilfrid) » ; `gate-sweep.json` a ete engendre le 15.10 a
+14:27 UTC et n'a pas bouge sur ma branche ; mon premier commit est du 16.10 a
+01:46 UTC. Mon seul changement dans `anschlaege/repository.js` est
+`seedeDemoAnschlaege`, pas `erstellen`. C'est precisement pourquoi j'ai REJETE
+le constat 004 : il etait deja ferme avant moi. Detail et le desaccord reel
+qui reste (`stand: gruen` au code contre `banc: FAIL` au joueur, parce que
+l'essai ne porte pas de `clientRequestId`) : section 12 du routage.
+
+### Ce que L15 m'a transmis, et que je ne defais pas
+
+L15 ecrit que ma factorisation de la decision de retrait dans
+`zuruecknehmenEntscheid` (`chat/repository.js:146`) a fait tomber une cellule
+de son Gate Sweep au ROUGE, que **« factoriser la decision etait LE BON
+GESTE, et l'instrument l'a punie »**, et qu'il a corrige **son instrument, pas
+mon code** — un second chemin qui reconnait une fonction pure, exportee, de
+premier niveau, qui refuse le manque de motif sur-le-champ. Acte : le geste
+reste, les deux juges partages (`bearbeitenEntscheid` et
+`zuruecknehmenEntscheid`) restent la seule autorite des deux backends.
+
+---
+
+## 16.10.2026, 10h — LA CLEF DE L'AVIS DE SEMAINE, POSEE SUR DECISION
+
+La maison a tranche la clef que j'avais refuse d'inventer :
+**`zuweisung-status-woche:<maId>:<tag>`** — un avis par personne et par
+semaine, remplace. Elle tombe dans mon perimetre
+(`notifications/ereignisse.js`), je l'ai posee, avec son banc.
+
+Le fait, que j'avais signale et que L09 a confirme par sa propre mesure :
+`wocheBestaetigen` ne passe AUCUN `schichtKey` — il n'en existe pas pour un
+avis de semaine — donc `zuweisungStatusId` rendait `null`, l'avis partait SANS
+ID, et chaque « Ganze Woche bestätigen » empilait une ligne neuve sur la cloche
+de l'Einsatzplanung.
+
+Ce qui est pose : `ZUWEISUNG_STATUS_WOCHE_PRAEFIX`, `zuweisungStatusWocheId({
+maId, tag })`, et un parametre `woche` sur `zuweisungStatusNotif`.
+Banc : `src/__tests__/bugs947/l11/S180-6-clef-de-semaine.test.js`, 11 mesures,
+**7 rouges sur mon propre HEAD d'avant** (`7fd411c7c`) ; les 4 autres sont les
+gardes de non-regression, elles doivent passer avant comme apres.
+
+**Deux decisions de forme, et leur raison, parce qu'elles ne sont pas dans
+l'enonce de la clef :**
+
+1. **Un drapeau `woche` EXPLICITE, et non « pas de `schichtKey` ».** L'absence
+   d'un champ n'est pas une affirmation. Si le repli se declenchait sur un
+   `schichtKey` manquant, une reponse de SCHICHT dont l'appelant aurait oublie
+   la clef tomberait sur la clef de semaine, et deux reponses de Schichten
+   differentes s'y ECRASERAIENT en silence. Un empilement se voit, un
+   ecrasement ne se voit pas. Mesure a l'appui dans le banc.
+2. **Aucun repli par le nom sur cette clef**, a la difference de la clef de
+   Schicht : la forme tranchee dit `<maId>`, et deux homonymes qui confirment
+   la meme semaine sont precisement ce que cette clef doit separer. Sans
+   `maId`, la clef reste `null` et le comportement est exactement celui
+   d'hier, trou compris — aucune cloche posee ne bouge.
+
+**CE QUI RESTE A L09, et un champ lui manque** : `wocheBestaetigen` recoit
+`{ tag, name, faellige, alleSchichten }` et n'a **pas** de `maId` a son premier
+niveau — la porte de la maison keye sa semaine par `wKey(tag, name)`. Les
+`maId` vivent dans `faellige[].maId` et designent tous la MEME personne, celle
+que `name` nomme, puisque le magasin est keye par elle. Deux chemins, a son
+choix : `args.faellige[0].maId` sur place (le garde `n > 0` assure qu'il y en a
+au moins un), ou un `maId` passe par l'ecran. Plus le drapeau `woche: true`.
+La derniere mesure du banc chiffre ce qui reste ouvert : sans `maId`, deux
+confirmations empilent encore deux lignes.
+
+Verifie aussi : le banc du lot L09 (`src/modules/bestaetigung`, 325 mesures)
+reste **vert** — ma signature n'a rien casse chez l'appelant.

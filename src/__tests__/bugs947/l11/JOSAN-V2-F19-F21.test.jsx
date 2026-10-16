@@ -33,6 +33,30 @@ const lis = (rel) => readFileSync(
   new URL(rel, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"), "utf8");
 const ECKE = lis("../../../modules/todo/components/TodoEcke.jsx");
 
+// ------------------------------------------------------------
+//  16.10.2026 · LE RETRAIT GLOBAL DES COMMENTAIRES MANGEAIT LE CODE MESURE.
+//
+//  Ce banc retirait les commentaires avec `/\/\*[\s\S]*?\*\//g` avant de
+//  chercher une forme fautive. Or `TodoEcke.jsx` porte, l.299 et l.705,
+//  `accept="image/*,application/pdf"` : le `/*` de ce LITTERAL ouvre un faux
+//  commentaire, et le retrait non gourmand avale tout jusqu'au `*/` suivant —
+//  l.299 a 507, puis l.705 a 834. MESURE : 10 915 caracteres de vrai code
+//  disparaissaient, dont les trois appels que la mesure F19 ci-dessous
+//  cherche a ne PAS voir memorises. Une assertion negative sur un texte vide
+//  passe toujours : les deux mesures negatives de ce banc ne mesuraient rien.
+//
+//  On ne retire donc que les commentaires EN DEBUT DE LIGNE (plus la forme
+//  JSX `{/* … */}`), et un garde-fou plus bas verifie que le texte retire a
+//  bien garde son code. Question 1 de la coordination du 16.10 (lecon de L02 :
+//  « la symetrie apparente est un mauvais guide ») appliquee a mes propres
+//  bancs : un retrait qui n'a pas son garde-fou mesure le vide.
+// ------------------------------------------------------------
+const ohneKommentar = (t) => t
+  .replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, "")
+  .replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, "")
+  .replace(/^[ \t]*\/\/.*$/gm, "");
+const ECKE_CODE = ohneKommentar(ECKE);
+
 beforeEach(() => {
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -94,7 +118,7 @@ describe("BUGS-947 L11 · F21 / S194-5 — les trois zones lisent la Frist OPPOS
     // cliquee, ni dans les trois zones. (Le prefill du champ de date, l.516,
     // lit bien `t.deadline` — c'est la date du demandeur qu'on propose a
     // l'ecran, pas un rangement ; il reste donc hors de ce compte.)
-    const code = ECKE.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^[ \t]*\/\/.*$/gm, "");
+    const code = ECKE_CODE;
     expect(code.match(/filter\(\(t\) => [^)]*t\.deadline/g) || [],
       "un filtre de rangement sur t.deadline est revenu").toEqual([]);
   });
@@ -110,7 +134,7 @@ describe("BUGS-947 L11 · F19 — « aujourd'hui » n'est plus celui de l'ouvert
   });
 
   it("la SOURCE : plus aucun de ces trois calculs ne gele son `new Date()`", () => {
-    const code = ECKE.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^[ \t]*\/\/.*$/gm, "");
+    const code = ECKE_CODE;
     for (const f of ["bereichZaehler", "meinArbeitstag", "offeneFristen"]) {
       expect(code, f).not.toContain(`useMemo(() => ${f}(`);
       // et la forme exacte du defaut ne revient pas.
@@ -127,5 +151,33 @@ describe("BUGS-947 L11 · F19 — « aujourd'hui » n'est plus celui de l'ouvert
     expect(le21.ueberfaellig).toEqual([]);
     expect(le22.ueberfaellig.map((t) => t.id)).toEqual(["t1"]);
     expect(le22.heute).toEqual([]);
+  });
+});
+
+// ============================================================
+//  LE GARDE-FOU DU RETRAIT. Les deux mesures ci-dessus sont NEGATIVES : elles
+//  passent aussi bien parce que la forme fautive a disparu que parce que le
+//  texte a disparu. Ce bloc mesure la seconde possibilite, pour qu'elle ne
+//  puisse plus se taire.
+// ============================================================
+describe("BUGS-947 L11 · le retrait des commentaires ne mange pas le code", () => {
+  it("le `accept=\"image/*\"` ne fait plus avaler la moitie du fichier", () => {
+    // La forme fautive, mesuree le 16.10 : elle laissait 23 678 caracteres sur
+    // 34 593 de code. On epingle le chiffre par un plancher, pas par l'egalite
+    // (le fichier a le droit de maigrir).
+    const gourmand = ECKE.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^[ \t]*\/\/.*$/gm, "");
+    expect(gourmand.length, "la forme gourmande n'est plus gourmande : relire ce banc")
+      .toBeLessThan(ECKE_CODE.length - 8000);
+    expect(ECKE_CODE.length, "le retrait a mange du code").toBeGreaterThan(30000);
+  });
+
+  it("et le code que les deux mesures cherchent est bien encore la", () => {
+    // Si ces trois appels manquent, les `.not.toContain` d'au-dessus ne
+    // mesurent rien : c'est exactement le cas qu'on vient de corriger.
+    for (const f of ["bereichZaehler", "meinArbeitstag", "offeneFristen"])
+      expect(ECKE_CODE, f + " a disparu du texte retire")
+        .toContain(`= ${f}(td.meine, new Date());`);
+    expect(ECKE_CODE, "les trois zones de rangement ont disparu du texte retire")
+      .toContain("deadlineTag(t) === selIso");
   });
 });
