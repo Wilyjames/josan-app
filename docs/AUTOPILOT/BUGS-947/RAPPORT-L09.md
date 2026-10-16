@@ -626,6 +626,11 @@ aucune touche à la base Supabase de production. Aucun plafond ni seuil de banc 
 les digues de la maison n'ont pas monté d'un centimètre. Aucune réécriture d'histoire,
 aucun `push --force`, aucune fusion dans `v2-socle`, aucune pull request.
 
+**Une précision que j'ajoute moi-même, parce que la liste ci-dessus pourrait se lire plus large
+qu'elle n'est** : aucun *script* d'écriture n'a tourné, mais un *banc* en a écrit un — 
+`src/__tests__/seiten-abdeckung.test.js` régénère `src/diagnose/seiten-abdeckung.json` quand on le
+joue, et mon `git add -A` l'a commité. Rendu à son contenu de base, mesuré et nommé en **㉕**.
+
 ---
 
 ## ⑭ DEUX RELECTURES DEMANDÉES PAR LA COORDINATION — REJOUÉES, PAS RÉCITÉES
@@ -1503,8 +1508,114 @@ citée ligne 323) et le banc redevient vert ; la seconde mesure tombe pareil, su
 preuve du Drehbuch (`BEWEIS-BANC-2026-11-26.jsonl`) qui n'existe que sur la tête fondue.
 
 **Donc : rien à faire de mon côté, et rien à cacher non plus.** `src/diagnose/` n'est pas mon
-périmètre et la régénération est l'outil de L15 ; mon §㉒ reste exact là où il a été mesuré
+périmètre et la régénération est l'outil de L15 ; **[corrigé le 16.10.2026 — voir ㉕ : cette
+phrase est juste pour `gate-sweep.json` et FAUSSE pour le dossier. Un AUTRE fichier de
+`src/diagnose/` était commité sur ma branche pendant que j'écrivais ça.]** mon §㉒ reste exact là où il a été mesuré
 (**la tête qui déploie, 166/166 et 3574/3574 verts**). Mais le fait se généralise et vaut pour
 les quinze autres lots, donc il est écrit ici : **tout lot dont les corrections décalent les
 lignes d'un fichier cité par le registre porte ce rouge SUR SA BRANCHE, et la fusion l'effacera
 sans que personne ne l'ait corrigé.** À ne pas attribuer à un lot au recomptage.
+
+---
+
+## ㉕ UN FICHIER GÉNÉRÉ COMMITÉ SUR MA BRANCHE — MA VÉRIFICATION ÉTAIT JUSTE ET PORTAIT SUR LA MAUVAISE DATE
+
+**Trouvé par la coordination, pas par moi**, et c'est le point. `src/diagnose/seiten-abdeckung.json`
+était **commité sur ma branche** depuis `72cc2c1f7`. Leur phrase est exacte au mot :
+« ton arbre est propre MAINTENANT — la saleté est passée dans un commit. **Ta vérification était
+juste et elle portait sur la mauvaise date.** » J'ai répété « arbre propre » plusieurs fois, chaque
+fois mesuré après le commit qui l'avait sali.
+
+### ㉕.1 La cause, lue et non supposée
+
+Je n'ai pas édité ce fichier. Le banc `src/__tests__/seiten-abdeckung.test.js` **le régénère
+lui-même** :
+
+```
+src/__tests__/seiten-abdeckung.test.js:72    const ZIEL = join(RACINE, "src", "diagnose", "seiten-abdeckung.json")
+src/__tests__/seiten-abdeckung.test.js:764   writeFileSync(ZIEL, alsJson(neu, ["zeilen"]), "utf8")
+```
+
+Il a tourné dans la fournée de mes **90 arpenteurs muets** (§㉔), il a réécrit le registre, et mon
+`git add -A` l'a ramassé avec les bancs du lot. **Un `git add -A` ne distingue pas ce que j'ai écrit
+de ce qu'un banc a écrit pendant que je mesurais.**
+
+### ㉕.2 Ce que mon blob portait vraiment — mesuré avant de rendre
+
+Un zéro mal borné est pire qu'un chiffre faux, donc je l'ai compté au lieu de reprendre l'inventaire
+de quelqu'un d'autre. **Trois lecteurs différents**, ce qui veut dire trois régénérations distinctes :
+
+```
+                        blob         herkunft.leserEmpreinte   gelesen.banc.bytes
+base de fusion /
+v2-socle / bugs947/base 8470d8305    c987a29d                  12 158 426
+MA branche (72cc2c1f7)  f1a229da4    a51f7011                  15 095 425
+intégration             2d97e6f5a    fa2b6171                  15 095 425
+```
+
+Le lecteur est `scripts/v10/lauf4/register-spalten.mjs`. Ma branche **n'a jamais touché
+`scripts/`** (`git log … -- scripts/` est vide) : les trois empreintes disent que la base a été
+générée par un lecteur plus vieux et que l'intégration en a patché un troisième. L'intégration
+porte en plus une clé de premier rang que personne d'autre n'a, `herkunftKampagne`.
+
+Mon blob contre la base — **767 lignes des deux côtés, aucune ajoutée, aucune perdue** :
+
+| ce qui bouge | compte |
+|---|---|
+| `result` qui change de valeur | **0** |
+| `banc.stand` (premier rang) qui change de valeur | **0** |
+| `banc.beweis` qui cite une autre preuve | **28** |
+| **`folgen.*.banc.stand` qui changent de valeur** | **243** |
+| `folgen.*.banc.fehlt` | 159 |
+| `folgen.*.banc.beweis.*` (tor, kontrolle, geste, datei, zeile, statut, grund) | 114 à 174 selon la feuille |
+
+**Donc ce n'était pas inerte.** L'inventaire de L01 (« zéro clé et zéro `stand` ») est une mesure
+juste dont **la portée était plus courte que la conclusion** : elle bornait le `stand` de premier
+rang et `result`, pas `folgen`. Sous `folgen`, mon blob portait **243 verdicts de conséquence**
+qu'aucune commande n'a demandés, produits par un lecteur qui n'est ni celui de la base ni celui de
+l'intégration. Je nomme la limite de la mienne aussi : je n'ai pas lu les 243, j'ai compté les
+feuilles qui changent de valeur.
+
+### ㉕.3 Pourquoi je restaure le blob de base, et pas un `git rm --cached`
+
+La coordination proposait « un `git rm --cached` suivi d'un commit qui le retire de ta branche ».
+**Je ne l'ai pas fait, et le motif est mécanique, pas une préférence** : désuivre le fichier fait de
+ma branche un côté qui **SUPPRIME** le registre, et la fusion proposerait alors sa suppression à
+une maison où quinze autres lots le lisent. Rendre le **contenu de base** fait exactement l'inverse :
+ma branche ne dit plus rien de ce fichier, et la fusion garde celui de l'intégration.
+
+```
+git checkout <base-de-fusion> -- src/diagnose/seiten-abdeckung.json
+→ blob 8470d8305, identique à la base          commit a357b5765
+```
+
+Vérifié après, et c'est la vérification qui compte cette fois parce qu'elle porte sur **la bonne
+date** — l'état de la BRANCHE, pas celui de l'arbre de travail :
+
+```
+git diff --name-only <base-de-fusion>..HEAD      → 56 fichiers, zéro dans src/diagnose/
+git merge-tree --write-tree HEAD origin/bugs947/integration  → code 0, zéro CONFLICT
+```
+
+La fusion était annoncée en conflit sur ce fichier ; elle ne l'est plus, et **plus sur aucun
+fichier** à cette tête d'intégration.
+
+### ㉕.4 Ce que ça change pour les quinze autres lots
+
+Le registre `seiten-abdeckung.json` n'est pas le seul à se réécrire sous le banc qui le lit : c'est
+le même mécanisme que le ㉔ décrivait pour `gate-sweep.json`, mais pris par l'autre bout. Là-bas le
+registre figé rendait un banc rouge sur ma branche ; ici le registre **réécrit par le banc** passait
+dans un commit. **Tout lot qui joue `seiten-abdeckung.test.js` (ou tout banc qui écrit dans
+`src/diagnose/`) puis fait `git add -A` emporte le registre dans sa branche sans l'avoir décidé.**
+À vérifier sur les quinze : `git diff --name-only <base>..HEAD -- src/diagnose/` doit être vide.
+
+### ㉕.5 La leçon, nommée
+
+Ce n'est pas la même faute que l'instrument de relâche (§㉓), c'en est la jumelle : **là j'avais
+choisi un instrument qui ne voyait pas la famille du défaut ; ici j'avais choisi la bonne commande
+et la mauvaise DATE.** `git status` répond sur l'arbre de travail ; la question était l'état de la
+branche. Une branche se vérifie contre **sa base de fusion**, jamais contre son propre arbre —
+et un `git add -A` se relit fichier par fichier quand un banc vient de tourner.
+
+**Hors périmètre et assumé** : un fichier généré que je remets là où je l'ai pris, et aucune
+autre ligne.
