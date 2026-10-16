@@ -421,6 +421,13 @@ export function zeitGrappen(sortiert, fenster = 60) {
 export function fahrgemeinschaftEmpfehlung({
   weeks = [], datumIso, baustelle, mitarbeiter = [], fuehrerscheine = {},
   zuordnungen = [], fahrten = [], fahrzeuge = [], zeitfenster = 60,
+  // BUGS-947 S133-2 — LE POINT DE DEPART REEL, ICI AUSSI. `planVorschlaege`
+  // et `fgAnalyse` passent tous deux par `startpunktVon` avec les
+  // `unterkuenfte` ; cette fonction-ci lisait `m.start` tout court. Un homme
+  // loge en Unterkunft a cote du chantier etait donc regroupe sur la zone de
+  // son DOMICILE, a trois cents kilometres. Sans `unterkuenfte`,
+  // `startpunktVon` retombe sur `ma.start` : le comportement d avant.
+  unterkuenfte = [],
 } = {}) {
   const leer = { baustelle: clean(baustelle), datum: datumIso || "", vorschlaege: [],
     ohneAdresse: [], bereitsUnterwegs: [], alleine: [] };
@@ -449,7 +456,8 @@ export function fahrgemeinschaftEmpfehlung({
   for (const { e, min } of jePerson.values()) {
     const m = maVon.get(norm(e.name)) || null;
     const maId = (m && m.id) || null;
-    const person = { maId, name: e.name, start: (m && m.start) || "",
+    const sp = startpunktVon({ ma: m, name: e.name, datum: datumIso, unterkuenfte });
+    const person = { maId, name: e.name, start: sp.adresse || "", startQuelle: sp.quelle,
       von: e.von || "", bis: e.bis || "", min };
     if ((maId && unterwegs.has(maId)) || unterwegs.has(norm(e.name))) {
       bereitsUnterwegs.push({ ...person, grund: "fährt an diesem Tag schon mit" });

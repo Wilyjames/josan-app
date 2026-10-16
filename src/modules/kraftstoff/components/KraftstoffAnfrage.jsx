@@ -387,6 +387,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         // suivi de la semaine le range dans sa colonne.
         motiv: entwurf.besonderheit ? motivDerAnfrage({ ...entwurf, besonderheit: true }) : null,
         fahrzeugId: entwurf.fahrzeugId, fahrzeugTyp: entwurf.fahrzeugTyp,
+        // JOSAN-V2-F17 : le vehicule PRIVE saisi a l etape ④ partait a la
+        // poubelle — le champ existait, le brouillon le gardait, et la
+        // demande arrivait sans lui. La disposition lisait « kein Fahrzeug »
+        // pour une fahrt faite en voiture personnelle. Un `fahrzeugId` choisi
+        // l emporte : l ecran efface deja l un quand on saisit l autre.
+        privatFahrzeug: entwurf.fahrzeugId ? null : (clean(entwurf.privatFahrzeug) || null),
         startAdresse: clean(entwurf.startAdresse), zielAdresse: clean(entwurf.zielAdresse),
         hinRueck: entwurf.hinRueck,
         umwege: (route ? route.umwege : entwurf.umwege).map((u) => ({ adresse: clean(u.adresse), grund: clean(u.grund), km: u.km == null ? null : u.km })),
