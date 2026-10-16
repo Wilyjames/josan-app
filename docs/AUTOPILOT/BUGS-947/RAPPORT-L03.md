@@ -1,0 +1,346 @@
+# RAPPORT L03 — la bibliotheque de la paie, des justificatifs et du plan
+
+Branche : `bugs947/l03-lib-paie-plan` · base : `origin/bugs947/base` (audit `76b259d1c`)
+
+## Le compte
+
+| | Lot L03 | Routes par d autres lots | Total |
+|---|---|---|---|
+| CORRIGE | 63 | 3 | **66** |
+| REJETE (avec preuve) | 1 | 2 | **3** |
+| NON FAIT | 0 | 0 | **0** |
+| **Total** | **64** | **5** | **69** |
+
+Lot L03 : 64 defauts annonces (C-SUR 5, MEDIUM 31, LOW 28) — les 64 sont traites,
+aucun reste. Les 5 defauts routes viennent des lots L16 (4) et L10 (1).
+
+**Bancs de ce lot** : 33 fichiers, 233 tests, dans `src/__tests__/bugs947/l03/`.
+Tous verts sous `TZ=Europe/Berlin` ET sous `TZ=UTC`. Chaque banc de correction a
+ete verifie ROUGE sur le code precedent avant d etre retenu ; les bancs qui
+CONSTATENT un refus sont nommes comme tels.
+
+**Lint** : `npx eslint` sur mes fichiers et sur `src/__tests__/bugs947` → 0.
+`npm run lint` en entier rend 23 problemes (20 erreurs, 3 avertissements), tous
+ANTERIEURS a ce lot et tous dans des fichiers HORS de mon perimetre (`src/__tests__/lauf4/*`,
+`src/lib/dokument/__tests__/*`, et cinq composants/bancs de `src/modules/*`). Aucun n a
+ete touche : faire taire un lint dans le fichier d un autre lot est interdit.
+
+**Bancs existants** : `src/lib/__tests__` (254 fichiers), `src/modules/einsatzsteuerung`,
+`src/modules/verwaltung`, `src/modules/bestaetigung`, `src/modules/ln`,
+`src/modules/durchfuehrung`, `src/modules/lohn`, `src/__tests__/s1.nachweis-modell` —
+verts sous `TZ=Europe/Berlin`. La suite complete n a pas ete lancee (consigne).
+
+## Les 64 defauts du lot
+
+| Id | Severite | Fichier | CORRIGE / REJETE / NON FAIT | commit ou motif | test ajoute |
+|---|---|---|---|---|---|
+| JOSAN-V2-R01 | C-SUR | `—` | CORRIGE | `332217c3f` | `JOSAN-V2-R01` |
+| JOSAN-V2-R06 | C-SUR | `—` | CORRIGE | `332217c3f` | `JOSAN-V2-R06`, `S032-3` |
+| JOSAN-V2-R14 | C-SUR | `—` | CORRIGE | `332217c3f` | `JOSAN-V2-R14` |
+| JOSAN-V2-R16 | C-SUR | `—` | CORRIGE | `332217c3f` | `JOSAN-V2-R16` |
+| JOSAN-V2-R17 | C-SUR | `—` | CORRIGE | `332217c3f` | `JOSAN-V2-R17` |
+| S032-3 | MEDIUM | `arbzg.js` | CORRIGE | `c131909ce` | `S032-3` |
+| S046-3 | MEDIUM | `checkliste.js` | CORRIGE | `5ee6af19e` | `S046-3-S074-3` |
+| S046-7 | MEDIUM | `checkliste.js` | CORRIGE | `5ee6af19e` | `S046-7-S046-8-S047-1` |
+| S046-8 | MEDIUM | `checkliste.js` | CORRIGE | `5ee6af19e` | `S046-7-S046-8-S047-1` |
+| S047-1 | MEDIUM | `checkliste.js` | CORRIGE | `5ee6af19e` | `S046-7-S046-8-S047-1` |
+| S068-1 | MEDIUM | `konsequenzen.js` | CORRIGE | `c131909ce` | `S068-1-S068-2-S068-3` |
+| S068-3 | MEDIUM | `konsequenzen.js` | CORRIGE | `c131909ce` | `S068-1-S068-2-S068-3` |
+| S069-1 | MEDIUM | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-1-S069-2-S069-3` |
+| S069-2 | MEDIUM | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-1-S069-2-S069-3` |
+| S069-3 | MEDIUM | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-1-S069-2-S069-3` |
+| S069-4 | MEDIUM | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-4` |
+| S070-4 | MEDIUM | `lnw.js` | CORRIGE | `07f567f04` | `S070-4-S070-5` |
+| S070-5 | MEDIUM | `lnw.js` | CORRIGE | `07f567f04` | `S070-4-S070-5` |
+| S071-3 | MEDIUM | `lnwMaterial.js` | CORRIGE | `5ee6af19e` | `S071-3-S071-4-S075-4` |
+| S071-4 | MEDIUM | `lnwMaterial.js` | CORRIGE | `5ee6af19e` | `S071-3-S071-4-S075-4` |
+| S072-1 | MEDIUM | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S072-1-S071-8` |
+| S072-2 | MEDIUM | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S072-2-S072-3-S072-4` |
+| S072-3 | MEDIUM | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S072-2-S072-3-S072-4` |
+| S072-4 | MEDIUM | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S072-2-S072-3-S072-4` |
+| S073-1 | MEDIUM | `lnwVordruck.js` | CORRIGE | `07f567f04` | `S073-1-S073-2` |
+| S073-3 | MEDIUM | `lohn.js` | CORRIGE | `5ee6af19e` | `S073-3` |
+| S073-5 | MEDIUM | `lohn.js` | CORRIGE | `5ee6af19e` | `S073-5-S073-7` |
+| S073-7 | MEDIUM | `lohn.js` | CORRIGE | `5ee6af19e` | `S073-5-S073-7` |
+| S074-3 | MEDIUM | `lohn.js` | CORRIGE | `5ee6af19e` | `S046-3-S074-3` |
+| S075-3 | MEDIUM | `nachweis.js` | CORRIGE | `07f567f04` | `S075-3`, `S124-7` |
+| S075-4 | MEDIUM | `nachweis.js` | CORRIGE | `5ee6af19e` | `S071-3-S071-4-S075-4` |
+| S077-2 | MEDIUM | `planMerge.js` | CORRIGE | `234a5899d` | `S077-1-S077-2` |
+| S078-1 | MEDIUM | `planungsAssistent.js` | CORRIGE | `234a5899d` | `S078-1` |
+| S078-4 | MEDIUM | `planungsVorschlaege.js` | CORRIGE | `234a5899d` | `S078-3-S078-4` |
+| S085-1 | MEDIUM | `sollBesetzung.js` | CORRIGE | `c131909ce` | `S085-1` |
+| S088-4 | MEDIUM | `zustaendigkeit.js` | CORRIGE | `c131909ce` | `S088-4` |
+| S032-4 | LOW | `arbzg.js` | CORRIGE | `c131909ce` | `S032-3` |
+| S046-4 | LOW | `checkliste.js` | CORRIGE | `5ee6af19e` | — |
+| S046-5 | LOW | `checkliste.js` | CORRIGE | `5ee6af19e` | — |
+| S061-3 | LOW | `entscheidungen.js` | CORRIGE | `332217c3f` | `JOSAN-V2-R14` |
+| S066-2 | LOW | `impakt.js` | CORRIGE | `c131909ce` | `S066-2` |
+| S068-2 | LOW | `konsequenzen.js` | CORRIGE | `c131909ce` | `S068-1-S068-2-S068-3` |
+| S069-5 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
+| S069-6 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
+| S069-7 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
+| S069-8 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
+| S071-1 | LOW | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S071-1-S071-2-S071-6-S071-7` |
+| S071-2 | LOW | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S071-1-S071-2-S071-6-S071-7` |
+| S071-6 | LOW | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S124-7`, `S071-1-S071-2-S071-6-S071-7` |
+| S071-7 | LOW | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S071-1-S071-2-S071-6-S071-7` |
+| S071-8 | LOW | `lnwMaterial.js` | CORRIGE | `07f567f04` | `S072-1-S071-8` |
+| S072-6 | LOW | `lnwStand.js` | CORRIGE | `07f567f04` | `S072-6-S072-7-S072-8` |
+| S072-7 | LOW | `lnwStand.js` | CORRIGE | `07f567f04` | `S072-6-S072-7-S072-8` |
+| S072-8 | LOW | `lnwStand.js` | CORRIGE | `07f567f04` | `S072-6-S072-7-S072-8` |
+| S073-2 | LOW | `lnwVordruck.js` | CORRIGE | `07f567f04` | `S073-1-S073-2` |
+| S073-6 | LOW | `lohn.js` | CORRIGE | `5ee6af19e` | — |
+| S073-8 | LOW | `lohn.js` | CORRIGE | `5ee6af19e` | — |
+| S074-1 | LOW | `lohn.js` | CORRIGE | `5ee6af19e` | — |
+| S074-2 | LOW | `lohn.js` | CORRIGE | `5ee6af19e` | — |
+| S076-5 | LOW | `planBild.js` | CORRIGE | `e5d96ef23` | `S076-5-S076-6-S077-3` |
+| S076-6 | LOW | `planBild.js` | **REJETE** | voir « Les refus », motif complet dans le code (`planBild.js`) et au banc | `S076-5-S076-6-S077-3` (constat) |
+| S077-1 | LOW | `planMerge.js` | CORRIGE | `234a5899d` | `S077-1-S077-2` |
+| S077-3 | LOW | `planNachricht.js` | CORRIGE | `e5d96ef23` | `S076-5-S076-6-S077-3` |
+| S078-3 | LOW | `planungsVorschlaege.js` | CORRIGE | `234a5899d` | `S078-3-S078-4` |
+
+## Les 5 defauts routes par d autres lots
+
+| Id | Vient de | Fichier | Etat | commit ou motif | test |
+|---|---|---|---|---|---|
+| 50 | L16 | `lohn.js:66` (`statusWirkung`) | CORRIGE | `c131909ce` | `L16-50` |
+| 29 | L16 | `planungsAssistent.js` (`arbzgMap`) + `arbzg.js` | CORRIGE | `c131909ce` | `L16-29` |
+| A.2 / L192-193 | L16 | `lohn.js:752` (`normSd`) | CORRIGE | `5ee6af19e` — c est le MEME defaut que S074-2 et S074-3 de mon lot : les replis `\|\|` qui nient un zero voulu (`istToleranz`, `urlaubTage`, `verbrauch`, `preis`, `zielStunden`) | `S046-3-S074-3` |
+| A.2 / LL480-L4186 | L16 | `lohn.js:624` (`istEinsatz`) | **REJETE** | voir « Les refus » ③ | `L16-A2-istEinsatz` (constat) |
+| S124-7 | L10 | `nachweis.js` (`gemeldetSetzen`) | **REJETE** | voir « Les refus » ② | `S124-7` (constat) |
+
+### Les trois bancs de L16 a RETOURNER a la fusion — mesure, pas prediction
+
+Les trois gardes de L16 passent PARCE QUE le defaut est encore la ; mes
+corrections les font rougir, et c est la preuve de la reparation. Je ne peux pas
+les retourner moi-meme : `src/__tests__/bugs947/l16/l16-vivants.test.js`
+**n existe pas sur `bugs947/base`** — il ne vit que sur
+`origin/bugs947/l16-ancienne-main`. Les importer serait prendre le travail d un
+autre lot dans ma branche.
+
+J ai donc MESURE le fait au lieu de l annoncer : fichier sorti transitoirement de
+la branche L16, suite lancee sur mon code, fichier retire, arbre verifie propre.
+Resultat sous `TZ=Europe/Berlin` :
+
+```
+× A#50 — « storniert » en minuscules compte comme paye, facturable et carburant
+× A#29 — un poste court intercale masque un repos reel d'une heure
+× A.2/normSd — une tolerance Ist de 0 minute devient 15
+  Tests  3 failed | 12 passed (15)
+```
+
+Exactement ces trois-la rougissent ; les douze autres du fichier restent vertes.
+A la coordination de les retourner ou de les retirer (lignes 72, 159 et 216 du
+fichier).
+
+## Les refus
+
+Un refus sans motif n existe pas. Chacun des trois porte son motif DANS LE CODE,
+a cote de la fonction concernee, et un banc qui le CONSTATE — pour qu une
+relecture future ne reprenne pas la decision pour un oubli.
+
+### ① S076-6 — la route absente de l image est une decision, pas un oubli
+
+`src/lib/planBild.js`, rubrique du lieu · banc `S076-5-S076-6-S077-3`
+
+L audit demande `paar(T("Route"), e.route)` dans `kartenRubriken` : le message
+WhatsApp ecrit « ➡️ Route: … » et la carte s arretait au Treffpunkt.
+
+L omission est VOULUE. Decision de Wilfrid du 12.10.2026 — « un texte lunaire qui
+n a rien a voir » : les routes en longues URL noyaient l image. Le banc
+`src/lib/__tests__/plan-als-bild.test.js` (13.10.2026) la tient mot pour mot :
+« ni l image ni sa legende ne portent d URL », et il interdit jusqu au LIBELLE
+« Route » sur la carte. Le lien vit dans le TEXTE, ou il est cliquable ; sur une
+image il ne le serait pas. La correction prescrite rend ce banc rouge — mesure,
+pas supposition — et faire taire un banc pour verdir est interdit.
+
+L audit porte « lecture » comme preuve pour ce defaut : il a ete lu, jamais
+mesure, et son auteur ne connaissait pas la decision.
+
+### ② S124-7 (L10) — la cle d article est la forme du document, pas une erreur
+
+`src/lib/nachweis.js`, `gemeldetSetzen` · banc `S124-7`
+
+L10 demande une cle de LIGNE au lieu d une cle d ARTICLE, pour qu un article
+planifie deux fois le meme jour puisse etre declare deux fois. Trois mesures le
+refusent :
+
+1. **Le formulaire n a qu UNE case par article et par jour.** La colonne se
+   choisit sur `art.spalte[gabarit]` — l ARTICLE, jamais la ligne de plan
+   (`spaltenAmTag`, `lnwMaterial.js`). Une SECONDE ligne du meme article le meme
+   jour part deja dans la remarque avec le motif `spalte_belegt`. Une Meldung par
+   ligne n aurait nulle part a s imprimer.
+2. **Une ligne de materiel n a PAS d identite stable.**
+   `materialZeileNormalisieren` ne pose aucun id, et `materialSetzen` comme
+   `materialEntfernen` travaillent par INDEX, que `splice` decale. Ranger
+   `lnw.gemeldet` sous l index rattacherait en silence une declaration a un AUTRE
+   article des la premiere suppression — la faute exacte de la famille que ce lot
+   repare.
+3. **La perte n en est plus une au document.** `gemeldetTabelle` ADDITIONNE
+   desormais les lignes du meme article (S071-6, corrige dans ce lot), et c est
+   cette somme que la colonne ET la remarque lisent. Une cle de ligne ne
+   changerait pas un chiffre du document imprime.
+
+**Ce qu il faudrait**, le jour ou la maison voudra une declaration par ligne : un
+`id` STABLE sur la ligne de materiel, pose a la creation et migre pour les
+Nachweise deja stockes, puis le panneau qui le passe et le relit —
+`src/modules/einsatzsteuerung/components/NachweisPanel.jsx:561,571`, seul appelant
+et seul lecteur en production, HORS du perimetre L03. C est une decision de
+modele de donnees avec migration, pas un correctif de bibliotheque.
+
+### ③ A.2 / LL480-L4186 (L16) — le releve ne traverse pas d une personne a l autre
+
+`src/lib/lohn.js`, `istEinsatz` · banc `L16-A2-istEinsatz`
+
+L16 demande une garde sur le NOM : `istEinsatz` applique `istRec` sans verifier
+qu il appartient a cette personne. Trois mesures le refusent :
+
+1. **Le releve ne traverse jamais d une personne a l autre.** `istFuer`
+   (`src/modules/zeitbefund/leser.js:154`) est la SEULE porte qui fournit `istRec`
+   en production — tous les appelants de `lohnVoll` passent par elle. Elle range
+   par CASE (`e.id`, repli `eKey(weekTag, block, tag, pi)`), la case d UNE
+   personne, et l identite du Befund porte `p:<personne>` (`zeitbefundId`), vide
+   sans personne. Mesure : le releve de la ligne 0 rend `null` pour la ligne 1 de
+   la meme Schicht le meme jour.
+2. **Une ligne sans nom est payee zero par construction.** `lohnVoll` lit
+   `lohnStamm(sd, e.name)` : sans nom, pas de taux, donc `grund = 0`, et
+   `zuschlaegeFuer` rend une liste vide (`!rate`). Les heures d une ligne anonyme
+   n achetent rien.
+3. **La garde serait inerte aujourd hui et un piege demain.** Le releve rendu par
+   la porte ne porte AUCUN champ `name` — L16 le mesure lui-meme
+   (`legacy/App.jsx:20564` n en ecrit pas). Une garde sur `istRec.name` ne ferait
+   donc rien, et le jour ou un nom y serait ecrit, une simple variante de graphie
+   ferait SILENCIEUSEMENT tomber une Abrechnung reelle au profit du plan : une
+   perte d argent sans erreur, la famille exacte que ce lot repare.
+
+**La moitie L01 du defaut reste entiere** : `lib/woche.js:795` fabrique encore un
+id POSITIONNEL (`${week.tag}_${bi}_${d}_${pi}`), et c est la que le defaut de
+L16 vit vraiment. Un `sid` persistant existe au niveau du JOUR
+(`lib/schichtId.js`) ; ni `ist` ni `e.id` ne s en servent. Si la coordination veut
+fermer la position, c est `e.id` et la clef de `state:ist` qu il faut porter sur
+le `sid`, des deux cotes a la fois — `lib/woche.js` est hors de mon perimetre
+(L04), et un changement d un seul cote perdrait tous les releves deja ecrits.
+
+## A ROUTER — ce que je n ai pas pu faire dans mon perimetre
+
+### ① `arbzgMessung` a un troisieme parametre : trois appelants doivent le passer
+
+S032-3 a ajoute un parametre OPTIONNEL `vorwoche` a
+`arbzgMessung(woche, name, vorwoche = null)` : sans la semaine precedente, le
+repos entre le dimanche soir et le lundi matin n est pas mesurable, et une
+infraction de 11 h se taisait au bord de chaque semaine.
+
+Le parametre est optionnel, donc **aucun appelant n est casse**. Mais trois
+appelants ne mesureront le bord de semaine que le jour ou ils le passeront, et
+tous trois sont hors de mon perimetre (lots L05 / L14) :
+
+- `src/lib/smart/verbunden.js:526`
+- `src/lib/smart/beifahrerPlan.js:184`
+- `src/lib/assistent/faktenraum.js:436-437`
+
+### ② Un libelle allemand neuf dans `checkliste.js` — L02 doit le traduire
+
+S046-8 a introduit un texte neuf dans `src/lib/checkliste.js` :
+`" + N ohne Menge (zu ergänzen)"`, dans `sollText`. Il n est traduit dans aucune
+des cinq autres langues. La consigne interdit d ajouter une clef a `src/i18n.js`
+hors du lot L02 : **a L02 d ajouter la clef, ou de nommer un libelle existant a
+reutiliser**. En attendant, la phrase s affiche en allemand pour tout le monde —
+ce qui est le cas de la plupart des libelles de ce fichier.
+
+### ③ S124-7 : l identite stable d une ligne de materiel
+
+Voir « Les refus » ②. Si la coordination veut la declaration par ligne, il faut un
+`id` sur la ligne de materiel (pose a la creation, migre pour le stock), puis
+`src/modules/einsatzsteuerung/components/NachweisPanel.jsx:561,571` — hors
+perimetre.
+
+### ④ A.2 / LL480-L4186 : l id positionnel de l Einsatz
+
+Voir « Les refus » ③. `src/lib/woche.js:795` (lot L04) et
+`src/legacy/App.jsx:20533` (lot L01) portent la moitie vivante du defaut.
+
+### ⑤ Deux copies de `zahlVon`, et trois noms d export pris deux fois
+
+Observation faite en appliquant le piege que L10 a signale (« avant d exporter un
+nom, cherche-le dans tout le depot »). Mes DEUX seuls exports neufs,
+`deutscheFeiertage` et `feiertageFuerJahr` (`lohn.js`), sont uniques dans le
+depot — verifie. Mais trois noms de ma bibliotheque etaient DEJA pris deux fois,
+AVANT ce lot :
+
+| Nom | Les deux definitions | Risque |
+|---|---|---|
+| `zahlVon` | `nachweis.js:200` et `lnwMaterial.js:385` | **deux copies de la MEME regle** |
+| `sollText` | `sollBesetzung.js:64` (« 1 × 150 SA ») et `checkliste.js:856` (le SOLL d un groupe de lignes de materiel) | deux sens differents |
+| `kastenSchluessel` | `planMerge.js:133` (un bloc → ses clefs) et `checkliste.js:232` (kasten + semaine → ses clefs) | deux sens differents |
+
+Le cas `zahlVon` est le plus couteux et il m a coute du travail en double : les
+defauts S071-3, S071-4 et S075-4 sont **la meme faute, ecrite deux fois** (le
+point des milliers allemands), et j ai du la corriger dans les deux fichiers.
+Les deux copies sont aujourd hui IDENTIQUES, caractere pour caractere — je l ai
+verifie. Elles divergeront a la premiere correction qui n en voit qu une : c est
+la doctrine n°321 de la maison, « la clef se fabrique a un seul endroit ».
+Les reunir touche des lecteurs de plusieurs lots, donc je ne l ai pas fait :
+**a la coordination de trancher apres la fusion.** Les deux autres noms sont des
+pieges muets pour qui ecrira un `import` de memoire.
+
+## Ce que je n ai PAS change, et pourquoi
+
+### La seconde moitie de S032-3 — les minutes imputees au jour de debut
+
+L audit decrit DEUX choses sous S032-3 : le repos aux bords de semaine (corrige)
+et le fait que `jeTag` impute les minutes d un poste de nuit au seul jour de
+DEBUT. Je n ai pas touche la seconde, et c est deliberé :
+
+- la correction PRESCRITE par l audit ne portait que l ecart de repos ;
+- `jeTag` est lu par `arbzgPruefung` et par les trois appelants hors perimetre
+  du point ① ci-dessus ;
+- **rien dans le depot n enonce la regle voulue** pour un poste qui franchit
+  minuit — faut-il couper les minutes a 00:00, ou les garder au jour de debut ?
+  Les deux choix changent un plafond legal de 10 h, et inventer une regle legale
+  en silence est exactement ce que ce lot combat.
+
+C est une question pour Wilfrid, pas pour moi.
+
+### Un banc rouge sur la base, qui n est PAS un defaut de code
+
+`src/modules/lohn/__tests__/e2b-octets-ohne-kondition.test.js` — 4 tests rouges
+sous `TZ=UTC`, les 6 VERTS sous `TZ=Europe/Berlin`, et c est vrai AVANT comme
+APRES mes corrections (verifie sur la base nue puis sur ma branche). C est un
+artefact de fuseau du conteneur, pas un defaut : le depot suppose Europe/Berlin,
+le conteneur cloud tourne en UTC. Rien a corriger ici ; le banc se lance avec son
+fuseau.
+
+## La methode, pour que la fusion puisse me contredire
+
+Pour CHAQUE correction : lecture du texte a la ligne citee avant toute
+modification (les numeros de l audit sont ceux de `76b259d1c`, donc exacts) →
+correction → banc ecrit → `TZ=Europe/Berlin` ET `TZ=UTC` → le fichier corrige est
+remis a son etat precedent (`git stash` ou `git checkout origin/bugs947/base --`)
+→ le banc est relance pour le voir ROUGE → le fichier est restaure. Un banc qui
+ne rougit pas sur l ancien code ne prouve rien et n a pas ete retenu.
+
+Deux regles de ce lot, tenues partout :
+
+- **un faux chiffre plausible passe tous les controles** : chaque resultat
+  attendu d un calcul est compte A LA MAIN dans le banc, avec son calcul ecrit
+  en commentaire, jamais releve en relisant le code. Une erreur de ma part
+  (`6 × 1440` ecrit 9020 au lieu de 8640, dans le premier banc S032-3) a ete
+  trouvee exactement comme cela ;
+- **une heure de Berlin codee en dur est fausse six mois sur douze** : aucun
+  decalage fixe nulle part. Les conversions jour → instant passent par
+  `Intl.DateTimeFormat` avec `timeZone: "Europe/Berlin"`
+  (`entscheidungen.js`) ou par les aides de la maison (`berlinTag`,
+  `berlinTagPlus`, `dates.js`). Verifie identique sous UTC, Europe/Berlin et
+  America/Los_Angeles — une correction qui n est juste que parce que le fuseau
+  ambiant vaut Berlin n est pas une correction.
+- **un banc appelle le vrai code** : il ne recopie jamais la formule qu il
+  surveille. Le banc S078-3 interroge `darfEingeplantWerden` lui-meme et exige
+  que la carte porte SA reponse ; le banc S073-3 compare la liste calculee des
+  jours feries a celle que la maison a ECRITE pour 2026.
+
+## Interdits respectes
+
+Aucun deploiement, aucun `wrangler`, aucun `npm run test:db`, aucun script qui
+ecrit ou remet a zero, aucun plafond ni seuil de banc releve, aucune fusion dans
+`v2-socle`, aucun `push --force`, aucune PR, aucun fichier hors perimetre
+modifie, aucune clef ajoutee a `src/i18n.js`, aucune reecriture d historique.
