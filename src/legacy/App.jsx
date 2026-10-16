@@ -6441,9 +6441,9 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
                   okLabel:tt("Ja, markieren")});
             // avec `eingabe`, frage() rend {ok,text} ; sans, un booléen.
             if(!(ab?(a&&a.ok):a))return;
-            setAbschluss({...(abschluss||{}),[week.tag]:{...((abschluss||{})[week.tag]||{}),
+            setAbschluss(p=>({...(p||{}),[week.tag]:{...((p||{})[week.tag]||{}),
               abgerechnet:!ab,ts:new Date().toISOString(),
-              ...(ab?{ruecksetzGrund:String((a&&a.text)||"")}:{})}});}}>
+              ...(ab?{ruecksetzGrund:String((a&&a.text)||"")}:{})}}));}}>
             {ab?tt("abgerechnet zurücksetzen"):tt("als abgerechnet markieren")}</button>}</div></Sec>);})()}
     {istOffen.length>0&&["master","chefin","einsatzleiter"].includes(drole||"")&&<Sec n="🕒" t={`IST-ZEITEN BESTÄTIGEN (${istOffen.length})`}
       sub={`Abweichung größer als ±${data.stammdaten.istToleranz||15} Min — bitte prüfen. Bestätigte Ist-Zeiten fließen in den Lohn.`}>
@@ -12342,24 +12342,24 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   // Start effectif = surcharge libre de la ligne, sinon adresse du Stammdaten
   const effStart=(k,n)=>{const m=manStart[k];return (m!=null&&m!=="")?m:startOf(n);};
   const recalcRow=async(k,n,e)=>{const s=effStart(k,n),z=endOf(e);if(!s||!z){setAkm(a=>({...a,[k]:null}));return;}const km=await distanceKm(s,z);setAkm(a=>({...a,[k]:km}));};
-  const calc=async(force)=>{
+  const calc=async(force,schon)=>{
     if(busy.current||!autos.length)return;busy.current=true;setRun(true);
-    if(force)setAkm({});
+    if(force)setAkm({});const vorhanden=force?{}:(schon||{});
     let f=0;
-    for(let i=0;i<autos.length;i++){const e=autos[i];const k=i+"_"+e.name;
-      const s=effStart(k,e.name),z=endOf(e);
+    for(let i=0;i<autos.length;i++){const e=autos[i];const k=e.id;
+      if(vorhanden[k]!=null)continue;const s=effStart(k,e.name),z=endOf(e);
       if(!s||!z){f++;continue;}
       const km=await distanceKm(s,z);
       if(km==null)f++;
       setAkm(a=>({...a,[k]:km}));}
     setFail(f);setRun(false);busy.current=false;};
   useEffect(()=>{setMan({});setManStart({});setAkm({});setFail(0);
-    if(autos.length)calc(false);
-  },[week.tag]);
+    if(autos.length)calc(true);
+  },[week.tag]);useEffect(()=>{if(autos.length)calc(false,akm);},[autos]);
   const effKm=(k)=>{const m=man[k];if(m!=null&&m!=="")return +m;const a=akm[k];return a!=null?Math.round(a*2*10)/10:null;};
   // km einer Zeile : Anfrage genehmigt → ihre km (inkl. Umwege, H+R) — sonst v1.
-  const kmVon=(z,i)=>z.anfrage?(z.anfrage.kmBerechnet!=null?+z.anfrage.kmBerechnet:null):(z.einsatz?effKm(i+"_"+z.einsatz.name):null);
-  const tot=zeilen.reduce((s,z,i)=>{const km=kmVon(z,i);
+  const kmVon=(z)=>z.anfrage?(z.anfrage.kmBerechnet!=null?+z.anfrage.kmBerechnet:null):(z.einsatz?effKm(z.einsatz.id):null);
+  const tot=zeilen.reduce((s,z)=>{const km=kmVon(z);
     if(km==null){
       // Anfrage genehmigt SANS kmBerechnet (soumise hors-ligne) : son BETRAG
       // freigegeben compte quand même dans la somme (audit 23.07).
@@ -12382,8 +12382,8 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     </div>}
     {zeilen.length?<><div className="table-scroll"><table className="tbl">
       <thead><tr><th>{tt("Tag")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Start")}</th><th>{tt("Ziel")}</th><th className="r">{tt("km H+R")}</th><th className="r">{tt("Liter")}</th><th className="r">{tt("Kosten")}</th></tr></thead>
-      <tbody>{zeilen.map((z,i)=>{const e=z.einsatz,a=z.anfrage;const k=e?i+"_"+e.name:"a_"+(a?a.id:i);
-        const km=kmVon(z,i);
+      <tbody>{zeilen.map((z,i)=>{const e=z.einsatz,a=z.anfrage;const k=e?e.id:"a_"+(a?a.id:i);
+        const km=kmVon(z);
         const l=km!=null?km*vbFuer(a)/100:null;
         const kosten=a&&a.betragFreigegeben!=null?+a.betragFreigegeben:(l!=null?l*sd.preis:null);
         const tagIdx=e?e.tag:schichtTag(a&&a.schichtId);
