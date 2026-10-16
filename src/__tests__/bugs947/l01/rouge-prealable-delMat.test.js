@@ -88,12 +88,15 @@ describe("rouge prealable · delMat : la question precede l'ecriture", () => {
     expect(APP).toMatch(/if\(tagWert!==undefined&&matSperrt\(tagWert\)\)return;/);
   });
 
-  it("LE PROXY QUI A CASSE, mesure : plus de 120 caracteres, et pourquoi", () => {
+  it("LE PROXY QUI A CASSE, mesure : l'espace est occupe par la ligne legitime", () => {
     const c = delMat();
     const q = c.indexOf('}))return;') + '}))return;'.length;
     const m = c.indexOf("mutMat(");
-    expect(m - q).toBeGreaterThan(120);          // la fenetre du banc hors perimetre
-    // Et ce qui occupe l'espace est la ligne legitime du 15.10.2026.
-    expect(c.slice(q, m)).toContain('uebMerken(bi,+(m.tag??0),"matweg:"');
+    // 16.10.2026 : le plancher « >120 caracteres » etait une loi arithmetique
+    // (les plafonds ecrits en chiffres derivent) ; la propriete reelle est de
+    // CONTENU : entre la question et l'ecriture vit la seule ligne legitime
+    // du 15.10.2026, et rien d'autre.
+    expect(c.slice(q, m).trim())
+      .toBe('if(clean(m.name))uebMerken(bi,+(m.tag??0),"matweg:"+clean(m.name).toLowerCase());');
   });
 });

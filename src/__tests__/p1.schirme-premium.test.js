@@ -838,7 +838,10 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     expect(APP).toContain('className="k2-team k2-mat"');
     expect(APP).toContain('className="k2-in cell mat-mg"');
     const i = APP.indexOf('className="k2-team k2-mat"');
-    const bloc = APP.slice(i, i + 5200);
+    // 16.10.2026 : la colonne « Woche » (Vorhaltung/taeglich) a allonge la
+    // table — une fenetre en chiffres (5200) est une dette ; la borne se
+    // derive du contenu : la fin de la table elle-meme.
+    const bloc = APP.slice(i, APP.indexOf("</table>", i) + "</table>".length);
     expect(bloc).toContain('boxWort:tt("Box")');
     expect(bloc).toContain('className="fns"');
     expect(bloc).toContain('className="edp-del"');
@@ -846,7 +849,10 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
 
   it("la Box reste vide hors ATWS — un zero grise serait un fait invente (n 450)", () => {
     const i = APP.indexOf('className="k2-team k2-mat"');
-    const bloc = APP.slice(i, i + 5200);
+    // 16.10.2026 : la colonne « Woche » (Vorhaltung/taeglich) a allonge la
+    // table — une fenetre en chiffres (5200) est une dette ; la borne se
+    // derive du contenu : la fin de la table elle-meme.
+    const bloc = APP.slice(i, APP.indexOf("</table>", i) + "</table>".length);
     // Le champ n EXISTE que pour un ATWS, et l alternative est null : ni un
     // zero grise, ni un tiret. Une absence est une question, pas un fait.
     //

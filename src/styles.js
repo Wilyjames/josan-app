@@ -647,14 +647,24 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .k2-name{background:transparent;border:none;color:${C.primSoft};font-size:var(--fs-xl);font-weight:var(--fw-stark);flex:1;letter-spacing:.2px;min-width:80px}
 .k2-name::placeholder{color:#6b7482}.k2-name:focus{outline:none;border-bottom:1px solid ${C.prim}}
 .k2-span{background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.5);color:${C.primSoft};font-size:var(--fs-xs);font-weight:var(--fw-text);padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
-.k2-hbtns{display:flex;gap:7px;flex-shrink:0}
+.k2-hbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;flex-shrink:0;max-width:100%;min-width:0}
 .k2-mini{background:rgba(255,255,255,.08);border:none;color:${C.primSoft};width:30px;height:30px;border-radius:8px;font-size:var(--fs-lg);display:inline-flex;align-items:center;justify-content:center}
 .k2-mini:hover{background:rgba(255,255,255,.16)}.k2-mini.danger{color:#E3A0A0}
-.k2-strip{display:flex;align-items:center;gap:10px;background:${C.primPale};padding:8px 16px;border-bottom:1px solid ${C.line}}
+/* 16.10.2026, Wilfrid (« tt les ecrans modifies doivent etre gepruft css ») :
+   un k2-mini qui PORTE UN MOT (Zwilling, Zeile, Zwilling fertig) n entre pas
+   dans un carre de 30 px — le mot debordait sous l icone au telephone. La
+   largeur suit le contenu ; le carre reste le plancher des boutons a icone. */
+.k2-hbtns .k2-mini{width:auto;min-width:30px;padding:0 8px;gap:6px;white-space:nowrap}
+.k2-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:${C.primPale};padding:8px 16px;border-bottom:1px solid ${C.line}}
 .k2-ic{color:${C.primDeep};font-weight:var(--fw-stark);flex-shrink:0}
 .k2-in{border:1.5px solid ${C.line};border-radius:9px;padding:7px 9px;font-size:var(--fs-md);background:#fff;color:${C.ink}}
 .k2-in:focus{outline:none;border-color:${C.prim};box-shadow:0 0 0 3px rgba(185,154,86,.15)}
 .k2-in.flat{border:none;background:transparent;flex:1;padding:5px 0;min-width:80px}.k2-in.flat:focus{box-shadow:none}
+/* 16.10.2026 : sur le bandeau beige un champ nu se lisait comme du texte mort
+   et se tronquait au telephone — le filet dit « ici on ecrit ». */
+.k2-strip .k2-in.flat{border-bottom:1px dashed ${C.primSoft};border-radius:0}
+.k2-strip .k2-in.flat:focus{border-bottom:1px solid ${C.prim}}
+.k2-paar{display:flex;align-items:center;gap:10px;flex:1 1 230px;min-width:min(100%,230px)}
 .k2-rechnr{max-width:180px;flex:0 1 180px}
 .k2-in.t{width:120px}.k2-in.s{width:110px}.k2-in.grow{flex:1;min-width:150px}
 .k2-days{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
@@ -708,8 +718,10 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .k2-detail{max-width:980px;margin:22px auto 0;scroll-margin-top:14px}
 .k2-ph{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 22px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.55;background:#fff;border:1.5px dashed ${C.line};border-radius:16px;max-width:520px;margin:0 auto}
 .k2-ph-ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-3xl)}
-.k2-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.5}
-.k2-empty-ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-3xl)}
+/* 16.10.2026 : l etat vide n est pas un heros — en RANGEE discrete au lieu
+   d un medaillon centre dans 28 px de vide, au bureau comme au telephone. */
+.k2-empty{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.5}
+.k2-empty-ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-lg);flex-shrink:0}
 /* ⛽ Kraftstoff & Tankbelege im Baustellenkasten (Dossier chantier, lecture seule) */
 .k2-fuel{padding:2px 16px 14px}
 .k2-fuelsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 13px;background:${C.primPale};border:1px solid ${C.primSoft};border-radius:10px;font-size:var(--fs-md);color:${C.ink}}
@@ -718,7 +730,9 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .k2-fuelsum-sep{color:var(--tx-muted)}
 .k2-fuelsum .fns{margin-left:auto}
 .k2-tblist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.k2-tblist li{padding:8px 12px;background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.amber};border-radius:9px;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body)}
+.k2-tblist li{padding:9px 12px;background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.amber};border-radius:9px;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body)}
+.k2-tblist li>div{margin-top:5px}
+.k2-tblist li .lnp-akt{margin-top:7px}
 .k2-tb-ma{font-weight:800;color:${C.ink}}
 .k2-tb-note{color:var(--tx-body)}
 [data-theme=dark] .k2-tblist li{background:#161C26;border-color:#28323F;border-left-color:${C.amber}}
@@ -2101,6 +2115,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .k2-ic{color:#E7D9B6}
 [data-theme=dark] .k2-in{background:#151B24;border-color:#303C4C;color:#E0E6EF}
 [data-theme=dark] .k2-in.flat{background:transparent}
+[data-theme=dark] .k2-strip .k2-in.flat{border-bottom-color:#3A3320}
 [data-theme=dark] .k2-dn,[data-theme=dark] .k2-day{color:#E4EAF2}
 [data-theme=dark] .k2-days,[data-theme=dark] .k2-day{border-bottom-color:#242E3B}
 [data-theme=dark] .k2-team td{border-bottom-color:#242E3B}
@@ -3645,6 +3660,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* 10. En-tête du Kasten : Zuklappen / Postfach / Duplizieren / Löschen */
 @media(max-width:620px){
  .k2-mini{width:40px;height:40px;font-size:var(--fs-xl)}
+ .k2-hbtns .k2-mini{min-width:40px}
  .k2-close{padding:10px 14px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
  .k2-hbtns{gap:9px}
 }
@@ -19001,7 +19017,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .k2-werkzeug .btn-ghost{font-size:var(--t-klein);padding:0 var(--sp-3);border-radius:var(--r-s);box-shadow:none}
 /* 16.10.2026, Wilfrid : le Zwilling se VOIT — liseré et mot à l'accent de la
    maison, sur l'en-tête du Kasten et sur chaque jour. */
-.k2-zwilling{border-color:${C.prim};color:${C.primDeep};font-weight:700}
+.k2-zwilling{border:1px solid ${C.primSoft};color:${C.primDeep};font-weight:700;font-size:var(--fs-sm)}
 .k2-zwilling:hover{background:${C.primPale}}
 .k2-tag-dup{margin-left:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
  color:var(--tinte);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);padding:0 var(--sp-3);cursor:pointer;white-space:nowrap}
@@ -19559,6 +19575,25 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    d aplats beiges » reste : le fond est celui de la PAGE (--grund), plat,
    mais opaque. */
 .maapp :is(.schirm-kopf,.ze-filter,.aktionen-unten){background:var(--grund)}
+/* 16.10.2026, Wilfrid : « quand scrolle le formulaire sur le mobile ca
+   beugue et casse tt le css » (compte Mitarbeiter mit Sakra-Funktion). La
+   Zeiterfassung est ecrite comme un ECRAN : sa tete (.schirm-kopf, sticky
+   z-20), ses filtres (.ze-filter, sticky z-4), son pied (.aktionen-unten,
+   colonne collante avec la zone sure sous 430 px) et son historique
+   (.ze-historie, sticky bottom) COLLENT. La mappe du Sakra ENCASTRE cet
+   ecran dans une carte au milieu de la page Mitarbeiter
+   (data-anker ma-sakra-zeit) : une piece collante dans une carte se colle
+   au defileur de TOUTE la page — au defilement, tete et filtres peignaient
+   par dessus les cartes voisines, le pied posait sa bande et sa zone sure
+   sur la carte suivante. Meme maladie que le Kompass (.kp .aktionen-unten,
+   plus haut dans ce fichier), meme remede : DANS L ENCASTREMENT ces pieces
+   redeviennent ordinaires, l ecran plein garde les siennes. Le fond
+   redevient celui de la carte (une piece qui ne colle plus n a pas besoin
+   d etre opaque, et la bande --grund dans une carte --flaeche etait un
+   aplat) ; cette regle vit APRES la regle opaque ci-dessus, a egalite de
+   poids, pour que ce soit elle qui parle dans la carte. */
+[data-anker="ma-sakra-zeit"] :is(.schirm-kopf,.ze-filter,.aktionen-unten,.ze-historie){position:static;z-index:auto;background:none}
+[data-anker="ma-sakra-zeit"] .aktionen-unten{padding-bottom:0}
 .maapp :is(.hint,.sm-stumm,.sm-abs){border:0;border-left:2px solid var(--linie-stark);border-radius:0;padding-left:var(--sp-3)}
 .maapp :is(.ma-an-item.ungelesen,.mc-sakra){border-left:2px solid var(--akzent)}.maapp .mc-sakra.self{color:var(--tinte)} /* 14.10.2026 : « Du bist Sakra » stand weiss auf weiss */
 .maapp .okrow.warte{border:0;border-left:2px solid var(--st-warn);border-radius:0;padding-left:var(--sp-3)}

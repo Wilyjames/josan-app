@@ -228,8 +228,11 @@ describe("KONF2 · S17 · PORTE — composée, jamais arrivée", () => {
 
 describe("KONF2 · S17 · SOURCE — la porte lit son propre résultat", () => {
   it("⑦ `melde` REND ce qu'il a fait, et n'avale plus l'échec", () => {
+    // 16.10.2026 : la bulle du Zwilling a donné un corps à `melde` (les avis
+    // du périmètre simulé se comptent au lieu de partir) — la propriété ne
+    // bouge pas : l'émission REND sa chaîne, `then(()=>true, …)` la lit.
     expect(APP, "la valeur de retour de l'émission cesse d'être jetée")
-      .toContain('const melde=(n)=>notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);');
+      .toContain('return notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);');
     expect(APP, "et la perte laisse sa ligne au Verlauf (n°158)")
       .toContain('logEreignis({domaene:"plan",aktion:"notification_nicht_zugestellt",ref:(n&&n.id)||null,');
     expect(APP, "best-effort jusqu'au bout : le Verlauf ne mange pas la saisie non plus")
