@@ -18,7 +18,7 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 |---|---|
 | Defauts nommes dans `L01-legacy-appjsx.md` | 109 |
 | Annexe R1-25 | 1 |
-| Routes par L16 (section de routage, lignes L01) | 38 — **29 faits, 9 NON FAIT avec leurs coordonnees** |
+| Routes par L16 (section de routage, lignes L01) | 38 — **30 faits, 8 NON FAIT avec leurs coordonnees** |
 | Routes par L10 (S125-7, S125-5) | 2 |
 | Demande de L06 (S178-2, cote appelant) | 1 |
 | Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) |
@@ -33,9 +33,9 @@ qu'il faudrait y mettre, plus bas.
 | | |
 |---|---|
 | Commits sur la branche | 26 |
-| `App.jsx` lignes remplacees | **291 ajoutees / 291 otees**, 22050 lignes avant comme apres |
-| Fichiers neufs de `src/lib/bugs947/` | 12 |
-| Bancs neufs de `src/__tests__/bugs947/l01/` | 45 fichiers, **333 cas verts** (`TZ=Europe/Berlin`) |
+| `App.jsx` lignes remplacees | **294 ajoutees / 294 otees**, 22050 lignes avant comme apres |
+| Fichiers neufs de `src/lib/bugs947/` | 13 |
+| Bancs neufs de `src/__tests__/bugs947/l01/` | 46 fichiers, **355 cas verts** (`TZ=Europe/Berlin`) |
 | Bancs hors perimetre reancres (geste autorise par la coordination) | 18 |
 | Commentaires ajoutes dans `App.jsx` | **0** |
 
@@ -47,7 +47,7 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 291  291
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 294  294
 wc -l src/legacy/App.jsx                                            # 22050
 ```
 
@@ -284,7 +284,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 
 ## INSERTIONS QUE JE N'AI PAS FAITES — le recalage appartient a la coordination
 
-**Aucune, et le compte le prouve : 291 lignes ajoutees pour 291 otees, 22050 lignes
+**Aucune, et le compte le prouve : 294 lignes ajoutees pour 294 otees, 22050 lignes
 avant comme apres, zero commentaire ajoute.** Les 109 defauts nommes, l'annexe et
 les defauts routes que j'ai pris se sont tous corriges **par remplacement**, parce
 que les regles qui demandaient plusieurs lignes sont parties dans
@@ -360,8 +360,9 @@ verifie le texte avant chaque geste.
 | A.2/L1998 | **DISPARU** — le libelle « ohne Zuschlage » que L16 cite n'est pas attache a ce montant dans ce fichier (ses 6 occurrences sont un commentaire de demo et trois sous-titres de Stammdaten) ; rien a corriger, et je ne touche pas a un texte qui dit vrai | — |
 | A.2/L192-193 (sites App) | les replis `\|\|` qui mangent un 0 voulu : les sites de `App.jsx` sont faits | `bd82a7d6c` |
 | 44 (sites App) | `revDate` rend minuit UTC : les sites de `App.jsx` qui comparaient des jours locaux sont faits, et mon fichier neuf `wochenGeld.js` ne s'appuie plus sur lui | `a2296c6b3`, `cbd9dbbbf` |
+| **X11 / T11** | renommer un employe le detachait de son plan, de ses confirmations, de son **Zeitbefund** et de ses demandes — voir le detail plus bas, y compris mes deux diagnostics faux | *(ce commit)* |
 
-### NON FAIT — et pourquoi, et quoi y mettre (9)
+### NON FAIT — et pourquoi, et quoi y mettre (8)
 
 Ce ne sont pas des insertions qui manquent : ce sont des regles qui **sortent de ce
 fichier**. Les faire a moitie serait pire que de ne pas les faire, et je le dis pour
@@ -370,7 +371,6 @@ chacune.
 | L16 | Pourquoi NON FAIT | Ce qu'il faut y mettre |
 |---|---|---|
 | **5 / X5** — Hinweise indexes par la POSITION de la semaine (`${wi}_${bi}`) | la clef est ecrite dans `App.jsx:9917` **et lue** dans `lib/woche.js:1250` et `lib/plan*`. Changer un seul cote perd toutes les notes deja ecrites ; changer les deux demande une MIGRATION des clefs existantes, qui n'est le lot de personne aujourd'hui | une clef par **identite** : `${week.tag}_${block.id}`. Il faut (a) un `id` stable sur le bloc, (b) une lecture qui accepte l'ancienne clef en repli le temps d'une migration, (c) une migration unique qui reecrit `state:hinweise`. C'est un geste coordonne L01 + L04, pas une ligne |
-| **X11** — renommer un employe casse tous ses liens | `Stammdaten.upd(id,"name",v)` (`App.jsx:18445-18481`) ecrit le nom et pose une ligne de Verlauf. Le nom est la clef dans **cinq** autres endroits : `perDay.gemeldet` (dans CHAQUE document de semaine du depot), `antraege[].name`, les clefs `${tag}_${nom}` de `conf` et de `wa`, `absences`, `msgs[].maId`. Une propagation partielle est la pire issue : le plan renomme et les clefs `conf`/`wa` restees sur l'ancien nom, ce sont les **confirmations perdues en silence** | une migration unique en `src/lib/`, appelee par UNE ligne de `upd` : elle reecrit les six familles dans la meme transaction logique et echoue entiere. Elle doit ecrire dans le depot (`planungRepository.writeWeek` pour chaque semaine) — donc elle a besoin d'un accord, pas d'un lot |
 | **X17 / A.2/L~3420** — deux sources dans l'ecran Finanzen | `agg()` (`App.jsx:11095`) compte sur l'Ist (`G.netBy`), `proMonat` / `proWoche` / `totNet` (`:17090`, `:17114`) comptent sur le plan (`e.net`). **Les deux sont defendables** : les series veulent ce qui est planifie, les tableaux de periode veulent ce qui a ete fait. Choisir seul, c'est changer des chiffres que des gens lisent chaque mois sans que personne l'ait demande | une **decision**, puis une seule autorite. Si c'est l'Ist : `proMonat`/`proWoche`/`totNet` appellent `istFuer`. Si c'est le plan : `agg()` lit `e.net`. Dans les deux cas l'ecran doit **dire** laquelle des deux il montre — c'est ce qui manque le plus |
 | **T5 / X8** — la section ZUGRIFF est annoncee trois fois et n'existe pas, le PIN master est fige a 2026 | une section absente ne se corrige **que par insertion** : un `<Sec>` ne tient pas sur une ligne, et une ligne inseree ici deplace quatorze mille citations. C'est le seul cas du lot ou la regle de recalage mord vraiment | la section va dans un **composant neuf** (`src/components/StammdatenZugriff.jsx`), et `App.jsx` ne porte qu'une ligne : `{isAdmin&&<StammdatenZugriff sd={sd} setStammdaten={setStammdaten} dispoPin={…}/>}` — un remplacement, pas une insertion. Le PIN master doit y devenir un champ, et son defaut cesser d'etre une annee en dur. **Coordonnees : `App.jsx:18192-19470` (le balayage des `<Sec>` de `Stammdaten`), l'appel va apres la derniere `<Sec>` de la famille « acces »** |
 | **A.2/LL954** — la session ne stocke que le nom, deux homonymes se partagent une fiche | les **six** points d'entree posent `setSession({role:"ma",name:…})` sans id. Ajouter l'id aux six est facile ; le probleme est que la session est **relue** ailleurs par son `name`, y compris dans du stockage deja ecrit chez les gens. Une session a l'ancienne forme doit continuer de fonctionner | `setSession({role:"ma",id:m.id,name:m.name})` aux six sites, **et** une lecture qui prefere l'`id` et retombe sur le nom quand il n'y a pas d'id. La lecture est hors de `App.jsx` : geste coordonne |
@@ -378,6 +378,81 @@ chacune.
 | **A.2/L192-193** (le site partage) | `lib/lohn.js:752` porte `istToleranz:(sd&&sd.istToleranz)||15` et `urlaubTage:…||…` : un 0 voulu y est remplace. **Hors perimetre** | `??` au lieu de `||`, chez L03 |
 | **44** (le site partage) | `lib/dates.js:59` : `revDate` fait `new Date(x)`, donc minuit **UTC** pour un jour nu. A Berlin rien ne se voit ; a l'ouest de l'UTC la date glisse d'un jour. **Hors perimetre** | lire un `AAAA-MM-JJ` comme un jour LOCAL (`new Date(y,m-1,d)`), et garder l'instant d'un horodatage complet. J'ai ecrit exactement cette regle dans `src/lib/bugs947/wochenGeld.js` (`tagVon`) pour ne pas batir une regle d'argent sur le defaut : **elle est prete a etre remontee dans `lib/dates.js` telle quelle**, chez L04 |
 | **`App.jsx:4349`** (hors partie A, signale par L16) | `ROLE_TOPICS[drole]||Object.keys(TOPICS)` donne les six sujets, dont `lohn`, a un `drole` inconnu. Deux bancs **hors de mon perimetre** epinglent le TEXTE EXACT de cette ligne et sont **verts sur la base** | le remplacement est ecrit en section 5 de ce rapport. Un seul geste coordonne : la ligne chez L01, les deux ancres chez L04 et au niveau du depot |
+
+#### X11 — FAIT, apres deux diagnostics faux de ma part
+
+**C'est la correction dont je suis le moins fier du chemin, donc je l'ecris en
+entier.** Je l'ai classee NON FAIT deux fois, pour deux raisons differentes, et
+les deux etaient fausses.
+
+**Faux n°1 : « la liste de L16 ».** J'ai repris sa liste de six familles sans la
+mesurer. Deux de ses coupables n'en sont pas : `absences` **n'est pas un magasin**
+(`abs` DERIVE d'`antraege` par `buildAbsences`, `lib/woche.js:1140` — il suit tout
+seul), et `msgs[].maId` est un **identifiant**, pas un nom. Idem pour `anwesen`,
+`psaq`, `verf` (clefes par id d'Einsatz) et `noten` (`noten[m.id]`). En revanche
+L16 avait **manque** le plus grave : le **Zeitbefund** de la Durchfuehrung,
+`dwKey(tag,nom)`, qui porte la decision prise sur chaque Schicht.
+
+**Faux n°2 : « le magasin du Zeitbefund est en lecture seule ».** `shared` porte
+bien `durchfuehrung` sans setter, et j'en ai conclu un blocage. **Il n'y en a
+pas** : `setDurchfuehrung` existe (`lib/woche.js:46`, le cache du module) et le
+magasin s'ecrit par `sSet("state:durchfuehrung", …)` — les deux sont dans la
+portee haute de `App.jsx`, c'est-a-dire chez moi (`App.jsx:1151` le fait deja).
+C'est exactement le genre de diagnostic inexact que j'ai reproche a la
+coordination sur `bauB`. Je le signale pour qu'on ne me croie pas sur parole la
+prochaine fois.
+
+**La mesure juste, magasin par magasin :**
+
+| Magasin | Clef | Migre ? |
+|---|---|---|
+| `data.weeks[*].blocks[*].pers[*].perDay[*]` | `.gemeldet` / `.abgerechnet` portent le **nom** | oui, **ligne par ligne**, via `updateWeek` (qui persiste la semaine) |
+| `conf` | `wKey(tag,nom)` | oui, par **recopie** |
+| `waState` | le meme `wKey` | oui, par **recopie** |
+| `durchfuehrung` (le **Zeitbefund**) | `dwKey(tag,nom)` | oui, par **recopie** + `sSet` + les deux ecritures d'etat |
+| `antraege[].name` | le nom | oui — et `abs` suit tout seul |
+| `msgs`, `anwesen`, `psaq`, `verf`, `noten` | identifiants | **rien a faire** |
+| `qualis` | `q.maId === maId` **ou** `slug(nom)` (repli ancien) | **rien a faire** : depuis n°155 les Scheine portent l'identifiant |
+
+**AUCUNE ETAPE NE PEUT PERDRE UNE DECISION** — c'est la seule facon de faire une
+migration a cinq magasins sans transaction. Les trois cartes a clefs sont
+**recopiees** sous la clef neuve et **l'ancienne reste en place** : si
+l'application tombe au milieu, les deux noms repondent, rien n'est orphelin, et
+la clef restante est inerte puisque plus personne ne porte l'ancien nom. Une clef
+de destination deja occupee n'est **jamais** ecrasee. Le plan et les demandes ne
+portent qu'un nom : ils sont remplaces, et un echec les laisse dans l'etat
+d'aujourd'hui — jamais dans un etat pire.
+
+**LES HOMONYMES SONT LA LIMITE, ET ELLE EST DITE A L'ECRAN.** `conf`, `waState` et
+`durchfuehrung` sont clefes par le nom : deux homonymes y partagent **deja** une
+seule case (c'est A.2/LL954, qui n'est pas de ce lot). Quand l'ancien **ou** le
+nouveau nom est porte par quelqu'un d'autre, la valeur de cette case est
+genuinement ambigue — la recopier donnerait a l'un les decisions de l'autre. Le
+geste **refuse alors d'y toucher**, migre ce qui est sans ambiguite (le plan,
+ligne par ligne, ou `maId` tranche l'homonymie) et **le dit** : « *Name geaendert.
+Bestaetigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen
+getragen — bitte die Koordination.* » Dans le cas ordinaire il dit l'inverse, avec
+le compte de ce qui a suivi. Un demi-geste annonce vaut mieux qu'un geste entier
+qui se trompe de personne.
+
+**Une seule autorite pour la clef.** `personenSchluessel(tag,nom)` est **verifiee
+egale** a `wKey` **et** a `dwKey` dans le banc, sur trois jeux de valeurs, casse
+et espaces compris. Deux fabricants d'une meme clef finissent toujours par
+diverger (n°319, n°323) : ici le banc l'interdit.
+
+**Ou c'est ecrit :** la regle entiere est dans `src/lib/bugs947/umbenennen.js`
+(fichier neuf, pur, sans aucune ecriture). `App.jsx` ne porte que **quatre lignes
+remplacees** : l'import (l.71), l'applicateur et son entree dans `shared`
+(l.3066), la destructuration de `Stammdaten` (l.18192), et l'appel dans `upd`
+(l.18464). Les quatre etaient **libres d'ancre** (balayage de tout `src`), et le
+banc `agenten-r22` tranche `upd` par son **nom**, pas par son texte.
+
+**Mesure de non-regression** (au-dela de mes 46 fichiers) : les trois familles de
+bancs des magasins que je reecris — `modules/durchfuehrung`,
+`modules/bestaetigung`, `modules/zeitbefund` — **76 fichiers, 1069 cas verts** ;
+plus les bancs des homonymes et des demandes (`n321`, `n345`,
+`agenten-plan-abgerechnet-und-homonyme`, `agenten-szenario-s34`, `n430`,
+`modules/antraege`) — **57 fichiers, 708 cas verts**.
 
 ### Le banc de L16 rougira, et c'est voulu
 
@@ -536,11 +611,11 @@ ils partagent un site ou une racine.
 
 ```
 git fetch origin && git checkout bugs947/l01-legacy-appjsx && npm ci
-TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 45 fichiers, 333 verts
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 46 fichiers, 355 verts
 npx eslint src/legacy/App.jsx src/lib/bugs947 src/__tests__/bugs947/l01    # zero
 npx vite build                                                            # passe
 wc -l src/legacy/App.jsx                                                  # 22050
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 291  291
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 294  294
 ```
 
 Je n'ai **pas** lance la suite complete (consigne). J'ai en revanche joue, a chaque
