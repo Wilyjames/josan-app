@@ -592,3 +592,191 @@ etat d'origine** : les commiter mettrait le travail d'autres lots dans cette
 branche, reduit a un changement d'heure, et ferait mentir le §1 qui affirme
 qu'aucun fichier hors perimetre n'est modifie. Qui lance la suite complete
 doit regarder `git status` avant de committer.
+
+---
+
+## 10. `uebersicht` — LA PORTE DE LECTURE QUI ECRIVAIT (JOSAN-V2-015)
+
+La coordination m'a demande de trancher chez moi, avec la mesure : « soit la
+rendre vraiment `nurLesen`, soit lui donner sa garde — et qu'il me dise lequel,
+avec la mesure. » Voici la mesure, puis la tranche.
+
+### Le fait
+
+`materialRepository` est monte par
+`seriellesRepository(MATERIAL_KEY, …, { nurLesen: ["uebersicht"], wache: … })`,
+et `storage.js:1566` dit ce que `nurLesen` fait exactement :
+
+```js
+if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}
+raus[name]=(...a)=>sSeriell(key,()=>{ if(wache){…} return wert.apply(repo,a); });
+```
+
+Une porte `nurLesen` saute donc **LES DEUX** enveloppes : `sSeriell` (la file
+d'ecriture) et `wache` (le `torWache` du module). Et le corps d'`uebersicht`
+**ecrit** : `mitStammdaten(S)` seme les articles du catalogue Stammdaten qui
+manquent, et la porte les persiste.
+
+### LA MESURE — et elle ne dit pas ce que le nom du defaut dit
+
+Le defaut s'appelle `schreibtOhneGarde`. Ce n'est pas la garde qui coutait. Un
+`inventarSpeichern` encore en vol, un `uebersicht` par-dessus, magasin vide au
+depart :
+
+```
+LECTURE RENDUE n=23 alors que l'ecriture est encore en vol
+TRACE des sSet   : ["sSet n=23", "sSet n=1"]
+MAGASIN FINAL    : n=1
+ECART ECRAN/MAGASIN : 23 vs 1
+```
+
+La porte « de lecture » avait saute la file, ecrit ses 23 lignes de catalogue,
+et la vraie porte — qui avait lu **avant** elle, dans la file — les avait
+toutes effacees en posant son propre instantane. **L'ecran affichait 23
+articles, le magasin en gardait 1**, et rien ne le disait. Le commentaire du
+montage, juste au-dessus de `seriellesRepository`, promettait l'inverse :
+« Les lectures pures restent hors file (elles ne perdent rien). » Celle-ci
+n'est pas une lecture pure.
+
+**Une hypothese que ma propre mesure a REFUTEE, et je l'ecris parce qu'elle
+change le sens du defaut.** J'avais d'abord cherche la perte dans l'autre
+sens : la lecture part, une vraie ecriture se glisse entre son `sGet` et son
+`sSet`, et l'instantane perime efface l'article de l'homme. **Ce banc-la est
+reste vert** : l'article survivait. La cause est `storage.js:405` —
+`if(DEMO)return withFallback(MEM[key],fb);` : sous MEM, `sGet` rend sans
+attendre quoi que ce soit, la fenetre entre la lecture et l'ecriture
+d'`uebersicht` ne vaut qu'un seul tour de microtache, et `inventarSpeichern`
+en demande davantage. **En mode equipe la meme fenetre est large** : `sGet`
+y attend un vrai aller-retour (`await window.storage.get(key,true)`, l.408).
+C'est-a-dire que le sens le plus couteux de ce defaut — l'article de l'homme
+efface — est **structurellement invisible a toute la suite**, qui joue sous
+MEM. Le sens que j'ai mesure, lui, se voit sous MEM, et c'est celui que le
+banc retient.
+
+### LA TRANCHE, et pourquoi l'autre sortie est refusee
+
+| Sortie | Verdict | Mesure |
+|---|---|---|
+| **Lui donner sa garde** (`uebersicht` hors de `nurLesen`) | **NON** | `qm` est le **seul** profil qui VOIT `material` sans l'ECRIRE (mesure sur `roles.js` : `DISPO_ALLOW.qm` contient `material`, `darfSchreiben("material","qm")` rend `false`). Poser `torWache` devant `uebersicht` lui rendrait l'ecran Lager **vide**. On fermerait une lecture pour corriger une ecriture. |
+| **La remettre dans la file** | **OUI** | Le semis est une ECRITURE : il entre dans `sSeriell(MATERIAL_KEY, …)` et il **relit dedans**, parce qu'une file ou l'on porte l'instantane d'avant ne sert a rien (`storage.js:1506` le dit mot pour mot). Apres : ecran 24, magasin 24, les deux ecritures montent au lieu de s'effacer. |
+
+### CE QUE LA CORRECTION NE PRETEND PAS FAIRE
+
+**La porte ECRIT toujours, et le detecteur `schreibtOhneGarde` doit continuer a
+la nommer.** Je ne l'ai pas rendue « vraiment `nurLesen` », et ce n'est pas un
+demi-travail : le semis **doit** etre persiste. `mitStammdaten` n'est appele
+que par `uebersicht` ; toutes les autres portes lisent le magasin brut et ne
+verraient pas un catalogue garde en memoire — une `ausgabe` sur un article du
+catalogue ne trouverait rien. Deplacer le `sSet` dans une fonction d'appui
+l'aurait fait disparaitre du detecteur sans rien reparer, et c'est exactement
+la mise en garde de L15 : « une garde peut etre intacte et sa SURVEILLANCE
+tomber… sortir un calcul dans une fonction d'appui le lui cache. » Ce qui
+disparait, c'est **la perte**, et elle est mesuree des deux cotes.
+
+**Reste en l'etat, hors perimetre et ecrit pour ne pas etre re-trouve comme
+neuf** (cas ⑦ du banc) : `mitStammdaten` date l'article seme de
+`new Date().toISOString()`, c'est-a-dire de **l'instant ou quelqu'un a ouvert
+l'ecran**. La date de creation d'un article du catalogue est donc « quand on a
+regarde », ce qui n'est l'histoire de personne.
+
+### Verification
+
+`src/__tests__/bugs947/l06/uebersicht-ecrit-sans-garde.test.js`, **7 cas** —
+trois sur la source, quatre sur le compte des pieces. **Rouge sans la
+correction** (cas ③ et ④ : le magasin garde 1), **vert avec**. Et autour :
+`src/modules/material` + `bugs947/l06` (92 fichiers, 1251 tests), `src/lib`
+(258 fichiers, 3760 tests), et **les 47 bancs hors module qui touchent
+`materialRepository`** (1196 tests) — tous verts. `eslint` propre.
+
+---
+
+## 11. LA COLLECTE `monat` — les cinq blocs demandes par la coordination
+
+Les cinq verrous de mois que mon lot a poses, dans la forme du registre
+`scripts/v10/lauf4/kontrollen.mjs`. **La forme est verifiee, pas supposee** :
+j'ai rejoue la logique du controle ⑦ (`motif.split(/\{[^}]*\}/)`, chaque
+fragment de 3 caracteres ou plus doit se lire dans la fenetre `n-3..n+3` de la
+`quelle`) sur ces blocs exacts. Elle passe. Et elle reprend **mot pour mot** la
+forme des **quatre blocs `monat` material qui existent deja**
+(`bewegungMengeKorrigieren`, `stornoAufheben`, `verbrauchBuchen`,
+`verbrauchZuruecknehmen`) : les marques sont `{m}` et `{was}`, les noms memes
+des variables du gabarit source.
+
+<<<BUGS947-MONAT-L06-DEBUT>>>
+"materialRepository.ausgabeStornieren"
+"monat":{"eingabe":{"id":"{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}","wer":"Tim Reuter","grund":"LAUF 4, essai : Ausgabe de novembre stornée après la clôture","rolle":"material","schreibRechte":null},"motif":"Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.","quelle":"src/modules/material/repository.js:246"}
+
+"materialRepository.fehlschlagAufheben"
+"monat":{"eingabe":{"id":"{id de l'Ausgabe a12 marquée fehlgeschlagen en novembre : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}","wer":"Tim Reuter","grund":"LAUF 4, essai : Fehlschlag de novembre levé après la clôture","rolle":"material","schreibRechte":null},"motif":"Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.","quelle":"src/modules/material/repository.js:246"}
+
+"materialRepository.inventarLoeschen"
+"monat":{"eingabe":{"id":"{id d'un article PORTANT au moins un mouvement ou une Rückgabe de novembre — jamais l'article de test neuf du GOOD ACTOR, qui n'en a aucun}","grund":"LAUF 4, essai : article supprimé après la clôture de novembre","wer":"Tim Reuter"},"motif":"Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.","quelle":"src/modules/material/repository.js:246"}
+
+"materialRepository.rueckgabeEntscheiden"
+"monat":{"eingabe":{"id":"{id d'une Rückgabe de novembre TOUJOURS en Prüfung (3 × VT2609 Absperrmaterial, B01, M03)}","status":"akzeptiert","wer":"Tim Reuter","notiz":"LAUF 4, essai : décision prise après la clôture de novembre","rolle":"material","schreibRechte":null},"motif":"Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.","quelle":"src/modules/material/repository.js:246"}
+
+"materialRepository.rueckgabeNeuEntscheiden"
+"monat":{"eingabe":{"id":"{id d'une Rückgabe de novembre déjà décidée akzeptiert}","status":"abgelehnt","wer":"Tim Reuter","grund":"LAUF 4, essai : décision de novembre rejugée après la clôture","rolle":"material","schreibRechte":null},"motif":"Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.","quelle":"src/modules/material/repository.js:246"}
+<<<BUGS947-MONAT-L06-FIN>>>
+
+### CE QU'IL FAUT SAVOIR POUR QUE CES CINQ ESSAIS TOMBENT SUR LE BON MOTIF
+
+Un essai qui atteint une autre garde avant le verrou de mois rend le **mauvais
+refus**, et le registre serait vert sur un motif qu'il n'a pas mesure. L'ordre
+des gardes, lu dans le code, porte quatre conditions :
+
+1. **`rolle` est OBLIGATOIRE sur quatre des cinq.** `ausgabeStornieren`,
+   `fehlschlagAufheben`, `rueckgabeEntscheiden` et `rueckgabeNeuEntscheiden`
+   portent desormais la garde de droit **en PREMIERE ligne** (c'est le travail
+   du §4, blocs A, B et C de ce rapport). Sans `rolle`, l'essai tombe sur
+   `Keine Berechtigung`, jamais sur le mois. D'ou `"rolle":"material"` partout
+   — `material` ecrit `material`. **`inventarLoeschen` n'en porte pas** : elle
+   n'a pas de garde de droit, et son bloc n'a donc pas de `rolle`. Ce n'est pas
+   un oubli de ma part : c'est l'etat de cette porte.
+2. **`inventarLoeschen` exige un `grund` AVANT le verrou** (`Grund der Löschung
+   ist Pflicht`, l.857, puis le verrou l.874). Sans motif, l'essai tombe sur le
+   `grund`.
+3. **`inventarLoeschen` ne declenche le verrou que si l'article TOUCHE un mois
+   clos.** Elle ne demande pas un mois, elle demande **chaque mois touche** par
+   les mouvements et les Rückgaben de l'article (`for (const m of betroffen)`).
+   Un article de test neuf n'en a aucun : `betroffen` est vide et le verrou ne
+   dit rien. L'essai doit porter sur un article qui a **au moins un mouvement
+   ou une Rückgabe de novembre** — c'est la seule condition de mes cinq qui ne
+   se lit pas dans la signature.
+4. **Les deux portes de la Rückgabe ont un etat d'entree impose**, parce que le
+   verrou vient apres leur test d'idempotence. `rueckgabeEntscheiden` : la
+   Rückgabe doit etre **encore en Prüfung** (l.1821 la rend telle quelle
+   sinon, sans un mot). `rueckgabeNeuEntscheiden` : elle doit etre **deja
+   decidee** (l.1955 refuse une Prüfung) et le `status` demande doit
+   **differer** de celui qu'elle porte (l.1956 la rend telle quelle sinon).
+   D'ou `akzeptiert → abgelehnt`.
+
+### TROIS CHOSES DE PLUS, QUI NE SONT PAS DANS LES BLOCS
+
+**① Leur liste de cinq est exactement juste.** Mon fichier porte **dix** appels
+a `monatSperrePruefen`. **Cinq pre-existaient sur la base** (`Verbrauch
+erfassen`, `Verbrauch zurücknehmen`, `Menge korrigieren`, `Annahme
+korrigieren`, `Storno aufheben`) et **cinq sont de mon lot** (ceux ci-dessus,
+R1-14, S176-7, S176-8, S177-1, S177-2). Verifie appel par appel contre
+`origin/v2-socle`.
+
+**② La `quelle` des quatre blocs qui existent deja est PERIMEE sur ma
+branche — et celle de mes cinq le sera sur l'arbre d'integration.** Les neuf
+blocs pointent le **meme et unique** `throw` de `monatSperrePruefen`. Il est a
+**`:167` sur la base**, a **`:246` sur ma branche** (mon lot a ajoute des
+lignes en amont), et il sera ailleurs encore apres la fusion des douze lots.
+Les quatre blocs existants disent tous `:167`. **Les neuf prendront la meme
+ligne, celle qu'elle vaudra sur l'arbre ou le generateur tourne** — c'est le
+meme fait mecanique que les deux rouges de `lauf4/liens` et `lauf4/kontrollen`
+du §9, et le meme remede : une seule course des generateurs sur l'arbre final.
+
+**③ Un SIXIEME verrou de mois que LAUF 4 n'essaie pas, et il n'est pas de mon
+lot.** `annahmeKorrigieren` porte un verrou de mois **depuis la base** (l.2183
+chez moi). Le registre la connait — mais **seulement comme Ruckweg** de
+`uebergabeBestaetigen`
+(`"rueckweg":{"tor":"materialRepository.annahmeKorrigieren","eingabe":{…}}`),
+jamais comme fiche de porte : elle n'est pas l'une des vingt-cinq entrees
+`materialRepository.*`. Et **ce Ruckweg ne porte pas de bloc `monat`**. Son
+verrou de mois n'est donc **essaye par aucun controle**. Je n'ecris pas sa
+fiche : une fiche de porte entiere pour un geste que mon lot n'a pas touche
+sortirait de mon perimetre. Mais la coordination doit le savoir.
