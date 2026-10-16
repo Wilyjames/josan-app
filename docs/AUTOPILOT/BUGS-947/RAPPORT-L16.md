@@ -1153,14 +1153,69 @@ deux faux positifs et ne perd rien — le defaut que L04 avait trouve inclus
 (`0112` cherche par `RE-0112` rend bien 1 chez elle). Correctif pret et sans
 arbitrage : `0f69d3691` sur `bugs947/l04-lib-donnees`.
 
-**Et le vrai signal est la : aucun banc ne le voit.**
-`k3-retrouver-mit-den-woertern-des-hauses` passe **14/14** sur l'arbre fondu
-avec les deux faux positifs dedans. Mes 39 n'importent pas `suche.js` : mon
-instrument ne pouvait pas l'attraper non plus. Ce n'est pas un defaut de
-l'ancienne `main` et ca ne change aucun de mes verdicts — c'est la quatrieme
-perte ou regression de fusion que ce lot attrape, apres la tete perimee de L04
-(resolue), l'`isoDay(d)` de `leser.js` (resolue) et `dedd781ce` de L01
-(ouverte, E.11).
+Ce n'est pas un defaut de l'ancienne `main` et ca ne change aucun de mes
+verdicts — c'est la quatrieme perte ou regression de fusion que ce lot attrape,
+apres la tete perimee de L04 (resolue), l'`isoDay(d)` de `leser.js` (resolue)
+et `dedd781ce` de L01 (ouverte, E.11).
+
+### CORRECTION : « aucun banc ne le voit » etait FAUX, et la facon dont nous nous sommes trompes compte plus que l'erreur
+
+**Ce paragraphe disait le contraire, et il faut qu'on puisse lire pourquoi.**
+J'avais ecrit, apres L04 et avant la coordination qui l'a porte deux fois :
+*« le vrai signal est la : aucun banc ne le voit —
+`k3-retrouver-mit-den-woertern-des-hauses` passe 14/14 sur l'arbre fondu avec
+les deux faux positifs dedans »*. C'est faux. **La maison voyait.**
+
+L05 a lance le bon banc, et je l'ai rejoue moi-meme sur l'arbre fondu
+(`c46e5472c`) :
+
+```
+src/__tests__/bugs947/l05/S056-7.test.js   3 echecs
+  × « R-12 » ne ramene plus « RE-2026-0112 »
+  × et les deux ensemble ne rendent que la bonne
+  × un segment ENTIER de quatre chiffres compte, un fragment non
+src/__tests__/bugs947/l05/S057-1.test.js   8 verts
+                                           -> 3 echoues / 8 verts sur 11
+```
+
+**La regression etait tenue par un banc du depot depuis le debut.** L04 avait
+joue `k3-retrouver-mit-den-woertern-des-hauses` — le banc **voisin** — et j'ai
+confirme leur mesure **sans rejouer sur le bon fichier non plus.** Deux
+lectures independantes qui convergent, et toutes les deux a cote.
+
+**C'est la limite de la verification croisee que E.13 presente comme le seul
+remede trouve, et elle doit figurer a cote d'elle : deux lots qui mesurent la
+meme mauvaise chose se confirment mutuellement.** La convergence de deux
+mesures n'est une preuve que si elles ne portent pas sur le meme angle mort.
+Le cout reel de la regression est donc **plus petit** que ce que nous disions
+— un banc du depot la tenait — et le cout de notre methode **plus grand**.
+
+### Et la reparation se decrit a DEUX granularites qui ne donnent pas le meme resultat
+
+La suite l'a montre immediatement, et c'est le volet qui manquait a ma
+generalisation. La coordination a mesure le **fichier** de L04 greffe sur
+l'arbre fondu, l'a vu casser `S057-1`, et a dit de **ne pas** picorer
+`0f69d3691`. Sur le fichier elle avait raison. **Mais picorer une commit n'est
+pas greffer un fichier**, et sur ce fichier les deux granularites s'opposent.
+Mesure par moi, en construisant l'arbre par `merge-tree` + `commit-tree` pour
+n'editer aucun fichier :
+
+| | arbre fondu | le FICHIER seul de L04 | fondu + la COMMIT |
+|---|---|---|---|
+| `const anrGrenze` (ligne d'un autre lot) | 1 | **0** | 1 |
+| `ziffern.length >= 4` (la garde de L05) | **0** | 1 | 1 |
+| `endsWith(roh.replace` (le repli de L04) | 1 | 0 | **0** |
+| `S056-7` + `S057-1` | 3 echecs | (casse S057-1) | **11 / 11 VERTS** |
+
+Mes 39 restent verts sur cet arbre. **Le remede porte comme « integration + les
+trois lignes » EST le resultat du picorage de la commit, pas une alternative** :
+le diff est un hunk unique, entierement dans le bloc `BELEGNR`.
+
+**Donc la regle complete, qui est la forme finale de la lecon commune avec
+L04 :** nommer ce qu'on compte, **et** nommer a quelle granularite un correctif
+s'applique. « Prends ma version » est ambigu de la meme facon qu'un nombre sans
+son critere — **il manque l'unite.** Fichier, hunk et commit ne sont pas
+interchangeables, et sur `suche.js` ils donnent trois resultats differents.
 
 **Les deux lecons se completent, et c'est leur somme qui vaut** : la mienne
 disait « deux correctifs independants sur le meme fichier fabriquent un
