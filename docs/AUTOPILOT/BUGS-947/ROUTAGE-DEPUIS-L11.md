@@ -576,8 +576,12 @@ m'interdit les scripts qui ecrivent.**
 | point de fourche de ma branche (`e551f9635`) | **1** — `ecran-p5.test.js ⑤` |
 | ma tete (`0338cd725`) | **6**, dans 5 fichiers |
 
-`ecran-p5.test.js ⑤` est donc **rouge AVANT moi** : elle n'est pas de mon fait
-et je ne la route pas ici. **Les cinq autres sont les miennes**, et
+`ecran-p5.test.js ⑤` est donc **rouge AVANT moi** : elle n'est pas de mon fait.
+En cherchant a qui elle etait, j'ai trouve qu'elle n'est **a personne** (aucune
+des dix-huit branches ne touche son fichier), qu'elle est **deja reparee sur
+l'integration**, et que le motif ecrit dans cette reparation est **faux** —
+section 15, avec les trois chiffres qui ne s'accordent pas et le faux vert que
+la reparation installe. **Les cinq autres sont les miennes**, et
 l'attribution est mecanique : l'ecart `e551f9635..HEAD` ne touche que mes cinq
 modules, mes bancs et mes deux documents (`git diff --name-only`, verifie) —
 donc tout rouge neuf vient de mes commits.
@@ -1039,3 +1043,88 @@ Deux index a recaler dans
 branche — `[101]` → `[131]`, `[343]` → `[355]` — **ou rien du tout s'il
 prefere attendre la fusion, puisque l'integration les porte deja.** Le choix
 est le sien ; ce qui n'etait pas a lui, c'est de l'apprendre apres la fusion.
+
+---
+
+## 15. COORDINATION — LE ROUGE QUI N'EST A PERSONNE A DEJA ETE REPARE SUR
+## L'INTEGRATION, AVEC LE BON GESTE ET POUR UNE RAISON FAUSSE
+
+Ajoute le 16.10 au soir, en poursuivant la mesure de la section 11. Le seul
+rouge de `src/__tests__/lauf4/` present **au point de fourche** est
+`ecran-p5.test.js ⑤`. Je l'avais declare « pas le mien » ; en cherchant a qui
+il etait, j'ai trouve qu'il n'est **a personne**, qu'il est **deja repare sur
+l'integration**, et que **le motif ecrit dans la reparation est faux** — ce qui
+en fait un cas qu'il faut connaitre avant de generaliser le remede.
+
+### A personne : mesure sur les dix-huit branches
+
+Pour chaque branche `bugs947/l*`, `git diff <sa fourche> <sa tete> --
+src/__tests__/lauf4/ecran-p5.test.js` : **aucune ne le touche** (18 sur 18). Et
+ma branche ne touche rien du tout sous `src/__tests__/lauf4/` ni
+`scripts/v10/lauf4/`. Ce rouge etait rouge avant les seize lots.
+
+### Ce que la cellule mesurait, et les TROIS chiffres qui ne s'accordent pas
+
+La cellule est `expect(UEBERALL.cloche.weg).toMatch(/App\.jsx:5536/)`. Elle ne
+lit pas `App.jsx` : elle lit une **chaine de caracteres** ecrite en dur dans le
+producteur `scripts/v10/lauf4/ecran/p5.mjs` (l.74 et l.83), qui dit
+`src/legacy/App.jsx:5542`. Et la ligne reelle du rendu de la cloche
+(`<NotificationBell who={glockeWer}`) est **5605**.
+
+| ou | chiffre |
+|---|---|
+| le banc, `ecran-p5.test.js:87` | **5536** |
+| le producteur, `ecran/p5.mjs:74` et `:83` | **5542** |
+| `src/legacy/App.jsx`, la ligne reelle | **5605** |
+
+**Les trois sont differents, et aucun des deux epingles n'a jamais designe la
+cloche.** `App.jsx:5536` porte le bouton `☰` du menu ; `App.jsx:5542` tombe au
+milieu d'une phrase de commentaire. Mesure sur cinq arbres (`76b259d1c`,
+`e551f9635`, `c3462c6ea`, la branche de L01, l'integration) : **la ligne du
+rendu est 5605 dans TOUS LES CINQ.**
+
+**C'est la forme portee d'un cran** : un banc qui mesure **l'adresse d'une
+adresse**. Il peut etre VERT alors que les deux sont fausses, si le banc et le
+producteur s'accordent sur un meme mauvais numero ; c'est exactement ce qui a
+du se passer un temps, puis le producteur est passe a 5542 sans le banc, et la
+cellule a rougi — en denoncant un desaccord entre deux chiffres **tous les deux
+faux**.
+
+### La reparation de l'integration : bon geste, motif faux, et un faux vert au bout
+
+L'integration a corrige la cellule, et le geste est celui que je recommande
+partout dans ce document — se dire par le CONTENU plutot que par le numero :
+
+```js
+expect(UEBERALL.cloche.weg).toMatch(/NotificationBell, src\/legacy\/App\.jsx:\d+/);
+```
+
+Mais le commentaire pose dessus dit : « la fusion des seize a deplace la ligne
+de la cloche ; le fait ne bouge pas, le numero oui ». **C'est faux, et c'est
+verifiable en une commande** : la ligne de la cloche est 5605 avant les seize
+comme apres. `App.jsx` a bien change entre la fourche et l'integration
+(`bfbad2292` → `7b67cf36b`), mais **pas a cet endroit**. La fusion n'a rien
+deplace ici ; le banc et son producteur etaient **deja faux tous les deux a la
+fourche**, et de six lignes d'ecart entre eux.
+
+**Et la consequence du `\d+` est un faux vert permanent** : la cellule accepte
+desormais N'IMPORTE QUEL numero, donc elle restera verte sur le `5542` du
+producteur, qui n'a jamais designe la cloche. **Elle s'appelle « sa ligne porte
+sa preuve » et elle ne mesure plus aucune ligne.** Le rouge a ete retire sans
+que le faux le soit.
+
+### Ce que je propose, et c'est un cran de plus que le `\d+`
+
+La cellule doit **fermer la boucle** : lire le numero dans la chaine du
+producteur, ouvrir `src/legacy/App.jsx` a ce numero, et exiger que la ligne
+porte `<NotificationBell`. Autrement dit, la forme meme du banc ⑦ de
+`leser-anker-uebertragen` — qui, lui, rejoue bien son `preuveGebaut.ort`. Alors
+`5542` rougit (et c'est ce qu'on veut : il est faux), la correction est de
+mettre `5605` dans `p5.mjs`, et la cellule redevient ce que son nom dit.
+
+**Et le geste a faire tout de suite, independamment du banc : corriger
+`scripts/v10/lauf4/ecran/p5.mjs` l.74 et l.83, `5542` → `5605`.** C'est le
+chiffre que la maison MONTRE a un lecteur humain dans une phrase en clair ; il
+est faux de 63 lignes, et aucune cellule ne le dira plus jamais.
+
+Ni ce banc ni ce script ne sont de mon perimetre : je mesure et je route.

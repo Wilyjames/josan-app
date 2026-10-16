@@ -588,8 +588,15 @@ src/__tests__/lauf4`, 133 fichiers, 1513 mesures), des deux cotes :
 
 `ecran-p5.test.js ⑤` est **rouge avant moi, et au point de fourche meme** :
 elle n'est pas de mon fait et son banc n'est pas de mon perimetre, donc je ne
-la repare pas et je ne la route pas — je la SIGNALE, parce qu'une suite qui
-part deja avec un rouge fait passer pour neuf le premier rouge qu'on y ajoute.
+la repare pas — je la SIGNALE, parce qu'une suite qui part deja avec un rouge
+fait passer pour neuf le premier rouge qu'on y ajoute. **Elle n'est a personne**
+(aucune des dix-huit branches ne touche son fichier) et elle est **deja reparee
+sur l'integration, avec le bon geste et pour une raison fausse** : la fusion
+n'a rien deplace la : le banc disait `App.jsx:5536`, son producteur
+`ecran/p5.mjs` dit `5542`, et la ligne reelle de la cloche est `5605` dans les
+cinq arbres mesures. Les deux epingles etaient fausses des l'origine, et le
+`\d+` qui les remplace fait de la cellule un **faux vert permanent**. Detail et
+geste propose : section 15 de `ROUTAGE-DEPUIS-L11.md`.
 **Les cinq autres sont les miennes**, et
 l'attribution est mecanique : l'ecart `e551f9635..HEAD` ne touche que mes cinq
 modules, mes bancs et mes deux documents, donc tout rouge neuf vient de mes
