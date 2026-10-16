@@ -164,16 +164,42 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 //  mesure »). Un telechargement EST mesure, avec sa date et son auteur : le
 //  peindre en slate serait une affirmation fausse, pas une absence.
 //
-//  ELLE RECOIT DONC `blue`, LA COULEUR DE SES TROIS VOISINES, et pas une
-//  teinte neuve. La couleur de cette pastille ne dit pas QUEL pas a eu lieu —
-//  la phrase de `DIMENSION_SATZ` le dit deja — elle dit la CLASSE : amber,
+//  ELLE RECOIT DONC `blue`, LA COULEUR DE SA JUMELLE, et pas une teinte
+//  neuve. La couleur de cette pastille ne dit pas QUEL pas a eu lieu — la
+//  phrase de `DIMENSION_SATZ` le dit deja — elle dit la CLASSE : amber,
 //  quelque chose est du ; green, c'est fait ; red, c'est refuse ; slate, on ne
-//  sait pas ; blue, un pas de distribution est OBSERVE. `app_gesendet`,
-//  `app_geoeffnet` et `teilen_angefragt` partagent blue pour cette raison, et
-//  un telechargement est de cette famille — la maison le disait deja en le
-//  rendant comme `app_gesendet`. Lui donner une cinquieme teinte ferait croire
-//  a une classe de plus ; l'amber, lui, rendrait un telechargement PLUS
-//  alarmant qu'un envoi non ouvert, ce qui est a l'envers.
+//  sait pas ; blue, un pas de distribution est OBSERVE.
+//
+//  CE QUI TRANCHE N'EST PAS UNE ANALOGIE, C'EST LA PHRASE. Celle que L05
+//  donne a cet etat est
+//      « Heruntergeladen — eine Zustellung ist damit nicht belegt »
+//  et sa seconde moitie est, MOT POUR MOT, celle d'un etat qui existe deja :
+//      « umlauf.teilen_angefragt »
+//      « Teilen angefragt — eine Zustellung ist damit nicht belegt »
+//  C'est la SEULE autre situation de tout le vocabulaire qui porte cette
+//  reserve, et elle est `blue`. La maison a donc deja repondu a la question
+//  « de quelle couleur est un pas de distribution qui ne prouve PAS la
+//  remise ? », et elle a repondu blue. Peindre celui-ci en amber tandis que sa
+//  jumelle de clause reste blue ferait contredire l'ecran non pas son texte,
+//  mais LUI-MEME : deux situations a la reserve identique, dans deux classes
+//  differentes.
+//
+//  ET LA RESERVE N'EST PAS PERDUE POUR AUTANT. L'obligation ne vit pas dans
+//  la pastille : elle vit dans la ligne de la PROCHAINE ACTION, et
+//  `naechsteAktion` (vertrauen.js l.1129) la decide sur la MARQUE de
+//  distribution (`D.verteilt`), jamais sur le journal de circulation — un
+//  telechargement, qui n'ecrit qu'au journal, laisse donc « An die
+//  zustaendige Person senden » en toutes lettres a l'ecran. La pastille
+//  rapporte ce qui est OBSERVE, la ligne d'action dit ce qui est DU : les
+//  peindre tous deux dans la pastille serait dire deux fois la meme chose, et
+//  la seconde fois de travers.
+//
+//  Les deux autres couleurs envisageables sont ecartees pour la meme raison
+//  de sens : `green` est la classe de l'ABOUTI (`freigegeben`,
+//  `papier_geprueft`, `vollstaendig_erhalten`, `angenommen`) — c'est celle-la
+//  qui ferait mentir la pastille, et c'est justement celle qu'on ne prend
+//  pas ; une cinquieme teinte, elle, ferait croire a une classe de plus qui
+//  n'existe pas.
 //
 //  Le banc `src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js`
 //  tient l'invariant : AUCUNE situation de `DIMENSION_LAGEN` ne tombe dans le

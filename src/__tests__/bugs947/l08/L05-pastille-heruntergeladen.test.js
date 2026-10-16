@@ -19,10 +19,21 @@
 //  sienne, par n'importe quel lot.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { DIMENSIONEN, DIMENSION_LAGEN, DIMENSION_SATZ } from "../../../lib/dokument/vertrauen.js";
+import { DIMENSIONEN, DIMENSION_LAGEN, DIMENSION_SATZ, naechsteAktion, NAECHSTE_AKTION, NAECHSTE_AKTION_SATZ } from "../../../lib/dokument/vertrauen.js";
 import { DIM_FARBE } from "../../../modules/dateien/components/DokumentAnsicht.jsx";
 
 const KLASSEN = ["slate", "amber", "green", "blue", "red"];
+
+//  LA RESERVE, mot pour mot : la seconde moitie de la phrase que L05 donne a
+//  `heruntergeladen`, et deja celle de `teilen_angefragt`. C'est par elle que
+//  la couleur se decide — pas par une analogie.
+const RESERVE = "eine Zustellung ist damit nicht belegt";
+const GRUEN_ABOUTI = ["freigegeben", "papier_geprueft", "vollstaendig_erhalten", "angenommen"];
+
+/** Les situations dont la PHRASE porte la reserve, lues au catalogue. */
+const mitReserve = () => Object.entries(DIMENSION_SATZ)
+  .filter(([, satz]) => String(satz).includes(RESERVE))
+  .map(([k]) => k.split(".")[1]);
 
 describe("la table des couleurs couvre le vocabulaire ferme des dimensions", () => {
   it("chaque situation de chaque dimension a sa couleur", () => {
@@ -84,5 +95,67 @@ describe("« heruntergeladen » — sa couleur, et la raison de ce choix", () =>
     const src = String(DIMENSION_SATZ && DIMENSION_SATZ["umlauf.app_gesendet"] || "");
     expect(src.length).toBeGreaterThan(0);
     expect(DIM_FARBE.heruntergeladen).toBe(DIM_FARBE.app_gesendet);
+  });
+});
+
+// ------------------------------------------------------------
+//  CE QUI TRANCHE : LA RESERVE DE LA PHRASE, PAS UNE ANALOGIE
+// ------------------------------------------------------------
+describe("l'ecran ne contredit pas le texte qu'il affiche", () => {
+  it("la reserve existe deja dans le catalogue, portee par `teilen_angefragt`", () => {
+    // La phrase de L05 reprend cette seconde moitie MOT POUR MOT. Si ce banc
+    // rougit, c'est la clause de reference qui a bouge : il faut alors relire
+    // le choix de couleur, pas rafistoler l'assertion.
+    expect(DIMENSION_SATZ["umlauf.teilen_angefragt"]).toContain(RESERVE);
+  });
+
+  it("toutes les situations qui portent la reserve partagent UNE classe", () => {
+    // Aujourd'hui : `teilen_angefragt` seule. Quand L05 posera la phrase de
+    // `heruntergeladen`, elles seront deux — et ce banc exigera qu'elles
+    // s'accordent. Deux reserves identiques dans deux couleurs seraient
+    // l'ecran se contredisant LUI-MEME.
+    const lagen = mitReserve();
+    expect(lagen.length).toBeGreaterThan(0);
+    const farben = new Set(lagen.map((l) => DIM_FARBE[l]));
+    expect([...farben], `situations a reserve : ${lagen.join(", ")}`).toHaveLength(1);
+    expect([...farben][0]).toBe("blue");
+  });
+
+  it("aucune situation a reserve ne porte le vert de l'abouti", () => {
+    // C'est LA couleur qui ferait mentir la pastille la ou la phrase est
+    // honnete — et c'est justement celle qu'on ne prend pas.
+    for (const l of mitReserve()) expect(DIM_FARBE[l]).not.toBe("green");
+    expect(DIM_FARBE.heruntergeladen).not.toBe("green");
+    // Temoin : le vert est bien reserve aux quatre situations abouties.
+    const gruen = Object.entries(DIM_FARBE).filter(([, f]) => f === "green").map(([l]) => l).sort();
+    expect(gruen).toEqual([...GRUEN_ABOUTI].sort());
+  });
+});
+
+// ------------------------------------------------------------
+//  ET L'OBLIGATION N'EST PAS PERDUE : ELLE VIT AILLEURS
+// ------------------------------------------------------------
+describe("la reserve reste dite — par la ligne de la prochaine action", () => {
+  const dimensionen = ({ verteilt = null } = {}) => ({
+    inhalt: { lage: "freigegeben" },
+    unterschriften: { lage: "papier_geprueft" },
+    umlauf: { lage: "heruntergeladen" },
+    rueckgabe: { lage: "erwartet" },
+    kontrolle: { lage: "nicht_gemessen" },
+    verteilt,
+  });
+
+  it("un telechargement seul laisse « senden » comme prochaine action", () => {
+    // `naechsteAktion` decide l'envoi sur la MARQUE de distribution
+    // (`D.verteilt`), jamais sur le journal de circulation : un
+    // telechargement n'ecrit qu'au journal. L'obligation est donc a l'ecran,
+    // en toutes lettres — ce n'est pas a la couleur de la porter.
+    expect(naechsteAktion(dimensionen())).toBe(NAECHSTE_AKTION.SENDEN);
+    expect(NAECHSTE_AKTION_SATZ[NAECHSTE_AKTION.SENDEN]).toBe("An die zuständige Person senden");
+  });
+
+  it("une fois la piece vraiment distribuee, l'action change", () => {
+    const d = dimensionen({ verteilt: { am: "2026-10-16T08:00:00.000Z", weg: "app" } });
+    expect(naechsteAktion(d)).not.toBe(NAECHSTE_AKTION.SENDEN);
   });
 });

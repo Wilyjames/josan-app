@@ -268,66 +268,106 @@ Aucun plafond, aucun seuil de banc n'a été relevé dans tout ce lot.
 
 ## Demande du lot L05 — la pastille de « heruntergeladen »
 
-Reçue de la session L05 **après la clôture du lot**, et conditionnelle : L05
-fait de `heruntergeladen` une situation à part entière de la dimension
+L05 fait de `heruntergeladen` une situation à part entière de la dimension
 CIRCULATION (`DIMENSION_LAGEN.umlauf`, `src/lib/dokument/vertrauen.js` —
 périmètre **L05**), et la pastille de `DokumentAnsicht.jsx` n'avait pas de
-couleur pour elle.
+couleur pour elle. Sa phrase et ses cinq traductions sont entrées au
+dictionnaire sur `bugs947/coordination` (commit `664fe5fd1`) ; les deux lignes
+de code qui la rendent vivante suivent.
 
-**Verdict : elle reçoit `blue`, la couleur de ses trois voisines — pas une
-teinte à elle.** Commit *« Die Pastille von heruntergeladen: blau, wie ihre
-drei Nachbarinnen »* (le dernier de la branche ; son empreinte n'est pas citée
-ici, un `--amend` la déplacerait), banc
-`src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (8 mesures).
+> `"Heruntergeladen — eine Zustellung ist damit nicht belegt"`
+> → « Téléchargé : rien ne prouve une remise »
 
-**Pourquoi une entrée était bel et bien nécessaire.** Sans elle, la pastille ne
-serait pas « sans couleur » : elle serait **slate**, par le repli
-`DIM_FARBE[lage] || "slate"`. Et slate, dans cet écran, **veut dire** quelque
-chose — le bloc de commentaire du fichier le dit en toutes lettres : « slate
-pour ce qui n'a pas été mesuré, et surtout pas vert ». Un téléchargement **est**
-mesuré, avec sa date et son auteur. Le peindre en slate serait une affirmation
-fausse, pas une absence.
+**Verdict : elle reçoit `blue`.** Commit *« Die Pastille von heruntergeladen:
+blau, wie ihre drei Nachbarinnen »*, précisé par *« Die Klausel entscheidet,
+nicht die Analogie »* ; banc
+`src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (13 mesures).
 
-**Pourquoi `blue`, et pas une couleur distincte.** La couleur de cette pastille
-ne dit pas **quel** pas a eu lieu — la phrase de `DIMENSION_SATZ` le dit déjà —
-elle dit la **classe** : amber, quelque chose est dû ; green, c'est fait ; red,
-c'est refusé ; slate, on ne sait pas ; blue, un pas de distribution est
-**observé**. `app_gesendet`, `app_geoeffnet` et `teilen_angefragt` partagent
-blue pour cette raison exacte, et un téléchargement est de cette famille — la
-maison le disait **déjà** en le rendant comme `app_gesendet` (`vertrauen.js`
-l.973-974, avec `weg: HERUNTERLADEN` dans ses détails). Deux conséquences :
+### Une entrée était bel et bien nécessaire
 
-* une cinquième teinte ferait croire à une **classe de plus** qui n'existe pas ;
-* l'**amber** rendrait un téléchargement plus alarmant qu'un envoi non ouvert,
-  ce qui est à l'envers — `zu_senden` (rien n'est parti) est la seule situation
-  **due** de cette dimension, et c'est elle qui porte l'amber.
+Sans elle la pastille ne serait pas *sans* couleur : elle serait **slate**, par
+le repli `DIM_FARBE[lage] || "slate"`. Et slate, dans cet écran, **veut dire**
+quelque chose — la table le pose elle-même (`nicht_gemessen: "slate"`) et le
+bloc de commentaire du fichier l'écrit en toutes lettres : « slate pour ce qui
+n'a pas été mesuré, et surtout pas vert ». Un téléchargement **est** mesuré,
+avec sa date et son auteur.
 
-La couleur ne change donc **rien** à ce qu'un lecteur voyait : elle le conserve
-au moment où la situation gagne son nom propre.
+Donc la formule de L05 — « sans couleur propre il tombe sur celle par défaut,
+pas faux, juste terne » — **ne tient pas sur cet écran** : le défaut n'y est pas
+neutre, il **affirme** « nicht gemessen ». Ce n'est pas terne, c'est faux. C'est
+la vraie raison de l'entrée, et elle est plus forte que l'argument esthétique.
 
-**Le banc tient l'invariant, pas la clef.** Il lit le catalogue **à
-l'exécution** (`DIMENSION_LAGEN` importé de `vertrauen.js`) et vérifie
-qu'**aucune** situation du vocabulaire fermé ne tombe dans le repli. Il rougira
-à la prochaine situation ajoutée sans sa couleur, par n'importe quel lot.
+### Ce qui tranche la couleur : la clause, pas une analogie
 
-**Les deux états mesurés**, puisque la demande est conditionnelle :
+La seconde moitié de la phrase de L05 est, **mot pour mot**, celle d'une
+situation qui existe déjà :
 
-| état de `vertrauen.js` | couleur présente | banc |
+| situation | phrase | couleur |
 |---|---|---|
-| aujourd'hui (`heruntergeladen` pas encore dans le catalogue) | oui | **8/8 vert** |
-| `heruntergeladen` posé dans `DIMENSION_LAGEN.umlauf` (simulé localement, puis **annulé**) | oui | **8/8 vert** |
-| idem, **sans** la couleur | non | **4 rouges**, dont `[ 'umlauf.heruntergeladen' ] ≠ []` |
+| `umlauf.teilen_angefragt` | « Teilen angefragt **— eine Zustellung ist damit nicht belegt** » | **blue** |
+| `umlauf.heruntergeladen` (L05) | « Heruntergeladen **— eine Zustellung ist damit nicht belegt** » | **blue** |
 
-`src/lib/dokument/vertrauen.js` **n'est pas touché** par ce lot : la simulation
-a été faite en local et le fichier remis à son état d'avant.
+`teilen_angefragt` est la **seule** autre situation de tout le vocabulaire
+fermé à porter cette réserve — vérifié par balayage de `vertrauen.js`. La maison
+a donc **déjà répondu** à la question posée (« de quelle couleur est un pas de
+distribution qui ne prouve pas la remise ? ») et elle a répondu **blue**.
+Peindre celui-ci en amber tandis que sa jumelle de clause reste blue ferait
+contredire à l'écran non pas son texte, mais **lui-même** : deux réserves
+identiques dans deux classes différentes.
 
-`DIM_FARBE` est désormais exporté, avec l'idiome documenté de la maison
+**Le risque que L05 nomme est réel, et c'est `green` — pas `blue`.** Green est
+la classe de l'abouti (`freigegeben`, `papier_geprueft`,
+`vollstaendig_erhalten`, `angenommen`) : c'est elle qui ferait mentir la
+pastille là où la phrase est honnête, et c'est précisément celle qu'on ne prend
+pas. Blue n'est jamais la couleur d'un état achevé dans cette table — même
+`digital_erfasst` est blue alors que sa dimension garde `papier_geprueft` comme
+état final. Une cinquième teinte, elle, ferait croire à une classe de plus qui
+n'existe pas.
+
+### Et la réserve n'est pas perdue : elle est dite ailleurs, en toutes lettres
+
+L'obligation ne vit pas dans la pastille. `naechsteAktion` (`vertrauen.js`
+l.1129) décide l'envoi sur la **marque de distribution** (`D.verteilt`), jamais
+sur le journal de circulation — et un téléchargement n'écrit qu'au journal. Un
+document seulement téléchargé garde donc **« An die zuständige Person senden »**
+comme prochaine action, à l'écran, en clair. **Mesuré** par le banc.
+
+La pastille rapporte ce qui est **observé** ; la ligne d'action dit ce qui est
+**dû**. Les peindre tous deux dans la pastille serait dire deux fois la même
+chose, et la seconde fois de travers.
+
+### Les cinq états mesurés
+
+| `vertrauen.js` | couleur | banc |
+|---|---|---|
+| branche d'aujourd'hui (catalogue encore sans la situation) | `blue` | **13/13 vert** |
+| **livraison L05 simulée** (les trois lignes : catalogue, phrase, `dim("umlauf", "heruntergeladen", …)`) | `blue` | **13/13 vert** |
+| idem, couleur **absente** | — | **rouge**, dont `[ 'umlauf.heruntergeladen' ] ≠ []` |
+| idem, couleur **`green`** | `green` | **rouge** — « aucune situation à réserve ne porte le vert de l'abouti » |
+| idem, couleur **`amber`** | `amber` | **rouge** — « les situations qui portent la réserve partagent UNE classe » |
+
+Sous la livraison L05 simulée, les suites de la maison restent entières :
+**`src/lib/dokument` + `src/modules/dateien` = 706/706**. C'est une information
+pour L05 : ses deux lignes ne cassent rien de ce côté.
+
+`src/lib/dokument/vertrauen.js` **n'est pas touché** par ce lot : les
+simulations ont été faites en local et le fichier remis à son état d'avant à
+chaque fois (`git status` vérifié).
+
+### Notes
+
+`DIM_FARBE` est exporté avec l'idiome documenté de la maison
 (`eslint-disable-next-line react-refresh/only-export-components` **et son
 motif**, comme `betragAus` dans `BaustellenPostfach.jsx`) : le banc confronte la
 vraie table au vrai catalogue, au lieu de lire du texte source. La table **reste
 dans l'écran** — le fichier pose en doctrine que la couleur est « un fait
 d'affichage, qu'un lecteur sans écran n'a pas à connaître », et la déplacer dans
 `logic.js` l'aurait rendue lisible par les lecteurs sans écran.
+
+Le banc tient l'**invariant**, pas la clef : il lit `DIMENSION_LAGEN` et
+`DIMENSION_SATZ` **à l'exécution**, donc il rougira à la prochaine situation
+ajoutée sans sa couleur, et à la prochaine phrase portant la réserve dans une
+autre classe — par n'importe quel lot.
 
 ### Le piège d'alternance signalé par L05 — vérifié, il ne mord pas ici
 
