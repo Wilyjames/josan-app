@@ -52,9 +52,9 @@ export function useDatencenterLesung({ weeks = [], quellen = null, einst = null,
   // ------------------------------------------------------------
   const [tagSchluessel, setTagSchluessel] = useState(() => berlinTag(new Date()));
   useEffect(() => {
-    const prüfen = () => setTagSchluessel((alt) => { const neu = berlinTag(new Date()); return neu === alt ? alt : neu; });
-    prüfen();
-    const t = setInterval(prüfen, 60000);
+    const tagPruefen = () => setTagSchluessel((alt) => { const neu = berlinTag(new Date()); return neu === alt ? alt : neu; });
+    tagPruefen();
+    const t = setInterval(tagPruefen, 60000);
     return () => clearInterval(t);
   }, []);
   // L'instant que le moteur reçoit : MIDI du jour de Berlin, dans le fuseau du

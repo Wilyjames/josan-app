@@ -451,6 +451,46 @@ employées par `.test()` : elles rendent un **booléen**, sans capture ni
 troncature, donc l'ordre des membres n'y change rien. Aucun numéro de pièce
 n'est analysé dans ce lot.
 
+## Relecture de mon propre diff, après la clôture
+
+Trois trouvailles, dont deux corrigées et une routée. Aucune ne vient du
+rapport d'audit : ce sont des défauts **de mon propre travail de ce lot**, ou
+des pièges adjacents que la relecture a mis au jour.
+
+**① `prüfen` était le seul identifiant à umlaut du dépôt entier.**
+`lesungHook.js` l.55, écrit par moi pour S104-5. Balayage de `src/modules` et
+`src/lib` : **zéro** autre identifiant portant `äöüÄÖÜß`, sur ~312k lignes — la
+maison translittère partout (`pruefTage`, `pruefNotiz`, `DokumentPruefung`).
+ESLint ne l'attrape pas, mais ce dépôt a beaucoup de bancs qui lisent le TEXTE
+des sources, et un identifiant non-ASCII est exactement ce qui leur échappe ou
+les casse. Renommé `tagPruefen`. *(Le seul umlaut restant,
+`const stände` dans `agenten-phase2-lohn-entscheidung-28…test.js`, est un banc
+préexistant de la maison : hors de ce lot, je n'y touche pas.)*
+
+**② Mon lecteur de seuils laissait passer un négatif.**
+`_gemeinsam.js#schwelle`, écrit par moi pour S112-7. L'autorité est
+`regeln.js#schwellen`, qui ne garde un réglage que s'il est
+`Number.isFinite(v) && v >= 0`, et `schwellenFehler` refuse les négatifs à
+l'écriture. Mon lecteur rendait `-5` tel quel. L'ancien `Number(x) || 7` aussi
+— donc **faute héritée, pas régression** — mais je suis désormais le lecteur
+unique des dix-huit sites, et un seuil négatif n'est pas un réglage : `tageZwischen
+> -5` est vrai tout le temps, donc l'Auffälligkeit se lèverait chaque jour, sur
+chaque objet, sans que personne l'ait demandé. Corrigé, et le banc confronte
+maintenant mon lecteur à l'autorité sur quatorze valeurs : **zéro désaccord**.
+
+**③ À router — `regeln.js#schwellen` coerce `""` et `null` en zéro.**
+`Number("") === 0`, fini et `>= 0` : la fonction les garde donc comme un
+**zéro délibéré** (« alerte dès le jour même ») au lieu de retomber sur le
+standard. Ce n'est **pas** atteignable par la porte d'écriture —
+`regelnSpeichern` fait `if (v == null || v === "") delete n[k]` avant d'écrire,
+donc le magasin ne contient jamais `""` — mais la garde est fausse en principe,
+et un futur appelant qui tendra un formulaire brut à `schwellen()` y tombera.
+Mon lecteur, lui, retombe sur le standard pour ces deux valeurs, ce qui est la
+lecture sûre. **Non corrigé à dessein** : ce n'est aucun des 77, le lot est
+clos et poussé, et élargir le diff dans la fenêtre de fusion de la
+coordinatrice pour un piège inatteignable serait mal payé. La ligne à changer
+est `regeln.js`:42.
+
 ## Notes de méthode
 
 * **Le texte a été vérifié avant chaque modification.** Quand la ligne citée ne
