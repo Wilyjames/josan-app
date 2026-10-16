@@ -104,8 +104,22 @@ Lances sous `TZ=Europe/Berlin` :
 `npx vitest run src/lib/__tests__ src/lib/dokument src/lib/smart src/modules/smart
 src/modules/material --maxWorkers=1` → **391 fichiers, 5525 essais, 1 rouge** : la ligne
 nommee au paragraphe « A router » n°1, et elle seule. (Tout le perimetre etendu est dedans.)
-Puis les **113 fichiers de banc qui importent un des modules touches**, hors de ce qui precede.
+Puis les **113 fichiers de banc qui importent un des modules touches**, hors de ce qui precede
+(`grep -rl` sur `dokument/(leser|suche)`, `smart/dossierBestand`, `material/logic`, `lib/dates`)
+→ **2 167 essais, 1 rouge**, et ce rouge est celui du n°13 : `agenten-bauB-app-material-
+monatsschloss-und-rollen` C6. **RE-VERIFIE APRES L'ADOPTION, et pas de mon fait** : en
+remettant `src/modules/material/logic.js` a son etat de base et en relancant ce seul banc, il
+est TOUJOURS rouge (1 echec sur 23). L'adoption ne l'a ni cause ni aggrave.
 Les trois bancs de fuseau sont aussi verts sous `TZ=UTC` et `TZ=America/Los_Angeles`.
+
+**Un artefact a surveiller a la fusion, et qui n'est pas une correction :**
+`docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json` est REECRIT par le
+passage de la suite — ce sont des millisecondes de banc, donc les mesures de MA machine. Je
+l'ai remis a son etat d'origine (`git checkout --`) et il n'est dans aucun de mes commits :
+pousser des chronos de conteneur dans la campagne serait au mieux du bruit, au pire un plafond
+de banc deplace sans que personne l'ait demande. `docs/AUTOPILOT/VT10F/WELT-DUMP.json` fait
+pareil et a ete remis de meme. **Les seize lots vont tous les reecrire : a verifier avant de
+fusionner.**
 `npx eslint` sur mes fichiers → zero. Les 23 problemes de la base vivent hors du perimetre
 (dont un dans `src/lib/dokument/__tests__/`, sous-dossier de L05/L14).
 
