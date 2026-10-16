@@ -110,7 +110,7 @@ describe("R11 · A2 — une unite numerotee suivie de bout en bout", () => {
     });
     expect(artikelStand(artikel(), bew()).draussen,
       "une Ruckgabe en PRUFUNG ne bouge pas encore le comptoir").toBe(1);
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Lager" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Lager" });
 
     const nach2 = artikelStand(artikel(), bew());
     expect(nach2.draussen, "l'unite est rentree : plus rien dehors").toBe(0);

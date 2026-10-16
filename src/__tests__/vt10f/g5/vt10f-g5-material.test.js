@@ -80,7 +80,7 @@ describe("③ Material · Ausgabe/Rückgabe — le stock suit le mouvement, au V
       fotoId: "vt10f-g5-foto-rueckgabe", fotoName: "rueckgabe.jpg",
     }));
     expect(rg.id).toBeTruthy();
-    const decided = await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({
+    const decided = await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: rg.id, status: "akzeptiert", wer: AKTEURE.material.name, notiz: "geprüft",
     }));
     expect(decided.status).toBe("akzeptiert");

@@ -118,7 +118,7 @@ describe("B) Material : sortie, remise au MA, demande de retour", () => {
       artikelId: art.id, baustelle: "Speyer Bf", menge: 1, maId: MA.id, maName: MA.name,
       fotoId: "foto-2",
     });
-    await materialRepository.rueckgabeEntscheiden({
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: r.id, status: "akzeptiert", wer: "Materialwirtschaft", notiz: "im Lager verbucht",
     });
     const n = await fuerMa();

@@ -636,7 +636,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     const notiz = status === "abgelehnt" ? grund : "";
     setBusyId(r.id);
     try {
-      await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz });
+      await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz, rolle: drole });
       toast && toast(status === "akzeptiert" ? tt("Rückgabe freigegeben — Bestand aktualisiert") : tt("Rückgabe abgelehnt"));
       setAblOffen(null); setAblGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -659,7 +659,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     if (!a || !a.ok || !clean(a.text)) return;
     setBusyId(r.id);
     try {
-      await mat.rueckgabeNeuEntscheiden({ id: r.id, status, wer, grund: a.text });
+      await mat.rueckgabeNeuEntscheiden({ id: r.id, status, wer, grund: a.text, rolle: drole });
       toast && toast(status === "akzeptiert"
         ? tt("Rückgabe freigegeben — Bestand aktualisiert")
         : tt("Freigabe zurückgenommen — das Material bleibt zugeordnet"));

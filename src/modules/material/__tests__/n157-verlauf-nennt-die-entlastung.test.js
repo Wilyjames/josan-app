@@ -167,7 +167,7 @@ describe("n°157 · KETTE — du geste de la Disposition jusqu'à l'écran du MA
     expect(meinVerlauf(S.bewegungen, [], { maName: "Timon" })).toHaveLength(1);
 
     // la Disposition annule — ni `wer` ni `empfaenger` ne le nomment
-    await materialRepository.ausgabeStornieren(aus.id, "disponent@josan", "Ausgabe irrtümlich erfasst");
+    await materialRepository.ausgabeStornieren(aus.id, "disponent@josan", "Ausgabe irrtümlich erfasst", { rolle: "material" });
     S = JSON.parse(JSON.stringify(await materialRepository.uebersicht()));
     const rueck = S.bewegungen.find((b) => b.typ === "rueckgabe" && b.stornoVon === aus.id);
     expect(rueck, "le storno n'a écrit aucune compensation").toBeTruthy();

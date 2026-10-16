@@ -177,7 +177,7 @@ describe("C) matériel : sortie, unité QR, retour contrôlé", () => {
     const r = await materialRepository.rueckgabeEinreichen({
       artikelId: art.id, baustelle: "Speyer Bf", menge: 2, maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material" });
     const u = await materialRepository.uebersicht();
     const typen = u.bewegungen.filter((b) => b.artikelId === art.id).map((b) => b.typ);
     expect(typen).toContain("ausgabe");
@@ -204,8 +204,8 @@ describe("C) matériel : sortie, unité QR, retour contrôlé", () => {
     const r = await materialRepository.rueckgabeEinreichen({
       artikelId: art.id, baustelle: "Speyer Bf", menge: 1, maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material" });
-    const zweite = await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material" });
+    const zweite = await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material" });
     const u = await materialRepository.uebersicht();
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe"),
       "eine zweite Freigabe darf keine zweite Rückbuchung erzeugen").toHaveLength(1);

@@ -1636,16 +1636,15 @@ const kv = {
     // ecriture sans chemin de retour : exactement ce que la clause 232
     // interdit. Le mois se lit a Berlin (R1-12).
     //
-    // LE DROIT, lui, N'EST PAS POSE ICI, et ce n'est pas un oubli : la porte
-    // prend bien `{ rolle, schreibRechte }` et l'ecran les lui donne
-    // desormais, mais `materialRechtFehler` y refuserait les QUATORZE appels
-    // sans role que portent des bancs HORS du perimetre de ce lot
-    // (src/__tests__/szenario200.03-tag, szenario.27b-P09-material,
-    // szenario.27b-P15-grenzen, src/lib/__tests__/n304-…). Le dernier pas est
-    // ecrit dans RAPPORT-L06.md pour que la coordination le route : poser
-    // `materialRechtFehler(rolle, schreibRechte)` ici ET donner un role a ces
-    // quatorze appels, dans le meme pas.
-    void rolle; void schreibRechte;
+    //
+    // LE DROIT. Poser un storno RAMENE de la marchandise au Lager et change la
+    // valeur du stock : la porte demande la meme autorite que les quatre
+    // portes de l'argent. La ligne etait d'abord restee dehors parce qu'elle
+    // aurait refuse les SEIZE appels sans role de bancs hors perimetre ; la
+    // coordination a etendu le perimetre a ces quatre fichiers, les seize
+    // appels portent leur role, et la garde entre ici, a sa place.
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
@@ -1760,7 +1759,15 @@ const kv = {
 
   /** Nur die Freigabe erzeugt die tatsächliche QR-Rückgabe und aktualisiert
    * damit Lager, Radar, Verlauf und Einsatzplan gleichzeitig. */
-  async rueckgabeEntscheiden({ id, status, wer, notiz }) {
+  async rueckgabeEntscheiden({ id, status, wer, notiz, rolle, schreibRechte }) {
+    // BUGS-947 · S177-1 — LE DROIT. Freigeber une Rückgabe ECRIT un mouvement
+    // de stock ET DECHARGE un homme de ce qu'il portait : c'est, des deux
+    // cotes, une ecriture de valeur. Elle demande donc la meme autorite que
+    // les quatre portes de l'argent. (La ligne attendait que les appels des
+    // bancs hors perimetre recoivent un role ; la coordination a etendu le
+    // perimetre, les 21 appels le portent, la garde entre.)
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.rueckgaben.find((r) => r.id === id);
@@ -1770,14 +1777,6 @@ const kv = {
     // mouvement de stock, donc de la valeur : c'est exactement ce que les
     // quatre portes de l'ARGENT refusent dans un mois deja paye. Le mois est
     // celui de la SOUMISSION (la date du geste de l'homme), lu a Berlin.
-    //
-    // LE DROIT n'est PAS pose ici, et ce n'est pas un oubli :
-    // `materialRechtFehler` y refuserait les appels sans role portes par DOUZE
-    // fichiers de bancs HORS du perimetre de ce lot (src/__tests__/szenario.08,
-    // .14, .15, .27b-P09, audit.workflows, audit.chat-checkin-material,
-    // n158-kein-akt-ohne-spur, agenten-spur-stille-schreibungen, vt10f/g5 x2,
-    // et les deux mondes vt10f/vt2609). Le dernier pas est ecrit dans
-    // RAPPORT-L06.md pour que la coordination le route.
     await monatSperrePruefen(alt.createdAt || alt.ts, "Rückgabe entscheiden");
     const ts = new Date().toISOString();
     const pruefer = clean(wer) || null;
@@ -1889,7 +1888,15 @@ const kv = {
    *  Motif Pflicht (§ règle du 04.09), Verlauf avant → après, cloche au
    *  Mitarbeiter dont la charge change.
    *  ============================================================ */
-  async rueckgabeNeuEntscheiden({ id, status, wer, grund }) {
+  async rueckgabeNeuEntscheiden({ id, status, wer, grund, rolle, schreibRechte }) {
+    // BUGS-947 · S177-2 — LE DROIT, et ici je corrige une erreur de mon
+    // propre routage : j'avais annonce cette porte comme bloquee par les
+    // memes appels que `rueckgabeEntscheiden`. Elle ne l'etait pas. Elle n'a
+    // AUCUN appelant hors du perimetre de ce lot — la garde pouvait entrer
+    // des le premier pas. Deux portes voisines ne partagent pas forcement
+    // leurs appelants : on compte chacune.
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.rueckgaben.find((r) => r.id === id);
@@ -1903,8 +1910,7 @@ const kv = {
     if (alt.status === status) return alt; // idempotent — pas de trace pour un non-geste
     // BUGS-947 · S177-2 — LE MOIS CLOS. Reviser une decision de Rueckgabe
     // AJOUTE ou RETIRE un mouvement de stock, donc de la valeur. Le mois est
-    // celui de la decision qu'on dement, lu a Berlin. (Le DROIT suit le meme
-    // routage que `rueckgabeEntscheiden` : voir son commentaire et le rapport.)
+    // celui de la decision qu'on dement, lu a Berlin.
     await monatSperrePruefen(alt.pruefTs || alt.createdAt || alt.ts, "Rückgabe neu entscheiden");
     // Le motif est Pflicht — même phrase, même autorité que `fehlschlagAufheben`.
     if (!clean(grund)) throw new Error("Der Grund der Aufhebung ist Pflicht");

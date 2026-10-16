@@ -233,7 +233,7 @@ describe("Szenario 14B — entre Dispo : le chantier qui traverse six bureaux", 
       artikelId: art.id, baustelle: "Speyer Bf", menge: 2,
       maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: rueck.id, status: "akzeptiert", wer: "Material" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: rueck.id, status: "akzeptiert", wer: "Material" });
 
     // ④ LN-MANAGEMENT : le LN arrive, il l'accepte, puis affecte la facture
     await lnRepository.einreichen({

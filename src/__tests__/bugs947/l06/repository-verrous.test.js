@@ -126,7 +126,7 @@ describe("S176-8 · ausgabeStornieren refuse un mois clos", () => {
     expect(vor.draussen).toBe(4);
 
     vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(true);
-    await expect(materialRepository.ausgabeStornieren(bId, LAGER, "Falsch gebucht"))
+    await expect(materialRepository.ausgabeStornieren(bId, LAGER, "Falsch gebucht", { rolle: "material" }))
       .rejects.toThrow(/ist geschlossen/);
 
     const nach = await lage(artId);
@@ -138,7 +138,7 @@ describe("S176-8 · ausgabeStornieren refuse un mois clos", () => {
   it("…et un storno pose dans un mois clos ne pourrait plus etre leve : le refus ferme la boucle", async () => {
     const { bId } = await ausgabe();
     // Mois OUVERT : le storno passe.
-    await materialRepository.ausgabeStornieren(bId, LAGER, "Falsch gebucht");
+    await materialRepository.ausgabeStornieren(bId, LAGER, "Falsch gebucht", { rolle: "material" });
     // Le mois se ferme ENSUITE : la levee refuse, comme elle l'a toujours fait.
     vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(true);
     await expect(materialRepository.stornoAufheben(bId, "Irrtum", LAGER, ROLLE))
@@ -147,7 +147,7 @@ describe("S176-8 · ausgabeStornieren refuse un mois clos", () => {
 
   it("mois ouvert : le storno passe et rend la marchandise", async () => {
     const { artId, bId } = await ausgabe();
-    await materialRepository.ausgabeStornieren(bId, LAGER, "Falsch gebucht");
+    await materialRepository.ausgabeStornieren(bId, LAGER, "Falsch gebucht", { rolle: "material" });
     const nach = await lage(artId);
     expect(nach.draussen).toBe(0);
     expect(nach.imLager).toBe(20);
@@ -185,7 +185,7 @@ describe("S177-1 · le verrou anti-double-retour pese AUSSI l'homme", () => {
     // La feuille perimee est maintenant decidee. Le TOTAL du chantier (6) la
     // laisserait passer — et c'est la marchandise de JONAS. Le solde de MAREK
     // (0) la refuse.
-    await expect(materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: LAGER }))
+    await expect(materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: LAGER }))
       .rejects.toThrow(/bereits zurückgebucht/);
 
     const nach = await lage(artId);
@@ -198,7 +198,7 @@ describe("S177-1 · le verrou anti-double-retour pese AUSSI l'homme", () => {
     const r = await materialRepository.rueckgabeEinreichen({ artikelId: artId, baustelle: BAU,
       menge: 6, maId: "ma-jonas", maName: "Jonas", fotoId: "f3", fotoName: "c.jpg",
       zustand: "einsatzbereit" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: LAGER });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: LAGER });
     const nach = await lage(artId);
     expect(nach.draussen, "il ne reste que les 4 de Marek").toBe(4);
   });
@@ -210,7 +210,7 @@ describe("S177-1 · le verrou anti-double-retour pese AUSSI l'homme", () => {
       zustand: "einsatzbereit" });
     const vor = await lage(artId);
     vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(true);
-    await expect(materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: LAGER }))
+    await expect(materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: LAGER }))
       .rejects.toThrow(/ist geschlossen/);
     expect((await lage(artId)).draussen).toBe(vor.draussen);
   });
@@ -226,7 +226,7 @@ describe("S177-2 · rueckgabeNeuEntscheiden tient sa promesse « REFUSE s'il a b
     const r = await materialRepository.rueckgabeEinreichen({ artikelId: art.id, baustelle: BAU,
       menge: 4, maId: "ma-marek", maName: "Marek", fotoId: "f1", fotoName: "a.jpg",
       zustand: "einsatzbereit" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: LAGER });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: LAGER });
     return { artId: art.id, rId: r.id };
   }
 
@@ -241,7 +241,7 @@ describe("S177-2 · rueckgabeNeuEntscheiden tient sa promesse « REFUSE s'il a b
 
     // Les 4 pieces que ce retour a fait rentrer ne sont PLUS au Lager : les
     // retirer fabriquerait du stock manquant.
-    await expect(materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "abgelehnt",
+    await expect(materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: LAGER, grund: "Foto war unscharf" })).rejects.toThrow(/nicht im Lager verfügbar/);
 
     const nach = await lage(artId);
@@ -251,7 +251,7 @@ describe("S177-2 · rueckgabeNeuEntscheiden tient sa promesse « REFUSE s'il a b
 
   it("le dementi LEGITIME passe encore, et la marchandise repart dehors", async () => {
     const { artId, rId } = await freigegebeneRueckgabe();
-    await materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "abgelehnt",
+    await materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: LAGER, grund: "Foto war unscharf" });
     const nach = await lage(artId);
     expect(nach.draussen, "les 4 sont de nouveau chez l'homme").toBe(4);
@@ -262,7 +262,7 @@ describe("S177-2 · rueckgabeNeuEntscheiden tient sa promesse « REFUSE s'il a b
     const { artId, rId } = await freigegebeneRueckgabe();
     const vor = await lage(artId);
     vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(true);
-    await expect(materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "abgelehnt",
+    await expect(materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: LAGER, grund: "Foto war unscharf" })).rejects.toThrow(/ist geschlossen/);
     expect((await lage(artId)).imLager).toBe(vor.imLager);
   });

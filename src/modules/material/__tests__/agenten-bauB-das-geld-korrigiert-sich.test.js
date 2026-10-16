@@ -177,7 +177,7 @@ describe("B · ② la réception signée n'est plus irréversible", () => {
 describe("B · ③ le Storno se lève — sans fabriquer de stock", () => {
   async function stornierteAusgabe() {
     const { artId, bId } = await ausgabeVonVier();
-    await materialRepository.ausgabeStornieren(bId, CHEF, "falsche Baustelle");
+    await materialRepository.ausgabeStornieren(bId, CHEF, "falsche Baustelle", { rolle: "material" });
     return { artId, bId };
   }
 

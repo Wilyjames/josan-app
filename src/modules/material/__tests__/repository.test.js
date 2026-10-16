@@ -61,8 +61,8 @@ describe("Rückgabe mit Foto und Prüfung", () => {
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe")).toHaveLength(0);
     expect(meinMaterial(u.inventar, u.bewegungen, "Dorian Hellmann")[0].menge).toBe(1);
 
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material Manager" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material Manager" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material Manager" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material Manager" });
     u = await materialRepository.uebersicht();
     expect(u.bewegungen.filter((b) => b.rueckgabeId === r.id)).toHaveLength(1);
     expect(u.bewegungen.find((b) => b.rueckgabeId === r.id)).toMatchObject({zustand:"beschaedigt",notiz:"Kabel prüfen",
@@ -216,13 +216,13 @@ describe("Storno d'une Ausgabe — retour au stock, l'écriture RESTE", () => {
   it("annule avec motif : le Lager récupère, l'origine est marquée storniert", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Lampe", kategorie: "signalmittel", bestand: 5 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Anna" });
-    const r = await materialRepository.ausgabeStornieren(aus.id, "Material-Manager", "Falsch gebucht");
+    const r = await materialRepository.ausgabeStornieren(aus.id, "Material-Manager", "Falsch gebucht", { rolle: "material" });
     expect(r.storniert.storniert, "① l'écriture d'origine reste, marquée").toBe(true);
     expect(r.rueck.menge, "② tout revient").toBe(3);
     const S = await materialRepository.uebersicht();
     expect(artikelStand(S.inventar[0], S.bewegungen).imLager, "③ le Lager est rétabli").toBe(5);
     expect(S.bewegungen.find((b) => b.id === aus.id), "④ rien n'est effacé").toBeTruthy();
-    await expect(materialRepository.ausgabeStornieren(aus.id, "M", "encore")).resolves.toBeTruthy(); // idempotent
+    await expect(materialRepository.ausgabeStornieren(aus.id, "M", "encore", { rolle: "material" })).resolves.toBeTruthy(); // idempotent
     const v = await verlaufListe("material");
     expect(v.some((x) => x.aktion === "ausgabe_storniert" && x.grund === "Falsch gebucht")).toBe(true);
   });
@@ -230,7 +230,7 @@ describe("Storno d'une Ausgabe — retour au stock, l'écriture RESTE", () => {
   it("sans motif : refusé — un storno muet ne se défend pas devant un contrôleur", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Y", kategorie: "werkzeug", bestand: 2 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 1, wer: "L", empfaenger: "Anna" });
-    await expect(materialRepository.ausgabeStornieren(aus.id, "M")).rejects.toThrow(/Pflicht/);
+    await expect(materialRepository.ausgabeStornieren(aus.id, "M", undefined, { rolle: "material" })).rejects.toThrow(/Pflicht/);
   });
 });
 

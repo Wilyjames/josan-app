@@ -156,8 +156,8 @@ describe("15A — le doublon : réseau capricieux, bouton cliqué deux fois", ()
       artikelId: art.id, baustelle: "Speyer Bf", menge: 2,
       maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "M" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "M" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "M" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "M" });
     const mat = await materialRepository.uebersicht();
     expect(mat.bewegungen.filter((b) => b.artikelId === art.id && b.typ === "rueckgabe"),
       "⑦ une seule reprise").toHaveLength(1);
