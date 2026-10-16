@@ -1034,102 +1034,6 @@ const gruen = (beleg, wo) => (wo
 const rot = (code) => ({ stand: "rot", grund: code });
 const ohne = (code) => ({ stand: "ohne", grund: code });
 
-/**
- *  LE REJEU QUI REND LA PIECE DEJA ECRITE — la forme (a), tranchee par
- *  Wilfrid le 15.10.2026, que `kennungStabil` ne voyait PAS.
- *
- *  CE QUI A ETE MESURE (16.10, constat de L11 porte par la coordination).
- *  `anschlaegeRepository.erstellen` porte la garde entiere : une clef frappee
- *  par l'APPELANT (`clientRequestId`), posee sur la piece ecrite, retrouvee au
- *  rejeu, et l'annonce deja ecrite rendue sans second effet. Son IDEMPOTENCE
- *  etait pourtant `ohne` (I0), parce que `kennungStabil` n'accepte l'adresse
- *  que sous la forme `\.id\s*===` : le point doit toucher `id`. La garde
- *  compare `x.clientRequestId === ruf`, et AUCUNE des sept alternatives ne
- *  mord. Un faux `ohne` — et il coutait un rouge ailleurs : la fenetre avait
- *  RETIRE IDEMPOTENCE d'un geste des revendications v3 en suivant ce verdict.
- *
- *  POURQUOI CE N'EST PAS UNE ALTERNATIVE DE PLUS DANS LE MOTIF. Elargir a
- *  `\.\w*Id\s*===` paraissait suffire. Mesure avant d'elargir : 22 portes
- *  non-vertes comparent un champ `.<x>Id ===`, et DIX-NEUF d'entre elles
- *  comparent un FILTRE — `x.maId === maId` veut dire « trouve la ligne de cet
- *  homme », puis la porte la MODIFIE et l'ecrit. J'aurais fabrique dix-neuf
- *  faux verts pour recuperer un vrai : exactement la faute que le durcissement
- *  de ce matin (`kennungStabil`, JOSAN-V2-004) venait de fermer, prise par
- *  l'autre bout. Un nom de champ ne dit pas si un rejeu empile.
- *
- *  CE QUI EST MESURE ICI, DONC : un COMPORTEMENT, en cinq conditions, toutes
- *  sur les lignes PROPRES de la porte.
- *    ① la comparaison est une RECHERCHE DANS LE MAGASIN (`.find`, `.some`,
- *       `.findIndex`, `.findLast`) — pas une egalite quelconque ;
- *    ② la clef est POSEE SUR LA PIECE ECRITE, par cle d'objet (`clef: ruf`)
- *       ou par affectation (`ein.clef = ruf`) : une clef cherchee mais jamais
- *       ecrite ne retrouvera jamais rien, et ne garde donc rien ;
- *    ③ la valeur comparee VIENT DE L'APPEL — un parametre de la porte, ou une
- *       variable tiree d'un parametre (`const ruf = clean(clientRequestId)`) ;
- *    ④ la trouvaille est NOMMEE et la porte SORT avant toute ecriture ; la
- *       branche NEGATIVE (`if (!alt) return refus`) est une precondition et
- *       ne compte pas (`dokumentregisterRepository.ficheZuruecknehmen`) ;
- *    ⑤ LA PIECE REVIENT ENTIERE, PAS EN MORCEAUX. C'est le mot de la maison
- *       pour cette forme : « une clef deja vue rend la ligne deja ecrite,
- *       SANS ERREUR RENDUE A L'APPELANT et sans second effet ». `return schon`
- *       et `{ eintrag: schon }` rendent la piece ; `refus("...schon...",
- *       { am: schon.am })` n'en rend que des bouts et refuse l'appelant —
- *       `lnPostfachRepository.{kwSchliessen,ausnahmeSetzen}` restent donc
- *       rouges, et c'est une question de doctrine nommee dans le rapport,
- *       pas un oubli.
- *
- *  MESURE DU MOUVEMENT, sur les 672 portes : QUATRE cellules bougent, toutes
- *  vers le vert — `anschlaegeRepository.erstellen` (ohne I0), et trois rouges
- *  I2 qui etaient faux de la meme facon (`baremRepository.wechseln`,
- *  `bueroRepository.eintragen`, `lohnKlaerungRepository.anlegen`). Verts
- *  4011 -> 4015, rouges 61 -> 58, `ohne` 3320 -> 3319. Aucun vert perdu :
- *  une regle qui ne fait que VOIR PLUS ne peut pas en perdre, et le banc le
- *  verifie au lieu de le croire.
- */
-export function rufKlefWo(korpus) {
-  const ID = "[A-Za-z_$][\\w$]*";
-  const eigen = (korpus || []).filter((z) => z.seg === undefined);
-  if (!eigen.length) return null;
-  const sig = eigen.slice(0, 6).map((z) => z.code).join(" ");
-  const klammer = sig.indexOf("(");
-  const params = klammer < 0 ? [] : (sig.slice(klammer).match(new RegExp(ID, "g")) || []);
-  const alles = eigen.map((z) => z.code).join("\n");
-  // UN NOM PEUT PORTER UN `$` (`[A-Za-z_$][\w$]*`), et un `$` dans une
-  // alternative signifie « fin de ligne » : les noms entrent donc dans les
-  // motifs par `regexSicher`, comme partout ailleurs dans ce fichier.
-  const lange = params.filter((p) => p.length > 1).map(regexSicher);
-
-  for (let i = 0; i < eigen.length; i++) {
-    const m = new RegExp("\\.\\s*(" + ID + ")\\s*===\\s*(" + ID + ")").exec(eigen[i].code || "");
-    if (!m) continue;
-    const feld = regexSicher(m[1]);
-    const wert = regexSicher(m[2]);
-    const fenster = eigen.slice(Math.max(0, i - 2), i + 1).map((z) => z.code).join("\n");
-    if (!/\.\s*(?:find|findIndex|findLast|some)\s*\(/.test(fenster)) continue;         // ①
-    if (!new RegExp("\\b" + feld + "\\s*:|\\.\\s*" + feld + "\\s*=[^=]").test(alles)) continue;  // ②
-    const vonAussen = params.includes(m[2]) || params.includes(m[1])                   // ③
-      || (lange.length > 0 && new RegExp("\\b(?:const|let)\\s+" + wert + "\\s*=[^\\n]*\\b(?:"
-            + lange.join("|") + ")\\b").test(alles));
-    if (!vonAussen) continue;
-    const bindungen = fenster.match(new RegExp("\\b(?:const|let)\\s+" + ID + "\\s*=", "g")) || [];
-    if (!bindungen.length) continue;
-    const nom = regexSicher((bindungen[bindungen.length - 1].match(new RegExp(ID, "g")) || []).pop());
-    let retour = -1;
-    for (let j = i; j < Math.min(i + 4, eigen.length); j++) {                           // ④
-      const c = eigen[j].code || "";
-      if (new RegExp("\\bif\\s*\\(\\s*!\\s*" + nom + "\\b").test(c)) break;
-      if (!/\breturn\b/.test(c)) continue;
-      const nachReturn = c.slice(c.search(/\breturn\b/));                               // ⑤
-      if (new RegExp("\\b" + nom + "\\b(?!\\s*\\.)").test(nachReturn)) { retour = j; break; }
-    }
-    if (retour < 0) continue;
-    const avant = eigen.slice(0, retour).map((z) => z.code).join("\n");
-    if (IDIOM.sSet.test(avant) || IDIOM.fremdeSchreibung.test(avant)) continue;
-    return { nr: eigen[i].nr, beleg: (eigen[i].txt || "").trim().slice(0, 90) };
-  }
-  return null;
-}
-
 // ------------------------------------------------------------
 //  LES ONZE CONTRÔLES — un critère LISIBLE dans la source pour chacun.
 // ------------------------------------------------------------
@@ -1601,15 +1505,10 @@ export function kontrollenVon(tor) {
     }
     return null;
   })();
-  // LA FORME (a), QUE L'ADRESSE SEULE NE VOYAIT PAS : une clef frappee par
-  // l'appelant, dont le rejeu rend la piece deja ecrite. Voir `rufKlefWo` —
-  // un comportement en cinq conditions, et non un nom de champ de plus.
-  const rufKlefW = rufKlefWo(korpus);
   k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend)
     : (kennStabilWo ? gruen("", kennStabilWo)
-      : (rufKlefW ? gruen("", rufKlefW)
-        : (idStabilWo ? gruen("", idStabilWo)
-          : (haeuftAn ? (frischWo ? rot("I2") : rot("I1")) : ohne("I0")))));
+      : (idStabilWo ? gruen("", idStabilWo)
+        : (haeuftAn ? (frischWo ? rot("I2") : rot("I1")) : ohne("I0"))));
 
   // ⑨ AUDIT — une entrée de Verlauf.
   const spurWo = suche(korpus, IDIOM.spur);
@@ -2514,19 +2413,10 @@ export const KRITERIEN = JSON.stringify({
     //  · `korpusOhneRang` (L09) — le corpus d'une porte ne depend plus du
     //    RANG DE DECLARATION de ses fonctions d'appui, et la preuve ne
     //    s'arrete plus sur un relais. Voir le commentaire de `korpusVon`.
-    //  · `rufKlef` (constat de L11, 16.10) — l'idempotence se lit aussi dans
-    //    le REJEU QUI REND LA PIECE DEJA ECRITE : une clef frappee par
-    //    l'appelant, posee sur la piece, retrouvee au rejeu, rendue entiere
-    //    avant toute ecriture. `kennungStabil` exigeait un point colle a `id`
-    //    et manquait `x.clientRequestId === ruf`. Elargir le motif aux noms
-    //    en `...Id` aurait fabrique 19 faux verts sur des FILTRES (mesure
-    //    faite avant d'elargir) : c'est donc un comportement en cinq
-    //    conditions, voir `rufKlefWo`. Mesure : verts 4011 -> 4015, rouges
-    //    61 -> 58 (trois faux I2), `ohne` 3320 -> 3319, aucun vert perdu.
     // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
     "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
-    "korpusOhneRang", "rufKlef"],
+    "korpusOhneRang"],
 });
 
 // ------------------------------------------------------------
