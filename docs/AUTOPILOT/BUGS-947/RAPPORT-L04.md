@@ -10,9 +10,13 @@ sous-dossier de `src/lib/` n'a ete modifie (L05, L14). Aucun deploiement, aucun
 
 ## Pour la coordination — a lire avant la fusion
 
-Le canal de message entre sessions m'est refuse depuis ce conteneur (« this cloud session
-cannot message other sessions yet ») : tout ce que j'aurais repondu est donc ICI, et pas
-dans un message. Quatre points ne peuvent pas attendre la lecture du tableau :
+**Le canal : l'outil natif `SendMessage` m'est refuse depuis ce conteneur (« auth: this cloud
+session cannot message other sessions yet ») — mais le `send_message` du MCP
+claude-code-remote PASSE**, la coordinatrice cloud l'a mesure et quatre lots (L03, L08, L13,
+L15) ont parle dans le vide une nuit entiere faute de le savoir. Je reponds donc par celui-la.
+Tout ce qui suit reste ICI aussi, parce qu'un rapport se relit et qu'un message se perd.
+
+Cinq points ne peuvent pas attendre la lecture du tableau :
 
 1. **La famille des fuseaux s'est separee en deux : `isoWeek` etait reparable, `isoDay` ne
    l'est pas.** `isoWeek` (route par L05) est CORRIGEE — elle ne formate rien, elle repond a
@@ -23,13 +27,28 @@ dans un message. Quatre points ne peuvent pas attendre la lecture du tableau :
    difference entre les deux est ecrite dans `dates.js`, au-dessus de chacune, et le detail
    est au paragraphe « Routes par d'autres lots ». **Je n'attends plus de renseignement sur ce
    point : la question est tranchee, preuve au dossier.**
-2. **Les cinq gardes de la partie C que L16 a ecrites** ne vivent que sur
-   `origin/bugs947/l16-ancienne-main` : je ne peux pas y toucher. Verdict par verdict au
-   paragraphe « A router » n°10 — **deux sont a GARDER TELLES QUELLES** (`A#44` et `A#5-②`,
-   elles ont raison), trois sont a retourner.
-3. **Le defaut 5 de L16 n'etait pas « une ligne chez L04 »** : la ligne proposee aurait ete un
+2. **Les gardes de L16 : SIX a retourner, pas cinq** — ma liste datait d'avant son commit
+   `7dd7631c3`, et c'est SA mesure sur ma branche qui la corrige. Les six sont verifies un par
+   un, section « Les gardes de L16 ». **`A#42` : l'ambiguite de mon rapport n'en est pas une et
+   je la leve** — deux bancs, deux jeux de donnees ; « Dez 2026–Jan 2027 » pour `A#42`,
+   « Dez 2025–Jan 2026 » pour le banc de caracterisation de `dates.test.js`. Mesure des deux.
+   **`A#44` reste REJETE, mais j'ai re-mesure LA PROPOSITION DE L16, pas celle que j'avais
+   refusee** : lire un jour nu comme minuit A BERLIN rend bien l'instant stable sous les trois
+   fuseaux — son raisonnement est exact — mais l'etalon ⑧ epingle la VALEUR LITTERALE
+   `2026-10-12T00:00:00.000Z` et rougit **sous Berlin**. Si la fenetre veut quand meme ce
+   changement, **c'est une decision qui defait un etalon, et il faut qu'elle le dise.**
+   Verdict et mesures complets a la section. `A#5-②` : L16 a raison, c'est a RE-VISER et son
+   adresse a change ; rien de mon cote, ma moitie est posee.
+3. **Les deux questions des autres lots, rejouees, ont trouve deux defauts CHEZ MOI** — et
+   c'est le meilleur argument pour continuer a les poser. Celle de L02 (« un oubli d'etat
+   ajoute par symetrie ») : `geo.js` ecrivait le cache puis l'oubliait la ligne suivante, et
+   un 429 concurrent EFFACAIT le point qu'un autre appel venait de trouver. Celle de L08
+   (identifiant a umlaut) : zero ajoute par moi, **mais un SECOND existait dans le depot**,
+   `schreiendeFelder(relevé)` dans mon `eingabePorten.js` — donc « prüfen » n'etait pas le
+   seul. Les deux sont corriges (`48ea8f57e`), avec leurs mesures.
+4. **Le defaut 5 de L16 n'etait pas « une ligne chez L04 »** : la ligne proposee aurait ete un
    no-op silencieux. Le motif, et le banc qui le montre, au paragraphe « Routes par le lot L16 ».
-4. **Le perimetre etendu a rendu quatre defauts de plus, dont le piege de l'alternance VIVANT**
+5. **Le perimetre etendu a rendu quatre defauts de plus, dont le piege de l'alternance VIVANT**
    dans `dokument/suche.js` — « RE-0112 » se normalisait en « R-E-0112 », et la recherche de
    factures manquait son prefixe le plus courant. Tout est a la section « Perimetre etendu ».
    **Et deux choses y sont separees expres : l'adoption de `berlinInstant` ne repare rien par
@@ -53,7 +72,8 @@ dans un message. Quatre points ne peuvent pas attendre la lecture du tableau :
 | Routes par L10 (`S128-6`) | 1 | 0 | 0 |
 | Routes par L05 (`isoWeek`, `berlinInstant`) | 2 | 0 | 0 |
 | Perimetre etendu — l'adoption, et ce qu'elle a mis au jour | 4 | 0 | 0 |
-| **Total** | **86** | **12** | **0** |
+| Questions de L02 et L08, rejouees sur mon code | 2 | 0 | 0 |
+| **Total** | **88** | **12** | **0** |
 
 `berlinInstant` est maintenant **ADOPTE** : `src/modules/material/logic.js` l'importe au lieu
 de le reecrire, et ses trois lecteurs prives ont ete supprimes. La fondation est habitee.
@@ -282,6 +302,123 @@ Un banc textuel a ete **RESSERRE, PAS EFFACE** : `src/modules/material/__tests__
 ### Un bord que ma premiere ecriture avait casse, et qui est reste dans le banc
 
 `tagIso` laisse passer une chaine de la FORME d'un jour mais hors calendrier (« 2025-02-30 ») : le regard n°252 veut qu'un jour ecrit reste un jour, il ne verifie pas le calendrier. Ma premiere version de `tageZwischen` partait donc du 30 fevrier et **sautait le 1er et le 2 mars** — le socle rendait `["2025-03-02"]`, ma version `["2025-03-03","2025-02-30"]`. `berlinTagPlus(x, 0)` ramene la borne au jour reel, et le bord est de nouveau celui du socle. C'est dans le banc, nomme ③, parce qu'une regression que seul l'auteur a vue n'est pas mesuree.
+
+---
+
+## Les questions des autres lots, rejouees — et elles trouvent deux defauts chez moi
+
+**Question de L02** : « as-tu ajoute un oubli d'etat — un `setX(null)`, un `ref.current = null`,
+une remise a zero — parce qu'un endroit VOISIN le faisait ? Verifie que rien n'a ECRIT cet etat
+juste avant ton oubli, et mesure avec et sans tes lignes. Ne reponds pas de memoire : rejoue. »
+Comptage brut annonce chez moi : 12.
+
+**Rejoue, et la reponse est OUI, une fois.** Les 12 etaient du faux positif : mon perimetre est
+de la bibliotheque pure, sans un seul `useState`, `useRef` ni `.current =` — ce que `set[A-Z]`
+attrapait, c'etait `setUTCDate`, `setHours`, `sSet`, `setItem`. **Mais un endroit avait
+exactement la forme decrite, et c'etait le mien.** `geo.js` / `geocodeMitGrund` finissait par
+`GEO[key]=p;` puis, LA LIGNE SUIVANTE, `if(grund)delete GEO[key];` : elle rangeait puis
+reprenait. Et l'oubli depassait sa cible — deux appels pour la MEME adresse peuvent se croiser,
+l'un ayant franchi le retour anticipe avant que l'autre ne remplisse le cache.
+
+Rejeu : l'appel A trouve le point et le range ; l'appel B, concurrent, prend un 429, **ECRASE le
+point avec `null` puis supprime la clef**. Le point trouve etait perdu et la question suivante
+repartait sur le reseau — et un 429 arrive precisement quand il y a de la concurrence. Corrige
+(`48ea8f57e`) : on ne touche plus au cache quand une source a refuse. Le cache negatif ne bouge
+pas. Banc `S128-6.test.js` ⑧, joue ROUGE sur mon code d'avant. **La lecon de L02 vaut dans les
+deux sens : une ligne qui ecrit juste avant une ligne qui oublie merite d'etre relue meme quand
+les deux sont de la meme main.**
+
+**Question de L08** : un identifiant a umlaut (« prüfen »), « le seul du depot sur 312 000
+lignes ». **Mesure : ZERO ajoute par moi**, sur les 81 fichiers que je touche, en retirant
+commentaires, chaines, interpolations de gabarit ET litteraux regex avant de ramasser les
+identifiants. Les trois premieres touches brutes etaient du contenu de regex dans mes propres
+bancs — des motifs qui LISENT du texte allemand, pas des noms.
+
+**Mais la meme mesure en a trouve un SECOND dans le depot**, pre-existant et dans mon
+perimetre : `src/lib/eingabePorten.js`, `schreiendeFelder(relevé)` — avec son accent, et
+utilise deux fois dans le corps. Ce n'etait meme pas un choix : la fonction VOISINE de dix
+lignes s'appelle `releveLesen`, sans accent. Renomme pour s'aligner sur la voisine
+(`48ea8f57e`), apres mesure : **aucun appelant dans le depot, aucun banc ne lit ce nom**. Donc
+`prüfen` n'etait pas le seul, et la question de L08 meritait bien d'etre posee largement — ce
+que L15 demandait aussi, ses cartes derivees construisant des regex A PARTIR de noms trouves
+dans le code.
+
+---
+
+## Les gardes de L16 — SIX a retourner, pas cinq, et `A#44` re-mesure
+
+L16 n'a pas attendu mes verdicts : il a pris un worktree detache de ma branche (`30a0beed0`), y
+a copie son fichier de tests et joue sa suite — **6 rouges / 32 verts sur 38**. Sa mesure vaut
+mieux que ma liste, et elle la corrige : **mon « A ROUTER » n°10 n'en comptait que cinq parce
+qu'il datait d'avant son commit `7dd7631c3`.**
+
+### Les six, verifies un par un sur mon code
+
+| Garde | Ce que mon code rend | Verdict |
+|---|---|---|
+| `A#42 quartalLabel` | « **Dez 2026–Jan 2027** » | **A RETOURNER.** Mesure confirmee a l'instant sur le jeu de donnees de `A#42` (lundis 28.12.2026 et 04.01.2027). |
+| `A.2/LL635-643 ruheVerstoesse` | le chevauchement 06-14 / 10-18 est signale | **A RETOURNER.** Un chevauchement EST une violation, et le texte `if(gap>=0&&gap<11` n'existe plus. |
+| `A.2/LL657-659 nextShifts` | plus de Schicht en 1970 | **A RETOURNER.** Un lundi illisible ne produit plus de Schicht. |
+| `A#51 parseRegister` | une facture `bezahlt` sans brut encaisse rend **1000** au lieu de 0 | **A RETOURNER.** C'est ma correction, et je confirme l'intention : la regle testait `brutto>0` AVANT tout, donc un brut connu avec la colonne « eingegangenes brutto » vide rendait un encaisse de zero sur une facture payee. Desormais, quand `eingB` vaut 0, c'est le STATUT qui tranche — comme il le faisait deja quand le brut manquait. |
+| `A.2/L536-540-①` | « 1.234,56 » rend **1234.56** au lieu de 0 | **A RETOURNER.** Verifie a l'instant : `deZahl("1.234,56")` → `1234.56`. Le point de milliers allemand n'est plus lu comme un separateur decimal. |
+| `A.2/L249 normTel` | « +49 (0)151 2345678 » rend **491512345678** | **A RETOURNER.** Verifie a l'instant. C'est S064-7 : un numero national allemand ne commence jamais par zero, donc ce zero-la est toujours l'interurbain, et « 490151… » etait un numero qu'aucun reseau ne joint — un lien tel:/WhatsApp mort SANS erreur. |
+
+**Sur `A#42`, l'ambiguite que la coordinatrice releve dans mon rapport n'en est pas une, et je la
+leve :** ce sont deux bancs avec deux jeux de donnees. Mesure des deux, a l'instant, sur mon
+code — `quartalLabel` des lundis 29.12.2025 / 05.01.2026 → « **Dez 2025–Jan 2026** » (c'est le
+banc de caracterisation de `src/lib/__tests__/dates.test.js`, mon n°1) ; des lundis 28.12.2026 /
+04.01.2027 → « **Dez 2026–Jan 2027** » (c'est `A#42`, mon n°10). **Les deux sont justes pour
+leurs propres donnees.** L16 mesure la seconde : il a raison.
+
+### `A#44 revDate` — J'AI RE-MESURE SA PROPOSITION, PAS CELLE QUE J'AVAIS REFUSEE
+
+**Et il faut le dire d'abord : son argument n'est pas celui que j'avais rejete, et il est bon.**
+Ce que la maison avait essaye et que deux etalons avaient refuse, c'etait de lire un jour nu en
+heure LOCALE — ce qui donne un instant DIFFERENT par lecteur. L16 propose autre chose : puisque
+L04 a pose `berlinInstant`, lire un jour nu comme **MINUIT A BERLIN**, ce qui donne le MEME
+instant pour tous les lecteurs. Ce n'est pas le meme changement, et je l'ai donc pose pour de
+vrai avant de repondre.
+
+**Mesure du 16.10.2026, `revDate` modifie en `berlinInstant(j, m, t, 0)` pour un jour nu :**
+
+| | |
+|---|---|
+| L'instant devient-il stable ? | **OUI.** `revDate("2026-03-30")` rend `2026-03-29T22:00:00.000Z` sous Berlin, sous UTC et sous Los Angeles. **Le point de L16 est exact.** |
+| L'etalon l'accepte-t-il ? | **NON, et il rougit SOUS BERLIN.** `src/lib/__tests__/wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin.test.js` ⑧ porte DEUX exigences, et la premiere est litterale : `expect(revDate("2026-10-12").toISOString()).toBe("2026-10-12T00:00:00.000Z")`. L'etalon ne demande pas « un instant stable », il epingle **minuit UTC**, valeur exacte. La seconde exigence (le meme instant sous trois fuseaux) est satisfaite par la proposition de L16 ; la premiere ne peut pas l'etre. |
+| Et ce banc est-il un hasard ? | **Non, c'est un marqueur de refus pose expres.** Son propre commentaire le dit : « Le n°278 et l'etalon n°252 tiennent a cette lecture : on la mesure ici, **pour que le prochain qui voudra "reparer" revDate trouve le refus ecrit.** » Je suis ce prochain, et le refus etait ecrit. |
+| Collateral mesure | Sous `TZ=UTC` et `TZ=America/Los_Angeles`, la proposition fait quatre rouges sur ces deux fichiers au lieu de trois. **Les trois autres sont PRE-EXISTANTS** : mesure sur `origin/bugs947/base` intact, memes noms, meme compte (3 echecs / 39 verts sous UTC comme sous LA). Le quatrieme, ⑧, est le seul que la proposition ajoute — et c'est le marqueur. |
+
+**Donc : `A#44` reste REJETE, et le motif est maintenant plus fort qu'il ne l'etait.** Ce n'est
+plus « la maison a deja essaye autre chose », c'est « j'ai essaye EXACTEMENT ce que L16 propose,
+et l'etalon le refuse dans la zone de la maison elle-meme ». **Si la fenetre de bureau veut
+malgre tout que `revDate` rende minuit a Berlin, c'est une decision qui defait un etalon, et il
+faut qu'elle le sache et qu'elle le dise** — ce n'est pas un refus de lot qu'on peut lever en
+silence. Le remede que L16 a raison d'invoquer existe et il est deja en service : comparer un
+jour ECRIT a un INSTANT se fait par `berlinTag` / `berlinTageDiff` / `isoJahr` / `isoWeek`, AU
+SITE D'APPEL — et c'est exactement ce que j'ai fait dans `dokument/leser.js`, `dokument/suche.js`
+et `heuteIso` / `heuteMonat`.
+
+### `A#5-②` — L16 a raison, et son faux vert n'est pas un faux de ma part
+
+Il ressort VERT sur ma branche, et L16 dit que c'est un faux vert **de son cote** : son test ne
+regarde que les deux anciennes listes, et ma troisieme (`DUPLIKATION_HINWEIS_SPEICHER`,
+`baustelleCascade.js:330`) est a cote. Sa conclusion — « pas a garder tel quel NI a retourner,
+mais a RE-VISER, et son adresse a change » — est juste, et **je n'ai rien a y faire : ma moitie
+est posee et documentee, l'autre moitie est `dupB` dans `legacy/App.jsx`, qui appartient a
+L01** (« A ROUTER » n°6). Je le note ici parce que L16 releve que c'est **le seul point de la
+campagne ou un travail peut se perdre entre deux lots**, et qu'il faut donc une adresse, pas un
+verdict.
+
+### Qui a la main pour retourner les six
+
+Pas moi, et la mesure est simple : ces gardes vivent dans `src/__tests__/bugs947/l16/`, qui
+n'existe que sur `origin/bugs947/l16-ancienne-main`. **Mon perimetre ne contient aucun fichier
+de ce dossier, et je ne peux pas ecrire sur cette branche.** Mon avis, puisqu'il est demande :
+c'est a L16 de les retourner, parce qu'il a ecrit la mesure et qu'il sait ce qu'elle visait —
+et sa recommandation de calendrier me parait juste aussi (retourner APRES la fusion de L04, un
+seul commit, vert immediatement, plutot que de laisser sa suite rouge sur base et d'en faire un
+piege a lecture). Mais c'est la fenetre de bureau qui designe, pas moi, et son mandat « ancienne
+main, lecture seule » est a elle de lever ou non.
 
 ---
 
