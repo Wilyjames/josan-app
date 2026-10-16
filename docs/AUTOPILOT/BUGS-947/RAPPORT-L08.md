@@ -275,7 +275,9 @@ périmètre **L05**), et la pastille de `DokumentAnsicht.jsx` n'avait pas de
 couleur pour elle.
 
 **Verdict : elle reçoit `blue`, la couleur de ses trois voisines — pas une
-teinte à elle.** Commit `1243f5fb1`, banc
+teinte à elle.** Commit *« Die Pastille von heruntergeladen: blau, wie ihre
+drei Nachbarinnen »* (le dernier de la branche ; son empreinte n'est pas citée
+ici, un `--amend` la déplacerait), banc
 `src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (8 mesures).
 
 **Pourquoi une entrée était bel et bien nécessaire.** Sans elle, la pastille ne
