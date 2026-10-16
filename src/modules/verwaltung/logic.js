@@ -1019,7 +1019,23 @@ export function urlaubAnspruchAnzeige(konto, standard = null) {
 //  La comparaison se fait sur le libellé nettoyé et en bas de casse, pour
 //  que «  Fortbildung  » et « fortbildung » soient le même mot.
 // ============================================================
-export const URLAUB_ARTEN = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"];
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 / L12 — UNE SEULE LISTE, ET ELLE EXISTAIT DÉJÀ.
+//
+//  J'avais écrit ici un second `URLAUB_ARTEN`, de même contenu que celui de
+//  `modules/antraege/logic.js` (l.235), qui est l'autorité : c'est « l'écriture
+//  que le magasin garde », elle alimente `antragDetailTeile` et elle sort par
+//  `antraege/index.js`. Deux listes pour une seule question se séparent au
+//  premier ajout — une nature d'absence ajoutée au formulaire sans l'être ici,
+//  et `istUrlaubAnrechenbar` la déclarerait « inconnue donc anrechenbar » : la
+//  Fortbildung recommencerait à manger des congés payés, ce que le défaut 9
+//  vient précisément de fermer. Elle est donc REPRISE, pas recopiée.
+//
+//  Le précédent de la direction de l'import est dans ce fichier même
+//  (`einTagEineKategorie`, venu de `../lohn/nachweis.js`), et `antraege/logic.js`
+//  ne lit rien de la Verwaltung : aucun cycle.
+// ------------------------------------------------------------
+export { URLAUB_ARTEN } from "../antraege/logic.js";
 const URLAUB_NICHT_ANGERECHNET = new Set([
   "unbezahlt frei", "unbezahlt", "unbezahlter urlaub",
   "fortbildung", "weiterbildung", "schulung",
