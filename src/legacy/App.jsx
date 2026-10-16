@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum } from "../lib/bugs947/wochenFinden.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
@@ -15416,7 +15416,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   // UEBERFAELLIG d'un cote et pas de l'autre, au meme instant. Une seule
   // horloge : l'instant reel, memorise sur les memes dependances que les
   // memos qui le lisent (pas un new Date() par render, qui casserait le cache).
-  const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks]);
+  const[uhrTick,setUhrTick]=useState(0);useEffect(()=>{const t=setInterval(()=>setUhrTick(x=>x+1),60000);return()=>clearInterval(t);},[]);const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks,uhrTick]);
   const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
   // Correction 18.07 : Bestand & Radar = VRAI inventaire du Lager (sidecar
   // state:material), suivi en TEMPS RÉEL en croisant l'inventaire avec le
@@ -15866,7 +15866,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
             {v.neueLage==="verfuegbar"
               ?<button className="linkbtn no-print" title={tt("Diese Planposition entfernen — der Bedarf besteht nicht mehr")}
                  onClick={async()=>{if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
-                   updateWeek(v.wi,w=>{w.blocks[v.bi].mat.splice(v.mi,1);});}}>
+                   updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[v.bi].mat.splice(v.mi,1);});}}>
                  {tt("Position entfernen")}</button>
               :<button className="linkbtn no-print" title={tt("Rückgabe dort erfassen, wo die Bewegungen gebucht werden")}
                  onClick={()=>setSeg("verfolgung")}>{tt("Rückgabe erfassen")}</button>}
@@ -16538,8 +16538,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       const proWoche={};
       for(const k of kats){
         const d=new Date(String(k.datum)+"T00:00:00");if(isNaN(d))continue;
-        const w=data.weeks.find(x=>{const mo=revDate(x&&x.monday);
-          return mo&&d>=mo&&d<new Date(mo.getTime()+7*86400000);});
+        const w=wocheFuerDatum(data.weeks,d,x=>revDate(x&&x.monday));
+
         const mo=new Date(d);mo.setDate(mo.getDate()-((mo.getDay()+6)%7));
         const t=(w&&w.tag)||weekTagFor(mo);
         (proWoche[t]||(proWoche[t]=[])).push(k);}

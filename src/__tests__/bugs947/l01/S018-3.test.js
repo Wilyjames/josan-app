@@ -1,0 +1,51 @@
+// ============================================================
+//  BUGS-947 · L01 · S018-3 — LA POSITION OTEE N'ETAIT PAS TOUJOURS
+//  CELLE QU'ON AVAIT MONTREE.
+//
+//  Les trois indices `v.wi`, `v.bi`, `v.mi` sont pris au RENDU, puis
+//  utilises apres `await frage(...)` pour un `splice(v.mi,1)`. Entre les
+//  deux, la boite reste ouverte : une rafale du temps reel, un autre
+//  onglet, ou simplement une autre fenetre de la maison peut avoir
+//  ajoute ou ote une ligne de materiel dans ce meme bloc. `v.mi` designe
+//  alors une AUTRE position, et c'est elle qui partait — sans un mot.
+//
+//  La position se retrouve donc par son NOM avant d'etre otee. Si elle
+//  n'est plus la, ou si une autre a pris sa place, rien ne part et la
+//  personne l'apprend.
+// ============================================================
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+
+describe("S018-3 · l'indice ne suffit plus a oter une position", () => {
+  it("le splice nu a disparu", () => {
+    expect(APP).not.toContain("updateWeek(v.wi,w=>{w.blocks[v.bi].mat.splice(v.mi,1);});}}>");
+  });
+
+  it("la ligne est reconnue par son nom avant d'etre otee", () => {
+    expect(APP).toContain('updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[v.bi].mat.splice(v.mi,1);});');
+  });
+
+  it("le refus sort AVANT le splice, et il se DIT", () => {
+    const i = APP.indexOf("updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&");
+    const bout = APP.slice(i, i + 420);
+    expect(bout.indexOf("return;}")).toBeLessThan(bout.indexOf("mat.splice(v.mi,1)"));
+    expect(bout.indexOf("toast(")).toBeLessThan(bout.indexOf("mat.splice(v.mi,1)"));
+  });
+
+  it("la verification est faite DANS l'updateur, donc sur le plan du moment", () => {
+    // Le contrat de updateWeek : il clone l etat COURANT et passe `w` au mutateur.
+    expect(APP).toContain("const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();");
+    expect(APP).toContain("const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);");
+    // La garde lit donc `w`, pas la copie du rendu.
+    const i = APP.indexOf("updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&");
+    expect(APP.slice(i, i + 120)).toContain("w.blocks[v.bi].mat[v.mi]");
+  });
+
+  it("un bloc ou une liste absente ne jette pas", () => {
+    // `w.blocks[v.bi]&&w.blocks[v.bi].mat&&…` : la chaine est gardee.
+    const i = APP.indexOf("updateWeek(v.wi,w=>{const z=");
+    expect(APP.slice(i, i + 140)).toContain("w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi]");
+  });
+});
