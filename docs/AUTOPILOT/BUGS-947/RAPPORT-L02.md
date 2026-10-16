@@ -888,12 +888,61 @@ valeurs pour la treizieme clef (§14) m'est motivee par trois raisons, dont la
 deuxieme me porte deux mesures : « tu as suivi le frere et pas le titre pour
 `zostało zaakceptowane` » et « tu as trouve le precedent de la maison pour
 l'imperatif francais ». **Elles ne sont nulle part dans ce rapport** (verifie
-par recherche sur le fichier entier). Je ne les prends pas a mon compte : je
-ne sais pas de qui elles sont. **La premiere raison, elle, est la mienne et je
-la confirme** — `nachtraege()` tourne apres la fusion du tableau auto, donc la
-production sert mes valeurs ; c'est un fait et il suffit seul. Une decision
-juste posee sur une attribution fausse reste une decision juste, mais
-l'attribution se corrige quand meme.
+par recherche sur le fichier entier). Je ne les prends pas a mon compte.
+
+**ELLES SONT DE L12, ET JE L'AI VERIFIE MOI-MEME** — la coordination me l'a
+rendu, et je ne reprends pas une attribution sur relais apres avoir refuse une
+autorisation sur relais :
+
+```
+$ git log --all --oneline -S'zaakceptowane' -- docs/AUTOPILOT/BUGS-947/
+  ca9ad1cee  Zwei Glocken, die ein polnischer Arbeiter heute halb auf Deutsch liest
+  7f496998a  (le mien — le passage ou je dis que le mot n'y est pas)
+$ git grep -ln 'zaakceptowane' origin/bugs947/l12-lohn-verwaltung -- docs
+  docs/AUTOPILOT/BUGS-947/RAPPORT-L12.md
+```
+
+`RAPPORT-L12.md` l.614-616 porte « j'ai suivi le FRERE et non le titre », et
+l.567 l'imperatif nu du francais. Commit `ca9ad1cee`, **16.10 12:45
+(Europe/Berlin)**, branche `bugs947/l12-lohn-verwaltung`. Les deux mesures
+sont de L12, mot pour mot.
+
+**ET LA CONFUSION A UNE FORME PRECISE QUE JE PEUX NOMMER, PARCE QUE JE TIENS
+LE FICHIER : ce ne sont pas les memes clefs.** L12 travaille deux clefs de la
+famille `LN` — `Dein Leistungsnachweis wurde akzeptiert` et
+`bitte den Leistungsnachweis in der App hochladen. Danke!` — et mon bloc en
+travaille trois autres : `LN fehlt`, `LN vorhanden`, `LN-Quote`. Mesure sur
+`f7d435573` : les deux de L12 y sont **5/5, deja posees** (son train 1 a eu
+lieu) ; mes trois y sont **5/5 aussi, mais au sigle invente** (`JP manquant`,
+`JP présent`, `Taux de JP`). **Recouvrement des deux jeux de clefs : AUCUN.**
+
+Donc l'attribution ne s'est pas trompee d'auteur par hasard : elle a attribue
+**au tenant du FICHIER au lieu de l'auteur de la MESURE**, dans un sujet
+commun — `LN` — ou les clefs, elles, sont disjointes. C'est la meme forme que
+les cinq pieges d'instrument de cette campagne, d'un cran plus loin : *avant
+de departager deux chiffres, verifier qu'ils mesurent le meme ensemble* devient
+ici **avant d'attribuer une mesure, verifier qu'elle porte sur le meme
+ensemble de clefs.**
+
+**ET C'EST UNE BONNE NOUVELLE POUR LE POINT DE FUSION, mesuree :** puisque les
+six clefs sont disjointes et que celles de L12 sont deja dans
+`src/i18n.auto.js`, **poser mon bloc du §13 dans `nachtraege()` ne peut pas
+entrer en collision avec le travail de L12.** La main qui posera l'un n'a pas
+a se demander ce qu'elle fait a l'autre.
+
+**La premiere raison, elle, est la mienne et je la confirme** — `nachtraege()`
+tourne apres la fusion du tableau auto, donc la production sert mes valeurs ;
+c'est un fait et il suffit seul. Une decision juste posee sur une attribution
+fausse reste une decision juste, mais l'attribution se corrige quand meme :
+sinon le registre apprend une chose fausse, **et c'est L12 qui l'aurait
+perdue.**
+
+**TRANCHE (relaye le 16.10 a 12h40) : la fenetre pose mon bloc elle-meme**, au
+point de fusion, en meme temps qu'elle sort ses cinq lignes du tableau auto —
+« une seule main dans `src/i18n.js` ». **Donc ce bloc ne sera jamais sur ma
+branche, et ce n'est pas un oubli** : c'est la sortie que j'avais proposee, et
+elle est prise. Si quelqu'un lit ce rapport sur ma branche et cherche le
+correctif dans `src/i18n.js`, il n'y est pas et voici pourquoi.
 
 
 ### 5. Ce que je n'ai pas pu verifier
