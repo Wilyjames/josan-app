@@ -36,7 +36,7 @@ import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, clean, prozent } from "../../../lib/format.js";
+import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
 // par Intl (l'heure d'été se déplace, un décalage écrit à la main mentirait).
 import { berlinTag } from "../../../lib/dates.js";
@@ -47,7 +47,7 @@ import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
-  ursacheArt, befundFehler, doppelVerdacht, zahlAusDe, nennerWert,
+  ursacheArt, befundFehler, doppelVerdacht, nennerWert,
 } from "../wirtschaft.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,

@@ -24,7 +24,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { nennerWert, zahlAusDe } from "../../../modules/statistik/wirtschaft.js";
+import { nennerWert } from "../../../modules/statistik/wirtschaft.js";
+import { zahlAusDe } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -175,7 +176,9 @@ describe("S190-3 / S190-4 — le cockpit lit un prix allemand avec l analyseur",
     // L ancienne lecture — `.replace(/\./g, "")` avant la virgule — mangeait
     // le point decimal de « 1150.50 » et rendait 115050.
     expect(COCK).not.toMatch(/\.replace\(\/\\\.\/g, ""\)\.replace\(",", "\."\)/);
-    expect(COCK).toMatch(/zahlAusDe \} from "\.\.\/wirtschaft\.js"/);
+    // L13 : depuis l unification, il la prend a sa SOURCE et non plus au
+    // module voisin — ce qui compte reste qu il ne la reecrive pas.
+    expect(COCK).toMatch(/zahlAusDe \} from "\.\.\/\.\.\/\.\.\/lib\/format\.js"/);
   });
 
   it("et la regle : les trois ecritures de la maison donnent le MEME nombre", () => {

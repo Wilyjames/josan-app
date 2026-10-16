@@ -24,7 +24,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { zahlAusDe, sollKostenMonat, monatsEnde, vertragsZeitraum, vertragsEndeAm,
+import { zahlAusDe } from "../../../lib/format.js";
+import { sollKostenMonat, monatsEnde, vertragsZeitraum, vertragsEndeAm,
   doppelBelegungen } from "../../../modules/unterkunft/logic.js";
 import { entscheidungFuerMitarbeiter, naechteRechnen } from "../../../modules/unterkunft/entscheidung.js";
 import { istBilanz } from "../../../modules/unterkunft/erfahrung.js";

@@ -12,7 +12,7 @@
 //      vertragsEnde,                    — "YYYY-MM-DD" ou "" (sans terme)
 //      belegungen: [{ maId, name, von, bis }] }   — périodes d'occupation
 // ============================================================
-import { clean, euro, gleicherName } from "../../lib/format.js";
+import { clean, euro, gleicherName, zahlAusDe } from "../../lib/format.js";
 // 05.09.2026 · S98 — `bettKonfliktSatz` est la phrase de l'ÉCRAN : elle se dit
 // dans la langue du lecteur. Les autres logic.js du dépôt (abschluss,
 // kraftstoff, notifications) importent déjà `tt` pour la même raison.
@@ -23,45 +23,18 @@ import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 
 /* ------------------------------------------------------------
- *  BUGS-947 · S196-3 / S198-3 — UN NOMBRE ALLEMAND SE LIT AVEC UN
- *  ANALYSEUR, PAS AVEC UN `replace(",", ".")`.
+ *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+ *  PAS AVEC `+x`. LA LECTURE A DEMENAGE.
  *
- *  Le clavier de la maison écrit « 1.200,50 ». Un simple échange de la
- *  virgule rend « 1.200.50 », donc NaN : le loyer tapé avec son séparateur
- *  de milliers était refusé (`zahlungBetragFehler`) ou lu de travers
- *  (« 1.200 » devenait 1,2 €). Et selon l'endroit, la même frappe donnait
- *  un refus ou un chiffre faux — deux lectures d'un même fait.
- *
- *  `null` quand ce n'est pas un nombre, jamais 0 : à l'appelant de décider
- *  ce que vaut une absence.
- *
- *  (Même fonction dans `statistik/wirtschaft.js` et `projekte/logic.js` —
- *  trois lots de la campagne en ont besoin le même jour et `lib/format.js`
- *  est hors de ce périmètre. Son unification est signalée au rapport.)
+ *  `+"1.150,50"` vaut NaN, `NaN || 0` vaut 0, et ce zero s enregistrait
+ *  comme une MESURE. La regle n a pas bouge — une absence et un zero ne
+ *  disent pas la meme chose, donc ce qui n est pas un nombre rend `null`,
+ *  jamais 0 — mais la FONCTION, elle, a bouge : trois lots l avaient
+ *  recopiee le meme jour, faute d avoir le droit de toucher `src/lib/**`.
+ *  Elle vit maintenant dans `src/lib/format.js`, avec son histoire et le
+ *  pourquoi de son nom (un `zahlDe` prive de `kraftstoff` fait l INVERSE).
+ *  Une seule lecture pour les 57 points d appel.
  * ---------------------------------------------------------- */
-/** « 1.200,50 » · « 1200,50 » · « 1 200,50 » · « 1.200 » · « 1200.50 » → nombre.
- *  Tout le reste (vide, texte, deux virgules) → `null`. */
-/** NOM : « la valeur AUS un texte allemand ». Mon premier jet l'appelait
- *  `zahlDe` — or `src/modules/kraftstoff/verbrauchSchaetzung.js` porte deja
- *  un `zahlDe` prive qui fait l'INVERSE (un nombre vers « 12,3 »). Deux
- *  fonctions de sens oppose sous le meme nom sont un piege muet : celui qui
- *  importe la mauvaise obtient une valeur du mauvais TYPE sans qu'aucun banc
- *  ne crie. On cherche le nom dans tout le depot avant d'exporter.
- *  (Pour la meme raison, le `monateZwischen` de `src/lib/lnw.js` — des Date
- *  vers « MM/AAAA » — a laisse son nom : la mienne s'appelle `monatsSpanne`.)
- */
-export function zahlAusDe(roh) {
-  if (roh == null) return null;
-  if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
-  let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
-  if (!t) return null;
-  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
-  // Que des points, et tous en groupes de trois : des milliers (« 1.200 »).
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
-  if (!/^-?\d*\.?\d+$/.test(t)) return null;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
 
 const tag = (d) => (d instanceof Date ? isoDay(d) : String(d || "").slice(0, 10));
 
