@@ -3130,9 +3130,27 @@ d'horloge), **6 fichiers, 428 insertions, 34 retraits**. La coordination en anno
 troisième (`9d4519a88`) est ma **fusion** de la tête d'intégration, qui n'apporte aucune ligne de
 moi. Les quatre autres commits hors d'elle ne touchent que ce rapport.
 
-**Et la tête d'intégration a BOUGÉ depuis ma fusion** — `2bb2ced2b` → `d0499fd86`. Le « fusion
-propre » qu'on m'a rapporté portait donc sur une tête qui n'existe plus. Re-mesuré contre celle
-d'aujourd'hui, et pas par un `diff` — un `diff` dit ce qui diffère d'un point, **jamais ce qui
+**Et la tête d'intégration a BOUGÉ depuis ma fusion** — `2bb2ced2b` → `d0499fd86`.
+
+> **RETRAIT, LE MÊME SOIR, ET C'EST MA FAUTE LA PLUS INSTRUCTIVE DE LA PASSE.** J'avais écrit ici
+> que le « fusion propre » qu'on m'avait rapporté *portait sur une tête qui n'existe plus*. **Je ne
+> pouvais pas le savoir, et je l'ai pourtant écrit comme une mesure.** La coordination a mesuré
+> qu'elle avait bien travaillé sur `d0499fd86`, et je n'ai aucun moyen de la contredire : son
+> message ne nommait pas de tête, et le seul chiffre qu'il donnait ne discrimine pas — mesuré,
+> `git diff --numstat <base>...HEAD -- src/` rend **428 insertions et 34 retraits contre les deux
+> têtes**, l'ancienne comme la nouvelle. **Il n'existait donc aucun reçu capable de trancher, et
+> j'ai quand même nommé une cause parce qu'elle allait bien.**
+>
+> C'est exactement ce que j'avais refusé de faire au **§㊳**, quand mon écart de 2 contre 3 n'avait
+> pas d'explication mesurable : j'avais écrit *« peut-être n'est pas une mesure »* et laissé le
+> trou ouvert — et c'était le seul geste juste disponible. Ici j'ai bouché le trou avec une
+> hypothèse plausible. **Le mécanisme est le même que mes sept occurrences d'unité, à un étage
+> au-dessus : ne pas vérifier ce qui a produit un nombre, ou ne pas vérifier ce qui a produit une
+> CAUSE.** La seule phrase que je pouvais écrire était : *je ne sais pas contre quelle tête vous
+> avez mesuré ; voici ma mesure contre celle d'aujourd'hui.*
+
+Ce qui suit reste vrai et c'est la seule chose que je mesurais réellement — re-mesuré contre la tête
+d'aujourd'hui, et pas par un `diff` : un `diff` dit ce qui diffère d'un point, **jamais ce qui
 sortira** de la fusion (c'est le §㉓) :
 
 ```
@@ -3147,3 +3165,21 @@ git rev-parse c398d4a27:<fichier>  ==  git rev-parse HEAD:<fichier>
 Donc la fusion ne défait rien de ce que j'ai écrit, y compris le `repository.js` de l'étape ③ que la
 tête a touché de son côté. **Rien à faire ici : la fusion est le geste de la fenêtre, pas le mien
 — on ne fusionne pas dans `v2-socle` depuis un lot.**
+
+Et l'erreur de compte de la coordination (trois commits de code au lieu de deux) a une cause qu'elle
+a mesurée elle-même et qui appartient à la classe du §㊶.8 bis : **sur une fusion,
+`git show --numstat` rend le diff COMBINÉ**, et ma fusion paraît alors porter un volume qui n'est
+les lignes de personne. Son diagnostic est juste ; son chiffre, non, et je l'ai mesuré :
+
+| | |
+|---|---|
+| `git show --numstat 9d4519a88 -- src/` \| `wc -l` | **952** (dont 29 lignes d'en-tête de commit) |
+| les mêmes rangées sans l'en-tête (`--format=`) | **923** |
+| `git diff --numstat 9d4519a88^1 9d4519a88 -- src/` | **923 RANGÉES, donc 923 FICHIERS** |
+
+**923 est un compte de FICHIERS.** Elle l'a rapporté comme « 923 lignes » — *dans la phrase même
+qui diagnostiquait la confusion d'unité*. Neuvième occurrence de la classe aujourd'hui, et la plus
+démonstrative de toutes : **nommer la classe ne protège pas de la classe.** Seule la vérification
+mécanique protège, et c'est précisément pourquoi la règle doit être un déclencheur et non une
+maxime — ce que je lui ai reproché sur sa vingt-cinquième forme et qui vaut ici contre elle comme
+contre moi.
