@@ -150,7 +150,32 @@ export const HOTE_LIGNES = [
     nachher: `setQualis(Array.isArray(S.qualis)?S.qualis:[]);setFuelwk(S.fuelwk||{});setHinweise(S.hinweise||{});setConf(S.conf||{});` },
   { id: "ecrivain-racine",
     vorher: `const setQualis=(v)=>{setQualisS(v);spiegelSchreiben("state:qualis",v);`,
-    nachher: `const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais écrire un registre « pas lu »\n    setQualisS(v);spiegelSchreiben("state:qualis",v);` },
+    nachher: `const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais écrire un registre « pas lu »\n    setQualisS(v);spiegelSchreiben("state:qualis",v);`,
+    // 16.10.2026 (BUGS-947 L01) — `setQualis` accepte desormais une mise a jour
+    // FONCTIONNELLE, comme les dix autres enveloppes a miroir de l'hote : la
+    // valeur est resolue AVANT d'etre jugee, sinon c'est la FONCTION qui part
+    // dans le magasin. Le prefixe litteral de `nachher` n'est donc plus dans
+    // l'hote au caractere pres, et le test « deja posee » le croyait absente.
+    //
+    // CE QUE CETTE DERIVATION GARDE, et c'est le fait entier de B3 : l'ecrivain
+    // racine REFUSE d'ecrire ce qui n'est pas un tableau, et il le refuse AVANT
+    // la moindre ecriture (etat React, miroir, invalidation). La forme actuelle
+    // le garde MIEUX que le littéral : une mise a jour fonctionnelle qui rendrait
+    // autre chose qu'un tableau est refusee elle aussi, ce que la forme d'avant
+    // ne savait pas faire.
+    posee: (hote) => {
+      const i = hote.indexOf("const setQualis=(v)=>{");
+      if (i < 0) return false;
+      const corps = hote.slice(i, hote.indexOf("};", i) + 2);
+      const refus = corps.match(/if\(!Array\.isArray\((\w+)\)\)return;/);
+      if (!refus) return false;                       // plus de refus du tout
+      const juge = refus[1];
+      // la valeur jugee est celle qui est ECRITE, pas une autre variable :
+      if (!corps.includes(`setQualisS(${juge});`)) return false;
+      if (!corps.includes(`spiegelSchreiben("state:qualis",${juge});`)) return false;
+      // et le refus precede TOUTE ecriture :
+      return corps.indexOf("return;") < corps.indexOf("setQualisS(");
+    } },
   { id: "prop-verwaltung",
     vorher: `weeks={data.weeks} qualis={props.qualis&&props.qualis.length?props.qualis:null}`,
     nachher: `weeks={data.weeks} qualis={props.qualis}` },
@@ -267,7 +292,13 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
     const text = fs.readFileSync(path.join(SRC, HOTE), "utf8");
     for (const l of HOTE_LIGNES) {
       const n = zaehle(text, l.vorher);
-      const schonDa = text.includes(l.nachher.split("\n")[0]) && n === 0;
+      // Une ligne peut declarer une DERIVATION (`posee`) au lieu de se laisser
+      // reconnaitre par le prefixe litteral de son `nachher` : c'est ce qu'il
+      // faut des que l'hote a repris la ligne et l'a fait grandir. La
+      // derivation doit nommer le FAIT, jamais se contenter d'etre vraie.
+      const schonDa = n === 0 && (l.posee
+        ? l.posee(text)
+        : text.includes(l.nachher.split("\n")[0]));
       expect(n === 1 || schonDa, `ancre « ${l.id} » : ${n} occurrence(s) — ni unique ni déjà posée`).toBe(true);
     }
   });

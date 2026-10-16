@@ -568,6 +568,52 @@ vraie des deux cotes. Je le dis parce que la lecon du matin tient ici aussi : un
 derivation qui passe partout peut etre une garde morte, et il faut l'avoir verifie
 pour avoir le droit de l'ecrire.
 
+### UN NEUVIEME, QUE PERSONNE NE M'AVAIT NOMME ET QUE MA PASSE LARGE A SORTI
+
+Je m'etais engage a dire si ma passe large sur `src/lib/__tests__` et
+`src/lib/navigation/__tests__` sortait quoi que ce soit. **Elle a sorti un rouge, et
+il est a moi.**
+
+`src/lib/__tests__/b3-qualis-ungelesen-garde.test.js`, cas « HOTE · chaque ancre
+`vorher` est UNIQUE dans l'hote, ou deja remplacee » : l'ancre **`ecrivain-racine`**
+rendait **0 occurrence** et sa forme « deja posee » n'etait pas reconnue non plus.
+
+**Pourquoi.** Ce banc porte une TABLE de lignes a poser dans `legacy/App.jsx`, et il
+verifie pour chacune soit que son `vorher` est unique, soit que son `nachher` est
+**deja** dans l'hote. La base portait deja la forme posee de B3 :
+
+    const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais ecrire un registre « pas lu »
+
+J'ai fait de `setQualis` la onzieme enveloppe a miroir qui accepte une mise a jour
+**fonctionnelle** : la valeur est resolue AVANT d'etre jugee, sinon c'est la FONCTION
+qui part dans le magasin. Le prefixe litteral de `nachher` n'est donc plus dans
+l'hote au caractere pres, et le banc a conclu que la ligne n'etait pas posee.
+
+**Ce que la nouvelle forme garde — et elle garde PLUS, pas moins.** Le fait entier de
+B3 : l'ecrivain racine **refuse** d'ecrire ce qui n'est pas un tableau, et il le
+refuse **avant la moindre ecriture** (etat React, miroir, invalidation). Et la forme
+actuelle juge **la valeur resolue** : une mise a jour fonctionnelle qui rendrait autre
+chose qu'un tableau est refusee elle aussi — ce que la forme litterale de la base
+**ne savait pas faire**.
+
+**Le remede, et il est generique plutot que special.** J'ai ajoute aux lignes de la
+table un champ **optionnel** `posee(hote)` : une DERIVATION utilisee a la place du
+prefixe litteral quand l'ancre est a zero. Les autres lignes gardent exactement leur
+comportement. Celle de `ecrivain-racine` derive le fait : elle lit le corps de
+`setQualis`, capture **la variable jugee** par `!Array.isArray(...)`, et exige que ce
+soit **la meme** qui part dans `setQualisS` et dans `spiegelSchreiben("state:qualis",
+…)`, le refus **precedant** toute ecriture.
+
+**Les dents, mesurees et pas affirmees** — j'ai casse le fait de trois facons :
+
+| mutation de `App.jsx` | `posee` rend |
+|---|---|
+| le refus retire | **false** |
+| le refus juge une AUTRE valeur que celle ecrite | **false** |
+| le refus place APRES l'ecriture | **false** |
+| ma branche telle quelle | true |
+| la base telle quelle | true (le fait tenait deja — c'est voulu) |
+
 ### Ce que je n'ai pas touche, et pourquoi
 
 `A#5-①` (`` const hk=`${wi}_${bi}` ``) : la coordination dit que son remede est une
