@@ -1464,3 +1464,119 @@ deviennent six, et la sixieme est celle-la :
 > **L ARBRE · LA DATE · L INSTRUMENT · LA SOURCE · LA POPULATION · ET LE CHEMIN
 > ENTRE LES DEUX ETATS.** Savoir que l instrument a bouge ne suffit pas ; il
 > faut nommer le commit qui l a bougee, sinon on impute son effet au voisin.
+
+## DEUX VRAIES REGRESSIONS A MOI, TROUVEES PAR UN TROISIEME CRITERE QUE MA METHODE NE POUVAIT PAS VOIR
+
+Ce rapport a annonce un rayon clos a **160 fichiers, zero rouge imputable**.
+**C etait faux, et la raison est structurelle.** Le lot L09 a signale que
+`kraftstoff/components/LeitstandBelege.jsx` figurait dans ses rouges restants,
+sans me le router — « je ne nomme pas un coupable avec un seul arbre ». **Je
+l ai joue moi-meme, aux deux bouts.**
+
+### LE TROISIEME CRITERE : LES BANCS QUI SE DONNENT LEUR POPULATION
+
+`src/__tests__/audit-knopf-ohne-grund.test.js` ne nomme aucun de mes modules,
+n en importe aucun, n ecrit aucun de mes symboles. **Il parcourt
+`src/**/*.jsx` par `readdirSync`.** Ni le grep par imports ni le grep par
+symboles ne pouvait le trouver : **mon union de deux criteres etait structurellement
+aveugle a cette famille.**
+
+```
+bancs du depot qui parcourent l arbre (readdirSync / glob)  : 120
+  dont mon rayon de 160 en voyait                           :  12
+  dont il n en voyait PAS                                   : 108
+```
+
+Joues (hors `src/__tests__/lauf4/**` que la fenetre se reserve, hors `pglite`,
+hors les trois fichiers nommes par la coordination) : **80 fichiers, 1022
+clauses, et deux reds reels — les deux a moi.**
+
+### ① CINQ BOUTONS QUI REFUSENT SANS DIRE POURQUOI — `audit-knopf-ohne-grund`
+
+| Etat | Resultat |
+|---|---|
+| base `c3462c6ea` | **3 / 3 vert** |
+| ma tete `2a6075661` | **2 / 3 ROUGE** — « 5 bouton(s) refusent sans motif » |
+
+**Ma regression, et les cinq.** Sur la base ces boutons portaient
+`disabled={busy}` — un etat **passager**, que l etalon S38 tolere sans
+infobulle : une ecriture en vol se voit. Mon correctif du relais du droit y a
+ajoute `|| !darf`, qui est une **regle**. La grammaire du banc est explicite —
+avec `||`, **chaque** terme doit etre passager — donc un droit dans la chaine
+exige un motif. **Le bouton refusait parce que l homme n a pas le droit
+d ecrire, et ne le lui disait pas.**
+
+Remede : `title={!darf ? tt("Keine Berechtigung") : ""}` sur quatre boutons de
+`LeitstandBelege.jsx` et `title={!darfRevidieren ? …}` sur la commande
+Lohnabzug — **l idiome que mon propre module portait deja** a
+`VerbrauchWoche.jsx:98`, avec une clef qui vit dans les cinq langues.
+
+### ② CINQ CLEFS QUI SE LISAIENT EN ALLEMAND DANS LES CINQ LANGUES — `i18n.coverage`
+
+| Etat | Resultat |
+|---|---|
+| base `c3462c6ea` | **10 / 10 vert** |
+| ma tete, avant ce tour | **5 / 10 ROUGE** |
+
+**Plus grave que la premiere.** Cinq clefs que j avais ecrites n existaient
+dans **aucun** des deux catalogues — donc un ouvrier polonais, turc, roumain,
+anglais ou francais lisait ces cinq phrases **en allemand**. C est exactement
+le defaut que cette campagne repare ailleurs, et je l avais introduit.
+
+`src/i18n.auto.js` est **genere** par `scripts/complete-i18n.cjs`, qui
+**reecrit les sources JSX de tout le depot** pour y envelopper les litteraux :
+le lancer n est pas de mon ressort. `src/i18n.js` n appartient qu au lot L02.
+**J ai donc echange mes cinq inventions contre des clefs qui existent dans les
+cinq langues :**
+
+| Ce que j avais ecrit | Ce que je mets | Ce que ca coute |
+|---|---|---|
+| `Diese Schicht ist nicht mehr im Plan — bitte neu wählen.` | `Diese Schicht steht nicht mehr im Plan.` | l instruction |
+| `Schicht nicht mehr im Plan` | la meme clef | rien |
+| `Mindestens eine Baustelle wählen` | `Aufteilung: mindestens eine Baustelle wählen` | rien |
+| `Daten konnten nicht geladen werden.` | `Dieser Bereich konnte nicht geladen werden.` | rien |
+| `Unbekannter Fahrer — Name aus der Stammliste wählen` | `Kein Mitarbeiter gefunden` | l instruction |
+
+**Echange assume : cinq phrases justes dans cinq langues valent mieux que cinq
+phrases completes dans une seule.** Les deux clefs idéales sont routees au lot
+qui tient les catalogues, pour le train 2 — ce n est pas un bloqueur, c est une
+amelioration de libelle.
+
+### ET QUATRE DE MES PROPRES CLAUSES GELAIENT CES CHAINES
+
+`S145-5`, `S132-2`, `S146-5` et la clause du toast exigeaient **litteralement**
+les chaines que je viens de remplacer. **Quatrieme, cinquieme et sixieme fois
+de la journee** qu une de mes clauses gele une FORME au lieu d une PROPRIETE.
+Les trois sont reecrites a la propriete : l ecran DIT la chose, **et il la dit
+par une clef traduite** — sans quoi le remede d une langue serait le defaut des
+quatre autres. Aucune n est affaiblie ; chacune exige maintenant **plus**.
+
+### ET MON PROPRE SCANNER AVAIT SOUS-COMPTE
+
+Mon premier balayage des clefs orphelines en rendait **quatre**. Il testait
+`catalogue.includes(clef)` — une **sous-chaine** — donc une clef trouvee a
+l INTERIEUR d une clef plus longue passait pour traduite. Avec une comparaison
+**exacte** sur les 13 356 clefs des catalogues : **cinq**. La clause que je
+laisse derriere moi est de **population et exacte**, pas de chaine, pour que la
+prochaine clef sans traduction se nomme elle-meme.
+
+### LE RAYON, QUATRIEME ET DERNIER CHIFFRE
+
+```
+par SYMBOLES  128   par IMPORTS  134   union  160
++ les BALAYEURS d arbre, 120 bancs dont 108 hors de l union
+```
+
+**Le rayon de consequences a donc TROIS criteres, pas deux** — et le troisieme
+est le seul qui n ait aucun lien textuel avec le code qu il juge :
+
+> **Les deux greps trouvent les bancs qui PARLENT de mon code. Le troisieme
+> critere trouve ceux qui ne parlent de personne et jugent tout le monde : ils
+> se donnent leur population en PARCOURANT L ARBRE. On ne les trouve pas en
+> partant de soi — on les trouve en cherchant `readdirSync`.**
+
+**Et la lecon generale de la journee, qui vaut au-dela de ce lot :** mes trois
+criteres successifs — symboles, imports, balayeurs — ont chacun ete trouves par
+un AUTRE lot ou par un defaut qui m a echappe. Un lot ne peut pas valider son
+propre rayon, parce que l angle mort d une methode est invisible depuis cette
+methode.

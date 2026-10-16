@@ -170,20 +170,20 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte }) {
             </div>))}
         </div>}
       <div className="kf-lt-akt no-print">
-        <button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy || !darf} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
+        <button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
         </button>
         {b.ocrBetrag != null &&
-          <button className="btn-ghost sm" disabled={busy || !darf}
+          <button className="btn-ghost sm" disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>
             🔍 {tt("OCR übernehmen")} ({euro(b.ocrBetrag)})
           </button>}
-        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy || !darf}
+        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
           onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
         {korrOffen && <>
           <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
             value={korrektur} placeholder={tt("Betrag €")} onChange={(e) => setKorrektur(e.target.value)} />
-          <button className="bst-ok" disabled={busy || !darf || !String(korrektur).trim()}
+          <button className="bst-ok" disabled={busy || !darf || !String(korrektur).trim()} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => {
               const v = parseFloat(String(korrektur).replace(",", "."));
               if (!(v >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
@@ -581,6 +581,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
               // les deux. Le droit se juge comme ailleurs sur cet ecran, et le
               // bouton se tait pendant que la demande court.
               : <button className="btn-ghost sm" disabled={!darfRevidieren || lohnLaeuft(s.maId)}
+                  title={!darfRevidieren ? tt("Keine Berechtigung") : ""}
                   onClick={async () => {
                     if (lohnLaeuft(s.maId)) return;
                     lohnNimm(s.maId);

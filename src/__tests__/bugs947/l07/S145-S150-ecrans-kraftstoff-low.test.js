@@ -237,8 +237,16 @@ describe("S145 / S146 — le Stepper de la demande", () => {
       .not.toMatch(/if \(s && bestaetigungFehlt\(s\)\) \{ setSchritt\(1\); return; \}/);
     expect(SRC, "ce qu on ne retrouve pas renvoie au choix")
       .toMatch(/if \(!s\) \{[\s\S]{0,320}?setSchritt\(1\);\s*\n\s*return;\s*\n\s*\}/);
+    // 16.10, troisieme tour : cette clause gelait la CHAINE que j avais
+    // ecrite, et la chaine n existait dans aucun catalogue — elle se lisait
+    // en allemand dans les cinq langues (voir S147-3 ter). Elle mesure
+    // maintenant la PROPRIETE : l ecran DIT que la Schicht a disparu, et il
+    // le dit par une clef TRADUITE, sans quoi le remede d une langue serait
+    // le defaut des quatre autres.
     expect(SRC, "et il le DIT — une Schicht disparue n est pas une Schicht non confirmee")
-      .toMatch(/Diese Schicht ist nicht mehr im Plan/);
+      .toMatch(/setFehler\(tt\("Diese Schicht steht nicht mehr im Plan\."\)\);/);
+    expect(SRC, "et le toast dit la MEME chose, par la MEME clef")
+      .toMatch(/toast\(tt\("Diese Schicht steht nicht mehr im Plan\."\), "warn"\)/);
     expect(SRC, "la garde de confirmation reste, juste apres")
       .toMatch(/if \(bestaetigungFehlt\(s\)\) \{ setSchritt\(1\); return; \}/);
   });
@@ -390,5 +398,116 @@ describe("S146-3 / S146-8 — la cloche et la carte", () => {
     const SRC = K("LeitstandAnfragen.jsx");
     expect(SRC, "`a.id` seul ne remonte jamais la carte").not.toMatch(/<AnfrageKarte key=\{a\.id\}/);
     expect(SRC).toMatch(/<AnfrageKarte key=\{`\$\{a\.id\}:\$\{a\.status\}:\$\{a\.betragFreigegeben == null \? "-" : a\.betragFreigegeben\}`\}/);
+  });
+});
+
+// ------------------------------------------------------------
+//  S147-3 bis — LE DROIT QUE J AI POSE DOIT SE DIRE.
+//
+//  Trouve par le lot L09 en balayant son rayon de consequences, et mesure
+//  par moi aux deux bouts : `src/__tests__/audit-knopf-ohne-grund.test.js`
+//  rend 3/3 VERT sur la base `c3462c6ea` et 2/3 ROUGE sur ma tete — « 5
+//  bouton(s) refusent sans motif ». C est donc MA regression, et les cinq.
+//
+//  La cause est exacte et elle est dans mon correctif du relais du droit.
+//  Sur la base ces boutons portaient `disabled={busy}` — un etat PASSAGER,
+//  que l etalon S38 tolere sans infobulle (une ecriture en vol se voit).
+//  J y ai ajoute `|| !darf`, qui est une REGLE : le bouton refuse parce que
+//  l homme n a pas le droit d ecrire, et il ne le lui dit pas. La grammaire
+//  du banc est nette — avec `||`, CHAQUE terme doit etre passager — donc un
+//  droit dans la chaine exige un motif.
+//
+//  Le remede suit l idiome que mon propre module portait deja, a
+//  `VerbrauchWoche.jsx:98` : `title={!darf ? tt("Keine Berechtigung") : ""}`.
+//  La clef vit dans `src/i18n.auto.js` dans les cinq langues — AUCUNE clef
+//  nouvelle dans `src/i18n.js`, qui n appartient qu au lot L02.
+//
+//  Et la lecon de methode, qui est contre moi : ce banc ne nomme aucun de mes
+//  modules et n en importe aucun. Il parcourt `src/**/*.jsx` par
+//  `readdirSync`. NI le grep par imports NI le grep par symboles ne pouvait
+//  le trouver — mon rayon de 160 etait clos sur deux criteres et il manquait
+//  le troisieme : LES BANCS QUI SE DONNENT LEUR POPULATION EN PARCOURANT
+//  L ARBRE.
+// ------------------------------------------------------------
+describe("S147-3 bis — un bouton qui refuse pour un DROIT dit pourquoi", () => {
+  const BELEGE = K("LeitstandBelege.jsx");
+
+  it("les quatre boutons de la carte Beleg portent le motif du droit", () => {
+    const sansCommentaire = BELEGE.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    const portes = sansCommentaire.match(/disabled=\{busy \|\| !darf[^}]*\}[^>]*?title=\{!darf \? tt\("Keine Berechtigung"\) : ""\}/g) || [];
+    expect(portes.length, "les quatre `busy || !darf` doivent nommer le droit").toBe(4);
+    expect(sansCommentaire, "aucun `busy || !darf` ne reste muet")
+      .not.toMatch(/disabled=\{busy \|\| !darf[^}]*\}(?![^>]*title=)/);
+  });
+
+  it("la commande Lohnabzug aussi — son verrou est passager, son droit ne l est pas", () => {
+    expect(BELEGE).toMatch(/disabled=\{!darfRevidieren \|\| lohnLaeuft\(s\.maId\)\}\s*\n\s*title=\{!darfRevidieren \? tt\("Keine Berechtigung"\) : ""\}/);
+  });
+
+  it("et la clef vient de i18n.auto.js, pas de i18n.js — ce dernier n est pas a moi", () => {
+    const AUTO = lies("src/i18n.auto.js");
+    expect(AUTO, "la clef doit preexister").toContain("Keine Berechtigung");
+    const I18N = lies("src/i18n.js");
+    expect(I18N.includes("Keine Berechtigung"), "je n ajoute aucune clef a i18n.js").toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  S147-3 ter — TOUTE CLEF `tt()` DE MES TROIS MODULES EST TRADUITE.
+//
+//  Second defaut trouve par le meme angle mort que le precedent, et plus
+//  grave : `src/__tests__/i18n.coverage.test.js` rend 10/10 VERT sur la base
+//  `c3462c6ea` et 5/10 ROUGE sur ma tete. CINQ clefs que j avais ecrites
+//  n existaient dans AUCUN des deux catalogues — donc un ouvrier polonais,
+//  turc, roumain, anglais ou francais lisait ces cinq phrases EN ALLEMAND.
+//  C est exactement le defaut que cette campagne repare ailleurs.
+//
+//  LE REMEDE, ET CE QU IL COUTE. `src/i18n.auto.js` est GENERE par
+//  `scripts/complete-i18n.cjs`, qui REECRIT les sources JSX de tout le depot
+//  pour y envelopper les litteraux : le lancer n est pas de mon ressort. Et
+//  `src/i18n.js` n appartient qu au lot L02. J ai donc echange mes cinq
+//  inventions contre des clefs qui EXISTENT dans les cinq langues :
+//
+//    « Diese Schicht ist nicht mehr im Plan — bitte neu wählen. »  et
+//    « Schicht nicht mehr im Plan »        -> « Diese Schicht steht nicht mehr im Plan. »
+//    « Mindestens eine Baustelle wählen »  -> « Aufteilung: mindestens eine Baustelle wählen »
+//    « Daten konnten nicht geladen werden. » -> « Dieser Bereich konnte nicht geladen werden. »
+//    « Unbekannter Fahrer — Name aus der Stammliste wählen » -> « Kein Mitarbeiter gefunden »
+//
+//  Les trois premieres gardent le sens entier. Les deux dernieres perdent une
+//  INSTRUCTION (« bitte neu wählen », « Name aus der Stammliste wählen ») et
+//  gardent le FAIT. C est un echange assume : cinq phrases justes dans cinq
+//  langues valent mieux que cinq phrases completes dans une seule. Les clefs
+//  idéales sont routees au lot qui tient les catalogues.
+//
+//  LA CLAUSE EST DE POPULATION, PAS DE CHAINE : elle compare les clefs
+//  EXACTES, parce que mon premier scanner acceptait une clef trouvee a
+//  l INTERIEUR d une clef plus longue et m en avait cache une des cinq.
+// ------------------------------------------------------------
+describe("S147-3 ter — aucune clef tt() de mes modules n est sans traduction", () => {
+  it("les cinq langues ont chaque clef que mes trois modules demandent", () => {
+    const catalogue = new Set();
+    for (const f of ["src/i18n.auto.js", "src/i18n.js"]) {
+      for (const g of lies(f).matchAll(/^\s*"((?:[^"\\]|\\.)*)"\s*:/gm)) catalogue.add(g[1]);
+    }
+    expect(catalogue.size, "le catalogue doit etre lu").toBeGreaterThan(10000);
+
+    const parcours = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) return e.name === "__tests__" ? [] : parcours(p);
+      return /\.(js|jsx)$/.test(e.name) ? [p] : [];
+    });
+
+    const orphelines = [];
+    for (const modul of ["kraftstoff", "fuhrpark", "fahrgemeinschaft"]) {
+      for (const f of parcours(path.join(RACINE, "src/modules", modul))) {
+        const src = fs.readFileSync(f, "utf8");
+        for (const g of src.matchAll(/\btt\(\s*"((?:[^"\\]|\\.)*)"/g)) {
+          if (!catalogue.has(g[1])) orphelines.push(path.relative(RACINE, f) + " :: " + g[1]);
+        }
+      }
+    }
+    expect(orphelines, "une clef sans traduction se lit en allemand dans les cinq langues :\n  "
+      + orphelines.join("\n  ")).toEqual([]);
   });
 });

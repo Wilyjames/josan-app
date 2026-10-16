@@ -409,8 +409,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         // confirmee, et l homme ne doit pas chercher une case a cocher qui
         // n est plus la).
         if (!s) {
-          setFehler(tt("Diese Schicht ist nicht mehr im Plan — bitte neu wählen."));
-          toast && toast(tt("Schicht nicht mehr im Plan"), "warn");
+          setFehler(tt("Diese Schicht steht nicht mehr im Plan."));
+          toast && toast(tt("Diese Schicht steht nicht mehr im Plan."), "warn");
           setSchritt(1);
           return;
         }

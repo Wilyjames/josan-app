@@ -48,7 +48,12 @@ describe("S132-2 — un echec invisible n est pas un best-effort", () => {
     const i = VORSCHLAEGE.indexOf("await Promise.allSettled([");
     const apres = VORSCHLAEGE.slice(i, i + 1800);
     expect(apres).toMatch(/\.filter\(\(x\) => x\.status === "rejected"\)\.length/);
-    expect(apres, "le toast le nomme").toMatch(/Hinweis nicht zugestellt/);
+    // 16.10, troisieme tour : cette clause gelait une chaine qui n etait dans
+    // AUCUN catalogue, donc le toast se lisait en allemand dans les cinq
+    // langues (voir S147-3 ter). Elle mesure maintenant la propriete : le
+    // toast nomme le rejet, PAR UNE CLEF TRADUITE.
+    expect(apres, "le toast le nomme, par une clef qui existe dans les cinq langues")
+      .toMatch(/tt\("Benachrichtigung nicht zugestellt"\)/);
     expect(apres, "et il passe en avertissement").toMatch(/stumm \? "warn"/);
   });
 
