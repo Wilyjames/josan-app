@@ -7,37 +7,37 @@
 | | |
 |---|---|
 | Defauts du lot | **77** (C-SUR 19, MEDIUM 19, LOW 39) |
-| **CORRIGES** | **57** (C-SUR 5, MEDIUM 16, LOW 36) |
+| **CORRIGES** | **60** (C-SUR 5, MEDIUM 17, LOW 38) |
 | **REJETES, avec preuve** | **2** (S039-8, S066-5) |
-| **HORS PERIMETRE, a router** | **18** (C-SUR 14, MEDIUM 1, LOW 3) |
+| **TRAITABLES dans mon perimetre** | **62** — tous traites |
+| **MAL ROUTES par la coordination, rendus a leur lot** | **15** (C-SUR 14, LOW 1) |
 | NON FAIT | **0** |
 
-Tout ce qui tombe dans mon perimetre de fichiers est traite : corrige, ou refuse avec sa preuve. Les 18 restants sont dans des fichiers que mon perimetre n'autorise pas a ouvrir.
+Tout ce qui tombe dans mon perimetre de fichiers est traite : corrige, ou refuse avec sa preuve. Les 15 restants n'etaient pas a moi : la coordination a confirme que son classeur avait prefixe `src/` a l'aveugle et les a rendus a L13, L09, L07, L11, L12 et L02.
+
+**`src/lib/planung/**` EST dans mon perimetre** — le brief l'avait omis, la coordination l'a dit explicitement. S077-5, S077-6 et S077-7 sont donc **corriges**, pas routes. Verification d'adjacence faite avant d'y toucher : `L03-lib-paie-et-plan.md` nomme bien « lib/planung » dans sa prose, mais son perimetre porte sur les fichiers a la RACINE de `src/lib/` (`plan*.js`, `lnw*.js`, `lohn.js` — sa liste nomme `src/lib/planungsVorschlaege.js` et `src/lib/planungsAssistent.js`), pas sur le REPERTOIRE `src/lib/planung/`. Aucun recouvrement.
 
 ## Etat des bancs et du lint
 
-- **Mes bancs :** `src/__tests__/bugs947/l14` — 7 fichiers, **81 cas**, verts sous `TZ=UTC`, `TZ=Europe/Berlin`, `TZ=America/New_York` et `TZ=Asia/Tokyo`. Aucun n'est juste parce que le fuseau ambiant vaut Berlin : chaque instant y est ecrit avec son decalage, et les corrections de date nomment `Europe/Berlin` explicitement (`berlinTag`, `berlinTageDiff`, `berlinZeit` de `lib/dates.js`).
-- **Perimetre entier, apres corrections :** 71 fichiers, **977 cas**, verts (`TZ=Europe/Berlin`).
+- **Mes bancs :** `src/__tests__/bugs947/l14` — 8 fichiers, **93 cas**, verts sous `TZ=UTC`, `TZ=Europe/Berlin`, `TZ=America/New_York` et `TZ=Asia/Tokyo`. Aucun n'est juste parce que le fuseau ambiant vaut Berlin : chaque instant y est ecrit avec son decalage, et les corrections de date nomment `Europe/Berlin` explicitement (`berlinTag`, `berlinTageDiff`, `berlinZeit` de `lib/dates.js`).
+- **Perimetre entier, apres corrections :** 76 fichiers, **1042 cas**, verts (`TZ=Europe/Berlin`).
 - **Perimetre entier sur la base INTACTE :** 64 fichiers, **897 cas**, verts. **Aucun banc de mon perimetre n'etait rouge avant moi** — je n'ai donc aucun « rouge d'avant » a reprendre. (Mesure faite dans un arbre de travail separe sur `origin/bugs947/base`.)
-- **Bancs voisins qui touchent mes modules**, tous verts : `agenten-r01-datev-buchungsstapel`, `n474-das-erzeugt-am-zeigte-nur-die-uhrzeit`, `agenten-r26-werksreset-und-ueberleben`, `agenten-widerlegt-r25-r26-reset`, `werksreset.rien-ne-casse`, `interaktion.backup-portee`, `szenario.27c-globale-demo`, `szenario200.06-chefs`, `szenario.17-cahier-komplett`, `szenario.27b-P12-admin`, `szenario.15-grenzfaelle`, `audit-schirm-rendu`, `audit.export-offline`, `demo-welt-deckung`, `agenten-11-09-rezepte-dokumentation`, `n172`, `n301`, `v10.ladewache-echter-geste`, `wortlaut-334`, `i18n.logik`, `lauf4/didem-18`, `lauf4/register-tafel`.
+- **Bancs voisins qui touchent mes modules**, tous verts : `agenten-r01-datev-buchungsstapel`, `n474-das-erzeugt-am-zeigte-nur-die-uhrzeit`, `agenten-r26-werksreset-und-ueberleben`, `agenten-widerlegt-r25-r26-reset`, `werksreset.rien-ne-casse`, `interaktion.backup-portee`, `szenario.27c-globale-demo`, `szenario200.06-chefs`, `szenario.17-cahier-komplett`, `szenario.27b-P12-admin`, `szenario.15-grenzfaelle`, `audit-schirm-rendu`, `audit.export-offline`, `demo-welt-deckung`, `agenten-11-09-rezepte-dokumentation`, `n172`, `n301`, `v10.ladewache-echter-geste`, `wortlaut-334`, `i18n.logik`, `lauf4/didem-18`, `lauf4/register-tafel`, `p2-lots-e-f-g`, `wortlaut-455-lot-f-planungsassistent`, `k-simulieren-un-champ-non-calcule-nest-pas-zero` (les trois derniers pour les S077 : `src/lib/planung`, `src/lib/assistent` et le banc d'ecran de `einsatzsteuerung`, 28 fichiers / 543 cas verts).
 - **Lint :** `npx eslint` sur mes dossiers = **0**. (`npm run lint` en entier rend **23 problemes sur la base intacte, avant toute modification** — six fichiers de `src/__tests__/lauf4/`, deux de `scripts/`, et sept composants de modules hors de mon perimetre : `bestaetigung`, `koordination`, `ln`, `lohn`, `notation`, `verwaltung`, `zeitbefund`. Je n'en ai ni ajoute ni retire un seul ; la coordination les a pris.)
 - La suite complete n'a pas ete jouee : c'est le travail de la coordination.
 
-## HORS PERIMETRE — a router (18)
+## MAL ROUTES — rendus a leur lot (15)
 
-Mon perimetre, tel que mon brief le fixe : `src/modules/{audit,diagnose,demo,tutorial,ketten,pflichten,erfahrung}/**`, `src/lib/{audit,export,ketten,erfahrung,dispo,pflichten,zwilling,fitElba}/**`, plus mes fichiers neufs dans `src/__tests__/bugs947/l14/`. Les defauts ci-dessous sont dans mon **fichier de lot** mais pas dans mon **perimetre de fichiers** : je ne les ai pas ouverts.
+Mon perimetre, tel que mon brief le fixe, plus `src/lib/planung/**` que la coordination y a ajoute : `src/modules/{audit,diagnose,demo,tutorial,ketten,pflichten,erfahrung}/**`, `src/lib/{audit,export,ketten,erfahrung,dispo,pflichten,zwilling,fitElba,planung}/**`, plus mes fichiers neufs dans `src/__tests__/bugs947/l14/`. Les defauts ci-dessous sont dans mon **fichier de lot** mais pas dans mon **perimetre de fichiers** : je ne les ai pas ouverts.
 
-**CINQ FICHIERS NE SONT REVENDIQUES PAR AUCUN AUTRE LOT.** Un `grep` sur les seize fichiers de lot ne les trouve que dans le mien : sans assignation, ces huit defauts tombent dans le vide.
+**CE N'ETAIT PAS UN TROU, C'ETAIT UNE ERREUR DE ROUTAGE.** J'avais signale que cinq fichiers n'etaient revendiques par aucun lot ; la coordination a repondu que son classeur avait prefixe `src/` a l'aveugle et que ces quinze defauts — dont huit P1 — appartenaient a L13, L09, L07, L11, L12 et L02. Ils sont rendus. Je laisse la table : elle dit ce qu'il y a a faire, et ou.
 
 | Id | Fichier hors perimetre | Ce qu'il faut y faire | Qui le tient |
 |---|---|---|---|
-| JOSAN-V2-L06 | `src/modules/ln/dossierRepository.js` `monatGeschlossen` L82 | Deduire l'annee du mois du lundi : une semaine a cheval sur deux annees (29.12–04.01) controle 2027-12 au lieu de 2026-12, et on ecrit dans un mois cloture | **AUCUN LOT** |
-| JOSAN-V2-L15 | `src/modules/lohn/components/LohnabzuegeTab.jsx` L390 | `euro(teil ?? a.betrag)` : le toast affiche le total de l'avance au lieu du montant partiel retenu | **AUCUN LOT** |
-| JOSAN-V2-L16 | `src/modules/projekte/components/ProjekteBereich.jsx` L501 | Ajouter `"pruefung"` : les Nachtraege en examen ne sont pas comptes comme ouverts | **AUCUN LOT** |
-| S077-7 | `src/lib/planung/wochenLots.js` L586 | Construire `hinten` sur les noms en minuscules et tester `hinten.has(key)` : une difference de casse fait passer un homme sans Schein | **AUCUN LOT** (`src/lib/planung` n'est dans aucun perimetre) |
-| S077-5 | `src/lib/planung/wochenLots.js` L485-500 | N'ajouter une cellule a `frei` que si `tagAktiv(b,d)` et qu'elle n'a pas de `funktion` propre | **AUCUN LOT** |
-| S077-6 | `src/lib/planung/wochenLots.js` L572 | `freiGeworden` : rendre `{gemessen:false, grund:'montag_fehlt'}` quand `!week.monday`, au lieu d'un `new Date('nullT12:00:00')` | **AUCUN LOT** |
-| S032-1 | `src/components/leserGeometrie.js` L64-68 | `max: Math.max(LESER_MAX_SKALA, breite, leserSkala(LESER_ZOOM.HOEHE, …))` : le zoom d'ouverture depasse le plafond et la premiere pince le rabat | **AUCUN LOT** |
+| JOSAN-V2-L06 | `src/modules/ln/dossierRepository.js` `monatGeschlossen` L82 | Deduire l'annee du mois du lundi : une semaine a cheval sur deux annees (29.12–04.01) controle 2027-12 au lieu de 2026-12, et on ecrit dans un mois cloture | reroute par la coordination |
+| JOSAN-V2-L15 | `src/modules/lohn/components/LohnabzuegeTab.jsx` L390 | `euro(teil ?? a.betrag)` : le toast affiche le total de l'avance au lieu du montant partiel retenu | reroute par la coordination |
+| JOSAN-V2-L16 | `src/modules/projekte/components/ProjekteBereich.jsx` L501 | Ajouter `"pruefung"` : les Nachtraege en examen ne sont pas comptes comme ouverts | reroute par la coordination |
+| S032-1 | `src/components/leserGeometrie.js` L64-68 | `max: Math.max(LESER_MAX_SKALA, breite, leserSkala(LESER_ZOOM.HOEHE, …))` : le zoom d'ouverture depasse le plafond et la premiere pince le rabat | **L02** |
 | JOSAN-V2-L01 | `src/modules/statistik/logic.js` `expandRecurring` L1545 | Plafonner le jour au dernier jour du mois | L13 |
 | JOSAN-V2-L09 | `src/modules/statistik/repository.js` `rechnungZeitraumSetzen` L452 | Controler aussi `vorher.von/bis` | L13 |
 | JOSAN-V2-L10 | `src/modules/unterkunft/repository.js` `tagSetzen` L450 | `if (b.bis === datum)` | L13 |
@@ -50,13 +50,14 @@ Mon perimetre, tel que mon brief le fixe : `src/modules/{audit,diagnose,demo,tut
 | JOSAN-V2-L08 | `src/modules/fahrgemeinschaft/repository.js` `aendern` L162 | Controler aussi `neu.datum` | L07 |
 | JOSAN-V2-L12 | `src/modules/fahrgemeinschaft/repository.js` `bestaetigen` L742 | Chercher la FG deja confirmee avant `pruefeKollision` | L07 |
 
-**Quatorze des dix-neuf C-SUR de mon lot sont dans cette liste.** Si la coordination veut que je prenne les cinq fichiers orphelins, il me faut son feu vert explicite sur l'elargissement, pour qu'aucune autre session n'y ecrive en meme temps. Je n'ai pas pu le lui demander : cette session cloud n'a pas le droit d'envoyer de message a une autre session (`auth: this cloud session cannot message other sessions yet`).
+**Quatorze des dix-neuf C-SUR de mon lot sont dans cette liste**, et aucun n'est dans un fichier que j'aie le droit d'ouvrir. Je n'ai pas pu le dire a la coordination par message — cette session cloud n'a pas le droit d'ecrire a une autre session (`auth: this cloud session cannot message other sessions yet`) — donc ce rapport est le seul canal, et c'est par lui que la correction de routage est arrivee.
 
 ## Autres choses a router (hors de mon perimetre, trouvees en chemin)
 
 | Fichier | Ce qu'il faut y faire | Pourquoi |
 |---|---|---|
 | `src/lib/unterweisung-stand.js` | Tirer le jour par `berlinTag` au lieu de `heute.getFullYear/Month/Date`, et relire `ablaufAm` autrement que par un minuit LOCAL | Meme famille que S076-1/S076-4. Ma correction de S076-4 lui passe MIDI pour contourner les deux ecarts (voir le commentaire dans `registre.js`), mais la fonction elle-meme reste au fuseau de la machine. Appartient a L03/L04. |
+| `src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx` L135-136 | Afficher `w.zahl.ruhenderTag` a cote de `w.zahl.ohneFunktion` : « N Zellen an Tagen ohne Schicht, nicht gerechnet. » | S077-5 a separe les deux comptes, parce que l'ancien les melangeait sous le mauvais mot. `ruhenderTag` est un champ NEUF et ADDITIF : l'ecran actuel ne lit que `ohneFunktion`, il ne casse pas, et la somme qu'il affiche (`posten = uebernommen + offen + ohneFunktion`) est conservee. Mais la cellule d'un jour au repos n'est alors NOMMEE nulle part sur l'ecran. Le fichier est a **L10** ; la clef i18n neuve qui va avec est a **L02**. |
 | `src/i18n.auto.js` | Deux phrases de refus plus precises que les libelles existants que j'ai reutilises : `"Es fehlt die Angabe, ob die Maßnahme wirksam war."` (code `ohne_wirksam`, S040-2) et `"Der Speicher hat nicht geantwortet: solange die Lehren nicht gelesen sind, wird keine geschrieben."` (code `speicher_stumm`, S061-5), chacune dans les cinq langues | Les cles neuves appartiennent a L02. **Rien n'est bloque** : les deux codes existent et portent des libelles DEJA traduits (`"Wirksamkeit nicht geprüft"` et `"Der Speicher des Geräts hat nicht geantwortet."`), la garde `i18n.logik` est verte, et ce qui compte pour S040-2 est tenu — le refus ne parle plus de la question « wesentlich » de l'Auftraggeber. |
 
 ## Un constat NEUF, trouve en chemin — dans mon perimetre, mais pas dans mon lot
@@ -79,6 +80,8 @@ Mon perimetre, tel que mon brief le fixe : `src/modules/{audit,diagnose,demo,tut
 
 Aucune dans `src/legacy/App.jsx` : je ne l'ai pas ouvert, meme en lecture.
 
+**Un seul export neuf hors du fichier accuse, et il reste dans mon perimetre :** `tagAktiv` passe de prive a exporte dans `src/lib/planung/wochenVorschlag.js`. S077-5 demande a `wochenLots.js` de juger « ce jour porte-t-il une Schicht ? » avec la MEME regle que `offenePosten`, sinon il compte des postes que le brouillon n'a jamais regardes. Recopier la regle aurait pose une seconde definition qui derive ; `wochenVorschlag.js` est dans `src/lib/planung/**`, donc dans mon perimetre, et les 28 fichiers de bancs de `planung`/`assistent`/`einsatzsteuerung` restent verts (543 cas).
+
 ## Une mesure qui ne tient que sous la demo — et ce que j'en ai fait
 
 **JOSAN-V2-F10 / S106-4 / S107-4.** Le rapport decrit une maison a moitie remise a zero : les deux controles de plafond du journal refusaient APRES `demoRaumLeeren`, apres l'effacement des blobs et apres le vidage de `KOMPLETT_LEEREN`, et tout ce qui suit le refus etait saute. La position du code est exactement celle que le rapport decrit.
@@ -98,7 +101,7 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | JOSAN-V2-L01 | HORS PERIMETRE | `src/modules/statistik/logic.js` — L13 | — |
 | JOSAN-V2-L04 | HORS PERIMETRE | `src/modules/anschlaege/repository.js` — L11 | — |
 | JOSAN-V2-L05 | HORS PERIMETRE | `src/modules/ln/kanalRepository.js` — L09 | — |
-| JOSAN-V2-L06 | HORS PERIMETRE | `src/modules/ln/dossierRepository.js` — **aucun lot** | — |
+| JOSAN-V2-L06 | HORS PERIMETRE | `src/modules/ln/dossierRepository.js` — reroute par la coordination | — |
 | JOSAN-V2-L07 | HORS PERIMETRE | `src/modules/fahrgemeinschaft/repository.js` — L07 | — |
 | JOSAN-V2-L08 | HORS PERIMETRE | `src/modules/fahrgemeinschaft/repository.js` — L07 | — |
 | JOSAN-V2-L09 | HORS PERIMETRE | `src/modules/statistik/repository.js` — L13 | — |
@@ -106,8 +109,8 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | JOSAN-V2-L11 | HORS PERIMETRE | `src/modules/ln/hooks.js` — L09 | — |
 | JOSAN-V2-L12 | HORS PERIMETRE | `src/modules/fahrgemeinschaft/repository.js` — L07 | — |
 | JOSAN-V2-L13 | HORS PERIMETRE | `src/modules/ln/dossier.js` — L09 | — |
-| JOSAN-V2-L15 | HORS PERIMETRE | `src/modules/lohn/components/LohnabzuegeTab.jsx` — **aucun lot** | — |
-| JOSAN-V2-L16 | HORS PERIMETRE | `src/modules/projekte/components/ProjekteBereich.jsx` — **aucun lot** | — |
+| JOSAN-V2-L15 | HORS PERIMETRE | `src/modules/lohn/components/LohnabzuegeTab.jsx` — reroute par la coordination | — |
+| JOSAN-V2-L16 | HORS PERIMETRE | `src/modules/projekte/components/ProjekteBereich.jsx` — reroute par la coordination | — |
 | JOSAN-V2-L17 | HORS PERIMETRE | `src/modules/statistik/components/StatistikBereich.jsx` — L13 | — |
 | JOSAN-V2-R09 | CORRIGE | `b1ea44e97` — `wiedereroeffnen` rend `{ abschluss: null, wirksamkeit: null }`. La cloture n'est possible QUE sur une efficacite verifiee et confirmee : en ne rendant que `abschluss`, la reouverture laissait le dossier se refermer aussitot sans aucun controle neuf, hors de la file de decision et « wirksamkeitGeprueft » pour l'Audit-Probe. Le controle d'avant reste dans la trace du Verlauf. **Le banc `s5` qui attendait `"wirksamkeit_geprueft"` apres reouverture mesurait le defaut : il mesure maintenant la regle, et verifie que la trace du controle survit** | `JOSAN-V2-R09-R10-audit.test.js` (19 cas, 17 rouges avant) |
 | JOSAN-V2-R10 | CORRIGE | `b1ea44e97` — `nkWirksamkeitVeraltet` : une mesure vivante declaree faite APRES un « NON » perime le controle. Statut, etapes manquantes, file de decision et refus de cloture suivent. La cloture refuse desormais avec le mot juste (`wirksamkeit_offen`, non `fehlgeschlagen`) | idem |
@@ -127,7 +130,7 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | S066-8 | CORRIGE | `b1ea44e97` — `schrittUmkehrbar` refuse une chaine interrompue (comme `schrittAusfuehrbar` et `schrittWiederholbar` le font deja), et l'etape defaite repart a `zu_genehmigen` **avec `freigabe: null`** : elle gardait son ancien oui et se rejouait sans reapprobation, ce qui faisait de l'etat « a approuver » un mot sans garde derriere | `src/lib/ketten/__tests__` |
 | S076-1 | CORRIGE | `6296bbdd0` — `pflichtenQuellen` prenait « aujourd'hui » par `toISOString()`, le jour de Greenwich : entre 00:00 et 02:00 a Berlin, une periode commencee HIER restait dans la file d'avant-depart et le vrai manque du jour s'y noyait. `berlinTag` nomme Europe/Berlin explicitement — la correction ne depend pas du fuseau de la machine | `MEDIUM-lib.test.js` |
 | S076-4 | CORRIGE | `6296bbdd0` — la famille UNTERWEISUNG annoncait `umfang.stichtag = zeitraum.von` mais jugeait a l'instant present : une habilitation qui expire avant une periode FUTURE se declarait valable pour elle. Elle se juge au jour qu'elle annonce (`stichtagMoment`, a MIDI — minuit UTC retomberait sur la veille a l'ouest de Greenwich, minuit local la nuit du passage a l'heure d'ete). Le jour de repli de `stichtagVon` passe aussi par `berlinTag` | `MEDIUM-lib.test.js` |
-| S077-7 | HORS PERIMETRE | `src/lib/planung/wochenLots.js` — **aucun lot** | — |
+| S077-7 | CORRIGE | `NEUF` — `hinten` (les noms que le Nachweis a fait RECULER, venus des Stammdaten) etait teste sur le nom BRUT de la cellule du plan, alors que le candidat etait reconnu en minuscules : « hans meier » au plan contre « Hans Meier » en base, et le recul ne portait plus — un homme sans Schein valide etait propose. Les deux cotes se comparent desormais sur la meme forme | `S077-planung-wochenLots.test.js` (12 cas, 5 rouges avant) |
 | S093-1 | CORRIGE | `16f5ca8de` — la clef ne porte plus `mappe.version` : tout autre enregistrement REMONTAIT le formulaire et jetait les noms que l'auditeur venait de taper. Le formulaire reprend le magasin tant que personne n'a touche, et garde la saisie en cours sinon ; le recalage se fait au rendu, la regle `react-hooks/set-state-in-effect` de la maison refusant l'effet | `MEDIUM-schirme.test.jsx` |
 | S093-3 | CORRIGE | `16f5ca8de` — `try/finally` sans `catch` : si `erfassen` levait, le Mitarbeiter voyait le formulaire se rendre la main sans un mot. Le panneau reste ouvert pour que le texte ne parte pas avec le message, et le libelle est celui que la maison emploie deja pour un envoi tombe | lu ; mesure d'ecran due |
 | S093-7 | CORRIGE | `16f5ca8de` — le bouton revient des que le verdict n'est pas « wirksam ». Le magasin n'a jamais refuse d'ecraser un verdict : c'etait l'ecran qui fermait la seule issue, et `schliessen` refusait pour toujours | `MEDIUM-schirme.test.jsx` |
@@ -141,7 +144,7 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 
 | Id | Etat | Commit ou motif | Banc |
 |---|---|---|---|
-| S032-1 | HORS PERIMETRE | `src/components/leserGeometrie.js` — **aucun lot** | — |
+| S032-1 | HORS PERIMETRE | `src/components/leserGeometrie.js` — **L02** | — |
 | S039-3 | CORRIGE | `92626130a` — `tageZwischen` comptait des tranches de 24 h puis arrondissait : sous `TZ=Europe/Berlin`, `tageZwischen("2026-10-01","2026-10-01T23:00")` rendait **1**. Une date nue (minuit UTC, 02:00 a Berlin) melee a un horodatage se trompait d'un jour — et c'est le cas NORMAL (`festgestelltAm` est un jour, `akzeptiertAm` un instant). Jours de calendrier a Berlin, par `berlinTageDiff` | `LOW-lib.test.js` |
 | S039-4 | CORRIGE | `92626130a` — la mediane rendait la valeur du BAS du milieu. **Le banc `s5` qui attendait `2` pour [2, 6] mesurait le defaut** : il mesure maintenant `4`, avec son motif ecrit | `LOW-lib.test.js` |
 | S039-7 | CORRIGE | `b1ea44e97` — `nkOffeneSchritte` prenait le jour par une tranche UTC, `nkFuerProbe` le jour d'`erfasstAm` de meme : entre 00:00 et 02:00 a Berlin, une echeance d'hier n'etait pas en retard et une saisie tombait dans le mois precedent. Les deux passent par `berlinTag` | `JOSAN-V2-R09-R10-audit.test.js` |
@@ -154,8 +157,8 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | S063-6 | CORRIGE | `92626130a` — le negatif INVERSE le sens demande au lieu de l'ecraser : `{-100, "H"}` sortait `H 100,00` au lieu de `S`. La regle de Q50 (negatif ⇒ H pour les quatre mappeurs, qui demandent tous `S`) ne bouge pas d'un iota | `LOW-lib.test.js` |
 | S063-7 | CORRIGE | `92626130a` — la meta de l'en-tete se replie (`maxWidth`) mais le contenu partait toujours de `BAND_H + 30` : la deuxieme ligne de meta et le premier bloc se superposaient. Le repli est MESURE par la meme fonction, la meme largeur et la meme police que le rendu | lu |
 | S076-3 | CORRIGE | `92626130a` — sans `maDokumente` lue, chaque type comptait comme absent et le blocage valait `regime === "auch_fehlend"`, donc VRAI : un homme pouvait etre refuse d'un chantier parce qu'une lecture etait tombee. `blockierend` rend `null` et `blockierendGrund` nomme `QUELLE_STUMM` | `LOW-lib.test.js` |
-| S077-5 | HORS PERIMETRE | `src/lib/planung/wochenLots.js` — **aucun lot** | — |
-| S077-6 | HORS PERIMETRE | `src/lib/planung/wochenLots.js` — **aucun lot** | — |
+| S077-5 | CORRIGE | `NEUF` — « ohne eingetragene Funktion » se calculait par soustraction (`frei.length - zeilen.length`) et ramassait donc aussi les cellules posees sur un jour que `tagAktiv` refuse : l'ecran accusait une saisie incomplete qui n'existe pas. Chaque cellule est nommee par ce qu'elle est (poste / sans fonction / jour au repos) ; la somme que l'ecran lit (`posten = uebernommen + offen + ohneFunktion`) est conservee, et la LIBERATION des cellules reste entiere — c'est la simulation | `S077-planung-wochenLots.test.js` |
+| S077-6 | CORRIGE | `NEUF` — sans lundi, `offenePosten` pose `datum: null` et `freiGeworden` en faisait `new Date("nullT12:00:00")`, une Invalid Date passee a `ctxFuer` sans un mot : des propositions calculees sur un jour qui n'existe pas. Refus nomme `montag_fehlt` ; l'ecran (`PlanungsPanel.jsx` L143-144) lit deja `gemessen` et rend une liste vide, aucun affichage neuf n'est requis | `S077-planung-wochenLots.test.js` |
 | S088-6 | CORRIGE | `92626130a` — un homme libre compte UNE fois par nuit, et un candidat de l'Option A ne compte plus comme remplacant ailleurs la meme nuit : on ne peut pas a la fois le deplacer et le laisser ou il est. Un chiffre de remplacants surestime fait dire oui a un Auftrag qu'on ne pourra pas tenir | bancs `zwilling` verts ; monde a deux origines non construit |
 | S093-2 | CORRIGE | `92626130a` — l'heure des versions se composait en coupant l'ISO aux 16 premiers caracteres : heure de Greenwich. `berlinZeit`, la porte de la maison | lu |
 | S093-4 | CORRIGE | `92626130a` — une requete en erreur rendait l'ecran MUET, comme s'il n'y avait aucune question : le Mitarbeiter ne repondait pas et le dossier attendait sa parole pour toujours. Le mot est « nicht gelesen », celui que la maison emploie partout | lu |
@@ -181,7 +184,7 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | S196-1 | CORRIGE | `92626130a` — le retour d'`auftragSetzen` etait ignore a la fin d'un chapitre, alors qu'il est lu a l'OUVERTURE, vingt lignes plus haut, avec son toast : si `sessionStorage` refuse, l'ordre garde son chapitre et le Tutorial le rejoue au rechargement, sans fin visible et sans un mot | lu |
 | S196-2 | CORRIGE | `92626130a` — `zeigen` posait des `setTimeout` et un `setInterval` sans garder leurs identifiants, et rien ne les coupait : apres la croix, ils CLIQUAIENT encore sur l'element reel, ECRIVAIENT dans le champ reel et appelaient `setLauf` sur un composant parti — un geste de l'application fait par un Tutorial qu'on a ferme, sur un ecran reel. Les identifiants vivent dans un `ref`, et une seule fonction les coupe : au demontage, et a la croix avant de rendre la main | lu |
 
-## Les cinq commits
+## Les sept commits
 
 | Commit | Ce qu'il repare |
 |---|---|
@@ -190,7 +193,9 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | `6296bbdd0` | Les sources de l'audit cessent de couvrir par sous-chaine, et le jour de l'entreprise est celui de Berlin (S040-5, S049-5, S061-5, S064-2, S076-1, S076-4 ; S066-5 refuse dans le code) |
 | `16f5ca8de` | Les ecrans de l'audit cessent de jeter une saisie, de confondre deux homonymes et de peindre un vert sur du rouge (S093-1, S093-3, S093-7, S094-1, S139-2, S182-3, S139-3) |
 | `92626130a` | Les comptes de l'audit tombent juste, le journal de diagnostic previent ses lecteurs, et la demo ne lit plus celui du reel (les 22 LOW restants) |
+| `4607b4ea8` | Le rapport du lot, et des bancs qui ne dependent plus du fuseau de la machine |
+| *(ce commit)* | L'assistant de planification ne propose plus un homme que le Nachweis a fait reculer, ne mesure plus sur une date illisible, et ne confond plus un jour au repos avec une saisie incomplete (S077-5, S077-6, S077-7 — `src/lib/planung/**`, ajoute a mon perimetre par la coordination) |
 
 ## Interdits respectes
 
-Aucun deploiement, aucun `wrangler`, aucun `npm run test:db`, aucun script qui ecrit, seme ou remet a zero. Aucun plafond ni seuil de banc releve — les deux bancs que j'ai modifies (`s5` sur la reouverture, `s5` sur la mediane, R25/A10 sur le compte du menage) mesuraient le DEFAUT ou le prouvaient par un detour tombe avec lui : chacun porte desormais la regle, avec son motif ecrit sur place, et dans les trois cas le comportement qu'il gardait est tenu — la trace du controle dans le Verlauf, la mediane d'un nombre impair, et le `Set` interne du menage. Aucune fusion dans `v2-socle`, aucun `push --force`, aucune PR. Aucune donnee du monde de demonstration effacee, et `werksReset` n'a jamais ete lance hors d'un banc en magasin de memoire.
+Aucun deploiement, aucun `wrangler`, aucun `npm run test:db`, aucun script qui ecrit, seme ou remet a zero. Aucun plafond ni seuil de banc releve — les trois bancs que j'ai modifies (`s5` sur la reouverture, `s5` sur la mediane, R25/A10 sur le compte du menage) mesuraient le DEFAUT ou le prouvaient par un detour tombe avec lui : chacun porte desormais la regle, avec son motif ecrit sur place, et dans les trois cas le comportement qu'il gardait est tenu — la trace du controle dans le Verlauf, la mediane d'un nombre impair, et le `Set` interne du menage. Aucune fusion dans `v2-socle`, aucun `push --force`, aucune PR. Aucune donnee du monde de demonstration effacee, et `werksReset` n'a jamais ete lance hors d'un banc en magasin de memoire.
