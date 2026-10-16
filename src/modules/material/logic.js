@@ -120,10 +120,26 @@ export function aelterAlsTage(seit, now, tage) {
   return !!(grenze && jetzt && !isNaN(jetzt) && grenze.getTime() < jetzt.getTime());
 }
 
+/** BUGS-947 · S175-3 — LE POINT DES MILLIERS N'EST PAS UNE VIRGULE DECIMALE.
+ *
+ *  `replace(",", ".")` ne remplacait que la PREMIERE virgule et gardait les
+ *  points : « 1.250 » rendait 1,25 et « 1.250,5 » rendait 1,25 lui aussi. Un
+ *  millier saisi au clavier allemand etait donc lu mille fois trop petit, en
+ *  silence — et ce lecteur est celui de toutes les quantites ET des prix
+ *  (`repository.js#zahl`).
+ *
+ *  La regle est STRICTE, pour ne pas voler sa decimale a « 2.5 » : le point
+ *  ne tombe que devant un groupe de TROIS chiffres qui n'est pas suivi d'un
+ *  quatrieme. « 2.5 », « 14.50 » et « 1.2500 » gardent leur ancienne lecture.
+ *  C'est la meme regle que `bewegung.js#deZahlText`, qui lit la forme STRICTE
+ *  de la meme maison : une seule facon de lire un nombre allemand. */
+const DE_TAUSENDERPUNKT = /(\d)\.(?=\d{3}(?!\d))/g;
+
 /** Nombre en tête d'une quantité libre (« 2 Rollen » → 2 ; « » → null). */
 export function mengeZahl(menge) {
   if (menge == null || menge === "") return null;
-  const m = String(menge).replace(",", ".").match(/-?\d+(\.\d+)?/);
+  const m = String(menge).replace(DE_TAUSENDERPUNKT, "$1").replace(/,/g, ".")
+    .match(/-?\d+(\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
 }
 
@@ -577,14 +593,19 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
   // calculs paralleles pour la meme notion : la casse retiree du disponible
   // dans l'un n'atteignait ni ce tableau ni le Nachbestell-Radar. On prend
   // desormais le stand complet, une seule fois, et on s'y tient.
+  // BUGS-947 · S175-8 — DEUX ARTICLES DU MEME NOM NE SE PARTAGENT PAS UN
+  // STAND. La table etait indexee par `normName(a.name)` : deux articles
+  // homonymes — le cas courant d'un doublon de catalogue — s'ecrasaient l'un
+  // l'autre, et les DEUX lignes affichaient le stand du DERNIER. L'id est
+  // unique par construction ; le nom ne l'est pas, et ne l'a jamais ete.
   const stand = Array.isArray(bewegungen)
-    ? Object.fromEntries((inventar || []).map((a) => [normName(a.name), artikelStand(a, bewegungen, { verbrauch })]))
+    ? Object.fromEntries((inventar || []).map((a) => [String(a.id), artikelStand(a, bewegungen, { verbrauch })]))
     : null;
   const draussen = stand ? null : mengeDraussen(verlauf);
   return (inventar || [])
     .map((a) => {
       const bestand = +a.bestand || 0;
-      const st = stand ? stand[normName(a.name)] : null;
+      const st = stand ? stand[String(a.id)] : null;
       const d = st ? st.draussen : (draussen[normName(a.name)] || 0);
       const defekt = st ? st.defekt || 0 : 0;
       // 02.09.2026 — decision de Wilfrid, les 245 : le disponible de ce
@@ -1109,8 +1130,20 @@ export function einheitSaldo(artikelId, einheitNr, bewegungen = []) {
   if (artikelId == null || einheitNr == null) return 0;
   const unit = Number(einheitNr);
   if (!(unit > 0)) return 0;
+  // BUGS-947 · S175-1 — TROIS TYPES SOLDENT UNE SORTIE, PAS UN SEUL.
+  //
+  // Le compte ajoutait +1 pour TOUT type autre que `rueckgabe` : un `verlust`
+  // et un `schaden` — qui sont les deux autres facons de SOLDER une sortie,
+  // nommees par `MAT_ABGANG` et lues ainsi par `artikelStand` juste en
+  // dessous — comptaient comme une seconde SORTIE. L'unite n° 7 perdue puis
+  // declaree perdue passait a +2 : l'ecran la disait « dehors » pour
+  // toujours, et aucune Rueckgabe ne pouvait plus la rendre.
+  //
+  // Et un mouvement STORNIERT ou FEHLGESCHLAGEN ne compte pas du tout : le
+  // reste du module l'ecarte partout, ce juge etait le seul a le compter.
   return (bewegungen || []).reduce((s, b) => (b && b.artikelId === artikelId
-    && Number(b.einheitNr) === unit) ? s + (b.typ === "rueckgabe" ? -1 : 1) : s, 0);
+    && Number(b.einheitNr) === unit && !b.storniert && !b.fehlgeschlagen)
+    ? s + (MAT_ABGANG.has(b.typ) ? -1 : 1) : s, 0);
 }
 export const einheitDraussen = (artikelId, einheitNr, bewegungen = []) =>
   einheitSaldo(artikelId, einheitNr, bewegungen) > 0;
@@ -1185,7 +1218,12 @@ export function einheitFehler({ artikel, artikelId, einheitNr, typ }, bewegungen
   if (einheitNr == null) return null;
   const id = artikelId != null ? artikelId : (artikel && artikel.id);
   const nr = Math.floor(Number(einheitNr));
-  if (artikel && nr > 0 && nr > Math.floor(Number(artikel.bestand) || 0))
+  // BUGS-947 · S175-2 — LE PLAFOND SE LIT AVEC LE LECTEUR DE LA MAISON.
+  // `Number("5,0")` est NaN, `NaN || 0` vaut 0 : un Bestand saisi a la
+  // virgule faisait tomber le plafond a ZERO et l'ecran refusait TOUTES les
+  // unites de l'article (« liegt außerhalb des Bestands » pour la n° 1 d'un
+  // article a cinq pieces). `mengeZahl` est le lecteur de nombres du module.
+  if (artikel && nr > 0 && nr > Math.floor(mengeZahl(artikel.bestand) || 0))
     return "QR-Einheit liegt außerhalb des Bestands";
   const draussen = einheitDraussen(id, einheitNr, bewegungen);
   if (typ === "ausgabe" && draussen) return "Diese QR-Einheit ist bereits ausgegeben";
@@ -1867,8 +1905,15 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
   for (const a of inventar || []) {
     const st = artikelStand(a, bewegungen);
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
+      // BUGS-947 · S175-4 — SEULE UNE AUSGABE DATE UNE SORTIE.
+      // Le filtre n'ecartait que `rueckgabe` : un `verlust` et un `schaden`
+      // entraient dans `seitFuerMenge` comme des sorties et consommaient le
+      // `rest`. La date « dehors depuis » pouvait donc etre celle d'une PERTE
+      // — et le radar des sept jours partait de la mauvaise date, voire se
+      // taisait. `verbrauch` non plus n'est pas une sortie de Lager.
       const ausg = (bewegungen || [])
-        .filter((b) => b.artikelId === a.id && b.typ !== "rueckgabe" && (clean(b.baustelle) || "—") === baustelle && b.ts);
+        .filter((b) => b.artikelId === a.id && b.typ === "ausgabe"
+          && (clean(b.baustelle) || "—") === baustelle && b.ts);
       const ende = baustelleEnde(weeks, baustelle);
       // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
       // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
@@ -2009,7 +2054,12 @@ export function stornoReichweite(bewegungen, position) {
   for (const b of kandidaten) {
     if (rest <= 0) break;
     ausgaben.push(b);
-    rest -= Math.max(0, Number(b.menge) || 0);
+    // BUGS-947 · S175-6 — LA MENGE EST UN TEXTE LIBRE, PAS UN `Number`.
+    // `menge` accepte « 2 Rollen » et « 1,5 » : `Number()` rendait NaN, donc
+    // 0, donc l'Ausgabe ne couvrait RIEN et la boucle annoncait des
+    // candidates supplementaires qu'elle n'allait jamais toucher. Le module a
+    // un lecteur pour ces quantites, et c'est `mengeZahl`.
+    rest -= Math.max(0, mengeZahl(b.menge) || 0);
   }
   return { menge, ausgaben, kandidaten };
 }
@@ -2696,18 +2746,37 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
   for (const b of bewegungen || []) {
     if (vonIso && b.ts < vonIso) continue;
     if (bisIso && b.ts > bisIso) continue;
+    // BUGS-947 · S175-7 — TOUT CE QUI N'EST PAS UNE RUECKGABE N'EST PAS UNE
+    // SORTIE. `verlust`, `schaden` et `verbrauch` tombaient dans le `else` et
+    // GROSSISSAIENT « ausgegeben » : le rapport par chantier comptait une
+    // perte comme une SECONDE sortie, et son `offen` heritait du double
+    // comptage. Seule une `ausgabe` sort du Lager.
+    //
+    // Et une PERTE n'est pas un RETOUR : la ranger dans `zurueck` aurait
+    // ecrit « rendu » sous un objet detruit. Elle a sa colonne — trois
+    // nombres, jamais confondus, comme les cinq de `schichtBilanz` — et
+    // `offen` les lit tous les trois. Le `verbrauch` n'est ni l'un ni
+    // l'autre : il a sa propre autorite (decision 38) et reste dehors des
+    // trois colonnes.
+    const sorte = b.typ === "ausgabe" ? "ausgegeben"
+      : (b.typ === "rueckgabe" ? "zurueck"
+        : (MAT_ABGANG.has(b.typ) ? "verloren" : null));
+    if (!sorte) continue;
     const bs = clean(b.baustelle) || "—";
-    const g = jeBaustelle[bs] || (jeBaustelle[bs] = { baustelle: bs, ausgegeben: 0, zurueck: 0, posten: {} });
+    const g = jeBaustelle[bs] || (jeBaustelle[bs] = { baustelle: bs, ausgegeben: 0, zurueck: 0, verloren: 0, posten: {} });
     const m = mengeZahl(b.menge) || 0;
-    if (b.typ === "rueckgabe") g.zurueck += m; else g.ausgegeben += m;
+    g[sorte] += m;
     const a = invById.get(b.artikelId);
     const pk = b.artikelId;
-    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0 });
-    if (b.typ === "rueckgabe") p.zurueck += m; else p.ausgegeben += m;
+    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0, verloren: 0 });
+    p[sorte] += m;
   }
+  // `offen` = ce qui est ENCORE dehors : sorti, moins rendu, moins perdu.
+  // Jamais negatif — un chantier ne tient pas une quantite negative.
+  const offenVon = (x) => Math.max(0, Math.round((x.ausgegeben - x.zurueck - x.verloren) * 100) / 100);
   return Object.values(jeBaustelle).map((g) => ({
-    ...g, offen: Math.round((g.ausgegeben - g.zurueck) * 100) / 100,
-    posten: Object.values(g.posten).map((p) => ({ ...p, offen: Math.round((p.ausgegeben - p.zurueck) * 100) / 100 })),
+    ...g, offen: offenVon(g),
+    posten: Object.values(g.posten).map((p) => ({ ...p, offen: offenVon(p) })),
   })).sort((a, b) => b.offen - a.offen || String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 

@@ -454,7 +454,11 @@ const kv = {
     const schon = liste
       .map(meldungLesen).filter(Boolean)
       .find((m) => m.schluessel === schluessel
-        && meldungStand(m, S.bewegungen) === NICHT_ERHALTEN_STAND.OFFEN);
+        // BUGS-947 · S176-5 — le catalogue voyage avec la question : un
+        // `ausgabe` en base ne porte que son `artikelId`, et sans la fiche le
+        // juge ne peut pas reconnaitre l'article d'un signalement qui n'a, lui,
+        // qu'un nom.
+        && meldungStand(m, S.bewegungen, { inventar: S.inventar }) === NICHT_ERHALTEN_STAND.OFFEN);
     if (schon) return { ...schon, wiederholt: true };
     const ts = new Date().toISOString();
     const neu = meldungLesen({
