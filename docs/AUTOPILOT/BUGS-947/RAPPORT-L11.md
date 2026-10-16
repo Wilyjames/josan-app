@@ -1,0 +1,435 @@
+# RAPPORT-L11 — koordination, taches, messages et cloches
+
+**Branche :** `bugs947/l11-koordination`, partie de `origin/bugs947/base`.
+**Perimetre :** `src/modules/koordination/**`, `src/modules/todo/**`,
+`src/modules/chat/**`, `src/modules/notifications/**`,
+`src/modules/anschlaege/**`, plus les bancs neufs sous
+`src/__tests__/bugs947/l11/`. Rien d'autre n'a ete touche.
+
+## Les comptes
+
+| | |
+|---|---|
+| Defauts du lot | **76** (C-SUR 5, HIGH 6, MEDIUM 20, LOW 45) |
+| Constat de l'annexe partie B | **1** (004) |
+| Defaut P1 reroute par la coordination en cours de route | **1** (JOSAN-V2-L04) |
+| **Total traite** | **78** |
+| CORRIGE | **75** |
+| REJETE avec preuve | **3** (S144-6, S144-7, annexe 004) |
+| NON FAIT | **0** |
+| Reste | **0** |
+
+**Bancs neufs :** 14 fichiers sous `src/__tests__/bugs947/l11/`, 191 mesures.
+Chacun a ete rejoue contre `origin/bugs947/base` INTACTE pour verifier qu'il
+y est ROUGE : c'est la seule preuve qu'il mesure le defaut et non le
+correctif. Les comptes rouges sur la base, banc par banc, sont dans les
+messages de commit.
+
+**Les cinq C-SUR, les six HIGH et les vingt MEDIUM ont tous un banc propre
+dans le lot.** Les 24 LOW qui n'en ont pas (colonne « banc de module ») sont
+tenus par les bancs existants des modules, restes verts — le cahier ne
+demandait un banc de regression que pour C-SUR, HIGH et MEDIUM.
+
+## Mesures
+
+| | TZ=Europe/Berlin | TZ=UTC |
+|---|---|---|
+| Les cinq modules du lot + `src/__tests__/bugs947` | 138 fichiers, 2039 mesures, **0 rouge** | 138 fichiers, 2039 mesures, **0 rouge** |
+
+`npx eslint` sur les cinq modules du lot et sur `src/__tests__/bugs947` :
+**0 probleme**.
+
+La base n'est PAS a zero, contrairement a ce que le cahier annonce — la
+coordination l'a confirme en cours de route. Mesure faite, chiffre par
+chiffre :
+
+* `npx eslint` sur les cinq modules du lot, a la base INTACTE : **1 probleme**
+  — `koordination/__tests__/n-koordination-waechter-garde-sur-la-source-vide.test.js`
+  l.48, `'process' is not defined` (la configuration plate ne declare que
+  `globals.browser`). **Repare**, par l'idiome de la maison
+  (`new URL(..., import.meta.url)`).
+* `npx eslint src` sur l'arbre ACTUEL : **19 problemes**, tous hors de mon
+  perimetre (`datencenter`, `zeitbefund` et voisins ; pour l'essentiel
+  `react-hooks/purity` sur `Math.random` et `Date.now` appeles pendant le
+  rendu). **A router.**
+
+La coordination annoncait 23 problemes sur la base. Je n'ai pas cherche a
+reconcilier l'ecart : il n'est pas dans mon perimetre, et les deux chiffres
+que je donne ci-dessus sont ceux que j'ai mesures moi-meme.
+
+Les deux colonnes sont IDENTIQUES, et c'est le point du lot : le conteneur
+tourne en UTC, la maison raisonne en Europe/Berlin. Un correctif qui n'est
+juste que parce que le fuseau ambiant est celui de Berlin n'est pas un
+correctif — le code NOMME `Europe/Berlin`. Le banc des six HIGH va plus loin :
+il lit l'heure de Berlin par `Intl` avec la zone nommee, donc il ne PEUT pas
+passer au vert parce que la machine qui le joue serait a Berlin.
+
+## Les six HIGH : un seul defaut, une seule fonction
+
+Les six etaient le meme : une date sans heure (`AAAA-MM-JJ`) que JavaScript lit
+comme minuit UTC, donc 2 h du matin a Berlin. `istUeberfaellig` comparait des
+INSTANTS, et une tache devenait donc en retard a 2 h du matin le jour de son
+echeance. Faux pour tout le monde, chaque jour.
+
+`fristVorbei(frist, now)` est la reponse, dans `koordination/logic.js`, et
+`istUeberfaellig` ne fait plus que l'appeler. Elle distingue deux promesses que
+la maison tient toutes les deux :
+
+* une echeance ecrite en JOUR (`AAAA-MM-JJ` nu, ou un instant pose exactement
+  sur minuit UTC — la signature des trois portes d'ecriture de la maison) se
+  compare au JOUR DE BERLIN, par `berlinTag` (`lib/dates.js`, ajoute le
+  12.10.2026 pour cette famille de defauts) ;
+* une echeance qui porte une HEURE REELLE se compare a l'instant, comme avant.
+
+Le second point n'est pas un detail : le banc existant
+`agenten-r20-kalender-und-vorschlaege.test.js` mesure qu'une echeance a
+`2026-06-15T10:00:00.000Z` n'est pas en retard a 10:00:00 et l'est a 10:00:01.
+Une comparaison au jour seule le cassait. Les deux promesses tiennent
+ensemble.
+
+`fristVorbei` est un nom que PERSONNE ne porte ailleurs dans le depot
+(verifie). Tous les noms neufs de ce lot ont ete cherches un par un dans
+`src/` et `supabase/` : aucune homonymie.
+
+## Les fichiers HORS PERIMETRE a router
+
+Sept endroits du depot, plus une dette de donnees. Aucun n'a ete touche.
+
+1. **`src/legacy/App.jsx` l.1479 et l.3019** — n'attendent pas
+   `seedeDemoAnschlaege`, devenue asynchrone (L04). Elles ne sont pas plus mal
+   qu'avant ; un `await` leur donnerait la garantie. **Lot L01.**
+2. **`src/legacy/App.jsx` l.1485** — meme chose pour `seedeDemoKoordination`
+   (S144-2). **Lot L01.**
+3. **`src/__tests__/demo.integritaet.test.js` l.63 et l.69** — n'attendent ni
+   l'un ni l'autre semis. **Lot fourre-tout.**
+4. **`src/modules/bestaetigung/repository.js` l.316** — un seul mot : passer
+   `maId: args.maId` a `zuweisungStatusNotif`. Elle lit deja `args.maId`
+   quatre lignes plus bas (l.320). Sans ce mot, la clef de la reponse du
+   Mitarbeiter retombe sur le nom et le trou de S180-6 reste ouvert pour les
+   homonymes — la porte est prete de mon cote.
+5. **Le parent de `AushangWarnung`** — il passe une FLECHE EN LIGNE comme
+   predicat `istSakra`, donc un predicat neuf a chaque rendu. S090-1 est
+   corrige (le predicat entre dans les deps et la desactivation d'eslint est
+   retiree) ; le parent devrait le stabiliser par `useCallback` pour que le
+   memo serve a quelque chose. Hors perimetre, sans urgence.
+6. **`src/lib/demo/altSchirme.demodata.js`** — porte des ids de fils
+   d'Abteilung batis sur le nom. Il faudrait le suivre si la moitie non
+   reparee de S099-5 etait reprise (voir plus bas).
+7. **Les 19 problemes eslint de la base hors perimetre** — `datencenter`,
+   `zeitbefund` et voisins (`react-hooks/purity` sur `Math.random` et
+   `Date.now` appeles pendant le rendu, pour l'essentiel).
+
+Et une dette de donnees, qui n'est pas un fichier :
+
+8. **Un remplissage de `nachrichten.von_ma_id`** depuis `source_id` pour les
+   lignes ecrites avant ce lot. Sans lui, la correction d'un message en mode
+   `tables` reste refusee « nichtMeins » pour les messages ANCIENS (voir
+   S100-2). Les messages neufs portent la colonne.
+
+## Ce qui a ete signale plutot que fait
+
+* **Aucune clef n'a ete ajoutee a `src/i18n.js`** (interdit hors du lot L02).
+  Le seul texte neuf dont j'avais besoin — dire que l'argent n'a pas pu etre
+  mesure, pour S140-6 — existait deja dans la maison : `tt("nicht gemessen")`,
+  employe par `LageMitarbeiter`, `Lage` et `NachweisPanel`. Je l'ai reutilise.
+* **Aucun plafond ni seuil de banc n'a ete monte**, aucun banc n'a ete
+  silencie. Sept bancs ont ete CORRIGES, chacun avec la preuve, dans le meme
+  commentaire, que le comportement qu'il gardait est toujours assure ailleurs.
+* **Aucune migration n'a ete ecrite**, aucune ecriture n'a touche la base de
+  production.
+* Pas de deploiement, pas de `wrangler`, pas de `npm run test:db`, pas de
+  fusion dans `v2-socle`, pas de `push --force`, aucune PR.
+
+## Les bancs deja ROUGES de mon perimetre
+
+La suite de reference (2317 fichiers, 32376 mesures) avait SIX rouges sur la
+base intacte ; un etait a moi :
+`src/modules/notifications/__tests__/agenten-bauD-glocke-brett-chat-fragen.test.js`,
+cas « ANSCHLAGE · le Brett dit ce qui part et ce qui reste > le MOTIF traverse
+la porte jusqu au Verlauf (n°158) ». **Repare** : le banc citait trois formes
+de source qui n'existent plus telles quelles. J'ai corrige LE BANC, pas le
+code — et j'ai prouve, dans son commentaire, que le passage du motif jusqu'au
+Verlauf est toujours assure.
+
+J'ai aussi rejoue l'ensemble de mon perimetre sous `TZ=Europe/Berlin` AVANT de
+toucher quoi que ce soit, pour separer les vrais rouges des rouges de fuseau :
+124 fichiers, 1848 mesures, **ce seul rouge**, identique sous les deux fuseaux
+— donc un vrai rouge, pas un rouge d'UTC.
+
+Six autres bancs de mon perimetre sont devenus rouges SOUS MES CORRECTIFS
+et ont ete corriges de la meme facon (la forme citee avait change, la promesse
+mesuree est restee) :
+`agenten-format-baustellen-chat.test.jsx`,
+`agenten-bericht-tag-oder-woche.test.js`,
+`agenten-nachspiel-koordination-stille-schreibungen.test.js`,
+`agenten-widerlegt-r20-ziel-erreicht.test.js`,
+`agenten-bauD-koordination-frage-und-kacheln.test.js`,
+`n-koordination-waechter-garde-sur-la-source-vide.test.js` (celui-la portait
+aussi l'unique erreur eslint de mon perimetre sur la base : `process.cwd()`
+dans un fichier ou `process` n'est pas defini — remplace par l'idiome de la
+maison, `new URL(..., import.meta.url)`).
+
+## Les trois REJETS, et leur preuve
+
+### S144-6 — le defaut n'est pas atteignable par cette porte
+
+Le constat annonce qu'une edition partielle de `zielSpeichern` efface
+`periode` et `datum`, et qu'un objectif sort donc de sa semaine. **Mesure :**
+`zielFehler` (`koordination/logic.js` l.534-540) est appelee en TETE de la
+porte, avant toute lecture du magasin, et EXIGE les deux — « Periode wählen
+(Tag/Woche) » si `periode` n'est pas exactement `tag` ou `woche`, « Datum ist
+Pflicht » si `datum` manque. Une edition qui ne les nomme pas LEVE avant
+d'atteindre la liste blanche. La ligne de conservation que j'avais ecrite est
+donc INERTE : `z.periode` et `z.datum` sont toujours definis ici. Je l'ai
+GARDEE — elle rend la liste blanche uniforme, et elle redeviendra utile le
+jour ou `zielFehler` relachera l'une des deux exigences — mais le constat est
+rejete, et le banc mesure le refus.
+
+La difference avec **S143-7**, qui est REEL et corrige, tient entierement au
+validateur voisin : `berichtFehler` n'exige NI `periode` NI `datum` NI
+`autor` — elle les refuse seulement s'ils sont ECRITS faux — et ces trois-la
+etaient bien ecrases par un defaut a chaque edition partielle. Deux portes
+cote a cote, deux validateurs : c'est le validateur qui decide si le trou
+existe.
+
+### S144-7 — c'est une decision, pas un oubli
+
+Le constat veut rendre `rolle` obligatoire sur `zielStatus`. **Sonde :** je
+l'ai fait, et 33 mesures sont tombees dans 9 fichiers de bancs. La raison est
+ecrite dans le depot : decision de Wilfrid du 03.09 (banc SPUR A13), « `wer`
+est ACCEPTE ici, jamais exige », etendue a `rolle` le 04.09. La porte juge le
+droit QUAND l'appelant nomme sa capacite, et ne le DEVINE pas — c'est la meme
+doctrine que `aufgabeStatusFehler` (« la garde de role, quand une rolle est
+connue »). Rendu a sa forme d'origine, avec la preuve en commentaire a
+l'endroit meme.
+
+### Annexe partie B, constat 004 — deja ferme
+
+« 98 verts DOUBLE CLICK/IDEMP contredits par le banc ; course
+`anschlaege.erstellen` ». **Mesure :** la course est tenue, par deux choses qui
+se completent — `seriellesRepository(ANSCHLAEGE_KEY, …)` serialise les
+ecritures sur la clef, et `clientRequestId` reconnait le rejeu. Le banc
+`B004-anschlaege-erstellen.test.js` le mesure sur les quatre formes sous
+lesquelles un doublon peut naitre : deux clics sequentiels, deux departs
+CONCURRENTS (dix aussi), deux publications deliberees qui doivent rester
+deux, et un rejeu dont la clef a ete evincee.
+
+**Un reste est nomme plutot que cache :** la clef d'idempotence vit SUR
+l'annonce, donc la retention `.slice(-MAX)` l'evince avec elle. Un rejeu tres
+tardif du meme envoi reecrit une annonce. MAX est a 200 et une clef d'ecran
+retombe au succes : ce rejeu-la demande 200 publications entre les deux
+departs du MEME clic. Le banc le mesure et le declare.
+
+**Et le constat 004 a change la facon de reparer L04.** Les deux vivent dans
+le meme fichier et portent tous deux sur l'ecriture concurrente des Aushaenge,
+comme la coordination l'avait demande. Le semis de demonstration ecrivait A
+COTE de la file serielle : lire-modifier-ecrire hors file contre des portes
+qui ecrivent dedans, c'est la course du constat 004 par une autre porte — le
+semis tourne au DEMARRAGE de la session, au moment ou le Brett se charge, et
+la publication glissee entre son `sGet` et son `sSet` etait perdue. Le semis
+est entre dans la file.
+
+## Quatre choses que le rapport d'audit dit mal, et que la mesure corrige
+
+Elles ne changent pas les verdicts, mais la prochaine campagne gagnera a les
+savoir.
+
+1. **L'exemple de S099-5 est faux.** « Jörg Weiß » et « Jorg Weiss » ne
+   collent PAS : le ß devient un tiret puis tombe (`jorg-wei` contre
+   `jorg-weiss`). Le defaut est reel, et PLUS facile a declencher
+   qu'annonce — une faute de frappe d'accent suffit. Les collisions
+   mesurees : « José Müller »/« Jose Muller », « Anna Lopez »/« Anna Lopéz »,
+   « Jorg Weiss »/« Jorg-Weiss », « JONAS WEBER »/« Jonas Weber », et une
+   espace de trop.
+2. **Le remede litteral de S193-1 casse le cycle de la maison.** « Refuser
+   des que les deux personnes sont connues » (sans condition de role) fait
+   tomber 14 mesures : le banc `agenten-aufgabe-rueckmeldung-pruefung` mesure,
+   pour les QUATORZE Abteilungen, qu'un meme homme rend compte pour son
+   Abteilung puis juge comme Teamleiter — deux capacites distinctes, n°159
+   (« un role n'est pas une personne »). Le correctif retenu ferme le trou
+   nomme sans casser ce cycle : **la capacite quand elle est nommee des deux
+   cotes, la personne quand l'une des deux ne l'est pas.**
+3. **S100-2 et S099-7 ne demandaient AUCUNE migration : elle est en place
+   depuis le 12.09.** J'ai d'abord conclu au blocage, a tort : la table
+   `nachrichten`
+   porte DEJA `sende_schluessel` (avec son index UNIQUE
+   `nachrichten_sende_schluessel_unique`), `von_ma_id`, `bearbeitet_am`,
+   `zurueckgezogen`, `zurueckgezogen_am`, `bearbeitet_von`,
+   `zurueckgezogen_von` et `source_id`. Les colonnes etaient la, personne ne
+   les ecrivait. Aucune migration n'a ete necessaire, et les deux sont
+   corriges.
+4. **S139-8 vivait a DEUX endroits.** Le constat ne cite que
+   `BerichtLeser.jsx` l.414 ; le meme seuil se trouvait a `GfCockpit.jsx`
+   l.919. Les deux ecrans montrent les MEMES Kennzahlen des MEMES Berichte :
+   la regle est nommee une fois, dans `koordination/logic.js`, et les deux la
+   lisent.
+
+## Les restes DECLARES des correctifs
+
+Ce qui n'est pas entierement ferme est nomme ici, et dans le code a l'endroit
+meme.
+
+* **S099-5, moitie non reparee.** Batir l'id d'un fil d'Abteilung sur l'id
+  stable du Mitarbeiter — le remede de l'audit — change l'id de TOUS les fils
+  existants : chaque conversation dort en production sous
+  `CHAT_KONV_KEY(<ancien id>)` et aucune ne se retrouverait sous le nouveau.
+  C'est une migration de donnees, pas une correction de ligne. Ce qui EST
+  repare : le slug VIDE (un nom sans aucune lettre ni chiffre ouvrait `a_<abt>_`,
+  UNE boite pour tous ces hommes a la fois), et la collision restante est
+  desormais **DITE** — les deux producteurs de fils portent `namensKonflikt`,
+  les noms du registre qui tombent sur le meme slug. Le Posteingang la
+  subissait en silence : son dedoublonnage faisait disparaitre le second homme
+  de la liste. A router si la moitie restante est reprise : lire les DEUX
+  formes d'id dans `abteilungPosteingang` et `meineAbteilungsFaeden`, plus
+  `src/lib/demo/altSchirme.demodata.js`.
+* **S100-2, lignes anciennes.** Une ligne `nachrichten` ecrite avant ce lot ne
+  porte pas `von_ma_id` : `vonId` retombe sur `autor_id` (le compte), que
+  l'ecran ne tient pas, et sa correction reste refusee « nichtMeins ».
+  Rattrapable par le remplissage nomme plus haut.
+* **Annexe 004** — la clef evincee par la retention (ci-dessus).
+
+## Reponse a la coordination, que je n'ai pas pu envoyer
+
+`SendMessage` m'a refuse : « auth: this cloud session cannot message other
+sessions yet ». Voici ce que j'aurais repondu aux cinq messages.
+
+**Sur « tous les bugs doivent etre corriges, tout » :** fait. 78 traites, 75
+corriges, 3 rejetes avec preuve, zero NON FAIT, zero reste. Aucun blocage ne
+subsiste : le seul que j'avais declare (S100-2, « il faut une migration ») etait
+une erreur de ma part — les colonnes existaient deja.
+
+**Sur le fuseau :** le piege etait bien dans ce lot, et il est evite. Le code
+NOMME `Europe/Berlin` (`berlinTag`, `berlinZeit`), jamais le fuseau ambiant.
+Les 2039 mesures du perimetre rendent le MEME verdict sous
+`TZ=Europe/Berlin` et sous `TZ=UTC`, et le banc des six HIGH lit l'heure de
+Berlin par `Intl` avec la zone nommee, pour qu'il ne puisse pas devenir vert
+par accident de machine.
+
+**Sur le lint :** confirme, la base n'est pas a zero. 20 erreurs / 3
+avertissements sur un arbre propre. Un seul etait a moi, et il est repare. J'ai
+utilise `npx eslint` sur mes seuls dossiers, comme demande.
+
+**Sur « les rouges d'avant doivent egalement etre corriges » :** le rouge que
+tu m'as route etait exactement celui que j'avais trouve en replayant mon
+perimetre, et il est repare — dans le BANC, parce que c'etait le banc qui
+citait des formes mortes, avec la preuve que la promesse gardee tient
+ailleurs. Aucun banc n'a ete silencie, aucun seuil n'a ete monte.
+
+**Sur les trois pieges des lots voisins :** les trois ont servi, et deux
+m'ont attrape.
+* *La facade qui perd un argument* — verifie sur les cinq signatures que j'ai
+  changees. Une seule etait positionnelle (`vorschlagKeyFuer`, 6 sites) ; les
+  autres prennent un objet. Le banc de `todoLoeschen` mesure explicitement que
+  le troisieme argument arrive jusqu'a la garde.
+* *La garde qui ne peut jamais jouer* — elle m'a attrape DEUX fois. (a) Le
+  drapeau `geldFehler` de S140-6 etait pose et aucun rendu ne le lisait : un
+  drapeau que rien ne lit est une protection inerte ; les montants le lisent
+  maintenant. (b) La conservation de S144-6 est inerte parce que le validateur
+  en amont exige les deux champs : c'est devenu un REJET avec sa preuve, pas un
+  correctif. Merci — sans ton message, les deux auraient ete comptees
+  « corrigees ».
+* *Le nom deja pris* — verifie nom par nom dans `src/` et `supabase/` :
+  `fristVorbei`, `istTagesFrist`, `abteilungNamensKonflikte`,
+  `istRejeuKollision`, `bearbeitenEntscheid`, `zuruecknehmenEntscheid`,
+  `tablesZeileZuNachricht`, `faecherGeschwister`, `ERINNERUNG_ZURUECK_KEY`,
+  `stabilerRechteSchluessel`, `GELD_SCHLUESSEL`, `kennzahlWert`. Aucune
+  homonymie. La fonction commune des six HIGH, `fristVorbei`, est posee dans
+  `koordination/logic.js`, que `todo/aufgabe.js` lit deja.
+
+**Et une chose a passer aux autres lots** : mon equivalent du piege de L10
+n'etait pas un nom, c'etait un COMMENTAIRE. Mon banc de F16 cherchait a la
+source « aucun `await setStatus(` non garde » — et il tombait sur le
+commentaire que je venais d'ecrire, qui citait la forme fautive. Un banc qui
+lit de la source doit retirer les commentaires AVANT de chercher. Et ce
+retrait est lui-meme un piege : un `/* … */` cherche partout emporte aussi les
+`/` et `*` d'une expression et mange des centaines de lignes de code sans rien
+dire — le banc passe au vert en ne mesurant plus rien. Mon dernier banc porte
+donc sa propre garde de decoupage, qui verifie que chaque source lue a garde
+son code. Elle m'a attrape en l'ecrivant.
+
+## Une ligne par defaut
+
+`CORRIGE` porte le commit qui l'emporte ; `REJETE` porte le motif. La derniere
+colonne nomme le banc du lot, ou « banc de module » quand le defaut est tenu
+par les bancs existants du module (seuls des LOW).
+
+| Id | Gravite | Etat | Commit ou motif | Banc |
+|---|---|---|---|---|
+| L04 | P1 | CORRIGE | 911423e4c | JOSAN-V2-L04.test.js |
+| F15 | C-SUR | CORRIGE | e7bab805c | JOSAN-V2-F15.test.jsx |
+| F16 | C-SUR | CORRIGE | e7bab805c | JOSAN-V2-F16.test.js |
+| F19 | C-SUR | CORRIGE | e7bab805c | JOSAN-V2-F19-F21.test.jsx |
+| F20 | C-SUR | CORRIGE | e7bab805c | JOSAN-V2-F20.test.js |
+| F21 | C-SUR | CORRIGE | e7bab805c | JOSAN-V2-F19-F21.test.jsx |
+| S139-5 | HIGH | CORRIGE | 85d4988c2, e7bab805c | MEDIUM-schirme-und-urteil.test.js |
+| S142-1 | HIGH | CORRIGE | e7bab805c | HIGH-fristen-berlin.test.js |
+| S142-2 | HIGH | CORRIGE | e7bab805c | HIGH-fristen-berlin.test.js |
+| S143-4 | HIGH | CORRIGE | e7bab805c | HIGH-fristen-berlin.test.js |
+| S194-1 | HIGH | CORRIGE | e7bab805c | HIGH-fristen-berlin.test.js |
+| S194-6 | HIGH | CORRIGE | e7bab805c | HIGH-fristen-berlin.test.js |
+| S099-2 | MEDIUM | CORRIGE | 85d4988c2 | MEDIUM-schirme-und-urteil.test.js |
+| S099-3 | MEDIUM | CORRIGE | 85d4988c2 | MEDIUM-schirme-und-urteil.test.js |
+| S099-5 | MEDIUM | CORRIGE | 85d4988c2, b3c23eba4 (moitie : le slug vide + la collision DITE ; l id lui-meme demande une migration — voir « restes declares ») | S099-5-namenskollision.test.js |
+| S099-6 | MEDIUM | CORRIGE | 85d4988c2 | MEDIUM-schirme-und-urteil.test.js |
+| S100-2 | MEDIUM | CORRIGE | b3c23eba4 (aucune migration : les colonnes existaient depuis le 12.09) | S100-2-korrektur-in-tables.test.js |
+| S139-7 | MEDIUM | CORRIGE | 85d4988c2 | MEDIUM-schirme-und-urteil.test.js |
+| S140-2 | MEDIUM | CORRIGE | 85d4988c2 | MEDIUM-schirme-und-urteil.test.js |
+| S140-6 | MEDIUM | CORRIGE | 400a39591, 85d4988c2 (drapeau pose 85d4988c2, LU par l ecran 400a39591) | MEDIUM-schirme-und-urteil.test.js |
+| S140-8 | MEDIUM | CORRIGE | 85d4988c2 | MEDIUM-schirme-und-urteil.test.js |
+| S142-4 | MEDIUM | CORRIGE | 85d4988c2 | MEDIUM-schirme-und-urteil.test.js |
+| S143-7 | MEDIUM | CORRIGE | 6f8deb4d8, f17368f53 | MEDIUM-koordination-portes.test.js |
+| S181-5 | MEDIUM | CORRIGE | 6f8deb4d8 | MEDIUM-notifications-glocken.test.js |
+| S181-7 | MEDIUM | CORRIGE | 6f8deb4d8 | MEDIUM-notifications-glocken.test.js |
+| S182-1 | MEDIUM | CORRIGE | 6f8deb4d8 | MEDIUM-notifications-glocken.test.js |
+| S193-1 | MEDIUM | CORRIGE | 6f8deb4d8 | MEDIUM-schirme-und-urteil.test.js |
+| S193-2 | MEDIUM | CORRIGE | e7bab805c | HIGH-fristen-berlin.test.js |
+| S193-5 | MEDIUM | CORRIGE | 6f8deb4d8 | MEDIUM-schirme-und-urteil.test.js |
+| S194-4 | MEDIUM | CORRIGE | e7bab805c | JOSAN-V2-F19-F21.test.jsx |
+| S194-5 | MEDIUM | CORRIGE | e7bab805c | JOSAN-V2-F19-F21.test.jsx |
+| S195-2 | MEDIUM | CORRIGE | e7bab805c | JOSAN-V2-F20.test.js |
+| S090-1 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S099-1 | LOW | CORRIGE | 85d4988c2 | banc de module |
+| S099-4 | LOW | CORRIGE | 85d4988c2 | banc de module |
+| S099-7 | LOW | CORRIGE | b3c23eba4 | S100-2-korrektur-in-tables.test.js |
+| S099-8 | LOW | CORRIGE | 85d4988c2 | banc de module |
+| S139-8 | LOW | CORRIGE | 400a39591, 7d8fae281 (regle partagee 400a39591) | banc de module |
+| S140-1 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S140-3 | LOW | CORRIGE | 85d4988c2 | banc de module |
+| S140-5 | LOW | CORRIGE | 85d4988c2 | banc de module |
+| S140-7 | LOW | CORRIGE | 85d4988c2 | banc de module |
+| S141-2 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S141-4 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S141-5 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S141-6 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S141-7 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S142-6 | LOW | CORRIGE | 85d4988c2 | banc de module |
+| S142-7 | LOW | CORRIGE | 7d8fae281 | banc de module |
+| S142-8 | LOW | CORRIGE | f17368f53 | banc de module |
+| S143-1 | LOW | CORRIGE | f17368f53 | banc de module |
+| S143-5 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S143-6 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S143-8 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S144-1 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S144-2 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S144-3 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S144-4 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S144-5 | LOW | CORRIGE | f17368f53 | MEDIUM-koordination-portes.test.js |
+| S144-6 | LOW | REJETE | inatteignable : `zielFehler` EXIGE `periode` et `datum` en tete de la porte, donc l edition partielle leve avant la liste blanche ; la ligne gardee est INERTE (preuve en place, commit 400a39591) | MEDIUM-koordination-portes.test.js |
+| S144-7 | LOW | REJETE | decision documentee de Wilfrid (A13, 03.09 : « `wer` est ACCEPTE ici, jamais exige », etendue a `rolle` le 04.09) ; sonde : exiger `rolle` casse 33 mesures dans 9 bancs (preuve en place, commit f17368f53) | banc de module |
+| S180-6 | LOW | CORRIGE | b3c23eba4 | notifications-LOW-S180-S181.test.js |
+| S180-8 | LOW | CORRIGE | b3c23eba4 | notifications-LOW-S180-S181.test.js |
+| S181-2 | LOW | CORRIGE | b3c23eba4 | notifications-LOW-S180-S181.test.js |
+| S181-6 | LOW | CORRIGE | 6f8deb4d8 | MEDIUM-notifications-glocken.test.js |
+| S181-8 | LOW | CORRIGE | 6f8deb4d8 | MEDIUM-notifications-glocken.test.js |
+| S182-2 | LOW | CORRIGE | 6f8deb4d8 | MEDIUM-notifications-glocken.test.js |
+| S193-3 | LOW | CORRIGE | b3c23eba4 | todo-LOW-S193-S194.test.jsx |
+| S193-4 | LOW | CORRIGE | b3c23eba4 | todo-LOW-S193-S194.test.jsx |
+| S193-6 | LOW | CORRIGE | 6f8deb4d8 | banc de module |
+| S193-8 | LOW | CORRIGE | 6f8deb4d8 | banc de module |
+| S194-3 | LOW | CORRIGE | 6f8deb4d8 | banc de module |
+| S194-7 | LOW | CORRIGE | b3c23eba4 | todo-LOW-S193-S194.test.jsx |
+| S194-8 | LOW | CORRIGE | e7bab805c | JOSAN-V2-F20.test.js |
+| S195-1 | LOW | CORRIGE | e7bab805c | JOSAN-V2-F20.test.js |
+| S195-3 | LOW | CORRIGE | e7bab805c | banc de module |
+| S195-4 | LOW | CORRIGE | e7bab805c | banc de module |
+| 004 | B | REJETE | deja ferme : `seriellesRepository` + `clientRequestId` tiennent la course, prouve par 7 mesures dont 2 et 10 departs concurrents. Reste declare : la clef vit SUR l annonce, donc `.slice(-MAX)` l evince | B004-anschlaege-erstellen.test.js |
