@@ -100,11 +100,18 @@ export function datevLohnCsv(rows, { von = "", bis = "" } = {}) {
 // En-tête EXTF minimal (les champs non renseignés restent vides — DATEV les
 // tolère). Berater/Mandant/WJ-Beginn passés en meta ; sinon vides.
 export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", bis = "", bezeichnung = "Buchungsstapel" } = {}) {
-  const heute = datevDatum(new Date());
+  // F08 (BUGS-947) — L'« ERZEUGT-AM » DE L'EN-TETE PARTAIT EN JJMMAAAA.
+  // Le champ 6 (index 5) de l'en-tête technique EXTF est un horodatage
+  // AAAAMMJJHHMMSSFFF (17 chiffres), pas une date d'ecriture. Q51 a remis les
+  // AUTRES dates de l'en-tête en AAAAMMJJ et a oublie celle-ci : elle sortait
+  // en « JJMMAAAA » + « 000000 », soit 14 chiffres dont les quatre premiers
+  // lus par l'import comme une annee (03092026000000 -> annee 0309).
+  const jetzt = new Date();
   // 31 champs de l'en-tête technique EXTF v700 (ordre officiel, essentiels remplis).
   const f = new Array(31).fill("");
   f[0] = "EXTF"; f[1] = "700"; f[2] = "21"; f[3] = "Buchungsstapel"; f[4] = "7";
-  f[5] = heute + "000000"; // Erzeugt-am (approx, sans horodatage précis)
+  f[5] = datevDatum8(jetzt) + two(jetzt.getHours()) + two(jetzt.getMinutes())
+    + two(jetzt.getSeconds()) + String(jetzt.getMilliseconds()).padStart(3, "0"); // Erzeugt-am AAAAMMJJHHMMSSFFF
   // Q51 (02.09.2026, agents ; tranché par Wilfrid : « bug franc, réparer comme
   // la recommandation ») — L'EN-TÊTE PORTAIT DEUX DATES VOISINES DANS DEUX
   // FORMATS, ET LA CASE DE LA SACHKONTENLÄNGE PORTAIT UNE DATE. Dans l'ordre

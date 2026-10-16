@@ -231,9 +231,13 @@ async function demoWeltFotografieren(akteur) {
   //  première trace écrite dans la démo le ressème en comptant ce qui est
   //  VRAIMENT là. Un compteur ignoré se répare ; un compteur faux, non.
   await sSet("demo:" + EVENTLOG_STAND_KEY, null);
+  // S106-2 (BUGS-947) : le journal passait AVANT l ecriture du drapeau. Si
+  //  `sSet(GLOBAL_DEMO_KEY)` tombait, le Verlauf gardait un allumage qui n a
+  //  jamais eu lieu — et c est ce journal qui sert a savoir sous quel monde un
+  //  chiffre a ete saisi. Le fait d abord, sa trace ensuite.
+  await sSet(GLOBAL_DEMO_KEY, { aktiv: true, von: akteur, ts: new Date().toISOString() });
   await logEreignis({ domaene: "system", aktion: "demo_global_an", akteur,
     details: { kopiert: kopien.length, dateien: kopierteDateien } });
-  await sSet(GLOBAL_DEMO_KEY, { aktiv: true, von: akteur, ts: new Date().toISOString() });
   setGlobalDemo(true);
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
   return { kopiert: kopien.length };
@@ -491,6 +495,15 @@ async function beideIndizes(schluessel) {
     ...(Array.isArray(demo) ? demo : [])])];
 }
 
+// S107-2 / S107-3 (BUGS-947) — LES ZONES QUE LE JOURNAL DOIT COMPTER.
+//  Les magasins MIXTES de l etape 3 de la sortie d usine : leur configuration
+//  reste, leurs operations partent. Ils ne sont pas dans KOMPLETT_LEEREN (qui
+//  vide des clefs en entier), donc le compte du journal doit les ajouter — plus
+//  le PLAN de l etape 4, compte a part (« + 1 » a l appel).
+//  Nommer le chiffre, plutot que l ecrire en dur dans le journal, est ce qui
+//  fera dire au prochain ajout qu il manque ici.
+export const GEMISCHTE_BEREICHE = 9;
+
 /** Vide tout l'espace demo: atteignable — les mêmes chemins que la
  *  photographie (il n'existe pas d'API de listage de clés). Rend le compte. */
 export async function demoRaumLeeren() {
@@ -597,6 +610,32 @@ export async function werksReset(akteur, rolle, grund) {
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
   const { backup, behalten: backupBehalten } = await sicherungAblegen(WERKSRESET_BACKUP_KEY, kvFoto);
 
+  // 1 ter) F10 / S106-4 / S107-4 (BUGS-947) — LE REFUS ARRIVAIT APRES LE VIDAGE.
+  //  Les deux controles de plafond du journal (etapes « 2 bis » et « 2 ter »,
+  //  plus bas) promettaient « refuser plutot que d en vider une partie ». Ils
+  //  etaient joues APRES `demoRaumLeeren`, apres l effacement des blobs et
+  //  apres le vidage de KOMPLETT_LEEREN : au moment du refus, la moitie de la
+  //  maison etait deja vide, et ce qui suit le refus — les magasins MIXTES, le
+  //  plan, le second etage, l entree de journal et la marque de divergence —
+  //  etait saute. Une sauvegarde existait, mais la maison restait a moitie
+  //  remise a zero, sans une ligne pour le dire.
+  //  Les deux lectures sont PURES (`sGetPraefix`) : elles se jouent ici, juste
+  //  apres la photo et AVANT la premiere destruction. Leurs lignes sont
+  //  reutilisees plus bas — on ne relit pas, pour ne pas rouvrir la fenetre
+  //  entre le controle et le vidage.
+  const archivScheibenVorher = await archivScheiben();
+  if (archivScheibenVorher.abgeschnitten) {
+    throw new Error("sortie d'usine refusée : les tranches du journal archivé "
+      + "dépassent le plafond de lecture du serveur (" + archivScheibenVorher.zeilen.length + " lues) ; "
+      + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
+  }
+  const liveScheibenVorher = await liveScheiben();
+  if (liveScheibenVorher.abgeschnitten) {
+    throw new Error("sortie d'usine refusée : les tranches de la fenêtre vive du journal "
+      + "dépassent le plafond de lecture du serveur (" + liveScheibenVorher.zeilen.length + " lues) ; "
+      + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
+  }
+
   // 1bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
   //  doit être effacé » (Wortlaut 41) — le monde démo part avec.
   //  R25 A10 (03.09.2026, batterie) — CE MÉNAGE ÉTAIT LE DERNIER, IL DOIT ÊTRE
@@ -647,14 +686,10 @@ export async function werksReset(akteur, rolle, grund) {
   // depuis cette date, et le n°41 (« tout est neuf, aucune entrée… tout ce que
   // j'ai mis fictivement pour tester doit être geloscht ») serait faux sur
   // l'écran qui le montre le plus. Le compteur du seuil repart avec elles.
+  // Le controle de plafond est joue a l etape « 1 ter », avant toute
+  // destruction (F10) ; ces lignes-la sont celles qu il a lues.
   {
-    const { zeilen, abgeschnitten } = await archivScheiben();
-    if (abgeschnitten) {
-      throw new Error("sortie d'usine refusée : les tranches du journal archivé "
-        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
-        + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
-    }
-    for (const z of zeilen) await sSet(z.key, []);
+    for (const z of archivScheibenVorher.zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }
 
@@ -664,14 +699,9 @@ export async function werksReset(akteur, rolle, grund) {
   // passés de la fenêtre vive sont une famille née en cours de route. Le
   // refus est le même aussi : une maison qui se dit neuve avec un journal est
   // pire qu'un refus franc.
+  // Meme chose pour la fenetre vive : le controle est a l etape « 1 ter ».
   {
-    const { zeilen, abgeschnitten } = await liveScheiben();
-    if (abgeschnitten) {
-      throw new Error("sortie d'usine refusée : les tranches de la fenêtre vive du journal "
-        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
-        + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
-    }
-    for (const z of zeilen) await sSet(z.key, []);
+    for (const z of liveScheibenVorher.zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }
 
@@ -827,10 +857,17 @@ export async function werksReset(akteur, rolle, grund) {
     if (tabellen.fehler) {
       try {
         const { supabase } = await import("../../supabase.js");
-        await supabase.rpc("divergenz_setzen", {
+        // S107-5 (BUGS-947) : une erreur de RPC revient dans `{ error }`, elle ne
+        //  leve pas. Le retour etait jete : une marque de divergence qui n a PAS
+        //  ete posee passait pour posee, et c est precisement la marque qui doit
+        //  empecher quiconque de basculer un domaine sur des tables encore
+        //  pleines. La marque reste un appui (son echec ne defait pas le
+        //  constat), mais il est desormais DIT.
+        const { error: dFehler } = await supabase.rpc("divergenz_setzen", {
           p_geste: "werksreset", p_wer: akteur || "Werksreset",
           p_grund: "Le werksreset n'a pas atteint les tables : " + tabellen.fehler,
         });
+        if (dFehler) tabellen.divergenzFehler = dFehler.message;
       } catch { /* la marque est un appui, son échec ne défait pas le constat */ }
     }
   }
@@ -840,7 +877,14 @@ export async function werksReset(akteur, rolle, grund) {
   //    n°158 (`vorher` / `nachher`), comme les deux gestes voisins.
   await logEreignis({ domaene: "system", aktion: "werksreset", akteur, grund: g || null,
     vorher: "Betrieb mit Testdaten", nachher: "Werkszustand (Referenzdaten bleiben)",
-    details: { backup: WERKSRESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten, bereiche: KOMPLETT_LEEREN.length + 8,
+    details: { backup: WERKSRESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten,
+      // S107-2 / S107-3 (BUGS-947) : « + 8 » comptait une zone de moins que
+      //  deux. L etape 3 remet a zero NEUF magasins mixtes (material,
+      //  fuhrpark, verwaltung, statistik, dokumentationen, finanzen, fuelreq,
+      //  unterkunft, koordination) et l etape 4 le PLAN : dix zones en plus de
+      //  KOMPLETT_LEEREN. Un journal qui minore ce qu il a fait vaut un journal
+      //  qui le majore : on ne le croit plus le jour ou il faut le croire.
+      bereiche: KOMPLETT_LEEREN.length + GEMISCHTE_BEREICHE + 1,
       blobs: geloeschteBlobs, demo: demoGeleert } });
   // 6) LA CLOCHE. La chefin répond de l'entreprise : le jour où la maison
   //    repart de zéro, elle ne l'apprend pas par un écran qu'elle n'ouvre pas.
