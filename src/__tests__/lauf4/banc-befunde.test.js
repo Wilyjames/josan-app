@@ -112,10 +112,12 @@ describe("LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois", () =
     expect(k.verdict).toBe("PASS");
     expect(k.mesure.ergebnis).toBe("refus");
     expect(k.mesure.motif).toMatch(/Monat 2026-11 ist geschlossen/);
-    // Le verrou existe donc, il agit, et il est demandé par la porte voisine
-    // (repository.js:587) : c'est bien la porte de SORTIE qui ne le demande pas.
+    // Le verrou existe donc, il agit, et il est demandé par la porte voisine :
+    // c'est bien la porte de SORTIE qui ne le demande pas. 16.10.2026 : le
+    // numéro suit le registre du jour (la maison d'unterkunft a grandi, 642
+    // est devenu 702) — un numéro de ligne cité appartient à une branche.
     const reg = torZeile("unterkunftRepository.belegungWiederOeffnen").kontrollen["CLOSED MONTH"];
-    expect(reg.zeile).toBe(642);
+    expect(reg.zeile).toBe(702);
     expect(reg.beleg).toMatch(/await monatSperrePruefen/);
   });
 });

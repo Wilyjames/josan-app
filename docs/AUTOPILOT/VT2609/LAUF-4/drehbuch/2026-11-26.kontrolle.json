@@ -2326,7 +2326,7 @@
      "porte": "bestaetigungRepository.antwort",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2364,7 +2364,7 @@
      "porte": "bestaetigungRepository.antwort",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:357",
+     "zeile": "src/modules/bestaetigung/repository.js:362",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2485,7 +2485,7 @@
      "porte": "bestaetigungRepository.antwort",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -2666,9 +2666,9 @@
     "konto": "p-vt2609-m05"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:368)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:374)",
    "tor": "bestaetigungRepository.wocheBestaetigen",
-   "torOrt": "src/modules/bestaetigung/repository.js:368",
+   "torOrt": "src/modules/bestaetigung/repository.js:374",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -2770,7 +2770,7 @@
      "porte": "bestaetigungRepository.wocheBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2778,7 +2778,7 @@
      "porte": "bestaetigungRepository.wocheBestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:375",
+     "zeile": "src/modules/bestaetigung/repository.js:397",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2808,7 +2808,7 @@
      "porte": "bestaetigungRepository.wocheBestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:376",
+     "zeile": "src/modules/bestaetigung/repository.js:399",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2861,9 +2861,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:368)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:374)",
    "tor": "bestaetigungRepository.wocheBestaetigen",
-   "torOrt": "src/modules/bestaetigung/repository.js:368",
+   "torOrt": "src/modules/bestaetigung/repository.js:374",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -2940,7 +2940,7 @@
      "porte": "bestaetigungRepository.wocheBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -2990,9 +2990,9 @@
     "konto": "p-vt2609-m05"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:368)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:374)",
    "tor": "bestaetigungRepository.wocheBestaetigen",
-   "torOrt": "src/modules/bestaetigung/repository.js:368",
+   "torOrt": "src/modules/bestaetigung/repository.js:374",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -3109,9 +3109,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:840)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:865)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:840",
+   "torOrt": "src/modules/bestaetigung/repository.js:865",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -3167,7 +3167,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:930",
+     "zeile": "src/modules/bestaetigung/repository.js:955",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3175,7 +3175,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:847",
+     "zeile": "src/modules/bestaetigung/repository.js:872",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3185,7 +3185,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:861",
+     "zeile": "src/modules/bestaetigung/repository.js:886",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "seul le vert bascule et un fall offen (tag|nom|schichtKey) n'est pas recréé : rejouée, la porte n'écrit rien",
@@ -3195,7 +3195,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:892",
+     "zeile": "src/modules/bestaetigung/repository.js:917",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "abwesenheit_abgeglichen",
@@ -3205,7 +3205,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:910",
+     "zeile": "src/modules/bestaetigung/repository.js:935",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3259,9 +3259,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:840)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:865)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:840",
+   "torOrt": "src/modules/bestaetigung/repository.js:865",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -3290,7 +3290,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:930",
+     "zeile": "src/modules/bestaetigung/repository.js:955",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -3331,9 +3331,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:840)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:865)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:840",
+   "torOrt": "src/modules/bestaetigung/repository.js:865",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -3374,7 +3374,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:889",
+     "zeile": "src/modules/bestaetigung/repository.js:914",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -39457,9 +39457,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:510)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:535)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:510",
+   "torOrt": "src/modules/bestaetigung/repository.js:535",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 2,
@@ -39520,7 +39520,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39528,7 +39528,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:518",
+     "zeile": "src/modules/bestaetigung/repository.js:543",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -39538,7 +39538,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:517",
+     "zeile": "src/modules/bestaetigung/repository.js:542",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une rangée déjà effacée, la porte relit conf2, ne change rien (geaendert vide) et rend les compteurs à zéro sans écrire ni tracer",
@@ -39548,7 +39548,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:524",
+     "zeile": "src/modules/bestaetigung/repository.js:549",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
@@ -39614,9 +39614,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:415)",
    "tor": "bestaetigungRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:390",
+   "torOrt": "src/modules/bestaetigung/repository.js:415",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -39676,7 +39676,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39684,7 +39684,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:393",
+     "zeile": "src/modules/bestaetigung/repository.js:418",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -39694,7 +39694,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:392",
+     "zeile": "src/modules/bestaetigung/repository.js:417",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit conf2, ne trouve plus la clé et rend sans écrire ; aucune seconde ligne de Verlauf",
@@ -39704,7 +39704,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:404",
+     "zeile": "src/modules/bestaetigung/repository.js:429",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigung_zurueckgenommen",

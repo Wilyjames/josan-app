@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:435)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:435",
+   "torOrt": "src/modules/bestaetigung/repository.js:460",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 3,
@@ -73,7 +73,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -81,7 +81,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:443",
+     "zeile": "src/modules/bestaetigung/repository.js:468",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -91,7 +91,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:443",
+     "zeile": "src/modules/bestaetigung/repository.js:468",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même appel décale de nouveau d'un cran : la porte n'est pas idempotente ; seul le cas sans entrée à partir de abBi n'écrit rien et rend 0",
@@ -101,7 +101,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:472",
+     "zeile": "src/modules/bestaetigung/repository.js:497",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
@@ -162,9 +162,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:435)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:435",
+   "torOrt": "src/modules/bestaetigung/repository.js:460",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 3,
@@ -198,7 +198,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -248,9 +248,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:435)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:435",
+   "torOrt": "src/modules/bestaetigung/repository.js:460",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 5,
@@ -295,7 +295,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:471",
+     "zeile": "src/modules/bestaetigung/repository.js:496",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -27861,9 +27861,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:510)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:535)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:510",
+   "torOrt": "src/modules/bestaetigung/repository.js:535",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 2,
@@ -27899,7 +27899,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:515",
+     "zeile": "src/modules/bestaetigung/repository.js:540",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
@@ -27934,9 +27934,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:510)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:535)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:510",
+   "torOrt": "src/modules/bestaetigung/repository.js:535",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 2,
@@ -27972,7 +27972,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -28019,9 +28019,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:510)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:535)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:510",
+   "torOrt": "src/modules/bestaetigung/repository.js:535",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 3,
@@ -28068,7 +28068,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:523",
+     "zeile": "src/modules/bestaetigung/repository.js:548",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -28111,9 +28111,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:415)",
    "tor": "bestaetigungRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:390",
+   "torOrt": "src/modules/bestaetigung/repository.js:415",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -28148,7 +28148,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:399",
+     "zeile": "src/modules/bestaetigung/repository.js:424",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -28186,9 +28186,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:415)",
    "tor": "bestaetigungRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:390",
+   "torOrt": "src/modules/bestaetigung/repository.js:415",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -28223,7 +28223,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:538",
+     "zeile": "src/modules/bestaetigung/repository.js:563",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -28273,9 +28273,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:415)",
    "tor": "bestaetigungRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:390",
+   "torOrt": "src/modules/bestaetigung/repository.js:415",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Camille Perrin",
@@ -28321,7 +28321,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:402",
+     "zeile": "src/modules/bestaetigung/repository.js:427",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -41167,9 +41167,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:435)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:435",
+   "torOrt": "src/modules/bestaetigung/repository.js:460",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 3,

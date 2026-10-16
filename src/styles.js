@@ -2115,7 +2115,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .k2-ic{color:#E7D9B6}
 [data-theme=dark] .k2-in{background:#151B24;border-color:#303C4C;color:#E0E6EF}
 [data-theme=dark] .k2-in.flat{background:transparent}
-[data-theme=dark] .k2-strip .k2-in.flat{border-bottom-color:#3A3320}
+[data-theme=dark] .k2-strip .k2-in.flat{border-bottom-color:var(--linie-stark)}
 [data-theme=dark] .k2-dn,[data-theme=dark] .k2-day{color:#E4EAF2}
 [data-theme=dark] .k2-days,[data-theme=dark] .k2-day{border-bottom-color:#242E3B}
 [data-theme=dark] .k2-team td{border-bottom-color:#242E3B}
@@ -19592,8 +19592,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    d etre opaque, et la bande --grund dans une carte --flaeche etait un
    aplat) ; cette regle vit APRES la regle opaque ci-dessus, a egalite de
    poids, pour que ce soit elle qui parle dans la carte. */
-[data-anker="ma-sakra-zeit"] :is(.schirm-kopf,.ze-filter,.aktionen-unten,.ze-historie){position:static;z-index:auto;background:none}
-[data-anker="ma-sakra-zeit"] .aktionen-unten{padding-bottom:0}
+.maapp [data-anker="ma-sakra-zeit"] :is(.schirm-kopf,.ze-filter,.aktionen-unten,.ze-historie){position:static;z-index:auto;background:none}
+.maapp [data-anker="ma-sakra-zeit"] .aktionen-unten{padding-bottom:0}
 .maapp :is(.hint,.sm-stumm,.sm-abs){border:0;border-left:2px solid var(--linie-stark);border-radius:0;padding-left:var(--sp-3)}
 .maapp :is(.ma-an-item.ungelesen,.mc-sakra){border-left:2px solid var(--akzent)}.maapp .mc-sakra.self{color:var(--tinte)} /* 14.10.2026 : « Du bist Sakra » stand weiss auf weiss */
 .maapp .okrow.warte{border:0;border-left:2px solid var(--st-warn);border-radius:0;padding-left:var(--sp-3)}

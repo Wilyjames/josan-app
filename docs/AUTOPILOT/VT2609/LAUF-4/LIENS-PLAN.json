@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-16T15:37:21.015Z",
+ "erzeugtAm": "2026-10-16T19:08:56.008Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7282
+   "gestes": 7284
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 1677,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7282,
-  "gestesPorteurs": 5381,
+  "gestes": 7284,
+  "gestesPorteurs": 5383,
   "liensOuverts": 1677,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 514,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13320,
+  "lectures": 13322,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -3418,6 +3418,14 @@
       "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
       "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
       "lien:anschlaegeRepository.migriereVomLegacy>kv:state:eventlog"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|ohne-v1|materialRepository.uebersicht#kontrolle",
+     "tor": "materialRepository.uebersicht",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -50340,6 +50348,15 @@
      ]
     },
     {
+     "id": "2026-12-05|lohn|ohne-v1|chatRepository.abteilungPosteingang#kontrolle",
+     "tor": "chatRepository.abteilungPosteingang",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
+      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle",
      "tor": "chatRepository.abteilungPosteingang",
      "akteur": "lohn",
@@ -66501,7 +66518,7 @@
    },
    "resoluParSonEcrivainSigne": "App.savePassword",
    "definiEn": [
-    "src/legacy/App.jsx:21684"
+    "src/legacy/App.jsx:21713"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.savePassword), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66752,10 +66769,10 @@
     "kv:foto:d:*"
    ],
    "orte": [
-    "src/legacy/App.jsx:17783",
-    "src/legacy/App.jsx:17784",
-    "src/legacy/App.jsx:21675",
-    "src/legacy/App.jsx:21678"
+    "src/legacy/App.jsx:17812",
+    "src/legacy/App.jsx:17813",
+    "src/legacy/App.jsx:21704",
+    "src/legacy/App.jsx:21707"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.upFoto), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66905,8 +66922,8 @@
    },
    "resoluParSonEcrivainSigne": "Stammdaten.schreibListe",
    "definiEn": [
-    "src/legacy/App.jsx:19067",
-    "src/legacy/App.jsx:19114"
+    "src/legacy/App.jsx:19096",
+    "src/legacy/App.jsx:19143"
    ],
    "parCeQuElleAppelle": [
     "mitarbeiterAlphabetisch",
@@ -67006,7 +67023,7 @@
     "schreiber": "App.mutiereStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18580"
+    "src/legacy/App.jsx:18609"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -67036,7 +67053,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18496"
+    "src/legacy/App.jsx:18525"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -67069,7 +67086,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18499"
+    "src/legacy/App.jsx:18528"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
