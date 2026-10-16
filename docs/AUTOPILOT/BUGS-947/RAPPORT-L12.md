@@ -22,6 +22,7 @@ d'ecriture ou de remise a zero, ni plafond de banc monte, ni fusion dans
 | **Total du lot** | **68** |
 | Defauts ROUTES par la coordination, en plus | **2** (L16-9, JOSAN-V2-L15) |
 | Rouges de base dans mon perimetre | **5** (2 problemes de lint, 1 banc S19, 1 banc golden zone-dependant, 1 banc zone-aveugle) |
+| Bancs d'autres dossiers rougis par mes corrections, et traites | **3** (k1676 corrige ici, i18n.coverage et i18n.logik en attente du bloc §5.2bis) |
 | **CORRIGES** | **70 / 70** |
 | **REJETES** | 0 |
 | **NON FAIT** | 0 |
@@ -253,6 +254,59 @@ Un quatrieme refus de la meme campagne (S091-7) n'y est PAS : il emploie
 « kein Vorschuss », que `vorschussAbzugFehler` porte deja et qui est deja
 traduit. **Une dette qu'on peut ne pas contracter ne se declare pas.**
 
+### 5.2bis BLOC A POSER DANS `src/i18n.auto.js` — cinq traductions, pretes
+
+Fichier de la coordination ; je ne l'ai pas touche. Les deux premieres clefs
+rendent VERTS deux bancs que mes corrections ont fait rougir et qui etaient
+verts sur la base intacte (`src/__tests__/i18n.coverage.test.js` et
+`src/__tests__/i18n.logik.test.js`, verifie dans un worktree detache sur
+`origin/bugs947/base`) ; les trois suivantes payent la dette declaree de R20.
+
+```json
+{
+  "fr": {
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absence non imputee sur le droit a conges",
+    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Conditions non enregistrees — la regle reste telle qu'elle etait.",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "La demande est caduque — la reponse ne peut plus etre reprise",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "La demande est supprimee — la reponse ne peut plus etre reprise",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "L'encadrement a deja decide — reprendre d'abord la decision"
+  },
+  "en": {
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absence not counted against leave entitlement",
+    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Conditions not saved — the rule stays as it was.",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "The request has lapsed — the answer can no longer be withdrawn",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "The request has been deleted — the answer can no longer be withdrawn",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "The site management has already decided — withdraw the decision first"
+  },
+  "tr": {
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Devamsizlik yillik izin hakkindan dusulmedi",
+    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Kosullar kaydedilmedi — kural oldugu gibi kaliyor.",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Talep gecersiz kaldi — yanit artik geri alinamaz",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Talep silindi — yanit artik geri alinamaz",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Saha yonetimi zaten karar verdi — once karari geri alin"
+  },
+  "pl": {
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Nieobecnosc nieodliczona od wymiaru urlopu",
+    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Warunkow nie zapisano — zasada pozostaje bez zmian.",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Wniosek wygasl — odpowiedzi nie mozna juz wycofac",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Wniosek zostal usuniety — odpowiedzi nie mozna juz wycofac",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Kierownictwo juz zdecydowalo — najpierw wycofaj decyzje"
+  },
+  "ro": {
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absenta neimputata asupra dreptului la concediu",
+    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Conditiile nu au fost salvate — regula ramane neschimbata.",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Cererea a devenit caduca — raspunsul nu mai poate fi retras",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Cererea a fost stearsa — raspunsul nu mai poate fi retras",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Conducerea a decis deja — retrageti mai intai decizia"
+  }
+}
+```
+
+Les clefs allemandes sont a recopier TELLES QUELLES, trema et tiret cadratin
+compris : `tt` cherche d'abord la clef ENTIERE, et la seconde porte un « — »
+que `tt` emploie aussi comme separateur de repli — une clef complete gagne, une
+clef approchante ne sert a rien.
+
 **Deux phrases d'ecran** attendent une clef dans `src/i18n.js` :
 
 - `Keine aktive Regel — bitte zuerst aktivieren` (S164-1). Le nom de la section vers laquelle elle pointe passe deja par `tt` (clef `ZUSCHLAG-SÄTZE`, qui existe).
@@ -275,6 +329,38 @@ valoir le STANDARD de la regle (ce que fait deja `setNachweisSatz` pour NZ/SZ/FZ
 « leeres Feld = Standard der Regel ») ou rester 0 EUR ? Les deux lectures sont
 defendables ; je n'ai pas tranche a la place du metier, et surtout pas dans un
 fichier qui n'est pas le mien.
+
+### 5.3bis Le libelle d'action `urlaub_nicht_angerechnet` — UN FICHIER HORS DE
+MES TROIS DOSSIERS, TOUCHE SUR ROUTAGE EXPLICITE DE LA COORDINATION
+
+`src/modules/verlauf/aktionen.js`, une entree ajoutee a `AKTION_LABEL` :
+
+```js
+urlaub_nicht_angerechnet: "Abwesenheit nicht auf den Urlaubsanspruch angerechnet",
+```
+
+**Pourquoi j'y ai touche, alors que mon perimetre est strict.** Le banc
+`src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js`
+tient une loi de la maison : un code d'action emis par le depot DOIT porter son
+libelle, sinon l'ecran Verlauf le montre nu. Ma correction du defaut 9 emet un
+code neuf, donc le banc tombait a la fusion. Trois faits ont decide :
+
+1. La coordination me l'a **route explicitement**, en nommant le banc et le
+   fichier. La regle du perimetre prevoit precisement ce chemin : « note-le
+   dans le rapport et la coordination le route ».
+2. `src/modules/verlauf/**` n'est **dans le perimetre d'AUCUN des seize lots**
+   (verifie sur les seize lignes « Perimetre de fichiers »). L04 tient
+   `src/lib/verlauf.js`, pas `src/modules/verlauf/`. Aucune collision n'est
+   donc possible — c'est la raison d'etre de la regle, et elle ne s'applique
+   pas ici.
+3. L'alternative restait dans mon perimetre mais mentait : aucun libelle
+   existant ne dit « cette absence n'a pas touche le solde ». `urlaub_verbucht`
+   (« Urlaub verbucht ») dirait l'INVERSE de ce qui est arrive au solde —
+   exactement l'ecart entre le journal et le magasin que S092-4 vient de
+   corriger. Une dette inutile se refuse ; un journal qui mente, non.
+
+C'est la seule ligne hors de mes trois dossiers dans toute cette branche.
+Les cinq traductions du libelle sont au §5.2bis.
 
 ### 5.4 Le vrai remede du banc golden `e2b-octets`
 
