@@ -145,8 +145,17 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                 <dl className="mv-fakten">
                   {(v.fakten || []).map(([f, w]) => (
                     <div key={f} className="mv-fakt"><dt>{tt(f)}</dt><dd>{datumLesbar(w)}</dd></div>))}
-                  {(v.traeger || []).map((t) => (
-                    <div key={"t-" + t.name} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
+                  {/* BUGS-947 · S174-5 — DEUX PORTEURS NE PARTAGENT PAS UNE
+                      CLE. `traegerAnteile` groupe par ecriture, pas par nom :
+                      deux hommes du meme nom — ou deux lignes dont le nom est
+                      VIDE — produisaient la meme cle React. La liste pouvait
+                      alors perdre une ligne ou echanger deux porteurs au
+                      re-rendu, c'est-a-dire mettre une quantite sous le
+                      mauvais nom. L'id du receveur tranche (c'est ce que
+                      `positionsTraeger` rend) ; le rang suit, et il est unique
+                      par construction. */}
+                  {(v.traeger || []).map((t, i) => (
+                    <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
                 </dl>
                 {v.detail && <div className="mv-detail">{v.detail}</div>}
                 {/* 01.10.2026 · S6 — « Le dernier chantier comparable a
@@ -182,10 +191,13 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   {/* Conversation avec CHAQUE porteur en cas de non-retour
                       (n°294) : un porteur sans coordonnées ne masque plus
                       celui qu'on peut atteindre. */}
-                  {v.typ === "rueckgabe_faellig" && traegerMitMa.map((t) => (t.ma && (t.ma.tel || t.ma.email)
-                    ? <ContactActions key={t.name} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
+                  {/* BUGS-947 · S174-5 — meme regle sur la rangee de contacts :
+                      sans cle unique, le bouton d'appel d'un homme pouvait
+                      etre reutilise pour un autre. */}
+                  {v.typ === "rueckgabe_faellig" && traegerMitMa.map((t, i) => (t.ma && (t.ma.tel || t.ma.email)
+                    ? <ContactActions key={`k-${t.empfaengerId ?? t.name}|${i}`} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
                       waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring das Material „" + v.artikelName + "“ von der Baustelle „" + v.baustelle + "“ zurück ins Lager. Danke!"} />
-                    : <span key={t.name} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
+                    : <span key={`k-${t.empfaengerId ?? t.name}|${i}`} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
                   {ablehnenId === v.key
                     ? <span className="mat-vorschlag-reject">
                         {/* 04.09.2026, audit des champs (l.110) : le motif d'un

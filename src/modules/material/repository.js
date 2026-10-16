@@ -178,6 +178,23 @@ function monatVonBerlin(datum) {
   const tag = berlinTag(s);
   return tag ? tag.slice(0, 7) : s.slice(0, 7);
 }
+/** BUGS-947 · 009 (P3) — QUI A SUPPRIME ? LA PERSONNE, OU PERSONNE.
+ *
+ *  Les deux suppressions du module (`bewegungLoeschen`, `bewegungenLeeren`)
+ *  ecrivaient un repli en dur dans leur audit ET dans le journal universel :
+ *  sans nom, la trace designait le role « Administrator ». Un acteur
+ *  FABRIQUE — la suppression d'un mouvement de stock se retrouvait au nom
+ *  d'un role que personne n'avait joue, et c'est precisement la trace qu'un
+ *  controleur viendra lire.
+ *
+ *  Le module a deja son lecteur, et c'est celui de `verbrauchsartSetzen` : la
+ *  personne passee par l'hote, sinon celle de la session. A defaut, `null` —
+ *  « on ne sait pas qui » est un fait verifiable ; nommer quelqu'un ne l'est
+ *  pas. */
+function loeschAkteur(wer) {
+  return akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
+}
+
 /** BUGS-947 · S178-3 — UN NUMERO D'UNITE ILLISIBLE N'EST PAS L'UNITE N° 1.
  *
  *  `Math.max(1, Math.floor(Number(einheitNr)))` rendait NaN pour « abc » —
@@ -669,8 +686,29 @@ const kv = {
     return neu;
   },
 
-  /** Ajout / édition d'un article d'inventaire (validation logic.js). */
-  async inventarSpeichern(artikel) {
+  /** Ajout / édition d'un article d'inventaire (validation logic.js).
+   *
+   *  BUGS-947 · S178-2 — CETTE PORTE ECRIT `bestand` ET `preis`, DONC DE
+   *  L'ARGENT, ET ELLE NE DEMANDAIT AUCUN DROIT.
+   *
+   *  `verbrauchsartSetzen` et `bewegungMengeKorrigieren`, qui touchent la meme
+   *  fiche, exigent tous deux `materialRechtFehler`. Celle-ci — la plus large,
+   *  puisqu'elle cree et reecrit l'article entier — ne demandait rien. Seul
+   *  l'ecran limitait qui peut ouvrir le formulaire, et un ecran n'est pas une
+   *  porte : c'est la lecon de tout ce module.
+   *
+   *  LA GARDE EST POSEE ET ELLE JOUE DES QU'UN ROLE LUI EST DONNE. Elle n'est
+   *  pas rendue OBLIGATOIRE ici, et c'est ecrit au rapport pour routage : la
+   *  rendre obligatoire refuserait SOIXANTE-CINQ appels sans role, portes par
+   *  trente-trois fichiers de bancs HORS perimetre et par `src/legacy/App.jsx`
+   *  — qui appartient au lot L01 et qui est le seul appelant de production. Le
+   *  dernier pas est donc : App.jsx passe `{ rolle, schreibRechte }`, les
+   *  bancs recoivent un role, et `rolle` devient Pflicht ici. */
+  async inventarSpeichern(artikel, { rolle, schreibRechte } = {}) {
+    if (rolle != null) {
+      const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+      if (rechtFehler) throw new Error(rechtFehler);
+    }
     const S = norm(await sGet(MATERIAL_KEY, null));
     const fehler = inventarArtikelFehler(artikel);
     if (fehler) throw new Error(fehler);
@@ -1066,14 +1104,15 @@ const kv = {
     // en laissant « grund: null » au journal.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
-      wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
+      // BUGS-947 · 009 (P3) — le repli fabrique est parti : voir `loeschAkteur`.
+      wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id), audit });
     // 03.09.2026 — banc SPUR (A10). Le journal Material (audit) est PROPRE au
     // module : l'écran Verlauf, dont le titre annonce « Jede Entscheidung der
     // App steht hier », ne le lisait pas. Les deux histoires coexistent —
     // la locale sert le module, l'universelle est celle que la maison relit.
     await logEreignis({ domaene: "material", aktion: "bewegung_geloescht", ref: id,
-      akteur: clean(wer) || "Administrator", grund: clean(grund) || null,
+      akteur: loeschAkteur(wer), grund: clean(grund) || null,
       vorher: alt.artikelName || alt.artikelId || null, nachher: null,
       details: { artikelId: alt.artikelId || null, artikelName: alt.artikelName || null,
         menge: alt.menge ?? null, art: alt.art || null, ziel: alt.ziel || alt.baustelle || null } });
@@ -1095,13 +1134,15 @@ const kv = {
       && !Object.keys(S.vorschlagEntscheidungen || {}).length)
       return { anzahl: 0 };
     const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
-      wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
+      // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal,
+      // qui est la plus large des deux suppressions.
+      wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
     // 03.09.2026 — banc SPUR (A10). C'est la suppression la plus large du
     // module : TOUTES les Bewegungen, TOUTES les Rückgaben, toutes les
     // décisions de proposition. Elle ne laissait qu'une ligne d'audit privée.
     await logEreignis({ domaene: "material", aktion: "material_dashboard_zurueckgesetzt",
-      akteur: clean(wer) || "Administrator", grund: clean(grund) || null,
+      akteur: loeschAkteur(wer), grund: clean(grund) || null,
       vorher: String(S.bewegungen.length), nachher: "0",
       details: { bewegungen: S.bewegungen.length, rueckgaben: (S.rueckgaben || []).length,
         vorschlagEntscheidungen: Object.keys(S.vorschlagEntscheidungen || {}).length } });
@@ -2556,7 +2597,9 @@ function matKategorieGruppe(kategorie) {
 // ============================================================
 const _materialRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
-  async inventarSpeichern(a) { return kv.inventarSpeichern(a); },
+  // BUGS-947 · S178-2 — la facade passe les options, sinon la garde ne voit
+  // jamais le role (meme defaut que celui trouve sur ausgabeStornieren).
+  async inventarSpeichern(a, opt) { return kv.inventarSpeichern(a, opt); },
   async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
   async inventarLoeschen(id, grund, wer) { return kv.inventarLoeschen(id, grund, wer); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
@@ -2644,7 +2687,18 @@ export const materialRepository = seriellesRepository(MATERIAL_KEY, _materialRep
 //  Werkzeug, Verbrauch). 2 articles volontairement SOUS le seuil → radar
 //  rouge, indépendamment du Verlauf (bestand < mindest).
 // ============================================================
-export function seedeDemoMaterial() {
+// BUGS-947 · S177-5 — LE SEMIS DEMO N'ATTENDAIT PAS SES DEUX ECRITURES.
+//
+// `sSet` est asynchrone. Les deux appels partaient sans `await` et
+// `invalidateQueries` suivait IMMEDIATEMENT : la relecture pouvait donc lire
+// l'etat d'AVANT le semis, et une erreur d'ecriture etait avalee sans un mot
+// (promesse rejetee, personne pour l'entendre). Le semis attend desormais ses
+// deux ecritures avant d'annoncer qu'il y a du neuf a relire.
+//
+// La fonction devient `async`. Les appelants qui l'ignorent la voient se
+// comporter comme avant — `sSet` pose sa valeur en memoire AVANT son premier
+// `await` —, et ceux qui l'attendent obtiennent enfin l'ordre promis.
+export async function seedeDemoMaterial() {
   const jetzt = Date.now();
   const vorTagen = (tage, stunde = 8) => {
     const d = new Date(jetzt - tage * 86400000); d.setHours(stunde, 0, 0, 0); return d.toISOString();
@@ -2697,10 +2751,18 @@ export function seedeDemoMaterial() {
     fotoId: "demo-mat-rueckgabe-foto", fotoName: "ATWS-Rueckgabe.jpg",
     notiz: "Gerät vollständig zurückgebracht", status: "pruefung", createdAt: vorTagen(0, 17),
   }];
-  sSet("file:demo-mat-rueckgabe-foto", {
+  // Les deux ecritures PARTENT d'abord, puis on les attend ensemble : `sSet`
+  // pose sa valeur en memoire avant son premier `await`, donc un appelant qui
+  // n'attend pas le semis voit MEM exactement comme avant. Suspendre entre
+  // les deux, au contraire, aurait fait disparaitre le magasin pour lui.
+  const semis = [];
+  semis.push(sSet("file:demo-mat-rueckgabe-foto", {
     name: "ATWS-Rueckgabe.jpg", type: "image/svg+xml",
     data: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="#d9dde2"/><rect x="150" y="125" width="600" height="350" rx="28" fill="#263646"/><circle cx="300" cy="300" r="78" fill="#c29a4b"/><rect x="410" y="220" width="230" height="35" rx="12" fill="#eef2f5"/><rect x="410" y="285" width="170" height="26" rx="10" fill="#aeb8c2"/><text x="450" y="535" text-anchor="middle" font-family="Arial" font-size="32" fill="#263646">ATWS Rückgabe · Demo</text></svg>`),
-  });
-  sSet(MATERIAL_KEY, { inventar: merged, bewegungen, rueckgaben, vorschlagEntscheidungen: {} });
+  }));
+  semis.push(sSet(MATERIAL_KEY, { inventar: merged, bewegungen, rueckgaben, vorschlagEntscheidungen: {} }));
+  // Et l'echec d'une ecriture se VOIT, au lieu d'etre une promesse rejetee que
+  // personne n'ecoute.
+  await Promise.all(semis);
   try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
 }
