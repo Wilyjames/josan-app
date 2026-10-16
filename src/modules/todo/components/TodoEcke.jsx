@@ -93,7 +93,13 @@ function BerichtBox({ drole, toast, akteur = "" }) {
   // moitié « l'auteur voit toujours SES Berichte » de l'ordre du matin.
   const ko = useKoordination({ drole, akteur });
   const [f, setF] = useState(null);
-  const patch = (p) => setF((x) => ({ ...x, ...p }));
+  // BUGS-947 S193-5 — `patch` ACCEPTE DESORMAIS UNE FONCTION. Il ne prenait
+  // qu'un objet, donc tout appelant devait fabriquer sa valeur a partir du `f`
+  // CAPTURE au rendu — et deux ecritures asynchrones coup sur coup partaient
+  // de la meme liste d'avant, la seconde ecrasant la premiere. Avec la forme
+  // fonctionnelle, l'appelant lit l'etat COURANT au moment d'ecrire, comme
+  // `setState` le veut. La forme objet reste acceptee : rien d'autre ne change.
+  const patch = (p) => setF((x) => ({ ...x, ...(typeof p === "function" ? p(x) : p) }));
   // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
   // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
   // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
@@ -204,9 +210,14 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
       const pf = await prepFile(d, 1600);
       const fid = uid();
       await saveFile(fid, pf);
-      patch({ anlagen: [...(f.anlagen || []),
+      // BUGS-947 S193-5 — DEUX PIECES, UNE SEULE GARDEE. La liste etait batie
+      // sur le `f.anlagen` CAPTURE au rendu qui a fabrique ce gestionnaire :
+      // une seconde piece choisie pendant que la premiere s'enregistre repart
+      // de la liste d'AVANT et l'ecrase. Le fichier etait bien enregistre —
+      // seul le rapport l'oubliait. On lit l'etat COURANT au moment d'ecrire.
+      patch((x) => ({ anlagen: [...((x && x.anlagen) || []),
         { dateiId: fid, dateiName: pf.name, typ: pf.type || null,
-          groesse: pf.data ? pf.data.length : null }] });
+          groesse: pf.data ? pf.data.length : null }] }));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
@@ -380,9 +391,16 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
 function Nachrichten({ t, wer, onSend }) {
   const [text, setText] = useState("");
   const liste = t.nachrichten || [];
+  // BUGS-947 S193-6 — LE MESSAGE PERDU AVEC SON BROUILLON. `onSend` est le
+  // `wrap()` de la carte : il attrape l'erreur, montre un toast et resout.
+  // `await` rendait donc toujours la main, et `setText("")` effacait le texte
+  // qu'on venait d'ecrire — meme quand la porte avait refuse. L'homme voyait
+  // un toast rouge et un champ vide : son message n'existait plus nulle part,
+  // et il devait le retaper de memoire. `wrap` rend desormais son verdict,
+  // et on ne vide le champ que sur un envoi reussi.
   const send = async () => {
     if (!text.trim()) return;
-    await onSend({ id: t.id, von: wer, text });
+    if (await onSend({ id: t.id, von: wer, text }) === false) return;
     setText("");
   };
   return (
@@ -466,9 +484,12 @@ export function AufgabeDetail({ t, td, wer, toast }) {
   const st = statusInfo(t.status);
   const q = quelleInfo(t.quelle);
   const ueber = istUeberfaellig(t);
+  // BUGS-947 S193-6 — `wrap` RENDAIT `undefined` DANS LES DEUX CAS, donc
+  // aucun appelant ne pouvait savoir si la porte avait ecrit. Il rend son
+  // verdict : true si l'ecriture est passee, false si elle a ete refusee.
   const wrap = async (fn, ok) => {
-    try { await fn(); toast && toast("✓ " + tt(ok)); }
-    catch (e) { toast && toast(tt(e.message), "err"); }
+    try { await fn(); toast && toast("✓ " + tt(ok)); return true; }
+    catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   return (
     <div className="td-detail">
@@ -513,7 +534,31 @@ export function AufgabeDetail({ t, td, wer, toast }) {
  *  porteur » est une promesse d'écran, elle se mesure à l'écran. Elle reçoit
  *  déjà tout par props — rien à monter. */
 export function AufgabeKarte({ t, td, wer, toast }) {
-  const [orgDeadline, setOrgDeadline] = useState(t.organisationDeadline ? isoDay(new Date(t.organisationDeadline)) : (t.deadline ? isoDay(new Date(t.deadline)) : ""));
+  // ------------------------------------------------------------
+  //  BUGS-947 S193-8 — LE CHAMP DE DATE NE SUIVAIT PAS LA TACHE.
+  //
+  //  `useState` ne lit son argument QU'AU MONTAGE. Quand le demandeur accepte
+  //  l'organisation proposee, ou qu'il deplace sa propre echeance, la carte se
+  //  rerend avec la tache NEUVE — et ce champ gardait la date du premier
+  //  rendu. Le porteur relisait donc une echeance perimee ; pire, un
+  //  « An Auftraggeber:in melden » la reproposait telle quelle et ecrasait la
+  //  date acceptee par l'ancienne.
+  //
+  //  Le champ reste MODIFIABLE : on ne le remet en phase que quand la tache
+  //  change de date, jamais pendant la frappe. L'ajustement se fait PENDANT le
+  //  rendu — le patron documente de React pour « un etat derive d'une prop qui
+  //  change » — et non dans un effet : un `setState` dans un effet declenche
+  //  un second rendu en cascade, ce que la regle `react-hooks/set-state-in-effect`
+  //  de la maison refuse (meme idiome que `DispoChatFaeden`, l.101).
+  // ------------------------------------------------------------
+  const fristAusTodo = t.organisationDeadline ? isoDay(new Date(t.organisationDeadline))
+    : (t.deadline ? isoDay(new Date(t.deadline)) : "");
+  const [orgDeadline, setOrgDeadline] = useState(fristAusTodo);
+  const [letzteFrist, setLetzteFrist] = useState(fristAusTodo);
+  if (fristAusTodo !== letzteFrist) {
+    setLetzteFrist(fristAusTodo);
+    setOrgDeadline(fristAusTodo);
+  }
   const [threadOpen, setThreadOpen] = useState(false);
   // ============================================================
   //  05.09.2026 · WILFRID — « quand on clique sur les Aufgaben qui sont
@@ -536,9 +581,12 @@ export function AufgabeKarte({ t, td, wer, toast }) {
   const st = statusInfo(t.status);
   const q = quelleInfo(t.quelle);
   const ueber = istUeberfaellig(t);
+  // BUGS-947 S193-6 — `wrap` RENDAIT `undefined` DANS LES DEUX CAS, donc
+  // aucun appelant ne pouvait savoir si la porte avait ecrit. Il rend son
+  // verdict : true si l'ecriture est passee, false si elle a ete refusee.
   const wrap = async (fn, ok) => {
-    try { await fn(); toast && toast("✓ " + tt(ok)); }
-    catch (e) { toast && toast(tt(e.message), "err"); }
+    try { await fn(); toast && toast("✓ " + tt(ok)); return true; }
+    catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   const zugewiesen = t.quelle === "zugewiesen";
   const anzahlMsg = (t.nachrichten || []).length;
@@ -633,7 +681,9 @@ const LEER = { titel: "", beschreibung: "", prioritaet: "info", deadline: "" };
 // elle remontait nue au gestionnaire de clic. Le formulaire rend desormais sa
 // SAISIE BRUTE ; c est `save` qui la lit, la valide et la construit, a
 // l interieur du try. (`wer` n a donc plus a descendre jusqu ici.)
-function SelbstFormular({ onSave, onClose }) {
+// BUGS-947 S194-3 — `toast` entre ici : l'echec d'une piece jointe doit se
+// DIRE, et ce formulaire n'a pas d'autre surface pour le dire.
+function SelbstFormular({ onSave, onClose, toast = null }) {
   const [f, setF] = useState(LEER);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   return (
@@ -653,14 +703,28 @@ function SelbstFormular({ onSave, onClose }) {
         {/* Cahier §13 (Bloc 5.2) : une tâche porte ses pièces jointes. */}
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Anhang (optional)")}
           <input className="inp" type="file" accept="image/*,application/pdf"
+            // BUGS-947 S194-3 — TROIS MANQUES SUR UN SEUL CHAMP, ET LE MEME
+            // QU'EN S142-4 cote Teamleiter. ① aucun filet autour de `prepFile`
+            // et `saveFile` : un fichier illisible, un quota depasse, et le
+            // rejet partait non capture, sans un mot a l'ecran. ② la liste
+            // etait batie sur le `f.dateien` CAPTURE au rendu, donc deux
+            // fichiers choisis coup sur coup se perdaient l'un l'autre.
+            // ③ le champ ne se vidait pas : apres un echec, rechoisir LE MEME
+            // fichier ne declenchait aucun `change`, et le second essai ne
+            // partait jamais.
             onChange={async (e) => {
-              const file = e.target.files && e.target.files[0];
+              const feld = e.target;
+              const file = feld.files && feld.files[0];
               if (!file) return;
-              const { prepFile, saveFile } = await import("../../../lib/files.js");
-              const bereit = await prepFile(file, 1400);
-              const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-              await saveFile(id, bereit);
-              patch({ dateien: [...(f.dateien || []), { dateiId: id, name: file.name }] });
+              try {
+                const { prepFile, saveFile } = await import("../../../lib/files.js");
+                const bereit = await prepFile(file, 1400);
+                const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+                await saveFile(id, bereit);
+                setF((x) => ({ ...x, dateien: [...((x && x.dateien) || []), { dateiId: id, name: file.name }] }));
+              } catch (err) {
+                toast && toast(tt(err && err.message ? err.message : "Datei ist leer"), "err");
+              } finally { feld.value = ""; }
             }} />
           {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate" style={{ marginRight: 4 }}>📎 {d.name}</span>)}</label>
       </div>
@@ -804,7 +868,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("kritisch")}</span><b>{zus.kritisch}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{zus.erledigt}</b></div>
           </div>
-          {form && <SelbstFormular onSave={save} onClose={() => setForm(false)} />}
+          {form && <SelbstFormular onSave={save} onClose={() => setForm(false)} toast={toast} />}
           {bereich === "meine" && ansicht === "kalender" &&
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
               onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}

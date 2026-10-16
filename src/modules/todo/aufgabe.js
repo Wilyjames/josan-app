@@ -268,10 +268,41 @@ export function aufgabeStatusFehler(t, {
   //   tâche porte son histoire. L'exception nommée : le poseur qui porte
   //   lui-même la tâche n'a personne d'autre pour signer.
   if ((status === "geprueft" || status === "unzureichend") && !poseurIstTraeger(t)) {
+    // ------------------------------------------------------------
+    //  BUGS-947 S193-1 — LA GARDE DU « JUGE ET PARTIE » AVAIT UN TROU AU
+    //  MILIEU.
+    //
+    //  Deux lectures, et chacune exigeait que l'AUTRE soit muette :
+    //  `gleicheRolle` demandait les deux roles, `gleichePerson` demandait les
+    //  deux roles VIDES. Entre les deux, le cas le plus banal de la maison
+    //  tombait dans le vide : la MEME PERSONNE, dont la rolle est connue d'un
+    //  cote et pas de l'autre. Un homme qui signe « erledigt » depuis son
+    //  profil `buero` et revient signer l'Endabnahme sans que l'ecran nomme
+    //  sa rolle (`r` vide) donnait `gleicheRolle = false` (il manque une
+    //  rolle) ET `gleichePerson = false` (une rolle est presente) : la garde
+    //  rendait `null`, et il validait son propre travail.
+    //
+    //  CE QUI TRANCHE : LA CAPACITE QUAND ELLE EST NOMMEE, LA PERSONNE QUAND
+    //  ELLE NE L'EST PAS.
+    //
+    //  La maison autorise explicitement qu'un MEME homme rende compte pour son
+    //  Abteilung puis juge comme Teamleiter : ce sont deux capacites
+    //  distinctes, et le banc `agenten-aufgabe-rueckmeldung-pruefung` le
+    //  mesure pour les quatorze Abteilungen, avec le meme nom des deux cotes.
+    //  Refuser sur le seul nom — ce que le rapport d'audit proposait — casse
+    //  ce cycle-la pour toute la maison. Deux roles NOMMES et DIFFERENTS
+    //  restent donc deux roles.
+    //
+    //  Mais des qu'une des deux capacites n'est PAS nommee, plus rien ne les
+    //  distingue, et c'est le nom qui doit trancher : sinon l'homme qui signe
+    //  « erledigt » depuis `buero` revient sans rolle et valide son propre
+    //  travail, par le trou exact que ce defaut nomme.
+    // ------------------------------------------------------------
     const m = melderDerErledigung(t);
     const richter = { rolle: r, person: text(wer) };
     const gleicheRolle = !!m.rolle && !!richter.rolle && m.rolle === richter.rolle;
-    const gleichePerson = !m.rolle && !richter.rolle && !!m.person && m.person === richter.person;
+    const gleichePerson = (!m.rolle || !richter.rolle)
+      && !!m.person && m.person === richter.person;
     if (gleicheRolle || gleichePerson)
       return "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst";
   }

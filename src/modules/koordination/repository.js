@@ -1119,13 +1119,39 @@ const kv = {
     const behalten = (feld) => (b[feld] !== undefined
       ? (clean(b[feld]) || null)
       : (alt && alt[feld] != null ? alt[feld] : null));
+    // ------------------------------------------------------------
+    //  BUGS-947 S143-7 — QUATRE CHAMPS NE SUIVAIENT PAS LA REGLE DU MODULE.
+    //
+    //  Le commentaire ci-dessus la dit en toutes lettres : « ce que l'appelant
+    //  ne NOMME pas (undefined) est conserve ». `baustelle` et `sid`
+    //  l'appliquaient (`behalten`), et seulement eux. `abteilung`, `periode`,
+    //  `datum` et `autor` lisaient `b.x` directement, puis `{ ...alt,
+    //  ...felder }` ecrasait l'ancien avec cette lecture. Une edition
+    //  PARTIELLE — un ecran, un script, une file hors-ligne qui ne renvoie
+    //  que le titre — remettait donc `datum` A AUJOURD'HUI, `periode` a
+    //  « woche », et effacait `autor` et `abteilung`. Le rapport changeait de
+    //  semaine et perdait son auteur pour une faute de frappe corrigee.
+    //  (MEDIUM parce que les formulaires de la maison renvoient tout
+    //  l'enregistrement ; mais la regle est la regle, et elle est ecrite.)
+    //
+    //  `mitStandard` dit les deux choses ensemble : ce qui est NOMME gagne
+    //  (vide = on retombe sur le defaut, comme avant), ce qui est ABSENT
+    //  garde l'ancien, et une CREATION — qui n'a pas d'ancien — prend le
+    //  defaut, donc le jour du jour pour `datum`.
+    // ------------------------------------------------------------
+    const mitStandard = (feld, standard) => {
+      if (b[feld] !== undefined) return clean(b[feld]) || standard;
+      if (alt && clean(alt[feld])) return clean(alt[feld]);
+      return standard;
+    };
     const felder = {
-      abteilung: b.abteilung, titel: clean(b.titel),
+      abteilung: behalten("abteilung"), titel: clean(b.titel),
       // 29.09.2026 (D3) : `clean` ecrasait les retours a la ligne, donc les
       // PARAGRAPHES. `berichtText` fait le meme nettoyage, ligne par ligne.
       text: berichtText(b.text), kennzahlen: b.kennzahlen || null,
-      periode: b.periode || "woche", datum: b.datum || isoDay(new Date()),
-      autor: b.autor || null,
+      periode: mitStandard("periode", "woche"),
+      datum: mitStandard("datum", isoDay(new Date())),
+      autor: behalten("autor"),
       baustelle: behalten("baustelle"), sid: behalten("sid"),
     };
     // ------------------------------------------------------------
