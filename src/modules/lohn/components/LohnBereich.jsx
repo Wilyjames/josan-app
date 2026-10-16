@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- BUGS-947 (JOSAN-V2-F18) : `verschiebe` est la navigation PURE de la barre de periode. Elle est exportee pour que le banc l'eprouve sur un ancre au 31 du mois sans monter l'ecran ni la file de requetes. Meme precedent, mot pour mot, que `stellungnahmeLoeschenMitFrage` en tete de notation/components/StellungnahmeBereich.jsx et `kraftstoffModusInfo` en tete de koordination/components/GfCockpit.jsx. */
+/* eslint-disable react-refresh/only-export-components -- BUGS-947 (JOSAN-V2-F18, S165-2) : `verschiebe` et `vorMonat` sont les deux deplacements PURS de la barre de periode. Elles sont exportees pour que le banc les eprouve - un ancre au 31 du mois, une frontiere d'annee - sans monter l'ecran ni la file de requetes. Meme precedent, mot pour mot, que `stellungnahmeLoeschenMitFrage` en tete de notation/components/StellungnahmeBereich.jsx et `kraftstoffModusInfo` en tete de koordination/components/GfCockpit.jsx. */
 // ============================================================
 //  LohnBereich — écran du profil LOHN (P7, PLAN-V2 §7-P7,
 //  docs/ANFORDERUNGEN-WORTLAUT.md §24/§11). Trois onglets :
@@ -19,7 +19,7 @@
 import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean, euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
@@ -158,6 +158,13 @@ const lohnMaId = (sd, name) => lohnFreigabeId(sd, name);
 const folgeMonat = (mk) => {
   const m = /^(\d{4})-(\d{2})$/.exec(String(mk == null ? "" : mk).trim());
   return m ? monthKey(new Date(+m[1], +m[2], 1)) : null;
+};
+/** BUGS-947 (S165-2 / S165-5) — le mois d'AVANT, par le CALENDRIER. Meme
+ *  construction en heure locale que `folgeMonat` ci-dessus, pour la meme
+ *  raison : une frontiere de mois ne se franchit pas a cause d'un fuseau. */
+export const vorMonat = (mk) => {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(mk == null ? "" : mk).trim());
+  return m ? monthKey(new Date(+m[1], +m[2] - 2, 1)) : null;
 };
 /** n°113 — un seul signe moins dans une colonne de paie.
  *  `euro()` rend le trait d'union ASCII, et la retenue voisine portait le
@@ -364,13 +371,21 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // voyagent avec — un férié chômé devient une journée, un férié travaillé non.
   const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
-  const kategorienJeMa = useMemo(() => {
+  // BUGS-947 · S165-3 — LA CARTE DES CATEGORIES SE CONSTRUIT POUR UN MOIS
+  // QUELCONQUE, plus seulement pour celui qu'on regarde. Le brut du mois
+  // PRECEDENT se calculait sans elle : `berechneLohnMonat` ne voyait alors
+  // aucune absence PAYEE (Urlaub, Krank, Schulung, férié chômé), donc pas de
+  // `katBetrag` (logic.js) — le mois d'avant paraissait TROP BAS et l'écart
+  // affiché au Prüfassistent annonçait un saut de masse salariale qui
+  // n'existait pas. Un faux chiffre plausible, dans la seule colonne qui
+  // prétend dire ce qui a été versé.
+  const katMapFuer = useCallback((monat) => {
     const map = new Map();
     const antraege = antraegeQ.data || [];
     const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
     const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of (sd.mitarbeiter || [])) {
-      const kats = kategorienAusDaten({ monat: mk, ma, antraege, schulungen, feiertage, einsaetze });
+      const kats = kategorienAusDaten({ monat, ma, antraege, schulungen, feiertage, einsaetze });
       // n°321 : cette carte est posée sous le nom des STAMMDATEN et demandée
       // (l. 396) sous le nom de la ligne de paie, qui vient de la cellule du
       // plan. Une espace de différence éteignait les puces `🤒 KRANK` et
@@ -378,7 +393,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       if (kats.length) map.set(namensSchluessel(ma.name), kats);
     }
     return map;
-  }, [antraegeQ.data, vwQ.data, sd, mk, einsaetze]);
+  }, [antraegeQ.data, vwQ.data, sd, einsaetze]);
+  const kategorienJeMa = useMemo(() => katMapFuer(mk), [katMapFuer, mk]);
 
   const res = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund }),
@@ -455,18 +471,37 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     offeneKlaerungen: offeneKlaerungen.length, nachweisTage }),
   [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage]);
 
-  const vormonat = useMemo(() => (mi > 0 ? monate[mi - 1] : null), [monate, mi]);
+  // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
+  // pas « la case précédente de la barre ». `monate` ne liste que les mois
+  // qui PORTENT des données (plus aujourd'hui, plus le mois offert) : dès
+  // qu'un mois est vide au milieu de la série, `monate[mi-1]` désigneait un
+  // mois DEUX OU TROIS mois en arrière, et l'écart annoncé comparait deux
+  // périodes qui ne se suivent pas. On décale la CLE du mois, et l'on borne
+  // la série au premier mois tenu dans l'app : avant lui il n'y a pas « zéro
+  // euro », il n'y a rien à comparer.
+  const erstesDatenmonat = monateMitDaten[0] || null;
+  const imFenster = useCallback((m) => !!m && (!erstesDatenmonat || m >= erstesDatenmonat),
+    [erstesDatenmonat]);
+  const vormonat = useMemo(() => {
+    const v = vorMonat(mk);
+    return imFenster(v) ? v : null;
+  }, [mk, imFenster]);
   const vormonatBrutto = useMemo(() => (vormonat
-    ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap, befund }).summe.brutto
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, befund]);
+    ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
+      kategorienJeMa: katMapFuer(vormonat), befund }).summe.brutto
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, katMapFuer, befund]);
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
   // le dit.
-  const vormonate = useMemo(() => [mi - 1, mi - 2].filter((i) => i >= 0 && monate[i]).map((i) => ({
-    monat: monate[i],
-    res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: monate[i], statusMap, befund }),
-  })), [monate, mi, einsaetze, sd, konfig, ist, statusMap, befund]);
+  const vormonate = useMemo(() => {
+    const eins = vorMonat(mk);
+    return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
+      monat: m,
+      res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
+        kategorienJeMa: katMapFuer(m), befund }),
+    }));
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, katMapFuer, befund]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
