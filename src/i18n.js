@@ -2190,7 +2190,7 @@ const S007_2_WARNUNG = "Passwort gesetzt. Die Abmeldung auf anderen Geräten lie
 //  de dette de l ecran d accueil (`GATE_SCHULD_KEYS`) vaut zero et NE DOIT
 //  PAS remonter : la dette se paie dans le dictionnaire, pas dans le garde.
 // ============================================================
-Object.assign(I18N.fr,{[S007_2_WARNUNG]:"Mot de passe enregistré. La déconnexion sur les autres appareils n’a pas pu être confirmée : une session ouverte avec l’ancien mot de passe peut y subsister."});
+Object.assign(I18N.fr,{[S007_2_WARNUNG]:"Mot de passe enregistré. La déconnexion sur les autres appareils n'a pas pu être confirmée : une session ouverte avec l'ancien mot de passe peut y subsister."});
 Object.assign(I18N.en,{[S007_2_WARNUNG]:"Password set. Signing out on other devices could not be confirmed: a session opened with the old password may still be open there."});
 Object.assign(I18N.tr,{[S007_2_WARNUNG]:"Şifre kaydedildi. Diğer cihazlarda oturum kapatma doğrulanamadı: eski şifreyle açılmış bir oturum orada hâlâ açık olabilir."});
 Object.assign(I18N.pl,{[S007_2_WARNUNG]:"Hasło zostało ustawione. Nie udało się potwierdzić wylogowania na innych urządzeniach: sesja otwarta starym hasłem może tam nadal działać."});
@@ -2843,17 +2843,17 @@ const L01_KEINE_IST = "Keine Ist-Zeiten erfasst \u2014 es gibt nichts zu best\u0
 Object.assign(I18N.fr,{
   [L01_DEMO_FRAGE]:"Charger la d\u00e9mo \u2014 remplacer la planification existante ?",
   [L01_DEMO_ALLES]:"La d\u00e9mo remplace TOUTES les semaines et les donn\u00e9es de base de ce client.",
-  [L01_DEMO_FELDER]:"Demandes, messages, heures r\u00e9elles, salaire, tableau d\u2019affichage, registre des factures et finances seront \u00e9cras\u00e9s par les donn\u00e9es de d\u00e9mo.",
+  [L01_DEMO_FELDER]:"Demandes, messages, heures r\u00e9elles, salaire, tableau d'affichage, registre des factures et finances seront \u00e9cras\u00e9s par les donn\u00e9es de d\u00e9mo.",
   [L01_DEMO_OK]:"OK, charger la d\u00e9mo",
   [L01_PLAN_GEAENDERT]:"La planification a chang\u00e9 \u2014 veuillez r\u00e9essayer.",
   [L01_ZU_ALT]:"Plus de 30 minutes \u2014 ce message ne peut plus \u00eatre modifi\u00e9. Ton texte reste en place.",
-  [L01_NAME_GETEILT]:"Nom modifi\u00e9. Les confirmations et le relev\u00e9 d\u2019heures ne suivent PAS : ce nom est port\u00e9 par plusieurs personnes \u2014 merci de passer par la coordination.",
+  [L01_NAME_GETEILT]:"Nom modifi\u00e9. Les confirmations et le relev\u00e9 d'heures ne suivent PAS : ce nom est port\u00e9 par plusieurs personnes \u2014 merci de passer par la coordination.",
   [L01_NAME_MITGEFUEHRT]:"Nom modifi\u00e9 \u2014 la planification et les entr\u00e9es ont \u00e9t\u00e9 report\u00e9es",
   [L01_BIS_VOR_VON]:"La date \u00ab\u00a0Au\u00a0\u00bb est ant\u00e9rieure \u00e0 la date \u00ab\u00a0Du\u00a0\u00bb.",
   [L01_KEIN_STAMM_LOHN]:"Aucune fiche dans les donn\u00e9es de base \u2014 salaire non lib\u00e9rable",
   [L01_KEIN_STAMM_URLAUB]:"Employ\u00e9 absent des donn\u00e9es de base \u2014 cong\u00e9 non comptabilis\u00e9",
   [L01_VERDIENST]:"Gains = heures nettes \u00d7 salaire horaire par fonction (donn\u00e9es de base) + majorations. Estimation brute sans d\u00e9ductions.",
-  [L01_KEINE_IST]:"Aucune heure r\u00e9elle saisie \u2014 il n\u2019y a rien \u00e0 confirmer."
+  [L01_KEINE_IST]:"Aucune heure r\u00e9elle saisie \u2014 il n'y a rien \u00e0 confirmer."
 });
 Object.assign(I18N.en,{
   [L01_DEMO_FRAGE]:"Load demo \u2014 replace existing planning?",
@@ -2915,6 +2915,72 @@ Object.assign(I18N.ro,{
   [L01_VERDIENST]:"C\u00e2\u0219tiguri = ore nete \u00d7 salariu pe or\u0103 pe func\u021bie (date de baz\u0103) + sporuri. Estimare brut\u0103 f\u0103r\u0103 deduceri.",
   [L01_KEINE_IST]:"Nicio or\u0103 efectiv\u0103 \u00eenregistrat\u0103 \u2014 nu exist\u0103 nimic de confirmat."
 });
+// ============================================================
+//  BUGS-947 · L02 · LE ROUMAIN ECRIT A LA TURQUE — 21 VALEURS CUREES.
+//
+//  Mesure sur `src/i18n.auto.js` : 21 de ses 13 105 valeurs roumaines
+//  portent le `ş`/`ţ` CEDILLE, qui est turc, la ou le roumain ecrit `ș`/`ț`
+//  VIRGULE SOUSCRITE — et ou le reste du meme dictionnaire l'ecrit deja,
+//  3 662 fois pour le seul `ș`. Les deux paires se ressemblent a l'oeil et se
+//  lisent pareil a voix haute ; ce sont quatre lettres differentes.
+//
+//  CE N'EST PAS UNE COQUETTERIE. Douze mots y sont ecrits des DEUX facons
+//  dans le meme dictionnaire (şantier/șantier, opţional/opțional,
+//  construcţii/construcții, roşu/roșu…), et DEUX valeurs portent les deux
+//  conventions dans la MEME phrase : « Căutare — Şantier · A-Nr. · Angajați »
+//  met un mot turc et un mot roumain cote a cote sur la meme ligne d'ecran.
+//  Vingt des vingt et une commencent par le mot « șantier » : c'est une
+//  famille, pas du bruit — un lot de traduction d'une autre epoque.
+//
+//  POURQUOI ICI, ET PAS DANS `src/i18n.auto.js` : ce fichier est hors de mon
+//  perimetre (consignes §3), ET sa correction n'y tiendrait pas. Mesure faite
+//  dans `scripts/complete-i18n.cjs` : le generateur ne RELIT PAS
+//  `i18n.auto.js`. Il repart d'un objet vide (ou du partiel
+//  `.i18n-auto-partial.json`), demande `ttFor(langue, clef)` pour chaque clef
+//  — ce qui recupere les valeurs CUREES — et renvoie tout le reste a la
+//  traduction automatique. Une main qui corrigerait les 21 valeurs la-bas les
+//  verrait donc effacees a la regeneration suivante. Posees ICI, elles sont
+//  relues par le generateur et entrent dans le fichier regenere : c'est le
+//  mecanisme meme que le bloc du n°168 nomme en propres termes — « le bloc
+//  cure sert a CORRIGER la machine, pas a la contourner ».
+//
+//  AUCUNE DETTE NOUVELLE : les 21 clefs existent deja dans `i18n.auto.js`,
+//  donc le banc `i18n.coverage` ne compte pas une clef de plus et le plafond
+//  `GATE_SCHULD_KEYS` reste a zero. Rien n'est monte.
+//
+//  CE QUI N'EST PAS TOUCHE, ET POURQUOI. Seules les LETTRES changent. Trois
+//  de ces valeurs ont aussi un defaut de SENS — « aplicaţie » pour
+//  « Antrag » (une demande, pas un logiciel), « VALIDĂ » pour « validiert »,
+//  « A număr » pour « A-Nr. » — et une quatrieme ecrit « Ventilatie » sans sa
+//  cedille du tout. La derniere est reparee, parce que c'est la meme famille
+//  (une lettre roumaine ecrite en squelette ASCII) et qu'elle est dans une
+//  valeur que je reecris de toute facon. Les trois autres sont des choix de
+//  traduction : ils sont nommes dans RAPPORT-L02.md §14 et laisses a qui
+//  tient la langue. Corriger l'orthographe d'un mot n'est pas decider de
+//  quel mot il faut.
+// ============================================================
+Object.assign(I18N.ro,{
+  "Baustelle (Name)":"Șantier (nume)",
+  "Baustelle (aus der Einsatzplanung)":"Șantier (din planificarea operațională)",
+  "Baustelle (h)":"Șantier de construcții (h)",
+  "Baustelle (optional)":"Șantier (opțional)",
+  "Baustelle (optional, für direkte Zuordnung)":"Șantier (opțional, pentru atribuire directă)",
+  "Baustelle (€)":"Șantier (€)",
+  "Baustelle nicht gefunden.":"Șantier nu a fost găsit.",
+  "Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.":"Șantier(e) de construcții în roșu - verificați în fila de analiză a deficitului.",
+  "Baustelle, Kunde, A-Nr …":"Șantier, client, A număr...",
+  "Baustelle, Material, Antrag …":"Șantier, material, aplicație...",
+  "Baustellen desselben Kunden":"Șantiere ale aceluiași client",
+  "Baustellen im Minus":"Șantiere în roșu",
+  "Baustellen verteilt":"Șantiere distribuite",
+  "Betroffene Baustellen":"Șantiere afectate",
+  "Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.":"Cahier §6 + Bloc 15: Șantier și birou se calculează SEPARAT. Office urmărește ceea ce înregistrează managerul de salarizare și VALIDĂ - contează doar orele validate. Salariul de bază sau salariul fix, fără funcții suplimentare, fără suplimente.",
+  "Datum · Baustelle":"Data · Șantier",
+  "Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert.":"Șantierul în sine rămâne pe loc - doar în această zi va fi golit.",
+  "Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …":"Căutare — Șantier · A-Nr. · Angajați · Material · Punct de întâlnire · Funcție...",
+  "Ventilation — Baustelle · Büro · Gesamt (Büro: nur validierte Stunden)":"Ventilație — Șantier · Birou · Total (Birou: numai ore validate)",
+  "Ziel-Baustelle":"Șantier țintă",
+  "postfach":"cutie poștală"});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne
