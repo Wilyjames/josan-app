@@ -85,7 +85,17 @@ describe("KOORDINATION · quatre gestes reçoivent enfin leur question", () => {
 
   it("A1-24 · rendre une Organisation acceptée : la question, puis le retour", () => {
     const b = bloc(TL, 'titel: tt("Übernahme der Organisation zurücknehmen?")');
-    expect(b).toMatch(/\}\)\) return;\s*\n\s*await onZurueck\(todo\.id, grund\)/);
+    // BUGS-947 S141-4 — LA QUESTION GARDE TOUJOURS LE RETOUR, et ce banc ne
+    // fige plus la ligne qui vient juste apres elle. Sans OUI, rien n'est
+    // appele : c'est ce que `})) return;` mesure, et il est intact. Ce qui
+    // s'ajoute entre les deux, c'est la lecture du VERDICT : `zurueckziehen`
+    // attrapait son erreur et rendait `undefined`, donc la boite se fermait
+    // en effacant le motif saisi meme quand la porte avait refuse.
+    expect(b, "sans OUI, aucune porte n'est appelee").toMatch(/\}\)\) return;/);
+    expect(b, "et le retour est bien le geste qui suit la question")
+      .toMatch(/\}\)\) return;[\s\S]{0,400}?onZurueck\(todo\.id, grund\)/);
+    expect(b, "le motif ne se vide que sur un succes")
+      .toMatch(/onZurueck\(todo\.id, grund\) === false\) return;/);
     expect(b, "le porteur est prévenu — il faut le dire avant")
       .toMatch(/benachrichtigt/);
     expect(b).toMatch(/gefahr: true/);

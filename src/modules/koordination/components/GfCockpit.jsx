@@ -166,6 +166,19 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
   return <>{info.tag > 0 && chip("tag", info.tag)}{info.woche > 0 && chip("woche", info.woche)}</>;
 }
 
+/** BUGS-947 S139-8 — UNE HEURE N'EST PAS UN EURO. Toute valeur numerique
+ *  superieure a 100 passait par `euro()` : une Kennzahl « Stunden: 160 »
+ *  s'affichait « 160,00 € », « anfragen: 340 » devenait « 340,00 € ». La
+ *  regle etait un SEUIL, et un seuil ne sait rien de ce qu'il mesure. C'est
+ *  le NOM de la grandeur qui dit si c'est de l'argent, et les Berichte de la
+ *  maison le nomment (`betrag`, `kfzKosten`, `umsatz`…). Ce qui n'est pas
+ *  nomme argent s'affiche tel quel : un nombre lisible vaut mieux qu'un faux
+ *  euro. */
+const GELD_SCHLUESSEL = /€|eur|betrag|umsatz|kosten|erloes|erlös|lohn|preis|summe/i;
+const kennzahlWert = (schluessel, wert) =>
+  (typeof wert === "number" && GELD_SCHLUESSEL.test(String(schluessel || ""))
+    ? euro(wert) : String(wert));
+
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
 function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null }) {
   const fp = useFuhrpark();
@@ -953,7 +966,11 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                 {b.text && <div className="kf-item-g">{b.text}</div>}
                 {b.kennzahlen && (
                   <div className="kf-item-z koo-wrap">
-                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}</b></span>)}
+                    {/* BUGS-947 S139-8 — meme seuil, meme tort que dans
+                        BerichtLeser : « Stunden: 160 » s'affichait
+                        « 160,00 € ». C'est le NOM de la grandeur qui dit si
+                        c'est de l'argent, pas sa taille. */}
+                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{kennzahlWert(kk, vv)}</b></span>)}
                   </div>
                 )}
                 {/* 05.09.2026 — LA PIÈCE JOINTE et L'ACCUSÉ. Le PDF de la Lage

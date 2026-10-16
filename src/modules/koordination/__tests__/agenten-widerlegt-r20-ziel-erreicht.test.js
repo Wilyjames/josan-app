@@ -49,7 +49,18 @@ describe("R20 rejoue · un objectif ATTEINT et les chemins que le produit offre"
     expect(LEER_ZIEL_ZEILE, "LEER_ZIEL introuvable : la garde ne peut plus etre mesuree").toBeTruthy();
     expect(LEER_ZIEL_ZEILE).not.toMatch(/\bid\s*:/);
     // Et la liste n'offre que statut + corbeille : aucun bouton d'edition.
-    expect(BEREICH).toContain("setForm({ ...LEER_ZIEL })");
+    // BUGS-947 S141-2 — LE BROUILLON PART DE `LEER_ZIEL`, ET CE BANC N'EXIGE
+    // PLUS QU'IL EN SORTE INTACT. `LEER_ZIEL.datum` est calcule une seule
+    // fois, au chargement du module : un onglet laisse ouvert la nuit
+    // proposait la date de la VEILLE pour un objectif neuf. Le bouton relit
+    // donc le jour AU CLIC. Ce que ce banc garde — le brouillon ne porte pas
+    // d'id, donc le geste suivant CREE un objectif au lieu d'en reecrire un
+    // deja atteint — ne depend pas de la date : il depend de l'absence d'`id`,
+    // mesuree a la ligne du dessus et par le scenario qui suit.
+    expect(BEREICH, "le brouillon ne part plus de LEER_ZIEL")
+      .toMatch(/setForm\(\{ \.\.\.LEER_ZIEL[,\s}]/);
+    expect(BEREICH, "et il ne s'invente pas d'id au passage")
+      .not.toMatch(/setForm\(\{ \.\.\.LEER_ZIEL[^)]*\bid\s*:/);
   });
 
   it("SAIN — l'objectif atteint le reste : le seul geste d'ecriture suivant CREE un autre Ziel", async () => {

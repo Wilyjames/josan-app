@@ -236,7 +236,14 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
   };
   const archivieren = async (b) => {
     try {
-      await ko.berichtArchivieren({ id: b.id, rolle: akteur });
+      // BUGS-947 S141-6 — LA PERSONNE SIGNE, LE ROLE OUVRE LA PORTE. Ces deux
+      // portes ne recevaient QUE `rolle: akteur`, donc `archiviertVon` et la
+      // ligne de Verlauf portaient un METIER la ou la maison veut un NOM
+      // (n°159 : « Teamleiter » est un role, pas quelqu'un). `wer` est deja
+      // lu dans ce composant et passe aux quatre autres portes voisines
+      // (`berichtStatusSetzen`, `berichtAnlageNachreichen`...) : il n'y avait
+      // que ces deux-la a servir. Deux questions, deux champs.
+      await ko.berichtArchivieren({ id: b.id, akteur: wer, rolle: akteur });
       toast && toast("✓ " + tt("Bericht archiviert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -250,7 +257,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
     });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
     try {
-      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, rolle: akteur });
+      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, akteur: wer, rolle: akteur });
       toast && toast("✓ " + tt("Bericht wiederhergestellt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -281,7 +288,13 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
   return (<>
     <section className="sec">
       <div className="sec-h"><span className="sec-n">📥</span>
-        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({liste.length})</span>
+        {/* BUGS-947 S141-7 — L'EN-TETE COMPTAIT CE QU'IL NE MONTRAIT PAS.
+            `liste.length` est le TOTAL des rapports ; quand `alle` est faux,
+            les lignes viennent de `zeigen = [...letzte.values()]`, le dernier
+            rapport de chaque Abteilung. L'en-tete annoncait donc « (34) » au
+            dessus de neuf lignes, et le bouton « Alle Berichte » n'expliquait
+            pas l'ecart. Un compte nomme ce qu'on voit. */}
+        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({zeigen.length})</span>
         <span className="grow" />
         <button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>
           {alle ? tt("Nur die letzten") : tt("Alle Berichte")}</button>
@@ -679,6 +692,8 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   };
   const [msgOpen, setMsgOpen] = useState(false);
   const [msgText, setMsgText] = useState("");
+  // BUGS-947 S142-7 — la garde d'occupation du commentaire (voir plus bas).
+  const msgBusy = useRef(false);
   // 17.09.2026 — LES DEUX GARDES DE LA PRÜFUNG ÉTAIENT DORMANTES ICI. La porte
   // (`repository.js`, `todoStatus`) n'applique `darfAufgabePruefen` que si
   // l'appelant NOMME sa rolle ; cet écran ne la nommait jamais, et le refus
@@ -897,9 +912,19 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           <div className="td-msg-in no-print">
             <input className="inp" data-anker="koordination.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Kommentar …")} value={msgText}
               onChange={(e) => setMsgText(e.target.value)}
-              onKeyDown={async (e) => { if (e.key === "Enter" && msgText.trim()) {
+              onKeyDown={async (e) => { if (e.key === "Enter" && msgText.trim() && !msgBusy.current) {
+                // BUGS-947 S142-7 — DEUX ENTREE, DEUX COMMENTAIRES. Aucune
+                // garde d'occupation, et `msgText` n'etait vide qu'APRES
+                // l'await : une seconde frappe pendant que l'ecriture vole
+                // repartait avec le MEME texte et posait le commentaire une
+                // deuxieme fois. La garde est un `ref`, pas un etat : elle doit
+                // valoir dans le meme tour que la frappe, sans attendre un
+                // rendu. Elle retombe dans un `finally`, donc meme sur un
+                // refus — sinon un echec lierait la main pour toujours.
+                msgBusy.current = true;
                 try { await ko.todoNachricht({ id: t.id, von: akteur, text: msgText }); setMsgText(""); }
-                catch (err) { toast && toast(tt(err.message), "err"); } } }} />
+                catch (err) { toast && toast(tt(err.message), "err"); }
+                finally { msgBusy.current = false; } } }} />
           </div>
         </div>}
     </div>
@@ -1330,7 +1355,13 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
           <span className="grow" />
-          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL })}>＋ {tt("Ziel anlegen")}</button>}
+          {/* BUGS-947 S141-2 — `LEER_ZIEL.datum` est calcule UNE FOIS, au
+              chargement du module. Un onglet laisse ouvert la nuit proposait
+              donc la date de la VEILLE comme date par defaut d'un objectif
+              neuf — et un objectif date d'hier naît deja hors de sa periode.
+              Le champ est modifiable, mais une valeur par defaut fausse se
+              valide sans qu'on la relise. Le jour se lit AU CLIC. */}
+          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>
@@ -1409,7 +1440,9 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
             gefahr: true,
             okLabel: tt("Ja, Übernahme zurücknehmen"),
           })) return;
-          await onZurueck(todo.id, grund); setOffen(false); setGrund("");
+          // BUGS-947 S141-4 — on ne ferme et on ne vide que sur un SUCCES.
+          if (await onZurueck(todo.id, grund) === false) return;
+          setOffen(false); setGrund("");
         }}>
         ↺ {tt("Zurücknehmen")}</button>
       <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
@@ -1495,11 +1528,18 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
   };
   // 04.09.2026 — R6 : le geste que `repository.js:225` promettait depuis le
   // 02.09 sans que personne l'ait construit.
+  // BUGS-947 S141-4 — LE MOTIF SAISI SE PERDAIT AVEC LE REFUS. Ce
+  // gestionnaire attrapait l'erreur, montrait un toast et rendait
+  // `undefined` : `await onZurueck(...)` resolvait donc toujours, et
+  // `setOffen(false); setGrund("")` fermaient la boite en effacant le motif
+  // que l'homme venait d'ecrire. Il devait le retaper de memoire, apres avoir
+  // repasse la question de confirmation. Il rend son verdict.
   const zurueckziehen = async (id, grund) => {
     try {
       await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
       toast && toast("✓ " + tt("Zurücknehmen"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   return (
     <>
@@ -1646,7 +1686,14 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                 <div className="kf-item-h">
                   <b className="kf-item-t">📌 {t.titel}</b>
                   <span className="grow" />
-                  <span className="kf-chip grau">{rolleLabel(t.besitzerRolle)}</span>
+                  {/* BUGS-947 S141-5 — `rolleLabel(undefined)` devient
+                      `tt(undefined)`, donc un jeton VIDE ou « undefined » a
+                      l'ecran. Une tache confiee a une PERSONNE sans Abteilung
+                      est legitime (`todoFehler` l'autorise : « un destinataire
+                      NOMME suffit, meme sans role »). Le tableau des
+                      Abteilungen, plus haut, porte deja le repli « — » ; ce
+                      jeton-ci ne l'avait pas. */}
+                  <span className="kf-chip grau">{rolleLabel(t.besitzerRolle || "—")}</span>
                   <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
                   {t.ueberfaellig && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
                 </div>
