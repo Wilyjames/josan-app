@@ -1404,3 +1404,60 @@ porte dont la clef est frappée dans son propre corps n'obtient pas ce vert.*
 **Je ne touche à rien de tout cela** : `scripts/v10/gardes/gate-sweep.mjs` est l'instrument de
 L15, `anschlaege` / `einsatzsteuerung` / `lohn` sont trois lots qui ne sont pas le mien.
 **La coordination route ; moi, je mesure et je nomme.**
+
+---
+
+## ㉔ MON RAYON, CORRIGÉ UNE SECONDE FOIS — LES TROIS CRITÈRES S'ADDITIONNENT, ET MA BRANCHE SEULE PORTE DEUX ROUGES QUE LA FUSION EFFACE
+
+L07 a ajouté à ma méthode ce qu'elle ne donnait pas, avec sa preuve : **« l'import attrape le
+banc qui EXERCE le code sans le nommer ; le symbole attrape le banc qui ANCRE le texte source
+sans l'importer »** — ses deux témoins retournés lisent par `readFileSync` et n'importent rien.
+**J'ai appliqué sa correction à mon propre chiffre** (§㉒ : 166 bancs), par trois critères
+dérivés du graphe d'imports, pas d'une intuition :
+
+```
+bancs du dépôt, au total                                      2326
+(1) import DIRECT de mes trois modules                         153
+(2) import TRANSITIF (≥2 sauts, par un pont)                   999
+(3) bancs qui MARCHENT l'arbre des sources                     108   (98 ne me nomment JAMAIS)
+```
+
+**Ce que mon 166 était** : les bancs qui écrivent le chemin de mes modules — donc les 153 de
+(1) **plus** les 13 qui me nomment en lisant ma source. **Ce qu'il manquait** : les **98
+marcheurs muets** (doctrine, design, `i18n.coverage`, surface des repositories, « aucune source
+ne porte un octet de commande »…), qui mesurent mon texte **sans jamais l'écrire** — exactement
+le critère de L07 —, et les **999 transitifs**. Ces derniers ne font pas un rayon utile : ils
+passent par des **ponts** (`modules/lohn/logic.js` 112 bancs, `verwaltung/repository.js` 106,
+`einsatzsteuerung/logic.js` 100, `abschluss/repository.js` 89…) et la clôture transitive de ce
+dépôt est presque la maison entière. **Je les nomme sans les revendiquer : un rayon honnête dit
+aussi ce que son chiffre ne prouve pas.**
+
+**MESURE des 98 marcheurs muets** — 8 écartés (`gardien-*-pglite`, le banc base de données :
+interdit absolu de ce lot), **90 joués** : `88 verts · 1 sauté · 1 ROUGE`.
+
+### Le rouge, et il n'est pas d'aujourd'hui
+
+`src/__tests__/lauf4/kontrollen.test.js`, 2 mesures :
+
+```
+ma branche AVANT le correctif du canal (83abd6d6b)   2 rouges
+ma branche APRÈS (7f294370a)                         2 rouges   → ce n'est pas le commit du jour
+base de campagne (origin/bugs947/base)               8/8 VERTS
+tête fondue bb0d0ef3e                                 9/9 VERTS
+```
+
+**La cause, lue et non supposée** : le banc vérifie que chaque motif cité par le registre
+**se lit à sa ligne de source**. Le registre de ma branche (`src/diagnose/gate-sweep.json`,
+que je n'ai jamais touché) cite `rechnungRepository.ablehnen` **ligne 192** et y attend
+« Grund ist Pflicht » ; dans mon fichier corrigé la phrase vit aux lignes **234** et **298**.
+**Mes propres corrections ont décalé les lignes d'un fichier que le registre ancre par leur
+numéro.** Sur la tête fondue le registre a été **régénéré par l'outil de L15** (la porte y est
+citée ligne 323) et le banc redevient vert ; la seconde mesure tombe pareil, sur un fichier de
+preuve du Drehbuch (`BEWEIS-BANC-2026-11-26.jsonl`) qui n'existe que sur la tête fondue.
+
+**Donc : rien à faire de mon côté, et rien à cacher non plus.** `src/diagnose/` n'est pas mon
+périmètre et la régénération est l'outil de L15 ; mon §㉒ reste exact là où il a été mesuré
+(**la tête qui déploie, 166/166 et 3574/3574 verts**). Mais le fait se généralise et vaut pour
+les quinze autres lots, donc il est écrit ici : **tout lot dont les corrections décalent les
+lignes d'un fichier cité par le registre porte ce rouge SUR SA BRANCHE, et la fusion l'effacera
+sans que personne ne l'ait corrigé.** À ne pas attribuer à un lot au recomptage.
