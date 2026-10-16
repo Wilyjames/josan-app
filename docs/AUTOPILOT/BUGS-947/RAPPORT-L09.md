@@ -18,7 +18,8 @@ et ce fichier. **Aucun fichier hors de ce périmètre n'a été modifié.**
 | REJETÉS **avec preuve mesurée** | **2** (S157-3, S157-4) |
 | NON FAIT | **0** |
 | En plus : défauts de la partie C reroutés par la coordination | **4** (JOSAN-V2-L05, L06, L11, L13) |
-| Total traité | **78** |
+| En plus : constat HORS LISTE trouvé au Gate Sweep ⑧, corrigé dans mon périmètre (§㉓) | **1** (`kanalRepository.senden`) |
+| Total traité | **79** |
 
 Répartition du lot : C-SÛR 2 · HIGH 1 · MEDIUM 41 · LOW 27 · annexe partie B 3.
 
@@ -258,6 +259,12 @@ périmètre, pour que le défaut ne soit pas laissé ouvert.
    Aucun défaut de mon lot n'a exigé d'y toucher. Les ~17 erreurs de lint restantes de
    la base vivent hors de mes trois dossiers et appartiennent aux lots de leurs
    fichiers.
+
+5. **`scripts/v10/gardes/gate-sweep.mjs` (lot L15) et trois portes de trois autres lots —
+   `anschlaege`, `einsatzsteuerung`, `lohn` : le contrôle ⑧ lit `rot I2` sur quatre portes
+   qui portent EXACTEMENT le remède de la maison.** Mesure exhaustive (les 7392 cellules,
+   avant/après), les quatre portes lues une par une, le mot proposé, et la limite de ce mot :
+   **§㉓.4**. Rien n'a été touché : l'instrument est à L15, les trois portes sont à leurs lots.
 
 ---
 
@@ -1275,3 +1282,125 @@ plus, dans le raisonnement cette fois et non dans le code.
 **166 fichiers, 3574 tests, 166/166 et 3574/3574 verts. Zéro rouge dans tout mon rayon.**
 Aucun des rouges qui resteront après le recomptage des 28 commits n'est donc à moi, et ce
 n'est pas une déduction : c'est joué.
+
+---
+
+## ㉓ UNE PORTE DE MON PÉRIMÈTRE DANS LES CINQ QUI BOUGENT — ET L'INSTRUMENT NE RECONNAÎT PAS LE REMÈDE DE LA MAISON
+
+**Constat HORS LISTE** : il n'est dans aucun de mes 74, personne ne me l'a attribué, et aucun
+garde ne l'aurait annoncé — L15 a vérifié par le code que le filtre du sweep ne voit **que les
+départs du vert**, donc un `ohne → rot` passe muet.
+
+### 1. La mesure, refaite chez moi avant d'y toucher
+
+Worktree détaché sur la tête fondue `bb0d0ef3e`, `gate-sweep.mjs` de L15 (`1eb4bb1a5`) posé
+par-dessus, les onze contrôles des 672 portes relevés deux fois. **Dans tout mon périmètre son
+correctif déplace EXACTEMENT UNE cellule** :
+
+```
+kanalRepository.senden   ⑧ IDEMPOTENCE   ohne I0  ->  rot I2      src/modules/ln/kanalRepository.js
+```
+
+Rien d'autre ne bouge chez moi — et ma propre garde de rejeu (`abrechnungSetzen`, §⑱) reste
+**verte**, mais pas pour la raison qu'on croirait : son vert vient de l'**adresse**
+(`sSet(ZEITBEFUND_KEY, { ...S, [id]: neu })`), pas du `clientRequestId`. J'y reviens en 4.
+
+### 2. Le défaut était RÉEL, et c'est mon propre correctif qui avait élargi le chemin
+
+`senden` empile (`[...((store && store.messages) || []), msg]`) une pièce dont l'identité est
+**frappée à l'écriture** (`baueNachricht` : `id: "k-" + Date.now() + …`). Le seul garde était
+le mien (S158-5) : **le DERNIER message du fil, et quatre secondes.** Deux chemins réels le
+traversent, et le premier est le plus coûteux :
+
+- **L'ENVOI LENT.** Depuis S157-6 — **mon correctif, juste en lui-même** — le champ garde la
+  phrase jusqu'à la réponse de la porte, et le bouton reste cliquable (`disabled` ne regarde
+  que le texte vide, `SakraKanal.jsx:189`). Depuis un chantier, la porte répond au bout de cinq
+  ou dix secondes : l'auteur ne voit rien bouger, sa phrase est toujours là, il appuie encore.
+  **Les quatre secondes sont passées : deux messages.** Avant S157-6 le champ se vidait tout de
+  suite ; ma correction est juste **et** elle a élargi ce chemin. C'est à noter tel quel.
+- **LE FIL QUI VIT.** Le canal est un groupe en temps réel (broadcast §16). Qu'un autre membre
+  poste entre les deux coups, et le jumeau n'est plus `slice(-1)[0]` : la garde ne le voit pas,
+  **même dans les quatre secondes.**
+
+### 3. Le remède : l'idiome de la maison, au mot — et l'écran qui frappe la clef
+
+`src/modules/ln/kanalRepository.js` (périmètre L09) — la clef du geste, portée dans la charge,
+cherchée dans tout le fil borné, **sans horloge et sans regarder le rang** ; le garde du doigt
+qui glisse reste **entier** en dessous :
+
+```js
+const ruf = String(clientRequestId || "").trim() || null;
+if (ruf) {
+  const schon = ((store && store.messages) || []).find((m) => m && m.clientRequestId === ruf);
+  if (schon) return { store, msg: schon, doppelt: true };
+}
+```
+
+`src/modules/ln/components/SakraKanal.jsx` (périmètre L09) — **l'émetteur frappe la clef, une
+par phrase composée.** Elle est gardée dans un `ref`, **contrairement à `Zeiterfassung.jsx`**
+qui documente le contraire : là-bas un geste neuf passe par une **boîte neuve**, ici c'est la
+**même** phrase dans le **même** champ qui n'est pas encore partie. Elle **survit à l'échec**
+(réappuyer sur Senden est le même geste) et **se remet à zéro au succès ET dès que la phrase ou
+l'adresse change** — sans quoi une phrase corrigée après un échec se ferait avaler par le
+« déjà posté » de la première. Ce dernier point n'est pas une précaution de style : c'est le
+seul chemin par lequel une clef gardée pourrait **perdre** une parole.
+
+**Banc** : `src/__tests__/bugs947/l09/kanal-senden-rejeu.test.js` — **5 rouges sur le code
+d'avant, 10/10 après.** Il tient les deux sens : l'envoi lent (fil vieilli de dix secondes),
+le message intercalé, **deux clefs = deux paroles**, **aucune clef = le comportement d'hier à
+l'identique** (le doigt qui glisse attrape toujours, le renvoi au-delà de quatre secondes passe
+toujours — un appelant sans clef n'est ni puni ni servi), l'envoi vide toujours refusé, et
+trois clauses sur l'écran (la clef frappée, sa survie au `catch`, sa remise à zéro).
+**Voisinage joué** : `kanal.test.js`, `n94`, mes dix bancs L09, les quatre scénarios 27b, les
+deux bancs de démo, `szenario.05` — **29 fichiers, 618 verts.** ESLint muet sur les trois
+fichiers.
+
+### 4. ⚠ ROUTAGE À L15 — APRÈS LE REMÈDE, LA CELLULE RESTE `rot I2`. QUATRE PORTES EXEMPLAIRES SONT LUES DÉFECTUEUSES
+
+Mesuré, pas déduit : avec mon correctif dans l'arbre, `kanalRepository.senden` ⑧ **reste
+`rot I2`**. `kennungStabil` est lu **avant** tout le reste, et il ne connaît que l'**adresse**
+(`[id]:`, `findIndex(`, `.id ===`, `upsert`) ; `kennungFrisch`, lui, **compte le mot
+`clientRequestId` comme une identité FABRIQUÉE**. Or la maison prescrit exactement l'inverse de
+ce que l'instrument en déduit : la clef n'est pas fabriquée par la porte, **elle est reçue de
+l'appelant** — c'est la distinction de POLARITÉ que le commentaire de `kennungStabil` fait
+déjà pour les gardes (« ce qui sépare une garde de second clic d'une garde d'existence est sa
+polarité »).
+
+**Mesure exhaustive, les 7392 cellules comparées deux à deux** — un seul mot ajouté à
+`kennungStabil` (`\bclientRequestId\s*===`, lu avant `kennungFrisch`, donc `kennungFrisch`
+n'a pas à bouger) :
+
+```
+anschlaegeRepository.erstellen   ⑧  rot I2 -> gruen    src/modules/anschlaege/repository.js:72
+baremRepository.wechseln         ⑧  rot I2 -> gruen    src/modules/einsatzsteuerung/repository.js:75
+bueroRepository.eintragen        ⑧  rot I2 -> gruen    src/modules/lohn/buero.js:208
+kanalRepository.senden           ⑧  rot I2 -> gruen    src/modules/ln/kanalRepository.js (corrigé)
+verts 4043 -> 4047 · rouges 64 -> 60 · `ohne` 3285, inchangé · RIEN D'AUTRE NE BOUGE
+```
+
+**J'ai lu les quatre, une par une. Les quatre portent la MÊME forme, au mot :**
+
+```js
+const ruf = …clientRequestId… || null;
+const schon = ruf && liste.find((e) => e && e.clientRequestId === ruf);
+if (schon) return <l'écrit déjà fait>;
+```
+
+Donc : **`anschlaegeRepository.erstellen` — l'une des deux portes que son correctif fait
+rougir — porte cette garde depuis le 15.10 (LAUF 4, D-IDEM, tranché par Wilfrid), avec son
+relevé : deux annonces identiques réclamaient chacune sa Lesebestätigung à toute la maison et
+poussaient la rétention `.slice(-MAX)`.** Son rouge y est **faux**. Les deux autres sont des
+rouges **préexistants** (ils empilaient déjà sans parenthèses), faux de la même façon.
+**Son rouge sur MA porte, lui, était VRAI** — elle n'avait aucune clef portée. Le constat est
+bon, le verdict ne distingue pas le remède du défaut.
+
+**La limite du mot proposé, nommée avec lui** : une porte qui **frapperait elle-même** la clef
+(`clientRequestId || uid()`) puis la chercherait passerait verte avec une recherche inutile.
+**Le trou est vide aujourd'hui** — les deux seules frappes de ce genre vivent dans
+`kraftstoff/repository.js:2222` et `:2370`, et aucune cellule de leurs portes ne bouge sous la
+variante (la mesure ci-dessus est exhaustive). Une clause de banc le tiendrait fermé : *une
+porte dont la clef est frappée dans son propre corps n'obtient pas ce vert.*
+
+**Je ne touche à rien de tout cela** : `scripts/v10/gardes/gate-sweep.mjs` est l'instrument de
+L15, `anschlaege` / `einsatzsteuerung` / `lohn` sont trois lots qui ne sont pas le mien.
+**La coordination route ; moi, je mesure et je nomme.**
