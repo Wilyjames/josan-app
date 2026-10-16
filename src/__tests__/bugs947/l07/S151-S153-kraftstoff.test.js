@@ -136,14 +136,58 @@ describe("S152-8 — la maison pose l identite, pas le client", () => {
     expect(a.betragFreigegeben).toBe(null);
   });
 
-  it("et `createdAt` est celui de la maison — c est lui qui designe le mois", async () => {
+  // ------------------------------------------------------------
+  //  16.10.2026, SECOND TOUR — CETTE CLAUSE EXIGEAIT LE CONTRAIRE DE CE QU IL
+  //  FALLAIT, et le lot L13 l a mesure sur l arbre d integration : le banc
+  //  `k345-der-demo-samen-doppelt-nichts` (« une demande au-dessus du budget
+  //  doit se voir ») rendait 0 au lieu de 1.
+  //
+  //  J avais range `createdAt` avec `id` et `status`, au motif qu il designe le
+  //  mois d une demande sans Schicht. C est LE CONTRAIRE qu il fallait en
+  //  tirer : le verrou du mois clos, une ligne plus haut dans `einreichen`,
+  //  juge `monatDerAnfrage(anfrage)` — donc le `createdAt` DE L APPELANT.
+  //  Reecrire ensuite ce champ avec l heure courante fait que LA PORTE JUGE UN
+  //  MOIS ET LA PIECE TOMBE DANS UN AUTRE.
+  //
+  //  La clause demande donc desormais la PROPRIETE, pas la forme : le verrou et
+  //  la piece parlent du MEME mois. Ce qui la rend strictement plus exigeante
+  //  qu avant — elle ajoute le refus sur un mois clos, que l ancienne version
+  //  ne mesurait pas du tout.
+  // ------------------------------------------------------------
+  it("un `createdAt` recule dans un mois CLOS est REFUSE — le verrou le juge", async () => {
+    await schliesse(ZU);
+    await expect(kraftstoffRepository.einreichen({
+      maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
+      createdAt: `${ZU}-15T10:00:00.000Z`,
+    })).rejects.toThrow(/geschlossen/);
+  });
+
+  it("dans un mois OUVERT il est GARDE : le verrou et la piece parlent du meme mois", async () => {
+    await schliesse(ZU);
+    const iso = `${OFFEN}-15T10:00:00.000Z`;
     const a = await kraftstoffRepository.einreichen({
       maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
-      createdAt: "2020-01-01T00:00:00.000Z",
+      createdAt: iso,
     });
-    expect(a.createdAt).not.toBe("2020-01-01T00:00:00.000Z");
-    expect(String(a.createdAt).slice(0, 2), "une date d aujourd hui").toBe("20");
-    expect(new Date(a.createdAt).getFullYear()).toBeGreaterThan(2020);
+    // C est tout l enjeu : le mois que le verrou a juge est celui ou la piece
+    // atterrit. Avant, elle atterrissait dans le mois courant.
+    expect(a.createdAt, "l instant annonce est garde").toBe(iso);
+    expect(String(a.createdAt).slice(0, 7)).toBe(OFFEN);
+    // Et l identite reste posee par la maison — le vrai abus du S152-8.
+    expect(a.status).toBe("eingereicht");
+    expect(a.id).toBeTruthy();
+  });
+
+  it("un `createdAt` ILLISIBLE ne fabrique pas une date : l horloge parle", async () => {
+    for (const roh of ["bloed", "", null, "32.13.2026", {}]) {
+      const a = await kraftstoffRepository.einreichen({
+        maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
+        createdAt: roh,
+      });
+      expect(a.createdAt, `« ${String(roh)} » retombe sur l horloge`)
+        .toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      expect(new Date(a.createdAt).getFullYear()).toBeGreaterThan(2020);
+    }
   });
 });
 

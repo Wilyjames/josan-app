@@ -329,6 +329,23 @@ function monatDerAnfrage(a) {
   return monatAus(a && a.schichtInfo && a.schichtInfo.datum) || monatAus(a && a.createdAt);
 }
 
+/**
+ * L instant de naissance ANNONCE par l appelant, s il est LISIBLE — un ISO
+ * qui porte une heure, ou un jour ISO en clair. Tout le reste rend `null` :
+ * une valeur illisible ne fabrique pas une date, elle laisse parler l horloge.
+ *
+ * BUGS-947, second tour. Ce lecteur existe parce que le verrou du mois clos de
+ * `anfrageStellen` juge `monatDerAnfrage(anfrage)`, c est-a-dire le `createdAt`
+ * DE L APPELANT : si la maison reecrit ensuite ce champ avec l heure courante,
+ * la porte a juge un mois et la piece tombe dans un AUTRE. Voir le motif ecrit
+ * a l endroit de l ecriture.
+ */
+function createdAtAus(roh) {
+  const t = clean(roh);
+  if (!t || !/^\d{4}-\d{2}-\d{2}([T ]|$)/.test(t)) return null;
+  return Number.isNaN(new Date(t).getTime()) ? null : t;
+}
+
 /** Le verrou du mois clos — il REFUSE, et il dit lequel.
  *
  *  05.09.2026 · S52 — ET IL DIT AUSSI PAR OÙ PASSER. Le scénario joue le
@@ -585,14 +602,38 @@ const kv = {
     // BUGS-947 S152-8 — LA MAISON POSE L IDENTITE, PAS LE CLIENT. `...anfrage`
     // venait APRES `id`, `status` et `createdAt` : tout ce que l ecran — ou un
     // appel direct — envoyait sous ces trois noms les ECRASAIT. Une demande
-    // pouvait donc naitre deja « angenommen », avec un `id` choisi, et un
-    // `createdAt` recule ; or `createdAt` est precisement ce qui designe le
-    // mois d une demande sans Schicht (`monatDerAnfrage`), c est-a-dire le mois
-    // dont la cloture la protege. Les trois passent maintenant APRES l etalement.
+    // pouvait donc naitre deja « angenommen », avec un `id` choisi. `id` et
+    // `status` passent donc APRES l etalement, et la maison seule les pose.
+    //
+    // ------------------------------------------------------------
+    //  16.10.2026, SECOND TOUR — ET `createdAt` FAIT EXCEPTION. Le lot L13 l a
+    //  mesure sur l arbre d integration : le banc
+    //  `k345-der-demo-samen-doppelt-nichts` (« une demande au-dessus du budget
+    //  doit se voir ») rendait 0 au lieu de 1.
+    //
+    //  Mon premier correctif rangeait `createdAt` avec les deux autres, au
+    //  motif qu il designe le mois d une demande sans Schicht. C etait LE
+    //  CONTRAIRE qu il fallait en tirer : le verrou du mois, UNE LIGNE PLUS
+    //  HAUT, juge `monatDerAnfrage(anfrage)` — donc le `createdAt` DE
+    //  L APPELANT. Reecrire ensuite ce champ avec l heure courante fait que
+    //  LA PORTE JUGE UN MOIS ET LA PIECE TOMBE DANS UN AUTRE. Le verrou ne
+    //  protege plus le mois ou la demande atterrit.
+    //
+    //  Ce que le banc de L13 a vu, au bout de la chaine : une demande semee au
+    //  jour de sa mission naissait datee d AUJOURD HUI, sortait de la fenetre
+    //  [von, bis] de la decision, et `missionTank` cessait de la compter. La
+    //  demande existait, avec son montant et son statut — mais le depassement
+    //  de budget ne se voyait plus. Un defaut qui ne crie pas.
+    //
+    //  Donc : le `createdAt` de l appelant quand il est LISIBLE — c est celui
+    //  que le verrou vient de juger, et il n ouvre aucune porte que le verrou
+    //  ne garde — et l heure courante sinon. Une valeur illisible ne fabrique
+    //  pas une date.
+    // ------------------------------------------------------------
     const neu = {
       ...anfrage,
       id: uid(), status: "eingereicht",
-      createdAt: new Date().toISOString(),
+      createdAt: createdAtAus(anfrage && anfrage.createdAt) || new Date().toISOString(),
       betragVorschlag: anfrage.betragVorschlag == null ? null : rund2(anfrage.betragVorschlag),
       betragFreigegeben: null,
     };

@@ -555,11 +555,8 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
     if (!a || a.status !== "eingereicht") return null;
     // BUGS-947 S146-6 — « PAS ENCORE LU » N EST PAS « RIEN ». KraftstoffLeitstand
     // passe `null` a dessein tant que les listes ne sont pas lues (ou apres un
-    // echec de lecture) ; ici `uk.unterkuenfte` null donnait un lit absent et
-    // `uk.entscheidungen` null une liste vide, donc la carte CONCLUAIT « ni lit
-    // ni decision » — un reproche, ou son absence, affirme sur un trou. Une
-    // Prüfung sans ses deux sources ne se prononce pas.
-    if (!Array.isArray(uk.unterkuenfte) || !Array.isArray(uk.entscheidungen)) return null;
+    // echec de lecture) ; ici `uk.unterkuenfte` null donne un lit ABSENT, et la
+    // carte pouvait en CONCLURE quelque chose — un reproche affirme sur un trou.
     const tag = tankTagIso(a, weeks);
     const bsRoh = tankBaustelle(a);
     const bs = bsRoh.toLowerCase();
@@ -578,9 +575,47 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         : gleicherName(e.mitarbeiterName, a.name))
       && clean(e.von).slice(0, 10) <= tag
       && (!clean(e.bis) || tag <= clean(e.bis).slice(0, 10))) || null;
-    return tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
+    const p = tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
       unterkunftVorhanden: bett.hier, unterkunftAndereBaustelle: bett.andere,
       entscheidung: ent, regeln: uk.regeln || null });
+    // ------------------------------------------------------------
+    //  16.10.2026, SECOND TOUR — MON PREMIER CORRECTIF DU S146-6 ETEIGNAIT
+    //  TOUTE LA CARTE, et le lot L13 l a mesure sur l arbre d integration : le
+    //  banc `w269-tankgeld-oder-unterkunft` ⑰ — dix-neuf clauses, VERT sur la
+    //  base — perdait l ancre `kraftstoff.anfrage.unterkunft-pruefung`.
+    //
+    //  J avais ecrit `if (!Array.isArray(uk.unterkuenfte) ||
+    //  !Array.isArray(uk.entscheidungen)) return null;`. Le releve avait raison
+    //  sur le fond ; j en ai tire une consequence trop large. Le signal
+    //  principal de cette Prüfung — le SEUIL sur le Tank de la semaine — ne
+    //  doit RIEN a ces deux listes : il se lit dans les demandes et dans le
+    //  plan, que cet ecran tient deja dans la main. Mon garde-fou faisait donc
+    //  disparaitre « il faut verifier ou part l argent » exactement pendant que
+    //  l ecran charge ses listes. UN SILENCE EST UN PLUS GROS MENSONGE QUE LE
+    //  REPROCHE QUE JE VOULAIS ETEINDRE.
+    //
+    //  Et le reproche, verifie dans `tankgeld.js`, ne pouvait pas naitre d une
+    //  liste non lue : `widerspruch` exige un lit CONNU (`!!vorhanden`), et
+    //  `geprueft` ne s affiche que s il existe — une liste de decisions non lue
+    //  n ecrit donc rien, elle se tait. La SEULE conclusion qu un lit non lu
+    //  pouvait porter est la raison de REPOS (`ruhe.hinweis`, batie sur
+    //  `!unterkunftVorhanden`) : « il n a pas de lit, donc verifier son repos ».
+    //  C est elle, et elle seule, qui se tait quand le lit n est pas lu.
+    //
+    //  Le niveau (`stufe`) n est pas touche : c est une PRIORITE, pas une
+    //  affirmation sur l homme — le garder haut penche vers l attention, jamais
+    //  vers l accusation. Et si cette raison etait la SEULE, la carte ne se
+    //  montre pas : une carte sans raison n apprend rien.
+    //
+    //  Le troisieme etat qui manque — « lit INCONNU », distinct de « pas de
+    //  lit » — appartient a `src/modules/unterkunft/tankgeld.js`, hors de mon
+    //  perimetre. Il est route dans mon rapport.
+    // ------------------------------------------------------------
+    if (!p || !p.aktiv || Array.isArray(uk.unterkuenfte)) return p;
+    if (!(p.ruhe && p.ruhe.hinweis)) return p;
+    const gruende = p.gruende.filter((g) => g !== p.ruhe.text);
+    if (!gruende.length) return null;
+    return { ...p, gruende, ruhe: { ...p.ruhe, hinweis: false } };
   };
   const ukHinweise = offeneListe.filter((a) => { const p = pruefungVon(a); return p && p.aktiv; }).length;
   // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.
