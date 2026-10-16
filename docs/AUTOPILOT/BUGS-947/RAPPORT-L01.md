@@ -23,6 +23,7 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 | Demande de L06 (S178-2, cote appelant) | 1 |
 | Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) — **corrige par derivation, `3cc9efb8b` ; vert 23/23, rouge 1/23 sur la base** |
 | Rouge prealable **trouve par moi**, hors perimetre | 1 (`agenten-bauD-glocke-brett-chat-fragen`, prouve rouge sur la base) |
+| **Rouge SUR MA TETE n°2, trouve par moi, NON FAIT par interdit** | 1 (`src/__tests__/lauf4/liens.test.js`, **2 cas**) — vert sur la base, **rouge chez moi**, **vert a la fusion**. Le code est juste ; c'est une **citation `App.jsx:12707` qui est morte sur place**, le prop `msgs` etant devenu inutilise. Le remede est `node scripts/v10/lauf4/liens.mjs`, **un script qui ecrit**, nomme dans mes interdits : je ne le lance pas. Coordonnees et remede dans sa section |
 | **Rouge SUR MA TETE, trouve par moi, et qui n'est pas reparable chez moi** | 1 (`src/__tests__/i18n.coverage.test.js`, **5 cas**) — vert sur la base, **rouge chez moi**, **vert a la fusion** avec `f7d435573`. Mes six chaines allemandes neuves sont dans `App.jsx` ; leur moitie dictionnaire est dans `src/i18n.auto.js`, genere et hors perimetre, et la consigne m'interdit d'ajouter des cles i18n. **Ce banc etait invisible a mon rayon derive** : il trouve `App.jsx` en arpentant les repertoires, pas en le citant. Section dediee plus bas |
 
 **Resultat.** 109 defauts nommes **CORRIGES**, annexe R1-25 **CORRIGEE**, les deux
@@ -1192,7 +1193,9 @@ famille i18n (`doublons`, `logik`, `material-antraege`, `i18n-tardif`) et
 ### Ce que ca change pour la consigne de rayon du train 2
 
 La consigne qu'on m'a rapportee est « les deux greps, imports ET symboles,
-l'union ». **Il lui manque un troisieme terme : les arpenteurs.** Ni un grep
+l'union ». **Il lui manque un troisieme terme : les arpenteurs** — et, je l'ai
+trouve apres, **un quatrieme : le parcours indirect**, qui a sa section juste
+en dessous. Ni un grep
 d'import ni un grep de symbole ne les trouve ; il faut les deriver d'un grep sur
 les OUTILS de lecture (`readdirSync`, `globSync`, `fast-glob`, `import.meta.glob`)
 et jouer l'union des trois. Chez moi, le troisieme terme vaut 93 fichiers et
@@ -1256,6 +1259,95 @@ aurait l'air d'avoir deplace le registre. Mais **ce mecanisme-la n'a deplace
 aucune cellule**, mesure faite : ce n'est pas la piste des 47. Ce qu'il faudrait,
 et ce n'est pas a moi : regenerer et commiter le JSON une fois, pour que jouer le
 banc cesse de salir l'arbre de tout le monde.
+
+---
+
+## LE QUATRIEME TERME DU RAYON — LE PARCOURS INDIRECT, ET LE ROUGE QU'IL SORT (16.10)
+
+Le troisieme terme (les arpenteurs) cherche les bancs qui **arpentent eux-memes**.
+Il laisse passer le cas ou le banc n'arpente pas : **il importe un module qui
+arpente.** Mesure :
+
+```
+# modules NON-test qui arpentent les sources
+grep -rlE "readdirSync|globSync|fast-glob|import\.meta\.glob" \
+  --include="*.js" --include="*.mjs" --include="*.cjs" --include="*.jsx" src scripts \
+  | grep -vE "\.test\.|__tests__"                      → 85 modules
+
+# bancs qui importent l'un d'eux ET qui sont hors des 343 ET hors des 93
+                                                        → 67 fichiers
+```
+
+**Joues, les 67 :**
+
+```
+Test Files  1 failed | 65 passed | 1 skipped (67)
+     Tests  2 failed | 997 passed | 1 skipped (1000)
+```
+
+### Le rouge, et il est a moi
+
+`src/__tests__/lauf4/liens.test.js`, cas ⑦ et ⑪, **meme cause unique** :
+
+```
+AssertionError: registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs
+  + "backup.dashboardsZuruecksetzen>kv:state:msgs : la ligne src/legacy/App.jsx:12707 ne lit pas"
+```
+
+**Ce que j'ai fait, et c'est correct** : `App.jsx:12777` portait
+`setMsgs([...(msgs||[]),...add]);` — la lecture d'un `msgs` **de fermeture**, c'est
+a dire perime, exactement la faute que les onze enveloppes de setter corrigent. Je
+l'ai remplacee par `setMsgs(p=>[...(p||[]),...add]);`. Le `msgs` du composant
+devenait **inutilise** — verifie sur tout le corps, lignes **12707 a 13067, zero
+occurrence** — donc je l'ai ote de la signature, ligne **12707**.
+
+**Ce que ca casse, et ce n'est pas le code** : le registre des liens
+(`docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json`) **citait la ligne 12707 comme
+le lecteur de `kv:state:msgs`**. Elle ne le lit plus. Le code est juste ; **c'est
+la citation qui est perimee** — et c'est precisement le risque que la regle du lot
+nomme (« 27 222 citations `App.jsx:<n>` »). J'ai tenu le COMPTE de lignes
+invariant, donc aucune citation n'a GLISSE ; mais une citation peut aussi mourir
+**sur place**, quand la ligne citee cesse de porter ce pour quoi elle etait citee.
+**C'est une seconde facon de casser une citation, et je ne l'avais pas nommee.**
+
+### Les trois arbres, parce qu'un rouge sans sa course n'est pas un rouge
+
+```
+base e551f9635                                   VERT  11/11
+ma tete 48f8833be                                ROUGE  2 / 11
+fusion f7d435573 + ma tete (c5, r08 resolus)     VERT  11/11
+```
+
+**Vert a la fusion**, et pour une raison mesuree et non esperee :
+`LIENS-LAUF-4.json` sur `origin/bugs947/integration` **ne cite plus
+`App.jsx:12707`** (`git show origin/bugs947/integration:<le registre> | grep -o
+"App.jsx:12707"` → rien). Le registre a deja ete regenere en amont apres une
+premiere fonte de mon code.
+
+### NON FAIT, avec ses coordonnees et son remede
+
+Le banc dit lui-meme quoi faire : **`node scripts/v10/lauf4/liens.mjs`**. C'est un
+script **qui ecrit**, et les interdits de mon lot le nomment (« les scripts qui
+ecrivent ou remettent a zero »). **Je ne le lance pas.** Coordonnees exactes, pour
+qui a le droit :
+
+| Quoi | Ou |
+|---|---|
+| le lien perime | `backup.dashboardsZuruecksetzen>kv:state:msgs` |
+| la ligne qu'il cite | `src/legacy/App.jsx:12707` (signature de `WhatsAppExport`) |
+| ce qui a change | le prop `msgs` est ote, devenu inutilise par le passage de `setMsgs(...)` a `setMsgs(p=>...)` a la l.12777 |
+| le remede | `node scripts/v10/lauf4/liens.mjs`, qui reecrit `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` |
+| deja fait en amont ? | **oui**, le registre de `origin/bugs947/integration` ne cite plus cette ligne |
+
+### Et `gate-sweep.test.js`, puisqu'il m'a ete signe
+
+Il m'a ete rapporte que « `gate-sweep.test.js` n'etant pas dans tes 343, tes 4930
+ne dependent pas de l'ordre du registre ». La premiere moitie est exacte — il ne
+cite pas `legacy/App.jsx`. La seconde ne s'en deduit pas : il **importe**
+`gate-sweep.mjs`, `register-spalten.mjs` et `g8-bildschirm-je-tuer.mjs`, qui
+arpentent. Il est donc dans ce quatrieme terme. **Mesure : il est VERT sur ma
+tete.** La conclusion tient donc — mais elle tient maintenant pour une raison
+jouee, et plus par une non-citation.
 
 ---
 
