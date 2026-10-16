@@ -49,6 +49,47 @@ processus du banc, qui n est pas une base de la maison.
    travers vide donc un ecran **en silence**. Elle s arme quand vous l aurez
    voulu, ecran par ecran.
 
+### LA VERIFICATION DEJA FAITE : `state:lohnkosten` N EST PAS PERDUE
+
+Une question est arrivee de la coordination avant que les migrations ne soient
+jouees : en redefinissant `app_state_lesbar`, ma T2 ne ferait-elle pas sauter la
+garde que le 09.10 a posee sur `state:lohnkosten` ? La reponse est mesuree, par
+`diff` des corps de `case`, et pas par relecture a l oeil :
+
+**`20261016091000` recopie les QUATRE branches nommees de `20261009150000`
+octet pour octet, et DANS LE MEME ORDRE.** En particulier
+`grundschluessel(p_key) = 'state:lohnkosten' then authorize('lohn.select') or
+authorize('personalkosten.select')` reste **avant** `app_state_ist_lohn(p_key)`,
+ce qui est le point qui compte : `app_state_ist_lohn` reconnait aussi
+`state:lohnkosten`, donc une branche `lohnkosten` placee APRES serait morte et
+le `statistiker` perdrait la cle. Elle est devant. La seule chose que ma T2
+ajoute est **un etage de plus**, entre la quatrieme branche et le repli :
+`when public.app_state_lese_urteil(p_key) is not null`. Et cet etage ne se
+prononce pour personne tant que rien n est arme — les deux lignes de
+`app_state_lesematrix` partent avec `scharf = false`. Le repli final est
+inchange : `else true`.
+
+**Le sens du risque, si la garde avait saute, est l inverse de celui qu on m a
+decrit.** On m a dit « une table de paie s ouvre a qui ne doit pas la lire ».
+Non : perdre cette branche aurait **FERME une lecture legitime**. Le 09.10 a
+RETIRE `lohn.select` au `statistiker` et au `projektmanager` (`delete from
+role_permissions`) et leur a donne `personalkosten.select` a la place. Sans la
+branche `lohnkosten`, ces deux profils ne passent plus aucune condition pour
+`state:lohnkosten` — et comme une lecture refusee rend zero ligne au lieu de
+lever, leur ecran de rentabilite se **vide en silence**. C est la panne muette
+decrite plus haut, pas une fuite. Le sens d un risque fait partie du constat :
+on ne corrige pas la meme chose selon qu une porte s ouvre ou se ferme.
+
+**Les deux bancs `agenten-*` etaient rouges pour une autre raison.** Ils
+n avaient rien mesure sur le fond : ils epinglaient le **nom du fichier** de la
+derniere definition (`expect(datei).toBe("20261009150000_...")`). Toute migration
+posterieure les rougit, meme une qui preserve tout. Ils nomment maintenant ce que
+la derniere definition doit GARDER — les quatre serrures chacune sur sa
+permission, leur ordre, la normalisation du nom, le `else true` — et un etage
+ajoute apres les quatre doit se terminer par `is not null` pour ne pas retomber
+sur le repli. Verifie dans les deux sens, avec deux temoins qui les font bien
+echouer. 37/37 vert.
+
 ### Pourquoi la premiere est armee et la seconde non
 
 C est la seule asymetrie de ce lot, et elle est volontaire. Pour l ECRITURE, j ai
@@ -1046,6 +1087,11 @@ chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
 | `4a6823d39` | Mon epinglage citait un numero de ligne, le defaut meme que j avais diagnostique |
 | `70acda652` | La garde que mon correctif retrouve est declaree avant la fusion, mesuree sur l arbre fusionne |
 | `c95187d81` | Je retire une ligne que j avais mesuree sur un arbre qui n existe plus, et je nomme les trois autres |
+| `73ba6cd22` | Le rapport porte la mesure sur la vraie tete, et un titre qui s etait dedouble |
+| `b4d5a3747` | Mon plancher etait juste par coincidence : deux populations differentes donnaient le meme nombre |
+| `2639e06be` | Mon 4042 n etait pas faux : la population bouge avec l arbre, et mon rapport enregistrait une faute qui n a pas eu lieu |
+| `51bf918e3` | Les deux bancs epinglaient le NOM DU FICHIER de la derniere definition : ils nomment maintenant ce qu elle garde |
+| _ce commit-ci_ | La verification de `state:lohnkosten` entre dans le rapport que Wilfrid lit avant de jouer les migrations |
 
 ```
 git push -u origin bugs947/l15-gardes-droits
