@@ -1114,6 +1114,61 @@ et non pas seulement ce que le conflit affiche.
     « zero rouge sur mon perimetre » : je signe **quelles populations, quel arbre, quelle heure,
     quelle forme d'enumeration, et ce que chacune a rendu.**
 
+26. **RE-VERIFICATION DES TROIS ROUGES SUR LA TETE SUIVANTE (`8d847a275`), PAR LES BLOBS ET NON
+    PAR UN RE-RUN — les trois sont intacts.** L'integration a avance pendant que je rendais mes
+    mesures. Plutot que de rejouer 92 bancs pour le savoir, j'ai compare les objets dont depend
+    chaque rouge :
+
+    ```
+                                  70ae1603e    8d847a275
+    LIENS-LAUF-4.json             2631602da  = 2631602da    non regenere
+    ANKER-LECTEUR-KONTROLLE.json  cc066c51a  = cc066c51a    non re-signe
+    LeitstandBelege.jsx           9aec535b0  = 9aec535b0    S38 inchange
+    main.jsx : registerNachfuehrerStarten toujours l.197  ·  0b584f34e toujours ancetre
+    git merge-base --is-ancestor 3844d9b8c 8d847a275  ->  NON
+    ```
+
+    **Et j'ai recompte les ancres sur CETTE tete et non sur la precedente** : 264 decisions, 6
+    avec `preuveGebaut`, **exactement 2 perimees — les deux memes, aux memes lignes reelles**
+    (583 ; et pour `plan-konflikt-0-nimm-meins` la ligne 182, celle qui porte `-nimm-meins`, parmi
+    les cinq `data-anker` du bloc). **Rien n'a derive sur cette famille entre les deux tetes.**
+    **Une comparaison de blobs vaut un re-run quand le rouge ne depend que d'objets nommes — et
+    elle coute trois secondes au lieu de dix minutes. Ce qu'elle ne vaut PAS : un rouge dont la
+    cause est ailleurs que dans les objets compares.** Je ne l'emploie donc que la ou j'ai deja
+    etabli la cause.
+
+    **LE POINT DE FOURCHE DE LA BASE, et pourquoi il RENFORCE mes mesures au lieu de les menacer.**
+    La coordination a etabli que `76b259d1c` → `e551f9635` → `c3462c6ea` ne diffèrent que par des
+    `docs/` — zero fichier de code. Mes deux « vert sur la base » ont ete joues contre
+    `c3462c6ea` : ils sont donc **independants du choix de base**, le diagnostic aurait rendu la
+    meme chose contre les trois. Je l'ecris parce que je ne l'avais pas verifie moi-meme et que
+    je l'aurais du : **un « vert sur la base » ne vaut que si l'on sait DE QUELLE base.**
+
+27. **LA QUESTION DU « PGlite SANS IMPORT » DANS MON PERIMETRE — REPONDUE, ET CE N'EST PAS UN
+    DEFAUT.** La coordination me passe deux fichiers d'une liste de sept « mentions sans import »,
+    dont un est a moi : `src/lib/lohnsaetze.js`. Mesure :
+
+    ```
+    src/lib/lohnsaetze.js:426   « …et le banc PGlite le dit deja (⑨ : einsatzleiter est refuse) »
+    ```
+
+    **C'est de la PROSE, dans l'en-tete de documentation du fichier.** Aucun symbole, rien a
+    importer, rien a corriger. **Et la citation est VRAIE** :
+    `src/modules/lohn/__tests__/agenten-nachspiel-nichtreste-lohnsaetze-rls.test.js` l.107-108
+    asserte « einsatzleiter recoit false sur les taux horaires » sur `state:lohnsaetze`. **Ce que
+    je verifie et ce que je ne verifie pas** : la SUBSTANCE de la citation est exacte ; le label
+    « ⑨ » n'apparait pas tel quel dans le banc cite, donc je ne confirme pas la numerotation,
+    seulement l'assertion. **Et je n'ai pas touche ce fichier** : `lohnsaetze.js` n'est pas dans
+    mes 37 modifies. `src/modules/notifications/repository.js` n'est pas mon perimetre.
+
+    **LE VRAI ENSEIGNEMENT EST UNE LECON D'ENUMERATION, ET C'EST LA MIENNE RETOURNEE.** Un `grep`
+    de nom de technologie compte **la prose avec le code** : les 28 de la coordination sont 21
+    dependances et 7 phrases. **Mon denominateur du n°22 etait trop PETIT parce que mon critere
+    exigeait qu'un fichier se NOMME ; le sien est trop GRAND parce qu'il compte ce qui se
+    RACONTE. Les deux fautes ont la meme racine : un critere qui mesure le TEXTE la ou la question
+    porte sur le LIEN.**
+
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
