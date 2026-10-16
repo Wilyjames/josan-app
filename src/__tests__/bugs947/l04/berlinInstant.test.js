@@ -111,6 +111,14 @@ describe("berlinInstant · l'heure murale de Berlin, nommee, pas devinee", () =>
     expect(berlinInstant(2026, 1, 15, "huit")).toBeNull();
   });
 
+  // NOTE D'HONNETETE, 16.10.2026 — CETTE MESURE A ETE PRISE QUAND LES DEUX
+  // ECRITURES ETAIENT ENCORE DISTINCTES, et c'est elle qui a autorise la
+  // substitution. Depuis que `material/logic.js` importe `berlinTeile` et
+  // `berlinInstant` au lieu de les reecrire, elle ne compare plus deux
+  // implementations mais une seule, par deux chemins : ce n'est donc plus une
+  // preuve d'equivalence, c'est une GARDE DE NON-REGRESSION sur `berlinPlusTage`
+  // et `berlinTagEnde`. Elle reste parce qu'elle epingle le contrat exact que
+  // ces deux fonctions tenaient avant l'adoption, aux deux nuits de bascule.
   it("③ la fondation rend EXACTEMENT ce que calcule material/logic.js en prive", () => {
     // L'adoption sera donc une substitution. On balaye les deux nuits de
     // bascule, un jour d'hiver et un jour d'ete, et on compare instant pour

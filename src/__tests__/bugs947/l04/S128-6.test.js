@@ -86,6 +86,32 @@ describe("BUGS-947 L04 · S128-6 · la cause de l inconnu se distingue", () => {
     expect(nichtDa.grund, "mesure et negatif : aucun motif").toBe(null);
   });
 
+  // 16.10.2026 — AJOUTE EN REPONSE A LA QUESTION DU LOT L02 (« as-tu ajoute un
+  // oubli d etat parce qu un voisin le faisait ? verifie que rien n a ECRIT cet
+  // etat juste avant, et REJOUE »). Reponse : oui, une fois, et c etait ici.
+  // `geocodeMitGrund` finissait par `GEO[key]=p;` puis `if(grund)delete
+  // GEO[key];` — elle rangeait puis reprenait. L oubli depassait sa cible :
+  // deux appels pour la MEME adresse peuvent se croiser, l un ayant passe le
+  // retour anticipe avant que l autre ne remplisse le cache, et le refus du
+  // second EFFACAIT le point trouve par le premier.
+  it("⑧ un refus CONCURRENT n efface pas le point qu un autre appel a trouve", async () => {
+    let n = 0;
+    globalThis.fetch = vi.fn(async (url) => {
+      n += 1;
+      // Le PREMIER appel trouve ; tous les suivants prennent un 429.
+      if (n === 1) return antwort(200, [{ lat: "49.3167", lon: "8.4333" }]);
+      return antwort(429, String(url).includes("photon") ? { features: [] } : []);
+    });
+    const adresse = "Bahnhofstr. 5, 67346 Speyer";
+    // Les deux partent AVANT que l un ait rempli le cache : le second a donc
+    // deja franchi le retour anticipe quand le premier y ecrit.
+    const [a, b] = await Promise.all([geocodeMitGrund(adresse), geocodeMitGrund(adresse)]);
+    expect(a.punkt, "le premier trouve").toEqual({ lat: 49.3167, lon: 8.4333 });
+    expect(b.grund, "le second prend un 429").toBe("zu_viele_anfragen");
+    expect(GEO[Object.keys(GEO)[0]], "LE POINT TROUVE SURVIT AU REFUS CONCURRENT")
+      .toEqual({ lat: 49.3167, lon: 8.4333 });
+  }, 20000);
+
   it("⑦ une reponse qui ne dit pas son etat n a pas refuse (F2 : aucune valeur inventee)", () => {
     expect(geoGrundVonAntwort({ json: async () => [] })).toBe(null);
     expect(geoGrundVonAntwort(null)).toBe("netz");

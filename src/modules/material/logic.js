@@ -24,7 +24,7 @@
 //  relève de la VERWALTUNG, pas d'ici. Material = matériel de chantier + Lager.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { revDate, dayDate, isoDay, BERLIN_TZ } from "../../lib/dates.js";
+import { revDate, dayDate, isoDay, berlinTeile, berlinInstant } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
@@ -58,11 +58,16 @@ export const RADAR_TAGE = 7;
 //      jours calendaires, mais depuis 169 heures — le radar tirait un jour
 //      trop tôt, chaque automne, sur tout le matériel de la maison.
 //
-//  `src/lib/dates.js` est L'AUTORITÉ DES JOURS : `BERLIN_TZ` en vient et
-//  n'est pas recopié ici. Ce que dates.js n'expose pas encore, c'est
-//  l'ARITHMÉTIQUE de jours DANS ce fuseau (rendu dans `offen` avec sa
-//  signature) ; en attendant, les trois lecteurs ci-dessous vivent ici et
-//  NULLE PART AILLEURS dans le module — un seul juge du temps.
+//  `src/lib/dates.js` est L'AUTORITÉ DES JOURS, et depuis BUGS-947 (lot L04,
+//  16.10.2026) elle expose aussi L'HEURE MURALE : `berlinTeile` lit les six
+//  nombres de l'horloge de Berlin, `berlinInstant` rend l'instant qu'une
+//  heure murale désigne. Les trois lecteurs qui vivaient ICI — le formateur
+//  `Intl`, le décalage, et l'inverse à deux passes — ont été SUPPRIMÉS au
+//  profit de ces deux portes : c'était la même règle de fuseau écrite une
+//  deuxième fois. `berlinPlusTage` et `berlinTagEnde` ci-dessous ne changent
+//  pas d'un caractère ; le banc `bugs947/l04/berlinInstant.test.js` ③ mesure
+//  l'égalité des deux écritures, instant pour instant, sur les deux nuits de
+//  bascule — c'est lui qui a autorisé la substitution.
 //
 //  « älter als 7 Tage » garde exactement la frontière que la maison mesure
 //  déjà (n°305 ⑤ : sept jours pile ne sont pas « plus vieux que sept
@@ -70,32 +75,6 @@ export const RADAR_TAGE = 7;
 //  de jour, on avance l'horodatage de sortie de N jours CALENDAIRES à
 //  Berlin — même heure au mur — et on regarde s'il est déjà passé.
 // ============================================================
-const BERLIN_TEILE_FMT = new Intl.DateTimeFormat("en-CA", {
-  timeZone: BERLIN_TZ, hourCycle: "h23",
-  year: "numeric", month: "2-digit", day: "2-digit",
-  hour: "2-digit", minute: "2-digit", second: "2-digit",
-});
-/** Les six nombres de l'heure murale de Berlin pour un instant donné. */
-const berlinTeile = (d) => {
-  const p = {};
-  for (const t of BERLIN_TEILE_FMT.formatToParts(d)) if (t.type !== "literal") p[t.type] = t.value;
-  return { jahr: +p.year, monat: +p.month, tag: +p.day,
-    stunde: +p.hour % 24, minute: +p.minute, sekunde: +p.second };
-};
-/** Décalage Berlin↔UTC (ms) à un instant donné. */
-const berlinOffsetMs = (d) => {
-  const t = berlinTeile(d);
-  return Date.UTC(t.jahr, t.monat - 1, t.tag, t.stunde, t.minute, t.sekunde)
-    - Math.floor(d.getTime() / 1000) * 1000;
-};
-/** L'instant qu'une heure MURALE de Berlin désigne. Deux passes : la
- *  première suppose le décalage d'aujourd'hui, la seconde le corrige quand
- *  l'heure visée tombe de l'autre côté d'une bascule. */
-const berlinInstant = (jahr, monat, tag, stunde, minute, sekunde, ms = 0) => {
-  const naiv = Date.UTC(jahr, monat - 1, tag, stunde, minute, sekunde, ms);
-  const eins = naiv - berlinOffsetMs(new Date(naiv));
-  return new Date(naiv - berlinOffsetMs(new Date(eins)));
-};
 /** `x` avancé de `n` jours CALENDAIRES de Berlin, à la même heure murale.
  *  C'est la différence avec `+ n * 86400000` : la nuit de bascule compte
  *  pour un jour, qu'elle dure 23 h ou 25 h. */

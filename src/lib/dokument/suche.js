@@ -32,7 +32,7 @@
 //  Logique pure : aucune I/O, aucune horloge.
 // ============================================================
 import { funktionsCode } from "../funktionen.js";
-import { isoWeek } from "../dates.js";
+import { isoWeek, isoJahr } from "../dates.js";
 
 export const SUCH_ART = Object.freeze({
   ANR: "anr", AKTE: "akte", KW: "kw", KENNZEICHEN: "kennzeichen", BETRAG: "betrag",
@@ -105,11 +105,14 @@ export function sucheVerstehen(frage, { personen = [] } = {}) {
       out.push({ wort: w, art: SUCH_ART.BETRAG, wert: Number(euro) * 100 + Number(String(cent).padEnd(2, "0")) });
       continue;
     }
-    //  BUGS-947/S056-7 — L'ORDRE DE L'ALTERNANCE COMPTE. `(R|RE|…)` essaie
-    //  « R » d'abord : « RE-0112 » devenait « R-E-0112 », et le prefixe retire
-    //  plus bas laissait « E0112 » au lieu de « 0112 ». Le prefixe le plus
-    //  LONG passe donc devant.
-    if (RE.belegNr.test(w)) { out.push({ wort: w, art: SUCH_ART.BELEGNR, wert: w.toUpperCase().replace(/[\s.:]/g, "").replace(/^(BELEG|RE|NR|LN|R)-?/, "$1-") }); continue; }
+    // BUGS-947 (lot L04, 16.10.2026) — DANS UNE ALTERNANCE DE PREFIXES, LE
+    // PLUS LONG PASSE DEVANT. `^(R|RE|NR|BELEG|LN)-?` s'arretait au premier
+    // membre qui accroche : « RE-0112 » matchait « R », et comme `-?` peut
+    // matcher le VIDE, rien ne forcait le moteur a revenir en arriere. Mesure
+    // sur le code d'avant : « RE-0112 » rendait « R-E-0112 » et « RE0112 »
+    // rendait « R-E0112 ». RE est le prefixe de facture le plus courant de la
+    // maison. Aucune erreur, aucun banc rouge : le code faisait autre chose.
+    if (RE.belegNr.test(w)) { out.push({ wort: w, art: SUCH_ART.BELEGNR, wert: w.toUpperCase().replace(/[\s.:]/g, "").replace(/^(RE|R|NR|BELEG|LN)-?/, "$1-") }); continue; }
     if (RE.anr.test(w)) { out.push({ wort: w, art: SUCH_ART.ANR, wert: w.toUpperCase() }); continue; }
     const fc = /^\d{3}$/.test(w) || /^[A-ZÄÖÜ]{2,6}$/.test(w) ? funktionsCode(w) : null;
     if (fc) { out.push({ wort: w, art: SUCH_ART.FUNKTION, wert: fc }); continue; }
@@ -166,10 +169,17 @@ function trifft(e, t, kontext) {
     }
     case SUCH_ART.KW: {
       const tage = tageVon(e);
-      if (tage.some((d) => {
-        const dt = new Date(d + "T12:00:00");
-        return isoWeek(dt) === t.wert.kw && (!t.wert.jahr || isoWochenJahr(dt) === t.wert.jahr);
-      })) return "leistung";
+      // BUGS-947 (lot L04, 16.10.2026) — DEUX CHOSES PARTENT D'ICI.
+      // ① L'EMPRUNT DE MIDI : `new Date(d + "T12:00:00")` etait un
+      //    contournement de `isoWeek`, qui lisait le jour LOCAL ; `isoWeek`
+      //    nomme desormais Europe/Berlin, et le jour ecrit se passe tel quel.
+      // ② `dt.getFullYear()` rendait l'annee CALENDAIRE du jour, pas son
+      //    annee ISO. Chercher « KW1-2026 » ne trouvait donc PAS le mardi
+      //    30.12.2025, qui est pourtant dans la KW 1 de 2026 : la recherche
+      //    perdait les jours de la semaine a cheval, chaque 31 decembre.
+      //    `isoJahr` rend l'annee du JEUDI, par la meme autorite que le numero.
+      if (tage.some((d) => isoWeek(d) === t.wert.kw
+        && (!t.wert.jahr || isoJahr(d) === t.wert.jahr))) return "leistung";
       return null;
     }
     case SUCH_ART.KENNZEICHEN: {
@@ -183,16 +193,11 @@ function trifft(e, t, kontext) {
       return null;
     case SUCH_ART.BELEGNR: {
       const roh = t.wert.replace(/-/g, "");
-      const nr = txt(a.belegNr).toUpperCase();
-      const flach = nr.replace(/[\s.:-]/g, "");
-      if (flach === roh) return "belegNr";
-      //  BUGS-947/S056-7 — « R-12 » devenait « 12 », et « RE20260112 » finit
-      //  par « 12 » : des pieces etrangeres sortaient. Le numero NU ne vaut
-      //  que s'il porte au moins quatre chiffres ET qu'il est un morceau
-      //  entier du numero d'origine, sur ses propres coupures.
-      const ziffern = roh.replace(/^(?:BELEG|RE|NR|LN|R)/, "");
-      if (ziffern.length >= 4 && (flach === ziffern
-        || nr.split(/[\s.:-]+/).filter(Boolean).includes(ziffern))) return "belegNr";
+      // MEME PIEGE, DEUXIEME FOIS, et c'est ici qu'il se voyait : le repli
+      // `endsWith` retirait « R » de « RE0112 » et cherchait donc « E0112 ».
+      // Une piece rangee sous le numero NU (« 0112 ») etait introuvable par
+      // la recherche « RE-0112 ». Le plus long passe devant.
+      if (txt(a.belegNr).toUpperCase().replace(/[\s.:-]/g, "") === roh || txt(a.belegNr).toUpperCase().replace(/[\s.:-]/g, "").endsWith(roh.replace(/^(RE|R|NR|BELEG|LN)/, ""))) return "belegNr";
       if (textDerPiece && textDerPiece.toUpperCase().replace(/[\s.:-]/g, "").includes(roh)) return "text";
       return null;
     }

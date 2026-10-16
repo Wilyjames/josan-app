@@ -59,6 +59,7 @@
 //  sa disparition ne se constate que sur cette semaine-là.
 // ============================================================
 import { empreinte } from "../navigation/adresse.js";
+import { revDate, berlinInstant } from "../dates.js";
 import {
   entscheidungenFuer, entscheidungAbgleich, entscheidungsAktenIndex, ABSCHLUSS,
 } from "../entscheidungen.js";
@@ -355,6 +356,53 @@ export function dossierAnlegen(liste, { fakt, profil = null, wer = null, rolle =
 // ------------------------------------------------------------
 //  ② LA FILE PARLE : LE DOSSIER CONSTATE.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  BUGS-947 (lot L04, 16.10.2026) — LE REPORT ÉCHU SE MESURAIT PAR UNE
+//  COMPARAISON DE CHAÎNES, et sans aucun fuseau.
+//
+//  `txt(d.aufschub.bis) <= now` rangeait deux dates dans l'ordre de
+//  l'alphabet. Ça donne le bon verdict UNIQUEMENT si les deux côtés sont des
+//  horodatages ISO complets en `Z`, de même longueur — ce qui est vrai
+//  aujourd'hui par chance de format, pas par construction : `jetzt` vient d'un
+//  `new Date().toISOString()`, et `bis` de l'écran. Rien ne l'exige. Dès qu'un
+//  côté est un JOUR NU (`« 2026-11-20 »`, la forme que la maison écrit
+//  partout ailleurs), la comparaison compare un préfixe : « 2026-10-16 » est
+//  alphabétiquement PLUS PETIT que « 2026-10-16T05:00:00.000Z », donc un
+//  report « jusqu'à aujourd'hui » expirerait dès 00:00, et pas le matin.
+//
+//  On compare donc des INSTANTS. Un jour nu est lu comme MINUIT À BERLIN —
+//  le dossier revient CE JOUR-LÀ pour l'entreprise, pas à l'heure du poste
+//  qui regarde — par `berlinInstant`, la porte que dates.js expose depuis ce
+//  lot. Un horodatage complet garde son instant. Une date illisible d'un
+//  côté ou de l'autre ne rend AUCUN verdict : un report dont on ne sait pas
+//  s'il est échu n'est pas un report échu (`null` n'est pas `0`).
+//
+//  CE QUI RESTE À FAIRE AILLEURS, et qui n'est pas de ce fichier :
+//  `src/modules/smart/components/DossierSchirm.jsx` l.146 construit le `bis`
+//  avec `new Date(j, m - 1, t, 6, 0, 0, 0).toISOString()` — six heures du
+//  matin DANS LE FUSEAU DU NAVIGATEUR. Depuis un poste à Los Angeles, le
+//  dossier revient à 15:00 heure de Berlin. C'est l'appel de `berlinInstant`
+//  le plus utile du dépôt, et il tient sur une ligne ; il est routé au
+//  RAPPORT-L04. La correction ci-dessous est juste AVANT comme APRÈS ce
+//  changement, puisqu'elle compare des instants.
+// ------------------------------------------------------------
+const TAG_NUR_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+/** L'instant qu'une borne de report désigne ; `null` si elle est illisible. */
+const bisInstant = (x) => {
+  const s = txt(x);
+  if (!s) return null;
+  const m = TAG_NUR_RE.exec(s);
+  if (m) return berlinInstant(+m[1], +m[2], +m[3], 0, 0, 0);
+  const d = revDate(s);
+  return d && !isNaN(d) ? d : null;
+};
+/** `bis` est-il atteint à l'instant `jetzt` ? `false` quand on ne sait pas. */
+const istVorbei = (bis, jetzt) => {
+  const a = bisInstant(bis);
+  const b = bisInstant(jetzt);
+  return !!(a && b && a.getTime() <= b.getTime());
+};
+
 /**
  *  Rapproche les dossiers non erledigt de la file d'aujourd'hui.
  *  @param welt   le monde MESURÉ de la file (avec `akten` si lu).
@@ -383,8 +431,7 @@ export function dossiersAbgleichen(liste, { welt = null, profil = null, woche = 
     const e = live.get(d.faktId) || null;
 
     // Le report échu : le dossier revient, AVEC son histoire.
-    if (d.stand === DOSSIER_STAND.AUFGESCHOBEN && d.aufschub && txt(d.aufschub.bis) && now
-      && txt(d.aufschub.bis) <= now) {
+    if (d.stand === DOSSIER_STAND.AUFGESCHOBEN && d.aufschub && istVorbei(d.aufschub.bis, now)) {
       d = fortschreiben(d, { stand: DOSSIER_STAND.OFFEN, aufschub: { ...d.aufschub, abgelaufen: true } },
         { aktion: DOSSIER_AKTION.AUFSCHUB_ABGELAUFEN, jetzt });
       ereignisse.push({ dossierId: d.id, aktion: DOSSIER_AKTION.AUFSCHUB_ABGELAUFEN });
@@ -446,7 +493,10 @@ export function dossierAufschieben(liste, id, { bis, grund, wer, rolle = null, j
   const { l, d } = g;
   if (d.stand === DOSSIER_STAND.ERLEDIGT) return refus("erledigt");
   if (!txt(grund)) return refus("grund_fehlt");
-  if (!txt(bis) || (txt(jetzt) && txt(bis) <= txt(jetzt))) return refus("bis_fehlt");
+  // Même autorité que le constat d'échéance plus haut : on compare des
+  // INSTANTS, pas des chaînes. Et une borne ILLISIBLE est refusée au lieu
+  // d'être rangée : un report « jusqu'à on ne sait quand » n'est pas un report.
+  if (!txt(bis) || !bisInstant(bis) || istVorbei(bis, jetzt)) return refus("bis_fehlt");
   const eintrag = { id: `${d.id}:e${(d.entscheidungen || []).length + 1}`, art: "aufschub",
     text: txt(grund), bis: txt(bis), wer: txt(wer), rolle: txt(rolle) || null, am: txt(jetzt) || null, schliesst: false };
   const neu = fortschreiben(d, {
