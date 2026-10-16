@@ -17,7 +17,7 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 | **Reste** | **0** |
 | En plus du fichier de lot | 3 defauts de la partie C reroutes par la coordination (deja faits — ce sont aussi les 3 que L14 me rend, voir sa section), 1 releve du lot L06 (`periodenKey`), 3 defauts trouves en chemin, 1 lecteur d octet trouve en chemin (S134-2 etendu), **34 rouges de la base sous un autre fuseau**, **4 serrures posees mais non nourries** (voir « le relais du droit ») |
 | **Mes propres defauts, trouves en me relisant** | **4**, tous reels, tous mesures, tous repares : 2 verrous (S147-8, S147-3 — la regle du lot L02) et 2 correctifs TROP LARGES que le lot L13 a mesures a la fusion (S152-8, S146-6). **Quatre de mes clauses du premier tour gelaient la forme fautive** ; les quatre sont resserrees, aucune affaiblie. |
-| **Rouges que je laisse, et pourquoi** | **3**, tous hors de mon perimetre, tous a moi, tous routes **avec leur correctif verifie** — et aucun n est paye par un affaiblissement : `v10.be-semoire.test.js` ⑩ gele la forme litterale de mon code d avant le S145-8 ; `lauf500.familie06.test.js` l.249 a recopie « a1 » en dur alors que `S152-8` fait poser l id par la maison ; et `k345` tient au **semis de demonstration**, qui recule le `createdAt` d une demande — c est-a-dire au geste meme que `S152-8` ferme. Les deux premiers patches sont d une ligne ; le troisieme est la recette du lot L13, que **j ai mesuree moi-meme** (12/13 → 13/13). **Rayon mesure** : j ai joue les **68 fichiers de bancs** du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen`. |
+| **Rouges que je laisse, et pourquoi** | **0**. Il y en a eu **3**, tous hors de mon perimetre, tous a moi, tous routes **avec leur correctif verifie** ; les trois sont fermes et aucun n est paye par un affaiblissement. `v10.be-semoire` ⑩ et `lauf500.familie06` l.249 sont **retournes de ma main**, sous la levee ciblee de la coordination, dans le commit `3d3a169a6` — voir la section « LES DEUX TEMOINS RETOURNES » pour ce que chaque nouvelle forme GARDE. `k345` est **repare a la source par le lot L13**, dans son semis de demonstration ; la recette est la sienne, je ne l ai que mesuree (12/13 → 13/13) et la coordination m a dit de ne rien poster pour lui. Un quatrieme rouge, `n436 dateien`, s est revele n etre pas le mien : il tient au `throw` neuf du lot L09, et il est parti chez lui avec son patch de temoin. **Rayon mesure** : j ai joue les **68 fichiers de bancs** du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen`. |
 
 ## Les preuves, en un bloc
 
@@ -389,8 +389,8 @@ chiffre ne voudrait rien dire.
 | **`src/i18n.js`** | **UNE** phrase neuve a traduire ×6 : `"Daten konnten nicht geladen werden."` | les clefs d i18n sont au lot L02 (consigne de CONSIGNES.md). La phrase s affiche correctement en allemand sans entree (`tt()` rend la chaine telle quelle) ; les cinq autres langues retombent sur l allemand jusqu a la traduction. Elle sert le S149-7 (« un refus se dit, il ne se deguise pas en absence »). Toutes mes autres phrases reutilisent un libelle existant — notamment `"Bitte Betrag angeben."` pour S135-4 et `"Diese Schicht ist nicht mehr im Plan — bitte neu wählen."`, cette derniere composee de mots deja presents. |
 | `src/legacy/App.jsx` l.15185 | `isoDay(revDate(week.monday))` — meme famille | seul L01 y ecrit (consigne de CONSIGNES.md). Je l ai lu pour comprendre le montage de `MitAutoRecap` : il le monte **sans `key`**, ce qui est la cause exacte du S149-2 que j ai repare dans le composant. **Rectification du 16.10 : L01 l a mesure et c est un defaut LATENT, pas vif** — et il precise, a juste titre, qu il n y a pas de piege d heure d ete, « les accesseurs locaux appliquent le decalage DE L INSTANT, pas celui d aujourd hui ». **Va donc au chantier post-train avec la surface des 92 sites, par decision de la fenetre — plus rien a faire ici.** |
 | **`src/lib/assistent/handbuch.js` l.243** | `const stände = new Set();` — un identifiant declare avec un umlaut, **en code de production** | hors perimetre. Il ne casse rien aujourd hui (JavaScript accepte ce nom, il n est pas exporte), mais le lot L08 a signale ce genre de nom comme « le seul du depot » : il y en a **neuf**, listes dans la section « identifiants accentues » ci-dessous, dont celui-ci est le seul hors des bancs. |
-| **`src/__tests__/v10.be-semoire.test.js` l.1203-1204** (clause ⑩) | remplacer une assertion qui gele la FORME de mon code par la meme assertion sur sa PROPRIETE — patch exact ci-dessous | hors perimetre (`src/__tests__/` hors `bugs947/l07/`). **C est une regression A MOI** : verte sur la base (81/81), rouge sur ma branche (80/81). La clause exige litteralement `for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }`, or mon S145-8 a remplace ce `uid()` neuf-a-chaque-tentative par des ids DERIVES de la clef du brouillon. **Son intention est intacte** — les pieces s enregistrent toujours avant `einreichen` — c est sa forme litterale qui est perimee. Je ne corrige pas un banc hors de mon perimetre sans y etre autorise ; le patch est pret. |
-| **`src/__tests__/lauf500.familie06.test.js` l.249** (clause S144) | une seule ligne, un seul mot : `S.anfragen.find((a) => a.id === "a1")` devient `S.anfragen.find((a) => a.id === r.anfrage.id)` | hors perimetre. **C est ma regression aussi** : verte sur la base (35/35), rouge chez moi (34/35) — et c est un PLANTAGE, pas un texte : `Cannot read properties of undefined (reading 'belegVerlust')`. Son montage appelle `einreichen({ id: "a1", … })` et mon S152-8 fait desormais poser l id par la maison. **Tout le reste du fichier est deja agnostique** : il lit `a.id` ou `r.anfrage.id` partout ailleurs — cette ligne est la seule a avoir recopie « a1 » en dur. J ai mesure le rayon : dans TOUT le depot, `lauf500.familie06.test.js` est **le seul** fichier qui choisisse l id d une demande (deux appels, dont un qui attend un refus). Le durcissement ne casse donc qu une ligne, et elle est a reparer, pas a contourner. |
+| **`src/__tests__/v10.be-semoire.test.js` l.1203-1204** (clause ⑩) — **RETOURNE DEPUIS, commit `3d3a169a6`, voir « LES DEUX TEMOINS RETOURNES »** | remplacer une assertion qui gele la FORME de mon code par la meme assertion sur sa PROPRIETE — patch exact ci-dessous | hors perimetre (`src/__tests__/` hors `bugs947/l07/`). **C est une regression A MOI** : verte sur la base (81/81), rouge sur ma branche (80/81). La clause exige litteralement `for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }`, or mon S145-8 a remplace ce `uid()` neuf-a-chaque-tentative par des ids DERIVES de la clef du brouillon. **Son intention est intacte** — les pieces s enregistrent toujours avant `einreichen` — c est sa forme litterale qui est perimee. Je ne corrige pas un banc hors de mon perimetre sans y etre autorise ; le patch est pret. |
+| **`src/__tests__/lauf500.familie06.test.js` l.249** (clause S144) — **RETOURNE DEPUIS, commit `3d3a169a6`, voir « LES DEUX TEMOINS RETOURNES »** | une seule ligne, un seul mot : `S.anfragen.find((a) => a.id === "a1")` devient `S.anfragen.find((a) => a.id === r.anfrage.id)` | hors perimetre. **C est ma regression aussi** : verte sur la base (35/35), rouge chez moi (34/35) — et c est un PLANTAGE, pas un texte : `Cannot read properties of undefined (reading 'belegVerlust')`. Son montage appelle `einreichen({ id: "a1", … })` et mon S152-8 fait desormais poser l id par la maison. **Tout le reste du fichier est deja agnostique** : il lit `a.id` ou `r.anfrage.id` partout ailleurs — cette ligne est la seule a avoir recopie « a1 » en dur. J ai mesure le rayon : dans TOUT le depot, `lauf500.familie06.test.js` est **le seul** fichier qui choisisse l id d une demande (deux appels, dont un qui attend un refus). Le durcissement ne casse donc qu une ligne, et elle est a reparer, pas a contourner. |
 | **`src/lib/demo/unterkunftPruefung.demodata.js`** (le semis de demonstration) | donner a la demande un vrai `schichtId` + `schichtInfo.datum`, et supprimer son `createdAt` — recette complete et VERIFIEE dans la section « ① k345 » | **hors de mon perimetre ET de celui de L13** : hors de tout perimetre, donc il faut une tranche de la fenetre. Il depose avec `schichtId: null` et un `createdAt` recule, c est-a-dire qu il vivait de ce que `S152-8` ferme. **Banc `k345` : 12/13 chez moi avec le semis intact, 13/13 avec la recette** (appliquee dans mon arbre pour mesurer, puis rendue — elle n est dans aucun commit). Je n ai pas rouvert la cloture pour verdir un banc. |
 
 **LE PATCH EXACT POUR `v10.be-semoire.test.js` ⑩**, pour que la coordination
@@ -946,3 +946,89 @@ reste utile, et qui l est vraiment, c est le PATRON : **`berlinTag` /
 `heuteIso` AU SITE D APPEL**, que mes 25 appels suivent et qui cure 34 rouges
 de base sans en introduire un. La formulation juste de la racine est celle du
 lot L14 : **une frontiere d ENTREE, pas un formateur.**
+
+## LES DEUX TEMOINS RETOURNES — ET CE QUE CHACUN GARDE
+
+La coordination a leve le gel pour deux items, nommement, et m a demande de dire
+pour chacun s il s agit d un **TEMOIN A RETOURNER** (la reparation a change la
+forme) ou d une **REGRESSION** (c est le code qu on repare). Les deux sont des
+temoins a retourner, et les deux sont a moi : verts sur la base de campagne,
+rouges chez moi, re-verts apres le retournement. Mesure, aux trois etats, dans
+un worktree detache, `TZ=Europe/Berlin` :
+
+| Banc | `76b259d1c` (base) | `d4c6383e0` (ma tete AVANT) | `3d3a169a6` (ma tete) |
+|---|---|---|---|
+| `src/__tests__/lauf500.familie06.test.js` | 35 / 35 | **34 / 35 ROUGE** | 35 / 35 |
+| `src/__tests__/v10.be-semoire.test.js` | 81 / 81 | **80 / 81 ROUGE** | 81 / 81 |
+
+Ces deux fichiers sont **hors de mon perimetre** (`src/__tests__/` hors
+`bugs947/l07/`). Je les ai edites de ma propre main, et je le dis : c est la
+precision des lots L04 et L05 — un banc de maison hors perimetre n est pas
+reecrit en silence. La levee ciblee les nommait tous les deux.
+
+**① `lauf500.familie06.test.js`, l.249 avant, l.272 maintenant (le motif en place a decale la suite) — ce que la nouvelle forme GARDE.** Le
+montage appelle `einreichen({ id: "a1", … })` et la ligne relisait
+`S.anfragen.find((a) => a.id === "a1")`. Mon `S152-8` fait desormais poser
+l `id` par la maison, donc « a1 » ne designe plus rien et la lecture plantait
+(`Cannot read properties of undefined`). La ligne devient
+`S.anfragen.find((a) => a.id === r.anfrage.id)`. Elle **garde les trois
+garanties** que la clause S144 verifiait : qu une demande est bien ENREGISTREE
+(le `find` doit trouver quelque chose, sinon `.belegVerlust` replante comme
+avant), que le drapeau `belegVerlust` est bien PORTE par cette demande-la, et
+qu il vaut `true`. Ce n est pas une mise a vide : on a retire l hypothese que
+l appelant choisit l id — hypothese que le defaut S152-8 avait precisement pour
+objet de supprimer — et on a garde l assertion entiere. Tout le reste du fichier
+etait deja agnostique : il lit `a.id` ou `r.anfrage.id` partout ailleurs.
+
+**② `v10.be-semoire.test.js` ⑩, l.1203-1204 avant, l.1221-1224 maintenant — ce que la nouvelle forme GARDE.**
+La clause exigeait LITTERALEMENT le texte
+`for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }`,
+or mon `S145-8` a remplace ce `uid()` neuf-a-chaque-tentative par des ids
+DERIVES de la clef du brouillon. L assertion gelee sur la forme est remplacee
+par deux assertions sur la PROPRIETE, qui est ce que la clause voulait dire :
+
+```js
+expect(ANFRAGE, "les pieces sont enregistrees AVANT l envoi de l Anfrage")
+  .toMatch(/await saveFile\([^)]*\);[\s\S]{0,300}await kraftstoff\.einreichen\(\{/);
+expect(ANFRAGE, "et leurs ids ne sont plus frappes a chaque tentative")
+  .toMatch(/const dateiIds = dateien\.map\(\(_, i\) => `file-\$\{ruf\}-\$\{i\}`\);/);
+```
+
+La premiere **garde l intention d origine** mot pour mot : l enregistrement des
+pieces precede l envoi de l `Anfrage`, et l ordre des deux `await` est verifie,
+pas suppose. La seconde **ajoute** ce que la clause ne pouvait pas encore dire :
+que les ids sont deterministes. Le banc verifie donc PLUS qu avant, pas moins —
+c est la raison pour laquelle le retournement n est pas un affaiblissement.
+
+## L ETAT DE LA FUSION, MESURE — IL MANQUE UNE TROISIEME REPRISE
+
+`origin/bugs947/integration` est a `0531d6c8f`. Elle a pris ma branche **deux
+fois**, et la seconde fois au bon endroit pour l heure qu il etait :
+
+| Fusion | Heure (Berlin) | Ce qu elle a pris de moi |
+|---|---|---|
+| `13d4c54b2` | 07:08 | `ea70ccdd6` |
+| `16744b3cf` | 10:07 | `d4c6383e0` |
+
+Mes deux temoins retournes sont dans `3d3a169a6`, **cree a 12:19**, donc apres
+la seconde vague. Personne n a rien manque : la reparation est simplement
+arrivee plus tard. Mais la consequence est reelle, et je l ai **mesuree sur la
+tete de `integration` elle-meme**, pas deduite :
+
+```
+0531d6c8f : lauf500.familie06.test.js  34 / 35  ROUGE
+            v10.be-semoire.test.js     80 / 81  ROUGE
+```
+
+Les deux fichiers y portent encore leur blob de base (`1d1f92879` et
+`5a1181b81`, identiques a ceux de `origin/bugs947/base`) : personne d autre ne
+les a retournes. **Il faut donc une troisieme reprise de `bugs947/l07-fahrzeuge`
+a `3d3a169a6`** ; elle n apporte que ces deux fichiers (`+45 / -2`) et rien
+d autre. Sans elle, deux rouges que j ai fermes restent ouverts a la fusion — ce
+qui est exactement le cas que ce rapport nomme plus haut : un defaut repare mais
+absent au moment de la fusion compte comme non fait.
+
+Pour memoire, la base a bouge de `76b259d1c` a `c3462c6ea` : la difference est
+**entierement documentaire** (`git diff --name-only 76b259d1c..origin/bugs947/base`
+filtre de `^docs/` ne rend aucune ligne), donc toutes les mesures de la journee
+bornees sur l une ou l autre restent valides.
