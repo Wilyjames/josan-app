@@ -16,7 +16,7 @@ claude-code-remote PASSE**, la coordinatrice cloud l'a mesure et quatre lots (L0
 L15) ont parle dans le vide une nuit entiere faute de le savoir. Je reponds donc par celui-la.
 Tout ce qui suit reste ICI aussi, parce qu'un rapport se relit et qu'un message se perd.
 
-Six points ne peuvent pas attendre la lecture du tableau :
+Sept points ne peuvent pas attendre la lecture du tableau :
 
 1. **La famille des fuseaux s'est separee en deux : `isoWeek` etait reparable, `isoDay` ne
    l'est pas.** `isoWeek` (route par L05) est CORRIGEE — elle ne formate rien, elle repond a
@@ -69,6 +69,15 @@ Six points ne peuvent pas attendre la lecture du tableau :
    **Un des six etait dans une fonction que j'ai reecrite moi-meme — je l'ai donc PORTE sur ma
    branche** (`S051-8`, une ligne, banc et preuve rouge), pour qu'aucune resolution de
    `tageZwischen` ne puisse l'effacer.
+7. **UN ROUGE NEUF SUR LA TETE D'INTEGRATION, QUI N'EST PAS A MOI ET QUI N'ETAIT PAS ARBITRE :
+   `audit-knopf-ohne-grund.test.js` (S38), cinq boutons de
+   `src/modules/kraftstoff/components/LeitstandBelege.jsx`.** VERT sur la base, VERT sur
+   `l07-fahrzeuge`, ROUGE sur l'integration, **avec un banc dont le blob est IDENTIQUE des deux
+   cotes** (`c6fa806b9`) : ce n'est donc ni le socle ni un banc qui a bouge, c'est l'etat de
+   fusion. L'integration porte les deux commits de L07 qui posent les verrous de droit sans
+   porter `3844d9b8c`, qui leur donne leur motif. **Remede mesure : fondre `l07-fahrzeuge` —
+   aucun conflit, arbre `dd0314ff`, banc 3/3 vert.** Tout le diagnostic en « A ROUTER » n°24.
+   **A fondre avant le train, et ce n'est pas mon perimetre.**
 
 ## Le compte
 
@@ -685,6 +694,20 @@ et non pas seulement ce que le conflit affiche.
 
     **Ma part de la faute est nette : j'ai ecrit « a picorer » en sachant mon fichier incomplet, sans ecrire « la commit, pas le fichier ».** Pour quelqu'un qui passe la journee a repeter qu'il faut noter a cote de chaque nombre ce qu'il compte, j'ai livre un correctif sans noter a cote de quoi il s'applique.
 
+    **CLOS LE 16.10.2026 — LE PICORAGE EST DANS L'ARBRE, ET LES DEUX MOITIES DU CRITERE SONT MESUREES, AUCUNE DEDUITE.** La consigne « ne pas picorer » a ete defaite par la coordination apres qu'elle a refait ma mesure elle-meme, et la fenetre a picore `0f69d3691`. Verification faite par moi sur la ref **POUSSEE** `origin/bugs947/integration` = **`0531d6c8f`** (« Lot final : le rapport de L16, ref relue ») — fetchee avant de mesurer, parce que la tete qu'on m'avait donnee, `bcd79e3a1`, avait deja bouge :
+
+    | | sur la ref poussee |
+    |---|---|
+    | `ziffern.length >= 4` (garde de L05) | **1** ✓ |
+    | `endsWith(roh.replace` (mon repli large) | **0** ✓ |
+    | `const anrGrenze` · milliers · retrait du point | 1 · 2 · 1 ✓ |
+    | `isoJahr` (ma substitution) | 3 ✓ |
+    | **`S056-7.test.js` + `S057-1.test.js` de L05** | **11 / 11 VERTS** |
+
+    **Les bancs sont la moitie que personne n'avait jouee contre une tete poussee** : la coordination avait verifie les marqueurs et DIT honnetement qu'elle deduisait l'autre moitie de ma mesure sur « fondu+patch ». Je l'ai remplacee par une mesure — bancs pris sur cette meme ref, joues contre son `suche.js`. C'etait la derniere inference de la journee sur cet objet, et elle etait juste ; mais une inference juste reste une inference, et c'est exactement ce que cette page reproche a tout le monde depuis le matin.
+
+    **Et la tete m'a ete donnee perimee pour la cinquieme fois de la journee — dans les deux sens, a dix minutes d'intervalle** (j'avais cite `9889895da` quand elle etait deja depassee ; on m'a donne `bcd79e3a1` quand elle l'etait aussi). **Ce n'est la faute de personne : l'arbre bouge plus vite que les messages.** La seule parade est celle que nous avons trouvee des deux cotes — **relire la ref au moment de s'en servir, et se donner un CRITERE plutot qu'un SHA.** Un critere survit au mouvement de l'arbre ; un SHA non.
+
     **LA LECON EST CONTRE MOI, ET ELLE COMPLETE CELLE DU MATIN.** J'ai passe la matinee a dire « mesurez ce que l'integration a ajoute depuis la base avant de dire *prends ma version* ». Sur ce bloc precis j'avais trouve un vrai defaut **DU SOCLE** — et je n'ai pas verifie qu'un autre lot l'avait deja mieux repare. **Trouver un defaut reel ne suffit pas : il faut encore mesurer que son correctif est le MEILLEUR DES DEUX.** Ma regle etait incomplete, et c'est ce bloc qui l'a montre.
 
 19. **CE QUI EST BON DANS L'ARBRE FONDU, verifie pour que personne ne le recontrole.** `excel.js` porte mon `sn+"\u0000"+nr` a l'identique (`6507b76f9` est bien arrivee) ; `dates.js` porte `isoWeek` via `berlinTag`, `isoJahr`, `berlinTeile` et `berlinInstant` ; `geo.js` et `eingabePorten.js` sont bons. **Et les QUATRE zones de `leser.js` sont resolues exactement comme demande** — import en union avec `berlinTagEnde`, `tagIso` en `berlinTag(d)`, `tageZwischen` avec la ligne `S051-8` portee, `fuerObjekt` avec `nurTag`/`berlinTagEnde`. **Rien a reprendre sur `leser.js`.** Des cinq de `suche.js`, **quatre ont survecu** (point des milliers dans `RE.betrag` et dans la coupure en mots, retrait du point avant `Number`, `anrGrenze`) : seul le repli `BELEGNR` est tombe, c'est le n°18.
@@ -703,6 +726,393 @@ et non pas seulement ce que le conflit affiche.
     **Sa solution est meilleure que ma remarque ET que sa version d'origine : deux ORTHOGRAPHES DU MEME HOMME**, differant par la seule chose que la clef normalise (la casse), toutes deux en ASCII. Le piege reste donc garde par construction — si les deux orthographes formaient deux groupes, `v.length` tomberait a 0 — et la difference achete deux mesures que ni sa version ni ma suggestion ne pouvaient faire : le nom qui sort est **l'ORIGINAL et non la clef abaissee**, et il suit **la CHRONOLOGIE et non l'ordre de declaration** (prouve par la scene aux orthographes echangees, ou le nom suit l'autre poste).
 
     **ET J'AVAIS AUSSI MAL LU LE DEFAUT n°345, comme lui.** Je portais « le poste le plus tard » depuis ma propre note. Le commentaire de `woche.js:1109` dit autre chose : « la clef est INTERNE — ce qui sort porte le nom d'ORIGINE de l'Einsatz, jamais la clef abaissee ». C'est **l'original contre la clef**, et la chronologie n'en est que le second volet. Sa formulation finale (`c46e5472c`) mesure les deux. **Ma remarque etait juste sur le fond — le commentaire affirmait plus que le code — et fausse sur le remede.**
+
+20. **DEUX OUTILS DE METHODE ACQUIS APRES COUP, ET AUCUN DES DEUX N'EST DE MOI.**
+
+    **① POUR MESURER UN ARBRE QU'ON NE POSSEDE PAS : LE FABRIQUER, PAS LE DEPOSER.** J'ai mesure les resolutions de conflit par copie-execution-restauration sur `src/lib/dokument/suche.js` — legitime, c'est mon fichier, et j'ai verifie l'arbre propre a chaque fois. **Mais ca ne se generalise pas** : la meme mesure sur un fichier qui n'est pas a moi m'aurait oblige a le toucher. **L16 a fait mieux** : il fabrique l'arbre d'essai au lieu de le deposer, et sa mesure ne depend donc pas de la propriete du perimetre.
+
+    **LA FORME COMPLETE, VERIFIEE ICI DE BOUT EN BOUT — et NI sa version NI la mienne n'etait suffisante.** La mienne s'arretait a `git cat-file`, qui lit un fichier mais **ne fait pas tourner `vitest`** (c'est lui qui me l'a signale). La sienne ajoute le worktree detache — **mais un worktree neuf n'a PAS de `node_modules`**, et `vitest` y meurt sur `Cannot find package 'vite'` : je l'ai joue pour le verifier avant de l'ecrire, puisque recommander une mecanique sans l'avoir exercee est exactement la faute que cette page reproche. Il manque donc une ligne a sa recette :
+
+    ```sh
+    T=$(git merge-tree --write-tree <A> <B> | head -1)
+    C=$(git commit-tree "$T" -p <A> -p <B> -m "mesure locale")
+    git worktree add --detach <chemin HORS du depot> "$C"
+    ln -s <depot>/node_modules <chemin>/node_modules   # <-- sans ca, vitest ne demarre pas
+    #   ... jouer les bancs depuis <chemin> ...
+    git worktree remove --force <chemin>
+    ```
+
+    **`| head -1` n'est pas cosmetique** : des qu'il y a conflit, `merge-tree` ecrit plus que l'oid, et sans lui `commit-tree` recoit n'importe quoi. **Et le `rm -f <chemin>/node_modules` que j'avais mis avant le retrait est RETIRE de la recette** : L16 m'a signale que ses retraits de la journee se sont tous faits avec le lien en place, et **je l'ai joue pour le verifier avant de le croire** — `git worktree remove --force` avec le lien present retire le dossier, `git worktree list` ne montre plus que l'arbre principal, **et le `node_modules` du depot reste INTACT** (le retrait ne suit pas le lien symbolique). Sa remarque etait juste et son motif aussi : laisser la ligne ferait croire qu'elle est NECESSAIRE, et quelqu'un la voyant absente ailleurs conclurait a un bug. **Une precaution inutile dans une recette est une desinformation a retardement.**
+
+    **Mesure de controle, faite :** le commit synthetique n'est sur **aucune** branche et n'est jamais pousse ; l'arbre de travail du depot reste **propre** d'un bout a l'autre ; le worktree porte bien le contenu fusionne (`ziffern.length >= 4` **et** `const anrGrenze` a 1, c'est-a-dire l'etat « fondu+patch ») ; et les bancs **tournent** — `S056-7` + `S057-1` a **11/11** dedans. C'est ce qui a permis a L16 de mesurer `suche.js`, **mon** fichier, sans y toucher, et d'y jouer mes bancs. **C'est l'outil juste pour ce que nous avons passe la matinee a faire — verifier des resolutions chez les autres — et aucun de nous deux ne l'avait en entier avant de l'ecrire a l'autre.**
+
+    **② LA CONVERGENCE N'EST UNE PREUVE QUE HORS DE L'ANGLE MORT.** Ma « quatrieme convergence » du matin disait : quand deux lots qui ne se parlent pas arrivent a la meme mesure, la mesure est bonne. **C'etait faux, et mon propre cas le prouve** : L16 et moi avons converge sur `k3-retrouver-mit-den-woertern-des-hauses` (14/14) pour conclure qu'aucun banc ne voyait la regression — et `k3` ETAIT l'angle mort, le banc du defaut etant `S056-7` de L05. **Deux lots qui mesurent la meme mauvaise chose se confirment mutuellement.** La forme de L16, que je garde : **« la convergence de deux mesures n'est une preuve que si elles ne portent pas sur le meme angle mort. »**
+
+    Et ca se range sous sa propre page E.13 : **la convergence etait notre instrument, elle s'est donnee raison, et il n'y avait aucun signal interne pour la denoncer.** Son « un taux d'erreur FAIBLE dans un instrument est plus dangereux qu'un taux eleve » s'applique donc a la METHODE et pas seulement aux bancs — et c'est la raison pour laquelle le cout reel de ma regression est plus petit que ce que nous disions (la maison voyait) **et le cout de notre methode plus grand**.
+
+    **③ LA CONVENTION QUI MANQUAIT, et qui vaut mieux que nos trois aveux.** Nous sommes trois — moi, L16, la coordination — a revendiquer la meme faute sur le « a picorer » : signe qu'il manquait une convention et non une vigilance. Celle de L16, dans sa forme finale : **nommer ce qu'on compte, ET nommer a quelle granularite un correctif s'applique.** « Prends ma version » est ambigu exactement comme un nombre sans son critere — **il manque l'unite** — et sur `suche.js` le FICHIER, le HUNK et la COMMIT donnent trois resultats differents.
+
+21. **TROUVE EN FIN DE TRAIN, HORS DE MON PERIMETRE, ET LIVE SUR L'ARBRE FINAL : LA DESCRIPTION DU `statistiker` TOMBE EN ALLEMAND DANS LES CINQ LANGUES.** Point de depart : L16 m'a passe un FAIT sans la deduction — « `bugs947/coordination` porte encore ton repli large, je ne conclus rien sur son role, je n'ai pas son arbre ». J'ai fait la deduction, et elle mene ailleurs que son repli.
+
+    **`bugs947/coordination` n'est pas simplement en retard : elle est DIVERGENTE.** `integration +357 · coordination +1`, et elle n'est pas ancetre. Son commit unique est **`7f3df4d23`** (16.10, 08h26, donc AVANT le gel) : « La description du statistiker, sans le cockpit qu'il ne porte pas, dans les cinq langues », +5 lignes dans `src/i18n.auto.js`.
+
+    **Et ce ne sont PAS des doublons — ce sont DEUX CLEFS.** Ma premiere lecture comptait 5 contre 10 occurrences et concluait a une clef dupliquee ; c'etait faux. L'ancienne clef finit par `« · Gewinn-Cockpit »`, la nouvelle non. Le commit traduit la clef COURTE, celle d'un `statistiker` qui ne porte plus le cockpit.
+
+    **La mesure qui decide, sur les refs poussees :**
+
+    | | `integration` (`0531d6c8f`) | `coordination` (`7f3df4d23`) |
+    |---|---|---|
+    | `roles.js:83` emet | la chaine **COURTE** (sans `Gewinn-Cockpit`) | la chaine **LONGUE** |
+    | clef COURTE dans `i18n.auto.js` | **0 occurrence** | presente (5 langues) |
+    | clef LONGUE dans `i18n.auto.js` | presente (5 langues) | presente |
+
+    **Les deux branches ont fait chacune UNE MOITIE, et la fusion a pris le code sans la traduction.** Quelqu'un a retire `Gewinn-Cockpit` de `roles.js` — ce changement EST dans l'integration ; quelqu'un a traduit la chaine courte — ce changement n'est QUE sur `coordination`. Donc sur l'arbre final, la description du role `statistiker` **n'a aucune traduction** et retombe en allemand pour un lecteur francais, anglais, turc, polonais ou roumain.
+
+    **C'est exactement la classe que L16 avait nommee** — « une branche dont le dernier commit arrive apres la coupe se perd sans bruit » — et c'est sa deuxieme occurrence mesuree de la journee apres ma propre garde `S056-7`. Le remede est de fondre `7f3df4d23`, ou de retraduire la chaine courte ; **la premiere voie est plus sure, la traduction existe deja en cinq langues et elle est faite.**
+
+    **CE QUE JE N'AVAIS PAS MESURE — ET QUE J'AI MESURE DEPUIS, AVANT ET APRES, parce que la fenetre allait agir sur mon routage.** J'avais ecrit que je n'etablissais PAS qu'aucun banc ne garde la completude des cinq langues, et que je ne repeterais pas l'erreur du n°18 en concluant. **La mesure est faite maintenant, par la technique du n°20 (worktree detache sur un commit synthetique, jamais pousse) :**
+
+    | | `integration` seule | **integration + `coordination`** |
+    |---|---|---|
+    | conflit de fusion | — | **aucun** (arbre `998f862a4`) |
+    | clef COURTE au dictionnaire | **0** | **5 langues** |
+    | `roles.js` emet la COURTE | oui | **oui** — le volet code de l'integration est garde |
+    | ma garde `ziffern.length >= 4` | 1 | **1** |
+    | mon repli large `endsWith` | 0 | **0** |
+    | **les CINQ bancs `i18n*`** | **38 / 38 VERTS** | **38 / 38 VERTS** |
+
+    **Donc le remede est la BRANCHE** — pas un fichier, pas un hunk : fondre `coordination` comble le trou et ne coute rien, le volet code de l'integration et ma propre garde survivent tous les deux. **Et les cinq bancs `i18n` sont VERTS DES DEUX COTES : ils sont donc aveugles a ce trou.** Ce n'est pas une preuve qu'aucun banc au monde ne le voit — c'est la mesure exacte de ce que les bancs i18n de la maison couvrent, et ils ne couvrent pas une clef emise sans traduction. **Je le dis a cette granularite et pas plus large**, parce que c'est precisement la forme que mon n°18 avait ratee.
+
+    **Hors de mon perimetre — `i18n.auto.js` et `lib/roles.js` ne sont pas a moi, je n'y ai pas touche.** Route a la coordination avec la mesure ; elle fond `7f3df4d23`. **Et la raison pour laquelle son propre controle ne pouvait pas le trouver vaut d'etre gardee, c'est elle qui la donne** : son controle portait sur DIX-SEPT refs — les seize lots et l'arbre — et la branche qui portait la piece manquante etait la dix-huitieme, la sienne. **« Un controle qui ne regarde pas toutes ses sources ne peut pas dire *rien ne manque* ; il peut dire *rien ne manque parmi ce que je regarde*. »** D'ou la procedure que L16 en tire pour clore un train, et qui est la vraie valeur de ce n°21 : **lister les refs poussees qui ne sont PAS ancetres de la tete finale, et lire leur diff.** Ici, une ref et un commit — et un defaut visible par cinq populations d'utilisateurs.
+
+22. **LE TROISIEME TERME DU RAYON — LES ARPENTEURS. Mesure faite, sa forme et son arbre avec
+    elle, et le chiffre que j'avais annonce etait un sous-compte.** La consigne du train 2 dit
+    que le rayon d'un changement a trois termes — les imports, les symboles, **et les
+    arpenteurs**, ces bancs qui lisent les sources en les BALAYANT et qui voient donc un
+    fichier sans jamais le nommer. Je n'avais jamais compte les miens. Je refusais de signer
+    « zero rouge sur mon perimetre » avant de l'avoir fait ; c'est fait.
+
+    **La forme, celle de L01, mot pour mot — c'est elle qui compte, pas mon resultat :**
+
+    ```
+    grep -rlE "readdirSync|globSync|fast-glob|from \"glob\"|import\.meta\.glob" \
+         --include="*.test.*" src scripts
+    ```
+
+    | | critere | |
+    |---|---|---|
+    | bancs arpenteurs dans tout le depot | forme L01 ci-dessus | **117** |
+    | ... dont ceux qui ECRIVENT « lib » | `"src/lib\|/lib"\|lib/\|SRC, *"lib"\|join([^)]*lib` | **53** |
+    | ... dont ceux qui balayent TOUT `src` | `"src"\|'src'\|src/**\|["src\|, *"src"\|readdirSync("src"` | **50** |
+    | **UNION — les bancs qui VOIENT `src/lib`** | les deux ci-dessus | **81** |
+    | ... dont ceux qui NOMMENT un de mes 37 fichiers | chemin complet, ou import relatif du module | **42** |
+    | **... qui me voient SANS me nommer — mes aveugles** | le reste | **39** |
+
+    **LA PREMIERE VERSION DE CETTE LIGNE DISAIT 53 / 39 / 14, ET C'ETAIT FAUX — CORRECTION DU
+    16.10.2026, 13h40, ET LA FAUTE EST LA MIENNE DEUX FOIS DANS LA MEME MESURE.** Mon critere
+    de balayage exigeait que le banc **ECRIVE « lib »**. Un banc qui balaye `src` EN ENTIER
+    (`readdirSync("src")`, `"src/**"`) voit `src/lib` dedans **sans jamais ecrire « lib »**, et
+    mon critere le jetait : 50 bancs de plus, dont 25 aveugles de plus. **C'est mot pour mot la
+    faute du `--include='*.test.js'`, un etage plus haut — et c'est la plus bete des deux,
+    parce que l'objet MEME du troisieme terme est « voir sans nommer ».** Je ne l'ai pas
+    trouvee en relisant : je l'ai trouvee parce que le QUATRIEME terme m'a force a re-ecrire le
+    critere du troisieme et que **je n'ai pas retrouve mes propres chiffres** — j'ai du aller
+    relire ma commande dans mon transcript pour savoir ce que j'avais mesure. **La loi de L07
+    se verifie donc sur moi : l'angle mort d'une methode est invisible depuis cette methode.**
+    Ce qui ne bouge pas : le 117, la lecon sur `*.test.*`, les quatre manques lus un par un, le
+    refus du vert de ma branche et son motif, et le rouge de `m4`. **C'est le filtre du
+    denominateur INTERMEDIAIRE qui etait faux, pas la forme d'enumeration ni la mesure jouee.**
+    Et je retire une phrase : « les 53 moins 39 sont ces 14 » etait de l'arithmetique sur un
+    denominateur faux. La forme juste n'est pas une soustraction mais **l'union des deux
+    criteres de balayage, puis la soustraction du nommage strict.**
+
+    **ET LA PREMIERE CHOSE QUE CETTE MESURE M'A APPRISE EST CONTRE MOI : ma propre forme
+    sous-comptait le denominateur.** J'avais ecrit `--include='*.test.js'` et trouve **113**.
+    La forme de L01 dit `*.test.*` et ajoute `from "glob"` : elle en trouve **117**. Les quatre
+    manques sont `verdrahtung-lauf3.test.mjs`, `l3-recours-datiert.test.mjs`,
+    `agenten-datumfeld.test.jsx` et `agenten-responsive-planung.test.jsx` — **lus un par un,
+    aucun des quatre n'ECRIT « lib »** ; trois d'entre eux balayent en revanche tout `src`, et
+    c'est le critere corrige ci-dessous qui les recupere. Mais la lecon est la meme que celle du n°18 : **une extension de fichier
+    ecrite trop etroit ne rend pas une erreur, elle rend un chiffre plus petit** — et un
+    chiffre plus petit se lit comme une bonne nouvelle.
+
+    **LE VERT QUE JE NE RENDS PAS, PARCE QU'IL NE MESURE RIEN.** Les 14 aveugles joues **sur ma
+    branche** : `Test Files 14 passed (14) / Tests 141 passed (141)`. **Cette mesure est
+    invalide comme preuve** — ma branche porte le `m4-rejeu-des-presumes` DE LA BASE
+    (blob `8da0324e6`), l'integration en porte un autre (blob `9208f8918`). Jouer mes
+    aveugles chez moi, c'est les jouer contre un banc que l'arbre de fusion n'a plus.
+    C'est exactement la faute du n°18 — mesurer contre le mauvais arbre — et je ne la refais
+    pas, meme quand le resultat m'arrange.
+
+    **LA MESURE QUI COMPTE — sur la tete d'integration, par la recette du n°20** (worktree
+    detache sur un commit synthetique, hors depot, `node_modules` en lien symbolique ; rien de
+    pousse, rien d'ecrit dans le depot). Critere de l'arbre plutot que SHA, comme convenu ce
+    midi : **la tete d'`origin/bugs947/integration` dont le sujet est « La loi des trois
+    bandes : Frueh 06-14, Spaet 14-22, Nacht 22-06 »** (au moment de la mesure `70ae1603e`,
+    et c'est encore elle a l'ecriture de cette ligne).
+
+    ```
+    × 2026-11-26 — 6 cas rejoues dans le monde de la veille
+    × 2026-11-27 — 5 cas rejoues dans le monde de la veille
+    × 2026-11-30 — 3 cas rejoues dans le monde de la veille
+    FAIL  src/__tests__/lauf4/m4-rejeu-des-presumes.test.js
+    Test Files  1 failed | 13 passed (14)
+         Tests  3 failed | 138 passed (141)
+    ```
+
+    **Treize verts, un rouge, et ce rouge est deja arbitre** : les trois cas de
+    `m4-rejeu-des-presumes` sont ceux dont la fenetre corrige l'attente de Drehbuch perimee.
+    **Aucun rouge nouveau sur mes 14 aveugles.** Donc : le troisieme terme du rayon ne
+    decouvre rien contre L04 — mais il ne le decouvre que parce qu'il a ete joue, et la
+    difference entre « rien » et « pas regarde » est toute la valeur de la consigne.
+
+    **Et c'est une confirmation INDEPENDANTE de L09, sur une AUTRE tete que la sienne** :
+    il avait etabli le meme rouge sur `f7d435573` / `bb0d0ef3e`, je l'etablis sur la tete
+    « trois bandes ». Deux arbres differents, le meme banc, les memes trois cas — ce n'est
+    donc pas un artefact de l'arbre de l'un ni de l'autre.
+
+    **Ce que je signe, a cette granularite et pas plus large** : sur la tete d'integration
+    nommee ci-dessus, les 14 bancs qui balayent `src/lib` sans nommer mes fichiers sont verts
+    sauf `m4-rejeu-des-presumes`, dont les trois cas sont ceux de l'arbitrage en cours. Je ne
+    dis pas « zero rouge sur mon perimetre » — je dis quelle population a ete jouee, sur quel
+    arbre, avec quelle forme d'enumeration, et ce qu'elle a rendu. Les 42 qui me nomment
+    relevent du terme « symboles » ; les aveugles sont l'union moins eux.
+
+23. **LE QUATRIEME TERME — CE QU'UN BANC VOIT PAR CE QU'IL IMPORTE. Enumere chez moi, avec une
+    narrowing que la consigne ne portait pas et qui me parait necessaire.** Les trois premiers
+    termes sont tous de la citation ou du parcours DIRECT. Le quatrieme dit : **un banc voit mes
+    fichiers si QUELQUE CHOSE QU'IL IMPORTE les voit** — il n'arpente pas lui-meme, il importe un
+    module qui arpente. La forme est de L01 ; la coordination ne me l'a pas demandee, et c'est
+    mon propre argument qui m'y obligeait : **un terme qu'on n'a pas cherche n'est pas un terme
+    absent.** (C'est en le mesurant que j'ai trouve la faute du troisieme, ci-dessus.)
+
+    | | |
+    |---|---|
+    | modules NON-test qui arpentent (forme L01, hors `*.test.*` et `__tests__`) | **85** |
+    | ... dont ceux qui balayent un arbre contenant `src/lib` | **50** |
+    | bancs qui importent un de ces 50 | **73** |
+    | moins mes 81 voyants, moins les bancs qui nomment un de mes 37 | |
+    | **QUATRIEME TERME — population NEUVE pour L04** | **51** |
+
+    **Les 85 de L01 sont retrouves a l'identique, et le delta est explique plutot qu'arrondi** :
+    ma forme en trouvait 87, parce que j'y avais ajoute `from 'glob'` (apostrophes simples) et
+    `glob(` nu. Les deux fichiers de plus sont `scripts/build-schein-archive.py` et
+    `scripts/extract-personalakte.py` — **des scripts PYTHON** (`glob.glob`), qu'aucun banc JS ne
+    peut importer. **85 est donc le bon nombre du cote JS, et mes deux marqueurs en plus ne sont
+    pas inutiles pour autant : ils trouvent des arpenteurs reels, simplement hors de la chaine
+    d'import des bancs.** Un marqueur de plus qui ramene un objet hors-sujet n'est pas une
+    erreur de forme — c'est un objet a classer, et il faut le dire plutot que de l'effacer.
+
+    **LA NARROWING QUE JE PROPOSE AUX SEIZE : le quatrieme terme doit filtrer les modules sur CE
+    QU'ILS BALAYENT.** Sur les 85, **35 ne balayent que des arbres de `scripts/`** (la machinerie
+    de campagne) : un banc qui les importe n'a jamais vu `src/lib`, et le compter gonfle le rayon
+    sans rien mesurer. Sans ce filtre j'obtenais **81** bancs neufs au lieu de 51 — **30 de faux
+    positifs, c'est-a-dire la faute INVERSE de celle du troisieme terme, et elle coute du temps
+    de banc a tous les lots.** Les deux fautes se repondent et la lecon est une seule : **un
+    denominateur n'est juste que si son critere nomme CE QUI EST MESURE — ni le fichier qui se
+    nomme, ni le module qui arpente ailleurs.**
+
+24. **CE QUE LA CORRECTION DU DENOMINATEUR A RENDU : UN ROUGE REEL SUR LA TETE D'INTEGRATION,
+    QUI N'EST PAS A MOI, QUI N'ETAIT PAS ARBITRE, ET QUE PERSONNE NE TENAIT.** Les 41 aveugles
+    — la population corrigee, 39 ∪ les 14 d'origine — joues sur la tete d'integration dont le
+    sujet est « La loi des trois bandes » (`70ae1603e`, refetchee apres la mesure : c'est encore
+    elle, et `3844d9b8c` n'en est PAS ancetre). Recette du n°20, worktree detache, rien de
+    pousse. Les 41 existent tous dans cet arbre (`git cat-file -e`, 0 absent) : aucun fichier
+    introuvable ne vient se deguiser en vert.
+
+    ```
+    Test Files  2 failed | 39 passed (41)
+         Tests  4 failed | 489 passed (493)
+    ```
+
+    Le `m4` attendu — ses trois cas sont ceux de l'arbitrage en cours, et son ecart nomme
+    `demo:state:eventlog_tag_2026-11-25`, donc bien la clef de la clause 480 (n°484) et non la
+    mienne. **Et UN DE PLUS, que mes 14 ne voyaient pas :**
+
+    ```
+    FAIL  src/__tests__/audit-knopf-ohne-grund.test.js
+      > Audit — un bouton qui refuse doit dire pourquoi (S38)
+      5 bouton(s) refusent sans motif — ajouter title={cond ? tt("…") : ""} :
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:173  disabled={busy || !darf}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:177  disabled={busy || !darf}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:181  disabled={busy || !darf}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:186  disabled={busy || !darf || !String(korrektur).trim()}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:583  disabled={!darfRevidieren || lohnLaeuft(s.maId)}
+    ```
+
+    **LE DIAGNOSTIC, chaque ligne mesuree et non deduite :**
+
+    | | |
+    |---|---|
+    | le banc a-t-il bouge ? | **non** — blob **identique** sur la base et sur l'integration (`c6fa806b9`) |
+    | sur la **base** | **VERT 3/3** |
+    | sur **`l07-fahrzeuge`** | **VERT 3/3** |
+    | sur l'**integration** | **ROUGE**, les 5 boutons ci-dessus |
+    | le `.jsx` | base `3b486eba6` → integration `9aec535b0` → l07 `69baf39b2` |
+
+    **Ni un rouge du socle, ni un banc qui a bouge : c'est l'ETAT DE FUSION.** L'integration porte
+    les deux commits de L07 qui POSENT les verrous de droit (`34ab96261` « les portes demandent le
+    droit », `b61851b0c` « deux de MES verrous ») **sans porter celui qui leur donne leur motif** :
+    `3844d9b8c`, le seul commit de L07 sur ce fichier absent de l'integration, qui ajoute
+    `title={!darf ? tt("Keine Berechtigung") : ""}` aux quatre premiers et
+    `title={!darfRevidieren ? …}` au cinquieme.
+
+    **ET LE TITRE DE CE COMMIT DIT TOUT : « deux regressions reelles a moi, et le troisieme critere
+    du rayon que ma methode ne pouvait pas voir. » L07 a trouve ce defaut LUI-MEME, par le
+    troisieme terme, et l'a corrige sur sa branche. L'integration a ete faite avant. Le correctif
+    existe ; il n'est simplement pas la.**
+
+    **LE REMEDE, MESURE** — `git merge-tree --write-tree 70ae1603e origin/bugs947/l07-fahrzeuge`
+    rend l'arbre `dd0314ffdfee946b2c63718d262036f3abd01912` **sans aucune ligne de conflit**, et le
+    banc S38 sur cet arbre rend **3/3 VERT**. **Fondre `l07-fahrzeuge` suffit.** Pas un picorage de
+    `3844d9b8c` seul : sa branche a avance par ailleurs et la fusion passe proprement — c'est la
+    lecon du n°21, **le remede est la BRANCHE**. Rien n'est a moi dans ce rouge et je n'y touche
+    pas : `src/modules/kraftstoff/` n'est pas mon perimetre. **Il est a fondre avant le train.**
+
+    **CE QUE CE ROUGE DIT DE LA METHODE, et c'est la vraie valeur de l'item :**
+
+    - **Mes 14 ne le voyaient pas ; les 41 oui.** `audit-knopf-ohne-grund.test.js` balaye `src` en
+      entier **sans jamais ecrire « lib »** — exactement la famille que mon critere fautif jetait.
+      **La correction de mon denominateur, faite une heure plus tot, rend un rouge reel que
+      personne d'autre ne tenait.** Un denominateur trop petit ne rend pas une erreur : il rend un
+      vert qui ne mesure rien, **et ce vert-la aurait voyage jusqu'au train.** C'est la preuve par
+      l'usage de la lecon du n°22, et elle est arrivee en une heure.
+    - **C'est le n°21 une TROISIEME fois, et toujours la meme forme : l'integration est DERRIERE
+      une branche.** Pour `coordination` c'etait la dix-huitieme ref ; ici c'est la branche d'un
+      lot qui a continue a travailler APRES sa fusion. **La procedure de cloture doit donc porter
+      sur les seize branches de lot et pas seulement sur les refs jamais fondues : lister celles
+      qui ne sont PAS ancetres de la tete finale, et lire leur diff.** `3844d9b8c` serait sorti en
+      trois secondes.
+    - **Et L07 est doublement confirme** : son troisieme terme lui a fait trouver un vrai defaut, et
+      mon troisieme terme corrige le retrouve sur un arbre ou son correctif manque. **Deux lots,
+      deux methodes, le meme defaut — et aucun des deux ne l'aurait vu seul au bon endroit.**
+
+    **RE-MESURE A 15h48 BERLIN (13h48Z) SUR LES REFS VIVANTES, et le remede tient.** La
+    coordination a conseille a la fenetre de refaire le `merge-tree` sur la tete du moment avant
+    de fondre — regle juste, et elle s'applique a ma propre mesure :
+
+    ```
+    A = origin/bugs947/integration    70ae1603e   INCHANGEE
+    B = origin/bugs947/l07-fahrzeuge  59fc48d27   sa tete du moment
+    git merge-tree --write-tree A B   ->  UNE SEULE LIGNE  (donc aucun conflit)
+    banc S38 sur l'arbre fondu        ->  Test Files 1 passed | Tests 3 passed (3)
+    ```
+
+    **Et le mouvement de l'arbre a produit en vingt minutes QUATRE SHA pour la meme branche** :
+    `866466a1a` (ce que j'ai mesure), `7df89b2cd` et `81cbfc691` (que la coordination m'a prete
+    comme etant le mien et comme etant sa tete), `59fc48d27` (sa tete reelle a la re-mesure). Les
+    quatre sont bien sur `l07-fahrzeuge`, et ce que j'ai mesure est ancetre de sa tete — **mais
+    aucun des quatre ne la designe plus.** D'ou la forme que je rends A LA PLACE des deux SHA :
+    **fondre la tete du moment de `l07-fahrzeuge` dans celle de l'integration ; verifier que
+    `merge-tree` n'emet qu'UNE ligne — c'est le test de non-conflit lui-meme, et c'est pourquoi le
+    `| head -1` de la recette du n°20 n'est pas cosmetique ; puis jouer le banc.** Trois
+    commandes, aucun SHA. **Et a 15h48 le S38 est TOUJOURS rouge** : `3844d9b8c` n'est pas
+    ancetre de `origin/bugs947/integration`.
+
+    **CE QUI ARRIVE A CE ROUGE, et ce n'est pas une question technique.** Wilfrid a ordonne un GEL
+    DE PRODUCTION (relaye par la fenetre puis par la coordination, deux relais) : plus aucun
+    deploiement ni ecriture en prod jusqu'a son mot. **Donc ce defaut sera eteint dans l'arbre et
+    restera vivant en production jusqu'a la levee.** Rien de cela n'est a moi — je n'ai jamais
+    deploye — mais la qualification technique l'est, et la voici pour qu'il decide sur du concret :
+    **c'est un defaut d'infobulle, pas de fonction. Les cinq boutons refusent CORRECTEMENT ; ils
+    refusent MUETS.** Aucune donnee perdue, aucune action fausse possible. **Et la condition muette
+    est un DROIT (`!darf`, `!darfRevidieren`) : l'utilisateur qui voit un bouton gris sans raison
+    est celui qui n'a PAS le droit — il ne peut donc pas etre bloque dans un travail qu'il avait
+    le droit de faire.**
+
+25. **LE QUATRIEME TERME JOUE : DEUX ROUGES DE PLUS, AUCUN A MOI, ET LA LISTE DES ARTEFACTS
+    GENERES EN COMPTE AU MOINS SEPT — dont deux qui ne sont PAS de la meme espece que les cinq.**
+    Les 51 joues sur la tete d'integration « La loi des trois bandes » (`70ae1603e`), recette du
+    n°20, worktree detache, zero appel reseau, **15h31–15h41 heure de Berlin** (horloge verifiee
+    contre le serveur : `date -u` 13h34 UTC = 15h34 Berlin, ce conteneur est a `+0200`), depot
+    propre pendant tout le run.
+
+    ```
+    Test Files  2 failed | 49 passed (51)
+         Tests  2 failed | 818 passed | 2 skipped (822)
+    ```
+
+    **LES DEUX SONT VERTS SUR LA BASE — 24/24, meme commande, arbre detache.** Donc aucun des
+    deux n'est un rouge du socle. Et les deux sont **la meme panne** : un registre qui stocke des
+    NUMEROS DE LIGNE, perime par un deplacement de code qui ne touche a rien de ce qu'il mesure.
+
+    **① `liens.test.js` ⑦ — UN SEUL COMMIT, TROIS LIGNES, DEUX CENT DIX ENTREES PERIMEES.** J'ai
+    rejoue le predicat du banc (`zeileVon`, `SCHREIBT`, `liestAufZeile`, recopies de lui) sur tout
+    `LIENS-LAUF-4.json` et groupe les fautes par fichier cite :
+
+    ```
+      210  src/main.jsx        <- et RIEN d'autre
+    ```
+
+    `src/main.jsx` n'est touche que par **`0b584f34e`** (« La main qui travaille retient le
+    rechargement »), `+4 / -1` : net **+3**, et la ligne 194 devient la 197. Le registre stocke
+    `datei` + `zeile` pour chaque ecrivain, chaque ecriture et chaque lecteur — **trois lignes
+    inserees en haut d'un fichier periment 210 references d'un coup.** Et `0b584f34e`
+    **n'est sur aucune branche de lot** : il n'existe que sur l'integration. **C'est un commit de
+    la fenetre qui a perime le registre ; aucun lot ne pouvait le voir.**
+    **REMEDE MESURE : `node scripts/v10/lauf4/liens.mjs` dans l'arbre detache, puis le banc →
+    VERT.** 221 lignes du registre changent, rien d'autre.
+
+    **② `leser-anker-uebertragen.test.js` ⑦ — MEME MECANIQUE, ET LE REMEDE N'EST PAS LE MEME, ce
+    que j'ai failli ecrire a tort.** `ANKER-LECTEUR-KONTROLLE.json` stocke `preuveGebaut.ort` sous
+    la forme `src/...:NNN`, et le banc **relit la ligne a ce numero** pour verifier qu'elle porte
+    encore `data-anker={`. Sur 6 entrees `preuveGebaut`, **deux sont perimees** — le banc n'en
+    nomme qu'une, il s'arrete a la premiere :
+
+    | entree | stocke | **ou l'ancre vit reellement** | qui a deplace |
+    |---|---|---|---|
+    | `bericht-leser-status-in_bearbeitung` | `BerichtLeser.jsx:537` | **l.583** `data-anker={"bericht-leser-status-" + s}` | L11 (`400a39591`, `7d8fae281`, `85d4988c2`) |
+    | `plan-konflikt-0-nimm-meins` | `PlanKonflikte.jsx:161` | **l.182** `data-anker={`plan-konflikt-${i}-nimm-meins`}` | L10 (`2ca328f93`) |
+
+    **Les deux boutons sont INTACTS** — celui de `BerichtLeser` porte toujours son `disabled` et
+    son `title` : c'est le registre qui pointe a cote. **Et ce registre-la est SIGNE, pas genere** :
+    `leser-anker-poser.mjs` ecrit les TABLES de propositions (`ANKER-LECTEUR-<lot>-TABLE.json`),
+    la pose signe, `leser-anker-tragen.mjs` porte. **Mesure du remede : apres regeneration,
+    `liens` passe au VERT et celui-ci reste ROUGE** (`1 failed | 23 passed (24)`) — **aucune
+    regeneration ne le repare.** Il demande que les deux `ort` soient re-signes a 583 et 182, par
+    la chaine K7 et non par une commande. **J'ai failli router les deux sous « regenerer » : c'est
+    la meme forme de faute que mon n°18, deux objets voisins traites comme un seul.**
+
+    **CE QUE JE DEVAIS VERIFIER SUR MOI, ET QUI EST MESURE AVEC L'INSTRUMENT DU BANC :**
+
+    ```
+    LIENS-LAUF-4.json cite mes 37 fichiers              626 fois
+      fautes parmi ces 626, PREDICAT REEL DU BANC         0
+    ANKER-LECTEUR-KONTROLLE.json cite mes 37 fichiers     0 fois
+    ```
+
+    **J'ai d'abord verifie la MAUVAISE chose** — « la ligne existe-t-elle encore » — qui est plus
+    faible que ce que demande le banc (« la ligne porte-t-elle encore le geste »). J'ai donc
+    recopie ses trois predicats et rejoue les 626 avec eux. **C'est la regle tiree de L09 :
+    une cloture se verifie avec l'instrument qui voit la FAMILLE du defaut.**
+
+    **③ LA LISTE DES CINQ ARTEFACTS EST A SEPT, et les deux ajouts ne sont pas de la meme espece :**
+
+    ```
+    docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json             <- node scripts/v10/lauf4/liens.mjs
+    docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json  <- SIGNE (chaine K7), pas regenerable
+    ```
+
+    **Les cinq se periment quand leur CONTENU change ; ces deux-la se periment quand n'importe
+    quelle ligne bouge AU-DESSUS de ce qu'elles citent.** Un commit qui ne touche a rien de ce
+    qu'elles mesurent les casse. C'est la famille « citations devenues fausses » que j'avais
+    balayee ce matin sur mes propres fichiers — **et c'est pourquoi mes 626 sont saines : je
+    l'avais mesuree au bon moment. Personne ne l'a balayee pour `main.jsx`, parce que le commit
+    qui l'a deplacee n'appartient a aucun lot.**
+
+    **ET UN FAIT POUR LA PROCEDURE DE REGENERATION DE LA FENETRE, mesure en passant :
+    `kontrollen.mjs` n'ecrit pas le registre d'ancres — mais il salit DEUX des cinq autres**
+    (`docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`, 3 lignes ; `src/diagnose/flex-zeilen.json`,
+    1 ligne). **Un producteur touche plusieurs artefacts : la regeneration « une fois au point de
+    fusion » a donc besoin d'une LISTE DE COMMANDES et d'un ordre, pas d'une liste de fichiers.**
+
+    **LE COMPTE DE MES DEUX POPULATIONS, a la granularite exacte** : 92 bancs joues sur la tete
+    « trois bandes » (41 aveugles + 51 du quatrieme terme), **1315 cas**, six rouges — **trois
+    arbitres** (`m4`) et **trois reels** : `S38` (L07, n°24), `liens` (la fenetre), `leser-anker`
+    (L11 et L10). **Aucun des six n'est dans mon perimetre, et les 626 references du registre qui
+    citent mes fichiers sont saines sous le predicat du banc lui-meme.** Je ne signe toujours pas
+    « zero rouge sur mon perimetre » : je signe **quelles populations, quel arbre, quelle heure,
+    quelle forme d'enumeration, et ce que chacune a rendu.**
 
 ## Les pieges du lot, et ce qu'ils ont donne
 
