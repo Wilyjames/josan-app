@@ -128,6 +128,43 @@ describe("③ CHAÎNE — `DokumentLeser.jsx` n'a plus de lecture non bornée", 
     expect(src).toContain("}, [pdf, seite, idxSicher, ansicht.s, PB, PH, scharf]);");
   });
 
+  // ----------------------------------------------------------
+  //  RELECTURE DE MA PROPRE CORRECTION (hors rapport d'audit).
+  //  La borne protège la LECTURE. Restait le côté ÉCRITURE : les deux touches
+  //  comptaient leur pas depuis `idx` brut. Sur un `idx` de 5 devenu hors
+  //  liste, `PageUp` donnait 4 — que la borne ramenait à la MÊME page
+  //  affichée. La touche avait donc l'air MORTE jusqu'à ce que l'index
+  //  revienne dans la liste, alors que `PageDown` retombait tout de suite par
+  //  son `Math.min`. Pas une levée, mais deux touches qui se comportent
+  //  autrement pour le même index abîmé — et c'est la borne du F23 qui rendait
+  //  l'écart visible. Le pas se compte désormais depuis la page MONTRÉE.
+  // ----------------------------------------------------------
+  it("⭐ les deux touches comptent leur pas depuis la page MONTRÉE", () => {
+    expect(src).toContain("setIdx((i) => Math.min(leserSeiteSicher(i, liste.length) + 1, Math.max(0, liste.length - 1)))");
+    expect(src).toContain("setIdx((i) => Math.max(0, leserSeiteSicher(i, liste.length) - 1))");
+  });
+
+  it("⭐ sur un index périmé, PageUp n'a plus l'air mort — et les deux touches s'accordent", () => {
+    const hoch = (i, n) => Math.max(0, leserSeiteSicher(i, n) - 1);
+    const runter = (i, n) => Math.min(leserSeiteSicher(i, n) + 1, Math.max(0, n - 1));
+    // L'ANCIEN `PageUp`, mot pour mot : il partait de l'index brut.
+    expect(Math.max(0, 5 - 1), "l'ancien pas").toBe(4);
+    expect(leserSeiteSicher(4, 1), "…que la borne ramenait à la même page").toBe(0);
+    expect(leserSeiteSicher(5, 1), "…celle d'avant la touche").toBe(0);
+    // Le pas corrigé : les deux touches tombent sur la page réelle.
+    expect(hoch(5, 1)).toBe(0);
+    expect(runter(5, 1)).toBe(0);
+  });
+
+  it("le cas courant et les deux bords ne bougent pas", () => {
+    const hoch = (i, n) => Math.max(0, leserSeiteSicher(i, n) - 1);
+    const runter = (i, n) => Math.min(leserSeiteSicher(i, n) + 1, Math.max(0, n - 1));
+    expect([hoch(1, 3), runter(1, 3)], "au milieu de trois pages").toEqual([0, 2]);
+    expect(hoch(0, 3), "la première page ne remonte pas").toBe(0);
+    expect(runter(2, 3), "la dernière ne descend pas").toBe(2);
+    expect([hoch(0, 0), runter(0, 0)], "une liste vide ne sort pas de 0").toEqual([0, 0]);
+  });
+
   it("le numéro montré à l'œil et aux ancres est celui de la page RÉELLE", () => {
     expect(src).toContain('alt={`${t("Seite")} ${idxSicher + 1}`}');
     expect(src).toContain("data-seite={idxSicher + 1}");

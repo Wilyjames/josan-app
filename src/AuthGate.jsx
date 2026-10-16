@@ -546,10 +546,32 @@ export default function AuthGate() {
     //  `user.id` : la MEME personne garde son profil, une AUTRE ne le voit
     //  jamais.
     // ============================================================
+    //  ET ON NE TOUCHE PAS AU MONDE ICI — relecture de ma propre correction.
+    //  Un premier jet ajoutait `setWelt(null); weltRef.current = null;`, par
+    //  symetrie apparente avec les trois autres endroits qui oublient le
+    //  monde. C'etait faux deux fois.
+    //
+    //  ① C'etait inutile : `gemerkteWelt(roh, email)` (lib/profil-laden.js)
+    //     REFUSE deja un choix range sous un autre courriel. Le monde du
+    //     compte precedent ne pouvait donc pas atteindre le suivant.
+    //  ② Et c'etait NUISIBLE. Sur le chemin ordinaire d'un appareil partage —
+    //     A se deconnecte, B se connecte — `profilFuer.current` porte encore
+    //     l'identifiant de A, donc ce bloc part pour la session de B. Or la
+    //     porte vient d'y ranger le choix d'onglet de B (`weltRef.current =
+    //     merkbareWelt(email, mode)`, plus bas, AVANT l'appel d'auth). Le
+    //     mettre a `null` detruisait ce choix-la. Quand le stockage est
+    //     refuse — le cas meme pour lequel `weltRef` existe, c'est ecrit
+    //     l.124 — `weltErinnert` ne peut pas le rattraper : `sitzungsWelt`
+    //     retombait sur le monde du ROLE, et un compte qui avait choisi
+    //     « Disposition » sans en avoir le droit passait de REFUSE
+    //     (`kein_dispo`, decision du 14.10) a admis en « Mitarbeiter ».
+    //     Mesure a l'appui dans le banc : une digue qui tombe.
+    //
+    //  Le profil et l'etat suffisent : c'est eux, et eux seuls, que l'app lit
+    //  pour decider des droits.
     const werJetzt = (session.user && session.user.id) || null;
     if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
       setProfile(undefined); setZustand("laedt");
-      setWelt(null); weltRef.current = null;   // 14.10 — le monde est celui d'un compte, pas de l'onglet
     }
     profilFuer.current = werJetzt;
     let cancel = false;

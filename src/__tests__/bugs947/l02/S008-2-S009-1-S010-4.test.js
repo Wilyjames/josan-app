@@ -80,8 +80,20 @@ describe("S008-2 — le clavier tourne la page comme les boutons", () => {
   });
 
   it("les bornes du clavier sont gardées : jamais hors de la liste", () => {
-    expect(taste).toContain("Math.min(i + 1, Math.max(0, liste.length - 1))");
-    expect(taste).toContain("Math.max(0, i - 1)");
+    // La PROPRIÉTÉ, pas la lettre. Un premier jet de ce banc épinglait les
+    // deux expressions mot pour mot, et il a rougi quand la relecture du F23
+    // a fait compter le pas depuis la page MONTRÉE plutôt que depuis un `idx`
+    // périmé (voir JOSAN-V2-F23.test.js ③). Il avait raison de rougir — mais
+    // ce qu'il doit garder est la borne, pas une forme d'écriture.
+    expect(taste, "la descente ne dépasse pas la dernière page")
+      .toContain("Math.max(0, liste.length - 1)");
+    expect(taste, "la montée ne passe pas sous la première").toContain("Math.max(0, ");
+    for (const ligne of taste.split("\n")) {
+      const code = ligne.replace(/\/\/.*$/, "");
+      if (!code.includes("setIdx(")) continue;
+      expect(code, `une touche qui part d'un index non borné : ${ligne.trim()}`)
+        .toContain("leserSeiteSicher(i, liste.length)");
+    }
   });
 
   it("Échap ferme toujours le lecteur", () => {

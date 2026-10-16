@@ -43,6 +43,7 @@ import process from "node:process";
 import auto from "../../../i18n.auto.js";
 import { tt, ttFor, setActiveLang } from "../../../i18n.js";
 import { DEMO_KEY, AUFTRAG_KEY, ANGEBOTEN_KEY, auftragSetzen, auftragLesen } from "../../../lib/tutorial/welt.js";
+import { gemerkteWelt, merkbareWelt, sitzungsWelt, weltZugang } from "../../../lib/profil-laden.js";
 
 const GATE = fs.readFileSync(path.resolve(process.cwd(), "src/AuthGate.jsx"), "utf8");
 
@@ -156,12 +157,60 @@ describe("#37 — le profil du precedent ne survit plus a un changement de compt
     expect(GATE).toContain("profilFuer.current = werJetzt;");
   });
 
-  it("⭐ ce qui est oublie : le profil, l'etat, ET le monde du compte", () => {
+  it("⭐ ce qui est oublie : le profil et l'etat, et RIEN DE PLUS", () => {
     const i = GATE.indexOf("if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {");
     const bloc = GATE.slice(i, GATE.indexOf("profilFuer.current = werJetzt;", i));
     expect(bloc).toContain('setProfile(undefined); setZustand("laedt");');
-    expect(bloc, "le monde est celui d'un compte, pas de l'onglet")
-      .toContain("setWelt(null); weltRef.current = null;");
+    // RELECTURE DE MA PROPRE CORRECTION — voir le bloc ci-dessous. Toucher au
+    // monde ici detruit le choix d'onglet que la porte vient de ranger pour le
+    // compte QUI ARRIVE, et fait tomber une digue.
+    expect(bloc, "le monde ne s'oublie pas ici").not.toContain("weltRef.current = null");
+    expect(bloc).not.toContain("setWelt(null)");
+  });
+
+  // ----------------------------------------------------------
+  //  POURQUOI LE MONDE NE S'OUBLIE PAS DANS CE BLOC.
+  //  Un premier jet de #37 y ajoutait `setWelt(null); weltRef.current = null;`
+  //  par symetrie apparente avec les trois autres endroits qui oublient le
+  //  monde. C'etait faux deux fois, et ce bloc mesure les deux.
+  // ----------------------------------------------------------
+  describe("#37 · relecture — le choix d'onglet du compte QUI ARRIVE survit", () => {
+    const A = "a@josan.de", B = "b@josan.de";
+
+    it("① c'etait INUTILE : le monde d'un autre compte ne fuyait deja pas", () => {
+      // `gemerkteWelt` refuse un choix range sous un autre courriel. La
+      // protection que ce jet ajoutait existait donc deja, une couche plus bas.
+      expect(gemerkteWelt(merkbareWelt(A, "disposition"), B)).toBe(null);
+      expect(gemerkteWelt(merkbareWelt(A, "disposition"), A)).toBe("disposition");
+    });
+
+    it("⭐ ② et c'etait NUISIBLE : sans le choix de la porte, une digue tombe", () => {
+      // Le chemin ordinaire d'un appareil partage : A se deconnecte, B se
+      // connecte. `profilFuer.current` porte encore A, donc le bloc part pour
+      // la session de B — dont la porte VIENT de ranger le choix d'onglet.
+      const choixDeLaPorte = merkbareWelt(B, "disposition");
+      const role = "mitarbeiter";          // B n'a PAS le droit d'etre Disposition
+
+      // Avec le choix garde : la porte refuse, comme le 14.10 l'a decide.
+      const avec = sitzungsWelt({ welt: gemerkteWelt(choixDeLaPorte, B), role });
+      expect(avec).toBe("disposition");
+      expect(weltZugang({ welt: avec, role }), "la digue tient")
+        .toEqual({ ok: false, grund: "kein_dispo" });
+
+      // Avec `weltRef` mis a null et le stockage REFUSE (le cas meme pour
+      // lequel `weltRef` existe) : le choix est perdu, et le refus devient
+      // une admission silencieuse dans l'autre monde.
+      const sans = sitzungsWelt({ welt: gemerkteWelt(null, B), role });
+      expect(sans, "on retombe sur le monde du ROLE").toBe("mitarbeiter");
+      expect(weltZugang({ welt: sans, role }), "REFUSE est devenu ADMIS")
+        .toEqual({ ok: true });
+    });
+
+    it("le profil et l'etat suffisent : c'est eux que l'app lit pour les droits", () => {
+      // Ce que #37 doit empecher — voir l'app tourner avec le profil du
+      // precedent — est entierement porte par `profile` et `zustand`.
+      expect(GATE).toContain('setProfile(undefined); setZustand("laedt");');
+    });
   });
 
   it("l'oubli est pose AVANT la lecture du profil — sinon il ne sert a rien", () => {

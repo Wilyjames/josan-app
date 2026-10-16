@@ -40,7 +40,7 @@ changements. Chaque ligne porte son renvoi.
 | | |
 |---|---|
 | Bancs neufs | 13 fichiers, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **202 / 202** |
+| Mesures vertes sur ma branche | **208 / 208** |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
@@ -248,6 +248,87 @@ la mefiance envers les numeros, c'est la consigne : localiser par le TEXTE,
 verifier, et ne jamais modifier au hasard. Elle reste la bonne, et ce
 paragraphe existe pour que personne ne rouvre la question sur la foi d'un
 chiffre qui etait faux.
+
+---
+
+## RELECTURE DE MES PROPRES CORRECTIONS
+
+Le lot etant clos cote defauts, j'ai relu mon diff complet en cherchant ce que
+j'avais pu casser. Trois trouvailles, dont **une vraie regression de ma main**.
+
+### A. J'avais fait tomber une digue (corrige)
+
+Mon premier jet de **#37** ajoutait, dans le bloc d'oubli du profil :
+
+```js
+setWelt(null); weltRef.current = null;   // par symetrie apparente
+```
+
+par symetrie avec les trois autres endroits de `AuthGate.jsx` qui oublient le
+monde. **C'etait faux deux fois.**
+
+**① Inutile.** `gemerkteWelt(roh, email)` (`lib/profil-laden.js`) REFUSE deja un
+choix range sous un autre courriel. Le monde du compte precedent ne pouvait
+donc pas atteindre le suivant : la protection existait une couche plus bas.
+
+**② Nuisible, et dans le mauvais sens.** Sur le chemin ORDINAIRE d'un appareil
+partage — A se deconnecte, B se connecte — `profilFuer.current` porte encore
+l'identifiant de A, donc le bloc part pour la session de B. Or la porte vient
+d'y ranger le choix d'onglet de B (`weltRef.current = merkbareWelt(email, mode)`,
+AVANT l'appel d'auth). Le mettre a `null` detruisait ce choix. Et quand le
+stockage est refuse — **le cas meme pour lequel `weltRef` existe**, c'est ecrit
+l.124 — `weltErinnert` ne peut pas le rattraper.
+
+Mesure, dans le banc :
+
+| | `welt` obtenu | `weltZugang` |
+|---|---|---|
+| choix de la porte garde | `disposition` | **`{ok:false, grund:"kein_dispo"}`** |
+| `weltRef` mis a `null`, stockage refuse | `mitarbeiter` | **`{ok:true}`** |
+
+Un compte sans droit Disposition passait donc de **REFUSE** (decision du 14.10)
+a **admis en silence dans l'autre monde**. Une digue qui tombe — exactement la
+classe de defaut que cette campagne existe pour retirer, et je l'avais
+introduite. Les deux lignes sont retirees, le pourquoi est ecrit dans le
+fichier, et le banc epingle les deux faits pour que personne ne les remette.
+
+### B. La borne du F23 protegeait la lecture, pas l'ecriture (corrige)
+
+Les deux touches comptaient leur pas depuis `idx` BRUT. Sur un `idx` de 5
+devenu hors liste, `PageUp` donnait 4 — que la borne ramenait a la **meme page
+affichee**. La touche avait l'air **morte** jusqu'a ce que l'index revienne
+dans la liste, alors que `PageDown` retombait tout de suite par son
+`Math.min` : deux touches, deux comportements, pour le meme index abime. Pas
+une levee — c'est la borne du F23 qui rendait l'ecart visible. Le pas se compte
+desormais depuis la page MONTREE.
+
+Au passage, le banc S008-2 a rougi sur ce changement : il epinglait les deux
+expressions **mot pour mot**. Il avait raison de rougir, mais ce qu'il doit
+garder est la BORNE, pas une forme d'ecriture — il mesure desormais la
+propriete.
+
+### C. Un nom qui tendait un piege (corrige)
+
+Dans `SignaturPad`, une ligne liait le CONTEXTE rendu par `padMessen` sous le
+nom `gemessen` — alors que le meme objet de retour porte aussi un **booleen**
+nomme `gemessen`. Le prochain lecteur aurait pu ecrire `if (gemessen)` en
+croyant lire le drapeau. Renomme `frisch`.
+
+### Ce que la relecture n'a PAS trouve
+
+- `FrageHost` copie l'entree (`{ ...eintrag, __nr }`). Verifie : les treize
+  bancs qui appellent `frageHostSetzen` installent **leur propre** abonne, donc
+  aucun ne traverse cette copie, et rien ne depend de l'identite de l'objet
+  au-dela de la liste de l'hote.
+- `lib/tutorial/welt.js`, importe par `AuthGate.jsx` pour X9, est un module
+  **sans aucun import** : la coque d'authentification ne s'alourdit pas.
+- `mobbar` : `gezeigt` est toujours un sous-ensemble de `nav` (`nimm` filtre
+  par `imMenue`), y compris par le chemin `MOBBAR_ERKLAERT` — le compte de
+  « Mehr » ne peut donc pas sous-compter.
+- `SitzungsWache` : au montage, `letzte.current` vaut `null`, la lecture dit
+  « on ne sait pas » et c'est bien le compteur qui part (regle ①). Le bouton
+  « Angemeldet bleiben » n'est atteignable que pendant l'avertissement, donc
+  avant expiration : il peut rearmer sans passer par la regle.
 
 ---
 
