@@ -84,7 +84,7 @@ afterEach(() => vi.restoreAllMocks());
  *  dessous : tout avis qui sonne ici parle du disponible, et de lui seul. */
 async function zwoelfStueck({ ausgabe = 8, mindest = 6 } = {}) {
   const art = await materialRepository.inventarSpeichern(
-    { name: "P-KETTE-S43-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
+    { rolle: "material", name: "P-KETTE-S43-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
       bestand: 12, mindest, preis: 148.5 });
   if (ausgabe) {
     await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",

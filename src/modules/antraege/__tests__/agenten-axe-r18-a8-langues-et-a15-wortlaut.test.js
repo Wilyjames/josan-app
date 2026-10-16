@@ -224,6 +224,42 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // inscrite après paiement n'est plus une dette, c'est une place libre où un
   // motif neuf se rangerait demain sans faire rougir personne. Les cinq
   // dernières dettes de `timeline.js` sont maintenant traduites elles aussi.
+  // 16.10.2026 · BUGS-947 / L12 (JOSAN-V2-R20) — TROIS DETTES NEES LE MATIN,
+  // PAYEES LE MEME JOUR, ET LEURS TROIS PLACES FERMEES AVEC ELLES.
+  //
+  // R20 a mesure que `tauschKollegeAntwortZuruecknehmen` ne gardait QUE le cas
+  // `genehmigt` : une reponse de collegue se reprenait sur un Antrag ENTFALLEN
+  // (la Schicht n'existe plus), sur un Antrag a la CORBEILLE, et apres un REFUS
+  // de l'Einsatzleitung — trois reprises qui reecrivaient `kollegeAntwort` sur
+  // une piece que plus personne n'attendait. Les trois refus sont VISIBLES par
+  // le collegue (`toast(tt(e.message))`), ils entraient donc dans le champ de
+  // ce garde, et L12 les a declares ici le matin du 16.10 par le mecanisme que
+  // ce banc a lui-meme etabli le 03.09 :
+  //
+  //   « Der Antrag ist entfallen — die Antwort lasst sich nicht mehr zurucknehmen »
+  //   « Der Antrag ist geloscht — die Antwort lasst sich nicht mehr zurucknehmen »
+  //   « Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurucknehmen »
+  //
+  // LEURS CINQ TRADUCTIONS SONT POSEES dans `src/i18n.auto.js` (hors du
+  // perimetre de L12 : rendues a la coordination avec les six clefs du lot,
+  // posees le 16.10 avec les douze de L02). Les trois QUITTENT donc la liste
+  // LE JOUR MEME, exactement comme la dette de la decision 37 l'a fait le
+  // 06.09 ci-dessus : « une dette qui reste inscrite apres paiement n'est plus
+  // une dette, c'est une place libre ou un motif neuf se rangerait demain sans
+  // faire rougir personne. »
+  //
+  // ET LA LISTE TOMBE A ZERO, CE QUI REND CE GARDE MAXIMAL. Ce n'est pas une
+  // mise a vide qui desarme : c'est l'inverse. Il n'existe plus AUCUNE place
+  // exemptee, donc la clause du dessous exige desormais que les
+  // CINQUANTE-CINQ motifs du magasin soient traduits dans les cinq langues,
+  // et `ohne.sort()` doit rendre la liste VIDE. Un motif neuf non declare
+  // — ou une traduction effacee par une pose concurrente — fait rougir ce
+  // banc sur-le-champ, sans nulle part ou se cacher.
+  //
+  // Le quatrieme refus de la meme campagne (S091-7, la coupe heritee qui se
+  // defait) n'y a jamais figure : il emploie « kein Vorschuss », le mot que
+  // `vorschussAbzugFehler` porte deja, deja traduit. Une dette qu'on peut ne
+  // pas contracter ne se declare pas.
   const OHNE_UEBERSETZUNG = [];
 
   it("LA LOI DU REFUS EN SIX LANGUES : tous les motifs du magasin sont traduits", () => {

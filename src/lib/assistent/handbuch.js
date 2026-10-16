@@ -61,6 +61,14 @@ export function handbuchName(stamm) {
  *  l'app d'aujourd'hui. Chaque citation porte donc sa date, et la réponse
  *  porte sa réserve. L'assistant ne cache pas l'âge de ce qu'il cite.
  */
+/** Un jour ISO mis à la forme allemande (« 2026-08-09 » → « 09.08.2026 »).
+ *  Ce qui n'est pas un jour ISO ressort tel quel : on ne devine pas une date.
+ *  (BUGS-947/S037-2) */
+export const tagDeutsch = (tag) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag == null ? "" : tag).trim());
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : (tag || null);
+};
+
 export function handbuchStand(stamm) {
   const h = HANDBUECHER.find((x) => x.h === stamm);
   return (h && h.stand) || null;
@@ -240,10 +248,14 @@ export function handbuchSaetze(treffer, frage) {
       ? "Dazu steht etwas in einem Handbuch des Hauses."
       : `Dazu steht etwas in ${t.length} Abschnitten der Handbücher.`,
   }];
-  const stände = new Set();
+  //  BUGS-947/S037-2 — UNE DATE ALLEMANDE DANS UNE PHRASE ALLEMANDE. La date
+  //  du manuel était posée telle qu'elle est écrite dans la table, en ISO :
+  //  « Dieses Handbuch ist vom 2026-08-09 ». Le tri, lui, A BESOIN de l'ISO
+  //  (il est chronologique) : on trie d'abord, on met en forme ensuite.
+  const staende = new Set();
   for (const x of t) {
-    const stand = handbuchStand(x.handbuch);
-    if (stand) stände.add(stand);
+    const stand = tagDeutsch(handbuchStand(x.handbuch));
+    if (stand) staende.add(handbuchStand(x.handbuch));
     s.push({
       text: `${x.name}, Abschnitt „${x.titel}“${stand ? ` (Stand ${stand})` : ""}.`,
       quelle: `Handbuch ${x.handbuch}${x.anker ? "#" + x.anker : ""}`,
@@ -256,7 +268,7 @@ export function handbuchSaetze(treffer, frage) {
   // LA RÉSERVE QUI COMPTE LE PLUS AUJOURD'HUI. Les manuels sont plus vieux
   // que l'application. Une citation qui tairait cela ferait passer une
   // ancienne marche à suivre pour la bonne.
-  const liste = [...stände].sort();
+  const liste = [...staende].sort().map(tagDeutsch);
   if (liste.length) {
     s.push({
       grenze: true,

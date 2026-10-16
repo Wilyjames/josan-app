@@ -13,7 +13,6 @@
 //  Fonctions PURES et testées. Le déclenchement du download est séparé
 //  (csvDownload) pour rester testable sans DOM.
 // ============================================================
-
 const two = (n) => String(n).padStart(2, "0");
 
 // 03.09.2026, agents (rejeu du refus R01) — UN BELEGDATUM ALLEMAND PARTAIT
@@ -36,17 +35,87 @@ const two = (n) => String(n).padStart(2, "0");
 // (JJ/MM contre MM/JJ avec des barres) resterait un choix à trancher, pas une
 // réparation.
 const DE_DATUM = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
+const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-/** Date ISO/Date/JJ.MM.AAAA → JJMMAAAA (format DATEV). Vide si invalide. */
+// ============================================================
+//  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UN JOUR NU
+//  ENTRAIT COMME MINUIT UTC ET ÉTAIT RELU AVEC DES ACCESSEURS LOCAUX.
+//
+//  LA MESURE QUI L'A SORTI. En jouant le banc F08 sous quatre fuseaux :
+//      datevDatum("2026-01-01")   sous UTC et Europe/Berlin → 01012026 (juste)
+//      datevDatum("2026-01-01")   sous America/New_York     → 31122025
+//  `new Date("2026-01-01")` est minuit **UTC** ; `getDate/getMonth/
+//  getFullYear` sont **locaux**. À l'ouest de Greenwich l'instant est encore
+//  la veille, et c'est tout le Buchungsstapel qui recule d'un jour : le
+//  WJ-Beginn, les Datum-vom/bis de l'en-tête, et CHAQUE Belegdatum. De
+//  l'argent rangé dans le mauvais mois, en silence — la faute même que le
+//  02.09 avait réparée pour la date allemande, restée ouverte pour l'ISO.
+//
+//  LA RÈGLE, ET POURQUOI ELLE N'EST PAS « ENVELOPPER DANS `berlinTag` ».
+//  Mesuré avant d'écrire, sous quatre fuseaux : `berlinTag` est juste pour un
+//  INSTANT, et FAUX pour une `Date` bâtie depuis des parties de calendrier
+//  locales — sous Asia/Tokyo, `new Date(2026,0,1)` y devient le 31.12.2025.
+//  Envelopper toute la fonction aurait donc cassé deux chemins qui marchent.
+//  On sépare ce qui est de nature différente, au lieu d'uniformiser :
+//
+//   ① UNE CHAÎNE QUI NOMME UN JOUR est lue EN PARTIES, sans jamais passer par
+//      `new Date` : l'allemande (déjà reconnue) et désormais l'ISO nue. Ni
+//      fuseau, ni instant, donc aucun écart possible — pas même sous Tokyo.
+//      C'EST LA RÉPARATION : le jour nu ne DEVIENT plus un instant, ce qui
+//      vaut mieux que de corriger après coup un instant qu'on n'aurait pas dû
+//      fabriquer. Et c'est la forme que la maison écrit vraiment : la porte
+//      des coûts range `datum: k.datum || isoDay(new Date())`, un JOUR.
+//   ② UN HORODATAGE COMPLET et une `Date` VIENNENT DE L'APPELANT, et leur jour
+//      reste celui qu'il a écrit — inchangé.
+//      Trois bancs indépendants fixent `datevDatum(new Date(j,m,t))` au jour
+//      `t` — `agenten-r01` l.111, `lib/export/__tests__/datev.test.js` l.10,
+//      `agenten-nachspiel-…-datev` l.191. Ce n'est donc pas un hasard mais le
+//      CONTRAT de la maison : une `Date` bâtie depuis des parties dit le jour
+//      de ces parties. Le dater à Berlin le casserait à l'est de Berlin, pour
+//      réparer un cas que personne ne produit. Laissé tel quel, et dit.
+//
+//  CE QUE JE N'AI PAS FAIT, ET POURQUOI — j'avais d'abord daté AUSSI les
+//  horodatages complets à Berlin, de ma propre initiative. Mesuré : cela rend
+//  rouge `modules/lohn/__tests__/agenten-widerlegt-r01-r03` sous Asia/Tokyo,
+//  un banc qui n'est pas de mon périmètre et qui épingle justement un défaut
+//  de `revDate` (« 10.08.2026 » lu comme un 8 octobre) en autorisant DEUX
+//  valeurs selon le moteur. Or l'horodatage qui arrive là est déjà faux avant
+//  moi : le dater à Berlin ne ferait que rebaptiser un mauvais instant. Le
+//  défaut mesuré, lui, ne porte que sur le JOUR NU. Je ne l'élargis donc pas
+//  à deux heures du gel, et je le nomme au rapport pour le chantier d'après —
+//  celui qui audite déjà les 104 `revDate`.
+//
+//  Ce que cela ne fait pas : deviner une forme de plus. Une date ambiguë
+//  (JJ/MM contre MM/JJ avec des barres) reste un choix à trancher. Et le jour
+//  d'une `Date` ou d'un horodatage reste dépendant du fuseau du lecteur —
+//  noté au rapport L14 comme la part que je ne tranche pas seul, puisque la
+//  trancher veut dire toucher des bancs hors de mon périmètre.
+// ============================================================
+
+/** Un jour écrit en PARTIES → JJMMAAAA, ou "" s'il est hors calendrier.
+ *  Le contrôle se fait en UTC, où aucun jour ne dure 23 ni 25 heures : seule
+ *  la date est en jeu, et `Date` ne peut pas rouler sur le mois suivant sans
+ *  qu'on le voie (32.01.2026 et 2026-02-30 sont refusés, pas déplacés). */
+function tagAusTeilen(jahr, monat, tag) {
+  const d = new Date(Date.UTC(jahr, monat - 1, tag));
+  if (Number.isNaN(d.getTime()) || d.getUTCFullYear() !== jahr
+    || d.getUTCMonth() !== monat - 1 || d.getUTCDate() !== tag) return "";
+  return two(tag) + two(monat) + jahr;
+}
+
+/** Jour (ISO nu ou JJ.MM.AAAA), instant horodaté, ou `Date` → JJMMAAAA, le
+ *  format DATEV. Vide si illisible. Voir les deux cas ci-dessus. */
 export function datevDatum(d) {
-  const de = typeof d === "string" ? DE_DATUM.exec(d.trim()) : null;
-  const dt = d instanceof Date ? d
-    : de ? new Date(+de[3], +de[2] - 1, +de[1])
-      : (d ? new Date(d) : null);
+  const s = typeof d === "string" ? d.trim() : "";
+  // ① Un JOUR écrit, lu en parties. Aucun fuseau n'entre ici.
+  const de = DE_DATUM.exec(s);
+  if (de) return tagAusTeilen(+de[3], +de[2], +de[1]);
+  const iso = ISO_TAG.exec(s);
+  if (iso) return tagAusTeilen(+iso[1], +iso[2], +iso[3]);
+  // ② Un horodatage, une `Date`, toute autre valeur : le jour que l'appelant
+  //    a écrit. Inchangé — voir « CE QUE JE N'AI PAS FAIT » ci-dessus.
+  const dt = d instanceof Date ? d : (d ? new Date(d) : null);
   if (!dt || Number.isNaN(dt.getTime())) return "";
-  // Une date allemande hors calendrier (32.01.2026) roule sur le mois suivant
-  // chez `Date` : on refuse, plutôt que de rendre un AUTRE jour.
-  if (de && (dt.getDate() !== +de[1] || dt.getMonth() !== +de[2] - 1)) return "";
   return two(dt.getDate()) + two(dt.getMonth() + 1) + dt.getFullYear();
 }
 
@@ -61,9 +130,21 @@ export function datevDatum8(d) {
 /** Longueur des comptes généraux (Sachkonten) — 4 chez DATEV. */
 const SACHKONTENLAENGE = "4";
 
-/** Nombre → montant DATEV (2 décimales, virgule, sans séparateur de milliers). */
+/** Nombre → montant DATEV (2 décimales, virgule, sans séparateur de milliers).
+ *
+ *  S063-5 (BUGS-947) — UN DEMI-CENTIME TOMBAIT DU MAUVAIS CÔTÉ.
+ *  `1.005 * 100` ne vaut pas 100,5 en virgule flottante mais 100,49999999999999 :
+ *  `Math.round` rendait donc 100, et le montant sortait « 1,00 » au lieu de
+ *  « 1,01 ». Ce n'est pas un centime perdu dans l'abstrait — c'est une ligne du
+ *  Buchungsstapel qui ne tombe pas juste au grand livre, et un écart d'un
+ *  centime se cherche des heures.
+ *  On ramène la valeur sur le centime AVANT d'arrondir, par un epsilon
+ *  proportionnel : la correction ne touche que les montants qui tombent
+ *  exactement sur un demi-centime, et aucun autre. */
 export function datevBetrag(x) {
-  const n = Math.round((+x || 0) * 100) / 100;
+  const v = +x || 0;
+  const cents = v * 100;
+  const n = Math.round(cents + (cents >= 0 ? 1 : -1) * Math.abs(cents) * Number.EPSILON) / 100;
   return n.toFixed(2).replace(".", ",");
 }
 
@@ -100,11 +181,18 @@ export function datevLohnCsv(rows, { von = "", bis = "" } = {}) {
 // En-tête EXTF minimal (les champs non renseignés restent vides — DATEV les
 // tolère). Berater/Mandant/WJ-Beginn passés en meta ; sinon vides.
 export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", bis = "", bezeichnung = "Buchungsstapel" } = {}) {
-  const heute = datevDatum(new Date());
+  // F08 (BUGS-947) — L'« ERZEUGT-AM » DE L'EN-TETE PARTAIT EN JJMMAAAA.
+  // Le champ 6 (index 5) de l'en-tête technique EXTF est un horodatage
+  // AAAAMMJJHHMMSSFFF (17 chiffres), pas une date d'ecriture. Q51 a remis les
+  // AUTRES dates de l'en-tête en AAAAMMJJ et a oublie celle-ci : elle sortait
+  // en « JJMMAAAA » + « 000000 », soit 14 chiffres dont les quatre premiers
+  // lus par l'import comme une annee (03092026000000 -> annee 0309).
+  const jetzt = new Date();
   // 31 champs de l'en-tête technique EXTF v700 (ordre officiel, essentiels remplis).
   const f = new Array(31).fill("");
   f[0] = "EXTF"; f[1] = "700"; f[2] = "21"; f[3] = "Buchungsstapel"; f[4] = "7";
-  f[5] = heute + "000000"; // Erzeugt-am (approx, sans horodatage précis)
+  f[5] = datevDatum8(jetzt) + two(jetzt.getHours()) + two(jetzt.getMinutes())
+    + two(jetzt.getSeconds()) + String(jetzt.getMilliseconds()).padStart(3, "0"); // Erzeugt-am AAAAMMJJHHMMSSFFF
   // Q51 (02.09.2026, agents ; tranché par Wilfrid : « bug franc, réparer comme
   // la recommandation ») — L'EN-TÊTE PORTAIT DEUX DATES VOISINES DANS DEUX
   // FORMATS, ET LA CASE DE LA SACHKONTENLÄNGE PORTAIT UNE DATE. Dans l'ordre
@@ -141,9 +229,21 @@ export function datevBuchungenCsv(saetze, meta = {}) {
   // message. La fonction basse (`datevBetrag(-500)` → « -500,00 ») était juste ;
   // c'est ici, à la porte, que le sens se perdait. Le montant reste positif —
   // DATEV le veut ainsi — et c'est le Soll/Haben-Kennzeichen qui le porte.
+  // S063-6 (BUGS-947) — UN MONTANT NÉGATIF RENDAIT « H » QUEL QUE SOIT LE SENS
+  //  DEMANDÉ. La règle de Q50 est qu'un montant négatif INVERSE le sens (une
+  //  note de crédit sur une facture de vente sort en H) ; le code l'écrivait
+  //  « négatif ⇒ H », ce qui est la même chose tant que l'appelant demande S —
+  //  et c'est le cas des quatre mappeurs. Mais `{ betrag: -100, sollHaben: "H" }`
+  //  sortait « H 100,00 » au lieu de « S 100,00 » : l'écriture partait du mauvais
+  //  côté du grand livre. On INVERSE le sens demandé, au lieu de l'écraser.
+  const sinn = (s) => {
+    const sh = s.sollHaben === "H" ? "H" : "S";
+    if ((+s.betrag || 0) >= 0) return sh;
+    return sh === "H" ? "S" : "H";
+  };
   const zeilen = (saetze || []).map((s) => [
     datevBetrag(Math.abs(s.betrag || 0)),
-    T((+s.betrag || 0) < 0 ? "H" : (s.sollHaben === "H" ? "H" : "S")),
+    T(sinn(s)),
     T(s.wkz || "EUR"),
     s.konto || "",
     s.gegenkonto || "",
@@ -209,7 +309,12 @@ export function manuelleRechnungenZuBuchungen(rows, usedNr) {
   const clean = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
   return (rows || [])
     .filter((r) => r && +r.betrag)
-    .filter((r) => { const n = clean(r.nr || r.anr); return !(n && bekannt.has(n)); })
+    // S063-4 (BUGS-947) : `clean(r.nr || r.anr)` ne regardait QUE `nr` dès que
+    //  `nr` etait rempli. Une saisie manuelle portant un `nr` libre (« M-1 ») et
+    //  un `anr` DEJA au registre passait la garde : la meme recette sortait
+    //  deux fois dans le Buchungsstapel, et le CA remis au Steuerberater etait
+    //  double sur cette ligne. Les DEUX numeros sont confrontes au registre.
+    .filter((r) => !([r.nr, r.anr].map(clean).some((n) => n && bekannt.has(n))))
     .map((r) => ({
       betrag: +r.betrag || 0,
       sollHaben: "S",

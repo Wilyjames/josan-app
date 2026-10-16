@@ -176,7 +176,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // porte, sinon une ligne lue dans l'entrée elle-même.
   const ficheVonEintrag = (e) => {
     const ids = (e && e.herkunft && e.herkunft.quelleIds) || [];
-    const zeile = dz.alle.find((d) => ids.includes(d.id));
+    // 16.10.2026 · BUGS-947, famille S103-7 — par `alleSichtbar`, jamais par
+    // la liste brute : une fiche est la piece ENTIERE, et ce regard ouvrait
+    // celle d'une Lohnabrechnung ou d'une Krankmeldung a qui n'y a pas droit.
+    const zeile = dz.alleSichtbar.find((d) => ids.includes(d.id));
     details(zeile || { id: ids[0] || e.wurzel, name: e.name, kategorie: e.kategorie,
       datum: e.anzeige ? e.anzeige.datum : null, bezug: e.anzeige ? e.anzeige.bezug : "",
       dateiId: Array.isArray(e.dateien) && e.dateien[0] ? e.dateien[0].dateiId : null });
@@ -221,7 +224,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     return () => clearTimeout(t);
   }, [zielWartet]);
   if (zielWartet && !dz.laedt) {
-    const zeile = dz.alle.find((d) => empreinte(String(d.id)) === zielWartet);
+    // 16.10.2026 · BUGS-947, famille S103-7 — MEME GARDE ICI, et elle compte
+    // double : ce chemin rouvre une fiche depuis L'ADRESSE (clause 407), donc
+    // depuis un lien qu'un collegue a pu transmettre. Sans le voile, le lien
+    // d'une piece de paie ouvrait cette piece a n'importe quel profil.
+    const zeile = dz.alleSichtbar.find((d) => empreinte(String(d.id)) === zielWartet);
     if (zeile) { setZielWartet(null); setAnsicht({ dok: zeile, datei: null }); }
     else if (zielAbgelaufen === zielWartet) { setZielWartet(null); setZielFehltNr((n) => n + 1); }
   }
@@ -238,11 +245,18 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       titel: tt("Aus dem Datencenter entfernen?"), text: d && d.name,
       details: tt("Die Originaldatei und alle Daten der App bleiben unverändert."),
     })) return;
-    await dz.dokumentSetzen(d.id, { geloescht: true }, akteur);
+    // 16.10.2026 · BUGS-947 S102-6 — LE REFUS MUET, TROIS FOIS.
+    // `dokumentSetzen` rend `null` quand la matrice refuse le profil, et
+    // jette quand le magasin tombe. Les trois gestes de la couche document
+    // ignoraient les deux : le toast de succes partait quand MEME, et la
+    // chute devenait une promesse non tenue sans un mot dans la console.
+    // Le voisin `standSetzen` fait deja le geste honnete — c'est le meme,
+    // avec les memes deux clefs deja traduites dans les cinq langues.
+    if (!await schichtSetzen(d.id, { geloescht: true })) return;
     toast && toast(tt("Aus dem Datencenter entfernt — Daten der App unverändert."));
   };
   const wiederherstellen = async (d) => {
-    await dz.dokumentSetzen(d.id, { geloescht: false }, akteur);
+    if (!await schichtSetzen(d.id, { geloescht: false })) return;   // S102-6
     toast && toast(tt("Wiederhergestellt"));
   };
   // ------------------------------------------------------------
@@ -341,8 +355,28 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
     }
   };
+  // S102-6 : l'ecriture de la couche document, DITE. Rend true quand elle a
+  // vraiment eu lieu ; sur refus ou sur chute, repeint l'ecran sur l'etat REEL
+  // et nomme le motif. Meme forme que `standSetzen` juste au-dessus.
+  const schichtSetzen = async (id, patch) => {
+    try {
+      const r = await dz.dokumentSetzen(id, patch, akteur);
+      if (!r) {
+        dz.refresh();
+        toast && toast(`${tt("Speichern fehlgeschlagen")} — ${tt("Keine Berechtigung")}`, "warn");
+        return false;
+      }
+      return true;
+    } catch (e) {
+      dz.refresh();
+      toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
+      return false;
+    }
+  };
   const bearbeitenSpeichern = async () => {
-    await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie }, akteur);
+    // S102-6 : le refus garde la boite OUVERTE — fermer sur un refus ferait
+    // croire que le nom est change.
+    if (!await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
     setBearbeiten(null);
     toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   };
@@ -559,11 +593,16 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           {!dz.laedt && !zeilen.length &&
             <div className="empty vw-leer">
               <span className="empty-ic">🗄</span>
-              {!dz.alle.length ? tt("Noch keine Dokumente vorhanden.")
+              {/* 16.10.2026 · BUGS-947, famille S103-7 — le COMPTE aussi passe
+                  par le voile. « Ganzes Haus » ouvre `nurSichtbareKategorien`
+                  (n°468) : annoncer `alle.length` promettait des pieces de
+                  paie et de sante que le clic ne rendait pas, et ce seul
+                  chiffre disait deja qu'elles existent. */}
+              {!dz.alleSichtbar.length ? tt("Noch keine Dokumente vorhanden.")
                 : !dz.meine.length ? (
                   <>{tt("In deinem Bereich liegt nichts.")}{" "}
                     <button className="btn-ghost sm" onClick={() => dz.setNurMeine(false)}>
-                      🗄 {tt("Ganzes Haus zeigen")} ({dz.alle.length})</button></>
+                      🗄 {tt("Ganzes Haus zeigen")} ({dz.alleSichtbar.length})</button></>
                 ) : tt("Kein Dokument passt zur Suche.")}</div>}
 
           {/* 04.09.2026 (ronde responsive) — SEPT COLONNES NE TIENNENT PAS
@@ -600,7 +639,15 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td data-l={tt("Von")}>{d.wer || "—"}</td>
                     <td className="no-print" data-l={tt("Stand")}>
+                      {/* 16.10.2026 · BUGS-947 S102-7 — LA CORBEILLE AVAIT
+                          ENCORE SON MENU. Les lignes du Papierkorb portent le
+                          MEME balisage que les lignes vivantes : on pouvait y
+                          changer le Stand d'une piece RETIREE du centre. Rien
+                          de grave n'etait ecrit (la couche de suivi seule),
+                          mais un controle pose sur une piece absente est un
+                          controle qui ne veut rien dire. */}
                       <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
+                        disabled={!!dz.papierkorb}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
@@ -696,7 +743,14 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           montrer un stand périmé après une écriture d'un collègue. */}
       {pruefen &&
         <DokumentPruefDialog
-          dok={dz.sichtbar.find((x) => x.id === pruefen.id) || pruefen}
+          /* 16.10.2026 · BUGS-947 S102-8 — `dz.sichtbar` est filtre par la
+             sous-chaine du champ de recherche. Une piece trouvee par le
+             TEXTE seul (WORTLAUT 455 : `zeilen` part de `sichtbarOhneSuche`)
+             n'y est pas, et la boite retombait sur l'instantane `pruefen`,
+             fige au moment du clic : la note et le Stand changes juste avant
+             n'y paraissaient pas. `dz.meine` est la liste du DROIT, sans le
+             filtre de recherche — le voile de n°468 y tient (hooks.js). */
+          dok={dz.meine.find((x) => x.id === pruefen.id) || pruefen}
           akteur={akteur}
           onStand={(id, st, wer, notiz) => dz.bearbStatusSetzen(id, st, wer, notiz)}
           onAnfordern={(d, wer, notiz) => dz.unterlageAnfordern(d, wer, notiz)}

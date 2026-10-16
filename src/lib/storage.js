@@ -431,7 +431,14 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
       if(istSitzungTot(e))sitzungTotMelden();
       versionen.delete(key);   // version inconnue → pas de CAS au prochain write
-      if(MEM[key]!=null)return MEM[key];
+      // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
+      // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
+      // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant
+      // qui modifie ce qu'il a lu — et la maison le fait, `{...m, audit: []}`
+      // mis a part — changeait le magasin en memoire sans jamais ecrire, donc
+      // sans version, sans file d'attente et sans trace. Et il ne passait pas
+      // non plus par `withFallback`.
+      if(MEM[key]!=null)return withFallback(repliKopie(MEM[key]),fb);
       return spiegelLesen(key,fb);}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return MEM[key]??repliKopie(fb);}}
 // ============================================================
@@ -1161,9 +1168,22 @@ export async function ausstandWiederherstellen(key,akteur){
   return{ok:true,key};
 }
 
-function ausstandErledigt(key){
+/** Retire l'entree de la file.
+ *
+ *  S085-4 — LE REJEU EFFACAIT UNE SAISIE PLUS RECENTE. Entre le moment ou le
+ *  rejeu prend `o[key].json` et le moment ou il revient du reseau, l'ecran
+ *  peut avoir garE une valeur NEUVE sous la meme clef (`sSet` hors ligne,
+ *  `schreibungVormerken`). L'effacement sans condition emportait cette
+ *  nouvelle valeur : elle n'etait jamais envoyee, et rien ne le disait.
+ *
+ *  `gesendetJson` — ce qui a REELLEMENT ete envoye — rend l'effacement
+ *  conditionnel : l'entree ne part que si elle porte encore la meme valeur.
+ *  Sans argument, le comportement d'avant (pour les appelants qui retirent une
+ *  entree quelle qu'elle soit). */
+function ausstandErledigt(key,gesendetJson=undefined){
   const o=ausstandLesen();
   if(!o[key])return;
+  if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
   const n={...o};delete n[key];
   ausstandSchreiben(n);
 }
@@ -1340,6 +1360,9 @@ async function ausstandSendenIntern(){
       // n°460 ① — le rejeu passe par la MÊME file que `sSet` : sans elle, une
       // saisie de l'écran et le renvoi de la file partaient ensemble sur la
       // même clé, avec la même version, et l'une des deux se faisait refuser.
+      // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
+      // cela — et pas une saisie arrivee entre-temps.
+      const gesendetJson=o[key].json;
       const r=await seriellSchreiben(key,async()=>await window.storage.set(key,o[key].json,o[key].erw));
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
@@ -1351,7 +1374,7 @@ async function ausstandSendenIntern(){
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
                                // SUIVANTE ne se serait plus dite (trouvé au banc).
-      ausstandErledigt(key);
+      ausstandErledigt(key,gesendetJson);
       gesendet++;
     }catch(e){
       // n°339 — marteler une session morte ne renvoie rien : chaque clé

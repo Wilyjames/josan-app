@@ -237,7 +237,14 @@ describe("NACHSPIEL DATEV ①② · la journée de bureau, saisie et validée pa
     const nt = readFileSync("src/modules/lohn/components/NachweisTab.jsx", "utf8");
 
     // ① la porte de l'écran Lohn — la carte va DROIT à berechneLohnMonat.
-    const debut = lb.indexOf("const kategorienJeMa");
+    //
+    // BUGS-947 / L12 (S165-3) : cette porte s'appelle desormais
+    // `kategorienJeMaFuer(monat)` — elle construit la carte pour un mois
+    // QUELCONQUE, parce que le brut du mois PRECEDENT se calculait sans elle
+    // (le Vormonat paraissait trop bas, et l'ecart annoncait un faux saut).
+    // Ce qui est mesure ici ne change pas d'un iota : la porte du Lohn passe
+    // par `kategorienAusDaten` et n'a AUCUNE source `buero`.
+    const debut = lb.indexOf("const kategorienJeMaFuer = useCallback(");
     const carteLohn = lb.slice(debut, lb.indexOf("berechneLohnMonat({", debut));
     expect(carteLohn).toContain("kategorienAusDaten(");
     expect(carteLohn, "la porte du Lohn n'a pas de source Büro").not.toContain("buero");

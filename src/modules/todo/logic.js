@@ -239,11 +239,77 @@ export function fristAusEreignis(datum, versatzTage, now = new Date()) {
 // les anomalies sans reference de cette famille. Comme l idempotence de
 // vorschlagUebernehmen s appuie sur cette clef, le premier beleg repris
 // fermait la porte a tous ses successeurs, pour toujours.
-// A defaut de reference on prend donc le RANG dans le lot : ce n est pas une
-// identite, mais c est le seul discriminant disponible pour une anomalie qui
-// n en porte aucune — et une clef par anomalie vaut mieux qu une clef pour
-// toutes. Le « # » la marque comme un repli, jamais confondable avec un id.
-const vorschlagKeyFuer = (praefix, ref, rang) => praefix + (clean(ref) || "#" + rang);
+// A defaut de reference on prenait le RANG dans le lot : une clef par anomalie
+// valait mieux qu une clef pour toutes. Le « # » la marque comme un repli,
+// jamais confondable avec un id.
+//
+// ------------------------------------------------------------
+//  BUGS-947 S194-7 — LE RANG N EST PAS UNE IDENTITE, ET IL BOUGE.
+//
+//  Le commentaire ci-dessus le reconnaissait deja (« ce n est pas une
+//  identite ») ; voici ce que ca coute. Le rang est la POSITION dans le lot
+//  d anomalies, et ce lot est recalcule a chaque radar : des que l anomalie
+//  qui precede est resolue, toutes celles qui la suivent reculent d un cran.
+//  Une anomalie reprise sous « auto:beleg:#3 » revient donc le lendemain sous
+//  « auto:beleg:#2 », l idempotence de `vorschlagUebernehmen` ne la reconnait
+//  pas, et la meme tache est proposee une seconde fois. Symetriquement, la
+//  tache reprise au rang 2 bloque une anomalie DIFFERENTE qui vient d y
+//  glisser. Un identifiant qui depend de ce qui l entoure n identifie rien.
+//
+//  Le repli s ancre donc sur le CONTENU de l anomalie : une empreinte
+//  deterministe de ses champs (FNV-1a 32 bits, la mecanique de la maison —
+//  `lib/schichtId.js` l.43, `dokumentation/archiv.js`), clefs triees pour que
+//  l ordre d ecriture de l objet ne compte pas. La meme anomalie rend la meme
+//  clef, quelle que soit sa place dans le lot.
+//
+//  CE QU IL FAUT SAVOIR, DECLARE PLUTOT QUE CACHE :
+//  ① Deux anomalies au contenu IDENTIQUE et sans aucune reference rendent la
+//     meme clef, donc une seule proposition. C est assume : sans reference et
+//     sans un champ qui differe, rien dans les donnees ne les distingue — et
+//     une proposition fusionnee vaut mieux que la meme proposee deux fois,
+//     qui est le defaut mesure ici.
+//  ② Un objet dont AUCUN champ n est renseigne n a pas de contenu a
+//     empreindre : son empreinte serait commune a toutes ses soeurs, soit
+//     exactement le defaut du 02.09. Pour celui-la, et pour lui seul, on
+//     retombe sur le rang.
+//  ③ Les clefs de repli CHANGENT de forme une fois. Une proposition deja
+//     reprise sous « #3 » sera proposee une derniere fois sous sa nouvelle
+//     clef, puis plus jamais. C est le prix d un identifiant qui cesse de
+//     bouger, et il se paie une seule fois.
+// ------------------------------------------------------------
+/** Une empreinte deterministe, sans dependance : FNV-1a 32 bits. Pas de
+ *  `crypto` — ce code tourne aussi dans un banc Node sans WebCrypto. */
+function empreinte(s) {
+  let h = 0x811c9dc5;
+  const t = String(s);
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+/** Le texte STABLE d une valeur : clefs triees, profondeur comprise. Deux
+ *  objets egaux au sens du metier rendent le meme texte, meme ecrits dans un
+ *  autre ordre. */
+function stabilText(v) {
+  if (v == null) return "";
+  if (typeof v === "function") return "";
+  if (Array.isArray(v)) return "[" + v.map(stabilText).join(",") + "]";
+  if (typeof v === "object") {
+    return "{" + Object.keys(v).sort().map((k) => k + ":" + stabilText(v[k])).join(",") + "}";
+  }
+  return String(v);
+}
+/** L empreinte du contenu, ou "" quand il n y a pas de contenu (cas ②). */
+function inhaltsRef(x) {
+  if (!x || typeof x !== "object") return "";
+  const hatInhalt = Object.keys(x).some((k) => {
+    const v = x[k];
+    if (v == null || v === "" || typeof v === "function") return false;
+    if (typeof v === "object") return stabilText(v) !== (Array.isArray(v) ? "[]" : "{}");
+    return true;
+  });
+  return hatInhalt ? empreinte(stabilText(x)) : "";
+}
+const vorschlagKeyFuer = (praefix, ref, x, rang) =>
+  praefix + (clean(ref) || "#" + (inhaltsRef(x) || rang));
 
 /** Dérive les tâches auto (drafts) depuis les anomalies. Chaque draft a une
  *  `vorschlagKey` STABLE (idempotence de l'übernehmen). */
@@ -257,7 +323,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
   for (const [i, x] of [...lnOffen].entries()) {
     const ref = x.key || x.id || x.baustelle || "";
     V.push({
-      vorschlagKey: vorschlagKeyFuer("auto:ln:", ref, i),
+      vorschlagKey: vorschlagKeyFuer("auto:ln:", ref, x, i),
       besitzerRolle: VORSCHLAG_ROLLE.ln,
       titel: `LN zuordnen: ${x.baustelle || "Baustelle"}`,
       beschreibung: "System-Radar: Baustelle dieser Woche ohne Leistungsnachweis.",
@@ -271,7 +337,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
   for (const [i, x] of [...belegeFehlen].entries()) {
     const ref = x.id || x.mitarbeiter || "";
     V.push({
-      vorschlagKey: vorschlagKeyFuer("auto:beleg:", ref, i),
+      vorschlagKey: vorschlagKeyFuer("auto:beleg:", ref, x, i),
       besitzerRolle: VORSCHLAG_ROLLE.beleg,
       titel: `Tankbeleg fehlt${x.mitarbeiter ? ": " + x.mitarbeiter : ""}`,
       beschreibung: "Genehmigte Kraftstoff-Anfrage ohne hochgeladenen Beleg — nachfassen.",
@@ -285,7 +351,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
     const ref = x.refId || x.id || x.maName || "";
     const ex = !!x.abgelaufen;
     V.push({
-      vorschlagKey: vorschlagKeyFuer("auto:dok:", ref, i),
+      vorschlagKey: vorschlagKeyFuer("auto:dok:", ref, x, i),
       besitzerRolle: VORSCHLAG_ROLLE.dok,
       titel: `${ex ? "Dokument abgelaufen" : "Dokument läuft ab"}${x.maName ? ": " + x.maName : ""}`,
       beschreibung: `${x.typ || "Voraussetzungs-Dokument"} ${ex ? "ist abgelaufen — Mitarbeiter nicht planbar." : `läuft in ${x.tage ?? "?"} Tagen ab.`} Verlängerung anfordern.`,
@@ -301,7 +367,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
   for (const [i, x] of [...rechnungOffen].entries()) {
     const ref = x.key || x.baustelle || "";
     V.push({
-      vorschlagKey: vorschlagKeyFuer("auto:re:", ref, i),
+      vorschlagKey: vorschlagKeyFuer("auto:re:", ref, x, i),
       besitzerRolle: "lnb",
       titel: `Rechnung fehlt: ${x.baustelle || "Baustelle"}`,
       beschreibung: "System-Radar: Baustelle dieser Woche ohne zugeordnete Rechnung.",
@@ -314,7 +380,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
   for (const [i, x] of [...anfrageOffen].entries()) {
     const ref = x.id || x.mitarbeiter || "";
     V.push({
-      vorschlagKey: vorschlagKeyFuer("auto:anfrage:", ref, i),
+      vorschlagKey: vorschlagKeyFuer("auto:anfrage:", ref, x, i),
       besitzerRolle: "kraftstoff",
       titel: `Kraftstoff-Anfrage unbearbeitet${x.mitarbeiter ? ": " + x.mitarbeiter : ""}`,
       beschreibung: "Eine eingereichte Kraftstoff-Anfrage wartet auf Bearbeitung.",
@@ -327,7 +393,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
   for (const [i, x] of [...kostenAnomalie].entries()) {
     const ref = x.id || x.ref || "";
     V.push({
-      vorschlagKey: vorschlagKeyFuer("auto:kosten:", ref, i),
+      vorschlagKey: vorschlagKeyFuer("auto:kosten:", ref, x, i),
       besitzerRolle: "statistiker",
       titel: x.titel || "Kosten-Anomalie prüfen",
       beschreibung: x.beschreibung || "Auffällige Abweichung bei den Kosten — bitte prüfen.",

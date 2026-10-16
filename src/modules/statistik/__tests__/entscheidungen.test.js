@@ -25,6 +25,26 @@ const VORSCHLAG = (o = {}) => ({
   bereich: "kraftstoff", potenzialKosten: 1150, frist: "2026-09-01", ...o,
 });
 
+/** BUGS-947 · S191-2 — UNE PROPOSITION MENÉE JUSQU'À « UMGESETZT », PAR LES
+ *  VRAIES PORTES.
+ *
+ *  Ces cas mesuraient l'effet d'une carte restée « Vorgeschlagen » : un
+ *  raccourci de banc, qui gardait pourtant le DÉFAUT (on chiffrait le
+ *  résultat d'une mesure que personne n'avait décidée, et la carte sortait
+ *  du cycle par le haut). Le §K que ce fichier cite en tête dit que la
+ *  Wirkung est MESURÉE, pas posée ; la mesurer suppose que la mesure ait eu
+ *  lieu. Ce qu'ils mesuraient vraiment — l'arithmétique du verdict, les deux
+ *  chiffres du détail, le refus d'un champ vide — est inchangé et toujours
+ *  vérifié ici ; seul le chemin passe désormais par le cycle.
+ *  Le refus depuis un statut non mis en œuvre a son propre cas, plus bas. */
+async function umgesetzt(daten, akteur = "St") {
+  const e = await entscheidungRepository.vorschlagen(daten, akteur);
+  await entscheidungRepository.statusSetzen(e.id, "Entschieden", "GF");
+  await entscheidungRepository.statusSetzen(e.id, "In Umsetzung", "EL");
+  await entscheidungRepository.statusSetzen(e.id, "Umgesetzt", "EL");
+  return e;
+}
+
 describe("§J — proposer une décision", () => {
   it("écrit, trace, et prévient le responsable avec le potentiel chiffré", async () => {
     const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "Statistiker");
@@ -64,16 +84,52 @@ describe("§K — le cycle, tracé pas à pas", () => {
     expect(s.entscheidungen[0].verlauf.at(-1).notiz).toContain("anderweitig");
   });
   it("l'exemple du concept : prévu 1 150, obtenu 820 → Wirkung bestätigt", async () => {
-    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    const e = await umgesetzt(VORSCHLAG());
     const fertig = await entscheidungRepository.wirkungErfassen(e.id, 820, "Statistiker", "nach 30 Tagen");
     expect(fertig.status).toBe("Wirkung bestätigt");
     expect(fertig.wirkung.quote).toBe(71.3);
     expect(fertig.erreicht).toBe(820);
   });
   it("un résultat dérisoire dit la vérité : Ohne Wirkung", async () => {
-    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    const e = await umgesetzt(VORSCHLAG());
     const fertig = await entscheidungRepository.wirkungErfassen(e.id, 90, "St");
     expect(fertig.status).toBe("Ohne Wirkung");
+  });
+
+  // BUGS-947 · S191-2 / S191-3 — ET CE QUI N'A PAS EU LIEU NE SE MESURE PAS.
+  it("une proposition non mise en œuvre ne reçoit aucun effet mesuré", async () => {
+    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    await expect(entscheidungRepository.wirkungErfassen(e.id, 820, "St", "banc"))
+      .rejects.toThrow(/umgesetzt/i);
+    const s = await sGet(ENTSCHEIDUNG_KEY, {});
+    expect(s.entscheidungen[0].status, "la carte reste où elle était")
+      .toBe("Vorgeschlagen");
+  });
+
+  it("une proposition REFUSÉE ne devient pas « Wirkung bestätigt »", async () => {
+    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    await entscheidungRepository.statusSetzen(e.id, "Abgelehnt", "GF", "anderweitig gebraucht");
+    await expect(entscheidungRepository.wirkungErfassen(e.id, 820, "St", "banc"))
+      .rejects.toThrow(/umgesetzt/i);
+    const s = await sGet(ENTSCHEIDUNG_KEY, {});
+    expect(s.entscheidungen[0].status).toBe("Abgelehnt");
+  });
+
+  // BUGS-947 · S191-4 — rectifier une mesure demande sa raison.
+  it("rectifier une mesure sans motif est refusé", async () => {
+    const e = await umgesetzt(VORSCHLAG());
+    await entscheidungRepository.wirkungErfassen(e.id, 820, "St", "nach 30 Tagen");
+    await expect(entscheidungRepository.wirkungErfassen(e.id, 400, "St"))
+      .rejects.toThrow(/Grund/);
+    const mit = await entscheidungRepository.wirkungErfassen(e.id, 400, "St", "Zahlendreher");
+    expect(mit.erreicht).toBe(400);
+  });
+
+  // BUGS-947 · S191-2 — les deux chiffres du détail portent aussi leur signe.
+  it("une économie obtenue NÉGATIVE est refusée", async () => {
+    const e = await umgesetzt(VORSCHLAG());
+    await expect(entscheidungRepository.wirkungErfassen(e.id, 900, "St", null,
+      { erreichtKosten: -700 })).rejects.toThrow(/Zahl ≥ 0/);
   });
 });
 
@@ -114,12 +170,12 @@ describe("revue 07.08 — les gardes resserrées", () => {
     await expect(entscheidungRepository.wirkungErfassen(e.id, null, "St")).rejects.toThrow(/keine Messung/);
   });
   it("sans potentiel chiffré, un effet mesuré positif reste un effet", async () => {
-    const e = await entscheidungRepository.vorschlagen(VORSCHLAG({ potenzialKosten: 0 }), "St");
+    const e = await umgesetzt(VORSCHLAG({ potenzialKosten: 0 }));
     const f = await entscheidungRepository.wirkungErfassen(e.id, 500, "St");
     expect(f.status).toBe("Wirkung bestätigt");
   });
   it("économie et recette obtenues restent deux chiffres", async () => {
-    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    const e = await umgesetzt(VORSCHLAG());
     const f = await entscheidungRepository.wirkungErfassen(e.id, 900, "St", null,
       { erreichtKosten: 700, erreichtErloes: 200 });
     expect(f.erreichtKosten).toBe(700);

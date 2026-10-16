@@ -116,6 +116,18 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
     const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
     return j ? j.tag : null;
   });
+  // BUGS-947 S150-1 / S150-3 — L INITIALISATEUR NE PASSE QU UNE FOIS. Si le
+  // plan n est pas encore arrive au premier rendu, `sortiert` est vide, `wahl`
+  // reste null — et il le reste POUR TOUJOURS : le volet montre un selecteur
+  // sans semaine choisie, et aucun chiffre. La selection se pose donc des que
+  // la liste arrive, selon la MEME regle que l initialisateur (la semaine
+  // d aujourd hui, sinon la derniere). C est l ajustement d etat au rendu que
+  // React prevoit pour un etat derive — pas un effet, qui rendrait une fois
+  // pour rien et que la maison interdit par `react-hooks/set-state-in-effect`.
+  if (wahl == null && sortiert.length) {
+    const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
+    if (j) setWahl(j.tag);
+  }
   const week = sortiert.find((w) => w.tag === wahl) || null;
   const liste = useMemo(() => (week ? [week] : []), [week]);
   const { wochen, laedt, fehler, regeln } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL,

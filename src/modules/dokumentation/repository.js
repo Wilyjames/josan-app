@@ -29,6 +29,7 @@ import { DROLE_LABEL } from "../../lib/roles.js";
 import {
   abteilungVon, dokuFehler, periodeSpanne, dokuDateiname,
   imZeitraum, datumVon, einsatzZeilen, empfaengerVon, archivName, postfachVerzeichnis,
+  tagVon,
 } from "./logic.js";
 // 12.09.2026 — LE LIVRE DE BORD (Wortlaut 195, décisions 197 ① à ⑮).
 import { buchZuDokument, neuesBuch, objekt, tabelle as buchTabelle } from "./buch.js";
@@ -102,6 +103,25 @@ function schichtenFlach(store, zusatz = () => ({})) {
 //  passer pour un domaine calme.
 // ------------------------------------------------------------
 const inZeit = (spanne) => (o) => imZeitraum(datumVon(o), spanne);
+
+/** 16.10.2026 · BUGS-947 JOSAN-V2-F14 — UN FAIT QUI DURE N'A PAS DEUX DATES
+ *  DANS LA PERIODE. Les Belegungen et les Verträge etaient retenus par
+ *  `imZeitraum(von) || imZeitraum(bis)` : une occupation qui ENJAMBE toute la
+ *  periode (commencee avant, finie apres — ou pas finie du tout, le cas
+ *  ordinaire d'un homme loge depuis trois mois) n'a NI son `von` NI son `bis`
+ *  dedans, et disparaissait donc du livre pendant qu'elle courait.
+ *  Un intervalle recouvre la periode des lors qu'il ne se termine pas avant
+ *  elle et ne commence pas apres elle. Une borne absente est OUVERTE : pas de
+ *  `bis` = encore en cours, pas de `von` = debut inconnu — on ne tire pas
+ *  d'une date manquante la conclusion que le fait n'existait pas. */
+const ueberlappt = (spanne) => (o) => {
+  const v = tagVon(o && o.von);
+  const b = tagVon(o && o.bis);
+  if (!v && !b) return false;            // aucune date : rien a situer
+  if (v && v > spanne.bis) return false; // commence apres la periode
+  if (b && b < spanne.von) return false; // finit avant la periode
+  return true;
+};
 
 const SAMMLER = {
   // ----- Einsatzleitung : les Schichten, « abgerechnet als » SEULEMENT -----
@@ -291,7 +311,7 @@ const SAMMLER = {
       { titel: "Belegungen",
         spalten: [["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Haus", "haus"],
           ["Bett", "bett"], ["Mitarbeiter", "name"], ["Erfasst von", "akteur"], ["Grund", "grund"]],
-        objekte: belegungen.filter((b) => imZeitraum(b.von, spanne) || imZeitraum(b.bis, spanne)) },
+        objekte: belegungen.filter(ueberlappt(spanne)) },
       { titel: "Zahlungen je Haus",
         spalten: [["Datum", "bezahltAm", "datum"], ["Haus", "haus"], ["Monat", "monat"],
           ["Betrag", "betrag", "euro"], ["Notiz", "notiz"]],
@@ -303,7 +323,7 @@ const SAMMLER = {
       { titel: "Verträge",
         spalten: [["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Unterkunft", "unterkunftId"],
           ["Vermieter", "vermieter"], ["Miete", "miete", "euro"], ["Status", "status"]],
-        objekte: vertraege.filter((v) => imZeitraum(v.von, spanne) || imZeitraum(v.bis, spanne)) },
+        objekte: vertraege.filter(ueberlappt(spanne)) },
     ];
   },
 
@@ -753,13 +773,22 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
   const weeks = [];
   for (const tag of tags) { try { const w = await planungRepository.readWeek(tag, { basis: false }); if (w) weeks.push(w); } catch { /* semaine illisible */ } }
   const sd = await stammdatenNorm();
-  const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, tbZu] = await Promise.all([
+  const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, ukZahl, tbZu] = await Promise.all([
     sGet("state:finanzen", null), sGet("state:ist", {}), sGet("state:fuelwk", {}), sGet("state:rechnreg", { rows: [] }), statistikRepository.uebersicht(), verwaltungRepository.uebersicht(),
-    sGet("state:fuhrpark", {}), sGet("state:material", {}), sGet("state:fuelreq", {}), sGet("state:unterkunft", {}), sGet("state:unterkunft_zuordnungen", {}), sGet("state:unterkunft_vertraege", {}), sGet("state:tankbelegzuordnung", {})]);
+    sGet("state:fuhrpark", {}), sGet("state:material", {}), sGet("state:fuelreq", {}), sGet("state:unterkunft", {}), sGet("state:unterkunft_zuordnungen", {}), sGet("state:unterkunft_vertraege", {}), sGet("state:unterkunft_zahlungen", {}), sGet("state:tankbelegzuordnung", {})]);
   const geld = buildGeld({ weeks, stammdaten: sd }, normFin(fin), { fuelwk: fuelwk || {}, rechnreg, ist: ist || {} });
   const kostenPositionen = [
     ...abgeleiteteKosten({ material: material || {}, fuelreq: fuelreq || {}, verwaltung: u || {}, fuhrpark: fp || {}, unterkunft: unterkunft || {}, bisMonat: [spanne.bis.slice(0, 7), isoDay(jetzt).slice(0, 7)].sort()[0],
-      mitarbeiter: sd.mitarbeiter || [], unterkunftZuordnungen: leer(ukZu && ukZu.zuordnungen), unterkunftVertraege: leer(ukVer && ukVer.vertraege), tankbelegZuordnung: tbZu || {} }),
+      // BUGS-947 / L13 (R1-20, et le cas « payee sans contrat » de R1-16) :
+      // `state:unterkunft_zahlungen` est la cle soeur des deux precedentes, et
+      // ce point d'appel etait le seul des deux appelants de production a ne pas
+      // la lire. MESURE sur l'arbre d'integration (seul endroit ou le lecteur
+      // existe), fixture a trois maisons : sans la cle 3 positions / 1500 EUR,
+      // avec elle 5 / 2243 EUR, aucune position perdue. Ce que la cle AJOUTE est
+      // donc l'Ist : un loyer verse sur un mois que le Soll ne chiffre pas, et
+      // une maison supprimee dont la seule trace est un versement. Le Soll reste
+      // l'autorite : un mois deja chiffre n'en recoit aucune position de plus.
+      mitarbeiter: sd.mitarbeiter || [], unterkunftZuordnungen: leer(ukZu && ukZu.zuordnungen), unterkunftVertraege: leer(ukVer && ukVer.vertraege), unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen), tankbelegZuordnung: tbZu || {} }),
     ...kostenAusFuhrpark(fp || {}), ...leer(u && u.kostenPositionen), ...leer(stat && stat.eigeneKosten)];
   const rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: {}, erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,
     kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, periode: spanne.art === "woche" ? "woche" : spanne.art, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
@@ -914,12 +943,22 @@ const _dokumentationRepositoryRoh = {
     if (!["master", "chefin"].includes(clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
     const fehler = schwellenFehler(werte);
     if (fehler) throw new Error(fehler);
-    const alt = (await sGet(DOKU_REGELN_KEY, null)) || {};
-    const neu = { ...((alt && alt.schwellen) || {}) };
-    for (const [k, v] of Object.entries(werte || {})) {
-      if (v == null || v === "") delete neu[k]; else neu[k] = Number(v);
-    }
-    await sSet(DOKU_REGELN_KEY, { ...alt, schwellen: neu, ts: new Date().toISOString(), akteur: clean(akteur) || null });
+    // 16.10.2026 · BUGS-947 S118-4 — LIRE, FONDRE, ÉCRIRE, SANS FILE. Deux
+    // administrateurs réglant deux seuils différents au même instant : chacun
+    // lisait l'état d'avant, y fondait SON seuil, et le second écrasait le
+    // premier — un réglage perdu sans un mot. C'est la même faute que le
+    // compteur du registre (`archivieren`, plus bas) et elle se répare de la
+    // même façon : la relecture ET l'écriture dans `sSeriell`, sur la clef
+    // concernée, pour que la fonte porte sur ce que l'autre vient d'écrire.
+    const { alt, neu } = await sSeriell(DOKU_REGELN_KEY, async () => {
+      const a = (await sGet(DOKU_REGELN_KEY, null)) || {};
+      const n = { ...((a && a.schwellen) || {}) };
+      for (const [k, v] of Object.entries(werte || {})) {
+        if (v == null || v === "") delete n[k]; else n[k] = Number(v);
+      }
+      await sSet(DOKU_REGELN_KEY, { ...a, schwellen: n, ts: new Date().toISOString(), akteur: clean(akteur) || null });
+      return { alt: a, neu: n };
+    });
     await spure({ aktion: "dokumentation_regeln_geaendert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
       vorher: JSON.stringify((alt && alt.schwellen) || {}), nachher: JSON.stringify(neu), details: { schwellen: neu } });
     return { schwellen: schwellen(neu), roh: neu };
@@ -960,15 +999,30 @@ const _dokumentationRepositoryRoh = {
         throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte im Feld „Fokus“ den Mitarbeiter eintragen.");
       const teile = buchDef.teile || null;
       const buecher = {}; const labels = {};
+      // 16.10.2026 · BUGS-947 S118-5 — UNE ABTEILUNG QUI TOMBE SE TAISAIT.
+      // Le `catch` ci-dessous n'appelait que `console.warn` et passait a la
+      // suivante : le livre reuni, ses `abschnitte` et la fiche d'archive ne
+      // portaient AUCUNE trace du trou. L'Unternehmensbuch se lisait complet
+      // en etant amput d'une Abteilung — et il est signe, archive, et il part
+      // a la Geschaeftsfuehrung sous cette forme.
+      // La doctrine de la maison existe deja ailleurs pour exactement cela
+      // (`datencenter/repository.js#quellen`, K0 du concept : « une source
+      // illisible SE NOMME »). On la tient ici aussi : la chute entre dans
+      // `fehlend`, et le livre rend une page « nicht verfuegbar » pour cette
+      // Abteilung, avec le motif.
+      const fehlend = [];
       for (const a of ABTEILUNGEN) {
         if (a.id === abteilungId || (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt)) continue;
         if (teile && !teile.includes(a.id)) continue;
         try {
           const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus });
           buecher[a.id] = r.buch; labels[a.id] = a.label;
-        } catch (e) { console.warn("[dokumentation] Unternehmensbuch", a.id, e); }
+        } catch (e) {
+          console.warn("[dokumentation] Unternehmensbuch", a.id, e);
+          fehlend.push({ id: a.id, label: a.label, grund: clean(e && e.message) || "unbekannt" });
+        }
       }
-      buch = buchDef.bauen({ buecher, labels }, { spanne }).buch;
+      buch = buchDef.bauen({ buecher, labels, fehlend }, { spanne }).buch;
       buch.verlauf = { eintraege: [], ausArchiv: 0 };
       abschnitte = buch.objekte.map((o) => ({ titel: o.titel, anzahl: o.bloecke.filter((b) => b.typ === "tabelle").reduce((s, b) => s + (b.zeilen || []).length, 0) }));
     } else if (buchDef) {
@@ -1133,17 +1187,33 @@ const _dokumentationRepositoryRoh = {
   /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit.
    *  12.09.2026 (⑮) : et il ARCHIVE — le numéro et la version entrent dans le Kopf de la pièce. */
   async erstellen(args) {
-    const r = await this.zusammenstellen(args);
+    // S115-7 : la piece REMISE est celle qui a ete LUE (Wortlaut 191). Quand
+    // l'ecran a deja assemble l'apercu, c'est CE document-la qu'on numerote,
+    // qu'on journalise et qu'on rend ; reassembler ici ferait partir une piece
+    // que personne n'a vue, si les donnees ont bouge entre la lecture et le
+    // clic. La copie est deliberee : l'objet de l'appelant n'est pas mute.
+    const vor = args && args.vorbereitet;
+    const r = vor
+      ? { ...vor, varianten: { ...(vor.varianten || {}) } }
+      : await this.zusammenstellen(args);
     try {
       const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: "",
         akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
       r.dok = a.dok; r.archiv = a.eintrag; r.archivNeu = a.neu;
-      if (r.varianten && r.varianten.kunde) {
+    } catch (e) { console.warn("[dokumentation] Archiv", e); r.archivFehler = String((e && e.message) || e); }
+    // 16.10.2026 · BUGS-947 S117-8 — LES DEUX ARCHIVAGES PARTAGEAIENT UN SEUL
+    // `try`. Une chute sur la variante client posait `archivFehler` alors que
+    // la pièce PRINCIPALE était déjà numérotée et `r.archiv` déjà rempli :
+    // l'écran annonçait un échec d'archivage pour une pièce bien rangée, et
+    // la variante client restait sans numéro sans que son propre motif soit
+    // nommé. Deux pièces, deux registres, deux motifs (K0).
+    if (r.varianten && r.varianten.kunde) {
+      try {
         const k = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.varianten.kunde, fokus: clean(args && args.fokus), variante: "kunde",
           akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
         r.varianten.kunde = k.dok; r.archivKunde = k.eintrag;
-      }
-    } catch (e) { console.warn("[dokumentation] Archiv", e); r.archivFehler = String((e && e.message) || e); }
+      } catch (e) { console.warn("[dokumentation] Archiv Kunde", e); r.archivKundeFehler = String((e && e.message) || e); }
+    }
     // 23.09.2026 (Gate Sweep ⑦) — LE MÊME LIVRE, PRODUIT DEUX FOIS, SE NOMME.
     // Le second clic sur « Erstellen » ne crée pas de seconde version : le
     // registre reconnaît l'empreinte et rend la pièce déjà numérotée
@@ -1183,7 +1253,13 @@ const _dokumentationRepositoryRoh = {
    *  où `data` est une data-URL.
    */
   async senden({ abteilungId, spanne, an, datei, akteur = null, drole = null,
-    schreibRechte = null, hinweis = "", dok = null, fokus = "", variante = "",
+    // 16.10.2026 · BUGS-947 S118-1 — `variante` n'a plus de defaut "". L'ecran
+    // la passe TOUJOURS, "" comprise, pour dire « la fassung complete » ; avec
+    // un defaut "" on ne pouvait pas distinguer ce choix d'un appelant muet, et
+    // le repli par expression reguliere (plus bas) s'appliquait a un choix
+    // DEJA fait. Un appelant qui ne dit rien laisse `undefined` et garde le
+    // repli ; celui qui dit "" est cru.
+    schreibRechte = null, hinweis = "", dok = null, fokus = "", variante,
     clientRequestId = null } = {}) {
     const fehler = dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
@@ -1215,10 +1291,21 @@ const _dokumentationRepositoryRoh = {
     // 12.09.2026 (⑮) : la pièce envoyée est archivée sous son numéro — avec la
     // fassung reçue (le Teamleiter reçoit celle sans montants, décision ③).
     let archivEintrag = null;
+    // 16.10.2026 · BUGS-947 S118-1 — UNE PIECE PARTAIT SANS NUMERO, SANS
+    // REGISTRE ET SANS UN MOT. La chute de `archivieren` n'etait qu'un
+    // `console.warn` : l'envoi continuait, rendait `archiv: null`, et l'ecran
+    // annoncait « gesendet » comme pour un envoi complet. La decision ⑮ dit
+    // que la piece envoyee EST archivee sous son numero : sans lui, la piece
+    // que le destinataire ouvre n'est rattachable a rien, et personne ne
+    // l'apprend. On ne bloque pas l'envoi — il peut etre urgent, et refuser
+    // d'envoyer parce que le registre est tombe serait pire — mais la chute
+    // VOYAGE avec le resultat, et l'ecran la dit.
+    let archivFehler = null;
     if (dok && dok.titel) {
       try {
         const a = await this.archivieren({ abteilungId, spanne: sp, dok, fokus,
-          variante: variante || (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""),
+          variante: variante !== undefined ? variante
+            : (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""),
           akteur, drole, stand: "vorlaeufig", datei, jetzt: new Date() });
         archivEintrag = a.eintrag;
         // ⑮ : le PDF tendu par l'appelant a pu être dessiné AVANT que l'archive
@@ -1238,7 +1325,10 @@ const _dokumentationRepositoryRoh = {
             if (neuGezeichnet && neuGezeichnet.data) datei = neuGezeichnet;
           }
         }
-      } catch (e) { console.warn("[dokumentation] Archiv beim Senden", e); }
+      } catch (e) {
+        console.warn("[dokumentation] Archiv beim Senden", e);
+        archivFehler = clean(e && e.message) || "unbekannt";   // S118-1
+      }
     }
 
     const { saveFile } = await import("../../lib/files.js");
@@ -1274,7 +1364,8 @@ const _dokumentationRepositoryRoh = {
         datei: datei.name || null, meldung: (meldung && meldung.id) || null,
       },
     });
-    return { dateiId, an: ziel, meldung, titel, archiv: archivEintrag };
+    return { dateiId, an: ziel, meldung, titel, archiv: archivEintrag,
+      ...(archivFehler ? { archivFehler } : {}) };   // S118-1
   },
 
   // ------------------------------------------------------------
@@ -1309,7 +1400,15 @@ const _dokumentationRepositoryRoh = {
     }
     const verzeichnis = postfachVerzeichnis({ art: "dokumentation", titel: dok.titel, stuecke: zeilen,
       erstelltVon: { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || drole || "—" } });
-    try { dateien["000_Inhaltsverzeichnis.pdf"] = await pdfBytes(verzeichnis); } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
+    // 16.10.2026 · BUGS-947 S118-2 — L'INVENTAIRE S'ÉCRIVAIT SOUS UN NOM NU.
+    // La pièce principale se nomme `archivName(basis + ".pdf", 0, gesehen)`,
+    // soit `000_<basis>.pdf` : un `dok.dateiname` valant exactement
+    // « Inhaltsverzeichnis.pdf » aurait donné le MÊME nom, et l'inventaire
+    // aurait écrasé le PDF du livre dans le ZIP — silencieusement, puisqu'un
+    // objet n'a qu'une clef par nom. Les noms générés ne prennent jamais
+    // cette forme aujourd'hui ; c'est une garde, et elle ne coûte rien : le
+    // même `gesehen` qui dédoublonne les Belege s'en charge.
+    try { dateien[archivName("Inhaltsverzeichnis.pdf", 0, gesehen)] = await pdfBytes(verzeichnis); } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
     const { daten, motor } = await zipBauen(dateien, jetzt);
     const name = basis + "_mit-Belegen.zip";
     await spure({ aktion: "dokumentation_mit_belegen", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,

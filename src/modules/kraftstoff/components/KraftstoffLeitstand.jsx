@@ -110,8 +110,11 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
+      {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le
+          droit de bucher « fehlendes Geld » se lit dans la surcharge. */}
       {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
-        drole={drole} durchfuehrungNicht={durchfuehrungNicht} />}
+        drole={drole} durchfuehrungNicht={durchfuehrungNicht}
+        wer={wer} schreibRechte={schreibRechte} />}
       {seg === "zuordnung" && kannZuordnen &&
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}

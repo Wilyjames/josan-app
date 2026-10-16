@@ -44,6 +44,11 @@ export const DAUER_REFUS = Object.freeze({
   unbekannter_stand: { code: "unbekannter_stand", text: "Unbekannter Stand: es wird nichts geändert." },
   nicht_gefunden: { code: "nicht_gefunden", text: "Dieser Dauerauftrag steht nicht in der Liste." },
   ungelesen: { code: "ungelesen", text: "Die Liste wurde nicht gelesen: es wird nichts überschrieben." },
+  //  BUGS-947/S033-6, S033-7 — le plafond se dit, il ne se contourne pas.
+  //  À ROUTER (la coordination tient src/i18n.auto.js) : cinq traductions,
+  //  valeurs dans RAPPORT-L05.md §2.1 ; d'ici là,
+  //  `tt` rend l'allemand, qui est juste.
+  zu_viele: { code: "zu_viele", text: "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue." },
 });
 
 // ------------------------------------------------------------
@@ -66,6 +71,11 @@ export function rhythmusLesen(roh) {
   const uhrzeit = uhrzeitLesen(r.uhrzeit);
   if (!uhrzeit) return null;
   if (r.taeglich === true) return { taeglich: true, uhrzeit };
+  //  BUGS-947/S037-3 — MÊME FAUTE QUE `rhythmusWorte`, ET CELLE-CI ÉCRIT.
+  //  `Number(null)` et `Number("")` valent ZÉRO, donc lundi : un rythme sans
+  //  jour était ENREGISTRÉ comme « chaque lundi », et l'ordre permanent se
+  //  déclenchait un jour que personne n'avait choisi.
+  if (r.wochentag == null || r.wochentag === "") return null;
   const t = Number(r.wochentag);
   if (!Number.isInteger(t) || t < 0 || t > 6) return null;
   return { wochentag: t, uhrzeit };
@@ -123,6 +133,13 @@ function listeSchreiben(speicher, liste) {
  *  répondu — et `null` ne veut pas dire « aucun ordre permanent ». */
 export const dauerauftraegeLesen = (speicher) => listeLesen(speicher);
 
+//  BUGS-947/S033-6, S033-7 — UN PLAFOND QUI NE PLAFONNAIT RIEN. `beschneiden`
+//  ne retire que les ordres TERMINÉS : vingt-et-un ordres actifs ou en pause
+//  restaient donc tous, et DAUER_MAX ne voulait plus rien dire — la liste
+//  grossissait sans limite, et l'écran la relit entière à chaque question.
+//  On ne jette pas pour autant l'ordre permanent de quelqu'un : il est le
+//  réglage d'une personne, pas un cache. Le plafond se dit donc DEVANT, et
+//  c'est elle qui choisit lequel finir (`dauerauftragMerken`).
 function beschneiden(liste) {
   if (liste.length <= DAUER_MAX) return liste;
   const zuviel = liste.length - DAUER_MAX;
@@ -132,6 +149,11 @@ function beschneiden(liste) {
   }
   return liste.filter((_, i) => !weg.has(i));
 }
+
+/** Les ordres qui COURENT encore : actifs ou en pause. Un ordre terminé ne
+ *  prend pas de place sous le plafond, puisque `beschneiden` sait le retirer. */
+const laufende = (liste) => (Array.isArray(liste) ? liste : [])
+  .filter((a) => a && txt(a.stand) !== DAUER_STAND.BEENDET).length;
 
 /**
  *  UN ORDRE PERMANENT NEUF.
@@ -164,6 +186,9 @@ export function dauerauftragMerken(speicher, auftrag) {
   if (!auftrag || auftrag.refus) return null;
   const alt = dauerauftraegeLesen(speicher);
   if (alt === null) return null;
+  //  S033-6, S033-7 : le plafond compte les ordres qui COURENT. Au-delà, un
+  //  refus nommé — jamais un ordre de quelqu'un jeté en silence.
+  if (laufende(alt) >= DAUER_MAX) return { refus: DAUER_REFUS.zu_viele };
   const neu = beschneiden([auftrag, ...alt]);
   return listeSchreiben(speicher, neu) ? neu : null;
 }
@@ -222,8 +247,17 @@ export function faellig(liste, jetzt = null) {
     if (!Number.isFinite(faelligAb) || faelligAb > nun.getTime()) continue;
     //  Combien de fois l'échéance est passée : une par semaine (ou par jour)
     //  depuis celle qui est due. Compté, jamais rattrapé en silence.
+    //  BUGS-947/S034-2 — DEUX JOURS NE FONT PAS TOUJOURS 48 HEURES. Le pas
+    //  était un nombre de millisecondes fixe et le quotient arrondi VERS LE
+    //  BAS : la nuit du passage à l'heure d'été dure 23 h, celle du retour
+    //  25 h, si bien que deux échéances manquées se comptaient pour une
+    //  (`floor(47/24) === 1`). On arrondit au plus proche : le pas reste la
+    //  période du rythme, et l'écart d'une heure d'une bascule ne retranche
+    //  plus une échéance entière. (Le jour de Berlin lui-même appartient à
+    //  `naechsterTermin`, qui pose l'heure murale ; ici on ne compte que des
+    //  périodes écoulées.)
     const schritt = a.rhythmus && a.rhythmus.taeglich ? 86400000 : 7 * 86400000;
-    const verpasst = Math.max(0, Math.floor((nun.getTime() - faelligAb) / schritt));
+    const verpasst = Math.max(0, Math.round((nun.getTime() - faelligAb) / schritt));
     out.push({ auftrag: a, faelligSeit: new Date(faelligAb).toISOString(), verpasst });
   }
   return out;

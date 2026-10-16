@@ -292,8 +292,29 @@ export const lohnOhneSatzSperrText = (namen, anzahl) =>
  *  parce qu'une ligne orpheline (n°S34) n'a pas de `maId`. */
 export const lohnZeilenVon = (lohnRes, mitarbeiterId, name = null) => {
   const id = clean(mitarbeiterId);
-  return ((lohnRes && lohnRes.rows) || []).filter((r) => r
-    && ((id && clean(r.maId) === id) || (clean(name) && gleicherName(r.name, name))));
+  // BUGS-947 · S168-3 — LE NOM ÉTAIT UN « OU » INCONDITIONNEL, DONC IL
+  // ATTIRAIT LES HOMONYMES. Le commentaire au-dessus dit la règle : « deux
+  // Müller ne partagent pas une Freigabe (décision 27), le nom ne sert que
+  // pour la ligne ORPHELINE (n°S34), celle qui n'a pas de `maId` ». Le code
+  // disait autre chose : une ligne portant un AUTRE `maId` mais le même nom
+  // entrait quand même. La Freigabe d'un Müller emportait donc les lignes de
+  // l'autre, et le verrou « Schicht ohne Stundensatz » bloquait un homme pour
+  // les vacations de son homonyme. Le nom ne parle plus que des orphelines —
+  // la règle écrite, enfin tenue par le code.
+  const nom = clean(name);
+  return ((lohnRes && lohnRes.rows) || []).filter((r) => {
+    if (!r) return false;
+    if (id && clean(r.maId) === id) return true;        // son identite
+    if (!nom || !gleicherName(r.name, nom)) return false;
+    // SANS identite donnee, le nom reste la seule autorite : c'est le contrat
+    // d'hier, et des lectures de la maison appellent ainsi.
+    if (!id) return true;
+    // AVEC une identite, le nom n'atteint plus que la ligne ORPHELINE —
+    // celle qui ne SAIT pas de qui elle parle (n°S34). C'est tout le défaut
+    // S168-3 : une ligne portant un AUTRE maId entrait par le nom, et la
+    // Freigabe d'un Müller emportait les lignes de l'autre.
+    return !clean(r.maId);
+  });
 };
 
 /** 11.09.2026 — LES FONCTIONS RÉELLEMENT EXERCÉES DANS LE MOIS, DATÉES.

@@ -178,8 +178,20 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
 
   it("⑩ l'écriture automatique d'anniversaire est laissée intacte — et c'est motivé", () => {
     // Un message DE l'entreprise VERS lui : il n'affirme aucun acte de sa part.
-    expect(APP).toMatch(/const idb="bday-"\+me\.id\+"-"\+new Date\(\)\.getFullYear\(\);/);
-    expect(APP).toMatch(/if\(msgs\.some\(m=>m\.id===idb\)\)return;/);
+    // 16.10.2026 · BUGS-947 · L01 — CE CAS CITAIT TROIS LIGNES DU BLOC
+    // D'ANNIVERSAIRE, ET LE BLOC A ETE REPARE (S023-4, S023-5, S023-6,
+    // S023-7) : un 29 fevrier n'avait jamais d'anniversaire, le fuseau
+    // pouvait deplacer les autres d'un jour, l'ecriture ecrasait la boite,
+    // et ses deps ne la reveillaient pas si la boite arrivait en retard.
+    // CE QUE CE CAS PROTEGE N'A PAS BOUGE : le vœu reste un message DE
+    // l'entreprise VERS lui, pose UNE SEULE FOIS. On derive ces deux faits
+    // au lieu de citer l'orthographe du bloc.
+    // ① l'identite du message est « cet homme, cette annee » :
+    expect(APP).toMatch(/"bday-"\+me\.id\+"-"\+new Date\(\)\.getFullYear\(\)/);
+    // ② il ne peut pas etre pose deux fois — la garde est DANS l'ecriture,
+    //    ce qui est plus sur qu'avant, ou elle lisait une boite perimee :
+    expect(APP).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];if\(a\.some\(m=>m\.id===idb\)\)return a;/);
+    // ③ et il vient bien de l'entreprise :
     expect(APP).toMatch(/from:"dispo",von:"Josan-Bahnbetrieb"/);
   });
 });

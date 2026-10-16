@@ -60,7 +60,7 @@ beforeEach(() => {
  *  a CONFIRMEE en entier — c est l etat de depart de l ancre. */
 async function remiseVollBestaetigt() {
   const art = await materialRepository.inventarSpeichern(
-    { name: ARTIKEL, kategorie: "absperrung", einheit: "Stück", bestand: 20, preis: 14 });
+    { rolle: "material", name: ARTIKEL, kategorie: "absperrung", einheit: "Stück", bestand: 20, preis: 14 });
   const b = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
     menge: 1, baustelle: BAUSTELLE, wer: "Lager", empfaenger: MANN, empfaengerId: "ma-m01",
     uebergabeArt: "depot", notiz: "BE-MAT4-UEB 2026-10-07" });

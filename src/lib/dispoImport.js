@@ -1565,22 +1565,36 @@ function blattLesen(ws, erkannt) {
 //  Le classeur écrit une Baustelle qui tourne « rund um die Uhr » en deux ou
 //  trois bandes, une par Schicht (mesuré : « Main KORIDOR » 06:00-18:00 et
 //  18:00-06:00, sept jours). Ces Kästen sont la MÊME Baustelle : même nom ET
-//  même A-Nummer. Ils reçoivent la même ligne (`zeile`) et chacun sa Spur,
-//  lue sur l'heure de son premier jour : un début entre 4 h et 11 h est une
-//  Früh (une Tag s'il dure plus de dix heures), entre 11 h et 18 h une Spät,
-//  sinon une Nacht. Une heure illisible ne devine rien : la Spur reste vide.
+//  même A-Nummer. Ils reçoivent la même ligne (`zeile`) et chacun sa Spur.
+//
+//  16.10.2026 · ORDRE DE WILFRID (« non Früh c'est 06h-14h, Spät c'est
+//  14h-22h et Nachtschicht c'est 22h-06h… ça doit être la règle même pour
+//  les prochains ») — LA LOI DES TROIS BANDES. L'ancienne lecture (début
+//  4-11 h = Früh, 11-18 h = Spät, sinon Nacht) classait un 21:00-05:00 hors
+//  de la nuit et étiquetait le Kasten sur son seul PREMIER jour : à la
+//  KW 43, le Kasten qui portait « N » tenait les journées 06:00-18:00 du
+//  week-end. Désormais :
+//    · la Spur d'une plage est la bande (06-14 F, 14-22 S, 22-06 N) où la
+//      plage passe LE PLUS de temps — un 21:00-05:00 est une Nacht ;
+//    · une plage de plus de dix heures qui COMMENCE dans la bande Früh
+//      reste la Tagschicht (« T », 06:00-18:00, 07:00-18:00) ;
+//    · le Kasten n'est étiqueté que si TOUS ses jours lisibles rendent la
+//      MÊME Spur — des jours qui se contredisent ne devinent rien ;
+//    · une heure illisible ne devine rien : la Spur reste vide.
 //  Deux A-Nummern différentes sous le même nom restent deux Baustellen.
 // ------------------------------------------------------------
-function spurAusUhrzeit(uz) {
+const SPUR_BAENDER = [["N", 0, 360], ["F", 360, 840], ["S", 840, 1320], ["N", 1320, 1800], ["F", 1800, 2280], ["S", 2280, 2760], ["N", 2760, 2880]];
+export function spurAusUhrzeit(uz) {
   const m = /^\s*(\d{1,2})[:.h]?(\d{2})?\s*[-–]\s*(\d{1,2})[:.h]?(\d{2})?/i.exec(clean(uz));
   if (!m) return "";
   const a = Number(m[1]) * 60 + Number(m[2] || 0);
   let e = Number(m[3]) * 60 + Number(m[4] || 0);
   if (e <= a) e += 1440;
-  const dauer = e - a, h = a / 60;
-  if (h >= 4 && h < 11) return dauer > 600 ? "T" : "F";
-  if (h >= 11 && h < 18) return "S";
-  return "N";
+  if (e - a > 600 && a >= 360 && a < 840) return "T";
+  const minuten = { F: 0, S: 0, N: 0 };
+  for (const [code, von, bis] of SPUR_BAENDER) minuten[code] += Math.max(0, Math.min(e, bis) - Math.max(a, von));
+  const start = SPUR_BAENDER.find(([, von, bis]) => a >= von && a < bis)[0];
+  return ["F", "S", "N"].reduce((best, code) => (minuten[code] > minuten[best] ? code : best), start);
 }
 function zeilenZuordnen(week) {
   const gruppen = new Map();
@@ -1603,8 +1617,11 @@ function zeilenZuordnen(week) {
     for (const bi of liste) {
       const b = week.blocks[bi];
       b.zeile = id;
-      const erster = (b.days || []).find((D) => clean(D && D.uhrzeit));
-      const sp = erster ? spurAusUhrzeit(erster.uhrzeit) : "";
+      //  16.10.2026 (loi des trois bandes) : l'étiquette exige l'UNANIMITÉ
+      //  des jours lisibles — le premier jour seul a étiqueté « N » un
+      //  Kasten dont le week-end était une Tag (KW 43, Ludwigsburg).
+      const spuren = new Set((b.days || []).map((D) => clean(D && D.uhrzeit) ? spurAusUhrzeit(D.uhrzeit) : "").filter(Boolean));
+      const sp = spuren.size === 1 ? [...spuren][0] : "";
       if (sp && !vergeben.has(sp)) { b.spur = sp; vergeben.add(sp); }
     }
   }
@@ -1630,9 +1647,16 @@ function zeilenZuordnen(week) {
  */
 export function dispoLesen(workbook, fenster = {}) {
   const wb = workbook || {};
-  const von = revDate(fenster && fenster.von) || null;
-  const bis = revDate(fenster && fenster.bis) || null;
-  const rahmen = { von: von ? isoDay(von) : "", bis: bis ? isoDay(bis) : "", fehlt: !von && !bis };
+  // S050-2 — LES BORNES FAISAIENT UN ALLER-RETOUR DE FUSEAU POUR RIEN.
+  // `revDate("2026-03-30")` rend MINUIT UTC ; `isoDay` relit ensuite ce meme
+  // instant en heure LOCALE : a l'ouest d'UTC la borne reculait d'un jour, et
+  // une semaine entiere sortait ou entrait dans la fenetre sans un mot. Ces
+  // bornes sont des JOURS, pas des instants : `isoZuDatum` les lit comme des
+  // jours locaux, et la comparaison reste celle de chaines ISO.
+  const von = isoZuDatum(fenster && fenster.von) || null;
+  const bis = isoZuDatum(fenster && fenster.bis) || null;
+  const rahmen = { von: von && !isNaN(von) ? isoDay(von) : "", bis: bis && !isNaN(bis) ? isoDay(bis) : "",
+    fehlt: !(von && !isNaN(von)) && !(bis && !isNaN(bis)) };
   const wochen = [], uebersprungen = [], absenzen = [];
   for (const e of dispoErkennen(wb)) {
     if (rahmen.fehlt) { uebersprungen.push({ blatt: e.blatt, tag: e.tag, grund: "kein Zeitraum" }); continue; }
@@ -1711,6 +1735,15 @@ function zusatzFusionieren(bestehend, importiert) {
     const v = (a && a[feld]) || (b && b[feld]) || "";
     if (v) out[feld] = v;
   }
+  // JOSAN-V2-R12 — LE VOLET DOCUMENTAIRE DU JOUR PARTAIT AU REIMPORT.
+  // Cette fusion ne garde que ce qu'elle NOMME, et `z.lnw` — pose par l'ecran
+  // et conserve par `zusatzNormalisieren` (woche.js, clause 231) — n'y etait
+  // pas : un second import de la meme semaine effacait le Leistungsnachweis du
+  // jour sans un mot. C'est exactement la perte silencieuse contre laquelle le
+  // commentaire de `zusatzNormalisieren` met en garde. L'import n'en produit
+  // JAMAIS, comme `einweisung` : celui de la maison passe tel quel.
+  if (a && a.lnw) out.lnw = a.lnw;
+  else if (b && b.lnw) out.lnw = b.lnw;
   return zusatzNormalisieren(out);
 }
 

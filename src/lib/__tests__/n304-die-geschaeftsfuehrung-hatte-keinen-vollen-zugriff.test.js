@@ -202,7 +202,7 @@ describe("n304 · KETTE — de la matrice des rôles au journal du magasin", () 
       .reduce((s, z) => s + (+z.menge || 0), 0)).toBe(4);
     expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen).imLager).toBe(6);
 
-    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung", { rolle: "chefin" });
 
     // Le VRAI consommateur de l'écran — celui dont j'ai lu le tableau en
     // production — ne montre plus rien dehors, et le stock est rendu.
@@ -217,7 +217,7 @@ describe("n304 · KETTE — de la matrice des rôles au journal du magasin", () 
     const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
       baustelle: BAU, menge: 4, wer: "Lager", empfaenger: "P-N304-MA" });
     const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
-    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung", { rolle: "chefin" });
 
     const S = MEM[MATERIAL_KEY];
     const spur = S.audit.find((a) => a.aktion === "ausgabe_storniert");
@@ -267,8 +267,8 @@ describe("n304 · KETTE — de la matrice des rôles au journal du magasin", () 
     const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
       baustelle: BAU, menge: 4, wer: "Lager", empfaenger: "P-N304-MA" });
     const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
-    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
-    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung");
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung", { rolle: "chefin" });
+    await materialRepository.ausgabeStornieren(aus.id, wer, "P-N304 Fehlbuchung", { rolle: "chefin" });
 
     expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen).imLager).toBe(10);
     expect(MEM[MATERIAL_KEY].audit.filter((a) => a.aktion === "ausgabe_storniert").length).toBe(1);
@@ -278,7 +278,7 @@ describe("n304 · KETTE — de la matrice des rôles au journal du magasin", () 
     const aus = await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe",
       baustelle: BAU, menge: 4, wer: "Lager", empfaenger: "P-N304-MA" });
     const wer = dispoName(GF_MAIL, DISPO_PROFILE, null);
-    await expect(materialRepository.ausgabeStornieren(aus.id, wer, "  "))
+    await expect(materialRepository.ausgabeStornieren(aus.id, wer, "  ", { rolle: "chefin" }))
       .rejects.toThrow(/Grund/i);
     expect(artikelStand(ART, MEM[MATERIAL_KEY].bewegungen).imLager).toBe(6);
   });

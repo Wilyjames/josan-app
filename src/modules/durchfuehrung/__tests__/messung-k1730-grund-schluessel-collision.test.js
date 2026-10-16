@@ -29,6 +29,7 @@ import { durchfuehrungRepository } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { grundLabel } from "../logic.js";
 import { setActiveLang, ttFor } from "../../../i18n.js";
+import KATALOG from "../../../i18n.auto.js";
 
 const TAG = "31.08-06.09.26";
 const SCHICHT = "b0:t3:p0-k1730";
@@ -85,7 +86,24 @@ describe("K-1730 — « Grund » collisionne avec « Base » au catalogue", () =
 
   it("(c) 04.09.2026 : la clef désambiguïsée « Grund: » existe dans les cinq langues, et ne collisionne plus avec « Grund » (Base)", () => {
     for (const l of SPRACHEN) {
-      expect(ttFor(l, "Grund (Meldung)")).toBe("Grund (Meldung)");
+      // 16.10.2026 — CORRECTIF DE L12, pose ici par L10 (ce banc est dans
+      // le perimetre `durchfuehrung`) et credite a son auteur : le diagnostic
+      // et le remplacement sont de lui, mot pour mot.
+      //
+      // CETTE CLAUSE DISAIT « la candidate ECARTEE ne rend rien », en le
+      // mesurant par `ttFor(l, "Grund (Meldung)")`. Elle ne tenait que parce
+      // que `ttFor` faisait une recherche EXACTE, la ou `tt` resolvait deja
+      // par la tete : les deux ont ete unifies sur `ausWoerterbuch` (S010-6),
+      // et « Grund (Meldung) » se resout desormais par sa tete en
+      // « Base (Meldung) » — comme `tt` le faisait DEJA sur la base.
+      // Rien n'a change a l'ecran (aucun ecran ne rend cette chaine : elle
+      // n'existe que dans ce banc et au registre K-1730, ou elle etait la
+      // SECONDE candidate, non retenue). On mesure donc ce que la clause
+      // voulait dire, et qu'aucune strategie de resolution ne peut casser :
+      // la candidate ecartee n'est PAS au catalogue.
+      for (const d of [KATALOG[l] || {}])
+        expect(Object.prototype.hasOwnProperty.call(d, "Grund (Meldung)"),
+          `${l} : la candidate ecartee ne doit pas etre au catalogue`).toBe(false);
       expect(ttFor(l, "Grund:"), `${l} : la clef porte sa traduction`).not.toBe("Grund:");
       expect(ttFor(l, "Grund:"), `${l} : jamais le contresens « Base »`).not.toMatch(/^Base/);
     }

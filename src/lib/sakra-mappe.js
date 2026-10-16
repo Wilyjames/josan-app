@@ -495,7 +495,19 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 
   const liste = [];
   for (const dok of aktuelle) {
-    if (txt(dok.baustelle) !== schluessel) continue;
+    // S079-7 — LA PIECE D'UNE GRAPPE NE SE VOYAIT QUE DEPUIS SON PREMIER
+    // KASTEN. L'egalite stricte `dok.baustelle === "<weekTag>|<block>"` cache
+    // un LN de grappe a toutes les Schichten des AUTRES Kaesten de la meme
+    // grappe — alors que `einsaetzeDesDokuments` (correctif du 06.10) les
+    // compte, et que `checklisteDerSchicht` interroge l'APPARTENANCE et non le
+    // nom. L'homme sur la voie ne voyait donc pas la feuille qu'il doit signer.
+    // L'ancienne egalite reste une voie d'acces : ce test n'ajoute des pieces,
+    // il n'en retire aucune.
+    const einsaetzeDok = einsaetzeDesDokuments(data, dok) || [];
+    const gehoertDazu = txt(dok.baustelle) === schluessel
+      || einsaetzeDok.some((x) => x && x.weekTag === e.weekTag
+        && String(x.block) === String(e.block) && x.tag === e.tag);
+    if (!gehoertDazu) continue;
     const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
     const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
     if (tage) { if (!tage.includes(e.tag)) continue; }
@@ -507,7 +519,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
     const gabarit = gabaritFuerDokument(dok);
     const zonen = gabarit ? zonenVon(gabarit, dok) : [];
     const stand = unterschriftenStand(dok, zonen);
-    const einsaetze = einsaetzeDesDokuments(data, dok) || [];
+    const einsaetze = einsaetzeDok;
     const fuerMich = zonen.filter((zone) => {
       const nein = darfZoneUnterschreiben(zone, person, dok, einsaetze);
       return nein === null || (nein && nein.code === "kunde_ohne_name");

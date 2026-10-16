@@ -129,12 +129,37 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
       // 12.10.2026 — Wilfrid : « notifie également la fonction de chaque
       // Mitarbeiter qui accompagnera celui qui travaille à son chantier ». La
       // fonction est celle de SA cellule ce jour-là, la première vue par nom.
+      // DEFAUT S077-3 — LE MEME HOMME DEUX FOIS DANS L'EQUIPE, ET LUI-MEME
+      // PARMI SES PROPRES CHAUFFEURS.
+      //
+      // `teamFunktion` et `drivers` se tenaient sur le nom BRUT de la cellule.
+      // « Hans Müller » et « hans müller » — une espace en trop, une casse
+      // differente, et c'est la saisie courante de deux ecrans differents —
+      // etaient deux personnes : l'homme apparaissait DEUX fois dans
+      // « 👥 Team », et l'exclusion `!gleicherName(x.name, name)` ne tombait
+      // que sur la graphie exacte, donc le destinataire pouvait se lire
+      // lui-meme dans son equipe. C'est la loi n°321 de cette maison : la clef
+      // d'un nom se fabrique a UN seul endroit, `namensSchluessel`.
+      //
+      // `drivers` n'etait de plus JAMAIS filtre du destinataire : quand il
+      // conduit, la branche `du: true` prend la main et le cachait — mais sous
+      // une variante de graphie, `x.auto` le remettait dans « avec … ». Il
+      // lisait « 🚗 Fahrgemeinschaft: mit <lui-meme> ».
+      //
+      // Le nom AFFICHE reste celui de la cellule : la clef sert a reconnaitre,
+      // pas a reecrire. La premiere graphie vue garde la main, comme avant.
       const teamFunktion = new Map();
       for (const x of eins)
-        if (x.block === e.block && x.tag === d && !gleicherName(x.name, name) && !teamFunktion.has(x.name))
-          teamFunktion.set(x.name, x.funktion || "");
-      const team = [...teamFunktion.keys()];
-      const drivers = [...new Set(eins.filter((x) => x.block === e.block && x.tag === d && x.auto).map((x) => x.name))];
+        if (x.block === e.block && x.tag === d && !gleicherName(x.name, name)
+          && !teamFunktion.has(namensSchluessel(x.name)))
+          teamFunktion.set(namensSchluessel(x.name), { name: x.name, funktion: x.funktion || "" });
+      const team = [...teamFunktion.values()];
+      const fahrer = new Map();
+      for (const x of eins)
+        if (x.block === e.block && x.tag === d && x.auto && !gleicherName(x.name, name)
+          && !fahrer.has(namensSchluessel(x.name)))
+          fahrer.set(namensSchluessel(x.name), x.name);
+      const drivers = [...fahrer.values()];
       // « toutes les infos autour de la Schicht » : le Zusatz du jour (contacts,
       // Einweisung, Betra, SiPla, consignes), tel que le Kasten le garde.
       const z = ((blk.days || [])[d] || {}).z || {};
@@ -150,7 +175,7 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
         route: treffpunktRoute(e.tp, blk.addr) || "",
         ap: e.ap || "",
         sakra: sak ? { du: gleicherName(sak.name, name), name: sak.name, tel: sak.tel || "", funktion: sak.funktion } : null,
-        team: team.map((n) => ({ name: n, tel: telVon(sd, n), funktion: teamFunktion.get(n) || "" })),
+        team: team.map((p) => ({ name: p.name, tel: telVon(sd, p.name), funktion: p.funktion })),
         fahrzeug: e.auto ? { du: true, mit: [] }
           : drivers.length ? { du: false, mit: drivers.map((n) => ({ name: n, tel: telVon(sd, n) })) } : null,
         material: (blk.mat || []).filter((mm) => +mm.tag === d)

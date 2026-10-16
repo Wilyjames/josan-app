@@ -37,6 +37,7 @@ import { neuesDokument, kpiBlock, textBlock, abschnittBlock, tabelleBlock } from
 import {
   tabelleAus, tagLabel, tagVon, PERIODE_LABEL, dokuDateiname, LEER_TEXT,
   VERLAUF_SPALTEN, VERLAUF_JAHR_SPALTEN, verlaufZeile, verlaufZusammenfassung, JAHR_HINWEIS,
+  berlinZeit, berlinTagVon,
 } from "./logic.js";
 
 /** Un livre vide, à remplir par le constructeur d'une Abteilung. */
@@ -231,7 +232,9 @@ export function buchZuDokument(buch, { abteilung, spanne, erstelltVon = null, nu
     ["Zeitraum", `${tagLabel(spanne.von)} – ${tagLabel(spanne.bis)}`],
     ["Erstellt von", erstelltVon ? clean(erstelltVon.name) || "—" : "—"],
     ["Rolle", erstelltVon ? clean(erstelltVon.rolle) || "—" : "—"],
-    ["Datenstand", datenstand ? `${tagLabel(tagVon(datenstand))} ${uhrzeit(datenstand)}`.trim() : "—"],
+    // S110-4 : le jour ET l'heure de la maison (Europe/Berlin). Un en-tête de
+    // pièce qui changeait avec le fuseau du lecteur n'était pas un en-tête.
+    ["Datenstand", datenstand ? `${tagLabel(berlinTagVon(datenstand) || tagVon(datenstand))} ${berlinZeit(datenstand)}`.trim() : "—"],
     ["Stand", STAND_TEXT[stand] || STAND_TEXT.vorlaeufig],
   ];
   if (nummer) meta.push(["Nummer", String(nummer)]);
@@ -249,13 +252,6 @@ export function buchZuDokument(buch, { abteilung, spanne, erstelltVon = null, nu
     dateiname: dokuDateiname({ abteilungId: abteilung.id, spanne, variante: opt.variante,
       fokus: opt.fokus && opt.fokus.label }),
   });
-}
-
-/** `HH:MM` d'un ISO, ou "" — sans dépendre de la langue de l'écran. */
-function uhrzeit(iso) {
-  const d = new Date(iso);
-  if (isNaN(d)) return "";
-  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
 /** Compte les lignes de toutes les tables de la chronique (les objets), pour

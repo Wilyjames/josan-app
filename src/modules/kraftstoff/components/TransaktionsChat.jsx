@@ -24,19 +24,65 @@ import { clean, tsLabel } from "../../../lib/format.js";
 //  plume s'abstient quand ce sont des yeux étrangers qui regardent la vue du
 //  salarié. Le côté gestionnaire (`von="kraftstoff"`) n'est pas concerné : il
 //  agit depuis SON écran, sous SON nom.
+// ------------------------------------------------------------
+//  BUGS-947 S149-3 — « NON LU » N EXISTAIT PAS.
+//
+//  Le point rouge comptait TOUS les messages de l autre camp, et
+//  `offenStandard` ouvrait le fil des que le gestionnaire avait ecrit une
+//  fois — pour toujours. Un fil lu dix fois gardait son « 3 » rouge, et le
+//  seul moyen de le faire taire etait qu on ne lui reponde jamais.
+//
+//  CE QUI MANQUAIT est une marque de lecture. Elle est PAR VISITEUR et par
+//  fil, donc elle vit dans `localStorage` — meme patron que le brouillon du
+//  Stepper (`KraftstoffAnfrage.jsx#ladeEntwurf`), avec son `try/catch` :
+//  sans localStorage, le composant se comporte comme avant, il ne tombe pas.
+//  Ce n est PAS une donnee d entreprise : deux cotes du fil ont chacun leur
+//  propre lecture, et rien de tout cela ne remonte au magasin.
+// ------------------------------------------------------------
+const gelesenKey = (von, transaktionId) =>
+  "v2:kraftstoff:txchat-gelesen:" + (von || "?") + ":" + (transaktionId || "?");
+
+function gelesenLesen(von, transaktionId) {
+  try { return localStorage.getItem(gelesenKey(von, transaktionId)) || ""; }
+  catch { return ""; }
+}
+function gelesenSchreiben(von, transaktionId, ts) {
+  try { localStorage.setItem(gelesenKey(von, transaktionId), String(ts || "")); }
+  catch { /* localStorage indisponible */ }
+}
+
 export default function TransaktionsChat({
   transaktionId, chats, chatSenden, von = "kraftstoff", name, toast,
   offenStandard = false, titel = null, nurLesen = false,
 }) {
-  const [offen, setOffen] = useState(offenStandard);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  // La marque de lecture de CE visiteur sur CE fil. Elle est lue une fois, au
+  // montage, et avance quand il ouvre le fil.
+  const [gelesenBis, setGelesenBis] = useState(() => gelesenLesen(von, transaktionId));
 
   const faden = (chats || []).filter((c) => c.transaktionId === transaktionId)
     .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
 
-  // Le point orange : un message de l'autre camp qu'on n'a pas encore ouvert.
-  const vomAnderen = faden.filter((c) => c.von !== von).length;
+  // Le point rouge : un message de l'autre camp PLUS RECENT que la derniere
+  // lecture. Sans marque de lecture, le fil se comporte comme avant.
+  const neu = faden.filter((c) => c.von !== von
+    && String(c.createdAt || "") > String(gelesenBis || ""));
+  const vomAnderen = neu.length;
+  // `offenStandard` ne vaut plus « le gestionnaire a ecrit un jour », mais
+  // « il reste quelque chose de neuf a lire » : un fil deja lu ne se rouvre
+  // pas tout seul a chaque montage.
+  const [offen, setOffen] = useState(() => !!offenStandard && vomAnderen > 0);
+
+  // Ouvrir le fil, c est le lire : la marque avance jusqu au dernier message.
+  const letzter = faden.length ? String(faden[faden.length - 1].createdAt || "") : "";
+  const umschalten = () => {
+    if (!offen && letzter) {
+      gelesenSchreiben(von, transaktionId, letzter);
+      setGelesenBis(letzter);
+    }
+    setOffen(!offen);
+  };
 
   const senden = async () => {
     if (nurLesen || !clean(text) || busy) return;
@@ -50,7 +96,7 @@ export default function TransaktionsChat({
 
   return (
     <div className="kf-txchat no-print">
-      <button className="linkbtn" onClick={() => setOffen((o) => !o)}>
+      <button className="linkbtn" onClick={umschalten}>
         💬 {titel || tt("Chat zur Transaktion")} ({faden.length})
         {!offen && vomAnderen > 0 && <span className="kf-chip rot" style={{ marginLeft: 6 }}>{vomAnderen}</span>}
         {" "}{offen ? "▴" : "▾"}

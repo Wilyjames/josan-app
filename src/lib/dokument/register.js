@@ -440,6 +440,27 @@ export function ficheVereinen(alt, neuFiche) {
   if (bearbeitung !== a.zustand.bearbeitung) geaendert = true;
   const jeQuelle = { ...(a.zustand.jeQuelle || {}), ...(n.zustand.jeQuelle || {}) };
 
+  //  BUGS-947/S055-7 — LA FICHE CHANGEAIT SANS LE DIRE. `geaendert` ne se
+  //  levait que pour les versions, les quelleIds et le traitement. Or une
+  //  pièce qui SORT de la corbeille change, et un champ ABSENT qui se complète
+  //  change aussi : la fiche rendait `geaendert: false` et `geaendertAm`
+  //  restait celui d'avant, donc le semis la comptait « laissée telle quelle »
+  //  et personne ne voyait la correction passer.
+  const geloescht = a.geloescht && n.geloescht;
+  if (geloescht !== a.geloescht) geaendert = true;
+  for (const feld of ["kategorie", "typ", "name", "verantwortlich"]) {
+    if (!a[feld] && n[feld]) geaendert = true;
+  }
+
+  //  BUGS-947/S055-8, S056-1 — LE POINTEUR DE VERSION COURANTE NE BOUGEAIT
+  //  JAMAIS. `normRegisterDokument` remplit `aktuelleVersionId` dès qu'il y a
+  //  des versions, donc `a.aktuelleVersionId || n.aktuelleVersionId` gardait
+  //  toujours l'ancienne : une v2 fusionnée entrait dans `versionen` et ne
+  //  devenait jamais la courante. L'écran continuait d'ouvrir la v1.
+  const hoechste = versionen.slice().sort((x, y) => x.version - y.version).pop() || null;
+  const aktuelleVersionId = (hoechste && hoechste.versionId) || a.aktuelleVersionId || n.aktuelleVersionId;
+  if (aktuelleVersionId !== a.aktuelleVersionId) geaendert = true;
+
   const fiche = normRegisterDokument({
     ...a,
     // Le nom, la catégorie et le type de la fiche première tiennent ; une
@@ -449,13 +470,13 @@ export function ficheVereinen(alt, neuFiche) {
     name: a.name || n.name,
     verantwortlich: a.verantwortlich || n.verantwortlich,
     versionen,
-    aktuelleVersionId: a.aktuelleVersionId || n.aktuelleVersionId,
+    aktuelleVersionId,
     herkunft: { ...a.herkunft, quelleIds },
     zustand: { ...a.zustand, bearbeitung, jeQuelle: Object.keys(jeQuelle).length ? jeQuelle : null },
     // Une pièce à la corbeille le reste tant que les DEUX la disent : la
     // corbeille est un état de l'affichage, et une fiche vivante ne se
     // supprime pas parce qu'une de ses copies l'était.
-    geloescht: a.geloescht && n.geloescht,
+    geloescht,
     geaendertAm: geaendert ? n.geaendertAm || a.geaendertAm : a.geaendertAm,
   });
   return { fiche, neu: false, geaendert };

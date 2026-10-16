@@ -115,7 +115,7 @@ describe("LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois", () =
     // Le verrou existe donc, il agit, et il est demandé par la porte voisine
     // (repository.js:587) : c'est bien la porte de SORTIE qui ne le demande pas.
     const reg = torZeile("unterkunftRepository.belegungWiederOeffnen").kontrollen["CLOSED MONTH"];
-    expect(reg.zeile).toBe(587);
+    expect(reg.zeile).toBe(642);
     expect(reg.beleg).toMatch(/await monatSperrePruefen/);
   });
 });
@@ -195,6 +195,6 @@ describe("LAUF 4 · constat K6 ② · le rattachement d'une facture stornée", (
     expect(k.mesure.ergebnis).toBe("refus");
     expect(k.mesure.motif).toMatch(/geschlossen|abgeschlossen/);
     // Le registre a raison sur ce contrôle, et sa preuve est un vrai appel.
-    expect(torZeile("rechnungRepository.bestaetigen").kontrollen["CLOSED MONTH"].zeile).toBe(83);
+    expect(torZeile("rechnungRepository.bestaetigen").kontrollen["CLOSED MONTH"].zeile).toBe(85);
   });
 });

@@ -341,7 +341,19 @@ export function mitLokalerAnzeige(u) {
  *  couperait définitivement du standard que l'administrateur pose ensuite. */
 export function lokaleAnzeigeLoeschen(feld) {
   try {
-    const l = lokaleAnzeige();
+    // JOSAN-V2-R18 — ON RELIT AVANT D'ECRIRE, ICI AUSSI.
+    // Cette fonction repartait de `lokaleAnzeige()`, qui ne remonte QUE les
+    // cinq champs de `UI_LOKALE_FELDER`, et reecrivait toute la cle avec ce
+    // seul extrait : le repli du menu (`menue`) et tout autre champ de
+    // `josan:anzeige` partaient a la premiere remise au standard, sans un mot.
+    // C'est le defaut que `lokaleAnzeigeSchreiben` et `lokalesMenueSchreiben`
+    // ont deja repare le 30.09 (D5) ; cette troisieme ecriture etait restee nue.
+    let l = {};
+    try {
+      const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
+      const v = roh ? JSON.parse(roh) : null;
+      if (v && typeof v === "object") l = { ...v };
+    } catch { /* une cle illisible ne coute pas le geste */ }
     delete l[feld];
     globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(l));
     return true;

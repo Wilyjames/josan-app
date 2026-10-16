@@ -301,20 +301,35 @@ export function widersprueche({ plan = {}, ist = {}, status = "" } = {}) {
  *  · une ligne ENCORE OUVERTE entre « comme au plan » (présente, sans motif) —
  *    mais seulement si la journée est déjà en cours de constat ;
  *  · une journée dont AUCUNE ligne n'est constatée n'ouvre pas de groupe : on
- *    ne déclare pas « wie geplant » ce dont personne n'a rien dit. */
-export function istJeSchicht(liste) {
+ *    ne déclare pas « wie geplant » ce dont personne n'a rien dit.
+ *
+ *  16.10.2026 · BUGS-947 S119-2 — LES HEURES REELLES ENTRENT ICI OU NULLE
+ *  PART. `zeiten` est `state:ist`, la carte des Ist-Zeiten par id d'Einsatz.
+ *  Sans elle, aucune personne du réel ne portait d'heure : la comparaison
+ *  `zeit_person` de `schichtDifferenz` ne pouvait JAMAIS se déclencher, et
+ *  une Schicht finie à 23:40 pour un plan de 15:00 s'affichait « wie
+ *  geplant ». Seule une Ist-Zeit CONFIRMEE (`st === "ok"`, ses deux bornes
+ *  presentées) entre — c'est exactement ce que la paie paiera, et c'est la
+ *  même lecture que les contradictions du board font déjà. L'argument est
+ *  facultatif : sans lui, rien ne change pour les appelants d'avant. */
+export function istJeSchicht(liste, zeiten = null) {
+  const Z = zeiten && typeof zeiten === "object" ? zeiten : null;
+  const echteZeit = (z) => {
+    const iz = Z ? Z[z && z.id] : null;
+    return iz && iz.st === "ok" && iz.von && iz.bis ? { von: iz.von, bis: iz.bis } : null;
+  };
   const je = new Map();
   for (const z of liste || []) {
     if (!z || z.status === "offen") continue;
     const k = z.block + ":" + z.tag;
     if (!je.has(k)) je.set(k, { z0: z, ist: [] });
     je.get(k).ist.push({ name: z.name,
-      anwesend: z.status === "durchgefuehrt", grund: z.grundId || null });
+      anwesend: z.status === "durchgefuehrt", grund: z.grundId || null, ...(echteZeit(z) || {}) });
   }
   for (const z of liste || []) {
     if (!z || z.status !== "offen") continue;
     const g = je.get(z.block + ":" + z.tag);
-    if (g) g.ist.push({ name: z.name, anwesend: true, grund: null });
+    if (g) g.ist.push({ name: z.name, anwesend: true, grund: null, ...(echteZeit(z) || {}) });
   }
   return je;
 }

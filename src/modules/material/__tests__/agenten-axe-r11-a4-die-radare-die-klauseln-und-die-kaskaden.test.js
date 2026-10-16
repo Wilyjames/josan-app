@@ -221,8 +221,20 @@ describe("R11 · A12 — l'horloge date ce qui est ENCORE la (n290)", () => {
     const weeks = [{ monday: "2026-08-31", blocks: [{ titles: [BAU],
       days: [{ uhrzeit: "07:00" }, { uhrzeit: "07:00" }, null, null, null, null, null] }] }];
     const ende = baustelleEnde(weeks, BAU);
-    expect(ende.getHours()).toBe(23);
-    expect(ende.getMinutes()).toBe(59);
+    // BUGS-947 — CE BANC MESURAIT L'HORLOGE DE LA MACHINE, PAS CELLE DE BERLIN.
+    //
+    // `baustelleEnde` rend l'instant qui est 23:59:59 A BERLIN (`berlinTagEnde`,
+    // etalon n°252) — c'est precisement ce que le commentaire de la fonction
+    // promet depuis R11 A12. `getHours()` lit, lui, le fuseau du RUNTIME :
+    // le banc verdissait sous TZ=Europe/Berlin et tombait a 21 h sous TZ=UTC,
+    // alors que le code etait juste dans les deux cas. Un banc dont le verdict
+    // depend de la machine ne mesure pas le code.
+    //
+    // On lit donc l'heure AU MUR DE BERLIN, en nommant le fuseau. Le fait
+    // mesure ne change pas ; il devient verifiable partout.
+    const berlinUhr = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ende);
+    expect(berlinUhr, "la fin du dernier jour, a l'heure de Berlin").toBe("23:59");
     // Le matin du dernier jour, rien n'est ueberfaellig — l'equipe travaille.
     ausgabeVor(0, 3);
     const morgens = new Date("2026-09-01T06:00:00.000Z");

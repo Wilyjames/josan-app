@@ -49,9 +49,38 @@ export function fichesEntfernen({ verwaltung, stammdaten, notifv2 }, fiches) {
   let ausWeg = 0;
   for (const id of ids) if (id in aus) { delete aus[id]; ausWeg++; }
   sd.austritte = aus;
+  // ------------------------------------------------------------
+  //  S064-2 (BUGS-947) — EFFACER « Ali » EMPORTAIT « Alina Becker ».
+  //
+  //  Le rapprochement se faisait par `s.includes(name)` sur le JSON de la
+  //  notification : un nom CONTENU dans un autre emportait les notifications
+  //  de l autre, sans un mot. Perte de donnee, et sur les notifications d un
+  //  salarie qui, lui, reste dans la maison.
+  //
+  //  POURQUOI PAS LA FORME ENTRE GUILLEMETS SEULE (`'"' + x + '"'`), qui etait
+  //  l autre voie possible : elle ne reconnaitrait plus qu un nom pose dans un
+  //  CHAMP a lui. Or ces notifications nomment souvent l homme au milieu d une
+  //  phrase (« Ali hat den Beleg nachgereicht ») : le menage cesserait alors
+  //  d atteindre ces lignes-la, et des notifications sur un salarie retire
+  //  resteraient en base. On garde donc la portee, et on pose la seule chose
+  //  qui manquait : une FRONTIERE DE MOT. « Ali » suivi d un espace, d un
+  //  guillemet ou d une virgule compte ; « Ali » suivi de « n » est un autre
+  //  nom.
+  // ------------------------------------------------------------
+  const LETTRE = /[\p{L}\p{N}]/u;
+  /** `x` apparait-il dans `s` comme un nom ENTIER, ni prefixe ni suffixe ? */
+  const ganzesWort = (s, x) => {
+    for (let i = s.indexOf(x); i >= 0; i = s.indexOf(x, i + 1)) {
+      const vor = i === 0 ? "" : s[i - 1];
+      const nach = s[i + x.length] || "";
+      if (!LETTRE.test(vor) && !LETTRE.test(nach)) return true;
+    }
+    return false;
+  };
   const nennt = (n) => {
     const s = JSON.stringify(n);
-    return namen.some((x) => s.includes(x)) || [...ids].some((i) => s.includes(`"${i}"`) || s.includes(`ma:${i}"`) || s.includes(`ma:${i}|`));
+    return namen.some((x) => ganzesWort(s, x))
+      || [...ids].some((i) => s.includes(`"${i}"`) || s.includes(`ma:${i}"`) || s.includes(`ma:${i}|`));
   };
   const liste = Array.isArray(notifv2) ? notifv2 : [];
   const nv = liste.filter((n) => !nennt(n));

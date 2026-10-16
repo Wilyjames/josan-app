@@ -38,7 +38,7 @@ import { tagSpielen, schnappschussLesen, ordnen } from "../../../scripts/v10/lau
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const LAUF4 = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4");
-const SORTIE = process.env.M4_AVIS_SORTIE || null;
+const SORTIE = globalThis.process?.env?.M4_AVIS_SORTIE || null;
 
 /*  15.10.2026, TRAIN 98 — QUATRE DES SIX ONT SONNÉ, ET L'AUTEUR AVAIT ÉCRIT
  *  QUOI FAIRE CE JOUR-LÀ : « le jour où l'une de ces portes se met à sonner,
@@ -74,8 +74,10 @@ const SORTIE = process.env.M4_AVIS_SORTIE || null;
 export const SIX = [
   { id: "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M05-B01-1300#v3",
     tor: "durchfuehrungRepository.setzen", chez: "D1", envoi: "if (status === \"durchgefuehrt\" && maId)" },
-  { id: "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle",
-    tor: "verwaltungRepository.urlaubStornieren", chez: "D3", envoi: "if (maId) await melde(…)" },
+  // 16.10.2026 — RETIREE PAR LE HAUT (BUGS-947, L12, B-002 corrige 929520ba5) :
+  // urlaubStornieren envoie desormais sa cloche au salarie sur le chemin
+  // normal. Le defaut D3 que cette entree instruisait est ferme, l avis part,
+  // et NOTIFICATION rend PASS — exactement ce que la fermeture promettait.
 ];
 
 /** Retirées le 15.10 au train 98 : boucle désormais non vide, avis mesuré parti. */

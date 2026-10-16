@@ -98,9 +98,16 @@ describe("S44 · UNIT — « TÜV abgelaufen seit <date> »", () => {
   });
 
   it("⑥ bord ④ — rien n'est figé : la même fiche, deux horloges, deux verdicts", () => {
+    // BUGS-947 (16.10.2026) — LES DEUX HORLOGES SONT CELLES DE BERLIN. Elles
+    // etaient ecrites sans decalage, donc interpretees a l heure du POSTE :
+    // sous TZ=UTC, « le 31.08 a 23 h 59 » devenait le 1er septembre a 01 h 59
+    // a Berlin, et la clause reprochait au code d avoir refuse… a juste titre.
+    // Le soir du 31 et les quatre minutes apres minuit dont parle le bord ④
+    // sont allemands : ils portent maintenant +02:00. La promesse mesuree ne
+    // bouge pas — elle vaut sous n importe quel fuseau.
     const f = { tuevBis: "2026-08-31" };
-    expect(tuevSperrGrund(f, new Date("2026-08-31T23:59:00"))).toBeNull();
-    expect(tuevSperrGrund(f, new Date("2026-09-01T00:04:00")).datum).toBe("31.08.2026");
+    expect(tuevSperrGrund(f, new Date("2026-08-31T23:59:00+02:00"))).toBeNull();
+    expect(tuevSperrGrund(f, new Date("2026-09-01T00:04:00+02:00")).datum).toBe("31.08.2026");
   });
 
   it("⑦ la SERRURE n'a pas bougé — le n°331 reste vert, mot pour mot", () => {

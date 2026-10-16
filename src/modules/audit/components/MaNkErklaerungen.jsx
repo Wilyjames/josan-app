@@ -29,6 +29,24 @@ export default function MaNkErklaerungen({ me = null, toast = null, nurLesen = f
   const [refus, setRefus] = useState("");
   const person = { name: (me && me.name) || "", maId: (me && me.id) || "" };
   const liste = erklaerungenFuer(q.isSuccess ? q.data : null, person);
+  // ------------------------------------------------------------
+  //  S093-4 (BUGS-947) — UNE LECTURE TOMBEE ET « AUCUNE QUESTION » SE
+  //  RESSEMBLAIENT COMME DEUX GOUTTES D EAU : dans les deux cas l ecran ne
+  //  rendait RIEN. Le Mitarbeiter a qui la Qualitatsstelle a pose une question
+  //  ne voyait donc aucune question, et rien ne lui disait que c etait la
+  //  lecture qui avait echoue. Il ne repondait pas, et le dossier attendait sa
+  //  parole pour toujours.
+  //  Le mot est celui que la maison emploie partout pour cela (« nicht
+  //  gelesen ») : aucune cle de langue neuve.
+  // ------------------------------------------------------------
+  if (q.isError) {
+    return (
+      <section className="card" data-anker="ma.nk-erklaerungen-ungelesen">
+        <h3>{tt("Deine Erklärung ist gefragt")}</h3>
+        <p className="hint" role="alert">{tt("nicht gelesen")}</p>
+      </section>
+    );
+  }
   if (!Array.isArray(liste) || !liste.length) return null;
 
   const senden = async (x) => {

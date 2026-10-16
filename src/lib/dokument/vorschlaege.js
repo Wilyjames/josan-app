@@ -50,15 +50,53 @@ const tagVon = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) :
 
 /** Les jours d'une pièce : ceux de sa prestation, sinon le jour de sa
  *  réception. Jamais inventés. */
+/** Le nombre de jours qu'une plage peut ouvrir. Au-dela, la plage est tenue
+ *  pour une erreur de saisie et seules ses bornes comptent : une prestation
+ *  d'un an n'existe pas, et derouler 400 jours par piece couterait plus que
+ *  tout ce que ce fichier propose. */
+const PLAGE_MAX_TAGE = 180;
+
+/** Tous les jours entre deux jours ISO, bornes comprises, ou `null` quand la
+ *  plage est illisible ou trop longue pour etre vraie. */
+function tageVonBis(von, bis) {
+  const a = tagVon(von), b = tagVon(bis);
+  if (!a || !b || b < a) return null;
+  const d0 = new Date(`${a}T12:00:00Z`).getTime();
+  const d1 = new Date(`${b}T12:00:00Z`).getTime();
+  if (Number.isNaN(d0) || Number.isNaN(d1)) return null;
+  const n = Math.round((d1 - d0) / 86400000);
+  if (n < 0 || n > PLAGE_MAX_TAGE) return null;
+  const out = [];
+  for (let i = 0; i <= n; i += 1) out.push(new Date(d0 + i * 86400000).toISOString().slice(0, 10));
+  return out;
+}
+
 function tageDerPiece(e) {
   const l = e && e.leistung;
   if (l && Array.isArray(l.tage) && l.tage.length) return l.tage.map(tagVon).filter(Boolean);
-  if (l && (l.von || l.bis)) return [tagVon(l.von), tagVon(l.bis)].filter(Boolean);
+  //  BUGS-947/S059-5 — UNE PLAGE PORTE TOUS SES JOURS, pas seulement ses deux
+  //  bornes. Un Kasten qui tombe AU MILIEU de la periode d'une piece ne
+  //  trouvait aucun jour commun, donc aucune proposition de clause 19. Et la
+  //  plage comptait toujours pour exactement deux jours, ce qui eteignait le
+  //  controle `tage.length === 1` de la Schicht du jour, meme quand von et bis
+  //  nommaient le MEME jour.
+  if (l && (l.von || l.bis)) {
+    const spanne = tageVonBis(l.von, l.bis);
+    if (spanne) return spanne;
+    return [...new Set([tagVon(l.von), tagVon(l.bis)].filter(Boolean))];
+  }
   const ein = tagVon(e && e.eingangAm);
   return ein ? [ein] : [];
 }
 
 const zielSchluessel = (z) => `${txt(z.art)}:${txt(z.id)}`;
+
+/** Les caractères à échapper dans un motif. */
+const esc = (v) => txt(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** La frontière d'une A-Nummer : ni lettre, ni chiffre, ni tiret autour.
+ *  BUGS-947/S059-2 — sans elle, « A12 » se lisait dans « A123 ». */
+const anrGrenze = (anr) => new RegExp(`(^|[^A-Z0-9-])${esc(anr)}(?![A-Z0-9-])`);
 
 /** Les liens déjà là (ouverts) et les propositions déjà écartées, par pièce. */
 function gedaechtnis(zeiger) {
@@ -136,7 +174,11 @@ export function vorschlaegeFuer(eintraege, { kaesten = [], einsaetze = [], perso
     // ① LA CLAUSE 19 : l'A-Nummer du Kasten, sur la pièce, dans ses jours.
     for (const k of kListe) {
       const anr = txt(k.anr).toUpperCase();
-      if (!anr || !quelle.includes(anr)) continue;
+      //  BUGS-947/S059-2 — UNE A-NUMMER SE LIT PAR SES BORDS. `includes` est
+      //  une sous-chaine : « A12 » se trouvait dans « A123 », et la clause 19
+      //  proposait un faux rattachement des que les jours se recoupaient
+      //  aussi. Le meme travers que S056-6 dans la recherche.
+      if (!anr || !anrGrenze(anr).test(quelle)) continue;
       const kTage = Object.values(k.tage || {}).map(tagVon).filter(Boolean);
       const gemeinsam = tage.filter((t) => kTage.includes(t));
       if (!gemeinsam.length) continue;
@@ -182,7 +224,12 @@ export function vorschlaegeFuer(eintraege, { kaesten = [], einsaetze = [], perso
         && tagVon(a.datum) && tagVon(a.datum) === tagVon(b.datum);
       const gleicherName = txt(e.name) && klein(e.name) === klein(andere.name);
       if (!gleicherBeleg && !gleicherName) continue;
-      for (const z of (Array.isArray(andere.zeiger) ? andere.zeiger : []).filter((x) => x && !x.geschlossenAm && x.bestaetigt === true)) {
+      //  BUGS-947/S059-4 — UN ZEIGER SANS CIBLE TUAIT TOUTE LA PASSE.
+      //  `zielSchluessel(null)` levait un TypeError dans `merke`, et l'etape ④
+      //  emportait avec elle toutes les propositions deja trouvees.
+      //  `gedaechtnis()` ecarte deja ces entrees ; ce chemin ne le faisait pas.
+      for (const z of (Array.isArray(andere.zeiger) ? andere.zeiger : [])
+        .filter((x) => x && x.ziel && !x.geschlossenAm && x.bestaetigt === true)) {
         merke(e, z.ziel, z.rolle, { art: INDIZ.AEHNLICHES_STUECK,
           text: gleicherBeleg ? "Ein bereits zugeordnetes Dokument mit gleichem Lieferanten, Betrag und Tag"
             : "Ein bereits zugeordnetes Dokument mit gleichem Dateinamen",

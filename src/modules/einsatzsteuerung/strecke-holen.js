@@ -29,16 +29,49 @@
 import { DISTANZ_QUELLE, DISTANZ_LAGE } from "./logic.js";
 import { geocode, hav } from "../../lib/geo.js";
 
+// ============================================================
+//  16.10.2026 · BUGS-947 S128-6 — « PAS TROUVE » ET « PAS JOIGNABLE » NE
+//  SONT PAS LA MEME REPONSE.
+//
+//  `geocode` (lib/geo.js) avale TOUT : un `fetch` qui lève, un 429 de
+//  Nominatim, un tunnel — tous rendent `null`, exactement comme une adresse
+//  qui n'existe pas. `holenMitQuelle` rendait alors `{km:null, grund:
+//  "Startadresse nicht gefunden"}`, et `geoTakt` inscrit ce verdict-là
+//  `endgueltig: true` (n°174) : la case n'est PLUS JAMAIS redemandée. Une
+//  coupure de dix secondes dans un train gelait donc une distance pour de
+//  bon, et le kilométrage d'un homme restait « unbekannt » sans que personne
+//  ne sache pourquoi.
+//
+//  CE QUI SE REPARE ICI, dans le périmètre du lot : le cas que cet écran
+//  peut CONSTATER — l'appareil se sait hors ligne. On rend alors
+//  `{fehler:"netz"}`, le mot que `geoTakt` comprend comme « temporaire, on
+//  retentera », et rien ne s'écrit.
+//
+//  CE QUI RESTE A ROUTER (hors périmètre L10) : `src/lib/geo.js` doit
+//  distinguer ses propres échecs. Tant que `geocode` rend `null` pour un
+//  429 comme pour une adresse inconnue, un refus de débit en ligne reste
+//  indiscernable d'une adresse introuvable. La réparation de fond y est :
+//  rendre un `{fehler:"netz"}` (ou lever) quand le `fetch` échoue ou que le
+//  statut HTTP n'est pas « ok », au lieu du `catch{}` muet.
+// ============================================================
+/** L'appareil se sait-il hors ligne ? `navigator.onLine` ne promet pas
+ *  l'inverse (en ligne ne veut pas dire joignable), mais quand il dit NON,
+ *  c'est un fait : aucune adresse n'a pu être cherchée. */
+const ohneNetz = () => typeof navigator !== "undefined" && navigator.onLine === false;
+
 /** Une distance, ET SA SOURCE. C'est la seule différence avec `distanceKm`,
  *  et c'est toute la différence.
  *
- *  Rend `{ km, quelle, lage }`, ou `{ km: null, grund }` quand une adresse
- *  n'a pas été trouvée — `null` est un inconnu, jamais un zéro. */
+ *  Rend `{ km, quelle, lage }` ; `{ km: null, grund }` quand une adresse n'a
+ *  pas été trouvée — `null` est un inconnu, jamais un zéro ; et
+ *  `{ fehler: "netz" }` quand rien n'a pu être demandé, ce qui n'est pas une
+ *  réponse et ne doit donc rien écrire (BUGS-947 S128-6, ci-dessus). */
 export async function holenMitQuelle(strecke) {
+  if (ohneNetz()) return { fehler: "netz" };
   const A = await geocode((strecke || {}).von);
-  if (!A) return { km: null, grund: "Startadresse nicht gefunden" };
+  if (!A) return ohneNetz() ? { fehler: "netz" } : { km: null, grund: "Startadresse nicht gefunden" };
   const B = await geocode((strecke || {}).nach);
-  if (!B) return { km: null, grund: "Zieladresse nicht gefunden" };
+  if (!B) return ohneNetz() ? { fehler: "netz" } : { km: null, grund: "Zieladresse nicht gefunden" };
   try {
     const r = await fetch("https://router.project-osrm.org/route/v1/driving/"
       + `${A.lon},${A.lat};${B.lon},${B.lat}?overview=false`);

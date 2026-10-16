@@ -87,6 +87,10 @@ import {
   // vivent dans la logique (`berichteEingang`), l'écran ne fait que porter
   // les choix — sinon la GF et le Teamleiter trieraient chacun à sa façon.
   berichteEingang, berichteZaehler, berichtStatus,
+  // BUGS-947 S139-8 — la regle « une heure n'est pas un euro » vit dans la
+  // logique, pas en double dans les deux ecrans qui montrent les MEMES
+  // Kennzahlen des MEMES Berichte.
+  kennzahlWert,
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
@@ -179,6 +183,24 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
     // 03.09.2026 · K-1677 — le mot qui qualifie la somme voyage avec elle.
     let fuelModus = {};
+    // ------------------------------------------------------------
+    //  BUGS-947 S140-6 — UN ZERO QUI N'A PAS ETE MESURE N'EST PAS UN ZERO.
+    //
+    //  Le `catch` ci-dessous changeait TOUTE exception de `buildGeld` en
+    //  « 0 € ». Le cockpit de la direction affichait alors « Erlöse 0,00 € ·
+    //  Lohn 0,00 € · Gewinn 0,00 € » exactement comme s'ils avaient ete
+    //  comptes, sans un signe — et c'est le pire des deux mondes : une
+    //  entreprise qui a facture lit qu'elle n'a rien facture, et personne ne
+    //  va chercher la panne. Ce cockpit porte pourtant deja la doctrine qui
+    //  repond (l.296 : « `ub.badge` sans semaine n'est pas un zero mesure :
+    //  c'est le defaut par lequel la lecture n'a pas eu lieu » ; n°450, et
+    //  « nicht gemessen » de `weltFuerKoordination`).
+    //
+    //  Le repli a zero RESTE — les tuiles ne doivent pas tomber — mais il
+    //  cesse d'etre muet : `geldFehler` voyage avec les chiffres, et l'ecran
+    //  dit que l'argent n'a pas pu etre mesure au lieu de le chiffrer a zero.
+    // ------------------------------------------------------------
+    let geldFehler = false;
     try {
       if (data && data.weeks && data.weeks.length) {
         const G = buildGeld(data, fin, { fuelwk });
@@ -196,7 +218,11 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
           baustellen.set(e.baustelle, b);
         }
       }
-    } catch { /* données incomplètes → zéros robustes */ }
+    } catch (e) {
+      // Données incomplètes → zéros robustes, MAIS DECLARES (BUGS-947 S140-6).
+      geldFehler = true;
+      console.warn("[koordination] buildGeld", e);
+    }
 
     const kfz = kfzKostenSumme(fp.kfzKosten);
     const verwaltungKosten = kostenSumme(vw.kostenPositionen);
@@ -266,7 +292,14 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
       verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
-      lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: lohn ? [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 : 0 },
+      // BUGS-947 S140-7 — LES HEURES NE DEPENDENT PAS DU TARIF. `stunden`
+      // etait calcule `lohn ? ... : 0` : quand aucun taux horaire n'est saisi,
+      // `lohn` vaut 0 et la tuile annoncait « 0 h » pour des hommes qui
+      // avaient travaille la semaine entiere. Les heures sont MESUREES
+      // (`stundenJeName`, alimente par `G.valid`), l'argent est CALCULE a
+      // partir d'elles : cacher la mesure parce que le calcul manque, c'est
+      // perdre le seul chiffre qui soit sûr.
+      lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 },
       ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
       statistiker: { gewinn: kennzahlen.gewinn, plus, minus, ohneErloes },
@@ -311,7 +344,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus, welt,
+      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -400,6 +433,19 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   // et le digest l'écrit au lieu d'annoncer le calme plat.
   welt = null, istErreichbar = () => true }) {
   const k = zahlen.kennzahlen;
+  // ------------------------------------------------------------
+  //  BUGS-947 S140-6 (suite) — ET L'ECRAN LE DIT. Le drapeau
+  //  `geldFehler` etait POSE (useGfZahlen, l.203) et personne ne le lisait :
+  //  un drapeau que rien ne lit est une protection qui ne peut jamais jouer,
+  //  et le cockpit continuait d'afficher 0 € comme un chiffre mesure.
+  //  Quand la mesure n'a pas eu lieu, les montants disent « nicht gemessen »
+  //  — le libelle que la maison emploie deja pour cela (n°450 ; LageMitarbeiter,
+  //  Lage, NachweisPanel) : aucune clef neuve a `src/i18n.js`.
+  //  Les tuiles RESTENT (le repli a zero les tient debout) : ce qui change,
+  //  c'est qu'elles ne chiffrent plus ce qui n'a pas ete lu.
+  // ------------------------------------------------------------
+  const geldStumm = !!zahlen.geldFehler;
+  const geld = (wert) => (geldStumm ? tt("nicht gemessen") : euro(wert));
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({
@@ -462,7 +508,10 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
         <div className="sec-h"><span className="sec-n">💼</span>
           <span className="sec-t">{tt("ZAHLEN-COCKPIT — GESAMTLAGE")}</span>
           <span className="grow" />
-          {k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+          {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
+              la pastille se tait au lieu d'annoncer 0 %. */}
+          {!geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+          {geldStumm && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung.")}</div>
@@ -473,17 +522,17 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               rouge étrangers à la palette. Les classes les prennent à C.green
               et C.red, et elles ont leur pendant sombre. */}
           <div className="kf-lt-betraege koo-betraege">
-            <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{euro(k.erloese)}</b></div>
-            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{euro(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{geld(k.kostenGesamt)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (k.gewinn >= 0 ? " pos" : " neg")}>{euro(k.gewinn)}</b></div>
+              <b className={"koo-zahl" + (geldStumm ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{geld(k.gewinn)}</b></div>
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">
               {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
                   Kraftstoff, le seul des quatre qui soit une estimation
                   répartie dans le temps par une règle qu'on peut nommer. */}
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{euro(p.betrag)}</b>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{geld(p.betrag)}</b>
                 {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
           )}
@@ -792,8 +841,16 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
       eingabe: { label: tt("Grund der Löschung (Pflicht)"), pflicht: true },
     });
     if (!a || !a.ok) return;
-    await ko.berichtLoeschen(b.id, a.text);
-    toast && toast(tt("Bericht entfernt"));
+    // BUGS-947 S140-5 — UN REFUS DE SUPPRESSION NE DISAIT RIEN. Les deux
+    // gestes voisins de cette liste (`setzeStatus`, `archivieren`) encaissent
+    // leur erreur et portent un toast ; celui-ci, le seul irreversible, ne
+    // l'avait pas. Une porte qui refuse (droits, mois clos, rapport
+    // introuvable) laissait donc un rejet non capture a la console, et
+    // l'ecran annoncait « Bericht entfernt » pour un rapport toujours la.
+    try {
+      await ko.berichtLoeschen(b.id, a.text);
+      toast && toast(tt("Bericht entfernt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
   // ------------------------------------------------------------
@@ -916,7 +973,11 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                 {b.text && <div className="kf-item-g">{b.text}</div>}
                 {b.kennzahlen && (
                   <div className="kf-item-z koo-wrap">
-                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}</b></span>)}
+                    {/* BUGS-947 S139-8 — meme seuil, meme tort que dans
+                        BerichtLeser : « Stunden: 160 » s'affichait
+                        « 160,00 € ». C'est le NOM de la grandeur qui dit si
+                        c'est de l'argent, pas sa taille. */}
+                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{kennzahlWert(kk, vv)}</b></span>)}
                   </div>
                 )}
                 {/* 05.09.2026 — LA PIÈCE JOINTE et L'ACCUSÉ. Le PDF de la Lage

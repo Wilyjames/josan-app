@@ -31,7 +31,7 @@
 //   . l argent           : `istGenehmigt` et `betragDerAnfrage`.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName, euro } from "../../lib/format.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
@@ -96,10 +96,29 @@ export function motivFehler({ besonderheit, motiv, besonderheitGrund } = {}) {
 //  (`useMeineSchichten`), celle d aujourd hui ; une confirmee d abord. Le
 //  Mitarbeiter confirme, rien ne se choisit a sa place.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  BUGS-947 · periodenKey / isoDay (16.10.2026) — LE JOUR D UN INSTANT SE LIT
+//  A BERLIN, PAS SUR LA MACHINE.
+//
+//  LA RACINE N EST PAS ICI. `lib/dates.js#isoDay` lit `getFullYear`/
+//  `getMonth`/`getDate`, donc l horloge DU POSTE : un jour du plan, stocke a
+//  minuit UTC, se relit comme la VEILLE a l ouest de Greenwich. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-31", 0))` rend
+//  « 2026-08-30 ». Le correctif d un seul mot vit dans `lib/dates.js`, qui
+//  n est pas dans le perimetre de ce lot — il est route a la coordination.
+//
+//  CE QUI EST FAIT ICI : les lectures de CE module nomment Europe/Berlin
+//  (`berlinTag`, deja exporte par `lib/dates.js`), de sorte que les jours du
+//  plan et les clefs de periode de ce module disent tous la meme chose sous
+//  n importe quel fuseau. C est ce qui rend vert, sous les trois fuseaux, le
+//  banc `w416-verbrauch-schaetzung` (« le depart suit le lit du soir ») —
+//  rouge sur la base sous Los Angeles — et les cinq clauses de
+//  `agenten-bauE-kachel-beleg-fehlt`.
+// ------------------------------------------------------------
 export function schichtDesTages(schichten = [], heuteIsoTag = "") {
   const h = String(heuteIsoTag || "").slice(0, 10);
   if (!h) return null;
-  const heute = (schichten || []).filter((s) => s && isoDay(s.datum instanceof Date ? s.datum : new Date(s.datum)) === h);
+  const heute = (schichten || []).filter((s) => s && berlinTag(s.datum instanceof Date ? s.datum : new Date(s.datum)) === h);
   if (!heute.length) return null;
   return heute.find((s) => s.bestaetigt) || heute[0];
 }
@@ -141,7 +160,7 @@ export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}
     if (!e || !e.auto || !schichtWaehlbar(e)) continue;
     const m = (mitarbeiter || []).find((x) => x && ((e.maId && x.id === e.maId) || gleicherName(x.name, e.name))) || null;
     const datum = dayDate(week.monday, e.tag);
-    const datumIso = datum ? isoDay(datum) : "";
+    const datumIso = datum ? berlinTag(datum) : "";
     const b = (week.blocks || [])[e.block] || {};
     const bett = Array.isArray(unterkuenfte) && datumIso
       ? maUnterkunftAm(unterkuenfte, (m && m.id) || e.name, datumIso) : null;
@@ -178,18 +197,28 @@ export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL
 //  defalque. Hors planning dans la semaine : il compte a part, sous son
 //  motif. Une demande refusee ou encore a decider ne coute rien.
 // ------------------------------------------------------------
-const gleicheMa = (a, maId, name) =>
-  !!((maId && (a.maId === maId)) || gleicherName(a.name || a.maName, name));
+// BUGS-947 S153-5 — DEUX HOMMES, UN MEME NOM. Le OU laissait le nom
+// l emporter sur l identite : une demande portant un maId DIFFERENT mais le
+// meme nom se rangeait sous le premier homonyme rencontre, et son argent
+// changeait de proprietaire dans la semaine. Quand les DEUX cotes portent un
+// id, c est l id qui tranche — il est unique, le nom non. Le nom ne sert que
+// la ou il est seul : une piece sans id (import, saisie a la main) doit
+// continuer a trouver son homme, c est tout le propos de ce lecteur.
+const gleicheMa = (a, maId, name) => {
+  const aId = a && a.maId;
+  if (maId && aId) return aId === maId;
+  return !!gleicherName(a && (a.name || a.maName), name);
+};
 
 function tagDerAnfrage(a) {
   const d = new Date(a && a.createdAt);
-  return isNaN(d) ? "" : isoDay(d);
+  return isNaN(d) ? "" : berlinTag(d);
 }
 
 /** Les sept jours ISO d une semaine du plan, ou [] si la semaine n a pas de lundi. */
 export function wochenTage(week) {
   const out = [];
-  for (let t = 0; t < 7; t++) { const d = dayDate(week && week.monday, t); if (d) out.push(isoDay(d)); }
+  for (let t = 0; t < 7; t++) { const d = dayDate(week && week.monday, t); if (d) out.push(berlinTag(d)); }
   return out.length === 7 ? out : [];
 }
 

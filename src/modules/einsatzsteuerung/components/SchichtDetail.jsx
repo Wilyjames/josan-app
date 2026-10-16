@@ -72,7 +72,7 @@ import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
-  kontakteSortiert, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
+  kontaktePaare, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
   bemerkungNormalisieren, zusatzBadges, istTelefon,
   einweisungSetzen, einweisungPflichtSetzen, klassifizierungBestaetigen,
   hinweisSetzen, hinweisEntfernen, kontaktSetzen, kontaktEntfernen, textFeldSetzen,
@@ -208,7 +208,10 @@ export default function SchichtDetail({
   const lesen = nurLesen === true;
   const zed = z && typeof z === "object" ? z : {};
 
-  const kontakte = kontakteSortiert(zed.kontakte);
+  // 16.10.2026 · BUGS-947 JOSAN-V2-R02 — chaque ligne garde `ri`, son indice
+  // dans `zed.kontakte` brut : c'est le seul indice que `kontaktEntfernen`
+  // comprend. L'indice de la boucle, lui, est celui du tri.
+  const kontakte = kontaktePaare(zed.kontakte);
   const hinweise = hinweiseSortiert(zed.hinweise);
   const einweisung = einweisungNormalisieren(zed.einweisung);
   const eigentum = eigentumNormalisieren(zed.eigentum);
@@ -219,10 +222,19 @@ export default function SchichtDetail({
   // Le geste sort d'ici sous forme de `zNeu` ; rien d'autre ne quitte ce
   // fichier. Une porte qui refuse (statut sans personne, copie sans portee)
   // leve — le message est montre, pas avale.
+  //
+  // 16.10.2026 · BUGS-947 S125-8 — LE REFUS RETIENT LA SAISIE.
+  // Le refus etait montre, et le geste appelant vidait son formulaire QUAND
+  // MEME : un contact refuse, un Hinweis refuse, une Bemerkung refusee
+  // laissaient un champ vide et un message, donc tout a retaper. `aendern`
+  // rend desormais son VERDICT — vrai si la porte a tenu — et seuls les trois
+  // formulaires qui se vident le lisent (les gestes sans saisie l'ignorent,
+  // comme avant).
   const aendern = (fn) => {
-    if (lesen || typeof onAendern !== "function") return;
+    if (lesen || typeof onAendern !== "function") return false;
     setFehler("");
-    try { onAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { onAendern(fn()); return true; }
+    catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); return false; }
   };
 
   const kopieStarten = (id) => { setFehler(""); setKopie({ hinweisId: id, auswahl: [] }); };
@@ -326,8 +338,8 @@ export default function SchichtDetail({
             {tt("Noch kein Kontakt hinterlegt — weder die Dispo-Mappe noch eine Hand hat hier einen eingetragen.")}
           </div>
         )}
-        {kontakte.map((k, i) => (
-          <div key={k.art + "-" + i} className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.zeile">
+        {kontakte.map(({ k, ri }) => (
+          <div key={k.art + "-" + ri} className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.zeile">
             <span className="wchip slate">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
             <span className="sd-wert">{k.name || tt("noch einzutragen")}</span>
             <span className="sd-wert sd-tel">{k.tel || ""}</span>
@@ -338,7 +350,7 @@ export default function SchichtDetail({
             <Roh wert={k} />
             {!lesen && (
               <button className="btn-ghost sm sd-weg" data-anker="schicht-detail.kontakte.entfernen"
-                onClick={() => aendern(() => kontaktEntfernen(zed, i))}>
+                onClick={() => aendern(() => kontaktEntfernen(zed, ri))}>
                 {tt("Entfernen")}
               </button>
             )}
@@ -362,10 +374,10 @@ export default function SchichtDetail({
               title={!String(neuerKontakt.name).trim() && !String(neuerKontakt.tel).trim()
                 ? tt("Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.") : ""}
               onClick={() => {
-                aendern(() => kontaktSetzen(zed, null, {
+                const ok = aendern(() => kontaktSetzen(zed, null, {
                   ...neuerKontakt, quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
-                setNeuerKontakt({ art: KONTAKT_ARTEN[0], name: "", tel: "" });
+                if (ok) setNeuerKontakt({ art: KONTAKT_ARTEN[0], name: "", tel: "" });
               }}>{tt("Hinzufügen")}</button>
           </div>
         )}
@@ -459,12 +471,12 @@ export default function SchichtDetail({
               disabled={!String(neuerHinweis.text).trim()}
               title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
-                aendern(() => hinweisSetzen(zed, {
+                const ok = aendern(() => hinweisSetzen(zed, {
                   id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
                   kritisch: neuerHinweis.kritisch, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
-                setNeuerHinweis({ text: "", kategorie: HINWEIS_KATEGORIEN[0], kritisch: false });
+                if (ok) setNeuerHinweis({ text: "", kategorie: HINWEIS_KATEGORIEN[0], kritisch: false });
               }}>{tt("Hinzufügen")}</button>
           </div>
         )}
@@ -607,11 +619,11 @@ export default function SchichtDetail({
               disabled={!String(neueBemerkung).trim()}
               title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
-                aendern(() => bemerkungHinzufuegen(zed, {
+                const ok = aendern(() => bemerkungHinzufuegen(zed, {
                   id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
-                setNeueBemerkung("");
+                if (ok) setNeueBemerkung("");
               }}>{tt("Hinzufügen")}</button>
           </div>
         )}

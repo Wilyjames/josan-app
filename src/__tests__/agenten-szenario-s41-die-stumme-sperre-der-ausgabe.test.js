@@ -254,7 +254,7 @@ describe("S41 KETTE — 8 → 4 : le magasin écrit ce que l'écran laisse passe
   });
 
   it("⑫ AVAL · le geste du scénario, joué jusqu'au bout : Bestand 8 → 4", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-S41-ROTLICHT", kategorie: "sonstiges", bestand: 8, mindest: 2 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",
@@ -269,7 +269,7 @@ describe("S41 KETTE — 8 → 4 : le magasin écrit ce que l'écran laisse passe
   });
 
   it("⑬ AMONT · le porteur est nommé UNE fois, avec SA quantité", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-S41-ROTLICHT-2", kategorie: "sonstiges", bestand: 8, mindest: 2 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",
@@ -287,7 +287,7 @@ describe("S41 KETTE — 8 → 4 : le magasin écrit ce que l'écran laisse passe
   it("⑭ AVAL · le plafond tient : la porte refuse plus que ce qui est au Lager", async () => {
     // Le seul cas où la serrure DOIT parler — et où, seule des six causes,
     // elle parlait déjà (`ausgabeWarnung`). Le motif la reprend telle quelle.
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-S41-ROTLICHT-3", kategorie: "sonstiges", bestand: 8, mindest: 2 });
     await expect(materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",

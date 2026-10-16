@@ -10,6 +10,7 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
 import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage } from "../kraftstoff/logic.js";
@@ -32,13 +33,51 @@ export function statusInfo(status) {
 // ---------- TÜV-Ampel (badge couleur selon échéance) ----------
 //  Même logique d'alerte que les documents (J-30 / J-7, PLAN-V2 §4.3) :
 //  vert > 30 jours · orange ≤ 30 · rouge ≤ 7 ou dépassé. null sans date.
+// ============================================================
+//  BUGS-947 S137-7 — UNE DATE NUE SE LIT EN HEURE LOCALE.
+//
+//  `new Date("2026-09-10")` est minuit UTC ; `setHours(0,0,0,0)` qui suit
+//  travaille en heure LOCALE. Sur une machine a l OUEST d UTC, minuit UTC du
+//  10 est encore le 9 au soir : le jour reculait d un cran, et la TÜV-Ampel
+//  passait au rouge — ou se taisait — vingt-quatre heures a cote. La maison
+//  vise Berlin, donc a l EST d UTC : le defaut ne mord pas en production, mais
+//  il mord sur un banc en UTC, un portable en voyage, et toute machine en
+//  heure negative. Une date sans heure est un JOUR : on la lit comme un jour.
+//
+//  `tuevMeldungStufen` plus bas faisait deja ainsi (`+ "T23:59:59"`) : les
+//  trois lecteurs de ce fichier parlent desormais la meme langue.
+// ============================================================
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — « EN HEURE LOCALE » N EST PAS UNE REGLE.
+//
+//  La premiere version de ce lecteur (S137-7) lisait le JOUR d une date comme
+//  un jour, ce qui etait le defaut a reparer — mais elle le lisait en heure
+//  LOCALE, c est-a-dire a l horloge du poste. C est le piege central de cette
+//  campagne : un correctif qui n est juste QUE parce que la machine est a
+//  Berlin n est pas un correctif. Mesure, sous TZ=America/Los_Angeles : un TUV
+//  echu de la veille se lisait « dringend » au lieu de « abgelaufen », et six
+//  clauses de la maison tombaient — dont celle qui exige que `tuevInfo` et
+//  l echelier des relances ne disent PAS deux verites.
+//
+//  Le jour est donc celui de BERLIN, nomme (`berlinTag`, `berlinTageDiff` de
+//  `lib/dates.js`, qui passent par `Intl` avec timeZone: "Europe/Berlin").
+//  L ecart se compte entre deux JOURS de Berlin, en UTC, ou aucun jour ne dure
+//  23 ni 25 heures : seule la DATE est en jeu. Etalon n°252 : l entreprise
+//  decide, pas le navigateur — et une interdiction legale de rouler ne change
+//  pas selon le fuseau de celui qui regarde l ecran.
+// ------------------------------------------------------------
+/** L ecart en JOURS DE BERLIN entre `now` et `wert`. `null` si illisible. */
+function tageBisBerlin(wert, now) {
+  const a = berlinTag(now);
+  const b = berlinTag(wert);
+  if (!a || !b) return null;
+  return berlinTageDiff(a, b);
+}
+
 export function tuevInfo(tuevBis, now = new Date()) {
   if (!tuevBis) return null;
-  const d = new Date(tuevBis);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
-  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
-  const tage = Math.round((d0 - n0) / 86400000);
+  const tage = tageBisBerlin(tuevBis, now);
+  if (tage == null) return null;
   if (tage < 0)   return { stufe: "abgelaufen", farbe: "rot",    tage };
   if (tage <= 7)  return { stufe: "dringend",   farbe: "rot",    tage };
   if (tage <= 30) return { stufe: "bald",       farbe: "orange", tage };
@@ -353,6 +392,29 @@ export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis, fahrzeugId, id
     const anderes = zuordnungen.find((z) => z && z.id !== id && z.mitarbeiterId === mitarbeiterId
       && !z.bis && z.fahrzeugId && z.fahrzeugId !== fahrzeugId);
     if (anderes) return "Mitarbeiter hat bereits ein anderes Fahrzeug offen — Grund angeben";
+    // ============================================================
+    //  BUGS-947 S137-8 — UNE RELEVE NE REMONTE PAS LE TEMPS.
+    //
+    //  Le controle de chevauchement ci-dessus exige `(bis || z.bis)` : pour
+    //  DEUX periodes OUVERTES il ne tourne donc jamais, parce qu une periode
+    //  ouverte qui succede a une periode ouverte est la releve nominale du
+    //  §126. Mais c est vrai dans un seul sens. Quand la nouvelle commence
+    //  AVANT l ancienne — B au 01.09 derriere un A ouvert au 10.09 —
+    //  `zuordnungMitPeriode` ferme A a son propre `von` (il refuse une duree
+    //  negative) : A devient 10.09→10.09, et B, ouverte depuis le 01.09, la
+    //  recouvre. Deux conducteurs portent le meme vehicule le 10.09, et les
+    //  Fahrten de ce jour s imputent a la mauvaise plaque.
+    //
+    //  La releve ne vaut donc que vers l AVANT. Comme le reste de cette porte,
+    //  elle cede a un MOTIF explicite (`grund`, teste plus haut) : l homme qui
+    //  sait ce qu il fait corrige l historique, l ecran distrait ne le fait pas.
+    // ============================================================
+    const spaeter = fahrzeugId && zuordnungen.find((z) => z && z.id !== id
+      && z.fahrzeugId === fahrzeugId && !z.bis
+      && z.mitarbeiterId && z.mitarbeiterId !== mitarbeiterId
+      && dtag(z.von) && dtag(z.von) > dtag(von));
+    if (spaeter) return `Fahrzeug ist seit dem ${dtag(spaeter.von)} offen vergeben (${spaeter.mitarbeiterName || spaeter.mitarbeiterId})`
+      + " — eine Übernahme kann nicht davor beginnen; Grund angeben";
   }
   return null;
 }
@@ -463,11 +525,9 @@ export const WARTUNG_WARNUNG = { bald: 60, dringend: 30 };
 
 export function tuevWartungInfo(tuevBis, now = new Date()) {
   if (!tuevBis) return null;
-  const d = new Date(tuevBis);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
-  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
-  const tage = Math.round((d0 - n0) / 86400000);
+  // BUGS-947 S137-7 : le jour se lit a BERLIN, nomme (voir `tageBisBerlin`).
+  const tage = tageBisBerlin(tuevBis, now);
+  if (tage == null) return null;
   if (tage < 0) return { stufe: "abgelaufen", farbe: "rot", tage };
   if (tage <= WARTUNG_WARNUNG.dringend) return { stufe: "dringend", farbe: "rot", tage };
   if (tage <= WARTUNG_WARNUNG.bald) return { stufe: "bald", farbe: "orange", tage };
@@ -525,11 +585,9 @@ export function ereignisTypInfo(t) {
  *  @returns {kuenftig, tage} ou null si pas de date lisible. */
 export function ereignisZeitlage(datum, now = new Date()) {
   if (!datum) return null;
-  const d = new Date(datum);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
-  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
-  const tage = Math.round((d0 - n0) / 86400000);
+  // BUGS-947 S137-7 : le jour se lit a BERLIN, nomme (voir `tageBisBerlin`).
+  const tage = tageBisBerlin(datum, now);
+  if (tage == null) return null;
   return { kuenftig: tage > 0, tage };
 }
 
@@ -705,9 +763,14 @@ export const FS_KLASSEN = ["B", "BE", "C1", "C1E", "C", "CE"];
 export function fuehrerscheinStatus(fs, now = new Date()) {
   if (!fs || !clean(fs.nummer)) return { status: "fehlt", label: "Führerschein fehlt", farbe: "rot", fahrbereit: false };
   if (fs.gueltigBis) {
-    const bis = new Date(fs.gueltigBis + "T23:59:59");
-    if (!isNaN(bis)) {
-      const tage = Math.floor((bis - now) / 86400000);
+    // BUGS-947 (16.10.2026) : meme regle que la TUV-Ampel juste au-dessus —
+    // le jour est celui de BERLIN, nomme. Un permis perime est un fait du
+    // document, pas une lecture de l horloge de celui qui regarde l ecran ;
+    // sous Los Angeles, « hier » se lisait « laeuft in 0 Tagen ab », un
+    // libelle qu aucune des six langues ne porte.
+    {
+      const tage = tageBisBerlin(fs.gueltigBis, now);
+      if (tage == null) return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
       if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
       if (tage <= 60) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };
     }
@@ -1026,9 +1089,11 @@ export const TUEV_STUFEN = [60, 30, 7];
  *     qu'à moitié (le texte lisait `tage < 0`, le titre et la priorité non). */
 export function tuevMeldungStufen(fahrzeug, now = new Date()) {
   if (!fahrzeug || !fahrzeug.tuevBis) return [];
-  const bis = new Date(fahrzeug.tuevBis + "T23:59:59");
-  if (isNaN(bis)) return [];
-  const tage = Math.floor((bis - now) / 86400000);
+  // BUGS-947 (16.10.2026) : `+ "T23:59:59"` est la fin du jour SUR LE POSTE.
+  // La clause ⑪ du banc R12/A12 exige que `tuevInfo` et cet echelier ne
+  // disent pas deux verites : ils lisent donc le MEME jour, celui de Berlin.
+  const tage = tageBisBerlin(fahrzeug.tuevBis, now);
+  if (tage == null) return [];
   const abgelaufen = tage < 0;
   const stufen = abgelaufen ? [TUEV_STUFEN[TUEV_STUFEN.length - 1]] : TUEV_STUFEN.filter((s) => tage <= s);
   return stufen.map((stufe) => ({ stufe, tage, abgelaufen }));

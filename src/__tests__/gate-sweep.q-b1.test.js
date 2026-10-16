@@ -188,11 +188,25 @@ describe("Q-B1 ⑦ — dokumentAblage, porte par porte", () => {
     const c = ablage.find((t) => t.porte === "dokumentAblage." + porte).kontrollen[k];
     return c.stand === "gruen" ? (k === "RÜCKWEG" ? c.beleg : "gruen") : c.grund;
   };
-  it("vingt-six portes, vingt écritures, aucun rouge", () => {
+  it("vingt-six portes, vingt écritures, et le seul rouge est celui qui se mesure", () => {
     expect(ablage).toHaveLength(26);
     expect(ablage.filter((t) => t.schreibend)).toHaveLength(20);
     const rot = ablage.flatMap((t) => Object.entries(t.kontrollen).filter(([, c]) => c.stand === "rot").map(([k]) => t.porte + " · " + k));
-    expect(rot).toEqual([]);
+    // ============================================================
+    //  16.10.2026 · BUGS-947 · L15 — CETTE CLAUSE EXIGEAIT « aucun rouge », ET
+    //  C'ÉTAIT VRAI SOUS L'ANCIENNE RÈGLE. La règle du second clic a changé :
+    //  une garde d'EXISTENCE ne compte plus comme garde de second clic ; la
+    //  condition doit interroger ce que le premier clic a CHANGÉ.
+    //
+    //  `dokumentAblage.exportieren` ne porte que `if (!dok) return refus(...)`
+    //  (ablage.js:1564) : l'inconnu est refusé, le CONNU repasse. Un second
+    //  export réécrit `ausgabe` avec un nouveau tirage (:1567-1568), pose un
+    //  second PDF (`pdfAblegen`, :1565) et écrit une seconde ligne
+    //  `ausgangsdokument_exportiert` au journal (:1570). Le rouge est donc une
+    //  MESURE, pas une régression, et on le NOMME au lieu de relever le
+    //  plancher : la liste est écrite, elle ne grandit pas d'elle-même.
+    // ============================================================
+    expect(rot).toEqual(["dokumentAblage.exportieren · DOUBLE CLICK"]);
   });
   it("les vingt-trois rouges d'avant ont chacun le verdict que le rapport B1b nomme", () => {
     const S = "Symmetrisches Tor: ";

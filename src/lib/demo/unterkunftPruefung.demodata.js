@@ -57,14 +57,20 @@ const AKTEUR = "Demo";
 function einsaetzeVon(week) {
   const out = [];
   if (!week || !Array.isArray(week.blocks)) return out;
-  week.blocks.forEach((b) => {
-    (b.pers || []).forEach((row) => {
+  week.blocks.forEach((b, bi) => {
+    (b.pers || []).forEach((row, pi) => {
       Object.entries((row && row.perDay) || {}).forEach(([t, c]) => {
         const name = c && (c.abgerechnet || c.gemeldet);
         const titel = (b.titles && b.titles[t]) || "";
         if (!name || !titel) return;
         const d = dayDate(week.monday, Number(t));
-        if (d) out.push({ datum: isoDay(d), name, baustelle: titel });
+        // BUGS-947 L13 — ET SES COORDONNÉES, pour que la demande de Tank
+        // puisse NOMMER sa Schicht au lieu de se raccrocher à une date.
+        // Forme lue chez `schichtKoordinaten` (kraftstoff/logic.js) : les
+        // trois derniers segments séparés par « _ » sont le bloc, le jour
+        // et la ligne ; tout ce qui précède est le `tag` de la semaine.
+        if (d) out.push({ datum: isoDay(d), name, baustelle: titel,
+          schichtId: `${week.tag}_${bi}_${Number(t)}_${pi}` });
       });
     });
   });
@@ -82,8 +88,15 @@ function erstesPaar(week, genommen = []) {
     const tage = alle.filter((e) => e.name === x.name && e.baustelle === x.baustelle)
       .map((e) => e.datum).sort();
     if (!tage.length) continue;
+    // La Schicht du PREMIER jour de la mission : c'est à elle que les
+    // demandes de Tank du pas ④ se rattachent, et c'est elle qui leur donne
+    // un jour qui tombe dans la période de la décision — par construction,
+    // et non par la grâce du calendrier du jour où l'on sème.
+    const premier = alle.find((e) => e.name === x.name
+      && e.baustelle === x.baustelle && e.datum === tage[0]);
     return { name: x.name, baustelle: x.baustelle, schluessel,
-      von: tage[0], bis: tage[tage.length - 1], tage: tage.length };
+      von: tage[0], bis: tage[tage.length - 1], tage: tage.length,
+      schichtId: (premier && premier.schichtId) || null };
   }
   return null;
 }
@@ -181,12 +194,37 @@ export async function seede(l = {}) {
     else {
       const demande = async (paar, betrag, notiz) => {
         if (!paar) return false;
+        // ============================================================
+        //  BUGS-947 L13 — UNE DEMANDE PORTE SA SCHICHT, PAS UNE DATE
+        //  QU'ELLE S'EST CHOISIE.
+        //
+        //  Ce pas posait `schichtId: null` et une `createdAt` RECULÉE sur
+        //  le premier jour de la mission. Il vivait donc de deux choses :
+        //  que le jour d'une demande sans Schicht se lise de `createdAt`
+        //  (`tankTagIso`, `monatDerAnfrage`), et que la porte laisse
+        //  l'appelant choisir ce `createdAt`.
+        //
+        //  LA MAISON A REFERMÉ LA SECONDE, ET ELLE A RAISON : S152-8
+        //  (« la maison pose l'identité, pas le client ») fait passer `id`,
+        //  `status` et `createdAt` APRÈS l'étalement, précisément parce que
+        //  `createdAt` désigne le mois d'une demande sans Schicht — donc le
+        //  mois dont la clôture la protège. Une demande pouvait naître déjà
+        //  « angenommen », avec un id choisi et une date reculée DANS un
+        //  mois clos. Rendre ce pouvoir à l'appelant pour faire passer un
+        //  semis reviendrait à rouvrir un verrou de clôture : non.
+        //
+        //  Le semis dit donc ce qu'il devait dire depuis le début : QUELLE
+        //  SCHICHT. Le jour et le mois se lisent d'elle, `createdAt` reste
+        //  celle de la maison, et le dépassement de budget se voit sur
+        //  n'importe quel calendrier — y compris le jour où l'on sème un
+        //  vendredi une mission qui courait du lundi au mercredi.
+        // ============================================================
         const a = await kraftstoffRepository.einreichen({
           maId: maIdVon(ma, paar.name), name: paar.name,
-          schichtId: null,
+          schichtId: paar.schichtId,
+          schichtInfo: { datum: paar.von, baustelle: paar.baustelle },
           baustellen: [{ baustelle: paar.baustelle, primaer: true }],
           betragVorschlag: betrag,
-          createdAt: `${paar.von}T08:00:00.000Z`,
           zweck: "Tankgeld", notiz: "Demo",
         });
         await kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: betrag,

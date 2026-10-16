@@ -194,6 +194,19 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   if (online && !offen && !fremd.length) return null;
+  // ============================================================
+  //  16.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir cette ligne
+  //  jaune en haut de l'écran » et « Änderung wartet ne doit pas perturber
+  //  le CSS du navigateur ». EN LIGNE, une file PUREMENT AUTOMATIQUE n'a
+  //  rien à demander à personne : elle se renvoie seule (toutes les 10 s,
+  //  au démarrage, au retour du réseau) et le pied du tiroir la dit déjà,
+  //  lisiblement. Le bandeau ne se lève donc plus que lorsqu'il a une
+  //  RAISON : hors ligne (la lecture est du déjà-chargé), une saisie qui
+  //  attend TON OK, une session morte à annoncer, ou la file d'un autre
+  //  compte. Rien n'est caché : tout reste dans le tiroir, et chaque cas
+  //  qui exige un geste garde sa ligne ici.
+  // ============================================================
+  if (online && !wartend && !nichtGesendet && !fremd.length) return null;
 
   // ============================================================
   //  05.09.2026 · S41 — CONFIRMATION KONF2 : LE MOT VISAIT LE MAUVAIS FAIT.

@@ -167,19 +167,38 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
     return () => { if (start) clearTimeout(start); window.removeEventListener("online", an); };
   }, [sync, uebertragen]);
 
+  // BUGS-947 · S010-4 — CES DEUX PORTES-CI N'AVAIENT PAS LE FILET DE LEUR
+  // VOISINE. `uebertragen`, juste au-dessus, attrape la panne, la montre et
+  // ne touche à l'état que si la bande vit encore (`lebt.current`). Ces deux
+  // gestes-ci n'avaient ni `catch` ni garde : une porte qui JETTE (stockage
+  // refusé, Verlauf hors ligne, clé abîmée) partait en « unhandled
+  // rejection », et la personne voyait un bouton qui rend la main SANS un
+  // mot — son geste n'était ni écarté ni rendu, et rien ne le disait.
+  // Et `r.refus` était lu SANS garde : une porte qui ne rend rien du tout
+  // levait là, sur la ligne censée AFFICHER l'erreur.
   const verwerfenBestaetigen = async () => {
     if (!sync || !verwerfen) return;
-    const r = await sync.gesteVerwerfenMitSpur(verwerfen.id, {
-      konto: kontoAktuell(), von: (person && person.name) || name, grund: verwerfen.grund,
-    });
-    if (r.refus) { setFehler(r.refus.text); return; }
-    setVerwerfen(null); setFehler(""); neuLesen();
+    try {
+      const r = await sync.gesteVerwerfenMitSpur(verwerfen.id, {
+        konto: kontoAktuell(), von: (person && person.name) || name, grund: verwerfen.grund,
+      });
+      if (!lebt.current) return;
+      if (r?.refus) { setFehler(r.refus.text); return; }
+      setVerwerfen(null); setFehler(""); neuLesen();
+    } catch (e) {
+      if (lebt.current) setFehler(String((e && e.message) || e));
+    }
   };
   const wiederherstellen = async (id) => {
     if (!sync) return;
-    const r = await sync.gesteWiederherstellenMitSpur(id, { konto: kontoAktuell(), von: (person && person.name) || name });
-    if (r.refus) { setFehler(r.refus.text); return; }
-    setFehler(""); neuLesen();
+    try {
+      const r = await sync.gesteWiederherstellenMitSpur(id, { konto: kontoAktuell(), von: (person && person.name) || name });
+      if (!lebt.current) return;
+      if (r?.refus) { setFehler(r.refus.text); return; }
+      setFehler(""); neuLesen();
+    } catch (e) {
+      if (lebt.current) setFehler(String((e && e.message) || e));
+    }
   };
 
   const gesten = stand.gesten;

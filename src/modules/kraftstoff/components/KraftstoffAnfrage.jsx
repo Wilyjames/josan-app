@@ -30,6 +30,20 @@ import { heuteIso } from "../../../lib/dates.js";
 // L etape ① juge aussi le motif (lot H2) : la porte vit dans ../stufeFehler.js.
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 
+/** BUGS-947 S146-1 — retirer le detour `weg` et DECALER les verdicts d adresse
+ *  ranges sous « umweg<index> », pour qu aucun verdict ne change d adresse. */
+function umwegStatusOhne(status, weg) {
+  const raus = {};
+  for (const [k, v] of Object.entries(status || {})) {
+    const m = /^umweg(\d+)$/.exec(k);
+    if (!m) { raus[k] = v; continue; }
+    const i = +m[1];
+    if (i === weg) continue;                 // son verdict part avec lui
+    raus["umweg" + (i > weg ? i - 1 : i)] = v;
+  }
+  return raus;
+}
+
 const LEERER_ENTWURF = {
   besonderheit: false, besonderheitGrund: "", motiv: null, schichtId: null, schichtInfo: null,
   startAdresse: "", zielAdresse: "", umwege: [],
@@ -54,6 +68,9 @@ const LEERER_ENTWURF = {
   //  fois la demande vraiment partie.
   // ============================================================
   clientRequestId: null,
+  // BUGS-947 S145-3 : la marque « le refus TUEV de ce vehicule a ete
+  // journalise », qui doit survivre a un remontage et a un F5.
+  tuevGemeldet: null,
 };
 
 const entwurfKey = (maId) => "v2:kraftstoff:entwurf:" + (maId || "?");
@@ -73,6 +90,28 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const maId = me && me.id;
   const [entwurf, setEntwurf] = useState(() => ladeEntwurf(maId));
   const [schritt, setSchritt] = useState(() => Math.min(4, ersteOffeneStufe(ladeEntwurf(maId))));
+  // ============================================================
+  //  BUGS-947 S146-2 — LE BROUILLON ECRIT SOUS LA CLEF « ? ».
+  //
+  //  Le brouillon est lu UNE SEULE FOIS, dans l initialisateur, et l effet de
+  //  sauvegarde depend de `maId`. Si `me` n est pas encore la au premier
+  //  rendu, la clef est `…entwurf:?` : l ecran lit le brouillon de personne,
+  //  et des que le vrai `maId` arrive, l effet ECRIT ce brouillon vide sous la
+  //  clef de l homme — son brouillon est efface par un brouillon qui n a
+  //  jamais ete le sien.
+  //
+  //  La lecture suit donc l identite. C est l ajustement d etat au rendu que
+  //  React prevoit pour un etat derive d une prop : pas un effet, qui rendrait
+  //  une fois pour rien AVANT d ecraser, et que la maison interdit par
+  //  `react-hooks/set-state-in-effect`.
+  // ============================================================
+  const [fuerMaId, setFuerMaId] = useState(maId || "");
+  if ((maId || "") !== fuerMaId) {
+    const frisch = ladeEntwurf(maId);
+    setFuerMaId(maId || "");
+    setEntwurf(frisch);
+    setSchritt(Math.min(4, ersteOffeneStufe(frisch)));
+  }
   const [fehler, setFehler] = useState("");
   const [busy, setBusy] = useState(false);
   const [route, setRoute] = useState(null);       // { kmEinfach, umwege, kmGesamt } | null
@@ -143,7 +182,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd);
   // Clause 419 ② : la Schicht du jour, PROPOSEE. Le Mitarbeiter confirme d un
   // geste ; rien ne se choisit a sa place.
-  const heuteSchicht = useMemo(() => schichtDesTages(schichten, heuteIso()), [schichten]);
+  // BUGS-947 S145-2 : le memo ne listait que `[schichten]`, donc `heuteIso()`
+  // n etait plus relu apres minuit — un ecran laisse ouvert la nuit proposait
+  // encore la Schicht de la VEILLE. Le calcul est direct : `schichtDesTages`
+  // est une recherche dans une liste deja en memoire, et le jour se relit a
+  // chaque rendu. Rien a memoriser, donc rien a perimer.
+  const heuteSchicht = schichtDesTages(schichten, heuteIso());
   const { fahrzeuge } = useFahrzeuge();
   const kraftstoff = useKraftstoff(me);
 
@@ -251,19 +295,32 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   //  le MAGASIN qui re-juge la Sperre : l'écran ne peut pas faire sonner le
   //  Fuhrpark tout seul.
   // ============================================================
+  //  BUGS-947 S145-3 — « UNE FOIS » NE DURAIT QUE LE TEMPS DE L ECRAN. La
+  //  memoire etait un `useRef` : elle repartait vide a CHAQUE montage. Un
+  //  brouillon referme et rouvert, un aller-retour entre les onglets du
+  //  profil, un F5 — et la ligne de refus repartait, avec sa cloche. Le
+  //  brouillon, lui, VIT dans localStorage : la marque s y range, a cote de
+  //  la clef d envoi, et « une fois par vehicule et par date » tient enfin
+  //  ce que sa phrase promet. Le `useRef` reste comme garde du meme rendu
+  //  (deux effets de suite avant que le brouillon soit reecrit).
   const tuevGemeldet = useRef(new Set());
   useEffect(() => {
     if (schritt < 4 || !tuevSperre || !entwurf.fahrzeugId) return;
     const schluessel = entwurf.fahrzeugId + "|" + tuevSperre.datum;
     if (tuevGemeldet.current.has(schluessel)) return;
+    if (entwurf.tuevGemeldet === schluessel) return;
     tuevGemeldet.current.add(schluessel);
+    setEntwurf((e) => ({ ...e, tuevGemeldet: schluessel }));
     // Best-effort, comme toute cloche de la maison : un journal muet ne fait
     // jamais échouer l'écran du Mitarbeiter. S'il a échoué, on réessaiera.
     Promise.resolve(kraftstoff.tuevAbweisen({
       fahrzeugId: entwurf.fahrzeugId, name, betragVorschlag: vorschlag,
-    })).catch(() => { tuevGemeldet.current.delete(schluessel); });
+    })).catch(() => {
+      tuevGemeldet.current.delete(schluessel);
+      setEntwurf((e) => (e.tuevGemeldet === schluessel ? { ...e, tuevGemeldet: null } : e));
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schritt, entwurf.fahrzeugId, tuevSperre && tuevSperre.datum]);
+  }, [schritt, entwurf.fahrzeugId, entwurf.tuevGemeldet, tuevSperre && tuevSperre.datum]);
 
   const weiter = () => {
     const f = stufeFehler(schritt, entwurf);
@@ -343,7 +400,21 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       const zuPruefen = [entwurf.schichtId, ...(entwurf.baustellen || []).map((b) => b.schichtId)];
       for (const id of zuPruefen) {
         const s = schichten.find((x) => x.schichtId === id);
-        if (s && bestaetigungFehlt(s)) { setSchritt(1); return; }
+        // BUGS-947 S145-5 : `if (s && …)` laissait passer tout id ABSENT de
+        // la liste — une Schicht stornee, un plan recharge, une semaine
+        // retiree. La porte du Bloc 17 ne mordait alors sur rien, et la
+        // demande partait pour une Schicht qui n existe plus. Ce qu on ne
+        // retrouve pas n est pas confirme : on renvoie au choix, en le
+        // DISANT (une Schicht qui a disparu n est pas une Schicht non
+        // confirmee, et l homme ne doit pas chercher une case a cocher qui
+        // n est plus la).
+        if (!s) {
+          setFehler(tt("Diese Schicht steht nicht mehr im Plan."));
+          toast && toast(tt("Diese Schicht steht nicht mehr im Plan."), "warn");
+          setSchritt(1);
+          return;
+        }
+        if (bestaetigungFehlt(s)) { setSchritt(1); return; }
       }
     }
     setBusy(true);
@@ -371,8 +442,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // n°139 : même contrat que `belegEinreichen` — `dateiId` reste le
       // PREMIER (tout ce qui le lit déjà continue de marcher), `dateiIds`
       // porte la liste complète.
-      const dateiIds = [];
-      for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }
+      // BUGS-947 S145-8 : chaque tentative frappait un `uid()` NEUF par
+      // document et posait les octets AVANT `einreichen`. Un envoi refuse
+      // suivi d un second clic laissait la premiere serie dans le magasin,
+      // sans demande qui la nomme. Les ids DERIVENT donc de la clef du
+      // brouillon — qui, elle, vit dans localStorage et ne change qu une fois
+      // la demande vraiment partie : le second essai reecrit les MEMES octets
+      // au MEME endroit, y compris apres un F5.
+      const ruf = entwurf.clientRequestId || uid();
+      const dateiIds = dateien.map((_, i) => `file-${ruf}-${i}`);
+      for (let i = 0; i < dateien.length; i++) await saveFile(dateiIds[i], dateien[i]);
       const dateiId = dateiIds[0] || null;
       await kraftstoff.einreichen({
         name,
@@ -387,6 +466,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         // suivi de la semaine le range dans sa colonne.
         motiv: entwurf.besonderheit ? motivDerAnfrage({ ...entwurf, besonderheit: true }) : null,
         fahrzeugId: entwurf.fahrzeugId, fahrzeugTyp: entwurf.fahrzeugTyp,
+        // JOSAN-V2-F17 : le vehicule PRIVE saisi a l etape ④ partait a la
+        // poubelle — le champ existait, le brouillon le gardait, et la
+        // demande arrivait sans lui. La disposition lisait « kein Fahrzeug »
+        // pour une fahrt faite en voiture personnelle. Un `fahrzeugId` choisi
+        // l emporte : l ecran efface deja l un quand on saisit l autre.
+        privatFahrzeug: entwurf.fahrzeugId ? null : (clean(entwurf.privatFahrzeug) || null),
         startAdresse: clean(entwurf.startAdresse), zielAdresse: clean(entwurf.zielAdresse),
         hinRueck: entwurf.hinRueck,
         umwege: (route ? route.umwege : entwurf.umwege).map((u) => ({ adresse: clean(u.adresse), grund: clean(u.grund), km: u.km == null ? null : u.km })),
@@ -614,7 +699,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {adrChip("umweg" + i)}
               <input className="inp" value={u.grund} placeholder={tt("Warum dieser Umweg? (Pflicht)")}
                 onChange={(e) => patch({ umwege: entwurf.umwege.map((x, j) => j === i ? { ...x, grund: e.target.value } : x) })} />
-              <button className="linkbtn del" onClick={() => patch({ umwege: entwurf.umwege.filter((_, j) => j !== i) })}>
+              {/* BUGS-947 S146-1 : les verdicts d adresse sont ranges sous
+                  « umweg<index> ». Le filtre decalait les DETOURS et laissait
+                  les verdicts en place : apres un retrait, le « geprüft » vert
+                  du detour 2 se lisait a cote de l adresse du detour 3, jamais
+                  verifiee — et l inverse, un « unbekannt » rouge sur une
+                  adresse bonne. Les verdicts se decalent avec eux. */}
+              <button className="linkbtn del" onClick={() => {
+                patch({ umwege: entwurf.umwege.filter((_, j) => j !== i) });
+                setAdressStatus((s) => umwegStatusOhne(s, i));
+              }}>
                 ✕ {tt("entfernen")}
               </button>
             </div>

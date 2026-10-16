@@ -81,7 +81,20 @@ describe("S11 · ① le formulaire du vehicule NOMME ce qu'il refuse", () => {
     expect(b, "le motif ne s'affiche nulle part").toMatch(/hint rot/);
     // Le motif AFFICHE est celui que la porte a rendu, jamais une phrase inventee.
     expect(b, "le message de la porte n'atteint pas l'ecran").toMatch(/setFehler\(/);
-    expect(b, "le toast reste — il alerte, il ne remplace pas l'ecrit").toMatch(/toast\(tt\(e\.message\), "err"\)/);
+    // BUGS-947 S136-2 (16.10.2026) — LA FORME A CHANGE, L INTENTION EST
+    // RENFORCEE. Cette clause visait `toast(tt(e.message), "err")` au mot.
+    // Or `tt(undefined)` rend undefined : un rejet portant une chaine nue
+    // donnait un toast VIDE, et `e.message` sur un rejet `null` jetait DANS
+    // le catch, laissant `busy` accroche — le formulaire se figeait sans un
+    // mot, ce que cette clause-la est precisement ecrite pour interdire. Le
+    // toast lit donc le motif de la MEME maniere gardee que `setFehler` juste
+    // au-dessus. La clause continue d exiger qu un toast d erreur parte, ET
+    // qu il porte le motif de la porte — elle exige en plus, maintenant, que
+    // ce motif soit lu sans jamais jeter.
+    expect(b, "le toast reste — il alerte, il ne remplace pas l'ecrit")
+      .toMatch(/toast && toast\(tt\(e && e\.message \? e\.message : "Fahrzeug nicht gespeichert"\), "err"\)/);
+    expect(b, "le toast ne doit pas crier dans le vide sur un rejet sans message")
+      .not.toMatch(/toast\(tt\(e\.message\), "err"\)/);
   });
 
   it("un refus NE FERME PAS le formulaire — la saisie ne se retape pas", () => {

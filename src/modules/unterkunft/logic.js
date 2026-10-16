@@ -12,7 +12,7 @@
 //      vertragsEnde,                    — "YYYY-MM-DD" ou "" (sans terme)
 //      belegungen: [{ maId, name, von, bis }] }   — périodes d'occupation
 // ============================================================
-import { clean, euro, gleicherName } from "../../lib/format.js";
+import { clean, euro, gleicherName, zahlAusDe } from "../../lib/format.js";
 // 05.09.2026 · S98 — `bettKonfliktSatz` est la phrase de l'ÉCRAN : elle se dit
 // dans la langue du lecteur. Les autres logic.js du dépôt (abschluss,
 // kraftstoff, notifications) importent déjà `tt` pour la même raison.
@@ -21,6 +21,20 @@ import { tt } from "../../i18n.js";
 // jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
 import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
+
+/* ------------------------------------------------------------
+ *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+ *  PAS AVEC `+x`. LA LECTURE A DEMENAGE.
+ *
+ *  `+"1.150,50"` vaut NaN, `NaN || 0` vaut 0, et ce zero s enregistrait
+ *  comme une MESURE. La regle n a pas bouge — une absence et un zero ne
+ *  disent pas la meme chose, donc ce qui n est pas un nombre rend `null`,
+ *  jamais 0 — mais la FONCTION, elle, a bouge : trois lots l avaient
+ *  recopiee le meme jour, faute d avoir le droit de toucher `src/lib/**`.
+ *  Elle vit maintenant dans `src/lib/format.js`, avec son histoire et le
+ *  pourquoi de son nom (un `zahlDe` prive de `kraftstoff` fait l INVERSE).
+ *  Une seule lecture pour les 57 points d appel.
+ * ---------------------------------------------------------- */
 
 const tag = (d) => (d instanceof Date ? isoDay(d) : String(d || "").slice(0, 10));
 
@@ -123,8 +137,14 @@ export function ueberlappungZeitraum(a, b) {
 export function bettKonflikte(u, kandidat, { ausser = null } = {}) {
   const bett = clean(kandidat && kandidat.bett);
   if (!bett) return [];
+  // BUGS-947 · S198-2 — « B3 » ET « b3 » NE SE HEURTAIENT JAMAIS. La
+  // comparaison était sensible à la casse, alors que `bettenNamen` met les
+  // noms en minuscules : deux hommes pouvaient dormir dans le même lit les
+  // mêmes nuits sans qu'une phrase le dise, pour une majuscule. Un lit est
+  // un lit quelle que soit la main qui l'a tapé.
+  const gleich = (x) => clean(x).toLowerCase() === bett.toLowerCase();
   return ((u && u.belegungen) || [])
-    .filter((b) => b && b.id !== ausser && clean(b.bett) === bett && belegungenUeberlappen(b, kandidat))
+    .filter((b) => b && b.id !== ausser && gleich(b.bett) && belegungenUeberlappen(b, kandidat))
     .map((b) => ({ belegungId: b.id, wer: b.name || b.maId || "—",
       ...(ueberlappungZeitraum(b, kandidat) || { von: b.von, bis: b.bis || "" }) }));
 }
@@ -465,9 +485,30 @@ export function vertragsZeitraum(u, vertraege = null, datum = new Date()) {
   const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
     && clean(v.status) !== "Beendet");
   if (eigene.length) {
-    // celui qui couvre le jour ; sinon l'engagement le plus récent.
+    // ============================================================
+    //  BUGS-947 · S198-4 — LE REPLI PRÉFÉRAIT L'AVENIR AU PASSÉ.
+    //
+    //  Aucun contrat ne couvre le jour ? Le repli triait par `von`
+    //  DÉCROISSANT et prenait le premier : donc le contrat qui commence LE
+    //  PLUS TARD, même s'il n'a pas encore commencé. Une maison dont le bail
+    //  A s'est terminé en août et dont le bail B commence en novembre
+    //  annonçait, le 15 septembre, « Vertrag endet 2026-12-31 » —
+    //  `vertragsHinweis` lisait ce terme futur, `tage` restait positif, et
+    //  « abgelaufen » ne se disait JAMAIS. L'écran rassurait sur un
+    //  engagement expiré.
+    //
+    //  Le repli prend donc le dernier engagement COMMENCÉ (`von <= datum`) :
+    //  c'est lui qui vient de finir, c'est lui qu'il faut nommer. Un contrat
+    //  à venir ne sert de repli que s'il n'y a rien derrière — une maison
+    //  neuve, dont le premier bail n'a pas encore pris effet.
+    // ============================================================
+    const heute = tag(datum);
+    const nachVon = (x, y) => String(y.von || "").localeCompare(String(x.von || ""));
+    const begonnen = eigene
+      .filter((v) => !v.von || tag(v.von) <= heute).sort(nachVon);
     const v = vertragAktivAm(eigene, u && u.id, datum)
-      || eigene.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0];
+      || begonnen[0]
+      || [...eigene].sort(nachVon)[0];
     return { von: tag(v && v.von) || null, bis: tag(v && v.bis) || null, quelle: "vertrag" };
   }
   return { von: tag(u && u.vertragsBeginn) || null,
@@ -650,6 +691,26 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
 //  `kuenftig` s'ajoutent à côté, pour que la ligne puisse DIRE quand.
 // ============================================================
 
+/** BUGS-947 · S198-5 — LA CLÉ D'UNE TÊTE, QUE LA SAISIE L'AIT NOMMÉE PAR SON
+ *  COMPTE OU PAR SON NOM.
+ *
+ *  Un `maId` est l'identité sûre ; un nom seul ne l'est pas, mais il désigne
+ *  souvent quelqu'un que le parc connaît DÉJÀ sous un compte — c'est la
+ *  donnée mixte de production. On résout donc le nom vers ce compte quand il
+ *  existe, et on retombe sur le nom normalisé sinon (`namensSchluessel`,
+ *  insensible à la casse et aux accents comme `gleicherName`, Wortlaut 169).
+ */
+function maSchluessel(belegung, unterkuenfte = []) {
+  const id = clean(belegung && belegung.maId);
+  if (id) return "ma:" + id;
+  const name = clean(belegung && belegung.name);
+  if (!name) return "";
+  for (const u of unterkuenfte || [])
+    for (const b of (u && u.belegungen) || [])
+      if (b && clean(b.maId) && gleicherName(b.name, name)) return "ma:" + clean(b.maId);
+  return "name:" + name.toLowerCase();
+}
+
 /** Chevauchement : le même Mitarbeiter dans DEUX logements les mêmes nuits
  *  est une erreur de saisie qui coûte double — signalée, jamais absorbée.
  *  `bis` ouvre la fenêtre au-delà du jour (S53) ; sans lui, le jour seul. */
@@ -658,12 +719,28 @@ export function doppelBelegungen(unterkuenfte, datum = new Date(), { bis = "" } 
   const ende = tag(bis) || von;
   const fenster = { von, bis: ende };
   const je = new Map();
+  const maName = new Map();
   for (const u of unterkuenfte || [])
     for (const b of (u && u.belegungen) || []) {
       if (!b || !b.von || !belegungenUeberlappen(b, fenster)) continue;
-      const k = b.maId || clean(b.name);
+      // BUGS-947 · S198-5 — LE MÊME HOMME DANS DEUX GROUPES. La clé était
+      // `maId` SINON le nom : une occupation saisie avec son compte
+      // (`{maId:'m1'}`) et une autre saisie à la main (`{name:'Max'}`)
+      // tombaient dans deux groupes, et le double loyer n'était pas vu.
+      // C'est précisément la donnée MIXTE qu'on trouve en production, où
+      // l'import pose des comptes et l'écran des noms.
+      //
+      // Le nom RÉSOUT vers un compte quand il en existe un dans le parc, et
+      // le groupe se fait sur ce compte ; sans compte connu, c'est le nom
+      // normalisé qui groupe (`namensSchluessel`, insensible à la casse,
+      // la même norme que `gleicherName` — Wortlaut 169).
+      const k = maSchluessel(b, unterkuenfte);
       if (!k) continue;
       (je.get(k) || je.set(k, []).get(k)).push({ unterkunft: u.name, belegung: b });
+      // `ma` rendu à l'appelant reste ce qu'il a TOUJOURS été : le compte
+      // quand on en a un, le nom sinon. La clé technique ne sort pas d'ici.
+      if (!maName.has(k) || (clean(b.maId) && maName.get(k) !== clean(b.maId)))
+        maName.set(k, clean(b.maId) || clean(b.name));
     }
   const funde = [];
   for (const [ma, liste] of je.entries()) {
@@ -680,7 +757,8 @@ export function doppelBelegungen(unterkuenfte, datum = new Date(), { bis = "" } 
         if (liste[i].unterkunft !== liste[j].unterkunft)
           zeitraum = ueberlappungZeitraum(liste[i].belegung, liste[j].belegung);
     if (!zeitraum) continue;
-    funde.push({ ma, orte: haeuser, von: zeitraum.von, bis: zeitraum.bis || "",
+    funde.push({ ma: maName.get(ma) || ma, orte: haeuser,
+      von: zeitraum.von, bis: zeitraum.bis || "",
       kuenftig: zeitraum.von > von });
   }
   return funde;
@@ -1255,7 +1333,41 @@ export function vertragAktivAm(vertraege = [], unterkunftId, datum = new Date())
 export function sollKostenMonat(u, vertraege = [], monat) {
   // n°100 : une seule lecture du loyer — celle de `monatsKostenAm`. Ce qui
   // était recopié ici l'était aussi ailleurs, et c'est ailleurs que ça a raté.
-  return monatsKostenAm(u, vertraege, monat ? `${monat}-15` : new Date());
+  //
+  // ============================================================
+  //  BUGS-947 · S198-1 — LE MOIS SE SONDAIT AU 15, ET AU 15 SEULEMENT.
+  //
+  //  `monatsKostenAm(u, vertraege, `${monat}-15`)` demande quel contrat est
+  //  actif le QUINZE. Un bail qui commence le 20 ou se termine le 10 n'est
+  //  donc actif aucun 15 de son premier (ou dernier) mois : le Soll de ce
+  //  mois-là retombait sur le `kostenMonat` legacy, sinon sur 0 — alors que
+  //  le loyer a bien couru, et que les échéances du plan le réclament.
+  //  Dix jours de loyer qui n'existent nulle part dans les coûts.
+  //
+  //  On sonde donc le 15, PUIS, si le 15 ne trouve rien, le premier et le
+  //  dernier jour du mois : un contrat qui couvre un jour quelconque du mois
+  //  fait le Soll de ce mois. L'ordre compte — le 15 d'abord, pour qu'un
+  //  mois pleinement couvert rende exactement ce qu'il rendait avant, au
+  //  centime et par la même porte.
+  // ============================================================
+  if (!monat) return monatsKostenAm(u, vertraege, new Date());
+  const mitte = monatsKostenAm(u, vertraege, `${monat}-15`);
+  if (mitte > 0) return mitte;
+  for (const tagImMonat of [`${monat}-01`, monatsEnde(monat)]) {
+    const k = monatsKostenAm(u, vertraege, tagImMonat);
+    if (k > 0) return k;
+  }
+  return mitte;
+}
+
+/** Le dernier jour d'un mois « AAAA-MM », en clair. */
+export function monatsEnde(monat) {
+  const [j, m] = String(monat || "").split("-").map(Number);
+  if (!(j > 0) || !(m >= 1 && m <= 12)) return `${monat}-28`;
+  // Jour 0 du mois suivant = dernier jour de celui-ci ; midi, jamais minuit,
+  // pour qu'aucun fuseau ne fasse glisser la date.
+  const d = new Date(j, m, 0, 12);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 /** §13, l'exemple du concept : genutzt/Leerstand par la CAPACITÉ.
@@ -1465,9 +1577,13 @@ export const zahlungVorgabe = (z) => Math.max(0, zahlungDifferenz(z));
 export const ZAHLUNG_BETRAG_NICHT_POSITIV =
   "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.";
 export const zahlungBetragFehler = (text) => {
-  const roh = String(text == null ? "" : text).trim().replace(",", ".");
-  const n = roh === "" ? NaN : Number(roh);
-  return Number.isFinite(n) && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
+  // BUGS-947 · S198-3 — « 1.234,56 » SE FAISAIT REFUSER. Le simple échange de
+  // la virgule en rendait « 1.234.56 », donc NaN, donc « le montant doit être
+  // supérieur à 0 » sur un montant parfaitement écrit. Aucun chiffre faux
+  // n'était enregistré (le refus protégeait), mais l'encaissement ne pouvait
+  // pas se saisir comme la maison l'écrit.
+  const n = zahlAusDe(text);
+  return n != null && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
 };
 
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */

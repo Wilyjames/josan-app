@@ -175,16 +175,31 @@ export function qualitaet(datei = {}, regeln = null) {
     M("unvollstaendig", "zu wenige Seiten");
   if (d.unterschriftNoetig && d.unterschriftGefunden === false)
     M("unterschrift_fehlt", "auf dem Dokument ist keine Unterschrift zu finden");
-  if (d.ocrSicherheit != null && +d.ocrSicherheit < R.ocrMindestSicherheit)
-    M("ocr_unsicher", `Texterkennung nur ${Math.round(+d.ocrSicherheit * 100)} % sicher — Werte von Hand prüfen`);
-  if (+d.drehung && Math.abs(+d.drehung) >= 45)
-    M("gedreht", `um ${Math.round(+d.drehung)}° gedreht`);
+  // 16.10.2026 · BUGS-947 S101-7 — DEUX MESURES QUI MENTAIENT.
+  //
+  // ① La confiance OCR : `"" != null` est vrai et `+"" === 0`, donc une
+  //    mesure ABSENTE (champ vide) etait rapportee « nur 0 % sicher ». Une
+  //    mesure qu'on n'a pas n'est pas une mesure mauvaise.
+  // ② La rotation : `Math.abs(360) >= 45` est vrai. Une page DROITE, dont le
+  //    PDF note la rotation 360 (ou -360), etait declaree de travers. Ce qui
+  //    compte est l'ecart au droit le plus court, 0..180 : 360 -> 0, 350 ->
+  //    10, 90 -> 90, 270 -> 90.
+  const ocrSicher = d.ocrSicherheit === "" || d.ocrSicherheit == null ? null : Number(d.ocrSicherheit);
+  if (ocrSicher != null && Number.isFinite(ocrSicher) && ocrSicher < R.ocrMindestSicherheit)
+    M("ocr_unsicher", `Texterkennung nur ${Math.round(ocrSicher * 100)} % sicher — Werte von Hand prüfen`);
+  const drehRoh = ((Number(d.drehung) % 360) + 360) % 360;
+  const dreh = Number.isFinite(drehRoh) ? Math.min(drehRoh, 360 - drehRoh) : 0;
+  if (dreh >= 45) M("gedreht", `um ${Math.round(dreh)}° gedreht`);
 
   // Un compte de pages de 0 est une MESURE, pas une absence de mesure — sinon
   // le document tronqué retomberait dans « nicht geprüft », l'autre façon de
   // ne rien reprocher (même défaut, 02.09.2026).
-  const geprueft = d.lesbar != null || seitenGemessen || d.ocrSicherheit != null
-    || d.unterschriftNoetig != null || d.drehung != null;
+  // S101-7 : une chaine vide n'est pas une mesure — ni pour la confiance OCR
+  // ni pour la rotation. Un document dont ces deux champs sont vides et dont
+  // rien d'autre n'a ete mesure reste « nicht geprueft », au lieu d'etre
+  // declare mesure a 0 %.
+  const geprueft = d.lesbar != null || seitenGemessen || ocrSicher != null
+    || d.unterschriftNoetig != null || (d.drehung != null && d.drehung !== "");
   return {
     maengel, geprueft,
     brauchbar: maengel.every((m) => m.art === "gedreht" || m.art === "ocr_unsicher"),

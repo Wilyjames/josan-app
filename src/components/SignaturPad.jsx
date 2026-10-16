@@ -6,6 +6,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
+import { padMessen } from "./signaturPadMessen.js";
 
 export default function SignaturPad({ onChange, height = 150, t = tt }) {
   const canvasRef = useRef(null);
@@ -16,15 +17,34 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
   const leerRef = useRef(true);
   const [leer, setLeer] = useState(true);
 
+  // BUGS-947 · S009-5 — LA TAILLE DE FOND NE SE POSAIT QU'UNE FOIS.
+  // Un canvas a DEUX tailles : celle qu'il occupe à l'écran et celle de son
+  // image de fond, dans laquelle le trait est réellement tracé. `offsetWidth`
+  // vaut 0 quand le pad est monté CACHÉ (volet replié, `display:none`, ou
+  // avant que la feuille de style ne soit posée) : l'image de fond naissait
+  // alors large de 0 et les traits étaient invisibles — la signature partait
+  // vide. Et quand l'appareil TOURNE, la largeur à l'écran change sans que
+  // l'image suive : le trait est étiré, donc faux, sur une pièce qui vaut
+  // signature. La mesure se refait donc à trois moments — ici, au premier
+  // doigt posé, et au redimensionnement — mais JAMAIS sous un trait déjà
+  // tracé : écrire `c.width` efface le canvas, et la signature de quelqu'un
+  // passe avant sa géométrie (la règle est dans `signaturPadMessen.js`).
+  const dpr = () => (typeof window !== "undefined" && window.devicePixelRatio) || 1;
   useEffect(() => {
-    const c = canvasRef.current; if (!c) return;
-    const dpr = window.devicePixelRatio || 1;
-    const w = c.offsetWidth;
-    c.width = w * dpr; c.height = height * dpr;
-    const ctx = c.getContext("2d");
-    ctx.scale(dpr, dpr);
-    ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.strokeStyle = "#17212F";
+    padMessen(canvasRef.current, height, leerRef.current, dpr());
+  }, [height]);
+
+  // Le pad peut naître caché, puis s'ouvrir sans que React ne rende : on
+  // écoute donc la fenêtre, et on remesure tant que rien n'est tracé.
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.addEventListener !== "function") return undefined;
+    const neu = () => padMessen(canvasRef.current, height, leerRef.current, dpr());
+    window.addEventListener("resize", neu);
+    window.addEventListener("orientationchange", neu);
+    return () => {
+      window.removeEventListener("resize", neu);
+      window.removeEventListener("orientationchange", neu);
+    };
   }, [height]);
 
   const pos = (e) => {
@@ -34,7 +54,15 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
   const start = (e) => {
     e.preventDefault();
     zeichnet.current = true;
-    const ctx = canvasRef.current.getContext("2d");
+    // LE DOIGT EST POSÉ : le pad est donc forcément visible, et `offsetWidth`
+    // dit enfin la vérité. C'est le dernier instant où l'on peut corriger une
+    // image de fond née à 0 sans effacer quoi que ce soit.
+    // `frisch`, pas `gemessen` : c'est le CONTEXTE que `padMessen` rend, et le
+    // meme objet de retour porte aussi un booleen nomme `gemessen`. Un premier
+    // jet de cette ligne liait le contexte sous ce nom-la, et le prochain
+    // lecteur aurait pu ecrire `if (gemessen)` en croyant lire le drapeau.
+    const { ctx: frisch } = padMessen(canvasRef.current, height, leerRef.current, dpr());
+    const ctx = frisch || canvasRef.current.getContext("2d");
     const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
     canvasRef.current.setPointerCapture && canvasRef.current.setPointerCapture(e.pointerId);
   };

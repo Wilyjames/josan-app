@@ -47,7 +47,7 @@ function ligneGeprueft(neu, name) {
 }
 
 const artikel = (name, bestand = 10) =>
-  materialRepository.inventarSpeichern({ name, kategorie: "psa", bestand });
+  materialRepository.inventarSpeichern({ rolle: "material", name, kategorie: "psa", bestand });
 
 describe("REJEU n°158 · material — les cinq gestes non joués écrivent au Verlauf", () => {
   it("vorschlagEntscheiden : accepter une proposition du radar s'écrit, avec son avant", async () => {
@@ -99,7 +99,7 @@ describe("REJEU n°158 · material — les cinq gestes non joués écrivent au V
     const r = await materialRepository.rueckgabeEinreichen({ artikelId: a.id, baustelle: "B1",
       menge: 2, maId: "ma-1", maName: "Anna", fotoId: "f-1", zustand: "einsatzbereit" });
     const { neu } = await gespielt(() => materialRepository.rueckgabeEntscheiden(
-      { id: r.id, status: "akzeptiert", wer: "Wilfrid", notiz: "geprüft" }));
+      { rolle: "material", id: r.id, status: "akzeptiert", wer: "Wilfrid", notiz: "geprüft" }));
     ligneGeprueft(neu, "rueckgabeEntscheiden");
   });
 });

@@ -284,7 +284,12 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
                     data-anker="aufgabe-panel-zuweisen-bestaetigen"
                     disabled={!ziel || busy}
                     title={!ziel ? tt("Ohne Abteilung geht die Aufgabe nirgendwohin.") : ""}
-                    onClick={async () => { await onZuweisen(ziel); setOffen(""); setZiel(""); }}
+                    // S193-3 — on ne ferme que si l'ecriture est passee :
+                    // l'Abteilung choisie reste la pour reessayer.
+                    onClick={async () => {
+                      if (!await onZuweisen(ziel)) return;
+                      setOffen(""); setZiel("");
+                    }}
                   >{tt("Bestätigen")}</button>
                 </div>
               </div>
@@ -314,7 +319,11 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
                   data-anker="aufgabe-panel-bestaetigen"
                   disabled={!!grund || busy}
                   title={grund ? tt(grund) : (busy ? tt("Ein Schreibvorgang läuft noch.") : "")}
-                  onClick={async () => { await onBefehl(b, eingabe); setOffen(""); setEingabe(""); }}
+                  // S193-3 — le motif ecrit survit a un refus d'ecriture.
+                  onClick={async () => {
+                    if (!await onBefehl(b, eingabe)) return;
+                    setOffen(""); setEingabe("");
+                  }}
                 >{tt("Bestätigen")}</button>
                 <button
                   type="button"
@@ -354,8 +363,23 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
 // ============================================================
 export default function AufgabePanel({
   todos, profil = "", kontoId = "", akteur = "", gewaehltId = "",
-  onStatus, onSpeichern, onGoto, toast, now = new Date(),
+  onStatus, onSpeichern, onGoto, toast, now = undefined,
 }) {
+  // ------------------------------------------------------------
+  //  BUGS-947 S193-4 — LE DEFAUT `new Date()` ETAIT UNE DEPENDANCE NEUVE A
+  //  CHAQUE RENDU.
+  //
+  //  `now = new Date()` dans la signature fabrique un objet NEUF a chaque
+  //  rendu, et `now` figure dans les deps des deux `useMemo` d'en dessous
+  //  (l.379 et l.390). Les deux se recalculaient donc a chaque frappe dans la
+  //  recherche — et celui des compteurs fait UN `aufgabenFiltern` PAR
+  //  interrupteur sur tout le lot. Aucun appelant ne passe `now` (les deux
+  //  usages sont ici), donc personne n'a jamais paye pour cette memoire.
+  //  Le defaut est pris UNE fois, dans un memo qui ne depend que de `now` :
+  //  l'appelant qui passe une date la garde, celui qui n'en passe pas obtient
+  //  un instant stable pour la duree de la monture.
+  // ------------------------------------------------------------
+  const jetzt = useMemo(() => now || new Date(), [now]);
   const [wahl, setWahl] = useState(() => filterLesen());
   const [suche, setSuche] = useState("");
   // `gewaehltId` est l'ouverture DIRECTE d'une tâche : la cloche de rappel
@@ -375,8 +399,8 @@ export default function AufgabePanel({
   // recalculeraient pour rien, à chaque frappe dans la recherche.
   const alle = useMemo(() => (Array.isArray(todos) ? todos : []), [todos]);
   const sichtbar = useMemo(
-    () => todosSortiert(aufgabenFiltern(alle, { ...wahl, suche }, { rolle: profil, id: kontoId, now })),
-    [alle, wahl, suche, profil, kontoId, now]);
+    () => todosSortiert(aufgabenFiltern(alle, { ...wahl, suche }, { rolle: profil, id: kontoId, now: jetzt })),
+    [alle, wahl, suche, profil, kontoId, jetzt]);
 
   // LE COMPTE NE VAUT QUE POUR LES INTERRUPTEURS. Un filtre de TEXTE n'a pas
   // de compte tant que personne n'a tapé : afficher le total du lot à côté de
@@ -384,10 +408,10 @@ export default function AufgabePanel({
   const zaehler = useMemo(() => {
     const z = {};
     for (const id of FILTER_SCHALTER) {
-      z[id] = aufgabenFiltern(alle, { [id]: true }, { rolle: profil, id: kontoId, now }).length;
+      z[id] = aufgabenFiltern(alle, { [id]: true }, { rolle: profil, id: kontoId, now: jetzt }).length;
     }
     return z;
-  }, [alle, profil, kontoId, now]);
+  }, [alle, profil, kontoId, jetzt]);
 
   const aktuell = sichtbar.find((t) => t.id === gewaehlt)
     || alle.find((t) => t.id === gewaehlt) || null;
@@ -409,35 +433,53 @@ export default function AufgabePanel({
     });
   }, []);
 
+  // ------------------------------------------------------------
+  //  BUGS-947 S193-3 — LE FORMULAIRE SE VIDAIT SUR UNE ECRITURE REFUSEE.
+  //
+  //  Ces deux gestes attrapent l'erreur et se contentent de `melden` : le
+  //  `await` de l'appelant resolvait donc TOUJOURS, et les deux boutons
+  //  faisaient `setOffen(""); setEingabe("")` juste apres. Le motif que l'homme
+  //  venait d'ecrire — « Nachweis der Erledigung », la raison d'un refus —
+  //  partait avec le formulaire, et il ne restait qu'un toast rouge. Il faut le
+  //  retaper en entier pour reessayer.
+  //  Les deux rendent desormais VRAI ou FAUX, et les boutons ne ferment que sur
+  //  vrai. Les deux sorties seches (pas de tache, porte non branchee) rendent
+  //  faux elles aussi : sans tache il n'y a rien a vider, et une porte absente
+  //  n'a rien ecrit.
+  // ------------------------------------------------------------
   const befehl = useCallback(async (b, wert) => {
-    if (!aktuell) return;
+    if (!aktuell) return false;
     if (typeof onStatus !== "function") {
       melden(tt("Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben."));
-      return;
+      return false;
     }
     setBusy(true);
     try {
       await onStatus({ id: aktuell.id, status: b.status, wer: akteur, rolle: profil,
         ...befehlsNutzlast(b, wert) });
       setFehler("");
+      return true;
     } catch (err) {
       melden(`${tt("Die Aufgabe wurde nicht geändert.")} ${tt(clean(err && err.message))}`.trim());
+      return false;
     } finally { setBusy(false); }
   }, [aktuell, onStatus, akteur, profil, melden]);
 
   const zuweisen = useCallback(async (rolle) => {
-    if (!aktuell) return;
+    if (!aktuell) return false;                      // S193-3 — voir `befehl`
     if (typeof onSpeichern !== "function") {
       melden(tt("Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben."));
-      return;
+      return false;
     }
     setBusy(true);
     try {
       await onSpeichern({ id: aktuell.id, besitzerRolle: rolle, quelle: "zugewiesen",
         gesetztVon: profil || null, status: aktuell.status === "offen" ? "zugewiesen" : aktuell.status });
       setFehler("");
+      return true;
     } catch (err) {
       melden(`${tt("Die Aufgabe wurde nicht geändert.")} ${tt(clean(err && err.message))}`.trim());
+      return false;
     } finally { setBusy(false); }
   }, [aktuell, onSpeichern, profil, melden]);
 
@@ -515,7 +557,7 @@ export default function AufgabePanel({
                 ? (
                   <ul className="aufg-liste">
                     {sichtbar.map((t) => (
-                      <Zeile key={t.id} t={t} now={now} gewaehlt={t.id === gewaehlt} onWaehlen={setGewaehlt} />
+                      <Zeile key={t.id} t={t} now={jetzt} gewaehlt={t.id === gewaehlt} onWaehlen={setGewaehlt} />
                     ))}
                   </ul>
                 )
@@ -539,7 +581,7 @@ export default function AufgabePanel({
                     todos={alle}
                     profil={profil}
                     akteur={akteur}
-                    now={now}
+                    now={jetzt}
                     busy={busy}
                     onBefehl={befehl}
                     onZuweisen={zuweisen}

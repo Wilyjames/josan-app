@@ -262,7 +262,7 @@ describe("S41/KONF2 KETTE — `repariert[4]` prouvé sur un plancher minimal", (
     // voie4 n'a pas pu le reproduire : le stock partagé de `P-ART-ROTLICHT`
     // était à 0 im Lager ce soir-là. La conséquence ne dépend pas de ce sol —
     // elle se tient sur le plancher le plus petit qui existe, une seule unité.
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-KETTE-S41-KONF2-ROTLICHT", kategorie: "sonstiges", bestand: 1, mindest: 0 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",
@@ -280,7 +280,7 @@ describe("S41/KONF2 KETTE — `repariert[4]` prouvé sur un plancher minimal", (
   });
 
   it("⑩ à 0 im Lager la porte refuse — ce que voie4 a lu était JUSTE", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-KETTE-S41-KONF2-LEER", kategorie: "sonstiges", bestand: 1, mindest: 0 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",

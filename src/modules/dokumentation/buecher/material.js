@@ -16,7 +16,7 @@ import { artikelStand, materialVerlauf, MAT_ABGANG, mengeZahl, normName } from "
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe, jaNein,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
 } from "./_gemeinsam.js";
 
 export const MAT_DOMAENEN = ["material"];
@@ -38,8 +38,8 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const nachId = new Map(inventar.map((a) => [a.id, a]));
   const nameVon = (id) => (nachId.get(id) || {}).name || String(id || "—");
   const einheitVon = (id) => (nachId.get(id) || {}).einheit || "";
-  const maTage = Number(schwellen.materialTage) || 30;
-  const pruefTage = Number(schwellen.ausgabePruefungTage) || 3;
+  const maTage = schwelle(schwellen.materialTage, 30);
+  const pruefTage = schwelle(schwellen.ausgabePruefungTage, 3);
 
   const bisVon = bewegungen.filter((b) => tagVon(b.ts) < spanne.von);
   const bisEnde = bewegungen.filter((b) => tagVon(b.ts) <= spanne.bis);
@@ -147,16 +147,57 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   }
 
   // ---- bei Mitarbeitern : Σ ausgabe − Σ rueckgabe je (Artikel, Person) jusqu'à la fin ----
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S113-6 — UNE RECTIFICATION DE STOCK ETAIT PORTEE
+  //  AU COMPTE DU MAGASINIER.
+  //
+  //  Le rapport d'audit visait juste le fait et manquait sa cause : il disait
+  //  que « les vraies Rueckgaben posent wer:'Lager' » et proposait
+  //  `(b.empfaenger // b.wer)`. Lu a la source (`material/repository.js`), les
+  //  retours posent TOUS `empfaenger: null` — cette permutation n'aurait donc
+  //  rien change du tout. Il y a en realite DEUX familles de `rueckgabe` :
+  //   · le retour d'un homme : `wer` porte SON nom (`alt.maName`, l.1038,
+  //     1546, 1666, et les semis de demo). `wer` est alors la bonne reponse ;
+  //   · la rectification de stock : transfert entre chantiers, storno d'une
+  //     Ausgabe, Ausgabe fehlgeschlagen, annahme abgelehnt ou teilannahme.
+  //     Celles-la posent dans `wer` LE NOM DE QUI RECTIFIE, pas celui de
+  //     l'homme qui detient l'article — et elles se signent par leur `quelle`.
+  //
+  //  Portee au magasinier, la rectification lui fabriquait un solde NEGATIF
+  //  d'articles qu'il n'a jamais pris, et laissait l'homme avec sa quantite
+  //  entiere — d'ou le faux « Artikel lange beim Mitarbeiter ».
+  //
+  //  CE QUI RESTE A FAIRE AILLEURS : une rectification qui annule l'Ausgabe
+  //  d'un homme devrait DIMINUER cet homme. Elle ne le peut pas d'ici : ces
+  //  ecritures ne nomment pas l'homme (`empfaenger` absent, `wer` = celui qui
+  //  rectifie). Le solde de l'homme reste donc trop HAUT dans ce cas, au lieu
+  //  d'etre faux des deux cotes. Le reparer demande que `material/
+  //  repository.js` recopie `empfaenger` de l'Ausgabe rectifiee — hors du
+  //  perimetre de ce lot, signale au rapport.
+  // ------------------------------------------------------------
+  const RICHTIG_STELLUNG = new Set(["transfer", "storno", "fehlschlag", "annahme_abgelehnt", "teilannahme"]);
   const jePerson = new Map();
   for (const b of bisEnde) {
-    const p = clean(b.typ === "ausgabe" ? (b.empfaenger || "") : (b.wer || b.empfaenger || ""));
+    const abgang = b.typ !== "ausgabe";
+    // Une rectification de stock ne nomme personne : elle ne charge personne.
+    const zurueckVon = abgang && RICHTIG_STELLUNG.has(clean(b.quelle))
+      ? clean(b.empfaenger) : clean(b.empfaenger || b.wer);
+    const p = abgang ? zurueckVon : clean(b.empfaenger);
     if (!p || !b.artikelId) continue;
     const k = `${normName(p)}|${b.artikelId}`;
     if (!jePerson.has(k)) jePerson.set(k, { person: p, artikelId: b.artikelId, menge: 0, seit: "" });
     const x = jePerson.get(k);
     const m = mengeZahl(b.menge) || 0;
-    if (b.typ === "ausgabe") { x.menge += m; if (!x.seit || x.menge === m) x.seit = tagVon(b.ts); }
-    else if (MAT_ABGANG.has(b.typ)) x.menge -= m;
+    if (b.typ === "ausgabe") {
+      // 16.10.2026 · BUGS-947 S113-7 — `seit` NE REPARTAIT PAS APRES UN SOLDE
+      // NEGATIF. Le test `x.menge === m` se lisait APRES l'addition : il ne
+      // valait donc que si le solde d'avant etait exactement zero. Parti de
+      // -2, une Ausgabe de 3 donnait 1 et gardait la VIEILLE date d'ausgabe,
+      // d'ou un « Tage » trop grand et un faux retard. On juge le solde
+      // D'AVANT : tout solde nul ou negatif fait repartir le compteur.
+      if (!x.seit || x.menge <= 0) x.seit = tagVon(b.ts);
+      x.menge += m;
+    } else if (MAT_ABGANG.has(b.typ)) x.menge -= m;
   }
   const beiMa = [...jePerson.values()].filter((x) => x.menge > 0 && fokusPasst(fokus, x.person, nameVon(x.artikelId)))
     .map((x) => ({ ...x, artikel: nameVon(x.artikelId), einheit: einheitVon(x.artikelId), tage: tageZwischen(x.seit, stichtag) }))

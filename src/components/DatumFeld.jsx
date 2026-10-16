@@ -38,6 +38,21 @@ import { tt, activeLocale } from "../i18n.js";
 function ausIso(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
   if (!m) return null;
+  // BUGS-947 · S007-5 / S007-6 — UNE ANNÉE À DEUX CHIFFRES DEVENAIT 19xx, ET
+  // LE CALQUE CACHAIT LA FAUTE DE FRAPPE. `new Date(y, m, d)` traite 0…99
+  // comme 1900 + y : mesuré en node, `new Date(26, 8, 4).getFullYear()` rend
+  // 1926. Un « 0026-09-04 » rangé — la frappe ISO sur un clavier allemand
+  // produit ce genre de valeur — devenait donc un 04.09.1926, que le contrôle
+  // du mois laissait passer (8 === 8). L'œil lisait une date PLAUSIBLE à la
+  // place d'une valeur fausse, et personne ne la corrigeait.
+  //
+  // La forme refusée rejoint celle de l'année à CINQ chiffres (S23, en tête
+  // de `datumAnzeige`) : le calque retombe sur son invitation, et c'est la
+  // porte des absences qui nomme la valeur brute. On ne RÉPARE pas la saisie
+  // à la place de la personne — une année sous 1000 n'est pas une date de
+  // chantier, c'est une faute de frappe, et la montrer comme 1926 serait
+  // inventer ce qu'elle a voulu écrire.
+  if (Number(m[1]) < 1000) return null;
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   return isNaN(d) || d.getMonth() !== Number(m[2]) - 1 ? null : d;
 }

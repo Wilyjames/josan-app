@@ -54,7 +54,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { clean, euro } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js";
+// BUGS-947 S139-5 — l'heure de Berlin, nommee. Voir `zeitText` plus bas.
+import { berlinZeit } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
@@ -73,19 +75,42 @@ import {
   // La largeur du panneau vit sur l'appareil, et sa mémoire est une fonction
   // PURE : un banc doit pouvoir la jouer sans rendre un seul pixel.
   LESER_BREITE_MIN, LESER_BREITE_MAX, leserBreiteKlemmen,
-  leserBreiteLesen, leserBreiteSchreiben,
+  leserBreiteLesen, leserBreiteSchreiben, kennzahlWert,
 } from "../logic.js";
 
 const rolleName = (r) => tt(DROLE_LABEL[r] || r || "");
-/** Un horodatage lisible — « 29.09.2026, 14:05 ». Rien quand il manque : on
- *  n'invente pas une date, et un tiret muet ne dit pas qu'elle manque. */
+// ------------------------------------------------------------
+//  BUGS-947 S139-5 — L'HISTOIRE D'UN BERICHT SE LISAIT EN UTC.
+//
+//  Les horodatages de la maison naissent de `new Date().toISOString()` : ils
+//  portent le « Z » et sont donc en UTC. Cette fonction les TRANCHAIT —
+//  `s.slice(11, 16)` — et affichait l'heure UTC telle quelle, avec le jour
+//  UTC. Mesure du rapport : `zeitText('2026-09-29T23:30:00.000Z')` rendait
+//  « 29.09.2026, 23:30 » quand l'heure de Berlin est « 30.09.2026, 01:30 » :
+//  une heure de decalage en hiver, deux en ete, et UN JOUR d'ecart pour tout
+//  ce qui s'est passe entre 22:00 et minuit UTC. Chaque ligne de Verlauf et
+//  chaque piece nachgereichte etait fausse.
+//
+//  La maison a deja la porte : `berlinZeit` (lib/dates.js), qui NOMME
+//  Europe/Berlin et rend exactement le format promis ci-dessous — Intl,
+//  jamais un decalage ecrit a la main, parce que l'heure d'ete se deplace.
+//  Un JOUR NU (« 2026-09-29 », dix caracteres) garde sa lecture par tranche :
+//  il ne porte pas d'heure, il n'y a pas de fuseau a appliquer, et le relire
+//  comme un instant le ferait glisser d'un jour dans l'autre sens.
+// ------------------------------------------------------------
+/** Un horodatage lisible A BERLIN — « 29.09.2026, 14:05 ». Rien quand il
+ *  manque : on n'invente pas une date, et un tiret muet ne dit pas qu'elle
+ *  manque. */
 function zeitText(ts) {
   const s = String(ts || "");
   const iso = s.slice(0, 10);
   const [y, m, d] = iso.split("-");
   if (!y || !m || !d) return "";
-  const uhr = s.length >= 16 ? s.slice(11, 16) : "";
-  return uhr ? `${d}.${m}.${y}, ${uhr}` : `${d}.${m}.${y}`;
+  if (s.length < 16) return `${d}.${m}.${y}`;
+  const berlin = berlinZeit(s);
+  // `berlinZeit` rend « — » sur un instant illisible : on ne montre pas ce
+  // tiret ici, on retombe sur le jour ecrit, qui est vrai.
+  return berlin && berlin !== "—" ? berlin : `${d}.${m}.${y}`;
 }
 /** Qui a fait le geste — son NOM, sinon son PROFIL, sinon rien (n°159 : le
  *  rôle ne prend jamais la place du nom, et l'inconnu ne prend le nom de
@@ -242,6 +267,23 @@ export default function BerichtLeser({
     if (!gut.length) { melde(tt("Datei wählen")); return; }
     setLaedt(true);
     const geblieben = entwurf.filter((x) => x.grund);
+    // ------------------------------------------------------------
+    //  BUGS-947 S139-7 — UN ENVOI INTERROMPU ATTACHAIT DEUX FOIS.
+    //
+    //  « LE BROUILLON RESTE » (ci-dessous) est la bonne regle : un reseau qui
+    //  tombe ne doit pas faire recommencer le choix des fichiers. Mais le
+    //  catch gardait le brouillon ENTIER, y compris les pieces DEJA
+    //  enregistrees et DEJA attachees au Bericht avant la panne. La boucle
+    //  attache une piece par tour : sur trois fichiers, si le troisieme
+    //  echoue, les deux premiers sont au Bericht ET toujours au brouillon.
+    //  Un second clic sur « Senden » les attachait une SECONDE fois — le
+    //  Bericht portait deux fois la meme photo, sous deux `dateiId`
+    //  differents, donc sans aucun moyen de les reconnaitre comme doublons.
+    //
+    //  On retient donc ce qui est PASSE, et le catch le retire du brouillon :
+    //  ce qui reste a l'ecran est exactement ce qui reste a faire.
+    // ------------------------------------------------------------
+    const fertig = [];
     try {
       for (const x of gut) {
         const bereit = await prepFile(x.datei, 1600);
@@ -253,14 +295,18 @@ export default function BerichtLeser({
         const dateiId = `br-${b.id}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
         await saveFile(dateiId, bereit);
         await onAnlageNachreichen(b, { dateiId, dateiName: bereit.name, typ: bereit.type, groesse });
+        fertig.push(x.schluessel);
       }
       // Les pièces REFUSÉES restent, chacune avec SA phrase sur SA ligne :
       // un bandeau unique dirait « une erreur » sans dire laquelle.
       setEntwurf(geblieben);
       melde("");
     } catch (e) {
-      // LE BROUILLON RESTE. Une porte qui refuse ou un réseau qui tombe ne
-      // doivent pas faire recommencer le choix des fichiers.
+      // LE BROUILLON RESTE — moins ce qui est DEJA parti (BUGS-947 S139-7).
+      // Une porte qui refuse ou un réseau qui tombe ne doivent pas faire
+      // recommencer le choix des fichiers ; ils ne doivent pas non plus
+      // faire attacher deux fois ceux qui sont passés.
+      setEntwurf((alt) => alt.filter((x) => !fertig.includes(x.schluessel)));
       melde(tt(e && e.message ? e.message : "Datei ist leer"));
     } finally { setLaedt(false); }
   };
@@ -365,7 +411,7 @@ export default function BerichtLeser({
             {kennzahlen.map((k) => (
               <div key={k.schluessel}>
                 <dt>{k.schluessel}</dt>
-                <dd className="num">{typeof k.wert === "number" && k.wert > 100 ? euro(k.wert) : String(k.wert)}</dd>
+                <dd className="num">{kennzahlWert(k.schluessel, k.wert)}</dd>
               </div>
             ))}
           </dl>

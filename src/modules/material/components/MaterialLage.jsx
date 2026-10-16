@@ -189,8 +189,15 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
             <>
               <div className="lbl" style={{ marginTop: 10 }}>{tt("Unter Mindestbestand")}</div>
               <div className="kf-liste">
-                {analyse.knapp.map((k) => (
-                  <div key={k.name} className="kf-item rot">
+                {/* BUGS-947 · S170-7 — DEUX ARTICLES DU MEME NOM NE PARTAGENT
+                    PAS UNE CLE. Le nom NU, pose en cle, fabriquait des doublons
+                    des que le catalogue porte deux homonymes (le meme doublon
+                    qui causait S175-8) : React avertit, et il peut reutiliser
+                    la mauvaise ligne au re-rendu — un chiffre de stock sous le
+                    mauvais nom. L'id quand il existe, sinon le nom ET le rang,
+                    qui est unique par construction. */}
+                {analyse.knapp.map((k, i) => (
+                  <div key={k.id ?? `${k.name}|${i}`} className="kf-item rot">
                     <div className="kf-item-h"><b className="kf-item-t">{k.name}</b>
                       <span className="grow" />
                       <span className="fns">{k.menge} / {k.minMenge}</span>
@@ -205,8 +212,9 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
             <>
               <div className="lbl" style={{ marginTop: 10 }}>{tt("Überbestand — Geld, das im Regal liegt")}</div>
               <div className="kf-liste">
-                {analyse.ueberbestand.slice(0, 8).map((u) => (
-                  <div key={u.name} className="kf-item">
+                {/* BUGS-947 · S170-7 — meme regle pour la liste du surstock. */}
+                {analyse.ueberbestand.slice(0, 8).map((u, i) => (
+                  <div key={u.id ?? `${u.name}|${i}`} className="kf-item">
                     <div className="kf-item-h"><b className="kf-item-t">{u.name}</b>
                       <span className="grow" />
                       <span className="fns">{u.menge} {tt("auf Lager")}</span>

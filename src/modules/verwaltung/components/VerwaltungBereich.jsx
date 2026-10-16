@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- BUGS-947 (S203-1, S203-2, S202-1) : `zahl` est la LECTURE des montants de cet ecran - celle qui lisait 1,234 EUR dans « 1.234,50 » - et `kommendeAnzahl` le COMPTE des formations a venir, celui qui multipliait une Gruppenschulung par l'effectif. Les deux sont exportees pour que le banc les eprouve, graphie par graphie et piece par piece, sans monter l'ecran ni la file de requetes. Meme precedent, mot pour mot, que `stellungnahmeLoeschenMitFrage` en tete de notation/components/StellungnahmeBereich.jsx et `kraftstoffModusInfo` en tete de koordination/components/GfCockpit.jsx. */
 // ============================================================
 //  VerwaltungBereich — écran du profil VERWALTUNG (P5, PLAN-V2 §7-P5,
 //  Wortlaut décision 18.07 : profil administratif RH + coûts véhicules).
@@ -91,7 +92,60 @@ const typFunktionenText = (t) => voraussetzungsFunktionen(t)
   .map((c) => `${c} ${funktionsKuerzel(c)}`).join(" · ");
 
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
+// BUGS-947 · S203-1 / S203-2 — UN MILLIER PERDU PAR UN POINT. `String(s)
+// .replace(",", ".")` sur « 1.234,50 » rend « 1.234.50 », et `parseFloat`
+// s'arrête au deuxième point : 1,234 € au lieu de 1 234,50 €, sans une
+// erreur. La graphie allemande des milliers est un POINT ; il tombe donc
+// d'abord, et la virgule devient le séparateur décimal.
+//
+// MAIS SEULEMENT QUAND LA VIRGULE EST LÀ, et c'est la moitié qui compte : les
+// six appelants de `zahl` lisent des `<input type="number">`, dont la valeur
+// est TOUJOURS canonique (« 12.5 »), et l'édition d'une Schulung y pose le
+// nombre du magasin (`setForm({ ...s, kosten: s.kosten })`, l. 1559), donc
+// « 12.5 » encore. Dépouiller les points sans condition y lirait 125 — un
+// facteur dix sur un coût de formation, c'est-à-dire la même famille de
+// panne, dans l'autre sens. Sans virgule, le point reste le séparateur
+// décimal.
+export const zahl = (s) => {
+  const t = clean(String(s));
+  if (t === "") return null;
+  return parseFloat(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t);
+};
+// BUGS-947 — LA CLEF D'ENVOI SE FRAPPE HORS DU RENDU. Les six `…Ruf()` de cet
+// écran portaient cette même ligne DANS le corps d'un composant :
+// `react-hooks/purity` le refusait à raison (`Math.random`, `Date.now`), et
+// c'était l'un des rouges de lint de la base. Une seule écriture, au niveau du
+// module, où la règle de pureté ne s'applique pas — et six copies de moins.
+const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
+  + "-" + Date.now().toString(36);
+// BUGS-947 · S202-1 — UNE FORMATION DE GROUPE SE COMPTAIT UNE FOIS PAR TETE.
+// La pastille « N kommend » sommait les LONGUEURS de `kommendeSchulungen` sur
+// l'équipe. Or cette lecture rend, pour un maId, la sienne ET celle qui ne
+// nomme personne (décision 19, « alle ») : une seule Gruppenschulung de
+// maison affichait donc « 10 kommend » devant dix salariés. On compte les
+// FORMATIONS, pas les paires (formation, salarié). La règle de date et
+// d'appartenance reste lue chez elle, dans `logic.js`, jamais recopiée ici ;
+// ce qui change, c'est qu'une même pièce n'est comptée qu'une fois.
+export function kommendeAnzahl(schulungen, mitarbeiter) {
+  const gesehen = new Set();
+  for (const m of (mitarbeiter || []))
+    for (const sch of kommendeSchulungen(schulungen, m && m.id))
+      if (sch) gesehen.add(sch.id || sch);
+  return gesehen.size;
+}
+const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
+const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS);
+const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."; // 14.10.2026 : plus d'OK à donner
+/** La phrase à montrer si CE geste a été retenu, sinon "". La session morte
+ *  garde SA phrase — elle seule nomme le bandeau où « Prüfen & senden »
+ *  attend (S41) ; les deux autres motifs prennent la leur, déjà écrite et
+ *  déjà traduite : un refus du serveur n'est pas une session à rouvrir. */
+const zurueckgehalten = (vorher) => {
+  const e = neuZurueckgehalten(ausstehendeSchreibungen(), AUSSTAND_KEYS, vorher);
+  if (!e) return "";
+  return e.grund === "sitzung" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund);
+};
+
 
 // Chip statut d'un document/Schulung (gültig/läuft ab/abgelaufen/unbefristet).
 function StatusChip({ status, tage }) {
@@ -495,6 +549,14 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 // ============================================================
 function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
   const now = new Date();
+  // BUGS-947 · S202-5 — LA MATRICE GELAIT SES STATUTS. Le `useMemo` ci-dessous
+  // lit `now` pour juger « gültig / läuft ab / abgelaufen », mais `now` n'était
+  // dans AUCUNE de ses dépendances (et la règle eslint est tue sur cette
+  // ligne) : un écran laissé ouvert par-dessus minuit continuait d'annoncer
+  // « läuft ab · bis 15.10 » pour un document périmé la veille, jusqu'à ce
+  // qu'une donnée bouge. On ajoute une valeur qui change UNE FOIS PAR JOUR :
+  // le même jour, rien ne se recalcule ; au passage de minuit, tout se relit.
+  const heuteTag = heuteIso();
   // 11.09.2026 — LA MATRICE AUSSI NOMME CE QUI EST FERMÉ. Elle portait un
   // `Set` d'identifiants, donc une pastille « gesperrt » nue : le même défaut
   // que le radar juste au-dessus. Une `Map` garde l'entrée complète et
@@ -524,7 +586,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
         jeTyp.set(d.typId, d);
     }
     return { ma: m, jeTyp };
-  }), [mitarbeiter, vw.maDokumente, vw.dokumentTypen]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [mitarbeiter, vw.maDokumente, vw.dokumentTypen, heuteTag]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const zelle = (d) => {
     if (!d) return <span className="fns" title={tt("fehlt")}>—</span>;
@@ -636,7 +698,16 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
   });
 
   const pflichtUmschalten = async (t) => {
-    try { await vw.dokumentTypPflichtUmschalten(t.id, verlaufAkteur()); }
+    // BUGS-947 · S202-6 — L'AUTEUR N'ÉTAIT PAS DE LA MÊME ESPÈCE QUE CHEZ LA
+    // VOISINE. Cette porte passait `verlaufAkteur()`, l'OBJET de session
+    // (`{ name, rolle, drole }`), que le dépôt écrit tel quel dans
+    // `spure({ akteur: typ.akteur })` ; `loeschen`, trois lignes plus bas,
+    // passe la chaîne `akteur`. Le journal portait donc, pour deux gestes du
+    // même écran sur la même pièce, deux formes d'auteur — et une bascule
+    // « Pflicht » lève ou pose la règle qui bloque un homme pour TOUTES ses
+    // fonctions : c'est le genre de ligne qu'on relit. Un auteur se dérive du
+    // compte, et il s'écrit comme le nomme la maison, en une seule forme.
+    try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -704,10 +775,24 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                   value={form.warnungTage != null ? form.warnungTage : warnungTageText(null)}
                   placeholder="60, 30, 7"
                   onChange={(e) => setForm({ ...form, warnungTage: e.target.value })} /></label>
+              {/* BUGS-947 · S202-7 — LE LIBELLÉ PROMETTAIT UN BLOCAGE QUI
+                  N'EXISTE PAS SOUS LE RÉGIME EN COURS. Il disait toujours
+                  « fehlt/abgelaufen sperrt ALLE Funktionen », alors que
+                  l'indication juste au-dessus, elle, bascule sur `regel` :
+                  sous `nur_abgelaufen`, un document MANQUANT ne bloque
+                  personne. La case se lit maintenant comme le régime.
+                  LIMITE NOMMÉE : la phrase exacte (« abgelaufen/ungeprüft
+                  sperrt ALLE Funktionen ») serait une clé NEUVE, et les
+                  clés d'interface vivent dans `src/i18n.js` — hors de ce
+                  lot. On compose donc avec trois clés qui existent déjà dans
+                  les cinq langues ; le « ungeprüft », lui, reste dit en
+                  entier par l'indication du dessus, qui le porte déjà. */}
               <label className="chk" style={{ alignSelf: "end" }}>
                 <input type="checkbox" checked={!!form.pflicht}
                   onChange={(e) => setForm({ ...form, pflicht: e.target.checked })} />
-                {tt("Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen")}</label>
+                {regel === "auch_fehlend"
+                  ? tt("Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen")
+                  : `${tt("Pflicht")} — ${tt("abgelaufen")} → ${tt("nicht planbar")}`}</label>
             </div>
             {/* ============================================================
                 11.09.2026 — LA MAIN QUI MANQUAIT SOUS LA RÈGLE.
@@ -975,18 +1060,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
   //    les trois motifs de `HALTEGRUENDE` ; la phrase n'en nommait qu'un.
   // La règle est écrite une seule fois dans la maison (`kollisionsText.js`,
   // ②bis) ; ici on la lit.
-  const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
-  const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS);
-  const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."; // 14.10.2026 : plus d'OK à donner
-  /** La phrase à montrer si CE geste a été retenu, sinon "". La session morte
-   *  garde SA phrase — elle seule nomme le bandeau où « Prüfen & senden »
-   *  attend (S41) ; les deux autres motifs prennent la leur, déjà écrite et
-   *  déjà traduite : un refus du serveur n'est pas une session à rouvrir. */
-  const zurueckgehalten = (vorher) => {
-    const e = neuZurueckgehalten(ausstehendeSchreibungen(), AUSSTAND_KEYS, vorher);
-    if (!e) return "";
-    return e.grund === "sitzung" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund);
-  };
+  // BUGS-947 · S202-2 : ces trois lectures vivent désormais au niveau du
+  // MODULE (juste sous `neuerRuf`), parce que l'onglet Schulungen en avait
+  // besoin lui aussi — une règle recopiée dans un second onglet s'oublie au
+  // troisième. Rien ne change ici : `AUSSTAND_KEYS`, `stempelNehmen` et
+  // `zurueckgehalten` ne lisent que des imports et la file du magasin.
 
   //  08.10.2026 · CLAUSE 519 — « PAS DE FONCTION SANS CODE », ICI AUSSI.
   //
@@ -1013,7 +1091,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
       return;
     }
     const vorher = stempelNehmen();
-    await vw.funktionenSetzen(maId, gueltig);
+    // BUGS-947 · S201-5 — CET `await` N'AVAIT PAS DE FILET. `funktionenSetzen`
+    // LEVE (maId manquant, code hors catalogue, refus de la garde de rôle) :
+    // le rejet partait non capture, l'utilisateur ne voyait AUCUN message, le
+    // formulaire restait ouvert sur une liste qu'il croyait enregistree. Meme
+    // filet que `speichernDok` juste dessous, et le meme mot.
+    try { await vw.funktionenSetzen(maId, gueltig); }
+    catch (e) { toast && toast(tt(e.message), "err"); return; }
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
     toast && toast("✓ " + tt("Funktionen gespeichert"));
@@ -1034,7 +1118,17 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
   // avec l'envoi et la porte la relit.
   const dokRufRef = useRef(null);
   const dokRuf = () => (dokRufRef.current = dokRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
+  // BUGS-947 · S201-6 — LA CLEF D'ENVOI SURVIVAIT AU FORMULAIRE. Elle n'etait
+  // remise a null QU'APRES un succes. Si l'ecriture est RETENUE (file hors
+  // ligne : elle part plus tard, avec la clef K) et que l'operateur fait
+  // « Abbrechen » puis ouvre un document NEUF, ce document part avec la MEME
+  // clef K. La garde d'idempotence du magasin
+  // (`dokumentSpeichern`/`clientRequestId`) reconnait alors la clef deja vue et
+  // rend l'ECRITURE D'AVANT : le document neuf est avale en silence, sans
+  // erreur et sans ligne au Verlauf. Un formulaire qu'on ouvre ou qu'on
+  // abandonne est un envoi QUI N'A PAS EU LIEU : sa clef meurt avec lui.
+  const formSetzen = (f) => { dokRufRef.current = null; setForm(f); };
   const speichernDok = async () => {
     // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
     // ete choisi : un document sans type nomme est un document range au
@@ -1073,7 +1167,12 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
     // props, et il ne partait pas : la ligne de Verlauf du retrait restait
     // anonyme là où le retour, lui, était signé depuis le 04.09.
     const vorher = stempelNehmen();
-    await vw.dokumentLoeschen(id, { akteur, grund: String(antwortDok.text || "").trim() });
+    // BUGS-947 · S201-5 — idem ici, et le magasin leve pour de bon : « Grund
+    // ist Pflicht », « Dokument nicht gefunden », le verrou du mois clos, le
+    // refus de la garde. Sans ce filet le rejet restait non capture : pas de
+    // toast, et un retrait qui n'a pas eu lieu sans un mot.
+    try { await vw.dokumentLoeschen(id, { akteur, grund: String(antwortDok.text || "").trim() }); }
+    catch (e) { toast && toast(tt(e.message), "err"); return; }
     // S41 : un retrait resté en file n'a rien retiré — et il a pourtant fait
     // partir la cloche au porteur de la pièce. L'écran ne dit plus « entfernt »
     // pour une écriture que la session morte a gardée.
@@ -1204,7 +1303,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
         taetigkeit={fn}
         quellen={pflichtQuellen}
         nachweiseFuer={nachweiseFuer}
-        onNachweisAnlegen={(p) => setForm({
+        onNachweisAnlegen={(p) => formSetzen({
           typId: (p && p.nachweisVerlangt && p.nachweisVerlangt.typId) || "",
           ausgestelltAm: "", ablaufAm: "", notiz: "",
         })}
@@ -1218,7 +1317,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
             deja rempli et que le type vise n'existait pas dans la liste :
             l'operateur croyait poser un Sicherungsposten-Schein. Un type qui
             vient de l'ordre du catalogue n'est pas un type choisi. */}
-        {!form && <button className="btn-ghost sm" data-anker="verwaltung.dokument-neu" onClick={() => setForm({ typId: "", ausgestelltAm: "", ablaufAm: "", notiz: "" })}>＋ {tt("Dokument hinzufügen")}</button>}
+        {!form && <button className="btn-ghost sm" data-anker="verwaltung.dokument-neu" onClick={() => formSetzen({ typId: "", ausgestelltAm: "", ablaufAm: "", notiz: "" })}>＋ {tt("Dokument hinzufügen")}</button>}
       </div>
 
       {form && (
@@ -1248,7 +1347,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
                 seconde condition. Le refus du type manquant vit dans
                 `speichernDok`, avant l'ecriture — c'est la qu'il compte. */}
             <button className="btn-prim fp-einst-btn" data-anker="verwaltung.dokument-speichern" onClick={speichernDok} disabled={dokBusy}>{tt("Speichern")}</button>
-            <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
+            <button className="btn-ghost sm" onClick={() => formSetzen(null)}>{tt("Abbrechen")}</button>
           </div>
         </div>
       )}
@@ -1273,7 +1372,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
                   ? " · " + d.fuerFunktionen.map(funktionsKuerzel).join(", ") : ""}</span>}
               <span data-anker="verwaltung.dokument.status"><StatusChip status={d.status} tage={d.tage} /></span>
               <span className="grow" />
-              {!istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => setForm({ ...d })}>✎</button>}
+              {!istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => formSetzen({ ...d })}>✎</button>}
               <button className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>
             </div>
             <div className="kf-item-z">
@@ -1393,8 +1492,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
   // existait, testee, et n etait appelee par personne (inventaire 08.08) :
   // l ecran montrait tout le passe et l avenir melanges, sans jamais dire
   // ce qui arrive. Elle filtre par Mitarbeiter, on la somme sur l equipe.
-  const kommend = (mitarbeiter || []).reduce(
-    (n, m) => n + kommendeSchulungen(vw.schulungen, m.id).length, 0);
+  const kommend = kommendeAnzahl(vw.schulungen, mitarbeiter);
 
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappée au
   // premier clic, gardée tant que la formation n'a pas été écrite : un double
@@ -1404,10 +1502,29 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
   // donc un envoi neuf, et reste une formation de plus.
   const schulRufRef = useRef(null);
   const schulRuf = () => (schulRufRef.current = schulRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
+  // BUGS-947 · S202-2 — MÊME PANNE QUE S201-6, SUR LA FORMATION. La clef
+  // n'était rendue qu'au SUCCÈS : après une erreur puis « Abbrechen », la
+  // formation SUIVANTE repartait avec la clef de la précédente, et si le
+  // premier envoi avait fini par atteindre le magasin, la porte rendait
+  // l'écriture déjà faite : la formation neuve était avalee en silence. Un
+  // formulaire qu'on ouvre ou qu'on abandonne est un envoi qui n'a pas eu lieu.
+  // NOTE DE FORME : l'ouverture du formulaire NEUF garde son `setForm({
+  // mitarbeiterId: "", thema: "", … })` écrit en clair, avec la remise à zéro
+  // juste devant. Le banc `n469-die-schulung-war-eine-dauer-ohne-stunden`
+  // cite cette forme-là pour prouver que le formulaire neuf porte
+  // `stundenProTag` dès sa naissance ; il vit hors de ce lot, et une mesure
+  // d'écran ne se déplace pas pour la commodité d'un renommage.
+  const formSetzen = (f) => { schulRufRef.current = null; setForm(f); };
   const speichern = async () => {
+    const vorher = stempelNehmen();
     try {
       await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
+      // …ET LA SAISIE RETENUE NE DIT PLUS « gespeichert » (S41). Une écriture
+      // restée dans la file n'a rien écrit : elle partira, et l'écran le dit au
+      // lieu de promettre un coût déjà compté. Même mot que `speichernDok`.
+      const wort = zurueckgehalten(vorher);
+      if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       schulRufRef.current = null;
       toast && toast("✓ " + tt("Schulung gespeichert"));
       setForm(null);
@@ -1427,7 +1544,16 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Entfernen") });
     if (!a || !a.ok) return;
-    await vw.schulungLoeschen(id, { grund: (a.text || "").trim(), akteur });
+    // BUGS-947 · S202-3 — CET `await` N'AVAIT NI FILET NI VÉRIFICATION.
+    // `schulungLoeschen` lève (« Grund ist Pflicht », le verrou du mois clos,
+    // la garde de rôle) : le rejet partait non capturé, sans un mot à
+    // l'utilisateur. Et une écriture RETENUE affichait « entfernt » pour une
+    // formation toujours là, avec son coût toujours compté.
+    const vorher = stempelNehmen();
+    try { await vw.schulungLoeschen(id, { grund: (a.text || "").trim(), akteur }); }
+    catch (e) { toast && toast(tt(e.message), "err"); return; }
+    const wort = zurueckgehalten(vorher);
+    if (wort) { toast && toast("⛔ " + wort, "err"); return; }
     toast && toast(tt("Schulung entfernt — im Papierkorb"));
   };
 
@@ -1440,7 +1566,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
           {kommend} {tt("kommend")}</span>}
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", stundenProTag: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
+          onClick={() => { schulRufRef.current = null; setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", stundenProTag: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" }); }}>＋ {tt("Schulung")}</button>}
       </div>
       <div className="sec-b">
         {/* n°72 : une Schulung est une PÉRIODE von–bis (pas une Bescheinigung
@@ -1507,7 +1633,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
-              <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
+              <button className="btn-ghost sm" onClick={() => formSetzen(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>
         )}
@@ -1556,7 +1682,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
                         onClick={async () => { try { await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
                         ⏳ {tt("offen — bezahlt?")}</button>}</td>
-                  <td className="no-print"><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => setForm({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></td>
+                  <td className="no-print"><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></td>
                 </tr>);
               })}
             </tbody>
@@ -2068,13 +2194,13 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
   // clef, et la porte rend l'ecriture deja faite. Apres un succes elle retombe.
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   // ET LA VERPFLEGUNG A UNE CLEF PAR BAUSTELLE : chaque bouton est un envoi a
   // lui, donc une clef a lui. Une clef unique pour tous les chantiers ferait
   // passer le second chantier pour un doublon du premier.
   const vpfRufRef = useRef({});
   const vpfRuf = (b) => (vpfRufRef.current[b] = vpfRufRef.current[b]
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const vpfSpeichern = async (b) => {
     const betrag = zahl(vpf[b]);
     if (!(betrag >= 0)) { toast && toast(tt("Betrag angeben")); return; }
@@ -2115,7 +2241,16 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Entfernen") });
     if (!a || !a.ok) return;
-    await vw.kostenLoeschen(id, { grund: (a.text || "").trim(), akteur });
+    // BUGS-947 · S202-4 — CET `await` N'AVAIT PAS DE FILET. `kostenLoeschen`
+    // lève (« Grund ist Pflicht », le verrou du mois clos que la Statistik a
+    // déjà compté) : le rejet partait non capturé et AUCUN message n'arrivait,
+    // alors que la ligne — et son montant — étaient toujours là. Même filet
+    // et même mot que les trois portes voisines.
+    const vorher = stempelNehmen();
+    try { await vw.kostenLoeschen(id, { grund: (a.text || "").trim(), akteur }); }
+    catch (e) { toast && toast(tt(e.message), "err"); return; }
+    const wort = zurueckgehalten(vorher);
+    if (wort) { toast && toast("⛔ " + wort, "err"); return; }
     toast && toast(tt("Kostenposition entfernt"));
   };
 
@@ -2347,7 +2482,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   // clef, et la porte rend la piece deja versee. Apres un succes elle retombe.
   const medRufRef = useRef(null);
   const medRuf = () => (medRufRef.current = medRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const medTypen = vw.dokumentTypen.filter((t) => istMedizinisch(t.kategorie));
   const medById = useMemo(() => new Map(mitarbeiter.map((m) => [m.id, m.name])), [mitarbeiter]);
   const docs = useMemo(() => {
@@ -2573,7 +2708,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
   // le même casque dans une autre taille est donc un envoi neuf.
   const psaRufRef = useRef(null);
   const psaRuf = () => (psaRufRef.current = psaRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const artSpeichern = async () => {
     try { await vw.psaArtikelSpeichern({ ...artForm, clientRequestId: psaRuf() });
       psaRufRef.current = null;

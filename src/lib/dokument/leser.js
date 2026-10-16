@@ -37,11 +37,16 @@
 //  Logique pure : aucune I/O, aucun React.
 // ============================================================
 import { sammleDokumente, wendeOverlayAn } from "../../modules/datencenter/logic.js";
-import { dayDate, isoDay, isoWeek } from "../dates.js";
+import { dayDate, isoDay, isoWeek, isoJahr, berlinTag, berlinTagPlus } from "../dates.js";
 import { schichtVonSchluessel, sidIndex, schluesselTeile } from "../schichtId.js";
 import { aktuelleVersion, versionsKette, normDokument } from "./objekt.js";
 import { zeigerId as registerZeigerId, verschmelzeMitRegister } from "./register.js";
 import { dokumentPruefung } from "../../modules/verwaltung/logic.js";
+//  BUGS-947/S051-7 — l'etalon n 252 de la maison (« la fin de l'Einsatz est
+//  23:59:59 A BERLIN, jamais dans le fuseau du lecteur »). Il est importe, pas
+//  recopie : une seconde lecture de l'heure de Berlin divergerait au premier
+//  correctif.
+import { berlinTagEnde } from "../../modules/material/logic.js";
 import { regelVon } from "../entscheidungen.js";
 
 /** L'autorité des pièces du personnel : le `besitzer` que la file unique
@@ -73,7 +78,12 @@ const tagIso = (x) => {
   const s = String(x).trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; // un JOUR reste un jour (n°252)
   const d = x instanceof Date ? x : new Date(s);
-  return isNaN(d.getTime()) ? null : (isoDay(d) || null);
+  // BUGS-947 (lot L04, 16.10.2026) — `isoDay` lit les champs LOCAUX. Ici
+  // l'entree qui arrive jusque la est TOUJOURS un horodatage (un jour nu est
+  // rendu tel quel par la ligne du dessus, n°252), donc toujours un INSTANT :
+  // le jour auquel il appartient est celui de BERLIN, pas celui du poste qui
+  // regarde. C'est la face du dilemme `isoDay` ou nommer le fuseau est JUSTE.
+  return isNaN(d.getTime()) ? null : (berlinTag(d) || null);
 };
 const praefixVon = (id) => {
   const s = txt(id);
@@ -91,27 +101,52 @@ const woche = (weeks, tag) => (weeks || []).find((w) => w && w.tag === tag) || n
  *  ne fasse pas tourner la lecture sans fin. */
 const MAX_TAGE = 400;
 function tageZwischen(von, bis) {
-  const a = tagIso(von);
-  const b = tagIso(bis);
+  // `tagIso` laisse passer toute chaîne de la FORME d'un jour, y compris un
+  // jour qui n'existe pas (« 2025-02-30 » : le regard n°252 veut qu'un jour
+  // écrit reste un jour, il ne vérifie pas le calendrier). `berlinTagPlus(x, 0)`
+  // le ramène au jour réel (ici le 02.03) avant qu'il ne serve de borne :
+  // sans ça la liste partirait d'une date hors calendrier et sauterait les
+  // jours jusqu'au suivant.
+  const a = berlinTagPlus(tagIso(von), 0) || null;
+  const b = berlinTagPlus(tagIso(bis), 0) || null;
+  //  BUGS-947/S051-8 — PORTE D'UN AUTRE LOT, et porte ici parce que ma
+  //  reecriture de cette fonction l'aurait efface SANS BRUIT. Une seule borne
+  //  est un jour, laquelle que ce soit : le repli ne nommait que `von`, donc
+  //  une prestation qui ne porte que son `bis` rendait une liste vide et la
+  //  piece tombait dans « sans date » alors qu'elle en portait une. Mesure :
+  //  `gruppieren([{leistung:{bis:"2026-10-05"}}], {nach:"tag"})` rend
+  //  ["2026-10-05"] avec cette ligne, et [] sans elle. Elle ne fait rien de
+  //  neuf une fois que l'integration la porte : c'est la MEME ligne.
+  if (!a && b) return [b];
   if (!a || !b || a > b) return a && !b ? [a] : [];
   const out = [];
-  const d = new Date(a + "T12:00:00");
-  while (out.length < MAX_TAGE) {
-    const t = isoDay(d);
+  // BUGS-947 (lot L04, 16.10.2026) — L'EMPRUNT DE MIDI A DISPARU. Ce `new
+  // Date(a + "T12:00:00")` etait un contournement : midi, pour que l'ecart de
+  // fuseau du poste ne fasse pas franchir la frontiere du jour a `isoDay`. Ca
+  // tenait a Berlin et a Los Angeles, et ca ne disait pas quelle heure il
+  // etait. On ne construit plus aucune Date : `berlinTagPlus` avance un JOUR
+  // ECRIT d'un jour calendaire, en UTC, ou aucun jour ne dure 23 ni 25 heures.
+  // Aucun fuseau de poste ne peut plus changer la liste.
+  let t = a;
+  while (t && out.length < MAX_TAGE) {
     out.push(t);
     if (t >= b) break;
-    d.setDate(d.getDate() + 1);
+    t = berlinTagPlus(t, 1);
   }
   return out;
 }
 
-/** L'année ISO d'une semaine : celle de son jeudi (1er janvier ≠ semaine 1). */
+/** L'année ISO d'une semaine : celle de son jeudi (1er janvier ≠ semaine 1).
+ *  BUGS-947 (lot L04, 16.10.2026) — l'année et le numéro viennent désormais de
+ *  LA MÊME autorité, `dates.js`, et ne peuvent donc plus se contredire. Avant,
+ *  le jeudi était calculé ici sur les champs LOCAUX d'une Date de midi, et son
+ *  `getFullYear()` pouvait désigner une autre année ISO que le numéro rendu par
+ *  `isoWeek` — le cas se voit sur le 29.12, qui est en KW 1 de l'année suivante. */
 function isoWochenSchluessel(tag) {
-  const d = new Date(tag + "T12:00:00");
-  if (isNaN(d.getTime())) return null;
-  const donnerstag = new Date(d);
-  donnerstag.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
-  return `${donnerstag.getFullYear()}-W${String(isoWeek(d)).padStart(2, "0")}`;
+  const j = isoJahr(tag);
+  const kw = isoWeek(tag);
+  if (!Number.isFinite(j) || !Number.isFinite(kw)) return null;
+  return `${j}-W${String(kw).padStart(2, "0")}`;
 }
 
 // ------------------------------------------------------------
@@ -556,7 +591,15 @@ export function fuerObjekt(eintraege, ziel, { zeitraum = null, stichtag = null }
   const art = txt(ziel && ziel.art);
   const id = txt(ziel && ziel.id);
   if (!art || !id) return [];
-  const grenze = stichtag ? new Date(stichtag).getTime() : null;
+  //  BUGS-947/S051-7 — UN JOUR NU N'EST PAS SON PREMIER INSTANT. `new
+  //  Date("2026-10-05")` vaut minuit UTC, soit 01:00 ou 02:00 a Berlin : un
+  //  Zeiger pose a 08:00 ce meme jour tombait APRES la limite, et la piece
+  //  sortait de la vue de son propre jour. Un `stichtag` ecrit en JOUR veut
+  //  dire « a la fin de ce jour-la », a Berlin (etalon n 252). Un instant
+  //  complet, lui, reste l'instant qu'on a donne.
+  const nurTag = /^\d{4}-\d{2}-\d{2}$/.test(txt(stichtag));
+  const tagEnde = nurTag ? berlinTagEnde(txt(stichtag)) : null;
+  const grenze = stichtag ? (tagEnde ? tagEnde.getTime() : new Date(stichtag).getTime()) : null;
   const out = [];
   for (const e of eintraege || []) {
     if (!e || e.geloescht) continue;

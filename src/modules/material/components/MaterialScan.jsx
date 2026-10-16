@@ -62,6 +62,14 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
         zugriff = false;
+        // BUGS-947 · S172-1 — LA CAMERA RESTE ALLUMEE SI LE NETTOYAGE A DEJA
+        // COURU. L'autorisation est asynchrone : l'ecran peut etre demonte (ou
+        // la camera refermee) PENDANT l'attente. Au retour, le flux etait
+        // range dans `streamRef` sans que personne ne regarde `stop` — et le
+        // nettoyage, lui, avait deja fini son travail sur un `streamRef` vide.
+        // Plus rien n'eteignait les pistes : la LED du telephone restait
+        // allumee, et le micro-casque de la camera avec elle.
+        if (stop) { stream.getTracks().forEach((t) => t.stop()); return; }
         streamRef.current = stream;
         if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
         const tick = async () => {

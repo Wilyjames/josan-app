@@ -56,22 +56,22 @@ describe(`LAUF 4 · D-IDEM ⑧ · ${PORTE} — dix pièces posées deux fois en 
   });
 
   it("② LA GARDE TIENT SUR UNE MODIFICATION — le témoin contraire", async () => {
-    const un = await materialRepository.inventarSpeichern({ ...ARTIKEL });
-    await materialRepository.inventarSpeichern({ ...ARTIKEL, id: un.id });
+    const un = await materialRepository.inventarSpeichern({ rolle: "material", ...ARTIKEL });
+    await materialRepository.inventarSpeichern({ rolle: "material", ...ARTIKEL, id: un.id });
     const l = await inventar();
     expect(l, `${LIGNE} : avec l'id, le même article ne double pas`).toHaveLength(1);
     expect(somme(l, "bestand")).toBe(10);
   });
 
   it("③ LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UN article de 10", async () => {
-    await deuxFois(materialRepository.inventarSpeichern, { ...ARTIKEL, clientRequestId: RUF });
+    await deuxFois(materialRepository.inventarSpeichern, { rolle: "material", ...ARTIKEL, clientRequestId: RUF });
     const l = await inventar();
     expect(somme(l, "bestand"), `${PORTE} (${LIGNE}) : deux envois de « Bohrer 12 mm · 10 Stk » annoncent ${somme(l, "bestand")} pièces au magasin, sur ${l.length} article(s)`).toBe(10);
     expect(l.length, `${PORTE} (${LIGNE}) : ${l.length} article(s) pour une seule pose`).toBe(1);
   });
 
   it("④ ET LA TRACE NE DOUBLE PAS : un seul « artikel_angelegt » pour un article", async () => {
-    await deuxFois(materialRepository.inventarSpeichern, { ...ARTIKEL, clientRequestId: RUF });
+    await deuxFois(materialRepository.inventarSpeichern, { rolle: "material", ...ARTIKEL, clientRequestId: RUF });
     const j = await journalTous("artikel_angelegt");
     expect(j.length, `${PORTE} : ${j.length} lignes « artikel_angelegt » pour un seul article posé`).toBe(1);
   });
@@ -79,8 +79,8 @@ describe(`LAUF 4 · D-IDEM ⑧ · ${PORTE} — dix pièces posées deux fois en 
   it("⑤ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux envois DISTINCTS font bien deux écritures", async () => {
     // Ce que la forme (a) garantit et que la forme (c) n'aurait pas pu
     // garantir : deux articles de même nom au magasin sont parfois deux vraies poses.
-    await materialRepository.inventarSpeichern({ ...ARTIKEL, clientRequestId: `${RUF}-a` });
-    await materialRepository.inventarSpeichern({ ...ARTIKEL, clientRequestId: `${RUF}-b` });
+    await materialRepository.inventarSpeichern({ rolle: "material", ...ARTIKEL, clientRequestId: `${RUF}-a` });
+    await materialRepository.inventarSpeichern({ rolle: "material", ...ARTIKEL, clientRequestId: `${RUF}-b` });
     expect((await inventar()).length, `${PORTE} : deux envois distincts doivent rester deux écritures`).toBe(2);
   });
 
@@ -88,7 +88,7 @@ describe(`LAUF 4 · D-IDEM ⑧ · ${PORTE} — dix pièces posées deux fois en 
     // La porte ne dédoublonne que ce qu'elle peut RECONNAÎTRE. Les écrans
     // émetteurs sont nommés dans `TABLEAU/D-IDEM.md` ; ceux qui sont sur la
     // liste des lots ANC attendent leur jeton.
-    await deuxFois(materialRepository.inventarSpeichern, ARTIKEL);
+    await deuxFois(materialRepository.inventarSpeichern, { rolle: "material", ...ARTIKEL });
     expect((await inventar()).length, `${PORTE} : sans clef d'émetteur, deux envois écrivent encore deux fois`).toBe(2);
   });
 });

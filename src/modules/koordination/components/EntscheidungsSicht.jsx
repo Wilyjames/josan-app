@@ -52,8 +52,16 @@ const SCHWERE_CHIP = {
 const IMPAKT_LABEL = { sicherheit: "Sicherheit", geld: "Geld", termin: "Termin" };
 const SCHICHT_LABEL = { plan: "Plan", befund: "Befund", beleg: "Beleg" };
 
+// BUGS-947 S140-1 — UN JOUR ECRIT N'EST PAS UN INSTANT. `new Date("2026-10-12")`
+// rend MINUIT UTC, et `dateLabel` le formate ensuite dans le fuseau du
+// LECTEUR : dans un fuseau a l'ouest de Greenwich, le jour affiche est la
+// VEILLE de celui qui est ecrit. C'est rare pour une maison de Berlin, et
+// c'est gratuit a fermer : un jour nu se construit en date LOCALE, donc il
+// ne traverse aucun fuseau. Un horodatage complet, lui, garde son instant.
 const tagText = (iso) => {
   if (!iso) return "";
+  const nurTag = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso).trim());
+  if (nurTag) return dateLabel(new Date(+nurTag[1], +nurTag[2] - 1, +nurTag[3]));
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? String(iso) : dateLabel(d);
 };

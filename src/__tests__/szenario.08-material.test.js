@@ -69,7 +69,7 @@ describe("Szenario 8A — Material : le stock d'un bout à l'autre, seul", () =>
     const basis = (await materialRepository.uebersicht()).inventar.length;
     const artikel = [];
     for (let i = 0; i < 10; i++) {
-      artikel.push(await materialRepository.inventarSpeichern({
+      artikel.push(await materialRepository.inventarSpeichern({ rolle: "material",
         name: `Artikel ${i}`, bestand: 20, kategorie: i < 2 ? "ATWS" : "Sonstiges", minBestand: 5,
       }));
     }
@@ -142,9 +142,9 @@ describe("Szenario 8A — Material : le stock d'un bout à l'autre, seul", () =>
       artikelId: artikel[2].id, baustelle: "Homburg", menge: 2, maId: ANNA.id, maName: ANNA.name,
       fotoId: "f3", zustand: "beschaedigt",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r1.id, status: "akzeptiert", wer: MW });
-    await materialRepository.rueckgabeEntscheiden({ id: r2.id, status: "akzeptiert", wer: MW });
-    await materialRepository.rueckgabeEntscheiden({ id: r3.id, status: "abgelehnt", wer: MW, notiz: "beschädigt" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r1.id, status: "akzeptiert", wer: MW });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r2.id, status: "akzeptiert", wer: MW });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r3.id, status: "abgelehnt", wer: MW, notiz: "beschädigt" });
 
     stand = await standVon(atws.id);
     expect(stand.imLager, "⑩ deux unités reviennent : 13 + 2").toBe(15);
@@ -155,7 +155,7 @@ describe("Szenario 8A — Material : le stock d'un bout à l'autre, seul", () =>
       "un retour REFUSÉ ne décharge personne").toBe(4);
 
     // ⑪ valider deux fois le même retour ne double PAS l'écriture
-    await materialRepository.rueckgabeEntscheiden({ id: r1.id, status: "akzeptiert", wer: MW });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r1.id, status: "akzeptiert", wer: MW });
     stand = await standVon(atws.id);
     expect(stand.imLager, "⑪ toujours 15 — pas de seconde reprise").toBe(15);
 
@@ -205,7 +205,7 @@ describe("Szenario 8B — Material × Mitarbeiter : ce qui ne revient pas", () =
     const week = macheWoche();
 
     // ①② trois ATWS remis à Anna → elle est notifiée, elle en répond
-    const atws = await materialRepository.inventarSpeichern({
+    const atws = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "ATWS-Signalgeber", bestand: 10, kategorie: "ATWS", minBestand: 2,
     });
     _resetDemo();
@@ -250,7 +250,7 @@ describe("Szenario 8B — Material × Mitarbeiter : ce qui ne revient pas", () =
 
     // ⑨ le dépôt accepte → il reste exactement UNE unité dehors
     _resetDemo();
-    await materialRepository.rueckgabeEntscheiden({
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: rueck.id, status: "akzeptiert", wer: MW, notiz: "im Lager verbucht",
     });
     nAnna = await glockeMa(ANNA.id);

@@ -180,10 +180,10 @@ describe("B · ce qui se passe en démo RESTE en démo", () => {
   });
 
   it("B7 · un vrai MODULE écrit en démo (matériel) laisse le réel intact", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Echt-Artikel", bestand: 5, kategorie: "ATWS" });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Echt-Artikel", bestand: 5, kategorie: "ATWS" });
     const vorher = (await materialRepository.uebersicht()).inventar.length;
     await inDerDemo(async () => {
-      await materialRepository.inventarSpeichern({ name: "Demo-Artikel", bestand: 99, kategorie: "ATWS" });
+      await materialRepository.inventarSpeichern({ rolle: "material", name: "Demo-Artikel", bestand: 99, kategorie: "ATWS" });
     });
     const nachher = await materialRepository.uebersicht();
     expect(nachher.inventar).toHaveLength(vorher);

@@ -65,8 +65,16 @@ export function abendBericht(auftraege, tag = null, { jetzt = null } = {}) {
   const morgen = (tag && tag.gemessen && Array.isArray(tag.offen) ? tag.offen : [])
     .filter((e) => e && tagVon(e.frist) === morgenTag);
 
-  // LES LIGNES SANS HEURE LISIBLE n'entrent dans aucun des trois temps, et le
-  // compte rendu les NOMME : les taire ferait un soir qui ment par omission.
+  // LES LIGNES SANS HEURE LISIBLE sont NOMMÉES : les taire ferait un soir qui
+  // ment par omission.
+  //
+  //  BUGS-947/S033-1 — ET LA PHRASE DISAIT UNE CHOSE FAUSSE. Elle annonçait
+  //  « sie stehen in keinem der drei Abschnitte », alors qu'un Auftrag OUVERT
+  //  sans heure lisible est bel et bien dans « Bleibt offen » : `bleibt` prend
+  //  tout ce qui est ouvert, avec ou sans heure, et c'est voulu — le banc
+  //  lot-e-abend ② l'exige, et cacher un travail ouvert serait pire. Ce qui est
+  //  vrai de ces lignes, c'est qu'on ne peut les RANGER DANS UN JOUR. C'est ce
+  //  que la phrase dit maintenant (voir `abendSaetze`).
   const ohneZeit = liste.filter((a) => !tagVon(a.geaendert || a.zeit));
 
   return {
@@ -107,7 +115,11 @@ export function abendSaetze(bericht) {
     aus.push({ id: "morgen", text: "Wartet auf morgen", zahl: bericht.morgen.length });
   }
   if (bericht.ohneZeit.length) {
-    aus.push({ id: "ohne_zeit", text: "Einige Aufträge tragen keine lesbare Zeit; sie stehen in keinem der drei Abschnitte.", zahl: bericht.ohneZeit.length, grenze: true });
+    //  S033-1 : la phrase ne prétend plus qu'elles sont hors de tout abschnitt.
+    //  À ROUTER (la coordination tient src/i18n.auto.js) : cinq traductions à
+    //  refaire ; leurs valeurs sont dans RAPPORT-L05.md §2.1 —
+    //  d'ici là, `tt` rend l'allemand, qui est juste.
+    aus.push({ id: "ohne_zeit", text: "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.", zahl: bericht.ohneZeit.length, grenze: true });
   }
   if (bericht.nichts) aus.push({ id: "nichts", text: "Heute ist nichts offen geblieben." });
   return aus;

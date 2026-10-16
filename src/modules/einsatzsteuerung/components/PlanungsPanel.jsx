@@ -18,7 +18,7 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
@@ -73,6 +73,12 @@ export default function PlanungsPanel({
   // Wortlaut 455, lot F : ce que l'onglet Einstellungen lit et les portes
   // qu'il peut ouvrir. `null` : l'onglet dit ce qu'il ne lit pas.
   einstellungen = null,
+  //  16.10.2026, ordre de Wilfrid — LE ZWILLING : la grille appelle la porte
+  //  que ce panneau enregistre ici ({ bi, d|null, baustelle }). Meme brouillon,
+  //  perimetre d une Baustelle ou d un jour d un Kasten ; rien ne s ecrit
+  //  sans le oui. Un ref et pas un etat : l ordre est un GESTE, il se
+  //  consomme dans le gestionnaire du clic, jamais dans un effet.
+  onZwillingBereit = null,
   // Wortlaut 474 : au téléphone en portrait (l'hôte le dit), le panneau est
   // une ligne de la rangée des dépliants qui ouvre son tiroir ; « Woche
   // vorschlagen » vit alors dans le tiroir. L'hôte lui passe aussi `falteK`,
@@ -135,6 +141,22 @@ export default function PlanungsPanel({
     const L = week ? zeilenBilden(week).find((x) => x.kaesten.some((k) => k.bi === bi)) : null;
     return L ? L.kaesten.map((k) => k.bi) : [bi];
   };
+  //  16.10.2026 · ORDRE DE WILFRID — LE ZWILLING DU KASTEN. Le bouton vit sur
+  //  la ligne et sur la carte du jour (WochenboardGrid) ; la grille appelle la
+  //  porte enregistrée ici, et c'est le MÊME brouillon que « Woche
+  //  vorschlagen », sur le périmètre demandé : les autres chantiers ne sont
+  //  pas touchés, rien ne s'écrit sans le oui, ligne par ligne. L'effet ne
+  //  fait qu'EXPOSER la porte (un système extérieur) — le setState vit dans
+  //  le gestionnaire du clic, côté grille.
+  useEffect(() => {
+    if (typeof onZwillingBereit !== "function") return undefined;
+    onZwillingBereit((o) => {
+      if (!o) return;
+      if (o.d != null) vorschlagen({ art: "schicht", tage: [o.d], kaesten: [o.bi], d: o.d, baustelle: o.baustelle || "" });
+      else vorschlagen({ art: "baustelle", kaesten: linieVon(o.bi), baustelle: o.baustelle || "" });
+    });
+    return () => { onZwillingBereit(null); };
+  });
   // Les jours qui ont un poste ouvert : « Tag vorschlagen » ne s'offre que là.
   const offeneTage = new Set(liste.gemessen ? liste.punkte.filter((p) => p.art === ZU_TUN.OFFEN).map((p) => p.d) : []);
 
@@ -142,20 +164,42 @@ export default function PlanungsPanel({
   const kannVorschlagen = !nurLesen && !!week && typeof ctxFuer === "function";
   const frei = useMemo(() => freiGeworden({ week, ctxFuer, gewichte }), [week, ctxFuer, gewichte]);
   const freiPersonen = frei.gemessen ? frei.personen : [];
-  const uebernehmen = (z, name) => {
-    if (nurLesen || !onUebernehmen || !name) return;
-    onUebernehmen(z, name);
+  // ============================================================
+  //  16.10.2026 · BUGS-947 S125-5 — UN ✓ QUI MENT.
+  //
+  //  L'hôte refuse pour de vraies raisons : le mois est clos (`monatSperrt`),
+  //  ou la porte de la cellule (`zellenEntscheidung`) dit non. Ces trois
+  //  gestes-ci ignoraient le résultat et marquaient la ligne « reprise »
+  //  quand même : le panneau annonçait un plan qui n'avait pas été écrit, et
+  //  la ligne d'Ersatz disparaîssait de l'écran avec son conflit.
+  //
+  //  La convention existe déjà dans ce fichier — `kastenAnlegen` lit
+  //  `if (r0 === false) return;`. Les trois la suivent désormais, et elles
+  //  ATTENDENT le verdict : une porte d'hôte peut être asynchrone, et un
+  //  `Promise` n'est jamais `=== false`.
+  //
+  //  `undefined` reste un OUI : l'hôte qui ne rend encore rien (App.jsx
+  //  `setP`, hors périmètre de ce lot — à router) se comporte exactement
+  //  comme hier. Le jour où il rendra `false` sur refus, l'écran le lira.
+  // ============================================================
+  const uebernehmen = async (z, name) => {
+    if (nurLesen || !onUebernehmen || !name) return false;
+    if (await onUebernehmen(z, name) === false) return false;
     setStand((s) => ({ ...s, [schluessel(z)]: { name } }));
+    return true;
   };
-  const zuruecknehmen = (z) => {
-    if (nurLesen || !onZuruecknehmen) return;
-    onZuruecknehmen(z);
+  const zuruecknehmen = async (z) => {
+    if (nurLesen || !onZuruecknehmen) return false;
+    if (await onZuruecknehmen(z) === false) return false;
     setStand((s) => { const n = { ...s }; delete n[schluessel(z)]; return n; });
+    return true;
   };
   const ablehnen = (z) => setStand((s) => ({ ...s, [schluessel(z)]: { abgelehnt: true } }));
 
   const offeneZeilen = r && r.gemessen ? r.zeilen.filter((z) => z.vorschlag && !stand[schluessel(z)]) : [];
-  const alleUebernehmen = () => { for (const z of offeneZeilen) uebernehmen(z, z.vorschlag); };
+  // S125-5 : une par une, et chacune attend son verdict — sinon le compte des
+  // lignes reprises serait celui des clics, pas celui des ecritures.
+  const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
 
   const zahlZuTun = liste.gemessen ? liste.punkte.length : null;
 
@@ -165,10 +209,13 @@ export default function PlanungsPanel({
     const e = ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p });
     setErsatz((alt) => ({ tag: wochenTag, zeilen: { ...(alt.tag === wochenTag ? alt.zeilen : null), [schluessel(p)]: e } }));
   };
-  const ersetzen = (p, name) => {
-    if (nurLesen || !onUebernehmen || !name) return;
-    onUebernehmen(p, name);
+  const ersetzen = async (p, name) => {
+    if (nurLesen || !onUebernehmen || !name) return false;
+    // S125-5 : la ligne d'Ersatz ne quitte l'ecran que si le plan a pris le
+    // remplacant. Sinon le conflit disparaissait en laissant le poste vide.
+    if (await onUebernehmen(p, name) === false) return false;
     setErsatz((alt) => { const z = { ...(alt.tag === wochenTag ? alt.zeilen : null) }; delete z[schluessel(p)]; return { tag: wochenTag, zeilen: z }; });
+    return true;
   };
 
   // ---- lot H : un Kasten depuis une phrase ----

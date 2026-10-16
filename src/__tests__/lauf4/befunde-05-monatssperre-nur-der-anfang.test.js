@@ -92,9 +92,9 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
     // BEFUNDE cite l.104 et l.140 ; le correctif n°465 du lot K7 les a
     // déplacées de dix-huit et vingt-trois lignes. Le code d'aujourd'hui fait
     // foi, et le banc dit où elles sont.
-    expect(l[121]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);");
-    expect(l[162]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);");
-    expect(l[79]).toContain('const m = String(datum || "").slice(0, 7);');
+    expect(l[151]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);"); // 16.10 : deplacee
+    expect(l[199]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);"); // 16.10 : deplacee
+    expect(l[81]).toContain('const m = String(datum || "").slice(0, 7);'); // 16.10 : deplacee
   });
 
   it("le correctif n°465 est bien là : la RÉPÉTITION passe devant le verrou", () => {
@@ -116,7 +116,7 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
     // TROIS appels, et pas un ne porte une FIN de période : les deux de
     // l'aller jugent le DÉBUT du Leistungszeitraum, et le troisième — celui
     // de `ablehnen` (l.210 aujourd'hui, l.186 avant le correctif n°465) — juge le mois du KASTEN, dérivé de sa clé.
-    expect(appels).toEqual(["zrVon", "von", "`20${wo[3]}-${wo[2]}-01`"]);
+    expect(appels).toEqual(["tag", "zrVon", "von"]); // 16.10 BUGS-947 (L09, tranche 2) : le mois du Kasten se derive de lnMonatAusKey — l appel au gabarit est remplace par l aide qui juge `tag` ; toujours AUCUNE fin de periode
     expect(appels.join(" ")).not.toMatch(/bis/i);
     // Et le garde ne prend qu'UN argument de date : il ne pourrait pas juger
     // deux mois même si on le voulait.

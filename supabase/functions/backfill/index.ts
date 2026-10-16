@@ -154,12 +154,22 @@ Deno.serve(async (req) => {
       Object.assign(stats, { profileLinks: 0, baustellen: 0, schichten: 0, zuweisungen: 0,
         wochen: planIndex.length, wochenFehlt: 0, tageAktiv: 0, altFormatBereinigt: 0 });
 
-      const { data: profs } = await admin.from("profiles").select("id,mitarbeiter_id,mitarbeiter_uuid");
+      const { data: profs, error: profsFehler } = await admin.from("profiles").select("id,mitarbeiter_id,mitarbeiter_uuid");
+      if (profsFehler) throw new Error("profiles: " + profsFehler.message);
       for (const p of profs || []) {
         const ziel = p.mitarbeiter_id ? maUuid.get(p.mitarbeiter_id) : null;
         if (ziel && p.mitarbeiter_uuid !== ziel) {
-          await admin.from("profiles").update({ mitarbeiter_uuid: ziel }).eq("id", p.id);
-          stats.profileLinks = (stats.profileLinks as number) + 1;
+          // BUGS-947 · S207-5 — LE COMPTE SE FAISAIT AVANT DE SAVOIR. Le
+          // resultat de l'`update` n'etait pas lu : `profileLinks` montait
+          // meme quand le lien n'avait pas ete pose. Le rapport de backfill
+          // annoncait donc un travail qu'il n'avait pas fait — et c'est sur
+          // ce rapport qu'on decide de rejouer ou non. Le prochain passage
+          // retente, donc on ne jette pas ; on compte juste ce qui a reussi,
+          // et on NOMME ce qui a echoue plutot que de le taire.
+          const { error: linkFehler } = await admin.from("profiles")
+            .update({ mitarbeiter_uuid: ziel }).eq("id", p.id);
+          if (linkFehler) stats.profileLinksFehler = (stats.profileLinksFehler as number || 0) + 1;
+          else stats.profileLinks = (stats.profileLinks as number) + 1;
         }
       }
 
@@ -263,7 +273,17 @@ Deno.serve(async (req) => {
             stats.schichten = (stats.schichten as number) + 1;
             // Zuweisungen : remplacement complet (KV = vérité), statut réel
             // depuis conf2 (`${tag}_${Name}` → schichten[b<bi>:t<d>:p<pi>]).
-            await admin.from("zuweisungen").delete().eq("schicht_id", sRow.id);
+            // BUGS-947 · S207-6 — LE REMPLACEMENT COMPLET N'EST PAS UN
+            // REMPLACEMENT SI SEULE LA SUPPRESSION PASSE. L'erreur de
+            // `delete` etait jetee : une suppression refusee laissait les
+            // anciennes lignes en place et l'insertion qui suit les
+            // doublait. Et plus bas, une insertion ratee etait SAUTEE en
+            // silence (`if (!zErr)`) : les zuweisungen de la Schicht
+            // disparaissaient — supprimees, jamais reecrites — et le
+            // backfill rendait « ok ». La meme forme que `schichten` juste
+            // au-dessus : on jette, le backfill s'arrete et se rejoue.
+            const { error: zDelFehler } = await admin.from("zuweisungen").delete().eq("schicht_id", sRow.id);
+            if (zDelFehler) throw new Error("zuweisungen (delete): " + zDelFehler.message);
             const zRows: any[] = [];
             const gesehen = new Set<string>();
             for (let pi = 0; pi < persTag.length; pi++) {
@@ -282,7 +302,8 @@ Deno.serve(async (req) => {
             }
             if (zRows.length) {
               const { error: zErr } = await admin.from("zuweisungen").insert(zRows);
-              if (!zErr) stats.zuweisungen = (stats.zuweisungen as number) + zRows.length;
+              if (zErr) throw new Error("zuweisungen: " + zErr.message);
+              stats.zuweisungen = (stats.zuweisungen as number) + zRows.length;
             }
           }
         }

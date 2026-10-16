@@ -60,10 +60,30 @@ export function schichtFgIndikator({ datumIso = "", baustelle = "", mitarbeiterZ
   if (!fgs.length && !vs.length)
     return { ...basis, zustand: INDIKATOR_ZUSTAND.KEINE_ANALYSE };
 
+  // BUGS-947 S132-6 — UN VORSCHLAG DEJA TRANCHE N EST PLUS UN POTENTIEL.
+  // `vs` n etait filtre que par le JOUR et le CHANTIER : un Vorschlag dont
+  // l equipage roule deja dans une Fahrgemeinschaft confirmee de la meme
+  // Schicht continuait donc de verser ses kilometres dans `potenzialKm`,
+  // a cote des memes kilometres comptes dans `bereitsKm`. Le panneau
+  // annoncait un potentiel qui n existait plus. (`empfohlen`, lui, etait
+  // juste : les noms liberes passent par un Set.)
+  //
+  // Deux marques suffisent : un Vorschlag qui porte un STATUT a ete
+  // tranche, et un Vorschlag dont quelqu un figure dans une FG confirmee de
+  // cette Schicht est le MEME trajet, vu d avant.
+  const bestaetigteNamen = new Set();
+  for (const f of fgs)
+    for (const n of [(f.fahrer && f.fahrer.name) || "", ...passagiere(f)])
+      if (clean(n)) bestaetigteNamen.add(norm(n));
+  const schonEntschieden = (v) => !!clean(v && v.status)
+    || [(v.fahrer && v.fahrer.name) || "", ...passagiere(v)]
+      .some((n) => clean(n) && bestaetigteNamen.has(norm(n)));
+  const offeneVs = vs.filter((v) => !schonEntschieden(v));
+
   // Les voitures liberees : un passager qui avait SA voiture monte chez un autre.
   // Un nom compte une seule fois, meme s il figure dans deux groupes.
   const frei = new Set();
-  for (const g of [...fgs, ...vs])
+  for (const g of [...fgs, ...offeneVs])
     for (const n of passagiere(g))
       if ((autoNamen || []).some((a) => gleicherName(a, n))) frei.add(norm(n));
   const freigesetzt = frei.size;
@@ -71,12 +91,12 @@ export function schichtFgIndikator({ datumIso = "", baustelle = "", mitarbeiterZ
   // Le potentiel : seulement ce qui reste a decider (les Vorschlaege). Le
   // reste est deja acquis et se dit a part.
   let potenzialKm = 0, potenzialGrund = null;
-  for (const v of vs) {
+  for (const v of offeneVs) {
     const km = v.kmErsparnis;
     if (km == null || !Number.isFinite(+km)) { potenzialKm = null; potenzialGrund = "distanz"; break; }
     potenzialKm += +km;
   }
-  if (!vs.length) potenzialKm = null;
+  if (!offeneVs.length) potenzialKm = null;
   let bereits = 0, bereitsBekannt = fgs.length > 0;
   for (const f of fgs) {
     if (f.kmErsparnis == null || !Number.isFinite(+f.kmErsparnis)) { bereitsBekannt = false; break; }
@@ -85,6 +105,6 @@ export function schichtFgIndikator({ datumIso = "", baustelle = "", mitarbeiterZ
   return { ...basis, zustand: INDIKATOR_ZUSTAND.ANALYSIERT,
     empfohlen: Math.max(0, geplant - freigesetzt), freigesetzt,
     potenzialKm: potenzialKm == null ? null : R1(potenzialKm), potenzialGrund,
-    bestaetigt: fgs.length, vorschlaege: vs.length,
+    bestaetigt: fgs.length, vorschlaege: offeneVs.length,
     bereitsKm: bereitsBekannt ? R1(bereits) : null };
 }

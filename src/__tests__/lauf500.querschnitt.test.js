@@ -503,7 +503,7 @@ describe("ACTE 7 · Vorschuss partiel — le solde, la cloche et le Prüfassiste
 // ============================================================
 describe("ACTE 8 · matériel sorti puis Schicht annulée — stock, action et argent", () => {
   it("MATERIAL : la sortie baisse le stock disponible", async () => {
-    await materialRepository.inventarSpeichern({ id: "a1", name: "ATWS", bestand: 10 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "a1", name: "ATWS", bestand: 10 });
     await materialRepository.bewegungBuchen({ artikelId: "a1", typ: "ausgabe",
       baustelle: "Kaiserslautern Hbf", menge: 3, wer: "Material", empfaenger: "Anna",
       gueltigeBaustellen: ["Kaiserslautern Hbf"] });
@@ -577,7 +577,7 @@ describe("ACTE 10 · Baustelle supprimée — tout ce qui la nommait, et rien d'
     expect(wochenTage(apres), "et plus de jour à traiter au LN").toEqual([]);
   });
   it("l'INVENTAIRE survit — supprimer un chantier ne vide pas le Lager", async () => {
-    await materialRepository.inventarSpeichern({ id: "a1", name: "ATWS", bestand: 10 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "a1", name: "ATWS", bestand: 10 });
     await materialRepository.bewegungBuchen({ artikelId: "a1", typ: "ausgabe",
       baustelle: "Kaiserslautern Hbf", menge: 3, wer: "M", empfaenger: "Anna",
       gueltigeBaustellen: ["Kaiserslautern Hbf"] });

@@ -64,8 +64,35 @@ export function abwesenheitsImpakt({ abwesenheit, einsaetze = [],
   }
 
   // ---- la Fahrgemeinschaft : conducteur tombé = tout le monde à pied ----
+  // DEFAUT S066-2 — UNE FAHRGEMEINSCHAFT PAS ENCORE CONFIRMEE EST QUAND MEME
+  // UNE FAHRGEMEINSCHAFT. Le filtre ne gardait que « Bestätigt » : un trajet
+  // propose, en attente de modification ou signale, dont le CONDUCTEUR tombe
+  // malade, ne se signalait pas du tout, et les passagers restaient a pied
+  // sans que personne le sache.
+  //
+  // ET CE QU IL FAUT QUAND MEME REJETER — la faute de ma premiere ecriture,
+  // et c est la famille exacte du fantome de JOSAN-V2-R06 : elargir ce qu une
+  // mesure accepte SANS nommer ce qu elle doit continuer a refuser. J avais
+  // ecrit `!== "Storniert"`, en empruntant le vocabulaire des SCHICHTEN de la
+  // ligne 55. Or « Storniert » N EST PAS un statut de Fahrgemeinschaft : le
+  // vocabulaire est `FG_STATUS` — Vorschlag, Bestätigt, Abgelehnt,
+  // « Änderung erforderlich », Problem, Beendet
+  // (modules/fahrgemeinschaft/logic.js:598). Le filtre acceptait donc TOUT, y
+  // compris un trajet REFUSE et un trajet DEJA CLOS : le conducteur d un
+  // trajet refuse tombait malade, et l ecran annonçait des passagers a pied
+  // pour une course qui n aurait jamais lieu.
+  //
+  // La regle de la maison pour « ce trajet n aura pas lieu » est ecrite dans
+  // `fgAktualitaet` (meme fichier, l.1121) : Beendet ou Abgelehnt, et elle y
+  // rend « aucun probleme ». Elle est RECOPIEE ici, et c est a regret : ce
+  // module n exporte aucun predicat, et il appartient a un autre lot — a la
+  // coordination de les reunir apres la fusion (doctrine n°321, une regle a un
+  // seul endroit). Les trois autres statuts restent comptes : un trajet
+  // propose, en attente de modification ou signale est un trajet que
+  // quelqu un attend.
+  const FG_AUS = ["Abgelehnt", "Beendet"];
   const fgs = (fahrgemeinschaften || []).filter((f) => f && imZeitraum(f.datum)
-    && f.status === "Bestätigt"
+    && !FG_AUS.includes(clean(f.status))
     && ((f.fahrer && norm(f.fahrer.name) === n)
       || (f.mitfahrer || []).some((m) => norm(m.name) === n)));
   if (fgs.length) {

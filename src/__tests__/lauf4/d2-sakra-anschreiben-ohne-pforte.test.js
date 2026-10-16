@@ -56,6 +56,8 @@ const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8
 /** LE SEUIL, recopié de src/legacy/App.jsx:1975 — une VALEUR, et un miroir.
  *  Le vrai `spiegelSchreiben` écrit dans le magasin ; ici il garde ce qu'on
  *  lui donne, ce qui suffit à montrer CE QUE le seuil accepte. */
+import { frischerWert } from "../../lib/bugs947/frischerWert.js";
+
 const machSeuil = () => {
   const etat = { wert: [] }, spiegel = { wert: null };
   const setMsgs = (v) => { etat.wert = v; spiegel.wert = v; };
@@ -164,14 +166,43 @@ describe("③ Deux écritures en vol, et où se trouve leur seuil", () => {
     expect(imSpeicher.some((m) => m.name === "T4-MA"), "le premier onglet est perdu").toBe(false);
   });
 
-  it("LE SEUIL : `setMsgs` (App.jsx:1975) ne prend qu'une VALEUR — une fonction irait au miroir", () => {
-    // La ligne d'aujourd'hui, mot pour mot.
-    expect(APP).toContain('const setMsgs=(v)=>{setMsgsS(v);spiegelSchreiben("state:msgs",v);};');
-    const { etat, spiegel, setMsgs } = machSeuil();
-    setMsgs((vorher) => [...vorher, brief("T4-MA", "A")]);   // la forme fonctionnelle
-    expect(typeof etat.wert, "l'état reçoit la fonction, pas le tableau").toBe("function");
-    expect(typeof spiegel.wert, "et le miroir l'écrirait telle quelle").toBe("function");
-    // Donc le correctif de ② ne peut pas vivre dans `ln/hooks.js` seul.
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · L01 — CE CAS EST RETOURNE, ET C'ETAIT PREVU.
+  //
+  //  Il ne gardait pas une propriete : il DECRIVAIT UN DEFAUT et NOMMAIT
+  //  son remede (« donc le correctif ne peut pas vivre dans ln/hooks.js
+  //  seul »). Le seuil est franchi : les neuf enveloppes a miroir de
+  //  App.jsx passent par `frischerWert` (src/lib/bugs947/frischerWert.js),
+  //  qui RESOUT la mise a jour fonctionnelle avant d'ecrire le miroir, et
+  //  redepose le resultat pour que deux appels dans le meme tic
+  //  s'enchainent. Un banc qui garde un defaut doit etre retourne le jour
+  //  ou le defaut tombe, sinon il defend le defaut.
+  //
+  //  CE QUI NE CHANGE PAS : le cas ② ci-dessus, deux onglets, reste tel
+  //  quel et reste ROUGE DE VERITE — chaque onglet a son propre etat
+  //  React, le miroir est partage, le dernier qui ecrit gagne. La
+  //  resolution fonctionnelle ne repare QUE les fermetures perimees d'un
+  //  MEME onglet, et c'est exactement ce que ce cas-ci mesure maintenant.
+  // ============================================================
+  it("LE SEUIL EST FRANCHI : `setMsgs` resout la fonction AVANT le miroir", () => {
+    const l = (APP.match(/^.*const setMsgs=.*$/m) || [""])[0];
+    // ① l'enveloppe resout la mise a jour contre la valeur fraiche…
+    expect(l).toMatch(/frischerWert\(frisch,"msgs",v\)/);
+    // ② …et c'est la valeur RESOLUE qui part au miroir, jamais `v` :
+    expect(l).toMatch(/spiegelSchreiben\("state:msgs",n\)/);
+    expect(l).not.toMatch(/spiegelSchreiben\("state:msgs",v\)/);
+    // ③ et la regle elle-meme, jouee : une fonction ne franchit plus le seuil.
+    const boite = { current: {} };
+    const etat = { wert: null }, spiegel = { wert: null };
+    const setMsgs = (v) => {
+      const n = frischerWert(boite, "msgs", v);
+      etat.wert = n; spiegel.wert = n;
+    };
+    setMsgs([brief("ALT", "X")]);
+    setMsgs((vorher) => [...(vorher || []), brief("T4-MA", "A")]);
+    expect(Array.isArray(etat.wert), "l'état reçoit un tableau, pas la fonction").toBe(true);
+    expect(Array.isArray(spiegel.wert), "le miroir reçoit un tableau").toBe(true);
+    expect(spiegel.wert.map((m) => m.name)).toEqual(["ALT", "T4-MA"]);
   });
 });
 

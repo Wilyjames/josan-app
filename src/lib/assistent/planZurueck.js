@@ -59,12 +59,20 @@ export function planZuruecknehmenTuer(h = {}) {
     if (!r.ok) wirf(r.refus);
 
     //  Le mutateur revérifie : entre l'aperçu et le oui, la ligne a pu bouger.
+    //  BUGS-947/JOSAN-V2-R08 — et ce qui n'a PAS été repris ne se dit pas
+    //  repris. Le mutateur sortait en silence, et la porte continuait : trace
+    //  `schicht_entfernt`, cloche « Aus Schicht entfernt », extinction de la
+    //  cloche de l'aller, `ok:true`. La personne apprenait qu'elle n'était
+    //  plus planifiée alors qu'elle l'était toujours.
+    let angewandt = false;
     h.updateWeek(r.wi, (w) => {
       const z = (((w.blocks || [])[r.block] || {}).pers || [])[r.zeile];
       const cell = z && z.perDay ? z.perDay[r.tag] : null;
       if (!cell || !gleichePatch(cell, patch)) return;
       Object.assign(cell, r.zurueck);
+      angewandt = true;
     });
+    if (!angewandt) wirf(PLAN_ZURUECK_REFUS.geaendert);
 
     let spur;
     try {

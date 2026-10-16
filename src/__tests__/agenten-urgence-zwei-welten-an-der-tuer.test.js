@@ -404,7 +404,18 @@ describe("C · l'application tient le monde de la session", () => {
   });
 
   it("④ un compte Mitarbeiter n'entre jamais dans la Disposition, même si on le lui demande", () => {
-    expect(APP).toContain('if(kontoWelt!==WELT_MA){if(onWeltVerweigert)onWeltVerweigert("kein_dispo");return;}');
+    // 16.10.2026 · BUGS-947 · L01 — CETTE ANCRE CITAIT LE CORPS ENTIER DE LA
+    // GARDE, DONC ELLE INTERDISAIT D'Y AJOUTER QUOI QUE CE SOIT. S013-6 y a
+    // pose `routedRef.current=true;` : le refus de monde pouvait repartir a
+    // chaque mise a jour parce que la marque de routage n'etait posee que sur
+    // l'AUTRE chemin. Le FAIT garde — un compte Mitarbeiter n'entre jamais
+    // dans la Disposition — est intact et ne depend pas de cet ajout. On le
+    // derive en trois exigences sur la MEME garde : elle teste le monde, elle
+    // nomme son motif, et elle SORT.
+    const l = (APP.match(/^.*kontoWelt!==WELT_MA.*$/m) || [""])[0];
+    expect(l, "la garde du monde a disparu").toMatch(/if\(kontoWelt!==WELT_MA\)\{/);
+    expect(l, "le refus ne dit plus son motif").toMatch(/if\(onWeltVerweigert\)onWeltVerweigert\("kein_dispo"\)/);
+    expect(l, "la garde ne sort plus : la Disposition s'ouvrirait quand meme").toMatch(/return;\}/);
   });
 
   it("⑤ la vue salarié n'offre aucun passage vers la Disposition ; Mein Konto ne compte plus la fiche comme un profil", () => {

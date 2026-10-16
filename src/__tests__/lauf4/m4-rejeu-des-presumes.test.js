@@ -30,7 +30,7 @@ import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ecartLave } from "../../../docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/ecart.mjs";
 
 const LAUF4 = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4");
-const SORTIE = process.env.M4_REJEU_SORTIE || null;
+const SORTIE = globalThis.process?.env?.M4_REJEU_SORTIE || null;
 
 /** Les 34 gestes qui portent les 55 causes présumées (un geste porte souvent
  *  DOUBLE CLICK **et** IDEMPOTENCE : 55 causes, 34 gestes, 26 portes). */

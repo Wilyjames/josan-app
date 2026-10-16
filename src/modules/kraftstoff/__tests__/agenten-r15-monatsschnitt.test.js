@@ -78,8 +78,28 @@ describe("R15 · le socle de la mesure (le bord existe vraiment)", () => {
       .not.toMatch(/String\(a\.createdAt \|\| ""\)\.slice\(0, 7\) === m/);
     expect(src, "genehmigteDesMonats passe par la cle de berichtAggregat")
       .toMatch(/periodenKey\(a\.createdAt, "monat"\) === m/);
-    expect(src, "periodenKey coupe sur la date LOCALE")
-      .toMatch(/periode === "monat"\) return `\$\{d\.getFullYear\(\)\}-\$\{p2\(d\.getMonth\(\) \+ 1\)\}`/);
+    // BUGS-947 · periodenKey (16.10.2026, releve du lot L06) — LA FORME A
+    // CHANGE, L INTENTION EST RENFORCEE. Cette clause visait au mot la coupe
+    // sur la date LOCALE, et l en-tete de ce banc explique pourquoi : la
+    // coupe sur le TEXTE (UTC) venait d etre retiree au profit d une coupe
+    // unique, et « locale » y valait pour « Berlin ». Mesure faite depuis :
+    // sous TZ=America/Los_Angeles, `periodenKey("2026-07-01", "monat")` rend
+    // « 2026-06 » et le Bericht de juillet se vide. « Locale » ne vaut
+    // Berlin que sur un poste a Berlin — c est-a-dire nulle part ou cela
+    // compte (etalon n°252 : l entreprise decide, pas le navigateur).
+    // La coupe est donc NOMMEE. Ce que cette clause garde — une seule coupe,
+    // la meme pour les deux surfaces, jamais sur le texte UTC — n a pas
+    // bouge ; elle exige en plus, maintenant, qu aucun accesseur de l horloge
+    // locale ne subsiste dans la fonction.
+    expect(src, "periodenKey coupe sur le jour de BERLIN, nomme")
+      .toMatch(/export function periodenKey\(iso, periode\) \{\s*\n\s*const tag = berlinTag\(iso\);/);
+    expect(src, "et le mois est celui de ce jour-la")
+      .toMatch(/if \(periode === "monat"\) return tag\.slice\(0, 7\);/);
+    const fn = src.slice(src.indexOf("export function periodenKey"),
+      src.indexOf("/** Libellé humain d'une clé de période. */"));
+    for (const nackt of ["getFullYear()", "getMonth()", "getDate()", "getDay()", "setHours(", "setDate("])
+      expect(fn, `periodenKey lit encore l horloge de la machine : ${nackt}`)
+        .not.toContain("." + nackt);
   });
 });
 

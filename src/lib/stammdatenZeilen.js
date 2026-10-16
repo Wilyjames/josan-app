@@ -70,7 +70,10 @@ export function stabil(v) {
  *  utilise (`source_key`) : une clef de diff qui divergerait de la clef
  *  d'ecriture ferait croire a un changement la ou la base ecrase la meme
  *  ligne, et inversement. */
-export const maSchluessel = (z) => String(z && z.ref == null ? "" : z.ref);
+// S085-2 — `maSchluessel(null)` JETAIT. `&&` lie plus fort que `?:`, donc
+// `z && z.ref == null` vaut `null` pour `z === null` : le ternaire partait dans
+// la branche ELSE et lisait `.ref` sur `null`. La garde se dit dans le bon sens.
+export const maSchluessel = (z) => String(z && z.ref != null ? z.ref : "");
 export const satzSchluessel = (z) => lohnsatzQuelle(z.ref, z.art, z.funktion);
 export const zusatzSchluessel = (z) => funktionszusatzQuelle(z.funktion);
 
@@ -208,6 +211,15 @@ export async function zeilenZuerstSchreiben({
   const sd = stammdatenUnterschied(altSd, neuSd);
   const bericht = {
     mitarbeiter: [], loehne: [], zusaetze: [], ausgetreten: [], verschwunden: [],
+    // S085-3 — LES LIGNES DE PAIE RETIREES N'ETAIENT DITES A PERSONNE.
+    // `lohnUnterschied` calcule `entfernt.saetze` et `entfernt.zusaetze` et
+    // RIEN ne les lisait : un Lohnsatz ou un Funktionszusatz retire de la
+    // saisie restait dans sa table, et le compte rendu n'en disait pas un mot
+    // — alors qu'une fiche disparue, elle, est nommee dans `verschwunden`.
+    // Elles sont donc NOMMEES. Les EFFACER demande une primitive d'ecriture
+    // que ce module n'a pas (`STANDARD_SCHREIBER` ne porte que des ecritures,
+    // et les quatre vivent hors d'ici) : ce volet est signale a la coordination.
+    lohnVerschwunden: { saetze: [], zusaetze: [] },
     alleZeilen: sd.alleZeilen, lohnAlleZeilen: null, ersteZeile: null,
   };
   const merken = (ziel) => { if (!bericht.ersteZeile) bericht.ersteZeile = ziel; };
@@ -247,6 +259,13 @@ export async function zeilenZuerstSchreiben({
       bericht.zusaetze.push(zusatzSchluessel(z));
       merken(ziel);
     }
+    // S085-3 : ce que la saisie a RETIRE, nomme par sa clef de ligne. `null`
+    // (« pas encore lu ») ne fabrique aucune disparition.
+    const weg = lohn.entfernt || { saetze: [], zusaetze: [] };
+    bericht.lohnVerschwunden = {
+      saetze: Array.isArray(weg.saetze) ? [...weg.saetze] : [],
+      zusaetze: Array.isArray(weg.zusaetze) ? [...weg.zusaetze] : [],
+    };
   }
   return bericht;
 }

@@ -66,7 +66,7 @@ export function abgleichNoetig({ kanal = null, versteckt = false } = {}) {
 }
 
 /** ② La mémoire du relevé : ce qu'on a déjà vu, et d'où repartir. */
-export function aenderungsAbgleich({ marge = ABGLEICH_MARGE_MS } = {}) {
+export function aenderungsAbgleich({ marge = ABGLEICH_MARGE_MS, jetztMs = () => Date.now() } = {}) {
   const gesehen = new Map();
   let curseur = null;     // la plus récente `updated_at` lue, en ms
   let erster = true;
@@ -87,8 +87,17 @@ export function aenderungsAbgleich({ marge = ABGLEICH_MARGE_MS } = {}) {
           if (!erster) geaendert.push(z.key);
           gesehen.set(z.key, s);
         }
+        // S060-2 — UNE HORLOGE EN AVANCE FAISAIT SAUTER DES ECRITURES.
+        // `updated_at` est pose par le NAVIGATEUR qui ecrit (supabase.js : pas
+        // de declencheur en base), et le curseur ne recule jamais. Un poste
+        // dont l'horloge avance de dix minutes posait donc un curseur dix
+        // minutes dans le futur, et tous les releves suivants demandaient au
+        // serveur « depuis ce futur » : les ecritures des autres postes, elles
+        // a l'heure, tombaient dans le trou jusqu'au relevE complet des deux
+        // minutes. Le curseur ne depasse plus MAINTENANT.
         const t = Date.parse(z.updated_at || "");
-        if (Number.isFinite(t) && (curseur == null || t > curseur)) curseur = t;
+        const begrenzt = Number.isFinite(t) ? Math.min(t, jetztMs()) : NaN;
+        if (Number.isFinite(begrenzt) && (curseur == null || begrenzt > curseur)) curseur = begrenzt;
       }
       erster = false;
       return geaendert;

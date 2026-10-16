@@ -90,9 +90,15 @@ function befund(st) {
 describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
   it("adapter.js:183-186 recopie `aw.st` tel quel dans `praesenz.status`", () => {
     const l = ADAPTER.split("\n");
-    expect(l[182]).toContain("const aw = anwesenLesen(A[k]);");
-    expect(l[183]).toContain("if (aw && aw.st) {");
-    expect(l[184]).toContain("zb.praesenz = { status: aw.st,");
+    //  16.10, a la fonte (regle de L04 et L11, interdit de L13) : l ancre cite
+    //  la PROPRIETE, jamais le numero de ligne - un commit etranger deplacait
+    //  l adresse sans toucher le geste, et chaque fonte payait a la main.
+    expect(l.findIndex((zPropre) => zPropre.includes("const aw = anwesenLesen(A[k]);")),
+      "le geste a disparu du fichier : " + "const aw = anwesenLesen(A[k]);").toBeGreaterThanOrEqual(0);
+    expect(l.findIndex((zPropre) => zPropre.includes("if (aw && aw.st) {")),
+      "le geste a disparu du fichier : " + "if (aw && aw.st) {").toBeGreaterThanOrEqual(0);
+    expect(l.findIndex((zPropre) => zPropre.includes("zb.praesenz = { status: aw.st,")),
+      "le geste a disparu du fichier : " + "zb.praesenz = { status: aw.st,").toBeGreaterThanOrEqual(0);
     // Aucun filtre : la ligne ne connaît ni PRAESENZ_STATUS ni FAHRT_STATUS.
     expect(ADAPTER).not.toMatch(/PRAESENZ_STATUS|FAHRT_STATUS/);
   });
@@ -101,7 +107,8 @@ describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
     expect(FAHRT_STATUS).toEqual(["unterwegs", "vorort", "feierabend"]);
     expect(PRAESENZ_STATUS).toEqual(["anwesend", "abwesend", "offen"]);
     for (const s of FAHRT_STATUS) expect(PRAESENZ_STATUS).not.toContain(s);
-    expect(LOGIK.split("\n")[67]).toContain('export const PRAESENZ_STATUS = ["anwesend", "abwesend", "offen"]');
+    expect(LOGIK.split("\n").findIndex((zPropre) => zPropre.includes('export const PRAESENZ_STATUS = ["anwesend", "abwesend", "offen"]')),
+      "le geste a disparu du fichier : " + 'export const PRAESENZ_STATUS = ["anwesend", "abwesend", "offen"]').toBeGreaterThanOrEqual(0);
   });
 
   it("la porte de Z1 REFUSE d'écrire un état de trajet — il vient de l'ancienne plume", () => {

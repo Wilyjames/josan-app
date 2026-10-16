@@ -15,9 +15,18 @@ Tous les lots partent de **`origin/bugs947/base`** : c'est `76b259d1c`, le commi
 exact sur lequel l'audit a ete fait, plus ce dossier. Les numeros de ligne du
 rapport y sont donc justes.
 
-La tete locale de `v2-socle` est un commit plus loin (`b4b2c130b`, qui remue 525
-lignes de `App.jsx`) ; elle n'est volontairement pas la base des lots, pour que
-les citations de ligne restent vraies. La coordination fond tout a la fin.
+`origin/v2-socle` vaut exactement `76b259d1c` : **la base des lots est la vraie
+tete du projet**, et pas une tete figee pour les besoins de la campagne.
+
+Rectification du 16.10 a 03 h 30, parce que j'avais d'abord ecrit le contraire
+ici. Le checkout de bureau porte une branche `v2-socle` locale a `b4b2c130b`,
+que j'avais prise pour un commit en avance. Elle est en fait **3957 commits en
+retard** : son parent `4fb68befc` est un vieil ancetre commun. Et les cinq
+fichiers que ce commit croit creer existent deja chez `origin/v2-socle`, plus
+riches (`App.jsx` y fait 2210 lignes de plus) ; ses dix-neuf fonctions exportees
+y sont toutes. C'est un jumeau plus pauvre, pas une nouveaute : il n'y a rien a
+fondre depuis le bureau, et la coordination integrera **au dessus de
+`origin/v2-socle`**, jamais au dessus de la branche locale.
 
 ## Les lots
 

@@ -214,9 +214,15 @@ export function buildGeld(data,fin,opts){
   reg.forEach(r=>{
     if(isRegStorno(r.status))return;
     const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
-    const von=ov&&ov.von?revDate(ov.von):(r.von?new Date(r.von):null),bis=ov&&ov.bis?revDate(ov.bis):(r.bis?new Date(r.bis):null);
-    const inZ=(e)=>{if(von&&e.date<new Date(von.getTime()-86399000))return false;
-      if(bis&&e.date>new Date(bis.getTime()+86399000))return false;return true;};
+    // JOSAN-V2-L02 — LA TOLERANCE D'UN JOUR DONNAIT DU CA AU LENDEMAIN.
+    // `revDate` rend minuit UTC, soit 02:00 locale en ete ; la tolerance de
+    // +-86399000 ms posee par-dessus faisait entrer le jour APRES `bis` (et la
+    // veille de `von`) dans le Leistungszeitraum. Meme regle que la boucle
+    // manuelle ci-dessous et que `kaestenFuerZeitraum` : les bornes sont les
+    // jours LOCAUX, du premier instant de `von` au dernier instant de `bis`.
+    const von=ov&&ov.von?tagStart(ov.von):(r.von?tagStart(r.von):null),bis=ov&&ov.bis?tagEnde(ov.bis):(r.bis?tagEnde(r.bis):null);
+    const inZ=(e)=>{if(von&&e.date<von)return false;
+      if(bis&&e.date>bis)return false;return true;};
     // 1) Rechnungs-Nr am Kasten = maßgebliche, explizite Zuordnung → greift IMMER; der Leistungszeitraum begrenzt nur, wenn er manuell überschrieben wurde
     const byNr=valid.filter(e=>rnOf(e)===r.nr);
     let base=byNr.length?(hasOv?byNr.filter(inZ):byNr):[];

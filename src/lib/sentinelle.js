@@ -58,7 +58,15 @@ export async function konstatiere(art, schluessel, details = {}) {
       const neu = [...konstate, eintrag].slice(-JOURNAL_MAX);
       await sSet(SENTINELLE_KEY, { ...s, konstate: neu });
       return eintrag;
-    } catch { return null; /* un témoin qui casse l'app n'est plus un témoin */ }
+    } catch {
+      // S081-2 — LA MARQUE SURVIVAIT A L'ECHEC. `dejaKonstatiert.add` passe
+      // AVANT l'ecriture ; quand celle-ci tombait, le constat n'etait nulle
+      // part ET le temoin se croyait deja passe : le MEME fait grave ne
+      // pouvait plus se dire pour le reste de la session. Un temoin qui ne
+      // casse pas l'app ne doit pas non plus avaler ce qu'il n'a pas ecrit.
+      dejaKonstatiert.delete(marque);
+      return null; /* un témoin qui casse l'app n'est plus un témoin */
+    }
   });
   schlange = arbeit.then(() => { }, () => { });
   return arbeit;
@@ -118,7 +126,12 @@ export function pruefePlanbarkeit({ gesperrt, gesamt }) {
 export function meldePlanbarkeit({ gesperrt, gesamt, quelle = "" }) {
   try {
     if (!pruefePlanbarkeit({ gesperrt, gesamt })) return;
-    const tag = new Date().toISOString().slice(0, 10);
+    // S081-1 — LE JOUR DU TEMOIN ETAIT CELUI D'UTC. `toISOString()` rend le
+    // jour UTC : de 00:00 a 01:00 (ou 02:00 en ete) heure de Berlin, c'est
+    // encore HIER. La clef de dedoublonnage changeait donc au mauvais moment —
+    // un constat de 00:30 se rangeait sous la veille, et celui de la veille
+    // 23:30 sous le meme jour. Le fuseau est NOMME, jamais celui de la machine.
+    const tag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
     konstatiere("alle_gesperrt", `planungstuer|${tag}`, {
       was: `la porte du planning bloque ${gesperrt} sur ${gesamt} — plus personne de planifiable`,
       gesperrt, gesamt, quelle,

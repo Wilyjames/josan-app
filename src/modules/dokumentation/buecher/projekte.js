@@ -9,7 +9,7 @@ import { projektIst, budgetStand } from "../../projekte/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
-  korrekturenAus,
+  korrekturenAus, schwelle,
 } from "./_gemeinsam.js";
 
 export const PJ_DOMAENEN = ["projekte"];
@@ -22,7 +22,7 @@ const OFFEN = /erfasst|pruefung|eingereicht/i;
 export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "projekte", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
-  const anfrageTage = Number(schwellen.anfrageTage) || 5;
+  const anfrageTage = schwelle(schwellen.anfrageTage, 5);
   const projekte = (welt.projekte || []).filter(Boolean);
   const nachtraege = (welt.nachtraege || []).filter(Boolean);
   const kataloge = welt.kataloge || {};
@@ -31,6 +31,15 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
   const auff = [];
   const offen = [];
   let budgetGesamt = 0, verbrauchtGesamt = 0, ueberN = 0, ntGenehmigt = 0;
+  // 16.10.2026 · BUGS-947 S114-1 — LA KENNZAHL COMPTAIT DES NACHTRAEGE QUE LE
+  // LIVRE NE MONTRE PAS. « Nachtraege offen » se calculait sur le tableau
+  // `nachtraege` ENTIER, pendant que les pages du livre et la liste `offen`
+  // ne portent que les `meineNt` des projets qui ont passe le fokus et le
+  // saut d'inactivite. Un livre tire sur un projet annoncait donc les
+  // Nachtraege de toute la maison, et un livre complet ceux de projets qui
+  // n'y figurent pas. Le compte se tient donc DANS la boucle, sur ce que le
+  // livre montre vraiment.
+  let ntOffenN = 0;
 
   for (const p of projekte.slice().sort((a, b) => String(a.name || a.nummer).localeCompare(String(b.name || b.nummer)))) {
     if (!fokusPasst(fokus, p.name, p.nummer, p.kunde)) continue;
@@ -42,6 +51,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     const aktivImZ = ntImZ.length || imZeitraum(dat(p, "ts", "createdAt"), spanne) || (ist && Array.isArray(ist.schichten) && ist.schichten.some((s) => imZeitraum(s.datum || (s.date && s.date.toISOString ? s.date.toISOString() : ""), spanne)));
     if (!aktivImZ && !/laufend|aktiv|offen/i.test(String(p.status || "laufend"))) continue;
     budgetGesamt += budget.gesamt; verbrauchtGesamt += budget.verbraucht; ntGenehmigt += budget.nachtrag;
+    ntOffenN += meineNt.filter((n) => OFFEN.test(String(n.status))).length;  // S114-1
     if (budget.stufe === "ueber") ueberN += 1;
     const bloecke = [];
     if (ist && ist.stunden && Object.keys(ist.stunden).length)
@@ -77,7 +87,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     { label: "Budget gesamt", wert: euro(budgetGesamt) },
     { label: "Verbraucht", wert: euro(verbrauchtGesamt) },
     { label: "Nachträge genehmigt", wert: euro(ntGenehmigt) },
-    { label: "Nachträge offen", wert: nachtraege.filter((n) => OFFEN.test(String(n.status))).length },
+    { label: "Nachträge offen", wert: ntOffenN },  // S114-1
     { label: "Projekte über Budget", wert: ueberN },
   ];
   buch.eroeffnung = [];

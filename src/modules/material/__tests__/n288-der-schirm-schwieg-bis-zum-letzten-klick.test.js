@@ -180,7 +180,7 @@ describe("n288 KETTE — un seul juge, de l'écran jusqu'au magasin", () => {
   });
 
   it("⑫ AMONT · repository → logic : la production rejouée, 6 dehors non numérotées", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N288-Kegel", kategorie: "sonstiges", bestand: 10, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "P-N288-BAU", menge: 6, wer: "banc-n288", empfaenger: "P-N288-MA" });
@@ -195,7 +195,7 @@ describe("n288 KETTE — un seul juge, de l'écran jusqu'au magasin", () => {
   });
 
   it("⑬ AVAL · logic → repository : ce que l'écran refuse, le magasin le refuse AVEC LE MÊME MOT", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N288-Kegel", kategorie: "sonstiges", bestand: 10, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "P-N288-BAU", menge: 6, wer: "banc-n288", empfaenger: "P-N288-MA" });
@@ -210,7 +210,7 @@ describe("n288 KETTE — un seul juge, de l'écran jusqu'au magasin", () => {
   });
 
   it("⑭ AVAL · le sens `ausgabe` : même accord, même mot", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N288-Scheibe", kategorie: "signalmittel", bestand: 5, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "P-N288-BAU", menge: 1, wer: "banc-n288", einheitNr: 1, empfaenger: "P-N288-MA" });
@@ -224,7 +224,7 @@ describe("n288 KETTE — un seul juge, de l'écran jusqu'au magasin", () => {
   });
 
   it("⑮ AVAL · ACCORD COMPLET — là où l'écran se tait, le magasin écrit ; là où il parle, il refuse", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N288-Kegel2", kategorie: "sonstiges", bestand: 6, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "P-N288-BAU", menge: 1, wer: "banc-n288", einheitNr: 2, empfaenger: "P-N288-MA" });
@@ -241,7 +241,7 @@ describe("n288 KETTE — un seul juge, de l'écran jusqu'au magasin", () => {
   });
 
   it("⑯ l'invariant MATERIAL tient : un refus n'écrit RIEN", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N288-Kegel3", kategorie: "sonstiges", bestand: 10, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "P-N288-BAU", menge: 6, wer: "banc-n288", empfaenger: "P-N288-MA" });

@@ -214,7 +214,11 @@ export const BEKANNTE_SCHLUESSEL = BACKUP_KEYS;
 export function syncFehlerAusJournal(fehler) {
   if (!Array.isArray(fehler)) return null;
   return fehler
-    .filter((e) => e && /sync|409|conflict/i.test(e.text || ""))
+    // S109-3 (BUGS-947) : `/409/` sans frontiere de mot reconnaissait le « 409 »
+    //  de « Beleg 14093 fehlt », compte alors comme erreur de synchronisation.
+    //  Seul un compte de diagnostic etait gonfle, mais c est ce compte qui dit
+    //  si la maison va bien.
+    .filter((e) => e && /sync|\b409\b|conflict/i.test(e.text || ""))
     .map((e) => ({ schluessel: e.quelle || "—", grund: e.text }));
 }
 

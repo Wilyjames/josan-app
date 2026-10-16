@@ -30,6 +30,7 @@ import {
   AKTIVITAET_EREIGNISSE, SITZUNG_FRIST_MS, SITZUNG_TAKT_MS, SITZUNG_WARNUNG_MS,
   fristMinuten, sitzungsLage,
 } from "../lib/sitzungsablauf.js";
+import { praesenzGeste } from "./sitzungsPraesenz.js";
 
 export default function SitzungsWache({
   onAbmelden = null,
@@ -68,8 +69,33 @@ export default function SitzungsWache({
   useEffect(() => {
     if (!aktiv || typeof window === "undefined") return undefined;
     const jetztMs = () => (jetzt ? new Date(jetzt).getTime() : Date.now());
-    const merken = () => { letzte.current = jetztMs(); };
+    //  LA PORTE, EN UN SEUL ENDROIT : elle ne s'ouvre qu'une fois, et
+    //  seulement si l'hôte en a posé une.
+    const abmelden = () => {
+      if (abgemeldet.current || typeof porte.current !== "function") return;
+      abgemeldet.current = true;
+      porte.current({ grund: "inaktiv", fristMinuten: fristMinuten(fristMs) });
+    };
+    //  BUGS-947 · S010-1 — UN RETOUR D'ONGLET NE RESSUSCITE PLUS UNE SESSION
+    //  DÉJÀ EXPIRÉE. `focus` et `visibilitychange` comptent comme une
+    //  présence, et `merken()` remettait le compteur à zéro sans rien
+    //  demander. Or pendant qu'un onglet est GELÉ (téléphone, onglet mis en
+    //  sommeil par le navigateur), aucun battement ne passe : personne ne
+    //  constate l'expiration. Le `focus` du retour arrivait donc AVANT le
+    //  premier battement et relançait pour un tour complet une session que
+    //  le délai avait condamnée — un appareil de chantier posé toute la nuit
+    //  et rouvert le matin retrouvait la session de la veille. Le geste est
+    //  désormais LU avant d'être honoré. (`focus` reste un geste de
+    //  présence : le retirer rendrait le délai faux dans l'autre sens.)
+    const merken = () => {
+      const jetztDa = jetztMs();
+      const { tun, lage: gelesen } = praesenzGeste(letzte.current, jetztDa, { fristMs, warnungMs });
+      if (tun === "abmelden") { setLage(gelesen); abmelden(); return; }
+      letzte.current = jetztDa;
+    };
     //  Le montage compte comme un geste : quelqu'un vient d'ouvrir l'écran.
+    //  `letzte.current` y vaut encore `null`, donc la lecture dit « on ne
+    //  sait pas » et c'est bien le compteur qui part (règle ①).
     merken();
     for (const e of AKTIVITAET_EREIGNISSE) window.addEventListener(e, merken, { passive: true });
 
@@ -77,10 +103,7 @@ export default function SitzungsWache({
       const l = sitzungsLage(letzte.current, jetztMs(), { fristMs, warnungMs });
       setLage(l);
       //  LA DÉCONNEXION N'ARRIVE QU'UNE FOIS, et seulement si la porte existe.
-      if (l.lesbar && l.abgelaufen && !abgemeldet.current && typeof porte.current === "function") {
-        abgemeldet.current = true;
-        porte.current({ grund: "inaktiv", fristMinuten: fristMinuten(fristMs) });
-      }
+      if (l.lesbar && l.abgelaufen) abmelden();
     };
     const uhr = window.setInterval(schlagen, Math.max(1000, Number(taktMs) || SITZUNG_TAKT_MS));
     return () => {

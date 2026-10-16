@@ -311,7 +311,7 @@ describe("E · globale Demo (n°68) & Werksreset — Master seul", () => {
     } finally { await globalDemoDeaktivieren(ADMIN, "master"); }
   });
   it("E7 · le Werksreset vide l'EXPLOITATION mais garde la CONFIGURATION", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "ATWS", bestand: 5, kategorie: "ATWS" });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS", bestand: 5, kategorie: "ATWS" });
     await materialRepository.bewegungBuchen({
       artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 1,
       wer: "Material", empfaenger: FABIAN.name, empfaengerId: FABIAN.id, uebergabeArt: "depot" });

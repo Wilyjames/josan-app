@@ -143,7 +143,30 @@ export async function baueDokument(dok) {
   } catch { /* logo absent or unsupported */ }
 
   // Inhalt oben-nach-unten anordnen
-  let y = (dok.meta && dok.meta.length ? BAND_H + 30 : marginTopCont) + 4;
+  // ------------------------------------------------------------
+  //  S063-7 (BUGS-947) — UNE DEUXIEME LIGNE DE META PASSAIT SOUS LE CONTENU.
+  //
+  //  La meta est dessinee en `BAND_H + 17` AVEC `maxWidth` : jsPDF la replie
+  //  donc sur plusieurs lignes quand elle est longue (un titre de chantier, un
+  //  client et une periode y suffisent). Le contenu, lui, partait toujours de
+  //  `BAND_H + 30` : la deuxieme ligne de meta et le premier bloc se
+  //  superposaient, et la piece remise au client etait illisible a cet endroit.
+  //  On MESURE le repli par la meme fonction que le rendu
+  //  (`splitTextToSize`, meme largeur, meme police) et on descend d autant.
+  // ------------------------------------------------------------
+  let metaZeilen = 1;
+  if (dok.meta && dok.meta.length) {
+    try {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      const teile = dok.meta.map(([k, v]) => `${k}: ${v}`).join("      ");
+      const z = doc.splitTextToSize(teile, W - 2 * M);
+      metaZeilen = Math.max(1, Array.isArray(z) ? z.length : 1);
+    } catch { /* une mesure impossible retombe sur une ligne, comme avant */ }
+  }
+  let y = (dok.meta && dok.meta.length
+    ? BAND_H + 30 + (metaZeilen - 1) * 11
+    : marginTopCont) + 4;
 
   for (const block of dok.bloecke) {
     if (block.typ === "kpis") {

@@ -147,7 +147,7 @@ describe("15A — le doublon : réseau capricieux, bouton cliqué deux fois", ()
     expect(n[0].text, "…et c'est la dernière version").toContain("Versuch 4");
 
     // ⑦ le retour de matériel validé deux fois ne rentre qu'une fois
-    const art = await materialRepository.inventarSpeichern({ name: "Lampe", bestand: 10, kategorie: "L" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Lampe", bestand: 10, kategorie: "L" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
       wer: "M", empfaenger: ANNA.name, empfaengerId: ANNA.id,
@@ -156,8 +156,8 @@ describe("15A — le doublon : réseau capricieux, bouton cliqué deux fois", ()
       artikelId: art.id, baustelle: "Speyer Bf", menge: 2,
       maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "M" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "M" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "M" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "M" });
     const mat = await materialRepository.uebersicht();
     expect(mat.bewegungen.filter((b) => b.artikelId === art.id && b.typ === "rueckgabe"),
       "⑦ une seule reprise").toHaveLength(1);
@@ -323,7 +323,7 @@ describe("15C — les valeurs limites : zéro, vide, énorme, accentué", () => 
     await expect(verwaltungRepository.urlaubSpeichern(ANNA.id, { anspruch: -1 }))
       .rejects.toThrow(/negativ/);
     // quantité de matériel nulle ou négative
-    const art = await materialRepository.inventarSpeichern({ name: "X", bestand: 5, kategorie: "K" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "X", bestand: 5, kategorie: "K" });
     for (const menge of [0, -3]) {
       await expect(materialRepository.bewegungBuchen({
         artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge,

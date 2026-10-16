@@ -278,8 +278,8 @@ describe("n268 KETTE — le magasin décharge l'homme, sa cloche se tait", () =>
   it("⑬ AVAL — le STORNO des deux remises fait taire les deux cloches", async () => {
     const { b, c, u } = await zweiTraeger();
     expect((await cloche({ art: "ma", id: ID_C })).length).toBe(1);
-    await materialRepository.ausgabeStornieren(b.id, "Dispo", "P-n268 Gegenprobe beendet");
-    await materialRepository.ausgabeStornieren(c.id, "Dispo", "P-n268 Gegenprobe beendet");
+    await materialRepository.ausgabeStornieren(b.id, "Dispo", "P-n268 Gegenprobe beendet", { rolle: "material" });
+    await materialRepository.ausgabeStornieren(c.id, "Dispo", "P-n268 Gegenprobe beendet", { rolle: "material" });
     await flush();
     const nach = await materialRepository.uebersicht();
     expect(meinMaterial(nach.inventar, nach.bewegungen, MA_B), "NOCH BEI MIR (0)").toEqual([]);
@@ -344,8 +344,8 @@ describe("n268 KETTE — le magasin décharge l'homme, sa cloche se tait", () =>
     await flush();
     expect((await cloche({ art: "ma", id: ID_B })).length, "Funkgerät + Kegel").toBe(2);
 
-    await materialRepository.ausgabeStornieren(b.id, "Dispo", "P-n268 nur das Funkgeraet");
-    await materialRepository.ausgabeStornieren(c.id, "Dispo", "P-n268 nur das Funkgeraet");
+    await materialRepository.ausgabeStornieren(b.id, "Dispo", "P-n268 nur das Funkgeraet", { rolle: "material" });
+    await materialRepository.ausgabeStornieren(c.id, "Dispo", "P-n268 nur das Funkgeraet", { rolle: "material" });
     await flush();
     const nach = await materialRepository.uebersicht();
     expect((await waechterLauf(nach)).entfernt, "le Funkgerät des deux hommes").toBe(2);

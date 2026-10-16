@@ -9,7 +9,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
-import { monthKey } from "../../../lib/dates.js";
+import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
@@ -135,6 +135,16 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       gefahr: true,
       okLabel: tt("Ja, freigeben"),
     })) return;
+    // BUGS-947 S146-5 — ZERO BAUSTELLE COCHEE N EST PAS UNE LIBERATION. Quand
+    // la demande sert PLUSIEURS chantiers, l ecran offre de restreindre ; tout
+    // decocher envoyait `freigegebenFuer: []`, et rien dans `tuAnnehmen` ne le
+    // lisait. L argent partait donc libere POUR AUCUN chantier — une depense
+    // qui ne se rattache a rien et que la rentabilite ne retrouve nulle part.
+    // Ne pas restreindre se dit en cochant tout, jamais en ne cochant rien.
+    if ((a.baustellen?.length || 0) > 1 && nurFuer.size === 0) {
+      toast && toast(tt("Aufteilung: mindestens eine Baustelle wählen"), "warn");
+      return;
+    }
     setBusy(true);
     try {
       const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
@@ -543,6 +553,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const uk = unterkunftKontext || {};
   const pruefungVon = (a) => {
     if (!a || a.status !== "eingereicht") return null;
+    // BUGS-947 S146-6 — « PAS ENCORE LU » N EST PAS « RIEN ». KraftstoffLeitstand
+    // passe `null` a dessein tant que les listes ne sont pas lues (ou apres un
+    // echec de lecture) ; ici `uk.unterkuenfte` null donne un lit ABSENT, et la
+    // carte pouvait en CONCLURE quelque chose — un reproche affirme sur un trou.
     const tag = tankTagIso(a, weeks);
     const bsRoh = tankBaustelle(a);
     const bs = bsRoh.toLowerCase();
@@ -561,22 +575,75 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         : gleicherName(e.mitarbeiterName, a.name))
       && clean(e.von).slice(0, 10) <= tag
       && (!clean(e.bis) || tag <= clean(e.bis).slice(0, 10))) || null;
-    return tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
+    const p = tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
       unterkunftVorhanden: bett.hier, unterkunftAndereBaustelle: bett.andere,
       entscheidung: ent, regeln: uk.regeln || null });
+    // ------------------------------------------------------------
+    //  16.10.2026, SECOND TOUR — MON PREMIER CORRECTIF DU S146-6 ETEIGNAIT
+    //  TOUTE LA CARTE, et le lot L13 l a mesure sur l arbre d integration : le
+    //  banc `w269-tankgeld-oder-unterkunft` ⑰ — dix-neuf clauses, VERT sur la
+    //  base — perdait l ancre `kraftstoff.anfrage.unterkunft-pruefung`.
+    //
+    //  J avais ecrit `if (!Array.isArray(uk.unterkuenfte) ||
+    //  !Array.isArray(uk.entscheidungen)) return null;`. Le releve avait raison
+    //  sur le fond ; j en ai tire une consequence trop large. Le signal
+    //  principal de cette Prüfung — le SEUIL sur le Tank de la semaine — ne
+    //  doit RIEN a ces deux listes : il se lit dans les demandes et dans le
+    //  plan, que cet ecran tient deja dans la main. Mon garde-fou faisait donc
+    //  disparaitre « il faut verifier ou part l argent » exactement pendant que
+    //  l ecran charge ses listes. UN SILENCE EST UN PLUS GROS MENSONGE QUE LE
+    //  REPROCHE QUE JE VOULAIS ETEINDRE.
+    //
+    //  Et le reproche, verifie dans `tankgeld.js`, ne pouvait pas naitre d une
+    //  liste non lue : `widerspruch` exige un lit CONNU (`!!vorhanden`), et
+    //  `geprueft` ne s affiche que s il existe — une liste de decisions non lue
+    //  n ecrit donc rien, elle se tait. La SEULE conclusion qu un lit non lu
+    //  pouvait porter est la raison de REPOS (`ruhe.hinweis`, batie sur
+    //  `!unterkunftVorhanden`) : « il n a pas de lit, donc verifier son repos ».
+    //  C est elle, et elle seule, qui se tait quand le lit n est pas lu.
+    //
+    //  Le niveau (`stufe`) n est pas touche : c est une PRIORITE, pas une
+    //  affirmation sur l homme — le garder haut penche vers l attention, jamais
+    //  vers l accusation. Et si cette raison etait la SEULE, la carte ne se
+    //  montre pas : une carte sans raison n apprend rien.
+    //
+    //  Le troisieme etat qui manque — « lit INCONNU », distinct de « pas de
+    //  lit » — appartient a `src/modules/unterkunft/tankgeld.js`, hors de mon
+    //  perimetre. Il est route dans mon rapport.
+    // ------------------------------------------------------------
+    if (!p || !p.aktiv || Array.isArray(uk.unterkuenfte)) return p;
+    if (!(p.ruhe && p.ruhe.hinweis)) return p;
+    const gruende = p.gruende.filter((g) => g !== p.ruhe.text);
+    if (!gruende.length) return null;
+    return { ...p, gruende, ruhe: { ...p.ruhe, hinweis: false } };
   };
   const ukHinweise = offeneListe.filter((a) => { const p = pruefungVon(a); return p && p.aktiv; }).length;
   // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.
   const gruppen = gruppierbar(offeneListe);
   // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et
   // Baustellen les plus chers, et ce qu'une Fahrgemeinschaft aurait évité.
-  const heute = new Date();
+  // ============================================================
+  //  BUGS-947 S146-7 — LE MOIS ET LE JOUR SONT CEUX DE BERLIN.
+  //
+  //  Le mois de la prevision, le jour ecoule et la longueur du mois venaient
+  //  tous du `new Date()` LOCAL du navigateur. Un gestionnaire hors d Allemagne
+  //  — ou simplement un poste mal regle — lisait, la nuit du changement de
+  //  mois, la prevision du MAUVAIS MOIS : population d un mois, jour de
+  //  l autre, et un « depassement » annonce sur une division par un jour qui
+  //  n est pas le bon. L entreprise decide, pas le navigateur (etalon n°252) :
+  //  on prend le jour calendaire de Berlin, par `berlinTag` (Intl, jamais un
+  //  decalage ecrit a la main — l heure d ete se deplace).
+  // ============================================================
+  const berlinHeute = berlinTag(new Date()) || "";
+  const monatBerlin = berlinHeute.slice(0, 7) || monthKey(new Date());
+  const tagImMonat = +berlinHeute.slice(8, 10) || new Date().getDate();
+  const tageImMonat = /^\d{4}-\d{2}/.test(monatBerlin)
+    ? new Date(Date.UTC(+monatBerlin.slice(0, 4), +monatBerlin.slice(5, 7), 0)).getUTCDate()
+    : 30;
   // DEFAUT n267 : la population est ce que le mois a ENGAGÉ — le Tankbeleg
   // qui rentre ne fait pas rentrer l'argent parti (voir logic.js).
-  const monatAnfragen = genehmigteDesMonats(sortiert, monthKey(heute));
-  const prognose = kraftstoffPrognose(monatAnfragen, {
-    tagImMonat: heute.getDate(),
-    tageImMonat: new Date(heute.getFullYear(), heute.getMonth() + 1, 0).getDate() });
+  const monatAnfragen = genehmigteDesMonats(sortiert, monatBerlin);
+  const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat });
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">⛽</span>
@@ -641,8 +708,16 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         {!lt.laedt && !sortiert.length && <div className="empty">
           <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
         <div className="kf-liste">
+          {/* BUGS-947 S146-8 — LA CARTE NE SE REMONTAIT JAMAIS. Sa clef etait
+              `a.id` seul : `betrag`, `revBetrag`, `notiz` et `ukErgebnis` sont
+              des etats initialises DEPUIS la demande, et ils gardaient la
+              valeur du premier montage ou de la derniere frappe. Apres une
+              decision, le formulaire de revision s ouvrait sur l ancien
+              montant PROPOSE au lieu du montant LIBERE. La clef porte donc ce
+              qui change ces valeurs : le statut et le montant libere. */}
           {sortiert.map((a) => (
-            <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
+            <AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
+              a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
               entfaellt={entfallen.get(a.id) || null}
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}

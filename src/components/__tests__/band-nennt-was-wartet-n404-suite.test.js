@@ -66,7 +66,21 @@ describe("n°410-suite — le formulaire ne dit plus « gespeichert » quand rie
       .toContain("const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY]");
     expect(VERW, "la question posée à l'état de la file n'est plus posée")
       .not.toContain("const zurueckgehalten = () => ausstehendeSchreibungen()");
-    const spe = VERW.indexOf("await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });");
+    // 16.10.2026 · BUGS-947 (lot L08, rouge de base route) — CE BANC EPINGLAIT
+    // LA LISTE D'ARGUMENTS D'UN APPEL, PAS L'APPEL. Le 15.10, la campagne
+    // D-IDEM a fait frapper sa clef d'idempotence a cet emetteur
+    // (`0837d05ce`) : la ligne est devenue
+    //     await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });
+    // et le litteral exact, point-virgule compris, ne trouvait plus rien —
+    // `indexOf` rendait -1 et le cas ③ tombait. Le FAIT que ce banc garde,
+    // lui, n'a pas bronche : les trois lignes exigees juste dessous
+    // (instantane AVANT l'ecriture, comparaison apres, refus avant le mot de
+    // succes) sont a leur place aux DEUX emetteurs — c'est ce que les
+    // assertions de la boucle mesurent, et elles passent.
+    // On ancre donc sur l'APPEL et son premier argument, qui nomment le site
+    // sans ambiguite (l'autre `dokumentSpeichern` de ce fichier, l.2419, ne
+    // porte pas `mitarbeiterId`), et la mesure survit a un argument de plus.
+    const spe = VERW.indexOf("await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId");
     const pru = VERW.indexOf("await vw.dokumentPruefen({ id: d.id, status,");
     for (const i of [spe, pru]) {
       expect(i).toBeGreaterThan(0);

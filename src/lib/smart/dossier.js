@@ -251,10 +251,25 @@ function abschlussVon(e, nochInDerListe) {
 //  rapprocher n'entre pas, et le dossier ne prétend pas montrer tout le
 //  journal.
 // ------------------------------------------------------------
+//  BUGS-947/S082-3 — UN IDENTIFIANT PLUS LONG N'EST PAS CELUI-LÀ. La
+//  comparaison se faisait par `includes` : `ref` = « ln_fehlt:31 » visait le
+//  dossier « ln_fehlt:3 », et le Verlauf de CE dossier montrait les écritures
+//  d'un AUTRE fait — des gestes que personne n'avait posés là. Le rapprochement
+//  reste large sur la FORME de `ref` (chaîne ou objet, selon le module qui
+//  écrit), mais la valeur doit désormais être l'identifiant ENTIER. Une `ref`
+//  composée (« a|b », « a, b ») est découpée sur ses séparateurs — jamais sur
+//  « : », que l'identifiant porte lui-même.
+const REF_TRENNER = /[|,;\s]+/;
+const refStueckTrifft = (v, id) => {
+  const s = txt(v);
+  if (!s) return false;
+  if (s === id) return true;
+  return s.split(REF_TRENNER).some((t) => t === id);
+};
 const refTrifft = (ref, id) => {
   if (!ref || !id) return false;
-  if (typeof ref === "string") return ref.includes(id);
-  if (typeof ref === "object") return Object.values(ref).some((v) => txt(v) && txt(v).includes(id));
+  if (typeof ref === "string") return refStueckTrifft(ref, id);
+  if (typeof ref === "object") return Object.values(ref).some((v) => refStueckTrifft(v, id));
   return false;
 };
 
