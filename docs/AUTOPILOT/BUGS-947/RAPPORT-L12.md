@@ -78,6 +78,9 @@ Ce sont les miennes, et elles se repartissent ainsi :
   et deux qui n'etaient rouges que par l'ordre d'execution de la suite.
 - **7 routees** — les **6** de §5.1 (a) et (b), plus `i18n.logik`, qui attend
   la seule clef de dictionnaire que la coordination doit poser (§5.2bis).
+  Le §5.2ter en ajoute **deux**, qui ne font rougir aucun banc et que je
+  n'ai pas creees : deux corps de cloche restes en allemand nu dans
+  `src/modules/ln/hooks.js`, perimetre de L09.
 
 **Aucune des 7 routees n'est un defaut de comportement** : deux sont des
 mesures devenues caduques parce que j'ai repare ce qu'elles epinglaient,
@@ -521,6 +524,113 @@ neuf dans `antraege/repository.js` (S091-7).
   }
 }
 ```
+
+### 5.2ter DEUX DETTES VIVANTES DANS `src/modules/ln/hooks.js` — NON CREEES PAR
+MOI, PARTIES AU TRAIN 1 SUR DECISION DE LA FENETRE
+
+Trouvees en verifiant une correction de la coordination sur `ttFor`, pas par le
+balayage du §5.2bis : elles ne sont pas des chaines que ma branche ajoute, elles
+etaient la avant moi. Deux cloches ecrites a un **salarie** dans SA langue
+portent aujourd'hui un titre traduit et un corps allemand nu, dans la MEME
+notification :
+
+| ligne | titre | corps |
+| --- | --- | --- |
+| `hooks.js:210` | `Leistungsnachweis akzeptiert` — traduit cinq fois | `Dein Leistungsnachweis wurde akzeptiert` — **allemand nu** |
+| `hooks.js:240` | `LN fehlt` — traduit cinq fois | `bitte den Leistungsnachweis in der App hochladen. Danke!` — **allemand nu** |
+
+**Ce qui prouve l'oubli plutot que la decision** : la paire du REFUS, trois
+lignes plus haut (`hooks.js:214-215`), est entierement traduite, corps compris.
+Le refus parle polonais, l'acceptation non. Les deux clefs manquantes sont
+absentes de `src/i18n.js` ET de `src/i18n.auto.js`, sur la base comme sur la
+tete d'integration (`0531d6c8f` : 0/5 pour chacune) ; aucune ne porte de
+separateur, donc l'unification de `ttFor` sur `ausWoerterbuch` ne les a ni
+creees ni touchees.
+
+`src/modules/ln/**` est le perimetre de **L09**, pas le mien : je n'ai pas
+touche une ligne de ce fichier. La fenetre a tranche **TRAIN 1** — « une pose au
+dictionnaire, zero code, et un ouvrier polonais lit aujourd'hui un melange dans
+la MEME phrase » — et a demande le bloc exact, aux valeurs, sigles et
+tutoiement **du frere**.
+
+**LE FRERE** est `"Dein Leistungsnachweis wurde abgelehnt"`, le refus : meme
+destinataire, meme fonction, trois lignes plus haut. Il n'est pas dans
+`i18n.auto.js` mais dans `src/i18n.js`, lignes **311 / 769 / 1145 / 1507 /
+1869**. Les dix cases ci-dessous ne changent que le participe de sa phrase, et
+reprennent son dispositif de sigle — `(LN)`, le sigle allemand en parenthese
+apres le substantif — et son tutoiement (Ton / Your / belge-**n** / Twoje / ta).
+
+```json
+{
+  "fr": {
+    "Dein Leistungsnachweis wurde akzeptiert": "Ton attestation de prestation (LN) a été acceptée",
+    "bitte den Leistungsnachweis in der App hochladen. Danke!": "téléverse l'attestation de prestation (LN) dans l'app. Merci !"
+  },
+  "en": {
+    "Dein Leistungsnachweis wurde akzeptiert": "Your proof-of-work sheet (LN) was accepted",
+    "bitte den Leistungsnachweis in der App hochladen. Danke!": "please upload the proof-of-work sheet (LN) in the app. Thanks!"
+  },
+  "tr": {
+    "Dein Leistungsnachweis wurde akzeptiert": "Hizmet belgen (LN) kabul edildi",
+    "bitte den Leistungsnachweis in der App hochladen. Danke!": "lütfen hizmet belgesini (LN) uygulamaya yükle. Teşekkürler!"
+  },
+  "pl": {
+    "Dein Leistungsnachweis wurde akzeptiert": "Twoje potwierdzenie pracy (LN) zostało zaakceptowane",
+    "bitte den Leistungsnachweis in der App hochladen. Danke!": "prześlij proszę potwierdzenie pracy (LN) w aplikacji. Dzięki!"
+  },
+  "ro": {
+    "Dein Leistungsnachweis wurde akzeptiert": "Dovada ta de prestație (LN) a fost acceptată",
+    "bitte den Leistungsnachweis in der App hochladen. Danke!": "încarcă te rog dovada de prestație (LN) în aplicație. Mulțumesc!"
+  }
+}
+```
+
+Bloc **genere depuis les donnees puis relu par parsing** (10/10 paires
+identiques, aucune clef etrangere), et ses deux clefs verifiees byte-pour-byte
+contre les litteraux `ttFor(L, "…")` du fichier : un seul caractere de derive et
+la pose serait muette. Essai a blanc en fusionnant le bloc et en rejouant la
+composition reelle de `hooks.js` — les dix cases rendent une autre langue que
+l'allemand :
+
+```
+cloche d'acceptation, pl : Przyjęto potwierdzenie usługi
+                           Twoje potwierdzenie pracy (LN) zostało zaakceptowane · BAU-Nord · Cz 03.09.26
+rappel LN manquant,   pl : 📄 Brak DW: BAU-Nord · 03.09.26 — prześlij proszę potwierdzenie pracy (LN) w aplikacji. Dzięki!
+```
+
+**TROIS DECISIONS ASSUMEES**, dites pour que personne ne porte ces chaines sans
+les connaitre.
+
+1. **La couture `Brak DW: … (LN)`** visible dans la ligne ci-dessus. Les deux
+   sigles cohabitent dans la meme phrase parce que le titre vient de
+   `ttFor(L,"LN fehlt")`, qui **localise** deja le sigle (JP / PoW / HB / DW /
+   DP) et qui n'est pas a moi. La fenetre a **sorti cette question de ma
+   tranchee** et l'a envoyee a L09 au train 2. J'ai donc pose `(LN)`, le sigle
+   du frere, sans anticiper sa decision — et c'est le bon choix pour une raison
+   de plus : il rend cette decision litteralement **un jeton par ligne**
+   (`(LN)` → `(DW)`) au lieu de la noyer. L'allemand de cette clef ecrit le
+   substantif en entier et ne porte aucun sigle : `(LN)` y est une glose
+   ajoutee sciemment, pas un calque.
+2. **pl : `zostało zaakceptowane`, pas `Przyjęto`.** Le titre voisin dit
+   « Przyjęto potwierdzenie usługi ». J'ai suivi le FRERE et non le titre : son
+   cadre est « … zostało odrzucone », et la paire odrzucone/zaakceptowane rend
+   exactement la paire allemande abgelehnt/akzeptiert. « Przyjęto » traduirait
+   « angenommen », qui n'est pas le mot du code.
+3. **fr : `téléverse`, pas `merci de téléverser`.** L'allemand porte DEUX
+   marques de politesse (« bitte … hochladen. Danke! ») ; « merci de
+   téléverser … Merci ! » dirait merci deux fois. La maison a un precedent pour
+   cette construction exacte — `"Bitte zuerst „Mitarbeiter“ oder „Disposition“
+   wählen."` → `"Choisis d'abord « Employés » ou « Exploitation »."`, l'allemand
+   « bitte + infinitif » rendu par un imperatif nu — donc « bitte » passe dans
+   l'imperatif et « Danke! » garde « Merci ! ». en et tr gardent leur particule
+   (please / lütfen) parce que leurs freres la gardent. Aucune chaine du
+   catalogue ne porte bitte ET Danke : ma clef est la premiere du genre, d'ou
+   le detail sur la provenance de chaque moitie.
+
+**DEUX RESERVES QUI APPARTIENNENT A L09**, et qui ne retardent rien : la
+question du sigle ci-dessus, et le tutoiement de `LN fehlt` si la maison veut un
+jour unifier le registre des cloches. Aucune des deux n'a ete aggravee
+aujourd'hui.
 
 ### 5.3 Une moitie de S164-7
 
