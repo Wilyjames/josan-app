@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
@@ -1376,7 +1376,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  droit d'écriture est refusé en silence, compté dans le bilan. Chargé à
   //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
   // ============================================================
-  const planFolgerLauf=useRef(false);
+  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);
   const planFolgerSatzRef=useRef("");
   // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
   // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
@@ -1386,7 +1386,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(!session||session.role!=="dispo")return undefined;
     if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
     const id=setTimeout(()=>{
-      if(planFolgerLauf.current)return;
+      if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
       import("../lib/dokument/planFolger.js").then(async({planFolgen,planFolgerSatz})=>{
         const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";
@@ -1397,14 +1397,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         if(!b.nichtGemessen)console.info("[planFolger]",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen}));
         if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
           toast(`${tt("Aus dem Wochenplan abgeleitet")}: ${satz}`);}
-      }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;});
+      }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
     },2000);
     return()=>clearTimeout(id);
-  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten]);
+  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss]);
   // 10.09.2026 · VT10F-G1-003/004 — la surcharge SCHREIBRECHTE des Stammdaten
   // voyage jusqu'aux portes : elles jugent le même droit que l'écran, retrait
   // compris, sans reconnexion.
-  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);
+  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);useEffect(()=>{frisch.current={antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,stammdaten:(data&&data.stammdaten)||null,weeks:(data&&data.weeks)||null};},[antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,data]);
 
   // Accueil premium une fois par connexion (l'app se remonte à chaque login)
   useEffect(()=>{
@@ -1511,7 +1511,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
     try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}
-    let idx=await planungRepository.listWeeks();
+    let idx=[];try{idx=await planungRepository.listWeeks();}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
         const weeks=(S.weeks||[]).map(unpackWeek);
@@ -1962,8 +1962,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // n°119 : rend le VERDICT de l'écriture. L'affichage reste optimiste (c'est
   // ce qui donne une app vive), mais tout ce qui a des conséquences —
   // décompte de congés, notification, message de succès — attend de savoir.
-  const setAntraege=(v)=>{setAntraegeS(v);
-    const ok=spiegelSchreiben("state:antraege",v);
+  const setAntraege=(v)=>{const n=frischerWert(frisch,"antraege",v);setAntraegeS(n);
+    const ok=spiegelSchreiben("state:antraege",n);
     queryClient.invalidateQueries({queryKey:["antraege"]});return ok;};
   const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
   // n°461 (a) — PROJECTION. `confAnwenden` est le geste d'affichage, séparé de
@@ -1977,9 +1977,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // elle, la réparation ne saurait pas distinguer ce que NOUS avons changé
     // de ce qui traînait déjà (module `lib/projektionen.js`).
     spiegelSchreiben("state:conf",v,{vorher:conf,anwenden:confAnwenden});};
-  const setWaState=(v)=>{setWaStateS(v);spiegelSchreiben("state:wa",v);};
-  const setMsgs=(v)=>{setMsgsS(v);spiegelSchreiben("state:msgs",v);};
-  const setLohn=(v)=>{setLohnS(v);spiegelSchreiben("state:lohn",v);};
+  const setWaState=(v)=>{const n=frischerWert(frisch,"waState",v);setWaStateS(n);spiegelSchreiben("state:wa",n);};
+  const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);spiegelSchreiben("state:msgs",n);};
+  const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);spiegelSchreiben("state:lohn",n);};
   // n°278 : depuis que le Baustellen-Postfach lit les recettes saisies à la
   // main, une écriture ici doit l'atteindre TOUT DE SUITE — le balayage global
   // des 15 s est un filet, pas le mécanisme (n°39, banc invalidation-clefs).
@@ -1990,7 +1990,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const setFuelwk=(v)=>{setFuelwkS(v);
     spiegelSchreiben("state:fuelwk",v,{vorher:fuelwk,anwenden:setFuelwkS});};
   const setLohnAb=(v)=>{setLohnAbS(v);spiegelSchreiben("state:lohnabschluss",v);};
-  const setAbschluss=(v)=>{setAbschlussS(v);spiegelSchreiben("state:abschluss",v);};
+  const setAbschluss=(v)=>{const n=frischerWert(frisch,"abschluss",v);setAbschlussS(n);spiegelSchreiben("state:abschluss",n);};
   // 01.10.2026 · LES TITRES ONT MAINTENANT UN LECTEUR PAR CACHE, DONC UN
   //  ÉCRIVAIN QUI LE PRÉVIENT. L'écran de l'AKTE lit `["qualis"]` par sa propre
   //  requête depuis que l'Audit-Probe juge les qualifications à la date des
@@ -2001,7 +2001,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setQualisS(v);spiegelSchreiben("state:qualis",v);
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
-  const setLnState=(v)=>{setLnStateS(v);spiegelSchreiben("state:ln",v);};
+  const setLnState=(v)=>{const n=frischerWert(frisch,"lnState",v);setLnStateS(n);spiegelSchreiben("state:ln",n);};
   // ============================================================
   //  29.09.2026 · Z4, CLAUSE 226 — LES DEUX CARTES PASSENT PAR LES PORTES.
   //
@@ -2222,7 +2222,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(stableJson(v)===stableJson(dispoProfiles))return false;
     return spiegelSchreiben("state:dispoprofiles",v);};
   const setDispoMsgs=(v)=>{setDispoMsgsS(v);spiegelSchreiben("state:dispomsgs",v);};
-  const setShowroom=(v)=>{setShowroomS(v);spiegelSchreiben("state:showroom",v);};
+  const setShowroom=(v)=>{const n=frischerWert(frisch,"showroom",v);setShowroomS(n);spiegelSchreiben("state:showroom",n);};
   // 12.09.2026, ordre de Wilfrid : « la selection de la taille ou de la fonte
   // ne doit agir que sur la session locale et pas influencer tout le monde qui
   // se connecte ». `app:ui` part par `sSet`, donc dans le magasin PARTAGE :
@@ -10810,10 +10810,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       :{})}} disabled={nurLesen||!nmw||!dd}
                     value={(uh&&uh.unterkunft.id)||""}
                     title={uhTitel}
-                    onChange={async e=>{try{
+                    onChange={async e=>{try{if(monatSperrt(d))return;
                       // n°322 : sur un nom divergent l'Unterkunft partait avec
                       // `maId:null` — l'homme logé n'était rattaché à personne.
-                      const maId=(maByName(data.stammdaten,nmw)||{}).id||null;
+                      const maId=effektiveZelle(pd).maId||(maByName(data.stammdaten,nmw)||{}).id||null;
                       await unterkunftRepository.tagSetzen({maId,name:nmw,datum:isoDay(dd),unterkunftId:e.target.value||null},DROLE_LABEL[drole]||"Einsatzplanung");
                       toast(e.target.value?tt("Unterkunft gesetzt ✓"):tt("Unterkunft entfernt"));
                     }catch(err){toast(err.message,"err");}}}>
@@ -10929,7 +10929,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   attendaient une classe : elles l'ont. */}
               <th>{tt("Material")}</th><th className="num">{tt("Menge")}</th><th className="num">{tt("Einheit")}</th><th className="num">{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
-                const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
+                const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=deMenge(m.menge);
                 return(<tr key={mi} data-anker="wochenplan.material.zeile">
                 <td data-anker="wochenplan.material.name"><NamensWahl anker="k2-material" className="k2-in cell" wert={m.name||""} eintraege={matEintraege} tt={tt}
                   platzhalter={tt("Material")} readOnly={!kannMaterial} freieEingabe
@@ -12609,7 +12609,7 @@ function QuartalView({data,openWeek,anlegen}){
     const istArchiv=(x)=>{const m=revDate(x.w.monday);return !!m&&m.getTime()<archivGrenze;};
     const archiv=alle.filter(istArchiv);
     const weeks=mitArchiv?alle:alle.filter(x=>!istArchiv(x));
-    const names=[...new Set(weeks.flatMap(x=>x.E.map(e=>e.name)))].sort();
+    const names=[...weeks.flatMap(x=>x.E.map(e=>e.name)).reduce((mp,n)=>{const k=namensSchluessel(n);if(k&&!mp.has(k))mp.set(k,n);return mp;},new Map()).values()].sort();
     // n°320 — la vue trimestrielle par Mitarbeiter : mêmes deux sources.
     const rows=names.map(name=>({name,cells:weeks.map(({E})=>{const m=E.filter(e=>gleicherName(e.name,name));
       return{count:m.length,net:m.reduce((s,e)=>s+e.net,0)};})}));
@@ -13914,7 +13914,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // une CLÉ, et `aktionRepli` (repli append-only de K-1676) déplie déjà `_` en
   // espace — les deux formes désignaient le même acte. Le libellé lisible est
   // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
-  const vorherRef=React.useRef({});
+  const vorherRef=React.useRef({});const sdRef=React.useRef(null);React.useEffect(()=>{sdRef.current=sd;},[sd]);
   const journal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
     const b=nachher==null||nachher===""?"—":String(nachher);
@@ -13980,8 +13980,8 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
       // la boîte ne DISAIT pas que le taux ne revient pas. Elle le dit.
       details:`${satz}${feste?` · ${feste}× €/h`:""}${zus?` · ±${zus}`:""}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
       wort:tt("LÖSCHEN")}))return;
-    const Lo={...(sd.loehne||{})};delete Lo[id];
-    setStammdaten({...sd,loehne:Lo});
+    const sdF=sdRef.current||sd;const Lo={...(sdF.loehne||{})};delete Lo[id];
+    setStammdaten({...sdF,loehne:Lo});
     // 03.09.2026 (14 h) — le code passe au SOULIGNÉ. Il portait des ESPACES
     // (« verwaister stundenlohn entfernt »), seul de son espèce parmi les 296
     // autres codes du dépôt : un code de journal est une CLÉ (filtre d'écran,
