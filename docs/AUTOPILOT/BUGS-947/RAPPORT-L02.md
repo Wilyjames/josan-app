@@ -539,6 +539,110 @@ le droit de ranger les autres.**
 
 ---
 
+### 15. LES DEUX CLEFS DE L07 — DIX VALEURS, ET ELLES NE VONT PAS CHEZ MOI
+
+L07 a echange ses cinq clefs inventees contre cinq clefs qui existent dans les
+cinq langues ; **deux y perdent une instruction et gardent le fait.** Il dit
+remettre les phrases completes le jour ou elles existent, et il ne me route
+rien comme bloqueur. Les deux allemands qu'il veut :
+
+```
+Diese Schicht ist nicht mehr im Plan — bitte neu wählen.
+Unbekannter Fahrer — Name aus der Stammliste wählen
+```
+
+**Ma regle ne s'y applique pas, et c'est moi qui l'ai dit** : ce sont des
+clefs NEUVES — mesure, `0/5` dans `src/i18n.auto.js` pour chacune, et absentes
+de `src/i18n.js`. Une phrase qui n'existe pas n'a pas de lecteur a proteger.
+Donc je les traduis.
+
+#### ⚠ MAIS ELLES NE VONT PAS DANS `nachtraege()`, ET C'EST MESURE
+
+| | |
+|---|---|
+| Ou L07 les appellera | `kraftstoff/components/LeitstandBelege.jsx`, `VerbrauchWoche.jsx` — **des `.jsx`** |
+| Ce que `i18n.coverage` parcourt | les `.jsx` SEULEMENT (`l.112`), et il exige la clef dans **`src/i18n.auto.js`** |
+| **Consequence** | **les poser chez moi seul donnerait a L07 CINQ ROUGES** — un par langue, exactement la facture que j'ai payee pour la clef de S007-2 (§1) |
+
+C'est l'inverse exact du §14 : la, trois clefs `LN` vivant dans des **`.js`**
+pouvaient quitter le tableau auto sans rien couter ; ici, deux clefs appelees
+depuis des **`.jsx`** doivent y entrer. **Le fichier n'est pas la question ;
+l'extension du site d'appel l'est.** Et `src/i18n.auto.js` est hors de mon
+perimetre : je prepare, je ne pose pas. Note n°273 dit la meme chose par
+l'autre bout — une chaine d'interface NEUVE vit dans le tableau auto, et le
+bloc cure sert a corriger la machine, pas a la remplacer.
+
+#### LES DIX VALEURS, ET LE PRECEDENT DE CHAQUE CHOIX
+
+Rien n'est invente : chaque terme est celui que la maison emploie deja, compte
+en main sur les 13 105 valeurs du tableau auto.
+
+| Notion | Ce que j'ecris | Mesure du precedent |
+|---|---|---|
+| `Schicht` (fr) | **vacation** | 173 valeurs contre `poste` 30, `quart` 20, `changement` 8 |
+| `Schicht` (tr/pl/ro) | `vardiya` · `zmiana` · `tură` | 462 · 341 · 337 |
+| `Fahrer` (fr) | **conducteur** | 48 contre `chauffeur` 3, `pilote` 1 |
+| `Fahrer` (en/tr/pl/ro) | `driver` · `sürücü` · `kierowca` · `șofer` | 52 · 52 · 44 · 51 |
+| `Stammliste` | `liste du personnel` · `staff list` · `personel listesi` · `lista pracowników` · `lista de personal` | **un seul precedent**, `Neuer Fahrer? (Name aus der Stammliste)`, suivi mot pour mot |
+| « X steht nicht mehr im Plan » | `n'est plus dans le plan` · `is no longer in the plan` · `artık planda değil` · `nie ma już w planie` · `nu mai este în plan` | trois freres, meme forme ; **le quatrieme est ecarte** (voir ci-dessous) |
+
+**Le frere que j'ECARTE, et pourquoi.** `"Diese Schicht steht nicht mehr im
+Plan."` existe deja et sa valeur francaise est **« Ce changement n'est plus
+prévu. »** — `Schicht` rendu par « changement », ce qui est faux (une vacation
+n'est pas un changement), et `Plan` rendu par « prévu », ce qui perd le plan.
+Il y a huit valeurs comme celle-la. **J'ai suivi les trois freres justes et non
+le plus proche par la lettre** : le plus proche portait la faute. C'est la
+forme de L12 — *suivre le frere et non le titre* — avec le piege en plus que
+le frere le plus ressemblant peut etre le mauvais.
+
+**Et une distinction que l'allemand porte et qu'il faut garder : la premiere
+clef dit `bitte`, la seconde ne le dit pas.** Mesure : sur les `bitte … wählen`
+du tableau, le francais est partage — **15 imperatifs nus contre 17
+« veuillez »** — donc il n'y a **pas** de convention majoritaire a invoquer. Je
+suis donc le FRERE DE FORME, `"Unbekannter Grund — bitte aus der Liste
+wählen"` → « Motif inconnu — veuillez choisir dans la liste », qui est le seul
+message de la maison disant « ce que tu as choisi ne vaut pas, choisis
+encore ». La premiere clef garde donc la politesse de son `bitte`, **la seconde
+ne l'invente pas** : son allemand est un infinitif nu, et les cinq langues le
+rendent nu.
+
+```json
+{
+  "fr": {
+    "Diese Schicht ist nicht mehr im Plan — bitte neu wählen.": "Cette vacation n'est plus dans le plan — veuillez choisir à nouveau.",
+    "Unbekannter Fahrer — Name aus der Stammliste wählen": "Conducteur inconnu — choisir le nom dans la liste du personnel"
+  },
+  "en": {
+    "Diese Schicht ist nicht mehr im Plan — bitte neu wählen.": "This shift is no longer in the plan — please choose again.",
+    "Unbekannter Fahrer — Name aus der Stammliste wählen": "Unknown driver — choose the name from the staff list"
+  },
+  "tr": {
+    "Diese Schicht ist nicht mehr im Plan — bitte neu wählen.": "Bu vardiya artık planda değil — lütfen yeniden seçin.",
+    "Unbekannter Fahrer — Name aus der Stammliste wählen": "Bilinmeyen sürücü — adı personel listesinden seçin"
+  },
+  "pl": {
+    "Diese Schicht ist nicht mehr im Plan — bitte neu wählen.": "Tej zmiany nie ma już w planie — wybierz ponownie.",
+    "Unbekannter Fahrer — Name aus der Stammliste wählen": "Nieznany kierowca — wybierz nazwisko z listy pracowników"
+  },
+  "ro": {
+    "Diese Schicht ist nicht mehr im Plan — bitte neu wählen.": "Această tură nu mai este în plan — alegeți din nou.",
+    "Unbekannter Fahrer — Name aus der Stammliste wählen": "Șofer necunoscut — alegeți numele din lista de personal"
+  }
+}
+```
+
+**Controle, par ma propre regle du §H appliquee a mes dix valeurs** : aucune
+lettre propre a une autre des cinq langues, et aucune apostrophe courbe. Zero
+faute.
+
+**Ce qui reste a faire, et par qui :** ces dix valeurs entrent dans
+`src/i18n.auto.js` par la main qui tient ce fichier, **en meme temps que L07
+remet ses deux phrases completes** — avant, elles ne servent rien ; apres, il
+n'a plus a attendre. Rien ne presse et rien ne bloque : ses cinq clefs
+d'echange sont vertes aujourd'hui, et c'est lui qui le dit.
+
+---
+
 ### 10. `src/i18n.auto.js` — verification apres QUATRE poses : aucune perte
 
 La fenetre m'a demande si l'une de mes clefs avait pu etre **ecrasee** dans le
