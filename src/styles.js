@@ -1901,7 +1901,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
     sur la meme ligne horizontale ». Les colonnes 1/2 et 2/3 ci-dessous
     existaient depuis le bureau (>=1021px, display:grid) mais le telephone
     restait en colonne flex : une grille sans grille. La voici. */
- .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
+ .side-foot{display:grid;grid-auto-flow:row dense;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
  .side-foot .ui-tgl{grid-column:1/-1}
  .side-foot .side-wechsel{grid-column:1/2}
  .side-foot .side-out:not(.side-wechsel){grid-column:1/-1}
@@ -4215,7 +4215,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
       en bas ») — 5 blocs empilés → grille 2 colonnes sur 2 lignes :
       [🌙🔡🔑 | langue] puis [Profil wechseln | Abmelden]. -- */
 @media(min-width:1021px){
-  .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 4px 0;align-items:stretch}
+  .side-foot{display:grid;grid-auto-flow:row dense;grid-template-columns:1fr 1fr;gap:7px;padding:10px 4px 0;align-items:stretch}
   /* 12.09.2026 — LE PIED PORTE DEUX SÉLECTEURS DEPUIS LE n°439 (la police se
      choisit). La grille n'en attendait qu'un : la rangée des boutons se
      retrouvait écrasée sur une demi-largeur avec cinq pictogrammes, et les
@@ -4228,7 +4228,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   .side-foot .mode-pill{grid-column:1/-1;padding:3px 8px;font-size:var(--fs-3xs);opacity:.85}
   /* 16.10.2026, ordre de Wilfrid : les deux boutons du pied sur UNE ligne —
      meme grille que le bureau, ici aussi. */
-  .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
+  .side-foot{display:grid;grid-auto-flow:row dense;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
   .side-foot .side-wechsel{grid-column:1/2;justify-content:center;padding:9px 6px;font-size:var(--fs-sm);gap:6px}
   .side-foot .side-out:not(.side-wechsel){grid-column:1/-1;justify-content:center}
   .side-foot:has(.side-wechsel) .side-out:not(.side-wechsel){grid-column:2/3;padding:9px 6px;font-size:var(--fs-sm);gap:6px}
