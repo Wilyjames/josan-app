@@ -632,6 +632,43 @@ question du sigle ci-dessus, et le tutoiement de `LN fehlt` si la maison veut un
 jour unifier le registre des cloches. Aucune des deux n'a ete aggravee
 aujourd'hui.
 
+**DENOUEMENT (16.10, avant le train 1) — LE SIGLE EST TRANCHE : `LN` RESTE.**
+L09 n'a pas attendu le train 2, et n'a pas tranche par preference : par lecture
+du dictionnaire. J'ai verifie la mesure, et c'est la verification qui compte
+ici, parce que **la facon evidente de la lire est fausse**. `ttFor(l,"LN")` rend
+`"LN"` dans les cinq langues — mais `ttFor(l,"JP")` rend `"JP"` et
+`ttFor(l,"DW")` rend `"DW"`, dans les cinq langues aussi : c'est le **repli
+d'identite**, une clef inconnue se rend elle-meme. Qui lirait la preuve par
+`ttFor` seul « confirmerait » du meme coup DW et JP, qui n'existent nulle part.
+En cherchant l'entree EXPLICITE (`hasOwnProperty` sur `i18n.auto.js`, occurrence
+dans `i18n.js`) :
+
+```
+LN  5/5 · RE 5/5 · ANR 5/5     sigle allemand ecrit a la main comme sa propre traduction
+KW  5/5                        localise : Sem. / Week / Hafta / Tydz. / Săpt.
+JP  0/5 · DW 0/5 · PoW 0/5     AUCUNE entree, nulle part
+```
+
+La regle est donc **posee dans le fichier**, pas deduite : un sigle de TYPE DE
+DOCUMENT reste, une abreviation de CALENDRIER prend sa forme locale. `(LN)` est
+confirme pour une raison inscrite. **Et ca renverse la couture du point 1** :
+l'intrus n'est pas mon `(LN)`, c'est **`Brak DW`** — le seul endroit de tout le
+dictionnaire ou ce document porte un sigle localise, vivant dans une seule
+chaine, la composite de `"LN fehlt"`. Je n'y touche pas et je ne le reclame pas :
+`src/modules/ln/**` est le perimetre de L09, et ce serait un changement de
+chaine EXISTANTE vue par un ouvrier, pas une pose de dette. S'il aligne un jour
+`"LN fehlt"` sur sa propre regle, ma glose devient redondante plutot que
+contradictoire.
+
+**LE BLOC EST POSE.** Train 1, tete `bb0d0ef3e` : les **dix cases sont
+identiques a ce bloc**, verifiees une a une contre la tete fondue. Les deux
+cloches de `hooks.js` parlent desormais polonais de bout en bout — titre ET
+corps. Au meme endroit, les trois clefs R20 du §5.1 sont a 5/5, et le banc
+`agenten-axe-r18-a8` que mon retrait de temoin laissait a 52/55 sur ma branche
+seule est **vert sur la tete fondue** : 28 fichiers, 218 mesures, zero rouge,
+sans que personne ait touche a quoi que ce soit — exactement ce que le §5.1
+annoncait.
+
 ### 5.3 Une moitie de S164-7
 
 `src/lib/lohn.js:544` — `if(!r.aktiv||!(+r.proz))continue;`. La seconde moitie
