@@ -489,6 +489,258 @@ retournements sont les siens.
 
 ---
 
+## LE VERDICT DU TRAIN 1 — MES HUIT ITEMS, ET DEUX QUI NE SONT PAS A MOI (16.10)
+
+Verdict sur `0531d6c8f` : **67 rouges / 35 701 verts**. Huit items m'ont ete
+nommes. **Mesure : six sont a moi, deux ne le sont pas.** Un seul des six est une
+regression ; les cinq autres sont des temoins dont la forme a bouge sous ma main, et
+pour chacun je nomme CE QUE LA NOUVELLE FORME GARDE — jamais une mise a vide.
+
+| item | verdict MESURE | ce qui le prouve |
+|---|---|---|
+| ① `n338` ⑧ | **PAS A MOI** | le cas lit `src/AuthGate.jsx`, que ma branche **ne touche pas**. Vert sur la base, vert sur ma branche, **rouge seulement sur l'arbre fondu**. Le fichier est modifie par `78d058aad`, porte par **`origin/bugs947/l02-coque`**. `sitzungOertlichSchliessen` n'est pas de moi non plus (`128623bdf`, maison) |
+| ② `n3-lupe` | **TEMOIN RETOURNE — et l'ancienne ancre etait un FAUX VERT POUR SON PROPRE TITRE** | voir ci-dessous |
+| ③ `n461` ⑫ | **TEMOIN RETOURNE** | `setConf` accepte une mise a jour fonctionnelle : la valeur est resolue par `frischerWert` AVANT le miroir, et la base est la valeur fraiche. Les deux noms ont change, le fait est plus fort |
+| ④ `n462` ⑪ | **TEMOIN RETOURNE** | l'ecriture suit une attente ; elle est passee en mise a jour fonctionnelle. Chaque homme recoit toujours SA date d'envoi sous `wKey`, et plus rien n'est efface au passage |
+| ⑤ `v10.be-recettes-310` | **TEMOIN RETOURNE** | l'instruction a grandi : une mesure DEJA DECIDEE garde sa decision, et si la valeur change elle retourne a « offen » au lieu de se re-confirmer seule. La branche de tolerance — le fait de ce cas — est intacte, la plus interne |
+| ⑥ `v10.be-semoire` | **PAS A MOI** | le cas lit `src/modules/kraftstoff/components/KraftstoffAnfrage.jsx`, que ma branche **ne touche pas**. Vert sur la base, vert sur ma branche, **rouge seulement sur l'arbre fondu**. Modifie par **`24043c70c` — « BUGS-947 L07 »**, porte par `origin/bugs947/l07-fahrzeuge` |
+| ⑦ `agenten-szenario-s58` ⑤ | **TEMOIN REECRIT, avec un changement de fait DECLARE** | voir ci-dessous |
+| ⑧ `audit-knopf-ohne-grund` | **REGRESSION, LA MIENNE** | voir ci-dessous |
+
+### ⑧ La regression : j'ai ecrit DEUX refus muets, apres avoir passe la matinee a citer la clause
+
+`src/legacy/App.jsx:6462` — `disabled={!(r.von&&r.bis)}` sur « Ist-Zeiten
+bestaetigen », et `src/legacy/App.jsx:16780` — `disabled={!!(lohnAb[mk]||{}).zu}`
+sur « LO setzen ». **Aucune des deux conditions n'existe sur la base : les deux
+`disabled` sont de moi.** Et le commentaire de la maison pose juste au-dessus du
+premier dit « **le refus part avec sa raison** » : j'ai casse la promesse ecrite trois
+lignes plus haut.
+
+C'est la **cinquieme** fois que je me trompe contre moi-meme sur ce lot, et la pire,
+parce que la phrase que la campagne a retenue de moi ce matin est exactement celle-la :
+« une garde neuve doit etre jugee deux fois : est-elle juste ? et qu'est-ce qu'elle
+DIT a celui qu'elle arrete ? » J'ai pose la garde et oublie la seconde question.
+
+Pose : `title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu
+bestätigen."):""}` et `title={(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine
+Änderung möglich"):""}` — la seconde **reutilise une chaine deja presente** dans le
+fichier, donc une seule chaine neuve a router vers L02. Deux lignes **remplacees**.
+
+### ② `n3-lupe` : l'ancienne ancre passait sur un code qui violait le titre du cas
+
+Le cas s'appelle « **la chose trouvee s'ouvre, APRES que `go` a ouvert l'ecran** », et
+son ancre etait `if(!go(v))return;`. **Sur la base, cette ligne etait au milieu du
+gestionnaire** : `setWi(idx)` et `setMatDeepId/setMatDeepUnit` tournaient **AVANT**
+elle. Une navigation que `go` REFUSE deplacait donc quand meme l'index de semaine et
+ouvrait un lien profond de materiel. **L'ancre etait verte sur ce code-la.**
+
+J'ai remonte la garde dans l'en-tete (`onNavigate={(v,z)=>{if(!v||!go(v))return;`), ce
+qui fait que plus rien ne se produit avant que l'ecran soit reellement ouvert. **Ce
+que la nouvelle forme garde** : le refus juge `go`, et les deux ouvertures sont
+mesurees APRES lui **par position**, pas par le texte d'une ligne. Mesure : la
+derivation est **rouge sur la base**, ce que l'ancienne ancre ne savait pas faire.
+
+### ⑦ `s58` ⑤ : la frappe est plus libre qu'avant, et il y a UNE porte neuve que je declare
+
+Le commentaire du cas prevoyait ce moment mot pour mot (« le jour ou Wilfrid
+tranchera pour le refus, ce banc devra etre REECRIT »). Deux choses ont change, **et
+une seule est un refus** :
+
+1. **La forme.** Le champ est passe au `GeduldigesFeld` de la maison, parce que la
+   **clause 249** interdit qu'une saisie refuse lettre par lettre : `onChange` est
+   devenu `onCommit`. Ce n'est pas un refus, c'est le contraire.
+2. **Le fait.** Un `pruefen` refuse une valeur **COMPLETE** quand un jour planifie du
+   Kasten tombe dans un mois **CLOS**, et il le refuse **en disant pourquoi**
+   (`monatUrteil`). C'est la porte du mois clos de mon lot, **pas** une porte sur le
+   numero.
+
+**Ce que la nouvelle forme garde** : aucune question, aucun toast d'erreur greffe sur
+le champ, la frappe jamais interrompue, et le **storno** toujours seule porte qui
+refuse un NUMERO pour ce qu'il est. **A TRANCHER PAR WILFRID**, puisque le cas la
+nomme : si elle refuse cette porte, c'est une ligne ici et une ligne dans `App.jsx`.
+
+### Et les teeth des cinq derivations, mesurees plutot qu'affirmees
+
+Jouees **sur la base** : **quatre rougissent** (② ③ ④ ⑦) — elles attraperaient un
+retour en arriere. **Une passe (⑤), et c'est voulu** : elle garde un invariant qui
+precede ma correction (la tolerance decide d'une mesure neuve), donc elle doit etre
+vraie des deux cotes. Je le dis parce que la lecon du matin tient ici aussi : une
+derivation qui passe partout peut etre une garde morte, et il faut l'avoir verifie
+pour avoir le droit de l'ecrire.
+
+### UN NEUVIEME, QUE PERSONNE NE M'AVAIT NOMME ET QUE MA PASSE LARGE A SORTI
+
+Je m'etais engage a dire si ma passe large sur `src/lib/__tests__` et
+`src/lib/navigation/__tests__` sortait quoi que ce soit. **Elle a sorti un rouge, et
+il est a moi.**
+
+`src/lib/__tests__/b3-qualis-ungelesen-garde.test.js`, cas « HOTE · chaque ancre
+`vorher` est UNIQUE dans l'hote, ou deja remplacee » : l'ancre **`ecrivain-racine`**
+rendait **0 occurrence** et sa forme « deja posee » n'etait pas reconnue non plus.
+
+**Pourquoi.** Ce banc porte une TABLE de lignes a poser dans `legacy/App.jsx`, et il
+verifie pour chacune soit que son `vorher` est unique, soit que son `nachher` est
+**deja** dans l'hote. La base portait deja la forme posee de B3 :
+
+    const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais ecrire un registre « pas lu »
+
+J'ai fait de `setQualis` la onzieme enveloppe a miroir qui accepte une mise a jour
+**fonctionnelle** : la valeur est resolue AVANT d'etre jugee, sinon c'est la FONCTION
+qui part dans le magasin. Le prefixe litteral de `nachher` n'est donc plus dans
+l'hote au caractere pres, et le banc a conclu que la ligne n'etait pas posee.
+
+**Ce que la nouvelle forme garde — et elle garde PLUS, pas moins.** Le fait entier de
+B3 : l'ecrivain racine **refuse** d'ecrire ce qui n'est pas un tableau, et il le
+refuse **avant la moindre ecriture** (etat React, miroir, invalidation). Et la forme
+actuelle juge **la valeur resolue** : une mise a jour fonctionnelle qui rendrait autre
+chose qu'un tableau est refusee elle aussi — ce que la forme litterale de la base
+**ne savait pas faire**.
+
+**Le remede, et il est generique plutot que special.** J'ai ajoute aux lignes de la
+table un champ **optionnel** `posee(hote)` : une DERIVATION utilisee a la place du
+prefixe litteral quand l'ancre est a zero. Les autres lignes gardent exactement leur
+comportement. Celle de `ecrivain-racine` derive le fait : elle lit le corps de
+`setQualis`, capture **la variable jugee** par `!Array.isArray(...)`, et exige que ce
+soit **la meme** qui part dans `setQualisS` et dans `spiegelSchreiben("state:qualis",
+…)`, le refus **precedant** toute ecriture.
+
+**Les dents, mesurees et pas affirmees** — j'ai casse le fait de trois facons :
+
+| mutation de `App.jsx` | `posee` rend |
+|---|---|
+| le refus retire | **false** |
+| le refus juge une AUTRE valeur que celle ecrite | **false** |
+| le refus place APRES l'ecriture | **false** |
+| ma branche telle quelle | true |
+| la base telle quelle | true (le fait tenait deja — c'est voulu) |
+
+### Ce que je n'ai pas touche, et pourquoi
+
+`A#5-①` (`` const hk=`${wi}_${bi}` ``) : la coordination dit que son remede est une
+**migration des clefs deja ecrites**, coordonnee avec L04, apres le train. **Je ne
+l'ai pas attaque.** Et les `src/__tests__/lauf4/*`, `bugs947/l01/relecture` (le chemin
+Windows a double `C:\`), `wache1`, `praefixliste`, `l11/QUESTIONS`,
+`l15/josan-v2-001`, `agenten-migrationen`, `agenten-rollen` sont a la coordination :
+je n'y ai pas mis la main.
+
+---
+
+## `n338 ⑧` — LE DIAGNOSTIC ET LA DERIVATION, VERIFIES, POUR CELUI QUI LA POSERA (16.10)
+
+Ce banc (`src/lib/__tests__/n338-die-abgelaufene-sitzung-schwieg.test.js`) **n'est pas de
+mon perimetre** et le code qu'il lit (`src/AuthGate.jsx`) **n'est pas de mon lot** : ma
+branche ne touche ni l'un ni l'autre. Il m'a ete nomme, j'ai mesure, et je consigne ici
+pour que la mesure ne vive pas seulement dans un fil de messages.
+
+**LE MESSAGE DU BANC EST FAUX.** Il dit « un `signOut()` part sans armer
+`abmeldungGewollt` ». Mesure de la **distance reelle** entre l'armement et chaque sortie :
+
+| arbre | `supabase.auth.signOut(` | distances armement → sortie |
+|---|---|---|
+| `origin/bugs947/base` | **2** | **683** / 505 |
+| `origin/bugs947/l02-coque` | **2** | **1865** / 505 |
+| `0531d6c8f` (arbre du verdict) | **2** | **1865** / 505 |
+
+La fenetre du cas est `{0,700}` (`n338…test.js:92`). Donc : **l'armement est toujours la,
+le nombre de sorties est toujours 2, et le rouge est un DEBORDEMENT DE FENETRE** — L02 a
+insere ~1180 caracteres entre l'armement et la sortie. **Sur la base, le cas passait a
+683 contre 700 : dix-sept caracteres de marge.** C'est le piege de `bauB` a l'identique.
+
+**Consequence a ne pas rater : il n'y a RIEN a armer.** Qui partirait du message du banc
+ajouterait du code pour un defaut inexistant. Et le cas **rougit sur `l02-coque` seule**
+(1865 contre 700) : ce n'est pas une interaction entre deux lots, c'est un rouge d'une
+branche que la fusion rend seulement visible.
+
+### La derivation — TROISIEME VERSION, et les deux premieres sont dans l'histoire pour une raison
+
+**FORME DE REFERENCE, a poser telle quelle :**
+
+    const MARQUE = "abmeldungGewollt.current = true;";
+    const ohneKommentare = (t) => t
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/(^|[^:])\/\/.*$/gm, "$1");          // cf. b3-qualis:43
+    const CODE = ohneKommentare(GATE);                 // AVANT de compter — voir ci-dessous
+    const sorties = [...CODE.matchAll(/supabase\.auth\.signOut\(/g)];
+    expect(sorties.length, "un nouveau signOut() est apparu : l'armer aussi").toBe(2);
+    for (const m of sorties) {
+      const avant = CODE.slice(0, m.index);
+      const k = avant.lastIndexOf(MARQUE);
+      expect(k, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThanOrEqual(0);
+      expect(avant.slice(k + MARQUE.length),
+        "un AUTRE depart s'est glisse entre l'armement et cette sortie")
+        .not.toMatch(/supabase\.auth\.signOut\(/);
+    }
+
+**(1) LE TROU QUE L02 A TROUVE ETAIT DANS MON CROQUIS DE MESSAGE, PAS DANS LA FORME
+CONSIGNEE — et je laisse les deux ici parce que la difference est la lecon.** Mon premier
+jet, envoye **avant** de l'avoir joue, s'ecrivait `avant.slice(avant.lastIndexOf(MARQUE))`
+puis `.not.toBe(avant)`. Marque absente → `lastIndexOf` rend `-1` → `slice(-1)` rend **le
+dernier caractere** → different de `avant` → **VERT**. Le garde desarme dans le seul cas
+pour lequel il existe. Mesure des deux formes sur le cas « aucun armement nulle part » :
+
+| forme | cas « aucun armement nulle part » |
+|---|---|
+| mon croquis du premier message | **VERT A TORT** |
+| la forme consignee ici (avec `k >= 0`) | **ROUGE « jamais arme »**, et avec le bon motif |
+
+**C'est pour cela qu'on joue une derivation avant de la laisser poser.** Le croquis aurait
+fait entrer un vert eternel **par le correctif**, pas par le defaut.
+
+**(2) `ohneKommentare` VIENT DE L02, ET JE L'ETENDS — mesure a l'appui.** Sa correction
+blanchit les commentaires **de l'intervalle**. C'est insuffisant : le **COMPTE** balaie le
+texte brut, donc une phrase qui cite l'appel fabrique une sortie imaginaire. C'est le piege
+ou il est tombe en reparant, et sa place de `ohneKommentare` ne l'en protege pas. Mesure,
+en glissant un commentaire qui cite `supabase.auth.signOut()` :
+
+| placement de `ohneKommentare` | sorties comptees | verdicts |
+|---|---|---|
+| sur l'intervalle seulement (sa forme) | **3** | ROUGE « jamais arme » + 2 verts |
+| **sur tout le fichier AVANT de compter** (ci-dessus) | **2** | **vert / vert** |
+
+**(3) J'AI RETIRE MA CLAUSE `\breturn\b`, et c'est L02 qui a raison.** Elle ne rougirait pas
+aujourd'hui (zero `return` dans les deux intervalles, 683 et 505), mais c'est une
+contrainte de **forme** : un `return` legitimement place entre l'armement et la sortie la
+ferait tomber **sans qu'aucun depart cesse d'etre arme**. Un garde ne doit interdire que ce
+qui casse le fait.
+
+**L'ordre compte et il n'est pas decoratif** : l'assertion de COMPTE doit rester AVANT la
+boucle. Sans elle, une troisieme sortie non armee rougirait avec le mauvais motif («
+separee par un autre depart »), parce que `lastIndexOf` trouverait l'armement de la
+sortie precedente. **C'est la version attenuee du defaut que je reproche au banc, et je ne
+vais pas livrer une derivation qui le porte.**
+
+**Dents mesurees** (sur `l02-coque`, en appelant la logique sur le fichier reel) :
+
+| etat | verdict |
+|---|---|
+| `origin/bugs947/base` | **vert** (683 / 505) — le fait tient, pas de faux rouge |
+| `origin/bugs947/l02-coque` | **vert** (1865 / 505) — **le rouge actuel disparait, et c'est le but** |
+| armement retire | **ROUGE « jamais arme »** |
+| un depart intercale entre armement et sortie | **ROUGE « separe par un autre depart »** |
+| une troisieme sortie non armee | **ROUGE** (par le compte, si l'assertion de compte precede la boucle) |
+
+**Ce que la nouvelle forme garde** : chaque sortie est armee, **par SON armement**, et
+aucun autre depart ne s'intercale. Ce qu'elle abandonne : une distance en caracteres, qui
+ne mesurait pas le fait et qui tenait par dix-sept caracteres.
+
+**ET `n338` EST DEJA VERT CHEZ L02 (13/13).** Il a mesure que c'etait **sa** regression, pas
+une interaction : son X9 posait deux `removeItem` **et leur bloc d'explication** entre
+l'armement et la sortie, **+1182 caracteres**. Il les a passes **avant** l'armement, dans
+leur propre `try` — neutre a l'execution — et les ecarts reviennent **exactement** a ceux
+de la base. **Ma phrase « vert sur sa branche, rouge seulement sur l'arbre fondu » etait
+donc fausse quand je l'ai ecrite** ; je l'avais corrigee moi-meme une heure plus tard en
+mesurant `l02-coque` seule (1865 contre 700), et c'est sa mesure a lui qui a tranche.
+Sa position, textuelle : « un vert documente valait mieux qu'un rouge en attente d'un
+correctif que personne ne possede encore. » Donc la forme ci-dessus **ne repare plus un
+rouge** : elle remplace une fenetre de caracteres par le fait, et rend son deplacement de
+lignes inutile — et inoffensif.
+
+**Je ne l'ai pas posee.** Hors perimetre, code d'un autre lot, et personne ne me l'a
+confiee. Si la coordination me la confie, c'est un commit ; sinon elle est ici, prete, et
+celui qui la pose n'a rien a re-mesurer.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de

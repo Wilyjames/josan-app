@@ -402,7 +402,19 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
     expect(nettoMinuten("08:00", "13:43")).toBe(netMinutes("08:00", "13:43"));
     expect(nettoMinuten("06:00", "17:30")).toBe(netMinutes("06:00", "17:30"));
     expect(PAUSE_DEF()).toEqual([{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }]);
-    expect(APP).toMatch(/const st=Math\.abs\(istN-e\.net\)<=tol\?"ok":"offen";/);
+    // 16.10.2026 (BUGS-947 L01) — cette ancre epinglait l'instruction entiere, et
+    // elle a grandi : une mesure DEJA DECIDEE (bestaetigt / abgelehnt) garde sa
+    // decision, et si la VALEUR change elle retourne a « offen » au lieu de se
+    // re-confirmer toute seule. CE QUE LA NOUVELLE FORME GARDE est precisement le
+    // fait de ce cas-ci — une mesure NEUVE dans la tolerance vaut « ok », hors
+    // tolerance « offen » — et c'est la branche la plus interne de la forme
+    // actuelle. On la derive sur sa ligne au lieu de recopier l'instruction.
+    const iSt = APP.indexOf("Math.abs(istN-e.net)");
+    expect(iSt, "la tolerance ne decide plus du statut Ist").toBeGreaterThan(0);
+    const ligneSt = APP.slice(APP.lastIndexOf("\n", iSt) + 1, APP.indexOf("\n", iSt));
+    expect(ligneSt).toMatch(/\bconst st=/);
+    expect(ligneSt, "la tolerance ne rend plus ok/offen pour une mesure neuve")
+      .toContain('Math.abs(istN-e.net)<=tol?"ok":"offen"');
   });
 
   it("l ecart de deux heures reste au-dessus de la tolerance par defaut (15) quel que soit le palier franchi", () => {

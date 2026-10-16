@@ -15,13 +15,43 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 
 describe("S029-1 · le bouton confirmait un releve d heures qui n avait pas d heures", () => {
   it("le bouton est desarme quand il n y a pas d heures", () => {
-    expect(APP).toContain("          <button className=\"linkbtn\" disabled={!(r.von&&r.bis)} onClick={async()=>{if(!(r.von&&r.bis))return;");
+    // 16.10.2026 — CE CAS EPINGLAIT LA BALISE ENTIERE, ordre des attributs
+    // compris, et c'est MOI qui l'ai fait deriver : le banc
+    // `audit-knopf-ohne-grund` m'a pris en flagrant delit de REFUS MUET sur ce
+    // bouton-la, et le `title=` que j'ai pose entre `disabled` et `onClick` a
+    // casse ma propre ancre. Le fait n'a pas bouge, il a GRANDI. On le derive
+    // sur la balise, sans dependre de l'ordre des attributs.
+    const i = APP.indexOf("disabled={!(r.von&&r.bis)}");
+    expect(i, "le bouton n'est plus desarme sans heures").toBeGreaterThan(-1);
+    const balise = APP.slice(APP.lastIndexOf("<button", i), APP.indexOf(">", i) + 1);
+    expect(balise.startsWith("<button"), "l'attribut n'est plus sur un <button>").toBe(true);
+    expect(balise).toContain('className="linkbtn"');
+    expect(balise).toContain("disabled={!(r.von&&r.bis)}");
+  });
+
+  it("et il DIT pourquoi il refuse — un refus muet vaut une panne", () => {
+    // Le commentaire de la maison pose trois lignes au-dessus promet « le refus
+    // part avec sa raison ». Je l'avais cassee en posant le `disabled` seul.
+    const i = APP.indexOf("disabled={!(r.von&&r.bis)}");
+    const balise = APP.slice(APP.lastIndexOf("<button", i), APP.indexOf(">", i) + 1);
+    const motif = balise.match(/title=\{([^}]*)\}/);
+    expect(motif, "le bouton refuse sans motif").not.toBeNull();
+    expect(motif[1], "le motif ne depend plus de la condition du refus")
+      .toContain("!(r.von&&r.bis)");
+    expect(motif[1], "le motif n'est pas une phrase").toMatch(/tt\("[^"]{10,}"\)/);
   });
 
   it("la garde est DOUBLE : desarmer un bouton n est pas une serrure", () => {
+    // 16.10.2026 — la fenetre de 200 caracteres tenait encore, mais elle tenait
+    // par chance : le `title=` l'a fait fremir. On borne par la LIGNE et on
+    // mesure l'ORDRE, qui est le fait : le bouton est desarme, ET le geste
+    // refuse quand meme s'il part (clavier, souris relachee ailleurs, re-rendu).
     const i=APP.indexOf('disabled={!(r.von&&r.bis)}');
     expect(i).toBeGreaterThan(-1);
-    expect(APP.slice(i,i+200)).toContain("if(!(r.von&&r.bis))return;");
+    const l=APP.slice(APP.lastIndexOf("\n",i)+1,APP.indexOf("\n",i));
+    const iGarde=l.indexOf("if(!(r.von&&r.bis))return;");
+    expect(iGarde,"le geste ne rejuge plus la condition qui desarme le bouton")
+      .toBeGreaterThan(l.indexOf("disabled={!(r.von&&r.bis)}"));
   });
 
   it("le mois clos est demande avant d ecrire dans le Lohn", () => {

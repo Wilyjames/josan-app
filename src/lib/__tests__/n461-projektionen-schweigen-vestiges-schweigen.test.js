@@ -289,7 +289,21 @@ describe("n°461 ÉCRAN — le câblage est dans App.jsx, pas dans ce banc", () 
   });
 
   it("⑫ les deux projections passent leur base et leur façon de s'afficher", () => {
-    expect(APP).toMatch(/spiegelSchreiben\("state:conf",v,\{vorher:conf,anwenden:confAnwenden\}\)/);
+    // 16.10.2026 (BUGS-947 L01) — `setConf` accepte desormais une mise a jour
+    // FONCTIONNELLE : la valeur est resolue par `frischerWert` AVANT l'ecriture du
+    // miroir (sinon c'etait la FONCTION qui partait dans le magasin), et la base
+    // est la valeur FRAICHE au lieu de la fermeture du rendu. Les deux noms ont
+    // donc change. CE QUE LA NOUVELLE FORME GARDE est exactement ce que ce cas
+    // protege, en plus solide : la projection part avec SA BASE et SA FACON DE
+    // S'AFFICHER. On le derive au lieu de l'epingler.
+    const CONF = APP.slice(APP.indexOf("const setConf=("), APP.indexOf("const setWaState=("));
+    const appel = CONF.match(/spiegelSchreiben\("state:conf",(\w+),\{vorher:(\w+),anwenden:(\w+)\}\)/);
+    expect(appel, "la projection conf ne passe plus sa base et son anwenden").not.toBeNull();
+    expect(appel[3], "la facon de s'afficher n'est plus confAnwenden").toBe("confAnwenden");
+    expect(appel[1], "la valeur ecrite et la base sont devenues la meme chose").not.toBe(appel[2]);
+    expect(CONF, "la base n'est plus declaree dans ce corps-ci").toContain(`const ${appel[2]}=`);
+    expect(CONF, "la valeur ecrite ne passe plus par frischerWert")
+      .toContain(`const ${appel[1]}=frischerWert(frisch,"conf",`);
     expect(APP).toMatch(/spiegelSchreiben\("state:fuelwk",v,\{vorher:fuelwk,anwenden:setFuelwkS\}\)/);
   });
 

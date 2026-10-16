@@ -218,7 +218,17 @@ describe("n°462 · un geste, un seul écran", () => {
   it("⑪  l'envoi in-app démarre la deadline que le board lit", () => {
     // `state:wa` est la date d'envoi : sans elle, le board affiche « Plan noch
     // nicht gesendet » pour vingt-quatre hommes qui viennent de le recevoir.
-    expect(APP).toMatch(/const ws=\{\.\.\.waState\};add\.forEach\(a=>\{ws\[wKey\(week\.tag,a\.name\)\]=now;\}\);setWaState\(ws\);/);
+    // 16.10.2026 (BUGS-947 L01) — cette ecriture suit une ATTENTE (la question
+    // posee a l'homme), donc repartir du `waState` capture au rendu ECRASAIT ce
+    // qui etait arrive entre-temps. Elle est passee en mise a jour FONCTIONNELLE.
+    // CE QUE LA NOUVELLE FORME GARDE est le fait de ce cas, en plus solide :
+    // chaque homme a qui le plan part recoit SA date d'envoi, sous la clef unique
+    // `wKey`, et plus rien d'autre n'est efface au passage.
+    const envoi = APP.match(/setWaState\(p=>\{const ws=\{\.\.\.\(p\|\|\{\}\)\};([\s\S]{0,240}?)return ws;\}\);/);
+    expect(envoi, "l'envoi in-app n'ecrit plus la date d'envoi").not.toBeNull();
+    expect(envoi[1], "la date d'envoi n'est plus posee sous wKey pour chaque ajoute")
+      .toContain("add.forEach(a=>{ws[wKey(week.tag,a.name)]=now;});");
+    expect(APP, "l'ecriture repart de la valeur du rendu").not.toContain("const ws={...waState};");
   });
 
   it("⑫  le board fabrique son texte chez le même fabricant", () => {
