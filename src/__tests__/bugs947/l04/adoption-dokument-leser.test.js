@@ -110,6 +110,20 @@ describe("leser.js · le jour d'une arrivee est celui de Berlin", () => {
     expect(gruppieren([e], { nach: "tag" }).gruppen.map((x) => x.schluessel)).toEqual(["2025-03-02"]);
   });
 
+  it("S051-8 porte — une prestation qui ne porte que son `bis` garde sa date", () => {
+    // Ce banc ne mesure PAS un defaut de mon lot : il mesure que ma
+    // reecriture de `tageZwischen` n'efface pas le correctif S051-8 d'un
+    // autre lot, qui vit dans la meme fonction. Sans la ligne portee, la
+    // piece tombe dans `ohneDatum` alors qu'elle porte une date.
+    const e = { wurzel: "w9", id: "e9", leistung: { von: null, bis: "2026-10-05", tage: null } };
+    const g = gruppieren([e], { nach: "tag" });
+    expect(g.gruppen.map((x) => x.schluessel)).toEqual(["2026-10-05"]);
+    expect(g.ohneDatum).toEqual([]);
+    // Et la borne seule marche dans l'autre sens aussi, comme sur le socle.
+    const v = { wurzel: "wA", id: "eA", leistung: { von: "2026-10-05", bis: null, tage: null } };
+    expect(gruppieren([v], { nach: "tag" }).gruppen.map((x) => x.schluessel)).toEqual(["2026-10-05"]);
+  });
+
   it("une entree sans date reste sans date : rien n'est invente", () => {
     const e = { wurzel: "w8", id: "e8", eingangAm: "pas une date", leistung: null };
     const g = gruppieren([e], { nach: "tag", achse: "eingang" });

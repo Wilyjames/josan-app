@@ -104,6 +104,15 @@ function tageZwischen(von, bis) {
   // jours jusqu'au suivant.
   const a = berlinTagPlus(tagIso(von), 0) || null;
   const b = berlinTagPlus(tagIso(bis), 0) || null;
+  //  BUGS-947/S051-8 — PORTE D'UN AUTRE LOT, et porte ici parce que ma
+  //  reecriture de cette fonction l'aurait efface SANS BRUIT. Une seule borne
+  //  est un jour, laquelle que ce soit : le repli ne nommait que `von`, donc
+  //  une prestation qui ne porte que son `bis` rendait une liste vide et la
+  //  piece tombait dans « sans date » alors qu'elle en portait une. Mesure :
+  //  `gruppieren([{leistung:{bis:"2026-10-05"}}], {nach:"tag"})` rend
+  //  ["2026-10-05"] avec cette ligne, et [] sans elle. Elle ne fait rien de
+  //  neuf une fois que l'integration la porte : c'est la MEME ligne.
+  if (!a && b) return [b];
   if (!a || !b || a > b) return a && !b ? [a] : [];
   const out = [];
   // BUGS-947 (lot L04, 16.10.2026) — L'EMPRUNT DE MIDI A DISPARU. Ce `new
