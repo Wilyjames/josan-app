@@ -20,7 +20,9 @@ Aucun autre fichier touche. `src/legacy/App.jsx` ouvert en LECTURE seule.
 | | |
 |---|---|
 | Defauts du lot | **17** (C-SUR 2, MEDIUM 5, LOW 10) |
-| **CORRIGE** | **17** |
+| Defauts **routes par L16** (survivants de l'ancienne `main`) | **3** (#37, #46, X9) |
+| **Total tenu** | **20** |
+| **CORRIGE** | **20** |
 | REJETE | 0 |
 | NON FAIT | 0 |
 
@@ -34,11 +36,13 @@ changements. Chaque ligne porte son renvoi.
 
 | | |
 |---|---|
-| Bancs neufs | 11 fichiers, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **161 / 161** |
-| Les memes, jouees sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
-| `npx eslint` sur tout mon perimetre | **0** |
+| Bancs neufs | 12 fichiers, `src/__tests__/bugs947/l02/` |
+| Mesures vertes sur ma branche | **189 / 189** |
+| Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
+| Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
+| `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
 | Suite ciblee (42 fichiers qui nomment mes fichiers) | **696 / 702** sur ma branche, contre **701 / 702** sur la base — l'ecart est exactement les cinq mesures nommees ci-dessous |
+| Bancs de L16 (`l16-vivants.test.js`) joues contre ma branche | **15 / 15 verts** — voir §6 : aucun ne rougit, et c'est un fait sur `A#46` |
 
 Commande utilisee, fuseau compris (le conteneur tourne en UTC, le depot
 suppose Europe/Berlin) :
@@ -72,10 +76,12 @@ i18n.coverage.test.js > fr | en | tr | pl | ro : chaque cle d'interface possede 
 **pas** monte le plafond `GATE_SCHULD_KEYS` du banc, qui vaut zero : la dette
 se paie dans le dictionnaire, pas dans le garde.
 
-**Tranche par la coordination (recu pendant le lot) : elle prend ces cinq
-lignes a sa charge, et elle lira mes valeurs dans `src/i18n.js` pousse plutot
-que de les recopier a la main.** Ces cinq rouges sont donc **resolus par la
-coordination**, et ne sont pas un reste de L02.
+**Tranche par la coordination, puis FAIT : elle a pose les cinq lignes sur
+`bugs947/coordination`, en LISANT mes valeurs dans `src/i18n.js` par programme
+(regex sur `const S007_2_WARNUNG` et sur les cinq `Object.assign`, puis
+`JSON.parse`) — jamais recopiees a la main, ce qui etait tout le risque.** Ces
+cinq rouges disparaissent donc a la fusion : **resolus par la coordination**,
+et pas un reste de L02.
 
 La clef est la phrase allemande :
 
@@ -123,6 +129,34 @@ dans leur propre fichier, comme la maison le fait deja
 Aucun fichier de `src/legacy/` n'a ete modifie : la regle des 27 222 citations
 `App.jsx:<n>` n'est pas concernee par ce lot.
 
+### 6. Le banc `A#46` de L16 ne rougira PAS — et c'est mesure
+
+La consigne de L16 dit que ses bancs « passent parce que le defaut est encore
+la », et que le lot qui repare doit retourner ou retirer le banc concerne.
+Pour `A#46`, **c'est faux, et il n'y a rien a retourner.**
+
+Le cas ne passe pas par `tt` : il **recopie la regex en litteral**.
+
+```js
+const m = "Datei (optional) (2)".match(/^(.*?)(\s*[(（].+[)）])$/);
+expect(m[1]).toBe("Datei");
+```
+
+Un litteral ne change pas quand `src/i18n.js` change. `A#46` est donc un
+**temoin**, pas un garde : il ne pouvait pas detecter la reparation, et il ne
+l'a pas detectee.
+
+**Mesure, pas supposition :** `l16-vivants.test.js` recopie dans un worktree
+sur **ma branche reparee** rend **15 / 15 verts**, `A#46` comprise. Le fichier
+n'existe pas sur `bugs947/l02-coque` (il vit sur `bugs947/l16-ancienne-main`)
+et il n'est pas dans mon perimetre : je n'y ai pas touche. **Rien a retirer,
+rien a retourner** — mais `A#46` ne garde rien, et la coordination doit le
+savoir avant de lire son vert comme une preuve. Le garde, lui, est chez moi :
+`src/__tests__/bugs947/l02/L16-37-46-X9.test.js`, rouge sur la base.
+
+Les deux autres defauts (#37, X9) n'ont **aucun** cas dans le banc de L16 : la
+table « test vers lot » ne cite que `A#46` pour L02. Rien a retourner non plus.
+
 ### 5. Ce que je n'ai pas pu verifier
 
 Les onze defauts donnes « lecture » par l'audit vivent dans des composants
@@ -136,7 +170,7 @@ reste a mesurer au navigateur, et je ne pretends pas l'avoir fait.
 
 ---
 
-## Les 17 defauts, un par ligne
+## Les 17 defauts du lot, un par ligne
 
 | Id | Etat | Commit ou motif | Banc ajoute |
 |---|---|---|---|
@@ -160,12 +194,22 @@ reste a mesurer au navigateur, et je ne pretends pas l'avoir fait.
 
 ---
 
+## Les 3 defauts routes par L16 (survivants de l'ancienne `main`)
+
+| Id | Etat | Commit ou motif | Banc ajoute |
+|---|---|---|---|
+| **#37** (`AuthGate.jsx:516`) | CORRIGE | L'effet de chargement du profil commence par `if (!session) return;` et ne posait AUCUN `setProfile(undefined)` avant la lecture — il n'y en avait que sur les chemins d'erreur, et `zustandBeiNeuerSitzung` conserve `ok` a dessein. Entre deux sessions — un autre compte dans le meme onglet, un appareil partage qui change de main — l'app tournait avec le role, les droits ET le monde du PRECEDENT le temps d'un aller-retour serveur. Sur une application qui porte des salaires, c'est une fuite de droits. **La nuance demandee par L16 est tenue** : le renouvellement de jeton passe par le MEME evenement, toutes les heures ; remettre `undefined` a chaque fois demonterait l'app sous les doigts de quelqu'un qui saisit. On distingue donc par `user.id` — la meme personne garde son profil, une autre ne le voit jamais. Le choix documente de l'ecran (« Un profil DEJA lu, lui, reste ») n'est pas retire, et le banc le mesure. | `L16-37-46-X9.test.js` (28, partage) |
+| **#46** (`i18n.js`, le pli) | CORRIGE | La regex du pli etait PARESSEUSE (`/^(.*?)(\s*[(（].+[)）])$/`) : pour « Datei (optional) (2) », la tete valait « Datei », si bien que « Datei (optional) » — qui EST au dictionnaire — n'etait jamais essayee, et l'ecran rendait un libelle de piece jointe a moitie traduit. On essaie desormais chaque parenthese ouvrante, **de la plus a droite vers la plus a gauche** : la clef la plus longue gagne, et le dernier essai est exactement l'ancien comportement, donc rien de ce qui marchait ne se perd. **`hasOwnProperty` et non `d[x]!=null`** : cette boucle essaie beaucoup plus de clefs que l'ancienne ligne, et « constructor (2) » rendrait sinon une FONCTION a l'ecran — le banc le mesure. Repare dans `ausWoerterbuch`, donc pour `tt` **et** `ttFor` d'un coup (voir S010-6). | `L16-37-46-X9.test.js` (28, partage) |
+| **X9** (`AuthGate.jsx:770`) | CORRIGE | `signOut` nettoyait la memoire hors ligne, le monde, la Mappe et tous les `josan_drole*` — **mais jamais `josan_demo`**, que seul `setDemoMode` (`legacy/App.jsx`) ecrit et efface. Le Mitarbeiter suivant, dans le MEME onglet, arrivait en mode demonstration : il voyait des donnees d'exercice en croyant voir les siennes, et ses gestes ne partaient nulle part. Sur un appareil de chantier qui passe de main en main, c'est la journee de quelqu'un qui disparait. **`josan_tutorial` part avec** : `auftragSetzen` ecrit les deux clefs ensemble, et n'en effacer qu'une laisserait un ordre de mission orphelin, relu au prochain demarrage dans le vrai monde. `ANGEBOTEN_KEY` reste — « le Tutorial a deja ete propose » est une memoire de l'APPAREIL, pas de la session. Les deux noms sont **importes** de `lib/tutorial/welt.js`, jamais recopies. La sortie reste LOCALE (decision du 24.09) : l'acquis de `abmelden-nur-dieses-geraet` n'est pas abime. | `L16-37-46-X9.test.js` (28, partage) |
+
+---
+
 ## Fichiers touches
 
 | Fichier | Defauts |
 |---|---|
-| `src/AuthGate.jsx` | S007-1, S007-2 |
-| `src/i18n.js` | S010-5, S010-6, + les cinq traductions de S007-2 |
+| `src/AuthGate.jsx` | S007-1, S007-2, **L16 #37**, **L16 X9** |
+| `src/i18n.js` | S010-5, S010-6, **L16 #46**, + les cinq traductions de S007-2 |
 | `src/components/FrageHost.jsx` | JOSAN-V2-F22, S007-3, S008-4 |
 | `src/components/frageHostWarteschlange.js` | **neuf** — la regle de F22 |
 | `src/components/DokumentLeser.jsx` | JOSAN-V2-F23, S008-2 |

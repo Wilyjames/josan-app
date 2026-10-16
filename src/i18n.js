@@ -2879,8 +2879,30 @@ function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 function ausWoerterbuch(d,str){
   const s0=String(str);
   if(d[s0]!=null)return d[s0];
-  const m=s0.match(/^(.*?)(\s*[(（].+[)）])$/);           // "TITEL (3)" → "TITEL" übersetzen, Zusatz behalten
-  if(m&&d[m[1]]!=null)return d[m[1]]+m[2];
+  // BUGS-947 · L16 #46 — LA COUPE SE FAISAIT SUR LA PREMIERE PARENTHESE.
+  // La regex etait PARESSEUSE : `/^(.*?)(\s*[(（].+[)）])$/`. Pour
+  // « Datei (optional) (2) », `m[1]` valait donc « Datei » — et
+  // « Datei (optional) », qui EST au dictionnaire, n etait jamais essayee.
+  // L ecran rendait « fichier (optional) (2) », a moitie traduit, sur un
+  // libelle de piece jointe.
+  //
+  // On essaie desormais chaque parenthese ouvrante, de la PLUS A DROITE vers
+  // la plus a gauche : la clef la plus longue gagne, et le dernier essai est
+  // exactement l ancien comportement (la parenthese la plus a gauche), donc
+  // rien de ce qui marchait ne se perd. Le suffixe est repris du texte
+  // d origine, espaces compris : « TITEL (3) » garde son espace.
+  //
+  // `hasOwnProperty` et non `d[x]!=null` : cette boucle essaie beaucoup plus
+  // de clefs que l ancienne ligne, et « constructor » ou « toString » tombent
+  // sinon sur l heritage d Object et rendraient une fonction pour un libelle.
+  if(/[)）]\s*$/.test(s0)){
+    for(let i=s0.length-2;i>0;i--){
+      if(s0[i]!=="("&&s0[i]!=="（")continue;
+      const kopf=s0.slice(0,i).replace(/\s+$/,"");
+      if(!kopf)continue;
+      if(Object.prototype.hasOwnProperty.call(d,kopf)&&d[kopf]!=null)return d[kopf]+s0.slice(kopf.length);
+    }
+  }
   // 03.09.2026 (17 h 30) — le pli apprend « : ». Mesure des axes (R06, R05) :
   // « Unbekannte Rolle: controlling » sortait en allemand alors que
   // « Unbekannte Rolle » est au dictionnaire — la valeur suit le deux-points.
