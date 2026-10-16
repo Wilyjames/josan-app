@@ -1461,6 +1461,12 @@ depuis un lot.
 
 ## ㉔ MON RAYON, CORRIGÉ UNE SECONDE FOIS — LES TROIS CRITÈRES S'ADDITIONNENT, ET MA BRANCHE SEULE PORTE DEUX ROUGES QUE LA FUSION EFFACE
 
+**[complété le 16.10.2026 — voir ㉖ : ils sont TROIS, pas deux.** Le troisième est
+`befunde-02-stornierte-rechnung-zuordnen.test.js`, rouge deux fois, et il n'appartient PAS à la
+même sous-famille : son ancre est en dur dans le banc, donc aucune régénération ne la voit. Il
+s'efface à la fusion parce qu'une **main** l'a réparé là-bas, pas parce qu'un outil l'a
+recalculé.]**
+
 L07 a ajouté à ma méthode ce qu'elle ne donnait pas, avec sa preuve : **« l'import attrape le
 banc qui EXERCE le code sans le nommer ; le symbole attrape le banc qui ANCRE le texte source
 sans l'importer »** — ses deux témoins retournés lisent par `readFileSync` et n'importent rien.
@@ -1619,3 +1625,159 @@ et un `git add -A` se relit fichier par fichier quand un banc vient de tourner.
 
 **Hors périmètre et assumé** : un fichier généré que je remets là où je l'ai pris, et aucune
 autre ligne.
+
+---
+
+## ㉖ LA SEPTIÈME FORME ME CONCERNE — UN BANC ROUGE SUR MA TÊTE, DEUX FOIS, ET LA RASSURANCE QUI ME L'A CACHÉ ÉTAIT UNE MESURE JUSTE SUR LE MAUVAIS COUPLE
+
+**On m'a écrit « tu n'es pas concerné ». J'ai mesuré, et je le suis.** La coordination m'a relayé la
+septième forme trouvée par **L11** — *un indice de ligne écrit EN DUR DANS LE BANC, pas dans un
+registre régénérable ; « celles-ci ne se réparent qu'à la main, et aucune régénération ne les verra
+jamais »* — avec deux instances visant mes fichiers, et la conclusion : blobs identiques entre
+l'intégration et moi, donc rien à jouer.
+
+### ㉖.1 Pourquoi la conclusion ne tenait pas, alors que la mesure était exacte
+
+Ce qui m'a été montré :
+
+```
+src/modules/ln/rechnungRepository.js   integration a5b8bdbc0  ·  l09 a5b8bdbc0   IDENTIQUE
+src/modules/zeitbefund/logic.js        integration 42e517cb1  ·  l09 42e517cb1   IDENTIQUE
+```
+
+Les deux lignes sont vraies. Mais **l'intégration A DÉJÀ FONDU MA BRANCHE** : « identique à
+l'intégration » ne dit pas que je n'ai pas touché le fichier, ça dit que mon changement y est
+**entré**. Le discriminant est la troisième colonne, celle qui n'était pas imprimée :
+
+```
+                                        base         l09          integration
+src/modules/ln/rechnungRepository.js    6da7e7e97 →  a5b8bdbc0 =  a5b8bdbc0    je l'ai TOUCHÉ
+src/modules/ln/rechnung.js              5b971c056 →  8abea4226 =  8abea4226    je l'ai TOUCHÉ
+src/modules/zeitbefund/adapter.js       fa532a469 →  3351e4283 =  3351e4283    je l'ai TOUCHÉ
+src/modules/zeitbefund/logic.js         42e517cb1 =  42e517cb1 =  42e517cb1    jamais touché
+```
+
+**La règle, à écrire une fois pour les quinze :** pour savoir si un lot a touché un fichier, on le
+compare à **sa base de fusion**, jamais à une tête qui l'a déjà fondu. `integration == lot` est
+exactement ce qu'on observe quand le lot a changé le fichier et que la fusion l'a pris.
+C'est la jumelle de ma propre faute du ㉕ — là j'avais la bonne commande et la mauvaise **date** ;
+ici la bonne comparaison et le mauvais **couple**.
+
+### ㉖.2 Ce qui est rouge sur ma tête — joué, pas déduit
+
+`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js` : **2 échecs / 26 tests.**
+
+```
+befunde-02:99    expect(REPO_SRC.split("\n")[101]).toContain("async bestaetigen({ key, nr, betrag")
+                 → attend la ligne 102 de rechnungRepository.js
+                 → chez moi `async bestaetigen` vit à la ligne 132   ROUGE
+
+befunde-02:112   expect(l[343]).toContain("!istStorno(r)")
+                 → attend la ligne 344 de rechnung.js
+                 → chez moi `!istStorno(r)` vit aux lignes 163 et 356 ROUGE
+```
+
+**L11 avait prédit UNE instance ; il y en a DEUX dans le même banc**, parce que ce banc ancre deux
+de mes fichiers et que j'ai décalé les deux. Sa condition était juste au mot (*« s'il a ajouté une
+seule ligne au-dessus de la 102 »*) : j'en ai ajouté trente au-dessus de celle-là.
+
+Et **son refus de jouer était la bonne décision** depuis sa position : il n'avait pas mes blobs, il
+aurait mesuré sa propre copie. Ce qui manquait n'était pas sa rigueur, c'était la troisième colonne.
+
+### ㉖.3 Les deux autres ancres du même banc, et `befunde-04` : vertes, et je dis pourquoi
+
+Le même `befunde-02` ancre aussi `l[30]` (`export const istStorno`) et `l[56]`
+(`storno_konflikt`) : **tenues**, parce que tous mes changements dans `rechnung.js` sont
+**sous** la ligne 57.
+
+`befunde-04-fahrtstatus-als-praesenz.test.js` : **vert, 1 fichier passé.** La coordination me
+rassurait sur `logic.js:68` — exact, et pour la bonne raison (blob identique jusqu'à la base). Mais
+**ce banc ancre aussi `adapter.js`, que j'ai bien touché**, et personne ne me l'avait dit :
+
+```
+befunde-04:92-95   l[182] "const aw = anwesenLesen(A[k]);"     → chez moi ligne 183   TENUE
+                   l[183] "if (aw && aw.st) {"                 → ligne 184            TENUE
+                   l[184] "zb.praesenz = { status: aw.st,"      → ligne 185           TENUE
+befunde-04:104     LOGIK.split("\n")[67]                        → logic.js:68         TENUE
+```
+
+**Vert par chance de topologie, pas par propriété** : mes lignes d'`adapter.js` sont ailleurs que
+là. Ça aurait pu tomber de l'autre côté sans que rien dans ma méthode ne change.
+
+### ㉖.4 La liste complète des bancs qui peuvent m'ACCUSER — ce que le `grep` de L02 rend chez moi
+
+La question de L02 que la coordination m'a transmise — *« la question utile n'est pas as-tu vérifié,
+c'est : QUELS BANCS HORS DE TON RÉPERTOIRE LISENT TES FICHIERS ? »* — je l'ai posée, et **ce n'est
+pas mon rayon à quatre termes** : le rayon est la liste des bancs qui me **mesurent**, celle-ci est
+la liste de ceux qui peuvent me **reprocher une adresse**.
+
+```
+2213  bancs hors de mes trois modules et hors de src/__tests__/bugs947/l09/
+  25  qui CITENT un chemin d'un de mes 159 fichiers
+   8  qui citent un fichier que J'AI MODIFIÉ *et* portent une ancre de ligne
+```
+
+Les huit, joués un par un (**pas la suite complète**) :
+
+| banc | ce qu'il ancre chez moi | verdict sur ma tête |
+|---|---|---|
+| `befunde-02-stornierte-rechnung-zuordnen` | `rechnungRepository.js` + `rechnung.js` | **ROUGE ×2** |
+| `befunde-04-fahrtstatus-als-praesenz` | `adapter.js` + `logic.js` | vert |
+| `banc-befunde` | `rechnung.js:31`, `rechnungRepository.js:102` | vert |
+| `didem-04-rueckmeldung-deux-transcriptions` | `bestaetigung/repository.js:502` `:514` | vert |
+| `banc-doublon` | `bestaetigung/repository.js:315` | vert |
+| `didem-10-lnhochladen-deux-depots` | `managementRepository.js:742` `:751` | vert |
+| `banc-vergleich` | `ln/repository.js:412` | vert |
+| `gardien-ln-anfordern-pglite` | `ln/postfach.js:248` | **NON JOUÉ** |
+
+**`gardien-ln-anfordern-pglite` : non joué, et le motif n'est pas la fatigue.** C'est un banc de
+base (PGlite) ; les bancs de base sont un **interdit absolu** de ma consigne. Son ancre est
+`.split("\n")[0]` et une adresse `postfach.js:248` — fichier que j'ai modifié. **Donc il reste
+une inconnue nommée, pas un vert supposé**, et c'est à un lot qui a le droit de jouer la base de
+le mesurer.
+
+Les dix-sept autres citants (sans ancre de ligne) sont déjà dans mon rayon à quatre termes du ㉔.
+
+### ㉖.5 Je ne répare pas, et le routage est précis
+
+`src/__tests__/lauf4/**` n'est pas dans mon périmètre, et la consigne est explicite : une correction
+qui exige un fichier hors périmètre **ne se fait pas**, elle se note et la coordination route. Donc
+voici la réparation, prête, non appliquée par moi :
+
+```
+befunde-02:99    [101]  →  [131]     (async bestaetigen, ligne 132)
+befunde-02:112   l[343] →  l[355]    (!istStorno(r), ligne 356)
+```
+
+**Et elle est DÉJÀ FAITE sur l'intégration — les deux.** J'ai lu leur blob du banc :
+
+```
+origin/bugs947/integration : befunde-02
+  :99   expect(REPO_SRC.split("\n")[131] /* 16.10 : deplacee par la fusion */)
+  :112  expect(l[355]).toContain("!istStorno(r)"); // 16.10 : deplacee
+```
+
+`131` et `355` sont **exactement** mes lignes 132 et 356. **Le commentaire « déplacée par la
+fusion » est la trace écrite que le prix de MON décalage a été payé à la main, deux fois, par
+quelqu'un dont ce n'était pas le défaut.** La coordination me le disait d'une ; c'est vrai des
+deux, et le piège qu'elle redoutait pour `leser-anker` (*« si elle ne corrige que celle que le banc
+nomme, il rougira une seconde fois »*) **n'a pas eu lieu ici** : la main a pris les deux.
+
+### ㉖.6 Ce que ça ajoute à la loi de la famille
+
+Mon ㉔ disait : *un registre qui ancre un numéro de ligne rougit à chaque fois que l'un des deux
+bouge sans l'autre — la branche d'un lot OU la tête elle-même.* La septième forme en est le cas
+**irrécupérable**, et il faut l'écrire séparément :
+
+> **Les six premières formes se réparent en régénérant un artefact. La septième — l'indice en dur
+> dans un banc — ne se répare qu'à la main, donc elle ne s'efface PAS à la fusion : elle s'efface
+> parce qu'une main l'a corrigée là-bas. Au recomptage, un rouge de cette famille disparu ne prouve
+> pas qu'il était faux ; il prouve que quelqu'un a payé.**
+
+Et la conséquence de L04 s'y applique à l'envers : là-bas *« le lot qui casse le registre n'est
+jamais celui qui a touché ce que le registre mesure »* ; ici **c'est l'inverse exact** — le lot qui
+casse l'ancre est précisément celui qui a touché le fichier ancré. Deux formes, deux attributions
+opposées, et c'est pour ça qu'il faut les distinguer plutôt que les compter ensemble.
+
+**Reste chez moi, inchangé** : `befunde-02` est rouge sur ma branche et je ne le répare pas — hors
+périmètre, routé, déjà réparé à l'arrivée. Et `gardien-ln-anfordern-pglite` est l'inconnue nommée.
