@@ -853,6 +853,20 @@ verifie que l'inconnu **voyage jusqu'au menu** au lieu de s'arreter a la ligne.
 non faite est rendue comme un NOMBRE : expected '0' not to match /^\d+$/ ». **L'ancienne
 ancre ne pouvait pas rougir la ; la nouvelle y rougit.**
 
+### LA RE-PASSE, APRES LES DEUX CORRECTIFS : **343 / 343 fichiers, 4930 / 4930 cas, ZERO ROUGE**
+
+Je m'etais interdit d'ecrire « tout vert » avant d'avoir la mesure. **Elle est tombee :**
+
+    npx vitest run <les 343 lecteurs de legacy/App.jsx> --maxWorkers=2
+      Test Files  343 passed (343)
+      Tests      4930 passed (4930)
+
+**C'est le premier chiffre de mon lot qui couvre tout ce qui lit mon fichier.** Les trois
+mesures que j'avais donnees avant lui — 49 fichiers / 400 cas du lot, 53 de la famille
+`b3`, 264 fichiers / 3817 cas de « la passe large » — restent vraies **pour ce qu'elles
+mesuraient**, et aucune ne repondait a la question « mes 320 lignes ont-elles casse
+quelque chose ». **Celle-ci y repond.**
+
 ### Ce que cette passe change dans ma facon de rendre
 
 Le rayon d'un lot **se derive de ce qui lit son code**, jamais du voisinage de ses
