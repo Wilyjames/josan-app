@@ -2190,7 +2190,7 @@ const S007_2_WARNUNG = "Passwort gesetzt. Die Abmeldung auf anderen Geräten lie
 //  de dette de l ecran d accueil (`GATE_SCHULD_KEYS`) vaut zero et NE DOIT
 //  PAS remonter : la dette se paie dans le dictionnaire, pas dans le garde.
 // ============================================================
-Object.assign(I18N.fr,{[S007_2_WARNUNG]:"Mot de passe enregistré. La déconnexion sur les autres appareils n’a pas pu être confirmée : une session ouverte avec l’ancien mot de passe peut y subsister."});
+Object.assign(I18N.fr,{[S007_2_WARNUNG]:"Mot de passe enregistré. La déconnexion sur les autres appareils n'a pas pu être confirmée : une session ouverte avec l'ancien mot de passe peut y subsister."});
 Object.assign(I18N.en,{[S007_2_WARNUNG]:"Password set. Signing out on other devices could not be confirmed: a session opened with the old password may still be open there."});
 Object.assign(I18N.tr,{[S007_2_WARNUNG]:"Şifre kaydedildi. Diğer cihazlarda oturum kapatma doğrulanamadı: eski şifreyle açılmış bir oturum orada hâlâ açık olabilir."});
 Object.assign(I18N.pl,{[S007_2_WARNUNG]:"Hasło zostało ustawione. Nie udało się potwierdzić wylogowania na innych urządzeniach: sesja otwarta starym hasłem może tam nadal działać."});
@@ -2843,17 +2843,17 @@ const L01_KEINE_IST = "Keine Ist-Zeiten erfasst \u2014 es gibt nichts zu best\u0
 Object.assign(I18N.fr,{
   [L01_DEMO_FRAGE]:"Charger la d\u00e9mo \u2014 remplacer la planification existante ?",
   [L01_DEMO_ALLES]:"La d\u00e9mo remplace TOUTES les semaines et les donn\u00e9es de base de ce client.",
-  [L01_DEMO_FELDER]:"Demandes, messages, heures r\u00e9elles, salaire, tableau d\u2019affichage, registre des factures et finances seront \u00e9cras\u00e9s par les donn\u00e9es de d\u00e9mo.",
+  [L01_DEMO_FELDER]:"Demandes, messages, heures r\u00e9elles, salaire, tableau d'affichage, registre des factures et finances seront \u00e9cras\u00e9s par les donn\u00e9es de d\u00e9mo.",
   [L01_DEMO_OK]:"OK, charger la d\u00e9mo",
   [L01_PLAN_GEAENDERT]:"La planification a chang\u00e9 \u2014 veuillez r\u00e9essayer.",
   [L01_ZU_ALT]:"Plus de 30 minutes \u2014 ce message ne peut plus \u00eatre modifi\u00e9. Ton texte reste en place.",
-  [L01_NAME_GETEILT]:"Nom modifi\u00e9. Les confirmations et le relev\u00e9 d\u2019heures ne suivent PAS : ce nom est port\u00e9 par plusieurs personnes \u2014 merci de passer par la coordination.",
+  [L01_NAME_GETEILT]:"Nom modifi\u00e9. Les confirmations et le relev\u00e9 d'heures ne suivent PAS : ce nom est port\u00e9 par plusieurs personnes \u2014 merci de passer par la coordination.",
   [L01_NAME_MITGEFUEHRT]:"Nom modifi\u00e9 \u2014 la planification et les entr\u00e9es ont \u00e9t\u00e9 report\u00e9es",
   [L01_BIS_VOR_VON]:"La date \u00ab\u00a0Au\u00a0\u00bb est ant\u00e9rieure \u00e0 la date \u00ab\u00a0Du\u00a0\u00bb.",
   [L01_KEIN_STAMM_LOHN]:"Aucune fiche dans les donn\u00e9es de base \u2014 salaire non lib\u00e9rable",
   [L01_KEIN_STAMM_URLAUB]:"Employ\u00e9 absent des donn\u00e9es de base \u2014 cong\u00e9 non comptabilis\u00e9",
   [L01_VERDIENST]:"Gains = heures nettes \u00d7 salaire horaire par fonction (donn\u00e9es de base) + majorations. Estimation brute sans d\u00e9ductions.",
-  [L01_KEINE_IST]:"Aucune heure r\u00e9elle saisie \u2014 il n\u2019y a rien \u00e0 confirmer."
+  [L01_KEINE_IST]:"Aucune heure r\u00e9elle saisie \u2014 il n'y a rien \u00e0 confirmer."
 });
 Object.assign(I18N.en,{
   [L01_DEMO_FRAGE]:"Load demo \u2014 replace existing planning?",

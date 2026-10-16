@@ -460,6 +460,75 @@ reecrit volontairement et qui avait signale cette entree lui-meme.** Une
 correction de ma main sur son fichier, ou sur un banc de `src/lib/`, serait un
 conflit de fusion pose a sa place.
 
+### 14. LA TREIZIEME CLEF EST POSEE DANS `i18n.auto.js` — AVEC D'AUTRES VALEURS QUE LES MIENNES
+
+**Mesure sur `origin/bugs947/integration` = `f7d435573`** (urgence invitation du
+16.10, ordre direct, production bloquee). Cette tete pose la clef
+`Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.` dans
+`src/i18n.auto.js`, en cinq langues, et `i18n.coverage` passe. **La clef est
+donc couverte.** Mais les valeurs ne sont pas celles que j'avais traduites,
+et comme `nachtraege()` tourne APRES la fusion du tableau auto, **c'est la
+mienne que l'ecran rend** — la leur est posee, couverte, et jamais lue.
+
+Mesure faite dans un arbre detache sur `f7d435573`, mon `src/i18n.js` pose
+par-dessus, `uebersetzungenEinmischen(auto)` appele comme la maison le fait :
+
+| Langue | Avant mon alignement | Apres | Ce qui reste |
+|---|---|---|---|
+| fr | **differentes** (apostrophe) | **identiques** | — |
+| en | identiques | identiques | — |
+| tr | **differentes** | **differentes** | `Gerçekleşen saat girilmedi` (moi) / `Kayıtlı gerçek saat yok` (elles) |
+| pl | **differentes** | **differentes** | `Nie wprowadzono godzin rzeczywistych … nie ma czego potwierdzać` / `Brak zarejestrowanych … nie ma nic do potwierdzenia` |
+| ro | **differentes** | **differentes** | `nu există nimic de confirmat` / `nu este nimic de confirmat` |
+
+**Trois valeurs sur cinq restent deux phrases pour un seul fait**, et aucun
+banc de la maison ne les compare : `i18n.coverage` mesure la PRESENCE de la
+clef, pas l'accord des deux sources. **Ce n'est pas a moi de trancher quelle
+traduction survit** — c'est une decision de langue, comme les trois de la
+section I. Ce qui est a moi, c'est de dire qu'il y en a deux et que c'est la
+mienne qui gagne en silence. La sortie propre est l'une des deux :
+
+1. **La fenetre garde les siennes** → mes cinq lignes de la clef `KEINE_IST`
+   sortent de `nachtraege()` a la fusion (une ligne par langue, bloc
+   `BUGS-947 · L02 · … ROUTES PAR LE LOT L01`, constante `L01_KEINE_IST`), et
+   il ne reste qu'une source.
+2. **La fenetre garde les miennes** → elles remplacent les cinq valeurs du
+   tableau auto, par programme et non a la main (§7 donne le bloc JSON).
+
+Tant que ni l'une ni l'autre n'est faite, **rien ne casse et personne ne voit
+d'allemand** : la mienne est rendue dans les cinq langues. C'est une dette de
+clarte, pas un defaut d'ecran.
+
+#### Et une faute a moi, trouvee par la meme mesure : l'apostrophe
+
+En comparant les deux valeurs francaises, la seule difference etait
+l'apostrophe : `n’y` (courbe, U+2019) chez moi, `n'y` (droite) chez elles.
+Mesure de la convention de la maison, sur les 13 105 valeurs de
+`src/i18n.auto.js` :
+
+| Langue | Apostrophe DROITE | COURBE |
+|---|---|---|
+| fr | **2 898 valeurs** | 85 |
+| en | 304 | 5 |
+| tr | 250 | 3 |
+| pl | 3 | 0 |
+| ro | 1 | 0 |
+
+**La maison ecrit l'apostrophe droite, et c'est moi l'exception** : quatre de
+mes valeurs portaient la courbe (S007-2 en francais, et trois du bloc de L01).
+Elles sont alignees. Le francais de la treizieme clef devient **identique** a
+celui du tableau auto, ce qui fait tomber une divergence sur quatre sans
+qu'aucune decision de langue soit prise.
+
+La convention est **dominante, pas absolue** — 85 valeurs francaises de la
+maison portent la courbe. Je n'y touche pas : elles ne sont pas dans mon
+fichier, et une regle a 97 % n'autorise pas une passe automatique sur les 3 %
+restants. C'est la meme retenue que pour les trois defauts de sens de la
+section I : **une convention mesuree me dit ou me ranger, elle ne me donne pas
+le droit de ranger les autres.**
+
+---
+
 ### 10. `src/i18n.auto.js` — verification apres QUATRE poses : aucune perte
 
 La fenetre m'a demande si l'une de mes clefs avait pu etre **ecrasee** dans le
