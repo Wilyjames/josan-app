@@ -1262,3 +1262,67 @@ manque `v10.be-semoire` et `lauf500.familie06`.**
 imputable** — un seul rouge rencontre en chemin, `agenten-bauB` C6, mesure
 rouge sur la base et deja vert dans l arbre fondu, qui lit le fichier exclusif
 du lot L01 sur un sujet du lot L06.
+
+## MON DISCRIMINANT ETAIT INCOMPLET — ET LE TROU DE L INSTRUMENT N EST PAS CELUI QU ON M A RELAYE
+
+**① MON DISCRIMINANT EXEMPTAIT TROIS PORTES DE TROP.** Le lot L15 l a
+IMPLEMENTE plutot que lu, et c est ainsi qu il a trouve la faute : pose tel quel
+— « suppression dure contre transition de statut » — il attrape **neuf** portes
+tree-wide, dont trois qui ne doivent pas etre exemptees
+(`zeitbefundRepository.istSetzen`, `qualifizieren`,
+`qualifizierungZuruecknehmen`). Leur garde est `if (!id) throw`, qui valide un
+**parametre d entree** et ne dit rien du premier clic ; et leur « retrait » est
+un `if (wert == null) delete neu[cle]; else neu[cle] = …` — un effacement
+**conditionnel** dans un setter, pas une suppression. Les deux conditions qui
+manquaient a ma formule sont les siennes :
+
+> **(a)** la garde doit interroger **la piece liee par le `find`** (`alt`, `fz`,
+> `f`, `p`), **jamais un parametre d entree** ; **(b)** le retrait doit etre
+> **inconditionnel dans ce chemin** — pas un `delete` sous condition.
+
+Avec (a)+(b) l exemption tombe a six, **et mes deux vrais y survivent**, ce qui
+est le seul test qui compte : perdre les faux sans perdre les vrais. Verifie de
+mon cote sur les deux : `fahrzeugAnfrageErledigen` lie `alt` par un `find` — (a)
+tient — mais son ecriture fait `.map((a) => a.id === id ? neu : a)`, elle ne
+retire rien, donc (b) tombe et la porte reste rouge. `geklaert` : meme forme.
+
+**Et mon « quatre faux sur six » etait le taux de MON module, pas celui de la
+regle.** Mesure tree-wide de L15 : sur les 672 portes, **32** rouges a garde
+d absence seule, dont **9** candidats a l exemption et **23** qui restent
+rouges. Sa regle est donc juste **26 fois sur 32**. Je l avais dite « au taux de
+faux non marginal » sur un echantillon de six portes toutes a moi, dont quatre
+sont des suppressions parce que `fuhrpark` est un module qui supprime beaucoup.
+**Un taux mesure sur son propre rayon n est pas un taux.**
+
+**② LE TROU DE L INSTRUMENT, MESURE — ET CE N EST PAS UNE REGRESSION QUI PASSE
+MUETTE.** On m a relaye que le filtre `verlusteVon` laissait passer muet un
+`ohne → rot`, et que mes cinq cellules en etaient cinq instances. **J ai lu la
+fonction avant de le reprendre, et la formulation est a corriger** —
+`src/__tests__/gate-sweep.test.js:108` dans l arbre fondu :
+
+```js
+if (avant !== "gruen" || apres === "gruen") continue;
+```
+
+Elle attrape `gruen → rot` et `gruen → ohne`. Elle ne voit pas `ohne → rot`.
+**Mais son nom, son commentaire et sa clause disent qu elle mesure les PERTES
+depuis le vert, et elle le fait correctement.** Appeler mes cinq cellules des
+regressions serait faux : ce ne sont pas des pertes, ce sont des **empilements
+pre-existants que l instrument vient de voir**. Le durcissement n a rien casse,
+il a commence a juger.
+
+**Le vrai manque est l absence d un PENDANT.** Mesure : dans
+`gate-sweep.test.js` de `bb0d0ef3e`, `VERLUSTE` est la seule liste de ce genre
+(l.131), la seule clause qui la consomme exige `toEqual([])` (l.563) et la seule
+clef publiee est `verlusteDieserMessung` (l.576). **Aucune liste, aucune clause,
+aucune clef ne rapporte un `ohne → rot`.** Donc un durcissement ajoute des
+rouges que personne ne lit : je n ai trouve mes cinq et mes six qu en diffant
+deux passes a la main.
+
+**Et le remede n est pas d elargir `verlusteVon`** — cela etiquetterait des
+decouvertes en pertes, et la clause `toEqual([])` ferait alors ECHOUER un
+durcissement juste. C est une seconde liste qu il faut, « nouveaux verdicts »,
+**rapportee et non fatale** : un `ohne → rot` est une TROUVAILLE, pas une
+regression, et il ne doit jamais bloquer le resserrement qui l a produite.
+C est la difference entre « l instrument a cesse de juger » et « l instrument a
+commence a juger » — les deux sont des nouvelles, une seule est une mauvaise.
