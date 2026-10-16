@@ -1085,3 +1085,47 @@ personne n ait a se demander, s il ressort d un balayage, s il vient de L07.
 n avais pas mesuree.** Et la lecon, qui vaut au-dela de ce lot : le rayon de
 consequences ne se deduit pas du perimetre d ecriture, il se CALCULE — on part
 des symboles qu on a touches, pas des dossiers qu on s est vu attribuer.
+
+## LA REPRISE A EU LIEU — LES DEUX ROUGES SONT FERMES DANS L ARBRE FONDU
+
+La section precedente demandait une troisieme reprise de `bugs947/l07-fahrzeuge`.
+**Elle a eu lieu.** `origin/bugs947/integration` est passee de `0531d6c8f` a
+**`bb0d0ef3e`**, et cette fois elle porte mes deux retournements :
+
+```
+d4c6383e0  DANS      3d3a169a6  DANS      3cb1c79fe  DANS
+```
+
+Les blobs le confirment sans passer par l historique : `761ca11a7` et
+`f78d2b239` dans `integration` sont **exactement** ceux de ma tete. Et les deux
+bancs, joues sur `bb0d0ef3e` dans un worktree detache, `TZ=Europe/Berlin` :
+
+```
+lauf500.familie06.test.js  35 / 35  vert     (34 / 35 sur 0531d6c8f)
+v10.be-semoire.test.js     81 / 81  vert     (80 / 81 sur 0531d6c8f)
+```
+
+**Les deux rouges que j avais fermes sur ma branche sont donc fermes dans
+l arbre fondu, mesure et non deduit.** Il reste hors de `integration` le seul
+commit `f76d23b5b`, qui est **ce rapport** et rien d autre — aucun fichier de
+`src`.
+
+**UNE PRECISION DE LECTURE QUI COMPTE, PARCE QU ELLE A FAILLI NOUS DIVISER.**
+La coordination mesure en UTC, ce rapport mesure en heure locale, et nos deux
+chiffres pour la coupure — son « 09:23 » et mon « 11h23 » — **sont le meme
+instant**. Verifie a la source : l horodatage brut de `0531d6c8f` est
+`1792142626 +0200`, et dans ce conteneur `TZ` vaut `Europe/Berlin`, donc
+`git log --date=format-local` y rend **Berlin**, pas UTC.
+
+| Lecture | Tete `0531d6c8f` |
+|---|---|
+| brut | `1792142626 +0200` |
+| `TZ=UTC` | 09:23 |
+| `TZ=Europe/Berlin` | 11:23 |
+| `format-local` sans `TZ`, dans ce conteneur | **11:23** |
+
+**Toutes les heures de ce rapport sont donc des heures de Berlin, et il ne faut
+pas les decaler de deux heures pour les comparer a une mesure UTC.** C est la
+meme discipline que l etalon n°252, appliquee a nos propres instruments : une
+heure sans son fuseau n est pas une mesure, exactement comme un numero de ligne
+non rejoue n en est pas une.
