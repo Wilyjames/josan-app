@@ -69,7 +69,7 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | `24043c70c` | kraftstoff : les ecrans cessent de mentir, le mois cesse de dependre du poste |
 | `0f6f5dafb` | les 34 rouges de la base sous un autre fuseau |
 | `ea70ccdd6` | le rapport |
-| *(ce paquet)* | le relais du droit : quatre serrures posees mais non nourries |
+| `8363986b6` | le relais du droit : quatre serrures posees mais non nourries |
 
 ## Un defaut par ligne
 
