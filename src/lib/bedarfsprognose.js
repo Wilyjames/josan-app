@@ -158,6 +158,31 @@ function verfAmTag(verf, maId, iso) {
   return text(je[iso]);
 }
 
+// ------------------------------------------------------------
+//  S044-1 / S044-6 — LA SEMAINE 1 PASSAIT DEVANT LA SEMAINE 52.
+//
+//  `planLesen` rangeait ses semaines sous le NUMERO de KW seul, et la boucle
+//  les triait par `a.kw - b.kw`. Deux consequences, toutes deux silencieuses :
+//  une prevision a cheval sur le Nouvel An affichait KW 1 et KW 2 de 2027
+//  AVANT la KW 52 de 2026 ; et une fenetre de plus de cinquante-deux semaines
+//  FUSIONNAIT deux annees dans la meme ligne — le besoin doublait sans qu'une
+//  seule ligne le dise.
+//
+//  La clef est donc l'annee ISO et la semaine ISO ensemble. L'annee ISO n'est
+//  pas `getFullYear()` : c'est l'annee du JEUDI de la semaine, la seule qui
+//  s'accorde avec `isoWeek` (meme regle que `lib/dokument/suche.js`). Le champ
+//  `kw` rendu a l'ecran ne change pas : il porte toujours le numero nu.
+// ------------------------------------------------------------
+/** L'annee ISO d'un jour : celle de son jeudi. */
+function isoJahr(d) {
+  const t = new Date(d);
+  t.setHours(0, 0, 0, 0);
+  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+  return t.getFullYear();
+}
+/** `2026-52` — l'ordre lexicographique y est l'ordre du calendrier. */
+const kwSchluessel = (d) => `${isoJahr(d)}-${String(isoWeek(d)).padStart(2, "0")}`;
+
 /** Les jours d'une KW qui tombent dans la fenêtre, et le besoin du plan. */
 function planLesen(weeks, { vonIso, bisIso }) {
   const kws = new Map();
@@ -171,8 +196,9 @@ function planLesen(weeks, { vonIso, bisIso }) {
       const code = funktionsCode(e.funktion) || clean(e.funktion);
       if (!code) continue;
       const kw = isoWeek(d);
-      let z = kws.get(kw);
-      if (!z) { z = { kw, tage: new Map(), weekTags: new Set() }; kws.set(kw, z); }
+      const schluessel = kwSchluessel(d);
+      let z = kws.get(schluessel);
+      if (!z) { z = { kw, isoJahr: isoJahr(d), schluessel, tage: new Map(), weekTags: new Set() }; kws.set(schluessel, z); }
       z.weekTags.add(text(w.tag));
       let tag = z.tage.get(iso);
       if (!tag) { tag = { iso, datum: d, bedarf: new Map(), belegt: new Map() }; z.tage.set(iso, tag); }
@@ -180,8 +206,14 @@ function planLesen(weeks, { vonIso, bisIso }) {
       // QUI est déjà sur cette fonction ce jour-là, et QUI est pris ailleurs.
       const nk = namensSchluessel(e.name);
       if (!nk) continue;
-      let b = tag.belegt.get(nk);
-      if (!b) { b = { name: clean(e.name), maId: text(e.maId), funktionen: new Set(), baustellen: new Set() }; tag.belegt.set(nk, b); }
+      // S044-7 — DEUX HOMONYMES PARTAGEAIENT UN SEUL ETAT. `belegt` etait
+      // range sous le nom normalise alors que la Schicht PORTE son `maId` :
+      // deux salaries du meme nom se lisaient comme un seul, et l'un
+      // paraissait pris la ou l'autre travaillait. L'identifiant prime, le nom
+      // reste le repli pour une Schicht qui n'en porte pas.
+      const bk = text(e.maId) ? `id:${text(e.maId)}` : `name:${nk}`;
+      let b = tag.belegt.get(bk);
+      if (!b) { b = { name: clean(e.name), maId: text(e.maId), funktionen: new Set(), baustellen: new Set() }; tag.belegt.set(bk, b); }
       b.funktionen.add(code);
       if (e.baustelle) b.baustellen.add(text(e.baustelle));
     }
@@ -261,7 +293,12 @@ export function bedarfsprognose({
 
   const von = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate());
   const bis = new Date(von);
-  bis.setDate(bis.getDate() + wochen * 7);
+  // S044-4 / S044-5 — LA FENETRE PORTAIT UN JOUR DE TROP. `bis` etait pose a
+  // `von + 7 * wochen` et la garde de `planLesen` est INCLUSIVE (`iso > bisIso`
+  // seulement exclut) : cinq semaines comptaient donc 36 jours, et parti d'un
+  // lundi le lundi suivant entrait, en fabriquant une ligne de KW d'un seul
+  // jour. Une fenetre de n semaines a 7n jours, le dernier compris.
+  bis.setDate(bis.getDate() + wochen * 7 - 1);
   const f = { vonIso: isoDay(von), bisIso: isoDay(bis) };
   const horizont = { wochen, von: f.vonIso, bis: f.bisIso };
 
@@ -299,7 +336,8 @@ export function bedarfsprognose({
   };
 
   const zeilen = [];
-  for (const z of [...kws.values()].sort((a, b) => a.kw - b.kw)) {
+  for (const z of [...kws.values()].sort((a, b) =>
+    (a.schluessel < b.schluessel ? -1 : a.schluessel > b.schluessel ? 1 : 0))) {
     const tage = [...z.tage.values()].sort((a, b) => (a.iso < b.iso ? -1 : 1));
     const letzter = tage.length ? tage[tage.length - 1].iso : f.bisIso;
     const codes = new Set();
@@ -316,7 +354,8 @@ export function bedarfsprognose({
         for (const ma of mitarbeiter) {
           const maId = text(ma.id);
           const nk = namensSchluessel(ma.name);
-          const belegt = t.belegt.get(nk) || null;
+          // S044-7 : on interroge par identifiant d'abord, par nom ensuite.
+          const belegt = (maId ? t.belegt.get(`id:${maId}`) : null) || t.belegt.get(`name:${nk}`) || null;
           const schonHier = !!belegt && belegt.funktionen.has(code);
           const merken = (karte, grund) => {
             const k = maId || `name:${nk}`;
@@ -378,6 +417,9 @@ export function bedarfsprognose({
       const defizit = Math.max(0, bedarf - kapazitaet);
       zeilen.push({
         kw: z.kw,
+        // S044-1 : l'annee ISO voyage avec le numero, pour que l'ecran puisse
+        // distinguer deux KW 52 sans recalculer la regle.
+        isoJahr: z.isoJahr,
         funktion: code,
         funktionKurz: funktionsKuerzel(code) || code,
         tage: tage.map((t) => t.iso),

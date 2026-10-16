@@ -47,7 +47,16 @@ import { tt } from "../i18n.js";
 export const anmeldeFehlerText = (error) => {
   const st = Number(error && error.status) || 0;
   const wortlaut = `${(error && error.name) || ""} ${(error && error.code) || ""} ${(error && error.message) || ""}`;
-  if (st === 0 || /Retryable|Failed to fetch|NetworkError|fetch/i.test(wortlaut))
+  // S081-3 — « PAS DE CONNEXION » REPONDAIT A TOUT CE QUI N'AVAIT PAS DE
+  // STATUT. Le `st === 0` passait AVANT les trois autres causes, et `status`
+  // manque sur beaucoup d'erreurs de `@supabase/auth-js` : une limite de
+  // frequence, un compte non active ou un service coupe s'annoncaient donc
+  // « Bitte Internet prüfen » — et la personne allait regarder son wifi
+  // pendant que la vraie cause attendait une autre conduite (patienter,
+  // ouvrir le lien d'invitation, prevenir l'exploitant). Le MOTIF se lit
+  // d'abord ; le `st === 0` nu ne tranche qu'en dernier, quand rien d'autre
+  // ne s'est reconnu.
+  if (/Retryable|Failed to fetch|NetworkError|fetch/i.test(wortlaut))
     return tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.");
   if (st === 429 || /rate limit|too many|security purposes/i.test(wortlaut))
     // 03.09.2026 — WILFRID TRANCHE (Q24) : la phrase entre dans tt(), la dette devient comptable.
@@ -66,5 +75,10 @@ export const anmeldeFehlerText = (error) => {
     // 03.09.2026 — WILFRID TRANCHE (Q24) : la phrase qui frappe les 69 d'un coup
     // est celle qu'il faut le moins laisser en allemand — elle entre dans tt().
     return tt("Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.");
+  // S081-3, suite : le repli reseau, apres les trois causes nommees. Une
+  // erreur sans aucun statut et sans aucun mot reconnaissable reste le plus
+  // souvent un reseau coupe — mais elle ne prime plus sur ce qui se nomme.
+  if (st === 0)
+    return tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.");
   return tt("E-Mail oder Passwort falsch.");
 };
