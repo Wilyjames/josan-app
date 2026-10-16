@@ -13742,12 +13742,12 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
           <div className="bub-who">{mine?(m.von||tt("Disposition")):m.name}</div>
           {editId===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
-              <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
+              <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
-              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
+              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
         <div ref={endRef}/>
       </div>
@@ -21351,7 +21351,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
   useEffect(()=>{if(seg==="dispo")endRef.current?.scrollIntoView?.({block:"end"});},[seg,msgs.length]);
   useEffect(()=>{if(seg!=="dispo"||!me||!quittiert)return;
     if(msgs.some(m=>m.maId===me.id&&m.from==="dispo"&&!m.rm))
-      setMsgs(msgs.map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
+      setMsgs(p=>(p||[]).map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
   },[seg,msgs.length,quittiert]);
   const sendDispo=()=>{if(nurLesen)return sperrHinweis();
     const t=clean(txt);if(!t||!me)return;
@@ -21388,12 +21388,12 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
           return(<div key={m.id} className={"bub"+(mine?" me":"")}>
           {edD===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={edT} onChange={e=>setEdT(e.target.value)}/>
-              <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;if(nurLesen||new Date()-new Date(m.ts)>=30*60000){setEdD(null);return;}setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
+              <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;if(nurLesen)return sperrHinweis();if(new Date()-new Date(m.ts)>=30*60000)return toast(tt("Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen."),"warn");setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
             {frisch&&edD!==m.id&&!nurLesen&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
-              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
+              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}
         <div ref={endRef}/></div>
       <div className="chat-input big">
