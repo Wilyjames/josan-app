@@ -553,25 +553,52 @@ est plus juste de toute facon.
 
 ---
 
-## 11. COORDINATION (ou LOT L15) — J'AI CASSE DEUX CELLULES DE
-## `src/__tests__/lauf4/kontrollen.test.js`, ET C'EST MECANIQUE
+## 11. COORDINATION (ou LOT L15) — J'AI CASSE CINQ CELLULES DANS QUATRE
+## FICHIERS DE `src/__tests__/lauf4/`, ET C'EST MECANIQUE
 
-Ajoute le 16.10 apres-midi. **Je le dis d'abord parce que c'est a ma charge, et
-je ne peux pas le reparer moi-meme : les deux fichiers a corriger
-(`scripts/v10/lauf4/kontrollen.mjs` et
-`docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.kontrolle.json`) n'appartiennent a
-aucun perimetre, et mon cahier m'interdit les scripts qui ecrivent.**
+Ajoute le 16.10 apres-midi, **CORRIGE le 16.10 au soir : j'avais dit DEUX, et
+c'est CINQ.** La premiere version de cette section ne mesurait qu'un fichier de
+banc (`kontrollen.test.js`) et rapportait son chiffre comme s'il couvrait le
+dossier : j'ai mesure une PARTIE et rapporte un TOUT. La mesure ci-dessous est
+celle de la suite entiere, des deux cotes.
 
-### La mesure
+**Je le dis d'abord parce que c'est a ma charge, et je ne peux pas le reparer
+moi-meme : rien de ce qu'il faut corriger (`scripts/v10/lauf4/*.mjs`,
+`docs/AUTOPILOT/VT2609/LAUF-4/**`) n'appartient a un perimetre, et mon cahier
+m'interdit les scripts qui ecrivent.**
 
-| | `kontrollen.test.js` |
+### La mesure, sur la SUITE ENTIERE et des deux cotes
+
+`npx vitest run src/__tests__/lauf4` (133 fichiers, 1513 mesures) :
+
+| arbre | rouge |
 |---|---|
-| perimetre L11 remis a `origin/bugs947/base` | **8 / 8 vert** |
-| perimetre L11 de ma branche (`9649719be`) | **6 / 8** — ① et ⑦ rouges |
+| point de fourche de ma branche (`e551f9635`) | **1** — `ecran-p5.test.js ⑤` |
+| ma tete (`0338cd725`) | **6**, dans 5 fichiers |
 
-Mesure faite en remettant mes cinq modules a la base
-(`git checkout origin/bugs947/base -- src/modules/<m>`), en jouant le banc,
-puis en restaurant (arbre identique a HEAD apres coup, verifie).
+`ecran-p5.test.js ⑤` est donc **rouge AVANT moi** : elle n'est pas de mon fait
+et je ne la route pas ici. **Les cinq autres sont les miennes**, et
+l'attribution est mecanique : l'ecart `e551f9635..HEAD` ne touche que mes cinq
+modules, mes bancs et mes deux documents (`git diff --name-only`, verifie) —
+donc tout rouge neuf vient de mes commits.
+
+Les cinq, par fichier :
+
+| fichier de banc | cellule |
+|---|---|
+| `kontrollen.test.js` | ① les fichiers de jour sont exactement ce que le generateur rend |
+| `kontrollen.test.js` | ⑦ chaque motif cite se lit a sa ligne de source |
+| `liens.test.js` | ⑦ le registre ecrit est complet, et ses lignes valent encore dans le code d'aujourd'hui |
+| `leser-anker-poser.test.js` | ⑬ l'artefact sur disque est au niveau de son generateur |
+| `leser-anker-uebertragen.test.js` | ⑦ chaque ancre construite porte son lieu ET son prefixe |
+
+**Cinq cellules, QUATRE fichiers** — `kontrollen.test.js` en porte deux. (Le
+cinquieme fichier rouge de ma tete est `ecran-p5.test.js`, celui d'avant moi.)
+
+La mesure precedente avait ete faite en remettant mes cinq modules a la base
+(`git checkout origin/bugs947/base -- src/modules/<m>`) puis en restaurant ;
+celle-ci est faite dans un `git worktree` detache sur le point de fourche, ce
+qui ne touche pas du tout a l'arbre de travail.
 
 ### ⑦ « chaque motif cite se lit a sa ligne de source »
 
@@ -662,7 +689,9 @@ les scripts qui ecrivent, et ce dossier n'est pas mon perimetre.
 
 ### ET LE POINT QUI DEPASSE MON LOT
 
-**Ces deux cellules seront rouges apres la fusion QUOI QU'IL ARRIVE.** Tout lot
+**Ces cellules seront rouges apres la fusion QUOI QU'IL ARRIVE** — celles que
+le deplacement casse, du moins ; la cinquieme est d'une autre espece, voir plus
+bas. Tout lot
 qui a ajoute une ligne au-dessus d'un motif cite par FAKTEN decale ce motif.
 Seize lots ont travaille dans `src/modules/`. Mon lot seul en deplace 34 ; je
 ne vois pas les branches des autres, mais le mecanisme est le meme chez
@@ -678,6 +707,70 @@ seize. Ordre propose :
    la ligne `n` de `origin/bugs947/base:f` et chercher cette ligne exacte dans
    `f` tel qu'il est apres la fusion. Mon script de derivation est reproductible
    en vingt lignes, et la liste de mes 34 est au-dessus, deja derivee.
+
+### LA CINQUIEME NE SE REPARE PAS PAR UNE PASSE, ET IL FAUT LE DIRE AVANT
+### D'EN LANCER UNE
+
+`leser-anker-uebertragen.test.js ⑦` est d'une autre espece que les quatre
+autres, et la difference est une difference de GESTE, pas de degre.
+
+La cellule lit `decisions[*].preuveGebaut.ort`, un `fichier:ligne` ecrit dans
+`docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json`. Six entrees en
+portent un. Sur ma tete, **une seule est rouge, et c'est la mienne** :
+
+| `preuveGebaut.ort` stocke | etat sur ma tete |
+|---|---|
+| `koordination/components/BerichtLeser.jsx:537` | **ROUGE** — l'ancre est a **583** |
+| `einsatzsteuerung/components/PlanKonflikte.jsx:161` | verte (ligne juste) |
+| `ketten/components/ErsatzVorbereiten.jsx:193` et `:145` | vertes |
+| `projekte/components/MachbarkeitPanel.jsx:425` et `:429` | vertes |
+
+Sur l'integration, la coordination rapporte que `PlanKonflikte.jsx:161` est
+perimee aussi (reellement 182, deplacee par `2ca328f93`, **absent de mon
+depot** — je ne peux donc pas le verifier, et je ne conclus pas sur l'arbre
+d'un autre lot). **Si c'est le cas, reparer la mienne seule ne ferme pas la
+cellule** : la boucle du banc n'a pas d'accumulateur, et l'ordre est celui de
+l'insertion dans la table (la mienne l.1070, celle de L10 l.1118), donc le
+message changera de NOM sans changer d'ETAT. **Les deux `ort` se re-signent
+ensemble ou pas du tout.**
+
+**ET AUCUNE PASSE NE LA REPARERA, PARCE QUE LE CHAMP N'A PAS DE PRODUCTEUR.**
+`preuveGebaut` apparait six fois dans `scripts/`, **toutes en LECTURE** :
+`leser-anker.mjs:398` (un commentaire), `:422` (un avertissement), `:425-427`
+(`preuveGebautPruefen`), `:551-552` (la branche de verification). Aucune
+affectation, nulle part. La table est **SIGNEE A LA MAIN**, pas generee.
+
+Mon premier grep (`grep -rn "ANKER-LECTEUR-KONTROLLE.json" scripts/`) revenait
+**vide**, et ce vide ne prouvait rien : le chemin est bati par gabarit
+(`leser-anker.mjs:51` → `ANKER-LECTEUR-${nom}.json`). Le temoin positif, qui
+manquait : le meme grep trouve `ANKER-LECTEUR-K7.json` cinq fois. Deux
+ecrivains atteignent donc bien le FICHIER — `leser-anker.mjs --resigner`
+(l.693) et `leser-anker-uebertragen.mjs --schreiben` (l.277) — mais aucun
+n'ecrit le CHAMP.
+
+**DONC, ET C'EST L'INTERDIT A GARDER A COTE DE CETTE LIGNE : PAS PAR UNE
+PASSE, ET SURTOUT PAS PAR `--resigner`.** `resigner`
+(`leser-anker.mjs:674-679`) ne mute pas la decision, il la **REMPLACE** par un
+objet de quatre clefs (`proposition`, `motif`, `anker`, et `vocabulaire` s'il y
+en a) : il **EFFACERAIT** `preuveGebaut`. La seule chose qui protege nos
+entrees est la l.672 (`if (!e || e.proposition !== "ancre-a-poser") continue`)
+et le fait qu'elles soient `resolu` — **par chance, pas par conception**. Qu'une
+ancre construite passe un jour par `ancre-a-poser`, et la re-signature
+automatique la rend muette sans rien rougir : le banc ne garde que les entrees
+qui PORTENT le champ, donc effacer le champ ne rougit pas, ca fait disparaitre
+la mesure.
+
+Et l'avertissement de `leser-anker.mjs:422` est ecrit **dans le fichier meme
+qui effacerait le champ** : « …porterait un `preuveGebaut` que personne ne
+rejoue pourrirait en silence… ». La maison avait prevu la POURRITURE ; elle
+n'avait pas prevu l'EFFACEMENT.
+
+**Le geste qui la ferme**, en commandes : deux substitutions a la main dans
+`ANKER-LECTEUR-KONTROLLE.json` — `BerichtLeser.jsx:537` → `:583`, et
+`PlanKonflikte.jsx:161` → sa ligne reelle apres fusion, a mesurer sur l'arbre
+fusionne et non sur le mien — puis `npx vitest run
+src/__tests__/lauf4/leser-anker-uebertragen.test.js`. Aucune passe avant,
+aucune apres.
 
 ### LE REMEDE DURABLE, qui est la vraie lecon
 
@@ -803,9 +896,36 @@ melde(zuweisungStatusNotif({ name: args.name, maId: <son maId>, woche: true,
 tous la MEME personne — celle que `name` nomme, puisque le magasin est keye par
 elle. Deux chemins, a son choix :
 
-* `args.faellige[0].maId` sur place — le garde `n > 0` au-dessus de l'appel
-  assure qu'il y en a au moins un ;
+* `(args.faellige || []).find((f) => f && f.maId)?.maId` sur place ;
 * un `maId` passe par l'ecran, si la maison prefere que la porte le recoive.
+
+**CORRECTION DU 16.10 AU SOIR, SIGNALEE PAR L09, ET ELLE AVAIT RAISON.** J'avais
+ecrit ici que « le garde `n > 0` au-dessus de l'appel assure qu'il y en a au
+moins un ». **C'est faux, et la preuve est dans mon propre code, trois lignes
+sous l'avis.** Ce que `n > 0` dit exactement : la porte KV rend
+`(faellige || []).length` (`bestaetigung/repository.js:229`) et la facade prend
+son `n` de la (l.333), donc `n > 0` assure que **`faellige` n'est pas vide** —
+et **rien de plus**. Il ne dit **pas** qu'un de ses elements porte un `maId`.
+
+Le mapper de la l.341, dans la meme fonction, le dit lui-meme :
+
+```js
+return m && f.maId ? { maId: f.maId, ziel: { ... } } : null;
+}).filter(Boolean));
+```
+
+**Si `n > 0` impliquait un `maId`, ce `f.maId &&` serait du code mort, et le
+`.filter(Boolean)` n'aurait rien a filtrer.** La maison a ecrit les deux parce
+qu'un `faellige` non vide dont aucun element ne porte de `maId` est un cas
+qu'elle tient pour possible.
+
+Donc `args.faellige[0].maId` peut rendre `undefined` (et `args.faellige[0]`
+peut lever si `faellige` est absent, que `n > 0` n'interdit pas non plus
+puisque la porte le defaute a `[]`). D'ou le `find` ci-dessus. **Ce que ca
+donne quand il n'y en a aucun : `zuweisungStatusWocheId` rend `null`, l'avis
+part sans id, et c'est EXACTEMENT le comportement d'hier** — le trou reste
+ouvert, mais rien ne casse et aucune cloche posee ne bouge. Pas de repli
+invente.
 
 Pourquoi **`woche: true`** en plus du `maId`, et pas un repli automatique sur
 l'absence de `schichtKey` : l'absence d'un champ n'est pas une affirmation. Un

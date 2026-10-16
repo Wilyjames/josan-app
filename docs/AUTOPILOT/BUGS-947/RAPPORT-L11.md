@@ -569,13 +569,53 @@ et faisait rougir `no-control-regex`. **La maison ne desactive pas une regle
 pour un banc** : l'outil lit le point de code (`codePointAt(0) > 127`) sur des
 jetons `/[\p{L}\p{N}_$]+/gu`. Plus juste, et ca se lit.
 
-### Deux cellules de `lauf4/kontrollen.test.js` que j'ai cassees
+### Cinq cellules de `src/__tests__/lauf4/` que j'ai cassees
+
+**CORRIGE LE 16.10 AU SOIR : j'avais ecrit DEUX, et c'est CINQ.** La premiere
+version de cette section ne mesurait qu'un fichier de banc
+(`kontrollen.test.js`, 8 mesures) et rapportait son chiffre comme s'il couvrait
+le dossier. **J'ai mesure une PARTIE et rapporte un TOUT** — la faute que je
+reprochais ailleurs, chez moi.
 
 A declarer, parce que c'est a ma charge et que je ne peux pas le reparer
-moi-meme. Mesure : perimetre remis a la base, `kontrollen.test.js` est **8/8
-vert** ; avec ma branche, **6/8** — ① et ⑦ rouges.
+moi-meme. Mesure refaite sur la **suite entiere** (`npx vitest run
+src/__tests__/lauf4`, 133 fichiers, 1513 mesures), des deux cotes :
 
-Les deux sont **mecaniques, et aucune n'est une regle enfreinte** : le registre
+| arbre | rouge |
+|---|---|
+| point de fourche de ma branche (`e551f9635`) | **1** — `ecran-p5.test.js ⑤` |
+| ma tete (`0338cd725`) | **6**, dans 5 fichiers |
+
+`ecran-p5.test.js ⑤` est **rouge avant moi, et au point de fourche meme** :
+elle n'est pas de mon fait et son banc n'est pas de mon perimetre, donc je ne
+la repare pas et je ne la route pas — je la SIGNALE, parce qu'une suite qui
+part deja avec un rouge fait passer pour neuf le premier rouge qu'on y ajoute.
+**Les cinq autres sont les miennes**, et
+l'attribution est mecanique : l'ecart `e551f9635..HEAD` ne touche que mes cinq
+modules, mes bancs et mes deux documents, donc tout rouge neuf vient de mes
+commits.
+
+| fichier | cellule |
+|---|---|
+| `kontrollen.test.js` | ① les fichiers de jour sont exactement ce que le generateur rend |
+| `kontrollen.test.js` | ⑦ chaque motif cite se lit a sa ligne de source |
+| `liens.test.js` | ⑦ le registre ecrit est complet, et ses lignes valent encore |
+| `leser-anker-poser.test.js` | ⑬ l'artefact sur disque est au niveau de son generateur |
+| `leser-anker-uebertragen.test.js` | ⑦ chaque ancre construite porte son lieu ET son prefixe |
+
+**Cinq cellules, QUATRE fichiers** : `kontrollen.test.js` en porte deux.
+
+**ET LA CINQUIEME NE SE REPARE PAS PAR UNE PASSE.**
+`leser-anker-uebertragen.test.js ⑦` lit `preuveGebaut.ort` dans une table
+**signee a la main**, et ce champ n'a **aucun producteur** : ses six
+occurrences dans `scripts/` sont toutes des lectures. Pire, le seul ecrivain
+qui reconstruit une decision (`leser-anker.mjs:674-679`, `resigner`) la
+remplace par un objet de quatre clefs et **effacerait le champ**. L'interdit
+va donc avec la ligne : **pas par une passe, et surtout pas par `--resigner`.**
+Le detail, les six entrees mesurees et le geste a la main : section 11 de
+`ROUTAGE-DEPUIS-L11.md`.
+
+Les quatre autres sont **mecaniques, et aucune n'est une regle enfreinte** : le registre
 FAKTEN de `scripts/v10/lauf4/kontrollen.mjs` cite ses motifs par
 `fichier:ligne`, en dur, et mes ajouts ont decale les lignes. **34 citations
 perimees sur les 82 qui visent mes cinq modules**, toutes des deplacements purs
@@ -587,8 +627,8 @@ sont en retard, et une regeneration suffit.
 
 Je ne corrige ni l'un ni l'autre : `scripts/v10/lauf4/` et
 `docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/` n'appartiennent a aucun perimetre, et
-mon cahier m'interdit les scripts qui ecrivent. **Et ces deux cellules seront
-rouges apres la fusion quoi qu'il arrive** : seize lots ont ajoute des lignes
+mon cahier m'interdit les scripts qui ecrivent. **Et celles que le deplacement
+casse seront rouges apres la fusion quoi qu'il arrive** : seize lots ont ajoute des lignes
 dans `src/modules/`. Il faut UNE passe de regeneration apres la fusion, pas
 seize. Liste des 34, ordre propose et remede durable : section 11 de
 `ROUTAGE-DEPUIS-L11.md`.
@@ -658,10 +698,20 @@ l'enonce de la clef :**
 niveau — la porte de la maison keye sa semaine par `wKey(tag, name)`. Les
 `maId` vivent dans `faellige[].maId` et designent tous la MEME personne, celle
 que `name` nomme, puisque le magasin est keye par elle. Deux chemins, a son
-choix : `args.faellige[0].maId` sur place (le garde `n > 0` assure qu'il y en a
-au moins un), ou un `maId` passe par l'ecran. Plus le drapeau `woche: true`.
-La derniere mesure du banc chiffre ce qui reste ouvert : sans `maId`, deux
-confirmations empilent encore deux lignes.
+choix : `(args.faellige || []).find((f) => f && f.maId)?.maId` sur place, ou un
+`maId` passe par l'ecran. Plus le drapeau `woche: true`. La derniere mesure du
+banc chiffre ce qui reste ouvert : sans `maId`, deux confirmations empilent
+encore deux lignes.
+
+**CORRIGE LE 16.10 AU SOIR — j'avais ecrit une phrase fausse, L09 l'a relevee.**
+Je disais « le garde `n > 0` assure qu'il y en a au moins un ». `n > 0` assure
+que **`faellige` n'est pas vide** (la porte KV rend `(faellige || []).length`,
+`repository.js:229`, et la facade prend son `n` de la, l.333) — **il n'assure
+pas qu'un element porte un `maId`**. La preuve est dans mon propre code trois
+lignes sous l'avis, l.341 : `return m && f.maId ? { ... } : null;` suivi de
+`.filter(Boolean)`. **Si `n > 0` impliquait un `maId`, ce test serait du code
+mort.** D'ou le `find` ci-dessus ; et sans aucun `maId` la clef reste `null`,
+l'avis part sans id, soit exactement le comportement d'hier.
 
 Verifie aussi : le banc du lot L09 (`src/modules/bestaetigung`, 325 mesures)
 reste **vert** — ma signature n'a rien casse chez l'appelant.
