@@ -107,10 +107,60 @@ describe("JOSAN-V2-L06 — la semaine à cheval sur deux années", () => {
     expect((await sGet(LN_DOSSIER_KEY, {}))[KEY_UEBER_JAHR].phase).toBe("entwurf");
   });
 
-  it("une semaine ordinaire est inchangée : son mois est celui du lundi", async () => {
+  it("une semaine ordinaire est inchangée — lundi et jour tombent dans le même mois", async () => {
     await schliesse("2026-09");
+    // Mardi 29.09.2026 : les deux lectures donnent 2026-09. Ce test ne prouve
+    // donc PAS le mois du lundi — il prouve seulement que rien n'a bougé pour
+    // les semaines qui ne chevauchent rien. Les quatre tests suivants, eux,
+    // tranchent entre les deux regles.
     await expect(lnDossierRepository.phaseSetzen({
       key: "28.09-04.10.26|0|1", phase: "entwurf", ...AKTEUR })).rejects.toThrow(/2026-09/);
+  });
+
+  // ------------------------------------------------------------
+  //  TRANCHE 2 — « LE MOIS DU JOUR PARTOUT », tranchée par la fenêtre de
+  //  bureau le 16.10.2026, qui défait elle-même son instruction
+  //  `JOSAN-V2-L06` : sa vraie cible était l'ANNÉE fausse, et le mois du jour
+  //  la corrige aussi.
+  //
+  //  Ce que ces quatre tests mesurent : la première lecture de L06 réparait
+  //  l'année et gardait le mois du LUNDI, tandis que `einreichen` (S161-4)
+  //  jugeait déjà le mois du JOUR. Le même Nachweis appartenait donc à deux
+  //  mois selon la porte qui le regardait. La clé est celle que la fenêtre a
+  //  nommée.
+  // ------------------------------------------------------------
+  const KEY_DONNERSTAG = "28.09-04.10.26|0|3";   // jeudi 01.10.2026
+
+  it("LE CAS DE LA TRANCHE 2 : octobre clos ferme le jeudi 01.10, dans une semaine de lundi SEPTEMBRE", async () => {
+    await schliesse("2026-10");
+    await expect(lnDossierRepository.phaseSetzen({
+      key: KEY_DONNERSTAG, phase: "entwurf", ...AKTEUR,
+    }), "la serrure jugeait 2026-09 — le mois du lundi — et laissait donc passer")
+      .rejects.toThrow(/2026-10/);
+    expect((await sGet(LN_DOSSIER_KEY, {}))[KEY_DONNERSTAG]).toBeUndefined();
+  });
+
+  it("et septembre clos NE ferme PAS ce jeudi d'octobre : le lundi ne décide plus", async () => {
+    await schliesse("2026-09");
+    await lnDossierRepository.phaseSetzen({ key: KEY_DONNERSTAG, phase: "entwurf", ...AKTEUR });
+    expect((await sGet(LN_DOSSIER_KEY, {}))[KEY_DONNERSTAG].phase).toBe("entwurf");
+  });
+
+  it("les deux portes jugent le MÊME mois pour la MÊME clé — une seule règle de calendrier", async () => {
+    await schliesse("2026-10");
+    const { lnRepository } = await import("../../../modules/ln/repository.js");
+    await expect(lnRepository.einreichen({ key: KEY_DONNERSTAG, fileId: "f-9",
+      fname: "ln.pdf", wer: "Ben", quelle: "sakra" })).rejects.toThrow(/2026-10/);
+    await expect(lnDossierRepository.phaseSetzen({
+      key: KEY_DONNERSTAG, phase: "entwurf", ...AKTEUR })).rejects.toThrow(/2026-10/);
+  });
+
+  it("l'année fausse reste réparée : le 01.01.2026 d'une semaine de lundi 2025 est en janvier 2026", async () => {
+    await schliesse("2026-01");
+    await expect(lnDossierRepository.phaseSetzen({
+      key: "29.12-04.01.26|0|3", phase: "entwurf", ...AKTEUR,
+    }), "la regex d'origine demandait 2026-12, un mois jamais clos")
+      .rejects.toThrow(/2026-01/);
   });
 
   it("une clé illisible laisse passer, comme le contrat le dit", async () => {
