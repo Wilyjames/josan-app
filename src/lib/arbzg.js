@@ -116,10 +116,21 @@ export function arbzgEinstellungen(einstellungen) {
  *
  *  Rend `{ gemessen, jeTag, ruheLuecken }` pour UNE personne d'UNE semaine.
  *  `jeTag` : minutes travaillées par jour de la semaine. `ruheLuecken` : les
- *  intervalles entre deux services consécutifs, en minutes, avec le jour du
- *  second service. `gemessen: false` quand la semaine n'a pas été lue : une
- *  personne dont on n'a pas lu les services n'est pas une personne à zéro
- *  heure.
+ *  intervalles entre deux services consécutifs, en minutes, AVEC LEURS DEUX
+ *  BORDS — `tag` le jour du service qui ARRIVE, `vonTag` le jour de celui dont
+ *  la fin OUVRE le creux (`null` quand il est dans la semaine précédente, et
+ *  `vonVorwoche` le dit alors). `gemessen: false` quand la semaine n'a pas été
+ *  lue : une personne dont on n'a pas lu les services n'est pas une personne à
+ *  zéro heure.
+ *
+ *  LES DEUX BORDS, ET POURQUOI (défaut routé par le lot L05). Un creux ne
+ *  portait que le jour d'ARRIVÉE : un repos manquant entre le 14 au soir et le
+ *  15 au matin n'était nommé que par le 15, et qui le cherchait par le 14 ne
+ *  le trouvait pas. Or `ruheVerstoesse` (`lib/woche.js`), l'AUTRE loi du repos
+ *  de cette maison, nomme ses deux bords depuis toujours (`vonE` / `zuE`) :
+ *  c'est donc CETTE mesure-ci qui était en retard sur sa jumelle, et le n°177
+ *  a déjà coûté cher pour deux lectures de la même loi qui ne s'accordaient
+ *  pas. `tag` garde exactement son sens : aucun lecteur d'hier ne change.
  *
  *  Le tri des services est celui d'`arbzgMap`, et pour les mêmes raisons :
  *  une Schicht annulée ne contraint plus le repos (n°177), et la clé du nom
@@ -172,7 +183,11 @@ export function arbzgMessung(woche, name, vorwoche = null) {
     const vor = segmente(meine(vorwoche));
     if (vor.length && seg.length) {
       const letztesEnde = Math.max(...vor.map((x) => x.en)) - 7 * 1440;
-      ruheLuecken.push({ tag: seg[0].tag, minuten: Math.max(0, seg[0].s - letztesEnde) });
+      // Le bord de DEPART est dans l'autre semaine : son jour ne se dit pas
+      // dans le repere de celle-ci, et on ne l'invente pas. `vonVorwoche` le
+      // nomme, pour qu'un lecteur sache POURQUOI le bord manque.
+      ruheLuecken.push({ tag: seg[0].tag, vonTag: null, vonVorwoche: true,
+        minuten: Math.max(0, seg[0].s - letztesEnde) });
     }
   }
   // DEFAUT 29 (route par le lot L16), SUR LA JUMELLE DE `arbzgMap` — le repos
@@ -185,20 +200,46 @@ export function arbzgMessung(woche, name, vorwoche = null) {
   // banc G2 croise les deux mesures sur la meme semaine, et deux lois du
   // meme nom qui divergent sont pires qu une seule qui se trompe.
   let maxEn = seg.length ? seg[0].en : 0;
+  // Le JOUR qui porte cette derniere fin : c'est le bord de DEPART du creux
+  // suivant. Il se suit a cote de `maxEn` — le deduire plus tard du tri par
+  // heure de debut redonnerait le voisin de liste, et c'est exactement la
+  // faute que le defaut 29 a coutee.
+  let maxTag = seg.length ? seg[0].tag : null;
   for (let i = 1; i < seg.length; i += 1) {
     const luecke = seg[i].s - maxEn;
     // DEFAUT JOSAN-V2-R06 — une lacune NEGATIVE veut dire que deux services
     // se CHEVAUCHENT, donc le pire manquement au repos qui soit. Le code la
     // jetait, et la regle du repos ne se declenchait jamais pour elle. Un
     // chevauchement compte desormais pour zero minute de repos.
-    ruheLuecken.push({ tag: seg[i].tag, minuten: Math.max(0, luecke) });
-    if (seg[i].en > maxEn) maxEn = seg[i].en;
+    ruheLuecken.push({ tag: seg[i].tag, vonTag: maxTag, vonVorwoche: false,
+      minuten: Math.max(0, luecke) });
+    if (seg[i].en > maxEn) { maxEn = seg[i].en; maxTag = seg[i].tag; }
   }
   return Object.freeze({
     gemessen: true,
     jeTag: Object.freeze({ ...jeTag }),
     ruheLuecken: Object.freeze(ruheLuecken),
   });
+}
+
+/**
+ *  LES CREUX DE REPOS QUI TOUCHENT UN JOUR, PAR L'UN OU L'AUTRE DE LEURS
+ *  BORDS — `[]` quand la mesure n'a rien lu.
+ *
+ *  La question « quels creux concernent le jour d ? » se posait chez chaque
+ *  lecteur, et chacun la posait de la seule façon que la mesure permettait :
+ *  `l.tag === d`, donc par le bord d'ARRIVÉE. Le creux du 14 au 15 échappait
+ *  au 14. Elle se répond désormais ICI, une fois : c'est la doctrine n°321 de
+ *  cette maison, une clé se fabrique à un seul endroit.
+ *
+ *  Le creux dont le départ est dans la semaine précédente ne touche, DANS
+ *  CETTE semaine, que son jour d'arrivée : son autre bord n'y a pas de jour.
+ */
+export function ruheLueckenAmTag(messung, tag) {
+  const d = Number(tag);
+  const liste = (messung && messung.ruheLuecken) || [];
+  if (!Number.isInteger(d)) return Object.freeze([]);
+  return Object.freeze(liste.filter((l) => l && (l.tag === d || l.vonTag === d)));
 }
 
 /**

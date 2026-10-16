@@ -82,14 +82,34 @@ export function arbzgMap(week) {
     //  `arbzgMessung` depuis JOSAN-V2-R06 — sans quoi les deux mesures de la
     //  maison divergeraient en silence sur le meme cas.
     // ------------------------------------------------------------
+    //  DEFAUT ROUTE PAR LE LOT L05 — UN CREUX DE REPOS A DEUX BORDS, ET LA
+    //  CELLULE N EN MARQUAIT QU UN.
+    //
+    //  L avertissement ne se posait que sur le jour d ARRIVEE. Un repos
+    //  manquant entre le samedi soir et le dimanche matin ne marquait que le
+    //  dimanche : l Einsatzleiter qui regarde la Schicht du SAMEDI — celle
+    //  qu il faudrait raccourcir — ne voyait rien, alors que c est de la duree
+    //  legale de travail qu il s agit.
+    //
+    //  Et la maison le dit deja des deux cotes ailleurs : `ruheVerstoesse`
+    //  (`lib/woche.js`), l autre loi du repos, rend `vonE` ET `zuE` depuis
+    //  toujours. Le texte de la maison lui-meme nomme les deux bords —
+    //  « Weniger als elf Stunden Ruhe ZWISCHEN ZWEI SCHICHTEN »
+    //  (`ARBZG_TEXT.ruhe`). Les deux cellules portent donc la marque, et la
+    //  garde `includes` qui existait deja evite de la poser deux fois sur un
+    //  jour qui est le bord de deux creux.
     let maxEn = seg.length ? seg[0].en : 0;
+    let maxTag = seg.length ? seg[0].tag : null;
     for (let i = 1; i < seg.length; i++) {
       const gap = Math.max(0, seg[i].s - maxEn);
       if (gap < 660) {
-        const k = arbzgSchluessel(nm, seg[i].tag); out[k] = out[k] || [];
-        if (!out[k].includes("<11h Ruhe")) out[k].push("<11h Ruhe");
+        for (const d of new Set([seg[i].tag, maxTag])) {
+          if (d == null) continue;
+          const k = arbzgSchluessel(nm, d); out[k] = out[k] || [];
+          if (!out[k].includes("<11h Ruhe")) out[k].push("<11h Ruhe");
+        }
       }
-      if (seg[i].en > maxEn) maxEn = seg[i].en;
+      if (seg[i].en > maxEn) { maxEn = seg[i].en; maxTag = seg[i].tag; }
     }
   });
   return out;
