@@ -356,6 +356,69 @@ trop).
   sur `belegt` seul, pour ne pas crier un faux manque quand une carte
   precedente propose deja la personne.
 
+### La question de L02 — un oubli d etat pose « par symetrie » ? MESURE
+
+L02 a trouve chez lui une regression qu il avait introduite lui-meme : deux
+lignes d oubli d etat (`setWelt(null)`, `weltRef.current = null`) ajoutees
+**par symetrie** avec trois voisines, la ou la porte venait justement d ecrire
+cet etat — et un compte sans droit Disposition passait de REFUSE a ADMIS en
+silence. La leçon : **la symetrie apparente est un mauvais guide.**
+
+J ai rejoue, pas relu. Toutes les lignes AJOUTEES de mon lot qui ressemblent a
+une remise a zero (`git diff origin/bugs947/base...HEAD -- src/lib/`,
+13 occurrences) sont des **declarations d accumulateur** en tete de fonction
+pure — `const out = []`, `const index = new Map()`, `let gedruckt = 0`,
+`const perDay = {}` : rien n y est ecrit avant, il n y a pas d etat a oublier.
+Mon lot ne touche aucun composant React, aucun `useState`, aucun `ref`.
+
+**Une seule de mes lignes a la forme exacte du piege de L02** : un effacement
+pose JUSTE APRES une ecriture, dans `kastenSchluessels` (`planMerge.js:167`) —
+
+```js
+let k = kastenSchluessel(b);          // <- l ecriture
+if (istAbgeleiteteSid(k)) k = "";     // <- mon effacement
+```
+
+et l ecriture est de moi aussi : S077-1 venait d apprendre a `kastenSchluessel`
+a se rabattre sur le sid de pont. Le soupçon etait donc legitime : est-ce que
+j efface ce que je viens de produire ?
+
+Mesure, les deux etats joues sur les quatre bancs qui lisent ce chemin
+(mes `S077-1-S077-2`, `JOSAN-V2-R16`, `JOSAN-V2-R17` et le banc maison
+`src/lib/__tests__/w2-planmerge-drei-wege.test.js`) :
+
+| | avec mon effacement | sans |
+|---|---|---|
+| total | **45 verts** | 43 verts, **2 rouges** |
+| `la modification du serveur reste sur SON chantier` | vert | `expected '07:00-15:00' to be '08:00-16:00'` |
+| `une insertion du SERVEUR ne decale pas ma modification` | vert | `expected '07:00-15:00' to be '09:00-17:00'` |
+
+Les deux rouges sont le defaut S077-1 lui-meme : mon horaire repose sur le
+Kasten d un autre chantier. Et **aucun autre banc ne change de verdict** : les
+43 autres sont verts des deux cotes, donc l effacement ne detruit rien dont
+quelqu un avait besoin. Les deux lignes ne se contredisent pas, elles se
+completent : le repli sur le pont sert quand un Kasten a une identite PARTIELLE
+(lundi sur le pont, mercredi avec un vrai sid — le vrai sid gagne), l
+effacement ne frappe que le Kasten dont TOUTES les cellules sont sur le pont,
+qui n a pas d identite du tout et se rapproche par son contenu.
+
+Reponse : **non** — aucun oubli d etat pose par symetrie. Le seul effacement
+de cette forme est porteur, et mesure dans les deux etats.
+
+### La question de L08 — un identifiant a umlaut ? MESURE
+
+Scan des 19 fichiers de `src/lib/` et des 35 bancs que j ai ecrits, apres
+retrait des commentaires et de TOUS les litteraux de chaine (guillemets simples,
+doubles et gabarits, les trous `${}` etant re-analyses recursivement, car c est
+du code) : **un seul caractere non-ASCII subsiste hors chaine**, et c est
+`src/lib/lnwMaterial.js:157`, le separateur `·` d un litteral de REGEX —
+pre-existant (ligne 210 de la base), pas de moi, et pas un identifiant.
+
+Tout le reste de mes non-ASCII est du TEXTE : titres de bancs en français et
+libelles allemands (`Bestätigt`, `Einsätze`, `zu ergänzen`, `bitte prüfen`).
+
+Reponse : **non** — aucun identifiant accentue ni a umlaut introduit par L03.
+
 ### Une observation adjacente, MESUREE et NON changee
 
 S046-3 rend l equipe de la checkliste coherente avec ses Einsaetze : les deux
