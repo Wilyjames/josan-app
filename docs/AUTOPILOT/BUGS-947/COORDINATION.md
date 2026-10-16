@@ -105,3 +105,45 @@ sur une loi qui se plaide.
 - **Un plafond qui gene est souvent un plafond qui travaille.** Deux lots ont
   renonce a leur correction plutot que de monter un seuil de banc ; les deux
   avaient raison.
+
+---
+
+## 6. Rectification du §2 : `gate-sweep.json` a DEUX porteurs, pas un
+
+Mon §2 disait que L15 seul portait ce registre et qu'il fallait garder sa
+version. **C'etait faux, et l'erreur aurait produit exactement ce que la regle
+veut empecher.** Trouve par L05 en verifiant ce fichier avant la fusion de sa
+branche ; verifie par la coordination dans les deux blobs.
+
+**L04 le porte aussi, et pas par accident.** Son diff n'est pas un horodatage de
+balayage : ce sont des NUMEROS DE LIGNE de `src/lib/backup.js` — 1267→1297,
+1570→1607, 1017→1031. Ses corrections ont deplace les portes, et il a regenere
+pour dire ou elles sont. Il est le seul des seize a toucher `backup.js`, et il
+ne touche pas a l'outil. **Son registre est juste pour son code.**
+
+**Les deux versions sont donc chacune juste sur une dimension et fausse sur
+l'autre :**
+
+| version | l'outil | les lignes de `backup.js` |
+|---|---|---|
+| L15 | elargi | les ANCIENNES (1267 / 1570 / 1017) |
+| L04 | l'ancien | les bonnes (1297 / 1607 / 1031) |
+
+Garder l'une ou l'autre donne un registre qui ment. Et le pire cas est
+silencieux : les deux diffs vivent dans des hunks differents d'un gros JSON,
+donc **git peut les fusionner SANS conflit** et accoucher d'un registre qui ne
+correspond a aucun des deux arbres, sans que rien ne rougisse.
+
+**DECISION : `gate-sweep.json` sort des « gardes » et se REGENERE sur l'arbre
+d'integration, apres fusion de L04 ET de L15.** C'est la meme regle que pour le
+patch de L06 : ce qui a besoin de deux conditions se pose la ou les deux se
+rejoignent. Le banc `gate-sweep.test.js` le regenere en tournant ; il suffit de
+le jouer en dernier sur l'arbre final et de garder CE resultat.
+
+`seiten-abdeckung.json` n'a qu'un porteur (L15) : la decision du §2 tient.
+`WELT-DUMP.json` n'est porte par personne.
+
+**Et la lecon generale, qui vaut pour tout registre produit par un outil :**
+quand DEUX lots regenerent le meme artefact, aucune des deux versions n'est
+bonne — il faut le reproduire sur l'arbre qui porte les deux changements. Un
+artefact derive appartient a l'arbre, pas a la branche.
