@@ -1450,6 +1450,43 @@ La regle est **lisible et constante** : une ecriture **refusee** (`!r.ok`) rend
 oubli, c'est une distinction — et 7 s en ambre n'est pas « disparaitre comme une
 confirmation ».
 
+### Deux choses de plus, mesurees apres coup, et l'une renforce le rejet
+
+**① Le type par DEFAUT, que je n'avais pas donne et qui rend le repli doublement
+inutile.** `App.jsx:1209` :
+
+```
+const toast=useCallback((msg,type="ok")=>{const id=uid();
+```
+
+**Le parametre a une valeur par defaut.** Un appel sans type entre donc avec
+`type="ok"` **des la porte** : la classe posee a `:3326` est toujours
+`"toast ok"`, **jamais `"toast undefined"`** (et `.undefined` n'est style nulle
+part : 0 occurrence dans `src/styles.js`). Le `||TOAST_MS.ok` de `:1211` est une
+**seconde bretelle sur le meme pantalon** — il ne peut servir que si quelqu'un
+passe une chaine inconnue. Donc le « defaut » qu'on m'a apporte n'est pas seulement
+absent des appels : il est **impossible par construction a l'entree**.
+
+**② Une correction a l'enumeration des blocs `.toast` qu'on m'a relayee.** Il m'a
+ete rapporte « trois blocs » dans `src/styles.js`, dont le troisieme (l.7276) sans
+`background`. **Il y en a QUATRE**, et le quatrieme manquait au compte :
+
+```
+172   .toast{background:${C.shell};…}                  ← pose un fond
+1307  .toast{background:rgba(19,26,38,.92);…}          ← pose un fond
+5505  .toast{width:100%;text-align:center}             ← DANS UN @media, oublie du compte
+7276  .toast{border-radius;box-shadow;animation-…}     ← verifie jusqu'a son '}' : aucun fond
+173   .toast.warn{…}  .toast.err{background:${C.red}}  ← specificite 0,2,0
+```
+
+**La conclusion relayee survit** : `5505` et `7276` ne posent aucun fond, donc a
+specificite egale (0,1,0) l'ordre tranche entre `172` et `1307` et le fond d'un
+toast sans type est bien `rgba(19,26,38,.92)` ; et **rien apres `173` n'egale ni ne
+depasse 0,2,0, donc le rouge de `.toast.err` tient** — mesure, et c'est ce qui
+compte pour mon rejet. Mais l'avertissement doit se lire « **un CINQUIEME bloc qui
+poserait un fond changerait le resultat** », et un bloc dans un `@media` ne
+s'ordonne de toute facon pas par simple position de source.
+
 ### Ce que je NE dis pas
 
 **Je n'ai mesure que `App.jsx`.** Si un autre module enveloppe `toast` et perd le
