@@ -730,7 +730,7 @@ export function fremdRechtVon(text, datei, rechtePruefer) {
     const koerper = exportKoerper(lies(b.quelle), b.name);
     if (!koerper) continue;
     if (koerper.some((z, i) => rechtePruefer.test(z)
-      && koerper.slice(i, i + 3).some((y) => /\bif\s*\(/.test(y) && /\b(?:return|throw)\b/.test(y))))
+      && codeZeilen(koerper, i, 3).some((y) => /\bif\s*\(/.test(y) && /\b(?:return|throw)\b/.test(y))))
       namen.push(lokal);
   }
   return namen.length ? new RegExp("\\b(?:" + namen.map(regexSicher).join("|") + ")\\s*\\(") : null;
@@ -748,7 +748,7 @@ function rechtMitRefus(korpus, motif, bis, nurFassade) {
     const v = /\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=/.exec(z.code);
     if (!v) continue;
     const refusiert = new RegExp("\\bif\\s*\\(\\s*" + regexSicher(v[1]) + "\\b[^)]*\\)\\s*(?:\\{\\s*)?(?:return|throw)\\b");
-    if (korpus.slice(i + 1, Math.min(i + 16, bis)).some((y) => refusiert.test(y.code)))
+    if (codeZeilen(korpus.slice(0, bis), i + 1, 15, (y) => y.code).some((y) => refusiert.test(y.code)))
       return { nr: z.nr, beleg: z.txt.trim().slice(0, 90) };
   }
   return null;
@@ -1285,7 +1285,8 @@ export function kontrollenVon(tor) {
       // Le retour conditionnel : `if (…)` suivi d'un `return` sur la même
       // ligne ou dans les deux suivantes, toujours avant l'écriture.
       if (!IDIOM.bedingterAusstieg.test(korpus[i].code)) continue;
-      for (let j = i; j <= i + 4 && j <= bis; j++) {
+      for (const kz of codeZeilen(korpus.slice(0, bis + 1), i, 5, (y) => y.code)) {
+        const j = korpus.indexOf(kz);
         // `return` ferme la porte, `continue` saute la piece deja traitee,
         // et une ECRITURE tenue par ce `if` est la meme garde ecrite
         // autrement (`if (betroffen.length) { … await sSet(…) }`). La ligne
@@ -1640,21 +1641,116 @@ export function monatsModuleVon(wurzel = SRC) {
  *  ecrits a la main dans IDIOM.recht. Ne comptent que ceux dont le corps
  *  consulte un ROLE ou la matrice des droits — un `darfXxx` qui ne regarde
  *  qu'une date n'est pas une serrure. Rend un motif, ou `null`. */
+// ============================================================
+//  16.10.2026 · BUGS-947 · L15 — UNE FENETRE DE N LIGNES N EST PAS UNE
+//  FONCTION, ET UN COMMENTAIRE N EST PAS DU CODE.
+//
+//  Les deux cartes ci-dessous (`rechtePrueferVon`, `gruendePrueferVon`)
+//  lisaient le corps d une definition sur une fenetre de 40 et de 60 LIGNES
+//  BRUTES. MESURE QUI L A SORTI, sur l arbre d integration des seize lots :
+//  `darfZoneUnterschreiben` (src/lib/dokument/unterschrift.js:304) portait son
+//  marqueur de droit a +39 lignes de son en-tete — DANS la fenetre de 40, a
+//  une ligne pres. Le lot L05 a corrige S057-5 en inserant onze lignes de
+//  commentaire et une ligne de code au milieu de la fonction : le marqueur est
+//  passe a +50, hors fenetre, le nom est sorti de la carte, et
+//  `dokumentAblage.unterschreiben` a perdu WRONG ACTOR (vert -> rouge) et
+//  LIVE RIGHT REMOVED (vert -> « ohne »). La fonction fait 71 lignes : elle
+//  n a jamais ete tronquee par sa taille, seulement par un chiffre.
+//
+//  C EST LE MEME MAL QUE LE VERROU DU MOIS DU LOT L09, par un troisieme bout :
+//  un geste legitime — ici EXPLIQUER son correctif — fait disparaitre une porte
+//  de la surveillance, et le registre dit « ohne », qui se lit « rien a
+//  surveiller ici ». Un instrument qui punit le bon geste pousse a ne pas le
+//  faire, et personne n ecrira plus de commentaire dans une fonction gardee.
+//
+//  LE REMEDE EST CELUI QUE `monatsPrueferVon` EMPLOIE DEJA : on borne la
+//  fonction par le COMPTE DE SES ACCOLADES, sur les lignes deshabillees, et on
+//  lit tout son corps. Une fleche d une ligne (`const darfX = (a) => b`) se
+//  ferme sur son point-virgule. Plus aucun chiffre a regler, donc plus rien a
+//  deregler : la mesure suit la fonction, quelle que soit sa longueur.
+// ============================================================
+/** LES N PROCHAINES LIGNES QUI PORTENT DU CODE (BUGS-947 · L15).
+ *  `nacktAlle` BLANCHIT les commentaires : une ligne de commentaire devient
+ *  "" et consomme pourtant une place dans une fenetre de N lignes. Toutes les
+ *  fenetres de ce fichier comptaient donc des lignes VIDES comme du code, et
+ *  onze lignes d'explication suffisaient a pousser une preuve dehors — ce qui
+ *  est arrive a `darfZoneUnterschreiben` par la carte des droits. On compte
+ *  donc les lignes QUI DISENT QUELQUE CHOSE, et expliquer son code redevient
+ *  gratuit. La fenetre ne s'elargit pas : elle cesse d'etre mangee. */
+function codeZeilen(lignes, von, wieviele, lies = (x) => x) {
+  const raus = [];
+  for (let j = von; j < lignes.length && raus.length < wieviele; j++)
+    if (String(lies(lignes[j]) || "").trim()) raus.push(lignes[j]);
+  return raus;
+}
+
+/** UN EN-TETE DE FONCTION, ET RIEN D AUTRE. `const _roh = {` est un OBJET :
+ *  son corps court sur des centaines de lignes et avale toutes ses methodes.
+ *  Mesure du 16.10 : en laissant passer `[=(]` comme autrefois, la carte des
+ *  validateurs de motif passait de 19 noms a 58, dont `_roh`, `tables`,
+ *  `todoRepository`, `PapierkorbKarte` et `ZeiterfassungZeile` — des magasins
+ *  et des composants d ecran dont le corps contient un `!clean(grund)`
+ *  quelque part. Un appel a `_roh(...)` aurait alors vallu une garde de
+ *  motif : c est le vert qui se tient sur une forme, exactement le mal que ce
+ *  lot repare. L ancien filtre par suffixe de nom en protegeait par accident ;
+ *  ici c est la FORME DE LA DEFINITION qui protege, et elle le fait pour les
+ *  deux cartes. Rend le nom, ou null. */
+function funktionsKopf(zeile) {
+  const f = /^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(zeile || "");
+  if (f) return f[1];
+  // `const x = (a) => …`, `const x = async (a) => …`, `const x = function …`
+  const c = /^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:function\b|\(|[A-Za-z_$][\w$]*\s*=>)/
+    .exec(zeile || "");
+  return c ? c[1] : null;
+}
+
+function koerperVonDefinition(nz, i) {
+  let tiefe = 0, begonnen = false;
+  for (let j = i; j < nz.length && j < i + 400; j++) {
+    const auf = (nz[j].match(/\{/g) || []).length;
+    const zu = (nz[j].match(/\}/g) || []).length;
+    tiefe += auf - zu;
+    if (auf) begonnen = true;
+    if (begonnen && tiefe <= 0) return nz.slice(i, j + 1);
+    // une fleche d une ligne, fermee par son point-virgule
+    if (!begonnen && /;\s*$/.test(nz[j])) return nz.slice(i, j + 1);
+  }
+  return nz.slice(i, Math.min(i + 400, nz.length));
+}
+
 export function rechtePrueferVon(wurzel = SRC) {
   const namen = new Set();
   for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     if (!/\bdarf[A-Z]/.test(text)) continue;
     const zeilen = text.split(/\r?\n/);
-    for (let i = 0; i < zeilen.length; i++) {
+    // Les lignes DESHABILLEES : un droit cite dans un commentaire n'est pas un
+    // droit, et les accolades d'une chaine ne bornent rien.
+    const nz = nacktAlle(zeilen);
+    for (let i = 0; i < nz.length; i++) {
+      // L'en-tete d'origine : le prefixe `darf` suffit a ecarter un objet
+      // litteral, et le restreindre a une forme de fonction faisait perdre
+      // 33 des 65 predicats (mesure du 16.10) — la maison ecrit ses droits
+      // sous des formes que je n'enumererai pas mieux que son prefixe.
+      // SEULE la fenetre de 40 lignes disparait ici.
       const m = /^\s*(?:export\s+)?(?:const|function)\s+(darf[A-Za-z_\$][\w\$]*)\s*[=(]/
-        .exec(zeilen[i] || "");
+        .exec(nz[i] || "");
       if (!m) continue;
+      const MARQUE = /\b(?:drole|rolle|rollen|schreibRechte|DISPO_ALLOW|SCHREIB_BEREICHE|darfSchreiben|istProfil)\b/;
+      // L'UNION DES DEUX LECTURES, et c'est voulu : la fenetre d'autrefois
+      // s'arretait a 40 lignes mais pouvait aussi DEBORDER sur la fonction
+      // voisine (son seul arret est une accolade en colonne 0), et six
+      // predicats du depot n'entrent QUE par ce debordement — `darfSehen`,
+      // `darfEingeplant`, `darfSchicht`, `darfUrteilen`, `darfAbrechnen`,
+      // `darfNachtrag`. Les retirer serait une autre reparation, a faire sur
+      // une mesure a elle : je repare ici un faux ROUGE, pas un faux vert, et
+      // je ne vais pas en ouvrir un second a la fin d'une campagne. Le
+      // debordement est NOMME dans mon rapport. Le corps structurel, lui,
+      // n'ajoute que des noms, donc il ne peut rien faire perdre.
       let ende = i + 1;
-      while (ende < zeilen.length && ende < i + 40 && !/^[})]/.test(zeilen[ende])) ende++;
-      const koerper = zeilen.slice(i, ende + 1).join("\n");
-      if (/\b(?:drole|rolle|rollen|schreibRechte|DISPO_ALLOW|SCHREIB_BEREICHE|darfSchreiben|istProfil)\b/
-        .test(koerper)) namen.add(m[1]);
+      while (ende < nz.length && ende < i + 40 && !/^[})]/.test(nz[ende])) ende++;
+      if (MARQUE.test(nz.slice(i, ende + 1).join("\n"))
+        || MARQUE.test(koerperVonDefinition(nz, i).join("\n"))) namen.add(m[1]);
     }
   }
   return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(") : null;
@@ -1671,6 +1767,16 @@ export function gruendePrueferVon(wurzel = SRC) {
     const text = readFileSync(p, "utf8");
     if (!/[Gg]rund|[Bb]egr(?:ue|\u00fc)ndung/.test(text)) continue;
     const zeilen = text.split(/\r?\n/);
+    // ============================================================
+    //  ① LE NOM QUE LA MAISON DONNE A UN VALIDATEUR — INCHANGE, MOT POUR MOT.
+    //  Dix-neuf validateurs entrent par ici, dont sept (`notizMitPruefung`,
+    //  `rechtFehler`, `zFehler`, `formFehler`, `rFehler`, `aFehler`,
+    //  `nFehler`) n'entrent QUE par cette lecture-la, avec sa fenetre de 60
+    //  lignes brutes. Je ne la touche pas : j'ai essaye de l'« ameliorer » en
+    //  lisant les lignes deshabillees et en bornant par les accolades, et la
+    //  carte perdait ces sept noms pour en gagner onze autres — de la barate,
+    //  pas une reparation, et personne ne m'a demande celle-la.
+    // ============================================================
     for (let i = 0; i < zeilen.length; i++) {
       const m = /^\s*(?:export\s+)?(?:const|function)\s+([A-Za-z_\$][\w\$]*(?:Fehler|Wache|Pruefung))\s*[=(]/
         .exec(zeilen[i] || "");
@@ -1683,8 +1789,67 @@ export function gruendePrueferVon(wurzel = SRC) {
         || /[Gg]rund\s*\?\?\s*""/.test(koerper))
         namen.add(m[1]);
     }
+    // ============================================================
+    //  ② LA DECISION RENDUE SUR-LE-CHAMP — AJOUT DU 16.10.2026 (BUGS-947, L15).
+    //
+    //  MESURE QUI L'A SORTI, sur l'arbre d'integration des seize lots : le lot
+    //  L11 a sorti la decision du retrait d'un message dans
+    //  `zuruecknehmenEntscheid` (src/modules/chat/repository.js:146), une
+    //  fonction PURE EXPORTEE dont le corps porte exactement le mot exige —
+    //  `if (!clean(grund)) return { verboten: "grund" };` (:154). Elle ne finit
+    //  par aucun des trois suffixes de ①, donc elle n'est jamais entree dans la
+    //  carte, et `chatRepository.nachrichtZuruecknehmen` a perdu MISSING REASON
+    //  (vert -> ROUGE) alors que LA GARDE EST INTACTE : factoriser la decision
+    //  etait le bon geste. C'est le meme mal que le verrou du mois du lot L09 et
+    //  que le predicat de droit de `darfZoneUnterschreiben` — un idiome qui
+    //  quitte le corps de la porte, et une surveillance qui tombe en silence.
+    //
+    //  CE CHEMIN N'OTE RIEN A ①, IL S'AJOUTE. Et il est etroit, parce qu'un
+    //  corps nu ne suffit pas : en acceptant toute definition dont le corps
+    //  porte le mot et un `return`, la carte passait de 19 noms a 58, dont
+    //  `_roh` et les vingt-six magasins `_…Roh` du depot, `tables`,
+    //  `todoRepository`, `BoxCard`, `PapierkorbKarte`, `ZeiterfassungZeile`,
+    //  `Zeile` — des OBJETS et des COMPOSANTS D'ECRAN dont le corps contient un
+    //  `!clean(grund)` quelque part. Un appel a `Zeile(...)` aurait alors vallu
+    //  une garde de motif : le vert qui se tient sur une forme, le mal meme que
+    //  ce lot repare. Trois exigences le tiennent dehors :
+    //    · un EN-TETE DE FONCTION (`funktionsKopf`), jamais `const x = {` ;
+    //    · un nom qui commence en MINUSCULE — un composant de ce depot porte
+    //      toujours une capitale ;
+    //    · le manque de motif ET son `return`/`throw` sur la meme ligne ou dans
+    //      les deux suivantes : la decision est rendue SUR-LE-CHAMP.
+    //  MESURE. Sur ma base, ② n'ote rien a ① et ajoute UN nom :
+    //  `korrekturEintrag` (src/lib/konsequenzen.js:64), dont le corps porte
+    //  `if (!clean(grund)) return { fehler: "Grund ist Pflicht — eine
+    //  Korrektur ohne Grund erklaert nichts" };`. C'est un validateur de motif
+    //  parfait que ① manquait POUR SON NOM SEUL, et le trouver est la preuve
+    //  que la regle vise juste. Sur l'arbre des seize lots, ② ajoute en plus
+    //  `zuruecknehmenEntscheid`, celui par qui tout ceci a commence.
+    // ============================================================
+    const nz = nacktAlle(zeilen);
+    const MANQUE = /!\s*(?:clean|sauber|String)?\s*\(?\s*[a-zA-Z]*[Gg]rund\b|[Gg]rund\s*\?\?\s*""/;
+    // CE QUE RENDRE UN REFUS VEUT DIRE : un objet de refus de la maison, ou
+    // une levee. Rendre `null`, une valeur masquee ou une origine de taux
+    // n'est pas refuser. Sans cette exigence, `grundMaskiert` (qui MASQUE un
+    // motif), `satzHerkunft` (une origine de taux) et onze autres entraient.
+    const REFUS = /\bthrow\b|\breturn\s*\{\s*(?:verboten|refus|fehler|error|ok\s*:\s*false)\b/;
+    for (let i = 0; i < nz.length; i++) {
+      // TOP-NIVEAU ET EXPORTEE. Les gestionnaires d'un ecran
+      // (`const zurueck = async (id) => {` dans un composant, indente) posent
+      // un motif, ils ne l'EXIGENT pas : les laisser entrer aurait fait
+      // compter `zurueck(...)` comme une garde de motif — un faux vert, le mal
+      // meme que ce lot repare. Mesure : onze noms ecartes ainsi.
+      if (!/^export\s/.test(nz[i] || "")) continue;
+      const nom = funktionsKopf(nz[i]);
+      if (!nom || nom.length < 4 || !/^[a-z_$]/.test(nom) || namen.has(nom)) continue;
+      const koerper = koerperVonDefinition(nz, i);
+      if (koerper.length < 2) continue;         // une fleche d'une ligne ne refuse rien
+      if (koerper.some((z, j) =>
+        MANQUE.test(z) && koerper.slice(j, j + 3).some((y) => REFUS.test(y))))
+        namen.add(nom);
+    }
   }
-  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(") : null;
+  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s*\\(") : null;
 }
 
 // ============================================================
@@ -2134,8 +2299,25 @@ export const KRITERIEN = JSON.stringify({
     //    en perdre, et la garde ② bis ci-dessous le verifie au lieu de le
     //    croire.
     // ============================================================
+    //  · `appuiOhneFenster` (mesure de la coordination sur l'arbre des seize
+    //    lots) — les cartes des predicats de droit et des validateurs de motif
+    //    ne lisent plus une definition sur une FENETRE DE N LIGNES BRUTES : le
+    //    corps se borne aussi par ses accolades. `darfZoneUnterschreiben`
+    //    portait son marqueur a +39 lignes, DANS la fenetre de 40 a une ligne
+    //    pres ; onze lignes de commentaire ajoutees par L05 l'ont pousse a
+    //    +50, et `dokumentAblage.unterschreiben` a perdu WRONG ACTOR et LIVE
+    //    RIGHT REMOVED alors que sa garde n'avait pas bouge. Union des deux
+    //    lectures : aucun nom perdu, 65 -> 65 sur ma base.
+    //  · `reinerEntscheid` (meme mesure) — un validateur de motif se reconnait
+    //    aussi a son CORPS : une fonction exportee, de premier niveau, nommee
+    //    en minuscule, dont le manque de motif est refuse sur-le-champ par un
+    //    objet de refus ou une levee. `zuruecknehmenEntscheid` (L11) ne finit
+    //    par aucun des trois suffixes de la regle d'avant. Mesure : +1 nom sur
+    //    ma base (`korrekturEintrag`, un validateur que le nom seul cachait),
+    //    +1 de plus sur l'arbre des seize lots, aucun nom perdu.
+    // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
-    "fassadeSchreibt", "monatSoeur"],
+    "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid"],
 });
 
 // ------------------------------------------------------------

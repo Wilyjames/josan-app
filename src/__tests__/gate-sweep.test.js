@@ -935,10 +935,29 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       expect(h.grund, "un « hors banc » sans motif ne vaut rien").toBeTruthy();
       expect(h.quellen.length, "un « hors banc » sans ligne de source est une opinion").toBeGreaterThan(0);
       // ① LES LIGNES DE SOURCE EXISTENT ET DISENT ENCORE CE QU'ELLES DISAIENT.
+      //
+      // 16.10.2026 · BUGS-947 · L15 — PAR LEUR TEXTE, PLUS PAR LEUR NUMERO.
+      // Cette boucle lisait `datei:zeile` et verifiait que la ligne n'est pas
+      // VIDE : une exigence presque nulle, et pourtant fragile. Mesure sur
+      // l'arbre des seize lots : un autre lot a insere sept lignes dans
+      // `src/lib/storage.js`, la ligne 682 est devenue vide, et ce banc a
+      // rougi alors que la garde de collision vit toujours — a :689. Un
+      // numero de ligne ne survit pas a une fusion ; le texte, si.
+      for (const t of h.texte) {
+        const quelle = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8");
+        const combien = quelle.split(t.text).length - 1;
+        expect(combien, `« ${t.text} » introuvable dans ${t.datei} : ${h.grund} n'est peut-etre plus vrai`)
+          .toBeGreaterThan(0);
+        // UNE SEULE FOIS : deux occurrences et la citation ne designe plus rien.
+        expect(combien, `« ${t.text} » apparait ${combien} fois dans ${t.datei} : la citation ne designe plus une ligne`)
+          .toBe(1);
+      }
+      // Le numero reste documentaire, et il DOIT nommer un fichier qui existe.
       for (const q of h.quellen) {
-        const [datei, zeile] = q.split(":");
-        const zeilen = readFileSync(join(RACINE_PROJEKT, datei), "utf8").split("\n");
-        expect(zeilen[Number(zeile) - 1], `${q} n'existe plus`).toBeTruthy();
+        const [datei] = q.split(":");
+        expect(existsSync(join(RACINE_PROJEKT, datei)), `${q} : le fichier a disparu`).toBe(true);
+        expect(h.texte.some((t) => t.datei === datei),
+          `${q} est cite sans son texte : une citation par numero seul pourrit a la fusion`).toBe(true);
       }
       // La garde de collision exige toujours `!DEMO`, et le bac à sable du
       // banc pose toujours `setDemo(true)` : c'est TOUTE la cause.
