@@ -689,19 +689,33 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   const [selIso, setSelIso] = useState(null);
 
   const zus = todoZusammenfassung(td.meine);
-  // L'heure du rendu : recalculée à chaque affichage, jamais mémorisée —
-  // sinon « aujourd'hui » resterait celui de l'ouverture de l'onglet.
-  const zaehler = useMemo(() => bereichZaehler(td.meine, new Date()), [td.meine]);
-  const tagPlan = useMemo(() => meinArbeitstag(td.meine, new Date()), [td.meine]);
-  const fristen = useMemo(() => offeneFristen(td.meine, new Date()), [td.meine]);
+  // BUGS-947 JOSAN-V2-F19 — LE COMMENTAIRE DISAIT VRAI, LE CODE NON.
+  // « recalculée à chaque affichage, jamais mémorisée — sinon "aujourd'hui"
+  // resterait celui de l'ouverture de l'onglet » : c'est exactement la
+  // promesse, et les trois `useMemo` memorisaient pourtant leur `new Date()`
+  // sous les seules deps `[td.meine]`. Un onglet laisse ouvert la nuit gardait
+  // donc la journee de son ouverture, et les trois Bereiche repondaient avec
+  // les comptes de la veille — « heute » d'hier, « uberfallig » d'hier.
+  // On tient la promesse en la rendant VRAIE : ces trois calculs sont trois
+  // filtres sur les taches du seul profil courant, ils ne coutent rien, et un
+  // memo qui doit etre casse a chaque minuit n'en est pas un. Pas de clef de
+  // jour a entretenir, pas de dep qui mente : on appelle.
+  const zaehler = bereichZaehler(td.meine, new Date());
+  const tagPlan = meinArbeitstag(td.meine, new Date());
+  const fristen = offeneFristen(td.meine, new Date());
   const kal = useMemo(() => todosKalender(td.meine, monat), [td.meine, monat]);
   const liste = useMemo(() => {
     if (bereich === "tag")
       return [...tagPlan.ueberfaellig, ...tagPlan.heute, ...tagPlan.ohneFrist];
     if (bereich === "fristen")
       return [...fristen.zuBeantworten, ...fristen.laufend];
+    // BUGS-947 S194-4 — la case cliquee listait sur `t.deadline`, alors que la
+    // grille RANGE sur `deadlineTag` (la Frist opposable, decision 22). Une
+    // tache engagee au 21 et demandee pour le 22 s'affichait donc sur la case
+    // du 21 et la case du 21, cliquee, ne rendait rien. Une seule autorite du
+    // jour pour ranger et pour ouvrir.
     if (ansicht === "kalender" && selIso)
-      return todosSortiert(td.meine.filter((t) => t.deadline && isoDay(new Date(t.deadline)) === selIso));
+      return todosSortiert(td.meine.filter((t) => deadlineTag(t) === selIso));
     return todosSortiert(td.meine);
   }, [td.meine, ansicht, selIso, bereich, tagPlan, fristen]);
 
@@ -856,9 +870,17 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
         const heuteIso = isoDay(new Date());
         const offen = liste.filter((t) => t.status !== "erledigt");
         const erledigt = liste.filter((t) => t.status === "erledigt");
-        const heute = offen.filter((t) => t.deadline && isoDay(new Date(t.deadline)) <= heuteIso);
-        const mitFrist = offen.filter((t) => t.deadline && isoDay(new Date(t.deadline)) > heuteIso);
-        const ohneFrist = offen.filter((t) => !t.deadline);
+        // BUGS-947 JOSAN-V2-F21 / S194-5 — les trois zones triaient sur
+        // `t.deadline`, la date du DEMANDEUR, alors que tout le reste de
+        // l'ecran (la grille, les compteurs, le retard) lit la Frist
+        // OPPOSABLE (decision 22 : l'organisationDeadline acceptee gagne).
+        // Une tache demandee pour le 22 et engagee au 21 tombait donc dans
+        // « MIT FRIST » le 21 pendant que la pastille la disait deja du jour.
+        // Meme correction que pour le calendrier : une seule autorite du jour,
+        // `deadlineTag`, qui rend le jour LOCAL de la Frist opposable.
+        const heute = offen.filter((t) => deadlineTag(t) && deadlineTag(t) <= heuteIso);
+        const mitFrist = offen.filter((t) => deadlineTag(t) && deadlineTag(t) > heuteIso);
+        const ohneFrist = offen.filter((t) => !deadlineTag(t));
         const zone = (n, titel, items, hint) => (
           <section className="sec">
             <div className="sec-h"><span className="sec-n">{n}</span>

@@ -18,7 +18,13 @@ import { clean, euro } from "../../lib/format.js";
 // calcul de la KW existe depuis toujours dans la maison des dates (`isoWeek`,
 // l'année ISO du jeudi). On ne le réécrit pas ici : une seconde arithmétique
 // de semaine divergerait de la première au premier Nouvel An à cheval (n°191).
-import { isoWeek } from "../../lib/dates.js";
+// BUGS-947 (S139-5, S142-1, S142-2, S143-4, S194-1, S194-6) — `berlinTag` est
+// LE JOUR DE BERLIN d'un instant, la porte que la maison s'est donnee le
+// 12.10.2026 pour exactement ce tort : un jour nu (« 2026-10-12 ») se relit en
+// MINUIT UTC, donc 01:00 ou 02:00 a Berlin, et comparer ce jour ecrit a
+// l'instant present se trompait de jour pendant les deux premieres heures de
+// chaque nuit. Voir `istUeberfaellig` plus bas.
+import { isoWeek, berlinTag } from "../../lib/dates.js";
 // 05.09.2026 (09 h 05) — le droit de LIRE les Berichte est un domaine de la
 // matrice (`berichte_lesen`), plus une liste gravée à côté de la porte.
 // `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
@@ -189,11 +195,72 @@ export function massgeblicheFrist(t) {
   return t.deadline || null;
 }
 
+// ============================================================
+//  BUGS-947 — LES SIX MEMES DEFAUTS : UNE ECHEANCE EST UN JOUR, PAS UN INSTANT.
+//  (S143-4 ici, S142-1 et S142-2 dans TeamleiterBereich, S194-1 dans TodoEcke,
+//  S194-6 dans todo/logic, S193-2 dans todo/aufgabe.)
+//
+//  CE QUI ETAIT MESURE. Toutes les echeances de la maison naissent d'un champ
+//  DATE (`DatumFeld`, « 2026-10-12 ») et dorment en ISO : les formulaires
+//  ecrivent `new Date(f.deadline).toISOString()`, `ZUM_TAG` ajoute
+//  « T00:00:00Z ». La valeur stockee est donc MINUIT UTC — 02:00 a Berlin en
+//  heure d'ete, 01:00 en hiver. `istUeberfaellig` comparait cet horodatage a
+//  `now` : a 02:01 le 12.10, une tache due LE 12.10 etait deja « uberfallig ».
+//  Faux pour tout le monde, chaque jour, sur tous les compteurs qui lisent
+//  cette fonction (KoordCockpit, AlleAufgaben, l'Uberwachung, TodoEcke,
+//  bereichZaehler, meinArbeitstag) et sur la pastille rouge de chaque carte.
+//
+//  LA REPONSE, EN UN SEUL ENDROIT. On ne touche ni au stockage (les lignes
+//  deja ecrites resteraient fausses) ni a `revDate` (les bancs du n°278 et
+//  l'etalon n°252 veulent qu'un jour nu reste un instant stable). On compare
+//  des JOURS DE BERLIN, par `berlinTag` — la meme autorite du jour que
+//  `deadlineTag` et `meinArbeitstag`, qui rangeaient deja juste. Une tache
+//  due le 12.10 devient en retard le 13.10 a 00:00 heure de Berlin, et la
+//  journee de son echeance lui appartient entiere.
+//
+//  CE QU'ON NE CASSE PAS AU PASSAGE. Une echeance qui porte une HEURE VRAIE
+//  garde son instant : le banc `agenten-r20-kalender-und-vorschlaege` tient
+//  depuis toujours qu'a « 10:00:00 » une Frist de 10:00 n'est pas encore
+//  depassee et qu'a « 10:00:01 » elle l'est, et il a raison. Les deux
+//  promesses se tiennent ensemble parce qu'elles ne parlent pas de la meme
+//  chose : un JOUR NU n'est pas un instant, c'est une journee entiere, et
+//  elle appartient a la tache jusqu'a son dernier soir.
+//
+//  COMMENT ON RECONNAIT UN JOUR NU. Soit il est ecrit tel quel
+//  (« 2026-10-12 »), soit son instant tombe EXACTEMENT sur minuit UTC — la
+//  signature des trois seules portes d'ecriture de la maison :
+//  `AufgabeFormular` (`new Date(f.deadline).toISOString()`), `selbstTodo` et
+//  `fristAusEreignis` (`ZUM_TAG`, « +T00:00:00Z », puis des multiples de
+//  86 400 000 ms), et `todoOrganisation` cote TodoEcke. Aucune de ces portes
+//  ne part d'autre chose qu'un `DatumFeld`, donc d'un jour sans heure.
+// ============================================================
+/** Un jour NU (sans heure) ? — ecrit en clair, ou pose sur minuit UTC, la
+ *  signature d'un `DatumFeld` relu par `new Date()`. */
+const istTagesFrist = (frist, d) =>
+  (typeof frist === "string" && /^\d{4}-\d{2}-\d{2}$/.test(frist.trim()))
+  || d.getTime() % 86400000 === 0;
+
+/** LA question du retard, pour une Frist seule : est-elle passee a `now` ?
+ *  Un jour NU s'ancre a la FIN de son jour a Berlin (on compare donc des
+ *  jours de Berlin, l'autorite du 12.10) ; un horodatage qui porte une heure
+ *  garde son instant. Une Frist absente ou illisible n'est jamais depassee —
+ *  une echeance inconnue n'est pas une echeance manquee. */
+export function fristVorbei(frist, now = new Date()) {
+  if (!frist) return false;
+  const d = frist instanceof Date ? frist : new Date(frist);
+  if (Number.isNaN(d.getTime())) return false;
+  if (!istTagesFrist(frist, d)) return d.getTime() < now.getTime();
+  const fristTag = berlinTag(d);
+  const heute = berlinTag(now);
+  if (!fristTag || !heute) return false;
+  return fristTag < heute;
+}
+
 /** Est-elle en retard ? (Frist opposable dépassée et pas encore fermée) */
 export function istUeberfaellig(t, now = new Date()) {
   const frist = massgeblicheFrist(t);
   if (!t || !frist || !istOffen(t)) return false;
-  return new Date(frist).getTime() < now.getTime();
+  return fristVorbei(frist, now);
 }
 
 /** Tri d'affichage : ouvertes d'abord, puis priorité décroissante, puis

@@ -78,7 +78,7 @@ import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 import {
-  TODO_STATUS, massgeblicheFrist, aufgabePoseur,
+  TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
   darfAufgabeMelden, darfAufgabePruefen,
 } from "../koordination/logic.js";
 
@@ -442,13 +442,11 @@ export function filterSchreiben(w) {
   } catch { return false; }
 }
 
-const OFFEN = ["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"];
-
 /** Applique les filtres du panneau. `wahl` = { meine, ueberfaellig,
  *  blockiert, zu_pruefen, baustelle, verantwortlich, suche }. Un filtre
  *  absent ne filtre rien ; aucun ne se combine par surprise. */
 export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = new Date() } = {}) {
-  const jetzt = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const jetzt = now instanceof Date ? now : new Date(now);
   // UN FILTRE DE TEXTE NE LIT QUE DU TEXTE. Un booléen qui arriverait ici —
   // une bascule d'écran branchée par erreur sur « chantier » — chercherait
   // les tâches dont le chantier contient « true », et la liste se viderait
@@ -461,10 +459,14 @@ export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = n
     if (!t) return false;
     if (wahl.meine && !((rolle && t.besitzerRolle === rolle) || (id && t.besitzerId === id)))
       return false;
-    if (wahl.ueberfaellig) {
-      const frist = massgeblicheFrist(t);
-      if (!frist || !OFFEN.includes(t.status) || new Date(frist).getTime() >= jetzt) return false;
-    }
+    // BUGS-947 S193-2 — ce filtre comparait l'horodatage de l'echeance a
+    // l'instant present. Une echeance nee d'un champ date dort en minuit UTC,
+    // donc 02:00 a Berlin : la bascule « uberfallig » ramassait des taches
+    // dues LE JOUR MEME des 02:01. Le retard a une seule autorite dans la
+    // maison, `istUeberfaellig` (koordination/logic.js), et elle compare des
+    // jours de Berlin. On l'appelle au lieu de re-ecrire la regle ici — une
+    // seconde definition du retard divergerait de la premiere.
+    if (wahl.ueberfaellig && !istUeberfaellig(t, jetzt)) return false;
     if (wahl.blockiert && t.status !== "blockiert") return false;
     if (wahl.zu_pruefen && t.status !== "erledigt") return false;
     if (bau && !text(t.baustelle).toLowerCase().includes(bau)) return false;

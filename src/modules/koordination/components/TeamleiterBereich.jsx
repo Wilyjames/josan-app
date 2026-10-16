@@ -764,8 +764,11 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             côte, et la fiche `teamleiter-aufgabe-statut` sépare pourtant leurs
             domaines en toutes lettres (« In Bearbeitung » offen→in_arbeit,
             « Weiter » blockiert→in_arbeit). Un mot par geste. */}
+        {/* BUGS-947 JOSAN-V2-F15 — `storniert` manquait a cette garde. La boite
+            de stornierung promet en toutes lettres qu'une tache stornee ne se
+            rouvre pas sur cet ecran ; ce bouton la rouvrait. */}
         {t.status !== "in_arbeit" && t.status !== "erledigt" && t.status !== "geprueft" &&
-          t.status !== "blockiert" &&
+          t.status !== "blockiert" && t.status !== "storniert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Bearbeitung")}</button>}
         {["offen", "zugewiesen", "in_arbeit"].includes(t.status) &&
           <button className="btn-ghost sm" onClick={blockieren}>⛔ {tt("Blockiert")}</button>}
@@ -1268,21 +1271,25 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
     // le RÔLE qui ouvre la porte (le poseur, ou plus haut), et la PERSONNE qui
     // signe la ligne du Verlauf. Deux questions, deux champs — les confondre
     // ferait juger un objectif par un nom et signer une ligne par un métier.
-    try { await ko.zielStatus({ id, status, wer, rolle: akteur, ...extra }); }
-    catch (e) { toast && toast(tt(e.message), "err"); }
+    // BUGS-947 JOSAN-V2-F16 — le catch avalait l'erreur et rendait `undefined`,
+    // donc `await setStatus(...)` resolvait toujours et le toast de succes
+    // partait meme quand la porte avait refuse. On rend le verdict : true si
+    // la porte a ecrit, false si elle a refuse.
+    try { await ko.zielStatus({ id, status, wer, rolle: akteur, ...extra }); return true; }
+    catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   // Les deux gestes de la Prüfung. Sans OUI, aucune porte n'est appelée ; et
   // un renvoi SANS texte n'existe pas — c'est « avec les choses à compléter »
   // pris au mot.
   const abschliessen = async (z) => {
     if (!await zielAbschliessenFrage(z)) return;
-    await setStatus(z.id, "erreicht");
+    if (!await setStatus(z.id, "erreicht")) return;
     toast && toast("✓ " + tt("Ziel abgeschlossen"));
   };
   const zurueckgeben = async (z) => {
     const antwort = await zielUnzureichendFrage(z);
     if (!antwort || !antwort.ok || !clean(antwort.text)) return;
-    await setStatus(z.id, "unzureichend", { nachbesserung: antwort.text });
+    if (!await setStatus(z.id, "unzureichend", { nachbesserung: antwort.text })) return;
     toast && toast("✓ " + tt("Ziel zurückgegeben — die Abteilung wurde benachrichtigt"));
   };
 
