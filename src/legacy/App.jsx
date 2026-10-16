@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
@@ -9381,7 +9381,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const tageMitName=[];const namen=[];
     for(let d=0;d<7;d++){const pd=row.perDay&&row.perDay[d];if(!pd)continue;
       const n=clean(effektiveZelle(pd).name);
-      if(n){tageMitName.push(d);if(!namen.includes(n))namen.push(n);}}
+      if(n){tageMitName.push(d);if(!namen.includes(n))namen.push(n);}}if(tageMitName.some(d=>monatSperrt(d)))return;
     // 08.10.2026 · LAUF 3 (Gate Sweep, G2) : une rangée qui porte des noms
     // emporte leurs Bestätigungen ; le motif se demande ici, une fois, et
     // voyage jusqu'à la porte (bestaetigungRepository.zeileEntfernt). Une
@@ -12719,7 +12719,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // de validation. Le MÊME geste existe chez les Bestätigungen, complet, sous
   // le nom « Rückmeldung erfassen » — et c'est lui qui alimente la Personalakte.
   // La REPRISE, elle, n'existe qu'ici : elle reste, avec son motif obligatoire.
-  const rueckName=async(name)=>{const key=wKey(week.tag,name);
+  const rueckName=async(name)=>{const key=wKey(week.tag,name);if(!darfBest){toast(`${tt("Bestätigung")} — ${tt("Für diesen Bereich hast du kein Schreibrecht.")}`,"warn");return;}const zuM=await gesperrterWochenMonat(week.monday,mk=>abschlussRepository.istGeschlossen(mk));if(zuM){toast(`${monthLabel(zuM)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"err");return;}
     // La garde lisait `conf` seul : un homme vert par le TRI-ÉTAT (il a
     // répondu jour par jour, sans entrée v1) ne pouvait pas être repris —
     // le bouton ne faisait rien, en silence. `zuruecknehmen` efface les deux
@@ -12730,9 +12730,9 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
     if(!a||!a.ok)return;
     const n={...conf};delete n[key];
-    await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
+    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
     setConf(n);best.refresh(); // la pastille lit le tri-état : sans ça elle reste verte
-    toast(`Bestätigung von ${name} zurückgenommen`);};
+    toast(`Bestätigung von ${name} zurückgenommen`);}catch(e){toast(schreibFehlerText(e),"err");}};
   // `geplanteSchicht` (n°190) : CE QUI EST PRÉVU, confirmé ou non. Lire
   // `wirk.zaehlt` ici revenait à n'écrire qu'à ceux qui avaient déjà répondu.
   const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);
@@ -13022,7 +13022,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
           <div className="wax-dbtns no-print">
             {/* La POSE est partie chez les Bestätigungen (motif, canal,
                 procuration, validation) ; la REPRISE n'existe qu'ici. */}
-            {darfConf&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>{tt("↩ zurücknehmen")}</button>}
+            {darfBest&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>{tt("↩ zurücknehmen")}</button>}
             {darfConf&&!curOk&&go&&<button className="btn-ghost sm"
               title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
               onClick={()=>go("unbest")}>💬 {tt("Rückmeldung erfassen")}</button>}
@@ -13557,7 +13557,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                         :tt("Der genehmigte Antrag wird zurückgenommen. Der Mitarbeiter wird benachrichtigt."),
                       gefahr:true,okLabel:tt("Ja, stornieren"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
                     if(!r||!r.ok)return;
-                    setStatus(a.id,"storniert");}}>{tt("→ stornieren")}</button>}
+                    setStatus(a.id,"storniert",(r.text||"").trim());}}>{tt("→ stornieren")}</button>}
                   <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span>}</div>}
           </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}
@@ -20531,7 +20531,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   //  reconnexion après la panne ne fait pas une seconde cloche.
   // ============================================================
   const saveIst=async(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
-    if(!parseHM(von)||!parseHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
+    if(parseHM(von)==null||parseHM(bis)==null)return toast(tt("Zeiten im Format HH:MM"),"warn");
     const istN=netMinutes(von,bis);
     const st=Math.abs(istN-e.net)<=tol?"ok":"offen";
     const mon=dd?monthKey(dd):(e.date?monthKey(e.date):null);
