@@ -833,6 +833,24 @@ le 16.10 au soir : a `0338cd725~1`, `1 failed | 17 passed (18)` (le rouge etant
 precisement la garde de cout que ce commit pose) ; a `0338cd725`, `20 passed`.
 **Cette ligne a d'abord dit « de 20 a 22 », et c'etait faux des deux chiffres.**
 
+**ET LA RECONCILIATION, POUR QUI COMPTERA AUTREMENT.** Un `grep -cE
+'^\s*(it|test)\('` sur ce fichier rend **17**, pas 20 — et **15**, pas 18, au
+commit d'avant. L'ecart est de **3 exactement, des deux cotes, et il
+s'explique** : trois des declarations vivent dans une boucle
+(`for (const [nom, SRC] of CHAMPS)`, l.179) sur **deux** sujets
+(`TeamleiterBereich` et `TodoEcke`), donc chacune rend deux mesures.
+
+```
+17 declarations − 3 en boucle + 3 × 2 = 20     (ma tete)
+15 declarations − 3 en boucle + 3 × 2 = 18     (0338cd725~1)
+```
+
+**Les deux criteres s'accordent, et aucun des quatre chiffres n'est faux : ils
+ne comptent pas le meme ensemble.** C'est la cinquieme forme de L02 — *avant de
+departager deux chiffres, verifier qu'ils mesurent le meme ensemble* — et je
+l'ecris ici precisement pour que personne n'ait a la redecouvrir en trouvant 17
+la ou ce rapport dit 20.
+
 ### Ce que j'en retiens, et c'est la phrase de L09
 
 > « Mon `kontrollen.test.js` ancre un NUMERO DE LIGNE et rougit quand une
