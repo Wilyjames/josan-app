@@ -1751,6 +1751,41 @@ demande :
    produit un chiffre neuf et une date vieille, c est-a-dire exactement la
    faute que ce chapitre corrige.
 
+### LA FUSION AVEC L INTEGRATION : DEUX CONFLITS, ET LEQUEL GAGNE
+
+Mesure du 16.10 contre `origin/bugs947/integration` (`70ae1603e`) :
+`origin/v2-socle` passe **sans conflit** ; l integration en donne **deux**.
+
+**1. `src/diagnose/gate-sweep.json`** — le conflit deja connu, et la
+resolution ne change pas : prendre un cote au hasard, puis **rejouer le
+banc**, qui reecrit le fichier. Ne jamais lancer le producteur sur un
+fichier qui porte encore des marqueurs de conflit : il rend « Tests no
+tests » et on croit a un banc muet.
+
+**2. `src/__tests__/lauf4/banc-spielen.test.js`** — celui-la est neuf, et
+c est une bonne nouvelle : **l integration a ferme LE MEME constat que moi,
+de son cote, et elle en credite ma propre regle.** Son texte dit « CET ECART
+EST FERME PAR L INSTRUMENT (BUGS-947, L15 + L10) : le registre disait M2
+parce que le balayage ne voyait pas `korrekturKontext` ; `monatSoeur` la lui
+montre ». Deux arbres, deux redactions, un seul diagnostic.
+
+**C est SON cote qui gagne a la fusion, et pas le mien.** Elle ferme DEUX
+ecarts la ou j en ferme un, parce qu elle porte en plus la garde de rejeu de
+L12 dans `src/modules/lohn/buero.js` — l egalite de contenu entiere dans la
+minute pour un appelant qui ne frappe aucune clef (100 lignes que ma tete n a
+pas). Les sommes ne sont donc pas en desaccord, elles decrivent deux arbres :
+
+| | `banc-spielen.test.js` ② |
+|---|---|
+| ma tete (sans la garde de L12) | `{PASS: 12, FAIL: 2}` — juste ici |
+| l integration (avec) | `{PASS: 13, FAIL: 1}` — juste la-bas |
+| l arbre fusionne | `{PASS: 13, FAIL: 1}` |
+
+Donc : `git checkout --theirs src/__tests__/lauf4/banc-spielen.test.js`, et
+**verifier en rejouant le banc sur l arbre fusionne** au lieu de le croire.
+Le seul `FAIL` qui doit rester est `schicht-setzen|M03-B01` (le journal muet
+de la pose, AUDIT).
+
 ## CINQ FAUX VERTS DE DROIT : LA GARDE NE COUVRAIT PAS CES PORTES
 
 Ce constat n est pas venu d une relecture. Il est venu du rouge du rejeu
