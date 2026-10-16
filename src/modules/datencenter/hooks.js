@@ -77,7 +77,7 @@ function useQuellenSynchron() {
   }, []);
 }
 
-export function useDatencenter(weeks, { drole = "" } = {}) {
+export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {}) {
   useQuellenSynchron();
   const einstQ = useQuery({ queryKey: DATENCENTER_QK, queryFn: () => datencenterRepository.einstellungen() });
   const quellenQ = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
@@ -87,7 +87,15 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
   const [kategorie, setKategorie] = useState(null);
   // « Mon domaine » (routage Eingang) vs « tout le centre » — le profil ouvre
   // sur SES pièces, mais peut toujours consulter l'ensemble.
-  const [nurMeine, setNurMeine] = useState(true);
+  // 16.10.2026 · BUGS-947 S103-7 — le scope de DEPART se nomme a la porte.
+  // La coque ouvre sur « Mein Bereich » ; le selecteur de document, lui, sert
+  // Wortlaut 24.07 (21) « tout importer du datencenter » et doit regarder
+  // TOUTE la maison des le premier rendu (un effet d'elargissement n'existe
+  // pas au rendu statique, et une liste vide au premier coup d'oeil est le
+  // genre de defaut qu'on repare, pas qu'on fabrique). Elargir la vue ne
+  // donne AUCUN droit : le voile `nurSichtbareKategorien` (n°468) tient des
+  // deux cotes, juste dessous.
+  const [nurMeine, setNurMeine] = useState(nurMeineStart);
   const [nurOffen, setNurOffen] = useState(false);
 
   // Objet stable : recréé à chaque rendu, il ferait retourner tous les useMemo

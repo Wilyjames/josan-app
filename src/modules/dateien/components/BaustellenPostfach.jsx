@@ -576,6 +576,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         <DokumentWaehler
           weeks={weeks}
           kategorie="ln"
+          // 16.10.2026 · BUGS-947 S103-7 — le selecteur juge ce qu'il montre
+          // par le profil ; sans ce mot il retombe sur le repli le plus etroit.
+          drole={drole}
           titel={tt("LN aus dem Datencenter importieren")}
           onWaehlen={async (dok) => { setDcOffen(false); await addLn(null, dok); }}
           onSchliessen={() => setDcOffen(false)} />}
