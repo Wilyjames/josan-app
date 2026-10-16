@@ -754,3 +754,260 @@ Un titre de test a été rendu exact au passage : « une semaine ordinaire est i
 affirmait prouver « le mois du lundi » alors que son jour (mardi 29.09) tombe dans le
 même mois que le lundi — il ne tranchait rien entre les deux règles. Il le dit maintenant,
 et les quatre nouveaux tests tranchent.
+
+
+---
+
+## ⑯ COLLECTE `monat` POUR LE DREHBUCH — LES SEPT FICHES DE CE LOT
+
+La fenêtre de bureau collecte, pour chaque garde de mois clos devenue verte pendant la
+campagne, un bloc `monat` dans la fiche de faits du Drehbuch
+(`scripts/v10/lauf4/kontrollen.mjs`) : **les lots fournissent, elle pose** — ce fichier est
+hors de tout périmètre et n'a pas été touché. Ce lot en porte **sept**, la plus grosse
+part : ce sont exactement les sept portes que la section ⑫ mesure comme gagnées
+(`ohne → gruen`).
+
+**Le monde du Drehbuch** : fenêtre `2026-11-26 → 2026-12-16` (`scripts/v10/lauf4/d0.mjs:53`,
+`geste-schema.mjs:27`), novembre clos le 03.12. L'essai se date donc au **vendredi
+27.11.2026** — clé `23.11-29.11.26|0|4` (lundi 23.11, jour 4). Vérifié et non supposé :
+`montagVonWeekTag("23.11-29.11.26")` rend `2026-11-23`, `lnMonatAusKey(".|0|4")` rend
+`2026-11`, la clé de box aussi, et `monateImZeitraum("2026-11-23","2026-11-27")` rend
+`["2026-11"]`.
+
+**Les deux motifs, cités depuis le code et non de mémoire** — c'est la demande expresse
+(« le banc ⑦ lit chaque motif à sa ligne de source ») :
+
+| motif | ligne qui l'écrit |
+|---|---|
+| `Der Monat {monat} ist geschlossen. Monat wieder öffnen` | `src/modules/ln/managementRepository.js:206` |
+| `Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.` | `src/modules/ln/rechnungRepository.js:87` |
+
+Le premier est bâti par `ttFor("de", …)`, et `ttFor` rend la clé telle quelle dès que la
+langue vaut `de` (`src/i18n.js:2831`) : le texte ci-dessus est donc littéralement celui
+que la porte lève.
+
+**La garde, porte par porte** (la ligne du `throw`, utile pour situer le geste) :
+`alsErhalten` → `:916-917` · `boxAkzeptieren` → `:667-669` · `boxManuellZuordnen` →
+`:692-694` · `zeitraumAlleZuordnen` → `:718-719` · `lnHochladen` → `:845-846`, tous dans
+`managementRepository.js` ; `aufheben` → `rechnungRepository.js:305-306` ·
+`vorschlagWiederherstellen` → `:280-281`.
+
+**Trois préconditions, sans lesquelles la ligne du banc serait rouge pour une raison qui
+n'est pas la porte** :
+1. `aufheben` exige son motif AVANT le verrou (`Grund ist Pflicht`, `:296`) — un essai
+   sans `grund` échoue sur le motif et ne mesure pas le mois.
+2. `aufheben` et `vorschlagWiederherstellen` rendent la main **sans rien dire** quand la
+   clé n'existe pas (« rien à détacher deux fois ») : l'essai doit poser l'attribution
+   d'abord.
+3. `boxAkzeptieren` et `boxManuellZuordnen` posent leur question d'idempotence
+   (`schonSo`) **avant** le verrou : l'essai doit être une PREMIÈRE confirmation de cette
+   période, sinon la porte rend l'existant sans refuser.
+
+Et un point d'horloge, qui n'est pas une règle mais le mériterait en commentaire du banc :
+`abschlussRepository.schliessen` **refuse à juste titre un mois futur**. Au jour où ce
+rapport s'écrit (16.10.2026), `2026-11` EST futur — la clôture de l'essai doit donc venir
+de l'horloge du Drehbuch, pas de cette porte. Le banc ci-dessous pose la clôture dans le
+magasin pour cette raison, et le dit en tête.
+
+**MESURE — les sept fiches sont EXERCÉES, pas rédigées.**
+`src/__tests__/bugs947/l09/collecte-monat-sept-portes.test.js` appelle les sept portes avec
+l'entrée exacte livrée ci-dessous, novembre clos, et compare le message rendu au texte cité
+**caractère pour caractère** (`toBe`, pas `toThrow(chaîne)` qui ne teste qu'une
+sous-chaîne). **7/7 vert.** Une fiche que personne n'a exercée ne vaut rien.
+
+`rolle` n'est pas un paramètre de ces portes : leur droit est jugé par
+`wache: torWache("ln", …)` (`managementRepository.js:1279`, `rechnungRepository.js:323`),
+donc le harnais doit **ouvrir la session** avec ce rôle, pas le passer dans l'appel. Les
+rôles qui portent `ln` : `lnb` (le rôle dédié), `master`, `chefin` (`src/lib/roles.js:356`,
+`:222`, `:223`). Les identifiants inconnus d'ici sont en chevrons, selon la convention.
+
+```json
+{
+  "lnManagementRepository.alsErhalten": {
+    "monat": {
+      "eingabe": {
+        "key": "23.11-29.11.26|0|4",
+        "rec": { "st": "eingereicht", "fileId": "<fileId du LN du vendredi 27.11>", "wer": "<Sakra du Kasten>" },
+        "akteur": "<LN-Manager du Drehbuch>",
+        "rolle": "lnb",
+        "baustelle": "<Baustelle du Kasten>",
+        "wer": "<Sakra du Kasten>",
+        "grund": "LAUF 4, essai : Nachweis marque recu apres la cloture de novembre"
+      },
+      "motif": "Der Monat {monat} ist geschlossen. Monat wieder öffnen",
+      "quelle": "src/modules/ln/managementRepository.js:206"
+    }
+  },
+  "lnManagementRepository.boxAkzeptieren": {
+    "monat": {
+      "eingabe": {
+        "tag": "23.11-29.11.26",
+        "bi": 0,
+        "von": "2026-11-23",
+        "bis": "2026-11-27",
+        "vonD": 0,
+        "bisD": 4,
+        "tage": [0, 1, 2, 3, 4],
+        "baustelle": "<Baustelle de la box>",
+        "akteur": "<LN-Manager du Drehbuch>",
+        "rolle": "lnb",
+        "lnId": "<lnId de la box, cote tables>",
+        "grund": "LAUF 4, essai : periode de box confirmee apres la cloture de novembre"
+      },
+      "motif": "Der Monat {monat} ist geschlossen. Monat wieder öffnen",
+      "quelle": "src/modules/ln/managementRepository.js:206"
+    }
+  },
+  "lnManagementRepository.boxManuellZuordnen": {
+    "monat": {
+      "eingabe": {
+        "tag": "23.11-29.11.26",
+        "bi": 0,
+        "von": "2026-11-23",
+        "bis": "2026-11-27",
+        "vonD": 0,
+        "bisD": 4,
+        "tage": [0, 1, 2, 3, 4],
+        "baustelle": "<Baustelle de la box>",
+        "baustelleId": "<id de la Baustelle, cote tables>",
+        "akteur": "<LN-Manager du Drehbuch>",
+        "rolle": "lnb",
+        "lnId": "<lnId de la box, cote tables>",
+        "grund": "LAUF 4, essai : periode de box posee a la main apres la cloture de novembre"
+      },
+      "motif": "Der Monat {monat} ist geschlossen. Monat wieder öffnen",
+      "quelle": "src/modules/ln/managementRepository.js:206"
+    }
+  },
+  "lnManagementRepository.lnHochladen": {
+    "monat": {
+      "eingabe": {
+        "key": "23.11-29.11.26|0|4",
+        "fileId": "<fileId du document depose>",
+        "fname": "LN-27-11.pdf",
+        "akteur": "<LN-Manager du Drehbuch>",
+        "rolle": "lnb",
+        "baustelle": "<Baustelle du Kasten>",
+        "von": "2026-11-23",
+        "bis": "2026-11-27",
+        "tage": [0, 1, 2, 3, 4],
+        "grund": "LAUF 4, essai : preuve deposee apres la cloture de novembre"
+      },
+      "motif": "Der Monat {monat} ist geschlossen. Monat wieder öffnen",
+      "quelle": "src/modules/ln/managementRepository.js:206"
+    }
+  },
+  "lnManagementRepository.zeitraumAlleZuordnen": {
+    "monat": {
+      "eingabe": {
+        "tag": "23.11-29.11.26",
+        "von": "2026-11-23",
+        "bis": "2026-11-27",
+        "boxRecs": [],
+        "baustellen": ["<Baustelle du Kasten>"],
+        "anzahlTage": 5,
+        "akteur": "<LN-Manager du Drehbuch>",
+        "rolle": "lnb",
+        "anr": null,
+        "grund": "LAUF 4, essai : periode posee sur tous les chantiers apres la cloture de novembre"
+      },
+      "motif": "Der Monat {monat} ist geschlossen. Monat wieder öffnen",
+      "quelle": "src/modules/ln/managementRepository.js:206"
+    }
+  },
+  "rechnungRepository.aufheben": {
+    "monat": {
+      "eingabe": {
+        "key": "23.11-29.11.26|0|4",
+        "akteur": "<LN-Manager du Drehbuch>",
+        "rolle": "lnb",
+        "baustelle": "<Baustelle du Kasten>",
+        "grund": "LAUF 4, essai : attribution de facture detachee apres la cloture de novembre"
+      },
+      "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
+      "quelle": "src/modules/ln/rechnungRepository.js:87"
+    }
+  },
+  "rechnungRepository.vorschlagWiederherstellen": {
+    "monat": {
+      "eingabe": {
+        "key": "23.11-29.11.26|0|4",
+        "akteur": "<LN-Manager du Drehbuch>",
+        "rolle": "lnb",
+        "baustelle": "<Baustelle du Kasten>",
+        "grund": "LAUF 4, essai : proposition de facture refusee rétablie apres la cloture de novembre"
+      },
+      "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
+      "quelle": "src/modules/ln/rechnungRepository.js:87"
+    }
+  }
+}
+```
+
+---
+
+## ⑰ DEUX ROUTAGES REÇUS DE L11 ET L14 — CE QUI EST FAIT, ET LE MOT QUI NE PEUT PAS ÊTRE ÉCRIT D'ICI
+
+### L14 · les quatre défauts routés à ce lot : **les quatre étaient déjà reçus et traités**
+
+`JOSAN-V2-L05`, `JOSAN-V2-L11`, `JOSAN-V2-L13` et `JOSAN-V2-L06` sont les quatre défauts de
+la partie C que la coordination avait reroutés ici le 16.10 ; ils sont traités, chacun avec
+son banc, et la section ⑪ les porte depuis. Le banc qui les couvre les nomme dans son
+titre : `src/__tests__/bugs947/l09/partie-C-L05-L06-L11-L13.test.js`.
+
+L14 signale `JOSAN-V2-L06` comme « celui que L09 n'a jamais vu passer ». **Ce n'est pas le
+cas ici** : il est arrivé avec les trois autres, il a été corrigé une première fois au mot
+de son instruction (l'année du dimanche), puis **réécrit une seconde fois** quand la fenêtre
+a défait sa propre instruction au profit du mois du JOUR — c'est la Tranche 2, section ⑮.
+Son fichier, `src/modules/ln/dossierRepository.js`, tombe bien sous le périmètre
+`src/modules/ln/**`, comme L14 l'a mesuré.
+
+### L11 · le mot `maId` — le symptôme est réel, le remède ne tient pas dans mon périmètre
+
+Demande reçue : ajouter `maId: args.maId` à l'appel de `zuweisungStatusNotif`
+(`src/modules/bestaetigung/repository.js:357`), faute de quoi « la réponse d'un homonyme
+ÉCRASE celle du premier — la clé de notification retombe sur le nom ».
+
+**Le symptôme est exact, et mesuré ici :**
+
+```
+id homme A : zuweisung-status:Hans Müller:28.09-04.10.26:b0:t3:bestaetigt
+id homme B : zuweisung-status:Hans Müller:28.09-04.10.26:b0:t3:bestaetigt
+deux maId différents -> même id ? true
+```
+
+**Mais le mot demandé ne peut rien faire**, et c'est mesuré aussi : `zuweisungStatusNotif`
+(`src/modules/notifications/ereignisse.js:365`) **ne prend pas `maId`** dans sa signature,
+et l'identifiant est frappé par `zuweisungStatusId` (`:358`) **à partir du NOM**. L'avis
+construit avec `maId: "ma-777"` ne porte aucune trace de `maId` (ses clés :
+`id, an, typ, prioritaet, titel, text, ziel`) et son `id` ne bouge pas. Écrit seul, ce mot
+serait un **argument mort** — et pire qu'une absence, parce que le défaut aurait l'air
+refermé.
+
+Le vrai remède touche `src/modules/notifications/ereignisse.js`, **hors de mon périmètre**
+(`src/modules/ln/**`, `src/modules/bestaetigung/**`, `src/modules/zeitbefund/**`). Je ne
+l'écris donc pas, et je le route — avec le patch précis, pour que celui qui l'applique n'ait
+pas à le rechercher :
+1. `zuweisungStatusId({ name, tag, schichtKey, status })` → accepter `maId` et clore sur lui
+   quand il est là : `const n = clean(maId) || clean(name);` — la clé reste `null` sur un
+   ciblage incomplet, comme aujourd'hui.
+2. `zuweisungStatusNotif({ … })` → accepter `maId` et le relayer à `zuweisungStatusId`.
+3. **Alors** le mot de L11 à `bestaetigung/repository.js:357` devient porteur, et je l'écris
+   dans la même passe : `args.maId` est déjà dans la portée (il est lu quatre lignes plus
+   bas, `:362`).
+
+**L'avertissement joint de L11 est confirmé, et il est plus large qu'il ne le dit** :
+`wocheBestaetigen` (`:376`) ne passe **aucun** `schichtKey`, donc `zuweisungStatusId` rend
+`null` et l'avis n'a **pas d'id du tout** — mesure : `id : undefined`. Chaque confirmation
+de semaine empile donc une ligne neuve sur la cloche. Et il n'existe pas de `schichtKey`
+pour un avis de SEMAINE : il faudrait une clé décidée (un littéral `woche`, ou la liste des
+Schichten), ce qui est une décision de la maison et non un mot à ajouter. Je la remonte,
+je ne la tranche pas.
+
+### Les cinq erreurs de lint routées par L11
+
+Elles sont hors de mon périmètre et restent donc telles quelles ; le constat de base est
+déjà écrit en tête de ce rapport — **`npm run lint` est rouge sur la base** (20 erreurs et
+3 avertissements à ma mesure, dont une part dans `src/__tests__/lauf4/`, qui n'appartient à
+aucun lot). Les trois qui étaient miennes sont corrigées. Sur mes propres dossiers,
+`npx eslint` rend **zéro**.
