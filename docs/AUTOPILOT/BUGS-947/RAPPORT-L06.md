@@ -28,9 +28,11 @@ rouge le banc des six langues (§4·D).
 **DEUX CHOSES DEMANDENT UN GESTE QUI N'EST PAS LE MIEN, et aucune des deux
 n'attend que quelqu'un la redecouvre :**
 
-1. **L'ORDRE DE FUSION.** Cette branche fusionnee **avant** celle de L01
-   refuserait l'enregistrement d'un article en production : la garde est
-   Pflicht ici, et c'est App.jsx — chez L01 — qui envoie le role. §4·C.
+1. **L'ORDRE DE FUSION.** Cette branche prise seule refuserait l'enregistrement
+   d'un article en production : la garde est Pflicht ici, et c'est App.jsx —
+   chez L01 — qui envoie le role. **Tranche :** la coordination ne deploie que
+   son arbre final, qui porte les deux lots ; aucun etat intermediaire ne part.
+   §4·C.
 2. **UNE COLLISION CHEZ L01**, trouvee en simulant la fusion : son banc epingle
    le texte exact des signatures de la base, que mon lot a changees. Deux de
    ses cas rougiront. Son intention reste juste ; le correctif exact est en
@@ -265,13 +267,18 @@ moi.** J'ai verifie ensuite les deux autres usages par reference du depot
 (`agenten-be-mat3`, `n158`) : tous deux remplacent la porte par un stub ou
 lisent la source, aucun ne l'appelle.
 
-#### ⚠ L'ORDRE DE FUSION N'EST PAS INDIFFERENT
+#### L'ORDRE DE FUSION — signale, et tranche par la coordination
 
 `src/legacy/App.jsx` doit passer `rolle: drole || ""`. C'est **L01** qui le
 pose (`c9f21c733` sur sa branche) et **ce n'est pas sur cette branche-ci**, qui
-ne touche pas App.jsx. Donc : **cette branche fusionnee AVANT celle de L01
-refuserait l'enregistrement d'un article en production.** L01 d'abord, ou les
-deux ensemble.
+ne touche pas App.jsx. Donc : **cette branche prise seule refuserait
+l'enregistrement d'un article en production.**
+
+**Reponse de la coordination, et elle repond mieux que ma question :** dans son
+arbre d'integration, L01 est fondu apres ce lot, donc l'etat final porte les
+deux — mais le point n'est pas l'ordre des merges, c'est qu'**aucun etat
+intermediaire n'est deploye**. Seul l'arbre final part, apres suite complete
+verte. La garde ne verra donc jamais la production sans le role de L01.
 
 J'ai verifie cet etat de fusion plutot que de le supposer : App.jsx de L01 pose
 dans mon arbre, son banc joue. **Et cette simulation a trouve une collision que
@@ -352,11 +359,15 @@ six langues, dont le cas « la dette ne grandit pas ») :
 docs/AUTOPILOT/BUGS-947/L06-S177-4-apres-i18n.patch
 ```
 
-**Le geste, pour la coordination — l'un ou l'autre :**
-- ① pousser `329694862` sur `bugs947/l06-material`, et je commets la condition
-  dans l'heure ; **ou**
-- ② `git apply docs/AUTOPILOT/BUGS-947/L06-S177-4-apres-i18n.patch` sur la
-  branche qui porte deja l'i18n.
+**TRANCHE : la coordination applique le patch sur l'ARBRE D'INTEGRATION**, le
+seul endroit ou les deux conditions sont reunies — ses traductions et le code
+material de ce lot. Elle a refuse de pousser son commit i18n sur ma branche
+pour la raison symetrique de celle qui m'avait fait refuser de le reprendre :
+**on ne porte pas le fichier d'un autre**. Je reste donc l'auteur de la
+condition, elle ne fait que l'appliquer la ou elle peut vivre.
+
+Le patch a ete genere contre `8e93bcb2f` et **verifie applicable**
+(`git apply --check`, les deux fichiers).
 
 Le patch contient deux choses et rien d'autre : la condition dans
 `annahmeKorrigieren` (un `altRueck` sans `transferId` et portant
