@@ -573,7 +573,21 @@ export default function AuthGate() {
     if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
       setProfile(undefined); setZustand("laedt");
     }
-    profilFuer.current = werJetzt;
+    //  ET ON NE RETIENT QU'UNE IDENTITE CONNUE — la forme que le lot L08
+    //  a fait circuler : « une garde de changement d'identite dont la
+    //  valeur VIDE du discriminant passe pour une nouvelle identite ».
+    //  Ici c'est l'autre bout du meme piege. `werJetzt` vaut `null` des que
+    //  `session.user.id` manque — ce code s'en defend deja, donc il tient le
+    //  cas pour possible. L'ecriture etait INCONDITIONNELLE : elle effacait
+    //  alors le souvenir de A, et la personne suivante (B) n'obtenait plus
+    //  son `setProfile(undefined)`, puisque la garde exige un `current`
+    //  connu. Le trou est LATENT, pas vivant : `if (!session) return;` passe
+    //  avant, donc une deconnexion ordinaire ne vient jamais ici. Mais la
+    //  regle est posee dans CET ecran pour ne pas dependre de ce que ses
+    //  appelants garantissent, et une session sans `user` la traversait.
+    //  Ce qui est mesure plus haut ne bouge pas d'un caractere : la remise a
+    //  `undefined` reste reservee a un AUTRE `user.id`.
+    if (werJetzt) profilFuer.current = werJetzt;
     let cancel = false;
     let erledigt = false;            // un fait est tombé — le veilleur peut dormir
     let durchDenNotausgang = false;  // on est entré par la mémoire de l'appareil

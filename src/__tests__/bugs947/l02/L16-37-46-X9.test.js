@@ -150,6 +150,65 @@ describe("#37 — le profil du precedent ne survit plus a un changement de compt
     expect(vergessen("yilmaz-id", undefined)).toBe(false);
   });
 
+  // ----------------------------------------------------------
+  //  RELECTURE · LE POINT AVEUGLE DE LA MESURE CI-DESSUS.
+  //  Elle mesure que la garde NE PART PAS quand l'identifiant est illisible
+  //  — ce qui est juste. Elle ne mesurait pas ce que devenait la MEMOIRE,
+  //  et c'est la qu'etait le trou : l'ecriture `profilFuer.current =
+  //  werJetzt` etait INCONDITIONNELLE, donc une session sans `user`
+  //  effacait le souvenir de A. La personne suivante arrivait alors avec un
+  //  `current` vide, la garde exige un `current` connu, et son
+  //  `setProfile(undefined)` ne partait plus.
+  //
+  //  C'est la forme que le lot L08 a fait circuler, prise par l'autre bout :
+  //  « la valeur VIDE du discriminant passe pour une nouvelle identite. »
+  //  Chez lui elle levait deux oublis au lieu de zero ; ici elle en perd un.
+  //
+  //  LATENT, PAS VIVANT : `if (!session) return;` passe avant, donc une
+  //  deconnexion ordinaire ne traverse jamais ce code. Mais la regle est
+  //  posee dans CET ecran pour ne pas dependre de ce que ses appelants
+  //  garantissent.
+  // ----------------------------------------------------------
+  describe("#37 · relecture — une identite illisible n'efface pas celle qu'on tenait", () => {
+    /** Ce que la memoire retient, telle que le fichier l'ecrit aujourd'hui. */
+    const merken = (zuletzt, jetzt) => (jetzt || zuletzt) || null;
+    /** L'ecriture inconditionnelle d'avant — le temoin. */
+    const merkenAlt = (zuletzt, jetzt) => jetzt || null;
+
+    it("une identite connue remplace la precedente", () => {
+      expect(merken("yilmaz-id", "nowak-id")).toBe("nowak-id");
+    });
+
+    it("⭐ une identite illisible laisse en place celle qu'on tenait", () => {
+      expect(merken("yilmaz-id", null)).toBe("yilmaz-id");
+      expect(merken("yilmaz-id", undefined)).toBe("yilmaz-id");
+    });
+
+    it("la premiere identite s'installe normalement", () => {
+      expect(merken(null, "yilmaz-id")).toBe("yilmaz-id");
+    });
+
+    it("⭐ la sequence qui compte : A, une session sans `user`, puis B — B est bien oublie", () => {
+      let m = merken(null, "yilmaz-id");
+      m = merken(m, null);              // la session sans `user` traverse
+      expect(m, "le souvenir de A doit tenir").toBe("yilmaz-id");
+      expect(vergessen(m, "nowak-id"), "B doit obtenir son oubli").toBe(true);
+    });
+
+    it("⭐ TEMOIN — avec l'ecriture inconditionnelle, B gardait le profil de A", () => {
+      let m = merkenAlt(null, "yilmaz-id");
+      m = merkenAlt(m, null);           // ici le souvenir de A tombe
+      expect(m).toBe(null);
+      expect(vergessen(m, "nowak-id"), "c'est la fuite de droits que #37 ferme").toBe(false);
+    });
+
+    it("⭐ le fichier livre ne retient qu'une identite connue, et n'ecrit la memoire qu'une fois", () => {
+      const ecritures = GATE.split("\n").filter((l) => /profilFuer\.current\s*=/.test(l));
+      expect(ecritures.length, "un seul endroit ecrit la memoire d'identite").toBe(1);
+      expect(ecritures[0], "l'ecriture n'est pas gardee par `werJetzt`").toMatch(/\bif\s*\(\s*werJetzt\s*\)/);
+    });
+  });
+
   it("⭐ le fichier livre pose bien l'oubli, et sous cette condition-la", () => {
     expect(GATE).toContain("const profilFuer = useRef(null);");
     expect(GATE).toContain("const werJetzt = (session.user && session.user.id) || null;");
