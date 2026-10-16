@@ -1268,6 +1268,98 @@ Et une faute de cette forme-la est plus couteuse que celle de ce matin : crier
 au loup fait perdre du temps, **confirmer un faux vert laisse un defaut vivant**
 et fait re-deriver une fenetre dans le mauvais sens.
 
+## LE RECENSEMENT QUE PERSONNE N AVAIT FAIT : 171 VERTS QUE LE BANC CONTREDIT
+
+Piste donnee par L13 le 16.10 : sur ma tete, onze des seize rouges de son
+perimetre sont `rot` **avec `banc = PASS`** — le code accuse pendant que le banc
+qui FAIT TOURNER la porte passe. Il avait raison de me le signaler, et la vraie
+mesure est plus large que sa piste, **et surtout elle penche de l autre cote.**
+
+### Le recensement des trois colonnes, sur les 7392 cellules
+
+Le registre porte depuis le 13.10 trois colonnes par cellule : **CODE** (ce que
+le balayage lit dans la source), **BANC** (ce que le rejeu du geste mesure) et
+**ECRAN**. Elles existent precisement pour que les desaccords SE VOIENT.
+**Personne ne les avait comptes.**
+
+| | |
+|---|---|
+| `gruen` / banc `PASS` | 1922 |
+| `gruen` / banc `BLOCKED` | 1865 |
+| `ohne` / banc `nicht gespielt` | 1568 |
+| `ohne` / banc `BLOCKED` | 838 |
+| `ohne` / banc `PASS` | 559 |
+| `ohne` / banc `FAIL` | 185 |
+| **`gruen` / banc `FAIL`** | **171** |
+| `ohne` / banc `ohne Objekt` | 164 |
+| `gruen` / banc `nicht gespielt` | 53 |
+| **`rot` / banc `PASS`** | **38** |
+| `rot` / banc `BLOCKED` | 23 |
+| `rot` / banc `FAIL` | 6 |
+
+Sur les **362** echecs de banc du registre, **171 tombent sur une cellule que le
+CODE declare VERTE.**
+
+### POURQUOI C EST LE CHIFFRE QUI COMPTE, ET PAS LES 38
+
+Ma journee a tranche la doctrine une fois, a mes frais : **un instrument qui LIT
+la source ne bat pas un banc qui EXECUTE la porte.** J ai retire mon correctif
+d idempotence parce que deux bancs mesuraient le contraire de mon critere.
+
+**La meme regle, appliquee a ces 171, en fait 171 CANDIDATS FAUX VERTS** — et un
+faux vert coute un defaut vivant, la ou un faux rouge coute du temps. Les 38
+`rot` / `PASS` que L13 a vus sont l autre cote, le moins cher des deux.
+
+Et les motifs du banc ne sont pas generiques : **ils nomment la question du
+controle lui-meme.** Mesure par controle, avec le motif tel qu il est ecrit :
+
+| controle | cellules | ce que le banc ecrit |
+|---|---|---|
+| ⑧ IDEMPOTENCE | 47 | « le geste rejoue change le monde : … » |
+| ⑦ DOUBLE CLICK | 41 | « deux appels en vol n egalent pas un appel : … » |
+| ⑨ AUDIT | 18 | « aucune entree au journal » / « le motif … n est pas au journal » |
+| ⑤ MISSING REASON | 1 | « sans grund, l ecriture passe » |
+| ④ CLOSED MONTH | 22 | (motif a lire porte par porte) |
+| ⑩ NOTIFICATION | 17 | (idem) |
+| ① GOOD ACTOR | 10 | (idem) |
+| ③ LIVE RIGHT REMOVED | 6 | (idem) |
+| ⑪ RÜCKWEG | 6 | (idem) |
+| ② WRONG ACTOR | 3 | (idem) |
+
+**CENT SEPT de ces cellules portent un motif qui EST la question de leur propre
+controle** (⑧ 47, ⑦ 41, ⑨ 18, ⑤ 1). Pour celles-la, le desaccord n est pas
+interpretable autrement : le code dit « la garde est la », le banc a rejoue le
+geste et **le monde a change**. Les 64 autres demandent la lecture porte par
+porte — un `FAIL` sur ④ ou ⑩ peut venir d un geste tombe pour une autre raison.
+
+### CE QUE CE CHIFFRE EST, ET CE QU IL N EST PAS
+
+**C est un RECENSEMENT DE DESACCORDS, pas 171 defauts confirmes.** Chacun est
+une question a trancher en rejouant SON geste contre le code d aujourd hui, et
+trois issues sont possibles pour chaque : le code a raison et la preuve de banc
+est perimee ; le banc a raison et le vert est faux ; ou le geste echoue pour une
+raison etrangere au controle. **Mon propre `rufKlefWo` de ce matin etait une
+instance de la deuxieme** — c est le seul des 171 que j aie tranche, et il m a
+coute une retractation pour l avoir devine au lieu de le mesurer.
+
+**La provenance est lisible, et c est ce qui rend le recensement utilisable** :
+`herkunft` = lecteur `scripts/v10/lauf4/register-spalten.mjs`, empreinte
+`b196f192`, fenetre du **26.11 au 16.12**, **21 fichiers de banc, 6774 lignes,
+15 Mo lus**. Un `FAIL` peut donc etre vieux ; il n est pas anonyme.
+
+### CE QUE JE NE FAIS PAS, ET CE QUI EST PRET
+
+**Je ne touche a aucune des 171.** Trancher une cellule demande de rejouer son
+geste, et trancher 107 demande un lot. **Ce qui est fait, et qui manquait, c est
+le CHIFFRE et sa decomposition** : la maison savait que les colonnes pouvaient
+se contredire, elle ne savait pas combien de fois ni ou.
+
+**La requete tient en dix lignes** et se rejoue sur n importe quelle tete : lire
+`src/diagnose/gate-sweep.json`, et pour chaque cellule comparer `stand` a
+`banc.stand`. **Elle ne demande ni balayage ni banc** — le registre porte deja
+les trois colonnes. C est la mesure la moins chere de ce rapport et la plus
+grosse.
+
 ## Les commits
 
 Les commits de FOND. Une correction qui ne fait que rectifier un numero dans
@@ -1300,6 +1392,7 @@ commit ne peut jamais se fermer.
 | `cb9ef74a6` | Un correctif d idempotence pose, puis **retire** : voir les deux lignes suivantes |
 | `199e01bc5` | Je retire mon correctif : deux bancs qui FONT TOURNER la porte mesurent le contraire de mon critere |
 | `1eb4bb1a5` | Un empilement ecrit `[...(x || [])]` n est plus invisible : deux portes cessent de se declarer remplacantes |
+| `1dc9b3fef` | Un registre ABSENT se lisait « aucune regression » : la comparaison devient audible |
 
 ```
 git push -u origin bugs947/l15-gardes-droits
