@@ -517,11 +517,18 @@ export function planBedarf(positionen, { regelJeArtikel = null } = {}) {
       gruppen.set(k, {
         schluessel: k, artikelId, name,
         proEinheit: new Map(), tage: [], widerrufen: [],
-        boxenJeTag: [], zeilen: 0, atws: istAtws(p),
+        boxenJeTag: [], zeilen: 0, atws: istAtws(p), zeilenRegel: null,
       });
     }
     const g = gruppen.get(k);
     g.zeilen += 1;
+    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
+    //  la ligne du Kasten porte sa regle. « taeglich » domine : il suffit
+    //  qu'une ligne du groupe le dise pour que la semaine se COMPTE par jour.
+    {const rz = regelVon(p.regel);
+      if (rz === REGEL.TAEGLICH) g.zeilenRegel = REGEL.TAEGLICH;
+      else if (rz && g.zeilenRegel == null) g.zeilenRegel = rz;}
     if (!g.name && name) g.name = name;
     if (!g.atws && istAtws(p)) g.atws = true;
     const tag = p.d == null ? (txt(p.tag) || null) : p.d;
@@ -542,9 +549,11 @@ export function planBedarf(positionen, { regelJeArtikel = null } = {}) {
 
   const out = [];
   for (const g of gruppen.values()) {
-    const gesetzt = regelJeArtikel && typeof regelJeArtikel === "object"
+    //  La hierarchie : le parametre explicite, puis la regle que la LIGNE du
+    //  plan porte (la main de l'Einsatzleiter sur le Kasten), puis le concept.
+    const gesetzt = (regelJeArtikel && typeof regelJeArtikel === "object"
       ? regelVon(regelJeArtikel[g.schluessel] ?? regelJeArtikel[g.artikelId] ?? regelJeArtikel[g.name])
-      : null;
+      : null) || g.zeilenRegel;
     const regel = gesetzt || REGEL.VORHALTUNG;
     const regelQuelle = gesetzt ? REGEL_QUELLE.GESETZT : REGEL_QUELLE.KONZEPT;
     const falten = (werte) => (regel === REGEL.TAEGLICH

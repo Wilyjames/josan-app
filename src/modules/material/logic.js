@@ -329,6 +329,9 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
           // se montre ». L'unite est saisie et serialisee, mais elle s'arretait
           // au Kasten : le Materialwirt lisait « 250 » sans savoir 250 quoi.
           name: m.name || "", menge: m.menge, einheit: clean(m.einheit) || "",
+          //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage —
+          //  « taeglich » fera compter la semaine par jour au lieu du sejour.
+          regel: m.regel === "taeglich" ? "taeglich" : "",
           status: m.status || ableitung.status,
           statusAutomatisch: ableitung.status,
           standort: m.standort || ableitung.standort,
@@ -2447,10 +2450,19 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
     const k = `${normName(v.name)}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set() };
+    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
     const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
     geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
-    geplant[k].menge = Math.max(...Object.values(geplant[k].jeTag));
+    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
+    //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
+    //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
+    //  jour). Meme hierarchie que planBedarf : la ligne parle, le concept
+    //  n'est que le silence.
+    if (v.regel === "taeglich") geplant[k].taeglich = true;
+    geplant[k].menge = geplant[k].taeglich
+      ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
+      : Math.max(...Object.values(geplant[k].jeTag));
     //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
     //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
     //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
@@ -2487,7 +2499,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       detail: konflikt
         ? `Im Plan ${g.menge} ${planEinheiten.join("/")} vorgesehen — der Artikel führt ${artEinheit}. Einheit angleichen, dann stimmt der Abgleich.`
         : `Im Plan ${g.menge} ${artEinheit} vorgesehen, per QR erst ${draussenHier} ${artEinheit} ausgegeben.`,
-      fakten: [["Baustelle", g.baustelle], ["Im Plan", `${g.menge} ${konflikt ? planEinheiten.join("/") : artEinheit}`], ["Artikel-Einheit", artEinheit], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", `${fehlt} ${artEinheit}`]],
+      fakten: [["Baustelle", g.baustelle], ["Im Plan", `${g.menge} ${konflikt ? planEinheiten.join("/") : artEinheit}`], ["Regel", g.taeglich ? "Täglich — jeden Tag neu" : "Vorhaltung — bleibt auf der Baustelle"], ["Artikel-Einheit", artEinheit], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", `${fehlt} ${artEinheit}`]],
       aktion: { typ: "ausgabe", artikelId: art.id, baustelle: g.baustelle, menge: fehlt },
     });
   }

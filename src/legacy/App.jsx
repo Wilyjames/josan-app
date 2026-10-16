@@ -10997,7 +10997,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   restaient à gauche pendant que leurs champs étaient à droite.
                   `.k2-mat td.num` et `.k2-mat th.num` étaient écrites et
                   attendaient une classe : elles l'ont. */}
-              <th>{tt("Material")}</th><th className="num">{tt("Menge")}</th><th className="num">{tt("Einheit")}</th><th className="num">{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
+              <th>{tt("Material")}</th><th className="num">{tt("Menge")}</th><th className="num">{tt("Einheit")}</th><th className="num">{tt("Box")}</th><th title={tt("Bleibt das Material die ganze Woche auf der Baustelle (Vorhaltung), oder wird es jeden Tag neu gezählt?")}>{tt("Woche")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
                 const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=deMenge(m.menge);
                 return(<tr key={mi} data-anker="wochenplan.material.zeile">
@@ -11026,6 +11026,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     l'absence est une question (n°450). */}
                 <td className="num" data-anker="wochenplan.material.box">{istAtws(m)?<GeduldigesFeld className="k2-in cell mat-mg" ankerName="mat-boxen" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")}
                   pruefen={(v)=>matUrteil(matTagVon(bi,mi))||zahlUrteil(v,{min:0,ganz:true})} onCommit={(v)=>setMat(bi,mi,"boxen",v)}/>:null}</td>
+                {/* 16.10.2026, ordre de Wilfrid : « le einsatzleiter doit
+                    pouvoir dire que c'est le meme materiel qui laufen sur le
+                    reste du chantier ou pas ». Le silence EST la Vorhaltung
+                    (le sejour : 10 Scheiben de lundi a vendredi = 10) ;
+                    « jeden Tag neu » fait compter la semaine par jour. */}
+                <td data-anker="wochenplan.material.regel"><JosanWahl className="k2-in cell" disabled={!kannMaterial} value={m.regel==="taeglich"?"taeglich":""} onChange={e=>setMat(bi,mi,"regel",e.target.value==="taeglich"?"taeglich":"")}>
+                  <option value="">{tt("bleibt (Woche)")}</option>
+                  <option value="taeglich">{tt("jeden Tag neu")}</option></JosanWahl></td>
                 <td><JosanWahl className="k2-in cell" data-anker="wochenplan.material.status" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
                   <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
                   {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>

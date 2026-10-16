@@ -493,9 +493,16 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       const bx=istAtws(m)?boxenZahl(m.boxen):null;
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
-      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
-      if(m.einheit||bx!=null)a.push(m.einheit||"");
-      if(bx!=null)a.push(bx);return a;}),
+      //  16.10.2026, ordre de Wilfrid : index 10 = `regel` — « le einsatzleiter
+      //  doit pouvoir dire que c'est le meme materiel qui laufen sur le reste
+      //  du chantier ou pas ». SEUL « taeglich » s'ecrit : l'absence EST la
+      //  regle du concept (Vorhaltung, le sejour), et une semaine ancienne
+      //  garde exactement son volume. Meme doctrine que `boxen`.
+      const rg=m.regel==="taeglich"?"taeglich":null;
+      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null||rg)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
+      if(m.einheit||bx!=null||rg)a.push(m.einheit||"");
+      if(bx!=null||rg)a.push(bx!=null?bx:"");
+      if(rg)a.push(rg);return a;}),
     // S1 (29.09.2026, clause 231) — LE NACHWEIS DU KASTEN, clé `n`.
     //
     // POURQUOI UNE CLÉ ET PAS UN INDEX. Le bloc compact est un OBJET
@@ -617,6 +624,10 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       // n'était pas dans le stockage (invariant « aller-retour sans perte »).
       const bx=a.length>9?boxenZahl(a[9]):null;
       if(bx!=null&&istAtws(m))m.boxen=bx;
+      //  16.10.2026 : la regle n'est RESTITUEE que si elle a ete enregistree,
+      //  et seul « taeglich » existe au stockage — l'absence est la Vorhaltung
+      //  du concept, pas un champ.
+      if(a.length>10&&a[10]==="taeglich")m.regel="taeglich";
       return m;}),
     // S1 : le Nachweis du Kasten n'est RESTITUÉ que s'il a été enregistré. Un
     // Kasten ancien n'a donc pas de champ `nachweis` du tout, et se lit « zu

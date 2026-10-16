@@ -352,6 +352,9 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
         // fourni par une autre société et Sh2 fourni par JOSAN »). Sans lui,
         // le rangement retombait sur le nom, donc sur une graphie.
         artikelId: clean(m.artikelId) || "",
+        //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage avec la
+        //  position — planBedarf ne doit pas deviner ce que l'Einsatzleiter a dit.
+        regel: m.regel === "taeglich" ? "taeglich" : "",
         dayStatus, ohneAusgang,
         status: ohneAusgang ? dayStatus : (m.status || (auto ? auto.status : "")),
         standort: m.standort || (auto ? auto.standort : ""),
