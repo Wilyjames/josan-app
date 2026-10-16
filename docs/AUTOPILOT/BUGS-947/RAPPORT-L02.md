@@ -1951,7 +1951,7 @@ de la journee** : *avant de departager deux chiffres, verifier qu'ils mesurent
 le meme ensemble.* Je l'ai appliquee aux autres toute la journee et j'ai failli
 l'oublier ici, sur un compte qui n'etait pas le mien et que j'allais corriger.
 
-#### LE SEUL FAIT A ROUTER : LE NOM DE BRANCHE N'EXISTE PAS
+#### LE PIEGE DU NOM — ET LE NOM EST DE MOI
 
 ```
 $ git fetch origin bugs947/l07-kraftstoff
@@ -1961,16 +1961,66 @@ $ git grep -c 'Keine Berechtigung' origin/bugs947/l07-kraftstoff -- src/modules/
 ```
 
 La branche de L07 est **`origin/bugs947/l07-fahrzeuge`**. Et `git grep` sur une
-reference qui n'existe pas **ne leve pas** : il rend zero, en silence. C'est
-la cinquieme forme de la campagne dans sa variante la plus traitre —
-*l'instrument lisait bien, le sujet n'existait pas* — et c'est la deuxieme fois
-de la journee qu'elle frappe par un nom (apres `f7d435573`, annonce deploye et
-absent du depot).
+reference qui n'existe pas **ne leve pas** : il rend zero, en silence. Mesure
+de la coordination, qui va plus loin que la mienne — **le `fatal` part sur
+l'erreur standard ET le code de sortie vaut `0`** :
 
-Et son commit porte l'horloge que la coordination vient d'adopter :
-`3844d9b8c 2026-10-16T14:56:18+02:00`. **Un horodatage de commit se place sur
-n'importe laquelle des seize horloges ; une heure murale ne se place sur
-aucune.**
+```
+$ git grep -c 'Keine Berechtigung' origin/bugs947/l07-kraftstoff -- src/modules/kraftstoff
+fatal: unable to resolve revision: origin/bugs947/l07-kraftstoff
+$ echo $?
+0
+```
+
+Donc un script qui teste le code de sortie **lit un succes**, et un pipeline
+qui capture la sortie standard ne voit rien. C'est la cinquieme forme de la
+campagne dans sa variante la plus traitre — *l'instrument lisait bien, le sujet
+n'existait pas* — et c'est la deuxieme fois de la journee qu'elle frappe par un
+nom (apres `f7d435573`, annonce deploye et absent du depot).
+
+> **CORRECTION, ET ELLE EST CONTRE MOI.** J'avais ecrit ici « le nom de branche
+> qu'on m'a donne n'existe pas », et dans mon message a la coordination « le
+> NOM DE BRANCHE que tu m'as donne ». **C'est faux. Personne ne me l'a donne.**
+> Son message disait « 5 fois sur **la branche de L07** », sans la nommer ; j'ai
+> **fabrique** `bugs947/l07-kraftstoff` par analogie — le module s'appelle
+> `src/modules/kraftstoff` et les autres lots s'appellent `l02-coque`,
+> `l12-lohn-verwaltung`. Puis j'ai impute a un relais un nom que j'avais
+> construit. **C'est exactement la faute que j'ai corrigee deux fois chez les
+> autres aujourd'hui** — attribuer a quelqu'un ce qui vient d'ailleurs — et je
+> l'ai faite dans le message ou je denoncais un piege d'attribution.
+>
+> **Le piege, lui, tient entier sans son attribution** : un nom plausible
+> construit de bonne foi, sur une reference absente, rend zero avec un code de
+> sortie de succes. Il est d'autant plus reel que c'est **moi** qui l'ai
+> fabrique, en reconstituant un nom depuis un chemin de module. Ce qui doit
+> survivre de cet episode est la mesure, pas le reproche.
+
+#### ET MON RAISONNEMENT SUR L'HORODATAGE ETAIT FAUX, CONCLUSION JUSTE COMPRISE
+
+Son commit porte l'horloge que la coordination vient d'adopter :
+`3844d9b8c 2026-10-16T14:56:18+02:00`, soit **12:56:18Z**. **Un horodatage de
+commit se place sur n'importe laquelle des seize horloges ; une heure murale ne
+se place sur aucune** — et c'est le premier cas d'usage de la regle, sur le
+dossier meme ou la borne avait manque.
+
+> **CORRECTION, ET ELLE EST CONTRE MOI AUSSI.** J'ai ecrit a la coordination
+> « 14h56 Berlin — donc **DANS** la fenetre que tu avais annoncee 16h00→17h22 ».
+> **C'est faux : 14h56 est AVANT 16h00.** Et si les bornes avaient ete UTC
+> (18h00→19h22 Berlin), 14h56 serait encore plus avant. **Les deux branches de
+> mon propre raisonnement donnaient « avant », et j'ai conclu « dans ».**
+>
+> La fenetre a depuis donne ses bornes en horloge absolue —
+> **`[12:20Z — 13:21:11Z]`, coeur `[12:48Z — 13:21Z]`** — et le commit a
+> **12:56Z** y tombe effectivement. **Ma conclusion etait juste et mon chemin
+> etait faux**, ce qui est precisement la forme que trois lots ont declaree
+> aujourd'hui, et je n'avais pas ces bornes quand je l'ai ecrit : je ne pouvais
+> donc pas avoir raison, seulement tomber juste.
+>
+> **Et le fait utile reste, dans l'autre sens** : ce commit est du **code**, pas
+> une mesure contre un service. Une fenetre d'exploitation ne salit que ce qui a
+> parle a la production. **Une population temporelle doit donc nommer deux
+> choses, pas une : ses bornes, ET ce qu'elle contamine.** Un commit de code a
+> 12:56Z est dedans et s'en moque.
 
 ### Ce que la relecture n'a PAS trouve
 
