@@ -1166,6 +1166,7 @@ Rejoue, pas lu — un second clic reellement envoye, dans un magasin seme :
 | `fuhrparkRepository.fahrzeugDokumentLoeschen` | meme forme : `if (!alt) return { id, schon: true }` | **regle en tort** |
 | `fuhrparkRepository.loeschen` | meme forme : `if (!fz) return { id, geloescht: false }` | **regle en tort** |
 | `fahrgemeinschaftRepository.loeschen` | suppression dure + corbeille | **regle en tort** |
+| `fahrgemeinschaftenRepository.mitfahrtAbsagen` | **ACCEPTE** — `grund` ECRASE, `ts` refait, seconde cloche | **regle en droit** — voir la condition (c) plus bas ; mon premier verdict ici etait FAUX |
 | `fahrgemeinschaftRepository.geklaert` | **ACCEPTE** — `geklaertAm` re-tamponne | **regle en droit** |
 | `fuhrparkRepository.fahrzeugAnfrageErledigen` | **ACCEPTE** — `antwort` ECRASEE, `erledigtAm` re-tamponne, seconde trace, seconde cloche | **regle en droit** |
 
@@ -1580,3 +1581,58 @@ criteres successifs — symboles, imports, balayeurs — ont chacun ete trouves 
 un AUTRE lot ou par un defaut qui m a echappe. Un lot ne peut pas valider son
 propre rayon, parce que l angle mort d une methode est invisible depuis cette
 methode.
+
+## LA CONDITION (c) DU LOT L15 — MESUREE, JUSTE, ET ELLE ME CORRIGE
+
+Mon discriminant avait deja recu deux conditions de L15 — (a) la garde
+interroge la piece liee par le `find`, (b) le retrait est inconditionnel. **Il
+en a trouve une troisieme en POSANT la regle, et elle tue deux faux verts que
+ma forme directe fabriquait :**
+
+> **(c) le retrait doit porter sur LA PIECE QUE LA GARDE A CHERCHEE.**
+
+Sa raison : `mitfahrtAbsagen` et `empfangZurueckziehen` cherchent la
+**Fahrgemeinschaft** et retirent la confirmation d un **MEMBRE** — deux pieces
+differentes. Avec (a)+(b) seuls, les deux passaient au vert sur
+`if (!fg) throw`, qui ne dit rien du premier clic.
+
+**J ai rejoue les deux, parce que c est la seule porte de cette famille que je
+n avais pas exercee** — et c est precisement la ou je m etais trompe :
+
+```
+mitfahrtAbsagen        1er clic : {"m2":{"ts":"…43.418Z","grund":"malade"}}
+                       2e  clic : ACCEPTE
+                       apres    : {"m2":{"ts":"…43.432Z","grund":"deuxieme fois"}}
+empfangZurueckziehen   2e  clic : REFUSE — « Für diese Person liegt keine Zusage vor. »
+```
+
+**(c) est juste des deux cotes.** `mitfahrtAbsagen` doit rester accuse : le
+second clic **ecrase le motif de l absence**, refait l horodatage, et
+`meldeTeilnehmer` **previent l equipage une seconde fois**.
+`empfangZurueckziehen` reste verte — mais, comme L15 l a vu, **sur une autre
+garde** : `if (!bisher) throw`, dont le retrait est bien `delete empfangen[wer]`,
+la meme clef.
+
+**ET CECI CORRIGE MON PROPRE RAPPORT.** J avais ecrit plus haut que ces deux
+portes etaient correctement `D4` parce qu elles ecrivent dans une **table clef
+par `wer`**, donc qu un second clic ecrase la meme clef. **La forme du magasin
+etait bien idempotente ; l ACTE ne l etait pas.** J avais lu la FORME DU
+MAGASIN et conclu sur l ACTE, sans rejouer — la faute exacte que je reprochais
+a d autres toute la journee, commise sur la seule porte de la famille que je
+n avais pas exercee.
+
+**D OU LA RAISON POUR LAQUELLE (c) MARCHE, ET QUI VAUT MIEUX QUE (c) SEULE :**
+
+> **Un magasin peut etre idempotent pendant que l acte ne l est pas.** Ecraser
+> une clef ressemble a un remplacement DANS LA DONNEE et constitue une
+> RE-DECISION DANS LE MONDE : le motif change, et la cloche sonne une seconde
+> fois. La question n est donc pas « le magasin empile-t-il ? » mais **« le
+> second clic re-decide-t-il quelque chose qu un acteur ou un lecteur verra ? »**
+> (c) est la forme mecanique de cette question : si le retrait ne porte pas sur
+> la piece que la garde a cherchee, c est qu une autre piece a bouge — et
+> quelqu un la lit.
+
+**Trois conditions, pas deux, et le constat reste mesure par execution** — six
+portes exercees pour la premiere liste, deux de plus ici. **Les huit cellules
+que l exemption rend au vert sont donc justes, et cinq sont dans mon
+perimetre.**
