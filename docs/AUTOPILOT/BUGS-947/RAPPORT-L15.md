@@ -649,6 +649,18 @@ et c est la meme cause : la fiche a ete ecrite quand le controle etait muet.
 
 ## DETAILS QUI COUTENT DU TEMPS A QUI NE LES SAIT PAS
 
+- **UN MESSAGE DE COMMIT NE SE PASSE PAS A UN SHELL AVEC DES ACCENTS GRAVES.**
+  Mon commit `4a6a9c563` porte trois trous : `git commit -m "... `scharf` ..."`
+  en guillemets doubles fait **executer** ce qui est entre accents graves, et
+  trois noms de fonction ont disparu du message. Il ne se repare pas — un
+  commit pousse ne se reecrit pas (`push --force` est interdit ici), donc la
+  phrase exacte est **ici**, et pas dans le journal :
+  « `scharf` ne commande QU UNE chose, `app_state_lese_urteil` (l.109, *when
+  not m.scharf then null*), et dans `app_state_lesbar` les branches sont dans
+  cet ordre... ». La parade, pour les lots suivants : **toujours
+  `git commit -F -` avec un here-document QUOTE** (`<<'MSG'`), jamais `-m`
+  entre guillemets doubles. Le fond du constat, lui, est intact au chapitre
+  « CE QUE WILFRID DOIT JOUER LUI-MEME », qui est le texte que Wilfrid lit.
 - **`FAELLE_KEY` nomme DEUX cles differentes** dans deux modules. Toute
   derivation de la matrice doit resoudre les constantes **par fichier**, en
   suivant les imports. `_matrix-aus-dem-code.js` le fait ; une table globale
