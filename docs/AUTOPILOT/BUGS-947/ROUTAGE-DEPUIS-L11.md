@@ -1353,6 +1353,46 @@ c'etaient des oublis d'OPTION.**
 C'est pour cela que les commandes de ce document sont ecrites **entieres**, avec
 leurs drapeaux et leur sortie, et jamais paraphrasees.
 
+### ET MEME ENTIERE, CETTE COMMANDE A UN PLANCHER QU'ELLE N'ANNONCE PAS
+
+Troisieme correction de la meme commande, et celle-ci n'est pas un drapeau
+oublie : **`--all` ne franchit que les refs QU'ON POSSEDE, et ne cherche que
+dans la profondeur QU'ON A.** Mesure sur **mon** conteneur :
+
+```
+$ git rev-parse --is-shallow-repository
+true
+$ cat .git/shallow
+eafc5e85dcf3c317c6e0a99e1b400791ab17542e        # frontiere du 12.07.2026
+$ git config --get remote.origin.fetch
++refs/heads/*:refs/remotes/origin/*             # pas --single-branch : --all franchit bien
+$ git merge-base --is-ancestor eafc5e85d 2da42ab5f
+(vrai)                                          # le remede (15.10) est en aval : atteignable
+```
+
+**Mon depot est superficiel, et le remede n'est atteignable que par fortune de
+profondeur** — trois mois en aval de ma frontiere. **S'il avait ete ecrit avant
+le 12 juillet, la commande complete, tous drapeaux poses, m'aurait rendu
+l'amputation sans un mot.** Un zero n'aurait pas voulu dire « ca n'existe
+pas », il aurait voulu dire « ca n'est pas ici ».
+
+> **L'auto-controle voyage donc AVEC la commande, et jamais separement :**
+>
+> ```
+> git log -S'<le litteral>' --all -- <le fichier>   # la question
+> git rev-parse --is-shallow-repository             # si true : la reponse a un plancher non annonce
+> git config --get remote.origin.fetch              # si --single-branch : --all ne franchit rien
+> ```
+>
+> **Un zero de la premiere ligne ne vaut que ce que disent les deux
+> suivantes.**
+
+Et c'est la meme loi que tout ce document, appliquee a un outil : **une reponse
+vide est une ADRESSE (« rien ici ») que l'on prend pour une PROPRIETE (« rien
+n'existe »).** La seizieme forme, exactement : un seul vide pour deux causes —
+« ca n'existe pas » et « je ne l'ai pas ». Les deux lignes de controle sont ce
+qui nomme la cause.
+
 ### SEIZIEME FORME, ECRITE PAR LA MAISON CONTRE SON PROPRE REMEDE
 
 Le second commit (`c1866c35f`, deux heures plus tard) corrige le premier :
@@ -1387,19 +1427,60 @@ transport.
 Ajoute le 16.10 au soir, apres mesure. La cellule des sections 15 et 16 n'est
 pas seule, et la seconde instance n'a **aucun** remede en route.
 
-### Les trois citations d'une MEME ligne de registre
+### Trois citations, deux mensonges et une verite — AVEC LE LIEU CORRIGE
 
-`scripts/v10/lauf4/harmonie/p5-ancres-vivantes.mjs:89` et cinq documents du
-LAUF 4 citent la meme ligne de table. Mesure sur mon arbre :
+**CORRIGE LE 16.10 AU SOIR : la premiere version de cette section mettait les
+trois citations sur une meme ligne de `p5-ancres-vivantes.mjs`. C'etait une
+faute de LIEU.** Mesure :
 
-| ce qui est cite | ou c'est cite | ou ca vit vraiment | verdict |
+```
+$ sed -n '86,92p' scripts/v10/lauf4/harmonie/p5-ancres-vivantes.mjs
+    ["lage.bilanz-tor", "VIVANTE", "l emplacement dans la Lage (App.jsx:5653)"],
+    ["bilanz.tor",      "VIVANTE", "la section du panneau (BilanzWoche.jsx:38)"],
+$ grep -c 4552 scripts/v10/lauf4/harmonie/p5-ancres-vivantes.mjs
+0
+```
+
+**Le script porte DEUX entrees distinctes, pas une ligne a trois citations, et
+`App.jsx:4552` n'y est pas du tout.** La ligne ou les trois sont bien ensemble
+est un document :
+
+```
+$ sed -n '49p' docs/AUTOPILOT/VT2609/LAUF-4/PORTE-3-PREPARATION-M3.md
+| l'emplacement dans la Lage | `App.jsx:5653` | `lage.bilanz-tor` |
+  `bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole)` (`App.jsx:4552`) |
+```
+
+Le fait, donc, avec son lieu juste :
+
+| ce qui est cite | cite a | ou ca vit vraiment | verdict |
 |---|---|---|---|
 | `lage.bilanz-tor` | `App.jsx:5653` | **5714** | **faux de 61** — 5653 est au milieu d'un commentaire |
 | `bilanzSichtbar = aufLage && …` | `App.jsx:4552` | **4613** | **faux de 61** — 4552 est au milieu d'un commentaire |
 | `bilanz.tor` | `BilanzWoche.jsx:38` | **38** | **JUSTE** |
 
-**Deux mensonges et une verite sur la meme ligne** — et la verite est celle qui
-ne cite pas `App.jsx`.
+**Deux mensonges et une verite, sur une seule ligne de
+`PORTE-3-PREPARATION-M3.md:49`** — et la verite est celle qui ne cite pas
+`App.jsx`. Le script, lui, porte deux citations dont une fausse. Compte des
+occurrences : `App.jsx:5653` **6 fois dans 5 fichiers** (`P5-A-OUVRIR.json` en
+porte deux), `App.jsx:4552` **6 fois**.
+
+### ET LA PIRE DES SIX NE DORT PAS : ELLE PARLE
+
+`scripts/v10/lauf4/harmonie/p5-juger-les-mesures.mjs:359` n'est pas de la prose
+dans un document : c'est un **conseil qu'un programme IMPRIME a un operateur**,
+par `dit("A_LIRE", …)` :
+
+> « regarder le PROFIL avant l ancre : `bilanzSichtbar = aufLage &&
+> BILANZ_PROFILE.includes(drole)` (**App.jsx:4552**), et BILANZ_PROFILE vaut
+> master, chefin, teamleiter, qm. »
+
+**Le conseil est juste, son lieu mente, et il mente au moment precis ou
+quelqu'un le suit.** Celui qui lit « regarde le profil, c'est la » va a 4552 et
+trouve `// ce n'est pas « aucun defaut » : c'est « rien n'a ete lu ».` — un
+commentaire sur la seizieme forme, ce qui est une coincidence trop belle pour
+ne pas la noter. **C'est un cran au-dessus des 508 : une citation dormante
+attend un relecteur, celle-ci instruit un operateur.**
 
 ### ET ELLES N'ONT JAMAIS ETE JUSTES — la preuve, qui change le remede
 
@@ -1429,10 +1510,19 @@ Balayage de `scripts/` et `docs/AUTOPILOT/VT2609/LAUF-4/` :
 
 ```
 citations App.jsx:<n> distinctes :  1901,  dans 372 fichiers
-visant au-dela du fichier        :     0   (App.jsx fait 22 051 lignes)
+visant au-dela du fichier        :     0   (App.jsx fait 22 050 lignes)
 visant une ligne VIDE            :    19
 visant un COMMENTAIRE            :   489
 ```
+
+**CORRIGE : j'avais ecrit « 22 051 lignes », et c'est 22 050.** Mon balayage
+comptait `len(src.split("\n"))`, qui rend un element vide de plus quand le
+fichier finit par un saut de ligne ; `wc -l` et `splitlines()` rendent tous
+deux **22 050**. **Verifie ce que l'erreur a change : rien** — aucune citation
+ne vise 22 050 ni 22 051 (`grep -ho 'App\.jsx:2205[0-9]'` est vide), donc la
+borne fausse d'un n'a laisse passer aucune citation hors du fichier. **Je le
+corrige quand meme, parce qu'une borne fausse d'un est juste une borne fausse
+qui n'a pas encore rencontre son cas.**
 
 **508 citations sur 1901 visent une ligne vide ou un commentaire.** Le critere
 est non ambigu, et voici ce qu'il NE dit PAS, parce qu'un chiffre sans sa borne
