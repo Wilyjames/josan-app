@@ -77,15 +77,33 @@ function wertText(wert) {
   return String(wert);
 }
 
-/** Qui a écrit la valeur enregistrée, d'après la présence — et quand on ne le
- *  sait pas, on le DIT (« eine andere Sitzung »), on ne devine personne. */
-function urheber(praesenz, bi, woche) {
-  const name = kastenName(woche, bi);
-  const hit = (praesenz || []).find((p) => p && name && String(p.kasten || "") === name);
-  return {
-    name: (hit && String(hit.name || "").trim()) || "",
-    seit: (hit && hit.seit) || null,
-  };
+/** Qui a écrit la valeur enregistrée — et quand on ne le sait pas, on le DIT
+ *  (« eine andere Sitzung »), on ne devine personne.
+ *
+ *  16.10.2026 · BUGS-947 S125-3 — LA PRESENCE N'EST PAS UNE SIGNATURE. Cette
+ *  fonction prenait la PREMIERE présence dont le `kasten` portait le titre du
+ *  Kasten de ce conflit, et en faisait l'auteur de la valeur du serveur.
+ *  C'était une devinette, contre sa propre promesse (« on ne devine
+ *  personne ») :
+ *   · une présence dit « cette session tient ce Kasten MAINTENANT », jamais
+ *     « cette session a écrit CETTE valeur » — un collègue qui a seulement
+ *     ouvert le Kasten était nommé auteur, dans la boîte même où l'on tranche
+ *     entre sa saisie et la sienne ;
+ *   · deux Kästen de MÊME titre (le planning en porte : la même strecke en
+ *     deux blocs) sont indiscernables, et c'est alors l'autre qui est nommé ;
+ *   · la présence expire en 90 s : après, plus personne — le même fait
+ *     changeait donc d'auteur avec le temps.
+ *  Le conflit, lui (`planMerge` : `{pfad, meins, server, basis}`), ne porte
+ *  AUCUN auteur. On ne nomme donc que si la valeur enregistrée en apporte un
+ *  (`konflikt.urheber`, le jour où le dépôt en posera un) ; sinon l'écran dit
+ *  « Eingabe aus einer anderen Sitzung », ce qui est exactement ce qu'on sait.
+ *  « Wer plant gerade » reste la bonne lecture de la présence, et il l'a :
+ *  c'est `PlanPraesenz`, qui dit « bearbeitet diesen Kasten » et rien de plus. */
+function urheber(konflikt) {
+  const q = konflikt && konflikt.urheber;
+  if (!q) return { name: "", seit: null };
+  if (typeof q === "string") return { name: q.trim(), seit: null };
+  return { name: String(q.name || "").trim(), seit: q.seit || null };
 }
 
 const uhr = (iso) => {
@@ -94,7 +112,10 @@ const uhr = (iso) => {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 };
 
-export default function PlanKonflikte({ konflikte, woche, praesenz, onWahl, onSchliessen }) {
+// S125-3 : `praesenz` n'est plus lu ici — une présence ne signe pas une
+// valeur. L'appelant peut continuer à la passer, elle se lit dans
+// `PlanPraesenz` (« wer plant gerade »), qui ne prétend rien de plus.
+export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen }) {
   const [laeuft, setLaeuft] = useState("");
   const [fehler, setFehler] = useState("");
   const liste = Array.isArray(konflikte) ? konflikte : [];
@@ -134,7 +155,7 @@ export default function PlanKonflikte({ konflikte, woche, praesenz, onWahl, onSc
           {liste.map((k, i) => {
             const ort = konfliktOrt(k.pfad);
             const name = ort.bi == null ? null : kastenName(woche, ort.bi);
-            const wer = ort.bi == null ? { name: "", seit: null } : urheber(praesenz, ort.bi, woche);
+            const wer = urheber(k);
             const feld = ort.feld && FELD_LABEL[ort.feld] ? tt(FELD_LABEL[ort.feld])
               : (ART_LABEL[ort.art] ? tt(ART_LABEL[ort.art]) : (ort.feld || k.pfad));
             const beschriftung = wer.name

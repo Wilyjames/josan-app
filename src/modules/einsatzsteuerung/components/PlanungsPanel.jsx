@@ -142,20 +142,42 @@ export default function PlanungsPanel({
   const kannVorschlagen = !nurLesen && !!week && typeof ctxFuer === "function";
   const frei = useMemo(() => freiGeworden({ week, ctxFuer, gewichte }), [week, ctxFuer, gewichte]);
   const freiPersonen = frei.gemessen ? frei.personen : [];
-  const uebernehmen = (z, name) => {
-    if (nurLesen || !onUebernehmen || !name) return;
-    onUebernehmen(z, name);
+  // ============================================================
+  //  16.10.2026 · BUGS-947 S125-5 — UN ✓ QUI MENT.
+  //
+  //  L'hôte refuse pour de vraies raisons : le mois est clos (`monatSperrt`),
+  //  ou la porte de la cellule (`zellenEntscheidung`) dit non. Ces trois
+  //  gestes-ci ignoraient le résultat et marquaient la ligne « reprise »
+  //  quand même : le panneau annonçait un plan qui n'avait pas été écrit, et
+  //  la ligne d'Ersatz disparaîssait de l'écran avec son conflit.
+  //
+  //  La convention existe déjà dans ce fichier — `kastenAnlegen` lit
+  //  `if (r0 === false) return;`. Les trois la suivent désormais, et elles
+  //  ATTENDENT le verdict : une porte d'hôte peut être asynchrone, et un
+  //  `Promise` n'est jamais `=== false`.
+  //
+  //  `undefined` reste un OUI : l'hôte qui ne rend encore rien (App.jsx
+  //  `setP`, hors périmètre de ce lot — à router) se comporte exactement
+  //  comme hier. Le jour où il rendra `false` sur refus, l'écran le lira.
+  // ============================================================
+  const uebernehmen = async (z, name) => {
+    if (nurLesen || !onUebernehmen || !name) return false;
+    if (await onUebernehmen(z, name) === false) return false;
     setStand((s) => ({ ...s, [schluessel(z)]: { name } }));
+    return true;
   };
-  const zuruecknehmen = (z) => {
-    if (nurLesen || !onZuruecknehmen) return;
-    onZuruecknehmen(z);
+  const zuruecknehmen = async (z) => {
+    if (nurLesen || !onZuruecknehmen) return false;
+    if (await onZuruecknehmen(z) === false) return false;
     setStand((s) => { const n = { ...s }; delete n[schluessel(z)]; return n; });
+    return true;
   };
   const ablehnen = (z) => setStand((s) => ({ ...s, [schluessel(z)]: { abgelehnt: true } }));
 
   const offeneZeilen = r && r.gemessen ? r.zeilen.filter((z) => z.vorschlag && !stand[schluessel(z)]) : [];
-  const alleUebernehmen = () => { for (const z of offeneZeilen) uebernehmen(z, z.vorschlag); };
+  // S125-5 : une par une, et chacune attend son verdict — sinon le compte des
+  // lignes reprises serait celui des clics, pas celui des ecritures.
+  const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
 
   const zahlZuTun = liste.gemessen ? liste.punkte.length : null;
 
@@ -165,10 +187,13 @@ export default function PlanungsPanel({
     const e = ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p });
     setErsatz((alt) => ({ tag: wochenTag, zeilen: { ...(alt.tag === wochenTag ? alt.zeilen : null), [schluessel(p)]: e } }));
   };
-  const ersetzen = (p, name) => {
-    if (nurLesen || !onUebernehmen || !name) return;
-    onUebernehmen(p, name);
+  const ersetzen = async (p, name) => {
+    if (nurLesen || !onUebernehmen || !name) return false;
+    // S125-5 : la ligne d'Ersatz ne quitte l'ecran que si le plan a pris le
+    // remplacant. Sinon le conflit disparaissait en laissant le poste vide.
+    if (await onUebernehmen(p, name) === false) return false;
     setErsatz((alt) => { const z = { ...(alt.tag === wochenTag ? alt.zeilen : null) }; delete z[schluessel(p)]; return { tag: wochenTag, zeilen: z }; });
+    return true;
   };
 
   // ---- lot H : un Kasten depuis une phrase ----

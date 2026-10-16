@@ -93,12 +93,29 @@ describe("W2 ① l'écran montre la question, pas une décision déjà prise", (
     expect(h).toContain("Ganze Einsatzzeile");
   });
 
-  it("l'auteur est NOMMÉ quand la présence le donne, et jamais deviné sinon", () => {
-    const avec = rendre(PlanKonflikte, { konflikte: [KONFLIKT], woche: WOCHE, praesenz: PRAESENZ, onWahl: () => {}, onSchliessen: () => {} });
+  // 16.10.2026 · BUGS-947 S125-3 — CE BANC MESURAIT LA DEVINETTE.
+  // Il exigeait que la PRESENCE nomme l'auteur de la valeur du serveur. Or une
+  // présence dit « cette session tient ce Kasten maintenant », jamais « cette
+  // session a écrit cette valeur » : un collègue qui avait seulement ouvert le
+  // Kasten était nommé auteur dans la boîte où l'on tranche entre sa saisie et
+  // la sienne, et deux Kästen de même titre désignaient l'autre. L'exigence
+  // reste la même — « jamais deviné » — mais elle vaut maintenant AUSSI quand
+  // une présence existe : seul un auteur porté par le conflit lui-même se dit.
+  it("l'auteur est NOMMÉ quand le conflit le porte, et jamais deviné sinon", () => {
+    const avec = rendre(PlanKonflikte, {
+      konflikte: [{ ...KONFLIKT, urheber: { name: "Planer Nord", seit: "2026-10-05T07:12:00.000Z" } }],
+      woche: WOCHE, praesenz: [], onWahl: () => {}, onSchliessen: () => {},
+    });
     expect(avec).toContain("Planer Nord");
     const sans = rendre(PlanKonflikte, { konflikte: [KONFLIKT], woche: WOCHE, praesenz: [], onWahl: () => {}, onSchliessen: () => {} });
     expect(sans).toContain("Eingabe aus einer anderen Sitzung");
     expect(sans).not.toContain("Planer Nord");
+  });
+
+  it("une présence sur le même Kasten ne devient PAS une signature", () => {
+    const h = rendre(PlanKonflikte, { konflikte: [KONFLIKT], woche: WOCHE, praesenz: PRAESENZ, onWahl: () => {}, onSchliessen: () => {} });
+    expect(h).not.toContain("Planer Nord");
+    expect(h).toContain("Eingabe aus einer anderen Sitzung");
   });
 
   it("un Kasten sans titre se DIT « ohne Namen » au lieu d'un blanc", () => {
