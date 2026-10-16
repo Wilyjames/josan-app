@@ -1575,9 +1575,17 @@ Mon blob contre la base — **767 lignes des deux côtés, aucune ajoutée, aucu
 | `folgen.*.banc.fehlt` | 159 |
 | `folgen.*.banc.beweis.*` (tor, kontrolle, geste, datei, zeile, statut, grund) | 114 à 174 selon la feuille |
 
-**Donc ce n'était pas inerte.** L'inventaire de L01 (« zéro clé et zéro `stand` ») est une mesure
-juste dont **la portée était plus courte que la conclusion** : elle bornait le `stand` de premier
-rang et `result`, pas `folgen`. Sous `folgen`, mon blob portait **243 verdicts de conséquence**
+**Donc ce n'était pas inerte.** Et il faut attribuer cette phrase correctement, parce que ma
+première version l'attribuait mal : j'avais écrit que l'inventaire de L01 était *« une mesure juste
+dont la portée était plus courte que la conclusion »*. **C'est inexact, et la coordination a repris
+le mot à son compte** : L01 avait imprimé **les trois sommes qu'il comparait** (`banc`, `écran`,
+`beideGruen`), ce qui disait exactement où il s'arrêtait — `folgen` n'y était pas. **La mesure était
+juste ET bornée explicitement ; c'est le relais qui a élargi, et le mot « inerte » n'est pas de
+lui.** Ma phrase accusait donc la bonne mesure et la mauvaise personne. Ce qui reste vrai sans
+attribution : le chiffre qui a circulé bornait le `stand` de premier rang et `result`, pas `folgen`.
+Et L01 avait **décrit ce mécanisme avant qu'il m'arrive** — *« un registre suivi change sans que
+personne l'ait voulu, et quelqu'un qui commiterait ce diff distraitement aurait l'air d'avoir
+déplacé le registre »* — sans savoir que c'était déjà fait chez moi. Sous `folgen`, mon blob portait **243 verdicts de conséquence**
 qu'aucune commande n'a demandés, produits par un lecteur qui n'est ni celui de la base ni celui de
 l'intégration. Je nomme la limite de la mienne aussi : je n'ai pas lu les 243, j'ai compté les
 feuilles qui changent de valeur.
