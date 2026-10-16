@@ -1252,9 +1252,39 @@ joue. Trois mesures, et la troisieme est celle qui compte :
    `beideGruen 2`. Les 183 lignes qui changent sont du **detail de preuve**
    (octets lus, empreinte, champs `beweis`), pas du jugement.
 
+### Et ils sont TROIS, pas un — mesure complete apres les deux rayons
+
+Jouer les deux rayons a reecrit **trois** fichiers suivis, pas un :
+
+| Fichier | Banc qui l'ecrit |
+|---|---|
+| `src/diagnose/seiten-abdeckung.json` | `src/__tests__/seiten-abdeckung.test.js` |
+| `src/diagnose/flex-zeilen.json` | `src/__tests__/flex-zeilen.sweep.test.js` |
+| `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` | `src/__tests__/v10.loi.test.js` |
+
+**Les trois sont reecrits a l'identique sur la base**, joues la-bas : meme fichier,
+meme contenu. `flex-zeilen.json` est identique au caractere hors horodatage. Et
+`WORTLAUT-ABDECKUNG.md` a **une seule cellule qui differe**, et c'est une bonne
+nouvelle plutot qu'une dette :
+
+```
+-  | 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 30 | — |
++  | 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 32 | — |
+```
+
+**La clause 249 de la maison est mieux couverte apres mon lot : 30 → 32.** Dit
+proprement, parce que les deux chiffres ne mesurent pas la meme chose : **32 est le
+compte de la TABLE**, par son propre detecteur ; mon compte independant de l'idiome
+`GeduldigesFeld` est **13 → 14 dans `App.jsx`** et **121 → 124 dans tout `src`**
+(les deux autres etant dans mes fichiers neufs). Je ne pretends pas que ce soit le
+meme nombre — je donne les deux avec leur source.
+
+**J'ai rendu les trois fichiers a leur etat commis** (`git checkout -- .`) : rien
+de tout ca n'est dans mes commits.
+
 Donc, dit pour que ca serve sans induire en erreur : il existe un mecanisme par
 lequel un fichier de registre suivi change **sans que personne l'ait voulu** — il
-suffit de jouer son banc — et quelqu'un qui commiterait ce diff distraitement
+suffit de jouer son banc, et il y en a au moins trois — et quelqu'un qui commiterait ce diff distraitement
 aurait l'air d'avoir deplace le registre. Mais **ce mecanisme-la n'a deplace
 aucune cellule**, mesure faite : ce n'est pas la piste des 47. Ce qu'il faudrait,
 et ce n'est pas a moi : regenerer et commiter le JSON une fois, pour que jouer le
