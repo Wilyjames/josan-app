@@ -2161,6 +2161,95 @@ Wilfrid, pas un trou que je comble en remplissant une table de FAITS.
 - `banc-spielen.test.js` : **164 / 164**, apres fermeture du constat `durchfuehrung|M01` par le haut.
 - Le registre : **regenere par son banc seul**, jamais a la main.
 
+## « DONNE-LEUR UNE GARDE » : LES VINGT-SIX, ET POURQUOI DEUX SEULEMENT SONT SANS DISCUSSION
+
+La reponse a ma question est arrivee par la coordination, qui relaie la
+fenetre, qui relaie Wilfrid : **« Oui, donne-leur une garde : une porte qui
+ecrit demande un droit. »** C est « corriger l application », pas l instrument.
+
+**Je l enregistre avec sa chaine : DEUX RELAIS entre lui et moi**, et ce n est
+donc pas Wilfrid me parlant. La coordination le dit elle-meme et me laisse le
+choix de demander le mot directement. Je ne le demande pas, pour une raison
+precise : **rien n est a poser avant le train 2**, et ce chapitre n est pas une
+pose. Il ne fait que ce que personne ne m a demande et que mon instrument sait
+faire seul : **dire combien de portes sont concernees, et lesquelles ne le sont
+pas.** Si la conception devait devenir une pose, elle se redemande.
+
+### D abord, mon propre chiffre etait vieux
+
+J ai relaye deux fois « vingt-trois methodes sur onze cles de `app_state` ».
+**Remesure, en fin de journee : VINGT-SIX methodes sur DOUZE cles.** Le chiffre
+dormait dans un commentaire de `gate-sweep.mjs` depuis le debut du lot, il a
+vieilli avec les elargissements, et **personne ne l a remesure — moi le
+premier, qui l ai pourtant cite.** Le commentaire porte maintenant sa date.
+C est la meme regle que ce matin, appliquee a moi : un chiffre qu on cite sans
+le refaire est une estimation qui se deguise en mesure.
+
+### Et les vingt-six ne sont PAS une seule population
+
+C est le point qui change la conception. Le partage se lit dans le verdict
+`WRONG ACTOR` de chaque porte — autrement dit dans la question « un droit
+est-il demande ici ? », a laquelle mon instrument a deja repondu :
+
+| famille | n | ce que ca veut dire | une garde d acteur ? |
+|---|---|---|---|
+| `WRONG ACTOR` **vert** | **7** | le droit est **deja demande dans leur propre corps** (`darfDateien(drole)`, `planRechtFehler`, `wache("korrekturAnfordern")`, `darfBerichteLesen`) | **non : rien a faire** |
+| `ohne` **W0** | **9** | « cascade : cette porte est appelee par une autre porte qui a DEJA verifie le droit — l appel est VERIFIE, pas affirme » | **non : la casser** |
+| `ohne` **W2** | **5** | « porte systeme ou cascade nommee (migration, valeurs par defaut, storno) : elle suit une decision prise et verifiee ailleurs » | **non, sauf a juger cette tolerance fausse** |
+| `ohne` **W3** / **W4** | **3** | une FESTSTELLUNG (`geoeffnet`, `heruntergeladen`) et un droit qui suit une TATSACHE du document | **non : « refuser de constater, c est faire taire le dossier sur ce qui a eu lieu »** |
+| **`rot` W1** | **2** | **aucun droit demande, aucune tolerance** | **OUI, et sans discussion** |
+
+Les deux de la derniere ligne sont exactement celles que `nurLesenGarde` vient
+de rougir : **`materialRepository.uebersicht`** et
+**`chatRepository.abteilungPosteingang`**. Elles ecrivent, personne ne demande
+leur droit, et aucune tolerance de la maison ne les couvre.
+
+**Donc « vingt-trois portes a corriger » n etait pas le travail.** Le travail
+sans discussion est **DEUX**. Les quatorze de `W0`/`W2` demandent une decision
+AVANT un correctif, et ce n est pas la meme question : leur droit est demande
+**chez l appelant**, et la tolerance de la maison le dit depuis longtemps.
+Poser une garde d acteur sur `fuhrparkRepository.mitarbeiterEntfernt` ne
+protegerait rien — elle est appelee par la cascade de l Austritt, qui a deja
+juge — et **fermerait la cascade**. Les trois de `W3`/`W4` sont le cas ou la
+garde serait un defaut : un dossier doit pouvoir enregistrer qu une vue a ete
+ouverte, meme par qui n a rien le droit de decider.
+
+### Ce que je propose, et ce que je ne propose pas
+
+**Les deux `W1`, au train 2** : elles ecrivent dans `state:material` et dans
+l index du chat, et leur ecriture est une REPARATION (le fond des stammdaten
+recopie, l index du fil reinscrit), pas une decision d acteur. Deux formes sont
+possibles et je ne choisis pas a la place de qui posera :
+
+1. **sortir l ecriture de la lecture** — la reparation devient sa propre porte,
+   gardee, appelee par qui a le droit ; la lecture redevient une lecture, et le
+   `nurLesen` qu elle declare redevient vrai. C est la forme qui rend les cinq
+   cellules vertes **pour la bonne raison**.
+2. **garder la porte** (`torWache`), en acceptant qu une lecture puisse etre
+   refusee a qui n a pas le droit d ECRIRE — ce qui est un changement de
+   comportement d ecran, pas une garde de plus.
+
+**Je recommande la premiere**, et la raison est celle du lot : une lecture
+refusee ne leve pas, elle rend zero ligne, donc la seconde forme **vide un
+ecran en silence** le jour ou le droit manque. La premiere ne peut pas faire ca.
+
+**Les quatorze de `W0`/`W2` : une question, pas un correctif.** La tolerance
+`W0` de la maison affirme que l appelant a verifie — et elle le **mesure**
+(`rufer` : un autre fichier de CODE joue cette porte, jamais un ecran). La
+question a poser n est donc pas « leur donner une garde ? » mais : **chaque
+appelant de ces quatorze est-il lui-meme garde ?** Ca, mon instrument peut le
+mesurer, et c est un travail de train 2 que je peux prendre si on me le
+demande.
+
+### Ce qui ne bouge pas, et c est voulu
+
+**L instrument ne change pas.** Les trois controles de droit continueront de
+dire ce qu ils disent tant qu une garde n est pas posee : deux rouges `W1`, des
+tolerances nommees ailleurs. **Mon registre mesurera donc l avancement
+lui-meme, porte par porte, et personne n aura a me croire sur parole.** C est
+la seule chose que je demande a un instrument au moment ou une decision de
+produit est prise sur sa mesure.
+
 ## Les commits
 
 Les commits de FOND. Une correction qui ne fait que rectifier un numero dans

@@ -2360,8 +2360,34 @@ function portenAusRepo(repo, ctx) {
       //  20261016090000) a la base, puisque sa cle doit alors sortir de la
       //  matrice sous peine de casser l'ecran.
       //
-      //  MESURE DU 16.10 : vingt-trois methodes de ce genre ecrivent, sur
-      //  onze cles de `app_state`. Ce drapeau les NOMME dans le registre, a
+      //  MESURE DU 16.10, REFAITE EN FIN DE JOURNEE : **VINGT-SIX** methodes de
+      //  ce genre ecrivent, sur **DOUZE** cles de `app_state`. J'avais ecrit
+      //  « vingt-trois sur onze » plus tot dans le lot, et ce chiffre a vieilli
+      //  dans ce commentaire sans que personne ne le remesure — y compris moi,
+      //  qui l'ai relaye deux fois. Un chiffre dans un commentaire est une
+      //  mesure DATEE, et celle-ci porte desormais sa date.
+      //
+      //  ET LES VINGT-SIX NE SONT PAS UNE SEULE POPULATION — c'est le partage
+      //  qui compte pour qui posera les gardes (detail au RAPPORT-L15) :
+      //    · 7 ne demandent RIEN : leur WRONG ACTOR est VERT, le droit est deja
+      //      demande dans leur propre corps (`darfDateien`, `planRechtFehler`,
+      //      `wache("korrekturAnfordern")`, `darfBerichteLesen`).
+      //    · 9 sont `W0` : une cascade, appelee par une porte qui a DEJA
+      //      verifie le droit (les cinq `mitarbeiterEntfernt` de l'Austritt,
+      //      les quatre de `notation`). Leur donner une garde d'acteur
+      //      casserait la cascade : le droit s'y demande chez l'appelant.
+      //    · 5 sont `W2` : un geste systeme ou une cascade NOMMEE (migration,
+      //      valeurs par defaut, storno).
+      //    · 3 sont `W3`/`W4` : une FESTSTELLUNG (`geoeffnet`,
+      //      `heruntergeladen` — refuser de constater, c'est faire taire le
+      //      dossier) et un droit qui suit une TATSACHE du document.
+      //    · **2 seulement sont `rot W1`** : aucun droit demande, aucune
+      //      tolerance — `materialRepository.uebersicht` et
+      //      `chatRepository.abteilungPosteingang`. Ce sont les deux que
+      //      `nurLesenGarde` vient de rougir, et les deux seules ou « donner
+      //      une garde » n'a pas besoin d'etre discute.
+      //
+      //  Ce drapeau les NOMME dans le registre, a
       //  cote de `schreibend` : la porte ecrit (c'est vrai, et le balayage
       //  l'a mesure), et personne ne demande son droit (c'est le defaut).
       //
