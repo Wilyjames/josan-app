@@ -2839,6 +2839,7 @@ const L01_BIS_VOR_VON = "Bis-Datum liegt vor Von-Datum.";
 const L01_KEIN_STAMM_LOHN = "Kein Stammdatensatz \u2014 Lohn nicht freigebbar";
 const L01_KEIN_STAMM_URLAUB = "Mitarbeiter nicht in Stammdaten \u2014 Urlaub nicht verbucht";
 const L01_VERDIENST = "Verdienst = Netto-Stunden \u00d7 Stundenlohn je Funktion (Stammdaten) + Zuschl\u00e4ge. Brutto-Sch\u00e4tzung ohne Abz\u00fcge.";
+const L01_KEINE_IST = "Keine Ist-Zeiten erfasst \u2014 es gibt nichts zu best\u00e4tigen.";   //  arrivee apres les douze, meme route (audit-knopf-ohne-grund)
 Object.assign(I18N.fr,{
   [L01_DEMO_FRAGE]:"Charger la d\u00e9mo \u2014 remplacer la planification existante ?",
   [L01_DEMO_ALLES]:"La d\u00e9mo remplace TOUTES les semaines et les donn\u00e9es de base de ce client.",
@@ -2851,7 +2852,8 @@ Object.assign(I18N.fr,{
   [L01_BIS_VOR_VON]:"La date \u00ab\u00a0Au\u00a0\u00bb est ant\u00e9rieure \u00e0 la date \u00ab\u00a0Du\u00a0\u00bb.",
   [L01_KEIN_STAMM_LOHN]:"Aucune fiche dans les donn\u00e9es de base \u2014 salaire non lib\u00e9rable",
   [L01_KEIN_STAMM_URLAUB]:"Employ\u00e9 absent des donn\u00e9es de base \u2014 cong\u00e9 non comptabilis\u00e9",
-  [L01_VERDIENST]:"Gains = heures nettes \u00d7 salaire horaire par fonction (donn\u00e9es de base) + majorations. Estimation brute sans d\u00e9ductions."
+  [L01_VERDIENST]:"Gains = heures nettes \u00d7 salaire horaire par fonction (donn\u00e9es de base) + majorations. Estimation brute sans d\u00e9ductions.",
+  [L01_KEINE_IST]:"Aucune heure r\u00e9elle saisie \u2014 il n\u2019y a rien \u00e0 confirmer."
 });
 Object.assign(I18N.en,{
   [L01_DEMO_FRAGE]:"Load demo \u2014 replace existing planning?",
@@ -2865,7 +2867,8 @@ Object.assign(I18N.en,{
   [L01_BIS_VOR_VON]:"The \u201cTo\u201d date is before the \u201cFrom\u201d date.",
   [L01_KEIN_STAMM_LOHN]:"No master data record \u2014 wages cannot be released",
   [L01_KEIN_STAMM_URLAUB]:"Employee not in master data \u2014 leave not booked",
-  [L01_VERDIENST]:"Earnings = net hours \u00d7 hourly wages per function (master data) + surcharges. Gross estimate without deductions."
+  [L01_VERDIENST]:"Earnings = net hours \u00d7 hourly wages per function (master data) + surcharges. Gross estimate without deductions.",
+  [L01_KEINE_IST]:"No actual hours recorded \u2014 there is nothing to confirm."
 });
 Object.assign(I18N.tr,{
   [L01_DEMO_FRAGE]:"Demoyu y\u00fckle \u2014 mevcut planlama de\u011fi\u015ftirilsin mi?",
@@ -2879,7 +2882,8 @@ Object.assign(I18N.tr,{
   [L01_BIS_VOR_VON]:"Biti\u015f tarihi, ba\u015flang\u0131\u00e7 tarihinden \u00f6nce.",
   [L01_KEIN_STAMM_LOHN]:"Ana veri kayd\u0131 yok \u2014 \u00fccret serbest b\u0131rak\u0131lamaz",
   [L01_KEIN_STAMM_URLAUB]:"\u00c7al\u0131\u015fan ana verilerde yok \u2014 izin kaydedilmedi",
-  [L01_VERDIENST]:"Kazan\u00e7 = net saat \u00d7 fonksiyon ba\u015f\u0131na saatlik \u00fccret (ana veriler) + ek \u00fccretler. Kesintiler hari\u00e7 br\u00fct tahmin."
+  [L01_VERDIENST]:"Kazan\u00e7 = net saat \u00d7 fonksiyon ba\u015f\u0131na saatlik \u00fccret (ana veriler) + ek \u00fccretler. Kesintiler hari\u00e7 br\u00fct tahmin.",
+  [L01_KEINE_IST]:"Ger\u00e7ekle\u015fen saat girilmedi \u2014 onaylanacak bir \u015fey yok."
 });
 Object.assign(I18N.pl,{
   [L01_DEMO_FRAGE]:"Wczytaj demo \u2014 zast\u0105pi\u0107 istniej\u0105ce planowanie?",
@@ -2893,7 +2897,8 @@ Object.assign(I18N.pl,{
   [L01_BIS_VOR_VON]:"Data \u201eDo\u201d jest wcze\u015bniejsza ni\u017c data \u201eOd\u201d.",
   [L01_KEIN_STAMM_LOHN]:"Brak wpisu w danych podstawowych \u2014 p\u0142acy nie mo\u017cna zwolni\u0107",
   [L01_KEIN_STAMM_URLAUB]:"Pracownik nieobecny w danych podstawowych \u2014 urlop nie zosta\u0142 zaksi\u0119gowany",
-  [L01_VERDIENST]:"Zarobki = godziny netto \u00d7 stawka godzinowa na funkcj\u0119 (dane podstawowe) + dodatki. Wycena brutto bez potr\u0105ce\u0144."
+  [L01_VERDIENST]:"Zarobki = godziny netto \u00d7 stawka godzinowa na funkcj\u0119 (dane podstawowe) + dodatki. Wycena brutto bez potr\u0105ce\u0144.",
+  [L01_KEINE_IST]:"Nie wprowadzono godzin rzeczywistych \u2014 nie ma czego potwierdza\u0107."
 });
 Object.assign(I18N.ro,{
   [L01_DEMO_FRAGE]:"\u00cencarc\u0103 demo \u2014 \u00eenlocui\u021bi planificarea existent\u0103?",
@@ -2907,7 +2912,8 @@ Object.assign(I18N.ro,{
   [L01_BIS_VOR_VON]:"Data \u201ePân\u0103 la\u201d este anterioar\u0103 datei \u201eDe la\u201d.",
   [L01_KEIN_STAMM_LOHN]:"Nicio fi\u0219\u0103 \u00een datele de baz\u0103 \u2014 salariul nu poate fi eliberat",
   [L01_KEIN_STAMM_URLAUB]:"Angajatul nu exist\u0103 \u00een datele de baz\u0103 \u2014 concediul nu a fost \u00eenregistrat",
-  [L01_VERDIENST]:"C\u00e2\u0219tiguri = ore nete \u00d7 salariu pe or\u0103 pe func\u021bie (date de baz\u0103) + sporuri. Estimare brut\u0103 f\u0103r\u0103 deduceri."
+  [L01_VERDIENST]:"C\u00e2\u0219tiguri = ore nete \u00d7 salariu pe or\u0103 pe func\u021bie (date de baz\u0103) + sporuri. Estimare brut\u0103 f\u0103r\u0103 deduceri.",
+  [L01_KEINE_IST]:"Nicio or\u0103 efectiv\u0103 \u00eenregistrat\u0103 \u2014 nu exist\u0103 nimic de confirmat."
 });
 }
 

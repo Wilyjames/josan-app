@@ -867,6 +867,47 @@ export default function AuthGate() {
     // signature que le serveur n'a pas vue ne se jette pas à la déconnexion
     // (doctrine B) ; elle porte son compte et ne repart que sous lui.
     mappeVerwerfen();
+    // ----------------------------------------------------------
+    //  BUGS-947 · L16 X9 — LA DEMONSTRATION SURVIVAIT A LA DECONNEXION.
+    //  Ce depart nettoyait la memoire hors ligne, le monde, la Mappe et tous
+    //  les `josan_drole*` — mais jamais `josan_demo`, que seul `setDemoMode`
+    //  (legacy/App.jsx) ecrit et efface. Le Mitarbeiter suivant, dans le MEME
+    //  onglet, arrivait donc en mode demonstration : il voyait des donnees
+    //  d'exercice en croyant voir les siennes, et ses gestes ne partaient
+    //  nulle part. Sur un appareil de chantier qui passe de main en main,
+    //  c'est la journee de quelqu'un qui disparait.
+    //
+    //  L'ORDRE DE MISSION PART AVEC ELLE. `auftragSetzen` ecrit les DEUX
+    //  clefs ensemble ; n'en effacer qu'une laisserait un ordre orphelin, relu
+    //  au prochain demarrage dans le vrai monde. `ANGEBOTEN_KEY`, lui, reste :
+    //  « le Tutorial a deja ete propose » est une memoire de l'APPAREIL, pas
+    //  de la session.
+    //
+    //  ET POURQUOI CES DEUX LIGNES SONT *ICI*, AVANT L'ARMEMENT DU DRAPEAU,
+    //  et non dans le `try` des `josan_drole*` plus bas — mesure du 16.10 :
+    //  le cas ⑧ de `n338-die-abgelaufene-sitzung-schwieg.test.js` (lot L01)
+    //  exige que `abmeldungGewollt.current = true;` tombe dans les **700
+    //  caracteres** qui precedent chaque sortie d'authentification. Sur la base
+    //  cet ecart valait **683** — 17 caracteres de marge. Mon premier jet
+    //  posait ces deux lignes et leur explication APRES l'armement : l'ecart
+    //  montait a 1865 et le banc d'un autre lot rougissait, alors que la
+    //  propriete qu'il garde — « tout depart voulu arme le drapeau » — etait
+    //  intacte. Les deux lignes sont donc passees AVANT l'armement : rien ne
+    //  change a l'execution (tout est synchrone, aucun `await` entre les
+    //  deux), et la fenetre du banc reste celle de la base.
+    //  LE BANC EST FRAGILE PAR SA FORME, et c'est route a son proprietaire :
+    //  une fenetre en CARACTERES casse au prochain commentaire ajoute la, par
+    //  n'importe quel lot. Ce qu'il veut dire est un ORDRE, pas une distance.
+    //  ET IL BALAIE LE TEXTE BRUT, commentaires compris : ce bloc-ci, en
+    //  citant d'abord l'appel mot pour mot, a fabrique un TROISIEME site
+    //  d'appel imaginaire et fait tomber son compte (« il doit y en avoir
+    //  deux »). D'ou la periphrase ci-dessus. Le garde `b3-qualis`, lui,
+    //  blanchit les commentaires avant de compter — c'est la bonne facon.
+    // ----------------------------------------------------------
+    try {
+      sessionStorage.removeItem(DEMO_KEY);
+      sessionStorage.removeItem(AUFTRAG_KEY);
+    } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
@@ -877,24 +918,6 @@ export default function AuthGate() {
         const k = sessionStorage.key(i);
         if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);
       }
-      // ----------------------------------------------------------
-      //  BUGS-947 · L16 X9 — LA DEMONSTRATION SURVIVAIT A LA DECONNEXION.
-      //  Ce depart nettoyait la memoire hors ligne, le monde, la Mappe et
-      //  tous les `josan_drole*` — mais jamais `josan_demo`, que seul
-      //  `setDemoMode` (legacy/App.jsx) ecrit et efface. Le Mitarbeiter
-      //  suivant, dans le MEME onglet, arrivait donc en mode demonstration :
-      //  il voyait des donnees d'exercice en croyant voir les siennes, et ses
-      //  gestes ne partaient nulle part. Sur un appareil de chantier qui
-      //  passe de main en main, c'est la journee de quelqu'un qui disparait.
-      //
-      //  L'ORDRE DE MISSION PART AVEC ELLE. `auftragSetzen` ecrit les DEUX
-      //  clefs ensemble ; n'en effacer qu'une laisserait un ordre orphelin,
-      //  relu au prochain demarrage dans le vrai monde. `ANGEBOTEN_KEY`, lui,
-      //  reste : « le Tutorial a deja ete propose » est une memoire de
-      //  l'APPAREIL, pas de la session.
-      // ----------------------------------------------------------
-      sessionStorage.removeItem(DEMO_KEY);
-      sessionStorage.removeItem(AUFTRAG_KEY);
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }

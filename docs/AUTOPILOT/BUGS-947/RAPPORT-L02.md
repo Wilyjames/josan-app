@@ -48,7 +48,7 @@ changements. Chaque ligne porte son renvoi.
 | | |
 |---|---|
 | Bancs neufs | **14 fichiers**, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **237 / 237** |
+| Mesures vertes sur ma branche | **250 / 250** (mes 14 bancs : 238 ; plus `n338` de L01 : 13, vert apres correction) |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
@@ -187,7 +187,7 @@ savoir avant de lire son vert comme une preuve. Le garde, lui, est chez moi :
 Les deux autres defauts (#37, X9) n'ont **aucun** cas dans le banc de L16 : la
 table « test vers lot » ne cite que `A#46` pour L02. Rien a retourner non plus.
 
-### 7. `src/i18n.auto.js` — DOUZE clefs, pour les textes neufs du lot L01
+### 7. `src/i18n.auto.js` — TREIZE clefs, pour les textes neufs du lot L01
 
 Le lot L01 fait naitre des libelles **neufs** dans `src/legacy/App.jsx`, qui
 n'est pas a moi. Ils arrivent chez moi parce que **seul L02 touche a
@@ -233,6 +233,13 @@ douze `tt(…)`. Le banc `i18n.coverage` **ne rougit donc pas chez moi** a cause
 d'eux — les douze rouges apparaissent sur la branche de L01, et a la fusion.
 `GATE_SCHULD_KEYS` vaut zero et **je ne l'ai pas monte**.
 
+**UNE TREIZIEME EST ARRIVEE L'APRES-MIDI**, par la meme route et du meme lot :
+`Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.` (de son
+`audit-knopf-ohne-grund` : deux boutons qui refusaient sans dire pourquoi).
+Traduite et mesuree comme les douze. **Le compte est donc 13 × 5 = 65 valeurs**,
+et c'est la deuxieme fois que ce nombre bouge — raison de plus pour que le bloc
+ci-dessous soit lu par programme et non recopie.
+
 **A POSER DANS `src/i18n.auto.js`** — valeurs lisibles par programme, comme la
 coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
 `JSON.parse`, jamais recopiees a la main : c'etait tout le risque) :
@@ -246,6 +253,7 @@ coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
   "Der Plan hat sich geändert — bitte erneut versuchen.": "La planification a changé — veuillez réessayer.",
   "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "La démo remplace TOUTES les semaines et les données de base de ce client.",
   "Kein Stammdatensatz — Lohn nicht freigebbar": "Aucune fiche dans les données de base — salaire non libérable",
+  "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Aucune heure réelle saisie — il n’y a rien à confirmer.",
   "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Employé absent des données de base — congé non comptabilisé",
   "Name geändert — Planung und Einträge wurden mitgeführt": "Nom modifié — la planification et les entrées ont été reportées",
   "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Nom modifié. Les confirmations et le relevé d’heures ne suivent PAS : ce nom est porté par plusieurs personnes — merci de passer par la coordination.",
@@ -260,6 +268,7 @@ coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
   "Der Plan hat sich geändert — bitte erneut versuchen.": "The plan has changed — please try again.",
   "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "The demo replaces ALL weeks and master data of this client.",
   "Kein Stammdatensatz — Lohn nicht freigebbar": "No master data record — wages cannot be released",
+  "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "No actual hours recorded — there is nothing to confirm.",
   "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Employee not in master data — leave not booked",
   "Name geändert — Planung und Einträge wurden mitgeführt": "Name changed — planning and entries were carried over",
   "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Name changed. Confirmations and the time record do NOT follow: this name is borne by several people — please contact coordination.",
@@ -274,6 +283,7 @@ coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
   "Der Plan hat sich geändert — bitte erneut versuchen.": "Plan değişti — lütfen tekrar deneyin.",
   "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "Demo, bu müşterinin TÜM haftalarını ve ana verilerini değiştirir.",
   "Kein Stammdatensatz — Lohn nicht freigebbar": "Ana veri kaydı yok — ücret serbest bırakılamaz",
+  "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Gerçekleşen saat girilmedi — onaylanacak bir şey yok.",
   "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Çalışan ana verilerde yok — izin kaydedilmedi",
   "Name geändert — Planung und Einträge wurden mitgeführt": "Ad değiştirildi — planlama ve kayıtlar birlikte taşındı",
   "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Ad değiştirildi. Onaylar ve zaman kaydı birlikte TAŞINMAZ: bu adı birden fazla kişi taşıyor — lütfen koordinasyona başvurun.",
@@ -288,6 +298,7 @@ coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
   "Der Plan hat sich geändert — bitte erneut versuchen.": "Plan się zmienił — spróbuj ponownie.",
   "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "Demo zastępuje WSZYSTKIE tygodnie i dane podstawowe tego klienta.",
   "Kein Stammdatensatz — Lohn nicht freigebbar": "Brak wpisu w danych podstawowych — płacy nie można zwolnić",
+  "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Nie wprowadzono godzin rzeczywistych — nie ma czego potwierdzać.",
   "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Pracownik nieobecny w danych podstawowych — urlop nie został zaksięgowany",
   "Name geändert — Planung und Einträge wurden mitgeführt": "Imię i nazwisko zmienione — planowanie i wpisy zostały przeniesione",
   "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Imię i nazwisko zmienione. Potwierdzenia i ewidencja czasu NIE są przenoszone: to nazwisko nosi kilka osób — skontaktuj się z koordynacją.",
@@ -302,6 +313,7 @@ coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
   "Der Plan hat sich geändert — bitte erneut versuchen.": "Planul s-a schimbat — încercați din nou.",
   "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "Demo înlocuiește TOATE săptămânile și datele de bază ale acestui client.",
   "Kein Stammdatensatz — Lohn nicht freigebbar": "Nicio fișă în datele de bază — salariul nu poate fi eliberat",
+  "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Nicio oră efectivă înregistrată — nu există nimic de confirmat.",
   "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Angajatul nu există în datele de bază — concediul nu a fost înregistrat",
   "Name geändert — Planung und Einträge wurden mitgeführt": "Nume modificat — planificarea și înregistrările au fost preluate",
   "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Nume modificat. Confirmările și fișa de timp NU sunt preluate: acest nume este purtat de mai multe persoane — contactați coordonarea.",
@@ -459,6 +471,64 @@ absentes : 0   differentes : 0
 
 **Rien de mon cote n'est une quatrieme perte de fusion.** Et `i18n.coverage`
 est a 10/10 sur cette tete, ce qui ferme la derniere ligne de ma section 1.
+
+### 11. `n338 ⑧` — C'ETAIT BIEN MOI, et la mesure qu'on m'a portee etait fausse
+
+Route a moi avec, mot pour mot, la mesure de L01 : « **vert sur la base · vert
+sur sa branche · rouge seulement sur l'arbre fondu** », et la demande explicite
+de le jouer chez moi avant de conclure. **Je l'ai joue. Le resultat contredit
+la mesure portee :**
+
+| Arbre | `n338-die-abgelaufene-sitzung-schwieg.test.js` |
+|---|---|
+| `origin/bugs947/base` | **13 / 13 vertes** |
+| **`bugs947/l02-coque` SEULE** | **1 echec / 12 vertes** — le cas ⑧ |
+
+**Ce n'est donc pas une interaction de fusion : c'est ma regression, visible sur
+ma branche seule.** Je le dis dans ce sens-la parce que la conclusion inverse
+etait deja ecrite et qu'elle aurait renvoye l'item a la fenetre.
+
+**LE DIAGNOSTIC, chiffre.** Le cas ⑧ compte les sorties d'authentification et
+exige, pour chacune, que `abmeldungGewollt.current = true;` tombe dans les
+**700 caracteres qui precedent**. Mesure de l'ecart :
+
+| | sortie n°1 | sortie n°2 |
+|---|---|---|
+| base | **683** (17 caracteres de marge) | 505 |
+| ma branche, avant correction | **1865** | 505 |
+| ma branche, apres correction | **683** | 505 |
+
+Mon correctif X9 posait les deux `sessionStorage.removeItem` **et leur bloc
+d'explication** entre l'armement du drapeau et la sortie : +1182 caracteres.
+**La propriete que le banc garde — « tout depart voulu arme le drapeau » —
+n'a jamais cesse d'etre vraie** ; c'est sa **fenetre en caracteres** qui a
+cede.
+
+**LE CORRECTIF.** Les deux lignes et leur commentaire passent **AVANT**
+l'armement, dans leur propre `try`. Rien ne change a l'execution : tout est
+synchrone, il n'y a aucun `await` entre les deux, et le nettoyage d'un
+`sessionStorage` ne depend pas du drapeau. Les ecarts reviennent exactement a
+ceux de la base. `n338` : **13 / 13**.
+
+**ET UN PIEGE OU JE SUIS TOMBE EN LE REPARANT, parce qu'il resservira.** Mon
+nouveau commentaire citait l'appel **mot pour mot**. Or le cas ⑧ balaie le
+**texte brut**, commentaires compris : ma phrase a fabrique un **troisieme site
+d'appel imaginaire** et fait tomber l'autre moitie du cas (« il doit y en avoir
+deux »). Remplace par une periphrase. **Le garde `b3-qualis`, lui, blanchit les
+commentaires avant de compter** (`ohneKommentare`) — c'est la bonne facon, et
+les deux bancs sont du meme depot.
+
+**A ROUTER AU PROPRIETAIRE DU BANC (`src/lib/__tests__/`, lot L01).** Le cas ⑧
+est **fragile par sa forme**, deux fois :
+· une fenetre en **caracteres** casse au prochain commentaire ajoute la, par
+  n'importe quel lot — la base n'avait que **17** caracteres de marge ;
+· le balayage du **texte brut** compte les mentions en commentaire comme des
+  appels.
+Ce que le cas veut dire est un **ORDRE** (« l'armement precede la sortie »),
+pas une **distance**. C'est la consigne que la fenetre vient d'adopter sur mon
+`b3-qualis` — « la propriete, jamais la forme » — et elle vaut ici au mot pres.
+**Je n'ai pas touche au banc** : il est hors de mon perimetre, et c'est mon
+fichier qui s'est range.
 
 ### 5. Ce que je n'ai pas pu verifier
 
