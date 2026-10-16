@@ -987,6 +987,39 @@ et non pas seulement ce que le conflit affiche.
       mon troisieme terme corrige le retrouve sur un arbre ou son correctif manque. **Deux lots,
       deux methodes, le meme defaut — et aucun des deux ne l'aurait vu seul au bon endroit.**
 
+    **RE-MESURE A 15h48 BERLIN (13h48Z) SUR LES REFS VIVANTES, et le remede tient.** La
+    coordination a conseille a la fenetre de refaire le `merge-tree` sur la tete du moment avant
+    de fondre — regle juste, et elle s'applique a ma propre mesure :
+
+    ```
+    A = origin/bugs947/integration    70ae1603e   INCHANGEE
+    B = origin/bugs947/l07-fahrzeuge  59fc48d27   sa tete du moment
+    git merge-tree --write-tree A B   ->  UNE SEULE LIGNE  (donc aucun conflit)
+    banc S38 sur l'arbre fondu        ->  Test Files 1 passed | Tests 3 passed (3)
+    ```
+
+    **Et le mouvement de l'arbre a produit en vingt minutes QUATRE SHA pour la meme branche** :
+    `866466a1a` (ce que j'ai mesure), `7df89b2cd` et `81cbfc691` (que la coordination m'a prete
+    comme etant le mien et comme etant sa tete), `59fc48d27` (sa tete reelle a la re-mesure). Les
+    quatre sont bien sur `l07-fahrzeuge`, et ce que j'ai mesure est ancetre de sa tete — **mais
+    aucun des quatre ne la designe plus.** D'ou la forme que je rends A LA PLACE des deux SHA :
+    **fondre la tete du moment de `l07-fahrzeuge` dans celle de l'integration ; verifier que
+    `merge-tree` n'emet qu'UNE ligne — c'est le test de non-conflit lui-meme, et c'est pourquoi le
+    `| head -1` de la recette du n°20 n'est pas cosmetique ; puis jouer le banc.** Trois
+    commandes, aucun SHA. **Et a 15h48 le S38 est TOUJOURS rouge** : `3844d9b8c` n'est pas
+    ancetre de `origin/bugs947/integration`.
+
+    **CE QUI ARRIVE A CE ROUGE, et ce n'est pas une question technique.** Wilfrid a ordonne un GEL
+    DE PRODUCTION (relaye par la fenetre puis par la coordination, deux relais) : plus aucun
+    deploiement ni ecriture en prod jusqu'a son mot. **Donc ce defaut sera eteint dans l'arbre et
+    restera vivant en production jusqu'a la levee.** Rien de cela n'est a moi — je n'ai jamais
+    deploye — mais la qualification technique l'est, et la voici pour qu'il decide sur du concret :
+    **c'est un defaut d'infobulle, pas de fonction. Les cinq boutons refusent CORRECTEMENT ; ils
+    refusent MUETS.** Aucune donnee perdue, aucune action fausse possible. **Et la condition muette
+    est un DROIT (`!darf`, `!darfRevidieren`) : l'utilisateur qui voit un bouton gris sans raison
+    est celui qui n'a PAS le droit — il ne peut donc pas etre bloque dans un travail qu'il avait
+    le droit de faire.**
+
 25. **LE QUATRIEME TERME JOUE : DEUX ROUGES DE PLUS, AUCUN A MOI, ET LA LISTE DES ARTEFACTS
     GENERES EN COMPTE AU MOINS SEPT — dont deux qui ne sont PAS de la meme espece que les cinq.**
     Les 51 joues sur la tete d'integration « La loi des trois bandes » (`70ae1603e`), recette du
