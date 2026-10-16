@@ -63,18 +63,24 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
       <div className="akt-akt">
         <label className="akt-klein">
           {tt("Kasten")}{" "}
-          <JosanWahl value={kasten} onChange={(e) => setKasten(e.target.value)} data-anker="datencenter.nachweis-paket.kasten">
+          {/* 16.10.2026 · BUGS-947 S102-3 — LE RÉSULTAT RESTAIT SOUS LE
+              CHOIX SUIVANT. `paket` n'était effacé par aucun des trois
+              champs : changer de chantier ou de dates laissait à l'écran le
+              manifeste et la deckung du paquet PRÉCÉDENT, sous les nouvelles
+              valeurs. Le fichier, lui, était déjà parti — ce qui restait
+              n'était qu'un compte rendu qui ne parlait plus de ce choix. */}
+          <JosanWahl value={kasten} onChange={(e) => { setKasten(e.target.value); setPaket(null); }} data-anker="datencenter.nachweis-paket.kasten">
             <option value="">{tt("Bitte wählen")}</option>
             {kaesten.map((k) => <option key={k.key} value={k.key}>{k.titel} · {k.weekTag}</option>)}
           </JosanWahl>
         </label>
         <label className="akt-klein">
           {tt("von")}{" "}
-          <DatumFeld value={von} onChange={(e) => setVon(e.target.value)} data-anker="datencenter.nachweis-paket.von" />
+          <DatumFeld value={von} onChange={(e) => { setVon(e.target.value); setPaket(null); }} data-anker="datencenter.nachweis-paket.von" />
         </label>
         <label className="akt-klein">
           {tt("bis")}{" "}
-          <DatumFeld value={bis} onChange={(e) => setBis(e.target.value)} data-anker="datencenter.nachweis-paket.bis" />
+          <DatumFeld value={bis} onChange={(e) => { setBis(e.target.value); setPaket(null); }} data-anker="datencenter.nachweis-paket.bis" />
         </label>
         <button type="button" className="akt-mehr" data-anker="datencenter.nachweis-paket.vorbereiten"
           onClick={vorbereiten} disabled={!!grund || laeuft}

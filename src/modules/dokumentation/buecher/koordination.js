@@ -11,7 +11,7 @@ import { istUeberfaellig } from "../../koordination/logic.js";
 import {
   neuesBuch, objekt, tabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean,
-  korrekturenAus, anlage, anlagenSammeln, personName,
+  korrekturenAus, anlage, anlagenSammeln, personName, schwelle,
 } from "./_gemeinsam.js";
 
 export const KO_DOMAENEN = ["koordination", "anschlaege", "chat", "notifications", "notation"];
@@ -24,10 +24,19 @@ const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis &
 export function fuehrungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "koordination", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const K = welt.koordination || {};
   const now = new Date(stichtag + "T12:00:00");
-  const todos = (K.todos || []).filter((t) => t && (imZeitraum(dat(t, "ts", "createdAt"), spanne) || imZeitraum(dat(t, "faellig", "deadline"), spanne) || (!/erledigt|geprueft|abgebrochen/i.test(String(t.status)) && dat(t, "ts", "createdAt") <= spanne.bis)) && fokusPasst(fokus, t.titel, t.anName, t.vonName));
+  // 16.10.2026 · BUGS-947 S112-4 — UN TODO SANS DATE ENTRAIT DANS TOUS LES
+  // LIVRES. Le troisième motif (« encore ouvert, et né avant la fin de la
+  // période ») lisait `dat(...) <= spanne.bis` : sans date, `dat` rend "", et
+  // "" <= "2026-10-16" est VRAI. Une tâche ouverte dont le dépôt n'a gardé
+  // aucun horodatage était donc portée par le livre du jour, de la semaine,
+  // du mois et de l'année — y compris les périodes antérieures à sa
+  // naissance. Un objet qu'on ne sait pas situer n'appartient à aucune
+  // période : il faut une date POUR ÊTRE avant la fin.
+  const offenSeit = (t) => { const d = dat(t, "ts", "createdAt"); return d && d <= spanne.bis; };
+  const todos = (K.todos || []).filter((t) => t && (imZeitraum(dat(t, "ts", "createdAt"), spanne) || imZeitraum(dat(t, "faellig", "deadline"), spanne) || (!/erledigt|geprueft|abgebrochen/i.test(String(t.status)) && offenSeit(t))) && fokusPasst(fokus, t.titel, t.anName, t.vonName));
   const ziele = (K.ziele || []).filter((z) => z && (ueberlappt(z.von || z.zeitraumVon, z.bis || z.zeitraumBis, spanne) || imZeitraum(dat(z, "ts", "createdAt"), spanne)) && fokusPasst(fokus, z.titel, z.anName));
   const berichte = (K.berichte || []).filter((b) => b && imZeitraum(dat(b, "ts", "createdAt"), spanne) && fokusPasst(fokus, b.titel, b.abteilung, b.vonName));
   const aushaenge = ((welt.anschlaege && welt.anschlaege.items) || []).filter((a) => a && imZeitraum(dat(a, "ts", "createdAt"), spanne) && fokusPasst(fokus, a.titel, a.vonName));

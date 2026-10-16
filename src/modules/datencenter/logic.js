@@ -765,7 +765,17 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     if (!a || !a.id || a.quelleBleibt) continue;
     out.push(dok({
       id: a.dokId || a.id, dateiId: a.dateiId,
-      name: a.name, kategorie: a.kategorie || "sonstige",
+      // 16.10.2026 · BUGS-947 S104-7 — UNE CATEGORIE QUI N'EXISTE PAS CACHE
+      // LA PIECE A TOUT LE MONDE. Le repli s'ecrivait « sonstige », alors que
+      // l'identifiant de la categorie est « sonstiges » (KATEGORIEN, en tete
+      // de ce fichier). Or les deux filtres de visibilite ne gardent QUE des
+      // identifiants connus — `nurMeineKategorien` et `nurSichtbareKategorien`
+      // testent l'appartenance a `kategorienFuer` / `sichtbareKategorien`, qui
+      // ne rendent que des ids de KATEGORIEN. Une piece archivee sans
+      // categorie tombait donc hors de toute liste, pour TOUS les profils, le
+      // master compris : elle existait au magasin et n'apparaissait nulle
+      // part. Ne survient que si l'entree d'archive ne porte pas de categorie.
+      name: a.name, kategorie: a.kategorie || "sonstiges",
       bezug: a.bezug || a.entfalleneBaustelle || "",
       datum: a.datum, wer: a.wer || "",
       herkunft: a.herkunft || null,

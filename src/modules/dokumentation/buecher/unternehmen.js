@@ -12,12 +12,20 @@
 import { neuesBuch, objekt, tabelle, postenTabelle, clean } from "./_gemeinsam.js";
 
 /** L'ordre de lecture de la Geschäftsführung. */
-export const UNTERNEHMEN_REIHENFOLGE = ["einsatzleitung", "lohn", "kraftstoff", "material", "fuhrpark", "ln", "statistik", "verwaltung", "unterkunft", "fahrgemeinschaft", "projekte", "koordination"];
+// 16.10.2026 · BUGS-947 S114-6 — LA QUALITE N'AVAIT PAS DE PAGE. Le
+// repository passe bien le livre `qualitaet` dans `welt.buecher`, mais cet
+// ordre de lecture l'oubliait : aucune page QM dans l'Unternehmensbuch, alors
+// que `auffGesamt` et `offenGesamt` (qui balaient `Object.values(B)`, juste
+// dessous) comptaient DEJA ses Auffaelligkeiten et ses points ouverts. La
+// maison lisait donc des chiffres de tete qu'aucune page ne justifiait.
+export const UNTERNEHMEN_REIHENFOLGE = ["einsatzleitung", "lohn", "kraftstoff", "material", "fuhrpark", "ln", "statistik", "verwaltung", "unterkunft", "fahrgemeinschaft", "projekte", "koordination", "qualitaet"];
 
 const kz = (buch, label) => { const k = (buch && buch.kennzahlen || []).find((x) => x && x.label === label); return k ? k.wert : null; };
 
 /**
- *  @param welt  { buecher: { [abteilungId]: buch }, labels: { [abteilungId]: label } }
+ *  @param welt  { buecher: { [abteilungId]: buch }, labels: { [abteilungId]: label },
+ *                 fehlend: [{ id, label, grund }] — les Abteilungen dont le
+ *                 livre n'a pas pu etre lu (S118-5) }
  */
 export function unternehmensbuch(welt, { spanne } = {}) {
   const buch = neuesBuch({ abteilungId: "unternehmen", spanne });
@@ -56,9 +64,29 @@ export function unternehmensbuch(welt, { spanne } = {}) {
     for (const a of b.auffaelligkeiten || []) auff.push({ ...a, objekt: `${label} · ${clean(a.objekt)}` });
     for (const o of b.offen || []) offen.push({ ...o, objekt: `${label} · ${clean(o.objekt)}` });
   }
+  // 16.10.2026 · BUGS-947 S118-5 — LE TROU SE DIT, A SA PLACE DANS L'ORDRE.
+  // Une Abteilung dont le livre n'a pas pu etre lu recoit SA page, qui nomme
+  // le motif. Sans elle, l'absence avait exactement la meme forme qu'une
+  // Abteilung sans aucun vorgang — et ce livre est signe et archive.
+  const fehlend = (welt.fehlend || []).filter((f) => f && f.id);
+  for (const f of fehlend) {
+    const label = f.label || labels[f.id] || f.id;
+    objekte.push(objekt({ art: "abteilung", id: f.id, titel: label,
+      untertitel: "nicht verfügbar — das Buch dieser Abteilung konnte für diesen Zeitraum nicht gelesen werden",
+      bloecke: [postenTabelle(`Nicht verfügbar — ${label}`, [
+        ["Abteilung", label],
+        ["Stand", "nicht gelesen"],
+        ["Grund", clean(f.grund) || "unbekannt"],
+      ])] }));
+  }
+
   buch.objekte = objekte;
   buch.leer = !objekte.length;
   buch.hinweise.push("Das Unternehmensbuch liest die Bücher aller Abteilungen des Zeitraums; jedes Buch bleibt für sich abrufbar.");
+  // S118-5 : le trou se dit AUSSI en tete, pour qui ne lit que les Hinweise.
+  if (fehlend.length)
+    buch.hinweise.push(`Nicht gelesen: ${fehlend.map((f) => clean(f.label || f.id)).join(", ")}. `
+      + "Die Kennzahlen und Summen dieses Buches enthalten diese Abteilung(en) daher NICHT.");
   buch.auffaelligkeiten = auff;
   buch.offen = offen;
   buch.korrekturen = [];

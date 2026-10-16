@@ -14,7 +14,7 @@
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, fmtH, clean, rund2, summe,
-  korrekturenAus, monateDer, monatLabelDe,
+  korrekturenAus, monateDer, monatLabelDe, schwelle,
 } from "./_gemeinsam.js";
 
 export const LOHN_DOMAENEN = ["lohn", "abschluss", "buero"];
@@ -32,7 +32,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   const stichtag = stichtagVon(spanne, jetzt);
   const monate = monateDer(spanne);
   const heuteMonat = stichtag.slice(0, 7);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const freigaben = Object.values(welt.freigaben || {}).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
   const abschluss = welt.abschluss || {};
@@ -53,7 +53,15 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   }
   const freigabeVon = (monat, name, maId) => freigaben.find((f) => f && clean(f.monat) === monat && (clean(f.name).toLowerCase() === name.toLowerCase() || (maId && f.mitarbeiterId === maId))) || null;
   const klaerungVon = (monat, name) => klaerung.filter((k) => k && clean(k.monat) === monat && clean(k.name).toLowerCase() === name.toLowerCase());
-  const bueroVon = (monat, maId, name) => buero.filter((b) => b && String(b.datum || "").slice(0, 7) === monat && (b.maId === maId || clean(b.maName).toLowerCase() === name.toLowerCase()));
+  // 16.10.2026 · BUGS-947 S112-8 — `null === null` ATTRIBUAIT LES HEURES DE
+  // BUREAU D'AUTRUI. Quand la ligne de paie ne porte pas d'identifiant, `maId`
+  // vaut `null` ; `b.maId === maId` etait alors VRAI pour chaque ecriture de
+  // bureau dont le `maId` est aussi `null`, et les heures d'inconnus
+  // s'additionnaient sur cette personne. Le test d'identifiant exige donc que
+  // les deux cotes existent ; le nom, lui, reste le second chemin.
+  // (Demande des donnees inhabituelles : une ligne de paie sans identifiant.)
+  const bueroVon = (monat, maId, name) => buero.filter((b) => b && String(b.datum || "").slice(0, 7) === monat
+    && ((maId && b.maId === maId) || clean(b.maName).toLowerCase() === name.toLowerCase()));
 
   const objekte = [];
   const auff = [];
@@ -72,7 +80,34 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       const frei = !!(fr && FREIGEGEBEN.test(String(fr.status)));
       const brutto = Number(A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto) || 0;
       const abzuege = rund2(summe(A.abzugPositionen || A.abzuege || [], (x) => x.betrag));
-      stundenGesamt += Number(A.netMin) || 0; bruttoGesamt += brutto; bueroGesamt += bueroStd; zeilenN += 1; abzuegeGesamt += abzuege;
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S113-1 — UNE SEMAINE PORTAIT LES CHIFFRES DU
+      //  MOIS. `A` est la ligne MENSUELLE du moteur de paie, et ses totaux
+      //  partaient entiers dans les Kennzahlen quelle que soit la periode :
+      //  sous un en-tete « KW 37 », la maison lisait les heures et le brutto de
+      //  tout septembre. Seule la table des Einsaetze etait filtree, si bien
+      //  que l'ecran se contredisait lui-meme — six jours en liste, un mois en
+      //  chiffres.
+      //  Pour une semaine ou un jour, les heures et le brutto se refont donc
+      //  sur les Einsaetze RETENUS, par la meme lecture que la table.
+      //  LES ABZUEGE, ELLES, NE SE DECOUPENT PAS : elles vivent sur le mois
+      //  (`A.abzugPositionen`), et aucun Einsatz ne porte sa part. On ne les
+      //  repartit donc pas au prorata — ce serait inventer un chiffre — et on
+      //  ne les tait pas : elles restent le total du MOIS, et la Kennzahl le
+      //  DIT (voir `buch.kennzahlen`, plus bas).
+      // ------------------------------------------------------------
+      const teilZeitraum = spanne.art === "woche" || spanne.art === "tag";
+      const imZr = (A.rows || []).filter((e) => e && imZeitraum(e.date || e.datum || "", spanne));
+      const betragVon = (e) => (e.L ? (e.L.brutto != null ? e.L.brutto
+        : e.L.gesamt != null ? e.L.gesamt : e.L.betrag) : null);
+      stundenGesamt += teilZeitraum ? summe(imZr, (e) => e.net) : (Number(A.netMin) || 0);
+      bruttoGesamt += teilZeitraum ? summe(imZr, betragVon) : brutto;
+      // S113-1 : les heures de bureau sont DATEES (`b.datum`), elles se
+      // decoupent donc, contrairement aux Abzuege. La Kennzahl suit la periode.
+      bueroGesamt += teilZeitraum
+        ? rund2(summe(bu.filter((b) => imZeitraum(b.datum, spanne)), (b) => b.stunden))
+        : bueroStd;
+      zeilenN += 1; abzuegeGesamt += abzuege;
       if (frei) freigegebenN += 1;
       monatsZeilen.push({ monat: monatLabelDe(monat), tage: A.count != null ? A.count : (A.rows || []).length, stunden: fmtH(A.netMin || 0), zuschlaege: Object.keys(A.zuschlaege || {}).filter((k) => A.zuschlaege[k] && (A.zuschlaege[k].min || A.zuschlaege[k].eur)).join(", ") || "—",
         kategorien: A.katStunden ? fmtH(A.katStunden) : "—", buero: bueroStd ? `${bueroStd} h` : "—",
@@ -81,7 +116,16 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
         klaerungen: kl.length ? kl.map((k) => k.status || "offen").join(", ") : "—" });
       if (spanne.art !== "jahr") {
         // Le détail du mois : chaque Einsatz compté par la paie.
-        const einsaetze = (A.rows || []).filter((e) => e && imZeitraum(e.date || (e.datum) || "", spanne) || spanne.art === "monat");
+        // 16.10.2026 · BUGS-947 S113-2 et S113-3 (un seul defaut, cite deux
+        // fois) — UNE PRECEDENCE QUI LAISSAIT PASSER UNE LIGNE NULLE. Le test
+        // se lisait `(e && imZeitraum(...)) || (spanne.art === "monat")` : dans
+        // une periode MENSUELLE, la seconde branche rendait vrai pour une ligne
+        // `null`, qui franchissait le filtre et faisait lever le `map` juste
+        // dessous sur `e.date`. Le garde `e &&` vaut desormais pour les DEUX
+        // branches. (Demande une entree inhabituelle : le moteur de paie ne
+        // produit normalement pas de ligne nulle.)
+        const einsaetze = (A.rows || []).filter((e) => e
+          && (spanne.art === "monat" || imZeitraum(e.date || e.datum || "", spanne)));
         if (einsaetze.length) {
           bloecke.push(tabelle(buch, { titel: `Einsätze ${monatLabelDe(monat)}`, spalten: [["Datum", "_datum", "datum"], ["Baustelle", "baustelle"], ["Funktion", "funktion"], ["Uhrzeit", "uhrzeit"], ["Stunden", "_std"], ["Status", "_status"],
             ...(mitBetraegen ? [["Betrag", "_betrag", "euro"]] : [])],
@@ -142,7 +186,12 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
     { label: "Mitarbeiter", wert: jeMa.size },
     { label: "Stunden (Einsätze)", wert: fmtH(stundenGesamt) + " h" },
     { label: "Büro-Stunden", wert: rund2(bueroGesamt) + " h" },
-    ...(mitBetraegen ? [{ label: "Brutto", wert: euro(bruttoGesamt) }, { label: "Abzüge", wert: euro(abzuegeGesamt) }] : []),
+    // S113-1 : sous une semaine ou un jour, les Abzuege restent les valeurs du
+    // MOIS — elles ne se decoupent pas — et la Kennzahl le dit au lieu de les
+    // laisser passer pour celles de la periode.
+    ...(mitBetraegen ? [{ label: "Brutto", wert: euro(bruttoGesamt) },
+      { label: "Abzüge", wert: euro(abzuegeGesamt),
+        ...(spanne.art === "woche" || spanne.art === "tag" ? { sub: "Monatswerte" } : {}) }] : []),
     { label: "Freigaben", wert: zeilenN ? `${freigegebenN} von ${zeilenN}` : "—" },
     { label: "Klärungsfälle offen", wert: klaerung.filter((k) => monate.includes(clean(k.monat)) && !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length },
     { label: "Monate abgeschlossen", wert: `${monate.filter((m) => abschluss[m] && abschluss[m].status === "geschlossen").length} von ${monate.length}` },

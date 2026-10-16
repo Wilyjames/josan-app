@@ -139,6 +139,62 @@ const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100
 //  la liste se prouve au banc sans navigateur — c'est ce qui manquait pour
 //  que le défaut ne revienne pas une troisième fois.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S100-6 — UN MONTANT ALLEMAND MAL LU, ET AUCUN
+//  CONTROLE DERRIERE.
+//
+//  La ligne d'avant lisait le montant du Tankbeleg ainsi :
+//
+//      parseFloat(String(betrag).replace(",", "."))
+//
+//  Mesure : « 1.234,56 » devient « 1.234.56 », que `parseFloat` tronque a
+//  1.234 — mille deux cent trente-quatre euros entres comme un euro vingt-
+//  trois. Et « abc » rend NaN. Dans les DEUX cas le resultat partait au
+//  magasin sans aucun controle : le chantier payait un centieme de son
+//  plein, ou portait un montant qui n'est pas un nombre.
+//
+//  CE CHAMP EST ALLEMAND (son placeholder est « 0,00 ») : le point y groupe
+//  les milliers, la virgule separe les decimales. On ne devine donc rien, on
+//  applique cette ecriture — avec une seule prudence, pour le doigt qui tape
+//  « 12.50 » sur un pave numerique : un point SEUL suivi d'autre chose que
+//  trois chiffres est lu comme une virgule, parce qu'aucun groupe de
+//  milliers ne s'ecrit ainsi.
+//
+//  Rend `null` quand le champ est vide (c'est permis : le Beleg peut arriver
+//  sans montant) et `NaN` quand le texte n'est pas un nombre — l'appelant
+//  distingue les deux et REFUSE d'ecrire dans le second cas.
+//
+//  FONCTION PURE, HORS DU COMPOSANT, pour la meme raison que sa voisine
+//  ci-dessous : le dossier du chantier n'a pas de rendu mesurable en banc.
+// ------------------------------------------------------------
+// eslint-disable-next-line react-refresh/only-export-components -- meme raison que `postfachStueckeBauen` juste dessous : le banc doit pouvoir mesurer cette lecture de montant sans rendre l'ecran du dossier.
+export function betragAus(roh) {
+  // `clean` rogne les bords et replie les blancs internes en UN seul : un
+  // blanc qui reste est donc un vrai blanc au milieu des chiffres, et il
+  // n'est PAS avale. « 12 34 » serait sinon lu 1234 en silence, ce qui est
+  // exactement le genre de lecture muette que ce defaut sanctionne.
+  const s = clean(roh).replace(/€/g, "").trim();
+  if (!s) return null;                       // champ vide : montant non donne
+  if (!/^-?[\d.,]+$/.test(s)) return NaN;     // du texte : ce n'est pas un montant
+  let norm;
+  if (s.includes(",")) {
+    // La virgule tranche : elle est la decimale, les points groupent.
+    norm = s.replace(/\./g, "").replace(",", ".");
+    if (norm.includes(",")) return NaN;      // deux virgules : illisible
+  } else {
+    const stuecke = s.split(".");
+    norm = stuecke.length === 1 ? s
+      // « 1.234 » / « 1.234.567 » : des groupes de milliers.
+      : stuecke.slice(1).every((g) => /^\d{3}$/.test(g)) ? stuecke.join("")
+      // « 12.50 » : un point seul, pas un groupe de milliers — une decimale.
+      : stuecke.length === 2 ? stuecke.join(".")
+      : NaN;
+    if (Number.isNaN(norm)) return NaN;
+  }
+  const n = Number(norm);
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN;
+}
+
 // eslint-disable-next-line react-refresh/only-export-components -- le banc doit pouvoir appeler cette liste sans rendre l'écran du dossier (react-query, sidecars, binaires) ; c'est la condition pour que la colonne Datum se prouve hors navigateur.
 export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = null, fotos = [] } = {}) {
   const out = [];
@@ -322,6 +378,22 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
     try {
       const row = (rechnreg && rechnreg.rows || []).find((r) => clean(r.nr) === n) || null;
       const bet = row ? (row.eingNetto != null ? row.eingNetto : (row.netto != null ? row.netto : null)) : null;
+      // 16.10.2026 · BUGS-947 S100-5 — LE PLAN PORTAIT « RE ✓ » SANS AUCUNE
+      // ZUORDNUNG DERRIERE. La boucle `updateWeek` posait `b.rechnr` et la
+      // croix `re` sur chaque jour AVANT l'appel au registre, et le `catch`
+      // (plus bas) ne revenait JAMAIS dessus : quand `zeitraumZuordnen` cedait,
+      // l'ecran disait « Zuordnung fehlgeschlagen » et le plan gardait
+      // pourtant la marque d'une facture rattachee. La case se lisait alors
+      // facturee sans que rien ne la rattache, et plus personne ne la
+      // reclamait.
+      // La PORTE D'ABORD, la marque ENSUITE : un plan qui ne porte pas encore
+      // une marque meritee se repare d'un second clic ; un plan qui porte une
+      // marque imméritée ne se repare pas, parce que plus personne ne le
+      // regarde.
+      await rechnungRepository.zeitraumZuordnen({
+        keys: ziele.map((z) => z.key), nr: n, betrag: bet, von: vD_iso, bis: bD_iso,
+        akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
+      });
       for (const z of ziele) {
         updateWeek(z.wi, (ww) => {
           const b = ww.blocks[z.bi]; if (!b) return;
@@ -329,10 +401,6 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           z.tage.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
         });
       }
-      await rechnungRepository.zeitraumZuordnen({
-        keys: ziele.map((z) => z.key), nr: n, betrag: bet, von: vD_iso, bis: bD_iso,
-        akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
-      });
       toast && toast(tt("Rechnung zugeordnet") + cibleWort(ziele.length));
       onDone && onDone();
     } catch {
@@ -346,6 +414,15 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const addTankbeleg = async (file) => {
     if (!file) return;
     if (!ziele.length) return toast && toast(keinZielWort(), "warn");
+    // S100-6 : un montant illisible NE PART PAS au magasin — et il est juge
+    // ICI, avant le depot du binaire : refuser apres `saveFile` laisserait un
+    // fichier orphelin derriere chaque faute de frappe. Le champ vide reste
+    // permis (un Beleg peut arriver sans montant) ; un texte qui n'est pas un
+    // nombre arrete le depot avec un mot, au lieu d'ecrire NaN au magasin.
+    const bet = betragAus(betrag);
+    // Libelle REPRIS de la maison (`i18n.js`, « Bitte Betrag angeben. »,
+    // traduit dans les cinq langues) : cette campagne n'ajoute pas de clef.
+    if (Number.isNaN(bet)) return toast && toast(tt("Bitte Betrag angeben."), "warn");
     setBusy(true);
     // 17.09.2026 — même grief que le ② du n°436, côté DÉPÔT cette fois : trois
     // portes jouaient sous un seul `catch`, et « Upload fehlgeschlagen » ne
@@ -359,7 +436,6 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);
-      const bet = clean(betrag) === "" ? null : parseFloat(String(betrag).replace(",", "."));
       const noteFull = [clean(note), `${tt("Einsatzzeitraum")} ${zeitraumLabel}`].filter(Boolean).join(" · ");
       schritt = tt("Beleg");
       // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT.
@@ -576,6 +652,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         <DokumentWaehler
           weeks={weeks}
           kategorie="ln"
+          // 16.10.2026 · BUGS-947 S103-7 — le selecteur juge ce qu'il montre
+          // par le profil ; sans ce mot il retombe sur le repli le plus etroit.
+          drole={drole}
           titel={tt("LN aus dem Datencenter importieren")}
           onWaehlen={async (dok) => { setDcOffen(false); await addLn(null, dok); }}
           onSchliessen={() => setDcOffen(false)} />}
@@ -967,11 +1046,21 @@ export default function BaustellenPostfach(props) {
     if (!kannSchreiben || !kasten) return;
     const summe = rechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     const nrn = rechnungen.map((r) => r.nr).filter(Boolean).join(", ") || clean(kasten.rechnr) || "—";
+    // 16.10.2026 · BUGS-947 S100-8 — LA BOITE NE COMPTAIT QUE LE REGISTRE.
+    // Une recette saisie a la main vit dans `fin.rechnungen` (defaut n°278,
+    // bloc ci-dessus) et s'affiche sur CETTE page : la boite annoncait donc
+    // un montant plus petit, ou aucun, a cote d'une ligne 🧾 bien visible.
+    // Elle ne les ADDITIONNE pas pour autant — `aufheben` ne touche que la
+    // Zuordnung du registre, les manuelles restent entieres. Les ajouter a
+    // `summe` dirait qu'elles disparaissent : ce serait un second defaut.
+    // Elles sont NOMMEES a part, avec ce qui leur arrive : rien.
+    const manuellSumme = manuelleRechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte exige depuis le
     // 17.09. Avec `eingabe`, la boîte répond `{ ok, text }`.
     const a = await frage({
       titel: tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?"),
-      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eur(summe) : ""}`,
+      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eur(summe) : ""}`
+        + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eur(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
       details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),

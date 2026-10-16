@@ -54,6 +54,23 @@ async function ocrText(dataUrl) {
   return erkenneText(dataUrl);
 }
 
+/** Les lignes de plusieurs textes, dans l'ordre, sans répétition : la
+ *  première occurrence d'une ligne reste, les suivantes tombent (S105-4). */
+export function zeilenOhneDoppel(...teile) {
+  const gesehen = new Set();
+  const out = [];
+  for (const t of teile) {
+    for (const z of String(t == null ? "" : t).split("\n")) {
+      const k = z.trim();
+      if (!k) { continue; }
+      if (gesehen.has(k)) continue;
+      gesehen.add(k);
+      out.push(z);
+    }
+  }
+  return out.join("\n");
+}
+
 /**
  *  LE TEXTE D'UN FICHIER, posé dans l'index de l'appareil.
  *    textAusDatei(dateiId, { datei, laden, jetzt, ocr, pdf })
@@ -76,12 +93,42 @@ export async function textAusDatei(dateiId, { datei = null, laden = null, jetzt 
   try {
     if (istPdf(f)) {
       const seiten = await pdf(f.data);
+      // 16.10.2026 · BUGS-947 S105-5 — ZERO PAGE N'EST PAS UN SUCCÈS. Un PDF
+      // dont le moteur ne rend aucune page donnait `leer === 0` (il n'y a
+      // aucune page vide quand il n'y a aucune page), et l'index gardait un
+      // texte VIDE sous la méthode `pdf_text` : l'en-tête du centre promet
+      // alors un texte lu, et la recherche ne trouve rien sans que personne
+      // n'apprenne pourquoi. Le motif se NOMME (K0).
+      if (!seiten.length) return textSetzen(index, { dateiId, text: null, grund: "pdf_ohne_seiten", sha256: f.sha256, am });
       const leer = seiten.filter((s) => !s).length;
       if (leer === 0) return textSetzen(index, { dateiId, text: seiten.join("\n"), methode: TEXT_METHODE.PDF_TEXT, sha256: f.sha256, seiten: seiten.length, am });
       // Un scan : la couche texte manque, on demande à l'OCR le document entier.
+      const schicht = seiten.filter(Boolean).join("\n");
       const o = await ocr(f.data);
-      if (typeof o !== "string") return textSetzen(index, { dateiId, text: null, grund: "ocr_ohne_ergebnis", sha256: f.sha256, am });
-      return textSetzen(index, { dateiId, text: [seiten.filter(Boolean).join("\n"), o].filter(Boolean).join("\n"),
+      // 16.10.2026 · BUGS-947 S105-4 — LA COUCHE TEXTE DÉJÀ LUE ÉTAIT JETÉE.
+      // Un PDF MIXTE (pages de texte + pages scannées) : quand l'OCR ne
+      // rendait rien, les pages déjà lues partaient avec lui (`text: null`),
+      // et la pièce devenait introuvable alors que la moitié de son texte
+      // était en main. On garde ce qu'on a, et le motif dit ce qui manque.
+      if (typeof o !== "string") {
+        if (!schicht) return textSetzen(index, { dateiId, text: null, grund: "ocr_ohne_ergebnis", sha256: f.sha256, am });
+        // Le manque se NOMME ici, et pas dans l'entrée : `textSetzen`
+        // (lib/dokument/textIndex.js) réserve `grund` au cas « aucun texte »
+        // et l'efface dès qu'un texte est rendu. La méthode `pdf_text` sur un
+        // document qui compte des pages vides dit déjà, à qui lit l'entrée,
+        // que seule la couche texte a parlé.
+        console.warn("[datencenter] OCR ohne Ergebnis, Textschicht behalten", dateiId);
+        return textSetzen(index, { dateiId, text: schicht, methode: TEXT_METHODE.PDF_TEXT,
+          sha256: f.sha256, seiten: seiten.length, am });
+      }
+      // L'OCR porte sur le document ENTIER, donc aussi sur les pages dont la
+      // couche texte était lisible : l'index gardait ces pages DEUX fois. Le
+      // moteur d'OCR ne sait pas travailler page par page (il reçoit le
+      // fichier), alors la jonction se fait à la LIGNE : la première
+      // occurrence reste, les répétitions tombent. Pour un index de
+      // recherche, un mot présent une fois suffit — et la couche texte, plus
+      // fiable que l'OCR, passe en premier.
+      return textSetzen(index, { dateiId, text: zeilenOhneDoppel(schicht, o),
         methode: TEXT_METHODE.OCR, sha256: f.sha256, seiten: seiten.length, am });
     }
     if (istBild(f)) {

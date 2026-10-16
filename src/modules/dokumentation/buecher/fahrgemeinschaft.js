@@ -10,7 +10,7 @@
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean, summe,
-  korrekturenAus, monatLabelDe, tagMitWochentag, istDetail,
+  korrekturenAus, monatLabelDe, tagMitWochentag, istDetail, schwelle,
 } from "./_gemeinsam.js";
 
 export const FG_DOMAENEN = ["fahrgemeinschaft"];
@@ -25,7 +25,7 @@ const mitfahrerNamen = (f) => ((f && f.mitfahrer) || []).map((m) => clean(m && t
 export function fahrtenbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "fahrgemeinschaft", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const fahrten = (welt.fahrten || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f), f.kennzeichen, ...mitfahrerNamen(f)));
   const fgs = (welt.fahrgemeinschaften || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f), ...mitfahrerNamen(f)));
   const vorschlaege = (welt.vorschlaege || []).filter((v) => v && imZeitraum(v.datum, spanne) && fokusPasst(fokus, v.baustelle, fahrerName(v)));
@@ -89,7 +89,28 @@ export function fahrtenbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     { label: "Abgelehnt", wert: fgs.filter((f) => f.status === "Abgelehnt").length },
     { label: "Probleme offen", wert: probleme.filter((p) => !/geklaert|erledigt/i.test(String(p.status))).length },
   ];
-  const problemeOffenAm = (tag) => (welt.probleme || []).filter((p) => p && dat(p, "ts", "datum") <= tag && !/geklaert|erledigt/i.test(String(p.status))).length;
+  // 16.10.2026 · BUGS-947 S111-5 et S111-6 (un seul defaut, cite deux fois) —
+  // L'OUVERTURE SE JUGEAIT SUR L'ETAT D'AUJOURD'HUI. `problemeOffenAm` testait
+  // le statut COURANT du probleme : un probleme ouvert le 1er et clarifie le
+  // 15 ne comptait donc PAS a l'ouverture de ce mois-la, alors qu'il etait
+  // bien ouvert ce jour-la. L'ouverture sortait trop basse, et l'ecart avec la
+  // cloture racontait l'inverse de ce qui s'etait passe : un mois ou l'on a
+  // clarifie des problemes se lisait comme un mois ou l'on en a ouvert.
+  // Un probleme est ouvert AU JOUR D : signale au plus tard ce jour-la, et pas
+  // encore clarifie a cette date (`geklaertAm`, pose par
+  // `fahrgemeinschaft/repository.js#geklaert`).
+  // Et une date MANQUANTE ne vaut plus « depuis toujours » : `dat` rend "" et
+  // `"" <= tag` est vrai, donc un probleme sans date comptait comme ouvert a
+  // TOUTES les dates, l'ouverture comme la cloture.
+  const problemeOffenAm = (tag) => (welt.probleme || []).filter((p) => {
+    if (!p) return false;
+    const auf = dat(p, "ts", "datum");
+    if (!auf || auf > tag) return false;           // pas (encore) signale
+    const zu = dat(p, "geklaertAm", "erledigtAm");
+    if (zu) return zu > tag;                       // clarifie : ouvert jusqu'a ce jour-la
+    // Sans date de clarification, le statut courant est tout ce qu'on a.
+    return !/geklaert|erledigt/i.test(String(p.status));
+  }).length;
   buch.eroeffnung = [{ posten: "Probleme offen", anfang: problemeOffenAm(spanne.von), ende: problemeOffenAm(spanne.bis <= stichtag ? spanne.bis : stichtag) }];
   buch.auffaelligkeiten = auff;
   buch.offen = offen;

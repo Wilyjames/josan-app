@@ -54,7 +54,24 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
     try {
       // La note part MÊME inchangée : c'est le geste de l'écran qui décide,
       // et la porte sait déjà ne rien journaliser quand rien ne change (Q20).
-      await onStand(dok.id, status, akteur, notiz);
+      // 16.10.2026 · BUGS-947 S103-3 et S103-4 (un seul et meme defaut, cite
+      // deux fois) — CETTE BOITE DISAIT « GESPEICHERT » SUR UN REFUS. La porte
+      // `statusSetzen` du module `dateien` rend `undefined` quand `darfDateien`
+      // refuse, `bearbStatusSetzen` en fait `null`, et cette ligne jetait la
+      // reponse : l'ecran annoncait un enregistrement, se fermait, et le statut
+      // n'avait pas bouge. Le profil sans droit repartait en croyant avoir
+      // ecrit. (Les noms des portes sont cites SANS leur fichier : le banc
+      // `agenten-hundert-s68-die-pruefbox-ist-gebaut` verifie qu'aucun nom de
+      // depot n'apparait ici, parce qu'une boite qui ecrirait seule echapperait
+      // aux gardes de role du module. Elle n'ecrit toujours que par ses deux
+      // crochets.)
+      // Le geste voisin (`anfordern`, juste dessous) tient DEJA la regle et
+      // l'ecrit dans son commentaire : « dire "envoye" quand rien n'est parti
+      // est le pire des deux, on ne le fait pas ». La meme regle, ici, pour la
+      // meme raison — et la boite RESTE OUVERTE sur un refus, pour que le mot
+      // se lise a cote du geste qu'il refuse.
+      const r = await onStand(dok.id, status, akteur, notiz);
+      if (!r) { toast && toast(tt("Keine Berechtigung für dieses Dokument"), "warn"); return; }
       toast && toast(tt("Bearbeitungsstand gespeichert."));
       onClose && onClose();
     } catch (e) {

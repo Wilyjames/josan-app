@@ -150,10 +150,66 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 //  pas vert — un inconnu peint en vert est la pire des quinze formes du faux
 //  vert.
 // ============================================================
-const DIM_FARBE = {
+//  16.10.2026 · lot L05 — LA PASTILLE DE « heruntergeladen », ET POURQUOI ELLE
+//  N'A PAS DE COULEUR A ELLE.
+//
+//  L05 fait de `heruntergeladen` une situation a part entiere de la dimension
+//  CIRCULATION (`DIMENSION_LAGEN.umlauf`, vertrauen.js) : jusqu'ici, un PDF
+//  descendu sur un appareil etait rendu comme `app_gesendet`, avec
+//  `weg: HERUNTERLADEN` dans ses details (vertrauen.js l.973-974).
+//
+//  SANS ENTREE ICI, LA PASTILLE NE SERAIT PAS « SANS COULEUR » : elle serait
+//  SLATE, par le repli ci-dessous — et slate, dans cet ecran, VEUT DIRE
+//  quelque chose (le bloc au-dessus : « slate pour ce qui n'a pas ete
+//  mesure »). Un telechargement EST mesure, avec sa date et son auteur : le
+//  peindre en slate serait une affirmation fausse, pas une absence.
+//
+//  ELLE RECOIT DONC `blue`, LA COULEUR DE SA JUMELLE, et pas une teinte
+//  neuve. La couleur de cette pastille ne dit pas QUEL pas a eu lieu — la
+//  phrase de `DIMENSION_SATZ` le dit deja — elle dit la CLASSE : amber,
+//  quelque chose est du ; green, c'est fait ; red, c'est refuse ; slate, on ne
+//  sait pas ; blue, un pas de distribution est OBSERVE.
+//
+//  CE QUI TRANCHE N'EST PAS UNE ANALOGIE, C'EST LA PHRASE. Celle que L05
+//  donne a cet etat est
+//      « Heruntergeladen — eine Zustellung ist damit nicht belegt »
+//  et sa seconde moitie est, MOT POUR MOT, celle d'un etat qui existe deja :
+//      « umlauf.teilen_angefragt »
+//      « Teilen angefragt — eine Zustellung ist damit nicht belegt »
+//  C'est la SEULE autre situation de tout le vocabulaire qui porte cette
+//  reserve, et elle est `blue`. La maison a donc deja repondu a la question
+//  « de quelle couleur est un pas de distribution qui ne prouve PAS la
+//  remise ? », et elle a repondu blue. Peindre celui-ci en amber tandis que sa
+//  jumelle de clause reste blue ferait contredire l'ecran non pas son texte,
+//  mais LUI-MEME : deux situations a la reserve identique, dans deux classes
+//  differentes.
+//
+//  ET LA RESERVE N'EST PAS PERDUE POUR AUTANT. L'obligation ne vit pas dans
+//  la pastille : elle vit dans la ligne de la PROCHAINE ACTION, et
+//  `naechsteAktion` (vertrauen.js l.1129) la decide sur la MARQUE de
+//  distribution (`D.verteilt`), jamais sur le journal de circulation — un
+//  telechargement, qui n'ecrit qu'au journal, laisse donc « An die
+//  zustaendige Person senden » en toutes lettres a l'ecran. La pastille
+//  rapporte ce qui est OBSERVE, la ligne d'action dit ce qui est DU : les
+//  peindre tous deux dans la pastille serait dire deux fois la meme chose, et
+//  la seconde fois de travers.
+//
+//  Les deux autres couleurs envisageables sont ecartees pour la meme raison
+//  de sens : `green` est la classe de l'ABOUTI (`freigegeben`,
+//  `papier_geprueft`, `vollstaendig_erhalten`, `angenommen`) — c'est celle-la
+//  qui ferait mentir la pastille, et c'est justement celle qu'on ne prend
+//  pas ; une cinquieme teinte, elle, ferait croire a une classe de plus qui
+//  n'existe pas.
+//
+//  Le banc `src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js`
+//  tient l'invariant : AUCUNE situation de `DIMENSION_LAGEN` ne tombe dans le
+//  repli. Il rougira a la prochaine situation ajoutee sans sa couleur.
+// eslint-disable-next-line react-refresh/only-export-components -- meme idiome que `betragAus` dans BaustellenPostfach.jsx : le banc doit pouvoir confronter cette table au vocabulaire ferme de `DIMENSION_LAGEN` sans rendre l'ecran.
+export const DIM_FARBE = {
   "entwurf": "slate", "zu_ergaenzen": "amber", "freigegeben": "green", "ersetzt": "slate",
   "zone_offen": "amber", "digital_erfasst": "blue", "papier_zu_pruefen": "amber", "papier_geprueft": "green",
   "zu_senden": "amber", "app_gesendet": "blue", "app_geoeffnet": "blue", "teilen_angefragt": "blue",
+  "heruntergeladen": "blue",
   "erwartet": "amber", "teilweise_erhalten": "amber", "vollstaendig_erhalten": "green",
   "zu_pruefen": "amber", "korrektur_angefordert": "amber", "angenommen": "green", "abgelehnt": "red",
   "nicht_gemessen": "slate",
@@ -298,6 +354,54 @@ export default function DokumentAnsicht({
   // présélectionne personne — un nom choisi par défaut serait un nom que
   // personne n'a choisi, et le concept demande un CHOIX du manager.
   const [sammel, setSammel] = useState("");
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S101-1 — UN DOCUMENT HERITAIT DE L'ETAT D'ECRAN
+  //  DU PRECEDENT.
+  //
+  //  Ses TROIS hotes montent cet ecran SANS `key` — `PhaseCSchirme.jsx`
+  //  l.796, `components/MaDokument.jsx` l.484, `projekte/components/
+  //  KontrolleVorbereiten.jsx` l.474 — et le geste « ouvrir une version »
+  //  (`onVersion`) ne change que l'identifiant du document. React garde donc
+  //  LE MEME composant, avec ses onze `useState` tels quels : le document
+  //  suivant s'ouvrait en mode « Bearbeiten » parce qu'on avait corrige le
+  //  precedent, avec les destinataires decoches d'un autre envoi, le
+  //  responsable de collecte d'un autre dossier, un refus qui ne parlait pas
+  //  de lui, et un pad de signature ouvert sur une zone qui n'est pas la
+  //  sienne. Le pire des quatre est le dernier : une signature se posait sur
+  //  l'ecran d'un document en ayant ete demandee pour un autre.
+  //
+  //  LA REGLE EST POSEE ICI, PAS CHEZ L'HOTE. Un `key` chez l'appelant
+  //  reparerait UN hote sur trois et laisserait les deux autres — et le
+  //  quatrieme hote qui montera cet ecran demain recommencerait la faute.
+  //  Un ecran dont l'etat ne vaut que pour UNE piece sait lui-meme quand
+  //  cette piece change.
+  //
+  //  C'est le patron « un etat qui suit une prop », applique PENDANT LE RENDU
+  //  comme chez le voisin (`datencenter/components/DatencenterView.jsx`,
+  //  l'adresse relue) : React reprend le rendu aussitot, sans validation
+  //  intermediaire, donc aucun ecran ne s'affiche jamais avec l'etat de la
+  //  piece d'avant.
+  // ------------------------------------------------------------
+  // `dokId` est pris plus bas, pour l'apercu : celui-ci est L'IDENTITE de la
+  // piece ouverte, en texte, pour la comparer d'un rendu a l'autre.
+  const stueckId = dokument && dokument.id != null ? String(dokument.id) : "";
+  const [gesehenId, setGesehenId] = useState(stueckId);
+  if (stueckId !== gesehenId) {
+    setGesehenId(stueckId);
+    setLaeuft(false);
+    setRefusText("");
+    setMeinRefus("");
+    setAnsicht(null);
+    setZeichnen(null);
+    setLeser(null);
+    setKundePad(null);
+    setBauueRefus("");
+    setBearbeiten(false);
+    setAbgewaehlt(new Set());
+    setSammel("");
+  }
+
   const dateiRef = useRef(null);
 
   const G = useMemo(() => normGabarit(gabarit), [gabarit]);
@@ -747,7 +851,11 @@ export default function DokumentAnsicht({
       { sammelverantwortlicher: clean(sammel) || null, einsaetze, profile });
     if (melde(r)) return;
     // 07.10.2026 — « gesendet an 1 Personen » : le nombre décide du mot.
-    const anzahl = (r && r.gesendet) || gewaehlt.length;
+    // 16.10.2026 · BUGS-947 S101-2 — ZERO EST UN NOMBRE. La porte qui rend
+    // `gesendet: 0` (personne n'a de compte app, par exemple) tombait dans le
+    // `||` et le toast annoncait le nombre de COCHES : « gesendet an 3
+    // Personen » quand pas une seule cloche n'etait partie.
+    const anzahl = r && typeof r.gesendet === "number" ? r.gesendet : gewaehlt.length;
     toast && toast(`${tt("In der App gesendet an")} ${anzahl} ${tt(anzahl === 1 ? "Person" : "Personen")}`);
   });
 
