@@ -66,7 +66,21 @@ describe("rouge prealable · delMat : la question precede l'ecriture", () => {
   });
 
   it("mutMat recoit le `tag` de la ligne, seule garde du mois clos", () => {
-    expect(delMat()).toMatch(/mutMat\([\s\S]{0,80}\},matTagVon\(bi,mi\)\);\};/);
+    // SANS plafond de distance, et pour la raison meme que ce banc explique :
+    // S029-7 a mis la reconnaissance de la ligne DANS l updateur de mutMat
+    // (seul endroit qui voit le plan du moment), ce qui allonge l appel. Le
+    // `tag` continue d y arriver, et c est cela qui garde le mois clos.
+    const c = delMat();
+    expect(c).toContain("},matTagVon(bi,mi));};");
+    expect(c.indexOf("mutMat(")).toBeLessThan(c.indexOf("},matTagVon(bi,mi));};"));
+  });
+
+  it("S029-7 : la ligne est reconnue par son nom DANS l updateur", () => {
+    const c = delMat();
+    expect(c).toContain("mutMat(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];");
+    expect(c).toContain("if(!z||clean(z.name)!==clean(m.name))");
+    // et le refus sort avant le splice
+    expect(c.indexOf("return;}")).toBeLessThan(c.indexOf("mat.splice(mi,1)"));
   });
 
   it("mutMat porte bien la garde du mois clos, et l'accepte en argument", () => {

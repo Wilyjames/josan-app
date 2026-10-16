@@ -31,6 +31,11 @@ describe("JOSAN-V2-R05 · 00:00 est une heure, pas une absence d'heure", () => {
 
   it("saveIst ne se garde plus sur la vacuite de la valeur", () => {
     expect(APP).not.toContain("if(!parseHM(von)||!parseHM(bis))return toast(");
-    expect(APP).toContain('if(parseHM(von)==null||parseHM(bis)==null)return toast(tt("Zeiten im Format HH:MM"),"warn");');
+    // S031-1, plus tard dans ce meme lot, a resserre la garde : elle juge
+    // desormais la CHAINE (istHM) et refuse aussi « 25:99 » et « 08:00xyz ».
+    // Ce que R05 garde — minuit passe — est assure par istHM("00:00"), que
+    // le banc de S031-1 mesure. On epingle ici l intention, pas la forme.
+    expect(APP).toContain('if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");');
+    expect(APP).not.toContain("if(!parseHM(von)");
   });
 });

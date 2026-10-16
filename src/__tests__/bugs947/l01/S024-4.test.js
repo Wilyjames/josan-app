@@ -27,7 +27,11 @@ describe("S024-4 · une tolerance Ist reglee a 0 devenait 15", () => {
     expect(regle(null)).toBe(15);
     expect(regle(undefined)).toBe(15);
     expect(regle("abc")).toBe(15);
-    // l ancienne regle, mot pour mot, pour montrer l ecart
-    expect(+0||15).toBe(15);
+    // l ancienne regle, mot pour mot, pour montrer l ecart : le `||` sur une
+    // valeur VENUE DES DONNEES, que le lint ne peut pas plier d avance.
+    const ancienne=(t)=>+t||15;
+    expect(ancienne(0)).toBe(15);
+    expect(ancienne("0")).toBe(15);
+    expect(ancienne(30)).toBe(30);
   });
 });
