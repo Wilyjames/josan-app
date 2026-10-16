@@ -354,7 +354,13 @@ const _bestaetigungRepositoryRoh = {
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
     if (args && args.status)
-      melde(zuweisungStatusNotif({ name: args.name, status: args.status, baustelle: args.baustelle,
+      // 16.10.2026 · BUGS-947 S180-6 (etape 3) — L'AVIS PORTE L'IDENTITE, PAS
+      // LE NOM. `zuweisungStatusId` keye par `maId || name` : sans le champ,
+      // deux homonymes qui repondent la meme chose sur la meme Schicht
+      // ecrasaient le meme avis. Le `maId` est DEJA la — il sert quatre lignes
+      // plus bas pour solder la cloche — il ne manquait qu'au keyage.
+      melde(zuweisungStatusNotif({ name: args.name, maId: args.maId || null,
+        status: args.status, baustelle: args.baustelle,
         tag: args.tag, schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
     // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
     // le chemin (carte du plan, cloche, procuration). Best-effort.
@@ -372,10 +378,29 @@ const _bestaetigungRepositoryRoh = {
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
     const n = await kv.wocheBestaetigen(args);
-    if (n > 0)
-      melde(zuweisungStatusNotif({ name: args.name, status: "bestaetigt",
+    // 16.10.2026 · BUGS-947 S180-6 (etape 3) — LA CLEF DE SEMAINE, ET LE CHAMP
+    // QU'IL FAUT ALLER CHERCHER. La maison a tranche
+    // `zuweisung-status-woche:<maId>:<tag>` (porte de L11). Mais cette porte-ci
+    // recoit { tag, name, faellige, alleSchichten } : elle n'a PAS d'args.maId,
+    // parce que le magasin keye sa semaine par `wKey(tag, name)`. Les `maId`
+    // vivent dans `faellige[]`, et ils designent tous la MEME personne, celle
+    // que `name` nomme. On prend donc le premier qui en porte un — pas le
+    // premier tout court : une entree sans `maId` ne doit pas voler la place.
+    //
+    // Et le garde `n > 0` au-dessus ne promet rien ici : il vient de
+    // `(faellige || []).length` rendu par la porte KV, donc il dit seulement
+    // que `faellige` n'est pas vide. Sans `maId`, `zuweisungStatusWocheId`
+    // rend `null` et l'avis part SANS id — c'est le comportement d'hier,
+    // deliberement garde par L11 (pas de repli par le nom pour la semaine :
+    // deux homonymes qui confirment la meme semaine sont le cas que cette
+    // clef doit separer).
+    if (n > 0) {
+      const mitId = (args.faellige || []).find((f) => f && f.maId);
+      melde(zuweisungStatusNotif({ name: args.name, maId: (mitId && mitId.maId) || null,
+        woche: true, status: "bestaetigt",
         baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
         ziel: { weekTag: args.tag } }));
+    }
     // 477 : chaque Schicht confirmée solde sa cloche « bitte bestätigen ».
     if (n > 0) await schichtenGlockenErledigen((args.faellige || []).map((f) => {
       const m = String((f && f.schichtKey) || "").match(/^b(\d+):t(\d+)/);
