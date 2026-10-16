@@ -1,0 +1,498 @@
+# L15 — une garde qui ne vivait que dans le navigateur vit maintenant dans la base, et l instrument ne rend plus vert ce qu il n a pas mesure
+
+Branche `bugs947/l15-gardes-droits`, base `origin/bugs947/base` (= `76b259d1c`).
+
+## Le compte
+
+| | |
+|---|---|
+| Constats du lot | 27 (5 de la partie D, 22 de l annexe B) |
+| CORRIGE | 24 |
+| REJETE | 0 |
+| NON FAIT | 3 (JOSAN-V2-012 en partie, R3-54, R2-60 hors quart) |
+| En plus du lot | 4 (JOSAN-V2-004, T2 lecture app_state, escalades admin-accounts, le trou de la garde de memoire du Gate Sweep) |
+| Migrations ecrites, NON APPLIQUEES | 2 (`20261016090000`, 755 lignes ; `20261016091000`, 168 lignes) |
+| Bancs neufs | 6 fichiers dans `src/__tests__/bugs947/l15/` |
+| Mes bancs | verts |
+| Lint de mes fichiers | 0 probleme |
+| Lint du depot | 22 problemes, contre **23 sur la base intouchee** (j en ai retire un, aucun n est dans mes fichiers) |
+| Seuils ou plafonds deplaces | **AUCUN**, nulle part. Un seul aurait du bouger : il est nomme plus bas et laisse intact. |
+
+## CE QUE WILFRID DOIT JOUER LUI-MEME
+
+Je n ai applique aucune migration, lance aucun `npm run test:db`, aucun
+`scripts/db-apply`, et touche aucune base. Les deux migrations sont ecrites et
+prouvees **hors ligne, sur PGlite** (`@electric-sql/pglite`, le motif deja
+employe dans le depot pour les bancs RLS) : un vrai Postgres en WASM, dans le
+processus du banc, qui n est pas une base de la maison.
+
+### Dans cet ordre
+
+1. **Lire** `supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql`
+   en entier, en commencant par son en-tete : il nomme les quinze cles laissees
+   HORS matrice et pourquoi.
+2. **Appliquer** cette migration seule. Elle arrive **ARMEE** : la matrice juge
+   des le premier `commit`.
+3. **Verifier** sur la base, avec une session Dispo de chaque profil, qu une
+   ecriture legitime passe encore. Le point qui compte : un `mitarbeiter` qui
+   signe un document ne doit RIEN voir changer (son `drole` n est pas un drole
+   Dispo, et `app_state_matrix_urteil()` rend alors `NULL`, donc les quatre
+   branches nommees du 07.10 decident seules, comme avant).
+4. **Si quoi que ce soit se ferme a tort**, desarmer SANS reverter :
+   `update public.app_state_matrix_schalter set scharf = false;`
+   La matrice se tait, les quatre branches du 07.10 reprennent la main, et rien
+   n est perdu. Re-armer par `set scharf = true`.
+5. **Ne pas appliquer** `20261016091000_...lesen_sensible_schluessel.sql` dans le
+   meme mouvement. Elle arrive **DESARMEE**, volontairement : une LECTURE
+   refusee par la RLS ne rend pas une erreur, elle rend **zero ligne**, et le
+   client retombe alors sur sa valeur par defaut. Une garde de lecture posee de
+   travers vide donc un ecran **en silence**. Elle s arme quand vous l aurez
+   voulu, ecran par ecran.
+
+### Pourquoi la premiere est armee et la seconde non
+
+C est la seule asymetrie de ce lot, et elle est volontaire. Pour l ECRITURE, j ai
+un invariant demontre : une cle n entre dans la matrice que si **tout** ecrivain
+de production non exempte passe par une garde declaree — et une methode rangee
+dans `nurLesen` ou `ohneWache` est un chemin SANS garde, donc sa cle sort. Le
+serveur ne peut donc pas refuser plus que l ecran. Pour la LECTURE, je n ai pas
+d invariant equivalent, parce que l echec est muet.
+
+## Le defaut le plus grave : JOSAN-V2-001
+
+| Id | Etat | Commit / motif | Test |
+|---|---|---|---|
+| 001 (P1) | CORRIGE | `b9888d905`, `8ae90d7f8`, `fad5626a2` | `src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js`, 12 clauses |
+
+Les droits d ecriture de `app_state` n etaient appliques que par
+`torwache.js:78`, c est-a-dire dans le navigateur ; la RLS du `20261007050000`
+(lignes 55 a 63) ne restreignait que lohn et verwaltung. **Une garde qui ne vit
+que dans le navigateur n est pas une garde** : un appel direct a l API, un onglet
+reste ouvert apres un retrait de droit, un script, et tout passe.
+
+La migration pose cinq tables (`app_state_dispo_profil`,
+`app_state_bereich_standard`, `app_state_bereich_override`,
+`app_state_schreibmatrix`, `app_state_matrix_schalter`), un declencheur qui
+recopie `app:stammdaten → schreibrechte` dans une table de cote (lire `app_state`
+depuis sa propre politique boucle), `app_state_bereich_droles()` qui reproduit
+`schreibRollen` exactement — y compris la regle des overrides Stammdaten, qui
+REMPLACENT la liste standard avec `master` toujours en tete —, et
+`app_state_matrix_urteil()`, qui rend `NULL` (donc « je ne juge pas ») quand la
+matrice est desarmee, quand la cle est inconnue, quand le `drole` est nul ou
+quand il n est pas l un des quinze.
+
+Les deux tableaux de semences sont **engendres depuis le code**, jamais tapes :
+**100 lignes de matrice sur 65 cles** et **169 lignes standard sur 33 bereiche**.
+Le banc les re-derive a chaque course (`_matrix-aus-dem-code.js`) et refuse tout
+ecart : une matrice tapee a la main aurait cesse d etre la mesure du code des la
+semaine suivante.
+
+### MA PROPRE MIGRATION AURAIT CASSE LA PRODUCTION, ET VOICI COMMENT JE L AI VU
+
+Premiere version : 132 paires, toutes les cles ecrites par une porte. Elle aurait
+ferme `state:material` a l ecran de la Material. Cause :
+`materialRepository.uebersicht` est declaree `nurLesen` et **ecrit quand meme**
+(c est JOSAN-V2-015), et le profil `qm` ouvre `material` en lecture sans droit
+d ecriture. La RLS aurait refuse une ecriture que l ecran fait tous les jours.
+
+La lecon est generale : **une methode exclue de sa porte est un chemin sans
+porte**. Les deux listes d exclusion de `seriellesRepository` (`nurLesen`, qui
+sort de la file ET de la garde ; `ohneWache`, qui reste dans la file mais n est
+pas jugee) sont des trous dans la garde, pas des details d implementation. Quinze
+cles sortent donc de la matrice. Un premier remede grossier (« exclure toute cle
+d un fichier qui a une porte sans garde ») en sortait trente : trop. La regle
+retenue est etroite — on exclut les cles que **le corps assemble de la porte sans
+garde** ecrit vraiment — et c est le balayage lui-meme qui repond, au lieu que le
+banc refasse son travail (`fad5626a2`) : mon propre releve manquait
+`chatRepository.abteilungPosteingang`, qui ecrit par un appel de fonction nu.
+
+### LES QUINZE CLES HORS MATRICE, ET LE REMEDE DE CHACUNE
+
+Ces cles ne sont PAS gardees par la base. C est le trou que ce lot laisse
+ouvert, et il est ouvert sciemment : les fermer aurait casse la production.
+
+| Cle | Chemin sans garde | Remede |
+|---|---|---|
+| `state:anschlaege`, `state:anschlag_lesungen` | `anschlaegeRepository.migriereVomLegacy` | donner une garde a la migration, ou la declarer `ohneWache` avec un appelant garde prouve |
+| `state:chatindex` | `chatRepository.abteilungPosteingang` (`nurLesen`, ecrit par `chatIndexEintragen`) | sortir l ecriture d index de la methode de lecture |
+| `state:dateien_archiv`, `state:dateien_status` | `dateienRepository.baustelleArchivieren`, `statusSetzen` | garde de domaine `dateien` sur les deux |
+| `state:dokumente` | `dokumentAblage` ×5 (`unterschreiben`, `geoeffnet`, `heruntergeladen`, `korrekturAnfordern`, `anManagerZurueck`) | ces cinq sont des **constats** (`@feststellung`) : leur donner une garde de constat, ou une cle propre `state:dokument_spuren` |
+| `state:fahrgemeinschaft`, `state:fahrgemeinschaften` | `mitarbeiterEntfernt` (deux repositories), `stornoKaskade` | cascade : prouver l appelant garde (`korpusVon` sait le verifier) |
+| `state:fuhrpark` | `fuhrparkRepository.mitarbeiterEntfernt` | idem |
+| `state:koordination` | `koordinationRepository.berichtGelesen` (par `kv.berichtAlsGelesen`) | un accuse de lecture merite sa propre cle, non gardee par le droit d ecriture du module |
+| `state:material` | `materialRepository.uebersicht` (`nurLesen`), `mitarbeiterEntfernt` | **le plus urgent** : `uebersicht` ne doit pas ecrire |
+| `state:notation` | `notationRepository` ×4 (bewertung, puenktlichkeit) | garde de domaine `notation` |
+| `state:personalakte`, `state:verwaltung` | `verwaltungRepository` ×3 (`personalakteTrennen`, `dokumentTypenDublettenZusammenfuehren`, `standardTypenSicherstellen`) | les trois sont des travaux de maintenance : garde `master` explicite |
+| `state:unterkunft` | `unterkunftRepository.mitarbeiterEntfernt` | cascade, comme ci-dessus |
+
+Deux portes de plus ecrivent sans garde sans que leur cle ait jamais atteint la
+matrice : `planungRepository.writeWeek` et `writeWeekZusammengefuehrt`
+(`src/data/repositories/planung.js:811` et `:836`). **26 portes d ecriture sans
+garde en tout**, toutes nommees dans `src/diagnose/gate-sweep.json` (champ
+`ohneGarde`) et surveillees par `kontrollen.test.js` ② bis, dont la liste ne
+grandit pas d elle-meme.
+
+Sept cles de `src/legacy/App.jsx` restent elles aussi hors matrice : ce fichier
+est le perimetre du lot **L01**, et je ne l ai pas touche.
+
+## Partie D — les cinq bugs
+
+| Id | Etat | Commit / motif | Test |
+|---|---|---|---|
+| S207-3 | CORRIGE | `838923c4a` — `listUsers` pagine jusqu a une page incomplete | `routage-l16-admin-accounts-gardes.test.js` |
+| S207-4 | CORRIGE | `838923c4a` — `{ error }` de `profiles.delete` et `deleteUser` verifies, 400 rendu | idem |
+| S207-5 | CORRIGE | `838923c4a` — le resultat de l `update` decide si `profileLinks` compte | idem |
+| S207-6 | CORRIGE | `838923c4a` — erreur de `delete` verifiee, `throw` si l `insert` echoue apres un `delete` reussi | idem |
+| S086-3 | CORRIGE | `838923c4a`, `78a6ebe3b` — le refus suit la FORME du retour de la methode : `Promise.reject` si le resultat est un thenable, `throw` sinon | `s086-3-wache-refus-forme.test.js` |
+
+## Annexe B — les 22 constats
+
+| Id | Etat | Commit / motif | Test |
+|---|---|---|---|
+| 001 | CORRIGE | voir ci-dessus | 12 clauses |
+| 003 | CORRIGE | `b0e50dd73` — le balayage lit `.js` ET `.jsx` ; mesure faite AVANT d elargir : aucun `.jsx` n exporte de magasin, donc aucune porte neuve, mais tout ce que l outil DEDUIT de la source les lit maintenant (modules gouvernes par la cloture, predicats de droit, validateurs de motif) | `gate-sweep.test.js` |
+| 005 | CORRIGE | `8ae90d7f8` — le registre DIT ce qu il mesure : `passOhneLauf4` 473, `passBancFail` 296, `passOhneZusicherung` 266, et trois quotes au lieu d une (`quote` 90,5 ; `quoteProfil` 64,4 ; `quoteLauf4` 28,8) | `seiten-abdeckung.test.js` |
+| 007 | CORRIGE | `b0e50dd73` — un RUCKWEG ne s apparie plus sur le NOM seul : la soeur doit ecrire au moins un champ que cette porte ecrit (`geschwisterFelder`). Mesure : 2 rouges, inchange — la faille existait, aucun vert vivant ne s y appuyait | `gate-sweep.test.js` |
+| 010 | CORRIGE | `8ae90d7f8` — `herkunftKampagne` : 110 fichiers, 1606 gestes, du 24.09 au 26.11, derniere ecriture `2026-10-08T22:55:31Z`, `ohneCommit` 1606. La peremption se MESURE au lieu de se deviner | clause « 010 » |
+| 011 | CORRIGE | `8ae90d7f8` — `gestenOhneCommit` 1606 : aucune preuve de banc ne porte de commit, et le registre le dit au lieu de les compter comme des preuves datees | clause « 011 » |
+| 012 | **NON FAIT en partie** | `8ae90d7f8` — l attribution de profil est corrigee et MESUREE (`profilBelegt` 494, `profilUnbelegt` 200, `fremdeProfilPaare` 8, `profilUnerreichbar` 10), et `profilVonGeste` remplace la devinette. Ce qui reste : `register-spalten.mjs:1448-1479` attribue encore par la vue et non par la porte dans les cas ou la geste ne nomme aucun profil ; les 200 non pourvus sont le reste exact | 6 clauses neuves |
+| 013 | CORRIGE | `8ae90d7f8` — une ancre auto-declaree ne compte plus comme preuve : `selbstErklaert` est un champ, et `gesteOderNichts` exige un GESTE pour tout verdict MESURE (PASS/FAIL/BLOCKED), une clause ET un motif pour toute DECLARATION (497 `ausgelassen`, 500 `braucht Staging`) | clause « 013 » |
+| 015 | CORRIGE | `b0e50dd73` — une facade declaree `nurLesen` dont le corps propre n est QU UNE delegation compte comme ecriture quand le delegue ecrit. Mesure : 513 → 514 portes d ecriture, 159 → 158 lectures (`materialRepository.uebersicht`) | `gate-sweep.test.js` |
+| 016 | CORRIGE | `b0e50dd73` — les magasins au nommage different sont vus (`istMagasinKonstruiert`), plus seulement `*Repository` et `*Tor` | `gate-sweep.test.js` |
+| 017 | CORRIGE | `ab068ab8d` — H7 pose un temoin, photographie `id\|gelesen_am` avant et apres, et prouve que la cloche n a pas bouge et qu aucune entree n a ete inventee | `szenario.27b-P15-grenzen.test.js`, 100 clauses |
+| 018 | CORRIGE | `ab068ab8d` — H5 attend sans `.catch`, verifie l entree rendue, et prouve que l adresse inconnue n est livree a PERSONNE (quatre cloches Dispo plus une cloche Mitarbeiter) | idem |
+| R1-1 | CORRIGE | `ab068ab8d` — la clause DATEV verifie le tableau, l unicite du mois, qu aucun nom n est hors `res.rows`, et que la somme des `betrag` fait `res.summe.brutto` au centime | `lauf500.familie18.test.js` |
+| R1-2 | CORRIGE | `ab068ab8d` — la limite se mesure sur les seules lignes d IMPORT du fichier, avec un motif construit par morceaux pour qu il ne puisse pas se trouver lui-meme | `i2-das-kabel-in-app-jsx-e3-f1-w7.test.js` |
+| R1-3 | CORRIGE | `ab068ab8d` — les quatre bancs qui se taisaient disent maintenant leur saut : une clause QUI TOURNE TOUJOURS nomme la variable ou la plateforme, donne la commande exacte pour le jouer, et verifie la coherence (sans PowerShell, aucun verdict de porte 4 n a ete rendu ; avec, un l a ete) | `n398`, `_orakel-ableiten`, `banc-jourjeu`, `banc-ankertabelle` |
+| R2-60 | **NON FAIT** | hors quart par le decoupage du lot, donne pour contexte seulement. Le fond est corrige par R3-59 : les 33 lignes `gf` portent `rolle: "chefin"` | — |
+| R3-55 | CORRIGE | `8ae90d7f8` — le repli par MOTS est retire : `durchWort` tombe de son compte a **0**, et l appariement exact d ancre est seul | `seiten-abdeckung.test.js` |
+| R3-56 | CORRIGE | `8ae90d7f8` — « elle ne peut pas se faire » se verifie aussi dans le dossier que le lecteur de la campagne IGNORE (clause 541). Mesure : ZERO des 11 laissees et ZERO des 42 « braucht Staging » ne porte de PASS au LAUF 4 | garde 497/500 |
+| R3-57 | CORRIGE | `8ae90d7f8` — `SPALTEN_SEITEN.erwartungen` declare les quatre colonnes de suite comme une ATTENTE DU DOCUMENT (« jamais une mesure du code »), et leur desaccord avec le code est COMPTE : `erwartungWidersprochen` 328, `erwartungOhneObjekt` 19 | clause R3-57 |
+| R3-58 | CORRIGE | `8ae90d7f8` — `profilUnerreichbar` 10, chaque paire ecran × profil injoignable NOMMEE, et aucun PASS ne se tient sur une geste d un AUTRE profil (`fremdeProfilPaare` 8, les huit nommes) | clause R3-58 |
+| R3-59 | CORRIGE | `8ae90d7f8` — `PROFIL_ZU_ROLLE` avec `gf: "chefin"`, qui est le nom que `src/lib/roles.js` emploie | clause 485 |
+| R3-54 | **NON FAIT** | Le constat renvoie a `/tmp/hunt/v2/sa-mech/pass-vorbestehend.txt`, un artefact d audit qui **n existe pas** dans mon conteneur, et le registre ne porte aucune marque « etat deja present » : je ne peux pas reconstruire de quelles 68 lignes il parle, et je ne vais pas en inventer 68. Le remede demande (« exiger que l action d ecran de la recette pose elle-meme l etat ») est ecrit ici pour qui aura le fichier | — |
+
+## EN PLUS DU LOT
+
+### JOSAN-V2-004 — un vert qui se tenait sur une forme
+
+Hors de mon tableau, mais c est la regle du lot (« il faut DERIVER le verdict du
+comportement, pas mieux chiffrer la regex »). Deux changements de regle :
+
+- **DOUBLE CLICK** : une garde d EXISTENCE (`if (!alt) throw`) ne compte plus
+  comme garde de second clic ; la condition doit interroger ce que le premier
+  clic a **change**. Mesure : 0 rouge → 228 a la premiere passe.
+- **IDEMPOTENCE** : ne se lit plus dans la PRESENCE du mot `id:` mais dans une
+  **adresse stable** ; une identite fabriquee a l ecriture sur une porte qui
+  empile est rouge. Mesure : 1 rouge → 33.
+
+### Le trou de la garde de memoire du Gate Sweep (`c54eca81b`)
+
+Mesure rapportee par la coordination : quatre portes du lot L09 passent de
+`gruen` a `ohne` sur CLOSED MONTH **alors que leur verrou est intact**, et plus
+fort qu avant. L instrument avait cesse de regarder parce que L09 avait
+factorise le calcul du mois dans une fonction d appui.
+
+Deux reponses.
+
+1. `monatsPrueferVon` dresse la carte des fonctions dont **le corps** consulte le
+   verrou — sur les definitions, jamais sur les noms — et un appel a l une d elles
+   vaut le verrou. Le vert cite la ligne de l APPEL, ce qui est la verite.
+   Mesure : 14 noms, DEUX bascules, les deux `ohne` → `gruen`
+   (`durchfuehrungRepository.setzen`, `kontrolleRepository.setzen`, qui
+   atteignent `abschlussRepository.istGeschlossen` par `korrekturKontext`).
+   Factoriser ne fait plus disparaitre une porte de la surveillance.
+2. La garde de memoire du banc se taisait sur TOUT des qu un SEUL controle
+   changeait de regle, et c est par ce trou que le cas L09 serait passe sans un
+   bruit. Regle neuve : **un changement de regle ne peut faire perdre des verts
+   QUE sur les controles dont la regle a change**, ces controles etant nommes
+   dans le banc avec le mot que le moteur a inscrit dans son empreinte. La
+   declaration ne s auto-autorise pas (son mot doit etre DANS l empreinte) et
+   elle n autorise rien du tout quand l empreinte n a pas bouge — la, c est
+   l ancienne garde qui parle, et elle n accepte aucune perte. Une declaration
+   oubliee ne protege donc jamais rien. Et parce qu une clause muette ne prouve
+   rien, un **temoin ecrit dans le banc** donne au detecteur une memoire
+   fabriquee : une porte vivante dont le registre d hier disait CLOSED MONTH
+   vert. Le cas L09 rougirait maintenant meme sous une empreinte neuve.
+
+**« ohne » ET « vert » NE DOIVENT PAS SE RESSEMBLER** — la demande de la
+coordination, et elle est juste : une porte que l instrument a CESSE de juger
+devrait se distinguer d une porte qu il juge hors sujet depuis toujours, sans
+quoi une surveillance qui tombe ne se voit pas. Le registre porte deux champs
+neufs pour cela : `regelGeaendert` (quels controles ont change de regle, avec
+leur mot et leur motif) et `verlusteDieserMessung` (ce qui a ete perdu en les
+changeant). Une empreinte dit QUE la regle a bouge ; elle ne dit pas OU. Ce qui
+reste a faire, hors de mon perimetre : que `GateSweepTafel.jsx` montre ces deux
+champs, et qu un `ohne` tombe d un vert s affiche autrement qu un `ohne` de
+naissance.
+
+## LES QUATRE MOUVEMENTS DU REGISTRE — demande de la coordination
+
+Contre la base `76b259d1c` : portes 672 → 672, **gruen 4086 → 4009**,
+**rot 11 → 61**, **ohne 3295 → 3322**.
+
+Le compte des verts bouge de −77, et ce chiffre cache deux mouvements de sens
+contraire : **87 cellules ont perdu leur vert** (50 devenues rouges, 37 devenues
+`ohne`) et **10 l ont gagne**. 4086 − 87 + 10 = 4009. Les quatre mouvements sont
+separes ci-dessous, parce que sans cela un lecteur verra « 50 rouges de plus » et
+croira a une catastrophe, ou « 4009 verts » et croira que tout va bien. Les deux
+lectures seraient fausses.
+
+### ① Les verts devenus ROUGES : 50 — un defaut que l instrument voit enfin
+
+DOUBLE CLICK 28 (tous motif **D1** : entre la relecture et l ecriture, rien n est
+refuse), IDEMPOTENCE 22 (**I2** douze fois : identite fabriquee a l ecriture sur
+une porte qui empile ; **I1** dix fois : aucune adresse stable). Dix-neuf
+modules, les plus charges etant `ln` 6, `zeitbefund` 6, `projekte` 5,
+`fuhrpark` 4. **Un compte de rouges est un minorant, pas un score** : ces 50
+existaient avant, invisibles. Onze autres rouges ne viennent pas d un vert : ce
+sont les 11 rouges que la base portait deja, intacts.
+
+### ② Les verts devenus « ohne » : 37 — et AUCUN n est une perte de couverture
+
+Je les ai lus un par un. Trois motifs seulement, et **aucun** n a la forme des
+quatre portes `ln` :
+
+- **I0, vingt-quatre fois** — « le magasin est ecrit COMME UN TOUT (une regle, un
+  enregistrement, une semaine, une carte entiere) : une repetition remplace, elle
+  n accumule rien ». Le controle **ne s applique vraiment pas** : un rejeu est
+  sans effet PAR CONSTRUCTION, pas par une garde. (`distanzRepository.setzen`,
+  `fgRegelnRepository.setzen`, `lohnRepository.vmaRegelSetzen`,
+  `verwaltungRepository.urlaubVorlageSetzen`, …)
+- **D4, douze fois** — « la porte remplace un magasin ENTIER par la valeur
+  recue : un second clic pose la meme valeur au meme endroit, rien ne double, et
+  il n y a pas d etat d avant a comparer ». Meme nature.
+  (`unterkunftRepository.belegen`, `klaerungRepository.antworten`,
+  `entscheidungRepository.statusSetzen`, …)
+- **D3, UNE fois** — `kraftstoffRepository.tuevAbweisen`. Verifie dans le code :
+  sa seule ecriture EST la ligne de Verlauf (`tuevAbweisungSchreiben` →
+  `logEreignis`, `kraftstoff/repository.js:467`). Un second clic est un second
+  refus, qui doit aussi sa ligne. Verdict juste.
+
+**Ce qui separe ces 37 des quatre portes `ln` :** la-bas la protection existe et
+l instrument a cesse de la VOIR. Ici il n y a jamais eu de protection a voir — il
+y avait une FORME (le mot `id:`, un `if (!x) throw`) dont l ancienne regle
+concluait a un comportement. Le « ohne » neuf dit « rien a surveiller ici » et
+c est vrai : la porte est idempotente de naissance. **Aucune de ces 37 cellules
+n est une surveillance tombee.**
+
+### ③ Reste vert pour une mauvaise raison : un, et il est NOMME au banc
+
+`bueroRepository.eintragen` est VERTE sur DOUBLE CLICK en citant
+`if (sperre) throw new Error(sperre)` (`src/modules/lohn/buero.js:222`) — le
+verrou de la Freigabe de la paie, qui rend la MEME chose aux deux clics. Dans le
+meme temps `banc-doublon` et `D-IDEM ⑬` mesurent que deux saisies de la matinee
+posent DEUX lignes et huit heures payables. La vraie garde vit trente lignes plus
+bas (`if (gleicherRuf) return gleicherRuf`, `:251`, posee par la maison le 14.10)
+et ne protege que l appelant qui frappe sa clef ; les deux bancs appellent sans
+clef. **Un vert dont la preuve est fausse ET se verifie ligne par ligne est la
+pire sorte.**
+
+J ai essaye TROIS regles pour l ecarter, et je les ai toutes rejetees **sur
+mesure** :
+
+- (a) « le refus doit interroger un nom venu de la relecture qui arrive a
+  l ecriture » → perd 41 verts DOUBLE CLICK, dont des gardes bien reelles
+  (`if (schonAbgelehnt) return`, `if (gleicherRuf) return`).
+- (b) « la fenetre de recherche commence a cette relecture-la » → perd
+  `notificationsRepository.markAlleGelesen`, dont le `if (!offen.length) return`
+  (`:465`) est la garde que la maison a posee le 23.09 **pour ce controle**, son
+  ecriture relisant `raw` plus bas, dans la file.
+- (c) « une relecture d un AUTRE magasin ne commence pas la fenetre » → perd
+  `dokumentationRepository.senden`, dont la garde (`if (schon) return`, `:1213`)
+  interroge justement le magasin des cloches pour savoir si CET envoi est deja
+  parti.
+
+Ce qui separe `sperre` de `schon`, c est que l un demande un VERROU et l autre
+« ce que je vais ecrire est-il deja la ». Mesurer cette difference demande de
+savoir que la valeur comparee est la clef que la porte ecrit, et je ne sais pas
+le faire sans refaire du neuf a chaque porte. **Une regle qui punit le bon geste
+ne vaut pas mieux qu une regle qui le rate** : je n ai donc rien change. La
+mesure est en tete du controle ⑦ dans `gate-sweep.mjs`, et le faux vert est
+**assertion** dans les deux bancs (`expect(k["DOUBLE CLICK"].zeile).toBe(222)`),
+pour qu il ne puisse pas bouger en silence. A trancher avec la coordination.
+
+### ④ Les verts GAGNES : 10 — tous `ohne` → `gruen`, et tous expliques
+
+Le quatrieme mouvement, que personne ne m a demande mais sans lequel le compte
+ne se ferme pas :
+
+- **2** par `monatSoeur` : `durchfuehrungRepository.setzen` et
+  `kontrolleRepository.setzen` sur CLOSED MONTH. Verifie : les deux atteignent
+  `abschlussRepository.istGeschlossen` par `korrekturKontext`
+  (`durchfuehrung/repository.js:157`).
+- **5** par `fassadeSchreibt` : `materialRepository.uebersicht` passe de lecture a
+  ecriture, et une lecture portait `ohne` sur les onze controles. Cinq deviennent
+  vrais (GOOD ACTOR, WRONG ACTOR, LIVE RIGHT REMOVED, STALE VERSION/CAS, DOUBLE
+  CLICK).
+- **3** par `kennungStabil` : `faelleRepository.antworten`,
+  `materialRepository.vorschlagEntscheiden`,
+  `todoRepository.aufgabeErinnerungenSenden` sur IDEMPOTENCE — une adresse stable
+  est maintenant reconnue la ou l ancienne regle disait « sans objet ».
+
+**Et ces trois-la sont exactement les trois fiches manquantes** nommees dans
+`KONTROLL_FAKTEN_BEKANNT` : un controle qui devient vert reclame un essai, et
+l essai n existe pas encore. La boucle se ferme — les cinq trous de fiches du
+generateur sont les cinq verts gagnes sur un controle qu il doit essayer (ces
+trois, plus les deux de `monatSoeur`). Rien d orphelin.
+
+## LE SEUL SEUIL QUI AURAIT DU BOUGER, ET QUE JE N AI PAS BOUGE
+
+`src/__tests__/lauf4/kontrollen.test.js` ③ exige :
+
+```js
+expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4086);
+expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
+```
+
+4086 et 1546 sont **exactement** les comptes du Drehbuch committe : ce sont des
+egalites deguisees en planchers. Rejouer le generateur rend **4002 gruen, 1578
+ohne, 61 rot** : le plancher de verts est enfonce de 84, celui des `ohne` tient.
+
+**Je ne l ai pas touche, et je n ai donc pas regenere le Drehbuch.** C est la
+consequence : les 16 fichiers de jour restent ceux d avant, et les bancs qui les
+comparent au generateur sont rouges de ce seul fait.
+
+L ordre, quand la maison tranchera :
+
+1. ecrire le bloc `monat` des deux fiches que le generateur NOMME
+   (`durchfuehrungRepository.setzen`, `kontrolleRepository.setzen` : l essai, le
+   refus attendu, son motif, sa ligne de source) ;
+2. `node scripts/v10/lauf4/kontrollen.mjs --pruefen` pour voir l ecart, puis
+   `node scripts/v10/lauf4/kontrollen.mjs` pour l ecrire ;
+3. mettre le plancher **a la mesure** d apres la fusion des 16 lots — jamais
+   au-dessus ;
+4. retirer les deux lignes CLOSED MONTH de `KONTROLL_FAKTEN_BEKANNT`.
+
+Ecart de gestes : **3175 → 3173, deux seulement.** Ce n est pas la campagne qui
+change de taille, ce sont les ETATS a l interieur.
+
+## LES ROUGES QUI RESTENT, ET A QUI ILS SONT
+
+Mesure faite deux fois : sur ma tete, et **en worktree sur la base intouchee
+`76b259d1c`** pour savoir ce qui etait deja rouge. Base : **1 seul rouge** sur
+cet ensemble (1587 clauses). Ma tete : 12 rouges sur 1633 clauses.
+
+| Banc / clause | A qui | Pourquoi |
+|---|---|---|
+| `ecran-p5.test.js` ⑤ | **PAS A MOI** — rouge sur la base intouchee, verifie en worktree | cite `App.jsx:5536`, la cloche est a `:5542`. Le fichier est le perimetre de L01/L02 |
+| `kontrollen.test.js` ① | a moi, **NON FAIT** | les fichiers de jour committes ne sont plus ce que le generateur rend. Un seul remede : le plancher ci-dessus |
+| `kontrollen.test.js` ③ | a moi, **NON FAIT** | meme cause (`anschlaegeRepository.erstellen#IDEMPOTENCE` : le jour dit `gruen`, le registre corrige dit `ohne`) |
+| `konversion-1-7.test.js` ⑦ | a moi, **NON FAIT** | 78 gestes des jours committes nomment un controle vert qui ne l est plus. Meme cause |
+| `konversion-8-14.test.js` ② × 7 jours (03 au 09.12) | a moi, **NON FAIT** | meme cause |
+| `banc-spielen.test.js` ② | a moi, **NON FAIT** | les preuves committees (`BEWEIS-BANC-*.jsonl`) portent un verdict mesure sous l ancienne regle. Elles ne se regenerent qu en **JOUANT** le banc, pas par un script |
+
+Les onze derniers ont **une seule cause** et **un seul remede**, et ce remede
+passe par un seuil que je n ai pas le droit de deplacer. Je m arrete donc et je
+l ecris, comme la consigne le demande.
+
+## CE QUE J AI CORRIGE DANS DES BANCS, ET QUI N EST PAS DANS MON PERIMETRE
+
+Signale ici parce que la consigne l exige. Dans chaque cas, c est **ma**
+correction qui avait rendu le banc faux, et le laisser rouge aurait ete pire.
+
+- `src/__tests__/gate-sweep.q-b1.test.js` ⑦ — exigeait « aucun rouge » sur
+  `dokumentAblage`, ce qui etait VRAI sous l ancienne regle. Nomme maintenant son
+  seul rouge : `dokumentAblage.exportieren · DOUBLE CLICK`, verifie dans le code
+  (`if (!dok) return` refuse l inconnu, le CONNU repasse, et un second export
+  redessine le PDF, reecrit `ausgabe` et pose une seconde ligne au journal).
+  **Nomme au lieu de relever le plancher.**
+- `src/__tests__/lauf4/banc-doublon.test.js` ① et
+  `didem-13-buerotag-4h-devient-8h.test.js` ① — exigeaient le vert qui etait leur
+  propre NOEUD. IDEMPOTENCE est maintenant exigee ROUGE (l instrument rejoint la
+  mesure), et le vert DOUBLE CLICK qui reste est **nomme comme faux**, avec sa
+  ligne.
+- `src/__tests__/lauf4/_didem-banc.js` — l en-tete de `registreDitVert` disait
+  « les treize portes y sont declarees VERTES » : ce n est plus vrai, et un
+  commentaire faux dans un banc est un piege.
+- `src/__tests__/lauf4/kontrollen.test.js` ① — exigeait `p in FAKTEN` pour toute
+  porte d ecriture la ou ② bis exige l inverse pour une porte sans garde : **deux
+  clauses du meme banc se contredisaient**, et c est moi qui l avais introduit.
+  Une porte sans garde n a pas de fiche, et c est juste : une fiche part du DROIT
+  qu on va essayer de retirer, et sans garde il n y a aucun droit a essayer.
+- `scripts/v10/lauf4/kontrollen.mjs` — trois fois le meme trou : un controle qui
+  devient vert sans que sa fiche porte le bloc correspondant faisait **tomber**
+  le generateur (`f.doppel`, `f.idempotenz`, puis `f.monat`). On ne fabrique pas
+  l essai qu on n a pas : la porte est NOMMEE dans `bericht.kontrollFaktenFehlen`.
+- `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` et `LIENS-PLAN.json` —
+  regeneres **par leur outil** (`node scripts/v10/lauf4/liens.mjs`, puis
+  `--plan`), `materialRepository.uebersicht` devenant une porte d ecriture. Le
+  registre pose etait perime et `liens.test.js` ⑦ ⑧ rougissaient ; il est vert,
+  11/11. Mesure : 513 → 514 portes, 1669 → 1670 liens, 19652 → 19184 lecteurs
+  (une facade qui relayait des lectures devient un ecrivain, donc les chemins se
+  re-attribuent). **Si un autre lot regenere aussi, la resolution du conflit est
+  « rejouer l outil ».**
+
+## LES PIEGES SIGNALES PAR LES AUTRES LOTS — ce que mon instrument n en voit pas
+
+Trois angles morts, nommes parce qu ils sont **structurels** et qu aucun des
+onze controles ne les atteindra jamais.
+
+1. **LE NOM N EST PAS LA CHOSE.** Mon balayage identifie une porte par son NOM.
+   `schichtLage` existe dans `src/data/schichtTor.js` et L10 en a cree une autre :
+   deux portes homonymes se confondent au registre, et une regression sur l une
+   peut se lire comme un etat de l autre. Aucun de mes controles ne le detecte.
+   Le remede serait d identifier une porte par `fichier#nom`, et il touche tout
+   le registre et tous ses lecteurs — hors de ce lot.
+2. **UNE GARDE INSATISFIABLE EST DU CODE MORT QUI SE LIT COMME UNE GARDE.** L06
+   mesure que `artikelStand` plafonne `imLager` a zero depuis le 02.09 : tout
+   banc qui attend un `imLager` negatif en aval est mort, et il est VERT. Mes
+   controles lisent la PRESENCE d une garde, jamais si sa condition peut etre
+   vraie. C est la meme famille que les verts du second clic, par un troisieme
+   bout.
+3. **UNE FACADE QUI PERD UN ARGUMENT.** L06 signale une facade qui laisse tomber
+   son quatrieme argument. `korpusVon` resout bien la facade vers son
+   implementation — c est ce qui rend ses verts justes — mais il ne compare pas
+   les SIGNATURES : un argument perdu en route est invisible pour lui, et le vert
+   qu il rend sur l implementation couvre la facade a tort.
+
+Et une precision sur un rouge qui n est pas une dette : L10 signale que son
+correctif S130-4 rend `faelleRepository.antworten` ROUGE sur RUCKWEG. **C est un
+rouge ne d une reparation** — il ne doit pas se lire comme une regression. Il est
+d ailleurs aussi dans `KONTROLL_FAKTEN_BEKANNT` (fiche sans bloc `idempotenz`),
+et c est la meme cause : la fiche a ete ecrite quand le controle etait muet.
+
+## DETAILS QUI COUTENT DU TEMPS A QUI NE LES SAIT PAS
+
+- **`FAELLE_KEY` nomme DEUX cles differentes** dans deux modules. Toute
+  derivation de la matrice doit resoudre les constantes **par fichier**, en
+  suivant les imports. `_matrix-aus-dem-code.js` le fait ; une table globale
+  nom → valeur se trompe.
+- **`nacktAlle()` efface les chaines** pour que les regexes ne trebuchent pas sur
+  du texte. Consequence : `z.code` rend `""` la ou une cle litterale est ecrite.
+  Pour LIRE une cle il faut `z.txt`. Coute une heure a qui l ignore.
+- **`hilfsFunktionen` mal-borne une flechette d une ligne** (`const gleich = (x) =>
+  …`) : elle lui prete le corps de sa voisine. `monatsPrueferVon` exige donc un
+  corps a accolades, et c est ce qui fait tomber son releve de 311 noms (dont
+  `a`, `S`, `ws`) a 14.
+- **`vitest.config.js` route le fuseau** : les bancs de dates se jouent en
+  `TZ=Europe/Berlin`. Lance autrement, un banc de mois bascule d un jour.
+- **Les reponses entre sessions ne partent pas de mon conteneur**
+  (`auth: this cloud session cannot message other sessions yet`). Tout ce que la
+  coordination m a demande est dans ce rapport, y compris la reponse a sa
+  derniere question : **ma garde de memoire NE ROUGIT PAS sur les 77 verts
+  perdus**, et pas parce que je l ai fait taire — elle ne compare que sous
+  empreinte identique, et mon empreinte a change (six mots neufs). A sa place
+  j ai ecrit la garde PLUS STRICTE decrite plus haut, et les 77 pertes tiennent
+  entierement dans les deux controles declares (DOUBLE CLICK, IDEMPOTENCE) :
+  **zero perte ailleurs**, mesure faite.
+
+## Les commits
+
+| | |
+|---|---|
+| `b9888d905` | Les droits d ecriture de app_state sont juges par la base, plus seulement par l ecran |
+| `838923c4a` | Les fonctions edge ne rapportent plus un echec comme une reussite |
+| `b0e50dd73` | Le Gate Sweep ne rend plus vert ce qu il n a pas mesure |
+| `3823086b3` | Les escalades de admin-accounts sont fermees, et la lecture de app_state nomme ses cles sensibles |
+| `78a6ebe3b` | Un tableau creux dans le banc S086-3 : le lint de mes fichiers revient a zero |
+| `8ae90d7f8` | Une methode exclue de sa porte est un chemin sans porte : onze cles sortent de la matrice |
+| `ab068ab8d` | Six clauses qui ne pouvaient pas echouer, et trois bancs qui se taisaient sur leur propre saut |
+| `fad5626a2` | Le balayage mesure l ecriture sans garde, et la matrice lui demande au lieu de refaire son travail |
+| `c54eca81b` | Le verrou du mois se lit dans la fonction d appui, et une surveillance qui tombe ne peut plus se taire |
+
+```
+git push -u origin bugs947/l15-gardes-droits
+```
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
