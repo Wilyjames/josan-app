@@ -2436,3 +2436,81 @@ de la quatorzième forme commise par eux : **c'est la seule rétractation de la 
 un geste encore non effectué**, et c'est la seule qui ne coûte rien à personne. La phrase de Wilfrid
 la résume mieux que la mienne : **le remède n'est pas un meilleur numéro, c'est de ne plus en
 écrire.**
+
+---
+
+## ㉟ LA SEIZIÈME FORME EST DANS MA PROPRE PORTE, ET C'EST MOI QUI L'Y AI MISE
+
+La coordination inscrit sous mon nom la seizième forme trouvée par Wilfrid contre son propre
+remède : **un échec qui confond « la chose a disparu » et « la mesure n'a pas eu lieu »** —
+`clocheZeile()` rendant un seul `null` pour deux causes. Elle écrit que c'est ma famille au complet,
+côté instrument : *un instrument qui ne rend pas de reçu rend un verdict qu'on ne peut pas
+vérifier.*
+
+**Avant de l'accepter comme un apport, je l'ai appliquée à mon périmètre. Elle y était, et je l'y
+avais mise ce matin.**
+
+### ㉟.1 Deux causes, une valeur — `src/modules/ln/kanalRepository.js`
+
+```
+:68   if (schon)    return { store, msg: schon,  doppelt: true };   ← MA garde, écrite aujourd'hui
+:88   if (zwilling) return { store, msg: letzte, doppelt: true };   ← l'heuristique du doigt qui glisse
+```
+
+**Les deux causes ne sont pas du même ordre, et c'est tout le problème :**
+
+| | `:68` — la clef du geste | `:88` — le jumeau |
+|---|---|---|
+| nature | **certitude** | **heuristique** |
+| ce qu'elle sait | *ce geste-ci a déjà abouti* (la clef est dans la charge) | *ce message RESSEMBLE au dernier* (même texte, même auteur, < 4 s, mêmes pièces, mêmes destinataires) |
+| refuser est-il juste ? | **toujours** — réémettre à l'identique n'est pas émettre | **pas toujours** — une seconde parole délibérée porte les mêmes cinq marques |
+| ce que l'appelant reçoit | `doppelt: true` | `doppelt: true` |
+
+**Donc aucun appelant ne peut distinguer « ta parole est déjà là, tu as cliqué deux fois » de « on a
+deviné que ta parole était un doublon et on l'a avalée ».** Et le sens de l'emprunt est le pire des
+deux : **la certitude prête son autorité à la devinette.** Un écran qui apprendrait à lire
+`doppelt` traiterait les deux pareil — et `didem-17` exige que **deux gestes délibérés écrivent deux
+fois.**
+
+**C'est moi qui ai collapsé ça** : l'heuristique de `:88` existait, j'ai ajouté `:68` au-dessus, et
+**j'ai réutilisé la forme de retour de l'heuristique pour mon cas certain** parce qu'elle était là.
+Le confort d'une forme existante a effacé la différence entre savoir et supposer.
+
+### ㉟.2 Ce que je ne change pas, et pourquoi ce n'est pas une hésitation
+
+`kanalRepository.js` **et** son appelant `SakraKanal.jsx` sont tous deux dans mon périmètre : la
+distinction serait écrivable ici, sans router quoi que ce soit. **Je ne l'écris pas, et le motif est
+le même que celui du ㉓.5, pas un motif neuf :**
+
+* aujourd'hui **l'écran ne lit pas la réponse du tout** (`await kanal.senden(…)` à `:72` n'est lié à
+  aucune variable — c'est le résidu que j'ai nommé) ; un champ discriminant de plus serait **un
+  reçu que personne ne demande** ;
+* le remède réel est celui que j'ai déjà routé comme **une décision et non un nettoyage** :
+  interroger une fois avec l'ancienne clef avant d'en frapper une neuve, et dire à l'homme laquelle
+  des deux choses s'est produite ;
+* et nous sommes dans le gel : une ligne d'application de plus rouvrirait une surface de fusion que
+  `merge-tree` donne propre.
+
+> **Donc : forme nommée, instance localisée, cause assumée, et pas une ligne écrite.** Ce qui change
+> par rapport à hier n'est pas le code — c'est que **le résidu du ㉓.5 a maintenant son nom de
+> famille**, et que je sais pourquoi il est plus grave que « l'écran jette la réponse » : la réponse
+> qu'il jette **ne pourrait pas répondre à la question**, même lue.
+
+### ㉟.3 Et la forme générale, puisqu'on me l'attribue, vaut mieux dans ce sens-là
+
+Wilfrid l'a trouvée sur un `null`, moi sur un `true`. La version qui couvre les deux :
+
+> **🚨 Une sortie qui vaut pour deux causes d'ordre différent — une certitude et une supposition, un
+> fait et une absence de mesure — n'est pas une imprécision : c'est un transfert d'autorité. La
+> cause forte cautionne la faible, et personne en aval ne peut défaire le mélange.**
+
+Et le test, qui est le mien retourné vers l'instrument : **pour chaque sortie, nommer TOUTES les
+raisons qui peuvent la produire. S'il y en a deux et qu'elles n'ont pas la même force, le reçu
+manque.** C'est le ㉗ (*lire le reçu et pas le verdict*) devenu une obligation du producteur et non
+plus du lecteur : **on ne peut pas lire un reçu qui n'a pas été écrit.**
+
+### ㉟.4 Ce que je ne prétends pas
+
+Je n'ai lu ni sa branche, ni `p5.mjs`, ni `ecran-p5.test.js`. **Le seul cas que j'affirme est le
+mien**, lu dans mon fichier, aux lignes 68 et 88 — et c'est aussi le seul dont je puisse dire qui l'a
+écrit.
