@@ -261,8 +261,16 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑯ LES ÉCRITURES SANS GESTE — l'anniversaire et la projection de semaine", () => {
     // Ouvrir la vue un jour d'anniversaire déposait un message dans sa boîte…
-    expect(APP).toMatch(/useEffect\(\(\)=>\{if\(!bd\|\|!me\|\|nurLesen\)return;/);
-    expect(APP).not.toMatch(/useEffect\(\(\)=>\{if\(!bd\|\|!me\)return;/);
+    // 16.10.2026 · BUGS-947 · L01 — L'ANCRE NOMMAIT LA CONDITION `bd`, et la
+    // reparation du bloc d'anniversaire (S023-4/5/6/7) l'a remplacee par
+    // `bdNeu` : « c'est son anniversaire ET le vœu n'est pas deja dans sa
+    // boite ». LE FAIT GARDE EST LE MEME, ET C'EST LE SEUL QUI COMPTE ICI :
+    // la vue EMPRUNTEE n'ecrit pas a sa place, donc `nurLesen` ferme l'effet.
+    // On le derive sans nommer la condition d'anniversaire.
+    const bday = (APP.match(/^.*useEffect\(\(\)=>\{if\(!bd[A-Za-z]*\|\|!me.*$/m) || [""])[0];
+    expect(bday, "l'effet d'anniversaire a disparu").not.toBe("");
+    expect(bday, "la vue empruntee ecrirait de nouveau a sa place")
+      .toMatch(/\|\|nurLesen\)return;/);
     // …et le seul affichage d'une semaine verte écrivait `state:conf`.
     expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
     // l'assistant de premier démarrage n'est plus consommé à sa place

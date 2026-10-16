@@ -9919,8 +9919,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
           ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>""} onCommit={(v)=>setAddr(bi,v)}/>
         <span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
-        <StabilesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
-          value={b.rechnr||""} onChange={e=>{for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b.days[dd0])&&monatSperrt(dd0))return;mut(w=>{w.blocks[bi].rechnr=e.target.value;});}}/>
+        <GeduldigesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
+          ankerName="kasten-rechnr" value={b.rechnr||""} pruefen={()=>{for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b.days[dd0])&&tagGesperrt(dd0))return monatUrteil(dd0);return"";}} onCommit={(v)=>mut(w=>{w.blocks[bi].rechnr=v;})}/>
         {/* S58 — la même facture déjà posée sur un AUTRE chantier : nommée ici,
             à l'endroit de la saisie, avant que la carte Erlös ne la voie. */}
         {(()=>{const andere=doppeltMitFuer(doppelteRe,b.rechnr,title);

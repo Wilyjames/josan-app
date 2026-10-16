@@ -63,9 +63,31 @@ const korpus = (von, bis) => {
 // désormais « Neuer Mitarbeiter » ET son `logEreignis`. Le corps de `ADD`
 // englobe donc les DEUX, pour lire le même fait qu'avant : « créer un
 // homme trace sa création ».
-const UPD = korpus("const upd=(id,f,v)=>{const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);", "const add=()=>{const m=neuerMitarbeiterMitSpur();");
-const ADD = korpus("const add=()=>{const m=neuerMitarbeiterMitSpur();", "const del=async(i)=>{const m=sd.mitarbeiter[i];");
-const DEL = korpus("const del=async(i)=>{const m=sd.mitarbeiter[i];", "// ---- Gestion des comptes");
+// 16.10.2026 · BUGS-947 · L01 — CES TROIS BORNES ETAIENT DES SIGNATURES
+// RECOPIEES, ET `korpus` REND LA CHAINE VIDE quand il ne trouve pas la
+// sienne. `upd` est devenu `async` (il attend l'ecriture avant d'annoncer
+// son resultat, au lieu de l'annoncer d'avance), donc UPD valait "" et
+// CHACUNE de ses assertions echouait a vide : « expected '' to contain
+// … ». Ce n'etait pas le journal qui avait disparu, c'etait le decoupage.
+// On DERIVE donc les bornes : on cherche chaque geste par son NOM, dans la
+// portee du composant qui les porte, et on tolere `async`. Une signature
+// qui change encore ne fera plus mentir ce banc — et si un nom disparait,
+// le garde-fou ci-dessous le dira franchement au lieu de mesurer du vide.
+const PORTEE = (() => {
+  const i = APP.indexOf("function Stammdaten({data,setStammdaten,");
+  return i < 0 ? "" : APP.slice(i);
+})();
+const nomI = (name) => PORTEE.search(new RegExp("const " + name + "\\s*=\\s*(?:async\\s*)?\\("));
+const korpusVonNamen = (name, bis) => {
+  const i = nomI(name);
+  if (i < 0) return "";
+  const j = typeof bis === "string" && bis.startsWith("//")
+    ? PORTEE.indexOf(bis, i) : nomI(bis);
+  return PORTEE.slice(i, j > i ? j : i + 2000);
+};
+const UPD = korpusVonNamen("upd", "add");
+const ADD = korpusVonNamen("add", "del");
+const DEL = korpusVonNamen("del", "// ---- Gestion des comptes");
 
 describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran", () => {
   it("les trois corps sont trouvés, et ce sont bien eux", () => {
@@ -74,7 +96,18 @@ describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran"
     // `setStammdaten({...sd,mitarbeiter:list})` ; `del` appelle la règle
     // avec l'index retrouvé sur le magasin frais (`frisch,fi,stichtag`),
     // plus `mitarbeiterEntfernen(sd,i)`.
-    expect(UPD, "upd — modifier une fiche").toContain("mitarbeiterSchreiben(frisch=>({...frisch,mitarbeiter:");
+    // 16.10.2026 · BUGS-947 · L01 — cette ancre epinglait le NOM DU PARAMETRE
+    // de l'updateur (`frisch`). Il a ete renomme `fr` parce qu'un ref
+    // `frisch` vit desormais dans le composant hote et que le parametre lui
+    // faisait de l'ombre. Le FAIT garde : `upd` persiste par
+    // `mitarbeiterSchreiben`, et il le fait par une mise a jour
+    // FONCTIONNELLE qui repart de la valeur fraiche — pas par un etalement
+    // de la valeur du rendu. On derive ces deux choses, sans nommer le
+    // parametre : quel que soit son nom, l'updateur etale SON parametre.
+    expect(UPD, "upd — modifier une fiche").toMatch(
+      /mitarbeiterSchreiben\(\s*(?:async\s*)?\(?([A-Za-z_$][\w$]*)\)?\s*=>\s*\(\{\s*\.\.\.\1\s*,\s*mitarbeiter:/);
+    expect(UPD, "upd — l'ecriture n'etale plus la valeur du rendu")
+      .not.toMatch(/mitarbeiterSchreiben\(\{/);
     expect(ADD, "add — créer un homme").toContain("Neuer Mitarbeiter");
     expect(DEL, "del — retirer un homme").toContain("mitarbeiterEntfernen(frisch,fi,stichtag)");
     expect(DEL, "le mot LÖSCHEN est bien demandé").toContain("LÖSCHEN");

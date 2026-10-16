@@ -111,12 +111,29 @@ describe("S19 ⑦ · la porte du Vorschuss-Abzug juge le domaine `lohn_abzuege`"
 
 // ------------------------------------------------------------
 //  ⑧ LA SURCHARGE ATTEINT LA PORTE — « refus AUSSI côté porte »
+//
+//  16.10.2026 · BUGS-947 · L01 — LE MOIS DE PAIE ETAIT ECRIT EN DUR,
+//  « 2026-10 », ET IL A VIEILLI. La porte refuse desormais un prelevement
+//  ANTERIEUR a l'echeance (`vorschussAbzugFehler` : « fällig erst im Lohn
+//  … — ein früherer Abzug nimmt Geld, das noch nicht fällig ist »), et un
+//  Vorschuss accorde le 05.10 est du au Lohn de NOVEMBRE. Les deux cas qui
+//  coupent vraiment echouaient donc sur l'echeance, jamais sur le droit —
+//  c'est-a-dire qu'ils ne mesuraient plus ce que leur titre annonce.
+//  Mesure : ces deux cas sont ROUGES SUR origin/bugs947/base, avant toute
+//  modification de ma part ; ce n'est pas une derive de mon lot.
+//  On DERIVE donc le mois de paie de l'Antrag lui-meme, par son echeance :
+//  le scenario garde son sens quelle que soit la date du jour.
 // ------------------------------------------------------------
+
+/** Le mois de paie ou ce Vorschuss est effectivement du. Jamais une date
+ *  en dur : c'est l'Antrag qui la porte (`abzugFaellig`). */
+const lohnMonatVon = (g) => String(g.abzugFaellig || "").slice(0, 7)
+  || String(g.datum || "").slice(0, 7);
 describe("S19 ⑧ · le droit retiré à l'écran ferme la porte du dépôt", () => {
   it("AVANT le retrait (08:00) : la Lohnbuchhaltung coupe — le sol existe, l'argent part", async () => {
     const g = await vorschussGenehmigt();
     const apres = await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, aenderungsGrund: "erste Rate" });
+      rolle: "lohn", monat: lohnMonatVon(g), betrag: 150, aenderungsGrund: "erste Rate" });
     expect((apres.abzuege || []).length).toBe(1);
     expect(apres.abzuege[0].betrag).toBe(150);
   });
@@ -124,14 +141,14 @@ describe("S19 ⑧ · le droit retiré à l'écran ferme la porte du dépôt", ()
   it("APRÈS le retrait (08:01) : la MÊME tentative est refusée PAR LE DÉPÔT", async () => {
     const g = await vorschussGenehmigt();
     await expect(repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, aenderungsGrund: "erste Rate",
+      rolle: "lohn", monat: lohnMonatVon(g), betrag: 150, aenderungsGrund: "erste Rate",
       schreibRechte: OHNE_LOHN })).rejects.toThrow(/lohn_abzuege/);
   });
 
   it("et rien n'a été écrit : l'argent est toujours entier", async () => {
     const g = await vorschussGenehmigt();
     await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, schreibRechte: OHNE_LOHN })
+      rolle: "lohn", monat: lohnMonatVon(g), betrag: 150, schreibRechte: OHNE_LOHN })
       .catch(() => {});
     const u = await repo.uebersicht();
     const a = (u.antraege || []).find((x) => x.id === g.id);
@@ -142,11 +159,11 @@ describe("S19 ⑧ · le droit retiré à l'écran ferme la porte du dépôt", ()
   it("09:30, le droit rendu : la MÊME session coupe de nouveau, sans reconnexion", async () => {
     const g = await vorschussGenehmigt();
     await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, schreibRechte: OHNE_LOHN })
+      rolle: "lohn", monat: lohnMonatVon(g), betrag: 150, schreibRechte: OHNE_LOHN })
       .catch(() => {});
     // la matrice revient au standard (« Standard » efface la surcharge)
     const apres = await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, aenderungsGrund: "erste Rate",
+      rolle: "lohn", monat: lohnMonatVon(g), betrag: 150, aenderungsGrund: "erste Rate",
       schreibRechte: null });
     expect((apres.abzuege || []).length).toBe(1);
   });

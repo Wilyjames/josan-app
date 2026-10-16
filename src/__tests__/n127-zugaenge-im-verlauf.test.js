@@ -58,9 +58,17 @@ describe("n°127 · les actes sur les comptes passent par le Verlauf", () => {
     // On isole l'APPEL à logEreignis — `temp` vit légitimement deux lignes
     // plus haut, dans `callAdmin({newPassword:temp})`. Ma première version du
     // banc prenait une fenêtre trop large et accusait le voisin.
+    // 16.10.2026 · BUGS-947 · L01 — L'ANCRE CHERCHAIT « await logEreignis({ »,
+    // et le `await` est parti : le journal ne doit JAMAIS retenir le geste
+    // (un magasin indisponible empecherait de rendre un acces a quelqu'un).
+    // L'appel est desormais lance sans attendre, avec son `.catch`. Le FAIT
+    // garde par ce cas — le mot de passe n'entre pas au Verlauf — n'a pas
+    // bouge d'un pouce. On DERIVE donc l'appel par son aktion, qui est son
+    // identite, au lieu de la forme de son appel.
     const b = bloc("resetPw", 1400);
-    const d = b.indexOf("await logEreignis({");
-    const appel = b.slice(d, b.indexOf("});", d) + 3);
+    const d = b.indexOf("logEreignis({");
+    expect(d, "l'appel doit exister").toBeGreaterThan(-1);
+    const appel = b.slice(d, b.indexOf("})", d) + 2);
     expect(appel, "l'appel doit exister").toContain("passwort_zurueckgesetzt");
     expect(appel, "on trace le geste, pas le secret").not.toMatch(/temp/);
   });

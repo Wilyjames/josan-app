@@ -64,18 +64,27 @@ describe("inventarSpeichern — l appel de production porte le role et les droit
 });
 
 describe("les deux relais ne perdent pas l objet", () => {
-  it("hooks.js passe le premier argument tel quel", () => {
-    expect(HOOKS).toMatch(/inventarSpeichern:\s*aktion\(\(a\)\s*=>\s*materialRepository\.inventarSpeichern\(a\)\)/);
+  // 16.10.2026 · BUGS-947 · L01 — JE M'APPLIQUE LA REGLE QUE J'APPLIQUE AUX
+  // VINGT ET UN AUTRES. Ces deux cas epinglaient une SIGNATURE au caractere
+  // pres, et L06 a depuis ouvert ses relais a un second argument : ils
+  // seraient tombes a la fusion alors que mon intention est MIEUX servie
+  // qu'avant (un relais qui transmet aussi le second argument ne peut plus
+  // laisser un appelant silencieusement non garde). Ce que je veux garder
+  // n'est pas la forme du relais, c'est qu'il NE RECONSTRUISE PAS l'objet :
+  // ce qui part de l'ecran arrive au magasin. On le mesure par un motif
+  // tolerant aux parametres qu'un autre lot ajoutera legitimement.
+  it("hooks.js transmet l'objet sans le reconstruire", () => {
+    expect(HOOKS).toMatch(/inventarSpeichern:\s*aktion\(\(a(?:,\s*[^)]*)?\)\s*=>\s*materialRepository\.inventarSpeichern\(a\b/);
   });
 
-  it("repository.js passe le premier argument tel quel", () => {
-    expect(REPO).toMatch(/async inventarSpeichern\(a\)\s*\{\s*return kv\.inventarSpeichern\(a\);/);
+  it("repository.js transmet l'objet sans le reconstruire", () => {
+    expect(REPO).toMatch(/async inventarSpeichern\(a(?:,\s*[^)]*)?\)\s*\{\s*return kv\.inventarSpeichern\(a\b/);
   });
 
   it("le magasin ne range que des champs nommes, donc rolle ne pollue rien", () => {
     // `felder` est une liste blanche : les champs de droit servent a la
     // garde et ne sont PAS ecrits dans l article.
-    const i = REPO.indexOf("async inventarSpeichern(artikel)");
+    const i = REPO.search(/async inventarSpeichern\(artikel[^)]*\)/);
     expect(i).toBeGreaterThan(-1);
     const corps = REPO.slice(i, i + 1200);
     expect(corps).toMatch(/const felder = \{/);
