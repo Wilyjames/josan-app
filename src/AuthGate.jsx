@@ -8,6 +8,19 @@ import { LOGO_GOLD } from "./lib/logo.js";
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
 import { tt, LANGS, setActiveLang } from "./i18n.js";
+
+// ============================================================
+//  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
+//  DU MOT DE PASSE NE VENAIT QUE PARFOIS. Le hash « type=invite » etait lu au
+//  MONTAGE de React, pendant que la librairie d'auth le consomme et l'efface :
+//  selon qui gagnait la course, la personne entrait dans l'app SANS poser de
+//  mot de passe — et au prochain login, « E-Mail und Passwort falsch », car il
+//  n'existe pas. On lit donc le hash AU CHARGEMENT DU MODULE, avant toute
+//  course, et on s'en souvient pour la session entiere de cette page.
+// ============================================================
+const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
+  && ((window.location.hash || "").includes("type=invite")
+    || (window.location.hash || "").includes("type=recovery"));
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
 // S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
@@ -326,7 +339,8 @@ export default function AuthGate() {
   const [welt, setWelt] = useState(null);                // le monde de la session en cours, posé AVEC le profil
   const [recovery, setRecovery] = useState(() => {
     const hash = window.location.hash || "";
-    return hash.includes("type=invite") || hash.includes("type=recovery");
+    return ANKUNFT_MIT_EINLADUNG
+      || hash.includes("type=invite") || hash.includes("type=recovery");
   });                                                     // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");

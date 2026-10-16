@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Aucune heure réelle saisie — il n'y a rien à confirmer.",
     "Dein Leistungsnachweis wurde akzeptiert": "Ton attestation de prestation (LN) a été acceptée",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "téléverse l'attestation de prestation (LN) dans l'app. Merci !",
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Affectation sans date : on ne sait pas si elle existait déjà à la date de référence",
@@ -13708,6 +13709,7 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Rentabilité par chantier · Répartition des coûts (suggestions) · Modèle de coûts · Analyse du déficit",
   },
   "en": {
+    "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "No actual hours recorded — there is nothing to confirm.",
     "Dein Leistungsnachweis wurde akzeptiert": "Your proof-of-work sheet (LN) was accepted",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "please upload the proof-of-work sheet (LN) in the app. Thanks!",
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Assignment without a date: it is not known whether it already existed at the reference date",
@@ -27394,6 +27396,7 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Profitability per construction site · Cost allocation (suggestions) · Cost model · Deficit analysis",
   },
   "tr": {
+    "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Kayıtlı gerçek saat yok — onaylanacak bir şey yok.",
     "Dein Leistungsnachweis wurde akzeptiert": "Hizmet belgen (LN) kabul edildi",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "lütfen hizmet belgesini (LN) uygulamaya yükle. Teşekkürler!",
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Tarihsiz atama: referans tarihinde zaten mevcut olup olmadığı bilinmiyor",
@@ -41080,6 +41083,7 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "İnşaat sahası başına karlılık · Maliyet tahsisi (öneriler) · Maliyet modeli · Açık analizi",
   },
   "pl": {
+    "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Brak zarejestrowanych godzin rzeczywistych — nie ma nic do potwierdzenia.",
     "Dein Leistungsnachweis wurde akzeptiert": "Twoje potwierdzenie pracy (LN) zostało zaakceptowane",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "prześlij proszę potwierdzenie pracy (LN) w aplikacji. Dzięki!",
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Przypisanie bez daty: nie wiadomo, czy istniało już w dniu odniesienia",
@@ -54772,6 +54776,7 @@ export default {
     "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Rentowność na plac budowy · Alokacja kosztów (sugestie) · Model kosztów · Analiza deficytu",
   },
   "ro": {
+    "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Nicio oră efectivă înregistrată — nu este nimic de confirmat.",
     "Dein Leistungsnachweis wurde akzeptiert": "Dovada ta de prestație (LN) a fost acceptată",
     "bitte den Leistungsnachweis in der App hochladen. Danke!": "încarcă te rog dovada de prestație (LN) în aplicație. Mulțumesc!",
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Atribuire fără dată: nu se știe dacă exista deja la data de referință",
