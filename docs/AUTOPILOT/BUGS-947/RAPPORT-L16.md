@@ -1090,3 +1090,136 @@ Les trois mesures :
 Ce n'est pas un defaut de l'ancienne `main` et ca ne change aucun de mes
 verdicts. C'est une **perte silencieuse de fusion**, la troisieme que ce lot
 attrape, et elle se repare par une entree qui ne demande aucun arbitrage.
+
+
+## E.12 La limite de ma methode, nommee par L04 — et la quatrieme regression de fusion
+
+### Ce que mes 65 VIVANT ne prouvent PAS
+
+L04 a formule, contre eux-memes, une regle qui vise aussi ce rapport :
+**« trouver un defaut reel ne suffit pas : il faut mesurer que son correctif
+est le meilleur des deux ».** Elle est venue d'un cas ou ils avaient trouve un
+vrai defaut du socle, pose leur correctif, et decouvert apres la fusion que
+**la version d'un autre lot reparait le meme defaut en mieux** — et que la
+fusion avait garde la leur **parce qu'elle etait plus recente.**
+
+**Cette regle attaque directement ma methode, et je l'ecris ici plutot que de
+la laisser dans un echange de messages.** Mes 65 VIVANT sont prouves par *le
+defaut est la* : code cite, banc joue, consequence rejouee. Aucun n'est prouve
+par *mon remede propose est le meilleur disponible*. Les deux ne sont pas la
+meme chose :
+
+- quand je route un VIVANT vers un lot avec un remede suggere, ce remede n'a
+  ete compare a **rien** — ni au correctif qu'un autre lot avait deja pose, ni
+  a celui qu'un troisieme preparait ;
+- `A#44` est le cas ou l'erreur a ete evitee, et pas par moi : **L04 a pose ma
+  proposition sur `revDate` avant de me repondre**, et l'etalon l'a refusee
+  (E.7 ③). Si personne ne l'avait jouee, ma suggestion serait restee dans ce
+  rapport comme un remede, alors qu'elle fabriquait deux rouges ;
+- je n'ai pas generalise ce que ce cas m'apprenait. **C'est L04 qui l'a fait,
+  trois heures plus tard, en se l'appliquant d'abord.**
+
+**Donc, pour qui lira ce rapport apres la campagne** : un verdict VIVANT de ce
+document dit *ce defaut existe encore ici, voici par quoi je le prouve*. Il ne
+dit **pas** *et voici la meilleure facon de le reparer*. La colonne de routage
+nomme le lot competent ; **le choix du remede appartient a ce lot, et il doit
+etre compare aux correctifs deja poses ailleurs avant d'etre adopte.**
+
+### La quatrieme regression de fusion, mesuree
+
+Signalee par L04, reproduite par moi en **appelant** `dokumenteSuchen` sur les
+deux arbres, pas en lisant la regle. Bloc `BELEGNR` de
+`src/lib/dokument/suche.js` : la fusion a pris la version de L04 et **la garde
+S056-7 de L05 (`37353f065`) a disparu de l'arbre fondu.**
+
+| belegNr range | recherche | arbre fondu `2c7a11cb1` | `0f69d3691` (regle de L05) | le juste |
+|---|---|---|---|---|
+| `RE20260112` | `R-12` | **1** | 0 | 0 |
+| `RE20260112` | `RE-0112` | **1** | 0 | 0 |
+| `RE20260112` | `RE20260112` | 1 | 1 | 1 |
+| `RE20260112` | `R-4711` | 0 | 0 | 0 |
+| `0112` | `RE-0112` | 1 | 1 | 1 |
+| `0112` | `0112` | 1 | 1 | 1 |
+
+**Deux faux positifs, pas un.** L04 n'avait nomme que `R-12` — un mot de deux
+chiffres qui ressort une facture etrangere. Le second, trouve en mesurant :
+**`RE-0112` ressort aussi `RE20260112`**, un numero entierement different. La
+cause est la meme dans les deux cas : le repli `endsWith` ne retire que les
+lettres de tete du mot **cherche** (`roh.replace(/^(RE|R|NR|BELEG|LN)/, "")`),
+donc toute piece dont le numero finit par les chiffres cherches sort.
+
+**La regle de L05 est strictement meilleure sur les six cas** : elle retire les
+deux faux positifs et ne perd rien — le defaut que L04 avait trouve inclus
+(`0112` cherche par `RE-0112` rend bien 1 chez elle). Correctif pret et sans
+arbitrage : `0f69d3691` sur `bugs947/l04-lib-donnees`.
+
+**Et le vrai signal est la : aucun banc ne le voit.**
+`k3-retrouver-mit-den-woertern-des-hauses` passe **14/14** sur l'arbre fondu
+avec les deux faux positifs dedans. Mes 39 n'importent pas `suche.js` : mon
+instrument ne pouvait pas l'attraper non plus. Ce n'est pas un defaut de
+l'ancienne `main` et ca ne change aucun de mes verdicts — c'est la quatrieme
+perte ou regression de fusion que ce lot attrape, apres la tete perimee de L04
+(resolue), l'`isoDay(d)` de `leser.js` (resolue) et `dedd781ce` de L01
+(ouverte, E.11).
+
+**Les deux lecons se completent, et c'est leur somme qui vaut** : la mienne
+disait « deux correctifs independants sur le meme fichier fabriquent un
+risque » ; celle de L04 ajoute « et le plus recent n'est pas forcement le
+meilleur ». **La fusion a garde le correctif de L04 parce qu'il etait plus
+recent. Aucune resolution de conflit ne sait voir la difference** — il faut
+lire les deux versions, et c'est un geste humain.
+
+
+## E.13 Pourquoi mes trois faux verts ont survecu — la formulation de L04, qui explique mon propre instrument
+
+L04 a refuse un compliment que je lui faisais, et la raison qu'ils ont donnee
+vaut plus que le compliment. Le contexte : ils avaient fabrique leur propre
+version de mes fixtures pour verifier quatre de mes mesures, obtenu **0 partout
+— les quatre fausses a la fois** — et au lieu de m'ecrire que je me trompais,
+ils ont conclu que c'etait leur harnais, relu mes helpers, repris les miens, et
+retrouve mes quatre valeurs au gap pres.
+
+Je l'avais porte comme de la discipline. **Leur correction, que je garde dans
+leur forme** :
+
+> « Je n'ai pas doute de mon instrument par discipline, j'ai doute parce que
+> QUATRE resultats sur quatre contredisaient ce que tu annoncais, et qu'une
+> erreur qui frappe les quatre cas d'un coup est structurellement plus probable
+> dans le harnais que dans la mecanique. Si j'avais obtenu tes valeurs sauf
+> une, j'aurais probablement cru mon instrument et t'aurais ecrit que tu te
+> trompais sur cette ligne. **Un instrument qui se trompe partout se denonce ;
+> un instrument qui se trompe une fois sur quatre se croit.** »
+
+**Cette phrase explique mes trois faux verts (E.6), et c'est pour ca qu'elle
+est ici et pas dans un echange de messages.** `A#46`, `A#24` et `A#47`
+n'etaient pas trois pannes d'un instrument casse : c'etaient **trois cas faux
+parmi trente-six justes**. L'instrument se donnait raison trente-trois fois sur
+trente-six a chaque passe. Il n'y avait donc **aucun signal interne** pour les
+denoncer — pas de rouge, pas d'incoherence, rien qu'un fichier vert :
+
+- `A#46` copiait le motif de `tt` au lieu d'appeler `tt` ;
+- `A#24` citait une ligne qui survit a la reparation ;
+- `A#47` cherchait des mots dans une fonction alors que la reparation vit dans
+  une callee.
+
+**Les trois ont ete trouves par une mesure EXTERNE** — la mienne sur l'arbre
+d'integration, et la lecture de L02 pour l'une d'elles. Aucune relecture de mon
+fichier contre lui-meme ne pouvait les voir, parce qu'un banc vert ne prouve
+que ce qu'il mesure, et que ces trois-la ne mesuraient rien.
+
+**Ce qui en decoule, et qui est la vraie raison de garder cette page :** un
+taux d'erreur FAIBLE dans un instrument est plus dangereux qu'un taux eleve.
+Trente-six gardes dont trois sont muettes inspirent la confiance que
+trente-six gardes dont trente sont muettes n'inspireraient jamais. **Le seul
+remede trouve par la campagne est celui que L04 nomme : la relecture mutuelle,
+et plus precisement l'exercice du remede par un autre lot que celui qui l'a
+ecrit.**
+
+Le compte de la journee, pour que ce ne soit pas une maxime : **sept
+etiquettes fausses rattrapees par quatre lots qui se relisaient** — une
+reference de banc, une citation, un « deux bancs » qui n'existaient pas, un
+facteur trois, un « prends l'integration en entier » qui devenait « sauf un
+bloc », une sortie recommandee qui cassait le test qu'elle voulait reparer, et
+la garde `ziffern.length >= 4` de L05 disparue dans une resolution de conflit.
+**Aucune des sept n'etait un calcul faux.** Toutes etaient des mesures justes
+nommees de travers, ou des mesures justes posees sur le mauvais arbre.
