@@ -664,5 +664,15 @@ export function abwesenheitDatumFehler(neu) {
     if (roh == null || String(roh).trim() === "") continue;
     if (!istTagesDatum(roh)) return { feld, wert: String(roh) };
   }
+  // 16.10.2026 · BUGS-947 S089-8 — UNE PERIODE A L'ENVERS N'EST PAS UNE
+  // PERIODE. La garde ne jugeait que la FORME des deux jours ; « von le 20,
+  // bis le 10 » passait donc, et le test de chevauchement
+  // (`bis < aVon || von > aBis`) ne touche alors plus rien : la maison
+  // ecrivait un conge que rien ne decompte et qu'aucun conflit ne voit.
+  // Les autres modules (ln, unterkunft) refusaient deja `bis < von` ; les
+  // chemins des absences etaient les seuls sans ce verrou.
+  if (neu.von && neu.bis && tag(neu.bis) < tag(neu.von)) {
+    return { feld: "bis", wert: String(neu.bis) };
+  }
   return null;
 }
