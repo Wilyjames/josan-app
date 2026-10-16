@@ -329,6 +329,7 @@ function monatDerAnfrage(a) {
   return monatAus(a && a.schichtInfo && a.schichtInfo.datum) || monatAus(a && a.createdAt);
 }
 
+
 /** Le verrou du mois clos — il REFUSE, et il dit lequel.
  *
  *  05.09.2026 · S52 — ET IL DIT AUSSI PAR OÙ PASSER. Le scénario joue le
@@ -581,18 +582,54 @@ const kv = {
     // jamais trancher — une lettre morte, née close. Même lecture du mois que
     // les portes de retour (`monatDerAnfrage`), et le doute ne refuse jamais :
     // une Besonderheit sans Schicht passe.
-    await monatsTor(monatDerAnfrage(anfrage));
+    // ------------------------------------------------------------
+    //  16.10.2026, TROISIEME TOUR — LE VERROU JUGE LE MOIS QUE LA MAISON VA
+    //  ECRIRE, PAS CELUI QUE L APPELANT ANNONCE.
+    //
+    //  Histoire de cette ligne, parce qu elle vaut d etre lue en entier. Le
+    //  releve S152-8 demandait que la maison pose l identite, pas le client :
+    //  une demande pouvait naitre deja « angenommen », avec un `id` choisi et
+    //  un `createdAt` RECULE. Je l ai fait. Le lot L13 a alors mesure a la
+    //  fusion un banc rouge (`k345`), et nous avons tourne tous les deux
+    //  autour du meme constat sans le nommer : le verrou lisait le `createdAt`
+    //  DE L APPELANT, et la maison en ecrivait un AUTRE. La porte jugeait donc
+    //  un mois pendant que la piece tombait dans un second.
+    //
+    //  J ai d abord cru qu il fallait garder le `createdAt` de l appelant pour
+    //  les reconcilier. C etait rendre a l appelant exactement le pouvoir que
+    //  le releve voulait lui retirer : choisir le mois dont la cloture protege
+    //  sa demande. L13 a eu raison de retirer ce conseil, et moi tort de le
+    //  suivre. **Le desaccord se repare par l autre bout** : la maison garde la
+    //  main sur l instant, et c est le VERROU qui vient lire le mois qu elle va
+    //  ecrire. Les deux parlent alors du meme mois, toujours, sans qu un seul
+    //  gramme de pouvoir passe a l appelant.
+    //
+    //  ET CELA FERME UN TROU QUE PERSONNE N AVAIT NOMME. Une demande sans
+    //  Schicht et sans date annoncee — une Besonderheit, le cas meme que
+    //  `monatDerAnfrage` est ecrit pour servir — donnait `monatAus(undefined)`,
+    //  c est-a-dire la chaine vide, et `monatsTor("")` ressort AUSSITOT (« date
+    //  inconnue : pas un interdit »). Le verrou ne regardait donc RIEN. On
+    //  pouvait deposer une Besonderheit dans un mois deja arrete, et c est
+    //  precisement le geste que ce verrou existe pour refuser. Il lit
+    //  maintenant l horloge de la maison, qui n est jamais inconnue.
+    //
+    //  Le mois de la SCHICHT garde la priorite quand il y en a une : c est la
+    //  fiche d Abbildung de `annehmen`, mot pour mot — « le mois de paie DE LA
+    //  SCHICHT ne doit pas etre clos ».
+    // ------------------------------------------------------------
+    const jetzt = new Date().toISOString();
+    await monatsTor(monatDerAnfrage({ ...anfrage, createdAt: jetzt }));
     // BUGS-947 S152-8 — LA MAISON POSE L IDENTITE, PAS LE CLIENT. `...anfrage`
     // venait APRES `id`, `status` et `createdAt` : tout ce que l ecran — ou un
     // appel direct — envoyait sous ces trois noms les ECRASAIT. Une demande
-    // pouvait donc naitre deja « angenommen », avec un `id` choisi, et un
-    // `createdAt` recule ; or `createdAt` est precisement ce qui designe le
-    // mois d une demande sans Schicht (`monatDerAnfrage`), c est-a-dire le mois
-    // dont la cloture la protege. Les trois passent maintenant APRES l etalement.
+    // pouvait donc naitre deja « angenommen », avec un `id` choisi. `id` et
+    // `status` passent donc APRES l etalement, et la maison seule les pose.
+    // `createdAt` aussi : il reprend l instant que le verrou vient de juger
+    // (voir le long motif du troisieme tour, a la ligne du verrou).
     const neu = {
       ...anfrage,
       id: uid(), status: "eingereicht",
-      createdAt: new Date().toISOString(),
+      createdAt: jetzt,   // le MEME instant que le verrou vient de juger
       betragVorschlag: anfrage.betragVorschlag == null ? null : rund2(anfrage.betragVorschlag),
       betragFreigegeben: null,
     };

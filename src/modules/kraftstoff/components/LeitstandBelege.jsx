@@ -399,7 +399,29 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
   // a la fois par compte — le magasin lit puis ecrit le KV sans verrou, donc
   // deux clics au meme instant passaient tous les deux.
   const darfRevidieren = darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null);
-  const [lohnBusy, setLohnBusy] = useState(null);
+  // ------------------------------------------------------------
+  //  BUGS-947 S147-3, SECOND TOUR (16.10.2026) — MEME LECON QUE CELLE DU LOT
+  //  L02, APPLIQUEE A MON PROPRE VERROU : un oubli d etat qui detruit ce qu un
+  //  autre ecrivain vient de poser.
+  //
+  //  `lohnBusy` est UN etat, compare par `maId` (`lohnBusy === s.maId`). Deux
+  //  lignes de solde different sont deux boutons : toucher la seconde ecrasait
+  //  le `maId` de la premiere — donc le controle de la premiere SE REARMAIT
+  //  alors que sa demande courait encore — et la premiere qui finissait posait
+  //  `null`, liberant les deux. Un verrou qui se perd au second clic n est pas
+  //  un verrou.
+  //
+  //  Un ENSEMBLE, donc : chaque ligne tient sa propre serrure, et chaque
+  //  main ne rend QUE la sienne. Et la liberation passe dans un `finally` :
+  //  un `toast` qui jetterait laissait le controle grise pour toujours.
+  // ------------------------------------------------------------
+  const [lohnBusy, setLohnBusy] = useState(() => new Set());
+  const lohnLaeuft = (maId) => lohnBusy.has(maId);
+  const lohnNimm = (maId) => setLohnBusy((b) => new Set(b).add(maId));
+  const lohnGib = (maId) => setLohnBusy((b) => {
+    if (!b.has(maId)) return b;
+    const n = new Set(b); n.delete(maId); return n;
+  });
   // n248 : le Verlauf de la perte se lit par transaction — c'est la que la
   // carte le montre.
   const verlustVon = new Map((lt.belegverluste || []).map((v) => [v.transaktionId, v]));
@@ -529,17 +551,18 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
           </button>
           <label className={"kf-frei-tgl no-print" + (s.aufrechnung ? " on" : "")}>
             <input type="checkbox" checked={s.aufrechnung}
-              disabled={!darfRevidieren || lohnBusy === s.maId}
+              disabled={!darfRevidieren || lohnLaeuft(s.maId)}
               onChange={async (e) => {
                 const an = e.target.checked;
-                setLohnBusy(s.maId);
+                if (lohnLaeuft(s.maId)) return;
+                lohnNimm(s.maId);
                 try {
                   await lt.aufrechnungFreischalten({ maId: s.maId, an });
                   toast && toast(an
                     ? `✓ ${tt("Aufrechnung freigeschaltet")} — ${s.name}`
                     : `${tt("Aufrechnung gestoppt")} — ${s.name}`);
                 } catch (err) { toast && toast(err.message, "err"); }
-                setLohnBusy(null);
+                finally { lohnGib(s.maId); }
               }} />
             {tt("Aufrechnung")}
           </label>
@@ -557,14 +580,15 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
               // le KV sans verrou : deux clics au meme instant passaient tous
               // les deux. Le droit se juge comme ailleurs sur cet ecran, et le
               // bouton se tait pendant que la demande court.
-              : <button className="btn-ghost sm" disabled={!darfRevidieren || lohnBusy === s.maId}
+              : <button className="btn-ghost sm" disabled={!darfRevidieren || lohnLaeuft(s.maId)}
                   onClick={async () => {
-                    setLohnBusy(s.maId);
+                    if (lohnLaeuft(s.maId)) return;
+                    lohnNimm(s.maId);
                     try {
                       const r = await lt.lohnabzugVorschlagen({ maId: s.maId, maName: s.name, bearbeiter: wer });
                       toast && toast(`✓ ${tt("An die Lohnbuchhaltung gemeldet")} — ${euro(r.betrag)}`);
                     } catch (err) { toast && toast(err.message, "err"); }
-                    setLohnBusy(null);
+                    finally { lohnGib(s.maId); }
                   }}>💶 {tt("Vom Lohn abziehen")}</button>;
           })()}
           {verlaufVon === s.maId && <div className="kf-saldozeile-verlauf">

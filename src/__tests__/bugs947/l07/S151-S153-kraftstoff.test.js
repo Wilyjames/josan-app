@@ -29,6 +29,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { ocrBetragAusText, ocrFelderAusText, echterVerbrauch } from "../../../modules/kraftstoff/logic.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 const ZU = "2026-04";
 const OFFEN = "2026-05";
@@ -136,14 +137,76 @@ describe("S152-8 — la maison pose l identite, pas le client", () => {
     expect(a.betragFreigegeben).toBe(null);
   });
 
-  it("et `createdAt` est celui de la maison — c est lui qui designe le mois", async () => {
+  // ------------------------------------------------------------
+  //  16.10.2026, TROISIEME TOUR — ET CETTE FOIS C EST MA CLAUSE DU SECOND TOUR
+  //  QUI AVAIT TORT, PAS CELLE DU PREMIER.
+  //
+  //  Au second tour j avais fait garder a la demande le `createdAt` de
+  //  l appelant, pour reconcilier le verrou et la piece. Le lot L13 a retire le
+  //  conseil qui m y avait pousse, et il a eu raison : c etait rendre a
+  //  l appelant exactement le pouvoir que le releve S152-8 voulait lui retirer
+  //  — choisir le mois dont la cloture protege sa demande.
+  //
+  //  Le desaccord se repare par l AUTRE bout : la maison garde la main sur
+  //  l instant, et c est le VERROU qui lit le mois qu elle va ecrire. La clause
+  //  demande donc l invariant, qui est plus fort que les deux versions d avant :
+  //  LE MOIS QUE LE VERROU JUGE EST TOUJOURS CELUI OU LA PIECE TOMBE.
+  // ------------------------------------------------------------
+  it("`createdAt` est celui de la MAISON : ce que l appelant annonce est ignore", async () => {
     const a = await kraftstoffRepository.einreichen({
       maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
       createdAt: "2020-01-01T00:00:00.000Z",
     });
-    expect(a.createdAt).not.toBe("2020-01-01T00:00:00.000Z");
-    expect(String(a.createdAt).slice(0, 2), "une date d aujourd hui").toBe("20");
+    expect(a.createdAt, "l instant annonce ne passe pas").not.toBe("2020-01-01T00:00:00.000Z");
     expect(new Date(a.createdAt).getFullYear()).toBeGreaterThan(2020);
+    // Et une valeur illisible ne se stocke pas davantage : sur la base,
+    // `createdAt: "bloed"` finissait tel quel dans la piece.
+    const b = await kraftstoffRepository.einreichen({
+      maId: "ma-b", name: "Bea", zielAdresse: "Ziel", betragVorschlag: 40,
+      createdAt: "bloed",
+    });
+    expect(b.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+  });
+
+  it("le mois de la SCHICHT garde la priorite, et un mois clos REFUSE", async () => {
+    await schliesse(ZU);
+    await expect(kraftstoffRepository.einreichen({
+      maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
+      schichtInfo: { datum: `${ZU}-15`, baustelle: "Halle" },
+    })).rejects.toThrow(/geschlossen|abgeschlossen/);
+  });
+
+  it("une date reculee par l appelant ne fait PLUS tomber la piece dans ce mois", async () => {
+    await schliesse(ZU);
+    // Le verrou ne juge plus ce `createdAt` — donc il ne refuse pas — mais la
+    // piece ne tombe pas non plus dans le mois clos : elle nait a l heure de la
+    // maison. Les deux parlent du meme mois, et ce mois n est pas ferme.
+    const a = await kraftstoffRepository.einreichen({
+      maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
+      createdAt: `${ZU}-15T10:00:00.000Z`,
+    });
+    expect(String(a.createdAt).slice(0, 7), "la piece n est pas dans le mois clos").not.toBe(ZU);
+    expect(String(a.createdAt).slice(0, 7)).toBe(berlinTag(new Date()).slice(0, 7));
+  });
+
+  // ------------------------------------------------------------
+  //  ET LE TROU QUE PERSONNE N AVAIT NOMME, ferme par la meme ligne.
+  //
+  //  Une Besonderheit — demande SANS Schicht, le cas meme que
+  //  `monatDerAnfrage` est ecrit pour servir — n annonce aucune date. Le verrou
+  //  recevait donc `monatAus(undefined)`, c est-a-dire la chaine vide, et
+  //  `monatsTor("")` ressort AUSSITOT (« date inconnue : pas un interdit »). Il
+  //  ne regardait RIEN. On pouvait deposer une Besonderheit dans un mois deja
+  //  arrete — le geste meme que ce verrou existe pour refuser.
+  // ------------------------------------------------------------
+  it("une Besonderheit ne se depose plus dans le mois courant S IL EST CLOS", async () => {
+    const monatJetzt = berlinTag(new Date()).slice(0, 7);
+    await schliesse(monatJetzt);
+    await expect(kraftstoffRepository.einreichen({
+      maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
+      besonderheit: true, besonderheitGrund: "Sonderfahrt",
+    }), "le verrou lit l horloge de la maison, qui n est jamais inconnue")
+      .rejects.toThrow(/geschlossen|abgeschlossen/);
   });
 });
 
