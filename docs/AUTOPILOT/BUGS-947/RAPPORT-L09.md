@@ -3114,3 +3114,36 @@ eslint sur les deux fichiers (exit capturé hors tube)   0, sortie vide
 **Pas la suite complète**, conformément à la consigne. Et une hygiène que je note parce qu'elle m'a
 déjà coûté au **§㉕** : les deux fichiers ont été indexés **par leur nom**, jamais par `git add -A`
 — `git status --porcelain` relu avant le commit ne montrait que ces deux-là.
+
+### ㊶.8 L'état de la remise, mesuré contre la tête qui existe MAINTENANT
+
+La coordination a signalé à la fenêtre que mon code est dehors. Je l'ai vérifié moi-même, et avec
+l'instrument qui répond à la question posée :
+
+```
+git merge-base --is-ancestor HEAD origin/bugs947/integration  →  NON
+git merge-base --is-ancestor HEAD origin/v2-socle             →  NON
+```
+
+**Ce qui est dehors : DEUX commits de code** (`c8d438a23` l'étape ③, `81030f7e3` les deux lectures
+d'horloge), **6 fichiers, 428 insertions, 34 retraits**. La coordination en annonçait trois : le
+troisième (`9d4519a88`) est ma **fusion** de la tête d'intégration, qui n'apporte aucune ligne de
+moi. Les quatre autres commits hors d'elle ne touchent que ce rapport.
+
+**Et la tête d'intégration a BOUGÉ depuis ma fusion** — `2bb2ced2b` → `d0499fd86`. Le « fusion
+propre » qu'on m'a rapporté portait donc sur une tête qui n'existe plus. Re-mesuré contre celle
+d'aujourd'hui, et pas par un `diff` — un `diff` dit ce qui diffère d'un point, **jamais ce qui
+sortira** de la fusion (c'est le §㉓) :
+
+```
+git merge-tree --write-tree origin/bugs947/integration HEAD
+    → code 0 · 0 CONFLICT · arbre c398d4a27
+
+puis, pour chacun de mes six fichiers :
+git rev-parse c398d4a27:<fichier>  ==  git rev-parse HEAD:<fichier>
+    → IDENTIQUE pour les six
+```
+
+Donc la fusion ne défait rien de ce que j'ai écrit, y compris le `repository.js` de l'étape ③ que la
+tête a touché de son côté. **Rien à faire ici : la fusion est le geste de la fenêtre, pas le mien
+— on ne fusionne pas dans `v2-socle` depuis un lot.**
