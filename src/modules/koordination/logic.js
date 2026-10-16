@@ -299,10 +299,24 @@ export function todosFiltern(todos, { rolle, status, quelle, prioritaet, person,
     // (« entre 00:00 et 02:00 UTC est encore la veille »), et le calendrier
     // (`todo/logic.js#deadlineTag`) lit déjà le jour LOCAL. Une seule
     // autorité du jour : isoTag, la même que meinArbeitstag.
-    (!fristVon || (t.deadline && isoTag(new Date(t.deadline)) >= fristVon)) &&
-    (!fristBis || (t.deadline && isoTag(new Date(t.deadline)) <= fristBis)) &&
-    (!vonDatum || String(t.createdAt || "").slice(0, 10) >= vonDatum) &&
-    (!bisDatum || String(t.createdAt || "").slice(0, 10) <= bisDatum));
+    // BUGS-947 S143-5 — LE FILTRE ET LA LISTE PARLAIENT DE DEUX DATES. Ces
+    // deux lignes lisaient `t.deadline`, la date du DEMANDEUR, quand le tri
+    // (`todosSortiert`), le retard (`istUeberfaellig`), la journee de travail
+    // et le calendrier lisent tous la Frist OPPOSABLE (decision 22 :
+    // l'organisationDeadline ACCEPTEE gagne). Filtrer « echeance du 21 au 21 »
+    // ne rendait donc pas la tache engagee au 21 — elle etait rangee au 21
+    // partout ailleurs. Une seule autorite de la Frist, comme pour le jour.
+    (!fristVon || (massgeblicheFrist(t) && isoTag(new Date(massgeblicheFrist(t))) >= fristVon)) &&
+    (!fristBis || (massgeblicheFrist(t) && isoTag(new Date(massgeblicheFrist(t))) <= fristBis)) &&
+    // BUGS-947 S143-6 — `createdAt` EST UN INSTANT UTC, PAS UN JOUR. Le
+    // trancher rend le jour UTC : une tache creee a 00:01 heure de Berlin le
+    // 05.10 porte « 2026-10-04T22:01:00.000Z » et se rangeait au 04.10. Le
+    // filtre de date de creation etait donc faux de un jour pour tout ce qui
+    // est saisi entre minuit et 02:00 — l'heure ou l'on finit une journee de
+    // chantier. `isoTag` est l'autorite du jour que ce fichier s'est donnee
+    // (voir le commentaire ci-dessus), et c'est celle de `meinArbeitstag`.
+    (!vonDatum || (t.createdAt && isoTag(new Date(t.createdAt)) >= vonDatum)) &&
+    (!bisDatum || (t.createdAt && isoTag(new Date(t.createdAt)) <= bisDatum)));
 }
 
 /** Regroupement par Abteilung (rôle) — pour la vue « alle Aufgaben ». */
