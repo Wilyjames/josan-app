@@ -592,7 +592,53 @@ coordination (a l'index 0, `slice(0)` rend la chaine entiere, donc faux ROUGE
 de conclure, et l'a declaree), et **E** est mon piege du matin, ici mesure comme
 un etat a part entiere.
 
-**UN SEUL POINT RESTE A AMELIORER, et il est dans LA MIENNE.** En **B**, elle
+**MA TABLE ETAIT INCOMPLETE, ET C'EST L01 QUI L'A VU : elle ne modelisait pas
+le COMPTE.** Le cas ⑧ fait deux choses — il **compte** les sorties
+(`matchAll`, « il doit y en avoir deux ») puis il **boucle** sur chacune. Ma
+table ne jouait que la boucle. Or je posais `ohneKommentare` sur
+l'**intervalle** seulement, tandis que le **compte** balaie le texte brut :
+**mon propre piege du matin survivait donc dans ma propre correction**, mais par
+le compte au lieu de l'intervalle. Le cas ⑧ entier, joue sur les deux
+placements du blanchiment :
+
+| Etat | blanchi sur l'INTERVALLE | blanchi AVANT LE COMPTE | attendu |
+|---|---|---|---|
+| **A** intact, les deux sorties armees | vert | vert | vert |
+| **B** l'armement de la 2e retire | ROUGE (pas son propre armement) | ROUGE (idem) | ROUGE |
+| **C** aucun armement nulle part | ROUGE (jamais arme) | ROUGE (jamais arme) | ROUGE |
+| **D** la marque a l'index 0 | vert | vert | vert |
+| **F** un COMMENTAIRE cite l'appel | **ROUGE (compte=3) — FAUX** | **vert** | vert |
+
+**Le blanchiment doit donc PRECEDER le `matchAll`, pas seulement l'intervalle.**
+L01 a raison, et il l'a trouve par extension de mon propre `ohneKommentare` —
+« sans son `ohneKommentare` je n'aurais pas regarde la ». **C'est la lecon dans
+sa forme la plus nette : j'avais nomme le piege, pose le remede au bon endroit
+pour une moitie du cas, et oublie l'autre moitie — celle que j'avais moi-meme
+declenchee le matin.**
+
+**LA FORME DE REFERENCE, donc — la mienne, plus le blanchiment deplace, moins
+une clause de trop** (L01 a retire son `\breturn\b` : zero occurrence
+aujourd'hui, mais « un garde ne doit interdire que ce qui casse le fait ») :
+
+```js
+const texte = ohneKommentare(GATE);                  //  AVANT de compter
+const sorties = [...texte.matchAll(/supabase\.auth\.signOut\(/g)];
+expect(sorties.length, "un nouveau signOut() est apparu : l'armer aussi").toBe(2);
+const MARQUE = "abmeldungGewollt.current = true;";
+for (const m of sorties) {
+  const avant = texte.slice(0, m.index);
+  const k = avant.lastIndexOf(MARQUE);
+  expect(k, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThanOrEqual(0);
+  expect(avant.slice(k + MARQUE.length), "cette sortie n'a pas d'armement qui lui soit propre — celui qu'on trouve est d'un depart precedent")
+    .not.toMatch(/supabase\.auth\.signOut\(/);
+}
+```
+
+**Cinq etats sur cinq.** Plus de fenetre en caracteres, plus de faux vert a
+l'absence, plus de faux rouge a l'index 0, plus de faux rouge sur un
+commentaire.
+
+**UN POINT RESTAIT A AMELIORER, et il etait dans LA MIENNE.** En **B**, elle
 rougit — ce qui est juste — mais **par la mauvaise clause** : `lastIndexOf`
 remonte jusqu'a l'armement de la sortie *precedente*, l'intervalle contient donc
 l'autre `signOut(`, et le message parle d'« un autre depart ». La cause vraie
