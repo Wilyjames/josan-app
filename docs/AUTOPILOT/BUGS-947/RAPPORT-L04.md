@@ -2,14 +2,17 @@
 
 Branche : `bugs947/l04-lib-donnees`, depuis `origin/bugs947/base` (arbre du commit `76b259d1c`).
 Perimetre tenu : les `src/lib/*.js` A LA RACINE, moins ceux de L03, moins `torwache.js` (L15).
-Aucun sous-dossier de `src/lib/` n'a ete modifie (L05, L14). Aucun deploiement, aucun
+**ETENDU le 16.10.2026 par Wilfrid** (« adopte berlinInstant dans les trois modules, je
+t'etends le perimetre ») a trois modules et a eux seuls : `src/modules/material/logic.js`,
+`src/lib/dokument/leser.js` + `suche.js`, `src/lib/smart/dossierBestand.js`. Aucun AUTRE
+sous-dossier de `src/lib/` n'a ete modifie (L05, L14). Aucun deploiement, aucun
 `push --force`, aucune fusion dans `v2-socle`, aucune PR, aucun plafond de banc releve.
 
 ## Pour la coordination — a lire avant la fusion
 
 Le canal de message entre sessions m'est refuse depuis ce conteneur (« this cloud session
 cannot message other sessions yet ») : tout ce que j'aurais repondu est donc ICI, et pas
-dans un message. Trois points ne peuvent pas attendre la lecture du tableau :
+dans un message. Quatre points ne peuvent pas attendre la lecture du tableau :
 
 1. **La famille des fuseaux s'est separee en deux : `isoWeek` etait reparable, `isoDay` ne
    l'est pas.** `isoWeek` (route par L05) est CORRIGEE — elle ne formate rien, elle repond a
@@ -26,6 +29,15 @@ dans un message. Trois points ne peuvent pas attendre la lecture du tableau :
    elles ont raison), trois sont a retourner.
 3. **Le defaut 5 de L16 n'etait pas « une ligne chez L04 »** : la ligne proposee aurait ete un
    no-op silencieux. Le motif, et le banc qui le montre, au paragraphe « Routes par le lot L16 ».
+4. **Le perimetre etendu a rendu quatre defauts de plus, dont le piege de l'alternance VIVANT**
+   dans `dokument/suche.js` — « RE-0112 » se normalisait en « R-E-0112 », et la recherche de
+   factures manquait son prefixe le plus courant. Tout est a la section « Perimetre etendu ».
+   **Et deux choses y sont separees expres : l'adoption de `berlinInstant` ne repare rien par
+   elle-meme** (c'est une substitution a comportement identique, et le retrait de l'emprunt de
+   MIDI est une simplification — l'emprunt marchait, mesure sous trois fuseaux). Les bancs
+   concernes se declarent « GARDE » dans leur propre titre plutot que de se faire passer pour
+   des preuves de defaut. **Il reste UNE ligne a poser hors de mes trois modules, et c'est la
+   plus utile du depot : `DossierSchirm.jsx` l.146 (« A ROUTER » n°14).**
 
 ## Le compte
 
@@ -40,12 +52,19 @@ dans un message. Trois points ne peuvent pas attendre la lecture du tableau :
 | Routes par L06 (`isoDay`) | 0 | 1 | 0 |
 | Routes par L10 (`S128-6`) | 1 | 0 | 0 |
 | Routes par L05 (`isoWeek`, `berlinInstant`) | 2 | 0 | 0 |
-| **Total** | **82** | **12** | **0** |
+| Perimetre etendu — l'adoption, et ce qu'elle a mis au jour | 4 | 0 | 0 |
+| **Total** | **86** | **12** | **0** |
 
-`berlinInstant` est compte comme corrige parce que l'export manquant est pose, avec son banc.
-Il faut le dire net : **il n'a encore aucun appelant dans l'application.** Les trois modules
-qui se sont fabrique la meme porte appartiennent a L05 et L06, et l'adoption est routee
-(« A ROUTER » n°11). Une fondation posee n'est pas une fondation habitee.
+`berlinInstant` est maintenant **ADOPTE** : `src/modules/material/logic.js` l'importe au lieu
+de le reecrire, et ses trois lecteurs prives ont ete supprimes. La fondation est habitee.
+
+Les **4 de la ligne « perimetre etendu »** ne sont pas l'adoption elle-meme — l'adoption de
+`material/logic.js` est une substitution a comportement identique, et le retrait de l'emprunt
+de MIDI dans `dokument/leser.js` et `suche.js` est une SIMPLIFICATION, pas une reparation :
+l'emprunt marchait, je l'ai mesure vert sous Berlin comme sous Los Angeles sur le code
+d'avant, et les bancs correspondants le declarent « GARDE » au lieu de se faire passer pour
+des preuves de defaut. Les 4 sont les defauts que l'adoption a MIS AU JOUR, chacun avec son
+banc rouge sur le code d'avant ; ils sont detailles a la section « Perimetre etendu ».
 
 Chaque refus porte son motif ci-dessous, et chaque motif se montre : le code cite, ou un banc.
 
@@ -63,6 +82,7 @@ Chaque refus porte son motif ci-dessous, et chaque motif se montre : le code cit
 | `1c8fad8a2`, `eac21f499` | ce rapport, et son en-tete pour la coordination |
 | `9e3ac31a3` | `isoWeek` compte la semaine a Berlin (route par L05) |
 | `da7789ba8` | `berlinTeile` / `berlinInstant` : la fondation de l'heure murale (routee par L05) |
+| `6c3238317` | l'adoption dans les trois modules, `isoJahr`, et les quatre defauts trouves en chemin |
 
 ## Les bancs
 
@@ -80,12 +100,12 @@ pas etre prise dans le processus du banc. Ces bancs n'epinglent aucune phrase du
 appellent la fonction et lisent ce qu'elle rend.
 
 Lances sous `TZ=Europe/Berlin` :
-`npx vitest run src/__tests__/bugs947/l04 --maxWorkers=1` → **40 fichiers, 190 essais, vert.**
-`npx vitest run src/lib/__tests__ src/modules/material/__tests__ --maxWorkers=1` →
-**340 fichiers, 4851 essais, 1 rouge** : la ligne nommee au paragraphe « A router » n°1, et
-elle seule. (`material/__tests__` est joint parce que `berlinInstant` reprend la technique de
-son implementation privee ; il est vert, et mon banc ③ mesure l'egalite des deux.)
-Les deux bancs de fuseau sont aussi verts sous `TZ=UTC` et `TZ=America/Los_Angeles`.
+`npx vitest run src/__tests__/bugs947/l04 --maxWorkers=1` → **43 fichiers, 210 essais, vert.**
+`npx vitest run src/lib/__tests__ src/lib/dokument src/lib/smart src/modules/smart
+src/modules/material --maxWorkers=1` → **391 fichiers, 5525 essais, 1 rouge** : la ligne
+nommee au paragraphe « A router » n°1, et elle seule. (Tout le perimetre etendu est dedans.)
+Puis les **113 fichiers de banc qui importent un des modules touches**, hors de ce qui precede.
+Les trois bancs de fuseau sont aussi verts sous `TZ=UTC` et `TZ=America/Los_Angeles`.
 `npx eslint` sur mes fichiers → zero. Les 23 problemes de la base vivent hors du perimetre
 (dont un dans `src/lib/dokument/__tests__/`, sous-dossier de L05/L14).
 
@@ -215,7 +235,39 @@ Les deux bancs de fuseau sont aussi verts sous `TZ=UTC` et `TZ=America/Los_Angel
 | `isoDay` (`dates.js`), trouve par L06 sous `TZ=America/Los_Angeles` | **REJETE** — le constat est juste (`isoDay(revDate("2026-03-30"))` rend « 2026-03-29 » a l'ouest de l'UTC), la correction proposee ne l'est pas. Mesure du 16.10.2026, `isoDay` delegue a `berlinTag` puis retire : sous `TZ=UTC`, `agenten-zeit-datumsautoritaet.test.js` « tagStart / tagEnde ramenent un jour ISO aux bornes LOCALES » devient ROUGE — `isoDay(tagEnde("2026-08-11"))` rend alors « 2026-08-12 », parce que 23:59 UTC vaut 01:59 a Berlin le lendemain. Ce banc est celui de l'etalon n°252 que le constat invoque. `isoDay` sert DEUX familles d'entrees — des INSTANTS (`new Date()`, le minuit UTC de `revDate`) et des BORNES CONSTRUITES EN LOCAL (`tagStart`, `tagEnde`, `dayDate`) — et nommer un fuseau est juste pour l'une et faux pour l'autre ; rien dans la valeur recue ne dit laquelle. La reparation est au SITE D'APPEL, par `berlinTag`, et la maison l'a deja ecrit (en-tete de `berlinTag`, 12.10). **Le site precis que L06 a mesure rouge n'est pas nomme dans le relais : qu'il me soit donne et je le corrige, s'il est chez moi.** Le refus et sa mesure sont ecrits dans `dates.js`, au-dessus de `isoDay`. CE QUI A ETE CORRIGE de cette famille, en revanche : `heuteIso` et `heuteMonat` nomment desormais `Europe/Berlin` au lieu de lire l'horloge de la machine — elles ne recoivent RIEN, donc toujours un instant, donc aucune des deux faces du dilemme (`049b15f03`) |
 | `S128-6` (`geo.js`), trouve par L10 | CORRIGE (`049b15f03`) — un 429 revenait indistinguable d'une adresse introuvable, et l'ecran du carburant en faisait « Adresse nicht gefunden » puis BLOQUAIT la demande. Chaque interrogation rend un MOTIF (`offline`, `netz`, `zu_viele_anfragen`, `server`, `abgelehnt`), un point trouve par une autre source efface le motif, et **un refus ne se met pas en cache** — un incident de reseau ne condamne pas une adresse. `geocode` garde son contrat exact ; `geocodeMitGrund` rend les deux faits. `adressePruefen` porte `grund` et `geprueft` SANS changer le vocabulaire de `status` : les trois ecrans qui le lisent ne connaissent que « leer », « geprueft » et « unbekannt », et leur inventer une quatrieme valeur ferait disparaitre leur message au lieu de l'ameliorer. Volet ecran a router : n°7. Banc `S128-6.test.js` |
 | `isoWeek` (`dates.js`), trouve par le lot L05 | **CORRIGE** (`9e3ac31a3`) — `isoWeek` lisait les champs LOCAUX de la Date recue (`setHours(0,0,0,0)` puis `getDay()`). La maison ecrit ses lundis en clair et les relit par `revDate`, qui en fait minuit UTC ; a l'ouest de l'UTC ce meme instant tombe la veille, donc parfois dans la semaine PRECEDENTE. Mesure sur le socle, entree `"2026-03-30"` (lundi, premier jour de la KW 14) : **Berlin 14, UTC 14, America/Los_Angeles 13** — le Cockpit d'un poste regle a l'ouest rangeait la semaine entiere sous le numero de la precedente. Repare, les trois fuseaux rendent 14. La reparation ne calcule rien de neuf : le jour de Berlin vient de `berlinTag` (Intl, jamais un decalage ecrit a la main), et l'arithmetique ISO se fait ensuite en UTC, ou aucun jour ne dure 23 ni 25 heures — mot pour mot la technique de `berlinTagPlus`. **Pourquoi celle-ci se repare et `isoDay` non** : `isoDay` sert aussi de FORMATEUR a des bornes construites en local (`tagStart`, `tagEnde`), et un banc de l'etalon n°252 l'epingle a ce titre ; `isoWeek` ne formate rien. Le contournement de L05 (`lib/dokument/suche.js` l.137, `new Date(d + "T12:00:00"`) — midi) n'est plus necessaire ; **il n'est pas retire ici, le fichier est a L05** (« A ROUTER » n°11). Banc `isoWeek.test.js` |
-| `berlinInstant` MANQUANT dans `dates.js`, signale par le lot L05 | **FONDATION POSEE** (`da7789ba8`), et **SANS AUCUN APPELANT** — c'est dit net. dates.js savait rendre le jour de Berlin et compter des jours, mais pas rendre l'INSTANT qu'une heure MURALE de Berlin designe. Trois modules s'en etaient donc fabrique une porte : `modules/material/logic.js` l.73-98 (prive, avec l'aveu du manque dans son propre en-tete), `lib/dokument/leser.js` l.97 et `lib/dokument/suche.js` l.137 (l'emprunt de MIDI — ca tient a Berlin et a Los Angeles, ca ne dit pas quelle heure il est), `lib/smart/dossierBestand.js` (des comparaisons de chaines de jour, sans fuseau du tout). `berlinTeile` et `berlinInstant` sont desormais exportes, nommant `Europe/Berlin` par `BERLIN_TZ` deja la, avec les DEUX passes qu'exige l'inverse d'une heure murale (une seule se trompe d'une heure les deux nuits de bascule de chaque annee) ; une date illisible ou un champ non fini rend `null`. **Les trois consommateurs ne sont PAS reecrits : ils appartiennent a L05 et L06, qui ont fini.** Le banc ne se contente pas de constater les exports : il mesure ① l'independance au fuseau de la machine (trois processus), ② qu'une nuit de bascule compte pour UN jour, 23 h au printemps et 25 h en automne, et ③ que la fondation rend EXACTEMENT ce que calcule l'implementation privee de material/logic.js, sur six ancres dont les deux nuits de bascule — **donc l'adoption sera une substitution, pas une reecriture.** Adoption routee : « A ROUTER » n°11. Banc `berlinInstant.test.js` |
+| `berlinInstant` MANQUANT dans `dates.js`, signale par le lot L05 | **POSEE PUIS ADOPTEE** — fondation en `da7789ba8`, adoption en `6c3238317` apres que Wilfrid a etendu le perimetre. (Le paragraphe ci-dessous a ete ecrit avant l'extension, quand elle n'avait encore aucun appelant ; il est garde tel quel parce qu'il dit pourquoi une fondation sans appelant doit s'annoncer comme telle.) dates.js savait rendre le jour de Berlin et compter des jours, mais pas rendre l'INSTANT qu'une heure MURALE de Berlin designe. Trois modules s'en etaient donc fabrique une porte : `modules/material/logic.js` l.73-98 (prive, avec l'aveu du manque dans son propre en-tete), `lib/dokument/leser.js` l.97 et `lib/dokument/suche.js` l.137 (l'emprunt de MIDI — ca tient a Berlin et a Los Angeles, ca ne dit pas quelle heure il est), `lib/smart/dossierBestand.js` (des comparaisons de chaines de jour, sans fuseau du tout). `berlinTeile` et `berlinInstant` sont desormais exportes, nommant `Europe/Berlin` par `BERLIN_TZ` deja la, avec les DEUX passes qu'exige l'inverse d'une heure murale (une seule se trompe d'une heure les deux nuits de bascule de chaque annee) ; une date illisible ou un champ non fini rend `null`. **Les trois consommateurs ne sont PAS reecrits : ils appartiennent a L05 et L06, qui ont fini.** Le banc ne se contente pas de constater les exports : il mesure ① l'independance au fuseau de la machine (trois processus), ② qu'une nuit de bascule compte pour UN jour, 23 h au printemps et 25 h en automne, et ③ que la fondation rend EXACTEMENT ce que calcule l'implementation privee de material/logic.js, sur six ancres dont les deux nuits de bascule — **donc l'adoption sera une substitution, pas une reecriture.** Adoption routee : « A ROUTER » n°11. Banc `berlinInstant.test.js` |
+
+---
+
+## Perimetre etendu — l'adoption de `berlinInstant`, et les quatre defauts qu'elle a reveles
+
+Wilfrid, 16.10.2026 : « adopte berlinInstant dans les trois modules, je t'etends le
+perimetre ». Fait, commit `6c3238317`. **Et il faut separer deux choses que ce commit porte
+ensemble, sinon ce rapport mentirait** : ce qui est une substitution, et ce qui est une
+reparation.
+
+### L'adoption, qui ne repare rien par elle-meme
+
+| Module | Ce qui a change | Nature |
+|---|---|---|
+| `src/modules/material/logic.js` | Les trois lecteurs prives (`BERLIN_TEILE_FMT`, `berlinOffsetMs`, et le `berlinInstant` a deux passes, l.73-98) sont SUPPRIMES ; le module importe `berlinTeile` et `berlinInstant` de `lib/dates.js`. `berlinPlusTage` et `berlinTagEnde` ne changent pas d'un caractere. 83 fichiers / 1098 essais de `src/modules/material` verts. | **Substitution a comportement identique.** C'est le banc `berlinInstant.test.js` ③ qui l'a autorisee : il mesurait l'egalite des deux ecritures, instant pour instant, sur six ancres dont les deux nuits de bascule. |
+| `src/lib/dokument/leser.js` et `suche.js` | L'emprunt de MIDI (`new Date(jour + "T12:00:00")`) est retire. | **Simplification, PAS reparation.** L'emprunt MARCHAIT : midi insule des deux cotes, et je l'ai mesure vert sous Berlin comme sous Los Angeles sur le code d'avant. Il part parce qu'il n'a plus d'objet depuis que `isoWeek` nomme Europe/Berlin (`9e3ac31a3`), et qu'une regle de fuseau ecrite au site d'appel est une regle de plus a tenir. Les bancs correspondants sont declares **« GARDE »** dans leur propre titre : ils seraient verts sur le code d'avant aussi. |
+| `src/lib/dates.js` | Nouvel export **`isoJahr`** — l'annee d'un numero de semaine est celle de son JEUDI. | **Fondation, avec deux appelants reels** (`leser.js`, `suche.js`). Voir « A ROUTER » n°14 pour les quatre copies privees qui restent. |
+
+Un banc textuel a ete **RESSERRE, PAS EFFACE** : `src/modules/material/__tests__/agenten-reparatur-r11-a12-die-sieben-tage-von-berlin.test.js` ⑤ exigeait que `BERLIN_TZ` soit IMPORTE, parce que le module fabriquait son propre formateur `Intl` et avait donc besoin du nom du fuseau. Ce formateur n'existe plus, donc le module n'a plus besoin du nom du fuseau du tout : le « un seul juge du temps » de son titre est PLUS vrai qu'avant, pas moins. Ce qui est exige maintenant est l'invariant d'origine dans sa forme forte — les deux portes importees de `dates.js`, aucun « Europe/Berlin » en dur, et **plus aucun `Intl.DateTimeFormat` fabrique dans le module**. Effacer une mesure n'est pas reparer un defaut ; la resserrer n'est pas l'effacer.
+
+### Les quatre defauts que l'adoption a mis au jour
+
+| # | Defaut | Mesure sur le code d'avant | Banc |
+|---|---|---|---|
+| E1 | **`dokument/leser.js`, `tagIso`** — le JOUR d'un horodatage etait lu par `isoDay`, donc sur les champs LOCAUX du poste. | `gruppieren({nach:"tag", achse:"eingang"})` sur une piece arrivee a `2026-08-31T22:30:00.000Z` (= 00:30 a Berlin le 1er septembre) : **Berlin → `["2026-09-01"]`, Los Angeles → `["2026-08-31"]`**. Le meme depot, deux classements. Ici `isoDay` etait la MAUVAISE face du dilemme : l'entree qui arrive jusque-la est toujours un INSTANT (un jour nu est rendu tel quel par la ligne du dessus, n°252). C'est la correction AU SITE D'APPEL que l'en-tete de `berlinTag` demande depuis le 12.10 — et c'est pourquoi `isoDay` elle-meme reste refusee. | `adoption-dokument-leser.test.js` ① (2 rouges sur 7) |
+| E2 | **`dokument/suche.js`, la recherche par KW** — `dt.getFullYear()` rendait l'annee CALENDAIRE du jour, pas son annee ISO. | Chercher « KW1-2026 » ne trouvait PAS une prestation du 30.12.2025, qui est dans la KW 1 de 2026 ; et « KW1-2025 » la trouvait. La recherche perdait les jours de la semaine a cheval, **chaque 31 decembre**. | `adoption-dokument-suche.test.js` ① |
+| E3 | **`dokument/suche.js`, LE PIEGE DE L'ALTERNANCE — VIVANT, DEUX FOIS** (l.203 et l.160). Celui que L05 a transmis, et qu'il visait sur mon `format.js`, ou il n'y etait pas. | `^(R|RE|NR|BELEG|LN)-?` s'arrete au premier membre qui accroche, et comme `-?` peut matcher le VIDE, rien ne force le moteur a revenir essayer le membre long. Mesure a l'execution : **`"RE-0112"` → `"R-E-0112"`** et **`"RE0112"` → `"R-E0112"`**. Au repli `endsWith`, le prefixe retire de « RE0112 » etait « R », donc la recherche cherchait « E0112 » : **une piece rangee sous le numero NU (« 0112 ») etait introuvable par « RE-0112 »**. `RE` est le prefixe de facture le plus courant de la maison. Aucune erreur, aucun banc rouge : le code faisait autre chose. | `adoption-dokument-suche.test.js` ② |
+| E4 | **`smart/dossierBestand.js`** — le report echu se mesurait par une comparaison de CHAINES, sans aucun fuseau. Trois effets. | (a) Un jour nu « 2026-11-20 » compare a « 2026-11-19T23:30:00.000Z » rend FAUX dans l'alphabet : le dossier **ne revenait pas a 00:30 heure de Berlin le jour meme ou il devait revenir**. (b) Un `bis` ILLISIBLE etait ACCEPTE par la porte du geste, rangeant le dossier dans un report dont nul ne pouvait dire s'il etait echu — un dossier perdu, sans erreur. (c) **Trouve par le banc et pas prevu par moi** : un `jetzt` ILLISIBLE rouvrait TOUS les reports d'un coup, parce que « 2026-11-20 » <= « pas une date » est vrai dans l'alphabet. On compare desormais des INSTANTS ; un jour nu vaut MINUIT A BERLIN par `berlinInstant` ; et quand on ne sait pas, **on ne rend aucun verdict**. | `adoption-dossier-aufschub.test.js` (3 rouges sur 6) |
+
+### Un bord que ma premiere ecriture avait casse, et qui est reste dans le banc
+
+`tagIso` laisse passer une chaine de la FORME d'un jour mais hors calendrier (« 2025-02-30 ») : le regard n°252 veut qu'un jour ecrit reste un jour, il ne verifie pas le calendrier. Ma premiere version de `tageZwischen` partait donc du 30 fevrier et **sautait le 1er et le 2 mars** — le socle rendait `["2025-03-02"]`, ma version `["2025-03-03","2025-02-30"]`. `berlinTagPlus(x, 0)` ramene la borne au jour reel, et le bord est de nouveau celui du socle. C'est dans le banc, nomme ③, parce qu'une regression que seul l'auteur a vue n'est pas mesuree.
 
 ---
 
@@ -232,9 +284,12 @@ Les deux bancs de fuseau sont aussi verts sous `TZ=UTC` et `TZ=America/Los_Angel
 9. **`src/__tests__/lauf4/ecran-p5.test.js` ⑤** — ROUGE SUR LA BASE INTACTE, et pas de mon fait : il attend `App.jsx:5536` quand le registre dit `App.jsx:5542`. Les fichiers accuses (`scripts/v10/lauf4/ecran/p5.mjs`, `src/legacy/App.jsx`) sont hors de mon perimetre. Verifie sur `origin/bugs947/base`.
 10. **Les cinq gardes de la partie C que L16 a ecrites** (`src/__tests__/bugs947/l16/`) — ce dossier ne vit que sur `origin/bugs947/l16-ancienne-main`, je ne peux donc pas les retourner. Elles rougiront a la fusion, et c'est leur objet : **`A#42`** (quartalLabel — attendre « Dez 2026–Jan 2027 »), **`A#44`** (revDate en minuit UTC — **a GARDER tel quel** : voir le refus du defaut 44, c'est la mesure de l'etalon), **`A#5-②`** (`DUPLIKATION_PIPE_SPEICHER` sans « state:hinweise » — **a GARDER tel quel** : la clef est bien dans sa propre famille, `DUPLIKATION_HINWEIS_SPEICHER`, et c'est le point du refus de la « ligne unique »), **`A.2/ruheVerstoesse`** (exige `[]` sur deux postes qui se chevauchent — a retourner : un chevauchement EST une violation, et le texte `if(gap>=0&&gap<11` n'existe plus), **`A.2/nextShifts`** (exige une Schicht en 1970 — a retourner : un lundi illisible ne produit plus de Schicht). `A#5-①` est un temoin entierement simule et appartient a L01.
 
-11. **L'ADOPTION de `berlinTeile` / `berlinInstant`** — la fondation est posee dans `dates.js` (`da7789ba8`) et **n'a aucun appelant**. Trois substitutions l'habiteraient, et aucune n'est a moi : (a) `src/modules/material/logic.js` l.73-98 — supprimer `BERLIN_TEILE_FMT`, `berlinTeile`, `berlinOffsetMs` et `berlinInstant` prives, les importer de `../../lib/dates.js` ; `berlinPlusTage` et `berlinTagEnde` restent mot pour mot (mon banc ③ mesure l'egalite exacte sur six ancres dont les deux nuits de bascule et cinq decalages de jours) ; (b) `src/lib/dokument/leser.js` l.97 et `src/lib/dokument/suche.js` l.137 — le `new Date(jour + "T12:00:00")` de l'emprunt peut devenir `berlinInstant(j, m, t, 12)`, et le contournement que L05 avait pose POUR `isoWeek` n'est plus necessaire du tout depuis `9e3ac31a3` ; (c) `src/lib/smart/dossierBestand.js` l.324-325 — `aufschub.bis <= now` compare deux chaines : si `now` est un horodatage et `bis` un jour, le fuseau manque, et c'est `berlinTag` qu'il faut la, pas `berlinInstant`. **Ne pas faire (a) et (b) ensemble sans rejouer mon banc `berlinInstant.test.js` ③ : c'est lui qui autorise la substitution.**
+11. **~~L'ADOPTION de `berlinTeile` / `berlinInstant`~~ — FAITE** (`6c3238317`, perimetre etendu par Wilfrid le 16.10.2026). `material/logic.js` importe les deux portes et ses trois lecteurs prives sont supprimes ; l'emprunt de MIDI de `dokument/leser.js` et `suche.js` est retire. Voir la section « Perimetre etendu ». **Ce qui reste de cette famille est n°14 et n°15.**
 12. **1213 citations de ligne devenues fausses, dans 96 fichiers** — et c'est une tache de FUSION, pas de lot. Mes corrections deplacent des lignes dans `src/lib/*.js` ; tout ce qui cite un `src/lib/<fichier>.js:<ligne>` en dur pointe maintenant a cote. Releve du 16.10.2026 (`/tmp/claude-0/zitate.mjs`, balayage de `src`, `scripts`, `docs`) : la quasi-totalite est de l'artefact genere sous `docs/AUTOPILOT/VT2609/LAUF-4/`, qui se regenere ; **trois bancs en rougissent** — `src/__tests__/gate-sweep.test.js` (« hors banc n'est pas une phrase »), et `src/__tests__/lauf4/kontrollen.test.js` ① (« les fichiers de jour sont exactement ce que le generateur rend ») et ⑦ (« chaque motif cite se lit a sa ligne de source ») ; **deux fichiers tenus a la main demandent une vraie retouche** — `scripts/v10/lauf4/kontrollen.mjs` (39 citations) et `scripts/v10/lauf4/register-spalten.mjs` (2, dont `src/lib/storage.js:682`) ; plus l'instantane `src/diagnose/gate-sweep.json`. Je ne les ai pas touches : ils sont hors perimetre, et les regenerer demande de lancer un script qui ECRIT, ce que mes consignes interdisent. `src/lib/dates.js` est le plus deplace (32 citations, toutes au-dessus de la ligne 222, toutes decalees de +46 par la reecriture de `isoWeek` et son en-tete). **A faire une fois, apres la fusion des seize lots, pas seize fois.**
 13. **Trois rouges qui ne sont pas de mon fait, verifies sur la base intacte** (arbre de travail temoin en `git worktree`, `origin/bugs947/base`) — `src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js` C6 (« `mutMat` porte desormais la garde, et les trois gestes lui donnent le `tag` ») et les deux de `src/modules/antraege/__tests__/agenten-szenario-s19-recht-entzogen-lohnwoche.test.js` ⑧. Ils accusent des fichiers hors de mon perimetre. Je les signale pour qu'ils ne me soient pas attribues a la fusion ; voir aussi n°9.
+
+14. **`src/modules/smart/components/DossierSchirm.jsx` l.146 — l'appel de `berlinInstant` le plus utile du depot, et il tient sur une ligne.** `tagAlsIso` fabrique le `bis` d'un report avec `new Date(jahr, monat - 1, tag, 6, 0, 0, 0).toISOString()` : **six heures du matin DANS LE FUSEAU DU NAVIGATEUR.** La Koordination choisit un JOUR (« le dossier revient le 20 novembre ») et la maison range 06:00 de la machine qui a clique. Depuis un poste a Los Angeles, le dossier revient a 15:00 heure de Berlin ; depuis un poste assez a l'est, il revient la VEILLE a Berlin. Le remplacement est `berlinInstant(+m[1], +m[2], +m[3], 6)` plus l'import. Je ne l'ai pas fait : c'est un ecran, hors des trois modules que Wilfrid a nommes. **Ma correction de `dossierBestand.js` (E4) est juste AVANT comme APRES ce changement**, puisqu'elle compare des instants — il n'y a donc aucune urgence de synchronisation, seulement un gain.
+15. **Quatre copies privees de `isoJahr` qui restent, toutes sur les champs LOCAUX** — `src/lib/lnw.js` l.209, `src/lib/bedarfsprognose.js` l.177, `src/lib/navigation/adresse.js` l.46, `src/modules/ln/postfach.js` l.132 (`isoJahrVonTag`), plus `src/modules/bestaetigung/repository.js` l.241 (`isoJahrKw`) qui en fait autant. `dates.js` exporte desormais `isoJahr`, nomme sur Berlin et calcule exactement comme `isoWeek` pour que les deux ne puissent pas se contredire. **Les deux premiers sont dans MON perimetre d'origine et je ne les ai pas adoptes : c'est un choix, pas un oubli.** `lnw.js` et `bedarfsprognose.js` sont deja corriges, testes et commites plus haut dans ce lot ; les rouvrir pour une substitution a comportement identique sous Berlin, a quelques heures de la fusion de seize branches, est un risque sans gain mesurable. La substitution est mecanique et sans danger apres la fusion — et il faut la faire dans le MEME commit que la suppression du `function isoJahr` local, sinon l'import et la declaration locale se heurtent (SyntaxError, pas un silence : c'est le seul cas ou le piege des noms aboie).
 
 ## Les pieges du lot, et ce qu'ils ont donne
 
@@ -256,4 +311,35 @@ Dans les deux cas le moteur est FORCE de revenir en arriere, et le membre long g
 l'execution plutot que raisonnement : « 130meter » rend « 130meter » et non « 130m », « shareplan »
 rend « shareplan », « Anna Weber Telefon: » rend « Telefon: ». `format.js` lui-meme n'a aucune
 alternance de prefixe : son seul normaliseur de prefixe est `^490+` (S064-7), un quantifieur, pas
-une alternance. **Rien a corriger, et c'est une mesure, pas une impression.**
+une alternance. **Rien a corriger dans le perimetre d'origine, et c'est une mesure, pas une
+impression.**
+
+**ET PUIS LE PERIMETRE S'EST ETENDU, ET LE PIEGE Y ETAIT VIVANT.** `src/lib/dokument/suche.js`
+l.203 et l.160 portaient exactement la forme annoncee, `^(R|RE|NR|BELEG|LN)-?`, avec le `-?`
+qui peut matcher le vide et desarme le retour en arriere. Mesure a l'execution :
+`"RE-0112"` rendait `"R-E-0112"` et `"RE0112"` rendait `"R-E0112"`, et le repli `endsWith`
+cherchait `"E0112"` au lieu de `"0112"`. `RE` est le prefixe de facture le plus courant de la
+maison : la recherche de factures manquait sa cible la plus frequente, sans une erreur ni un
+banc rouge. Corrige aux deux endroits (E3, section « Perimetre etendu »).
+
+**La lecon vaut d'etre ecrite pour les autres lots : la regle de L05 est juste, et la
+MESURE ne suffit pas la ou on la prend d'abord.** Mon balayage du perimetre d'origine etait
+correct et sa conclusion aussi — et le defaut etait deux dossiers plus loin. Un piege qu'on a
+cherche et pas trouve n'est pas un piege absent ; c'est un piege pas encore cherche au bon
+endroit. **Alors je l'ai balaye PARTOUT**, et le resultat est au dossier plutot
+qu'en recommandation. Le balayage (jetable, hors depot — il n'a pas sa place dans
+`scripts/`, qui n'est pas mon perimetre) extrait toutes les alternances de litteraux ancrees a
+gauche de `src/` et `scripts/`, garde celles ou **un membre est le prefixe STRICT d'un membre
+place APRES lui**, et regarde ce qui SUIT le groupe. C'est reproductible en trois lignes a
+partir de cette definition ; le critere est ce qui compte, pas l'outil.
+
+**Resultat, apres mes deux corrections : six occurrences restantes, les six DESARMEES**, toutes
+par un `$` qui force le retour en arriere — `src/lib/dokument/suche.js` l.51
+(`^(?:R|RE|NR|BELEG|LN)[-.:]?\s?\d{2,}$`, le DETECTEUR, qui lui est sain),
+`src/lib/assistent/faktenraum.js` l.243 (`^(KW|LN|LNW)$`),
+`src/__tests__/lauf4/konversion-8-14.test.js` l.119, `scripts/v10/lauf4/liens-recompte.mjs`
+l.294, `scripts/v10/gardes/g8-bildschirm-je-tuer.mjs` l.70, `scripts/v10/schirm/ladewache.mjs`
+l.104. **Les deux seules qui mordaient dans tout le depot etaient celles de `suche.js`, et
+elles sont corrigees.** La regle a retenir : ce n'est pas l'ordre des membres qui est dangereux,
+c'est l'ordre des membres QUAND ce qui suit le groupe peut matcher le vide (`-?`, `\s*`, rien).
+Un `$` ou un `\b` apres le groupe desarme le piege.
