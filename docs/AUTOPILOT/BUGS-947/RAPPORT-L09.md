@@ -3241,8 +3241,13 @@ a mesuré sur `7b854de90`, moi sur ma tête fondue. **Ce n'est pas une erreur, c
 ### ㊷.2 CE QUI NE TIENT PAS : pour `sakra`, le repli n'épargne pas la garde — IL LA TUE
 
 ```
-$ sichtHindernis — appelants de PRODUCTION :  UN SEUL
+$ sichtHindernis — appelants de PRODUCTION :  DEUX
     Zeiterfassung.jsx:266   sichtHindernis({ sicht, heute: heuteIso, eigenesTeam })
+    zeiterfassung.js:194    if (sichtHindernis({ sicht, heute, eigenesTeam })) return [];
+                            ← DANS `zeilenAus`, avec son propre paramètre `heute = ""`
+
+$ et ce que `zeilenAus` reçoit en production — un seul appelant :
+    Zeiterfassung.jsx:267   zeilenAus({ …, heute: heuteIso, … })
 
 $ SAKRA_OHNE_TAG — toutes ses occurrences dans src/ :
     zeiterfassung.js:106   sa définition
@@ -3250,6 +3255,25 @@ $ SAKRA_OHNE_TAG — toutes ses occurrences dans src/ :
     z2-schirm-vier-tueren-eine-wahrheit.test.js:190-191   un BANC, qui appelle
                            `sichtHindernis` en direct avec `heute: ""`
 ```
+
+> **CORRIGÉ PAR LA COORDINATION, ET MA FAUTE EST DANS LA MESURE QUI CORRIGEAIT LA SIENNE.** J'avais
+> écrit ici *« appelants de production : UN SEUL »*. Il y en a **deux** : le second vit dans
+> `zeilenAus`, au cœur du fichier de règles. **Le mécanisme de mon erreur mérite d'être nommé, parce
+> qu'il est le dixième cas de la classe du jour et qu'il est de la même famille que le `head -8` de
+> la coordination : j'ai cherché les appelants avec `grep -v "zeiterfassung.js:"` pour écarter la
+> DÉFINITION — et ce filtre a emporté un SITE D'APPEL qui vivait dans le même fichier.** Un filtre
+> qui retire plus que son nom ne dit. La commande juste n'a pas de `-v` du tout : on lit les douze
+> lignes et on nomme chacune.
+>
+> **Et la correction me renforce au lieu de m'affaiblir, ce qui ne m'excuse pas** : les DEUX sites
+> reçoivent `heuteIso`, puisque le seul appelant de production de `zeilenAus` est la l.267 du même
+> écran. La garde est donc morte **deux fois par la même cause**, et le paramètre à défaut
+> `heute = ""` de `zeilenAus` n'est exercé par aucun chemin. Un lecteur qui trouverait le second
+> site pourrait croire qu'il échappe au repli : il n'y échappe pas.
+>
+> S'y ajoute `zeilenAus:201` — `if (regel.nurHeute && zb.tag !== heuteIso) continue;` — qui est
+> l'effet d'affichage **écrit noir sur blanc** : pour `sakra`, le jour gelé filtre les lignes
+> montrées. Ce n'était pas une déduction.
 
 La garde s'écrit `if (r.nurHeute && !String(heute || "").slice(0, 10)) return SAKRA_OHNE_TAG;` :
 elle teste la **présence**, pas la valeur. Et `heuteIso` **n'est jamais vide**, puisque le repli
