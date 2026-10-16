@@ -943,3 +943,99 @@ la.
 Et sa sonde, pour celle-ci comme pour la precedente : **deux `maId` differents
 donnent-ils deux ids differents ?** — mesurer contre un arbre qui porte
 `bugs947/l11-koordination`.
+
+---
+
+## 14. LOT L09 — LE ROUTAGE QUE J'AVAIS RETIRE EST RETABLI, ET IL VAUT DOUBLE.
+## AVEC LA REGLE A TROIS TERMES QUI EXPLIQUE POURQUOI JE L'AVAIS RETIRE
+
+Ajoute le 16.10 au soir. J'avais route a L09 un risque sur
+`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js`, puis je
+l'avais **retire** sur une comparaison qui m'avait ete relayee : « les deux
+fichiers de L09 sont byte-identiques entre sa branche et la tete, il n'est pas
+concerne ». **La comparaison etait vraie et ne prouvait rien** : la tete avait
+deja fondu sa branche, et « identique a la tete » est exactement ce qu'on
+observe quand le lot A change le fichier et que la fusion l'a pris.
+
+**Je retablis le routage sur MA PROPRE MESURE**, faite de blobs et sans jouer
+la suite d'un autre lot — ce que ma borne m'interdit et m'interdit toujours.
+
+### La mesure, en blobs, quatre arbres
+
+`git rev-parse <arbre>:<fichier>` :
+
+| fichier | base de CAMPAGNE `c3462c6ea` | base de fusion `0a2a1a1be` | branche L09 | integration |
+|---|---|---|---|---|
+| `src/modules/ln/rechnungRepository.js` | `6da7e7e97` | `a5b8bdbc0` | `a5b8bdbc0` | `a5b8bdbc0` |
+| `src/modules/ln/rechnung.js` | `5b971c056` | `8abea4226` | `8abea4226` | `8abea4226` |
+| `src/modules/zeitbefund/logic.js` | `42e517cb1` | `42e517cb1` | `42e517cb1` | `42e517cb1` |
+
+**Contre la base de fusion comme contre l'integration, les trois fichiers sont
+identiques. Seule la base de CAMPAGNE distingue** : L09 a touche les deux
+premiers, et `zeitbefund/logic.js` est le seul qu'il n'a jamais touche.
+
+### LA REGLE A TROIS TERMES, qui est la lecon de ce retrait
+
+> **Pour savoir si un lot a touche un fichier, on compare a la BASE DE
+> CAMPAGNE. Ni la tete d'integration ni la base de fusion ne peuvent le
+> reveler : les deux sont en aval de la fonte de son travail.**
+
+C'est ma propre regle prise par un troisieme bout. Les trois termes, dans
+l'ordre ou la journee les a produits :
+
+1. **avant de conclure qu'un code est faux, verifier que l'instrument lit
+   l'arbre ou ce code vit** ;
+2. **avant de conclure sur l'arbre d'un AUTRE, verifier qu'on le lit — ou ne
+   pas conclure** ;
+3. **avant de conclure d'une comparaison, verifier que ses DEUX TERMES peuvent
+   rendre deux reponses differentes.** Une comparaison qui rend le meme
+   resultat dans les deux cas qu'on lui demande de distinguer ne mesure rien,
+   et elle le fait en ayant l'air de mesurer.
+
+### Les DEUX instances, et non une
+
+Le banc epingle ses lignes par un **index en dur dans le banc lui-meme** — la
+septieme forme, celle qu'aucune regeneration ne repare. Sur la branche de L09 :
+
+| assertion du banc | ligne visee (index +1) | ou la ligne est vraiment, chez L09 | ce que le banc lit a son index |
+|---|---|---|---|
+| `REPO_SRC.split("\n")[101]` | 102 | **132** | `//  Le lundi se trouve par montagVonWeekTag — …` |
+| `l[343]` | 344 | **356** | `});` |
+
+A la base de campagne, **les deux index etaient EXACTS** (`async bestaetigen`
+l.102, `!istStorno(r)` l.344). J'annoncais UNE instance ; il y en a **DEUX dans
+le meme banc**, parce qu'il ancre `rechnungRepository.js` **et** `rechnung.js`,
+et que les deux ont bouge.
+
+Sur l'integration, le prix est **deja paye a la main** : le banc y porte
+`[131] /* 16.10 : deplacee par la fusion */` et `[355] // 16.10 : deplacee`.
+131 et 355 sont exactement les lignes 132 et 356 de la branche L09 — **donc le
+rouge de sa branche se ferme a la fusion, et il se ferme parce que quelqu'un a
+paye.** C'est la loi de cette forme, et elle vaut dans ce sens-la aussi : **un
+rouge de cette famille disparu ne prouve pas qu'il etait faux ; il prouve
+qu'il a ete paye.**
+
+### ET UN DANGER DE PLUS, MESURE ICI : L'INDEX EN DUR PEUT PASSER AU VERT SUR
+### LA MAUVAISE LIGNE
+
+L'assertion est `expect(l[343]).toContain("!istStorno(r)")`. **Cette aiguille
+apparait DEUX fois dans `rechnung.js`** (l.163 et l.356 chez L09, l.163 et
+l.344 a la base — compte verifie dans les trois arbres : 2, 2, 2). Un index en
+dur plus une aiguille non unique, et un deplacement qui tombe par hasard sur
+l'autre occurrence rend la cellule **VERTE EN MESURANT LA MAUVAISE LIGNE**.
+
+**Ici le danger ne se realise pas** : 163 est loin de 344 comme de 356, aucun
+deplacement plausible ne couvre l'ecart. Je le nomme quand meme, parce que la
+septieme forme rend normalement un ROUGE — bruyant, reparable — et que cette
+variante rend un **FAUX VERT**, qui ne se repare pas puisqu'il ne se signale
+pas. **Le remede est le meme que partout ailleurs dans ce document : chercher
+l'aiguille dans le FICHIER en exigeant qu'elle y soit unique, au lieu de la
+chercher a un numero.**
+
+### Ce qui est a L09, en une ligne
+
+Deux index a recaler dans
+`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js` sur sa
+branche — `[101]` → `[131]`, `[343]` → `[355]` — **ou rien du tout s'il
+prefere attendre la fusion, puisque l'integration les porte deja.** Le choix
+est le sien ; ce qui n'etait pas a lui, c'est de l'apprendre apres la fusion.

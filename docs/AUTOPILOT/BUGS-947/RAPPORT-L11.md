@@ -808,3 +808,48 @@ lui-meme (36 s). Le banc passe de 20 a 22 mesures.
 Le mien est le seul des quatre dont l'adresse se deplace **sans que personne ne
 touche au code mesure**. C'est pour cela qu'il empirait tout seul, et c'est
 pour cela qu'il devait etre corrige dans le train 1 et pas dans le suivant.
+
+---
+
+## 16.10.2026, soir — UN ROUTAGE RETIRE A TORT, RETABLI SUR MA PROPRE MESURE
+
+J'avais route a L09 un risque sur
+`src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js`, puis je
+l'avais **retire** sur une comparaison relayee : « les deux fichiers de L09
+sont byte-identiques entre sa branche et la tete, il n'est pas concerne ». La
+comparaison etait exacte et ne prouvait rien : **la tete avait deja fondu sa
+branche, et « identique a la tete » est exactement ce qu'on observe quand le
+lot A change le fichier et que la fusion l'a pris.**
+
+Retabli, mesure en blobs sur quatre arbres, sans jouer la suite d'un autre lot
+(ma borne tient : je lis, je ne joue pas). Contre la base de fusion comme
+contre l'integration, les trois fichiers concernes sont identiques ; **seule la
+base de CAMPAGNE (`c3462c6ea`) distingue**, et elle montre que L09 a touche
+`ln/rechnungRepository.js` et `ln/rechnung.js`, `zeitbefund/logic.js` etant le
+seul jamais touche.
+
+**Et le risque valait DOUBLE** : le banc epingle deux index en dur, pas un
+(`[101]` pour `async bestaetigen`, exact a la base l.102, reellement l.132 chez
+L09 ; `[343]` pour `!istStorno(r)`, exact a la base l.344, reellement l.356).
+L'integration a deja paye les deux a la main (`[131]`, `[355]`).
+
+**La regle que ce retrait a produite, a trois termes :** pour savoir si un lot
+a touche un fichier, comparer a la **base de campagne** — ni la tete
+d'integration ni la base de fusion ne peuvent le reveler, les deux etant en
+aval de la fonte de son travail. Autrement dit : **avant de conclure d'une
+comparaison, verifier que ses deux termes peuvent rendre deux reponses
+differentes.** Une comparaison qui rend le meme resultat dans les deux cas
+qu'on lui demande de distinguer ne mesure rien, et le fait en ayant l'air de
+mesurer.
+
+**Un danger de plus, trouve en mesurant celui-la :** l'assertion est
+`toContain("!istStorno(r)")`, et cette aiguille apparait **deux fois** dans
+`rechnung.js` (compte verifie : 2 dans les trois arbres). Un index en dur plus
+une aiguille non unique, et un deplacement qui tombe sur l'autre occurrence
+rend la cellule **verte en mesurant la mauvaise ligne**. Ici l'ecart est trop
+grand pour que ca arrive ; je le nomme parce que la septieme forme rend
+normalement un rouge, bruyant et reparable, et que cette variante rend un
+**faux vert**, qui ne se repare pas puisqu'il ne se signale pas.
+
+Detail complet, tables de blobs et le geste a une ligne qui reste a L09 :
+section 14 de `ROUTAGE-DEPUIS-L11.md`.
