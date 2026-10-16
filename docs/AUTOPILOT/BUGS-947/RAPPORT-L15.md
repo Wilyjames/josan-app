@@ -821,10 +821,28 @@ qui s autoriserait n importe quelle perte en ecrivant une ligne de banc ». Ce
 remede demande son propre mot declare, et une relecture de la porte accusee
 par quelqu un d autre que moi. **C est un lot a soi.**
 
-En attendant, les deux cellules sont **EPINGLEES** au banc, par leur porte et
-par leur ligne, avec verification que la ligne citee est bien un `throw` :
-`gate-sweep.test.js`, clause « les deux faux verts de ⑦ qui citent un verrou
-de mois sont EPINGLES, pas tus ». Le jour ou l une bouge, le banc le dit.
+En attendant, les deux cellules sont **EPINGLEES** au banc — et l epinglage a
+du etre refait, parce que **ma premiere version portait le defaut que j avais
+moi-meme diagnostique** :
+
+> `expect(c.zeile).toBe(248)`. Une citation qui epingle un NUMERO DE LIGNE ne
+> mesure pas ce qu elle croit mesurer, elle mesure la stabilite du fichier.
+
+Les deux portes vivent dans des fichiers que d autres lots touchent. **Mesure
+sur la tete d integration `85a20f042` : les memes lignes se lisent `:258` et
+`:770`.** Ma clause aurait donc rougi a la fusion **en accusant un code qui n
+avait pas bouge** — exactement le mal que la maison vient d eliminer sur 1146
+citations.
+
+Et **le TEXTE seul ne suffisait pas ici** : `throw new
+Error(ABRECHNUNG_NACH_ABSCHLUSS)` parait DEUX fois dans
+`zeitbefund/repository.js` (deux portes soeurs portent la meme garde), donc l
+unicite que j avais exigee pour `HORS_BANC` n est pas atteignable. **On epingle
+donc ce qui ne derive pas : le controle est VERT, et la ligne qu il cite pour
+preuve NOMME LA CLOTURE DU MOIS.** C est l enonce du faux vert lui-meme, et il
+tient quel que soit le numero. **Verifie : 33/33 vert sur ma base ET sur la
+tete d integration `85a20f042`, ou les deux lignes ont deja derive.**
+
 Meme geste que pour `bueroRepository.eintragen` : **on nomme, on ne tait pas.**
 
 ### Mouvement des verdicts, les deux arbres
@@ -856,8 +874,10 @@ vertes. Les trois neuves, verifiees dans les deux sens :
 1. **la borne n est jamais approchee** — echoue sur l ancien instrument, qui
    ne publiait pas son point le plus haut ;
 2. **le corpus ne depend pas du rang** — le temoin decrit plus haut ;
-3. **les deux faux verts de ⑦ sont epingles** — par porte, ligne, et forme de
-   la ligne.
+3. **les deux faux verts de ⑦ sont epingles** — par la NATURE de leur preuve
+   (le controle est vert et la ligne citee nomme la cloture du mois), jamais
+   par un numero de ligne : verifie vert sur les deux arbres, dont celui ou
+   ces lignes ont deja derive.
 
 Ma premiere version du temoin ② **passait sur l ancien instrument** : j avais
 ecrit les aides de remplissage sur une ligne (`function a1() { return 1; }`),

@@ -377,25 +377,48 @@ describe("GATE SWEEP · le balayage lui-même", () => {
   //  vert devenu invisible.
   // ------------------------------------------------------------
   it("GARDE — les deux faux verts de ⑦ qui citent un verrou de mois sont EPINGLES, pas tus", () => {
+    // ON EPINGLE LA NATURE DE LA PREUVE, PAS SON NUMERO DE LIGNE.
+    //
+    // Premiere version de cette clause : `expect(c.zeile).toBe(248)`. C'etait
+    // le defaut que j'ai moi-meme diagnostique sur `HORS_BANC` — « une
+    // citation qui epingle un NUMERO DE LIGNE ne mesure pas ce qu'elle croit
+    // mesurer, elle mesure la stabilite du fichier ». Les deux portes vivent
+    // dans des fichiers que d'autres lots touchent : sur l'arbre
+    // d'integration, les memes lignes se lisent deja :258 et :770. La clause
+    // aurait rougi a la fusion en accusant un code qui n'a pas bouge.
+    //
+    // ET LE TEXTE NE SUFFIT PAS ICI : `throw new Error(ABRECHNUNG_NACH_ABSCHLUSS)`
+    // parait DEUX fois dans `zeitbefund/repository.js` (deux portes soeurs
+    // portent la meme garde, :686 et :770), donc l'unicite exigee pour
+    // `HORS_BANC` n'est pas atteignable. On epingle donc ce qui ne derive
+    // pas : le controle est VERT, et la ligne qu'il cite pour preuve NOMME LA
+    // CLOTURE DU MOIS. C'est exactement l'enonce du faux vert, et il tient
+    // quel que soit le numero.
+    const VERROU_DU_MOIS = /\bABRECHNUNG_NACH_ABSCHLUSS\b|\bkorrektur\.fehler\b/;
     const epingles = [
-      ["durchfuehrungRepository.setzen", 248, "ce lot : korrekturKontext prise pour une relecture"],
-      ["zeitbefundRepository.abrechnungSetzen", 686, "deja faux dans la base"],
+      ["durchfuehrungRepository.setzen", "ce lot : korrekturKontext prise pour une relecture"],
+      ["zeitbefundRepository.abrechnungSetzen", "deja faux dans la base, sans rien de ce lot"],
     ];
-    for (const [porte, zeile, pourquoi] of epingles) {
+    for (const [porte, pourquoi] of epingles) {
       const t = TORE.find((x) => x.porte === porte);
       expect(t, `la porte ${porte} a disparu`).toBeTruthy();
       const c = t.kontrollen["DOUBLE CLICK"];
-      expect(c.stand, `${porte} ⑦ (${pourquoi})`).toBe("gruen");
       expect(
-        c.zeile,
-        `${porte} ⑦ ne cite plus la ligne epinglee (${pourquoi}) : si le remede du `
-        + "lecteur local a ete pose, retirer cette entree et declarer sa regle dans REGEL_GEAENDERT ; "
-        + "si c'est autre chose, le mesurer avant de toucher a cette clause",
-      ).toBe(zeile);
-      // ET LE FAUX EST NOMME PAR SA PREUVE : la ligne citee est bien un refus
-      // de MOIS CLOS, pas une garde de second clic.
-      const quelle = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8").split("\n")[zeile - 1] || "";
-      expect(quelle, `${porte}:${zeile} ne porte pas un refus`).toMatch(/throw\s+new\s+Error/);
+        c.stand,
+        `${porte} ⑦ (${pourquoi}) : si ce controle n'est plus vert, le remede du lecteur local `
+        + "a ete pose — retirer cette entree, et declarer sa regle dans REGEL_GEAENDERT avec son "
+        + "propre mot (zweiterKlickZustand decrit autre chose)",
+      ).toBe("gruen");
+      const quelle = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8").split("\n");
+      const zitat = quelle[c.zeile - 1] || "";
+      expect(
+        zitat,
+        `${porte} ⑦ cite ${t.datei}:${c.zeile}, qui ne nomme plus la cloture du mois : `
+        + "ce n'est plus le faux vert decrit ici, et il faut le MESURER avant de toucher a "
+        + "cette clause (RAPPORT-L15)",
+      ).toMatch(VERROU_DU_MOIS);
+      // Et c'est bien un REFUS qui sert de preuve a un controle de second clic.
+      expect(zitat, `${porte}:${c.zeile} ne porte pas un refus`).toMatch(/throw\s+new\s+Error/);
     }
   });
 
