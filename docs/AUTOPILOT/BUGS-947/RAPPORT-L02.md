@@ -853,8 +853,25 @@ Object.assign(I18N.pl,{"LN fehlt":"Brak LN","LN vorhanden":"LN obecny","LN-Quote
 Object.assign(I18N.ro,{"LN fehlt":"LN lipsă","LN vorhanden":"LN prezentă","LN-Quote":"Rata LN"});
 ```
 
-Les cinq premieres valeurs sont celles que L09 avait preparees ; **les huit
-autres sont de moi, parce que sa mesure n'avait vu qu'une clef sur quatre.** La
+Le bloc porte **QUINZE valeurs** : trois clefs x cinq langues. Les **cinq**
+premieres sont celles que L09 avait preparees — ses cinq valeurs de `LN fehlt`
+— et **les DIX autres sont de moi**, parce que sa mesure n'avait vu qu'une clef
+sur quatre.
+
+> **CORRECTION DE MON PROPRE COMPTE (16.10, apres relais).** Cette phrase
+> disait « les **huit** autres sont de moi ». Elle etait fausse, et c'est mon
+> erreur, pas celle du relais : 5 + 8 = 13, alors que le bloc en porte 15. Les
+> cinq de L09 couvrent `LN fehlt` dans cinq langues ; il reste `LN vorhanden`
+> et `LN-Quote`, soit **dix** valeurs, toutes de moi. **C'est exactement la
+> faute que j'avais nommee chez les autres** — *avant de departager deux
+> chiffres, verifier qu'ils mesurent le meme ensemble* — appliquee a moi :
+> j'avais pose un compte d'ATTRIBUTION (qui a ecrit quoi) a cote d'un bloc
+> dont la TAILLE est un autre nombre, sans verifier que les deux se
+> refermaient. La coordination a lu 13 comme la taille du bloc ; elle avait
+> tort sur la lecture, **et moi j'avais tort sur le nombre.** Les deux se
+> corrigent, et le bon compte est **15 = 5 + 10**.
+
+La
 4e clef (`LN abgelehnt`) demande une decision de plus : trois langues y
 **developpent** le terme, et il faut dire si elles s'alignent sur `LN` ou si
 c'est l'inverse qui doit se generaliser. **Je ne la touche pas tant que ce n'est
@@ -943,6 +960,65 @@ point de fusion, en meme temps qu'elle sort ses cinq lignes du tableau auto —
 branche, et ce n'est pas un oubli** : c'est la sortie que j'avais proposee, et
 elle est prise. Si quelqu'un lit ce rapport sur ma branche et cherche le
 correctif dans `src/i18n.js`, il n'y est pas et voici pourquoi.
+
+#### « UN SEUL DOMICILE PAR CLEF » : LA DECISION EST BONNE, SON MECANISME EST A L'ENVERS
+
+Un second relais (16.10, 12h53) ajoute une decision : en posant les quinze
+dans `nachtraege()`, la fenetre **retire les entrees correspondantes de
+`src/i18n.auto.js` dans le meme geste**, un seul domicile par clef. **La
+decision est bonne et je ne la discute pas.** Mais la raison qui la porte,
+tracee par L12 et relayee, decrit le generateur **a l'envers**, et une
+mecanique fausse au registre egare le prochain :
+
+> *« Le jour ou `scripts/complete-i18n.cjs` repasse, il reecrit `i18n.auto.js`
+> et pas `nachtraege()` : les deux copies divergent silencieusement. »*
+
+**Mesure, `scripts/complete-i18n.cjs` l.145-147 :**
+
+```js
+const current = ttFor(lang, key);
+if (current !== key) auto[lang][key] = current;     //  la valeur CUREE est ECRITE dans auto
+else if (!auto[lang][key]) missing.push(key);
+```
+
+Le generateur **lit `ttFor`**, donc la valeur de `nachtraege()`, et **l'ecrit
+dans `auto[lang][key]`**. A la regeneration les deux copies **convergent sur
+la mienne** ; elles ne divergent pas. C'est le mecanisme meme sur lequel
+repose tout mon §I (les 21 valeurs roumaines) et il est verifiable en trois
+lignes.
+
+**Et le danger reel est PIRE que la divergence, ce qui rend la decision PLUS
+necessaire, pas moins.** La conclusion de L12 — *« une correction future de la
+traduction, posee au seul endroit visible, serait sans effet a l'ecran sans que
+personne comprenne pourquoi »* — est **juste**, et voici son vrai chemin :
+
+1. quelqu'un corrige la traduction dans `src/i18n.auto.js`, l'endroit visible ;
+2. **l'ecran ne change pas**, parce que `nachtraege()` passe apres la fusion ;
+3. il cherche, ne trouve pas, et finit par laisser sa correction en place ;
+4. **a la regeneration suivante, le generateur ECRASE sa correction** avec la
+   valeur de `nachtraege()` — son travail disparait du fichier ou il l'avait
+   mis, sans un mot.
+
+Donc : pas « deux copies qui divergent », mais **une copie qui gagne toujours
+et une autre qui est periodiquement reecrite par la premiere.** Un seul
+domicile par clef reste la bonne reponse ; elle l'est pour cette raison-la.
+
+#### ET LA QUESTION QUE LE RETRAIT POSE, MESUREE : `i18n.coverage` NE ROUGIRA PAS
+
+Retirer des entrees de `src/i18n.auto.js` est exactement ce qui me valait
+**cinq rouges** pour la clef de S007-2 (§1). La question se pose donc pour les
+trois clefs `LN`, et la reponse est non :
+
+| | |
+|---|---|
+| Ce que le banc parcourt | `src/__tests__/i18n.coverage.test.js:112` — **`entry.name.endsWith(".jsx")`**, les `.jsx` SEULEMENT |
+| Ou vivent les trois clefs | `modules/ln/hooks.js:240`, `koordination/logic.js:1775`, `dokumentation/buecher/ln.js:77,89,112`, `lib/entscheidungen.js:259` — **des `.js`** |
+| Le seul `tt()` dans un `.jsx` | `LnManagementView.jsx:757` — mais c'est une **autre clef**, plus longue, qui contient « LN fehlt » comme sous-chaine |
+| **Consequence** | **le banc ne collecte jamais ces trois clefs : le retrait ne lui coute rien, et `GATE_SCHULD_KEYS` reste a zero** |
+
+C'est une mesure qui revient propre, et elle valait d'etre faite : la fenetre
+s'apprete a retirer des lignes du fichier que ce banc garde, et « est-ce que la
+couverture rougit ? » est la question que personne n'avait posee.
 
 
 ### 5. Ce que je n'ai pas pu verifier
