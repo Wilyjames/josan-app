@@ -890,3 +890,51 @@ lots travaillent avec ces identifiants depuis ce matin, et les changer ferait
 plus de degats que la liste ci-dessus n'en repare — mais la liste est la, et
 c'est elle qu'il faut lire avant de clore une de ces lignes.
 
+## E.10 Un defaut qui n'est PAS dans mes 122 lignes, trouve par L04 — et pourquoi je refuse de l'annexer a mon X11
+
+L04 a applique ma methode a ma taxonomie (E.8) : il a mesure au lieu de me
+citer. Elle tient sur les cinq lignes qu'il peut verifier, et il a trouve en
+chemin quelque chose qu'il me propose de compter comme la **septieme famille de
+X11 avec une seconde adresse**. **Je dis non, et voici pourquoi** — la precision
+du routage vaut plus que la taille de ma liste.
+
+**Ce qu'il a mesure, et que j'ai verifie sur sa branche** :
+
+- `state:zeitbefunde` a un ecrivain et un lecteur (`ZEITBEFUND_KEY`,
+  `modules/zeitbefund/logic.js:50`) : ce n'est pas une clef morte ;
+- la maison la considere **deja** comme purgeable : `lib/dispo/kw41Loeschplan.js`
+  l.355-364 la purge « par `sid` ou `ort.weekTag` » pour une suppression de
+  SEMAINE, motif inscrit en clair. C'est un precedent, pas une supposition ;
+- **la cascade de suppression d'une Baustelle ne la nomme pas du tout** :
+  `grep -i zeitbefund src/lib/baustelleCascade.js` rend **zero** ;
+- elle pourrait l'atteindre : `baustellenLoeschplan(weeks,{weekTag,bi,…})` recoit
+  la semaine et les coordonnees, et un enregistrement issu du plan porte
+  `ort:{weekTag,bi,d,pi}` (`modules/zeitbefund/adapter.js:155`).
+
+**Pourquoi ce n'est pas mon X11.** X11 est le **RENOMMAGE** : un employe change
+de nom et ses rattachements par nom se detachent. Ceci est la **SUPPRESSION
+d'une Baustelle** qui laisse des Zeitbefunde orphelins. Meme magasin, mecanisme
+different, geste different, lot different. Et ce n'est dans **aucune** de mes
+122 lignes : ni T11 (clefs fragiles), ni une ligne de la partie A. **C'est donc
+une ligne NEUVE, et elle est a L04, pas a moi** — je l'ecris ici pour qu'elle ne
+se perde pas, pas pour l'ajouter a mon compte. Mes quatre comptes ne changent
+pas.
+
+**Et j'approuve son refus de la construire avant le gel, avec un motif mesure
+en plus du sien.** `zeitbefundId({sid,tag,person})`
+(`modules/zeitbefund/logic.js:94-104`) rend `s:<sid>|p:<personne>` quand il y a
+un `sid`, et **`t:<jour>|p:<personne>` quand il n'y en a pas**. L'`ort`, lui,
+n'est pose que par l'adaptateur, sur un Einsatz du plan. **Des enregistrements
+sans `ort` existent donc par construction** — la forme jour+personne, pour
+quelqu'un qui n'etait pas planifie. Une purge indexee sur
+`ort.weekTag === weekTag && ort.bi === bi` ne peut pas les attribuer a une
+Baustelle, donc elle ne doit pas y toucher : **son premier banc doit mesurer
+qu'ils SURVIVENT**, pas que la purge efface. C'est exactement ce qu'il propose,
+et c'est la moitie du travail qui compte, parce que cette fonction **supprime
+les heures travaillees d'un homme** : un predicat faux ici n'affiche pas un
+mauvais total, il efface une journee payable.
+
+**Routage** : la cascade est `lib/baustelleCascade.js` (**L04**) ; la forme de
+l'enregistrement est `modules/zeitbefund/` (lot du module). La fenetre tranche ;
+rien ici ne se pose a quelques heures d'une fusion de seize branches.
+
