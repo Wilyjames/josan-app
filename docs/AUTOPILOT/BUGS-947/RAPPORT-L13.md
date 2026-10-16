@@ -15,15 +15,41 @@ classeur sont donc exacts, et chaque texte a été relu avant d'être touché).
 | REJETÉ | 0 |
 | NON FAIT | 0 |
 
-**Bancs** : 13 fichiers neufs sous `src/__tests__/bugs947/l13/`, **190 cas**.
-Chaque correction HIGH et MEDIUM — et toutes les LOW sauf celles qui ne sont
-qu'un déplacement de rendu — est mesurée sur le code d'AVANT : les fichiers
-de banc ont été relancés contre les sources de `origin/bugs947/base`, et les
-cas visés rougissent (les comptes sont donnés défaut par défaut ci-dessous).
+**Bancs** : 15 fichiers neufs sous `src/__tests__/bugs947/l13/`, **221 cas**.
+
+**LE BALAYAGE DE CONTRÔLE, ET UNE SUR-PROMESSE CORRIGÉE.** Ce rapport
+affirmait d'abord que « chaque correction HIGH et MEDIUM est mesurée sur le
+code d'AVANT ». Je l'ai **vérifié** en remplaçant **mes trente fichiers
+source** par leurs versions de `origin/bugs947/base` et en relançant toute la
+suite du lot d'un coup. Résultat : **96 cas rouges**, couvrant **48 défauts sur
+70** — et **sept MEDIUM ne rougissaient pas du tout** : S184-1, S188-7, S188-8,
+S189-2, S189-3, S190-3, S190-4. Les sept vivent dans un `useMemo` ou un
+gestionnaire de JSX que rien n'exporte : je les avais corrigés **sans les
+mesurer**, et la phrase les couvrait quand même. **La promesse était fausse.**
+Elle est tenue depuis : `S184-S190-ecrans.test.js`, **16 cas**, dont **10
+rouges sur la base**, au moins un par défaut — chacun en deux mesures, le
+TEXTE de la source (elle pince la forme corrigée et refuse l'ancienne, la
+méthode que la maison emploie déjà pour les chemins qu'aucun export ne
+traverse) et la RÈGLE rejouée à côté sur des nombres.
+
+**CE QUI RESTE SANS ROUGE, NOMMÉ.** **Quatorze** LOW n'ont pas de cas rouge :
+S179-1, S179-3, S184-2, S184-5, S184-6, S184-7, S184-8, S188-6, S191-4,
+S191-6, S192-3, S198-2, S198-3, S198-7. Ce sont des gestes de rendu et
+d'ordre d'exécution — un `catch` ajouté, un drapeau remis à zéro, un `await`
+posé, une couleur de jeton — dont le fait tient dans quelques lignes de JSX
+sans point d'entrée. **Je ne le cache pas et je ne l'habille pas** : ils sont
+vérifiés par lecture et par les suites des modules, qui restent vertes, pas
+par un cas qui rougit. C'est la limite honnête de ce lot.
+
+Le compte se referme : 48 défauts rouges au balayage, **+8** par le banc neuf
+(les sept MEDIUM, plus S189-8 que le balayage avait aussi laissé passer) =
+**56 défauts sur 70 mesurés sur le code d'avant**, et quatorze nommés
+ci-dessus. Pour ces cinquante-six, les cas visés rougissent bien sur
+la base — les comptes sont donnés défaut par défaut ci-dessous.
 
 **Suites des modules touchés, toutes vertes** (`TZ=Europe/Berlin`) :
 statistik 55 fichiers / 728 cas · unterkunft 78 / 1067 · projekte + notation
-40 / 571 · lot L13 13 / 190.
+40 / 571 · lot L13 15 / 221.
 
 **Lint** : `npx eslint src/modules/statistik src/modules/unterkunft
 src/modules/projekte src/modules/notation src/__tests__/bugs947/l13` → **0**.
