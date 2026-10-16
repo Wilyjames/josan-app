@@ -604,8 +604,18 @@ export const abteilungKonvId = (abteilungId, wer) => {
 };
 
 /** Les slugs de personne que PLUSIEURS entrees du registre se partagent — donc
- *  les boites qui melangent deux courriers. Lecture pure, pour qu'un ecran ou
- *  un banc puisse le DIRE au lieu de le subir. */
+ *  les boites qui melangent deux courriers. Rend une Map `slug → [noms triés]`,
+ *  pour que l'ecran puisse NOMMER les deux hommes concernes au lieu de dire
+ *  qu'il y a « un probleme ». Lecture pure.
+ *
+ *  BUGS-947 S099-5 — c'est la moitie reparable du defaut : l'id ne peut pas
+ *  changer sans une migration des fils existants (en-tete ci-dessus), mais une
+ *  collision peut etre DITE. Les deux producteurs de fils d'Abteilung la
+ *  portent desormais dans leur resultat (`namensKonflikt`) : le Posteingang la
+ *  subissait en silence (son dedoublonnage `gesehen` faisait simplement
+ *  disparaitre le second homme de la liste), et l'homme lui-meme n'avait aucun
+ *  moyen de savoir que sa boite etait partagee. Un champ de plus ne casse
+ *  aucun ecran : qui ne le lit pas se comporte comme hier. */
 export function abteilungNamensKonflikte(namen = []) {
   const proSlug = new Map();
   for (const n of namen) {
@@ -615,7 +625,9 @@ export function abteilungNamensKonflikte(namen = []) {
     if (!proSlug.has(p)) proSlug.set(p, new Set());
     proSlug.get(p).add(nom);
   }
-  return new Set([...proSlug.entries()].filter(([, s]) => s.size > 1).map(([p]) => p));
+  return new Map([...proSlug.entries()]
+    .filter(([, s]) => s.size > 1)
+    .map(([p, s]) => [p, [...s].sort()]));
 }
 
 export const istAbteilungFaden = (konvId) => String(konvId || "").startsWith("a_");

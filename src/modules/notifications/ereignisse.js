@@ -354,17 +354,40 @@ export const ZUWEISUNG_STATUS_PRAEFIX = "zuweisung-status:";
 //  identifiant libre et le comportement d'avant (même règle que sa voisine,
 //  qui rend `null` sur un ciblage incomplet).
 // ============================================================
-export function zuweisungStatusId({ name, tag, schichtKey, status }) {
+// ------------------------------------------------------------
+//  BUGS-947 S180-6 — DEUX HOMONYMES N'AVAIENT QU'UNE SEULE CLOCHE.
+//
+//  La clef se frappait sur le NOM. Deux Mitarbeiter qui portent le meme nom
+//  (la maison en compte : le Wochenplan les departage deja par id) et qui
+//  repondent la MEME Schicht avec le MEME statut tombaient sur la meme clef :
+//  meme id, contenu different (le motif, la Baustelle) — donc, par la regle
+//  du backend KV rappelee ci-dessus, la seconde reponse REMPLACAIT la
+//  premiere. L'Einsatzplanung voyait un homme repondre et l'autre disparaitre.
+//  C'est le n°159 par la petite porte : un NOM n'est pas une personne.
+//
+//  `maId` entre donc dans la clef quand l'appelant le connait, et le nom reste
+//  le repli quand il ne le connait pas : les ids deja poses ne bougent pas, et
+//  aucune cloche en place n'est dedoublee par ce changement. Le nom reste
+//  EXIGE dans les deux cas — un avis sans nom n'a rien a montrer, et la porte
+//  garde exactement le refus d'hier (`null` sur un ciblage incomplet).
+//
+//  L'APPELANT EST HORS DE CE LOT, et c'est un mot : `bestaetigung/
+//  repository.js` l.316 lit deja `args.maId` quatre lignes plus bas (l.320) et
+//  ne le passe pas ici — signale au rapport. Tant qu'il ne le passe pas, le
+//  repli par le nom donne le comportement d'hier, trou compris.
+// ------------------------------------------------------------
+export function zuweisungStatusId({ name, maId = null, tag, schichtKey, status }) {
   const n = clean(name); const t = clean(tag); const k = clean(schichtKey); const s = clean(status);
+  const m = clean(maId);
   if (!n || !t || !k || !s) return null;
-  return `${ZUWEISUNG_STATUS_PRAEFIX}${n}:${t}:${k}:${s}`;
+  return `${ZUWEISUNG_STATUS_PRAEFIX}${m || n}:${t}:${k}:${s}`;
 }
 
 /** Réponse d'un Mitarbeiter → Einsatzplanung (Einsatzleitung). bestätigt = info,
  *  absage/pendeln = wichtig (section « Zu erledigen » de la cloche). */
-export function zuweisungStatusNotif({ name, status, baustelle, tag = "", schichtKey = null, grund = null, ziel = {} }) {
+export function zuweisungStatusNotif({ name, maId = null, status, baustelle, tag = "", schichtKey = null, grund = null, ziel = {} }) {
   const lbl = ANTWORT_LABEL[status] || status;
-  const id = zuweisungStatusId({ name, tag, schichtKey, status });
+  const id = zuweisungStatusId({ name, maId, tag, schichtKey, status });
   return {
     ...(id ? { id } : {}),
     an: "dispo:einsatzleiter",
