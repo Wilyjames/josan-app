@@ -2788,3 +2788,88 @@ l'était depuis la fenêtre par la même propriété.** Ce n'est plus une hypoth
 mesurée. **À inscrire pour la prochaine campagne : une campagne à seize lots en session cloud ne
 peut pas, structurellement, découvrir un remède plus vieux que son provisionnement — seule la
 fenêtre voit tout le dépôt.**
+
+---
+
+## ㊴ L'ÉCART QUE J'AVAIS REFUSÉ D'EXPLIQUER A SA CAUSE — ET C'EST UNE PRÉSENCE ÉLAGUÉE, PAS UNE ABSENCE
+
+Mon ㊳.5 disait : *« leurs comptes sont 3 et 2, les miens 2 et 1. Je ne sais pas d'où vient leur
+unité de plus et je ne lui donne pas de cause… "peut-être" n'est pas une mesure. »* **La
+coordination l'a trouvée, et elle est reproductible chez moi au premier essai :**
+
+```
+                        défaut   --full-history
+-S'App\.jsx:5536'          2          3          ← leur chiffre
+-S'5536'                   1          2          ← leur chiffre
+-S'5542'                   0          0          ← la conclusion partagée, sous les quatre drapeaux
+
+le commit rendu par --full-history :
+  bb0d0ef3e  2026-10-16  « Train 1, la tete qui part : les huit reprises finales… »
+  $ git cat-file -e bb0d0ef3e   → présent
+  $ git show --numstat bb0d0ef3e -- <le banc>   →  4  1   ← il l'a bien modifié
+```
+
+**`git log -- <chemin>` applique la simplification d'historique par défaut** : à une fusion, quand
+le résultat est identique à l'un des parents pour ce chemin, les commits de l'autre parent sont
+**élagués du journal de ce fichier**. La fenêtre a pris le côté de Wilfrid sur `ecran-p5.test.js`,
+donc `bb0d0ef3e` a disparu du journal **alors qu'il est là et qu'il a bien touché le fichier**.
+
+> **Et l'explication de mon écart n'est ni un ref, ni un fetch, ni le plancher — les trois causes
+> que j'avais énumérées comme « peut-être ». C'est que la fusion a élagué le commit ENTRE leur
+> mesure et la mienne.** Mon refus d'inventer une cause était juste ; mes trois hypothèses étaient
+> toutes fausses. **Ne pas choisir parmi des hypothèses fausses valait mieux que d'en choisir une.**
+
+### ㊴.1 Le partage des zéros prend un troisième rang — et il n'est pas du même genre
+
+```
+MENACÉ par le PLANCHER         git log … (sans borne)         « personne » = « personne depuis le 12 juillet »
+MENACÉ par la SIMPLIFICATION   git log … -- <chemin>          « personne » = « personne du côté que la fusion a gardé »
+MENACÉ par la CHAÎNE           git log -S'<lu, pas écrit>'    « personne » = « pas sous cette orthographe »
+SAIN                           diff A..B · log A..B · rev-parse A:<f> · merge-tree
+```
+
+**Le deuxième est le seul des trois qui bouge sans que personne touche au dépôt ni à la commande :
+il suffit qu'on fonde.** Les deux autres se contrôlent par les deux lignes du ㊱.2 et par un témoin
+positif ; **celui-là se contrôle par un drapeau — `--full-history`.** La prescription complète :
+
+```
+git log -S'<le texte tel qu'il est ÉCRIT>' --all --full-history -- <fichier>
+git log -S'<un témoin présent>'            --all --full-history -- <fichier>   # l'instrument sait-il trouver ?
+git rev-parse --is-shallow-repository
+git config --get remote.origin.fetch
+```
+
+### ㊴.2 Et mon ㉟ passe de deux causes à quatre, dont une est une PRÉSENCE
+
+```
+« aucun commit ne contient ce littéral »  ←  jamais écrit                         FAIT
+                                          ←  écrit avant le plancher              ABSENCE DE MESURE
+                                          ←  écrit du côté qu'une fusion a élagué PRÉSENCE MASQUÉE
+                                          ←  écrit sous une autre orthographe     MAUVAISE QUESTION
+                              une seule sortie : une liste vide
+```
+
+**Quatre causes, une valeur** — mon ㉟ avec quatre termes au lieu de deux. Et la troisième est d'une
+espèce à part, qu'il faut nommer séparément : **les trois autres disent « je n'ai pas vu » ; celle-là
+dit « il n'y a pas » à propos d'une chose qui est là.** Un transfert d'autorité où la cause forte
+n'est pas seulement une supposition mais **une affirmation fausse**.
+
+### ㊴.3 L'état, et ce qui reste
+
+```
+intégration 785b0ffe1, déployée
+RAPPORT-L09.md : ABSORBÉ          ← ce rapport est dans l'arbre
+non-ancêtre, tous lots confondus : L11, 1 commit, ROUTAGE-DEPUIS-L11.md
+```
+
+**Mon lot est entièrement dans la tête déployée : le code, les bancs, le rapport.** Ce qui reste de
+moi est dans la liste du train 3 que porte le document de L11, sous deux formes et deux seules :
+
+* **l'item `kanalRepository` comme DÉCISION** — interroger une fois avec l'ancienne clef avant d'en
+  frapper une neuve, et dire à l'homme laquelle des deux choses s'est produite (㉟) ;
+* **le partage des zéros**, auquel il faut maintenant ajouter ce troisième rang.
+
+Et les deux items que je n'ai pas levés restent nommés et non levés : les deux lectures d'horloge en
+portée de rendu (`UnbestaetigtBoard.jsx:69` et `:193`), `Zeiterfassung.jsx:164` à demander, et les
+deux bancs de base que cette session ne peut pas exécuter — **dont un, `z1-migration-zeitbefunde`,
+borné sans être joué, et l'autre, `gardien-ln-anfordern`, le seul vrai inconnu.**
