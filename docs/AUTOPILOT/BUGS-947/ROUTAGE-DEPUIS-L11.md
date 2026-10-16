@@ -771,3 +771,55 @@ Les deux se corrigent au meme endroit, dans FAKTEN.
 
 Je n'y touche pas : hors perimetre, et c'est une lecture — elle appartient a la
 fenetre. Je remonte la mesure.
+
+---
+
+## 13. LOT L09 — LA CLEF DE SEMAINE EST POSEE CHEZ MOI ; IL LUI RESTE DEUX
+## MOTS, ET UN CHAMP QUI LUI MANQUE
+
+La maison a tranche : **`zuweisung-status-woche:<maId>:<tag>`**. Pose dans
+`src/modules/notifications/ereignisse.js` (mon perimetre), avec 11 mesures dont
+7 rouges sur le code d'avant. Exports neufs :
+`ZUWEISUNG_STATUS_WOCHE_PRAEFIX`, `zuweisungStatusWocheId({ maId, tag })`, et
+un parametre `woche` sur `zuweisungStatusNotif`.
+
+Sa ligne, `src/modules/bestaetigung/repository.js:335` :
+
+```js
+//  avant
+melde(zuweisungStatusNotif({ name: args.name, status: "bestaetigt",
+  baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
+  ziel: { weekTag: args.tag } }));
+//  apres
+melde(zuweisungStatusNotif({ name: args.name, maId: <son maId>, woche: true,
+  status: "bestaetigt", baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
+  ziel: { weekTag: args.tag } }));
+```
+
+**ATTENTION, LE CHAMP N'EST PAS LA.** Contrairement a `antwort`,
+`wocheBestaetigen` recoit `{ tag, name, faellige, alleSchichten }` : il n'a
+**pas** de `args.maId`. La porte de la maison keye sa semaine par
+`wKey(tag, name)`. Les `maId` vivent dans `faellige[].maId`, et ils designent
+tous la MEME personne — celle que `name` nomme, puisque le magasin est keye par
+elle. Deux chemins, a son choix :
+
+* `args.faellige[0].maId` sur place — le garde `n > 0` au-dessus de l'appel
+  assure qu'il y en a au moins un ;
+* un `maId` passe par l'ecran, si la maison prefere que la porte le recoive.
+
+Pourquoi **`woche: true`** en plus du `maId`, et pas un repli automatique sur
+l'absence de `schichtKey` : l'absence d'un champ n'est pas une affirmation. Un
+repli sur `schichtKey` manquant ferait tomber une reponse de SCHICHT dont
+l'appelant aurait oublie la clef sur la clef de SEMAINE — et deux reponses de
+Schichten differentes s'y ecraseraient en silence. Un empilement se voit, un
+ecrasement ne se voit pas. Mesure dans le banc
+(`le drapeau est EXPLICITE : un schichtKey oublie ne tombe pas sur la semaine`).
+
+Sans `maId`, la clef reste `null` et le comportement est **exactement** celui
+d'hier, trou compris : aucune cloche posee ne bouge, rien ne se dedouble. La
+derniere mesure du banc chiffre ce qui reste ouvert tant que sa ligne n'est pas
+la.
+
+Et sa sonde, pour celle-ci comme pour la precedente : **deux `maId` differents
+donnent-ils deux ids differents ?** — mesurer contre un arbre qui porte
+`bugs947/l11-koordination`.

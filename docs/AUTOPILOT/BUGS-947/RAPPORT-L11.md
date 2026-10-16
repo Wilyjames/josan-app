@@ -34,7 +34,7 @@ demandait un banc de regression que pour C-SUR, HIGH et MEDIUM.
 
 | | TZ=Europe/Berlin | TZ=UTC |
 |---|---|---|
-| Les cinq modules du lot + `src/__tests__/bugs947` | 139 fichiers, 2059 mesures, **0 rouge** | 139 fichiers, 2059 mesures, **0 rouge** |
+| Les cinq modules du lot + `src/__tests__/bugs947` | 140 fichiers, 2070 mesures, **0 rouge** | 140 fichiers, 2070 mesures, **0 rouge** |
 
 (138 fichiers / 2039 mesures a la livraison du 16.10 au matin ; +1 fichier et
 +20 mesures l'apres-midi, en reponse aux deux questions de la coordination —
@@ -616,3 +616,52 @@ mon code** — un second chemin qui reconnait une fonction pure, exportee, de
 premier niveau, qui refuse le manque de motif sur-le-champ. Acte : le geste
 reste, les deux juges partages (`bearbeitenEntscheid` et
 `zuruecknehmenEntscheid`) restent la seule autorite des deux backends.
+
+---
+
+## 16.10.2026, 10h — LA CLEF DE L'AVIS DE SEMAINE, POSEE SUR DECISION
+
+La maison a tranche la clef que j'avais refuse d'inventer :
+**`zuweisung-status-woche:<maId>:<tag>`** — un avis par personne et par
+semaine, remplace. Elle tombe dans mon perimetre
+(`notifications/ereignisse.js`), je l'ai posee, avec son banc.
+
+Le fait, que j'avais signale et que L09 a confirme par sa propre mesure :
+`wocheBestaetigen` ne passe AUCUN `schichtKey` — il n'en existe pas pour un
+avis de semaine — donc `zuweisungStatusId` rendait `null`, l'avis partait SANS
+ID, et chaque « Ganze Woche bestätigen » empilait une ligne neuve sur la cloche
+de l'Einsatzplanung.
+
+Ce qui est pose : `ZUWEISUNG_STATUS_WOCHE_PRAEFIX`, `zuweisungStatusWocheId({
+maId, tag })`, et un parametre `woche` sur `zuweisungStatusNotif`.
+Banc : `src/__tests__/bugs947/l11/S180-6-clef-de-semaine.test.js`, 11 mesures,
+**7 rouges sur mon propre HEAD d'avant** (`7fd411c7c`) ; les 4 autres sont les
+gardes de non-regression, elles doivent passer avant comme apres.
+
+**Deux decisions de forme, et leur raison, parce qu'elles ne sont pas dans
+l'enonce de la clef :**
+
+1. **Un drapeau `woche` EXPLICITE, et non « pas de `schichtKey` ».** L'absence
+   d'un champ n'est pas une affirmation. Si le repli se declenchait sur un
+   `schichtKey` manquant, une reponse de SCHICHT dont l'appelant aurait oublie
+   la clef tomberait sur la clef de semaine, et deux reponses de Schichten
+   differentes s'y ECRASERAIENT en silence. Un empilement se voit, un
+   ecrasement ne se voit pas. Mesure a l'appui dans le banc.
+2. **Aucun repli par le nom sur cette clef**, a la difference de la clef de
+   Schicht : la forme tranchee dit `<maId>`, et deux homonymes qui confirment
+   la meme semaine sont precisement ce que cette clef doit separer. Sans
+   `maId`, la clef reste `null` et le comportement est exactement celui
+   d'hier, trou compris — aucune cloche posee ne bouge.
+
+**CE QUI RESTE A L09, et un champ lui manque** : `wocheBestaetigen` recoit
+`{ tag, name, faellige, alleSchichten }` et n'a **pas** de `maId` a son premier
+niveau — la porte de la maison keye sa semaine par `wKey(tag, name)`. Les
+`maId` vivent dans `faellige[].maId` et designent tous la MEME personne, celle
+que `name` nomme, puisque le magasin est keye par elle. Deux chemins, a son
+choix : `args.faellige[0].maId` sur place (le garde `n > 0` assure qu'il y en a
+au moins un), ou un `maId` passe par l'ecran. Plus le drapeau `woche: true`.
+La derniere mesure du banc chiffre ce qui reste ouvert : sans `maId`, deux
+confirmations empilent encore deux lignes.
+
+Verifie aussi : le banc du lot L09 (`src/modules/bestaetigung`, 325 mesures)
+reste **vert** — ma signature n'a rien casse chez l'appelant.
