@@ -669,6 +669,78 @@ seule est **vert sur la tete fondue** : 28 fichiers, 218 mesures, zero rouge,
 sans que personne ait touche a quoi que ce soit — exactement ce que le §5.1
 annoncait.
 
+### 5.2quater n°437 ET QUATRE VOISINES — CINQ REFUS QUI PARLAIENT COMME DES
+SUCCES (route par la coordination, train 1, mon perimetre)
+
+`src/modules/lohn/components/LohnBereich.jsx`. Trouvees par L13 (lecture a la
+main) et confirmees par L09 (outil borne) ; **leurs cinq numeros de ligne etaient
+ceux d'un blob anterieur au mien** (`74e653e10`, 2362 lignes, contre `a31d3e69a`,
+2688 lignes — 326 lignes d'ecart), et la coordination les a re-mesurees sur ma
+tete avant de me les donner. J'ai re-mesure a mon tour : les cinq formes et le
+blob concordent.
+
+**CE QUE LE DEFAUT EST, mesure avant de corriger et NON repris de l'enonce.** La
+porte est `toast(msg, type)` et le type vaut **« ok » par defaut**
+(`src/legacy/App.jsx:1209`) : un echec qui omet son type est annonce comme une
+reussite. Pour trois des cinq, le succes et l'echec du MEME bouton sont ecrits a
+une ligne d'intervalle.
+
+**Mais l'effet n'est PAS une couleur, contrairement a ce que l'enonce disait, et
+je l'ai verifie avant de l'ecrire** : il n'existe **aucune regle `.toast`, `.ok`
+ou `.err`** dans les feuilles du depot (`grep toast src/index.css src/App.css`
+= 0), et la page construite ne charge qu'une feuille de fontes. Les deux effets
+qui restent sont reels et suffisent :
+
+| effet | avant | apres |
+| --- | --- | --- |
+| duree a l'ecran (`TOAST_MS`) | **2 600 ms** (`ok`) | **9 000 ms** (`err`) |
+| type lisible (`data-typ`, `className`) | `ok` | `err` |
+
+Un export echoue disparaissait donc en 2,6 s, **exactement comme une
+confirmation**. C'est la le dommage, et il est plus defendable que l'argument de
+la couleur.
+
+**LE GESTE : un `, "err"` et rien d'autre.** Zero clef neuve, zero dictionnaire,
+zero fichier d'un autre lot. L'idiome de la maison etait **deja deux fois dans ce
+meme fichier** (l.830 et l.1708). Lignes finales, apres pose :
+
+```
+ 981   } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }   (PDF)
+1008   } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }   (Excel)
+1727   } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }   (PDF)
+1981   toast && toast(tt("Kondition nicht gespeichert"), "err");         (setKonfig)
+2143   toast && toast(String((e && e.message) || e), "err");             (vmaRegelSetzen) = n°437
+```
+
+Les numeros n'ont pas bouge : le geste n'ajoute aucune ligne.
+
+**LA l.1981 ETAIT A MOITIE A MON CREDIT ET A MOITIE NON FINIE.** Les deux lots
+avaient cite `toast("Konditionen nicht gespeichert — die Regel bleibt, wie sie
+war.")` ; chez moi cette phrase ne vit plus que **dans un commentaire** (l.1975),
+remplacee au §5.2bis par `tt("Kondition nicht gespeichert")`, clef existante en
+cinq langues. **Mais le geste n'avait pas change de type** : le toast restait
+neutre. Une correction reussie qui laisse le defaut en place — je ne la compte
+pas comme une faute, je la compte comme **non finie**, et elle l'est maintenant.
+
+**LE BANC MESURE LA FORME, PAS LES CINQ LITTERAUX**
+(`src/__tests__/bugs947/l12/n437-ein-fehler-spricht-nicht-wie-ein-erfolg.test.js`).
+Le banc de la maison qui recense n°437 cherche la chaine
+`toast(String(e.message || e));` ; ma ligne ecrivait `String((e && e.message) || e)`
+— **l'orthographe defensive du meme geste** — et passait. Formule de L13 : « un
+banc qui interdit un litteral laisse passer l'orthographe la plus prudente du
+meme defaut ; celui qui ecrit vite se fait prendre, celui qui ecrit
+soigneusement passe — l'inverse de ce qu'un banc doit faire. » Mon banc lit donc
+**l'arbre de syntaxe** (`@babel/parser`, greffon jsx) : **tout `toast(...)` qui
+vit dans un `catch` doit porter son type**, quelle que soit la facon de
+l'ecrire, **et ce type doit etre un de ceux que `TOAST_MS` connait** — un mot
+invente retomberait sur la duree `ok` et rendrait la correction muette. Une
+clause ① verifie en plus que le banc n'a pas perdu son objet (au moins cinq
+toasts de catch trouves), pour qu'un compte tombe a zero ne se lise jamais comme
+une reparation.
+
+**ROUGE SUR LE CODE DE L'AVANT**, avec les cinq lignes nommees : `981, 1008,
+1727, 1981, 2143`. Vert apres. Lint 0 sur les quatre dossiers.
+
 ### 5.3 Une moitie de S164-7
 
 `src/lib/lohn.js:544` — `if(!r.aktiv||!(+r.proz))continue;`. La seconde moitie
