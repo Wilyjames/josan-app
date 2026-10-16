@@ -1333,7 +1333,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1413,7 +1413,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1517,7 +1517,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -10236,7 +10236,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    }
   },
   {
@@ -10376,7 +10376,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|ohne-g0|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -10462,7 +10462,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -10568,7 +10568,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -15100,7 +15100,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15300,7 +15300,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15390,7 +15390,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15499,7 +15499,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15581,7 +15581,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15771,7 +15771,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15861,7 +15861,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15966,7 +15966,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17782,7 +17782,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    }
   },
   {
@@ -17918,7 +17918,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle",
@@ -18000,7 +18000,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
@@ -18101,7 +18101,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
@@ -21676,7 +21676,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -22633,7 +22633,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -23036,7 +23036,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19356 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"

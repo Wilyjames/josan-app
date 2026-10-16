@@ -4890,10 +4890,10 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    pied du tiroir, l'avis parle l'or clair de la maison (celui de
    « Profil wechseln ») sur un fond qui le porte ; le rouge du refus suit
    la meme regle. Le bandeau du haut de page, lui, ne change pas. */
-.side-foot>.fuss-warte{color:#E4C98D;background:rgba(194,154,75,.16);border:1px solid rgba(194,154,75,.35)}
-.side-foot .fuss-warte-halt{color:#F0C674}
-.side-foot>.fuss-halt{color:#F0A9A5;background:rgba(226,112,106,.14);border:1px solid rgba(226,112,106,.3)}
-.side-foot>.fuss-korb .fuss-korb-kopf{color:#E4C98D;opacity:1}
+.side-foot>.fuss-warte{color:${C.sky};background:color-mix(in srgb,${C.sky} 14%,transparent);border:1px solid color-mix(in srgb,${C.sky} 35%,transparent)}
+.side-foot .fuss-warte-halt{color:${C.sky}}
+.side-foot>.fuss-halt{color:${C.nachtRotText};background:color-mix(in srgb,${C.nachtRotLinie} 16%,transparent);border:1px solid color-mix(in srgb,${C.nachtRotLinie} 35%,transparent)}
+.side-foot>.fuss-korb .fuss-korb-kopf{color:${C.sky};opacity:1}
 .vw-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}
 .vw-archiv summary{cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:800}
 .vw-archiv .kf-liste{margin-top:9px}

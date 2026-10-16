@@ -4,7 +4,7 @@
  "quellen": {
   "abdeckungErzeugt": "2026-10-16T08:49:37.808Z",
   "p5Erzeugt": "2026-09-30",
-  "gateSweepErzeugt": "2026-10-16T14:08:36.070Z",
+  "gateSweepErzeugt": "2026-10-16T14:25:57.567Z",
   "ersteKlausel": 195,
   "letzteKlausel": 551,
   "urteilBis": 548
@@ -11699,7 +11699,7 @@
    "id": "src/legacy/App.jsx#AdressePruefChip",
    "titel": "AdressePruefChip",
    "modul": "legacy",
-   "zeile": 15261,
+   "zeile": 15246,
    "sichten": [],
    "anker": []
   },
@@ -11708,7 +11708,7 @@
    "id": "src/legacy/App.jsx#Antraege",
    "titel": "Antraege",
    "modul": "legacy",
-   "zeile": 13083,
+   "zeile": 13071,
    "sichten": [],
    "anker": [
     "antr",
@@ -11723,7 +11723,7 @@
    "id": "src/legacy/App.jsx#AntragModal",
    "titel": "AntragModal",
    "modul": "legacy",
-   "zeile": 21873,
+   "zeile": 21858,
    "sichten": [],
    "anker": []
   },
@@ -11752,7 +11752,7 @@
    "id": "src/legacy/App.jsx#Bilanz",
    "titel": "Bilanz",
    "modul": "legacy",
-   "zeile": 12242,
+   "zeile": 12230,
    "sichten": [
     "bilanz"
    ],
@@ -11763,7 +11763,7 @@
    "id": "src/legacy/App.jsx#BstManuell",
    "titel": "BstManuell",
    "modul": "legacy",
-   "zeile": 16900,
+   "zeile": 16885,
    "sichten": [],
    "anker": []
   },
@@ -11772,7 +11772,7 @@
    "id": "src/legacy/App.jsx#ByDay",
    "titel": "ByDay",
    "modul": "legacy",
-   "zeile": 12312,
+   "zeile": 12300,
    "sichten": [],
    "anker": []
   },
@@ -11781,7 +11781,7 @@
    "id": "src/legacy/App.jsx#Cockpit",
    "titel": "Cockpit",
    "modul": "legacy",
-   "zeile": 6249,
+   "zeile": 6245,
    "sichten": [
     "cockpit"
    ],
@@ -11796,7 +11796,7 @@
    "id": "src/legacy/App.jsx#DemoRolePicker",
    "titel": "DemoRolePicker",
    "modul": "legacy",
-   "zeile": 3607,
+   "zeile": 3603,
    "sichten": [],
    "anker": []
   },
@@ -11805,7 +11805,7 @@
    "id": "src/legacy/App.jsx#Dispo",
    "titel": "Dispo",
    "modul": "legacy",
-   "zeile": 4008,
+   "zeile": 4004,
    "sichten": [],
    "anker": [
     "abw-volet",
@@ -11862,7 +11862,7 @@
    "id": "src/legacy/App.jsx#FinanzenView",
    "titel": "FinanzenView",
    "modul": "legacy",
-   "zeile": 16932,
+   "zeile": 16917,
    "sichten": [
     "finanzen"
    ],
@@ -11873,7 +11873,7 @@
    "id": "src/legacy/App.jsx#FirstLogin",
    "titel": "FirstLogin",
    "modul": "legacy",
-   "zeile": 21823,
+   "zeile": 21808,
    "sichten": [],
    "anker": []
   },
@@ -11882,7 +11882,7 @@
    "id": "src/legacy/App.jsx#FuelSec",
    "titel": "FuelSec",
    "modul": "legacy",
-   "zeile": 12320,
+   "zeile": 12308,
    "sichten": [],
    "anker": []
   },
@@ -11900,7 +11900,7 @@
    "id": "src/legacy/App.jsx#KontoView",
    "titel": "KontoView",
    "modul": "legacy",
-   "zeile": 17682,
+   "zeile": 17667,
    "sichten": [
     "konto"
    ],
@@ -11924,7 +11924,7 @@
    "id": "src/legacy/App.jsx#KraftstoffFuelView",
    "titel": "KraftstoffFuelView",
    "modul": "legacy",
-   "zeile": 14907,
+   "zeile": 14892,
    "sichten": [
     "fuel"
    ],
@@ -11937,7 +11937,7 @@
    "id": "src/legacy/App.jsx#KraftstoffView",
    "titel": "KraftstoffView",
    "modul": "legacy",
-   "zeile": 15046,
+   "zeile": 15031,
    "sichten": [],
    "anker": []
   },
@@ -11946,7 +11946,7 @@
    "id": "src/legacy/App.jsx#LNView",
    "titel": "LNView",
    "modul": "legacy",
-   "zeile": 14228,
+   "zeile": 14213,
    "sichten": [],
    "anker": [
     "ln-klassisch-dossier",
@@ -11958,7 +11958,7 @@
    "id": "src/legacy/App.jsx#LineChart",
    "titel": "LineChart",
    "modul": "legacy",
-   "zeile": 16861,
+   "zeile": 16846,
    "sichten": [],
    "anker": []
   },
@@ -11967,7 +11967,7 @@
    "id": "src/legacy/App.jsx#LnDossierMontage",
    "titel": "LnDossierMontage",
    "modul": "legacy",
-   "zeile": 14705,
+   "zeile": 14690,
    "sichten": [],
    "anker": []
   },
@@ -11976,7 +11976,7 @@
    "id": "src/legacy/App.jsx#Login",
    "titel": "Login",
    "modul": "legacy",
-   "zeile": 3364,
+   "zeile": 3360,
    "sichten": [],
    "anker": []
   },
@@ -11994,7 +11994,7 @@
    "id": "src/legacy/App.jsx#LohnMonatView",
    "titel": "LohnMonatView",
    "modul": "legacy",
-   "zeile": 16137,
+   "zeile": 16122,
    "sichten": [
     "lohnmonat"
    ],
@@ -12007,7 +12007,7 @@
    "id": "src/legacy/App.jsx#LohnSaetze",
    "titel": "LohnSaetze",
    "modul": "legacy",
-   "zeile": 13867,
+   "zeile": 13852,
    "sichten": [],
    "anker": []
   },
@@ -12016,7 +12016,7 @@
    "id": "src/legacy/App.jsx#LohnSaetzeView",
    "titel": "LohnSaetzeView",
    "modul": "legacy",
-   "zeile": 14170,
+   "zeile": 14155,
    "sichten": [
     "loehne"
    ],
@@ -12027,7 +12027,7 @@
    "id": "src/legacy/App.jsx#LohnView",
    "titel": "LohnView",
    "modul": "legacy",
-   "zeile": 13772,
+   "zeile": 13757,
    "sichten": [
     "lohn"
    ],
@@ -12038,7 +12038,7 @@
    "id": "src/legacy/App.jsx#LohnZustaendig",
    "titel": "LohnZustaendig",
    "modul": "legacy",
-   "zeile": 14163,
+   "zeile": 14148,
    "sichten": [],
    "anker": [
     "lohn-zustaendig-*"
@@ -12049,7 +12049,7 @@
    "id": "src/legacy/App.jsx#MA",
    "titel": "MA",
    "modul": "legacy",
-   "zeile": 19476,
+   "zeile": 19461,
    "sichten": [],
    "anker": [
     "heute.abweichung.tor",
@@ -12066,7 +12066,7 @@
    "id": "src/legacy/App.jsx#MaAntraege",
    "titel": "MaAntraege",
    "modul": "legacy",
-   "zeile": 21418,
+   "zeile": 21403,
    "sichten": [],
    "anker": [
     "ma-antrag-kraftstoff",
@@ -12081,7 +12081,7 @@
    "id": "src/legacy/App.jsx#MaChat",
    "titel": "MaChat",
    "modul": "legacy",
-   "zeile": 21336,
+   "zeile": 21321,
    "sichten": [],
    "anker": []
   },
@@ -12090,7 +12090,7 @@
    "id": "src/legacy/App.jsx#MaFahrgemeinschaftPanel",
    "titel": "MaFahrgemeinschaftPanel",
    "modul": "legacy",
-   "zeile": 20135,
+   "zeile": 20120,
    "sichten": [],
    "anker": [
     "ma-fg-abgesprungen",
@@ -12102,7 +12102,7 @@
    "id": "src/legacy/App.jsx#MaFahrzeugPanel",
    "titel": "MaFahrzeugPanel",
    "modul": "legacy",
-   "zeile": 20290,
+   "zeile": 20275,
    "sichten": [],
    "anker": [
     "fuhrpark-qr-selfservice-ma"
@@ -12113,7 +12113,7 @@
    "id": "src/legacy/App.jsx#MaGrosseWarnung",
    "titel": "MaGrosseWarnung",
    "modul": "legacy",
-   "zeile": 19456,
+   "zeile": 19441,
    "sichten": [],
    "anker": []
   },
@@ -12122,7 +12122,7 @@
    "id": "src/legacy/App.jsx#MaPlan",
    "titel": "MaPlan",
    "modul": "legacy",
-   "zeile": 20443,
+   "zeile": 20428,
    "sichten": [],
    "anker": [
     "ma-anwesenheit-*",
@@ -12139,7 +12139,7 @@
    "id": "src/legacy/App.jsx#MaProfil",
    "titel": "MaProfil",
    "modul": "legacy",
-   "zeile": 21513,
+   "zeile": 21498,
    "sichten": [],
    "anker": [
     "ma-profil.benachrichtigungen",
@@ -12153,7 +12153,7 @@
    "id": "src/legacy/App.jsx#MaStunden",
    "titel": "MaStunden",
    "modul": "legacy",
-   "zeile": 21172,
+   "zeile": 21157,
    "sichten": [],
    "anker": [
     "ma-stunden-kopf",
@@ -12165,7 +12165,7 @@
    "id": "src/legacy/App.jsx#MaUnterkunftPanel",
    "titel": "MaUnterkunftPanel",
    "modul": "legacy",
-   "zeile": 20038,
+   "zeile": 20023,
    "sichten": [],
    "anker": [
     "ma-unterkunft-problem"
@@ -12176,7 +12176,7 @@
    "id": "src/legacy/App.jsx#MaViewSwitch",
    "titel": "MaViewSwitch",
    "modul": "legacy",
-   "zeile": 3664,
+   "zeile": 3660,
    "sichten": [],
    "anker": []
   },
@@ -12185,7 +12185,7 @@
    "id": "src/legacy/App.jsx#MatTeamMsg",
    "titel": "MatTeamMsg",
    "modul": "legacy",
-   "zeile": 15278,
+   "zeile": 15263,
    "sichten": [],
    "anker": []
   },
@@ -12194,7 +12194,7 @@
    "id": "src/legacy/App.jsx#MatVerfolgungStandalone",
    "titel": "MatVerfolgungStandalone",
    "modul": "legacy",
-   "zeile": 15319,
+   "zeile": 15304,
    "sichten": [
     "matverfolgung"
    ],
@@ -12205,7 +12205,7 @@
    "id": "src/legacy/App.jsx#MaterialView",
    "titel": "MaterialView",
    "modul": "legacy",
-   "zeile": 15335,
+   "zeile": 15320,
    "sichten": [
     "material"
    ],
@@ -12231,7 +12231,7 @@
    "id": "src/legacy/App.jsx#Missing",
    "titel": "Missing",
    "modul": "legacy",
-   "zeile": 12315,
+   "zeile": 12303,
    "sichten": [],
    "anker": []
   },
@@ -12240,7 +12240,7 @@
    "id": "src/legacy/App.jsx#MonatView",
    "titel": "MonatView",
    "modul": "legacy",
-   "zeile": 12435,
+   "zeile": 12423,
    "sichten": [
     "monat"
    ],
@@ -12251,7 +12251,7 @@
    "id": "src/legacy/App.jsx#MsgsView",
    "titel": "MsgsView",
    "modul": "legacy",
-   "zeile": 13574,
+   "zeile": 13559,
    "sichten": [
     "msgs"
    ],
@@ -12262,7 +12262,7 @@
    "id": "src/legacy/App.jsx#PasswordModal",
    "titel": "PasswordModal",
    "modul": "legacy",
-   "zeile": 3624,
+   "zeile": 3620,
    "sichten": [],
    "anker": []
   },
@@ -12271,7 +12271,7 @@
    "id": "src/legacy/App.jsx#PlanEdit",
    "titel": "PlanEdit",
    "modul": "legacy",
-   "zeile": 6937,
+   "zeile": 6933,
    "sichten": [
     "plan"
    ],
@@ -12344,7 +12344,7 @@
    "id": "src/legacy/App.jsx#ProfilWahl",
    "titel": "ProfilWahl",
    "modul": "legacy",
-   "zeile": 3557,
+   "zeile": 3553,
    "sichten": [],
    "anker": [
     "pw-eigene-akte",
@@ -12356,7 +12356,7 @@
    "id": "src/legacy/App.jsx#QuartalView",
    "titel": "QuartalView",
    "modul": "legacy",
-   "zeile": 12588,
+   "zeile": 12576,
    "sichten": [
     "quartal"
    ],
@@ -12385,7 +12385,7 @@
    "id": "src/legacy/App.jsx#ShowroomView",
    "titel": "ShowroomView",
    "modul": "legacy",
-   "zeile": 18064,
+   "zeile": 18049,
    "sichten": [
     "showroom"
    ],
@@ -12405,7 +12405,7 @@
    "id": "src/legacy/App.jsx#SpeicherView",
    "titel": "SpeicherView",
    "modul": "legacy",
-   "zeile": 14763,
+   "zeile": 14748,
    "sichten": [
     "speicher"
    ],
@@ -12416,7 +12416,7 @@
    "id": "src/legacy/App.jsx#StackBars",
    "titel": "StackBars",
    "modul": "legacy",
-   "zeile": 16885,
+   "zeile": 16870,
    "sichten": [],
    "anker": []
   },
@@ -12434,7 +12434,7 @@
    "id": "src/legacy/App.jsx#Stammdaten",
    "titel": "Stammdaten",
    "modul": "legacy",
-   "zeile": 18192,
+   "zeile": 18177,
    "sichten": [
     "stamm"
    ],
@@ -12466,7 +12466,7 @@
    "id": "src/legacy/App.jsx#WarteschlangeFuss",
    "titel": "WarteschlangeFuss",
    "modul": "legacy",
-   "zeile": 3854,
+   "zeile": 3850,
    "sichten": [],
    "anker": []
   },
@@ -12475,7 +12475,7 @@
    "id": "src/legacy/App.jsx#WeekPicker",
    "titel": "WeekPicker",
    "modul": "legacy",
-   "zeile": 3427,
+   "zeile": 3423,
    "sichten": [
     "bilanz",
     "durchfuehrung",
@@ -12503,7 +12503,7 @@
    "id": "src/legacy/App.jsx#WhatsAppExport",
    "titel": "WhatsAppExport",
    "modul": "legacy",
-   "zeile": 12707,
+   "zeile": 12695,
    "sichten": [
     "wa"
    ],
@@ -12514,7 +12514,7 @@
    "id": "src/legacy/App.jsx#WochenboardGrid",
    "titel": "WochenboardGrid",
    "modul": "legacy",
-   "zeile": 6510,
+   "zeile": 6506,
    "sichten": [],
    "anker": [
     "wochenplan.baustelle-loeschen",
@@ -12545,7 +12545,7 @@
    "id": "src/legacy/App.jsx#ZertPflege",
    "titel": "ZertPflege",
    "modul": "legacy",
-   "zeile": 17561,
+   "zeile": 17546,
    "sichten": [],
    "anker": []
   },
@@ -12554,7 +12554,7 @@
    "id": "src/legacy/App.jsx#ZuschlagConfig",
    "titel": "ZuschlagConfig",
    "modul": "legacy",
-   "zeile": 15882,
+   "zeile": 15867,
    "sichten": [],
    "anker": []
   },
