@@ -213,7 +213,7 @@ deux lots differents (section E.4).
 | X8 | Section ZUGRIFF absente, PIN master fige a 2026 et affiche au login | **VIVANT** | = T5 | `legacy/App.jsx` → **L01** |
 | X9 | Le flag demo survit a la deconnexion | **VIVANT** | `sessionStorage` garde `josan_demo` : `AuthGate.jsx:770-808` (`signOut`) nettoie `profilVergessen()`, `weltVergessen()`, `mappeVerwerfen()` et toutes les cles `josan_drole*` (l.801-807) — **mais jamais `josan_demo`**. `grep -rn josan_demo src/` : ecrit/efface uniquement par `setDemoMode` (`legacy/App.jsx:1081`) et lu l.1061. Le MA suivant dans le meme onglet arrive donc en demo | `src/AuthGate.jsx:770` (`signOut`) → **L02** |
 | X10 | Heures du plan, euros de l'Ist, partout | **CORRIGE** | Pour la famille nommee (tableau et CSV Lohn, DATEV, PDF, MonatView) : une seule source, `L.netMin` = les heures reelles (= defauts 48 et 49). *Residus, listes a part : `MaGeld` (A.2/L1998) et `FinanzenView` (X17)* | — |
-| X11 | Renommer un employe casse tous ses liens | **VIVANT** | `legacy/App.jsx:18445-18481` (`upd(id,"name",v)`) ecrit le nouveau nom dans les Stammdaten et pose une ligne de Verlauf — **et rien d'autre**. Aucune propagation vers `perDay.gemeldet` (le plan porte le NOM), `antraege[].name`, les cles `${tag}_${nom}` de `conf`/`wa`, `absences`, ni `msgs[].maId`. Le commentaire du code le reconnait : « Le NOM est la cle de l'identite dans la moitie de l'app … plan, heures et Nachweise s'y raccrochent ». *Atténuation reelle : `namensSchluessel` normalise casse et espaces, et `maId` voyage sur l'Einsatz (`lib/woche.js:800`) — mais la cellule stockee porte toujours le nom* | `legacy/App.jsx:18445` (`Stammdaten.upd`) → **L01** |
+| X11 | Renommer un employe casse tous ses liens | **VIVANT — et ma liste de familles etait INCOMPLETE, voir E.7 ①** (il manquait `state:durchfuehrung`, le Zeitbefund, clefe `dwKey(tag,nom)` : le volet qui touche la paie) | `legacy/App.jsx:18445-18481` (`upd(id,"name",v)`) ecrit le nouveau nom dans les Stammdaten et pose une ligne de Verlauf — **et rien d'autre**. Aucune propagation vers `perDay.gemeldet` (le plan porte le NOM), `antraege[].name`, les cles `${tag}_${nom}` de `conf`/`wa`, `absences`, ni `msgs[].maId`. Le commentaire du code le reconnait : « Le NOM est la cle de l'identite dans la moitie de l'app … plan, heures et Nachweise s'y raccrochent ». *Atténuation reelle : `namensSchluessel` normalise casse et espaces, et `maId` voyage sur l'Einsatz (`lib/woche.js:800`) — mais la cellule stockee porte toujours le nom* | `legacy/App.jsx:18445` (`Stammdaten.upd`) → **L01** |
 | X12 | `app:ui` est globale (langue et theme imposes a tous) | **CORRIGE** | `legacy/App.jsx:2248` : `setUi` n'ecrit plus que le local (`lokaleAnzeigeSchreiben`). `UI_LOKALE_FELDER = ["theme","fs","fsProzent","schrift","lang"]` (`lib/ui-schrift.js:182`) — langue ET theme sont par appareil. Seul `setUiStandard` (l.2265, reserve au master) touche la cle partagee, et le commentaire l.2235-2246 raconte le defaut | — |
 | X13 | Message hebdomadaire WhatsApp en allemand | **CORRIGE** | `legacy/App.jsx:12774` : `planNachricht(..., {sprache: m.sprache\|\|""})`, et `lib/planNachricht.js:69` : `macheT = (sprache) => (sprache ? (s) => ttFor(sprache, s) : tt)` — y compris les noms de jours (`T(DAYS[t.tag])`, l.215 et l.292) | — |
 | X14 | Traductions (≈190 cles/langue en tr/pl/ro, 45 en fr/en, 50 textes MA hors `tt()`, AuthGate nu) | **CORRIGE** | = defaut 26 (13 105 cles par langue, les cinq au meme compte) + T9 (AuthGate dans `tt()`) + A.2/LL1147-1170 (les textes d'attente passent par `tt()`, `legacy/App.jsx:3108`, `:3113`, `:3116`) | — |
@@ -701,4 +701,90 @@ Deux sorties, et la fenetre choisit :
 Je recommande la premiere : des gardes de non-regression sur 32 defauts repares
 valent plus que leur suppression, et ce fichier est le seul endroit du depot ou
 l'ancienne `main` est encore confrontee a la nouvelle.
+
+## E.7 Trois mesures d'autres lots sur mon travail, et ce qu'elles corrigent
+
+Un audit qui ne se laisse pas auditer ne vaut rien. Voici ce que L01, L02 et
+L04 ont mesure sur ce rapport et sur mon fichier de gardes, verifie par moi sur
+leurs branches — et ce que j'en corrige.
+
+### ① Ma ligne X11 etait incomplete, et c'est le volet le plus lourd qui manquait
+
+L01 ecrit : « **L16 avait MANQUE le plus grave, le Zeitbefund
+(`dwKey(tag,nom)`)** ». **Verifie, et c'est exact.** Ma ligne X11 nommait six
+familles raccrochees au NOM (`perDay.gemeldet`, `antraege[].name`, les clefs
+`${tag}_${nom}` de `conf`/`wa`, `absences`, `msgs[].maId`) et **omettait**
+`state:durchfuehrung` : `modules/durchfuehrung/logic.js:35` porte
+`export const dwKey = (tag, name) => \`${tag}_${namensSchluessel(name)}\``, lu
+par `modules/zeitbefund/adapter.js:200` et `:449`. C'est le magasin qui porte
+la decision prise sur chaque Schicht — **le volet qui touche la paie**. Un
+renommage detachait donc aussi cela, et ma liste ne le disait pas.
+
+L01 l'a repare (`bee7c8cce`, `src/lib/bugs947/umbenennen.js`, cinq familles
+dont `durchfuehrung`) sur `origin/bugs947/l01-legacy-appjsx`. **Ce commit n'est
+pas encore dans `origin/bugs947/integration`** : j'ai verifie, `dwKey` y est
+inchange. X11 est donc fait **chez L01**, pas encore dans l'arbre
+d'integration.
+
+### ② Les trois « faux verts » que L01 me signale : trois sur quatre sont deja corriges — et sa mesure portait sur une version perimee de mon fichier
+
+L01 a joue mon fichier **tel que `origin/bugs947/integration` le porte** :
+**15 tests**, c'est-a-dire la version d'avant mon commit `7dd7631c3`. Son
+resultat (14 verts, 1 rouge) et ses verdicts sont justes **pour cette
+version-la**. Sur celle d'aujourd'hui (39 tests) :
+
+| Son cas | Etat dans la version actuelle |
+|---|---|
+| `A#16` « recopie la garde et ne lit jamais `App.jsx` » | **corrige** (`7dd7631c3`) : le test cite aussi `if(!parseHM(von)||!parseHM(bis))`. Mesure sur `integration` : **rouge** — il voit la reparation `istHM` |
+| `A#5-①` « entierement simule » | **corrige** : il cite `const hk=\`${wi}_${bi}\``, `setWi(Math.min(…))` et le re-tri d'`addWeek`. Vert sur `integration` **a juste titre** — la clef y est toujours positionnelle |
+| `A#5-②` « faux vert structurellement permanent » | **exact, et non corrige** : voir E.6. Il sera re-vise avec les retournements, pour la raison mecanique qui y est dite |
+| `A#44` « vert, et c'est juste » | d'accord, et c'est desormais declare comme un **temoin** (E.4, E.5) |
+
+Sa conclusion — « le defaut 16 et les deux volets du defaut 5 n'ont aucun
+detecteur » — ne vaut donc plus que pour le defaut 5, volet `A#5-②`. Et son
+« c'est a lui de les retourner » est juste : le fichier est a moi.
+
+**Un fait que sa branche m'apprend, et qui change l'etat du defaut 5 :** L01 a
+**deja pose** le volet appelant (`79043b3e6`). Sur
+`origin/bugs947/l01-legacy-appjsx`, `dupB` lit
+`const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,…]` et appelle
+`nachDuplikationReindexieren({weekTag:week.tag,wi,speicher:…},bi)` — l'index de
+semaine est donne. **Le defaut 5 est donc resolu des deux cotes sur les
+branches de lot** (L04 pour le magasin, L01 pour l'appelant) et ne survit que
+dans `integration`, qui ne porte encore ni l'un ni l'autre de ces commits.
+Quand il les portera, `A#5-③` rougira — c'est son office.
+
+### ③ L04 a POSE ma proposition sur `revDate` avant de me repondre, et l'etalon la refuse pour une raison que je n'avais pas vue
+
+Je lui donnais raison sur le refus (E.4) en gardant un regret : il avait pose
+`berlinInstant` a cote, donc le remede semblait a portee. **Il a essaye
+exactement cela** — `revDate` rendant minuit **a Berlin** — et il a mesure :
+
+- l'instant devient **stable** : `revDate("2026-03-30")` = `2026-03-29T22:00Z`
+  sous Berlin, sous UTC et sous Los Angeles. Ma lecture etait donc exacte, et
+  ce n'etait **pas** le changement que la maison avait deja refuse (lire un jour
+  nu en heure LOCALE, soit un instant different par lecteur) ;
+- mais l'etalon ⑧ de
+  `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin.test.js` — celui que je
+  citais moi-meme — porte **deux** exigences, et la premiere est **litterale** :
+  `expect(revDate("2026-10-12").toISOString()).toBe("2026-10-12T00:00:00.000Z")`.
+  Il n'epingle pas « un instant stable », il epingle **minuit UTC, valeur
+  exacte**. La seconde exigence (le meme instant sous trois fuseaux) est
+  satisfaite par la proposition ; **la premiere ne peut pas l'etre.**
+
+**Je retire mon regret.** Le refus ne tient pas a l'absence d'outil : il tient a
+un etalon qui fixe la valeur. Et le commentaire de ce banc dit qu'il est la
+« pour que le prochain qui voudra reparer `revDate` trouve le refus ecrit » —
+L04 ecrit : « je suis ce prochain, et le refus etait ecrit ».
+
+**Ce qui reste a trancher, et ce n'est ni a lui ni a moi** : faire rendre a
+`revDate` minuit a Berlin **defait un etalon**. C'est tenable — *stable* est ce
+que l'etalon voulait dire — mais cela se decide en le sachant, et le banc ⑧
+doit alors etre retourne et son commentaire reecrit. Sinon, le remede est au
+**site d'appel** (`berlinTag`, `berlinTageDiff`, `isoJahr`, `isoWeek`), ce que
+L04 a deja fait dans `heuteIso`, `heuteMonat`, `dokument/leser.js` et
+`dokument/suche.js`, et ce que L01 a prepare dans
+`lib/bugs947/wochenGeld.js#tagVon`. Nous y sommes arrives separement : ma ligne
+44 dit « le defaut ne meurt pas, il change d'adresse — 104 appels hors bancs »,
+sa prescription dit la meme chose.
 
