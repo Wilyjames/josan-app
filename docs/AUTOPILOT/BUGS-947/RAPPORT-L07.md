@@ -1690,3 +1690,68 @@ matieres** — la couleur et la duree pour les toasts (`TOAST_MS` err 9000 contr
 ok 2600, mesure par `unterkunft/…S98:151`), le `title=` pour les boutons. **Un
 refus doit etre RECONNAISSABLE COMME UN REFUS**, et mes cinq boutons le sont
 maintenant.
+
+## LE RAYON, CLOS SUR QUATRE CRITERES — ET LES DEUX DERNIERS VIENNENT D AUTRES LOTS
+
+Deux signalements de la coordination touchaient ma methode, et je les ai
+mesures chez moi plutot que de les noter.
+
+**① MA LISTE D OUTILS ETAIT COURTE, COMME CELLE DU LOT L09.** Il avait trouve
+ses 108 arpenteurs le matin mais lui manquait `glob(` nu et
+`import.meta.glob`. **Ma liste avait le meme defaut.** Re-mesure avec la liste
+longue (`readdirSync|globSync|fast-glob|import.meta.glob|glob(|readdir(|fg(|walkSync|klaw`) :
+
+```
+liste longue  121      liste courte  120      ecart : audit-schirm-rendu.test.js
+```
+
+**Un seul de plus — et il etait DEJA dans mon rayon de 160 par un autre
+critere**, donc deja joue et vert. C est la troisieme fois de la journee que je
+prends la meme faute (la population prise sur ce qu on a sous la main), et la
+premiere fois qu elle ne coute rien : **l union de plusieurs criteres rattrape
+la liste incomplete de l un d eux.** C est l argument le plus fort pour l union
+qu on puisse donner.
+
+**② LE QUATRIEME TERME DU LOT L01 : UN BANC VOIT MES FICHIERS SI QUELQUE CHOSE
+QU IL IMPORTE LES VOIT.** Les arpenteurs ne sont pas tous des bancs — il y a
+des **modules** qui parcourent l arbre, et les bancs qui les importent jugent
+mes fichiers sans le savoir.
+
+```
+modules NON-TEST qui arpentent      :  9
+bancs qui en importent un           : 15
+dont hors du rayon ET hors des balayeurs directs : 12
+joues (hors `lauf4/`, reserve a la fenetre) : 10 fichiers · 66 clauses · 0 ROUGE
+```
+
+**Le quatrieme terme est reel chez moi — douze bancs qu aucun de mes trois
+premiers criteres ne voyait — et il est vide.** Un de ces douze nomme pourtant
+« der kraftstoff » dans son titre
+(`agenten-reparatur-app-worte-des-journals-und-der-kraftstoff`) : il juge mes
+mots **a travers** un module d arpentage, sans jamais importer mon code.
+
+### LE RAYON DE L07, FINAL
+
+| Critere | Fichiers | Resultat |
+|---|---|---|
+| ① les SYMBOLES que j ai touches | 128 | 1585 + 1417 clauses |
+| ② les IMPORTS de mes modules (L09) | 134 | union des deux : **160**, tous joues |
+| ③ les ARPENTEURS directs (`readdirSync` & co.) | 121, dont 108 hors de l union | 80 joues · 1022 clauses · **2 rouges reels, les deux a moi** |
+| ④ les arpenteurs INDIRECTS (L01) | 12 hors de tout le reste | 10 joues · 66 clauses · 0 rouge |
+
+**Et le fait qui compte plus que les chiffres : aucun des quatre criteres n a
+ete trouve par le lot qu il concernait.** Le second est de L09, le quatrieme de
+L01, et le troisieme — le seul qui ait sorti de vrais rouges chez moi — je ne
+l ai trouve qu en jouant un banc que L09 m avait signale **sans me le router**.
+Trois lots, trois trous, aucun trouve en reflechissant a sa propre methode.
+
+### ET UN TROISIEME ARTEFACT GENERE QUI SE SALIT
+
+Aux deux deja nommes dans ce rapport s ajoute
+`docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json`, ecrit
+par `datencenter/__tests__/k3-die-messung-auf-einem-benannten-korpus.test.js`.
+**Trois artefacts generes que jouer des bancs reecrit** —
+`src/diagnose/gate-sweep.json`, `src/diagnose/seiten-abdeckung.json` et
+celui-la. Les trois sont a reverter, jamais a commiter : un lot qui pousse un
+registre genere par SA passe l impose a la fusion comme s il etait une mesure
+de la maison.
