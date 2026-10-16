@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum } from "../lib/bugs947/wochenFinden.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
@@ -809,7 +809,7 @@ const MaterialMaBereich=faul(()=>import("../modules/material/components/Material
 function exportSeedApp(data,hinweise,toast){
   try{
     const seed={weeks:data.weeks.map(packWeek),
-      stammdaten:{...data.stammdaten,dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:{...ROLLEN_DEF}},
+      stammdaten:seedStammdaten(data.stammdaten,{dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:ROLLEN_DEF}),
       hinweise:hinweise||{}};
     const doc=document.documentElement.cloneNode(true);
     const root=doc.querySelector("#root");
@@ -1376,7 +1376,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  droit d'écriture est refusé en silence, compté dans le bilan. Chargé à
   //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
   // ============================================================
-  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);
+  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);
   const planFolgerSatzRef=useRef("");
   // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
   // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
@@ -1404,7 +1404,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // 10.09.2026 · VT10F-G1-003/004 — la surcharge SCHREIBRECHTE des Stammdaten
   // voyage jusqu'aux portes : elles jugent le même droit que l'écran, retrait
   // compris, sans reconnexion.
-  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);useEffect(()=>{frisch.current={antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,stammdaten:(data&&data.stammdaten)||null,weeks:(data&&data.weeks)||null};},[antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,data]);
+  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);useEffect(()=>{frisch.current={antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,stammdaten:(data&&data.stammdaten)||null,weeks:(data&&data.weeks)||null};},[antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,data]);useEffect(()=>{const nach=(data&&data.weeks)||null;const vor=verankerRef.current;verankerRef.current=nach;if(vor&&nach&&vor!==nach)setWi(i=>wocheNeuVerankern(vor,nach,i));},[data]);
 
   // Accueil premium une fois par connexion (l'app se remonte à chaque login)
   useEffect(()=>{
@@ -1663,7 +1663,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           for(const w of geladen)if(!schon.has(w.tag))planBasisUebernehmen(w.tag,w);
           vorher=d.weeks;nachher=ordneNachIndex(idx||[],[...d.weeks,...geladen]);
           return{...d,weeks:nachher};});
-        if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
+        if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
       }
     })();}
     })();},[]);
@@ -1727,13 +1727,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
               if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;nachher=weeks;return{...d,weeks};}
               nachher=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
               return{...d,weeks:nachher};});
-            if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
+            if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
           }
         }
       }
       if(tout||keys.has("plan:index")){
         const idx=await planungRepository.listWeeks();const weeks=[];
-        for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
+        for(const tag of idx||[]){const w=await planungRepository.readWeek(tag,{basis:false});if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}}
         // 06.09.2026 · S61 — CE CHEMIN-LÀ EST CELUI QUI FAISAIT DÉRIVER L'ÉCRAN.
         // Il relit l'index ENTIER quand le démarrage n'avait chargé qu'une
         // fenêtre (`wochenFenster`, −240 j) : les archives s'insèrent DEVANT la
@@ -1747,7 +1747,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           for(const lokal of d.weeks)if(inTipparbeit(lokal.tag)&&!misch.some(x=>x.tag===lokal.tag))misch.push(lokal);
           vorher=d.weeks;nachher=misch;
           return{...d,weeks:misch};});
-        if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
+        if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
       }
       // n°283 : la garde se juge DEUX fois — avant de partir, et sur la
       // réponse. Sans le second contrôle, une lecture partie avant la saisie
@@ -3286,14 +3286,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
         const sd=data?.stammdaten;
         if(role==="master"){
-          if(p===String(sd?.dispoPin||"2026")){setSession({role:"dispo",drole:"master"});setScreen("dispo");return true;}
+          if(sd?.dispoPin&&p===String(sd.dispoPin)){setSession({role:"dispo",drole:"master"});setScreen("dispo");return true;}
           return "PIN falsch.";}
         const rl=(sd?.rollen)||{};
         if(!rl[role])return "Rolle deaktiviert — PIN unter Stammdaten → ZUGRIFF hinterlegen.";
         if(p===String(rl[role])){setSession({role:"dispo",drole:role});setScreen("dispo");return true;}
         return "PIN falsch.";}}
-      onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);
-        if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
+      onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);if(!m||!m.pin)return false;
+        if(String(pin||"")!==String(m.pin))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList.filter(d=>d!==KEIN_PROFIL)} onPick={chooseDrole}
@@ -17079,7 +17079,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const KM=useMemo(()=>kostenmodellRechnen(F,pe,mode,sd),[F,pe,mode]);
   const gedeckt=(a)=>(F.kostenmodell||[]).some(km=>km.kat===a.typ&&(!km.funktion||km.funktion===a.funktion));
   const ausP=F.ausgaben.map(a=>{
-    if(a.monatlich)return{...a,eff:(+a.betrag||0)*(mode==="monat"?1:12/52)};
+    if(a.monatlich)return monatlicheAusgabeZaehlt(a,mode,selM,(data.weeks.find(x=>x.tag===selW)||{}).monday)?{...a,eff:(+a.betrag||0)*(mode==="monat"?1:12/52)}:null;
     return inPeriodD(a.datum)?{...a,eff:+a.betrag||0}:null;}).filter(Boolean);
   const ausFrei=ausP.filter(a=>!gedeckt(a));
   const ausGedeckt=ausP.filter(a=>gedeckt(a));
