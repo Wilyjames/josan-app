@@ -1259,11 +1259,41 @@ et non pas seulement ce que le conflit affiche.
     n'est pas a moi, et une re-signature se fait a la main — jamais par `--resigner`, qui
     effacerait le `preuveGebaut` que le fichier est cense tenir.**
 
+    **ET LA REGLE N'EST PAS UNE REINTERPRETATION DU CHAMP `praefix` : C'EST SON INTENTION
+    D'ORIGINE. La coordination l'a vu, je l'ai verifie, et j'ajoute la piece qui le cloue.**
+    Regarde la deuxieme entree : son `praefix` est **`KETTEN_KANDIDAT_ANKER`** — pas le debut d'un
+    nom, **le nom d'une CONSTANTE.** Les deux lignes de gabarit, lues dans le source :
+
+    ```
+    145 :  data-anker={KETTEN_KANDIDAT_ANKER + k.rang}>
+    193 :  data-anker={"kette.schritt-" + s.code}>
+    et    src/modules/ketten/anker.js:54 :  export const KETTEN_KANDIDAT_ANKER = "kette.kandidat-";
+    ```
+
+    **Donc le champ ne contient ni « le debut du nom » ni meme « une chaine » : il contient LE
+    JETON QUE LA LIGNE SOURCE EMPLOIE POUR CONSTRUIRE L'ANCRE** — une chaine dans cinq cas, un
+    identificateur dans le sixieme, et la valeur de cet identificateur est justement
+    `"kette.kandidat-"`. **Celui qui a concu `preuveGebaut` avait donc DEJA la propriete
+    derivable ; il a ajoute l'adresse a cote, et c'est l'adresse qui a pourri. Le champ qui ne
+    mente pas etait la depuis le debut.**
+
+    **ET DE LA SORT UNE PRECISION D'IMPLEMENTATION QUI DECIDE DE LA JUSTESSE DE LA REGLE, et que
+    quelqu'un qui la reprendrait de memoire raterait** : il faut chercher **le champ `praefix` tel
+    qu'il est ecrit**, et surtout PAS le prefixe recalcule depuis le nom de la decision. Pour
+    `kette.kandidat-1`, le prefixe du nom est `kette.kandidat-` — **et cette chaine n'apparait PAS
+    sur la ligne 145**, qui porte l'identificateur. Une regle qui derive depuis le nom casse donc
+    sur une entree des six ; celle qui lit le champ passe 6/6. **C'est la lecon de la journee
+    appliquee a mon propre remede : un instrument qui recalcule ce qu'il pourrait lire se trompe
+    exactement la ou la donnee n'avait pas la forme attendue.**
+
     **Et je corrige une abreviation de mon propre tableau du n°25** : j'y ai ecrit
     `PlanKonflikte.jsx:161` sans son chemin. Le chemin est
     `src/modules/einsatzsteuerung/components/PlanKonflikte.jsx` — perimetre de L10, coherent avec
-    `2ca328f93`. **Une adresse abregee est une adresse de moins, le jour ou la page entiere parle
-    d'adresses qui mentent.**
+    `2ca328f93`. **Et l'abreviation n'etait pas un detail de style : `koordination/` existe aussi
+    et porte `BerichtLeser.jsx`, donc elle menait a chercher `PlanKonflikte` dans le mauvais
+    dossier — la coordination l'avait d'ailleurs ecrit sous `koordination/` avant de le mesurer.
+    Une adresse abregee est une adresse de moins, le jour ou la page entiere parle d'adresses qui
+    mentent.**
 
 
 ## Les pieges du lot, et ce qu'ils ont donne
