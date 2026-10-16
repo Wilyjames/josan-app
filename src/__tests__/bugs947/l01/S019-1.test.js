@@ -21,7 +21,7 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { inWoche, wochenEnde, wocheFuerDatum } from "../../../lib/bugs947/wochenFinden.js";
+import { inWoche, wochenEnde, wocheDesTages } from "../../../lib/bugs947/wochenFinden.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -65,25 +65,25 @@ describe("S019-1 · sept jours de calendrier, jamais 168 heures", () => {
     expect(inWoche(jour("2026-10-26"), moO)).toBe(false);
   });
 
-  it("wocheFuerDatum choisit la BONNE semaine parmi plusieurs", () => {
+  it("wocheDesTages choisit la BONNE semaine parmi plusieurs", () => {
     const weeks = [{ tag: "A", monday: "2026-03-23" }, { tag: "B", monday: "2026-03-30" }];
     const lire = (x) => jour(x.monday);
-    expect(wocheFuerDatum(weeks, lundiSuivant, lire).tag).toBe("B");
-    expect(wocheFuerDatum(weeks, jour("2026-03-24"), lire).tag).toBe("A");
-    expect(wocheFuerDatum(weeks, jour("2026-04-20"), lire)).toBe(undefined);
+    expect(wocheDesTages(weeks, lundiSuivant, lire).tag).toBe("B");
+    expect(wocheDesTages(weeks, jour("2026-03-24"), lire).tag).toBe("A");
+    expect(wocheDesTages(weeks, jour("2026-04-20"), lire)).toBe(undefined);
   });
 
   it("une entree illisible ne jette pas et ne range rien", () => {
     expect(inWoche(new Date("x"), mo)).toBe(false);
     expect(inWoche(lundiSuivant, null)).toBe(false);
     expect(wochenEnde("2026-03-23")).toBe(null);
-    expect(wocheFuerDatum(null, lundiSuivant, () => mo)).toBe(undefined);
+    expect(wocheDesTages(null, lundiSuivant, () => mo)).toBe(undefined);
   });
 });
 
 describe("S019-1 · l'ecran passe par la regle", () => {
   it("l'arithmetique en millisecondes a disparu de ce point", () => {
     expect(APP).not.toContain("return mo&&d>=mo&&d<new Date(mo.getTime()+7*86400000);});");
-    expect(APP).toContain("const w=wocheFuerDatum(data.weeks,d,x=>revDate(x&&x.monday));");
+    expect(APP).toContain("const w=wocheDesTages(data.weeks,d,x=>revDate(x&&x.monday));");
   });
 });

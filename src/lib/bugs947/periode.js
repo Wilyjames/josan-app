@@ -20,7 +20,7 @@
 //  qu elle etait saisie jusqu ici : ne pas la compter serait une
 //  regression, la compter partout etait le defaut.
 // ============================================================
-import { revDate, monthKey } from "../dates.js";
+import { revDate } from "../dates.js";
 
 /** Les bornes d une periode d affichage, en dates locales.
  *  `mode==="monat"` : le mois `selM` ("YYYY-MM") entier.
@@ -55,4 +55,3 @@ export function monatlicheAusgabeZaehlt(a,mode,selM,montag){
 }
 
 /** Le mois d une date, pour les bancs et les appelants qui comparent des cles. */
-export function monatVon(d){ return monthKey(d); }

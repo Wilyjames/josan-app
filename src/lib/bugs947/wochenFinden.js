@@ -41,7 +41,7 @@ export function inWoche(d,mo){
 /** La semaine de `weeks` qui contient `d`, ou undefined.
  *  `montagVon` dit comment lire le lundi d'une semaine (revDate chez l'appelant).
  */
-export function wocheFuerDatum(weeks,d,montagVon){
+export function wocheDesTages(weeks,d,montagVon){
   if(!Array.isArray(weeks))return undefined;
   return weeks.find(x=>inWoche(d,montagVon(x)));
 }
