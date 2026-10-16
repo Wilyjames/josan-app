@@ -269,8 +269,19 @@ describe("S30 · KETTE écran → porte (source : ni jsdom ni testing-library, n
   });
 
   it("la porte de retour ne lit plus `abschluss` pour juger un droit", () => {
-    const bloc = DEPOT.slice(DEPOT.indexOf("async abzugStornieren("),
-      DEPOT.indexOf("async abzugStornieren(") + 1200);
+    // 16.10.2026 · BUGS-947 / L12 — LA FENÊTRE EST LA FONCTION, PAS 1200
+    // CARACTÈRES. Les trois mesures ci-dessous portent sur `abzugStornieren`
+    // ENTIÈRE ; les compter sur une tranche de longueur fixe les faisait
+    // dépendre de la longueur des commentaires qui les précèdent — S091-7 a
+    // documenté la lecture rétrocompatible de la liste des coupes juste
+    // au-dessus du verrou du mois, et `istGeschlossen` est sorti du cadre sans
+    // que rien n'ait bougé dans le code mesuré. La borne est désormais la
+    // méthode SUIVANTE du dépôt : la promesse mesurée est la même, en plus
+    // large.
+    const von = DEPOT.indexOf("async abzugStornieren(");
+    expect(von, "la porte de retour existe toujours").toBeGreaterThan(-1);
+    const bis = DEPOT.indexOf("\n  async ", von + 1);
+    const bloc = DEPOT.slice(von, bis > von ? bis : DEPOT.length);
     expect(bloc).toContain('darfLohn("lohn_abzuege"');
     expect(bloc).not.toContain('darfSchreiben("abschluss"');
     // …mais elle interroge toujours la clôture du mois : seconde serrure.
