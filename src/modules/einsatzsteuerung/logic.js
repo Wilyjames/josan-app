@@ -32,7 +32,11 @@ import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
 // sigle vient du catalogue officiel, jamais d'une chaîne recopiée.
 import { funktionsKuerzel, funktionenTeilen } from "../../lib/funktionen.js";
 // U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
-import { maUnterkunftAm } from "../unterkunft/logic.js";
+// 16.10.2026 · BUGS-947 S129-2 — `maBedarfStufe` est LE juge du besoin de lit
+// de la maison (distance domicile/chantier, seuil réglable). Le Befund
+// l'APPELLE : il ne s'en écrit pas un second, et il ne l'attend plus d'un
+// appelant qui ne le posait jamais.
+import { maUnterkunftAm, maBedarfStufe } from "../unterkunft/logic.js";
 // U2.3 : la note evenementielle vient du module Notation et y RESTE.
 import { zuverlaessigkeitWert } from "../notation/logic.js";
 // U2.1 : les POIDS restent ou ils sont — cette unite ouvre le scalaire,
@@ -152,7 +156,18 @@ export function namensListe(sd) {
   const zaehler = new Map();
   for (const m of alle) zaehler.set(norm(m.name), (zaehler.get(norm(m.name)) || 0) + 1);
 
+  // 16.10.2026 · BUGS-947 S126-6 — « DEJA PRIS » NE SE LIMITE PAS A CE QU'ON
+  // A DEJA PARCOURU. `belegt` se remplissait AU FIL de la boucle : un nom
+  // unique qui ressemble à un discriminant — quelqu'un réellement inscrit
+  // « Thomas Müller · Hamburg » dans les Stammdaten — n'y était pas encore
+  // quand la boucle fabriquait le `wert` des deux homonymes, s'il venait
+  // APRES eux dans la liste. Les deux entrées portaient alors la même valeur,
+  // et `eintragFuerWert` prend la première : la cellule devenait certaine ET
+  // fausse, c'est-à-dire le n°152 que cette fonction répare, retourné.
+  // Tous les noms NON partagés sont donc posés d'avance : eux gardent leur nom
+  // tel quel comme `wert`, l'ordre de la liste n'y change rien.
   const belegt = new Set();
+  for (const m of alle) if ((zaehler.get(norm(m.name)) || 0) === 1) belegt.add(norm(m.name));
   return alle.map((m) => {
     const name = clean(m.name);
     const mehrfach = (zaehler.get(norm(name)) || 0) > 1;
@@ -736,13 +751,23 @@ export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0, gruend
 // `qualifikationFuer` qui rend `ungelesen` au lieu de `fehlt`. Qui veut
 // distinguer « lu, rien de périmé » de « pas lu » le demande à
 // `Array.isArray(qualis)` — jamais à la longueur de cette liste.
-export function expiredCerts(qualis, name, dd, maId = "") {
-  if (!Array.isArray(qualis) || !name || !dd) return [];
-  const id = slug(name), today = isoVon(dd), mid = String(maId || "");
+// 16.10.2026 · BUGS-947 S129-1 — `nurId` : LA LECTURE QUI NE DEVINE RIEN.
+// Le second chemin (le slug du nom) est ce qui rend cette fonction aveugle
+// aux homonymes, et c'est pour lui que le Befund tait l'avertissement quand
+// un nom est partagé. Mais quand la personne a été résolue PAR IDENTIFIANT,
+// le certificat clé par identifiant est le sien, sans aucun doute : `nurId`
+// coupe le chemin du nom, et l'appelant peut alors lire SANS le garde-fou des
+// homonymes. Sans l'option, la fonction est mot pour mot celle d'hier.
+export function expiredCerts(qualis, name, dd, maId = "", { nurId = false } = {}) {
+  if (!Array.isArray(qualis) || !dd) return [];
+  const mid = String(maId || "");
+  if (nurId && !mid) return [];
+  if (!nurId && !name) return [];
+  const id = nurId ? "" : slug(name), today = isoVon(dd);
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
   // attribue a quiconque appelle sans identifiant. Trou trouve par le banc
   // F4 de n155 — la correction ne doit pas devenir une passoire.
-  return qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id)
+  return qualis.filter((q) => q && ((mid && q.maId === mid) || (id && q.maId === id))
     && q.ablauf && String(q.ablauf) < today)
     .map((q) => q.name || "Zertifikat");
 }
@@ -849,6 +874,21 @@ export function befund(kontext, entwurf) {
     if (namensDoppel) {
       d.push(item(EBENE.D, HINWEIS.PERSON_UNKLAR, wer,
         "Mehrere Mitarbeiter mit diesem Namen"));
+      // 16.10.2026 · BUGS-947 S129-1 — UN NOM PARTAGE N'EFFACE PAS UN
+      // IDENTIFIANT. Le garde-fou ci-dessus existe pour les magasins cles par
+      // NOM (`arbzg`, et le second chemin d'`expiredCerts`) : on ne prête
+      // à personne ce qu'on ne sait pas lui attribuer. Mais quand la cellule
+      // porte un IDENTIFIANT (`pers.quelle === "id"`), on sait exactement de
+      // qui il s'agit — et depuis n155 les Scheine s'écrivent avec
+      // l'identifiant. Le silence faisait donc disparaître l'avertissement
+      // « Schein périmé » PRECISEMENT pour les homonymes, c'est-à-dire là où
+      // la porte de la fonction compte le plus. `nurId` coupe le chemin du
+      // nom : rien n'est deviné, et ce qui est su se dit.
+      if (pers.quelle === "id" && ma.id) {
+        for (const z of expiredCerts(k.qualis, wer, e.datum, ma.id, { nurId: true })) {
+          b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
+        }
+      }
     } else {
       for (const w of arbzgHinweise(k.arbzg, wer, e.tag)) {
         const ruhe = String(w).toLowerCase().includes("ruhe");
@@ -873,7 +913,21 @@ export function befund(kontext, entwurf) {
     // Pas de lit : seulement quand la Baustelle en demande un. Signaler
     // « pas d'Unterkunft » sur un chantier de proximité serait du bruit,
     // et le bruit finit par masquer les vrais manques.
-    if (e.unterkunftNoetig
+    //
+    // 16.10.2026 · BUGS-947 S129-2 — UNE PORTE INSATISFAISABLE EST UN MUR.
+    // La garde lisait `e.unterkunftNoetig`, et AUCUN appelant ne le posait :
+    // ni `wochenBefund` (datum/tag/baustelle/posten), ni le tiroir. Le
+    // KEIN_BETT ne pouvait donc jamais paraître — un homme attendu à trois
+    // cents kilomètres sans lit ne se signalait nulle part. Le besoin se
+    // MESURE, par la même autorité que l'écran des Unterkünfte
+    // (`maBedarfStufe` : l'adresse de l'homme, celle du chantier, le seuil
+    // réglable) ; sans adresse elle rend « pruefen », donc rien ne se
+    // déclenche à faux. L'appelant garde le dernier mot s'il tranche
+    // lui-même : `true` force la lecture, `false` la tait.
+    const bettNoetig = e.unterkunftNoetig === true ? true
+      : (e.unterkunftNoetig === false ? false
+        : maBedarfStufe(ma.start, e.baustellenAdr || "", k.ukRegeln || null) === "bedarf");
+    if (bettNoetig
       && !maUnterkunftAm(k.unterkuenfte, ma.id, e.datum)
       && !maUnterkunftAm(k.unterkuenfte, wer, e.datum)) {
       b.push(item(EBENE.B, HINWEIS.KEIN_BETT, wer, "Keine Unterkunft für diesen Tag"));
@@ -1047,7 +1101,10 @@ export function wochenBefund(kontext, week) {
         .filter((z) => z && (clean(z.gemeldet) || clean(z.abgerechnet)))
         .map((z) => ({ zelle: z, funktion: z.funktion }));
       if (!posten.length) continue;
-      const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel, posten });
+      // S129-2 : l'adresse du Kasten part avec le brouillon — c'est elle qui
+      // rend le besoin de lit mesurable, et sans elle la garde reste muette.
+      const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel,
+        baustellenAdr: clean(b.addr), posten });
       schichten.push({ bi, tag: d, baustelle: titel, ...r });
       zahlen.a += r.zahlen.a; zahlen.b += r.zahlen.b; zahlen.d += r.zahlen.d;
     }
@@ -1231,9 +1288,21 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     }));
 
   // Ses absences validées — les SIENNES, jamais celles d'un autre.
+  //
+  // 16.10.2026 · BUGS-947 S126-3 — LE GARDE DES HOMONYMES VALAIT POUR LES
+  // SCHEINE, PAS POUR LES ABSENCES. Juste au-dessus, `nameGeteilt` fait rendre
+  // `[]` plutôt que d'attribuer le certificat d'un homonyme ; ici, un Antrag
+  // SANS `mitarbeiterId` était rapproché par le NOM SEUL, sans ce garde. Deux
+  // personnes du même nom voyaient donc chacune les congés et les maladies de
+  // l'autre — une donnée de santé montrée à qui n'y a aucun droit, et un
+  // planificateur qui croit l'homme en congé quand il est au chantier.
+  // Même doctrine que les Scheine : un identifiant répond, un nom partagé se
+  // tait, et la lacune PERSON_UNKLAR plus bas dit déjà pourquoi.
   const abwesenheiten = (k.antraege || [])
     .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank") && a.status === "genehmigt"
-      && (clean(a.mitarbeiterId) ? clean(a.mitarbeiterId) === ma.id : norm(a.name) === norm(ma.name)))
+      && (clean(a.mitarbeiterId)
+        ? clean(a.mitarbeiterId) === ma.id
+        : (!nameGeteilt && norm(a.name) === norm(ma.name))))
     .map((a) => ({ art: a.typ === "krank" ? "Krank" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
 
   const adresse = clean(ma.start);
@@ -2099,16 +2168,27 @@ export function fallFakt(fall, kontext = {}) {
   return pruefer(fall, ktx);
 }
 
+/** 16.10.2026 · BUGS-947 S129-3 — TROIS REPONSES, JAMAIS DEUX, SUR LA
+ *  SCHICHT D'UN CAS. `gegenstandslos` ne pouvait dire que « caduc » ou
+ *  « pas caduc », et ce second mot couvrait DEUX choses très différentes :
+ *  « la Schicht est bien là » et « je n'ai pas la liste, je ne sais pas ».
+ *  Les confondre, c'est rouvrir un classement sur une ignorance.
+ *
+ *  Rend `"weg"`, `"da"` ou `"unbekannt"` — la même grammaire que `FAKT`. */
+export function schichtLage(fall, kontext = {}) {
+  const aktiv = (kontext || {}).aktiveSchichten;
+  const key = fall && fall.ref && fall.ref.schichtKey;
+  if (!key) return "unbekannt";                    // sans reference, on ne juge pas
+  if (!(aktiv instanceof Set) && !Array.isArray(aktiv)) return "unbekannt";
+  const set = aktiv instanceof Set ? aktiv : new Set(aktiv);
+  return set.has(key) ? "da" : "weg";
+}
+
 /** L'objet du cas existe-t-il encore ? `aktiveSchichten` absent = on ne
  *  juge pas : une liste manquante ne doit pas faire passer tous les cas
  *  pour caducs d'un coup. */
 export function gegenstandslos(fall, kontext = {}) {
-  const aktiv = (kontext || {}).aktiveSchichten;
-  const key = fall && fall.ref && fall.ref.schichtKey;
-  if (!key) return false;                          // sans reference, pas caduc
-  if (!(aktiv instanceof Set) && !Array.isArray(aktiv)) return false;
-  const set = aktiv instanceof Set ? aktiv : new Set(aktiv);
-  return !set.has(key);
+  return schichtLage(fall, kontext) === "weg";
 }
 
 /** Les motifs sont des CODES, pas des phrases. La convention du depot
@@ -2167,8 +2247,25 @@ export function faelleAbgleichen(faelle = [], kontext = {}) {
         // parce que le probleme est REVENU.
         nach = von === FALL_STATUS.UEBERNOMMEN ? von : FALL_STATUS.OFFEN;
         if (nach !== von) grund = FALL_GRUND.WIEDER_DA;
+      } else if (von === FALL_STATUS.HINFAELLIG && schichtLage(f, ktx) === "da") {
+        // 16.10.2026 · BUGS-947 S129-3 — HINFAELLIG N'EST PAS UN ETAT FINAL.
+        // `hinfaellig` ne se pose QUE par `gegenstandslos` : la Schicht avait
+        // disparu, donc la question ne se posait plus. Quand la Schicht
+        // REVIENT, le motif du classement n'existe plus. Avec `BESTEHT` le cas
+        // rouvrait déjà ; avec `UNKLAR`, la règle « on ne touche a rien » le
+        // laissait classe POUR TOUJOURS — contre le contrat de cette fonction
+        // (« recalcule DEPUIS LES FAITS », donc reversible). Ne pas savoir si
+        // le probleme tient n'est pas une raison de tenir pour disparue une
+        // Schicht qu'on voit dans la liste des actives.
+        //
+        // La condition est `schichtLage === "da"`, jamais `!gegenstandslos` :
+        // sans la liste des Schichten actives on ne sait RIEN, et une
+        // ignorance ne rouvre pas un classement (banc u3-2, F7).
+        nach = FALL_STATUS.OFFEN;
+        grund = FALL_GRUND.WIEDER_DA;
       }
-      // FAKT.UNKLAR : on ne touche a RIEN. « sans reference, on ne juge pas »
+      // FAKT.UNKLAR ailleurs : on ne touche a RIEN. « sans reference, on ne
+      // juge pas ».
     }
 
     if (nach === von) return f;
@@ -2493,7 +2590,18 @@ export function distanzSchluessel({ art, von, nach } = {}) {
 // chose : une case ordinaire garde exactement la forme qu'elle avait
 // (invariant « aller-retour sans perte »).
 export function distanzEintrag({ km, lage, quelle = "", am = "", grund = "", endgueltig = false } = {}) {
-  const wert = (km == null || Number.isNaN(+km)) ? null : Math.round(+km * 10) / 10;
+  // 16.10.2026 · BUGS-947 S129-4 — ZERO KILOMETRE EST UNE AFFIRMATION.
+  // La garde ne refusait que `null` et `NaN` : `+""` vaut 0, `+" "` vaut 0,
+  // `+false` vaut 0, `+[]` vaut 0 — tous finissaient à `km: 0` AVEC une
+  // `lage` réelle, donc une case que `matrixLesen` tient pour mesurée et que
+  // la file ne recalcule plus. Or le commentaire de `matrixLesen`, vingt
+  // lignes plus bas, le dit : « Jamais zéro. Un zéro voudrait dire que le
+  // chantier est à la porte — et il se multiplierait par un tarif
+  // kilométrique sans que personne ne le voie. » Seuls un nombre fini et une
+  // chaîne non blanche qui en est un portent une distance.
+  const zahl = (typeof km === "number" || (typeof km === "string" && km.trim() !== ""))
+    && Number.isFinite(+km);
+  const wert = zahl ? Math.round(+km * 10) / 10 : null;
   return {
     km: wert,
     // sans valeur il n'y a pas de `lage` a choisir : c'est `unbekannt`.
@@ -4381,7 +4489,19 @@ export const ACHSEN_REIHENFOLGE = [
   ACHSE.ANWESENHEIT, ACHSE.KOSTEN,
 ];
 
-const zahlOderNull = (x) => (x == null || !Number.isFinite(Number(x)) ? null : Number(x));
+// 16.10.2026 · BUGS-947 S127-8 — UNE CASE VIDE N'EST PAS UN ZERO MESURE.
+// `Number("")` et `Number("   ")` valent 0, et 0 est fini : une mesure
+// ABSENTE devenait donc un vrai zéro. L'écart s'affichait « -100 % » avec
+// `vergleichbar: true`, et l'axe entrait au classement — alors que le
+// commentaire juste en dessous dit l'inverse : « les deux côtés doivent être
+// connus — sinon ce n'est pas un écart, c'est une ignorance ». Le vide, le
+// blanc et le booléen rendent `null`, c'est-à-dire « unbekannt ».
+const zahlOderNull = (x) => {
+  if (x == null || typeof x === "boolean") return null;
+  if (typeof x === "string" && x.trim() === "") return null;
+  const n = Number(x);
+  return Number.isFinite(n) ? n : null;
+};
 
 /** L'écart sur UN axe. Les deux côtés doivent être connus — sinon ce n'est
  *  pas un écart, c'est une ignorance, et elle se dit comme telle. */
@@ -5136,7 +5256,13 @@ export async function geoTakt({
   let antwort;
   try { antwort = await holen(naechste); }
   catch { antwort = { fehler: "netz" }; }
-  const a = antwort || {};
+  // 16.10.2026 · BUGS-947 S128-6 — PAS DE REPONSE N'EST PAS UNE REPONSE.
+  // `antwort || {}` transformait un `undefined` — un `holen` qui ne rend rien
+  // parce que le réseau est tombé — en objet vide, donc en `km == null`,
+  // donc en NICHT_GEFUNDEN ÉCRIT `endgueltig`. Une panne passagère devenait
+  // un inconnu définitif que la file ne redemande plus jamais. Rien reçu se
+  // retente, comme une panne de réseau nommée.
+  const a = antwort && typeof antwort === "object" ? antwort : { fehler: "netz" };
 
   if (a.fehler === "netz") {
     // TEMPORAIRE : on compte l essai, on n ecrit rien, on retentera.

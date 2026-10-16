@@ -494,6 +494,17 @@ export function eigentumSetzen(z, feld, wert) {
   if (feld === "firma") {
     const n = kopie(z);
     const eg = { ...(n.eigentum || {}) };
+    // 16.10.2026 · BUGS-947 S130-8 — LA PORTE PROMETTAIT UN REFUS QU'ELLE NE
+    // FAISAIT PAS. Le commentaire juste au-dessus dit : « une firme posée sur
+    // `josan` serait un contresens, et la porte le dit plutôt que de
+    // l'accepter en silence ». La branche `firma` ne regardait JAMAIS la
+    // mesure : « Maßnahme : Josan » gardait tranquillement le nom d'une
+    // entreprise extérieure, que les écrans et la Checkliste relisent ensuite
+    // comme un fait. Effacer la firme se fait toujours (c'est la sortie du
+    // contresens) ; en POSER une sur une mesure Josan lève.
+    if (txt(wert) && eigentumWert((n.eigentum || {}).massnahme) === EIGENTUM_WERT.JOSAN) {
+      throw new Error("Eine Fremdfirma passt nicht zu einer Josan-Maßnahme");
+    }
     if (txt(wert)) eg.firma = txt(wert); else delete eg.firma;
     n.eigentum = eg;
     return n;
