@@ -1751,6 +1751,184 @@ demande :
    produit un chiffre neuf et une date vieille, c est-a-dire exactement la
    faute que ce chapitre corrige.
 
+## CINQ FAUX VERTS DE DROIT : LA GARDE NE COUVRAIT PAS CES PORTES
+
+Ce constat n est pas venu d une relecture. Il est venu du rouge du rejeu
+raconte plus haut : en remontant la chaine, j ai relu la cellule qui avait
+bouge, et j ai vu a cote d elle une contradiction que le registre portait
+**a un champ de distance**.
+
+### Le defaut, en deux lignes du registre
+
+```
+materialRepository.uebersicht :
+  ohneGarde: true                 <- la porte n a PAS de garde
+  GOOD ACTOR: gruen               <- ... et le vert cite « wache: torWache("material", { »
+```
+
+`seriellesRepository` et `torWache` portent DEUX listes d exclusion, et mon
+lot les avait deja nommees toutes les deux dans le rapport :
+
+- `ohneWache` (dans `torWache`) : la file garde la methode, le droit non ;
+- `nurLesen` (dans `seriellesRepository`) : la methode sort de la file **ET
+  de la garde**.
+
+L instrument, lui, n en ecartait qu une : `wache` rendait `null` pour une
+methode nommee dans `ohneWache`, et rendait la garde pour une methode nommee
+dans `nurLesen`. Or les trois controles de droit lisent `tor.wache` **en
+premier** et rendent vert sur sa seule declaration. Une porte declaree
+« lecture seule » qui ECRIT recevait donc trois verts de droit sur une garde
+qui ne la couvre pas.
+
+**Et ce n est pas une regex trop courte.** La declaration qui tranche etait
+deja lue, deux champs plus haut, par `ohneGarde`. Il manquait que le verdict
+en DECOULE. C est mot pour mot la consigne de la maison : deriver le verdict
+du comportement, pas mieux chiffrer la regex.
+
+### Les deux portes, et ce qu elles ecrivent vraiment
+
+| porte | declaree | ce qu elle ecrit |
+|---|---|---|
+| `materialRepository.uebersicht` | `nurLesen: ["uebersicht"]` (repository.js:2343) | `kv.uebersicht` fait `await sSet(MATERIAL_KEY, neu)` quand le fond des stammdaten a bouge (l.216) |
+| `chatRepository.abteilungPosteingang` | `nurLesen: [... , "abteilungPosteingang"]` (repository.js:1141) | `chatIndexEintragen(konvId)` repare l index **et l ecrit** |
+
+Les deux ecrivent dans `app_state` sans qu aucun droit soit demande — ni au
+navigateur, ni a la base. C est le meme defaut que mon rapport nomme plus
+haut sous « une ecriture que la porte ne juge pas » : ici l instrument le
+MESURE au lieu de le couvrir d un vert.
+
+### La mesure, cellule par cellule sur les 7392
+
+J avais annonce SIX cellules avant de lancer l instrument. Il en a mesure
+**CINQ**. Un chiffre annonce avant que l instrument ne tourne est une
+estimation, et c est la deuxieme fois aujourd hui que je l ecris :
+
+| cellule | avant | apres |
+|---|---|---|
+| `materialRepository.uebersicht` · GOOD ACTOR | `gruen` | **`rot` (A1)** |
+| `materialRepository.uebersicht` · WRONG ACTOR | `gruen` | **`rot` (W1)** |
+| `materialRepository.uebersicht` · LIVE RIGHT REMOVED | `gruen` | `ohne` (V1) |
+| `chatRepository.abteilungPosteingang` · WRONG ACTOR | `gruen` | **`rot` (W1)** |
+| `chatRepository.abteilungPosteingang` · LIVE RIGHT REMOVED | `gruen` | `ohne` (V1) |
+
+| | avant | apres |
+|---|---|---|
+| `gruen` | 4019 | **4014** |
+| `rot` | 60 | **63** |
+| `ohne` | 3313 | **3315** |
+| portes | 672 | 672 |
+
+**La sixieme a TENU, et c est elle qui prouve que la regle ne rougit pas en
+bloc** : `chatRepository.abteilungPosteingang` · GOOD ACTOR reste vert, parce
+qu il recoit `drole` dans sa signature — la porte sait qui agit meme sans la
+garde. Et les **38 autres** verts de droit portes par les 26 portes marquees
+`ohneGarde` ne bougent pas non plus : leur preuve n est pas la garde mais un
+predicat DANS leur corps (`darfDateien(drole)`, `planRechtFehler`,
+`wache("korrekturAnfordern")`). Un elargissement qui aurait simplement
+rougi tout `ohneGarde` aurait rougi **38 fois a tort**.
+
+**Aucune tolerance, expres.** `duldung` (W0 / W2) ne s ouvre que pour
+`ohneWache`, la liste qui dit « la file garde, le droit non ». `nurLesen` dit
+autre chose : « cette methode ne doit rien ecrire ». Quand elle ecrit, la
+declaration est FAUSSE, et tolerer le vert cacherait exactement ce qu on
+cherche.
+
+### Le banc : 38 clauses, un INVARIANT et non une liste
+
+La clause neuve n epingle pas deux portes par leur nom : elle enonce la regle
+comme un invariant du registre — **aucune cellule de droit verte, sur une
+porte marquee `ohneGarde`, ne cite la declaration d une garde**. Une porte qui
+arriverait demain avec la meme forme la fait rougir sans qu on la nomme. Et
+parce qu une clause qui ne mesure rien ne prouve rien, elle verifie aussi
+qu elle a de quoi mordre : au moins une porte `ohneGarde` existe (26), et au
+moins un vert de droit y subsiste sur son corps (38).
+
+| mutation de l instrument | le banc ? |
+|---|---|
+| la ligne `nurLesen` retiree de `wache` | **rouge**, et sur cette seule clause (37 / 38) |
+
+Les trois controles declarent leur changement de regle dans `REGEL_GEAENDERT`
+avec le mot `nurLesenGarde`, present dans l empreinte du moteur : sans ce
+lien, une ligne de banc suffirait a excuser n importe quelle perte de vert.
+
+## DIX CLAUSES ROUGES QUE MON ELARGISSEMENT A OUVERTES, ET QUE JE NE FERME PAS
+
+C est le point ou je m arrete et ou je l ecris, comme la consigne l exige.
+**Aucun seuil n a ete touche, aucune clause n a ete affaiblie ni mise de
+cote.** Ce qui suit est la mesure, et le partage de ce qui est a qui.
+
+### La mesure, des deux cotes
+
+| `npx vitest run src/__tests__/lauf4 src/__tests__/gate-sweep.test.js` | rouges |
+|---|---|
+| `origin/v2-socle` (`76b259d1c`) | **1** |
+| ma tete | **11** |
+
+Le seul rouge du socle est `ecran-p5.test.js` ⑤ — il attend `App.jsx:5536` et
+la cloche se lit `App.jsx:5542`. **Il n est pas a moi** : il est rouge sur le
+socle avec le meme arbre et la meme commande, et c est un numero de ligne
+epingle qui a derive. Il reste dix.
+
+### Et ces dix ne datent pas d aujourd hui
+
+Verifie avant et apres le changement de ce chapitre precedent : **le compte
+ne bouge pas**, les memes dix clauses rougissent. Elles sont arrivees avec
+l elargissement du lot **deja pousse** (`jsxGesehen`, `fassadeSchreibt`,
+`monatSoeur`, `appuiOhneFenster`), et personne ne les avait vues parce que
+ces bancs ne tournent pas au passage ordinaire : le jeu d un jour coute 88
+secondes, le jeu complet cinq minutes.
+
+### Ce que chacune dit, et a qui elle est
+
+| clause | n | ce qu elle dit | regenerable ? |
+|---|---|---|---|
+| `kontrollen.test.js` ① | 1 | les fichiers de jour ne sont plus ce que le generateur rend | **oui**, par son outil |
+| `kontrollen.test.js` ③ | 1 | 14 couples porte/controle n ont plus d essai | **non** : il manque des FAITS |
+| `konversion-1-7.test.js` ⑦ | 1 | 73 gestes du lot `v3` declarent un controle qui n est plus vert | **non** : le lot `v3` n est pas ecrit par cet outil |
+| `konversion-8-14.test.js` ② | 7 | les fichiers de jour 8 a 14, meme cause | **non**, meme raison |
+
+**La premiere se ferme en une commande** — et j ai verifie qu elle se ferme,
+puis j ai REVERTE :
+
+```
+node scripts/v10/lauf4/kontrollen.mjs           # 15 fichiers reecrits
+node scripts/v10/lauf4/kontrollen.mjs --pruefen # « 15 fichier(s) a regenerer » aujourd hui
+```
+
+Je ne la livre pas, et voici pourquoi : la regeneration touche **15 fichiers
+generes que tous les lots relisent**, et elle ne rend pas l arbre vert — elle
+echange le rouge ① contre le rouge ⑤ de `kontrollen.test.js` (le mauvais
+acteur et le droit retire des essais neufs). Livrer une reecriture de 1617
+lignes qui laisse autant de rouges serait du bruit pour les autres lots, pas
+un progres. L outil **dit** la staleness en une seconde ; c est un signal
+fidele, et il appartient a qui tient ce lot de le lever dans le meme
+mouvement que les FAITS ci-dessous.
+
+### Les FAITS qui manquent, nommes
+
+Apres regeneration, 14 couples restent sans essai :
+
+| couple | pourquoi |
+|---|---|
+| `materialRepository.uebersicht` × **les onze controles** | la porte vient d ENTRER dans la population des portes d ecriture (`fassadeSchreibt`, 513 -> 514). Le generateur n a pas sa fiche de FAITS : ni objet, ni acteur, ni phrase de refus — et pour cause, **elle n a pas de garde** |
+| `chatRepository.abteilungPosteingang` · LIVE RIGHT REMOVED | la cellule est passee a `ohne` (V1) : le generateur n y place plus d essai |
+| `durchfuehrungRepository.setzen` · CLOSED MONTH | la cellule est passee de `ohne` (M2) a `gruen` : l essai « sans objet » n a plus lieu d etre, le vrai essai reste a ecrire |
+| `kontrolleRepository.setzen` · CLOSED MONTH | idem |
+
+**Et la question de fond n est pas la mienne a trancher** : comment la
+campagne essaie-t-elle une porte qui ECRIT sans qu aucun droit soit demande ?
+Les onze controles parlent tous du droit et du refus ; une porte sans garde
+n a pas de refus a produire. Deux reponses sont defendables — lui donner une
+garde (c est corriger l app), ou donner au generateur une forme d essai pour
+« ecrit sans garde » (c est corriger la campagne) — et c est une decision de
+Wilfrid, pas un trou que je comble en remplissant une table de FAITS.
+
+### Ce qui est deja ferme de mon cote
+
+- `gate-sweep.test.js` : **38 / 38**, et deux mutations verifiees.
+- `banc-spielen.test.js` : **164 / 164**, apres fermeture du constat `durchfuehrung|M01` par le haut.
+- Le registre : **regenere par son banc seul**, jamais a la main.
+
 ## Les commits
 
 Les commits de FOND. Une correction qui ne fait que rectifier un numero dans

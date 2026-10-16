@@ -178,6 +178,26 @@ const REGEL_GEAENDERT = {
     motif: "l'idempotence ne se lit plus dans la PRESENCE du mot id: mais dans une ADRESSE stable : "
       + "une identite fabriquee a l'ecriture sur une porte qui empile ne reprend rien",
   },
+  // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
+  // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
+  // tory` sort de la garde toute methode nommee dans `nurLesen` : une porte
+  // ainsi declaree, qui ECRIT quand meme, recevait trois verts de droit sur une
+  // garde qui ne la couvre pas. Les verts perdus ici sont des verts VOULUS.
+  "GOOD ACTOR": {
+    wort: "nurLesenGarde",
+    motif: "une porte nommee dans `nurLesen` est hors de la garde : sa declaration ne prouve plus "
+      + "que la porte sait qui agit, il faut que sa signature ou son corps le disent",
+  },
+  "WRONG ACTOR": {
+    wort: "nurLesenGarde",
+    motif: "une porte nommee dans `nurLesen` est hors de la garde du droit : le refus doit se lire "
+      + "DANS son corps, la declaration de garde ne vaut plus comme preuve",
+  },
+  "LIVE RIGHT REMOVED": {
+    wort: "nurLesenGarde",
+    motif: "une porte nommee dans `nurLesen` ne relit aucune matrice a chaque appel, puisque la "
+      + "garde ne la couvre pas : sans droit dans son corps, il n'y a rien qui doive rester vivant",
+  },
 };
 
 /** Les pertes qu'AUCUNE règle déclarée n'explique. Sous une règle inchangée,
@@ -685,6 +705,50 @@ describe("GATE SWEEP · le balayage lui-même", () => {
       "src/__tests__/lauf4/didem-19-anschlag-deux-annonces.test.js"), "utf8");
     expect(didem, "le banc qui mesure deux annonces pour un clic SANS CLEF a disparu ou change "
       + "de mot : c'est lui qui fonde le rouge ci-dessus").toMatch(/sans clef[^\n]*annonce\(s\) pour un clic/);
+  });
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 · L15 · JOSAN-V2-016 — AUCUN VERDICT DE DROIT NE
+  //  S'APPUIE SUR UNE GARDE QUI NE COUVRE PAS SA PORTE.
+  //
+  //  Le defaut n'etait pas une regex trop courte : le registre portait la
+  //  contradiction a UN CHAMP de distance — `ohneGarde: true` a cote de
+  //  `GOOD ACTOR: gruen`, le vert cite par la declaration `wache:
+  //  torWache(...)`. La regle est donc enoncee comme un INVARIANT du
+  //  registre, pas comme une liste de deux portes : une porte qui arriverait
+  //  demain avec la meme forme la fait rougir sans qu'on la nomme ici.
+  //
+  //  ET LA CLAUSE NE SERAIT RIEN SI ELLE NE MESURAIT RIEN : le second bloc
+  //  verifie que l'invariant a bien de quoi mordre — au moins une porte
+  //  marquee `ohneGarde` existe, et au moins une d'entre elles garde un vert
+  //  de droit fonde sur son CORPS. Sans ce bloc, un jour ou le drapeau
+  //  cesserait d'etre pose, la clause passerait au vert en ne regardant rien.
+  // ------------------------------------------------------------
+  it("GARDE — un vert de DROIT ne se fonde jamais sur une garde dont la porte est exclue", () => {
+    const RECHTE = ["GOOD ACTOR", "WRONG ACTOR", "LIVE RIGHT REMOVED"];
+    const fautes = [];
+    let sansGarde = 0, vertsSurLeCorps = 0;
+    for (const t of TORE) {
+      if (!t.ohneGarde) continue;
+      sansGarde++;
+      for (const k of RECHTE) {
+        const c = t.kontrollen[k];
+        if (!c || c.stand !== "gruen") continue;
+        if (/torWache\s*\(|^\s*wache\s*:/.test(c.beleg || "")) fautes.push(`${t.porte} · ${k}`);
+        else vertsSurLeCorps++;
+      }
+    }
+    expect(
+      fautes,
+      "des verts de droit cites par la declaration d'une garde qui ne couvre pas la porte "
+      + `(elle est nommee dans nurLesen ou ohneWache) : ${fautes.join(" | ")}`,
+    ).toEqual([]);
+    // La clause MORD : il y a bien des portes sans garde, et le vert fonde sur
+    // le corps reste possible — la regle n'a pas rougi en bloc.
+    expect(sansGarde, "aucune porte n'est marquee ohneGarde : le drapeau a cesse d'etre pose, "
+      + "et l'invariant ci-dessus ne regarde plus rien").toBeGreaterThan(0);
+    expect(vertsSurLeCorps, "aucun vert de droit ne subsiste sur une porte sans garde : la regle "
+      + "rougit en bloc au lieu de distinguer la garde de la preuve dans le corps").toBeGreaterThan(0);
   });
 });
 

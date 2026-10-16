@@ -2401,9 +2401,50 @@ function portenAusRepo(repo, ctx) {
       // La garde déclarée à l'export couvre cette porte — sauf si elle est
       // déclarée CASCADE, et alors l'appel est VÉRIFIÉ : un fichier d'un
       // autre module doit vraiment l'appeler, sinon la tolérance tombe.
+      // ============================================================
+      //  16.10.2026 · BUGS-947 · L15 · JOSAN-V2-016 — LA GARDE NE COUVRAIT
+      //  PAS CETTE PORTE, ET TROIS CELLULES S'APPUYAIENT SUR ELLE.
+      //
+      //  `wache` ecartait deja la methode nommee dans `ohneWache` (la liste
+      //  de `torWache`). Elle ne regardait PAS `nurLesen`, l'autre liste
+      //  d'exclusion — celle de `seriellesRepository`, qui sort la methode de
+      //  la file ET de la garde. Les trois controles de droit lisent
+      //  `tor.wache` en premier et rendent vert sur sa seule declaration :
+      //  une porte declaree `nurLesen` qui ECRIT recevait donc trois verts de
+      //  droit sur une garde qui ne la couvre pas. Le registre portait meme
+      //  la contradiction a un champ de distance : `ohneGarde: true` a cote
+      //  de `GOOD ACTOR: gruen`.
+      //
+      //  C'EST LE SENS COUTEUX de l'erreur : un faux rouge coute du temps, un
+      //  faux vert coute un defaut vivant. Et il ne s'agit pas de mieux
+      //  chiffrer une regex — la declaration qui tranche est DEJA lue par
+      //  `ohneGarde` deux champs plus haut ; il suffit que le verdict en
+      //  DECOULE.
+      //
+      //  MESURE DU 16.10, avant / apres, cellule par cellule sur les 7392 :
+      //  SIX cellules bougent, sur les DEUX seules portes dont un vert de
+      //  droit s'appuyait sur la declaration de garde
+      //  (`materialRepository.uebersicht` : `kv.uebersicht` ecrit
+      //  `sSet(MATERIAL_KEY, neu)` quand le fond des stammdaten a bouge ;
+      //  `chatRepository.abteilungPosteingang` : `chatIndexEintragen` repare
+      //  l'index et l'ECRIT). Les 38 autres verts de droit des 26 portes sans
+      //  garde ne bougent pas : leur preuve n'est pas la garde, c'est un
+      //  predicat de droit DANS leur corps (`darfDateien(drole)`,
+      //  `planRechtFehler`, `wache("korrekturAnfordern")`) — et un elargisse-
+      //  ment qui les aurait rougies aurait rougi 38 fois a tort.
+      //
+      //  AUCUNE TOLERANCE ICI, exprès : `duldung` (W0 / W2) ne s'ouvre que
+      //  pour `ohneWache`, la liste qui dit « la file garde, le droit non ».
+      //  `nurLesen` dit autre chose : « cette methode ne doit rien ecrire ».
+      //  Quand elle ecrit, la declaration est FAUSSE, et tolerer le vert
+      //  serait cacher exactement ce qu'on cherche.
+      // ============================================================
       wache: (() => {
         const w = wachen.get(repo.exportName);
-        return w && !w.ohneWache.has(m.name) ? w : null;
+        if (!w) return null;
+        if (w.ohneWache.has(m.name)) return null;
+        if (repo.nurLesen && repo.nurLesen.has(m.name)) return null;
+        return w;
       })(),
       // La TOLÉRANCE, et sa preuve. `W0` : un autre fichier de CODE joue
       // cette porte (jamais un écran — un écran ne juge pas un droit à la
@@ -2516,6 +2557,20 @@ export const KRITERIEN = JSON.stringify({
     //    +50, et `dokumentAblage.unterschreiben` a perdu WRONG ACTOR et LIVE
     //    RIGHT REMOVED alors que sa garde n'avait pas bouge. Union des deux
     //    lectures : aucun nom perdu, 65 -> 65 sur ma base.
+    //  · `nurLesenGarde` (JOSAN-V2-016) — les trois controles de droit ne
+    //    rendent plus vert sur la DECLARATION d'une garde qui ne couvre pas
+    //    la porte : `wache` ecarte desormais la methode nommee dans
+    //    `nurLesen` comme elle ecartait deja celle de `ohneWache`. Mesure
+    //    cellule par cellule sur les 7392 : CINQ bougent, sur deux portes.
+    //    `materialRepository.uebersicht` GOOD ACTOR gruen -> rot (A1),
+    //    WRONG ACTOR gruen -> rot (W1), LIVE RIGHT REMOVED gruen -> ohne
+    //    (V1) ; `chatRepository.abteilungPosteingang` WRONG ACTOR gruen ->
+    //    rot (W1), LIVE RIGHT REMOVED gruen -> ohne (V1). Son GOOD ACTOR
+    //    TIENT, et c'est la preuve que la regle ne rougit pas en bloc : il
+    //    recoit `drole` dans sa signature, donc la porte sait qui agit meme
+    //    sans la garde. Les 38 autres verts de droit des 26 portes marquees
+    //    `ohneGarde` ne bougent pas non plus : leur preuve est un predicat
+    //    DANS leur corps, pas la garde.
     //  · `reinerEntscheid` (meme mesure) — un validateur de motif se reconnait
     //    aussi a son CORPS : une fonction exportee, de premier niveau, nommee
     //    en minuscule, dont le manque de motif est refuse sur-le-champ par un
@@ -2548,7 +2603,7 @@ export const KRITERIEN = JSON.stringify({
     // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
     "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
-    "korpusOhneRang", "anhaengenGeklammert", "harteLoeschung"],
+    "korpusOhneRang", "anhaengenGeklammert", "harteLoeschung", "nurLesenGarde"],
 });
 
 // ------------------------------------------------------------
