@@ -1397,3 +1397,70 @@ cinq cellules issues d un patch, et generalise a une population que je n avais
 pas comptee. C est la deuxieme fois de la journee — apres « quatre faux sur
 six » — et c est le meme geste. **Un chiffre pris sur ce qu on a sous la main
 n est pas un chiffre sur la population.**
+
+## MES 80 PERTES ETAIENT UN CHIFFRE JUSTE ET UNE CAUSE FAUSSE — LA CAMPAGNE A REND 36 CELLULES AU VERT
+
+Le lot L13 a trace la lignee que ni le lot L12 ni moi n avions cherchee, et elle
+retourne le sens de ma mesure precedente. **Verifie commit par commit de mon
+cote, sur l artefact que son auteur a commite** (donc sur la source juste — la
+quatrieme question) :
+
+**`b0e50dd73`, « Le Gate Sweep ne rend plus vert ce qu il n a pas mesure »,
+16.10 a 04h14.** Il touche `scripts/v10/gardes/gate-sweep.mjs`,
+`scripts/v10/gardes/g8-bildschirm-je-tuer.mjs` et le registre genere — **et
+AUCUN fichier de code d application.** Il n est pas dans ma base `c3462c6ea`
+et il est dans `bb0d0ef3e`. Le registre qu il porte, avant et apres :
+
+| | portes | gruen | rot | ohne |
+|---|---|---|---|---|
+| avant `b0e50dd73` | 672 | 4086 | 11 | 3295 |
+| apres `b0e50dd73` | 672 | 4007 | 61 | 3324 |
+
+```
+gruen -> rot    50       gruen -> ohne   37       ohne -> gruen   8
+```
+
+**Le registre d avant est identique a ma mesure de la base** (`4086 / 11 /
+3295`), ce qui valide ma passe au chiffre. Donc **87 des mouvements que j avais
+comptes comme « pertes depuis le vert » ont ete produits par un changement
+d INSTRUMENT, pas par du code.** Ce ne sont ni des regressions ni des
+decouvertes : ce sont **des faux verts retires** — la troisieme categorie, et
+c est L13 qui l a nommee. Un vert que l instrument posait sans avoir mesure
+n etait pas une couverture ; le retirer n est pas une perte.
+
+**ET CE QUE LA CAMPAGNE A FAIT, ELLE, EST L INVERSE DE MON ALARME.** De
+`b0e50dd73` a la tete fondue `bb0d0ef3e` :
+
+| Transition | Cellules |
+|---|---|
+| `ohne → gruen` | **33** |
+| `rot → gruen` | **3** |
+| `ohne → rot` | **1** |
+| **total deplace** | **37** |
+
+**Trente-six cellules rendues au vert, et UNE SEULE nouvelle rouge.** Voila le
+bilan de la fonte des seize sur ce registre. Mon « 80 pertes » etait
+arithmetiquement exact et **causalement faux** : j avais attribue a la fusion
+ce qu un durcissement de 04h14 avait fait, et j avais tu ce que la fusion avait
+rendu.
+
+**LA BORNE, PARCE QU ELLE COMPTE.** `kriterien` vaut 5367 caracteres sur la
+base, **6238** apres `b0e50dd73`, **6305** sur la tete fondue : **les trois
+mesures sont prises avec trois instruments differents**, et le dernier pas
+porte donc a la fois le code des seize lots ET un troisieme changement de
+critere. **Je ne peux donc pas attribuer les 36 verts au seul code des lots.**
+Ce qui ne depend pas de cette borne, c est le sens — le mouvement net va vers
+le vert — et le **1**, qui est un compte de cellule et non une difference de
+sommes.
+
+**ET CE QUE CELA M APPREND, QUI EST LA TROISIEME FOIS AUJOURD HUI.** J ai
+compare deux etats et nomme une cause sans verifier ce qui s etait passe
+ENTRE eux. C est le meme geste que mes six fausses regressions — deux
+instruments pris pour un — mais en pire, parce que cette fois j avais DEJA lu
+`regelGeaendert` et je savais que la regle avait bouge : **je le savais et je
+ne suis pas remonte au commit qui l avait bougee.** Les cinq questions
+deviennent six, et la sixieme est celle-la :
+
+> **L ARBRE · LA DATE · L INSTRUMENT · LA SOURCE · LA POPULATION · ET LE CHEMIN
+> ENTRE LES DEUX ETATS.** Savoir que l instrument a bouge ne suffit pas ; il
+> faut nommer le commit qui l a bougee, sinon on impute son effet au voisin.
