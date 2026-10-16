@@ -48,8 +48,8 @@ changements. Chaque ligne porte son renvoi.
 
 | | |
 |---|---|
-| Bancs neufs | **16 fichiers**, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **277 / 277** (mes 16 bancs : 264 ; plus `n338` de L01 : 13, vert apres correction) |
+| Bancs neufs | **17 fichiers**, `src/__tests__/bugs947/l02/` |
+| Mesures vertes sur ma branche | **286 / 286** (mes 17 bancs : 273 ; plus `n338` de L01 : 13, vert apres correction) |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
@@ -60,6 +60,7 @@ changements. Chaque ligne porte son renvoi.
 | Le 14e (les 12 textes de L01), joue sur ma tete d'avant | **16 echecs sur 22** |
 | Le 15e (les alphabets des cinq langues) | **16 vertes, et vertes aussi sur la base** : c'est une digue, pas un temoin de defaut — son rouge est prouve par un temoin en memoire (RELECTURE · H) |
 | Le 16e (les 21 valeurs roumaines ecrites a la turque), joue sur la base | **2 echecs sur 10** — `expected 'Şantier (nume)' to be 'Șantier (nume)'` (RELECTURE · I) |
+| Le 17e (les valeurs que mon rapport ROUTE), joue sur `37780fae0` — ma tete d'il y a une heure | **2 echecs sur 9** : trois valeurs francaises du §7 gardaient l'apostrophe courbe apres que j'aie aligne le FICHIER (RELECTURE · J) |
 | `src/__tests__/i18n.coverage.test.js` apres la pose des 21 valeurs | **5 rouges, les memes cinq qu'avant** — aucune clef nouvelle, `GATE_SCHULD_KEYS` toujours a zero |
 | Audit de provenance de mes bancs (3e forme de L10) | **4 bancs citent 6 fichiers hors perimetre** : 4 les SUIVENT (import de la porte ou de la constante), 2 s'y ADOSSAIENT — corriges (voir RELECTURE · G) |
 | Mesure de L10 — chaque region remise a l'etat de la base | **39 regions : 37 ROUGE, 1 tenue avec sa soeur, 1 tenue par le lint** — zero intention sans preuve (voir RELECTURE · F) |
@@ -251,16 +252,16 @@ coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
 ```json
 {
  "fr": {
-  "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.": "Demandes, messages, heures réelles, salaire, tableau d’affichage, registre des factures et finances seront écrasés par les données de démo.",
+  "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.": "Demandes, messages, heures réelles, salaire, tableau d'affichage, registre des factures et finances seront écrasés par les données de démo.",
   "Bis-Datum liegt vor Von-Datum.": "La date « Au » est antérieure à la date « Du ».",
   "Demo laden — bestehende Planung ersetzen?": "Charger la démo — remplacer la planification existante ?",
   "Der Plan hat sich geändert — bitte erneut versuchen.": "La planification a changé — veuillez réessayer.",
   "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "La démo remplace TOUTES les semaines et les données de base de ce client.",
   "Kein Stammdatensatz — Lohn nicht freigebbar": "Aucune fiche dans les données de base — salaire non libérable",
-  "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Aucune heure réelle saisie — il n’y a rien à confirmer.",
+  "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.": "Aucune heure réelle saisie — il n'y a rien à confirmer.",
   "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Employé absent des données de base — congé non comptabilisé",
   "Name geändert — Planung und Einträge wurden mitgeführt": "Nom modifié — la planification et les entrées ont été reportées",
-  "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Nom modifié. Les confirmations et le relevé d’heures ne suivent PAS : ce nom est porté par plusieurs personnes — merci de passer par la coordination.",
+  "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Nom modifié. Les confirmations et le relevé d'heures ne suivent PAS : ce nom est porté par plusieurs personnes — merci de passer par la coordination.",
   "OK, Demo laden": "OK, charger la démo",
   "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.": "Gains = heures nettes × salaire horaire par fonction (données de base) + majorations. Estimation brute sans déductions.",
   "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.": "Plus de 30 minutes — ce message ne peut plus être modifié. Ton texte reste en place."
@@ -1846,6 +1847,75 @@ propriete du banc H, portee a cote du tableau auto (dans
 famille de revenir par une clef neuve. Elle n'est pas chez moi, et je ne la
 pose pas chez les autres.
 
+### J. CE QUE MON RAPPORT ROUTE N'ETAIT PAS MESURE — ET AVAIT DEJA DERIVE
+
+Ce rapport porte des blocs JSON destines a `src/i18n.auto.js`, hors de mon
+perimetre : les **65** valeurs des treize textes de L01 (§7) et les **dix** des
+deux clefs de L07 (§15). **La coordination les lit PAR PROGRAMME** — regex puis
+`JSON.parse`, jamais recopiees a la main, « c'etait tout le risque » et elle
+l'a dit elle-meme (§1).
+
+Donc ces blocs ne sont pas de la prose : **ce sont des donnees qui vont entrer
+dans le dictionnaire d'une application en production.** Et rien ne les
+mesurait.
+
+#### CE QUE CA A COUTE EN UNE HEURE, CHEZ MOI
+
+En alignant mes quatre valeurs sur l'apostrophe droite de la maison (§14),
+j'ai aligne **le FICHIER** et pas **le BLOC du rapport**. Trois valeurs
+francaises du §7 gardaient la courbe :
+
+```
+tableau d’affichage          il n’y a rien à confirmer          le relevé d’heures
+```
+
+**Et c'est le bloc que la fenetre recopie.** J'aurais donc repeuple
+`i18n.auto.js` avec exactement la divergence que je venais d'en retirer — et
+le §14 de ce rapport aurait decrit une reparation que son propre §7 defaisait.
+Personne ne l'aurait vu : les deux endroits sont a 350 lignes l'un de l'autre
+dans le meme fichier, et les trois caracteres sont invisibles a l'oeil.
+
+#### LE BANC : `rapport-valeurs-routees.test.js`, 9 MESURES
+
+| | Ce qu'elle mesure |
+|---|---|
+| ① | l'instrument lit bien les blocs (au moins deux, les cinq langues non vides) — sans quoi une regex cassee rendrait tout vert |
+| ② | dans chaque bloc, **les cinq langues portent les MEMES clefs** : c'est la faute qu'un bloc recopie fait en premier, et la langue oubliee retombe en allemand a l'ecran sans un mot |
+| ③ | la regle des alphabets du §H, **appliquee a ce que je route** |
+| ④ | l'apostrophe droite, et aucune valeur restee en allemand |
+| ⑥ | **la mesure qui porte tout** : pour chaque clef que `src/i18n.js` connait, `ttFor(langue, clef)` doit rendre **mot pour mot** la valeur routee |
+
+**⑥ est celle qui empeche la derive**, parce qu'elle ne compare pas le bloc a
+une regle mais **au fichier lui-meme** : le rapport ne peut plus dire autre
+chose que ce que l'ecran rend. Elle porte son propre garde — `compares > 60`,
+sans quoi elle serait verte le jour ou plus rien n'est compare.
+
+**Rouge avant, mesure sur `37780fae0`** — ma propre tete d'il y a une heure :
+
+```
+FAIL ④ bloc 1 : aucune apostrophe courbe
+     « Demandes, messages, heures réelles, salaire, tableau d’affic… »
+FAIL ⑥ chaque clef connue rend la valeur routee, mot pour mot
+     le rapport route « … tableau d’affichage … » et le fichier rend « … tableau d'affichage … »
+```
+
+**2 echecs sur 9 sur ma tete d'avant, 9 vertes maintenant.**
+
+#### CE QUE CETTE FORME AJOUTE AUX HUIT AUTRES
+
+Les cinq premieres formes de la campagne portaient sur un INSTRUMENT qui
+mesure mal. Celle-ci porte sur **un document qui est un instrument sans le
+dire** : un bloc de donnees dans un rapport n'est pas une illustration de la
+correction, **c'est la correction**, des lors que quelqu'un le lit par
+programme. Il merite donc le meme traitement que du code — un banc, un rouge
+avant, et pas la confiance qu'on accorde a de la prose.
+
+Et le corollaire est desagreable et vaut d'etre ecrit : **j'ai passe la
+journee a verifier les nombres des autres, et la derive etait dans mon propre
+livrable, entre deux sections que j'avais ecrites moi-meme.** Ce qui l'a
+trouvee n'est pas une relecture — c'est d'avoir decide que mes donnees routees
+devaient passer sous mes propres bancs.
+
 ### Ce que la relecture n'a PAS trouve
 
 - `FrageHost` copie l'entree (`{ ...eintrag, __nr }`). Verifie : les treize
@@ -1885,6 +1955,7 @@ pose pas chez les autres.
 | `src/modules/schale/mobbar.js` | S187-3 |
 | `src/__tests__/bugs947/l02/i18n-alphabets.test.js` | **neuf** — la digue des alphabets (RELECTURE H) |
 | `src/__tests__/bugs947/l02/ro-cedille-curee.test.js` | **neuf** — les 21 valeurs roumaines curees (RELECTURE I) |
+| `src/__tests__/bugs947/l02/rapport-valeurs-routees.test.js` | **neuf** — les blocs JSON de ce rapport sont mesures (RELECTURE J) |
 
 `src/components/Bestaetigen.jsx` est **inchange** : son defaut (S007-3) se
 reparait chez son appelant, comme le rapport le prescrivait.
