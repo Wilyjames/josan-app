@@ -1226,6 +1226,45 @@ et non pas seulement ce que le conflit affiche.
     **Et c'est la deuxieme fois aujourd'hui qu'une verification faite par scrupule — relire la
     source d'une maxime qu'on me relaie — rend un defaut que personne ne cherchait.**
 
+    **LA SORTIE POUR LE REGISTRE SIGNE, MESUREE : SON `ort` N'A PAS BESOIN D'EXISTER.** La
+    coordination fait l'observation qui ouvre la porte : **les deux ancres perimees sont des
+    GABARITS** (`data-anker={`plan-konflikt-${i}-nimm-meins`}`, `data-anker={"bericht-leser-status-" + s}`),
+    donc le nom STOCKE est produit a l'execution et **le numero est la seule chose en dur**. On ne
+    peut pas retrouver `bericht-leser-status-in_bearbeitung` dans le source : `in_bearbeitung` est
+    la VALEUR de `s`. D'ou l'objection evidente — « ici on ne PEUT pas deriver ». **Elle est
+    fausse, et voici la mesure.** Le registre tient deja de quoi deriver : le `praefix`, et le nom
+    de la decision. La regle :
+
+    > chercher les lignes du fichier qui portent `data-anker={` ET le `praefix` ; s'il n'en reste
+    > qu'une, c'est elle ; sinon, prendre **le plus LONG suffixe du nom de la decision qui ne
+    > laisse qu'un seul candidat**.
+
+    ```
+    sur 8d847a275, les 6 entrees `preuveGebaut` :
+      kette.schritt-bestaetigung_anfordern   prefixe seul -> 193   = ort
+      kette.kandidat-1                       prefixe seul -> 145   = ort
+      machbarkeit.annehmen-0                 prefixe seul -> 425   = ort
+      machbarkeit.verwerfen-0                prefixe seul -> 429   = ort
+      bericht-leser-status-in_bearbeitung     prefixe seul -> 583   (ort 537 PERIME)
+      plan-konflikt-0-nimm-meins       suffixe «-nimm-meins» -> 182   (ort 161 PERIME)
+                                                      6 / 6, zero ambiguite
+    ```
+
+    **La regle retrouve les quatre justes a l'identique ET les deux periment, sans qu'on lui dise
+    lesquelles.** C'est le geste de Wilfrid applique a ce registre-ci : **le `praefix` est deja la
+    propriete derivable, le nom fournit la desambiguisation, et `ort` devient un cache — ou rien du
+    tout.** Le suffixe est necessaire precisement la ou le prefixe est partage : `plan-konflikt-`
+    porte cinq ancres voisines (167, 178, **182**, 189, 193) et seule la 182 porte `-nimm-meins`.
+    **Je rends la regle et sa mesure, pas un correctif : le fichier n'est pas a moi, la chaine K7
+    n'est pas a moi, et une re-signature se fait a la main — jamais par `--resigner`, qui
+    effacerait le `preuveGebaut` que le fichier est cense tenir.**
+
+    **Et je corrige une abreviation de mon propre tableau du n°25** : j'y ai ecrit
+    `PlanKonflikte.jsx:161` sans son chemin. Le chemin est
+    `src/modules/einsatzsteuerung/components/PlanKonflikte.jsx` — perimetre de L10, coherent avec
+    `2ca328f93`. **Une adresse abregee est une adresse de moins, le jour ou la page entiere parle
+    d'adresses qui mentent.**
+
 
 ## Les pieges du lot, et ce qu'ils ont donne
 
