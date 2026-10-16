@@ -813,6 +813,25 @@ const _kettenRoh = {
       vorbedingungen, frischeBasis, darfBereich: darfBereichFuer(rolle),
     });
     if (pruef.refus) {
+      // ------------------------------------------------------------
+      //  JOSAN-V2-R15 (BUGS-947) — DEUX REFUS NE DISENT PAS « BLOQUÉ », ET
+      //  L'ÉTAPE PERDAIT SON ÉTAT EN LES RECEVANT.
+      //
+      //  « blockiert » veut dire : l'étape ATTEND que la lage le permette, et
+      //  elle se reprend telle quelle. Deux refus ne sont pas cela.
+      //    `schon_erledigt`     — l'étape est FAITE. L'écrire « blockiert »
+      //      effaçait un état terminé : un second clic, ou le rejeu d'une file
+      //      hors-ligne, faisait reculer une étape réussie, et son résultat
+      //      (`ergebnis`) n'avait plus d'étape pour le porter.
+      //    `kette_abgebrochen`  — la CHAÎNE est interrompue. Interrompre
+      //      « n'efface rien » (§6) : écrire dans ses étapes après coup est
+      //      exactement ce que l'interruption promet de ne pas faire.
+      //  Dans les deux cas le refus se REND, avec le dossier tel qu'il est, et
+      //  rien n'est écrit ni tracé : il n'y a pas de fait neuf à tracer.
+      // ------------------------------------------------------------
+      if (pruef.refus.code === "schon_erledigt" || pruef.refus.code === "kette_abgebrochen") {
+        return { ...pruef, kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
+      }
       // UN REFUS N'EST PAS UN ÉCHEC D'EXÉCUTION, et l'écran doit les séparer :
       // l'étape passe à `blockiert` avec son motif, et elle se REPREND telle
       // quelle dès que la lage le permet — sans recréer le remplacement (§6).
@@ -942,8 +961,14 @@ const _kettenRoh = {
     const rang = naechsterRang(kFrisch);
     const neu = {
       ...kFrisch, geaendertAm: am,
+      // S066-8 (BUGS-947) : l'étape repartait à « zu_genehmigen » en GARDANT son
+      //  ancien oui (`freigabe`). Or `schrittAusfuehrbar` ne demande qu'un
+      //  `freigabe` posé : une étape défaite se rejouait donc sans qu'on la
+      //  réapprouve, et l'état « à approuver » était un mot sans garde derrière.
+      //  Ce qui est défait redemande un oui ; l'ancien reste dans la trace.
       schritte: nurListe(kFrisch.schritte).map((s) => (s.code === code
-        ? { ...s, stand: "zu_genehmigen", rang, ergebnis: r.ergebnis, refus: null, am }
+        ? { ...s, stand: "zu_genehmigen", rang, ergebnis: r.ergebnis, refus: null, am,
+          freigabe: null }
         : s)),
     };
     await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x)));

@@ -413,7 +413,19 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
     await REG.schliessen({ id: n.id, jetzt: T(5) });
     expect((await REG.wiedereroeffnen({ id: n.id, grund: " " })).refus.code).toBe("ohne_grund");
     const auf = await REG.wiedereroeffnen({ id: n.id, grund: "Derselbe Mangel ist wieder aufgetreten", jetzt: T(6) });
-    expect(auf.nichtkonformitaet.status).toBe("wirksamkeit_geprueft");
+    // JOSAN-V2-R09 (BUGS-947) — CE BANC MESURAIT LE DEFAUT. Il attendait
+    //  « wirksamkeit_geprueft » apres la reouverture, c est-a-dire un dossier
+    //  rouvert qui porte encore l efficacite verifiee de sa cloture : il se
+    //  refermait aussitot sans aucun controle neuf, restait hors de la file de
+    //  decision (`nkOffeneSchritte` saute `wirksam === true`) et l Audit-Probe le
+    //  declarait verifie. Rouvrir annule desormais TOUT ce que la cloture
+    //  supposait pose, pas seulement le champ `abschluss` : le dossier retombe a
+    //  « korrektur_gemeldet » et attend une nouvelle verification.
+    expect(auf.nichtkonformitaet.status).toBe("korrektur_gemeldet");
+    expect(auf.nichtkonformitaet.wirksamkeit, "l efficacite d avant ne tient plus le dossier").toBeNull();
+    expect(auf.nichtkonformitaet.fehlendeSchritte, "et elle est reclamee").toContain("wirksamkeit");
+    // Le controle d avant n est pas efface de l histoire : il est dans la trace.
+    expect((await log("nichtkonformitaet_wirksam")).length, "la trace du controle reste").toBe(1);
     expect((await log("nichtkonformitaet_wiedereroeffnet"))[0].grund).toBe("Derselbe Mangel ist wieder aufgetreten");
   });
 

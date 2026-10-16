@@ -61,9 +61,21 @@ export function datevDatum8(d) {
 /** Longueur des comptes généraux (Sachkonten) — 4 chez DATEV. */
 const SACHKONTENLAENGE = "4";
 
-/** Nombre → montant DATEV (2 décimales, virgule, sans séparateur de milliers). */
+/** Nombre → montant DATEV (2 décimales, virgule, sans séparateur de milliers).
+ *
+ *  S063-5 (BUGS-947) — UN DEMI-CENTIME TOMBAIT DU MAUVAIS CÔTÉ.
+ *  `1.005 * 100` ne vaut pas 100,5 en virgule flottante mais 100,49999999999999 :
+ *  `Math.round` rendait donc 100, et le montant sortait « 1,00 » au lieu de
+ *  « 1,01 ». Ce n'est pas un centime perdu dans l'abstrait — c'est une ligne du
+ *  Buchungsstapel qui ne tombe pas juste au grand livre, et un écart d'un
+ *  centime se cherche des heures.
+ *  On ramène la valeur sur le centime AVANT d'arrondir, par un epsilon
+ *  proportionnel : la correction ne touche que les montants qui tombent
+ *  exactement sur un demi-centime, et aucun autre. */
 export function datevBetrag(x) {
-  const n = Math.round((+x || 0) * 100) / 100;
+  const v = +x || 0;
+  const cents = v * 100;
+  const n = Math.round(cents + (cents >= 0 ? 1 : -1) * Math.abs(cents) * Number.EPSILON) / 100;
   return n.toFixed(2).replace(".", ",");
 }
 
@@ -100,11 +112,18 @@ export function datevLohnCsv(rows, { von = "", bis = "" } = {}) {
 // En-tête EXTF minimal (les champs non renseignés restent vides — DATEV les
 // tolère). Berater/Mandant/WJ-Beginn passés en meta ; sinon vides.
 export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", bis = "", bezeichnung = "Buchungsstapel" } = {}) {
-  const heute = datevDatum(new Date());
+  // F08 (BUGS-947) — L'« ERZEUGT-AM » DE L'EN-TETE PARTAIT EN JJMMAAAA.
+  // Le champ 6 (index 5) de l'en-tête technique EXTF est un horodatage
+  // AAAAMMJJHHMMSSFFF (17 chiffres), pas une date d'ecriture. Q51 a remis les
+  // AUTRES dates de l'en-tête en AAAAMMJJ et a oublie celle-ci : elle sortait
+  // en « JJMMAAAA » + « 000000 », soit 14 chiffres dont les quatre premiers
+  // lus par l'import comme une annee (03092026000000 -> annee 0309).
+  const jetzt = new Date();
   // 31 champs de l'en-tête technique EXTF v700 (ordre officiel, essentiels remplis).
   const f = new Array(31).fill("");
   f[0] = "EXTF"; f[1] = "700"; f[2] = "21"; f[3] = "Buchungsstapel"; f[4] = "7";
-  f[5] = heute + "000000"; // Erzeugt-am (approx, sans horodatage précis)
+  f[5] = datevDatum8(jetzt) + two(jetzt.getHours()) + two(jetzt.getMinutes())
+    + two(jetzt.getSeconds()) + String(jetzt.getMilliseconds()).padStart(3, "0"); // Erzeugt-am AAAAMMJJHHMMSSFFF
   // Q51 (02.09.2026, agents ; tranché par Wilfrid : « bug franc, réparer comme
   // la recommandation ») — L'EN-TÊTE PORTAIT DEUX DATES VOISINES DANS DEUX
   // FORMATS, ET LA CASE DE LA SACHKONTENLÄNGE PORTAIT UNE DATE. Dans l'ordre
@@ -141,9 +160,21 @@ export function datevBuchungenCsv(saetze, meta = {}) {
   // message. La fonction basse (`datevBetrag(-500)` → « -500,00 ») était juste ;
   // c'est ici, à la porte, que le sens se perdait. Le montant reste positif —
   // DATEV le veut ainsi — et c'est le Soll/Haben-Kennzeichen qui le porte.
+  // S063-6 (BUGS-947) — UN MONTANT NÉGATIF RENDAIT « H » QUEL QUE SOIT LE SENS
+  //  DEMANDÉ. La règle de Q50 est qu'un montant négatif INVERSE le sens (une
+  //  note de crédit sur une facture de vente sort en H) ; le code l'écrivait
+  //  « négatif ⇒ H », ce qui est la même chose tant que l'appelant demande S —
+  //  et c'est le cas des quatre mappeurs. Mais `{ betrag: -100, sollHaben: "H" }`
+  //  sortait « H 100,00 » au lieu de « S 100,00 » : l'écriture partait du mauvais
+  //  côté du grand livre. On INVERSE le sens demandé, au lieu de l'écraser.
+  const sinn = (s) => {
+    const sh = s.sollHaben === "H" ? "H" : "S";
+    if ((+s.betrag || 0) >= 0) return sh;
+    return sh === "H" ? "S" : "H";
+  };
   const zeilen = (saetze || []).map((s) => [
     datevBetrag(Math.abs(s.betrag || 0)),
-    T((+s.betrag || 0) < 0 ? "H" : (s.sollHaben === "H" ? "H" : "S")),
+    T(sinn(s)),
     T(s.wkz || "EUR"),
     s.konto || "",
     s.gegenkonto || "",
@@ -209,7 +240,12 @@ export function manuelleRechnungenZuBuchungen(rows, usedNr) {
   const clean = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
   return (rows || [])
     .filter((r) => r && +r.betrag)
-    .filter((r) => { const n = clean(r.nr || r.anr); return !(n && bekannt.has(n)); })
+    // S063-4 (BUGS-947) : `clean(r.nr || r.anr)` ne regardait QUE `nr` dès que
+    //  `nr` etait rempli. Une saisie manuelle portant un `nr` libre (« M-1 ») et
+    //  un `anr` DEJA au registre passait la garde : la meme recette sortait
+    //  deux fois dans le Buchungsstapel, et le CA remis au Steuerberater etait
+    //  double sur cette ligne. Les DEUX numeros sont confrontes au registre.
+    .filter((r) => !([r.nr, r.anr].map(clean).some((n) => n && bekannt.has(n))))
     .map((r) => ({
       betrag: +r.betrag || 0,
       sollHaben: "S",

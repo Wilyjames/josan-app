@@ -30,7 +30,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import {
   pflichtenFuer, deckungenVon, deckungsScore, offeneEntscheidungen,
-  DECKUNG, DECKUNG_SATZ, PFLICHT_ART, GRENZE,
+  DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ, PFLICHT_ART, GRENZE,
 } from "../../../lib/pflichten/index.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
@@ -133,6 +133,27 @@ export default function PflichtenDeckung({
     [ergebnis, nachweiseFuer]);
 
   const score = useMemo(() => deckungsScore(deckungen), [deckungen]);
+  // ------------------------------------------------------------
+  //  S182-3 (BUGS-947) — UN VERT QUI COUVRAIT DES LIGNES NON COUVERTES.
+  //
+  //  La pastille du haut ne regardait que `score.blockierend.anzahl` et
+  //  `score.unbekannt`. Une obligation FEHLT ou ABGELAUFEN qui n est pas
+  //  BLOQUANTE (`blockierend: false`) ne touchait donc ni l un ni l autre : la
+  //  carte s ouvrait sur un « gedeckt » VERT alors que le detail, juste en
+  //  dessous, affichait la ligne en rouge. C est le faux vert que le §5 nomme
+  //  — « une exigence ne disparait pas derriere un bon resume » — et celui qui
+  //  lit la pastille sans deplier ne descend pas voir.
+  //
+  //  LA TROISIEME COULEUR EXISTAIT DEJA : `teilweise_gedeckt` est un resultat
+  //  du modele, avec son orange et son mot (`FARBE`, `PASTILLE`). Rien de neuf
+  //  n est invente ici, et aucune cle de langue n est ajoutee.
+  //  `je` vient de `deckungsScore` : aucun compte n est refait a l ecran.
+  // ------------------------------------------------------------
+  const teilweise = useMemo(() => {
+    if (!score.gemessen || !score.je) return false;
+    return DECKUNG_ERGEBNISSE.some((e) => e !== DECKUNG.GEDECKT
+      && e !== DECKUNG.NICHT_BEWERTET && score.je[e] > 0);
+  }, [score]);
   const offen = useMemo(() => offeneEntscheidungen(ergebnis), [ergebnis]);
 
   // Les limites, dédoublonnées par (motif, source) : une même source muette
@@ -164,10 +185,11 @@ export default function PflichtenDeckung({
           {score.gemessen
             ? (
               <span className={"kf-chip " + (score.blockierend.anzahl ? "rot"
-                : score.unbekannt ? "blau" : "gruen")}>
+                : score.unbekannt ? "blau" : teilweise ? "orange" : "gruen")}>
                 {score.blockierend.anzahl
                   ? tt("sperrende Pflicht offen")
-                  : score.unbekannt ? tt("nicht bewertet") : tt("gedeckt")}
+                  : score.unbekannt ? tt("nicht bewertet")
+                    : teilweise ? tt(PASTILLE[DECKUNG.TEILWEISE]) : tt("gedeckt")}
               </span>)
             : <span className="kf-chip blau">{tt("nicht gemessen")}</span>}
         </div>
