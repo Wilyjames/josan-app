@@ -1482,9 +1482,89 @@ export function kontrollenVon(tor) {
     for (let j = i; j >= von && j >= 0; j--) {
       const c = korpus[j].code;
       if (!/\bif\s*\(/.test(c)) continue;
-      return !(IDIOM.abwesenheitsGarde.test(c) && !IDIOM.zustandsGarde.test(c));
+      if (!(IDIOM.abwesenheitsGarde.test(c) && !IDIOM.zustandsGarde.test(c))) return true;
+      // ============================================================
+      //  L'EXEMPTION DE LA SUPPRESSION DURE (constat de L07, 16.10, mesure
+      //  par EXECUTION : il a envoye le second clic pour de vrai).
+      //
+      //  La regle du dessus dit « une condition qui ne teste que la PRESENCE
+      //  n'a rien mesure du premier clic ». C'est VRAI d'une transition de
+      //  statut, et FAUX d'une suppression DURE : quand le premier clic
+      //  RETIRE la piece du magasin, l'absence EST ce qu'il a change, et la
+      //  garde d'existence n'est pas un substitut affaibli de la garde
+      //  d'etat — ELLE EST la garde d'etat. Trois des portes concernees
+      //  rendent meme leur acte (`{ schon: true }`, `{ geloescht: false }`) :
+      //  la regle les accusait de ne pas faire ce qu'elles font.
+      //
+      //  MESURE AVANT D'EXEMPTER, parce qu'une exemption trop large fabrique
+      //  des verts : 32 rouges de ⑦ sont tenus par une garde d'absence
+      //  seule, NEUF retirent quelque chose, et la forme DIRECTE de
+      //  l'exemption en relachait TROIS DE TROP — les trois portes de
+      //  `zeitbefund`, dont la garde valide un PARAMETRE (`if (!id) throw`)
+      //  et dont le « retrait » est l'effacement CONDITIONNEL d'un champ
+      //  (`if (wert == null) delete neu[s]; else neu[s] = wert`). D'ou les
+      //  deux conditions de `harteLoeschung`.
+      //
+      //  MESURE FINALE : SIX cellules de ⑦, `rot` D1 -> `gruen`, et les deux
+      //  vrais rouges du meme constat (`fgProblemRepository.geklaert`,
+      //  `fuhrparkRepository.fahrzeugAnfrageErledigen`) RESTENT rouges.
+      //  C'est le test d'une exemption : perdre les faux sans perdre les
+      //  vrais. Posee sur l'accord de Wilfrid, parce qu'elle ABAISSE un
+      //  compte de rouges — la seule direction dont l'erreur se paie en
+      //  defaut vivant.
+      // ============================================================
+      return harteLoeschung(korpus, c);
     }
     return true;                        // pas de `if` au-dessus : rien a recuser
+  }
+  /** LA PORTE RETIRE-T-ELLE LA PIECE QUE SA GARDE N'A PAS TROUVEE ?
+   *
+   *  (a) la garde interroge la PIECE TROUVEE PAR LA CLEF — une variable liee
+   *      par une recherche (`const alt = …find(…)`) ou par une lecture de
+   *      membre (`const wann = fuer[leserId]`) — et NON un parametre d'entree ;
+   *  (b) le retrait est INCONDITIONNEL dans ce chemin : une ligne qui porte
+   *      un `else` repose une valeur juste a cote, et ce n'est pas une
+   *      suppression.
+   */
+  function harteLoeschung(korpus, garde) {
+    const m = /\bif\s*\(\s*!\s*([A-Za-z_$][\w$]*)/.exec(garde)
+      || /\bif\s*\(\s*([A-Za-z_$][\w$]*)\s*===?\s*null/.exec(garde);
+    if (!m) return false;
+    const nom = regexSicher(m[1]);
+    // (a) la variable vient d'une RECHERCHE dans une liste, ou d'une LECTURE
+    //     DE MEMBRE par une clef — et non d'un parametre d'entree.
+    const inListe = new RegExp("\\b(?:const|let)\\s+" + nom
+      + "\\s*=[^\\n]*?([A-Za-z_$][\\w$]*)\\s*(?:\\|\\|[^\\n]*?)?\\)?\\s*\\.\\s*(?:find|findIndex|findLast)\\s*\\(");
+    const imFeld = new RegExp("\\b(?:const|let)\\s+" + nom
+      + "\\s*=[^\\n]*\\[\\s*([A-Za-z_$][\\w$]*)\\s*\\]");
+    let liste = null, schluessel = null;
+    for (const z of korpus) {
+      const a = inListe.exec(z.code); if (a && !liste) liste = a[1];
+      const b = imFeld.exec(z.code); if (b && !schluessel) schluessel = b[1];
+    }
+    if (!liste && !schluessel) return false;
+    // (c) LE RETRAIT PORTE SUR LA PIECE QUE LA GARDE A CHERCHEE, et non sur
+    //     autre chose. C'est la condition qui manquait a ma premiere pose, et
+    //     c'est mon propre diff des 7392 cellules qui l'a trouvee : deux
+    //     portes de `fahrgemeinschaft` passaient au vert parce qu'elles
+    //     cherchent la FAHRGEMEINSCHAFT (`if (!fg) throw`) et retirent la
+    //     confirmation d'un MEMBRE (`delete empfangen[wer]`) — deux pieces
+    //     differentes. Au second clic la fahrgemeinschaft est toujours la, et
+    //     `mitfahrtAbsagen` re-ecrit son absage, son journal et sa cloche.
+    //     La garde doit donc retirer CE QU'ELLE N'A PAS TROUVE.
+    // (b) …et le retrait doit etre INCONDITIONNEL : une ligne qui porte un
+    //     `else` repose une valeur juste a cote.
+    return korpus.some((z) => {
+      const c = z.code;
+      if (/\belse\b/.test(c)) return false;
+      if (liste && new RegExp("\\b" + regexSicher(liste)
+        + "\\s*(?:\\|\\|[^\\n]*?)?\\)?\\s*\\.\\s*(?:filter|splice)\\s*\\(").test(c)
+        && /!==|!=/.test(c)) return true;
+      // la lecture de membre : meme CLEF, le conteneur pouvant etre une copie
+      // (`const rest = { ...les }` puis `delete rest[leserId]`).
+      return !!schluessel && new RegExp("\\bdelete\\s+[A-Za-z_$][\\w$]*\\s*\\[\\s*"
+        + regexSicher(schluessel) + "\\s*\\]").test(c);
+    });
   }
   // LE SECOND CLIC QUE LA PORTE NOMME AU LIEU DE LE REFUSER. Doctrine K1690 :
   // une ecriture qui ne change rien se NOMME (`unveraendert`), elle ne
@@ -2446,6 +2526,16 @@ export const KRITERIEN = JSON.stringify({
     //  · `korpusOhneRang` (L09) — le corpus d'une porte ne depend plus du
     //    RANG DE DECLARATION de ses fonctions d'appui, et la preuve ne
     //    s'arrete plus sur un relais. Voir le commentaire de `korpusVon`.
+    //  · `harteLoeschung` (constat de L07, 16.10, mesure par EXECUTION) — une
+    //    garde d'EXISTENCE devant une suppression DURE compte de nouveau comme
+    //    garde de second clic : quand le premier clic RETIRE la piece,
+    //    l'absence EST ce qu'il a change. Deux conditions, parce que la forme
+    //    directe exemptait trois portes de trop : la garde doit interroger la
+    //    piece TROUVEE PAR LA CLEF (pas un parametre d'entree) et le retrait
+    //    doit etre INCONDITIONNEL. Mesure : SIX cellules de ⑦, `rot` D1 ->
+    //    `gruen` ; les deux vrais rouges du meme constat restent rouges ;
+    //    verts 4011 -> 4017, rouges 67 -> 61, `ohne` inchange a 3314. Voir
+    //    `harteLoeschung`.
     //  · `anhaengenGeklammert` (16.10, en cherchant le constat de L11) — un
     //    empilement ecrit defensivement, `[...(x || []), neuf]`, n'est plus
     //    invisible a ⑧ : le motif d'avant exigeait une LETTRE apres les trois
@@ -2458,7 +2548,7 @@ export const KRITERIEN = JSON.stringify({
     // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
     "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
-    "korpusOhneRang", "anhaengenGeklammert"],
+    "korpusOhneRang", "anhaengenGeklammert", "harteLoeschung"],
 });
 
 // ------------------------------------------------------------

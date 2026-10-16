@@ -90,6 +90,107 @@ ajoute apres les quatre doit se terminer par `is not null` pour ne pas retomber
 sur le repli. Verifie dans les deux sens, avec deux temoins qui les font bien
 echouer. 37/37 vert.
 
+### LA QUESTION QUE PERSONNE N AVAIT POSEE EN ONZE HEURES : SONT-ELLES APPLIQUEES ?
+
+**Mes bancs prouvent que les migrations sont JUSTES et COMPOSABLES. Ils ne
+prouvent pas qu elles sont APPLIQUEES.** Ce sont deux choses, et la seconde ne
+se mesure pas depuis le depot.
+
+Les trois migrations de la campagne sont **dans l arbre deploye** — mesure faite
+sur `f7d435573` : 132 migrations, les trois presentes. **Mais un deploiement de
+FRONT n applique aucune migration SQL.** Le constat de la fenetre parle d un
+`dist`, d un `index-….js` et d une version ; **pas un mot sur la base.**
+
+**ET LE SILENCE TOMBE DES DEUX COTES** — c est pour ca que la question compte
+plus que son apparence administrative :
+
+ · **T2 non appliquee** : le resserrement n est pas la. `app:stammdaten` et
+   `state:finanzen` restent lisibles par la porte REST a tout compte connecte,
+   **pendant que plus rien dans le code ne le signale**. Rien ne casse, rien ne
+   s affiche.
+ · **T2 appliquee et armee sans mesure** : une lecture refusee **rend ZERO
+   LIGNE**, jamais une erreur. Donc une lecture legitime **ne montre rien**, et
+   ca ressemble a « pas de donnees ». C est la panne muette decrite plus haut.
+
+**Aucun banc du depot ne peut voir ni l un ni l autre, parce que le fait n est
+pas dans le depot.**
+
+#### CE QUE JE N AI PAS FAIT, ET POURQUOI C EST UN FAIT ET PAS UNE LACUNE
+
+**Je n ai pas mesure l etat de la base, et je ne le mesurerai pas** : la
+consigne de ce lot est explicite — aucune commande qui touche une base, aucune
+migration appliquee, `npm run test:db` et `scripts/db-apply` exclus. **Ce n est
+pas un manque d outillage, c est une borne.** La mesure appartient a qui detient
+les droits, et la voici, prete a jouer.
+
+#### LES TROIS QUESTIONS, DANS L ORDRE, AVEC CE QU IL FAUT JOUER
+
+**① LES TROIS MIGRATIONS SONT-ELLES APPLIQUEES ?** Supabase tient la liste
+lui-meme :
+
+```sql
+select version, name
+  from supabase_migrations.schema_migrations
+ where version in ('20261016090000', '20261016091000', '20261016150000')
+ order by version;
+```
+
+Trois lignes = appliquees. Moins de trois = la reponse est dans ce qui manque.
+**A jouer sur PROD et sur STAGING separement** : les deux mondes ne se
+deduisent pas l un de l autre.
+
+**② ET LES OBJETS SONT-ILS REELLEMENT LA ?** Une entree de table de migrations
+dit qu une migration a tourne, pas que son objet a survecu a une migration
+posterieure :
+
+```sql
+select to_regclass('public.app_state_matrix_schalter')      as t1_schalter,
+       to_regclass('public.app_state_lesematrix')            as t2_matrice,
+       to_regprocedure('public.app_state_matrix_urteil(text)') as t1_urteil,
+       to_regprocedure('public.app_state_lese_urteil(text)')   as t2_urteil;
+```
+
+Un `null` quelque part = l objet n est pas la, quoi que dise la table.
+
+**③ ET LE PREDICAT REND-IL CE QUE MON BANC MESURE EN PGLITE ?** Mon banc joue
+la chaine sur un moteur **neuf**. La vraie base a une **histoire** : une
+definition posterieure peut avoir recouvert la mienne.
+
+```sql
+select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure);
+```
+
+**Le point a verifier dans ce texte, et c est le seul qui soit silencieux :**
+la branche `state:lohnkosten` doit etre **AVANT** `app_state_ist_lohn`, sans
+quoi elle est morte (`app_state_ist_lohn` reconnait aussi `state:lohnkosten`) et
+**le statistiker et le projektmanager perdent une lecture legitime, en
+silence** — voir la section sur `state:lohnkosten` plus haut.
+
+**ET L ETAT DES DEUX INTERRUPTEURS, qui decide si quoi que ce soit mord :**
+
+```sql
+select * from public.app_state_matrix_schalter;          -- T1 : arme ou non
+select grundschluessel, permission, scharf, notiz        -- T2 : cle par cle
+  from public.app_state_lesematrix order by grundschluessel;
+```
+
+T2 doit montrer **`scharf = false` sur ses deux lignes** : c est ainsi qu elle
+est ecrite, et c est ce qui la rend sans effet tant que personne ne l arme.
+
+#### LA DECISION, SELON CE QUE LES QUATRE REQUETES RENDENT
+
+| ce qu on lit | ce que ca veut dire | ce qu il faut faire |
+|---|---|---|
+| les trois versions, objets presents, `scharf = false` | **l etat voulu** | rien ; armer T2 cle par cle quand les ecrans sont mesures |
+| versions presentes, un objet `null` | une migration posterieure a recouvert | **ne rien armer** ; retrouver la definition qui recouvre |
+| `20261016091000` absente | T2 jamais appliquee | l appliquer **seule**, verifier, et elle arrive DESARMEE |
+| `app_state_lesbar` sans la branche `lohnkosten` avant `ist_lohn` | **une lecture legitime est deja fermee** | corriger la definition **avant** toute autre chose |
+| `scharf = true` sur une cle | quelqu un l a armee | verifier l ecran qui lit cette cle, ou desarmer |
+
+**Rien de tout ceci n est joue par moi. Les requetes sont en LECTURE SEULE** —
+quatre `select`, aucun `update`, aucune migration — **et meme celles-la, je ne
+les lance pas : la borne est la consigne, pas la prudence.**
+
 ### Pourquoi la premiere est armee et la seconde non
 
 C est la seule asymetrie de ce lot, et elle est volontaire. Pour l ECRITURE, j ai
@@ -1359,6 +1460,96 @@ se contredire, elle ne savait pas combien de fois ni ou.
 `banc.stand`. **Elle ne demande ni balayage ni banc** — le registre porte deja
 les trois colonnes. C est la mesure la moins chere de ce rapport et la plus
 grosse.
+
+## L EXEMPTION DE LA SUPPRESSION DURE : SIX ANNONCEES, HUIT MESUREES
+
+Constat de **L07**, et il l a mesure par EXECUTION — il a envoye le second clic
+pour de vrai sur six portes de `fuhrpark`/`fahrgemeinschaft`. **Posee sur
+l accord explicite de Wilfrid**, et il le fallait : c est la seule correction de
+ce lot qui **ABAISSE** un compte de rouges, et c est la direction dont l erreur
+se paie en defaut vivant.
+
+### Ce que la regle disait, et ce qui etait faux
+
+`zweiterKlickZustand` (JOSAN-V2-004, pose par ce lot le matin) : « une condition
+qui ne teste QUE la presence n a rien mesure du premier clic ». **Vrai d une
+transition de statut. FAUX d une suppression DURE** : quand le premier clic
+RETIRE la piece du magasin, **l absence EST ce qu il a change**, et la garde
+d existence n est pas un substitut affaibli de la garde d etat — **elle EST la
+garde d etat**. Trois des portes rendent meme leur acte (`{ schon: true }`,
+`{ geloescht: false }`) : la regle les accusait de ne pas faire ce qu elles font.
+
+### LES TROIS CONDITIONS, ET CHACUNE VIENT D UNE MESURE
+
+**(a) la garde interroge la piece TROUVEE PAR LA CLEF** — une variable liee par
+une recherche (`const alt = …find(…)`) ou par une lecture de membre
+(`const bisher = (fg.empfangen || {})[wer]`) — **et non un parametre d entree**.
+Sans (a), les trois portes de `zeitbefund` seraient exemptees : leur garde est
+`if (!id) throw`, une validation d appel qui ne dit rien du premier clic.
+
+**(b) le retrait est INCONDITIONNEL** : une ligne qui porte un `else` repose une
+valeur juste a cote (`if (wert == null) delete neu[s]; else neu[s] = wert`), et
+ce n est pas une suppression.
+
+**(c) le retrait porte sur LA PIECE QUE LA GARDE A CHERCHEE.** Cette condition
+manquait a ma premiere pose, et **c est mon propre diff des 7392 cellules qui l
+a trouvee, pas une relecture** : deux portes de `fahrgemeinschaft` passaient au
+vert parce qu elles cherchent la FAHRGEMEINSCHAFT (`if (!fg) throw`) et retirent
+la confirmation d un MEMBRE (`delete empfangen[wer]`) — **deux pieces
+differentes**. Au second clic la fahrgemeinschaft est toujours la, et
+`mitfahrtAbsagen` re-ecrit son absage, son journal **et sa cloche**. La garde
+doit retirer **ce qu elle n a pas trouve**.
+
+### LES HUIT CELLULES, VERIFIEES UNE PAR UNE
+
+| porte | avant | garde citee | le retrait |
+|---|---|---|---|
+| `fuhrparkRepository.versicherungLoeschen` | `rot` D1 | `if (!alt) return { id, schon: true }` | `versicherungen.filter(x => x.id !== id)` |
+| `fuhrparkRepository.fahrzeugDokumentLoeschen` | `rot` D1 | idem | `dokumente.filter(…)` |
+| `fuhrparkRepository.loeschen` | `rot` D1 | `if (!fz) return { id, geloescht: false }` | `fahrzeuge.filter(…)` |
+| `fahrgemeinschaftRepository.loeschen` | `rot` D1 | `if (!f) return false` | `alt.filter(x => x.id !== id)` |
+| `projekteRepository.loeschen` | `rot` D1 | `if (!p) { schonWeg = true; return; }` | `alle.filter(x => x.id !== id)` |
+| `anschlaegeRepository.lesungZuruecknehmen` | `rot` D1 | `if (!wann) throw …` | `delete rest[leserId]` (meme clef) |
+| `koordinationRepository.entscheidungZuruecknehmen` | `rot` D1 | `if (!alt) throw …` | `S.entscheidungen.filter(…)` (meme liste) |
+| `fahrgemeinschaftenRepository.empfangZurueckziehen` | `ohne` D4 | `if (!bisher) throw …` | `delete empfangen[wer]` (meme clef) |
+
+**Verts 4011 -> 4019. Rouges 67 -> 60. `ohne` 3314 -> 3313.** Diff des 7392
+cellules, cellule par cellule : **rien d autre ne bouge**.
+
+**ET LES DEUX VRAIS ROUGES DE L07 RESTENT ROUGES** —
+`fgProblemRepository.geklaert` et `fuhrparkRepository.fahrzeugAnfrageErledigen`,
+tous deux `rot` D1 apres l exemption. **C est le test d une regle d exemption :
+perdre les faux sans perdre les vrais.** Les trois `zeitbefund` restent rouges
+aussi, et `mitfahrtAbsagen` reste `ohne` D4.
+
+### J AVAIS ANNONCE SIX, L INSTRUMENT EN MESURE HUIT
+
+**Et c est la lecon de la journee qui me retombe dessus une fois de plus.** Mon
+balayage preparatoire — fait a la main, avant d ecrire le code — annoncait SIX
+portes. L instrument en bouge HUIT, et les deux de plus sont **dues** :
+
+ · `koordinationRepository.entscheidungZuruecknehmen` : mon motif jetable
+   exigeait le `!==` directement dans les parametres de la flechette, et la
+   ligne ecrit `clean(x.id) !== kennung` ;
+ · `fahrgemeinschaftenRepository.empfangZurueckziehen` : elle etait `ohne` D4,
+   et **mon balayage preparatoire ne regardait que les cellules `rot`.**
+
+**Un chiffre annonce avant que l instrument ne tourne n est pas une mesure, c
+est une estimation** — et je l ai relaye comme un chiffre. Les deux cellules
+sont lues et justes, mais le nombre a change entre l annonce et la pose, et
+c est exactement ce que j ai reproche a trois autres lots aujourd hui.
+
+### LE BANC : 36 -> 37 CLAUSES, ET DEUX MUTATIONS
+
+Trois temoins ecrits dans le banc et passes a `kontrollenVon` : la suppression
+dure (**doit** etre verte), la garde d une piece avec le retrait d une AUTRE
+(**ne doit pas** l etre — c est (c)), et la validation de parametre avec
+effacement conditionnel (**ne doit pas** l etre — (a) et (b)).
+
+| mutation de l instrument | le banc ? |
+|---|---|
+| exemption retiree entierement | **rouge** (4 clauses) |
+| condition (c) retiree (n importe quel retrait suffit) | **rouge** |
 
 ## Les commits
 

@@ -567,6 +567,100 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     expect(lu.grund, "et son motif reste celui du remplacement de la cle entiere").toBe("I0");
   });
 
+  // ------------------------------------------------------------
+  //  UNE GARDE D'EXISTENCE DEVANT UNE SUPPRESSION DURE (constat de L07,
+  //  16.10, mesure par EXECUTION — il a envoye le second clic pour de vrai).
+  //
+  //  `zweiterKlickZustand` dit qu'une condition qui ne teste QUE la presence
+  //  n'a rien mesure du premier clic. VRAI d'une transition de statut, FAUX
+  //  d'une suppression DURE : quand le premier clic RETIRE la piece, l'absence
+  //  EST ce qu'il a change. Trois conditions, et chacune a ete trouvee par une
+  //  mesure, pas par un raisonnement :
+  //    (a) la garde interroge la piece TROUVEE PAR LA CLEF, pas un parametre ;
+  //    (b) le retrait est INCONDITIONNEL (pas de `else` qui repose a cote) ;
+  //    (c) le retrait porte sur LA PIECE QUE LA GARDE A CHERCHEE.
+  //  (c) manquait a ma premiere pose, et c'est mon propre diff des 7392
+  //  cellules qui l'a trouvee : deux portes de `fahrgemeinschaft` passaient au
+  //  vert en cherchant la FAHRGEMEINSCHAFT et en retirant la confirmation d'un
+  //  MEMBRE — deux pieces differentes, et au second clic `mitfahrtAbsagen`
+  //  re-ecrit son absage, son journal et sa cloche.
+  // ------------------------------------------------------------
+  it("GARDE — la suppression dure est une garde de second clic, et retirer AUTRE CHOSE ne l'est pas", () => {
+    const TEMOIN = [
+      'import { sGet, sSet } from "../../lib/storage.js";',
+      'const KEY = "state:demo";',
+      "const kv = {",
+      // ① LA SUPPRESSION DURE : la garde cherche la piece, le retrait l'enleve.
+      "  async hartLoeschen({ id, akteur }) {",
+      "    const S = await sGet(KEY, { stuecke: [] });",
+      "    const alt = (S.stuecke || []).find((x) => x.id === id);",
+      "    if (!alt) return { id, schon: true };",
+      "    await sSet(KEY, { ...S, stuecke: (S.stuecke || []).filter((x) => x.id !== id) });",
+      '    await logEreignis({ domaene: "demo", akteur, ref: id });',
+      "    return { id, geloescht: true };",
+      "  },",
+      // ② LA GARDE D'UNE PIECE, LE RETRAIT D'UNE AUTRE : au second clic la
+      //    piece cherchee est TOUJOURS LA, et la porte rejoue son geste.
+      "  async mitgliedAbsagen({ id, wer, grund, akteur }) {",
+      "    const S = await sGet(KEY, { stuecke: [] });",
+      "    const fg = (S.stuecke || []).find((x) => x.id === id);",
+      "    if (!fg) return { id, fehlt: true };",
+      "    const empfangen = { ...(fg.empfangen || {}) };",
+      "    delete empfangen[wer];",
+      "    const neu = { ...fg, empfangen, absagen: { ...(fg.absagen || {}),",
+      "      [wer]: { grund, ts: new Date().toISOString() } } };",
+      "    await sSet(KEY, { ...S, stuecke: (S.stuecke || []).map((x) => (x.id === id ? neu : x)) });",
+      '    await logEreignis({ domaene: "demo", akteur, ref: id });',
+      "    return neu;",
+      "  },",
+      // ③ UN PARAMETRE VALIDE, UN CHAMP EFFACE CONDITIONNELLEMENT : ni l'un ni
+      //    l'autre ne dit quoi que ce soit d'un second clic.
+      "  async feldSetzen({ id, schluessel, wert, akteur }) {",
+      '    if (!id) throw new Error("Identitaet fehlt");',
+      "    const S = await sGet(KEY, { karte: {} });",
+      "    const neu = { ...(S.karte || {}) };",
+      "    if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;",
+      "    await sSet(KEY, { ...S, karte: neu });",
+      '    await logEreignis({ domaene: "demo", akteur, ref: id });',
+      "    return neu;",
+      "  },",
+      "};",
+      "export const demoRepository = seriellesRepository(KEY, kv);",
+      "",
+    ].join("\n");
+    const zeilen = TEMOIN.split("\n");
+    const nz = nacktAlle(zeilen);
+    const objekte = hilfsObjekte(zeilen, nz);
+    const repo = repositoriesVon(TEMOIN, "src/modules/demo/repository.js")[0];
+    expect(repo, "le temoin n'expose aucun repository").toBeTruthy();
+    const lis = (nom) => {
+      const me = repo.methoden.find((x) => x.name === nom);
+      const korpus = korpusVon(me, zeilen, nz, objekte, hilfsFunktionen(zeilen, nz));
+      return kontrollenVon({
+        korpus, signatur: signaturVon(korpus), schreibend: true, name: nom,
+        geschwister: new Set(repo.methoden.map((x) => x.name)),
+      });
+    };
+    // LE TEMOIN POSITIF D'ABORD : sans lui, les deux refus ci-dessous
+    // passeraient aussi sur un detecteur qui n'exempte RIEN.
+    expect(
+      lis("hartLoeschen")["DOUBLE CLICK"].stand,
+      "une garde d'existence devant une suppression DURE est encore accusee : l'exemption ne "
+      + "mesure rien (BUGS-947, constat de L07)",
+    ).toBe("gruen");
+    expect(
+      lis("mitgliedAbsagen")["DOUBLE CLICK"].stand,
+      "la porte cherche UNE piece et en retire UNE AUTRE : au second clic la piece cherchee est "
+      + "toujours la et le geste se rejoue. L'exemption ne doit pas la couvrir — c'est la "
+      + "condition (c), trouvee par le diff des 7392 cellules",
+    ).not.toBe("gruen");
+    expect(
+      lis("feldSetzen")["DOUBLE CLICK"].stand,
+      "une validation de PARAMETRE et un effacement CONDITIONNEL de champ sont pris pour une "
+      + "suppression dure : conditions (a) et (b)",
+    ).not.toBe("gruen");
+  });
+
   it("GARDE — les deux portes que le banc mesure empilantes ne sont plus declarees remplacantes", () => {
     // EPINGLE PAR LA NATURE, jamais par un numero de ligne.
     for (const [porte, pourquoi] of [
