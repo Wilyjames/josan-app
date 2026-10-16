@@ -1288,6 +1288,33 @@ ln -s <depot>/node_modules <chemin>/node_modules      #  sans elle, vitest meurt
 git worktree remove --force <chemin>
 ```
 
+**Et la seule chose qu'on puisse craindre de cette recette n'arrive pas, parce
+qu'elle a ete jouee par L04 puis par moi** : `git worktree remove --force`
+**ne suit pas le lien symbolique.** Mesure, sur mon depot :
+`node_modules` a 324 entrees avant, le worktree et son lien poses, retrait
+`--force` sans `rm` prealable → dossier retire, `git worktree list` ne montre
+plus que l'arbre principal, depot propre, **et `node_modules` toujours a 324
+entrees.** L04 avait d'abord ecrit dans sa recette qu'il fallait retirer le
+lien d'abord « sinon `git worktree remove` peut se plaindre d'un arbre sale » :
+c'etait une **supposition presentee comme une etape**, dans le paragraphe meme
+ou ils disaient avoir joue la mecanique. Elle est retiree, et le motif vaut
+d'etre garde : **une precaution inutile dans une recette est une
+desinformation a retardement** — qui verra la ligne absente ailleurs concluera
+a un bug.
+
+**Et l'echange a fait apparaitre une SEPTIEME famille d'erreur, distincte des
+six precedentes, formulee par L04.** Les six etaient des **mesures justes mal
+etiquetees** : un nombre separe de son critere. Celle-ci est une **pratique
+juste mal decrite** — l'ecart n'est plus entre le nombre et son critere, il est
+entre **ce qu'on fait et ce qu'on croit faire**. Et la symetrie est exacte :
+j'ai **omis** une etape que je faisais (le lien, tape machinalement dans chacun
+de mes worktrees sans le voir), ils ont **ajoute** une etape qu'ils ne faisaient
+pas (le retrait prealable, jamais necessaire chez eux). Les deux produisent une
+recette fausse, **et aucune des deux n'est visible de l'interieur : l'instrument
+marche.** Seule une transcription **exercee par un autre** les sort — ce qui est
+la raison d'etre de cette page, et la raison pour laquelle la relecture doit
+etre une **mesure** et non une lecture.
+
 **C'est la methode qui a produit chaque mesure de ce rapport faite hors de ma
 branche** — y compris celles portant sur des fichiers d'autres lots. Le commit
 synthetique n'est sur aucune branche, n'est jamais pousse, et **l'arbre de
