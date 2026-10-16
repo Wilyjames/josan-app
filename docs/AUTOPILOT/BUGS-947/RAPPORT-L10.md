@@ -234,6 +234,54 @@ ailleurs — par le banc S027-6 de L01, strictement plus fort — et la correcti
 voyage avec la sienne. Je la nomme, je donne le texte, et je laisse le train la
 poser.
 
+## Fiches `kontrollen` — les deux blocs `monat` de mes portes (fournis, pas poses)
+
+`scripts/v10/lauf4/kontrollen.mjs` est hors de tout perimetre : je FOURNIS, la
+coordination POSE. Tout ce qui suit est lu et JOUE sur `origin/bugs947/integration`
+(tete `1c0908036`), jamais sur ma branche seule — c est la que le banc ⑦ lira les
+motifs a leur ligne.
+
+CE QU IL FAUT SAVOIR AVANT DE LIRE LES BLOCS, et qui change la forme de l essai :
+pour mes deux portes, **un mois clos ne refuse RIEN a lui seul**. Elles appellent
+`korrekturKontext` (repository.js:257 · kontrolle.js:178), qui rend `null` tant que
+le mois est ouvert et, le mois clos, delegue a `korrekturPruefen`
+(`src/modules/durchfuehrung/abschluss.js:112`). Celui-ci ne pose QUE deux refus, et
+les deux tombent uniquement PARCE QUE le mois est clos :
+
+| cause | motif exact | ligne |
+|---|---|---|
+| role hors `erlaubteRollen` (`einsatzleiter`, `master`, `chefin`, `teamleiter`) | `dieses Profil darf eine abgeschlossene Schicht nicht ändern` | `abschluss.js:135` |
+| motif absent | `Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar` | `abschluss.js:137` |
+
+Avec un role AUTORISE **et** un motif, la correction PASSE apres la cloture : joue
+sur l arbre d integration, `erlaubt=true`, `art=nachtrag`,
+`hinweis="Der Monat ist abgeschlossen und es geht um Geld — als Nachtrag einreichen, nicht still korrigieren."`
+(`betrifftGeld` est force a `true` par `korrekturKontext` : « un constat de
+Durchführung commande toujours la paie »). Un essai qui attendrait un refus pour
+TOUT geste de novembre serait donc faux.
+
+J ai choisi la variante **motif absent avec un role autorise** (`teamleiter`, celui
+que les deux fiches portent deja) : c est la seule qui isole le MOIS, puisqu elle
+mord meme sur quelqu un qui a le droit de corriger. La variante du role est celle
+que vos entrees `ohne` citent deja.
+
+PIEGE A NOMMER, deux phrases presque jumelles : avec
+`status: "nicht_durchgefuehrt"` et un `grundId` vide, une garde ANTERIEURE
+(`ausfallGrundFehler`, `src/modules/durchfuehrung/logic.js:79`) leve d abord
+`Grund ist Pflicht — die Schicht wird nicht vergütet und der Mitarbeiter wird informiert`
+— meme debut, autre garde, autre ligne. D ou `status: "durchgefuehrt"` dans mon
+essai : il laisse le mois seul en cause.
+
+<<<BUGS947-MONAT-L10-DEBUT>>>
+{ "durchfuehrungRepository.setzen": { "monat": { "eingabe": {"tag":"23.11-29.11.26","name":"Camille Perrin","maId":"p-vt2609-m03","schichtKey":"b0:t3:p0","status":"durchgefuehrt","grundId":"","notiz":"","akteur":"Marco Lenz","rolle":"teamleiter","baustelle":"VT2609-B01 Frankfurt","datumLabel":"26.11.","schichtDatum":"2026-11-26"}, "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar", "quelle": "src/modules/durchfuehrung/abschluss.js:137" } }, "kontrolleRepository.setzen": { "monat": { "eingabe": {"tag":"23.11-29.11.26","bi":0,"d":3,"status":"bestaetigt","wer":"Marco Lenz","bemerkung":"","baustelle":"VT2609-B01 Frankfurt","schichtDatum":"2026-11-26","rolle":"teamleiter"}, "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar", "quelle": "src/modules/durchfuehrung/abschluss.js:137" } } }
+<<<BUGS947-MONAT-L10-FIN>>>
+
+Les identifiants viennent des `eingabe` que vos deux fiches portent deja (Camille
+Perrin / `p-vt2609-m03`, `b0:t3:p0`, Marco Lenz `teamleiter`, VT2609-B01
+Frankfurt, semaine `23.11-29.11.26`, Schicht du 26.11, que la cloture du 03.12
+rend close) : rien d invente, et aucun chevron, puisque aucun identifiant ne
+manque.
+
 ## Fuseau horaire
 
 Le conteneur tourne en UTC, le depot suppose Europe/Berlin. Tous les lancements de banc ont
