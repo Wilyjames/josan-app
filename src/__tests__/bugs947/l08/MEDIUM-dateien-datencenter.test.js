@@ -61,11 +61,11 @@ describe("S101-1 · l'ecran d'un document oublie le document d'avant", () => {
   it("il compare l'identite de la piece d'un rendu a l'autre", () => {
     expect(ANSICHT).toContain('const stueckId = dokument && dokument.id != null ? String(dokument.id) : "";');
     expect(ANSICHT).toContain("const [gesehenId, setGesehenId] = useState(stueckId);");
-    expect(ANSICHT).toContain("if (stueckId !== gesehenId) {");
+    expect(ANSICHT).toContain("if (stueckId && stueckId !== gesehenId) {");
   });
 
   it("et il remet a zero les ONZE etats d'ecran, pas trois sur onze", () => {
-    const i = ANSICHT.indexOf("if (stueckId !== gesehenId) {");
+    const i = ANSICHT.indexOf("if (stueckId && stueckId !== gesehenId) {");
     const bloc = ANSICHT.slice(i, ANSICHT.indexOf("}", ANSICHT.indexOf("setSammel(\"\");", i)) + 1);
     for (const geste of ["setLaeuft(false)", 'setRefusText("")', 'setMeinRefus("")',
       "setAnsicht(null)", "setZeichnen(null)", "setLeser(null)", "setKundePad(null)",
@@ -268,5 +268,49 @@ describe("S104-7 · une piece archivee sans categorie reste visible", () => {
       { id: "arch-2", dokId: "arch-2", dateiId: "file:a2", name: "LN.pdf", kategorie: "ln" },
     ] });
     expect(docs.find((d) => d.id === "arch-2").kategorie).toBe("ln");
+  });
+});
+
+// ------------------------------------------------------------
+//  16.10.2026 — RELECTURE APRES LA QUESTION DE L02 : L'OUBLI D'ETAT
+//  N'ARRIVE QU'EN ARRIVANT SUR UNE PIECE, JAMAIS EN LA QUITTANT.
+//
+//  L02 s'est repris sur deux lignes d'oubli ajoutees « par symetrie » avec
+//  trois voisines : la porte venait d'ecrire l'etat, et l'oubli le detruisait
+//  — un compte sans droit passait de REFUSE a ADMIS en silence. La question
+//  m'a ete relayee ; en la rejouant sur S101-1 j'ai trouve une fragilite de
+//  la meme famille, non vivante mais reelle.
+//
+//  `stueckId` vaut "" sans document, et le `return null` du composant arrive
+//  APRES le bloc d'oubli : avec la condition nue, A -> "" -> A faisait DEUX
+//  oublis, et ce que quelqu'un tapait partait avec. Les trois hotes gardent
+//  tous contre le nul, donc rien ne le declenchait — mais le quatrieme hote
+//  l'aurait trouve.
+// ------------------------------------------------------------
+describe("S101-1 — l'oubli ne frappe qu'a l'arrivee sur une piece", () => {
+  const SRC = ANSICHT;
+
+  it("la garde exige un identifiant NON VIDE", () => {
+    expect(SRC).toContain("if (stueckId && stueckId !== gesehenId) {");
+    // La condition nue ne doit plus exister : elle oubliait aussi en quittant.
+    expect(SRC).not.toContain("if (stueckId !== gesehenId) {");
+  });
+
+  it("les trois hotes gardent contre un document nul — la mesure, pas la parole", () => {
+    expect(src("../../../modules/phasec/PhaseCSchirme.jsx")).toContain("if (!dokument) return leer(");
+    expect(src("../../../components/MaDokument.jsx")).toContain("if (!dokument) return (");
+    expect(src("../../../modules/projekte/components/KontrolleVorbereiten.jsx")).toContain("{aktuellesDokument &&");
+  });
+
+  it("l'ecrivain voisin de `ansicht` garde sa vivacite — l'oubli ne le detruit pas", () => {
+    // L'effet pose `ansicht` pour le NOUVEAU document ; un effet passe APRES
+    // le rendu, donc apres l'oubli, et `lebt` annule une ecriture tardive si
+    // le document a change entre-temps.
+    const i = SRC.indexOf("typeof onAnsehen !== \"function\"");
+    expect(i).toBeGreaterThan(0);
+    const effet = SRC.slice(i, i + 520);
+    expect(effet).toContain("let lebt = true;");
+    expect(effet).toContain("if (lebt && r && !r.refus");
+    expect(effet).toContain("return () => { lebt = false; };");
   });
 });

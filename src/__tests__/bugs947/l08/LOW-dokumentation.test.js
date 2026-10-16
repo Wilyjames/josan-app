@@ -18,7 +18,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { periodeSpanne, postfachVerzeichnis, berlinZeit, berlinTagVon } from "../../../modules/dokumentation/logic.js";
-import { schwellen } from "../../../modules/dokumentation/regeln.js";
+import { schwellen, SCHWELLEN_STANDARD } from "../../../modules/dokumentation/regeln.js";
 import { schwelle, istKorrektur, zeitVon } from "../../../modules/dokumentation/buecher/_gemeinsam.js";
 import { fahrzeugakte } from "../../../modules/dokumentation/buecher/fuhrpark.js";
 import { fuehrungsbuch } from "../../../modules/dokumentation/buecher/koordination.js";
@@ -115,6 +115,26 @@ describe("S112-7 / S117-3 — zero est un reglage", () => {
     expect(schwelle(undefined, 7)).toBe(7);
     expect(schwelle("abc", 7)).toBe(7);
     expect(schwelle("5", 7)).toBe(5);
+  });
+
+  it("le lecteur des livres s'accorde avec l'AUTORITE du magasin", () => {
+    // 16.10.2026, relecture du lot — `regeln.js#schwellen` est l'autorite :
+    // elle ne garde un reglage que s'il est fini ET >= 0. Mon lecteur laissait
+    // passer un negatif (l'ancien `Number(x) || 7` aussi : faute heritee, pas
+    // regression). Un seuil negatif n'est pas un reglage — `tageZwischen > -5`
+    // est vrai tout le temps, donc l'Auffaelligkeit se leverait chaque jour,
+    // sur chaque objet. Les deux portes doivent dire la MEME chose.
+    const std = SCHWELLEN_STANDARD.lnTage;
+    for (const v of [0, "0", 3, "5", -5, -0.1, 1.5, true, false, [], {}, "abc", NaN, "7.5"]) {
+      expect(schwelle(v, std), `valeur ${JSON.stringify(v)}`).toBe(schwellen({ lnTage: v }).lnTage);
+    }
+    // Les deux cas que l'autorite coerce en 0 (`""` et `null`) n'atteignent
+    // jamais un livre : `regelnSpeichern` SUPPRIME la clef avant d'ecrire. Le
+    // livre retombe donc sur le standard, ce qui est la lecture sure — et le
+    // piege de `schwellen` est signale a router dans RAPPORT-L08.md.
+    expect(schwelle("", std)).toBe(std);
+    expect(schwelle(null, std)).toBe(std);
+    expect(schwelle(undefined, std)).toBe(std);
   });
 
   it("plus une seule lecture de seuil ne passe par le || en JavaScript", () => {

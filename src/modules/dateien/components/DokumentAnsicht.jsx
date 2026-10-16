@@ -387,7 +387,32 @@ export default function DokumentAnsicht({
   // piece ouverte, en texte, pour la comparer d'un rendu a l'autre.
   const stueckId = dokument && dokument.id != null ? String(dokument.id) : "";
   const [gesehenId, setGesehenId] = useState(stueckId);
-  if (stueckId !== gesehenId) {
+  // 16.10.2026, question de L02 relayee par la coordination — « as-tu ajoute
+  // un oubli d'etat parce qu'un endroit VOISIN le faisait ? Verifie que rien
+  // n'a ECRIT cet etat juste avant ton oubli. » Relu, et une fragilite
+  // trouvee : la condition etait `stueckId !== gesehenId` NUE.
+  //
+  // `stueckId` vaut "" quand il n'y a PAS de document, et le `return null`
+  // d'en dessous arrive APRES ce bloc : un hote qui passerait `dokument={null}`
+  // le temps d'une relecture faisait donc A -> "" -> A, soit DEUX oublis, et
+  // le texte de refus que quelqu'un etait en train de taper partait avec. Le
+  // defaut n'etait pas vivant — les trois hotes gardent tous contre le nul
+  // (phasec/PhaseCSchirme.jsx `if (!dokument) return leer(...)`,
+  // components/MaDokument.jsx l.271 `if (!dokument) return (...)`,
+  // projekte/components/KontrolleVorbereiten.jsx l.472 `{aktuellesDokument &&
+  // ...}`) — mais il attendait le quatrieme hote.
+  //
+  // L'etat suit le DOCUMENT : sans document, il n'y a rien a suivre. On
+  // n'oublie donc qu'en ARRIVANT sur une piece, jamais en la quittant.
+  // A -> B oublie (c'est le defaut S101-1) ; A -> rien -> A ne touche a rien.
+  //
+  // CE QUI ECRIT CES ETATS, verifie : l'effet de l.429 pose `ansicht` pour le
+  // NOUVEAU document (`onAnsehen`). Il ne peut pas etre detruit par cet
+  // oubli-ci : un effet s'execute APRES le rendu, donc l'oubli passe d'abord,
+  // et l'effet porte sa garde de vivacite (`lebt`) qui annule l'ecriture si le
+  // document a change entre-temps. Les dix autres etats n'ont aucun ecrivain
+  // avant ce bloc.
+  if (stueckId && stueckId !== gesehenId) {
     setGesehenId(stueckId);
     setLaeuft(false);
     setRefusText("");

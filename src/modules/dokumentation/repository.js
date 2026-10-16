@@ -773,13 +773,22 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
   const weeks = [];
   for (const tag of tags) { try { const w = await planungRepository.readWeek(tag, { basis: false }); if (w) weeks.push(w); } catch { /* semaine illisible */ } }
   const sd = await stammdatenNorm();
-  const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, tbZu] = await Promise.all([
+  const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, ukZahl, tbZu] = await Promise.all([
     sGet("state:finanzen", null), sGet("state:ist", {}), sGet("state:fuelwk", {}), sGet("state:rechnreg", { rows: [] }), statistikRepository.uebersicht(), verwaltungRepository.uebersicht(),
-    sGet("state:fuhrpark", {}), sGet("state:material", {}), sGet("state:fuelreq", {}), sGet("state:unterkunft", {}), sGet("state:unterkunft_zuordnungen", {}), sGet("state:unterkunft_vertraege", {}), sGet("state:tankbelegzuordnung", {})]);
+    sGet("state:fuhrpark", {}), sGet("state:material", {}), sGet("state:fuelreq", {}), sGet("state:unterkunft", {}), sGet("state:unterkunft_zuordnungen", {}), sGet("state:unterkunft_vertraege", {}), sGet("state:unterkunft_zahlungen", {}), sGet("state:tankbelegzuordnung", {})]);
   const geld = buildGeld({ weeks, stammdaten: sd }, normFin(fin), { fuelwk: fuelwk || {}, rechnreg, ist: ist || {} });
   const kostenPositionen = [
     ...abgeleiteteKosten({ material: material || {}, fuelreq: fuelreq || {}, verwaltung: u || {}, fuhrpark: fp || {}, unterkunft: unterkunft || {}, bisMonat: [spanne.bis.slice(0, 7), isoDay(jetzt).slice(0, 7)].sort()[0],
-      mitarbeiter: sd.mitarbeiter || [], unterkunftZuordnungen: leer(ukZu && ukZu.zuordnungen), unterkunftVertraege: leer(ukVer && ukVer.vertraege), tankbelegZuordnung: tbZu || {} }),
+      // BUGS-947 / L13 (R1-20, et le cas « payee sans contrat » de R1-16) :
+      // `state:unterkunft_zahlungen` est la cle soeur des deux precedentes, et
+      // ce point d'appel etait le seul des deux appelants de production a ne pas
+      // la lire. MESURE sur l'arbre d'integration (seul endroit ou le lecteur
+      // existe), fixture a trois maisons : sans la cle 3 positions / 1500 EUR,
+      // avec elle 5 / 2243 EUR, aucune position perdue. Ce que la cle AJOUTE est
+      // donc l'Ist : un loyer verse sur un mois que le Soll ne chiffre pas, et
+      // une maison supprimee dont la seule trace est un versement. Le Soll reste
+      // l'autorite : un mois deja chiffre n'en recoit aucune position de plus.
+      mitarbeiter: sd.mitarbeiter || [], unterkunftZuordnungen: leer(ukZu && ukZu.zuordnungen), unterkunftVertraege: leer(ukVer && ukVer.vertraege), unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen), tankbelegZuordnung: tbZu || {} }),
     ...kostenAusFuhrpark(fp || {}), ...leer(u && u.kostenPositionen), ...leer(stat && stat.eigeneKosten)];
   const rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: {}, erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,
     kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, periode: spanne.art === "woche" ? "woche" : spanne.art, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });

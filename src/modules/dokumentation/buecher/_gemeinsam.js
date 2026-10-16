@@ -49,11 +49,23 @@ export const zeitVon = (ts) => berlinZeit(ts);
 //  `schwellenFehler` ne refuse que les négatifs). L'écran laissait régler 0,
 //  le magasin le gardait, et le livre n'en tenait aucun compte.
 // ------------------------------------------------------------
-/** Un seuil : le réglé quand c'est un nombre (0 COMPRIS), sinon le standard. */
+/** Un seuil : le réglé quand c'est un nombre fini et NON NÉGATIF (0 compris),
+ *  sinon le standard.
+ *
+ *  16.10.2026, relecture du lot — POURQUOI LE NON NÉGATIF EST ICI AUSSI.
+ *  `regeln.js#schwellen` est l'autorité : elle ne garde un réglage que s'il est
+ *  `Number.isFinite(v) && v >= 0`, et `schwellenFehler` refuse les négatifs à
+ *  l'écriture. Ce lecteur-ci laissait pourtant passer un négatif (l'ancien
+ *  `Number(x) || 7` le laissait passer aussi — ce n'est donc pas une
+ *  régression, mais une faute héritée que je peux fermer maintenant que ce
+ *  lecteur est unique). Un seuil négatif n'est pas un réglage : `tageZwischen
+ *  > -5` est vrai tout le temps, donc l'Auffälligkeit se lèverait chaque jour,
+ *  sur chaque objet, sans que personne ait demandé cela. Les deux portes
+ *  disent maintenant la même chose. */
 export function schwelle(wert, standard) {
   if (wert == null || wert === "") return standard;
   const n = Number(wert);
-  return Number.isFinite(n) ? n : standard;
+  return Number.isFinite(n) && n >= 0 ? n : standard;
 }
 
 /** `YYYY-MM` d'un jour. */
