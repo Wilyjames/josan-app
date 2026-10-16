@@ -177,7 +177,12 @@ const _lnPostfachRepositoryRoh = {
   async kwSchliessen({ kw, offen = null, ausnahmen = [], von = null, grund = "" } = {}) {
     const k = txt(kw);
     if (!KW_MUSTER.test(k)) return { refus: refus("keine_kalenderwoche", { kw: k || null }) };
-    if (offen == null || !Number.isInteger(Number(offen))) {
+    // 16.10.2026 (BUGS-947 S160-6) — LE NOMBRE DOIT ETRE UN NOMBRE.
+    // `Number("")`, `Number(false)` et `Number([])` valent tous 0, et 0 est
+    // entier : la garde passait, `Number(offen) > 0` etait faux, et la
+    // semaine se fermait sur une mesure qui n'existait pas. « null = pas
+    // mesure » ne protege que si tout le reste est un vrai nombre.
+    if (typeof offen !== "number" || !Number.isInteger(offen)) {
       return { refus: refus("deckung_nicht_gemessen", { kw: k }) };
     }
     const gepruefte = ausnahmenPruefen(ausnahmen);

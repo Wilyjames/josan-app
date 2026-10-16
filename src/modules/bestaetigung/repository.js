@@ -85,6 +85,11 @@ function antwortRechtFehler(name) {
 }
 
 export const ERINNER_KEY = "state:erinner";       // relances par TAG_Name (stufe = 1 + länge)
+// 16.10.2026 · BUGS-947 (F09/S098-3) — la fenêtre dans laquelle deux appels
+// de relance comptent pour UN SEUL geste. Une minute : le double-clic, le F5
+// pendant l'envoi et le rejeu hors-ligne tiennent dedans ; deux relances
+// réellement décidées à une minute d'intervalle, non.
+export const REJEU_FENSTER_MS = 60000;
 
 export function bestaetigungBackend() {
   if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
@@ -111,10 +116,27 @@ const nurWoche = (o, tag) => {
 
 /** Matérialisation à la PREMIÈRE écriture : une confirmation v1 couvrait
  *  toute la semaine — on la déplie par Schicht pour qu'une réponse unitaire
- *  (p. ex. un refus) ne fasse pas retomber les AUTRES Schichten à « offen ». */
-function materialisiereLegacy(schichten, legacyVal, alleSchichten) {
+ *  (p. ex. un refus) ne fasse pas retomber les AUTRES Schichten à « offen ».
+ *
+ *  ------------------------------------------------------------
+ *  16.10.2026 · BUGS-947 S097-1 — ET ELLE SE REFAISAIT À CHAQUE ÉCRITURE.
+ *
+ *  La clé v1 `conf[k]` ne part jamais (son écrivain historique est le
+ *  `setConf` legacy) : tant qu'elle est là, CHAQUE écriture repliait la
+ *  confirmation de semaine sur toutes les Schichten qui n'avaient pas encore
+ *  d'entrée conf2 — y compris celles que la Disposition a AJOUTÉES après la
+ *  confirmation. Une Schicht neuve se retrouvait « bestaetigt », horodatée au
+ *  jour de la confirmation d'avant, sans que personne l'ait vue : c'est
+ *  exactement ce que le §3.4 refuse (« toute la semaine ne signe pas pour ce
+ *  que la Disposition ajoutera demain »), et le commentaire au-dessus le
+ *  promettait déjà — « à la PREMIÈRE écriture ».
+ *
+ *  `schonMaterialisiert` est vrai dès que la semaine a son entrée conf2 : le
+ *  dépliage a alors déjà eu lieu, et ce qui manque manque pour une raison.
+ *  ------------------------------------------------------------ */
+function materialisiereLegacy(schichten, legacyVal, alleSchichten, schonMaterialisiert = false) {
   const legacy = leseLegacyConf(legacyVal);
-  if (!legacy || !alleSchichten) return schichten;
+  if (!legacy || !alleSchichten || schonMaterialisiert) return schichten;
   const neu = { ...schichten };
   for (const s of alleSchichten) {
     if (!neu[s.schichtKey])
@@ -150,7 +172,7 @@ const kv = {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const k = wKey(tag, name);
     const alt = conf2[k] || { schichten: {} };
-    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten);
+    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
     const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";
     const eintrag = { st: status, ts, quelle: quelle || "app" };
@@ -202,15 +224,23 @@ const kv = {
   // pas non plus, et dix bancs de la maison (szenario.02, szenario.27b,
   // lauf500.familie02, n°246, n°192…) écrivent par ce magasin des semaines
   // historiques déjà finies — il est tenu, et voulu, comme un magasin.
-  async wocheBestaetigen({ tag, name, faellige, alleSchichten }) {
+  async wocheBestaetigen({ tag, name, faellige, alleSchichten,
+    stellvertretend = false, erfasstVon = null }) {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const k = wKey(tag, name);
     const alt = conf2[k] || { schichten: {} };
-    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten);
+    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
+    // 16.10.2026 · BUGS-947 S097-2 — « GANZE WOCHE » PORTE AUSSI LE NOM DE
+    // QUI SIGNE. `antwort` le fait depuis le 03.09 (R09/A13) : une
+    // confirmation posée en procuration dit, DANS L'ENTRÉE, qu'elle l'a été
+    // et par qui — c'est l'entrée que relit l'écran de la Schicht six mois
+    // plus tard, pas seulement le Verlauf. La semaine entière, elle,
+    // s'inscrivait toujours sous le nom du salarié.
     for (const f of faellige || [])
       schichten[f.schichtKey] = { st: "bestaetigt", ts, quelle: "app",
-        v: fingerprint(f.snap), snap: f.snap };
+        v: fingerprint(f.snap), snap: f.snap,
+        ...(stellvertretend ? { stellvertretend: true, erfasst_von: erfasstVon || "" } : {}) };
     // §3.4 — CE QUE LE CLIC A COUVERT, écrit noir sur blanc : les Schichten
     // qui existaient à cet instant. « Toute la semaine » ne signe pas pour ce
     // que la Disposition ajoutera demain ; l'ajout d'après se voit comme tel.
@@ -223,9 +253,12 @@ const kv = {
     ])] };
     await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
     if ((faellige || []).length)
-      await spure({ aktion: "woche_bestaetigt", akteur: name, nachher: "bestaetigt",
+      await spure({ aktion: "woche_bestaetigt",
+        akteur: (stellvertretend && erfasstVon) ? erfasstVon : name,
+        nachher: "bestaetigt",
         ref: { tag, name }, details: { anzahl: faellige.length,
-          schichten: faellige.map((f) => f.schichtKey) } });
+          schichten: faellige.map((f) => f.schichtKey),
+          ...(stellvertretend ? { stellvertretend: true, fuer: name } : {}) } });
     return (faellige || []).length;
   },
 };
@@ -304,6 +337,14 @@ const _bestaetigungRepositoryRoh = {
     // VT10F-G1-004 — le droit AVANT le magasin, et avant la RPC.
     const rf = antwortRechtFehler(args && args.name);
     if (rf) throw new Error(rf);
+    // 16.10.2026 · BUGS-947 S098-1 — ET LE MOTIF AUSSI AVANT LA RPC. La
+    // garde `ablehnungGrundFehler` vivait dans `kv.antwort`, c'est-à-dire
+    // APRÈS le bloc `dualSchreiben` : un refus sans motif appelait d'abord
+    // `schicht_ablehnen` sur le serveur (dont l'erreur est avalée par le
+    // `.catch`), puis échouait en KV. Le serveur gardait un refus que le
+    // magasin de lecture n'a jamais eu. La même question, posée d'abord.
+    const gFehlerVorab = ablehnungGrundFehler(args || {});
+    if (gFehlerVorab) throw new Error(tt(gFehlerVorab));
     if (dualSchreiben())
       await (async () => {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
@@ -409,7 +450,22 @@ const _bestaetigungRepositoryRoh = {
         schichten[`b${Number(m[1]) + 1}${m[2]}`] = eintrag.schichten[sk];
         verschoben++;
       }
-      neu[wk] = { ...eintrag, schichten };
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S097-4 — LA COUVERTURE DU §3.4 NE SUIVAIT PAS
+      //  LE SPLICE. Seules les clés de `schichten` étaient décalées ;
+      //  `gedeckt.schluessel` — la liste de ce que le clic a COUVERT — gardait
+      //  ses anciens `b<n>`. Le bloc décalé s'affichait donc « neue Schicht »
+      //  (sa clé n'est plus dans la couverture) et le clone resté à l'ancien
+      //  index se lisait couvert par un clic qui ne l'a jamais vu. Deux
+      //  mensonges d'un seul splice, comme pour les clés elles-mêmes.
+      // ------------------------------------------------------------
+      const gedeckt = eintrag.gedeckt && Array.isArray(eintrag.gedeckt.schluessel)
+        ? { ...eintrag.gedeckt, schluessel: eintrag.gedeckt.schluessel.map((sk) => {
+          const g = /^b(\d+)(:.*)$/.exec(String(sk || ""));
+          return !g || Number(g[1]) < ab ? sk : `b${Number(g[1]) + 1}${g[2]}`;
+        }) }
+        : eintrag.gedeckt;
+      neu[wk] = { ...eintrag, schichten, gedeckt };
     }
     if (!verschoben) return 0;
     await sSet(CONF2_KEY, neu);
@@ -432,13 +488,37 @@ const _bestaetigungRepositoryRoh = {
   // fois, à l'écran qui efface la rangée (`delPersonenZeile`, App.jsx), et il
   // arrive ici ; sans lui, la porte refuse d'effacer une réponse. Une rangée
   // dont rien ne part (seuls des décalages) n'a rien à justifier.
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 R2-47 — LA GARDE NE COUVRAIT QU'UN SEUL CHEMIN.
+  //
+  //  Le Gate Sweep lisait `if (r.zahl.entfernt && !sauberGrund)` et comptait le
+  //  contrôle MISSING REASON comme VERT. Le banc, lui, le relevait FAIL
+  //  (BEWEIS-BANC-2026-12-10 l.6 : « sans grund, l'écriture passe »), parce que
+  //  cette condition ne regarde QUE le chemin où une réponse part. Les deux
+  //  autres passaient sans motif : celui qui ne fait que DÉCALER — une
+  //  Bestätigung change de clé, donc de rangée, et la décision d'un homme
+  //  change de place sans que personne dise pourquoi — et celui qui ne trouve
+  //  rien à faire, qui rendait « ok ».
+  //
+  //  Règle de Wilfrid pour cette campagne : une écriture refusée faute de motif
+  //  l'est sur TOUS les chemins de la fonction. Le motif se demande une fois, à
+  //  l'écran qui efface la rangée (`delPersonenZeile`, App.jsx l.9390-9398, qui
+  //  pose « leere Zeile » quand la rangée ne porte aucun nom) : aucun appel de
+  //  l'app n'arrive ici sans lui.
+  // ------------------------------------------------------------
   /** Rend `{ verschoben, entfernt }`, ou `{ ..., refus: "ohne_grund" }`. */
   async zeileEntfernt(tag, bi, pi, grund = "") {
     if (!tag) return { verschoben: 0, entfernt: 0 };
     const sauberGrund = String(grund ?? "").trim();
+    // BUGS-947 R2-47 (voir le bloc au-dessus) : le motif d'abord, sur TOUS
+    // les chemins — y compris le simple décalage et le « rien à faire ».
+    if (!sauberGrund) return { verschoben: 0, entfernt: 0, refus: "ohne_grund" };
     const conf2 = await sGet(CONF2_KEY, {});
     const r = nachZeilenLoeschungReindexieren({ weekTag: tag, speicher: { [CONF2_KEY]: conf2 || {} } }, bi, pi);
     if (!r.geaendert.length) return r.zahl;
+    // La garde d'origine reste en place : elle est CITÉE par le registre
+    // (gate-sweep.json, contrôle MISSING REASON) et par le banc du Wortlaut
+    // 456 ③. Elle est désormais couverte par celle du dessus.
     if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" };
     await sSet(CONF2_KEY, r.speicher[CONF2_KEY]);
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
@@ -567,7 +647,15 @@ const _rueckRepositoryRoh = {
     for (const n of namen || []) {
       const k = wKey(tag, n);
       const bisher = neu[k] || [];
-      if (bisher.includes(ts)) continue; // rejeu du même geste : un seul cran
+      // 16.10.2026 · BUGS-947 JOSAN-V2-F09 / S098-3 — LE REJEU N'EST PAS
+      // SEULEMENT L'INSTANT EXACT. La comparaison portait sur l'horodatage à
+      // la milliseconde : deux appels du même geste (double-clic sur le lien
+      // WhatsApp de la ligne, qui n'a aucun verrou `busy`, F5 pendant l'envoi,
+      // retry hors-ligne rejoué) tombent presque jamais sur la MÊME
+      // milliseconde — ils empilaient donc deux crans pour un homme relancé
+      // une seule fois, et `stufeFuer` sautait à l'escalade Teamleiter. La
+      // règle de Wilfrid parle du GESTE : on dédoublonne sur une FENÊTRE.
+      if (bisher.some((b) => Math.abs(Date.parse(ts) - Date.parse(b)) < REJEU_FENSTER_MS)) continue;
       neu[k] = [...bisher, ts];
       erinnert.push(n);
     }
@@ -641,7 +729,7 @@ const _rueckRepositoryRoh = {
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const anwendungen = gedeckteEinsaetze(week, rueck)
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
-    const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle);
+    const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle, k in conf2);
     const jetzt = new Date();
     const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen);
     if (angewendet.length)
@@ -772,7 +860,23 @@ const _rueckRepositoryRoh = {
       offen.add(dk);
       const wk = wKey(k.tag, k.name);
       const alt = neuConf2[wk] || { schichten: {} };
-      neuConf2[wk] = { ...alt, ts, schichten: { ...alt.schichten,
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S098-4 — LA BASCULE AUTOMATIQUE FAISAIT ROUGIR
+      //  TOUTE LA SEMAINE.
+      //
+      //  Cette porte écrivait la PREMIÈRE entrée conf2 de la semaine d'un
+      //  homme — avec la seule Schicht passée en « pendeln » — sans jamais
+      //  déplier la confirmation v1 qui couvrait les autres. `statusFuer`
+      //  (logic.js) rendait alors « offen » pour chacune des autres : un
+      //  conflit d'absence sur UN jour repeignait la semaine entière en
+      //  rouge, et la Disposition relançait un homme qui avait répondu.
+      //  On déplie d'abord, comme `antwort` et `validieren` le font.
+      // ------------------------------------------------------------
+      const seine = weekEinsaetze(week)
+        .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, k.name))
+        .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+      const basis = materialisiereLegacy({ ...alt.schichten }, conf[wk], seine, wk in conf2);
+      neuConf2[wk] = { ...alt, ts, schichten: { ...basis,
         [k.schichtKey]: { st: "pendeln", ts, quelle: "app", grund: abwesenheitPendelnGrund(k) } } };
       neueFaelle.push({
         id: uid(), tag: k.tag, name: k.name, schichtKey: k.schichtKey, day: k.day,
@@ -794,8 +898,13 @@ const _rueckRepositoryRoh = {
     if (dualSchreiben()) {
       try {
         const supabase = await sb();
-        await supabase.from("planungs_faelle")
+        // 16.10.2026 · BUGS-947 S097-8 — supabase ne LÈVE pas : il rend
+        // `{ error }`. Un refus RLS ou une contrainte violée passait donc en
+        // silence, et le `catch` d'à côté n'attrapait rien. Le KV porte le
+        // cas, c'est pourquoi on ne fait que le DIRE ; mais on le dit.
+        const { error } = await supabase.from("planungs_faelle")
           .insert(neueFaelle.map((f) => ({ beschreibung: f.beschreibung, status: "offen" })));
+        if (error) console.error("[abwesenheit] planungs_faelle", error);
       } catch (e) { console.error("[abwesenheit] planungs_faelle", e); }
     }
     for (const n of notifs) await melde(n);

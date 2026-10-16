@@ -119,11 +119,27 @@ export default function LnwBearbeiten({
   /** LE CHEMIN DE RETOUR d'une correction : la case redevient INCONNUE, donc
    *  « zu ergänzen ». Elle ne retrouve pas la valeur du plan — celle-là s'est
    *  effacée quand la correction l'a remplacée —, et le libellé le dit. */
-  const zurueckAufUnbekannt = (t, z, c) =>
-    setzen(zelleSchluessel(t, z.zeile, c.feld),
-      { art: KORREKTUR_ART.ZELLE, tabelle: t, zeile: z.zeile, feld: c.feld, wert: null });
+  //  16.10.2026 · BUGS-947 S156-6 / S156-7 — ↺ SUR UNE CASE QUI N'A JAMAIS
+  //  RIEN SU ENLEVE LA CORRECTION, IL N'EN ECRIT PAS UNE.
+  //
+  //  Le bouton s'affiche aussi quand la case est INCONNUE mais qu'une
+  //  correction en attente la remplit (`entwurf.has(...)`) : c'est le chemin
+  //  normal pour effacer ce qu'on vient de taper. Il rangeait alors
+  //  `{wert: null}` dans le brouillon — « rends cette case inconnue » — alors
+  //  qu'elle l'etait deja. Le brouillon gardait donc une entree, `offeneZahl`
+  //  restait a 1, le bouton « speichern » restait vivant, et l'enregistrement
+  //  ecrivait une correction qui ne change rien : une ligne de journal et une
+  //  revision de document pour un geste annule. On n'ecrit `null` que s'il y
+  //  a vraiment une valeur a retirer.
+  const zurueckAufUnbekannt = (t, z, c) => {
+    const zelle = z.zellen.find((x) => x.feld === c.feld) || null;
+    setzen(zelleSchluessel(t, z.zeile, c.feld), zelle && zelle.bekannt
+      ? { art: KORREKTUR_ART.ZELLE, tabelle: t, zeile: z.zeile, feld: c.feld, wert: null }
+      : undefined);
+  };
   const feldZurueckAufUnbekannt = (f) =>
-    setzen(feldSchluessel(f.feld), { art: KORREKTUR_ART.FELD, feld: f.feld, wert: null });
+    setzen(feldSchluessel(f.feld), f.bekannt
+      ? { art: KORREKTUR_ART.FELD, feld: f.feld, wert: null } : undefined);
 
   const speichern = async () => {
     if (!offeneZahl || typeof onKorrigieren !== "function") return;

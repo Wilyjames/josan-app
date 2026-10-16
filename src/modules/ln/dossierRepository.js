@@ -41,6 +41,8 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
+// JOSAN-V2-L06 : l'unique regle de la maison pour le lundi d'un weekTag.
+import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -80,9 +82,17 @@ const invalidiere = () => {
  *  laisse passer : une clé exotique n'est pas une faute prouvée.
  */
 async function monatGeschlossen(key) {
-  const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
-  if (!wo) return null;
-  const monat = `20${wo[3]}-${wo[2]}`;
+  // 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L06 — LA SEMAINE A CHEVAL SUR
+  // DEUX ANNEES. La regex prenait le MOIS du lundi (`wo[2]`) et l'ANNEE de la
+  // fin de semaine (`wo[3]`) : pour `29.12-04.01.27`, elle demandait
+  // « 2027-12 » — un mois qui n'est pas clos — et une phase se posait dans
+  // decembre 2026 deja cloture. L'annee du lundi se deduit du mois : c'est
+  // exactement ce que `montagVonWeekTag` fait depuis toujours, et la maison
+  // n'a pas besoin d'une seconde regle de calendrier.
+  const montag = montagVonWeekTag(String(key || "").split("|")[0]);
+  if (!montag) return null;
+  const monat = isoDay(montag).slice(0, 7);
+  if (!monat) return null;
   let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
   catch { return null; }

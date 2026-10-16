@@ -221,12 +221,22 @@ export default function LnwTab({
     }
     const plan = materialAusPlan(planTage);
     const material = [];
-    for (const nw of (proKasten.length ? proKasten : [null])) {
+    for (const [kIdx, nw] of (proKasten.length ? proKasten : [null]).entries()) {
       for (const z of nachweisMaterial(nw, plan)) {
         // Une ligne du plan vaut pour toute la grappe : elle ne s'écrit qu'une
         // fois, même si plusieurs Kästen la portent ; son statut posé, lui,
         // vient du Kasten qui l'a posé.
-        const k = (z.quelle === "plan" ? "plan|" : "alt|") + JSON.stringify([z.artikel, z.von, z.bis, z.menge]);
+        // ------------------------------------------------------------
+        //  16.10.2026 · BUGS-947 S157-1 — LA FUSION DÉBORDAIT SUR LES LIGNES
+        //  « alt ». La clé de dédoublonnage couvrait les deux sources : deux
+        //  Kästen portant chacun une ligne saisie à la main avec le même
+        //  artikel, les mêmes bornes et la même quantité se repliaient en UNE
+        //  seule ligne — une commande de deux chantiers lue comme une. Or le
+        //  commentaire ci-dessus ne promet la fusion que des lignes DU PLAN :
+        //  celles-là sont la même ligne, vue depuis plusieurs Kästen. Une
+        //  ligne « alt » appartient à SON Kasten, et son index entre dans la clé.
+        // ------------------------------------------------------------
+        const k = (z.quelle === "plan" ? "plan|" : `alt|${kIdx}|`) + JSON.stringify([z.artikel, z.von, z.bis, z.menge]);
         const i = material.findIndex((x) => x.__k === k);
         if (i < 0) material.push({ ...z, __k: k });
         else if (z.statusProTag) material[i] = { ...material[i], statusProTag: { ...(material[i].statusProTag || {}), ...z.statusProTag } };

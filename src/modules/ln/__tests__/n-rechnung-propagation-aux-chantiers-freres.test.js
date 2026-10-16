@@ -30,6 +30,10 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+// 16.10.2026 · BUGS-947 — `process` n'est pas un global de l'environnement
+// lint de ce dépôt (eslint le relevait, no-undef, sur la base) : il s'importe,
+// comme les autres bancs du dépôt le font déjà.
+import process from "node:process";
 import { emptyBlock } from "../../../lib/woche.js";
 import { clean } from "../../../lib/format.js";
 import { baustellenDerWoche } from "../rechnung.js";

@@ -36,7 +36,10 @@ import { relanceStufe, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierun
 import { rechteDienst } from "../../../lib/dienste.js";
 import { sKey, wKey, schichtEnde, farbeFuer } from "../logic.js";
 import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js";
-import { rueckRepository } from "../repository.js";
+// 16.10.2026 · BUGS-947 S095-7/S095-8 — la projection v1 se bâtit sur ce que
+// le MAGASIN porte, pas sur la copie que ce rendu-ci a reçue en props.
+import { sGet } from "../../../lib/storage.js";
+import { rueckRepository, CONF_KEY } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
@@ -77,6 +80,19 @@ const stundenBisNaechste = (z, monday) => {
 };
 const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
   einfach: "grau", keine: "gruen" };
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S096-2 — LES CLEFS D'ENVOI ENCORE OUVERTES.
+//
+//  Une clef par (semaine · nom · étendue · Schicht), et pas une seule pour
+//  tout l'écran : ce tableau transcrit des paroles de personnes différentes,
+//  et une clef partagée ferait avaler la transcription de QUELQU'UN D'AUTRE.
+//  Hors du composant, et non dans un `useRef`, pour deux raisons : la clef
+//  nomme un ENVOI, pas un rendu — elle doit survivre à un remontage de
+//  l'écran entre l'échec de la validation et le second essai — et la règle
+//  `react-hooks/refs` interdit, à raison, de lire un ref depuis une fonction
+//  que le rendu construit. Elle est retirée dès que la chaîne a réussi.
+// ------------------------------------------------------------
+const OFFENE_RUFE = new Map();
 
 export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast }) {
   const ub = useUnbestaetigt(week, { waState });
@@ -145,8 +161,14 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const planEins = useMemo(() => weekEinsaetze(week).filter(geplanteSchicht), [week]);
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
+  // 16.10.2026 · BUGS-947 S095-6 — LES NOMS SE COMPARENT PAR LEUR CLÉ. Le
+  // n°345 (« Hans Müller » et « hans müller » sont le MÊME homme, PARTOUT)
+  // vivait dans l'ensemble des refus (`namensSchluessel`) et nulle part
+  // ailleurs ici : `busyNamen` indexait le nom BRUT de la ligne et le filtre
+  // comparait `n !== z.name`. Un MA déjà attendu ailleurs, écrit avec une
+  // majuscule ou une espace de plus, se proposait donc comme Ersatz.
   const ersatzFuer = (z) => {
-    const busyNamen = new Set((ub.zeilen || []).map((x) => x.name));
+    const busyNamen = new Set((ub.zeilen || []).map((x) => namensSchluessel(x.name)));
     // 12.10.2026 — un refus décidé par l'Einsatzleitung quitte `ub.zeilen` ;
     // celui qui a refusé n'en devient pas disponible pour autant. On écarte
     // donc tout nom qui porte un refus cette semaine, décidé ou non.
@@ -155,7 +177,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       .map((e) => namensSchluessel(e.name)) : []);
     return ((sd && sd.mitarbeiter) || [])
       .map((m) => m.name).filter(Boolean)
-      .filter((n) => n !== z.name && !busyNamen.has(n) && !abgelehnt.has(namensSchluessel(n)))
+      .filter((n) => !gleicherName(n, z.name) && !busyNamen.has(namensSchluessel(n))
+        && !abgelehnt.has(namensSchluessel(n)))
       .slice(0, 6);
   };
   const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
@@ -173,12 +196,31 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //      (setConf legacy). Le VERT vient des impacts de la commande — cet
   //      écran relisait le magasin pour recalculer ce qu'elle venait de
   //      calculer, avec sa propre copie de la règle.
-  const projiziere = (name, auswirkungen) => {
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S095-7 / S095-8 — LA PROJECTION ÉCRASAIT CE QUI
+  //  AVAIT BOUGÉ PENDANT L'ATTENTE.
+  //
+  //  `projiziere` tourne APRÈS les `await` de la commande, et il reconstruisait
+  //  la carte v1 entière à partir de `conf` — la copie reçue en props au
+  //  MOMENT DU RENDU. Tout ce qui s'était écrit entre-temps (une autre action
+  //  de ce même écran avant son re-rendu, une synchronisation) repartait :
+  //  une semaine confirmée se perdait, ou une semaine reprise revenait. Deux
+  //  gestes rapides, et le second effaçait le premier.
+  //
+  //  La forme fonctionnelle (`setConf(c => …)`) n'est PAS disponible : `setConf`
+  //  n'est pas un setter React mais l'écrivain de l'app (App.jsx l.1975), qui
+  //  prend une VALEUR et la miroite. On relit donc le magasin — la même clé,
+  //  son seul écrivain — et on bâtit la valeur sur CE qu'il porte vraiment.
+  // ------------------------------------------------------------
+  const projiziere = async (name, auswirkungen) => {
     const gruen = projektionAus(auswirkungen);
     if (gruen == null) return;
     const key = wKey(week.tag, name);
-    if (gruen && !conf[key]) setConf({ ...conf, [key]: new Date().toISOString() + "|whatsapp" });
-    else if (!gruen && conf[key]) { const n = { ...conf }; delete n[key]; setConf(n); }
+    let frisch = conf || {};
+    try { frisch = (await sGet(CONF_KEY, {})) || {}; }
+    catch (e) { console.warn("[bestaetigung] projektion — Magasin nicht lesbar", e); }
+    if (gruen && !frisch[key]) setConf({ ...frisch, [key]: new Date().toISOString() + "|whatsapp" });
+    else if (!gruen && frisch[key]) { const n = { ...frisch }; delete n[key]; setConf(n); }
   };
 
   // ---- 1) Relance groupée : Mitteilung in-app (comme le nachfass legacy)
@@ -261,14 +303,27 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       // Personne de joignable : rien n'est parti, rien ne monte, et l'écran
       // le dit — un « Erinnerung gesendet — 0 MA » se lit comme un succès.
       if (!add.length) { toast(`${tt("Niemand angesprochen")}${rest}`, "err"); return; }
-      setMsgs([...(msgs || []), ...add]);
-      await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));
-      // liens wa.me pré-remplis — un onglet par MA joignable (comme l'envoi legacy)
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S096-1 — TROIS CHOSES DANS LE MAUVAIS ORDRE.
+      //
+      //  ① Les onglets wa.me s'ouvraient APRÈS l'attente du magasin : un
+      //  bloqueur de fenêtres les arrête alors tous, et le toast annonçait
+      //  quand même « Erinnerung gesendet ». Ils partent donc d'abord, au plus
+      //  près du geste.
+      //  ② `setMsgs` posait les Mitteilungen AVANT que `erinnern` ne réussisse :
+      //  un échec du magasin laissait des messages in-app pour une relance que
+      //  le compteur d'escalade n'a jamais enregistrée. Elles attendent la
+      //  réussite.
+      //  ③ Il n'y avait qu'un `finally`, pas de `catch` : un refus de la porte
+      //  ne disait rien et repartait en rejet de promesse non capté.
+      // ------------------------------------------------------------
       erreichbar.forEach(({ z }) => { const tel = telOf(z.name);
         if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
+      await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));
+      setMsgs([...(msgs || []), ...add]);
       toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
       ub.refresh();
-    } finally { setBusy(false); }
+    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
 
   // ---- 2) Erfassen du retour WhatsApp, appliqué tout de suite
@@ -286,8 +341,24 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  commande comme pour `validiere`. La file ne garde que les retours déjà
   //  en attente d'avant ce jour.
   // ------------------------------------------------------------
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S096-2 — UN SECOND ESSAI POSAIT UN SECOND RETOUR.
+  //
+  //  `erfasse` enchaîne `erfassen` puis `validieren`. Quand la seconde échoue
+  //  (mois clos, droit retiré, réseau), celui qui réessaie repassait par
+  //  `erfassen` avec une clef NEUVE : la file de l'Einsatzleitung recevait un
+  //  deuxième retour pour la même parole, chacun se laissant valider.
+  //
+  //  La clef de l'ENVOI est donc gardée par (nom · étendue · Schicht) — jamais
+  //  une clef unique pour tout l'écran, ce que le commentaire de D-IDEM
+  //  interdit explicitement : ce tableau appelle `erfasse` pour des noms et
+  //  des Schichten différentes. Elle est jetée dès que la chaîne complète a
+  //  réussi : une transcription vraiment neuve en reçoit une autre.
+  // ------------------------------------------------------------
   const erfasse = async (name, umfang, antwort, schichtKey) => {
     if (busy) return;
+    const rufSchluessel = `${week.tag}|${namensSchluessel(name)}|${umfang}|${schichtKey || ""}`;
+    if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel, "r-" + uid() + uid());
     setBusy(true);
     try {
       const rueckmeldung = {
@@ -302,14 +373,14 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         // retours dans la file de l'Einsatzleitung, chacun se laissant
         // valider — la maison croyait avoir reçu deux réponses d'un homme qui
         // n'avait parlé qu'une fois. La clef, elle, nomme l'ENVOI.
-        //  Elle est frappée PAR GESTE et n'est pas gardée dans un ref : ce
-        // tableau appelle `erfasse` pour des noms et des Schichten
-        // différentes, et réutiliser la clef du clic précédent ferait avaler
-        // une transcription qui concerne QUELQU'UN D'AUTRE. Ce qu'elle couvre,
-        // c'est le même envoi REJOUÉ — la file hors-ligne renvoie la charge
-        // telle quelle, clef comprise.
-        clientRequestId: "r-" + Math.random().toString(36).slice(2, 12)
-          + "-" + Date.now().toString(36),
+        //  Elle est frappée PAR GESTE, et gardée par (nom · étendue · Schicht)
+        // seulement : ce tableau appelle `erfasse` pour des noms et des
+        // Schichten différentes, et réutiliser la clef du clic précédent
+        // ferait avaler une transcription qui concerne QUELQU'UN D'AUTRE. Ce
+        // qu'elle couvre, c'est le même envoi REJOUÉ — la file hors-ligne
+        // renvoie la charge telle quelle, clef comprise, et (BUGS-947 S096-2)
+        // le second essai après un refus de la validation.
+        clientRequestId: OFFENE_RUFE.get(rufSchluessel),
       };
       // S38 : la surcharge voyage avec le rôle — la porte juge la MÊME chose
       // que l'écran, sinon l'un ouvre ce que l'autre refuse.
@@ -334,12 +405,14 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       // attendent avec le même motif. Il se ferme sur « Ganze Woche ».
       if (umfang === "woche") { setErfassenFuer(null); setGrund(""); }
       if (res) {
-        projiziere(name, auswirkungen);
+        await projiziere(name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
         toast(`${tt("Erfasst — gilt sofort und fließt in die Planung ein")} · ${name} · `
           + `${res.angewendet.length} ${tt("Schichten übernommen")}`
           + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
       }
+      // La chaîne complète a réussi : la clef de cet envoi n'a plus à vivre.
+      OFFENE_RUFE.delete(rufSchluessel);
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
@@ -374,7 +447,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
         week, drole, schreibRechte, id: r.id, entschiedenVon: wer, maId: maIdOf(r.name) });
       if (res) {
-        projiziere(r.name, auswirkungen);
+        await projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
         toast(`${res.angewendet.length} ${tt("Schichten übernommen")}` +
           (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
@@ -408,7 +481,10 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       await rueckRepository.verwerfen({ id: r.id, entschiedenVon: wer, grund: a.text.trim() });
       toast(tt("Rückmeldung verworfen — nichts wurde geändert"));
       ub.refresh();
-    } finally { setBusy(false); }
+      // 16.10.2026 · BUGS-947 S096-3 — il n'y avait qu'un `finally` : un refus
+      // de la porte ne disait rien et repartait en rejet non capté, alors que
+      // ses trois voisins (erfasse, validiere, nimmZurueck) toastent.
+    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
 
   // ============================================================
@@ -433,7 +509,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       const { ergebnis: res, auswirkungen } = await rueckmeldungZuruecknehmen({
         week, drole, schreibRechte, id: r.id, entschiedenVon: wer });
       if (res) {
-        projiziere(r.name, auswirkungen);
+        await projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
         toast(`${tt("Entscheidung zurückgenommen")} · ${r.name}`
           + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
@@ -574,7 +650,12 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 langues, et le même manque y porte le même nom. */}
             {z.wartend > 0 && (tel
               ? <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
-                  onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>WhatsApp</a>
+                  onClick={() => rueckRepository.erinnern(week.tag, [z.name])
+                    .then(ub.refresh)
+                    // 16.10.2026 · BUGS-947 S096-4 — sans ce `.catch`, un refus
+                    // de la porte partait en rejet non capté et l'écran gardait
+                    // son cran d'avance sans rien dire.
+                    .catch((e) => toast(e.message, "err"))}>WhatsApp</a>
               : <span className="fns" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
                   ⚠ {tt("kein Telefon")}</span>)}
             {/* S38 : le bouton NE DISPARAÎT PLUS — il refuse, et il dit pourquoi. */}
@@ -743,8 +824,19 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>
         <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
         <div className="ub-fall-b">{f.beschreibung}</div>
+        {/* 16.10.2026 · BUGS-947 S096-5 / S096-6 — le handler ne posait JAMAIS
+            `busy` : `disabled={busy}` ne protégeait donc rien ici, un double
+            clic clôturait deux fois, et un échec ne disait rien. */}
         {darf && <button className="btn-ghost sm no-print" data-anker="bestaetigung.fall-erledigt" data-id={f.id} disabled={busy}
-          onClick={async () => { await rueckRepository.fallErledigt(f.id, wer); toast(tt("Fall als entschieden markiert")); ub.refresh(); }}>
+          onClick={async () => {
+            if (busy) return;
+            setBusy(true);
+            try {
+              await rueckRepository.fallErledigt(f.id, wer);
+              toast(tt("Fall als entschieden markiert"));
+              ub.refresh();
+            } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
+          }}>
           ✓ {tt("Als entschieden markieren")}</button>}
       </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
       </div>

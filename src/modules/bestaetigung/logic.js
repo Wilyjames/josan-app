@@ -76,8 +76,26 @@ export function schichtEnde(e, monday) {
   const d = monday ? dayDate(monday, e.tag) : null;
   const a = parseHM(e.von || ""), b = parseHM(e.bis || "");
   if (!d || b == null) return null;
-  let en = new Date(d.getTime() + b * 60000);
-  if (a != null && b <= a) en = new Date(en.getTime() + 86400000); // franchit minuit
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S096-8 — UNE FIN DE SCHICHT EST UNE HEURE DE
+  //  PENDULE, PAS UNE DURÉE EN MILLISECONDES.
+  //
+  //  `d.getTime() + b * 60000` ajoute du temps RÉEL au début du jour. Les deux
+  //  jours de l'année où l'heure change, ce jour-là ne dure pas 24 h : une
+  //  Schicht qui finit à 06:00 tombait à 07:00 en mars et à 05:00 en octobre.
+  //  C'est `selbstAntwortErlaubt` qui lit cette heure — donc, ces deux jours,
+  //  une heure pendant laquelle un Mitarbeiter pouvait encore répondre alors
+  //  qu'il ne devait plus, ou l'inverse. Le même décalage frappait le
+  //  franchissement de minuit (+86 400 000 ms).
+  //
+  //  On avance donc sur le CALENDRIER local : `setMinutes` et `setDate`
+  //  normalisent l'heure d'été d'eux-mêmes. Le point de départ reste
+  //  exactement celui d'avant (l'heure du jour que `dayDate` rend), pour que
+  //  rien ne bouge les 363 autres jours.
+  // ------------------------------------------------------------
+  const en = new Date(d);
+  en.setMinutes(en.getMinutes() + b);
+  if (a != null && b <= a) en.setDate(en.getDate() + 1); // franchit minuit
   return en;
 }
 /** Le MA peut-il encore répondre LUI-MÊME ? (la saisie Dispo/Einsatzleiter

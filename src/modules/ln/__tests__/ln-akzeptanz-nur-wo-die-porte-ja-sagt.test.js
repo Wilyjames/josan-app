@@ -77,7 +77,16 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
 
   it("la porte lit la MÊME liste que l'écran (pas de copie qui dériverait)", () => {
     const REPO = lies("modules/ln/managementRepository.js");
-    expect(REPO).toContain('import { lnRecAkzeptiert } from "./logic.js";');
+    // 16.10.2026 · BUGS-947 — L'INTENTION DE CETTE MESURE, PAS SA FORME
+    // EXACTE. Elle vérifiait que `lnRecAkzeptiert` vient de `logic.js` et
+    // n'est pas recopié ici ; elle l'écrivait en citant la ligne d'import mot
+    // pour mot, donc elle rougissait dès qu'un AUTRE nom entrait dans les
+    // mêmes accolades (S159-1 y a ajouté `lnMonatAusKey` et
+    // `monateImZeitraum`, la règle du mois d'une clé LN). Ce qu'elle garde est
+    // inchangé, et c'est désormais dit sans dépendre du voisinage : le nom est
+    // importé DE `./logic.js`, et la liste locale reste absente (assertion
+    // suivante).
+    expect(REPO).toMatch(/import \{[^}]*lnRecAkzeptiert[^}]*\} from "\.\/logic\.js";/);
     expect(REPO).toContain("if (!lnRecAkzeptiert(alt)) throw new Error(ttFor(\"de\", \"Dieser LN ist nicht akzeptiert\"));");
     expect(REPO, "l'ancienne liste locale a disparu").not.toContain('const AKZEPTIERT = ["geprueft", "whatsapp", "excel"];');
   });

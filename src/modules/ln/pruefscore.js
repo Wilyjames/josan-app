@@ -12,6 +12,9 @@
 //  pu comparer est « ungeprüft », jamais « sauber ».
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
+// 16.10.2026 · BUGS-947 JOSAN-V2-R03 — le jour de Berlin d'un instant, par la
+// porte de la maison (dates.js) : jamais `String(new Date()).slice(0,10)`.
+import { berlinTag } from "../../lib/dates.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -124,7 +127,15 @@ export const LN_STUFE_WORT = {
  *              abgelehntZaehler?, schichtenOhneLn?, teilFakturiert? }]
  */
 export function lnPriorisieren(faelle = [], { heute = new Date() } = {}) {
-  const h = tag(heute);
+  // 16.10.2026 · BUGS-947 JOSAN-V2-R03 — L'ÂGE D'UN LN NE SE COMPTAIT JAMAIS.
+  // Le défaut par défaut est `new Date()`, et il passait par `tag()`, qui est
+  // `String(d).slice(0,10)` : pour une Date cela rend « Thu Oct 15 », donc
+  // `new Date(h + "T12:00:00")` est Invalid et l'écart en jours vaut NaN.
+  // `NaN > 60` est faux : les points « Tage alt » (+15/+30) ne s'appliquaient
+  // JAMAIS en production, et la priorisation du §8.1 oubliait l'ancienneté.
+  // `berlinTag` lit une Date comme une chaîne, et le jour est celui de la
+  // maison (Europe/Berlin), pas celui d'UTC.
+  const h = berlinTag(heute) || tag(heute);
   return (faelle || []).filter(Boolean).map((f) => {
     const gruende = [];
     let punkte = 0;

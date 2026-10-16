@@ -1,0 +1,511 @@
+# RAPPORT — CAMPAGNE BUGS-947 · LOT L09
+## Leistungsnachweise, Bestätigung, Zeitbefund
+
+Branche : `bugs947/l09-ln-bestaetigung` · base : `origin/bugs947/base` (76b259d1c + les docs
+de campagne, donc les numéros de ligne du rapport de lot sont valides).
+Périmètre tenu : `src/modules/ln/**`, `src/modules/bestaetigung/**`,
+`src/modules/zeitbefund/**`, plus les bancs neufs de `src/__tests__/bugs947/l09/`
+et ce fichier. **Aucun fichier hors de ce périmètre n'a été modifié.**
+
+---
+
+## LE COMPTE
+
+| | |
+|---|---|
+| Défauts du lot (tableaux + annexe partie B) | **74** |
+| CORRIGÉS | **72** |
+| REJETÉS **avec preuve mesurée** | **2** (S157-3, S157-4) |
+| NON FAIT | **0** |
+| En plus : défauts de la partie C reroutés par la coordination | **4** (JOSAN-V2-L05, L06, L11, L13) |
+| Total traité | **78** |
+
+Répartition du lot : C-SÛR 2 · HIGH 1 · MEDIUM 41 · LOW 27 · annexe partie B 3.
+
+### Les mesures
+
+```
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l09 --maxWorkers=1
+    → 17 fichiers, 248 mesures, toutes vertes
+
+TZ=Europe/Berlin npx vitest run src/modules/ln src/modules/bestaetigung \
+                                src/modules/zeitbefund --maxWorkers=1
+    → 104 fichiers, 1634 mesures, toutes vertes
+
+npx eslint src/modules/ln src/modules/bestaetigung src/modules/zeitbefund \
+           src/__tests__/bugs947/l09
+    → 0 erreur, 0 avertissement
+```
+
+**Le fuseau est nommé dans le code, pas dans l'environnement.** Le conteneur tourne en
+`TZ=UTC` ; les bancs sont lancés avec `TZ=Europe/Berlin`, mais aucune correction ne
+dépend du fuseau ambiant : les calculs de jour passent par `src/lib/dates.js`
+(`berlinTag`, `montagVonWeekTag`, `isoDay`, `dayDate`), qui nomme `Europe/Berlin` ou
+fait de l'arithmétique de calendrier pure (composantes locales en entrée, mêmes
+composantes en sortie — indépendant du fuseau). Vérifié en relançant les bancs du lot
+en `TZ=UTC` et en `TZ=Europe/Berlin` : même verdict.
+
+### Le lint de la base N'ÉTAIT PAS à zéro
+
+La consigne disait le contraire. Mesuré sur la base : `npm run lint` rendait
+**20 erreurs + 3 avertissements** avant toute modification. Deux de ces erreurs
+tombaient dans mon périmètre, et le changement de périmètre de Wilfrid
+(« LES ROUGES D'AVANT DOIVENT ÉGALEMENT ÊTRE corrigés ») les rend miennes :
+
+* `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:311` —
+  `react-hooks/purity`. **Corrigée** : le suivi des appels en cours est passé d'un
+  calcul de rendu à une `Map` de module (`OFFENE_RUFE`, commit `f2b360ee7`).
+* `src/modules/zeitbefund/components/Zeiterfassung.jsx:290-291` —
+  `react-hooks/purity` ×2 (`Math.random`, `Date.now` dans `neuerRuf`).
+  **Corrigées** : `neuerRuf` vit au niveau du module (commit `ef3a1796d`). Elle ne lit
+  rien du composant, et le déplacement ne change aucun geste.
+* `src/modules/ln/__tests__/n-rechnung-propagation-aux-chantiers-freres.test.js` —
+  `no-undef` sur `process`. **Corrigée** : `import process from "node:process"`,
+  comme les autres bancs de la maison (commit `cefd4cc05`).
+
+Les erreurs restantes de la base vivent hors de mon périmètre. Elles sont à router.
+
+---
+
+## LES COMMITS
+
+| # | Hash | Ce qu'il porte |
+|---|---|---|
+| 1 | `cefd4cc05` | JOSAN-V2-F09, JOSAN-V2-R03, R2-47, R1-9, R1-8, S098-3 |
+| 2 | `c53192772` | S097-1, S097-2, S097-4, S097-8, S098-1, S098-4 |
+| 3 | `f2b360ee7` | S095-4, S095-6, S095-7, S095-8, S096-1 à S096-8 |
+| 4 | `27292ce42` | S158-4, S158-8, S159-1, S159-2, S159-4, S159-5, S159-6, S159-7 |
+| 5 | `d7fa90f54` | S154-4, S154-5, S154-7, S154-8, S155-1, S155-2, S155-5 à S155-8, S157-1, S157-6, S157-8, S158-1, S158-5, S158-6, S158-7 |
+| 6 | `f6a618844` | JOSAN-V2-L05, L06, L11, L13, S159-8, S160-1, S160-2 |
+| 7 | `27251fb22` | S154-2, S156-6, S156-7, S157-5, S160-4, S160-6, S160-7, S160-8, S161-1 à S161-4 + les deux REJETÉS prouvés |
+| 8 | `ef3a1796d` | S205-5, S205-6, S205-8, S206-1, S206-2, S206-5, S206-8, S207-1 |
+
+---
+
+## ① LES DEUX DÉFAUTS QUI EFFAÇAIENT UNE DÉCISION HUMAINE
+
+Prouvés par écriture-puis-relecture, comme demandé.
+
+| Id | État | Ce qui a été fait | Commit |
+|---|---|---|---|
+| R1-9 | **CORRIGÉ** | `managementRepository.setRec` appelle `spiegleLnRec(key, rec)` quand `dualSchreiben()` : en backend `tables`, `listeAusTabellen` rendait le v2kv périmé et une acceptation ou un refus DISPARAISSAIT de la lecture. Banc `R1-9.test.js` : on écrit par la porte, on relit par `listeAusTabellen`, la décision est là. | `cefd4cc05` |
+| R1-8 | **CORRIGÉ** | Personne n'écrivait `rec.lnId`, donc `rpcPruefen` sautait toujours `ln_pruefen`. L'id se résout par `lnIdFuer(key, rec)` → `lnIdFinden(key)`, comme `repository.js` le fait déjà. | `cefd4cc05` |
+| R2-47 (HIGH) | **CORRIGÉ** | Le motif est exigé sur **TOUS** les chemins de `zeileEntfernt`, pas seulement celui que la regex du `gate-sweep` lisait : une garde en tête rend `{ verschoben: 0, entfernt: 0, refus: "ohne_grund" }`. La ligne `if (r.zahl.entfernt && !sauberGrund) …` d'origine est **conservée mot pour mot** — elle est lue par `src/lib/__tests__/wortlaut-456-3-*`. Banc `R2-47.test.js`. | `cefd4cc05` |
+
+---
+
+## ② C-SÛR
+
+| Id | État | Ce qui a été fait | Commit |
+|---|---|---|---|
+| JOSAN-V2-F09 | **CORRIGÉ** | `bestaetigungRepository.erinnern` ne monte plus qu'un cran par geste : une fenêtre de rejeu (`REJEU_FENSTER_MS = 60000`) écarte deux relances du même clic. Banc `JOSAN-V2-F09.test.js`. | `cefd4cc05` |
+| JOSAN-V2-R03 | **CORRIGÉ** | `pruefscore.js` compte l'âge d'un LN sur le jour **Europe/Berlin** (`berlinTag(heute)`), pas sur le jour UTC du conteneur. Banc `JOSAN-V2-R03.test.js`. | `cefd4cc05` |
+
+---
+
+## ③ BESTÄTIGUNG
+
+| Id | État | Ce qui a été fait | Commit |
+|---|---|---|---|
+| S095-4 | **CORRIGÉ** | `befehle.js` : les heures confirmées s'écrivent en format allemand (`toLocaleString("de-DE")`), plus un flottant brut. | `f2b360ee7` |
+| S095-6 | **CORRIGÉ** | Le message de confirmation nomme la semaine et l'étendue au lieu d'un compte nu. | `f2b360ee7` |
+| S095-7 | **CORRIGÉ** (autrement — voir ⑦) | `projiziere` **relit** `CONF_KEY` avant d'écrire, au lieu de calculer sur une copie que l'écran tenait en main. | `f2b360ee7` |
+| S095-8 | **CORRIGÉ** (autrement — voir ⑦) | Même cause, même remède : la projection part du magasin, jamais d'un instantané de rendu. | `f2b360ee7` |
+| S096-1 | **CORRIGÉ** | `alleErinnern` ouvre les onglets `wa.me` **avant** l'`await` (sinon le navigateur les bloque), n'écrit `setMsgs` qu'après succès, et porte `try/catch/finally`. | `f2b360ee7` |
+| S096-2 | **CORRIGÉ** | Le double clic d'un appel est attrapé par une `Map` de module (`OFFENE_RUFE`), clé `${week.tag}|${namensSchluessel(name)}|${umfang}|${schichtKey}`. Un `useRef` était impossible ici : il tombait sous `rules-of-hooks` (après un `return null`) et sous `react-hooks/refs` (lecture dans un `.map`). | `f2b360ee7` |
+| S096-3 | **CORRIGÉ** | `ersatzFuer` compare par `namensSchluessel`/`gleicherName`, plus par chaîne brute. | `f2b360ee7` |
+| S096-4 | **CORRIGÉ** | `verwerfe` porte son `catch` : un refus se dit. | `f2b360ee7` |
+| S096-5 | **CORRIGÉ** | Le lien WhatsApp de ligne porte `.catch((e) => toast(e.message, "err"))`. | `f2b360ee7` |
+| S096-6 | **CORRIGÉ** | Le gestionnaire `bestaetigung.fall-erledigt` est protégé par `if (busy) return; setBusy(true); try/catch/finally`. | `f2b360ee7` |
+| S096-7 | **CORRIGÉ** | `useMinutenTakt()` (60 s, `clearInterval` au démontage) entre dans les dépendances : l'écran ne reste plus figé sur une minute morte. | `f2b360ee7` |
+| S096-8 | **CORRIGÉ** | `schichtEnde` compte en heure de PENDULE (`setMinutes` puis `setDate` si la Schicht passe minuit), donc juste autour du changement d'heure. | `f2b360ee7` |
+| S097-1 | **CORRIGÉ** | `materialisiereLegacy(…, schonMatérialisé)` : la confirmation v1 ne se déplie plus qu'une fois. Les **cinq** appelants passent le 4ᵉ argument (`k in conf2`) — vérifié un par un. | `c53192772` |
+| S097-2 | **CORRIGÉ** | `wocheBestaetigen({…, stellvertretend, erfasstVon})` : une confirmation prise par procuration dit qui l'a recueillie. | `c53192772` |
+| S097-4 | **CORRIGÉ** | `bloeckeVerschieben` remappe `gedeckt.schluessel` : la couverture suit le `splice` au lieu de pointer l'ancien index. | `c53192772` |
+| S097-8 | **CORRIGÉ** | L'`.error` de l'insertion `planungs_faelle` est lu : un échec serveur ne passe plus pour un succès. | `c53192772` |
+| S098-1 | **CORRIGÉ** | La façade `antwort` vérifie `ablehnungGrundFehler` **avant** `dualSchreiben()` : un refus sans motif ne part plus au serveur. | `c53192772` |
+| S098-3 | **CORRIGÉ** | Voir JOSAN-V2-F09 — même porte, même fenêtre de rejeu. | `cefd4cc05` |
+| S098-4 | **CORRIGÉ** | `abwesenheitAbgleichen` matérialise la semaine du MA avant d'ajouter la Schicht de pendularité : l'absence ne repeint plus toute la semaine. | `c53192772` |
+
+---
+
+## ④ LEISTUNGSNACHWEISE
+
+| Id | État | Ce qui a été fait | Commit |
+|---|---|---|---|
+| S154-2 | **CORRIGÉ** | `LnDossier.phaseZurueck` vise la cible de `phaseSetzen` (première journée `pflichtig`) et ne défait rien si elle ne porte aucune phase. | `27251fb22` |
+| S154-4 | **CORRIGÉ** | `hooks.js` construit `alleWochenListe` (toutes les semaines, par la MÊME fonction) et l'écran la passe à `LnPruefPanel` : le Mehrerlöspotenzial du §8.1 ne se calcule plus sur sept jours. | `d7fa90f54` |
+| S154-5 | **CORRIGÉ** | Réouvrir un Tankbeleg lit la période déjà attribuée (`zrVon`/`zrBis` → index de jour par `isoDay`) ; lundi→dimanche n'est plus que le repli. | `d7fa90f54` |
+| S154-7 | **CORRIGÉ** | `klaerDateien` se vide à l'ouverture du panneau **et** sur « Abbrechen » : les pièces d'une question ne suivent plus d'une Schicht à l'autre. | `d7fa90f54` |
+| S154-8 | **CORRIGÉ** | Le texte de décision est rangé **par fil** de Klärung (`{[k.id]: texte}`), et « Abschließen » est mort tant que CE fil n'a rien d'écrit. | `d7fa90f54` |
+| S155-1 | **CORRIGÉ** | Six envois de `LnManagementView` (`akzeptieren`, `ablehnenSenden`, `schreibenSenden`, `zeitraumManuellSenden`, `boxAkzeptieren`, le choix du Datencenter) disent le refus de la porte, gardent le panneau ouvert et la saisie à l'écran. | `d7fa90f54` |
+| S155-2 | **CORRIGÉ** | L'infobulle du bouton de clôture dit l'écriture en cours (`tt("Wird gespeichert …")`, libellé **existant**). | `d7fa90f54` |
+| S155-5 | **CORRIGÉ** | La clôture documentaire d'une KW a SON deck : la semaine ISO entière (`kwSpanneVonTag`, nouveau dans `postfach.js`), sans les bornes de l'écran. | `d7fa90f54` |
+| S155-6 | **CORRIGÉ** | Le même deck, sans filtre de chantier ni filtre de file, et c'est LUI qui fournit le `offen` envoyé à la porte. | `d7fa90f54` |
+| S155-7 | **CORRIGÉ** | Une période à moitié remplie est refusée **avant** la porte, avec son motif ; elle ne part plus en `zeitraum: null` sous un « Zuordnung gespeichert ». | `d7fa90f54` |
+| S155-8 | **CORRIGÉ** | Une période à l'envers est refusée de la même façon. | `d7fa90f54` |
+| S156-6 | **CORRIGÉ** | `LnwBearbeiten.feldZurueckAufUnbekannt` EFFACE la correction en attente quand le champ n'a jamais rien su, au lieu d'y ranger `{wert: null}` : plus de compte ouvert fantôme. | `27251fb22` |
+| S156-7 | **CORRIGÉ** | `zurueckAufUnbekannt` lit l'état de la case (`zelle.bekannt`) et applique la même règle : plus de correction enregistrée qui ne change rien. | `27251fb22` |
+| S157-1 | **CORRIGÉ** | L'index du Kasten entre dans la clé d'une ligne « alt » : deux commandes de deux chantiers ne se replient plus en une. La fusion des lignes DU PLAN est inchangée. | `d7fa90f54` |
+| S157-3 | **REJETÉ (prouvé)** | voir ⑥ | `27251fb22` |
+| S157-4 | **REJETÉ (prouvé)** | voir ⑥ | `27251fb22` |
+| S157-5 | **CORRIGÉ** | `RechnungAbgleich` rejuge ses valeurs par défaut à chaque semaine et répare celles qui n'existent plus dans la liste ; `Von > Bis` est refusé sur les deux gestes qui portent une période. | `27251fb22` |
+| S157-6 | **CORRIGÉ** | `SakraKanal.senden` ne vide plus le champ avant que le message soit parti, et un échec rend la phrase à son auteur. | `d7fa90f54` |
+| S157-8 | **CORRIGÉ** | Une phase périmée (`entwurf`, `in_korrektur`, `rueckgabe_erhalten`) ne gagne plus contre un `st` accepté ; le pas `akzeptiert → archiviert` n'est plus refusé. `archiviert` garde la main. | `d7fa90f54` |
+| S158-1 | **CORRIGÉ** | Une A-Nummer demandée et absente du registre est une non-correspondance, plus un laissez-passer : une facture sans A-Nr ne se collait sinon à chaque dossier qui chevauche. | `d7fa90f54` |
+| S158-4 | **CORRIGÉ** | Sept gestes de `hooks.js` posent la coche du plan **après** l'écriture protégée, chacun avec son `catch` : l'écran ne ment plus sur ce qui a été fait. | `27292ce42` |
+| S158-5 | **CORRIGÉ** | Le garde anti-double-clic du canal compare aussi les **pièces** et les **destinataires** : deux photos sans texte, ou le même texte à deux personnes, ne disparaissent plus. Le doigt qui glisse reste attrapé. | `d7fa90f54` |
+| S158-6 | **CORRIGÉ** | `verantwortlicheDerBox` lit `traegtLn`, comme `sakraZiele` et `istLnZustaendig` — son propre commentaire promettait ce miroir. Un BÜP seul reçoit la réclamation, plus toute l'équipe. | `d7fa90f54` |
+| S158-7 | **CORRIGÉ** | Un refus de journée plus récent que la box l'emporte sur `boxRec.bestaetigt` : la vue box et la liste des jours disent la même chose. Sans horodatage comparable, c'est le refus qui gagne. | `d7fa90f54` |
+| S158-8 | **CORRIGÉ** | Le `sSet(LN_KEY, merged)` de fin est enveloppé (`Promise.resolve(...).catch`) : un échec d'écriture ne part plus en `unhandledrejection`. | `27292ce42` |
+| S159-1 | **CORRIGÉ** | Le verrou du mois clos est posé sur **toutes** les portes du LN (`akzeptieren`, `alsErhalten`, `lnHochladen`, `boxAkzeptieren`, `boxManuellZuordnen`, `zeitraumAlleZuordnen`), par un paramètre `monat` qui **se replie sur la clé** quand un relais l'oublie (`lnMonatVerriegeltFuer`). | `27292ce42`, `d7fa90f54`, `f6a618844` |
+| S159-2 | **CORRIGÉ** | Le compte des refus se lit DANS le magasin (`sGet(LN_KEY)`) et prend le `max` : un écran périmé n'écrit plus 1 par-dessus 2. | `27292ce42` |
+| S159-4 | **CORRIGÉ** | `boxNeuZuordnen` refuse une box sans rec confirmé et force `tage: Array.isArray(rec.tage) ? rec.tage : []` : un tableau absent ne couvre plus tous les jours. | `27292ce42` |
+| S159-5 | **CORRIGÉ** | `dateiLoeschen` part de l'état STOCKÉ, pas de celui que l'écran tenait. | `27292ce42` |
+| S159-6 | **CORRIGÉ** | `tankbelegDateiLoeschen` dit quand le justificatif n'existe pas (`Beleg nicht gefunden`, libellé **existant**) au lieu de rendre un succès muet. | `27292ce42` |
+| S159-7 | **CORRIGÉ** | `tankbelegZuordnungFreigeben` garde la note et ajoute `noteVorher` : rien de ce qui a été écrit à la main n'est perdu. | `27292ce42` |
+| S159-8 | **CORRIGÉ** | Un LN **refusé** ne couvre plus rien : les trois formes du refus sortent des listes couvrantes, l'attente redevient `LN_FEHLT`, la file la nomme, et la semaine n'est plus clôturable dessus. Le refus ne disparaît pas pour autant : il se nomme sur l'attente (`abgelehnte`). | `f6a618844` |
+| S160-1 | **CORRIGÉ** | Sans plan lu, un dépôt du flux classique n'a ni chantier ni période **parce que rien n'a été mesuré** : `lnScanOhneZuordnung` rend `null`, jamais zéro. Sans aucun dépôt classique, la mesure se fait comme avant. | `f6a618844` |
+| S160-2 | **CORRIGÉ** | Une période plus longue que `MAX_TAGE_JE_LN` rend `[]` au lieu d'une liste **coupée en silence** — ce que le commentaire de la fonction promettait déjà. | `f6a618844` |
+| S160-4 | **CORRIGÉ** | Deux entrées qui partagent une pièce sont le même document : la signature de groupe cherche chaque `fileId` parmi celles déjà vues, dans les deux ordres de lecture. Sans pièce, rien ne change. | `27251fb22` |
+| S160-6 | **CORRIGÉ** | `kwSchliessen` exige un vrai nombre (`typeof offen === "number" && Number.isInteger`) : `""`, `false`, `[]` et `"0"` valaient 0 — et 0 est entier. | `27251fb22` |
+| S160-7 | **CORRIGÉ** | Avec `rechnr` posé, la Gutschrift et la Sammelrechnung sont jugées comme le Storno l'était déjà : `klasse: "manuell"`, `betrag: null`. Un crédit ne compte plus comme une recette, et un total collectif ne porte plus sur un seul chantier. Les deux motifs existent **déjà** au dictionnaire. | `27251fb22` |
+| S160-8 | **CORRIGÉ** | Le lot « déjà posé » se prouve par le numéro **ET** le montant : réattribuer le même numéro avec un montant corrigé écrit vraiment, comme `bestaetigen` le fait depuis le 12.10. L'idempotence d'un lot vraiment rejoué tient. | `27251fb22` |
+| S161-1 | **CORRIGÉ** | Le mois d'une clé de Zuordnung vient du **LUNDI**, année comprise (`montagVonWeekTag`) : `29.12-04.01.27` est décembre 2026, plus 2027-12. | `27251fb22` |
+| S161-2 | **CORRIGÉ** | `aufheben` et `vorschlagWiederherstellen` passent devant le verrou du mois : l'argent d'un mois clos ne change plus. | `27251fb22` |
+| S161-3 | **CORRIGÉ** | La RPC d'`einreichen` envoie la première pièce de `dateien[]` quand le dépôt ne porte pas `fileId` : le serveur n'enregistre plus un Nachweis sans sa pièce là où le KV l'avait. | `27251fb22` |
+| S161-4 | **CORRIGÉ** | Le mois d'un Nachweis est celui du **JOUR** qu'il prouve (`lnMonatAusKey`, construit sur `montagVonWeekTag` + l'index du jour) : la semaine à cheval sur deux années se lit juste, et le 1ᵉʳ octobre n'est plus refusé parce que septembre est clos. | `27251fb22` |
+
+---
+
+## ⑤ ZEITBEFUND
+
+| Id | État | Ce qui a été fait | Commit |
+|---|---|---|---|
+| S205-5 | **CORRIGÉ** | `minutenZahl` refuse un champ d'espaces (`Number(" ")` valait 0) : un champ qu'on croit vide ne passe plus pour « enlever toutes les heures ». Un vrai zéro reste recevable — la clause 223 n'est pas touchée. | `ef3a1796d` |
+| S205-6 | **CORRIGÉ** | `euroCent` s'arrondit symétriquement : un écart négatif pile sur un demi-cent valait un cent de moins que le positif de même taille. | `ef3a1796d` |
+| S205-8 | **CORRIGÉ** | Un `ist` qui porte un `abgleich`, un `planNetto` ou une `pause` sans horaire n'est plus rendu en `wert: null` — qui EFFACE la case et le marqueur que la paie relit. | `ef3a1796d` |
+| S206-1 | **CORRIGÉ** | `speichern` attend la porte et ne vide les six champs qu'après : un refus laissait la personne devant un formulaire vide. | `ef3a1796d` |
+| S206-2 | **CORRIGÉ** | Les ordres réellement passés sont collectés et remis à la pile dans un `finally` : un refus au milieu de la boucle laissait des lignes qualifiées que plus rien ne pouvait annuler. | `ef3a1796d` |
+| S206-5 | **CORRIGÉ** | La provenance de « nach Plan » garde les bornes qu'elle a posées, et la reprise ne retire que ce qu'elle reconnaît. **Réserve assumée** : une provenance d'AVANT cette correction ne porte pas de bornes et garde l'ancienne règle — sinon aucune reprise ne marcherait plus sur les lignes déjà en base. La vraie racine est hors périmètre (voir ⑦). | `ef3a1796d` |
+| S206-8 | **CORRIGÉ** | Le verrou du mois se pose sur **chaque** mois qu'une période traverse (`abschlussWacheZeitraum`) : une absence du 28.09 au 03.10 ne passe plus entière quand octobre est clos, et sa reprise non plus. | `ef3a1796d` |
+| S207-1 | **CORRIGÉ** | La garde « schon erfasst » se pose DANS la file du magasin, sur la valeur fraîche (`spiegelEintragWennFrei`) : l'instantané lu avant la boucle vieillissait pendant les attentes du verrou. La ligne repart en `uebersprungen`. | `ef3a1796d` |
+
+---
+
+## ⑥ LES DEUX REJETÉS — ET LEUR PREUVE
+
+Un refus sans motif n'existe pas. Les deux motifs sont **mesurés par banc**
+(`S154-2-S156-S157-S160-S161-ln.test.js`), pas affirmés ici.
+
+### S157-3 — `LnwTab.jsx` L361-368 — REJETÉ
+
+Le relevé dit : « un numéro SAP tapé au Kasten est perdu en silence quand le plan n'en
+a pas ». **Les deux ensembles de champs sont disjoints**, donc la perte est impossible :
+
+* ce qui peut venir du Kasten, c'est `KOPF_FELDER` moins `anr` (le code l'exclut
+  lui-même : `if (f !== "anr" && …)`) — soit `ort`, **`sapIh`**, `interneNr`, `aar`,
+  `bahnstelle`, `rahmenkostenstelle` ;
+* ce que `kopf` réécrit depuis le plan sans condition — `auftraggeber`, `baustelle`,
+  `anr`, `pnr`, **`sap`**, `shareId`.
+
+Aucun champ n'est dans les deux listes. Au Kasten, le numéro SAP s'appelle `sapIh`, et
+`sapIh` n'est **jamais** réécrit. Le banc compare les deux ensembles et échouerait si
+un champ passait de l'un à l'autre : la protection survit à un futur changement de
+`KOPF_FELDER`.
+
+### S157-4 — `LnwTab.jsx` L380 — REJETÉ
+
+Le relevé dit : « `b.von` est une chaîne ISO, donc `instanceof Date` n'est jamais vrai
+et `vor` vaut toujours `null` ». **`b.von` est une Date.** `postfachBaustellen`
+(`src/modules/dateien/logic.js:177`) la pose par `von: dayDate(week.monday, tage[0])`,
+qui rend une `Date` ou `null`. Et une chaîne y serait impossible : le tri de cette même
+fonction appelle `a.von.getTime()`, qui lèverait. Le `revDate(b.von)` du sélecteur est
+une précaution, pas un indice de type. Le banc mesure les trois faits : `von instanceof
+Date`, `vor !== null`, et la présence des deux lignes de source.
+
+---
+
+## ⑦ HORS PÉRIMÈTRE — À ROUTER PAR LA COORDINATION
+
+Rien de ceci n'a été touché. Chaque point dit ce que j'ai fait **à la place**, dans mon
+périmètre, pour que le défaut ne soit pas laissé ouvert.
+
+1. **`src/legacy/App.jsx:1975` et `:1981` (lot L01) — S095-7 / S095-8.**
+   Le rapport proposait la « forme fonctionnelle » (`setConf(prev => …)`). Elle est
+   **impossible** : `setConf` et `setMsgs` ne sont pas des setters React. Mesuré :
+   `const setConf=(v)=>{confAnwenden(v); spiegelSchreiben("state:conf",v,{…});}` et
+   `const setMsgs=(v)=>{setMsgsS(v); spiegelSchreiben("state:msgs",v);}` — ils ne
+   prennent qu'une VALEUR. **À la place** : `projiziere` est devenue `async` et **relit**
+   `CONF_KEY` avant d'écrire, dans mon périmètre. Si la forme fonctionnelle est voulue,
+   c'est L01 qui doit d'abord rendre ces deux setters capables de la recevoir.
+
+2. **`src/legacy/App.jsx:1477` et `:3017` (lot L01) — JOSAN-V2-L05.**
+   `seedeDemoSakraKanal` est désormais `async` (c'était la correction : `sGet` n'était
+   pas attendu, et le seed EFFAÇAIT le canal). Ses deux appelants l'invoquent sans
+   `await` et ignorent sa valeur : le seed fonctionne, mais un `await` là-bas rendrait
+   l'ordre de démarrage explicite. **Le même diagnostic vaut pour
+   `seedeDemoLnManagement`**, appelée aux mêmes endroits.
+
+3. **`src/legacy/App.jsx` ~`2050` (lot L01) — S206-5, racine.**
+   « bleibt beim alten Schreiber » : cet écran écrit `state:ist` en direct quand
+   `istAuftrag` rend `fehlt`, **sans** mettre à jour `quellen.ist`. Ma correction rend la
+   reprise sûre (elle ne retire que ce qu'elle reconnaît), mais la vraie cure est que ce
+   point d'écriture pose sa propre provenance. Tant qu'il ne le fait pas, une ligne
+   écrite par lui reste invisible au sidecar.
+
+4. **`src/lib/lnw*.js` (lot L03) et les erreurs de lint restantes de la base.**
+   Aucun défaut de mon lot n'a exigé d'y toucher. Les ~17 erreurs de lint restantes de
+   la base vivent hors de mes trois dossiers et appartiennent aux lots de leurs
+   fichiers.
+
+---
+
+## ⑧ TEXTES SIGNALÉS (aucune clé ajoutée à `src/i18n.js`)
+
+La consigne interdit toute clé neuve dans `src/i18n.js` (lot L02). **Aucune n'a été
+ajoutée.** Tout ce qui s'affiche réemploie un libellé existant, vérifié dans
+`src/i18n.auto.js` avant usage :
+
+* `tt("Wird gespeichert …")` (S155-2) — présent 5 fois. `tt("Bitte warten …")`, que
+  j'avais d'abord écrit, **n'existe pas** : écarté.
+* `tt("Bitte einen Zeitraum wählen")`, `tt("Bitte einen gültigen Zeitraum wählen")`
+  (S155-7, S155-8, S157-5) — existants, déjà employés par la maison.
+* `tt("Beleg nicht gefunden")` (S159-6) — existant.
+* `manuellGrund: "gutschrift"` et `"multi"` (S160-7) — identifiants **déjà** au
+  dictionnaire `MANUELL_GRUND`.
+
+**Un seul texte est neuf**, et il est signalé ici :
+
+* `"von Hand geändert"` — `zeitbefund/repository.js`, motif d'`uebersprungen`
+  (S206-5). Il rejoint ses trois frères de la même fonction : `"ohne Planzeit"`,
+  `"schon erfasst"`, `"nicht nach Plan gesetzt"`. Mesuré : ces motifs **ne passent pas
+  par `tt()`** — `Zeiterfassung.jsx:490` affiche `u.grund` brut —, donc aucune clé
+  n'est requise et aucune n'a été posée. Réemployer `"schon erfasst"` aurait été faux :
+  les heures n'ont pas été posées par « nach Plan », quelqu'un les a changées. Si L02
+  veut traduire ces quatre motifs, c'est une seule passe à faire, chez lui.
+
+---
+
+## ⑨ BANCS EXISTANTS ADAPTÉS — ET POURQUOI CE N'EST PAS UN BANC VERDI
+
+Aucun plafond, aucun seuil, aucune digue n'a été relevé. Deux bancs de la base citaient
+une **forme de source** que ma correction a changée. Dans les deux cas l'intention est
+gardée ou renforcée, et le comportement qu'ils protégeaient est prouvé ailleurs.
+
+* `src/modules/ln/__tests__/ln-akzeptanz-nur-wo-die-porte-ja-sagt.test.js` — il lisait
+  l'ancienne forme de l'import de `lnRecAkzeptiert`. L'assertion lit désormais l'import
+  tel qu'il est, et le comportement (« l'acceptation ne se lit que par la porte ») est
+  mesuré par `R1-9.test.js` et par la suite `ln` complète.
+* `src/modules/ln/__tests__/n211-le-refus-ne-se-comptait-pas.test.js` — il citait
+  `anzahl = rec.anzahlAblehnungen + 1`, que S159-2 remplace. Il assère maintenant la
+  forme **plus forte** : `const gespeichert = (await sGet(LN_KEY, {}))[key]`,
+  `const anzahl = Math.max(`, `) + 1;`, `anzahlAblehnungen: anzahl`. Il mesure donc la
+  lecture du magasin, que l'ancienne forme ne mesurait pas.
+
+Un banc de `src/lib/__tests__/wortlaut-456-3-*` lit les 1200 premiers caractères de
+`zeileEntfernt`. Mon commentaire de R2-47 l'avait fait tomber : il est passé **au-dessus**
+de la fonction, et j'ai vérifié par programme que les deux chaînes qu'il exige restent
+dans la fenêtre et que la ligne `refus` précède toujours le `await sSet(CONF2_KEY`.
+
+---
+
+## ⑩ CE QUE JE N'AI PAS PU VÉRIFIER
+
+* **Le backend `tables`.** R1-9, R1-8, S097-8, S098-1 et S161-3 ne se jouent qu'avec
+  `dualSchreiben()` vrai (`window.storage` + `localStorage["v2:write_to"] === "tables"`).
+  Les bancs le simulent (`vi.mock` sur `dualSchreiben`, table Supabase en mémoire) ; la
+  bascule réelle n'a pas été exercée — et ne pouvait pas l'être : la base de production
+  est interdite, et `npm run test:db` l'est aussi.
+* **Le rendu interactif.** Le dépôt n'a **aucune** bibliothèque de rendu interactif
+  (seul `react-dom/server` → `renderToStaticMarkup`). Les défauts de gestionnaires
+  d'événements (S095-*, S096-*, S154-*, S155-1, S155-2, S156-*, S157-5, S157-6, S206-1,
+  S206-2) sont donc mesurés par l'idiome **de la maison** — `korpus()` + ordre des
+  lignes, comme `agenten-bauD-verwerfen-und-grundfeld.test.jsx` —, et le comportement
+  réel est prouvé à la couche repository partout où il y vit.
+* **La suite complète.** La consigne l'interdit (« Ne lance pas la suite complète »).
+  J'ai lancé mes trois dossiers, les bancs du lot, et en plus les bancs extérieurs que
+  mes changements pouvaient atteindre : `src/__tests__/demo.integritaet.test.js` et
+  `src/__tests__/demo-welt-deckung.test.js` (les deux appelants de
+  `seedeDemoSakraKanal`). Tous verts.
+* **Le message à la session de coordination.** `SendMessage` est refusé depuis cette
+  session cloud (« auth: this cloud session cannot message other sessions yet »). Tout
+  ce qui devait remonter est donc dans ce fichier.
+
+---
+
+## ⑪ LES DÉFAUTS DE LA PARTIE C REROUTÉS ICI
+
+Reroutés par la coordination (son classeur préfixait `src/` aveuglément, et
+`ln/hooks.js` était devenu `src/ln/hooks.js`). Traités en premier, avant les MEDIUM et
+les LOW restants, comme demandé.
+
+| Id | Prio | État | Ce qui a été fait | Commit |
+|---|---|---|---|---|
+| JOSAN-V2-L05 | P1 | **CORRIGÉ** | `seedeDemoSakraKanal` : `sGet` rend une promesse, donc `Array.isArray(store.messages)` valait faux, la garde d'idempotence ne voyait **jamais** le flag `demo`, et `(s && s.messages) \|\| []` rendait la liste vide. Chaque appel du seed réécrivait le magasin avec ses quatre messages : **tout le fil du canal Sakra était perdu.** La fonction est `async`, `sGet` et `sSet` sont attendus. Banc : une parole postée survit au seed, et deux appels ne sèment pas deux fois. | `f6a618844` |
+| JOSAN-V2-L06 | P1 | **CORRIGÉ** | `dossierRepository.monatGeschlossen` : mois du lundi + année de la fin de semaine. Pour `29.12-04.01.26` elle demandait `2026-12` au lieu de `2025-12`, et une phase se posait dans un mois clôturé. Le lundi se trouve par `montagVonWeekTag` — la seule règle de calendrier de la maison —, la regex maison a disparu. | `f6a618844` |
+| JOSAN-V2-L11 | P2 | **CORRIGÉ** | `hooks.boxManuellZuordnen` : coche après la porte + `catch`. Déjà couvert le 16.10 par S159-1/S158-4 ; un banc le garde désormais (ordre des lignes `porte → setHakenTage`, et `return null` dans le `catch`). | `27292ce42`, `f6a618844` |
+| JOSAN-V2-L13 | P2 | **CORRIGÉ** | `dossier.rechnungAbgleich` : `Number(null)` et `Number("")` valent 0, et 0 est fini — une facture **sans** montant passait pour une facture à 0 €, et l'avertissement « Betrag unbekannt » ne sortait jamais. Un vrai zéro reste un vrai zéro. | `f6a618844` |
+
+### Les deux pièges signalés par le lot L06 — vérifiés chez moi
+
+1. **« Une façade qui perd un argument. »** Vérifié un par un. `seriellesRepository`
+   (`src/lib/storage.js:1566-1570`) relaie par `(...a)` : rien ne tombe. Les portes
+   auxquelles j'ai ajouté un paramètre prennent un **objet** nommé (`monat` dans
+   `managementRepository`), donc aucune position ne peut glisser — et `monat` **se replie
+   sur la clé** (`lnMonatVerriegeltFuer`) si un relais l'oublie : pas de mur, pas de
+   trou. Le seul argument **positionnel** ajouté est le 4ᵉ de
+   `materialisiereLegacy(…, schonMaterialisiert)` : ses **cinq** appelants
+   (`repository.js:175, 232, 732, 878`) passent tous `k in conf2`.
+2. **« Une garde qui ne peut jamais jouer. »** Mes gardes comparent à une borne réelle
+   et sont toutes exercées en vert ET en rouge par un banc : `spanne > MAX_TAGE_JE_LN`
+   (S160-2), `typeof offen !== "number"` (S160-6), `zrVon > zrBis` (S157-5),
+   `v > b` (S155-8), `String(a.betrag ?? "") === String(betrag ?? "")` (S160-8).
+   Chacune a sa mesure qui PASSE et sa mesure qui REFUSE — aucune n'est insatisfaisable.
+3. **« Un nom déjà pris est un piège muet. »** Cherché dans TOUT le dépôt, un nom à la
+   fois, pour chacun de mes exports neufs (`PHASE_VOR_ANNAHME`, `dossierAbgelehnt`,
+   `lnMonatAusKey`, `monateImZeitraum`, `REJEU_FENSTER_MS`, `lnIdFuer`, `lnIdFinden`,
+   `spiegleLnRec`, `listeAusTabellen`). **Un seul collisionnait, et il est renommé** :
+   j'avais appelé `kwSpanne` la fonction qui rend le lundi et le dimanche d'un JOUR,
+   alors que `src/lib/assistent/faktenraum.js:292` exporte déjà
+   `kwSpanne(kw, jahr)` — même mot, tout autre sens et tout autre retour. Aucun fichier
+   n'importait les deux, donc rien n'était cassé ; c'était exactement le piège muet du
+   lot L10. Elle s'appelle désormais **`kwSpanneVonTag`**, et le commentaire au-dessus
+   dit pourquoi. Les fonctions de module non exportées (`tagVonKey`,
+   `rechnungKeyVerriegelt`, `monatsPruefTage`, `abschlussWacheZeitraum`,
+   `spiegelEintragWennFrei`, `spiegelEintragWennGleich`, `dateienSchluessel`,
+   `zielSchluessel`, `neuerRuf`) ne traversent pas leur fichier : vérifié qu'aucune ne
+   masque un import du même nom dans le sien.
+
+---
+
+## ⑫ GATE SWEEP · CLOSED MONTH — LES QUATRE PORTES QUI NE SONT PLUS REGARDÉES
+
+La coordination a mesuré que la garde « aucune porte ne PERD un contrôle déjà vert »
+échoue sur quatre portes, toutes à moi. **Le verrou du mois clos est intact sur les
+quatre** ; ce qui est perdu, c'est la SURVEILLANCE — le balayage ne les juge plus
+concernées, et leur verdict passe de `gruen` à `ohne`. Voici, porte par porte, ce que
+j'ai changé et la ligne qui prouve que la garde tient.
+
+`src/diagnose/gate-sweep.json` **n'a pas été touché** : une mémoire qui s'aligne sur la
+faute ne garde plus rien.
+
+### Comment le balayage décide — mesuré, pas supposé
+
+`scripts/v10/gardes/gate-sweep.mjs:992` :
+`k["CLOSED MONTH"] = … monatWo ? gruen("", monatWo) : (geduldet ? ohne("M3") : (stoff ? rot("M1") : ohne("M2")))`.
+Le vert vient de `monatWo` — un appel qui matche `IDIOM.monat` (ligne 101 : `istGeschlossen(`,
+`monatGeschlossen(`, `monats?(Tor|Wache|Sperre)…`, `abschlussRepository.fuerMonat|list(`)
+**dans le corps RÉSOLU de la porte**. Et `korpusVon` (ligne 365) ne résout les fonctions
+d'appui du module que depuis le corps de la porte elle-même (`fassade`), **un seul saut**,
+et **six au maximum** : `scripts/v10/gardes/gate-sweep.mjs:413` —
+`if (geholt >= 6) break;`.
+
+Les quatre verdicts sont `ohne` avec le motif **M2** (« Das Tor schreibt weder Datum noch
+Monat noch Betrag ») et non `rot` **M1** : la porte n'est pas accusée de manquer son
+verrou, elle est déclarée hors sujet. Les dix autres contrôles de chacune des quatre
+restent exactement ce qu'ils étaient.
+
+Vérifié sur un arbre de travail détaché à `origin/bugs947/base` : les quatre y sont
+`gruen`, et la ligne de preuve citée est bien celle que la coordination rapporte.
+
+### ① `lnManagementRepository.ablehnen` — le verrou est DANS le corps, et il n'a pas bougé
+
+**Ce n'est pas un saut de trop : c'est le plafond de six.** La ligne du verrou est restée
+telle quelle, dans le corps de la porte, identique à la base :
+
+```
+src/modules/ln/managementRepository.js:491
+    const zuAblehnen = await lnMonatVerriegelt(String(datum || "").slice(0, 7));
+```
+
+et `lnMonatVerriegelt` est inchangée elle aussi — `managementRepository.js:205` :
+`const zu = await abschlussRepository.istGeschlossen(m);`.
+
+Ce qui a changé : **R1-8** m'a fait ajouter `lnIdFuer` (résoudre l'uuid du LN, sans quoi
+`rpcPruefen` sautait toujours `ln_pruefen`), et `ablehnen` l'appelle. Mesuré, les six
+fonctions d'appui que le balayage tire du corps de cette porte étaient, sur la base :
+`tablesAktiv`, `schonSo`, `setRec`, `logEreignis`, `rpcPruefen`, **`lnMonatVerriegelt`** —
+la sixième, donc la dernière admise. Elles sont aujourd'hui : `tablesAktiv`, `schonSo`,
+`setRec`, `logEreignis`, **`lnIdFuer`**, `rpcPruefen` — et `lnMonatVerriegelt`, septième
+par l'ordre de la source, tombe derrière `if (geholt >= 6) break`.
+
+**La garde tient** : elle est à une ligne du corps de la porte, sans aucune résolution à
+faire. Elle est en plus exercée en rouge ET en vert par
+`src/__tests__/bugs947/l09/S159-managementRepository.test.js` et par
+`src/__tests__/agenten-szenario-99-monat-geschlossen-ueberall.test.js` (banc de la base).
+
+### ② `rechnungRepository.ablehnen` — un saut de trop (S161-1)
+
+La chaîne, aujourd'hui, en trois lignes :
+
+```
+src/modules/ln/rechnungRepository.js:247   const zuAb = await rechnungKeyVerriegelt(key);
+src/modules/ln/rechnungRepository.js:115   return tag ? rechnungMonatVerriegelt(tag) : null;
+src/modules/ln/rechnungRepository.js:85    try { zu = !!(await abschlussRepository.istGeschlossen(m)); }
+```
+
+Sur la base, le corps appelait `rechnungMonatVerriegelt(…)` **directement**, donc un seul
+saut suffisait pour atteindre `istGeschlossen` : vert. S161-1 a inséré
+`rechnungKeyVerriegelt` entre les deux, parce que le mois d'une clé doit se lire par
+`montagVonWeekTag` et non par une regex maison qui prenait l'année du dimanche (`29.12-04.01.27`
+demandait « 2027-12 »). Le balayage suit un saut, pas deux.
+
+**La garde tient**, et elle est plus stricte qu'avant : un refus dans un décembre clos est
+désormais refusé, ce qu'il n'était pas. Mesurée dans les deux sens par
+`src/__tests__/bugs947/l09/S154-2-S156-S157-S160-S161-ln.test.js` (« décembre 2025 clos
+refuse le refus d'un Vorschlag de cette semaine », rouge sur le code d'avant).
+
+### ③ `zeitbefundRepository.abwesenheitEintragen` — un saut de trop (S206-8)
+
+```
+src/modules/zeitbefund/repository.js:516   await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
+src/modules/zeitbefund/repository.js:202     await abschlussWachePruefen(await abschlussKontext({ tag: t, rolle, grund, betrifftGeld }));
+src/modules/zeitbefund/repository.js:152   try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+```
+
+Sur la base, le corps appelait `abschlussKontext({ tag: v, … })` directement : un saut,
+vert. S206-8 a inséré `abschlussWacheZeitraum`, parce que ces deux portes écrivent sur une
+PÉRIODE et ne jugeaient que son premier jour — une absence du 28.09 au 03.10 entrait
+entière alors qu'octobre était clos.
+
+**La garde tient, et elle couvre strictement plus** : elle s'applique maintenant à CHAQUE
+mois traversé. Mesurée dans les deux sens par
+`src/__tests__/bugs947/l09/S205-S206-S207-zeitbefund.test.js` (« octobre clos refuse une
+absence du 28.09 au 03.10 », rouge sur le code d'avant ; et « septembre seul, ouvert,
+laisse passer la même absence », qui prouve que le refus vient bien du mois).
+
+### ④ `zeitbefundRepository.abwesenheitZuruecknehmen` — même cause, même chaîne
+
+```
+src/modules/zeitbefund/repository.js:1134  await abschlussWacheZeitraum({ von: weg.von, bis: weg.bis || weg.von, rolle, grund });
+```
+puis les mêmes lignes 202 et 152 que ci-dessus.
+
+**La garde tient** et couvre toute la période de l'Antrag reprise. Mesurée par les deux
+cas voisins du même banc (« la reprise est jugée sur toute la période, elle aussi » et
+« sans mois clos, cette même reprise passe : le refus venait du mois »).
+
+### Ce que je n'ai PAS fait, et pourquoi
+
+Je n'ai pas remis de mot dans le corps des portes pour que le balayage les voie à nouveau.
+Un appel ajouté qui ne change aucun comportement, posé pour satisfaire un motif, est
+exactement le faux vert que ce bloc existe pour attraper — et les trois fonctions d'appui
+ont chacune leur raison (une seule règle de calendrier pour S161-1, un verrou par mois
+traversé pour S206-8). Pour `ablehnen`, il n'y a même rien à déplacer : le verrou est
+déjà dans son corps, et seul un plafond de l'instrument l'empêche d'être lu.
+
+Le remède côté instrument est routé à L15 : `korpusVon` sait déjà suivre une façade d'une
+ligne jusqu'à son implémentation ; il doit apprendre à suivre une fonction d'appui de la
+même façon — et, pour `ablehnen`, à ne pas laisser un plafond de six décider qu'un verrou
+écrit noir sur blanc n'existe pas.
+
+---
+
+## ⑬ INTERDITS RESPECTÉS
+
+Aucun déploiement, aucun `wrangler`, aucun `npm run test:db`, aucun script d'écriture
+ou de remise à zéro (`scripts/db-apply*`, `production-factory-reset`, `scripts/v10/*`),
+aucune touche à la base Supabase de production. Aucun plafond ni seuil de banc relevé —
+les digues de la maison n'ont pas monté d'un centimètre. Aucune réécriture d'histoire,
+aucun `push --force`, aucune fusion dans `v2-socle`, aucune pull request.
