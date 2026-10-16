@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag } from "../../lib/dates.js";
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -300,13 +300,27 @@ export function krankOhneAU(antraege, heute = new Date()) {
   return (antraege || [])
     .filter((a) => a && a.typ === "krank" && antragInKraft(a) && !a.fileId && a.von)   // Z3
     .map((a) => {
-      const ab = new Date(tag(a.von) + "T00:00:00");
-      const tage = isNaN(ab) ? 0 : Math.max(0, Math.floor((h - ab) / 86400000));
-      const stufe = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null;
+      // 16.10.2026 · BUGS-947 S089-7 — DES JOURS DE CALENDRIER, PAS DES
+      // TRANCHES DE 24 HEURES. La soustraction de millisecondes divisée par
+      // 86 400 000 compte des tranches : la nuit de bascule de l'heure d'été
+      // dure 23 heures, et `Math.floor` RETRANCHE alors un jour entier
+      // pendant la première heure qui suit minuit. Mesure : `von` au
+      // 20.03.2026, l'instant au 03.04 à 00h30 de Berlin — 13 jours au lieu
+      // de 14, donc l'étage de relance des 14 jours (celui qui prévient la
+      // Verwaltung et le Lohn : « passé deux semaines ce n'est plus un
+      // oubli ») attendait un jour de plus. `berlinTageDiff` est LA porte de
+      // la maison pour cet écart, et elle nomme Europe/Berlin explicitement.
       const bis = tag(a.bis || a.von);
-      const ende = new Date(bis + "T00:00:00");
+      // Un jour illisible rend `null` ou `NaN` : un écart inconnu n'est pas un
+      // écart de zéro, mais une relance ne se déclenche pas sur une ignorance.
+      const tageDiff = (von, bis) => {
+        const d = berlinTageDiff(von, bis);
+        return Number.isFinite(d) ? d : 0;
+      };
+      const tage = Math.max(0, tageDiff(tag(a.von), h));
+      const stufe = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null;
       // Tant que l'arrêt court (ou finit aujourd'hui), rien n'est clos.
-      const tageNachEnde = isNaN(ende) ? 0 : Math.floor((h - ende) / 86400000);
+      const tageNachEnde = tageDiff(bis, h);
       const abgeschlossen = tageNachEnde > AU_ABSCHLUSS_TAGE;
       return { id: a.id, name: a.name, von: tag(a.von), bis, tage, stufe,
         tageNachEnde, abgeschlossen, grund: abgeschlossen ? AU_ABSCHLUSS_GRUND : null };

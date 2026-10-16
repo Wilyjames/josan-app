@@ -222,10 +222,19 @@ export default function SchichtDetail({
   // Le geste sort d'ici sous forme de `zNeu` ; rien d'autre ne quitte ce
   // fichier. Une porte qui refuse (statut sans personne, copie sans portee)
   // leve — le message est montre, pas avale.
+  //
+  // 16.10.2026 · BUGS-947 S125-8 — LE REFUS RETIENT LA SAISIE.
+  // Le refus etait montre, et le geste appelant vidait son formulaire QUAND
+  // MEME : un contact refuse, un Hinweis refuse, une Bemerkung refusee
+  // laissaient un champ vide et un message, donc tout a retaper. `aendern`
+  // rend desormais son VERDICT — vrai si la porte a tenu — et seuls les trois
+  // formulaires qui se vident le lisent (les gestes sans saisie l'ignorent,
+  // comme avant).
   const aendern = (fn) => {
-    if (lesen || typeof onAendern !== "function") return;
+    if (lesen || typeof onAendern !== "function") return false;
     setFehler("");
-    try { onAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { onAendern(fn()); return true; }
+    catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); return false; }
   };
 
   const kopieStarten = (id) => { setFehler(""); setKopie({ hinweisId: id, auswahl: [] }); };
@@ -365,10 +374,10 @@ export default function SchichtDetail({
               title={!String(neuerKontakt.name).trim() && !String(neuerKontakt.tel).trim()
                 ? tt("Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.") : ""}
               onClick={() => {
-                aendern(() => kontaktSetzen(zed, null, {
+                const ok = aendern(() => kontaktSetzen(zed, null, {
                   ...neuerKontakt, quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
-                setNeuerKontakt({ art: KONTAKT_ARTEN[0], name: "", tel: "" });
+                if (ok) setNeuerKontakt({ art: KONTAKT_ARTEN[0], name: "", tel: "" });
               }}>{tt("Hinzufügen")}</button>
           </div>
         )}
@@ -462,12 +471,12 @@ export default function SchichtDetail({
               disabled={!String(neuerHinweis.text).trim()}
               title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
-                aendern(() => hinweisSetzen(zed, {
+                const ok = aendern(() => hinweisSetzen(zed, {
                   id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
                   kritisch: neuerHinweis.kritisch, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
-                setNeuerHinweis({ text: "", kategorie: HINWEIS_KATEGORIEN[0], kritisch: false });
+                if (ok) setNeuerHinweis({ text: "", kategorie: HINWEIS_KATEGORIEN[0], kritisch: false });
               }}>{tt("Hinzufügen")}</button>
           </div>
         )}
@@ -610,11 +619,11 @@ export default function SchichtDetail({
               disabled={!String(neueBemerkung).trim()}
               title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
-                aendern(() => bemerkungHinzufuegen(zed, {
+                const ok = aendern(() => bemerkungHinzufuegen(zed, {
                   id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
-                setNeueBemerkung("");
+                if (ok) setNeueBemerkung("");
               }}>{tt("Hinzufügen")}</button>
           </div>
         )}

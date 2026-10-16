@@ -153,8 +153,18 @@ export default function NachweisPanel({
   // un champ d'erreur partage : « annuler la copie » effacait un refus qui
   // n'avait rien a voir avec elle.
   const [fehler, setFehler] = useState("");
-  // Wortlaut 262 : la ligne dont les statuts du jour sont dépliés (-1 : aucune).
-  const [statusOffen, setStatusOffen] = useState(-1);
+  // Wortlaut 262 : la ligne dont les statuts du jour sont dépliés ("" : aucune).
+  //
+  // 16.10.2026 · BUGS-947 S124-4 — UN INDICE DE LISTE N'IDENTIFIE PAS UNE
+  // LIGNE. C'était le rang `i` : si la liste du matériel change pendant que le
+  // sélecteur est ouvert (une position retirée du Baustellenkasten, le plan
+  // relu), le rang 3 désigne un AUTRE article — et `eigenerStatus`, qui est un
+  // seul état partagé, part avec lui. Le mot qu'on était en train d'écrire pour
+  // « Schienenprofil » se posait sur « Kleineisen ». La ligne se désigne
+  // désormais par la MÊME clé que son écriture (l'article pour une ligne du
+  // plan, l'indice de stockage pour une ligne saisie ici), et tout changement
+  // de la liste referme le sélecteur au lieu de le déplacer.
+  const [statusOffen, setStatusOffen] = useState("");
   // 01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
   // nous meme les statuts que nous voulons..pas seulement choisir parmis une
   // liste predefinie ». Le mot en train d etre ecrit, avant d etre pose.
@@ -168,6 +178,51 @@ export default function NachweisPanel({
   const material = planMaterial !== null
     ? nachweisMaterial(n, planMaterial)
     : (Array.isArray(n.material) ? n.material : []).map((z, i) => ({ ...z, quelle: "schicht", index: i }));
+  // S124-4 : la clé d'une ligne, et c'est EXACTEMENT celle que son écriture
+  // utilise — `planStatusSetzen` écrit par article, `materialStatusSetzen` par
+  // indice de stockage. Deux lignes du plan qui portent le même article
+  // partagent donc aussi leur sélecteur, ce qui est juste : elles partagent
+  // leur statut rangé.
+  const zeilenKey = (m) => (m && m.quelle === "plan"
+    ? "plan|" + String((m && m.artikel) || (m && m.name) || "")
+    : "schicht|" + String(m && m.index));
+  // S124-4 : la ligne ouverte se RELIT a chaque rendu contre la liste du
+  // moment. Si la cle n'y est plus (position retiree, plan relu), le selecteur
+  // est ferme — sans effet de bord, donc sans etat a remettre a zero apres
+  // coup : c'est une deduction, pas une consequence.
+  const offenKey = statusOffen && material.some((m) => zeilenKey(m) === statusOffen) ? statusOffen : "";
+
+  // 16.10.2026 · BUGS-947 S124-7 — UN ARTICLE, UN CHAMP DE MELDUNG.
+  //
+  // La Meldung de la Sakra se range PAR ARTICLE (`gemeldetSetzen`, lib/nachweis
+  // l.551-563 : `g.findIndex(x => txt(x.artikel) === a)`), comme le statut du
+  // jour (`planStatusSetzen`). Le panneau, lui, posait un champ par LIGNE du
+  // plan. Deux lignes qui portent le meme article montraient donc deux champs
+  // pour UNE seule valeur : on en remplissait un, l'autre affichait la meme
+  // quantite, et declarer separement etait impossible — l'ecran promettait une
+  // precision que le rangement n'a pas. On regroupe par article et on additionne
+  // les quantites planifiees : le champ dit alors exactement ce qu'il ecrit.
+  //
+  // Le rangement PAR LIGNE (un article deux fois au plan, declare deux fois)
+  // demanderait une cle de ligne dans `src/lib/nachweis.js`, hors de ce lot —
+  // route en coordination.
+  const meldungZeilen = (() => {
+    const aus = [];
+    const platz = new Map();
+    for (const m of material) {
+      const k = String((m && m.artikel) || (m && m.name) || "");
+      if (platz.has(k)) {
+        const z = aus[platz.get(k)];
+        // Une quantite inconnue reste inconnue : elle ne devient pas zero par
+        // addition. Deux lignes dont l'une est vide donnent la somme connue.
+        if (m.menge != null) z.menge = (z.menge == null ? 0 : z.menge) + Number(m.menge);
+        continue;
+      }
+      platz.set(k, aus.length);
+      aus.push({ ...m, menge: m.menge == null ? null : Number(m.menge) });
+    }
+    return aus;
+  })();
 
   // ------------------------------------------------------------
   //  Wortlaut 257 (30.09.2026) — LE NOM DU KUNDE NOMME SON GABARIT.
@@ -298,6 +353,7 @@ export default function NachweisPanel({
               </thead>
               <tbody>
                 {material.map((m, i) => {
+                  const zKey = zeilenKey(m);
                   const art = artikelVon(m.artikel);
                   const st = vorschauStatusAmTag(m, datum);
                   const gesetzt = (m.statusProTag && datum && m.statusProTag[datum]) || "";
@@ -352,12 +408,12 @@ export default function NachweisPanel({
                         {!lesen && datum && (
                           <button type="button" className="linkbtn nw-status-oeffnen"
                             data-anker={"nw-material-status" + i + "-oeffnen"}
-                            aria-expanded={statusOffen === i ? "true" : "false"}
-                            title={statusOffen === i ? tt("Statuswahl schließen") : tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
-                            onClick={() => setStatusOffen(statusOffen === i ? -1 : i)}>
-                            {statusOffen === i ? tt("Statuswahl schließen") : tt("Status setzen")}</button>
+                            aria-expanded={offenKey === zKey ? "true" : "false"}
+                            title={offenKey === zKey ? tt("Statuswahl schließen") : tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
+                            onClick={() => { setStatusOffen(offenKey === zKey ? "" : zKey); setEigenerStatus(""); }}>
+                            {offenKey === zKey ? tt("Statuswahl schließen") : tt("Status setzen")}</button>
                         )}
-                        {!lesen && datum && statusOffen === i && (
+                        {!lesen && datum && offenKey === zKey && (
                           <div className="chips nw-status-chips" data-anker={"nw-material-status" + i}>
                             {/* Les quatre des manuels D'ABORD, puis ceux que la maison
                                 a déjà écrits sur ce Nachweis : un statut employé une
@@ -522,7 +578,19 @@ export default function NachweisPanel({
                             onChange={(e) => {
                               if (typeof onPersonAendern !== "function" || lesen || schreibPlatz === null) return;
                               setFehler("");
-                              onPersonAendern(schreibPlatz, lnwBuchstabeSetzen(p, e.target.value));
+                              // 16.10.2026 · BUGS-947 S124-6 — LE REFUS DE L'HOTE A
+                              // SON CHAMP, ICI AUSSI. `nwAendern` et `lnwAendern`
+                              // attrapent et montrent ; ce geste-ci appelait la
+                              // porte à nu. Un refus (mois clos, droit manquant,
+                              // place inconnue) levait dans un gestionnaire
+                              // d'événement React : rien n'apparaissait dans
+                              // `fehler`, la lettre semblait prise, et seule la
+                              // console le savait.
+                              try {
+                                onPersonAendern(schreibPlatz, lnwBuchstabeSetzen(p, e.target.value));
+                              } catch (err) {
+                                setFehler(tt(err && err.message ? err.message : "Unbekannter Fehler"));
+                              }
                             }} />}
                         <span className="nw-mini">
                           {b.buchstabe
@@ -555,7 +623,7 @@ export default function NachweisPanel({
               <span className="empty-grund">{tt("Erst das Material im Baustellenkasten planen, dann die Meldung des Tages.")}</span>
             </div>
           )
-          : material.map((m, i) => {
+          : meldungZeilen.map((m, i) => {
             const art = artikelVon(m.artikel);
             const kuerzel = art ? art.kuerzel : (m.name || m.artikel || "");
             const g = (l.gemeldet || []).find((x) => x.artikel === m.artikel);

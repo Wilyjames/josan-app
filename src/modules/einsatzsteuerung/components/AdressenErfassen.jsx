@@ -30,11 +30,22 @@ function zeilenLesen(text) {
   for (const zeile of String(text || "").split(/\r?\n/)) {
     const t = zeile.trim();
     if (!t) continue;
-    const m = t.split(/\t|;/);
-    if (m.length < 2) continue;
-    const name = m[0].trim();
-    const adr = m.slice(1).join(",").trim();
-    if (name && adr) out[name.toLowerCase()] = adr;
+    // 16.10.2026 · BUGS-947 S121-2 — ON NE COUPE QU'AU PREMIER SEPARATEUR.
+    // `split(/\t|;/)` puis `join(",")` recomposait l'adresse : un point-virgule
+    // À L'INTERIEUR de l'adresse (« Musterweg 1; Hinterhof », une forme que
+    // les tableurs produisent) ressortait en virgule, et c'est l'adresse
+    // enregistrée qui changeait de texte. Le nom est avant le premier
+    // séparateur, l'adresse est TOUT le reste, telle quelle.
+    const i = t.search(/\t|;/);
+    if (i < 0) continue;
+    const name = t.slice(0, i).trim();
+    const adr = t.slice(i + 1).trim();
+    if (!name || !adr) continue;
+    const k = name.toLowerCase();
+    // S121-4 : le même nom collé deux fois avec deux adresses n'est pas une
+    // correction, c'est une question. On garde la première ET on compte.
+    if (out[k]) { out[k] = { ...out[k], mehrfach: true }; continue; }
+    out[k] = { adr, mehrfach: false };
   }
   return out;
 }
@@ -57,13 +68,24 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
     if (!Object.keys(paare).length) { setNichtErkannt([]); return; }
     const neu = { ...maWerte };
     const unbekannt = [];
-    for (const [nameKlein, adr] of Object.entries(paare)) {
-      const m = ohneMa.find((x) => String(x.name || "").toLowerCase() === nameKlein);
+    for (const [nameKlein, eintrag] of Object.entries(paare)) {
+      // 16.10.2026 · BUGS-947 S121-4 — UN NOM QUI DESIGNE DEUX PERSONNES NE
+      // DESIGNE PERSONNE. `find()` donnait l'adresse collée à la PREMIERE
+      // personne de ce nom, en silence : deux homonymes sans adresse, et
+      // l'une recevait le domicile de l'autre — une adresse privée posée sur
+      // la mauvaise fiche, d'où partent ensuite les distances et les
+      // kilomètres payés. Et le même nom collé deux fois ne gardait que la
+      // DERNIÈRE ligne, sans le dire.
+      const treffer = ohneMa.filter((x) => String(x.name || "").toLowerCase() === nameKlein);
       // CE QUI N'A PAS ÉTÉ RECONNU SE DIT. Un collage qui « marche » à moitié
       // et se tait sur le reste est le pire des deux : on croit avoir fini.
-      // Un nom absent d'ici est soit mal orthographié, soit déjà renseigné —
-      // deux causes différentes, et l'utilisateur seul peut trancher.
-      if (m) neu[m.id] = adr; else unbekannt.push(Object.keys(paare).length ? nameKlein : "");
+      // Un nom absent d'ici est soit mal orthographié, soit déjà renseigné,
+      // soit — depuis S121-4 — porté par plusieurs personnes ou collé deux
+      // fois : quatre causes, et l'utilisateur seul peut trancher. Les champs
+      // restent éditables à côté : rien n'est perdu, seulement rien n'est
+      // deviné.
+      if (treffer.length === 1 && !eintrag.mehrfach) neu[treffer[0].id] = eintrag.adr;
+      else unbekannt.push(nameKlein);
     }
     setMaWerte(neu);
     setNichtErkannt(unbekannt.filter(Boolean));

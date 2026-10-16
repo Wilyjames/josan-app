@@ -559,10 +559,19 @@ export const sperrPraedikat = (kontext) => (ma, schicht) => darfEingeplantWerden
  *  refus se juge à ce qu'il apprend à l'Einsatzleiter : « Urlaub genehmigt »
  *  seul l'oblige à aller chercher les dates ailleurs. */
 export const sperrText = (gruende, tt = (x) => x, datumLabel = null) => {
+  // 16.10.2026 · BUGS-947 S128-7 et S128-8 (meme ligne, meme cause) — UNE
+  // DATE SEULE PASSEE A `new Date` EST MINUIT UTC. `datumLabel` formate
+  // ensuite dans le fuseau de l'appareil : a l'ouest de Greenwich, le conge
+  // du 20 s'affichait « 19 » et le motif de refus nommait le mauvais jour.
+  // Midi tient le jour civil sous n'importe quel decalage ; une vraie
+  // horodate (qui porte son fuseau) garde son instant.
+  const alsTag = (x) => (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.trim())
+    ? new Date(`${x.trim()}T12:00:00`)
+    : new Date(x));
   const zeit = (von, bis) => {
     if (!datumLabel || !von) return "";
-    const a = datumLabel(new Date(von));
-    const b = datumLabel(new Date(bis || von));
+    const a = datumLabel(alsTag(von));
+    const b = datumLabel(alsTag(bis || von));
     return ` · ${a}${b && b !== a ? ` – ${b}` : ""}`;
   };
   return (gruende || []).map((g) => {
@@ -1116,7 +1125,17 @@ export function wochenBefund(kontext, week) {
 // modules) : ce fichier reste pur et sans surprise à l'import.
 function dayDateVon(monday, tag) {
   if (!monday) return null;
-  const m = monday instanceof Date ? new Date(monday) : new Date(monday);
+  // 16.10.2026 · BUGS-947 S126-2 — « 2026-08-17 » N'EST PAS MINUIT ICI.
+  // `new Date("2026-08-17")` vaut minuit UTC, tandis que `setDate/getDate`
+  // travaillent en heure LOCALE : dans un fuseau derriere UTC, le lundi lu
+  // etait deja le dimanche, et tous les jours de la semaine glissaient d'un
+  // cran. Meme porte que `isoVon` l.318-325, qui refuse deja de passer une
+  // chaine ISO a `new Date`. Une date deja ecrite en ISO se construit depuis
+  // ses morceaux, donc sans fuseau du tout.
+  const iso = typeof monday === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(monday) : null;
+  const m = iso
+    ? new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]))
+    : (monday instanceof Date ? new Date(monday) : new Date(monday));
   if (Number.isNaN(m.getTime())) return null;
   m.setDate(m.getDate() + tag);
   return m;
@@ -1335,7 +1354,13 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // un FAIT le concernant, et le seul de cette liste qu'il pilote lui-meme.
   const vTage = (k.verfuegbarkeit || {})[ma.id] || {};
   const verfuegbarTage = Object.entries(vTage)
-    .filter(([tag, v]) => tag >= iso && (v === "plus" || v === "nein"))
+    // 16.10.2026 · BUGS-947 S126-4 — SANS AUJOURD'HUI, AUCUN JOUR N'EST « A
+    // VENIR ». `isoVon` rend "" pour un `heute` illisible (l.318-325), et
+    // `tag >= ""` est VRAI pour toute chaine : la liste des jours declares
+    // partait alors depuis le debut des temps, et l'homme voyait ses conges de
+    // mars comme des jours a venir. Sans repere, on ne dit rien — la meme
+    // doctrine que partout ici.
+    .filter(([tag, v]) => !!iso && tag >= iso && (v === "plus" || v === "nein"))
     .map(([tag, v]) => ({ tag, wunsch: v === "plus" }))
     .sort((a, b) => (a.tag < b.tag ? -1 : 1));
 
@@ -3365,7 +3390,14 @@ export const AKTION_ART = {
 export function aktion({ art, bi, pi, tag, wert = "", vorher = "" } = {}) {
   const a = clean(art);
   if (!Object.values(AKTION_ART).includes(a)) return null;
-  const n = (x) => (Number.isInteger(+x) && +x >= 0 ? +x : null);
+  // 16.10.2026 · BUGS-947 S129-7 — `+null` VAUT 0, `+""` VAUT 0, `+true` VAUT
+  // 1. Une action sans `bi`, avec une cellule vide ou un drapeau a la place
+  // d'un rang passait donc la porte et visait la cellule 0/0 — ou 0/0/1 — bien
+  // reelle : on retirait quelqu'un d'une case que personne n'avait nommee.
+  // Seul un entier, ou la chaine de chiffres qui en est l'ecriture, nomme une
+  // cellule.
+  const n = (x) => ((typeof x === "number" || (typeof x === "string" && /^\d+$/.test(x.trim())))
+    && Number.isInteger(+x) && +x >= 0 ? +x : null);
   const [b, p, t] = [n(bi), n(pi), n(tag)];
   if (b == null || p == null || t == null) return null;
   return { art: a, bi: b, pi: p, tag: t,
@@ -4357,7 +4389,12 @@ export function baremAnzeige(historie = [], heute = "", tt = (x) => x) {
     seit,
     wer,
     // « Günstig · seit 10.08.2026 · Geschäftsführung »
-    text: [label, seit ? `${tt("seit")} ${seit}` : "", wer].filter(Boolean).join(" · "),
+    // 16.10.2026 · BUGS-947 S127-6 — LE COMMENTAIRE PROMETTAIT « 10.08.2026 »,
+    // LE TEXTE ECRIVAIT « 2026-08-10 ». `seit` reste ISO dans le champ, parce
+    // que c'est une donnee et qu'elle se trie ; seul le TEXTE, qui se lit, se
+    // met a l'allemand.
+    text: [label, seit ? `${tt("seit")} ${seit.split("-").reverse().join(".")}` : "", wer]
+      .filter(Boolean).join(" · "),
   };
 }
 
@@ -4647,10 +4684,17 @@ export function systematischeFehler(zeilen = [], {
     g.proben.push(a.prozent);
   }
 
+  // 16.10.2026 · BUGS-947 S130-1 — LE CONSTAT PORTE SON AXE.
+  // Aucun des objets rendus ne portait `achse` : `systematikText` lit
+  // `ACHSE_LABEL[b.achse]` et retombait donc TOUJOURS sur « Stunden ». Un
+  // biais de KILOMETRES ou de COUTS s'annonçait « Frankfurt : temps
+  // sous-estimé de 12 % » — le bon chiffre sous le mauvais nom, et c'est le
+  // pire des deux mondes : la phrase a l'air juste. L'axe est l'une des
+  // entrées de cette fonction ; il ressort avec chaque constat.
   return [...gruppen.values()].map((g) => {
     const n = g.proben.length;
     if (n < minProben) {
-      return { ...g, n, systematisch: false, medianProzent: null, richtung: "",
+      return { ...g, achse, n, systematisch: false, medianProzent: null, richtung: "",
         einigkeit: null, grund: "zu_wenige_proben" };
     }
     const hoch = g.proben.filter((p) => p > 0).length;
@@ -4659,14 +4703,14 @@ export function systematischeFehler(zeilen = [], {
     const med = median(g.proben);
     const richtung = med > 0 ? "unterschaetzt" : (med < 0 ? "ueberschaetzt" : "");
     if (anteil < einigkeit) {
-      return { ...g, n, systematisch: false, medianProzent: med, richtung: "",
+      return { ...g, achse, n, systematisch: false, medianProzent: med, richtung: "",
         einigkeit: Math.round(anteil * 100) / 100, grund: "kein_gemeinsamer_sinn" };
     }
     if (Math.abs(med) < schwelle) {
-      return { ...g, n, systematisch: false, medianProzent: med, richtung,
+      return { ...g, achse, n, systematisch: false, medianProzent: med, richtung,
         einigkeit: Math.round(anteil * 100) / 100, grund: "unter_schwelle" };
     }
-    return { ...g, n, systematisch: true, medianProzent: med, richtung,
+    return { ...g, achse, n, systematisch: true, medianProzent: med, richtung,
       einigkeit: Math.round(anteil * 100) / 100, grund: "" };
   });
 }

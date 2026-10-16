@@ -161,11 +161,19 @@ const _faelle = {
     const neue = r.fall.antwort[r.fall.antwort.length - 1];
     const bisher = (alle[r.fall.schluessel] && Array.isArray(alle[r.fall.schluessel].antwort))
       ? alle[r.fall.schluessel].antwort : [];
-    const zuletzt = bisher.length ? bisher[bisher.length - 1] : null;
-    if (zuletzt && zuletzt.wer === neue.wer && zuletzt.text === neue.text
-      && zuletzt.am === neue.am && (zuletzt.bereich || "") === (neue.bereich || ""))
+    // 16.10.2026 · BUGS-947 S130-4 (suite) — LE GARDE DU DOUBLON REGARDE TOUT
+    // LE FIL, PAS SEULEMENT SA DERNIERE LIGNE. Tant que le fil de l'appelant
+    // REMPLACAIT le fil range, un rejeu ne pouvait rien doubler : il ecrasait.
+    // Maintenant que la ligne neuve S'AJOUTE au fil relu (plus bas), un rejeu
+    // arrive APRES la reponse d'un autre service ne tombe plus en derniere
+    // position — et le doublon que ce garde existe pour refuser passerait.
+    // L'identite d'une reponse est la meme qu'au 23.09 : la main, le texte, le
+    // jour et le domaine.
+    const gleich = (x) => x && x.wer === neue.wer && x.text === neue.text
+      && x.am === neue.am && (x.bereich || "") === (neue.bereich || "");
+    if (bisher.findIndex(gleich) >= 0)
       return { ...r, fall: { ...r.fall, antwort: bisher }, schon: true };
-    // 16.10.2026 · BUGS-947 S130-1 — LE FIL S'ECRIT SUR CE QUI EST RANGE,
+    // 16.10.2026 · BUGS-947 S130-4 — LE FIL S'ECRIT SUR CE QUI EST RANGE,
     // PAS SUR CE QUE L'ECRAN TENAIT. `r.fall.antwort` est construit par
     // `fallBeantworten` A PARTIR DU `fall` QUE L'APPELANT A PASSE : un objet
     // rendu a l'ecran, qui peut dater de plusieurs minutes. La relecture

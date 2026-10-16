@@ -150,7 +150,17 @@ const invalidate = () => {
  *  ouvert, ou date inconnue (on ne bloque pas sur ce qu'on ne sait pas —
  *  l'absence de donnée n'est pas une preuve de faute). */
 export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } = {}) {
-  const tag = String(schichtDatum || "").slice(0, 10);
+  // 16.10.2026 · BUGS-947 S120-1 — LE MEME LECTEUR DE JOUR QUE SES VOISINS.
+  // Cette porte coupait aux dix premiers caractères, alors que `tagIso`, dix
+  // lignes plus haut dans CE fichier, existe justement pour les deux formes
+  // qui arrivent ici : une chaîne « 2026-08-03 » et un objet Date. Sur une
+  // Date, `String(d).slice(0,10)` rend « Mon Aug 0 » : le mois ne se lit plus,
+  // la fonction rend `null`, et la garde du mois clos est SAUTEE — un fait
+  // d'un mois payé se corrigerait sans motif, sans contrôle de profil et sans
+  // ligne de Verlauf. Les appelants d'aujourd'hui passent tous une chaîne ISO
+  // (le board, et `PraesenzKontrolle` via `isoDay`), donc le trou n'est pas
+  // ouvert ; il n'attendait qu'un appelant de plus.
+  const tag = tagIso(schichtDatum);
   const monat = tag.slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
   let geschlossen;

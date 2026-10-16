@@ -38,6 +38,17 @@ export default function PlanPraesenz({ eintraege, kasten, max = 3 }) {
   if (!hier.length) return null;
   const zeigen = hier.slice(0, max);
   const rest = hier.length - zeigen.length;
+  // 16.10.2026 · BUGS-947 S125-4 — SANS FILTRE, LA PASTILLE NE DIT PLUS
+  // « DIESEN KASTEN ». `kasten` absent veut dire « toute la semaine » (l.30-32)
+  // : la bulle affirmait alors « bearbeitet diesen Kasten » a cote d'une liste
+  // qui vient de TOUS les Kasten, donc d'un Kasten que le lecteur ne voit pas.
+  // Quand on ne filtre pas, on NOMME le Kasten de l'entree ; s'il manque aussi,
+  // on dit seulement ce qu'on sait : quelqu'un planifie.
+  const wo = (e) => {
+    if (kasten) return tt("bearbeitet diesen Kasten");
+    const k = String((e && e.kasten) || "").trim();
+    return k ? tt("plant gerade") + " " + k : tt("plant gerade");
+  };
   return (
     <span className="pp-wrap" data-anker="plan-praesenz"
       aria-label={tt("Wer plant gerade")}>
@@ -47,8 +58,10 @@ export default function PlanPraesenz({ eintraege, kasten, max = 3 }) {
         return (
           <span key={e.sitzung || i} className="wchip blue pp-chip" data-anker={`plan-praesenz-${i}`}
             title={name
-              ? `${name} ${tt("bearbeitet diesen Kasten")}${seit ? " · " + tt("seit") + " " + seit : ""}`
-              : tt("Eine andere Sitzung bearbeitet diesen Kasten")}>
+              ? `${name} ${wo(e)}${seit ? " · " + tt("seit") + " " + seit : ""}`
+              : (kasten
+                ? tt("Eine andere Sitzung bearbeitet diesen Kasten")
+                : `${tt("Andere Sitzung")} ${wo(e)}`)}>
             <span aria-hidden="true" className="pp-punkt" />
             <span className="pp-name">{name || tt("Andere Sitzung")}</span>
           </span>
@@ -56,7 +69,9 @@ export default function PlanPraesenz({ eintraege, kasten, max = 3 }) {
       })}
       {rest > 0 ? (
         <span className="wchip slate pp-chip" data-anker="plan-praesenz-mehr"
-          title={tt("Weitere Sitzungen bearbeiten diesen Kasten")}>+{rest}</span>
+          title={kasten
+            ? tt("Weitere Sitzungen bearbeiten diesen Kasten")
+            : tt("Weitere Sitzungen planen gerade")}>+{rest}</span>
       ) : null}
     </span>
   );
