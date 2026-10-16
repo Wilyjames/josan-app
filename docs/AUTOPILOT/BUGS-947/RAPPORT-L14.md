@@ -207,7 +207,7 @@ Ce qui restait ouvert est la **fenetre entre la photo et le vidage** : si le pla
 | `92626130a` | Les comptes de l'audit tombent juste, le journal de diagnostic previent ses lecteurs, et la demo ne lit plus celui du reel (les 22 LOW restants) |
 | `4607b4ea8` | Le rapport du lot, et des bancs qui ne dependent plus du fuseau de la machine |
 | `c9f82f852` | L'assistant de planification ne propose plus un homme que le Nachweis a fait reculer, ne mesure plus sur une date illisible, et ne confond plus un jour au repos avec une saisie incomplete (S077-5, S077-6, S077-7 — `src/lib/planung/**`, ajoute a mon perimetre par la coordination) |
-| *(ce commit)* | Les quatre bancs de regression qui manquaient encore a un C-SUR et a trois MEDIUM (R15, S066-8, S093-3, S139-2), et le second constat neuf sur la chaine |
+| `8f595a656` | Les quatre bancs de regression qui manquaient encore a un C-SUR et a trois MEDIUM (R15, S066-8, S093-3, S139-2), et le second constat neuf sur la chaine |
 
 ## Interdits respectes
 
