@@ -706,7 +706,7 @@ une ligne d'intervalle.
 **L'EFFET EST TRIPLE**, et le troisieme je l'avais d'abord nie a tort — voir la
 correction nommee juste apres :
 
-| effet | avant (type omis) | apres (`"err"`) |
+| effet | avant (type non nomme → `"ok"` par defaut) | apres (`"err"`) |
 | --- | --- | --- |
 | duree a l'ecran (`TOAST_MS`) | **2 600 ms** (`ok`) | **9 000 ms** (`err`) |
 | couleur de fond (`src/styles.js:173`) | fond neutre `rgba(19,26,38,.92)` | **rouge `C.red` #A2332F** |
@@ -714,6 +714,14 @@ correction nommee juste apres :
 
 Un export echoue disparaissait donc en 2,6 s **et dans la couleur d'une
 confirmation** — les deux a la fois.
+
+**PRECISION DU MECANISME (L01) : un appel sans type n'entre pas « sans type ».**
+`toast` est declare `useCallback((msg, type = "ok") => …)` : la valeur par
+defaut est posee **des l'entree**, donc la classe est toujours `"toast ok"` et
+jamais `"toast undefined"`. **Et `.toast.ok` n'a AUCUNE regle** dans le gabarit
+(`grep -c 'toast\.ok' src/styles.js` = 0) : « ok » n'est pas un style, c'est
+l'absence de style, d'ou le fond nu de la l.1307 dans la table ci-dessus. Le
+refus n'etait donc pas muet sur son type — **il affirmait le type du succes.**
 
 **CORRECTION DE MA PROPRE MESURE, ET C'EST LA PLUS INSTRUCTIVE DE MON LOT.**
 J'avais ecrit ici, et porte a la coordination, que **la couleur n'existait pas,

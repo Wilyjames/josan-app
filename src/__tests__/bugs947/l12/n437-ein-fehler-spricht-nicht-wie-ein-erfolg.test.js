@@ -12,7 +12,8 @@
 //      rester 9 s ;
 //    · la COULEUR — `src/styles.js:173` porte
 //      `.toast.warn{background:C.amber}.toast.err{background:C.red}`, donc un
-//      echec sans type restait au fond neutre au lieu du rouge C.red #A2332F ;
+//      echec qui n a pas nomme son type entrait avec `type="ok"` et restait
+//      au fond nu (`.toast.ok` n a aucune regle) au lieu du rouge C.red #A2332F ;
 //    · le TYPE LISIBLE — `data-typ` et `className` passent de « ok » a
 //      « err », ce qu'un banc peut lire.
 //
