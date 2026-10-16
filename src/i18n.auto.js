@@ -13660,6 +13660,10 @@ export default {
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "La recette n'a jamais pu poser la question (BLOCKED) : la précondition manquait. Ce n'est pas une réponse fausse de l'application, et cela ne compte pas dans le jouable.",
     "(der Beweis nennt es nicht)": "(la preuve ne le dit pas)",
     "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Mot de passe enregistré. La déconnexion sur les autres appareils n’a pas pu être confirmée : une session ouverte avec l’ancien mot de passe peut y subsister.",
+    "Eine Fremdfirma passt nicht zu einer Josan-Maßnahme": "Une entreprise extérieure ne convient pas à une mesure Josan",
+    "Kein Bedarf für diesen Zeitraum gefunden.": "Aucun besoin trouvé sur cette période.",
+    "plant gerade": "planifie en ce moment",
+    "Weitere Sitzungen planen gerade": "D'autres sessions planifient en ce moment",
   },
   "en": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Switching request documents (form, switching order, confirmation number)",
@@ -27300,6 +27304,10 @@ export default {
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "The recipe could never ask the question (BLOCKED): the precondition was missing. This is not a wrong answer from the application, and it does not count towards what is playable.",
     "(der Beweis nennt es nicht)": "(the evidence does not say)",
     "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Password set. Signing out on other devices could not be confirmed: a session opened with the old password may still be open there.",
+    "Eine Fremdfirma passt nicht zu einer Josan-Maßnahme": "An external company does not fit a Josan measure",
+    "Kein Bedarf für diesen Zeitraum gefunden.": "No demand found for this period.",
+    "plant gerade": "is planning right now",
+    "Weitere Sitzungen planen gerade": "More sessions are planning right now",
   },
   "tr": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Kesme talebi belgeleri (form, anahtarlama emri, geri bildirim numarası)",
@@ -40940,6 +40948,10 @@ export default {
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Tarif soruyu hiç soramadı (BLOCKED): ön koşul yoktu. Bu, uygulamanın yanlış bir yanıtı değildir ve oynanabilir sayıya girmez.",
     "(der Beweis nennt es nicht)": "(kanıt bunu söylemiyor)",
     "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Şifre kaydedildi. Diğer cihazlarda oturum kapatma doğrulanamadı: eski şifreyle açılmış bir oturum orada hâlâ açık olabilir.",
+    "Eine Fremdfirma passt nicht zu einer Josan-Maßnahme": "Yabancı bir firma bir Josan önlemine uymaz",
+    "Kein Bedarf für diesen Zeitraum gefunden.": "Bu dönem için ihtiyaç bulunamadı.",
+    "plant gerade": "şu anda planlıyor",
+    "Weitere Sitzungen planen gerade": "Başka oturumlar da şu anda planlıyor",
   },
   "pl": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Dokumenty wniosku o wyłączenie (formularz, polecenie łączeniowe, numer potwierdzenia)",
@@ -54586,6 +54598,10 @@ export default {
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Przepis nigdy nie mógł zadać pytania (BLOCKED): brakowało warunku wstępnego. To nie jest błędna odpowiedź aplikacji i nie liczy się do grywalnego.",
     "(der Beweis nennt es nicht)": "(dowód tego nie podaje)",
     "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Hasło zostało ustawione. Nie udało się potwierdzić wylogowania na innych urządzeniach: sesja otwarta starym hasłem może tam nadal działać.",
+    "Eine Fremdfirma passt nicht zu einer Josan-Maßnahme": "Firma zewnętrzna nie pasuje do działania Josan",
+    "Kein Bedarf für diesen Zeitraum gefunden.": "Nie znaleziono potrzeby w tym okresie.",
+    "plant gerade": "teraz planuje",
+    "Weitere Sitzungen planen gerade": "Kolejne sesje teraz planują",
   },
   "ro": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Documentele cererii de scoatere de sub tensiune (formular, ordin de comutare, număr de confirmare)",
@@ -68227,5 +68243,9 @@ export default {
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Rețeta nu a putut pune niciodată întrebarea (BLOCKED): precondiția lipsea. Aceasta nu este un răspuns greșit al aplicației și nu intră în numărul jucabil.",
     "(der Beweis nennt es nicht)": "(dovada nu o spune)",
     "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Parola a fost setată. Deconectarea pe alte dispozitive nu a putut fi confirmată: o sesiune deschisă cu parola veche poate fi încă activă acolo.",
+    "Eine Fremdfirma passt nicht zu einer Josan-Maßnahme": "O firmă externă nu se potrivește cu o măsură Josan",
+    "Kein Bedarf für diesen Zeitraum gefunden.": "Niciun necesar găsit în această perioadă.",
+    "plant gerade": "planifică acum",
+    "Weitere Sitzungen planen gerade": "Alte sesiuni planifică acum",
   }
 };
