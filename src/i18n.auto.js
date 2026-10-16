@@ -13703,6 +13703,7 @@ export default {
     "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Il y a déjà trop d'ordres permanents en cours. Termines-en un, et le nouveau passera.",
     "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "La signature est enregistrée, mais le chemin de retour a échoué.",
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Téléchargé : rien ne prouve une remise",
+    "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Rentabilité par chantier · Répartition des coûts (suggestions) · Modèle de coûts · Analyse du déficit",
   },
   "en": {
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Assignment without a date: it is not known whether it already existed at the reference date",
@@ -27386,6 +27387,7 @@ export default {
     "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "There are already too many standing orders running. End one, then the new one will go through.",
     "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "The signature is saved, but the return path failed.",
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Downloaded: no delivery is proven by this",
+    "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Profitability per construction site · Cost allocation (suggestions) · Cost model · Deficit analysis",
   },
   "tr": {
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Tarihsiz atama: referans tarihinde zaten mevcut olup olmadığı bilinmiyor",
@@ -41069,6 +41071,7 @@ export default {
     "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Zaten çalışan çok fazla kalıcı talimat var. Birini bitir, sonra yenisi geçer.",
     "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "İmza kaydedildi, ancak geri dönüş başarısız oldu.",
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "İndirildi: bu bir teslimi kanıtlamaz",
+    "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "İnşaat sahası başına karlılık · Maliyet tahsisi (öneriler) · Maliyet modeli · Açık analizi",
   },
   "pl": {
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Przypisanie bez daty: nie wiadomo, czy istniało już w dniu odniesienia",
@@ -54758,6 +54761,7 @@ export default {
     "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Jest już za dużo działających zleceń stałych. Zakończ jedno, wtedy nowe przejdzie.",
     "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "Podpis jest zapisany, ale droga powrotna nie powiodła się.",
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Pobrane: to nie dowodzi dostarczenia",
+    "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Rentowność na plac budowy · Alokacja kosztów (sugestie) · Model kosztów · Analiza deficytu",
   },
   "ro": {
     "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt": "Atribuire fără dată: nu se știe dacă exista deja la data de referință",
@@ -68442,5 +68446,6 @@ export default {
     "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Există deja prea multe comenzi permanente în desfășurare. Încheie una, apoi trece cea nouă.",
     "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "Semnătura este salvată, dar calea de retur a eșuat.",
     "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Descărcat: aceasta nu dovedește o livrare",
+    "Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse": "Rentabilitatea pe șantier · Alocarea costurilor (sugestii) · Modelul costurilor · Analiza deficitului",
   }
 };
