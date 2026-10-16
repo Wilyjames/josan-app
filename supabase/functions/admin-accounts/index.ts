@@ -24,6 +24,36 @@ const CORS = {
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
+// ============================================================
+//  BUGS-947 · S207-3 — `listUsers` NE REND QUE SA PREMIERE PAGE.
+//
+//  Les deux lectures de comptes Auth demandaient { page: 1, perPage: 200 } et
+//  prenaient le resultat pour la maison entiere. Au 201e compte, deux
+//  mensonges silencieux : `list` perdait le statut invite/actif de tous les
+//  comptes suivants (ils paraissaient invites pour toujours, et l'ecran
+//  proposait « Einladen » a quelqu'un qui a deja son acces), et `reinvite`
+//  repondait « Kein Konto zu dieser E-Mail » a un compte qui existe.
+//
+//  On tourne donc les pages jusqu'a ce qu'une page rende moins que `perPage`.
+//  La borne de 50 pages (10 000 comptes) n'est pas un seuil de mesure : c'est
+//  un garde-fou contre une boucle infinie si l'API se mettait a rendre
+//  toujours une page pleine. Elle est tres au-dessus de la maison.
+// ============================================================
+const AUTH_SEITE = 200;
+const AUTH_MAX_SEITEN = 50;
+
+async function alleAuthKonten(admin: { auth: { admin: { listUsers: (o: { page: number; perPage: number }) => Promise<{ data?: { users?: unknown[] } | null; error?: { message: string } | null }> } } }) {
+  const aus: Array<Record<string, unknown>> = [];
+  for (let page = 1; page <= AUTH_MAX_SEITEN; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: AUTH_SEITE });
+    if (error) throw new Error(error.message);
+    const seite = (data?.users || []) as Array<Record<string, unknown>>;
+    aus.push(...seite);
+    if (seite.length < AUTH_SEITE) break;
+  }
+  return aus;
+}
+
 const normalizeEmail = (value: unknown) => String(value || "").trim().normalize("NFKC").toLowerCase();
 const isValidEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -122,15 +152,18 @@ Deno.serve(async (req) => {
       if (error) return json({ error: error.message }, 400);
       // Statut de confirmation (invité / actif) — résilient si listUsers échoue
       let byId = new Map();
+      let authUnvollstaendig = false;
       try {
-        const { data: users } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-        byId = new Map((users?.users || []).map((x) => [x.id, x]));
-      } catch (_) { /* on renvoie quand même les comptes */ }
+        byId = new Map((await alleAuthKonten(admin)).map((x) => [x.id, x]));
+      } catch (_) { authUnvollstaendig = true; /* on renvoie quand même les comptes */ }
       const rows = (data || []).map((p) => {
         const au = byId.get(p.id);
         return { ...p, confirmed: !!au?.email_confirmed_at, last_sign_in_at: au?.last_sign_in_at || null };
       });
-      return json({ profiles: rows });
+      // S207-3 : si la lecture Auth a echoue, `confirmed: false` est une
+      // SUPPOSITION, pas un fait. L'ecran doit pouvoir le savoir plutot que
+      // d'afficher « invite » a des comptes actifs.
+      return json(authUnvollstaendig ? { profiles: rows, statusUnbekannt: true } : { profiles: rows });
     }
 
     // --- INVITATION ---
@@ -248,8 +281,14 @@ Deno.serve(async (req) => {
       const email = normalizeEmail(body.email);
       const { redirectTo } = body;
       if (!email) return json({ error: "email erforderlich" }, 400);
-      const { data: liste } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-      const vorhanden = (liste?.users || []).find((x) => normalizeEmail(x.email) === email);
+      // S207-3 : toutes les pages, pas la premiere. Un « kein_konto » rendu
+      // parce qu'on n'a pas tourne la page est un refus a un compte qui
+      // existe — et l'ecran invite alors une adresse deja inscrite, ce que
+      // Auth refuse a son tour.
+      let liste: Array<Record<string, unknown>>;
+      try { liste = await alleAuthKonten(admin); }
+      catch (e) { return json({ error: String((e as Error)?.message || e), grund: "auth_unlesbar" }, 502); }
+      const vorhanden = liste.find((x) => normalizeEmail(x.email) === email);
       if (!vorhanden) return json({ error: "Kein Konto zu dieser E-Mail — bitte normal einladen.", grund: "kein_konto" }, 404);
       if (vorhanden.email_confirmed_at)
         return json({ error: "Dieses Konto ist bereits aktiv — eine Einladung erneut zu senden ändert nichts.", grund: "schon_aktiv" }, 409);
@@ -340,8 +379,21 @@ Deno.serve(async (req) => {
     if (action === "delete") {
       const { userId } = body;
       if (!userId) return json({ error: "userId erforderlich" }, 400);
-      await admin.from("profiles").delete().eq("id", userId);
-      await admin.auth.admin.deleteUser(userId);
+      // BUGS-947 · S207-4 — LES DEUX ERREURS ETAIENT JETEES, ET LA REPONSE
+      // DISAIT « ok ». Un compte dont la suppression echoue (une contrainte
+      // sur `profiles`, un id inconnu d'Auth) etait rapporte comme supprime :
+      // l'ecran retirait la ligne, et l'acces restait ouvert. C'est le pire
+      // sens possible pour un geste de securite.
+      //
+      // L'ORDRE EST GARDE : `profiles` d'abord, Auth ensuite. Si Auth echoue
+      // apres que le profil est parti, on le DIT au lieu de se taire — le
+      // compte n'a plus de profil, donc plus de role ni de vue, mais il peut
+      // encore s'authentifier, et c'est precisement ce qu'il faut savoir.
+      const { error: profilFehler } = await admin.from("profiles").delete().eq("id", userId);
+      if (profilFehler) return json({ error: profilFehler.message }, 400);
+      const { error: authFehler } = await admin.auth.admin.deleteUser(userId);
+      if (authFehler)
+        return json({ error: authFehler.message, grund: "auth_rest", profilEntfernt: true }, 400);
       return json({ ok: true });
     }
 

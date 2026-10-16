@@ -103,6 +103,31 @@ export function mitWache(repo, wache, { nurLesen = [] } = {}) {
     // banc du plan, deux clauses rouges pour un refus pourtant juste. On
     // rejette donc la promesse pour une porte async, et on lève pour une porte
     // synchrone, exactement comme le ferait son propre corps.
+    //
+    // 16.10.2026 · BUGS-947 · S086-3 — POURQUOI ON NE DEMANDE PAS A LA PORTE.
+    // Le constat est juste : `constructor.name` ne dit pas si une porte REND
+    // une promesse, seulement si elle est ECRITE `async`. Une fonction
+    // ordinaire qui rend une promesse recevrait donc une levee synchrone, et
+    // un `.catch()` pose sur son retour ne verrait jamais le refus.
+    //
+    // MAIS LA CORRECTION PROPOSEE PAR L'AUDIT — « appeler la methode
+    // d'origine dans un try, et si son resultat est un thenable, rendre
+    // Promise.reject » — EST REFUSEE, et c'est la seule reponse possible :
+    // appeler la porte pour deviner sa forme, c'est EXECUTER l'ecriture que
+    // le refus vient d'interdire. Une garde qui joue le geste qu'elle refuse
+    // n'est pas une garde. Mesure du 16.10 sur les quatre repositories
+    // construits par `mitWache` (notifications 22 portes, lohnkosten 2,
+    // dokumentation 11, projekte 12) : UNE SEULE porte n'est pas `async`,
+    // `dokumentation.fuerEmpfaenger`, elle est declaree `nurLesen` — donc
+    // elle n'atteint jamais ce chemin — et son corps est franchement
+    // synchrone (`return r.dok`), si bien que la levee est deja la bonne
+    // forme pour elle. Le defaut ne se reproduit sur aucune porte vivante.
+    //
+    // CE QUI RESTE EST UN PIEGE POUR PLUS TARD, et c'est lui qu'on ferme :
+    // le banc `src/__tests__/bugs947/l15/s086-3-wache-refus-forme.test.js`
+    // exige que toute porte gardee par `mitWache` soit `async` ou vraiment
+    // synchrone. Une porte ecrite demain `list: () => sGet(KEY, [])` fait
+    // rougir le banc au lieu de rendre un refus de la mauvaise forme.
     const istAsync = wert.constructor && wert.constructor.name === "AsyncFunction";
     raus[name] = (...a) => {
       const fehler = wache(name);
