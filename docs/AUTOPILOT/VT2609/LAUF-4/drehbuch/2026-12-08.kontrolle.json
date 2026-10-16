@@ -470,12 +470,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "lehre_festgehalten"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -483,8 +477,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "MISSING REASON",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
@@ -527,21 +521,20 @@
     },
     {
      "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:203",
+     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : la porte ne prend aucun motif (elle écrit, elle ne défait rien) ; la leçon se tient sans motif et la carte Erfahrung n'en demande pas"
-    },
-    {
-     "porte": "lehrenRepository.lehreSchreiben",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
-     "ergebnis": "ok",
-     "erwartung": "N0 : aucune cloche ne part ; après la leçon les cloches des profils qui portent les écrans de préparation (teamleiter, lnb, master, gf, qm) restent sans avis de ce geste, la leçon se lit dans erfahrung.lehren"
     }
    ],
    "deckt": [
@@ -549,8 +542,8 @@
     "kontrolle:lehrenRepository.lehreSchreiben|DOUBLE CLICK",
     "kontrolle:lehrenRepository.lehreSchreiben|IDEMPOTENCE",
     "kontrolle:lehrenRepository.lehreSchreiben|AUDIT",
-    "kontrolle:lehrenRepository.lehreSchreiben|MISSING REASON",
     "kontrolle:lehrenRepository.lehreSchreiben|NOTIFICATION",
+    "kontrolle:lehrenRepository.lehreSchreiben|MISSING REASON",
     "tor:lehrenRepository.lehreSchreiben"
    ],
    "banc": {

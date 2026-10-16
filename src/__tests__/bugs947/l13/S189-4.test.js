@@ -10,7 +10,9 @@
 //  n'est pas un nombre rend `null`, jamais 0.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { abschlussBild, zahlAusDe } from "../../../modules/statistik/wirtschaft.js";
+import { abschlussBild } from "../../../modules/statistik/wirtschaft.js";
+// L13 — l analyseur a demenage dans `lib/format.js` : une seule lecture.
+import { zahlAusDe } from "../../../lib/format.js";
 
 describe("zahlAusDe — un nombre allemand se lit avec un analyseur", () => {
   it("lit les deux ecritures du meme montant", () => {

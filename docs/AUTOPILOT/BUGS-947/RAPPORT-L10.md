@@ -128,6 +128,160 @@ disait « rien ne manque » sans dire ce qui avait ete trouve : il faut nommer l
 champ, sa valeur et sa provenance, pour que la prochaine fois le banc dise de
 quoi il parle.
 
+## Les deux relectures adverses demandees par la coordination (lecons de L02 et L08)
+
+Rejoue, pas repondu de memoire — c etait la consigne, et elle a paye.
+
+OUBLIS D ETAT AJOUTES (lecon de L02 : « la symetrie apparente est un mauvais
+guide »). Balayage de toutes mes lignes ajoutees sous `src/modules` pour
+`setX(null|""|[]|false|0)`, `ref.current = …`, `splice`, `= null` : cinq
+occurrences, dont DEUX ne sont pas de moi (`setBearb(null)` du bouton
+« Abbrechen » de `DistanzKorrektur` existe sur la base aux deux endroits ;
+elle n apparait dans mon diff que parce que j ai ajoute `disabled={laeuft}` sur
+la meme ligne — verifie sur `origin/bugs947/base`). Les trois miennes :
+
+| Ligne | Jugement | Mesure |
+|---|---|---|
+| `finally { setLaeuft(false); }` (S122-8) | Juste, et NECESSAIRE : un refus ne doit pas laisser la porte close. | Mesuree : « la porte se rouvre apres un refus — on peut reessayer » (`S122-8.test.js`). |
+| `geschriebene.splice(0, paket.length)` (S123-6) | Juste. Le piege de cette famille serait un compteur qui lirait `geschriebene.length` apres le vidage : verifie, le bilan lit quatre compteurs independants (`geschrieben`, `geschaetzt`, `nichtGefunden`, `aufgegeben`), jamais la longueur de la liste. | Mesuree (`S123-6`, `S123-3`). |
+| `setEigenerStatus("")` sur le bascule du selecteur (S124-4) | Juste, et c est le scenario MEME du defaut : la cle de ligne empeche le selecteur de se deplacer, elle n empeche pas le MOT, puisque `eigenerStatus` est un seul etat partage. | N ETAIT PAS MESUREE : en retirant la ligne, les 1035 cas du module restaient verts. Mesure ajoutee (`S124-4.test.js`, « le mot a demi ecrit ne voyage pas vers l autre article ») ; sans la ligne, le banc rougit — verifie. |
+
+Et le cas ou j etais exactement dans la situation de L02, en sens inverse :
+S125-8. Trois formulaires voisins de `SchichtDetail` se vidaient
+INCONDITIONNELLEMENT ; je n ai pas copie cette symetrie, je l ai rendue
+conditionnelle au verdict aux trois endroits. La symetrie etait la, et c etait
+elle qui avait tort.
+
+IDENTIFIANTS NON ASCII (lecon de L08). Balayage de toutes mes lignes ajoutees,
+commentaires, chaines, litteraux de gabarit et textes JSX retires : AUCUN
+identifiant accentue. Les trois seules occurrences non ASCII hors chaine sont un
+commentaire JSDoc (`PlanKonflikte.jsx` l.80), un commentaire JSX
+(`AssistentPanel.jsx` l.538) et un MOTIF d expression reguliere dans un de mes
+bancs. Ce motif-la m a fait relire l assertion qui le portait, et elle mesurait
+trop peu : `/vorzuschlagen|Vorschläge/` passait si l un OU l autre mot se lisait
+n importe ou dans le fichier — donc aussi apres la disparition du texte des
+propositions. Elle nomme desormais le texte exact et verifie qu il vit AILLEURS
+que dans l etat vide du besoin (`S121-7.test.js`).
+
+## Mesure sur l arbre d integration (`origin/bugs947/integration`, tete `1c0908036`)
+
+Verifie en lecture git, puis JOUE dans un worktree detache de cet arbre (aucune
+fusion, aucun push, rien de commite la-bas) :
+
+· Ma tete `fc1b77fad` y est bien (ancetre), mes 51 fichiers de banc y sont, et
+  les deux contenus dont depend le banc `phasec/f1` y sont ENSEMBLE : mon decor
+  corrige ET la ligne resserree de L03. `eb0ee210a` n y est PAS encore — il ne
+  porte que deux bancs et une section de rapport, aucun code de produit.
+· `phasec/f1-die-unterschrift-hat-ihre-draehte` : 7 cas VERTS sur cet arbre.
+  Ma verification « dans les deux mondes » est donc confirmee sur le vrai monde
+  fusionne, et non plus seulement par la ligne de L03 appliquee chez moi.
+· `src/__tests__/bugs947/l10` sur cet arbre : 51 fichiers / 264 cas verts APRES
+  la correction ci-dessous. Avant elle, un de mes bancs tombait.
+
+### Mon banc S125-7 citait le fichier d un AUTRE lot, et il est tombe
+
+`S125-7.test.js` exigeait le texte de `src/legacy/App.jsx` pour prouver que la
+relecture par ref etait la seule forme possible : « setQualis refuse ce qui n est
+pas un tableau », « setIst ecrit `v` tel quel ». C etait vrai sur ma base — et
+c etait le defaut meme que j avais ROUTE a L01. Il l a corrige : ses portes
+acceptent desormais une fonction de mise a jour
+(`typeof v==="function"?v(frisch.current.qualis||qualis):v`). Ma justification a
+donc disparu, et un banc a moi ne doit pas rougir parce qu un autre lot a REPARE
+son fichier.
+
+L assertion mesure maintenant MON fichier et la propriete vraie dans les deux
+mondes : ce panneau tend toujours une VALEUR aux portes de l hote, jamais une
+fonction. Vert sur ma branche (265 cas) et sur l arbre d integration (264).
+A FAIRE APRES LA FUSION, pas avant : la forme
+`setIst((cur) => ({ ...(cur || {}), ...saatIst(…) }))` devient disponible et se
+passe des deux refs ; sur ma branche seule elle serait refusee par `setQualis` et
+ecrite dans le miroir par `setIst`. C est un allegement, pas une correction.
+
+### `phasec/c5` et L01 se CONTREDISENT a la fusion — a lander avec le train
+
+Ce banc n est pas de moi, il vit dans mon perimetre et il n est pas rouge chez
+moi : il est FAUSSEMENT VERT. Il exige `dokBadgeQ.data===undefined?0` alors que
+son propre commentaire decrit la propriete inverse (« un `|| []` ici aurait peint
+un menu calme sur une lecture qui n a pas eu lieu »). Or un `?0` PEINT justement
+un menu calme : le banc epinglait l ancienne ecriture au lieu de la propriete
+qu il raconte.
+
+L01 a corrige le fond (`?undefined`, plus `f.postfach=null` pour que le canal
+« pas mesure » existe) et le MESURE chez lui (`bugs947/l01/lot5-bas-du-fichier`,
+S027-6, trois cas) — dont `expect(APP).not.toContain("…undefined?0")`, qui est la
+NEGATION EXACTE de la ligne de `c5`. Sur l arbre d integration les deux bancs ne
+peuvent donc pas etre verts ensemble ; c est `c5` qui doit ceder.
+
+Remplacement prescrit, a appliquer LA OU LES DEUX MOITIES EXISTENT (l arbre
+d integration), `c5-die-kette-der-integration.test.js` l.190-193 :
+
+```js
+  it("le compteur de menu ne compte pas ZÉRO sur une lecture non faite", () => {
+    // Un `|| []` ici aurait peint un menu calme sur une lecture qui n'a pas
+    // eu lieu — et personne n'aurait su qu'il manquait quelque chose.
+    // BUGS-947 S027-6 (L01) : la propriete, et plus le litteral `?0` qui la
+    // contredisait. Le canal « pas mesure » de `menueZaehler` est la clef a
+    // `null` ; rendre `undefined` seul ne suffisait pas.
+    expect(APP).toMatch(/const dokOffen=dokBadgeQ\.data===undefined\?undefined/);
+    expect(APP).toContain('if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;');
+  });
+```
+
+POURQUOI JE NE L AI PAS APPLIQUE ICI, et ce n est pas du silence : sur ma branche
+seule `App.jsx` porte encore `?0`, donc cette version serait ROUGE chez moi pour
+un defaut d un fichier qui n est pas le mien. La mesure qu elle garde est assuree
+ailleurs — par le banc S027-6 de L01, strictement plus fort — et la correction
+voyage avec la sienne. Je la nomme, je donne le texte, et je laisse le train la
+poser.
+
+## Fiches `kontrollen` — les deux blocs `monat` de mes portes (fournis, pas poses)
+
+`scripts/v10/lauf4/kontrollen.mjs` est hors de tout perimetre : je FOURNIS, la
+coordination POSE. Tout ce qui suit est lu et JOUE sur `origin/bugs947/integration`
+(tete `1c0908036`), jamais sur ma branche seule — c est la que le banc ⑦ lira les
+motifs a leur ligne.
+
+CE QU IL FAUT SAVOIR AVANT DE LIRE LES BLOCS, et qui change la forme de l essai :
+pour mes deux portes, **un mois clos ne refuse RIEN a lui seul**. Elles appellent
+`korrekturKontext` (repository.js:257 · kontrolle.js:178), qui rend `null` tant que
+le mois est ouvert et, le mois clos, delegue a `korrekturPruefen`
+(`src/modules/durchfuehrung/abschluss.js:112`). Celui-ci ne pose QUE deux refus, et
+les deux tombent uniquement PARCE QUE le mois est clos :
+
+| cause | motif exact | ligne |
+|---|---|---|
+| role hors `erlaubteRollen` (`einsatzleiter`, `master`, `chefin`, `teamleiter`) | `dieses Profil darf eine abgeschlossene Schicht nicht ändern` | `abschluss.js:135` |
+| motif absent | `Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar` | `abschluss.js:137` |
+
+Avec un role AUTORISE **et** un motif, la correction PASSE apres la cloture : joue
+sur l arbre d integration, `erlaubt=true`, `art=nachtrag`,
+`hinweis="Der Monat ist abgeschlossen und es geht um Geld — als Nachtrag einreichen, nicht still korrigieren."`
+(`betrifftGeld` est force a `true` par `korrekturKontext` : « un constat de
+Durchführung commande toujours la paie »). Un essai qui attendrait un refus pour
+TOUT geste de novembre serait donc faux.
+
+J ai choisi la variante **motif absent avec un role autorise** (`teamleiter`, celui
+que les deux fiches portent deja) : c est la seule qui isole le MOIS, puisqu elle
+mord meme sur quelqu un qui a le droit de corriger. La variante du role est celle
+que vos entrees `ohne` citent deja.
+
+PIEGE A NOMMER, deux phrases presque jumelles : avec
+`status: "nicht_durchgefuehrt"` et un `grundId` vide, une garde ANTERIEURE
+(`ausfallGrundFehler`, `src/modules/durchfuehrung/logic.js:79`) leve d abord
+`Grund ist Pflicht — die Schicht wird nicht vergütet und der Mitarbeiter wird informiert`
+— meme debut, autre garde, autre ligne. D ou `status: "durchgefuehrt"` dans mon
+essai : il laisse le mois seul en cause.
+
+<<<BUGS947-MONAT-L10-DEBUT>>>
+{ "durchfuehrungRepository.setzen": { "monat": { "eingabe": {"tag":"23.11-29.11.26","name":"Camille Perrin","maId":"p-vt2609-m03","schichtKey":"b0:t3:p0","status":"durchgefuehrt","grundId":"","notiz":"","akteur":"Marco Lenz","rolle":"teamleiter","baustelle":"VT2609-B01 Frankfurt","datumLabel":"26.11.","schichtDatum":"2026-11-26"}, "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar", "quelle": "src/modules/durchfuehrung/abschluss.js:137" } }, "kontrolleRepository.setzen": { "monat": { "eingabe": {"tag":"23.11-29.11.26","bi":0,"d":3,"status":"bestaetigt","wer":"Marco Lenz","bemerkung":"","baustelle":"VT2609-B01 Frankfurt","schichtDatum":"2026-11-26","rolle":"teamleiter"}, "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar", "quelle": "src/modules/durchfuehrung/abschluss.js:137" } } }
+<<<BUGS947-MONAT-L10-FIN>>>
+
+Les identifiants viennent des `eingabe` que vos deux fiches portent deja (Camille
+Perrin / `p-vt2609-m03`, `b0:t3:p0`, Marco Lenz `teamleiter`, VT2609-B01
+Frankfurt, semaine `23.11-29.11.26`, Schicht du 26.11, que la cloture du 03.12
+rend close) : rien d invente, et aucun chevron, puisque aucun identifiant ne
+manque.
+
 ## Fuseau horaire
 
 Le conteneur tourne en UTC, le depot suppose Europe/Berlin. Tous les lancements de banc ont

@@ -36,8 +36,19 @@ describe("S121-7 · l'etat vide du besoin dit le besoin", () => {
   });
 
   it("la section des Vorschläge garde, elle, son propre texte", () => {
-    // Le texte des propositions existe toujours dans le fichier — il n'a
-    // simplement plus cours dans la section du besoin.
-    expect(SRC).toMatch(/vorzuschlagen|Vorschläge/);
+    // 16.10.2026 — CETTE LIGNE MESURAIT TROP PEU. Elle cherchait
+    // `/vorzuschlagen|Vorschläge/` : une alternance qui passe si l'un OU
+    // l'autre se lit quelque part dans le fichier, donc aussi quand le texte
+    // des propositions a disparu et que seul le mot « Vorschläge » d'un titre
+    // subsiste. Le fait a garder est precis : le texte des propositions existe
+    // toujours, ET il appartient a la section des Vorschläge, pas a celle du
+    // besoin.
+    expect(SRC).toContain('tt("Der Assistent hat für diesen Tag nichts vorzuschlagen.")');
+    const i = SRC.indexOf('nichts vorzuschlagen');
+    const j = SRC.indexOf('data-anker="vorschau.bedarf.leer"');
+    expect(i, "le texte des propositions se lit encore").toBeGreaterThan(0);
+    expect(j, "l'etat vide du besoin se lit encore").toBeGreaterThan(0);
+    expect(i, "et il vit AILLEURS que dans l'etat vide du besoin").not.toBe(j);
+    expect(bedarfLeer).not.toContain("nichts vorzuschlagen");
   });
 });

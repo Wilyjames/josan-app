@@ -15,9 +15,10 @@ Base : `origin/bugs947/base` (= `76b259d1c` = `origin/v2-socle`)
 | REJETE avec motif | 0 | 0 | 0 | 1 | **1** |
 | NON FAIT | 0 | 0 | 0 | 0 | **0** |
 
-**58 bancs de non-regression** neufs dans `src/__tests__/bugs947/l05/` : les
+**59 bancs de non-regression** neufs dans `src/__tests__/bugs947/l05/` : les
 huit C-SUR, le HIGH, les trente MEDIUM, le defaut refuse (son banc EST sa
-preuve) et dix-huit LOW. Chacun a ete joue contre le fichier d'avant, tire de
+preuve), dix-huit LOW, **et S092-9 — un defaut de MA main, hors cahier, trouve
+en me relisant (§5bis).** Chacun a ete joue contre le fichier d'avant, tire de
 `origin/bugs947/base`, et chacun y est ROUGE.
 
 Verification, dans l'ordre de la consigne §6, mesuree le 16.10.2026 :
@@ -378,16 +379,26 @@ desormais prouve, et plus largement qu'avant.
    (170 / 1864, moins le couple), et les trois couvertures d'i18n avec le
    fichier de la coordination (61 / 405).
 
-3. **S092-7 et S092-8 (la voix) ne se jouent pas au banc** : `speechSynthesis`
+3. **RECTIFICATION DU 16.10 : une partie de la voix EST mesurable, et je
+   l'avais declaree impossible.** `vorlesen` prend `w` en parametre injectable
+   (`stimme.js:293`), donc le moteur de parole se simule sans `jsdom` et sans
+   toucher a `globalThis` — c'est ce qui a permis de mesurer S092-9 (§5bis) et
+   d'y trouver un defaut de ma main. Ce qui reste vrai du point ci-dessous :
+   je n'avais pas mesure S092-7 ni S092-8 au moment de les livrer, et je les
+   avais lus sur le contrat de l'API. **C'etait une mesure disponible que je
+   n'ai pas prise**, pas une mesure impossible. Les deux sont desormais
+   couverts par le banc de S092-9, qui les joue tous les deux.
+
+4. **S092-7 et S092-8 (la voix) ne se jouent pas au banc** : `speechSynthesis`
    n'existe pas sous Node et aucun banc de la maison ne le simule. Les deux
    correctifs sont lus sur le contrat de l'API (`SpeechSynthesisErrorEvent.error`
    vaut `interrupted` ou `canceled` apres un `cancel()`; `onend` se declenche a
    la fin naturelle), pas mesures.
 
-4. **Aucune verification a l'ecran**, pour aucun defaut : pas de deploiement, pas
+5. **Aucune verification a l'ecran**, pour aucun defaut : pas de deploiement, pas
    de base de production, conformement a la consigne §5.
 
-5. **Ma branche SEULE est rouge sur deux bancs d'i18n, et c'est le couple du
+6. **Ma branche SEULE est rouge sur deux bancs d'i18n, et c'est le couple du
    §2.1.** Six assertions, dans
    `src/lib/__tests__/wortlaut-263-das-vertrauensdossier.test.js` et
    `src/modules/dateien/__tests__/f4-dokument-ansicht-charte-und-sprachen.test.js`,
@@ -399,6 +410,80 @@ desormais prouve, et plus largement qu'avant.
    ne nomment que mes deux phrases. Fusionner `664fe5fd1` dans le meme lot que
    ma branche les eteint toutes les six. C'est la seule rougeur que ma branche
    porte, et elle est voulue, mesuree et reciproque.
+
+---
+
+## 5bis. UN DEFAUT DE PLUS, ET IL EST DE MOI — S092-9
+
+**Il n'est pas dans les 102 du cahier : je l'ai introduit en corrigeant
+S092-8, et trouve en repondant a une question de L02.** Sa question, portee par
+la coordination : « as-tu ajoute un oubli d'etat — un `setX(null)`, une remise a
+zero — parce qu'un endroit VOISIN le faisait ? Si oui, verifie que rien n'a
+ECRIT cet etat juste avant ton oubli. Ne reponds pas de memoire : rejoue. »
+**Chez moi : oui, et oui.** Sa lecon — **la symetrie apparente est un mauvais
+guide** — s'applique mot pour mot.
+
+**LE COMPTE EXACT DE MES OUBLIS D'ETAT, parce que le comptage brut en annoncait
+deux et qu'un seul est de moi.** `AssistentFrage.jsx` : la ligne `onFehler`
+existait DEJA sur la base (l.469) et mon diff ne l'a que re-indentee ; **le seul
+oubli que j'ai vraiment ajoute est `onEnde: () => setSpricht(null)`**, pose par
+S092-8 dans `d4b503eda`.
+
+**LE DEFAUT.** `vorlesen` appelle `cancel()` en entrant (`stimme.js:304`). Lire
+l'entree B pendant que A parle fait donc tomber A, et le moteur livre l'`onend`
+de A de facon ASYNCHRONE — c'est-a-dire APRES la ligne qui vient d'ecrire
+`setSpricht(B.id)` juste en dessous. Le gestionnaire de A, qui ne connait que A,
+eteignait l'indicateur de B. **La voix de B parlait et l'ecran affichait « ne
+parle pas »** : bouton 🔊 au lieu de ■, `aria-pressed` a faux sur une voix
+audible.
+
+**L'ASYMETRIE QUI L'A CAUSE, et c'est la vraie lecon pour moi.** S092-7 pose la
+garde sur `onerror` — il ignore `interrupted` et `canceled`, les deux codes
+qu'un `cancel()` provoque. S092-8 a ajoute `onend` **sans la garde
+equivalente**, dans le MEME commit. La garde que je savais ecrire d'un cote, je
+ne l'ai pas ecrite de l'autre.
+
+**MESURE** (banc `src/__tests__/bugs947/l05/S092-9.test.js`, 6 clauses) :
+
+| ce qui est mesure | resultat |
+|---|---|
+| `cancel()` puis livraison : l'`onend` de l'enonce annule | **il tire** |
+| `cancel()` puis livraison : l'`onerror` « canceled » | **rien** — la garde de S092-7 fonctionne |
+| le code d'avant, A puis B, `onend` de A livre apres | **l'indicateur de B tombe a `null`** |
+| avec la garde par l'identite | **B reste allume** |
+| la fin NATURELLE de A, pendant que A est encore en voix | **eteint bien SA lecture** (S092-8 d'origine n'est pas perdu) |
+
+**LE CORRECTIF**, une fonction de mise a jour gardee par l'identite — chaque
+lecture n'eteint que SON entree, et un gestionnaire perime laisse l'etat du
+suivant intact :
+
+```js
+const nurMeines = () => setSpricht((p) => (p === eintrag.id ? null : p));
+```
+
+Posee sur `onEnde` et sur `onFehler`. Le MOTIF d'erreur, lui, continue de
+s'afficher meme s'il arrive en retard : c'est un fait observe. Seul l'indicateur
+« qui parle » est garde.
+
+**COMMIT ORDONNE, ET LE REGISTRE LE NOTE.** J'avais refuse de le poser de ma
+propre initiative apres avoir annonce le lot clos ; la coordination l'a ordonne
+nommement et par ecrit, avant le gel de midi, en citant la raison que j'avais
+donnee pour le signaler : **aucun banc ne rougit si on l'oublie, donc personne
+ne le retrouverait.**
+
+**ET UN TROISIEME CAS DE LA MEME FAMILLE, QUE JE N'AI PAS CORRIGE — a router.**
+`AssistentFrage.jsx:477` (`setSpricht(ok ? eintrag.id : null)`) est
+**pre-existant** et porte le meme defaut, mais **son correctif n'est PAS un
+reducteur garde**, et c'est pour ca que je l'ai laisse :
+`vorlesen` rend `false` par deux chemins qui n'ont pas la meme consequence —
+les retours ANTICIPES (`!vorlesenVerfuegbar`, texte vide) sortent **avant**
+`cancel()`, donc A parle toujours et eteindre serait faux ; le retour du `catch`
+sort **apres** `cancel()`, donc A est tombee et eteindre est juste. **Les deux
+rendent le meme `false`**, et aucune garde par l'identite ne les distingue :
+elle corrige le premier chemin et casse le second (indicateur bloque sur une
+lecture annulee). Le reparer proprement demande que `vorlesen` dise a
+l'appelant s'il a annule — un changement de son contrat, pas une ligne. Je ne
+l'ai pas fait a deux heures du gel, sur un chemin que je n'ai pas introduit.
 
 ---
 
@@ -557,8 +642,9 @@ Quinze paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
 | S084-4 | MEDIUM | CORRIGE | `946115f94` — les groupes du mois exigent que lohnRes nomme CE mois | oui |
 | S084-5 | LOW | CORRIGE | `d4b503eda` — « Schichten an diesem Tag » porte son jour ; tri numerique | — |
 | S084-6 | MEDIUM | CORRIGE | `946115f94` — le repos de CETTE Schicht, nomme une seule fois. **Son banc tombe a la fusion avec L03, et le geste est chez lui : §2.5bis.** | oui |
-| S092-7 | LOW | CORRIGE | `d4b503eda` — une interruption demandee (interrupted / canceled) n est pas une erreur | — |
-| S092-8 | LOW | CORRIGE | `d4b503eda` — la fin naturelle de la lecture eteint l indicateur (onEnde) | — |
+| S092-7 | LOW | CORRIGE | `d4b503eda` — une interruption demandee (interrupted / canceled) n est pas une erreur | oui, par le banc de S092-9 |
+| S092-8 | LOW | CORRIGE | `d4b503eda` — la fin naturelle de la lecture eteint l indicateur (onEnde) | oui, par le banc de S092-9 |
+| **S092-9** | **hors cahier** | **CORRIGE** | **defaut de MA main, introduit par S092-8 et trouve en me relisant sur la question de L02. L oubli d etat de la voix n eteint plus que sa propre lecture (§5bis). Commit ordonne par la coordination.** | **oui** |
 | S187-7 | MEDIUM | CORRIGE | `946115f94` — « demain » est le lendemain du jour de BERLIN | oui |
 | S187-8 | MEDIUM | CORRIGE | `946115f94` — <Gesten> porte l identite de son dossier (key) | oui |
 | S188-1 | LOW | CORRIGE | `d4b503eda` — trois dates brutes passent par berlinZeit / berlinDatum | — |

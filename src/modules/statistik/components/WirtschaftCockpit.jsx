@@ -11,7 +11,9 @@ import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, clean, prozent } from "../../../lib/format.js";
+// BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
+// depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
+import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
@@ -23,9 +25,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   // 30.09.2026 · E1 (update 9) : les trois niveaux d'Erlös d'une ligne — le
   // payé, le facturé, l'ouvert — calculés au même endroit que l'écran neuf.
   erloesStufenJeBaustelle,
-  // BUGS-947 · S190-2 : l'analyseur de nombres allemands, partagé avec
-  // l'écran Wirtschaft — un seul endroit décide ce que vaut « 1.150,50 ».
-  zahlAusDe } from "../wirtschaft.js";
+} from "../wirtschaft.js";
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";

@@ -471,6 +471,74 @@ function backendTabellen(zeilen) {
   return raus;
 }
 
+/*  ------------------------------------------------------------
+ *  16.10.2026 · BUGS-947 L09 — UN RANG DE DECLARATION NE DECIDE PAS D'UN
+ *  VERDICT.
+ *
+ *  Le plafond des fonctions d'appui etait un COMPTE — `geholt >= 6` —
+ *  applique a des fonctions prises dans l'ordre ou le FICHIER les declare
+ *  (`hilfsFunktionen` balaie de haut en bas). La sixieme entrait dans le
+ *  corpus, la septieme non : le rang d'admission ETAIT le rang de
+ *  declaration.
+ *
+ *  MESURE, sur l'arbre d'integration (1c0908036) :
+ *  `lnManagementRepository.ablehnen` appelle six aides de son fichier.
+ *  `lnIdFuer`, declaree ligne 130, prenait la sixieme place et poussait
+ *  `lnMonatVerriegelt` (ligne 202) au septieme rang : son CORPS sortait du
+ *  corpus, et ④ ne citait plus que l'APPEL (`:491`) au lieu du verrou
+ *  (`:205`). Aucune ligne de la porte n'avait bouge. Sur la porte voisine
+ *  `lnManagementRepository.akzeptieren` le meme deplacement coutait le
+ *  verdict lui-meme : `ohne` M2, verrou intact, surveillance tombee.
+ *  N'importe quel lot peut donc faire tomber ce controle chez un autre sans
+ *  le savoir, en declarant une fonction SANS RAPPORT plus haut dans le meme
+ *  fichier.
+ *
+ *  (Le lot L09, qui a porte ce constat, a ensuite RETIRE ses quatre portes
+ *  comme demonstration : l'ancien instrument les jugeait hors sujet pour une
+ *  autre raison. Il MAINTIENT la classe de risque — « un rang de
+ *  DECLARATION qui decide d'un verdict » — et le temoin du banc, lui, est
+ *  ecrit ici et echoue sur l'ancien instrument : le defaut ne depend pas de
+ *  l'exemple qui l'a fait trouver.)
+ *
+ *  LE PERIMETRE N'EST PAS UN NOMBRE, C'EST LE CODE : les fonctions du MEME
+ *  fichier que la facade APPELLE vraiment. Cet ensemble est ferme et petit —
+ *  mesure sur les 672 portes, 1344 corpus : ONZE au plus, mediane UNE, et le plus gros
+ *  corpus reste a 562 lignes. On les prend donc toutes : « on ne remonte pas
+ *  la maison entiere » reste vrai parce que le CODE ferme l'ensemble, pas
+ *  parce qu'un chiffre le coupe.
+ *
+ *  MESURE DES VERDICTS, les deux arbres, avant/apres :
+ *   · ma base : 2 HORS SUJET -> VERT ;
+ *   · l'arbre des seize lots : 3 HORS SUJET -> VERT, dont
+ *     `lnManagementRepository.akzeptieren` ④ (`ohne` M2 -> `gruen` 205), dont
+ *     le verrou etait intact et la surveillance tombee.
+ *   · AUCUN vert perdu, AUCUN rouge neuf, sur aucun des deux arbres.
+ *
+ *  CE QUI N'EST PAS FAIT ICI, et qui est au rapport : la preuve peut encore
+ *  s'arreter sur un RELAIS — `rechnungRepository.ablehnen` cite
+ *  `rechnungRepository.js:115` (`rechnungKeyVerriegelt`, qui ne fait que
+ *  transmettre) au lieu de `:85`, la ligne du verrou. Traverser le relais a
+ *  ete ECRIT, MESURE et RETIRE : il fabriquait un FAUX VERT
+ *  (`durchfuehrungRepository.setzen` ⑦ passait de `ohne` D2 — la bonne
+ *  reponse, « cette porte POSE une valeur et nomme le second clic » — a un
+ *  vert citant :248, qui est le refus du mois clos et pas une garde de
+ *  second clic). Un faux vert coute plus cher qu'une preuve imprecise.
+ *
+ *  MONTER 6 A 10 AURAIT DEPLACE LA FALAISE SANS L'ENLEVER — le verdict
+ *  serait reste suspendu a un rang. La borne ci-dessous est posee tres
+ *  au-dessus du maximum mesure pour qu'un fichier pathologique ne fasse
+ *  pas remonter la maison entiere, et elle ne doit JAMAIS trancher : le
+ *  balayage publie le point le plus haut atteint (`helferGipfel`) et le
+ *  banc echoue si une porte l'approche. Le jour ou cela arrive, on le LIT
+ *  au lieu de tronquer en silence.
+ *  ------------------------------------------------------------ */
+export const PLAFOND_HELFER = 24;
+
+/** Le point le plus haut atteint par le balayage en cours — remis a zero par
+ *  `balayen`, lu par le banc. Une borne qui tranche est une borne qui decide
+ *  d'un verdict, et c'est exactement ce qu'on vient d'enlever. */
+export const helferGipfel = { hoehe: 0, tor: null, zeile: 0 };
+
 export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
   const eigen = zeilenVon(methode, zeilen, nz);
   const tabellen = backendTabellen(zeilen);
@@ -519,7 +587,8 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
   }
   let geholt = 0;
   for (const [fnName, fn] of funktionen || []) {
-    if (geholt >= 6) break;                             // on ne remonte pas la maison entière
+    // LA BORNE DE SECURITE, QUI NE DOIT JAMAIS TRANCHER (voir PLAFOND_HELFER).
+    if (geholt >= PLAFOND_HELFER) break;
     if (fnName === methode.name || schonGesehen.has(fnName)) continue;
     if (!new RegExp("\\b" + fnName + "\\s*\\(").test(fassade)) continue;
     if (fn.zeile >= methode.zeile && fn.zeile <= methode.zeile + eigen.length) continue;
@@ -531,6 +600,10 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
         ...(durch && i === fn.zeile - 1 ? { kopf: true } : {}) });
     segment++;
   }
+  // LE POINT LE PLUS HAUT ATTEINT, pour que la borne se lise au lieu de
+  // trancher en silence : le banc echoue si une porte l'approche.
+  if (geholt > helferGipfel.hoehe)
+    Object.assign(helferGipfel, { hoehe: geholt, tor: methode.name, zeile: methode.zeile });
   return raus;
 }
 
@@ -1217,6 +1290,27 @@ export function kontrollenVon(tor) {
     const stueck = korpus.filter((z) => (z.seg || 0) === seg);
     const kopf = /^\s*(?:export\s+)?(?:const|let|var|(?:async\s+)?function)\s+([A-Za-z_$][\w$]*)/
       .exec(stueck[0].code);
+    // 16.10.2026 · BUGS-947 (L09, meme passe) — UN VERROU N'EST PAS UNE
+    // RELECTURE, ET CETTE REGLE N'EST PAS POSEE ICI. En elargissant le corpus
+    // (voir `korpusVon`), les fonctions d'appui qui portent le verrou du mois
+    // y entrent toutes : elles LISENT un etat et n'ecrivent rien, donc elles
+    // passent pour des lecteurs locaux. L'appel du verrou devient le debut de
+    // la fenetre, et le refus du MOIS CLOS juste dessous passe pour une garde
+    // de SECOND CLIC — l'erreur exacte que la note ci-dessus a mesuree le
+    // 01.10. Deux portes la portent, et les DEUX sont au rapport comme FAUX
+    // VERTS : `durchfuehrungRepository.setzen` ⑦ (:248, le refus du mois) et
+    // `zeitbefundRepository.abrechnungSetzen` ⑦ (:686, idem) — la seconde est
+    // fausse DEJA DANS LA BASE, sans rien de ce lot.
+    //
+    // LE REMEDE EST ECRIT ET MESURE, PAS POSE : ecarter d'ici les noms de la
+    // carte `monatsPrueferVon` (dressee sur les definitions) retire les deux
+    // faux verts — et fait passer `abrechnungSetzen` ⑦ a `rot` D1, verdict
+    // que j'ai relu et qui est JUSTE (la porte EMPILE un `korrekturen` avec
+    // une identite fabriquee a l'ecriture, et ne compare rien entre sa
+    // relecture et son ecriture). Publier ce rouge change la regle d'un
+    // controle et accuse un module d'un autre lot : cela demande son propre
+    // mot declare dans `REGEL_GEAENDERT`, pas l'excuse de `zweiterKlickZustand`
+    // qui decrit autre chose. C'est un lot a soi — voir RAPPORT-L15.
     if (kopf && stueck.some((z) => IDIOM.liestZustand.test(z.code))
       && !stueck.some((z) => IDIOM.schreibMarke.test(z.code))) lokaleLeser.push(kopf[1]);
   }
@@ -2002,6 +2096,7 @@ export function ruferVon(wurzel = SRC) {
 // ------------------------------------------------------------
 export function balayen(wurzel = SRC, opt = {}) {
   const tore = [];
+  Object.assign(helferGipfel, { hoehe: 0, tor: null, zeile: 0 });
   const rufer = ruferVon(wurzel);
   const monatsModule = monatsModuleVon(wurzel);
   const ohneSpur = ohneSpurBekannt(wurzel);
@@ -2315,9 +2410,13 @@ export const KRITERIEN = JSON.stringify({
     //    par aucun des trois suffixes de la regle d'avant. Mesure : +1 nom sur
     //    ma base (`korrekturEintrag`, un validateur que le nom seul cachait),
     //    +1 de plus sur l'arbre des seize lots, aucun nom perdu.
+    //  · `korpusOhneRang` (L09) — le corpus d'une porte ne depend plus du
+    //    RANG DE DECLARATION de ses fonctions d'appui, et la preuve ne
+    //    s'arrete plus sur un relais. Voir le commentaire de `korpusVon`.
     // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
-    "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid"],
+    "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
+    "korpusOhneRang"],
 });
 
 // ------------------------------------------------------------

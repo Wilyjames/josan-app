@@ -72,6 +72,54 @@ describe("S124-4 · le selecteur suit sa ligne, pas son rang", () => {
     expect(zeilenKey(A)).toBe(zeilenKey({ ...A, index: 9 }));
   });
 
+  it("le mot a demi ecrit ne voyage pas vers l'autre article", () => {
+    // 16.10.2026 · mesure demandee par la coordination (lecon de L02 : « la
+    // symetrie apparente est un mauvais guide ») — j'ai REJOUE mon propre
+    // oubli d'etat au lieu de repondre de memoire, et j'ai trouve qu'il
+    // n'etait mesure par AUCUN banc : en retirant `setEigenerStatus("")` du
+    // bascule, les 1035 cas de ce module restaient verts. Voici la mesure qui
+    // manquait.
+    //
+    // La cle de ligne (plus haut) empeche le SELECTEUR de se deplacer. Elle
+    // n'empeche pas le MOT : `eigenerStatus` est un seul etat partage par
+    // toutes les lignes, donc ouvrir le selecteur d'un autre article le
+    // retrouvait pre-rempli — et le poser l'ecrivait sur CET article. C'est
+    // le scenario meme du defaut S124-4 (« le mot qu'on ecrivait pour
+    // Schienenprofil se posait sur Kleineisen »), et il reste atteignable
+    // sans cet oubli.
+    const schirm = (mitVergessen) => {
+      let statusOffen = "", eigenerStatus = "";
+      const geschrieben = [];
+      return {
+        tippen: (w) => { eigenerStatus = w; },
+        umschalten: (zKey) => {
+          const offen = statusOffen && [A, B, C].some((m) => zeilenKey(m) === statusOffen) ? statusOffen : "";
+          statusOffen = offen === zKey ? "" : zKey;
+          if (mitVergessen) eigenerStatus = "";
+        },
+        posen: () => geschrieben.push([statusOffen, eigenerStatus]),
+        lire: () => ({ eigenerStatus, geschrieben }),
+      };
+    };
+
+    // Sans l'oubli : le mot de A se pose sur B.
+    const ohne = schirm(false);
+    ohne.umschalten(zeilenKey(A));
+    ohne.tippen("Sonderaufbau");
+    ohne.umschalten(zeilenKey(B));
+    ohne.posen();
+    expect(ohne.lire().geschrieben).toEqual([[zeilenKey(B), "Sonderaufbau"]]);
+
+    // Avec : l'autre article commence vide, et rien ne s'ecrit en son nom.
+    const mit = schirm(true);
+    mit.umschalten(zeilenKey(A));
+    mit.tippen("Sonderaufbau");
+    mit.umschalten(zeilenKey(B));
+    expect(mit.lire().eigenerStatus).toBe("");
+    mit.posen();
+    expect(mit.lire().geschrieben).toEqual([[zeilenKey(B), ""]]);
+  });
+
   it("le panneau porte cette forme, deduite au rendu et sans effet", () => {
     expect(SRC).toMatch(/const zeilenKey = \(m\) => \(m && m\.quelle === "plan"/);
     expect(SRC).toMatch(/const offenKey = statusOffen && material\.some\(\(m\) => zeilenKey\(m\) === statusOffen\) \? statusOffen : "";/);
@@ -80,6 +128,9 @@ describe("S124-4 · le selecteur suit sa ligne, pas son rang", () => {
     // Plus de rang, et pas d'effet qui poserait l'etat apres coup.
     expect(SRC).not.toMatch(/statusOffen === i\b/);
     expect(SRC).not.toMatch(/useEffect\(\(\) => \{ setStatusOffen/);
+    // Et l'oubli du mot vit bien sur le bascule — la mesure du cas precedent
+    // dit pourquoi il ne doit pas disparaitre.
+    expect(SRC).toMatch(/onClick=\{\(\) => \{ setStatusOffen\(offenKey === zKey \? "" : zKey\); setEigenerStatus\(""\); \}\}/);
   });
 });
 

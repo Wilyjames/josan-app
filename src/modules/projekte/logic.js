@@ -19,7 +19,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 // fait de même depuis le n°259).
 import { keinMaterialAusgang } from "../material/logic.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, zahlAusDe } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
 import { nachtragErloesCt } from "./nachtrag.js";
@@ -45,42 +45,18 @@ export const NACHTRAG_TYP = {
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 /* ------------------------------------------------------------
- *  BUGS-947 · S185-2 / S185-3 — UN NOMBRE ALLEMAND SE LIT AVEC UN
- *  ANALYSEUR, PAS AVEC `+x`.
+ *  BUGS-947 · n°319 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+ *  PAS AVEC `+x`. LA LECTURE A DEMENAGE.
  *
- *  Les deux chiffres de ce fichier arrivent EN TEXTE, et avec une virgule :
- *  `dispoImport.js` reconnaît la quantité par `\d{1,4}(?:[.,]\d{1,2})?`
- *  (« 1,5 m ATWS »), et le Soll d'un projet est saisi au formulaire. `+"8,5"`
- *  vaut NaN, et `NaN || 1` vaut 1 : la demi-unité disparaissait sans un mot.
- *
- *  `null` quand ce n'est pas un nombre : à l'appelant de décider ce que
- *  vaut une absence, parce que ça n'est PAS la même chose selon l'endroit
- *  (une quantité non dite compte une fois, un Soll non dit n'existe pas).
- *
- *  (Même fonction dans `statistik/wirtschaft.js` et `unterkunft/logic.js` —
- *  trois lots de la campagne en ont besoin le même jour et `lib/format.js`
- *  est hors de ce périmètre. Son unification est signalée au rapport.)
+ *  `+"1.150,50"` vaut NaN, `NaN || 0` vaut 0, et ce zero s enregistrait
+ *  comme une MESURE. La regle n a pas bouge — une absence et un zero ne
+ *  disent pas la meme chose, donc ce qui n est pas un nombre rend `null`,
+ *  jamais 0 — mais la FONCTION, elle, a bouge : trois lots l avaient
+ *  recopiee le meme jour, faute d avoir le droit de toucher `src/lib/**`.
+ *  Elle vit maintenant dans `src/lib/format.js`, avec son histoire et le
+ *  pourquoi de son nom (un `zahlDe` prive de `kraftstoff` fait l INVERSE).
+ *  Une seule lecture pour les 57 points d appel.
  * ---------------------------------------------------------- */
-/** NOM : « la valeur AUS un texte allemand ». Mon premier jet l'appelait
- *  `zahlDe` — or `src/modules/kraftstoff/verbrauchSchaetzung.js` porte deja
- *  un `zahlDe` prive qui fait l'INVERSE (un nombre vers « 12,3 »). Deux
- *  fonctions de sens oppose sous le meme nom sont un piege muet : celui qui
- *  importe la mauvaise obtient une valeur du mauvais TYPE sans qu'aucun banc
- *  ne crie. On cherche le nom dans tout le depot avant d'exporter.
- *  (Pour la meme raison, le `monateZwischen` de `src/lib/lnw.js` — des Date
- *  vers « MM/AAAA » — a laisse son nom : la mienne s'appelle `monatsSpanne`.)
- */
-export function zahlAusDe(roh) {
-  if (roh == null) return null;
-  if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
-  let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
-  if (!t) return null;
-  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
-  if (!/^-?\d*\.?\d+$/.test(t)) return null;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
 /** Code d'une fonction — « 100 SI » → « 100 » (la clé des prix/Soll). */
 export const fnCode = (funktion) => String(funktion || "").trim().split(/\s+/)[0] || "";
 

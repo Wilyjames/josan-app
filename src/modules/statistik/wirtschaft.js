@@ -9,7 +9,7 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent } from "../../lib/format.js";
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
@@ -21,41 +21,18 @@ import { median } from "./logic.js";
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 /* ------------------------------------------------------------
- *  BUGS-947 · S189-4 / S190-2 — UN NOMBRE ALLEMAND SE LIT AVEC UN
- *  ANALYSEUR, PAS AVEC `+x`.
+ *  BUGS-947 · S189-4 / S190-2 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+ *  PAS AVEC `+x`. LA LECTURE A DEMENAGE.
  *
- *  Le clavier de la maison écrit « 1.150,50 ». `+"1.150,50"` vaut NaN, et
- *  `NaN || 0` vaut 0 : les deux écritures du même loyer — avec et sans
- *  séparateur de milliers — entraient toutes les deux comme ZÉRO, et ce
- *  zéro était enregistré comme une MESURE (`abschlussBild`, plus bas).
- *
- *  La règle, et c'est elle qui compte : une absence et un zéro ne disent
- *  pas la même chose. Ce qui n'est pas un nombre rend `null`, jamais 0 —
- *  à l'appelant de refuser d'écrire.
+ *  `+"1.150,50"` vaut NaN, `NaN || 0` vaut 0, et ce zero s enregistrait
+ *  comme une MESURE. La regle n a pas bouge — une absence et un zero ne
+ *  disent pas la meme chose, donc ce qui n est pas un nombre rend `null`,
+ *  jamais 0 — mais la FONCTION, elle, a bouge : trois lots l avaient
+ *  recopiee le meme jour, faute d avoir le droit de toucher `src/lib/**`.
+ *  Elle vit maintenant dans `src/lib/format.js`, avec son histoire et le
+ *  pourquoi de son nom (un `zahlDe` prive de `kraftstoff` fait l INVERSE).
+ *  Une seule lecture pour les 57 points d appel.
  * ---------------------------------------------------------- */
-/** « 1.150,50 » · « 1150,50 » · « 1 150,50 » · « 1.150 » · « 1150.50 » → nombre.
- *  Tout le reste (vide, texte, deux virgules) → `null`. */
-/** NOM : « la valeur AUS un texte allemand ». Mon premier jet l'appelait
- *  `zahlDe` — or `src/modules/kraftstoff/verbrauchSchaetzung.js` porte deja
- *  un `zahlDe` prive qui fait l'INVERSE (un nombre vers « 12,3 »). Deux
- *  fonctions de sens oppose sous le meme nom sont un piege muet : celui qui
- *  importe la mauvaise obtient une valeur du mauvais TYPE sans qu'aucun banc
- *  ne crie. On cherche le nom dans tout le depot avant d'exporter.
- *  (Pour la meme raison, le `monateZwischen` de `src/lib/lnw.js` — des Date
- *  vers « MM/AAAA » — a laisse son nom : la mienne s'appelle `monatsSpanne`.)
- */
-export function zahlAusDe(roh) {
-  if (roh == null) return null;
-  if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
-  let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
-  if (!t) return null;
-  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
-  // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
-  if (!/^-?\d*\.?\d+$/.test(t)) return null;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
 
 // ------------------------------------------------------------
 //  §E — L'IDENTIFIANT ÉCONOMIQUE STABLE : un coût = une identité.

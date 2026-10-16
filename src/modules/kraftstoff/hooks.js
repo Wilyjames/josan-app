@@ -206,7 +206,23 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       rolle,
       anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
       freigabeKorrigieren: revision((a) => kraftstoffRepository.freigabeKorrigieren(a)),
-      belegPruefen: aktion((a) => kraftstoffRepository.belegPruefen(a)),
+      // BUGS-947 S147-1 / S152-2 / S152-5 (16.10.2026) — UNE SERRURE QUE
+      // PERSONNE NE NOURRIT NE FERME RIEN. Ces trois portes d argent
+      // demandent le droit en parametre depuis les paquets `34ab96261` et
+      // `24043c70c`, et le dépôt refuse bien ce qu il recoit : les clauses le
+      // prouvent. Mais elles etaient servies par `aktion`, qui ne passe NI
+      // role NI surcharge — exactement la lecon pour laquelle `entscheidung`
+      // existe, ecrite vingt lignes plus haut (« un ecran qui cacherait le
+      // bouton ne suffit pas : le magasin doit refuser, et il ne peut refuser
+      // que ce qu il RECOIT »). Depuis l ecran, la serrure etait donc
+      // decorative. `entscheidung` porte le droit ; `...args` reste pose en
+      // DERNIER, donc un composant qui passe deja son propre `rolle`
+      // (`BelegPruefung`, depuis S147-1) garde la main.
+      //  · belegPruefen fixe LE montant qui compte pour la paie ;
+      //  · rueckzahlungAnfordern pose une creance sur un homme ;
+      //  · rueckzahlungErledigen en donne quittance.
+      // Trois decisions d argent : trois portes qui doivent pouvoir refuser.
+      belegPruefen: entscheidung((a) => kraftstoffRepository.belegPruefen(a)),
       // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
       // posée à la main, de la perte reconnue et de la quittance. Elles
       // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :
@@ -219,8 +235,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: aktion((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
-      rueckzahlungErledigen: aktion((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
       vorschussFehlend: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)),

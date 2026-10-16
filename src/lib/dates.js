@@ -49,6 +49,37 @@ export function isoWeek(d){
   x.setUTCDate(x.getUTCDate()+3-((x.getUTCDay()+6)%7));
   const w1=new Date(Date.UTC(x.getUTCFullYear(),0,4));
   return 1+Math.round(((x-w1)/86400000-3+((w1.getUTCDay()+6)%7))/7);}
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — `isoJahr`, LA JUMELLE QUE `isoWeek` N'AVAIT PAS.
+//
+//  Un numero de KW seul ne range rien : le 29.12.2025 est en KW 1, et de
+//  2026. L'annee d'un numero de semaine est celle de son JEUDI, jamais
+//  celle de sa date. La maison le sait et l'avait ecrit SIX FOIS, chaque
+//  fois sur les champs LOCAUX : `lib/lnw.js` l.209, `lib/bedarfsprognose.js`
+//  l.177, `lib/navigation/adresse.js` l.46, `lib/dokument/leser.js` l.109
+//  (dans `isoWochenSchluessel`), `lib/dokument/suche.js` l.137 (en clair,
+//  `dt.getFullYear()`), `modules/ln/postfach.js` l.132. Six ecritures d'une
+//  regle, et toutes avec le defaut que `isoWeek` vient de perdre : lu a
+//  l'ouest de l'UTC, un jour nu relu par `revDate` tombe la veille, donc
+//  parfois dans l'autre ANNEE ISO.
+//
+//  Elle se calcule ici exactement comme `isoWeek` — jour de Berlin par
+//  `berlinTag`, puis arithmetique en UTC — pour que les deux ne puissent
+//  pas se contredire. Une date illisible rend `NaN`, comme sa jumelle.
+//
+//  DEUX APPELANTS a ce jour (`dokument/leser.js`, `dokument/suche.js`). Les
+//  quatre autres copies privees sont signalees au rapport : elles sont dans
+//  des fichiers d'autres lots ou deja clos, et ne sont pas reecrites ici.
+// ------------------------------------------------------------
+/** L'annee ISO (annee de numerotation des semaines) d'un instant : celle du
+ *  JEUDI de sa semaine, lue sur le calendrier de Berlin. `NaN` si illisible. */
+export function isoJahr(d){
+  const tag=berlinTag(d instanceof Date?d:new Date(d));
+  if(!tag)return NaN;
+  const[j,mo,t]=tag.split("-").map(Number);
+  const x=new Date(Date.UTC(j,mo-1,t));
+  x.setUTCDate(x.getUTCDate()+3-((x.getUTCDay()+6)%7));
+  return x.getUTCFullYear();}
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
 const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
 export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
@@ -145,12 +176,39 @@ export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=
 //  lignes plus bas, dans l'en-tete de `berlinTag` (12.10.2026, LAUF 4) :
 //  « La reponse n'est pas de changer `revDate` — on l'a essaye, et les bancs
 //  du n°278 et de l'etalon n°252 l'ont refuse d'une meme voix : un jour nu
-//  doit rester un instant stable. »  MESURE DU 16.10.2026, la correction
-//  posee puis retiree :
-//    · `src/lib/__tests__/wortlaut-541-k12-der-nackte-tag-liest-sich-in-
-//      berlin.test.js` ⑧ — nomme « CE QUI NE CHANGE PAS : un jour nu reste
-//      l'instant stable que les deux etalons exigent » — rouge ;
-//    · `src/lib/__tests__/agenten-zeit-datumsautoritaet.test.js` ⑫ — rouge.
+//  doit rester un instant stable. »
+//
+//  MESURE DU 16.10.2026, REPRISE ET CORRIGEE le meme jour sur demande de L16
+//  (qui avait raison d'exiger les noms). Une premiere redaction de cette note
+//  nommait `agenten-zeit-datumsautoritaet.test.js` « ⑫ » : CE FICHIER N'A
+//  AUCUN TEST NUMEROTE, la reference etait fausse. Les vrais noms, releves en
+//  rejouant tout `src/lib/__tests__` sous TZ=Europe/Berlin, pour CHACUNE des
+//  deux formes que la correction peut prendre :
+//
+//  FORME A — un jour nu lu a MINUIT LOCAL (ce que la maison avait essaye).
+//  Deux bancs rouges, et c'est bien « deux etalons d'une meme voix » :
+//    · `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin.test.js` ⑧
+//      « CE QUI NE CHANGE PAS — un jour nu reste l'instant stable que les deux
+//      etalons exigent » ;
+//    · `wortlaut-541-k14-die-latenten-paare-zaehlen-berliner-tage.test.js` ⑥
+//      « LES JOURS RESTANTS — le MEME INSTANT rend le meme compte sous tous
+//      les fuseaux (etalon n°252) ».
+//
+//  FORME B — un jour nu lu a MINUIT A BERLIN, par `berlinInstant`, que ce lot
+//  vient de poser. C'est la forme que L16 propose, et ELLE N'EST PAS LA MEME :
+//  l'instant devient STABLE (`2026-03-29T22:00:00.000Z` sous Berlin, UTC et
+//  Los Angeles). **K14 ⑥ PASSE** — son exigence est precisement celle-la.
+//  Un seul banc reste rouge, k12 ⑧, et par UNE SEULE de ses deux assertions :
+//      expect(revDate("2026-10-12").toISOString()).toBe("2026-10-12T00:00:00.000Z")
+//  L'etalon n'y epingle pas « un instant stable » mais MINUIT UTC, valeur
+//  litterale. Sa seconde assertion (le meme instant sous trois fuseaux) est
+//  satisfaite par la forme B.
+//
+//  DONC LE REFUS TIENT, MAIS IL NE TIENT PLUS QUE SUR UNE LIGNE, et cette
+//  ligne est un marqueur pose expres — son propre commentaire dit « pour que
+//  le prochain qui voudra reparer revDate trouve le refus ecrit ». Le lever
+//  est une decision qui DEFAIT un etalon : elle appartient a la maison, pas a
+//  un lot, et si elle est prise, k12 ⑧ est a retourner avec.
 //
 //  POURQUOI L'ETALON A RAISON : un jour ecrit (« 2026-03-30 ») doit rendre le
 //  MEME instant pour tous les lecteurs, sinon l'entreprise ne decide plus — le

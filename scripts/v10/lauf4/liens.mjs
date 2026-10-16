@@ -1656,7 +1656,16 @@ export function fonctionsVon(erg, deps) {
     // module : une exclusion se signe sur une preuve qu'on peut aller voir,
     // et c'est ce lieu qui dit si la lecture est la vague de chargement du
     // monolithe, une lecture pour réécrire, ou une vraie lecture d'écran.
-    const litDehors = [...lit].filter(([f, v]) => (schreiberVonFakt.get(f) || []).some((porte) => erg.portes[porte].modul !== v.modul))
+    // 16.10.2026 · BUGS-947 — LES DEUX MOITIES DE L'INSTRUMENT DOIVENT COMPTER
+    // PAREIL. La remontee des liens d'amont ECARTE deliberement le journal et
+    // la cloche (faktArt !== "metier" : eventlog, notifv2, notifstatus,
+    // hinweise — « ils traversent presque tout »). Ce compteur-ci les comptait
+    // encore : des que le correctif du defaut 5 a fait lire state:hinweise a
+    // la coque (dupB, legacy/App.jsx), la porte B accusait un « trou du
+    // releve » que la remontee avait ECARTE expres, pas rate. Meme filtre des
+    // deux cotes, et la preuve reste lisible : le fait ecarte vit dans `lit`.
+    const litDehors = [...lit].filter(([f, v]) => faktArt(f) === "metier"
+      && (schreiberVonFakt.get(f) || []).some((porte) => erg.portes[porte].modul !== v.modul))
       .map(([f, v]) => f + " @ " + v.lieu).sort(cmp);
     const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
     if (!aval.length || !amont.length) eintrag.porteB = classeB({

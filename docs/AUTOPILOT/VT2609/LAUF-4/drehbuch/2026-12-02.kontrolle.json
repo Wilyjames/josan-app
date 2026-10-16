@@ -77,7 +77,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -205,7 +205,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -415,7 +415,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -550,7 +550,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -751,7 +751,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -868,7 +868,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -1048,7 +1048,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1173,7 +1173,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -1384,7 +1384,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1518,7 +1518,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2749,9 +2749,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:986",
+   "torOrt": "src/lib/ketten/repository.js:1017",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -2780,7 +2780,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2859,7 +2859,7 @@
      "porte": "kettenRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -2948,7 +2948,7 @@
      "porte": "kettenRepository.schrittAusfuehren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3025,7 +3025,7 @@
      "porte": "kettenRepository.schrittWiederholen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3105,7 +3105,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3187,7 +3187,7 @@
      "porte": "kettenRepository.starten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3280,7 +3280,7 @@
      "porte": "kettenRepository.vorbereiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3384,9 +3384,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:986",
+   "torOrt": "src/lib/ketten/repository.js:1017",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "",
@@ -3415,7 +3415,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:987",
+     "zeile": "src/lib/ketten/repository.js:1018",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund wird nichts zurückgenommen.",
@@ -3444,9 +3444,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:986",
+   "torOrt": "src/lib/ketten/repository.js:1017",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -3501,7 +3501,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3509,7 +3509,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:991",
+     "zeile": "src/lib/ketten/repository.js:1022",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3524,7 +3524,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:997",
+     "zeile": "src/lib/ketten/repository.js:1028",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer abbrechen sur un dossier déjà abandonné relit l'état et refuse (schon_abgebrochen) : aucune seconde marque, aucune seconde ligne",
@@ -3534,7 +3534,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:998",
+     "zeile": "src/lib/ketten/repository.js:1029",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_abgebrochen",
@@ -3604,9 +3604,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:986",
+   "torOrt": "src/lib/ketten/repository.js:1017",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -3635,7 +3635,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -3676,9 +3676,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:1017)",
    "tor": "kettenRepository.abbrechen",
-   "torOrt": "src/lib/ketten/repository.js:986",
+   "torOrt": "src/lib/ketten/repository.js:1017",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "second onglet, même abandon",
@@ -3697,7 +3697,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/ketten/repository.js:997"
+      "clefQuelle": "src/lib/ketten/repository.js:1028"
      },
      {
       "was": "état final",
@@ -3714,7 +3714,7 @@
      "porte": "kettenRepository.abbrechen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:997",
+     "zeile": "src/lib/ketten/repository.js:1028",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Kette ist schon abgebrochen.",
@@ -3723,7 +3723,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:997"
+      "clefQuelle": "src/lib/ketten/repository.js:1028"
      },
      "endzustand": "le dossier n'est abandonné qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abgebrochen déjà posé et refuse"
     }
@@ -3895,7 +3895,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3918,7 +3918,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:974",
+     "zeile": "src/lib/ketten/repository.js:1004",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer schrittZurueckziehen sur une étape déjà retirée (zu_genehmigen) est refusé par schrittUmkehrbar (stand !== erledigt) avant toute écriture : aucune seconde marque, aucune seconde ligne",
@@ -3928,7 +3928,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:975",
+     "zeile": "src/lib/ketten/repository.js:1005",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kette_schritt_zurueckgezogen",
@@ -4046,7 +4046,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:1093",
+     "zeile": "src/lib/ketten/repository.js:1124",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
@@ -4115,7 +4115,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/ketten/repository.js:974"
+      "clefQuelle": "src/lib/ketten/repository.js:1004"
      },
      {
       "was": "état final",
@@ -4145,7 +4145,7 @@
      "porte": "kettenRepository.schrittZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/ketten/repository.js:974",
+     "zeile": "src/lib/ketten/repository.js:1004",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen.",
@@ -4154,7 +4154,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:ketten",
-      "clefQuelle": "src/lib/ketten/repository.js:974"
+      "clefQuelle": "src/lib/ketten/repository.js:1004"
      },
      "endzustand": "le dossier porte une seule marque de retrait (celle du premier onglet) ; le rejeu du second après la collision trouve l'étape déjà zu_genehmigen et refuse"
     }
@@ -4190,9 +4190,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1126)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1162)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1126",
+   "torOrt": "src/modules/zeitbefund/repository.js:1162",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Marek Wolf",
@@ -4202,7 +4202,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund",
-    "quelle": "src/modules/zeitbefund/repository.js:1246"
+    "quelle": "src/modules/zeitbefund/repository.js:1282"
    },
    "lesen": [
     {
@@ -4220,11 +4220,11 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1127",
+     "zeile": "src/modules/zeitbefund/repository.js:1163",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund",
-     "quelle": "src/modules/zeitbefund/repository.js:1246"
+     "quelle": "src/modules/zeitbefund/repository.js:1282"
     }
    ],
    "deckt": [
@@ -4243,7 +4243,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:978 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:981 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -4258,9 +4258,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1126)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1162)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1126",
+   "torOrt": "src/modules/zeitbefund/repository.js:1162",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Jonas Reuter",
@@ -4273,7 +4273,7 @@
      "filter": {
       "key": "eq.state:antraege"
      },
-     "quelle": "src/modules/zeitbefund/repository.js:1138"
+     "quelle": "src/modules/zeitbefund/repository.js:1174"
     }
    },
    "erwartet": {
@@ -4297,7 +4297,7 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1260",
+     "zeile": "src/modules/zeitbefund/repository.js:1296",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
@@ -4322,7 +4322,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:978 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:981 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -4345,9 +4345,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1126)",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1162)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-   "torOrt": "src/modules/zeitbefund/repository.js:1126",
+   "torOrt": "src/modules/zeitbefund/repository.js:1162",
    "eingabe": {
     "antragId": "<même id>",
     "akteur": "Sabine Krug",
@@ -4360,13 +4360,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-    "quelle": "src/modules/zeitbefund/repository.js:1247",
+    "quelle": "src/modules/zeitbefund/repository.js:1283",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:antraege",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1138"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1174"
      },
      {
       "was": "état final",
@@ -4396,16 +4396,16 @@
      "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:1138",
+     "zeile": "src/modules/zeitbefund/repository.js:1174",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
-     "quelle": "src/modules/zeitbefund/repository.js:1247",
+     "quelle": "src/modules/zeitbefund/repository.js:1283",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:antraege",
-      "clefQuelle": "src/modules/zeitbefund/repository.js:1138"
+      "clefQuelle": "src/modules/zeitbefund/repository.js:1174"
      },
      "endzustand": "le premier onglet retire l'Antrag et les provenances des jours couverts ; le second, rejoué sur l'état frais après la collision, ne retrouve plus l'Antrag et échoue, l'absence reste retirée une seule fois, rien n'est perdu ni dupliqué"
     }
@@ -4426,7 +4426,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:978 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:981 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"

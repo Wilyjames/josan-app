@@ -188,7 +188,23 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // comme le `fehlschlagVerbuchen` de MaterialVerfolgung l'a appris.
       //
       // On remet donc la signature a `null` : le tour suivant rejoue le lot.
-      zuletzt.current = null;
+      //
+      // MAIS SEULEMENT SI ELLE EST ENCORE LA MIENNE (question de L02, lot
+      // i18n : « une symetrie apparente est un mauvais guide »). Entre la
+      // pose de la signature et ce refus, un tour plus recent a pu en poser
+      // une AUTRE et lancer son propre lot. L'effacer a l'aveugle jetterait
+      // l'ecriture du tour suivant, pas la mienne.
+      //
+      // Ce que cela coutait aujourd'hui : un rejeu redondant, et rien de
+      // plus — `notifications/repository.js` garantit que « reemettre a
+      // l'identique n'est pas emettre » (mesure de production du 08.08),
+      // c'est meme pourquoi les Waechter renvoient leurs constats a chaque
+      // ouverture avec un id fixe. Donc aucun avis double, aucun droit
+      // accorde en silence. Je le resserre quand meme, et pour la raison
+      // meme que ce lot a defendue ailleurs : ne pas faire dependre sa
+      // propre justesse de la garantie d'un module voisin quand deux mots
+      // suffisent a s'en passer.
+      if (zuletzt.current === signatur) zuletzt.current = null;
       console.warn("[material] waechter", e);
     });
     // n°269 — `weeks`, `vorschlagEntscheidungen` et `rueckgaben` entrent dans

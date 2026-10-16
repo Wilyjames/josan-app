@@ -43,6 +43,7 @@ import process from "node:process";
 import auto from "../../../i18n.auto.js";
 import { tt, ttFor, setActiveLang } from "../../../i18n.js";
 import { DEMO_KEY, AUFTRAG_KEY, ANGEBOTEN_KEY, auftragSetzen, auftragLesen } from "../../../lib/tutorial/welt.js";
+import { gemerkteWelt, merkbareWelt, sitzungsWelt, weltZugang } from "../../../lib/profil-laden.js";
 
 const GATE = fs.readFileSync(path.resolve(process.cwd(), "src/AuthGate.jsx"), "utf8");
 
@@ -51,10 +52,63 @@ const GATE = fs.readFileSync(path.resolve(process.cwd(), "src/AuthGate.jsx"), "u
 // ============================================================
 describe("#46 — « Datei (optional) (2) » n'est plus traduit a moitie", () => {
   it("le terrain : la clef longue EST au dictionnaire, la plus longue encore ne l'est pas", () => {
-    // Sans ces deux faits, ce bloc ne mesurerait rien.
-    expect(auto.fr["Datei (optional)"], "la bonne clef doit exister").toBeTruthy();
-    expect(auto.fr["Datei"], "et la courte aussi, d'ou le repli d'avant").toBeTruthy();
-    expect(auto.fr["Datei (optional) (2)"], "la composee, non").toBeUndefined();
+    //  PREMISSE, PAS PROPRIETE. Ces trois faits vivent dans `src/i18n.auto.js`,
+    //  qui est HORS de mon perimetre et que la coordination modifie pendant la
+    //  campagne (elle y a pose la clef de S007-2, et les douze de L01 doivent
+    //  suivre). Un rouge ICI ne dit donc PAS que la correction #46 est cassee :
+    //  il dit que le dictionnaire du voisin a bouge sous la demonstration.
+    //  C'est la forme que L10 a fait circuler — « une preuve adossee au
+    //  fichier d'un autre lot tombe quand cet autre lot se corrige ». La
+    //  PROPRIETE, elle, est mesuree juste en dessous sans nommer aucune clef.
+    //  Mesure du 16.10 : les trois faits tiennent aussi sur
+    //  `origin/bugs947/integration` (qui porte 10 clefs de plus que ma branche).
+    expect(auto.fr["Datei (optional)"], "le dictionnaire du voisin a bouge : la clef longue a disparu").toBeTruthy();
+    expect(auto.fr["Datei"], "le dictionnaire du voisin a bouge : la clef courte a disparu").toBeTruthy();
+    expect(auto.fr["Datei (optional) (2)"], "le dictionnaire du voisin a bouge : la composee y est entree").toBeUndefined();
+  });
+
+  it("⭐ LA PROPRIETE, sans nommer aucune clef : le pli prend TOUJOURS la tete la plus longue", () => {
+    //  On ne cite plus « Datei » : on CHERCHE dans le dictionnaire tel qu'il
+    //  est une paire qui met la regle a l'epreuve — une clef `tete (queue)`
+    //  dont la `tete` est AUSSI au dictionnaire. La mesure suit alors le
+    //  fichier du voisin au lieu de s'y adosser : elle vaut sur ma branche,
+    //  sur l'integration, et apres n'importe quelle regeneration.
+    const paires = [];
+    for (const k of Object.keys(auto.fr)) {
+      const m = k.match(/^(.*\S)\s*\([^()]*\)$/);
+      if (!m) continue;
+      const tete = m[1];
+      if (auto.fr[tete] == null) continue;
+      if (auto.fr[k + " (2)"] != null) continue;   // la composee existe : elle gagnerait en direct
+      paires.push({ k, tete });
+      if (paires.length >= 25) break;
+    }
+    expect(paires.length, "aucune paire `tete (queue)` dans le dictionnaire : la regle n'est plus mise a l'epreuve").toBeGreaterThan(0);
+
+    //  ET IL FAUT DISTINGUER LES PAIRES QUI TRANCHENT DE CELLES QUI NE
+    //  TRANCHENT PAS. Pour beaucoup de clefs, la traduction longue EST la
+    //  traduction de la tete suivie du meme suffixe — « Kosten ohne
+    //  Mobilität (€) » donne « Coûts hors mobilité (€) », et « (€) » ne se
+    //  traduit pas. Sur celles-la, l'ancien resultat et le nouveau SE
+    //  CONFONDENT : rien ne peut les departager, et l'affirmer serait faux.
+    //  (Premiere version de cette mesure : elle l'affirmait, et elle avait
+    //  tort — c'est le banc qui s'est corrige, pas le code.)
+    const tranchantes = paires.filter(({ k, tete }) =>
+      auto.fr[k] !== auto.fr[tete] + k.slice(tete.length));
+    expect(tranchantes.length, "aucune paire ne departage l'ancien du nouveau : cette mesure ne mesurerait rien").toBeGreaterThan(0);
+
+    for (const { k } of paires) {
+      //  Vrai pour TOUTES : la clef entiere gagne quand elle existe, et sur
+      //  `k + " (2)"` le pli retient `k` — la tete la PLUS LONGUE.
+      expect(ttFor("fr", k), k).toBe(auto.fr[k]);
+      expect(ttFor("fr", k + " (2)"), k + " (2)").toBe(auto.fr[k] + " (2)");
+    }
+    for (const { k, tete } of tranchantes) {
+      //  Et seulement sur celles qui tranchent : ce n'est PAS l'ancien
+      //  resultat, celui qui coupait sur la premiere parenthese.
+      expect(ttFor("fr", k + " (2)"), "retombe sur la tete courte : c'est le defaut #46")
+        .not.toBe(auto.fr[tete] + k.slice(tete.length) + " (2)");
+    }
   });
 
   it("⭐ la tete retenue est « Datei (optional) », pas « Datei »", () => {
@@ -149,6 +203,65 @@ describe("#37 — le profil du precedent ne survit plus a un changement de compt
     expect(vergessen("yilmaz-id", undefined)).toBe(false);
   });
 
+  // ----------------------------------------------------------
+  //  RELECTURE · LE POINT AVEUGLE DE LA MESURE CI-DESSUS.
+  //  Elle mesure que la garde NE PART PAS quand l'identifiant est illisible
+  //  — ce qui est juste. Elle ne mesurait pas ce que devenait la MEMOIRE,
+  //  et c'est la qu'etait le trou : l'ecriture `profilFuer.current =
+  //  werJetzt` etait INCONDITIONNELLE, donc une session sans `user`
+  //  effacait le souvenir de A. La personne suivante arrivait alors avec un
+  //  `current` vide, la garde exige un `current` connu, et son
+  //  `setProfile(undefined)` ne partait plus.
+  //
+  //  C'est la forme que le lot L08 a fait circuler, prise par l'autre bout :
+  //  « la valeur VIDE du discriminant passe pour une nouvelle identite. »
+  //  Chez lui elle levait deux oublis au lieu de zero ; ici elle en perd un.
+  //
+  //  LATENT, PAS VIVANT : `if (!session) return;` passe avant, donc une
+  //  deconnexion ordinaire ne traverse jamais ce code. Mais la regle est
+  //  posee dans CET ecran pour ne pas dependre de ce que ses appelants
+  //  garantissent.
+  // ----------------------------------------------------------
+  describe("#37 · relecture — une identite illisible n'efface pas celle qu'on tenait", () => {
+    /** Ce que la memoire retient, telle que le fichier l'ecrit aujourd'hui. */
+    const merken = (zuletzt, jetzt) => (jetzt || zuletzt) || null;
+    /** L'ecriture inconditionnelle d'avant — le temoin. */
+    const merkenAlt = (zuletzt, jetzt) => jetzt || null;
+
+    it("une identite connue remplace la precedente", () => {
+      expect(merken("yilmaz-id", "nowak-id")).toBe("nowak-id");
+    });
+
+    it("⭐ une identite illisible laisse en place celle qu'on tenait", () => {
+      expect(merken("yilmaz-id", null)).toBe("yilmaz-id");
+      expect(merken("yilmaz-id", undefined)).toBe("yilmaz-id");
+    });
+
+    it("la premiere identite s'installe normalement", () => {
+      expect(merken(null, "yilmaz-id")).toBe("yilmaz-id");
+    });
+
+    it("⭐ la sequence qui compte : A, une session sans `user`, puis B — B est bien oublie", () => {
+      let m = merken(null, "yilmaz-id");
+      m = merken(m, null);              // la session sans `user` traverse
+      expect(m, "le souvenir de A doit tenir").toBe("yilmaz-id");
+      expect(vergessen(m, "nowak-id"), "B doit obtenir son oubli").toBe(true);
+    });
+
+    it("⭐ TEMOIN — avec l'ecriture inconditionnelle, B gardait le profil de A", () => {
+      let m = merkenAlt(null, "yilmaz-id");
+      m = merkenAlt(m, null);           // ici le souvenir de A tombe
+      expect(m).toBe(null);
+      expect(vergessen(m, "nowak-id"), "c'est la fuite de droits que #37 ferme").toBe(false);
+    });
+
+    it("⭐ le fichier livre ne retient qu'une identite connue, et n'ecrit la memoire qu'une fois", () => {
+      const ecritures = GATE.split("\n").filter((l) => /profilFuer\.current\s*=/.test(l));
+      expect(ecritures.length, "un seul endroit ecrit la memoire d'identite").toBe(1);
+      expect(ecritures[0], "l'ecriture n'est pas gardee par `werJetzt`").toMatch(/\bif\s*\(\s*werJetzt\s*\)/);
+    });
+  });
+
   it("⭐ le fichier livre pose bien l'oubli, et sous cette condition-la", () => {
     expect(GATE).toContain("const profilFuer = useRef(null);");
     expect(GATE).toContain("const werJetzt = (session.user && session.user.id) || null;");
@@ -156,12 +269,60 @@ describe("#37 — le profil du precedent ne survit plus a un changement de compt
     expect(GATE).toContain("profilFuer.current = werJetzt;");
   });
 
-  it("⭐ ce qui est oublie : le profil, l'etat, ET le monde du compte", () => {
+  it("⭐ ce qui est oublie : le profil et l'etat, et RIEN DE PLUS", () => {
     const i = GATE.indexOf("if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {");
     const bloc = GATE.slice(i, GATE.indexOf("profilFuer.current = werJetzt;", i));
     expect(bloc).toContain('setProfile(undefined); setZustand("laedt");');
-    expect(bloc, "le monde est celui d'un compte, pas de l'onglet")
-      .toContain("setWelt(null); weltRef.current = null;");
+    // RELECTURE DE MA PROPRE CORRECTION — voir le bloc ci-dessous. Toucher au
+    // monde ici detruit le choix d'onglet que la porte vient de ranger pour le
+    // compte QUI ARRIVE, et fait tomber une digue.
+    expect(bloc, "le monde ne s'oublie pas ici").not.toContain("weltRef.current = null");
+    expect(bloc).not.toContain("setWelt(null)");
+  });
+
+  // ----------------------------------------------------------
+  //  POURQUOI LE MONDE NE S'OUBLIE PAS DANS CE BLOC.
+  //  Un premier jet de #37 y ajoutait `setWelt(null); weltRef.current = null;`
+  //  par symetrie apparente avec les trois autres endroits qui oublient le
+  //  monde. C'etait faux deux fois, et ce bloc mesure les deux.
+  // ----------------------------------------------------------
+  describe("#37 · relecture — le choix d'onglet du compte QUI ARRIVE survit", () => {
+    const A = "a@josan.de", B = "b@josan.de";
+
+    it("① c'etait INUTILE : le monde d'un autre compte ne fuyait deja pas", () => {
+      // `gemerkteWelt` refuse un choix range sous un autre courriel. La
+      // protection que ce jet ajoutait existait donc deja, une couche plus bas.
+      expect(gemerkteWelt(merkbareWelt(A, "disposition"), B)).toBe(null);
+      expect(gemerkteWelt(merkbareWelt(A, "disposition"), A)).toBe("disposition");
+    });
+
+    it("⭐ ② et c'etait NUISIBLE : sans le choix de la porte, une digue tombe", () => {
+      // Le chemin ordinaire d'un appareil partage : A se deconnecte, B se
+      // connecte. `profilFuer.current` porte encore A, donc le bloc part pour
+      // la session de B — dont la porte VIENT de ranger le choix d'onglet.
+      const choixDeLaPorte = merkbareWelt(B, "disposition");
+      const role = "mitarbeiter";          // B n'a PAS le droit d'etre Disposition
+
+      // Avec le choix garde : la porte refuse, comme le 14.10 l'a decide.
+      const avec = sitzungsWelt({ welt: gemerkteWelt(choixDeLaPorte, B), role });
+      expect(avec).toBe("disposition");
+      expect(weltZugang({ welt: avec, role }), "la digue tient")
+        .toEqual({ ok: false, grund: "kein_dispo" });
+
+      // Avec `weltRef` mis a null et le stockage REFUSE (le cas meme pour
+      // lequel `weltRef` existe) : le choix est perdu, et le refus devient
+      // une admission silencieuse dans l'autre monde.
+      const sans = sitzungsWelt({ welt: gemerkteWelt(null, B), role });
+      expect(sans, "on retombe sur le monde du ROLE").toBe("mitarbeiter");
+      expect(weltZugang({ welt: sans, role }), "REFUSE est devenu ADMIS")
+        .toEqual({ ok: true });
+    });
+
+    it("le profil et l'etat suffisent : c'est eux que l'app lit pour les droits", () => {
+      // Ce que #37 doit empecher — voir l'app tourner avec le profil du
+      // precedent — est entierement porte par `profile` et `zustand`.
+      expect(GATE).toContain('setProfile(undefined); setZustand("laedt");');
+    });
   });
 
   it("l'oubli est pose AVANT la lecture du profil — sinon il ne sert a rien", () => {
@@ -204,8 +365,15 @@ describe("X9 — `josan_demo` ne survit plus a la deconnexion", () => {
   }
 
   it("le terrain : les deux clefs du monde d'exercice sont bien celles-la", () => {
-    expect(DEMO_KEY).toBe("josan_demo");
-    expect(AUFTRAG_KEY).toBe("josan_tutorial");
+    //  PREMISSE, PAS PROPRIETE — meme remarque que pour le dictionnaire.
+    //  Ces deux valeurs vivent dans `src/lib/tutorial/welt.js`, hors de mon
+    //  perimetre. Un rouge ici dit que le voisin a RENOMME sa clef, pas que
+    //  la correction X9 est cassee : `AuthGate.jsx` IMPORTE ces constantes et
+    //  suit donc le renommage tout seul — c'est exactement pour cela qu'il les
+    //  importe au lieu de recopier les chaines. Les mesures de propriete, en
+    //  dessous, n'utilisent que les constantes importees.
+    expect(DEMO_KEY, "le voisin a renomme sa clef de demonstration").toBe("josan_demo");
+    expect(AUFTRAG_KEY, "le voisin a renomme sa clef d'ordre de mission").toBe("josan_tutorial");
   });
 
   it("⭐ apres le depart, la demonstration est eteinte", () => {

@@ -86,12 +86,64 @@ describe("S146-5 — zero Baustelle cochee n est pas une liberation", () => {
   });
 });
 
-describe("S146-6 — « pas encore lu » n est pas « rien »", () => {
-  it("la Prüfung ne se prononce pas sans ses deux sources", () => {
-    const i = LT_ANFRAGEN.indexOf("const pruefungVon = (a) => {");
-    expect(i).toBeGreaterThan(0);
-    const corps = LT_ANFRAGEN.slice(i, i + 1400);
-    expect(corps).toMatch(/if \(!Array\.isArray\(uk\.unterkuenfte\) \|\| !Array\.isArray\(uk\.entscheidungen\)\) return null;/);
+// ------------------------------------------------------------
+//  16.10.2026, SECOND TOUR — CETTE CLAUSE GELAIT UN CORRECTIF TROP LARGE, et
+//  le lot L13 l a mesure sur l arbre d integration : le banc
+//  `w269-tankgeld-oder-unterkunft` ⑰ — dix-neuf clauses, VERT sur la base —
+//  perdait l ancre `kraftstoff.anfrage.unterkunft-pruefung`.
+//
+//  Elle exigeait `if (!Array.isArray(uk.unterkuenfte) ||
+//  !Array.isArray(uk.entscheidungen)) return null;` — c est-a-dire l extinction
+//  de TOUTE la carte. Or le signal principal de cette Prüfung, le SEUIL sur le
+//  Tank de la semaine, ne doit rien a ces deux listes. Mon correctif faisait
+//  donc disparaitre « il faut verifier ou part l argent » pendant que l ecran
+//  charge. La clause demande maintenant la PROPRIETE juste, en deux moities :
+//  le seuil SURVIT a une source non lue, et la seule conclusion qu un lit non
+//  lu pouvait porter — la raison de REPOS — se tait.
+// ------------------------------------------------------------
+describe("S146-6 — « pas encore lu » n est pas « rien », mais ce n est pas « rien a dire »", () => {
+  const i = LT_ANFRAGEN.indexOf("const pruefungVon = (a) => {");
+  const corps = () => {
+    expect(i, "la fonction existe").toBeGreaterThan(0);
+    return LT_ANFRAGEN.slice(i, i + 4200);
+  };
+
+  it("plus aucune extinction en bloc de la Prüfung", () => {
+    expect(corps(), "le `return null` large a disparu")
+      .not.toMatch(/if \(!Array\.isArray\(uk\.unterkuenfte\) \|\| !Array\.isArray\(uk\.entscheidungen\)\) return null;/);
+  });
+
+  it("la Prüfung est rendue telle quelle des que le lit EST lu", () => {
+    expect(corps(), "lit lu = rien a retirer")
+      .toMatch(/if \(!p \|\| !p\.aktiv \|\| Array\.isArray\(uk\.unterkuenfte\)\) return p;/);
+  });
+
+  it("et seule la raison de REPOS se tait quand le lit n est pas lu", () => {
+    const k = corps();
+    expect(k, "on ne touche que `ruhe.hinweis`").toMatch(/if \(!\(p\.ruhe && p\.ruhe\.hinweis\)\) return p;/);
+    expect(k, "la raison est retiree par son propre texte")
+      .toMatch(/const gruende = p\.gruende\.filter\(\(g\) => g !== p\.ruhe\.text\);/);
+    expect(k, "une carte sans raison ne se montre pas").toMatch(/if \(!gruende\.length\) return null;/);
+    expect(k, "et le signal de repos cesse de valoir")
+      .toMatch(/return \{ \.\.\.p, gruende, ruhe: \{ \.\.\.p\.ruhe, hinweis: false \} \};/);
+  });
+
+  it("le reproche, lui, ne pouvait PAS naitre d une liste non lue — mesure chez la source", () => {
+    // La clause ne se contente pas de mon raisonnement : elle le verifie dans
+    // `tankgeld.js`. `widerspruch` exige un lit CONNU, donc une liste non lue
+    // n accuse personne ; c est ce qui rend le retrait de la seule raison de
+    // repos suffisant.
+    const TG = lies("src/modules/unterkunft/tankgeld.js");
+    expect(TG, "la contradiction exige un lit connu")
+      .toMatch(/const widerspruch = !!vorhanden && tank\.tage >= P\.tankAufmerksamkeitAbTagen/);
+    expect(TG, "et la raison de repos est batie sur l ABSENCE de lit")
+      .toMatch(/hinweis: ruheTage >= P\.ruheHinweisAbTagenInFolge && !unterkunftVorhanden/);
+    expect(TG, "le seuil, lui, ne lit que le Tank et le plan")
+      .toMatch(/const schwelle = tageBasis >= P\.tankAufmerksamkeitAbTagen && betragBasis >= P\.tankAufmerksamkeitAbEuro;/);
+  });
+
+  it("et `geprueft` ne s affiche que s il existe : une liste non lue se tait deja", () => {
+    expect(LT_ANFRAGEN).toMatch(/\{pruefung\.geprueft &&/);
   });
 });
 
@@ -145,14 +197,18 @@ describe("S147-1 / S147-2 / S147-3 — un seul droit par ecran", () => {
       .not.toMatch(/darfVerlust = drole === "kraftstoff"/);
   });
 
+  // 16.10.2026, SECOND TOUR — cette clause gelait le verrou sous sa forme
+  // fautive : UN etat compare par `maId`, que la seconde ligne de solde
+  // ecrasait. Elle demande desormais la serrure PAR LIGNE (`lohnLaeuft`).
+  // Le detail se mesure dans L07-VERROUS-second-tour.
   it("S147-3 — les deux commandes des soldes ont droit ET verrou", () => {
     const i = LT_BELEGE.indexOf("lohnabzugVorschlagen({");
     expect(i).toBeGreaterThan(0);
     const davor = LT_BELEGE.slice(Math.max(0, i - 700), i);
-    expect(davor).toMatch(/disabled=\{!darfRevidieren \|\| lohnBusy === s\.maId\}/);
+    expect(davor).toMatch(/disabled=\{!darfRevidieren \|\| lohnLaeuft\(s\.maId\)\}/);
     const j = LT_BELEGE.indexOf("aufrechnungFreischalten({");
     const davor2 = LT_BELEGE.slice(Math.max(0, j - 700), j);
-    expect(davor2).toMatch(/disabled=\{!darfRevidieren \|\| lohnBusy === s\.maId\}/);
+    expect(davor2).toMatch(/disabled=\{!darfRevidieren \|\| lohnLaeuft\(s\.maId\)\}/);
   });
 });
 

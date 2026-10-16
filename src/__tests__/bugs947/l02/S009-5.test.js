@@ -176,6 +176,6 @@ describe("⑤ CHAÎNE — le composant appelle la règle aux trois moments", () 
   });
 
   it("le premier doigt garde un contexte utilisable même quand rien n'a été remesuré", () => {
-    expect(src).toContain("const ctx = gemessen || canvasRef.current.getContext(\"2d\");");
+    expect(src).toContain("const ctx = frisch || canvasRef.current.getContext(\"2d\");");
   });
 });

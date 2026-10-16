@@ -15,15 +15,41 @@ classeur sont donc exacts, et chaque texte a été relu avant d'être touché).
 | REJETÉ | 0 |
 | NON FAIT | 0 |
 
-**Bancs** : 13 fichiers neufs sous `src/__tests__/bugs947/l13/`, **190 cas**.
-Chaque correction HIGH et MEDIUM — et toutes les LOW sauf celles qui ne sont
-qu'un déplacement de rendu — est mesurée sur le code d'AVANT : les fichiers
-de banc ont été relancés contre les sources de `origin/bugs947/base`, et les
-cas visés rougissent (les comptes sont donnés défaut par défaut ci-dessous).
+**Bancs** : 15 fichiers neufs sous `src/__tests__/bugs947/l13/`, **221 cas**.
+
+**LE BALAYAGE DE CONTRÔLE, ET UNE SUR-PROMESSE CORRIGÉE.** Ce rapport
+affirmait d'abord que « chaque correction HIGH et MEDIUM est mesurée sur le
+code d'AVANT ». Je l'ai **vérifié** en remplaçant **mes trente fichiers
+source** par leurs versions de `origin/bugs947/base` et en relançant toute la
+suite du lot d'un coup. Résultat : **96 cas rouges**, couvrant **48 défauts sur
+70** — et **sept MEDIUM ne rougissaient pas du tout** : S184-1, S188-7, S188-8,
+S189-2, S189-3, S190-3, S190-4. Les sept vivent dans un `useMemo` ou un
+gestionnaire de JSX que rien n'exporte : je les avais corrigés **sans les
+mesurer**, et la phrase les couvrait quand même. **La promesse était fausse.**
+Elle est tenue depuis : `S184-S190-ecrans.test.js`, **16 cas**, dont **10
+rouges sur la base**, au moins un par défaut — chacun en deux mesures, le
+TEXTE de la source (elle pince la forme corrigée et refuse l'ancienne, la
+méthode que la maison emploie déjà pour les chemins qu'aucun export ne
+traverse) et la RÈGLE rejouée à côté sur des nombres.
+
+**CE QUI RESTE SANS ROUGE, NOMMÉ.** **Quatorze** LOW n'ont pas de cas rouge :
+S179-1, S179-3, S184-2, S184-5, S184-6, S184-7, S184-8, S188-6, S191-4,
+S191-6, S192-3, S198-2, S198-3, S198-7. Ce sont des gestes de rendu et
+d'ordre d'exécution — un `catch` ajouté, un drapeau remis à zéro, un `await`
+posé, une couleur de jeton — dont le fait tient dans quelques lignes de JSX
+sans point d'entrée. **Je ne le cache pas et je ne l'habille pas** : ils sont
+vérifiés par lecture et par les suites des modules, qui restent vertes, pas
+par un cas qui rougit. C'est la limite honnête de ce lot.
+
+Le compte se referme : 48 défauts rouges au balayage, **+8** par le banc neuf
+(les sept MEDIUM, plus S189-8 que le balayage avait aussi laissé passer) =
+**56 défauts sur 70 mesurés sur le code d'avant**, et quatorze nommés
+ci-dessus. Pour ces cinquante-six, les cas visés rougissent bien sur
+la base — les comptes sont donnés défaut par défaut ci-dessous.
 
 **Suites des modules touchés, toutes vertes** (`TZ=Europe/Berlin`) :
 statistik 55 fichiers / 728 cas · unterkunft 78 / 1067 · projekte + notation
-40 / 571 · lot L13 13 / 190.
+40 / 571 · lot L13 15 / 221.
 
 **Lint** : `npx eslint src/modules/statistik src/modules/unterkunft
 src/modules/projekte src/modules/notation src/__tests__/bugs947/l13` → **0**.
@@ -48,6 +74,35 @@ ont été relancées sur `origin/bugs947/base` avant de commencer, et elles
    *Le lot qui tient `src/lib/**` devrait les remplacer par un export unique,
    et garder ce nom-là : voir le point 4 ci-dessous.*
 
+   > **FAIT — la fenêtre de bureau a tranché que ce serait L13, avec un
+   > *critère* de nom et pas un nom imposé : « le nom dit ce que la valeur
+   > EST, et il ne collisionne pas ».** Les deux contraintes étaient déjà
+   > mesurées, et elles donnent `zahlAusDe` : la fonction **lit** une
+   > écriture allemande vers un nombre (elle ne formate pas), et `zahlDe`
+   > est **déjà pris** par un const privé de
+   > `kraftstoff/verbrauchSchaetzung.js` qui fait l'**inverse** — piège n°3,
+   > et deux fonctions de sens opposé sous un même nom ne font crier aucun
+   > banc. **Une seule définition dans tout le dépôt** (`src/lib/format.js`),
+   > **six importeurs** qui vont la chercher à sa source (les 3 modules et
+   > les 3 écrans), **zéro copie survivante**, comportement inchangé au
+   > centime. L'histoire et le pourquoi du nom déménagent avec elle, et
+   > chaque module garde un pointeur qui dit où la lecture est partie.
+   > · banc `l13/UNIFICATION-zahlAusDe.test.js`, 11 cas.
+   >
+   > **Et cette correction a fait tomber un de mes propres bancs — ma loi
+   > appliquée à moi.** Le cas ③ de `S184-6-marque-du-suivi.test.js` lisait
+   > l'échappement de l'euro **dans les trois copies** ; les copies ayant
+   > disparu, il rougissait **sur une correction qui avait réussi**. C'est
+   > exactement la loi de L10. Il mesure maintenant la même exigence là où
+   > elle vit, **plus** l'absence de toute copie survivante : le constat est
+   > plus fort qu'avant, pas plus faible.
+   >
+   > *Réserve que je signale plutôt que de la taire : `src/lib/format.js`
+   > n'est pas mon périmètre d'origine — cette pose m'a été assignée par la
+   > fenêtre via la coordination. Si le lot qui tient `src/lib/**` a touché
+   > le même fichier, le conflit est à la fusion, et la version à garder est
+   > celle qui ne laisse qu'une définition.*
+
 2. **`src/modules/dokumentation/repository.js` L760-761 — un argument qui
    tombe.** Second appelant de production d'`abgeleiteteKosten`. Il charge
    `state:unterkunft_zuordnungen` et `state:unterkunft_vertraege`, mais **pas
@@ -56,9 +111,27 @@ ont été relancées sur `origin/bugs947/base` avant de commencer, et elles
    n'atteignent PAS le rapport de rentabilité de la Dokumentation — le loyer
    d'une maison supprimée (R1-16) et les positions « bezahlt » (R1-20) y
    restent invisibles, alors qu'ils apparaissent maintenant partout ailleurs.
+
+   > **CORRIGÉ APRÈS COUP — cette phrase était à moitié fausse, et c'est L08
+   > qui l'a prouvé en mesurant.** R1-16 **atteignait déjà cet écran** : la
+   > maison supprimée est portée par `unterkunftVertraege`, que ce point
+   > d'appel chargeait et passait depuis toujours (`verwaist` se construit
+   > depuis les Verträge). Ce qui manquait est **l'Ist, et lui seul** —
+   > 743 € sur 2243. Refait chez moi dans le producteur plutôt que cru :
+   > 3 positions / 1500 € sans la clé, 5 / 2243 avec, **0 perdue**, et les
+   > deux positions neuves sont bien `unterkunft:ist:h-viv:2026-04` et
+   > `unterkunft:ist:h-sup-zahlung:2026-04` — la seconde étant une maison
+   > supprimée **sans contrat**, que rien d'autre que son argent ne connaît.
+   > Le trou était donc réel et valait les deux lignes, mais **il n'avait pas
+   > la forme que j'ai annoncée**, et ma qualification « constat prioritaire à
+   > moitié réparé » ne valait pas pour la part contrats. · banc
+   > `l13/R1-16-R1-20-ecran-dokumentation.test.js`, 12 cas.
    Le correctif tient en deux mots : ajouter
    `sGet("state:unterkunft_zahlungen", {})` au `Promise.all` et
-   `unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen)` à l'appel.
+   `unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen)` à l'appel —
+   **et la forme compte** : le magasin est un objet `{ zahlungen: [...] }`,
+   donc un tableau passé brut serait éternellement vide (relevé par L08, et
+   gardé par un cas du banc ci-dessus).
    *Trouvé grâce au piège n°1 remonté par L06 : quand une porte gagne un
    argument, il faut le suivre sur TOUT son chemin.*
 
@@ -366,3 +439,205 @@ fusion sont **inchangés**, et `FUSION-chaines-kraftstoff.test.js` ajoute **15
 cas** qui NOMMENT : six maillons pour la chaîne ①, deux pour la chaîne ②, et
 sept pour la fenêtre vide — dont un (« des demandes HORS de la période et
 aucune dedans : le doute SE DIT ») vérifié rouge sans le correctif.
+
+---
+
+## ADDENDUM 2 — les deux questions de la fenêtre, rejouées
+
+### Question 1 (leçon de L02) : un oubli d'état ajouté « par symétrie » ?
+
+**Rejoué, pas répondu de mémoire.** J'ai extrait mon diff complet et cherché
+toute ligne ajoutée qui oublie un état (`setX(null|""|false|0)`,
+`.current = …`, une remise à zéro) : **six**, pas les dix du comptage brut.
+
+**Cinq vont dans le sens inverse du défaut de L02** (S179-1, S179-3,
+`notation/components/`) : la base vidait le champ **sans condition**
+(`onAntwort(s.id, text); setText("")`), et ma correction l'a rendu
+**conditionnel à un vrai succès**. J'ai *retiré* un oubli, je n'en ai pas
+ajouté. Deux cas le mesurent désormais.
+
+**La sixième est un vrai défaut, et il est le mien.** S184-6,
+`projekte/components/KontrolleVorbereiten.jsx`. Appliquée à la lettre, la
+question de L02 — *« vérifie que rien n'a ÉCRIT cet état juste avant ton
+oubli »* — tombe juste : `nachgefuehrt.current = zeichen` est écrit **douze
+lignes au-dessus**, juste avant l'appel dont le `.then`/`.catch` portait mon
+oubli, et **mon oubli était inconditionnel**.
+
+La course, rejouée et épinglée :
+
+1. l'effet part sur la signature Z₁ et pose Z₁ ; l'appel A vole ;
+2. les fils de l'hôte (`entwurf`, `aktuellesDokument`, `schonDa`) changent,
+   l'effet repart sur Z₂, pose Z₂ et lance un **second** appel B ;
+3. l'appel A échoue → mon `current = ""` **effaçait Z₂**, la marque de l'appel
+   **encore en vol** ;
+4. le rendu suivant relançait donc Z₂ **une seconde fois** — très exactement le
+   geste double que cette marque existe pour empêcher, et dont la phrase se
+   trouve dix-huit lignes plus haut dans le même fichier.
+
+Corrigé : l'oubli passe par un libérateur qui **compare la signature** avant
+d'effacer (`markeFreigeben(zeichen)`). La correction d'origine tient — un échec
+seul se réessaie bien — et la course est fermée. *Le nom dit « marke » parce
+que `freigeben` était **déjà pris** dans ce même fichier (la porte de la
+Vorlage) : ici c'eût été une erreur de compilation, ailleurs un piège muet.*
+
+**Banc** : `S184-6-marque-du-suivi.test.js`, **11 cas**. La course est mesurée
+**sans React** (une case et deux signatures suffisent à la dire), quatre cas
+en couvrent les quatre issues, et deux cas de texte sont **rouges sur ma propre
+version d'avant** — vérifié en remettant l'oubli inconditionnel en place.
+
+### Question 2 (leçon de L08) : un identifiant à accent ou umlaut ?
+
+**Non.** Vérifié mécaniquement, pas de mémoire : un dépouilleur de
+commentaires et de chaînes passé sur mes **45 fichiers** (30 sources +
+15 bancs), puis une recherche d'identifiants dont un point de code dépasse
+127. **Zéro.** Les 138 « touches » brutes sont toutes du **texte JSX**
+(les glyphes `✓ ⚖ ⏹ ↺ →`, les tirets cadratins) ou du **texte allemand dans
+un gabarit** — aucune en position de déclaration ou de référence. Le `prüfen`
+que L08 a trouvé n'est pas chez moi : mes deux occurrences sont dans des
+chaînes allemandes (`tankgeld.js` L366 et L562).
+
+**Mais sa question en a découvert une irrégularité voisine, et je l'ai
+réparée.** Mes trois copies de `zahlAusDe` écrivaient le **signe euro
+littéralement** dans une classe de caractères — `/[\s €]/` — à côté de
+deux échappements (` `, et `−–—` juste après). Ce n'est pas
+un identifiant, donc la réponse à L08 reste « non » ; mais beaucoup de bancs
+d'ici lisent le **texte** des sources, et un glyphe littéral posé entre deux
+échappements est précisément la classe d'ennui qu'il signale. Les trois copies
+écrivent maintenant `€`, et un cas le garde.
+
+**État après ces deux réponses** : lot L13 **16 fichiers / 232 cas** verts ·
+statistik 55 / 728 · unterkunft 78 / 1067 · projekte + notation 40 / 571 ·
+lint **0**.
+
+---
+
+## ADDENDUM 3 — j'ai pu lire le vrai arbre de fusion. Une rétractation et une désignation.
+
+L'addendum 1 portait une limite que j'avais écrite moi-même : les deux rouges
+n'étaient pas reproductibles sur ma branche, **je les avais simulés**. La
+coordination a ouvert `origin/bugs947/integration` (tête `1c0908036`) ; je l'ai
+lue **en lecture seule**, dans un arbre détaché, sans toucher à une ligne du
+périmètre d'autrui. **La limite est levée** : les deux rouges sont désormais
+reproduits sur le vrai code, et l'un des deux est **réparé chez moi**.
+
+### ① k345 — JE RETIRE MES DEUX CORRECTIFS. Le code a raison, c'est le décor qui a tort.
+
+Mon diagnostic était juste **au maillon près** : l'intégration porte bien
+`const neu = { ...anfrage, id: uid(), status: "eingereicht", createdAt: new Date().toISOString(), … }`
+là où la base avait `{ id, status, createdAt, ...anfrage, … }`. Rejoué dans
+l'arbre d'intégration, mon banc de maillons rend mot pour mot
+« *le jour 2026-10-16 doit tomber dans 2026-10-12 → 2026-10-14* » au maillon 3,
+maillons 1, 2 et 4 verts, et le banc d'origine tombe sur son
+`expected +0 to be 1`. *Créée, et plus comptée* : la variante muette, confirmée.
+
+**Mais les deux correctifs que j'avais joints sont faux, et il faut que ce soit
+écrit.** Le changement est le correctif **délibéré S152-8**, *« LA MAISON POSE
+L'IDENTITÉ, PAS LE CLIENT »*, et son commentaire dit exactement pourquoi : `id`,
+`status` et `createdAt` passent **après** l'étalement pour qu'un appelant ne
+puisse plus les choisir — *« or `createdAt` est précisément ce qui désigne le
+mois d'une demande sans Schicht (`monatDerAnfrage`), c'est-à-dire le mois dont
+la clôture la protège »*. Une demande pouvait naître déjà `angenommen`, avec un
+`id` choisi et un `createdAt` reculé **dans un mois clos**.
+
+Mes deux propositions — remettre le spread en dernier, ou
+`createdAt: clean(anfrage.createdAt) || new Date().toISOString()` — **rendaient
+l'une et l'autre ce pouvoir à l'appelant. Elles rouvraient le verrou.** Un rouge
+de banc ne se paie pas avec la réouverture d'une clôture. *Je les retire, et
+c'est moi qui les avais envoyées.*
+
+**Le vrai correctif est dans le décor, et il ne demande rien à kraftstoff.** Le
+semis (`src/lib/demo/unterkunftPruefung.demodata.js`, **hors de mon
+périmètre**) dépose sa demande avec `schichtId: null` **et** une `createdAt`
+reculée : il vivait de ce que S152-8 vient de fermer. Ce qu'il doit faire à la
+place — porter une **vraie `schichtId`**, celle de la Schicht du plan qu'il
+vient d'utiliser :
+
+* `einsaetzeVon` itère déjà `blocks` puis `pers` puis le jour : les trois
+  indices sont sous la main. Il suffit de les garder —
+  `schichtId: \`${week.tag}_${bi}_${Number(t)}_${pi}\`` — et de faire remonter
+  celui du jour `tage[0]` par `erstesPaar` ;
+* dans `demande`, `schichtId: paar.schichtId` et
+  `schichtInfo: { datum: paar.von, baustelle: paar.baustelle }`, **et plus de
+  `createdAt`** — la maison la pose.
+
+`tankTagIso` lit alors le jour de la **Schicht** (`schichtKoordinaten`), et
+`monatDerAnfrage` lit le mois de `schichtInfo.datum` (son `monatAus` accepte
+l'ISO) : le fait redevient visible **sans rendre un gramme de pouvoir sur la
+date de dépôt**. Les deux formats sont vérifiés chez leurs producteurs, pas
+devinés.
+
+**Mesuré, pas affirmé** : `src/__tests__/bugs947/l13/k345-le-jour-vient-de-la-schicht.test.js`,
+**7 cas**, dans mon périmètre et sans toucher au semis. Il tient la règle aux
+trois temps : le décor d'avant (date reculée → comptée), **le rouge**
+(`createdAt` posée par la maison → `gezaehlt: 0`, `freigegebenEuro: 0`,
+`ueberBudget: false` — et c'est littéralement le 0 au lieu de 1), et **le
+correctif à router** (vraie `schichtId` → comptée de nouveau, `createdAt`
+identique dans les deux cas). Il porte la rétractation en tête, pour que
+personne ne retrouve mon mauvais conseil sans son démenti.
+
+*Au passage, ce rouge a découvert un trou qui était le mien, déjà corrigé :
+`freigegebenEuro` rendait `0` aussi bien pour « rien dépensé » que pour
+« aucune demande dans la fenêtre que je contrôle ». `gezaehlt` / `ausserhalb` /
+`fensterLeer` le disent maintenant, et le banc ci-dessus le vérifie : sur le
+cas rouge, `fensterLeer` est `true`.*
+
+### ② w269 ⑰ — désigné, et RÉPARÉ chez moi : le décor vivait de la tolérance de la source
+
+L'addendum 1 ne contenait qu'une **exclusion** — *ce n'est pas moi* — et je
+l'avais dit. Voici la désignation.
+
+D'abord ce qui est **sain** : une sonde temporaire sur l'arbre d'intégration
+donne `pruefung.aktiv = true`, `stufe = hoch`, `tankDerWoche` sommant 350 € sur
+4 jours, `planTageAufBaustelle` rendant ses cinq jours. **La couche pure est
+intacte** — mon module n'a rien éteint. `offen` est `a.status === "eingereicht"`,
+inchangé depuis la base.
+
+Le maillon est `pruefungVon`, dans `LeitstandAnfragen.jsx`, et c'est encore un
+**correctif délibéré** : S146-6, *« PAS ENCORE LU N'EST PAS RIEN »*, qui ajoute
+
+```js
+if (!Array.isArray(uk.unterkuenfte) || !Array.isArray(uk.entscheidungen)) return null;
+```
+
+**et il a raison** : `KraftstoffLeitstand` passe `null` tant que les lectures ne
+sont pas abouties, et une Prüfung sans ses deux sources ne doit pas se
+prononcer — sinon la carte conclut « ni lit ni décision » sur un trou.
+
+Or **le cas ⑰ rendait l'écran sans `unterkunftKontext` du tout.** Il marchait
+par accident : `uk.unterkuenfte` à `undefined` se lisait « pas de lit » et
+`uk.entscheidungen` « liste vide », donc la Prüfung se prononçait quand même.
+**C'est la loi de L10, mot pour mot : une correction qui resserre une source
+fait tomber les décors qui vivaient de son repli.**
+
+**Et ce décor est dans mon périmètre** (`src/modules/unterkunft/__tests__/`) :
+je ne l'ai donc pas routé, je l'ai réparé. Les cas ⑰ et ⑱ passent maintenant
+`unterkunftKontext: UK_GELESEN_LEER` — `{ unterkuenfte: [], entscheidungen: [],
+regeln: null }` : *les deux listes **sont** lues, et elles sont vides*, ce qui
+est exactement l'état que ces deux cas veulent peindre. **Rien n'est relâché** :
+la carte reste jugée sur ce qu'elle affiche, les quatre assertions de ⑰ sont
+intactes, et ⑱ continue d'exiger l'absence — il la mesure même mieux, puisque
+l'absence vient désormais des seuils et non d'un contexte manquant.
+
+**Vérifié des deux côtés, pas déduit** : 19 / 19 vert sur ma branche, **et
+19 / 19 vert dans l'arbre d'intégration**, avec le garde S146-6 en place et sans
+qu'une ligne de kraftstoff soit touchée. *Le rouge ② est désamorcé.*
+
+J'ai balayé le reste : seuls deux autres bancs rendent `LeitstandAnfragen`
+(`src/__tests__/audit-schirm-rendu.test.js`, qui le monte par son hook et
+n'exige pas cette carte) — les autres ne lisent que le **texte** de la source.
+**Aucun autre décor ne vit de ce repli.**
+
+### Ce qui reste à autrui, et ce que je n'ai pas fait
+
+* **k345** : le semis `src/lib/demo/unterkunftPruefung.demodata.js` est hors de
+  mon périmètre — je ne l'ai pas touché, ni dans l'arbre d'intégration (une
+  ressource partagée ne se patche pas pour éprouver un conseil : la règle se
+  mesure chez moi, et c'est ce que fait le banc ci-dessus).
+* **Je n'ai rien poussé sur `bugs947/integration`** et n'ai créé aucune PR.
+  L'arbre détaché a été retiré après lecture.
+* Restent ouverts et non tranchés par moi : les deux lignes de
+  `src/modules/dokumentation/repository.js` (L08 a été saisi), et l'unification
+  de `zahlAusDe` dans `src/lib/format.js`.
+
+**État après cet addendum** : lot L13 **17 fichiers / 239 cas** verts ·
+`w269-*` + `k345-*` de `unterkunft` 10 fichiers / 166 cas verts · lint **0**.

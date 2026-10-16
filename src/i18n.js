@@ -2780,6 +2780,135 @@ Object.assign(I18N.pl,{
   "Fällt aus":"Odwołane","Bitte nicht anreisen.":"Prosimy nie przyjeżdżać.","Ausfall":"Odwołanie"});
 Object.assign(I18N.ro,{
   "Fällt aus":"Anulat","Bitte nicht anreisen.":"Te rugăm să nu te deplasezi.","Ausfall":"Anulare"});
+// ============================================================
+//  BUGS-947 · L02 · DOUZE TEXTES ALLEMANDS NEUFS ROUTES PAR LE LOT L01.
+//
+//  Ils ne sont pas de moi : ils naissent dans `src/legacy/App.jsx`, qui
+//  appartient au lot L01. Ils arrivent ici parce que SEUL ce lot touche a
+//  `src/i18n.js` (consignes §5) et que `src/i18n.auto.js` est hors de mon
+//  perimetre (§3) — exactement le chemin pris pour S007-2 plus haut.
+//
+//  CE QUE J AI MESURE AVANT DE LES ECRIRE, et qui ne se devine pas :
+//  on m en avait route HUIT. En comparant les litteraux `tt("…")` que la
+//  branche L01 AJOUTE au dictionnaire `src/i18n.auto.js`, clef par clef et
+//  langue par langue, il y en a DOUZE qui manquent aux cinq langues. Les
+//  quatre que personne n avait nommees sont `Bis-Datum liegt vor
+//  Von-Datum.`, `Kein Stammdatensatz — Lohn nicht freigebbar`,
+//  `Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht` et la phrase
+//  `Verdienst = …`. Les douze valent `base=0, l01=1` : aucune n existe sur
+//  la base, donc aucune n est une dette d avant la campagne.
+//
+//  DEUX PIEGES QUE LA MESURE A ATTRAPES, et qui auraient donne un texte
+//  faux sans elle :
+//   1. `Name geändert — Planung und Einträge wurden mitgeführt` est suivi
+//      d un ` (${nombre})` dans un gabarit, chez L01. Ses traductions ne
+//      portent donc PAS de point final : la phrase se termine par un
+//      compte, pas par elle-meme.
+//   2. `Verdienst = …` a une JUMELLE deja traduite dans le dictionnaire :
+//      `… (Stammdaten). Brutto-Schätzung ohne Zuschläge/Abzüge.` L01 a
+//      change l allemand parce que le calcul ajoute desormais les
+//      `Zuschläge` — ce qui laisse l ancienne clef orpheline. Mes cinq
+//      traductions reprennent mot pour mot celles de la jumelle et ne
+//      deplacent que les majorations, pour que l ecart entre les deux
+//      textes soit celui de l allemand et rien de plus.
+//
+//  CE QUI RESTE A ROUTER (c est dans le rapport) : le banc
+//  `src/__tests__/i18n.coverage.test.js` lit `src/i18n.auto.js`, pas
+//  `I18N`. Ces douze clefs y manquent encore, et son plafond de dette
+//  `GATE_SCHULD_KEYS` vaut zero — il NE DOIT PAS remonter. A l ecran, en
+//  revanche, les six langues sont justes des maintenant : `nachtraege()`
+//  tourne apres `Object.assign(I18N[lang], I18N_AUTO[lang])`.
+//
+//  ET JE NOMME LA TENSION PLUTOT QUE DE LA TAIRE : la note n°273, plus bas
+//  dans ce fichier, pose la regle inverse — « toute chaine d interface vit
+//  dans `i18n.auto.js`, PAS ici », et elle a raison. Ce bloc n est donc pas
+//  une maison, c est un ABRI : il tient les six langues pendant la campagne,
+//  ou le dictionnaire genere appartient a un autre perimetre que le mien.
+//  A la fusion, les douze clefs rejoignent `i18n.auto.js` et ce bloc se
+//  retire — c est la seule fin propre, et le rapport la demande.
+// ============================================================
+const L01_DEMO_FRAGE = "Demo laden \u2014 bestehende Planung ersetzen?";
+const L01_DEMO_ALLES = "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.";
+const L01_DEMO_FELDER = "Antr\u00e4ge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten \u00fcberschrieben.";
+const L01_DEMO_OK = "OK, Demo laden";
+const L01_PLAN_GEAENDERT = "Der Plan hat sich ge\u00e4ndert \u2014 bitte erneut versuchen.";
+const L01_ZU_ALT = "\u00c4lter als 30 Minuten \u2014 diese Nachricht l\u00e4sst sich nicht mehr \u00e4ndern. Dein Text bleibt stehen.";
+const L01_NAME_GETEILT = "Name ge\u00e4ndert. Best\u00e4tigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen \u2014 bitte die Koordination.";
+const L01_NAME_MITGEFUEHRT = "Name ge\u00e4ndert \u2014 Planung und Eintr\u00e4ge wurden mitgef\u00fchrt";
+const L01_BIS_VOR_VON = "Bis-Datum liegt vor Von-Datum.";
+const L01_KEIN_STAMM_LOHN = "Kein Stammdatensatz \u2014 Lohn nicht freigebbar";
+const L01_KEIN_STAMM_URLAUB = "Mitarbeiter nicht in Stammdaten \u2014 Urlaub nicht verbucht";
+const L01_VERDIENST = "Verdienst = Netto-Stunden \u00d7 Stundenlohn je Funktion (Stammdaten) + Zuschl\u00e4ge. Brutto-Sch\u00e4tzung ohne Abz\u00fcge.";
+Object.assign(I18N.fr,{
+  [L01_DEMO_FRAGE]:"Charger la d\u00e9mo \u2014 remplacer la planification existante ?",
+  [L01_DEMO_ALLES]:"La d\u00e9mo remplace TOUTES les semaines et les donn\u00e9es de base de ce client.",
+  [L01_DEMO_FELDER]:"Demandes, messages, heures r\u00e9elles, salaire, tableau d\u2019affichage, registre des factures et finances seront \u00e9cras\u00e9s par les donn\u00e9es de d\u00e9mo.",
+  [L01_DEMO_OK]:"OK, charger la d\u00e9mo",
+  [L01_PLAN_GEAENDERT]:"La planification a chang\u00e9 \u2014 veuillez r\u00e9essayer.",
+  [L01_ZU_ALT]:"Plus de 30 minutes \u2014 ce message ne peut plus \u00eatre modifi\u00e9. Ton texte reste en place.",
+  [L01_NAME_GETEILT]:"Nom modifi\u00e9. Les confirmations et le relev\u00e9 d\u2019heures ne suivent PAS : ce nom est port\u00e9 par plusieurs personnes \u2014 merci de passer par la coordination.",
+  [L01_NAME_MITGEFUEHRT]:"Nom modifi\u00e9 \u2014 la planification et les entr\u00e9es ont \u00e9t\u00e9 report\u00e9es",
+  [L01_BIS_VOR_VON]:"La date \u00ab\u00a0Au\u00a0\u00bb est ant\u00e9rieure \u00e0 la date \u00ab\u00a0Du\u00a0\u00bb.",
+  [L01_KEIN_STAMM_LOHN]:"Aucune fiche dans les donn\u00e9es de base \u2014 salaire non lib\u00e9rable",
+  [L01_KEIN_STAMM_URLAUB]:"Employ\u00e9 absent des donn\u00e9es de base \u2014 cong\u00e9 non comptabilis\u00e9",
+  [L01_VERDIENST]:"Gains = heures nettes \u00d7 salaire horaire par fonction (donn\u00e9es de base) + majorations. Estimation brute sans d\u00e9ductions."
+});
+Object.assign(I18N.en,{
+  [L01_DEMO_FRAGE]:"Load demo \u2014 replace existing planning?",
+  [L01_DEMO_ALLES]:"The demo replaces ALL weeks and master data of this client.",
+  [L01_DEMO_FELDER]:"Requests, messages, actual hours, wages, notice board, invoice register and finances will be overwritten with demo data.",
+  [L01_DEMO_OK]:"OK, load demo",
+  [L01_PLAN_GEAENDERT]:"The plan has changed \u2014 please try again.",
+  [L01_ZU_ALT]:"Older than 30 minutes \u2014 this message can no longer be edited. Your text stays.",
+  [L01_NAME_GETEILT]:"Name changed. Confirmations and the time record do NOT follow: this name is borne by several people \u2014 please contact coordination.",
+  [L01_NAME_MITGEFUEHRT]:"Name changed \u2014 planning and entries were carried over",
+  [L01_BIS_VOR_VON]:"The \u201cTo\u201d date is before the \u201cFrom\u201d date.",
+  [L01_KEIN_STAMM_LOHN]:"No master data record \u2014 wages cannot be released",
+  [L01_KEIN_STAMM_URLAUB]:"Employee not in master data \u2014 leave not booked",
+  [L01_VERDIENST]:"Earnings = net hours \u00d7 hourly wages per function (master data) + surcharges. Gross estimate without deductions."
+});
+Object.assign(I18N.tr,{
+  [L01_DEMO_FRAGE]:"Demoyu y\u00fckle \u2014 mevcut planlama de\u011fi\u015ftirilsin mi?",
+  [L01_DEMO_ALLES]:"Demo, bu m\u00fc\u015fterinin T\u00dcM haftalar\u0131n\u0131 ve ana verilerini de\u011fi\u015ftirir.",
+  [L01_DEMO_FELDER]:"Talepler, mesajlar, ger\u00e7ekle\u015fen saatler, \u00fccret, duyuru panosu, fatura kayd\u0131 ve finans demo verileriyle \u00fczerine yaz\u0131l\u0131r.",
+  [L01_DEMO_OK]:"Tamam, demoyu y\u00fckle",
+  [L01_PLAN_GEAENDERT]:"Plan de\u011fi\u015fti \u2014 l\u00fctfen tekrar deneyin.",
+  [L01_ZU_ALT]:"30 dakikadan eski \u2014 bu mesaj art\u0131k de\u011fi\u015ftirilemez. Metnin oldu\u011fu gibi kal\u0131r.",
+  [L01_NAME_GETEILT]:"Ad de\u011fi\u015ftirildi. Onaylar ve zaman kayd\u0131 birlikte TA\u015eINMAZ: bu ad\u0131 birden fazla ki\u015fi ta\u015f\u0131yor \u2014 l\u00fctfen koordinasyona ba\u015fvurun.",
+  [L01_NAME_MITGEFUEHRT]:"Ad de\u011fi\u015ftirildi \u2014 planlama ve kay\u0131tlar birlikte ta\u015f\u0131nd\u0131",
+  [L01_BIS_VOR_VON]:"Biti\u015f tarihi, ba\u015flang\u0131\u00e7 tarihinden \u00f6nce.",
+  [L01_KEIN_STAMM_LOHN]:"Ana veri kayd\u0131 yok \u2014 \u00fccret serbest b\u0131rak\u0131lamaz",
+  [L01_KEIN_STAMM_URLAUB]:"\u00c7al\u0131\u015fan ana verilerde yok \u2014 izin kaydedilmedi",
+  [L01_VERDIENST]:"Kazan\u00e7 = net saat \u00d7 fonksiyon ba\u015f\u0131na saatlik \u00fccret (ana veriler) + ek \u00fccretler. Kesintiler hari\u00e7 br\u00fct tahmin."
+});
+Object.assign(I18N.pl,{
+  [L01_DEMO_FRAGE]:"Wczytaj demo \u2014 zast\u0105pi\u0107 istniej\u0105ce planowanie?",
+  [L01_DEMO_ALLES]:"Demo zast\u0119puje WSZYSTKIE tygodnie i dane podstawowe tego klienta.",
+  [L01_DEMO_FELDER]:"Wnioski, wiadomo\u015bci, godziny rzeczywiste, p\u0142aca, tablica og\u0142osze\u0144, rejestr faktur i finanse zostan\u0105 nadpisane danymi demo.",
+  [L01_DEMO_OK]:"OK, wczytaj demo",
+  [L01_PLAN_GEAENDERT]:"Plan si\u0119 zmieni\u0142 \u2014 spr\u00f3buj ponownie.",
+  [L01_ZU_ALT]:"Starsza ni\u017c 30 minut \u2014 tej wiadomo\u015bci nie mo\u017cna ju\u017c zmieni\u0107. Tw\u00f3j tekst pozostaje.",
+  [L01_NAME_GETEILT]:"Imi\u0119 i nazwisko zmienione. Potwierdzenia i ewidencja czasu NIE s\u0105 przenoszone: to nazwisko nosi kilka os\u00f3b \u2014 skontaktuj si\u0119 z koordynacj\u0105.",
+  [L01_NAME_MITGEFUEHRT]:"Imi\u0119 i nazwisko zmienione \u2014 planowanie i wpisy zosta\u0142y przeniesione",
+  [L01_BIS_VOR_VON]:"Data \u201eDo\u201d jest wcze\u015bniejsza ni\u017c data \u201eOd\u201d.",
+  [L01_KEIN_STAMM_LOHN]:"Brak wpisu w danych podstawowych \u2014 p\u0142acy nie mo\u017cna zwolni\u0107",
+  [L01_KEIN_STAMM_URLAUB]:"Pracownik nieobecny w danych podstawowych \u2014 urlop nie zosta\u0142 zaksi\u0119gowany",
+  [L01_VERDIENST]:"Zarobki = godziny netto \u00d7 stawka godzinowa na funkcj\u0119 (dane podstawowe) + dodatki. Wycena brutto bez potr\u0105ce\u0144."
+});
+Object.assign(I18N.ro,{
+  [L01_DEMO_FRAGE]:"\u00cencarc\u0103 demo \u2014 \u00eenlocui\u021bi planificarea existent\u0103?",
+  [L01_DEMO_ALLES]:"Demo \u00eenlocuie\u0219te TOATE s\u0103pt\u0103m\u00e2nile \u0219i datele de baz\u0103 ale acestui client.",
+  [L01_DEMO_FELDER]:"Cererile, mesajele, orele efective, salariul, avizierul, registrul de facturi \u0219i finan\u021bele vor fi suprascrise cu date demo.",
+  [L01_DEMO_OK]:"OK, \u00eencarc\u0103 demo",
+  [L01_PLAN_GEAENDERT]:"Planul s-a schimbat \u2014 \u00eencerca\u021bi din nou.",
+  [L01_ZU_ALT]:"Mai vechi de 30 de minute \u2014 acest mesaj nu mai poate fi modificat. Textul t\u0103u r\u0103m\u00e2ne.",
+  [L01_NAME_GETEILT]:"Nume modificat. Confirm\u0103rile \u0219i fi\u0219a de timp NU sunt preluate: acest nume este purtat de mai multe persoane \u2014 contacta\u021bi coordonarea.",
+  [L01_NAME_MITGEFUEHRT]:"Nume modificat \u2014 planificarea \u0219i \u00eenregistr\u0103rile au fost preluate",
+  [L01_BIS_VOR_VON]:"Data \u201ePân\u0103 la\u201d este anterioar\u0103 datei \u201eDe la\u201d.",
+  [L01_KEIN_STAMM_LOHN]:"Nicio fi\u0219\u0103 \u00een datele de baz\u0103 \u2014 salariul nu poate fi eliberat",
+  [L01_KEIN_STAMM_URLAUB]:"Angajatul nu exist\u0103 \u00een datele de baz\u0103 \u2014 concediul nu a fost \u00eenregistrat",
+  [L01_VERDIENST]:"C\u00e2\u0219tiguri = ore nete \u00d7 salariu pe or\u0103 pe func\u021bie (date de baz\u0103) + sporuri. Estimare brut\u0103 f\u0103r\u0103 deduceri."
+});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne

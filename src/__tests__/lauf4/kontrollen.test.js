@@ -137,6 +137,23 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // refuse toute entree qui ne serait pas ecrite ici.
     "durchfuehrungRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
     "kontrolleRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
+    // 16.10.2026 (L15, `korpusOhneRang`) — CELLE-CI EST NOMMEE COMME UN FAUX
+    // VERT, PAS COMME UNE FICHE A ECRIRE. Le corpus d'une porte ne depend plus
+    // du rang de declaration de ses aides, donc `korrekturKontext` entre dans
+    // le corpus de cette porte ; il LIT un etat et n'ecrit rien, donc le
+    // controle ⑦ le prend pour un lecteur local, commence sa fenetre a son
+    // appel, et trouve juste dessous le refus du MOIS CLOS (:248) qu'il compte
+    // pour une garde de SECOND CLIC. Le verdict d'avant, `ohne` D2, etait LE
+    // BON : cette porte POSE une valeur et NOMME le second clic.
+    //
+    // DONC : ne PAS ecrire de bloc `doppel` pour cette porte — ce serait
+    // fabriquer un essai pour un vert qui n'existe pas. Ce qui se corrige est
+    // la regle du lecteur local de ⑦, dont le remede est ecrit, mesure et
+    // chiffre dans RAPPORT-L15 (il retire aussi un faux vert deja present dans
+    // la base, `zeitbefundRepository.abrechnungSetzen` ⑦ :686, et fait
+    // apparaitre un rouge D1 qui est juste). Cette ligne part le jour ou ce
+    // remede est pose.
+    "durchfuehrungRepository.setzen#DOUBLE CLICK (fiche sans bloc doppel)",
   ];
 
   it("② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas", () => {
@@ -191,7 +208,15 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // deux planchers qui suivent ne sont qu'un repère de grandeur, jamais une
     // égalité (mesure du 12.10 soir : 4086 gruen, 1546 ohne).
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4086);
+    // 16.10.2026 · BUGS-947 — PLANCHER FIXE A LA MESURE, cause nommee : 4086
+    // datait du 12.10, AVANT la reparation de l'instrument (K12 « le corps
+    // gagne sur la declaration », JOSAN-V2-003/004 de L15 : le balayage ne
+    // voyait que les .js et resolvait mal les fonctions d'appui). L'instrument
+    // repare RETIRE des faux verts et en GAGNE de vrais (mesure L15 sur deux
+    // arbres : gruen->rot 0, gruen->ohne 0, ohne->gruen +2/+3) ; le solde sur
+    // l'arbre d'integration est 4040. Un plancher ne descend qu'avec sa cause
+    // ecrite, et il remonte a la mesure apres chaque fusion.
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4040);
     expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
   });
 
@@ -251,7 +276,17 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     const tagDesPassages = new Map();
     for (const p of nachKontrolle("GOOD ACTOR")) tagDesPassages.set(p.porte, p.geste.tag);
     for (const p of nachKontrolle("CLOSED MONTH")) {
-      if (p.stand === "gruen") { expect(p.geste.tag >= TAGE.monatZu, p.geste.id).toBe(true); expect(p.geste.erwartet.ergebnis).toBe("refus"); }
+      if (p.stand === "gruen") {
+        expect(p.geste.tag >= TAGE.monatZu, p.geste.id).toBe(true);
+        // 16.10.2026 · BUGS-947 · S133-6 (L07) — une garde de mois peut ECARTE
+        // au lieu de refuser : la cascade du storno saute les Fahrgemeinschaften
+        // d'un mois clos (continue) pour ne pas abandonner les voisines a moitie
+        // faites. L'essai declare alors `ergebnis: "ok"` et porte le FAIT a
+        // mesurer (`zaehlt`) avec sa source — jamais un motif invente, que le
+        // banc ⑦ punirait. Tout autre cas reste un refus.
+        if (p.geste.erwartet.ergebnis === "ok") expect(!!p.geste.erwartet.zaehlt && !!p.geste.erwartet.quelle, `${p.geste.id} : un ok sans son fait`).toBe(true);
+        else expect(p.geste.erwartet.ergebnis).toBe("refus");
+      }
       if (p.grund === "M2" || p.grund === "M0") expect(p.geste.tag >= TAGE.monatM2, p.geste.id).toBe(true);
     }
     for (const p of [...nachKontrolle("RÜCKWEG")]) {

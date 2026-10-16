@@ -377,9 +377,20 @@ export function releveLesen(dateien) {
   return alle;
 }
 
-/** Les saisies qui crient. */
-export function schreiendeFelder(relevé) {
-  return (relevé || []).filter((f) => f.urteil === "crie lettre par lettre");
+/** Les saisies qui crient.
+ *  16.10.2026, question du lot L08 — LE PARAMETRE S'ECRIVAIT `relevé`, AVEC
+ *  SON ACCENT. L08 a trouve chez lui `prüfen`, « le seul du depot sur 312 000
+ *  lignes » ; il y en avait un SECOND, ici, et je l'ai trouve en rejouant sa
+ *  question sur mon perimetre. Un identifiant non-ASCII est invisible aux
+ *  linters et dangereux pour les bancs qui lisent le TEXTE des sources — et
+ *  plus encore pour les cartes derivees de L15, qui construisent des regex A
+ *  PARTIR de noms trouves dans le code, ou un accent entrerait tel quel dans
+ *  une classe de caracteres. Ce n'etait meme pas un choix : la fonction
+ *  VOISINE de dix lignes s'appelle `releveLesen`, sans accent. On s'aligne
+ *  sur la voisine. Aucun appelant dans le depot, aucun banc ne lit ce nom :
+ *  mesure faite avant de renommer. */
+export function schreiendeFelder(releve) {
+  return (releve || []).filter((f) => f.urteil === "crie lettre par lettre");
 }
 
 /** Une ligne lisible, pour le rapport et pour le message d'un banc rouge. */

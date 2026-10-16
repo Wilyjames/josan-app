@@ -150,13 +150,14 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 //  pas vert — un inconnu peint en vert est la pire des quinze formes du faux
 //  vert.
 // ============================================================
-//  16.10.2026 · lot L05 — LA PASTILLE DE « heruntergeladen », ET POURQUOI ELLE
-//  N'A PAS DE COULEUR A ELLE.
+//  16.10.2026 · lot L05, puis DECISION DE CHARTE — LA PASTILLE DE
+//  « heruntergeladen », ET CELLE DE SA JUMELLE DE CLAUSE.
 //
 //  L05 fait de `heruntergeladen` une situation a part entiere de la dimension
 //  CIRCULATION (`DIMENSION_LAGEN.umlauf`, vertrauen.js) : jusqu'ici, un PDF
 //  descendu sur un appareil etait rendu comme `app_gesendet`, avec
-//  `weg: HERUNTERLADEN` dans ses details (vertrauen.js l.973-974).
+//  `weg: HERUNTERLADEN` dans ses details — et l'ecran disait donc « In der App
+//  versendet » d'une piece que l'app n'avait jamais envoyee (defaut S058-8).
 //
 //  SANS ENTREE ICI, LA PASTILLE NE SERAIT PAS « SANS COULEUR » : elle serait
 //  SLATE, par le repli ci-dessous — et slate, dans cet ecran, VEUT DIRE
@@ -164,52 +165,60 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 //  mesure »). Un telechargement EST mesure, avec sa date et son auteur : le
 //  peindre en slate serait une affirmation fausse, pas une absence.
 //
-//  ELLE RECOIT DONC `blue`, LA COULEUR DE SA JUMELLE, et pas une teinte
-//  neuve. La couleur de cette pastille ne dit pas QUEL pas a eu lieu — la
-//  phrase de `DIMENSION_SATZ` le dit deja — elle dit la CLASSE : amber,
-//  quelque chose est du ; green, c'est fait ; red, c'est refuse ; slate, on ne
-//  sait pas ; blue, un pas de distribution est OBSERVE.
-//
 //  CE QUI TRANCHE N'EST PAS UNE ANALOGIE, C'EST LA PHRASE. Celle que L05
 //  donne a cet etat est
 //      « Heruntergeladen — eine Zustellung ist damit nicht belegt »
 //  et sa seconde moitie est, MOT POUR MOT, celle d'un etat qui existe deja :
 //      « umlauf.teilen_angefragt »
 //      « Teilen angefragt — eine Zustellung ist damit nicht belegt »
-//  C'est la SEULE autre situation de tout le vocabulaire qui porte cette
-//  reserve, et elle est `blue`. La maison a donc deja repondu a la question
-//  « de quelle couleur est un pas de distribution qui ne prouve PAS la
-//  remise ? », et elle a repondu blue. Peindre celui-ci en amber tandis que sa
-//  jumelle de clause reste blue ferait contredire l'ecran non pas son texte,
-//  mais LUI-MEME : deux situations a la reserve identique, dans deux classes
-//  differentes.
+//  Ces DEUX situations, et elles seules dans tout le vocabulaire, portent
+//  cette reserve. Elles doivent donc partager UNE classe : deux reserves
+//  identiques dans deux couleurs seraient l'ecran se contredisant LUI-MEME.
 //
-//  ET LA RESERVE N'EST PAS PERDUE POUR AUTANT. L'obligation ne vit pas dans
-//  la pastille : elle vit dans la ligne de la PROCHAINE ACTION, et
-//  `naechsteAktion` (vertrauen.js l.1129) la decide sur la MARQUE de
-//  distribution (`D.verteilt`), jamais sur le journal de circulation — un
-//  telechargement, qui n'ecrit qu'au journal, laisse donc « An die
-//  zustaendige Person senden » en toutes lettres a l'ecran. La pastille
-//  rapporte ce qui est OBSERVE, la ligne d'action dit ce qui est DU : les
-//  peindre tous deux dans la pastille serait dire deux fois la meme chose, et
-//  la seconde fois de travers.
+//  QUELLE CLASSE ? LA CHARTE A TRANCHE, ET ELLE A TRANCHE CONTRE MA LECTURE.
+//  J'avais conclu `blue` au motif que `teilen_angefragt` l'etait deja : la
+//  maison aurait repondu la premiere. L'objection, soutenue par L05, est que
+//  la maison n'avait rien repondu — `DESIGN-PREMIUM.md`:176 enumere les cinq
+//  tons SANS leur donner de semantique, et aucun document du depot ne
+//  definissait « amber = non prouve ». La question n'etait donc pas
+//  mesurable dans le code : elle etait de charte. Elle est desormais
+//  tranchee — AMBER = NON PROUVE — et les DEUX etats a reserve y passent
+//  ENSEMBLE, jamais un seul. `teilen_angefragt` CHANGE donc de couleur avec
+//  `heruntergeladen`, et c'est le coeur de la decision, pas un effet de bord :
+//  un pas de distribution dont la remise n'est pas prouvee n'est pas du meme
+//  ordre qu'un envoi que l'app a reellement porte.
 //
-//  Les deux autres couleurs envisageables sont ecartees pour la meme raison
-//  de sens : `green` est la classe de l'ABOUTI (`freigegeben`,
-//  `papier_geprueft`, `vollstaendig_erhalten`, `angenommen`) — c'est celle-la
-//  qui ferait mentir la pastille, et c'est justement celle qu'on ne prend
-//  pas ; une cinquieme teinte, elle, ferait croire a une classe de plus qui
-//  n'existe pas.
+//  LA CLASSE SE LIT DONC AINSI : amber, ce n'est pas prouve (ou c'est du) ;
+//  green, c'est abouti ; red, c'est refuse ; slate, on ne sait pas ; blue, un
+//  pas de distribution est OBSERVE ET PROUVE — `app_gesendet` (l'app l'a
+//  porte), `app_geoeffnet` (le destinataire l'a ouvert), `digital_erfasst`.
+//
+//  CE QUI RESTE VRAI DE L'ANCIEN RAISONNEMENT, ET QUI N'EST PLUS SEUL A
+//  PORTER LA RESERVE : l'obligation vit aussi dans la ligne de la PROCHAINE
+//  ACTION, et `naechsteAktion` la decide sur la MARQUE de distribution
+//  (`D.verteilt`), jamais sur le journal de circulation — un telechargement,
+//  qui n'ecrit qu'au journal, laisse donc « An die zustaendige Person
+//  senden » en toutes lettres a l'ecran. La pastille et la ligne d'action le
+//  disent maintenant tous les deux. C'est une redite assumee par la charte,
+//  et non plus un argument pour se taire sur la couleur.
+//
+//  `green` reste la classe de l'ABOUTI (`freigegeben`, `papier_geprueft`,
+//  `vollstaendig_erhalten`, `angenommen`) : c'est celle-la qui ferait mentir
+//  la pastille, et c'est le seul point sur lequel aucun lot n'a jamais
+//  diverge. Aucune sixieme teinte n'est introduite.
 //
 //  Le banc `src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js`
-//  tient l'invariant : AUCUNE situation de `DIMENSION_LAGEN` ne tombe dans le
-//  repli. Il rougira a la prochaine situation ajoutee sans sa couleur.
+//  tient l'invariant qui ne depend d'aucune de ces lectures : AUCUNE situation
+//  de `DIMENSION_LAGEN` ne tombe dans le repli. Il rougira a la prochaine
+//  situation ajoutee sans sa couleur, par n'importe quel lot.
 // eslint-disable-next-line react-refresh/only-export-components -- meme idiome que `betragAus` dans BaustellenPostfach.jsx : le banc doit pouvoir confronter cette table au vocabulaire ferme de `DIMENSION_LAGEN` sans rendre l'ecran.
 export const DIM_FARBE = {
   "entwurf": "slate", "zu_ergaenzen": "amber", "freigegeben": "green", "ersetzt": "slate",
   "zone_offen": "amber", "digital_erfasst": "blue", "papier_zu_pruefen": "amber", "papier_geprueft": "green",
-  "zu_senden": "amber", "app_gesendet": "blue", "app_geoeffnet": "blue", "teilen_angefragt": "blue",
-  "heruntergeladen": "blue",
+  // Les deux situations a reserve — « eine Zustellung ist damit nicht belegt »
+  // — sont amber ENSEMBLE par decision de charte (amber = non prouve).
+  "zu_senden": "amber", "app_gesendet": "blue", "app_geoeffnet": "blue", "teilen_angefragt": "amber",
+  "heruntergeladen": "amber",
   "erwartet": "amber", "teilweise_erhalten": "amber", "vollstaendig_erhalten": "green",
   "zu_pruefen": "amber", "korrektur_angefordert": "amber", "angenommen": "green", "abgelehnt": "red",
   "nicht_gemessen": "slate",
@@ -387,7 +396,32 @@ export default function DokumentAnsicht({
   // piece ouverte, en texte, pour la comparer d'un rendu a l'autre.
   const stueckId = dokument && dokument.id != null ? String(dokument.id) : "";
   const [gesehenId, setGesehenId] = useState(stueckId);
-  if (stueckId !== gesehenId) {
+  // 16.10.2026, question de L02 relayee par la coordination — « as-tu ajoute
+  // un oubli d'etat parce qu'un endroit VOISIN le faisait ? Verifie que rien
+  // n'a ECRIT cet etat juste avant ton oubli. » Relu, et une fragilite
+  // trouvee : la condition etait `stueckId !== gesehenId` NUE.
+  //
+  // `stueckId` vaut "" quand il n'y a PAS de document, et le `return null`
+  // d'en dessous arrive APRES ce bloc : un hote qui passerait `dokument={null}`
+  // le temps d'une relecture faisait donc A -> "" -> A, soit DEUX oublis, et
+  // le texte de refus que quelqu'un etait en train de taper partait avec. Le
+  // defaut n'etait pas vivant — les trois hotes gardent tous contre le nul
+  // (phasec/PhaseCSchirme.jsx `if (!dokument) return leer(...)`,
+  // components/MaDokument.jsx l.271 `if (!dokument) return (...)`,
+  // projekte/components/KontrolleVorbereiten.jsx l.472 `{aktuellesDokument &&
+  // ...}`) — mais il attendait le quatrieme hote.
+  //
+  // L'etat suit le DOCUMENT : sans document, il n'y a rien a suivre. On
+  // n'oublie donc qu'en ARRIVANT sur une piece, jamais en la quittant.
+  // A -> B oublie (c'est le defaut S101-1) ; A -> rien -> A ne touche a rien.
+  //
+  // CE QUI ECRIT CES ETATS, verifie : l'effet de l.429 pose `ansicht` pour le
+  // NOUVEAU document (`onAnsehen`). Il ne peut pas etre detruit par cet
+  // oubli-ci : un effet s'execute APRES le rendu, donc l'oubli passe d'abord,
+  // et l'effet porte sa garde de vivacite (`lebt`) qui annule l'ecriture si le
+  // document a change entre-temps. Les dix autres etats n'ont aucun ecrivain
+  // avant ce bloc.
+  if (stueckId && stueckId !== gesehenId) {
     setGesehenId(stueckId);
     setLaeuft(false);
     setRefusText("");

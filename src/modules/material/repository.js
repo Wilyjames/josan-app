@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
@@ -289,10 +289,26 @@ const mitStammdaten = (S) => {
 // ============================================================
 const kv = {
   async uebersicht() {
-    const S = norm(await sGet(MATERIAL_KEY, null));
-    const neu = mitStammdaten(S);
-    if (JSON.stringify(neu.inventar) !== JSON.stringify(S.inventar))
-      await sSet(MATERIAL_KEY, neu);
+    // BUGS-947 · L06 · JOSAN-V2-015 — CETTE PORTE EST DÉCLARÉE `nurLesen`, ET
+    // ELLE ÉCRIT : le semis Stammdaten est persisté. `nurLesen` (storage.js:1566)
+    // saute LES DEUX enveloppes — la file ET la garde. La garde, c'est voulu et
+    // mesuré : `qm` LIT `material` sans l'écrire, et poser `torWache` ici lui
+    // rendrait l'écran vide. La FILE, non : hors file, ce semis était un
+    // read-modify-write qui se croisait avec les vraies écritures. Mesuré
+    // (`uebersicht-ecrit-sans-garde.test.js`) : un `inventarSpeichern` encore
+    // en vol, l'écran rendait 23 lignes et le magasin n'en gardait qu'1 — le
+    // semis écrit hors file, puis écrasé par la porte qui avait lu avant lui.
+    // Le semis entre donc dans la file, et il RELIT DEDANS : la file ne sert à
+    // rien si l'on y porte l'instantané d'avant (storage.js:1506).
+    let S = norm(await sGet(MATERIAL_KEY, null));
+    if (mitStammdaten(S) !== S)
+      S = await sSeriell(MATERIAL_KEY, async () => {
+        const frisch = norm(await sGet(MATERIAL_KEY, null));
+        const gesaet = mitStammdaten(frisch);
+        if (gesaet !== frisch) await sSet(MATERIAL_KEY, gesaet);
+        return gesaet;
+      });
+    const neu = S;
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la

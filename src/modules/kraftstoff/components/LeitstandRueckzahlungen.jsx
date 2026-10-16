@@ -27,6 +27,31 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   // atomiques : deux clics VRAIMENT simultanes passent tous les deux. L ecran
   // ferme le seul chemin qu il controle — le sien.
   const [busy, setBusy] = useState(null);
+  // ------------------------------------------------------------
+  //  BUGS-947 S147-8, SECOND TOUR (16.10.2026) — LA LECON DU LOT L02 APPLIQUEE
+  //  A MON PROPRE VERROU.
+  //
+  //  L02 a trouve chez lui un oubli d etat pose « par symetrie » qui
+  //  detruisait ce que la porte venait d ecrire. En me relisant avec sa regle,
+  //  j ai trouve le meme defaut dans le verrou que je venais de poser :
+  //   · `alsFehlend` n avait AUCUNE garde d entree. Elle pouvait donc partir
+  //     pendant qu `anfordern` ou `erledigen` courait, et son
+  //     `finally { setBusy(null) }` liberait alors le verrou de L AUTRE : les
+  //     trois boutons se rearmaient en pleine volee — exactement ce que ce
+  //     verrou existe pour empecher.
+  //   · et son `setBusy` etait pose APRES la boite de dialogue, qui exige un
+  //     motif multiligne obligatoire. Pendant tout le temps de la saisie le
+  //     verrou valait `null`, et les deux autres boutons restaient armes sur
+  //     la MEME Rueckzahlung.
+  //
+  //  Donc : le verrou se prend AVANT la boite (et se rend si l homme annule),
+  //  les trois portes ont la meme garde d entree, et la liberation ne rend que
+  //  CE QU ELLE A PRIS — `b === id ? null : b`. Cette derniere precaution est
+  //  redondante tant que les trois gardes tiennent ; elle supprime la classe
+  //  entiere de defauts si une quatrieme porte s ajoute un jour sans garde.
+  // ------------------------------------------------------------
+  const nimm = (id) => setBusy(id);
+  const gib = (id) => setBusy((b) => (b === id ? null : b));
   const faelle = useMemo(
     () => rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),
     [lt.anfragen, weeks, lt.rueckzahlungen, durchfuehrungNicht]);
@@ -44,6 +69,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   // (canal des bewegungen — jamais mélangée au salaire), la Rückzahlung
   // se clôt avec ce motif. Wortlaut 34 : seul le Tank-Manager tranche.
   const alsFehlend = async (r) => {
+    if (busy) return;
     const a = (lt.anfragen || []).find((x) => x.id === r.anfrageId);
     const txId = a && a.transaktion && a.transaktion.id;
     if (!txId) { toast && toast(tt("Keine Transaktion zu diesem Fall gefunden"), "err"); return; }
@@ -57,17 +83,19 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     //  écrit une dette, on dit POURQUOI, pas « nicht erfolgt ».
     //  AVEC `eingabe`, `frage()` rend `{ ok, text }` — d'où `q.ok`.
     // ============================================================
-    const q = await frage({
-      titel: tt("Als fehlendes Geld festhalten?"),
-      text: `${r.maName || r.maId} · ${euro(r.betrag)}`,
-      details: tt("Der Betrag wird als offene Schuld auf dem Kraftstoff-Konto des Mitarbeiters geführt und beim nächsten Lohn abgezogen. Der Mitarbeiter wird benachrichtigt."),
-      gefahr: true,
-      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
-      okLabel: tt("Als fehlendes Geld buchen"),
-    });
-    if (!q || !q.ok) return;
+    // Le verrou est pris AVANT la boite : la saisie du motif dure, et pendant
+    // ce temps aucune autre porte ne doit s ouvrir sur la meme Rueckzahlung.
+    nimm(r.id);
     try {
-      setBusy(r.id);
+      const q = await frage({
+        titel: tt("Als fehlendes Geld festhalten?"),
+        text: `${r.maName || r.maId} · ${euro(r.betrag)}`,
+        details: tt("Der Betrag wird als offene Schuld auf dem Kraftstoff-Konto des Mitarbeiters geführt und beim nächsten Lohn abgezogen. Der Mitarbeiter wird benachrichtigt."),
+        gefahr: true,
+        eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+        okLabel: tt("Als fehlendes Geld buchen"),
+      });
+      if (!q || !q.ok) return;            // le `finally` rend le verrou
       await lt.vorschussFehlend({ transaktionId: txId,
         grund: (q.text || "").trim()
           || tt("Rückzahlung nicht erfolgt — als fehlendes Geld gebucht"),
@@ -81,7 +109,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       await lt.rueckzahlungErledigen({ id: r.id, art: tt("fehlendes Geld gebucht") });
       toast && toast("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
-    finally { setBusy(null); }
+    finally { gib(r.id); }
   };
   // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
   // liste recopiée à l'écran. Le magasin refuse de toute façon.
@@ -96,21 +124,21 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
 
   const anfordern = async (f) => {
     if (busy) return;
-    setBusy(f.anfrage.id);
+    nimm(f.anfrage.id);
     try {
       await lt.rueckzahlungAnfordern({ anfrageId: f.anfrage.id, maId: f.anfrage.maId,
         maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel) });
       toast && toast("✓ " + tt("Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
-    finally { setBusy(null); }
+    finally { gib(f.anfrage.id); }
   };
   const erledigen = async (r, art) => {
     if (busy) return;
-    setBusy(r.id);
+    nimm(r.id);
     try { await lt.rueckzahlungErledigen({ id: r.id, art });
       toast && toast("✓ " + tt("Rückzahlung verbucht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
-    finally { setBusy(null); }
+    finally { gib(r.id); }
   };
 
   return (

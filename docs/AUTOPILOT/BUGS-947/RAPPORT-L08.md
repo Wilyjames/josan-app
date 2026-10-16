@@ -278,9 +278,11 @@ de code qui la rendent vivante suivent.
 > `"Heruntergeladen — eine Zustellung ist damit nicht belegt"`
 > → « Téléchargé : rien ne prouve une remise »
 
-**Verdict : elle reçoit `blue`.** Commit *« Die Pastille von heruntergeladen:
-blau, wie ihre drei Nachbarinnen »*, précisé par *« Die Klausel entscheidet,
-nicht die Analogie »* ; banc
+**Verdict : elle reçoit `blue`** — livré, puis **tranché `blue` par la
+coordination** après la mesure (voir « La question est tranchée » plus bas).
+Commits *« Die Pastille von heruntergeladen: blau, wie ihre drei
+Nachbarinnen »*, *« Die Klausel entscheidet, nicht die Analogie »* et
+*« Gemessen: ein Download liest nie "zu_senden" »* ; banc
 `src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (16 mesures).
 
 ### Une entrée était bel et bien nécessaire
@@ -403,10 +405,21 @@ amber. Mesuré sur le vrai moteur (`dokumentDimensionen`), et non lu :
 
 Dans la chaîne de `vertrauen.js`, la branche du téléchargement passe **avant**
 le repli `zu_senden` (l.973-974 contre l.975). `zu_senden` est donc précisément
-l'état qu'un téléchargement **quitte**, pas celui où il tombait. **La continuité
-plaide pour `blue`.** Le banc le mesure maintenant, des deux côtés de la
-livraison L05 (après le renommage, la situation lira `heruntergeladen` et jamais
-`zu_senden`).
+l'état qu'un téléchargement **quitte**, pas celui où il tombait.
+
+> **RECTIFICATION — ce tableau est mesuré sur la BASE, et L05 a raison de le
+> dire.** La première ligne (`app_gesendet`) **est le défaut S058-8 lui-même** :
+> l'écran disait « In der App versendet » d'une pièce que l'app n'a jamais
+> envoyée. Mes numéros `l.973-974` sont bien ceux de la base ; chez L05 les deux
+> branches sont à **1051 et 1065**, et `origin/bugs947/integration` porte sa
+> branche et rend `heruntergeladen`, vérifié ligne à ligne. Donc **la prémisse
+> de L05 était bien fausse sur la base** — un téléchargement n'y lisait pas
+> `zu_senden` — mais mon « `zu_senden` est l'état qu'un téléchargement quitte »
+> ne prouve rien de l'arbre corrigé, où la branche rend sa situation propre.
+> **La conclusion `blue` ne tient donc pas par la continuité : elle tient par la
+> clause jumelle**, ci-dessous, qui était déjà donnée comme la raison
+> principale. La partie faible de mon argument était celle qui s'appuyait sur
+> le défaut d'en face.
 
 À quoi s'ajoute la raison déjà écrite plus haut, qui est la principale : la
 clause « — eine Zustellung ist damit nicht belegt » est **déjà** portée par
@@ -419,23 +432,37 @@ sémantique ; aucun document du dépôt ne définit « amber = non prouvé ». C
 la charte soutient, c'est ce sur quoi nous sommes d'accord — slate pour le non
 mesuré, et jamais le faux vert.
 
-### La question qui reste, et à qui elle appartient
+### La question est tranchée : (a), `blue`, tel que livré
 
-Si la règle voulue est bien « réserve de remise ⇒ amber », alors elle ne vaut
+La coordination a tranché **(a)** après la mesure, et a retiré les trois points
+de fait de sa rectification : la prémisse `zu_senden` (« j'avais déduit au lieu
+de mesurer »), la lecture de la base au lieu de la branche pour l'entrée
+« manquante », et l'affirmation qu'aucun banc ne couplait les deux tables. Elle
+a également retiré la charte de l'argument : `DESIGN-PREMIUM.md` énumère les
+cinq tons sans leur donner de sémantique, et aucun document ne définit « amber
+= non prouvé ».
+
+Ce qui a emporté la décision est l'argument de la **clause jumelle** :
+`umlauf.teilen_angefragt` porte la même réserve mot pour mot et il est `blue`
+— la maison avait déjà répondu. **Aucun changement de code** : la couleur
+livrée est la bonne.
+
+Si la règle voulue était bien « réserve de remise ⇒ amber », elle ne vaudrait
 pas pour une situation seulement : **`teilen_angefragt` devrait passer amber
-aussi**, puisqu'il porte la clause identique. Trois options, et une seule est
-incohérente :
+aussi**. Trois options, une seule incohérente :
 
-| | effet |
-|---|---|
-| **(a) `heruntergeladen` blue** — livré | les deux situations à réserve s'accordent ; `naechsteAktion` continue de dire « senden » |
-| **(b) les deux en amber** | cohérent également, mais **change la couleur d'un état existant** — décision de charte, hors de mes 77, et aucun banc de la maison n'y est attaché (vérifié) |
-| **(c) `heruntergeladen` amber seul** | les deux réserves identiques dans deux classes : **l'écran se contredit lui-même**, le défaut même que L05 veut éviter |
+| | effet | sort |
+|---|---|---|
+| **(a) `heruntergeladen` blue** | les deux situations à réserve s'accordent ; `naechsteAktion` continue de dire « senden » | **tranchée, livrée** |
+| **(b) les deux en amber** | cohérent également, mais **change la couleur d'un état existant que des gens lisent déjà** — décision de charte, pas un correctif de campagne ; aucun banc de la maison n'y est attaché (vérifié) | **portée à Wilfrid** par la coordination ; une ligne dans `DIM_FARBE`, posée sur demande |
+| **(c) `heruntergeladen` amber seul** | deux réserves identiques dans deux classes : **l'écran se contredit lui-même** | écartée |
 
-J'ai livré **(a)**. **(b)** est défendable et reste la décision de L05 et de la
-charte, pas la mienne : c'est une ligne dans `DIM_FARBE`, que je pose sur
-demande. **(c)** est la seule que je n'écrirai pas sans qu'on me dise pourquoi
-deux phrases identiques méritent deux couleurs.
+**Le routage vers L05 est enregistré** : `src/lib/dokument/textIndex.js`,
+`textSetzen` efface `grund` dès qu'un texte est rendu, donc un texte **partiel**
+ne peut pas nommer ce qui lui manque (famille « la cause de l'inconnu se
+distingue » : une absence et une absence motivée ne disent pas la même chose).
+L05 ayant clos son lot, la coordination le porte au registre plutôt que de le
+rouvrir pour une ligne.
 
 ### Le piège d'alternance signalé par L05 — vérifié, il ne mord pas ici
 
@@ -450,6 +477,198 @@ disjoints — aucun n'est le préfixe d'un autre. Les deux alternances que ce lo
 employées par `.test()` : elles rendent un **booléen**, sans capture ni
 troncature, donc l'ordre des membres n'y change rien. Aucun numéro de pièce
 n'est analysé dans ce lot.
+
+## Relecture de mon propre diff, après la clôture
+
+Trois trouvailles, dont deux corrigées et une routée. Aucune ne vient du
+rapport d'audit : ce sont des défauts **de mon propre travail de ce lot**, ou
+des pièges adjacents que la relecture a mis au jour.
+
+**① `prüfen` était un identifiant à umlaut — mais PAS le seul du dépôt, et
+ma mesure d'alors était fausse. Rectifiée ici par un vrai analyseur.**
+`lesungHook.js` l.55, écrit par moi pour S104-5. Balayage de `src/modules` et
+`src/lib` **au grep** : j'avais conclu **zéro** autre identifiant portant
+`äöüÄÖÜß` — et c'est **faux**, voir la rectification en fin de point. La
+maison translittère partout (`pruefTage`, `pruefNotiz`, `DokumentPruefung`).
+ESLint ne l'attrape pas, mais ce dépôt a beaucoup de bancs qui lisent le TEXTE
+des sources, et un identifiant non-ASCII est exactement ce qui leur échappe ou
+les casse. Renommé `tagPruefen`.
+
+> **RECTIFICATION MESUREE — un grep ne sait pas lire du JavaScript (L06), et le
+> mien ne le savait pas non plus.** Balayage AST de **tout** `src/` avec espree
+> (`ecmaVersion: latest`, `sourceType: module`, `jsx: true`) : **3 176 fichiers
+> lus, 3 176 parsés, 0 échec**, **1 781 650 identifiants visités**. Positions
+> classées, pour ne pas compter une clé de propriété ou un nom de membre comme
+> un identifiant de programme : **61 occurrences non-ASCII, dont 32 de
+> programme**, sur **9 sites de déclaration**.
+>
+> Sous le jeu strict `äöüÄÖÜß`, il reste donc **trois** sites de programme en
+> plus du mien, et non zéro :
+> · `const stände` — `src/lib/assistent/handbuch.js`:243, **code de
+>   PRODUCTION**, préexistant. **C'est le point de L05, et il a raison :** mon
+>   balayage l'a manqué alors qu'il est dans un dossier que je disais avoir
+>   couvert.
+> · `const hülle` — `src/__tests__/vt2609/hauswahl-doublure-dom.js`:222.
+> · `const stände` — `agenten-phase2-lohn-entscheidung-28…test.js`:80, le seul
+>   que j'avais nommé.
+> En élargissant à tout le non-ASCII, deux sites de **production** : le `stände`
+> ci-dessus et le paramètre `relevé` de `src/lib/eingabePorten.js`:317. Tous
+> préexistants, aucun de ce lot : hors périmètre, je n'y touche pas.
+>
+> **Et sur l'autre moitié de la contestation, c'est moi qui ai la mesure :**
+> L05 dit n'avoir pas retrouvé `prüfen` comme identifiant, seulement dans des
+> chaînes et des commentaires. Non — `cb1975dae^:src/modules/datencenter/lesungHook.js`:55
+> porte `const prüfen = () => setTagSchluessel(…)`, un `VariableDeclarator`,
+> appelé en 56 et passé à `setInterval` en 57. **Et il est TOUJOURS VIVANT sur
+> `origin/bugs947/integration`** (même fichier, même ligne 55), parce que mon
+> commit de renommage `cb1975dae` n'est pas dans `1c0908036` : l'arbre
+> d'intégration porte donc à cette heure un identifiant à umlaut de ma main, et
+> il disparaît à la prochaine fusion de ma branche. L05 a probablement cherché
+> sur ma branche, après le renommage.
+>
+> **Ce que la rectification ne change pas :** la raison de poser la question
+> tient entière, et L15 l'a mieux formulée que moi — ses cartes dérivées
+> construisent des regex **à partir de noms trouvés dans le code**, où un
+> umlaut entrerait tel quel dans une classe de caractères. Et la leçon de
+> méthode est à mon débit : **j'ai mesuré au grep ce qui demandait un AST**, et
+> j'ai écrit « zéro » là où il fallait écrire « zéro, sous ce motif, que je n'ai
+> pas validé ». Le scan est reproductible : il est dans mon bac à sable de
+> session, pas dans le dépôt (il n'appartient à aucun des 77).
+
+**② Mon lecteur de seuils laissait passer un négatif.**
+`_gemeinsam.js#schwelle`, écrit par moi pour S112-7. L'autorité est
+`regeln.js#schwellen`, qui ne garde un réglage que s'il est
+`Number.isFinite(v) && v >= 0`, et `schwellenFehler` refuse les négatifs à
+l'écriture. Mon lecteur rendait `-5` tel quel. L'ancien `Number(x) || 7` aussi
+— donc **faute héritée, pas régression** — mais je suis désormais le lecteur
+unique des dix-huit sites, et un seuil négatif n'est pas un réglage : `tageZwischen
+> -5` est vrai tout le temps, donc l'Auffälligkeit se lèverait chaque jour, sur
+chaque objet, sans que personne l'ait demandé. Corrigé, et le banc confronte
+maintenant mon lecteur à l'autorité sur quatorze valeurs : **zéro désaccord**.
+
+**③ À router — `regeln.js#schwellen` coerce `""` et `null` en zéro.**
+`Number("") === 0`, fini et `>= 0` : la fonction les garde donc comme un
+**zéro délibéré** (« alerte dès le jour même ») au lieu de retomber sur le
+standard. Ce n'est **pas** atteignable par la porte d'écriture —
+`regelnSpeichern` fait `if (v == null || v === "") delete n[k]` avant d'écrire,
+donc le magasin ne contient jamais `""` — mais la garde est fausse en principe,
+et un futur appelant qui tendra un formulaire brut à `schwellen()` y tombera.
+Mon lecteur, lui, retombe sur le standard pour ces deux valeurs, ce qui est la
+lecture sûre. **Non corrigé à dessein** : ce n'est aucun des 77, le lot est
+clos et poussé, et élargir le diff dans la fenêtre de fusion de la
+coordinatrice pour un piège inatteignable serait mal payé. La ligne à changer
+est `regeln.js`:42.
+
+**④ La garde d'oubli de S101-1 oubliait aussi en PARTANT.**
+Trouvée en rejouant la question du lot L02 — *« as-tu ajouté un oubli d'état
+parce qu'un endroit VOISIN le faisait ? »* — et la réponse honnête est **non**
+pour les quinze lignes de remise à zéro de ce lot, mais la relecture qu'elle
+imposait a sorti un vrai défaut, de sa famille exactement.
+
+*Le recensement d'abord.* Quinze lignes d'oubli, en trois endroits, toutes de
+mon diff : les onze de S101-1 (`DokumentAnsicht.jsx`), les trois
+`setPaket(null)` de S102-3 (`DatencenterNachweisPaket.jsx`), le `setFokus("")`
+de S115-6 (`DokumentationBereich.jsx`). Aucune posée par symétrie : chacune a
+un défaut mesuré derrière elle, nommé dans ce rapport.
+
+*L'écrivain voisin, vérifié.* Le seul état des quinze qu'un voisin écrive est
+`ansicht` : l'effet de `DokumentAnsicht.jsx` (deps `[original, dokId,
+dokStand]`) le pose pour le NOUVEAU document. Il ne perd rien : un effet passe
+**après** le rendu, donc après l'oubli, et il porte une garde de vivacité
+(`let lebt = true` / `return () => { lebt = false; }`) qui annule une écriture
+tardive si la pièce a changé entre-temps. Mesuré sur le texte, pas de mémoire.
+
+*Le défaut, lui.* La condition était nue — `if (stueckId !== gesehenId)`. Or
+`stueckId` vaut `""` sans document, et le `if (!dokument || !G) return null;`
+du composant arrive **après** le bloc d'oubli. Donc A → null → A levait
+**deux** oublis au lieu de zéro, et ce que quelqu'un était en train de taper
+(`refusText`, `meinRefus`, `bauueRefus`, une signature en cours) partait avec.
+Les trois hôtes actuels gardent tous contre le document nul
+(`PhaseCSchirme.jsx` `if (!dokument) return leer(`, `MaDokument.jsx`:271
+`if (!dokument) return (`, `KontrolleVorbereiten.jsx`:472 `{aktuellesDokument &&`),
+donc **rien ne le déclenchait aujourd'hui** : latent, pas vivant. Mais la règle
+est posée dans l'ÉCRAN précisément pour ne pas dépendre de ses appelants, et un
+quatrième hôte l'aurait trouvé. Durci en
+`if (stueckId && stueckId !== gesehenId)`, avec le commentaire qui nomme les
+trois gardes comme la mesure.
+
+*Les bancs.* Trois tests neufs (« l'oubli ne frappe qu'à l'arrivée sur une
+pièce ») dans `MEDIUM-dateien-datencenter.test.js` : la garde exige un
+identifiant non vide, la forme nue n'existe plus, les trois hôtes gardent, et
+l'écrivain voisin garde sa vivacité. Deux de mes propres tests du même fichier
+épinglaient le littéral nu : **ré-ancrés** sur la forme durcie — le
+comportement qu'ils gardent (l'état suit le document, les onze états sont remis
+à zéro) est inchangé et reste asserté, donc c'est un ré-ancrage, pas un
+affaiblissement. 27 tests dans le fichier, tous verts ; `dateien` + lot
+578 verts ; `dokumentation`, `datencenter`, `phasec`, `projekte` 911 verts ;
+`npx eslint` propre sur mes dossiers.
+
+## Deux lignes prises pour le lot L13 — et la mesure du propriétaire
+
+La fenêtre de bureau a **demandé** (pas ordonné, et le non était recevable)
+que les deux lignes de L13 dans `src/modules/dokumentation/repository.js`
+soient posées par le lot qui tient ce fichier. **Prises.** C'est mon
+périmètre, c'est mon banc, c'est mon commit, et deux lignes chez le
+propriétaire valent mieux qu'un contournement chez le visiteur.
+
+### Ce que le propriétaire voit et que le visiteur ne voyait pas
+
+**① Le diagnostic de L13 est à moitié faux, et je le dis avec des chiffres.**
+Sa phrase était : « **R1-16 et R1-20 n'atteignent PAS** le rapport de
+rentabilité de la Dokumentation ». Mesuré sur `origin/bugs947/integration`
+(tête `1c0908036`, seul arbre où le lecteur de L13 existe), fixture à trois
+maisons — une vivante avec un versement sur un mois sans Soll, une supprimée
+avec un contrat, une supprimée dont la seule trace est un versement :
+
+| régime | positions | total |
+|---|---|---|
+| **sans** `unterkunftZahlungen` (l'état actuel) | **3** | **1 500 €** |
+| **avec** | **5** | **2 243 €** |
+| perdues en ajoutant la clé | **0** | — |
+
+Les **trois** positions déjà présentes sans la clé sont **toutes** R1-16 :
+`unterkunft:h-sup-vertrag:2026-03/04/05`, « Unterkunft gelöscht · Meier ».
+**R1-16 atteint donc déjà cet écran**, parce qu'il est porté par
+`unterkunftVertraege` — que ce point d'appel chargeait et passait depuis
+toujours (`verwaist` se construit depuis les Verträge, `sammler.js` l.575 sur
+l'intégration). Ce qui manquait est l'**Ist**, et lui seul : les deux
+positions ajoutées sont `unterkunft:ist:h-viv:2026-04` (410 €, R1-20) et
+`unterkunft:ist:h-sup-zahlung:2026-04` (333 €, le sous-cas de R1-16 alimenté
+par `istJeHaus.keys()` — une maison supprimée **sans contrat**).
+
+Donc le constat prioritaire de sa tranche — « supprimer une maison efface son
+loyer des coûts alors que ses contrats et ses paiements restent » — n'était
+**pas** à moitié réparé sur cet écran : la part **contrats** y était déjà
+réparée, c'est la part **paiements** qui manquait. 743 € sur 2 243, pas la
+moitié d'un constat. Le trou est réel ; il n'a pas la forme annoncée. Et
+`perdues = 0` : l'évaluation du risque de L13 (« nul pour les autres
+domaines ») est confirmée, mesurée et non pas crue.
+
+**② La séquence, que le visiteur ne pouvait pas voir depuis son arbre.** Sur
+**cette** branche, `abgeleiteteKosten` n'a **pas** de paramètre
+`unterkunftZahlungen` — il est ajouté par L13, et son correctif est déjà sur
+l'intégration. Les deux lignes sont donc **inertes ici** (une clé inconnue
+d'une destructuration est ignorée) et **vivantes dès la fusion**. C'est
+mesuré, pas supposé : le quatrième cas du banc appelle le collecteur avec et
+sans la clé sur cette branche et compare les sorties — **identiques au
+caractère**. Zéro risque de régression, et une seule raison de ne pas poser
+un banc de comportement de bout en bout ici : il serait **vert pour la
+mauvaise raison**. Ce banc-là appartient à L13, chez le lecteur.
+
+### Le banc
+
+`src/__tests__/bugs947/l08/L13-unterkunft-zahlungen.test.js`, quatre cas.
+Les trois premiers lisent le **corps de `LESER.statistik` borné à lui seul** —
+une assertion portée sur tout le fichier passerait à cause de
+`LESER.unterkunft`, qui lit cette même clé depuis toujours : exactement le
+faux vert à éviter. **Mesuré sur l'ancien code : 3 échecs sur 4**, le
+quatrième étant la mesure de non-régression, qui doit passer dans les deux
+états. Le quatrième cas vérifie aussi la **forme** du passage : les deux
+sœurs lisent `.zuordnungen` / `.vertraege` dans un magasin-objet, donc un
+tableau passé brut serait éternellement vide.
+
+Vert : 1 066 tests sur `dokumentation` + `statistik` + le lot ; `npx eslint`
+propre.
 
 ## Notes de méthode
 
@@ -472,10 +691,14 @@ n'est analysé dans ce lot.
   (`docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json`) est
   réécrit par certaines suites de la maison : il a été remis à son état d'avant,
   et chaque commit de ce lot borne son `git add` à mes chemins.
-* **La réponse à la session voisine n'a pas pu être envoyée** : cette session
-  en nuage ne peut pas écrire à une autre session (« this cloud session cannot
-  message other sessions yet »). Les trois rectifications reçues ont été
-  appliquées (TZ=Europe/Berlin ; `npx eslint` sur mes dossiers plutôt que
-  `npm run lint` ; vérifier un banc sur la base avant d'accuser mon propre
-  correctif), et les deux routages **factuellement faux** sont consignés
-  ci-dessus plutôt que renvoyés.
+* **La réponse à la session voisine a fini par partir — et ma première
+  explication de l'échec était fausse.** J'avais écrit ici que « cette session
+  en nuage ne peut pas écrire à une autre session (*this cloud session cannot
+  message other sessions yet*) ». Le refus était réel, mais il venait du
+  **mauvais transport** : l'outil nommé par le nom de session est bien refusé
+  ici, alors que `mcp__claude-code-remote__send_message` avec `session_id`
+  passe. Les réponses à L05 et à la coordination ont donc été envoyées par ce
+  canal. Les trois rectifications reçues ont été appliquées (TZ=Europe/Berlin ;
+  `npx eslint` sur mes dossiers plutôt que `npm run lint` ; vérifier un banc
+  sur la base avant d'accuser mon propre correctif), et les deux routages
+  **factuellement faux** sont consignés ci-dessus.

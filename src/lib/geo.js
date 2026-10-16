@@ -210,11 +210,23 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
   // UN POINT TROUVE EFFACE TOUT MOTIF : une source qui a refuse n a plus rien
   // a dire quand une autre a repondu.
   if(p)grund=null;
-  GEO[key]=p;if(p)cacheSchreiben(key,p);
   // UN REFUS NE SE MET PAS EN CACHE, ni en memoire : la prochaine fois la
   // source repondra peut-etre. Seul un « les sources ont repondu, aucune ne
   // connait » merite de se souvenir, et c est ce que `GEO[key]=null` dit.
-  if(grund)delete GEO[key];
+  //
+  // 16.10.2026 — CETTE LIGNE ECRIVAIT PUIS OUBLIAIT, ET L OUBLI DEPASSAIT SA
+  // CIBLE. Elle etait `GEO[key]=p;` puis `if(grund)delete GEO[key];` : sur un
+  // refus elle rangeait `null` et le reprenait aussitot. Inoffensif en
+  // apparence — sauf que deux appels pour la MEME adresse peuvent se croiser,
+  // l un ayant passe le retour anticipe avant que l autre ne remplisse le
+  // cache. Rejeu : appel A trouve le point et le range ; appel B, concurrent,
+  // prend un 429, ECRASE le point avec `null` puis supprime la clef. Le point
+  // trouve etait PERDU, et la question suivante repartait sur le reseau.
+  // On ne touche donc plus au cache du tout quand une source a refuse.
+  // (Question du lot L02 : « as-tu ajoute un oubli d etat parce qu un voisin
+  // le faisait ? verifie que rien n a ECRIT cet etat juste avant ». Ici
+  // c etait la ligne precedente, et c etait moi.)
+  if(!grund){GEO[key]=p;if(p)cacheSchreiben(key,p);}
   return{punkt:p,grund};}
 
 /** Le geocodage, contrat inchange : le point, ou `null`. */

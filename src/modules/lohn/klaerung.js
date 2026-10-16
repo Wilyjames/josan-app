@@ -578,7 +578,12 @@ const _roh = {
     // portait alors DEUX fins contradictoires avec deux lignes de Verlauf qui
     // se démentent. Un cas écarté se ROUVRE d'abord, par la reprise motivée
     // (`verwerfenZuruecknehmen`, juste en bas) — jamais en passant par-dessus.
-    if (f.verworfen) throw new Error(tt("Der Fall ist verworfen"));
+    // BUGS-947 (S166-7) — LE MOT EST UNE CLEF QUI EXISTE. « Fall verworfen »
+    // (« Cas écarté ») porte déjà ses cinq traductions ; ses deux soeurs de ce
+    // fichier (« Der Fall ist bereits verworfen », « … ist nicht verworfen »)
+    // disent autre chose. Inventer une phrase neuve qui redit ce qu'une clef
+    // traduite dit déjà serait une dette inutile.
+    if (f.verworfen) throw new Error(tt("Fall verworfen"));
     const neu = { ...f, entscheidung: clean(entscheidung),
       geklaertVon: akteur || "Lohn", geklaertTs: new Date().toISOString(),
       status: "geklärt" };
@@ -594,7 +599,7 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.status !== "geklärt") throw new Error("Erst klären, dann freigeben");
-    if (f.verworfen) throw new Error(tt("Der Fall ist verworfen"));   // S166-7
+    if (f.verworfen) throw new Error(tt("Fall verworfen"));   // S166-7
     const neu = { ...f, freigegebenVon: akteur || "Lohn",
       freigabeTs: new Date().toISOString(), status: FREI };
     const liste = alt.map((x) => (x.id === id ? neu : x));

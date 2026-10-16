@@ -6,15 +6,15 @@ Branche : `bugs947/l03-lib-paie-plan` · base : `origin/bugs947/base` (audit `76
 
 | | Lot L03 | Routes par d autres lots | Total |
 |---|---|---|---|
-| CORRIGE | 63 | 4 | **67** |
+| CORRIGE | 63 | 5 | **68** |
 | REJETE (avec preuve) | 1 | 2 | **3** |
 | NON FAIT | 0 | 0 | **0** |
-| **Total** | **64** | **6** | **70** |
+| **Total** | **64** | **7** | **71** |
 
 Lot L03 : 64 defauts annonces (C-SUR 5, MEDIUM 31, LOW 28) — les 64 sont traites,
-aucun reste. Les 6 defauts routes viennent des lots L16 (4), L10 (1) et L05 (1).
+aucun reste. Les 7 defauts routes viennent des lots L16 (4), L10 (1) et L05 (2).
 
-**Bancs de ce lot** : 34 fichiers, 241 tests, dans `src/__tests__/bugs947/l03/`.
+**Bancs de ce lot** : 36 fichiers, 266 tests, dans `src/__tests__/bugs947/l03/`.
 Tous verts sous `TZ=Europe/Berlin` ET sous `TZ=UTC`. Chaque banc de correction a
 ete verifie ROUGE sur le code precedent avant d etre retenu ; les bancs qui
 CONSTATENT un refus sont nommes comme tels.
@@ -74,7 +74,7 @@ verts sous `TZ=Europe/Berlin`. La suite complete n a pas ete lancee (consigne).
 | S046-4 | LOW | `checkliste.js` | CORRIGE | `5ee6af19e` | — |
 | S046-5 | LOW | `checkliste.js` | CORRIGE | `5ee6af19e` | — |
 | S061-3 | LOW | `entscheidungen.js` | CORRIGE | `332217c3f` | `JOSAN-V2-R14` |
-| S066-2 | LOW | `impakt.js` | CORRIGE | `c131909ce` | `S066-2` |
+| S066-2 | LOW | `impakt.js` | CORRIGE | `c131909ce`, puis **resserre par `285cc060f`** — voir « Mes propres angles morts » | `S066-2` |
 | S068-2 | LOW | `konsequenzen.js` | CORRIGE | `c131909ce` | `S068-1-S068-2-S068-3` |
 | S069-5 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
 | S069-6 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
@@ -109,6 +109,60 @@ verts sous `TZ=Europe/Berlin`. La suite complete n a pas ete lancee (consigne).
 | A.2 / LL480-L4186 | L16 | `lohn.js:624` (`istEinsatz`) | **REJETE** | voir « Les refus » ③ | `L16-A2-istEinsatz` (constat) |
 | S124-7 | L10 | `nachweis.js` (`gemeldetSetzen`) | **REJETE** | voir « Les refus » ② | `S124-7` (constat) |
 | creux de repos a un seul bord | L05 | `arbzg.js` (`ruheLuecken`) + `planungsAssistent.js` (`arbzgMap`) | CORRIGE | `682bd0f4c` | `L05-ruheLuecken-zwei-raender` |
+| le fantome de JOSAN-V2-R06 (revele a la fusion) | L05 | `arbzg.js` + `planungsAssistent.js` | CORRIGE | `0d0f98283` | `L05-doppelte-schicht-kein-ueberlapp` |
+
+### Le fantome de R06 — ma regression, trouvee par la fusion
+
+Le banc S084-6 de L05, vert chez lui, tombait des que ma branche fondait. Ce
+n etait PAS les deux bords du creux : `vonTag` est un champ AJOUTE, et
+l assertion qui tombait ne lit que `tag`. C etait **JOSAN-V2-R06**, de mon
+premier lot de commits.
+
+R06 est juste — un ecart negatif entre deux services veut dire qu ils se
+chevauchent, et l ancien code le jetait. Mais `weekEinsaetze` fabrique un
+Einsatz par (Kasten, JOUR, LIGNE D EQUIPE) et lit les bornes sur le JOUR
+(`woche.js:780`) : une personne nommee deux fois dans une liste d equipe donne
+donc deux Einsaetze aux memes bornes PAR CONSTRUCTION. R06 y lisait un
+chevauchement. Mesure sur un Kasten lundi 07:00-23:00 / mardi 06:00-14:00, une
+seule ligne en double :
+
+| | equipe saine | une ligne en double (AVANT) |
+|---|---|---|
+| creux | `[420]` | `[0, 420, 0]` — deux faux manquements au repos |
+| `jeTag` | `{0:900, 1:450}` | `{0:1800, 1:900}` — « >10h » sur un mardi de 7 h 30 |
+
+Trois infractions inventees pour une faute de saisie banale, et cela grandit
+avec le nombre de jours de la ligne.
+
+**Le discriminant est la CELLULE, pas les horaires.** Deux ecritures de la meme
+cellule sont une vacation ; la clef ne regarde aucun horaire, donc elle ne peut
+pas confondre une ligne en double avec un vrai chevauchement. Une clef sur des
+bornes EGALES confondrait, elle, une ligne en double avec un homme promis a
+deux chantiers a la meme heure, et tairait la pire des infractions. S y ajoute
+l identite POSEE (`sid`) pour la meme Schicht ecrite dans deux Kaesten.
+
+**La jumelle portait le meme fantome** — `arbzgMap` doublait les minutes du
+jour ET sortait le creux de zero. Le banc G2 ne pouvait pas le voir : deux
+instruments faux de la meme facon se valident l un l autre. La meme reunion y
+est posee.
+
+**Deux routes vers le doublon, et la maison n en surveille qu une.** La
+pastille « Doppel: 2× » compte sur `gemeldet` SEUL (`App.jsx:7762`) ; le nom
+retenu par la mesure vient d `effektiveZelle`, ou `abgerechnet` GAGNE. Un
+REMPLACEMENT — ligne 0 `gemeldet` Adel, ligne 1 `gemeldet` Sinan mais
+`abgerechnet` Adel — ne declenchait AUCUNE pastille et sortait quand meme deux
+manquements au repos. Le quotidien du metier produisait une infraction que rien
+a l ecran n expliquait. Les deux routes sont gardees au banc.
+
+**Ce que la correction ne fait pas**, et c est ecrit dans les deux fichiers :
+qu une personne soit DECOMPTEE deux fois sur la meme case reste un probleme de
+PAIE, intact. On repare la lecture de la loi du repos et du plafond ; on ne
+touche ni au decompte, ni a la pastille, ni a la saisie.
+
+**Fusion d essai**, banc de L05 non modifie, sa branche + la mienne : 36
+fichiers / 260 tests verts. Mon cote seul fait deja passer l assertion que la
+fusion signalait ; les trois autres echecs de son banc attendent SON correctif
+de `verbunden.js`, qui n est pas sur ma branche.
 
 ### Le defaut de L05, et ce qui a tranche
 
@@ -252,6 +306,145 @@ fermer la position, c est `e.id` et la clef de `state:ist` qu il faut porter sur
 le `sid`, des deux cotes a la fois — `lib/woche.js` est hors de mon perimetre
 (L04), et un changement d un seul cote perdrait tous les releves deja ecrits.
 
+## Mes propres angles morts, cherches et trouves
+
+Le fantome de R06 m a appris une regle que j ai ensuite appliquee a MES
+soixante-quatre corrections : **quand une correction ELARGIT ce qu une mesure
+accepte, il faut nommer ce qu elle doit continuer a REFUSER.** R06 disait « un
+chevauchement compte » et oubliait « une ligne en double n est pas un
+chevauchement ». J ai donc relu tous mes elargissements. Un seul autre avait le
+meme defaut, et il etait a deux fichiers de la.
+
+### S066-2 — mon elargissement acceptait un trajet REFUSE (`285cc060f`)
+
+Ma premiere ecriture remplaçait `f.status === "Bestätigt"` par
+`clean(f.status) !== "Storniert"`, en empruntant le vocabulaire des SCHICHTEN
+de la ligne 55 du meme fichier. Or **« Storniert » n est pas un statut de
+Fahrgemeinschaft** : le vocabulaire est `FG_STATUS` — Vorschlag, Bestätigt,
+Abgelehnt, « Änderung erforderlich », Problem, Beendet
+(`modules/fahrgemeinschaft/logic.js:598`). Mon filtre acceptait donc TOUT, y
+compris un trajet **REFUSE** et un trajet **DEJA CLOS** : le conducteur d un
+trajet refuse se declarait malade, et l ecran annonçait des passagers a pied
+pour une course qui n aurait jamais lieu.
+
+Et **mon banc testait la meme fiction** — il verifiait « Geplant » et
+« Storniert », deux statuts qui n existent pas pour un trajet. Un banc qui
+invente son vocabulaire ne garde rien.
+
+Resserre sur les deux statuts qui veulent dire « ce trajet n aura pas lieu »,
+Abgelehnt et Beendet — la regle que `fgAktualitaet` applique deja. Le banc lit
+maintenant `FG_STATUS` DEPUIS la maison et tranche chaque statut : si la maison
+en ajoute un, il force une decision. Il est rouge des deux cotes : 4 echecs sur
+la base (le defaut d origine) et 2 sur ma premiere ecriture (l elargissement de
+trop).
+
+### Les autres elargissements, verifies et sains
+
+- **S032-3** (repos avant le premier service) : une `vorwoche` absente ne
+  fabrique rien, et passer la MEME semaine comme `vorwoche` donne un ecart
+  enorme, donc aucun faux constat.
+- **L16 #29** (le repos depuis la DERNIERE fin) : prendre la fin maximale ne
+  peut que rapprocher du vrai repos.
+- **S071-6** (`gemeldetTabelle` additionne au lieu d ecraser) : deux entrees du
+  meme article sont deux quantites du meme article — c est le fait, et
+  `gemeldetSetzen` n en pose qu une.
+- **L16 #50** (`statusWirkung` insensible a la casse) : seule la casse change,
+  aucune chaine nouvelle ne correspond.
+- **S070-5** (la ligne Sakra non imprimee) : le constat est garde par
+  `materialVorhanden`, il ne sort pas sur un jour sans materiel.
+- **S078-4** (l avertissement « Kein Sakra ») : deja resserre pendant le lot
+  sur `belegt` seul, pour ne pas crier un faux manque quand une carte
+  precedente propose deja la personne.
+
+### La question de L02 — un oubli d etat pose « par symetrie » ? MESURE
+
+L02 a trouve chez lui une regression qu il avait introduite lui-meme : deux
+lignes d oubli d etat (`setWelt(null)`, `weltRef.current = null`) ajoutees
+**par symetrie** avec trois voisines, la ou la porte venait justement d ecrire
+cet etat — et un compte sans droit Disposition passait de REFUSE a ADMIS en
+silence. La leçon : **la symetrie apparente est un mauvais guide.**
+
+J ai rejoue, pas relu. Toutes les lignes AJOUTEES de mon lot qui ressemblent a
+une remise a zero (`git diff origin/bugs947/base...HEAD -- src/lib/`,
+13 occurrences) sont des **declarations d accumulateur** en tete de fonction
+pure — `const out = []`, `const index = new Map()`, `let gedruckt = 0`,
+`const perDay = {}` : rien n y est ecrit avant, il n y a pas d etat a oublier.
+Mon lot ne touche aucun composant React, aucun `useState`, aucun `ref`.
+
+**Une seule de mes lignes a la forme exacte du piege de L02** : un effacement
+pose JUSTE APRES une ecriture, dans `kastenSchluessels` (`planMerge.js:167`) —
+
+```js
+let k = kastenSchluessel(b);          // <- l ecriture
+if (istAbgeleiteteSid(k)) k = "";     // <- mon effacement
+```
+
+et l ecriture est de moi aussi : S077-1 venait d apprendre a `kastenSchluessel`
+a se rabattre sur le sid de pont. Le soupçon etait donc legitime : est-ce que
+j efface ce que je viens de produire ?
+
+Mesure, les deux etats joues sur les quatre bancs qui lisent ce chemin
+(mes `S077-1-S077-2`, `JOSAN-V2-R16`, `JOSAN-V2-R17` et le banc maison
+`src/lib/__tests__/w2-planmerge-drei-wege.test.js`) :
+
+| | avec mon effacement | sans |
+|---|---|---|
+| total | **45 verts** | 43 verts, **2 rouges** |
+| `la modification du serveur reste sur SON chantier` | vert | `expected '07:00-15:00' to be '08:00-16:00'` |
+| `une insertion du SERVEUR ne decale pas ma modification` | vert | `expected '07:00-15:00' to be '09:00-17:00'` |
+
+Les deux rouges sont le defaut S077-1 lui-meme : mon horaire repose sur le
+Kasten d un autre chantier. Et **aucun autre banc ne change de verdict** : les
+43 autres sont verts des deux cotes, donc l effacement ne detruit rien dont
+quelqu un avait besoin. Les deux lignes ne se contredisent pas, elles se
+completent : le repli sur le pont sert quand un Kasten a une identite PARTIELLE
+(lundi sur le pont, mercredi avec un vrai sid — le vrai sid gagne), l
+effacement ne frappe que le Kasten dont TOUTES les cellules sont sur le pont,
+qui n a pas d identite du tout et se rapproche par son contenu.
+
+Reponse : **non** — aucun oubli d etat pose par symetrie. Le seul effacement
+de cette forme est porteur, et mesure dans les deux etats.
+
+### La question de L08 — un identifiant a umlaut ? MESURE
+
+Scan des 19 fichiers de `src/lib/` et des 35 bancs que j ai ecrits, apres
+retrait des commentaires et de TOUS les litteraux de chaine (guillemets simples,
+doubles et gabarits, les trous `${}` etant re-analyses recursivement, car c est
+du code) : **un seul caractere non-ASCII subsiste hors chaine**, et c est
+`src/lib/lnwMaterial.js:157`, le separateur `·` d un litteral de REGEX —
+pre-existant (ligne 210 de la base), pas de moi, et pas un identifiant.
+
+Tout le reste de mes non-ASCII est du TEXTE : titres de bancs en français et
+libelles allemands (`Bestätigt`, `Einsätze`, `zu ergänzen`, `bitte prüfen`).
+
+Reponse : **non** — aucun identifiant accentue ni a umlaut introduit par L03.
+
+### Une observation adjacente, MESUREE et NON changee
+
+S046-3 rend l equipe de la checkliste coherente avec ses Einsaetze : les deux
+ecartent desormais un `Storniert`. Mais les DEUX s arretent a ce seul statut,
+la ou la maison a une autorite ecrite et testee, `niemandVorOrt`, qui couvre
+« Storniert ET les trois Ausfall » — et le depot documente deja cette etroitesse
+comme une famille de defauts (`modules/fahrgemeinschaft/logic.js:565`, mot pour
+mot : « le filtre comparait la chaîne à UN seul statut là où la règle métier
+existe »). Mesure sur une grappe d un Kasten, le mardi marque :
+
+| statut du mardi | `niemandVorOrt` | dans `team` | dans `einsaetze` |
+|---|---|---|---|
+| (aucun) | non | oui | oui |
+| `Storniert` | oui | **non** | **non** |
+| `Ausfallschicht bezahlt` | oui | oui | oui |
+| `Ausfallschicht unbezahlt` | oui | oui | oui |
+
+Donc la checkliste — un document qui PART AU CLIENT — nomme un homme comme
+present un jour ou `niemandVorOrt` dit que personne n y etait. Je ne l ai PAS
+change : la ligne du seul statut porte une decision numerotee (n°116), ce
+n est pas un de mes 64 defauts, et surtout **rien dans le depot n enonce ce que
+la checkliste doit faire d un Ausfall paye** — l annexe Personal a peut-etre
+besoin de l y voir. Changer en silence ce qu un document client affirme serait
+exactement ce que ce lot combat. C est une question pour Wilfrid, comme la
+seconde moitie de S032-3.
+
 ## A ROUTER — ce que je n ai pas pu faire dans mon perimetre
 
 ### ① `arbzgMessung` a un troisieme parametre : trois appelants doivent le passer
@@ -290,7 +483,15 @@ perimetre.
 Voir « Les refus » ③. `src/lib/woche.js:795` (lot L04) et
 `src/legacy/App.jsx:20533` (lot L01) portent la moitie vivante du defaut.
 
-### ⑤ La derniere divergence des deux lois du repos est chez L04
+### ⑤ Le predicat « ce trajet n aura pas lieu » est recopie
+
+`src/lib/impakt.js` nomme desormais `["Abgelehnt", "Beendet"]` a la main, parce
+que `modules/fahrgemeinschaft/logic.js` n exporte aucun predicat et appartient a
+un autre lot. `fgAktualitaet` y applique la MEME regle (l.1121). Deux copies
+d une regle divergeront : a la coordination de les reunir apres la fusion, en
+exportant le predicat depuis le module et en l appelant ici.
+
+### ⑥ La derniere divergence des deux lois du repos est chez L04
 
 Voir « Le defaut de L05 » ci-dessus. Apres ma correction, les deux lois nomment
 les memes deux bords ; il reste UN desaccord, et il n est pas de mon cote :
@@ -300,7 +501,16 @@ son filtre en silence. `arbzgMessung` et `arbzgMap` le comptent pour zero
 minute depuis JOSAN-V2-R06. C est exactement A.2/ruheVerstoesse, que le rapport
 de L16 route a L04.
 
-### ⑥ Deux copies de `zahlVon`, et trois noms d export pris deux fois
+**CLOS le 16.10.2026, et ce n est pas ma mesure** — la coordinatrice cloud a lu
+les deux blobs git et me l a rapporte : sur `origin/bugs947/base`,
+`if(gap>=0&&gap<11&&…)` ; sur `origin/bugs947/integration`, `if(gap<11&&…)`
+avec `ueberschneidung: gap<0` ajoute au resultat et un commentaire neuf qui
+nomme le cas (« deux postes 06-14 et 10-18 le meme jour »). L16 et L04 le
+confirment separement comme repare. Les deux lois du repos ont donc converge :
+cette divergence-la n a plus rien a router. Je la laisse ecrite parce qu elle
+dit ce que la fusion doit retrouver, pas ce qu elle doit faire.
+
+### ⑦ Deux copies de `zahlVon`, et trois noms d export pris deux fois
 
 Observation faite en appliquant le piege que L10 a signale (« avant d exporter un
 nom, cherche-le dans tout le depot »). Mes TROIS seuls exports neufs,
@@ -324,22 +534,161 @@ Les reunir touche des lecteurs de plusieurs lots, donc je ne l ai pas fait :
 **a la coordination de trancher apres la fusion.** Les deux autres noms sont des
 pieges muets pour qui ecrira un `import` de memoire.
 
+### ⑧ `lohn.js` ligne 651 (544 sur la base) — la seconde moitie de S164-7, MESUREE et NON changee
+
+La tranche vient de **L12**, pas de moi, et elle est a Wilfrid : un `proz` VIDE
+sur une regle de Zuschlag **cochee active** doit-il valoir le STANDARD de la
+regle — ce que fait `setNachweisSatz` dans SON ecran (« leeres Feld =
+Standard ») — ou rester 0 EUR ? Sa mesure : **une nuit de dimanche sortait a
+0,00 EUR de Zuschlag avec une regle active en face.** Sa moitie a lui est
+posee ; la mienne est la ligne
+
+```js
+if(!r||!r.aktiv||!(+r.proz))continue;   // src/lib/lohn.js:651
+```
+
+Je n ai RIEN change : c est un chiffre de paie, et rien dans le depot n enonce
+ce qu une regle active au taux vide doit payer. J ai mesure, parce que c est ce
+qui manquait au dossier. Banc temporaire, joue puis **retire** — aucun banc ne
+fige une decision qui n est pas prise. Repere calcule a la main : nuit du
+dimanche 09.08.2026, 22:00-06:00, 480 min nettes, 18,00 EUR/h — NZ 25 % sur
+8 h = **36,00** ; SZ 50 % sur les 2 h de dimanche (22:00-24:00) = **18,00** ;
+total **54,00**. La mesure rend exactement cela.
+
+| `proz` de la regle active | aujourd hui | sans la garde |
+|---|---|---|
+| `50` | SZ 18,00 · total 54,00 | identique |
+| `""` (champ efface) | **regle sautee, ligne ABSENTE, total 36,00** | `+""` vaut 0 : **ligne a 0,00 EUR presente**, total 36,00 — PAS de NaN |
+| `0` pose expres | regle sautee, **ligne absente**, total 36,00 | ligne a 0,00 presente |
+| absent (`delete proz`) | regle sautee, total 36,00 | **total NaN** |
+| `"12,5"` (virgule allemande) | **regle sautee en silence**, total 36,00 | **total NaN** |
+| `"12.5"` / `"50"` (point, chaine) | 4,50 / 18,00 — passent | identique |
+
+**Trois faits pour la fenetre, qu aucune relecture ne donne :**
+
+1. **Ce que la garde protege n est PAS le champ vide.** `+""` vaut 0, donc le
+   cas de L12 ne produit aucun NaN : la garde n y gagne qu une ligne a 0,00 EUR
+   en moins. Ce qu elle protege vraiment, c est `proz` ABSENT ou **non
+   numerique** : sans elle, `eur` vaut NaN, **le total du mois devient NaN et
+   emporte avec lui le Nachtzuschlag SAIN de 36,00 EUR**. Mesure. C est la
+   meme famille que S073-8 (une entree `null` dans `regeln`, « config abimee,
+   import ancien ») : une regle illisible ne doit pas emporter les autres.
+   Une correction qui retire la garde doit donc garder un refus explicite du
+   non-numerique — l enonce de ce lot : **quand une mesure s elargit, nommer ce
+   qu elle doit continuer a refuser.**
+2. **Un troisieme cas, de l argent, que personne n a encore nomme :
+   `"12,5"` a l allemande rend NaN, donc la regle est sautee EN SILENCE** — une
+   regle active, au taux visiblement renseigne, qui paie 0,00 EUR. L ecran
+   (`LohnBereich.jsx:2056`, `type="number"` + `+e.target.value`) ne peut pas
+   l ecrire, mais un import ancien ou une config migree, si — c est par cette
+   porte exacte que S073-8 est entre. Et ma bibliotheque sait deja lire un
+   nombre allemand (`zahlVon`, S046-7/S071-3) : la regle existe, elle n est
+   simplement pas appliquee ici.
+3. **« vide = standard » n est PAS implementable ici pour toutes les regles.**
+   Le « standard » de `setNachweisSatz` est une table ECRITE EN DUR,
+   `{nz:25, sz:50, fz:125}` (`LohnBereich.jsx:1788`) — trois clefs. Dans
+   `lib/lohn.js`, au moment du calcul, le seul standard retrouvable est
+   `ZUSCHLAG_DEF.regeln` par `id` : `{z-nacht:25, z-so:50, z-fei:125, z-sa:20}`
+   — les QUATRE regles livrees, et **rien pour une regle que l utilisateur a
+   creee** (mesure : une `z-winter` a `proz:""` rend 0 et n a aucun standard a
+   retrouver). Le taux vit dans `r.proz` et nulle part ailleurs : une fois le
+   champ efface, l ancienne valeur est perdue. Aligner `lib/lohn.js` sur
+   l ecran couvrirait donc les regles livrees et laisserait les regles maison
+   exactement ou elles sont — ce qui est peut-etre acceptable, mais doit etre
+   DIT, pas decouvert apres coup sur un bulletin.
+
+Je n ai pas de mesure qui CONTREDISE L12 : son fait est juste, et son
+incoherence entre les deux ecrans est reelle. J ajoute ce que la garde protege,
+le cas de la virgule, et la limite du mot « standard ».
+
+## Les deux tranches rendues par Wilfrid le 16.10.2026, et posees
+
+Elles me reviennent par la coordinatrice cloud, qui porte la parole de la
+fenetre de bureau. Les deux etaient dans « Ce que je n ai PAS change » : je les
+avais mesurees, nommees, et refuse de les trancher seul. Elles sont faites, avec
+leur motif ECRIT dans le code — c etait la condition posee : « ce n est plus une
+invention si elle est documentee et assumee ». **Banc commun
+`Q1-Q3-tranches-du-16-10` (10 tests), ROUGE sur le code precedent par trois
+assertions, verifie sous `TZ=Europe/Berlin` et `TZ=UTC`.**
+
+### Q1 — `arbzgPruefung` juge desormais LES DEUX bords d un creux de repos
+
+`src/lib/arbzg.js`, section ③ de `arbzgPruefung` · **une ligne**, celle que
+j avais annoncee : `if (l.tag !== tag) continue` devient
+`for (const l of ruheLueckenAmTag(messung, tag))`.
+
+Mesure : lundi 14:00-22:00 puis mardi 06:00-14:00, creux de 480 minutes (huit
+heures, trois de moins que onze). AVANT, seul le mardi refusait ; le lundi
+sortait **`frei`** — un jour qui est la MOITIE de l infraction. APRES, les deux
+refusent, avec le meme `gemessen: 480`.
+
+MOTIF : le texte de la maison dit lui-meme « Ruhe ZWISCHEN ZWEI Schichten », et
+`ruheVerstoesse` (`woche.js`) nomme ses deux bords depuis toujours. Ce que la
+tranche COUTE est assume et ecrit a cote de la ligne : la porte peut maintenant
+refuser une journee a cause d une Schicht POSTERIEURE. Elle ne pouvait se poser
+sans danger que parce qu `arbzgPruefung` **n a aucun appelant en production** —
+c est ce fait, mesure pendant le lot, qui a rendu la decision bon marche. Et les
+deux instruments de la maison disent desormais la meme chose : `arbzgMap`
+(`planungsAssistent.js`) marque les deux bords depuis la correction du creux a
+un seul bord de L05.
+
+### Q3 — les minutes d un poste qui franchit minuit sont celles du jour ou il COMMENCE
+
+`src/lib/arbzg.js`, au-dessus de `jeTag` · **aucun changement de comportement :
+la regle est ECRITE, et un banc l epingle.** C est la seconde moitie de S032-3,
+que l audit decrivait sans la prescrire. Je refusais de trancher parce que rien
+dans le depot n enonçait la regle ; la fenetre m a rendu la main en demandant la
+tranche ET son motif.
+
+Le motif est une MESURE, pas une opinion — couper les minutes a 00:00 rend un
+poste long INVISIBLE au plafond de dix heures (`net` retranche la pause de la
+maison : 30 min des 5 h, 45 des 9 h, 60 des 10 h) :
+
+| cas | jour de debut (la regle posee) | coupe a minuit |
+|---|---|---|
+| lundi 20:00-08:00, un SEUL service de 12 h (net 660) | lundi 660 → **REFUS** | 240 et 480 : aucune moitie au-dessus de 600 → **rien** |
+| lundi 06:00-14:00 + lundi 22:00-06:00 (450 + 450) | lundi 900 → **REFUS** | lundi 570, mardi 330 → **rien** |
+| lundi 22:00-06:00 puis mardi 06:00-14:00 | lundi 450, mardi 450 | mardi 780 → refus |
+
+Les deux premiers cas sont des manquements REELS que la coupe tait, et le
+premier est un service UNIQUE de douze heures qu aucune autre regle ne
+rattraperait. Le troisieme est le seul ou la coupe voit plus loin, et il est
+**deja refuse** par la regle des onze heures (le creux y vaut zero minute, et
+depuis Q1 il refuse les deux jours). Une regle qui ne manque rien bat une regle
+qui manque un service de douze heures.
+
+Et la maison ne se contredit pas : `zuschlaegeFuer` (`lohn.js`) compte bien EN
+JOURS DU CALENDRIER (« Wortlaut 455 »), et c est juste — une majoration est due
+pour les heures qui TOMBENT un dimanche, un fait de calendrier. Le plafond, lui,
+mesure une DUREE D AFFILEE. Deux questions, deux unites, chacune ecrite a son
+endroit.
+
+### Et une faute A MOI, trouvee par le banc de Q1 — `Number(null)` vaut LUNDI
+
+La plus instructive des trois reponses. Mon helper `ruheLueckenAmTag`, pose
+pendant le lot, commençait par `const d = Number(tag)`. Or **`Number(null)` vaut
+0, et 0 est lundi** — comme `Number("")`, `Number([])` et `Number(false)`. Tant
+que personne ne l appelait, cela ne coutait rien. La tranche Q1 l a branche sur
+`arbzgPruefung`, **dont le parametre `tag` vaut `null` PAR DEFAUT** : une porte
+legale appelee sans jour se serait vu refuser le lundi d un creux qu elle n a
+jamais nomme. Un faux chiffre parfaitement plausible, pose par mon propre
+elargissement.
+
+Corrige le meme jour : un jour est un **entier de 0 a 6**, rien d autre — ni
+`null`, ni `""`, ni `"1"`, ni 1.5. C est ce que l ancien `l.tag !== tag`
+refusait par comparaison stricte, et **elargir la LECTURE ne doit pas elargir ce
+qu elle ACCEPTE** : mon propre enonce, retourne contre moi pour la deuxieme fois
+de ce lot. Le banc epingle les douze valeurs refusees et la porte appelee sans
+jour.
+
 ## Ce que je n ai PAS change, et pourquoi
 
-### Le VERDICT de `arbzgPruefung` sur le jour de depart du creux
+### Le VERDICT de `arbzgPruefung` sur le jour de depart du creux — TRANCHE
 
-La mesure nomme desormais les deux bords d un creux de repos, mais
-`arbzgPruefung` garde son contrat ecrit : « le repos qui PRECEDE ce jour ». Un
-jour dont la Schicht du soir ne laisse qu une heure de repos passe donc encore
-« frei » a cette porte, alors qu il est la moitie d une infraction.
-
-Je ne l ai pas change parce que c est la SORTIE D UNE PORTE LEGALE : refuser
-aussi le jour de depart refuserait une Schicht a cause d une Schicht
-POSTERIEURE, et c est un choix de politique, pas une lecture. Fait a savoir
-pour trancher : `arbzgPruefung` n a AUCUN appelant en production (seulement
-lui-meme et des bancs), donc le changement ne casserait rien — et
-`ruheLueckenAmTag` le rend d UNE LIGNE le jour ou Wilfrid tranche
-(`l.tag !== tag` devient l appel au helper).
+**Resolu le 16.10.2026.** Je l avais laisse en l etat parce que refuser aussi le
+jour de depart refuse une Schicht a cause d une Schicht POSTERIEURE, et que
+c est un choix de politique, pas une lecture. Wilfrid l a tranche et la ligne
+est posee : voir « Les deux tranches rendues par Wilfrid », Q1.
 
 ### Le quatrieme piege de L05 ne s applique pas a mes fichiers
 
@@ -350,21 +699,13 @@ d expression reguliere**, donc aucun piege de cette famille. Le site reel est
 `src/lib/dokument/suche.js:51,103,151` — un sous-dossier de `src/lib/`, donc le
 perimetre de L05/L14, qui l a trouve chez lui.
 
-### La seconde moitie de S032-3 — les minutes imputees au jour de debut
+### La seconde moitie de S032-3 — les minutes imputees au jour de debut — TRANCHE
 
-L audit decrit DEUX choses sous S032-3 : le repos aux bords de semaine (corrige)
-et le fait que `jeTag` impute les minutes d un poste de nuit au seul jour de
-DEBUT. Je n ai pas touche la seconde, et c est deliberé :
-
-- la correction PRESCRITE par l audit ne portait que l ecart de repos ;
-- `jeTag` est lu par `arbzgPruefung` et par les trois appelants hors perimetre
-  du point ① ci-dessus ;
-- **rien dans le depot n enonce la regle voulue** pour un poste qui franchit
-  minuit — faut-il couper les minutes a 00:00, ou les garder au jour de debut ?
-  Les deux choix changent un plafond legal de 10 h, et inventer une regle legale
-  en silence est exactement ce que ce lot combat.
-
-C est une question pour Wilfrid, pas pour moi.
+**Resolu le 16.10.2026.** Je refusais d inventer une regle legale en silence ;
+la fenetre m a rendu la main en demandant la tranche ET son motif ecrit. La
+regle est desormais ECRITE dans le code, avec sa mesure : voir « Les deux
+tranches rendues par Wilfrid », Q3. Le comportement ne change pas — ce qui
+change, c est qu il est enonce et garde par un banc.
 
 ### Un banc rouge sur la base, qui n est PAS un defaut de code
 
