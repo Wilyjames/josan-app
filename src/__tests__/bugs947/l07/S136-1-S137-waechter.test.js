@@ -28,7 +28,9 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { tuevMeldungStufen, tuevInfo, tuevWartungInfo, ereignisZeitlage } from "../../../modules/fuhrpark/logic.js";
+import { tuevMeldungStufen, tuevInfo, tuevWartungInfo, ereignisZeitlage,
+  fuehrerscheinStatus } from "../../../modules/fuhrpark/logic.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 const lies = (rel) => fs.readFileSync(path.resolve(process.cwd(), rel), "utf8");
 const WAECHTER = lies("src/modules/fuhrpark/components/FuhrparkWaechter.jsx");
@@ -111,24 +113,42 @@ describe("S136-8 — une flotte vide reste une flotte a ranger", () => {
   });
 });
 
-describe("S137-7 — une date nue se lit en heure locale", () => {
-  it("les trois lecteurs passent par le MEME tagAnfang", () => {
-    expect(LOGIC).toMatch(/function tagAnfang\(wert\)/);
-    expect(LOGIC).toMatch(/\+ "T00:00:00"/);
-    // Plus un seul `new Date(<brut>)` suivi d un setHours dans ces trois-la.
-    for (const fn of ["tuevInfo", "tuevWartungInfo", "ereignisZeitlage"]) {
+describe("S137-7 — une date nue est un JOUR, et ce jour est celui de Berlin", () => {
+  // 16.10.2026, SECOND TOUR. Le premier correctif lisait le jour « en heure
+  // locale » : c etait la moitie du chemin. Mesure sous
+  // TZ=America/Los_Angeles : un TUV echu de la veille se lisait « dringend »
+  // au lieu de « abgelaufen », et six clauses de la maison tombaient — dont
+  // celle qui exige que `tuevInfo` et l echelier des relances ne disent pas
+  // deux verites. Un correctif qui n est juste QUE parce que la machine est a
+  // Berlin n est pas un correctif : le fuseau est NOMME (etalon n°252).
+  it("les cinq lecteurs passent par le MEME jour de Berlin", () => {
+    expect(LOGIC, "le lecteur unique").toMatch(/function tageBisBerlin\(wert, now\) \{/);
+    expect(LOGIC, "et il nomme son fuseau par `berlinTag`")
+      .toMatch(/const a = berlinTag\(now\);\s*\n\s*const b = berlinTag\(wert\);/);
+    expect(LOGIC, "l ecart se compte entre deux JOURS de Berlin")
+      .toMatch(/return berlinTageDiff\(a, b\);/);
+    expect(LOGIC, "importe de la seule autorite de la maison")
+      .toMatch(/import \{ berlinTag, berlinTageDiff \} from "\.\.\/\.\.\/lib\/dates\.js";/);
+    // Les trois lecteurs de date, et les deux echeliers : un seul jour.
+    for (const fn of ["tuevInfo", "tuevWartungInfo", "ereignisZeitlage", "tuevMeldungStufen", "fuehrerscheinStatus"]) {
       const i = LOGIC.indexOf(`export function ${fn}(`);
       expect(i, fn).toBeGreaterThan(0);
-      const corps = LOGIC.slice(i, i + 420);
-      expect(corps, `${fn} lit le jour par tagAnfang`).toMatch(/tagAnfang\(/);
-      expect(corps, `${fn} ne refait plus un Date brut + setHours`)
-        .not.toMatch(/const d0 = new Date\(d\); d0\.setHours/);
+      const corps = LOGIC.slice(i, i + 700);
+      expect(corps, `${fn} lit le jour par tageBisBerlin`).toMatch(/tageBisBerlin\(/);
+      expect(corps, `${fn} ne refait plus un Date brut + setHours`).not.toMatch(/setHours\(0, 0, 0, 0\)/);
+      // (le NOM de l ancienne forme subsiste dans le motif ecrit sur place ;
+      //  ce qui ne doit plus subsister, c est la LECTURE.)
+      expect(corps, `${fn} ne coupe plus la fin du jour SUR LE POSTE`)
+        .not.toMatch(/new Date\([^)]*\+ "T23:59:59"\)/);
     }
+    // Et l ancienne forme, locale, a disparu.
+    expect(LOGIC, "`tagAnfang` lisait l horloge de la machine").not.toMatch(/function tagAnfang\(/);
   });
 
   it("le jour d aujourd hui vaut bien zero jour, et une date illisible rend null", () => {
+    // « aujourd hui » est celui de BERLIN — c est tout le propos.
     const heute = new Date();
-    const iso = `${heute.getFullYear()}-${String(heute.getMonth() + 1).padStart(2, "0")}-${String(heute.getDate()).padStart(2, "0")}`;
+    const iso = berlinTag(heute);
     expect(tuevInfo(iso, heute).tage).toBe(0);
     expect(tuevWartungInfo(iso, heute).tage).toBe(0);
     expect(ereignisZeitlage(iso, heute)).toEqual({ kuenftig: false, tage: 0 });
@@ -137,16 +157,48 @@ describe("S137-7 — une date nue se lit en heure locale", () => {
     expect(ereignisZeitlage("kein Datum")).toBe(null);
   });
 
-  // La preuve du defaut lui-meme demande un fuseau NEGATIF : a l est d UTC
-  // (Berlin) les deux lectures tombent sur le meme jour. Le conteneur de la
-  // campagne tourne en UTC, donc cette clause ne se joue que la ou elle a un
-  // sens — et elle est rouge sur le code d avant (verifie sous
-  // TZ=America/New_York).
-  const westlich = new Date("2026-09-10T00:00:00").getTimezoneOffset() > 0;
-  it.runIf(westlich)("a l ouest d UTC, le jour ne recule plus d un cran", () => {
-    const now = new Date("2026-09-10T12:00:00");   // midi LOCAL le 10
-    expect(tuevInfo("2026-09-10", now).tage, "le 10 est aujourd hui").toBe(0);
-    expect(tuevInfo("2026-09-11", now).tage).toBe(1);
-    expect(ereignisZeitlage("2026-09-10", now)).toEqual({ kuenftig: false, tage: 0 });
+  // ---- LA PREUVE, EN VALEURS ABSOLUES ----
+  // Ces instants portent leur decalage : ils designent le MEME moment partout.
+  // Les reponses sont donc les memes a Berlin, a Londres et a Los Angeles —
+  // c est exactement ce qu un fuseau NOMME garantit, et ce que la version
+  // « en heure locale » ne garantissait pas.
+  it("une echeance se juge au jour de Berlin, sous n importe quel fuseau", () => {
+    const soirDu10 = new Date("2026-09-10T23:30:00+02:00");   // encore le 10 a Berlin
+    expect(tuevInfo("2026-09-10", soirDu10).tage, "le 10 est aujourd hui").toBe(0);
+    expect(tuevInfo("2026-09-10", soirDu10).stufe).toBe("dringend");
+    expect(tuevInfo("2026-09-11", soirDu10).tage).toBe(1);
+    expect(tuevInfo("2026-09-09", soirDu10).stufe, "la veille est dehors").toBe("abgelaufen");
+    expect(ereignisZeitlage("2026-09-10", soirDu10)).toEqual({ kuenftig: false, tage: 0 });
+
+    const apresMinuit = new Date("2026-09-11T00:30:00+02:00"); // le 11 a Berlin
+    expect(tuevInfo("2026-09-10", apresMinuit).stufe,
+      "passe minuit a Berlin, le 10 est expire — ou que soit le lecteur").toBe("abgelaufen");
+    expect(tuevInfo("2026-09-11", apresMinuit).tage).toBe(0);
+  });
+
+  it("l echelier des relances et la TUV-Ampel ne disent pas deux verites", () => {
+    const now = new Date("2026-09-10T12:00:00+02:00");
+    // Expire : UNE seule relance, la plus urgente, et l expiration se nomme.
+    const s = tuevMeldungStufen({ tuevBis: "2026-09-09" }, now);
+    expect(s).toHaveLength(1);
+    expect(s[0]).toMatchObject({ stufe: 7, abgelaufen: true });
+    expect(tuevInfo("2026-09-09", now).stufe).toBe("abgelaufen");
+    // Le jour meme : on roule encore, et les trois echelons sont ouverts.
+    expect(tuevMeldungStufen({ tuevBis: "2026-09-10" }, now).map((x) => x.stufe)).toEqual([60, 30, 7]);
+    expect(tuevMeldungStufen({ tuevBis: "2026-09-10" }, now)[0].abgelaufen).toBe(false);
+    expect(tuevInfo("2026-09-10", now).stufe).toBe("dringend");
+    // Loin : rien.
+    expect(tuevMeldungStufen({ tuevBis: "2027-09-10" }, now)).toEqual([]);
+    expect(tuevInfo("2027-09-10", now).stufe).toBe("ok");
+  });
+
+  it("et le permis suit la meme regle — le dernier jour est inclus", () => {
+    const now = new Date("2026-09-10T12:00:00+02:00");
+    expect(fuehrerscheinStatus({ nummer: "FS", gueltigBis: "2026-09-10" }, now))
+      .toMatchObject({ status: "laeuft_ab", fahrbereit: true, tage: 0 });
+    expect(fuehrerscheinStatus({ nummer: "FS", gueltigBis: "2026-09-09" }, now))
+      .toMatchObject({ status: "abgelaufen", fahrbereit: false, tage: -1 });
+    expect(fuehrerscheinStatus({ nummer: "FS", gueltigBis: "2030-01-01" }, now))
+      .toMatchObject({ status: "gueltig", fahrbereit: true });
   });
 });

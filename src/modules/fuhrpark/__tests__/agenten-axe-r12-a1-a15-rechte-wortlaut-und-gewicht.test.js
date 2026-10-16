@@ -29,7 +29,7 @@ import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { FUHRPARK_SCHREIBT, darfFuhrparkSchreiben, DISPO_ALLOW } from "../../../lib/roles.js";
-import { isoDay } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js";
 import {
   fuehrerscheinStatus, fuehrerscheinBestand, FS_KLASSEN,
   tuevMeldungStufen, wartungFaellig, tuevWartungInfo, WARTUNG_WARNUNG,
@@ -48,7 +48,16 @@ import {
 // (src/lib/dates.js), qui calcule en local, et que l'app emploie elle-meme —
 // au lieu d'etre recopiee ici. Meme geste que dans le banc a5-a6, qui avait
 // rougi une heure plus tot pour la meme raison.
-const tag = (t) => isoDay(new Date(Date.now() + t * 86400000));
+// BUGS-947 (16.10.2026) — LE « AUJOURD HUI » DE CE BANC EST CELUI DE
+// L ENTREPRISE. Il venait d `isoDay`, qui lit l horloge du POSTE : sous
+// TZ=America/Los_Angeles, `tag(0)` nommait le jour d HIER a Berlin, et la
+// clause accusait le code d un verdict qui etait juste. `tuevInfo`,
+// `tuevMeldungStufen` et `fuehrerscheinStatus` lisent desormais le jour de
+// Berlin, nomme (etalon n°252) : la fixture le nomme aussi. La promesse
+// mesuree ne bouge pas d un mot — elle vaut maintenant sous n importe quel
+// fuseau. (La racine, `lib/dates.js#isoDay`, est hors du perimetre de ce
+// lot et routee a la coordination.)
+const tag = (t) => berlinTag(new Date(Date.now() + t * 86400000));
 // RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C) :
 // le refus des quatre portes cite sa date EN CLAIR (« abgelaufen seit
 // 30.06.2026 »). La clause (170) que ⑫ défend — « le refus PORTE SA DATE » —

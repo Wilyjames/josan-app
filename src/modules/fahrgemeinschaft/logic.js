@@ -227,7 +227,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 //  crée la Fahrt (n°34).
 // ============================================================
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, berlinTag } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
 // AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
 // Les deux fonctions d'ici cherchaient `z.maId` et `!z.ende` ; le Fuhrpark écrit
@@ -254,7 +254,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     if (niemandVorOrt(e.status)) continue;   // n°186 : Ausfall aussi — personne n y va
     const d = dayDate(w.monday, e.tag);
-    if (!d || isoDay(d) !== datumIso) continue;
+    if (!d || berlinTag(d) !== datumIso) continue;
     if (!clean(e.name)) continue;
     tagesEinsaetze.push(e);
   }
@@ -464,7 +464,7 @@ export function fahrgemeinschaftEmpfehlung({
     if (niemandVorOrt(e.status)) continue;   // n°186
     if (norm(e.baustelle) !== norm(baustelle)) continue;
     const d = dayDate(w.monday, e.tag);
-    if (!d || isoDay(d) !== datumIso) continue;
+    if (!d || berlinTag(d) !== datumIso) continue;
     const n = norm(e.name);
     if (!n) continue;
     const min = minutenVon(e.von);
@@ -600,7 +600,7 @@ export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
     // ============================================================
     if (niemandVorOrt(e.status)) continue;
     const d = dayDate(w.monday, e.tag);
-    if (!d || isoDay(d) !== datumIso || !clean(e.name) || !clean(e.baustelle)) continue;
+    if (!d || berlinTag(d) !== datumIso || !clean(e.name) || !clean(e.baustelle)) continue;
     const k = norm(e.baustelle);
     if (!je.has(k)) je.set(k, { baustelle: clean(e.baustelle), personen: new Set() });
     je.get(k).personen.add(norm(e.name));
@@ -626,6 +626,23 @@ export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
 //  trompeuse, jamais une exclusion silencieuse.
 // ════════════════════════════════════════════════════════════
 import { maUnterkunftAm } from "../unterkunft/logic.js";
+
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
+//
+//  `lib/dates.js#isoDay` lit `getFullYear`/`getMonth`/`getDate`, donc
+//  l horloge DU POSTE. Un jour du plan est stocke a minuit UTC : a l ouest de
+//  Greenwich il se relit comme la VEILLE. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-10T00:00:00.000Z", 0))`
+//  rend « 2026-08-09 », donc AUCUN Einsatz du lundi ne correspondait plus au
+//  jour demande — `planVorschlaege` rendait zero suggestion, et trois clauses
+//  de `erkennung.test.js` (plus une de n°477) tombaient sur la base intacte.
+//
+//  La racine vit dans `lib/dates.js`, hors du perimetre de ce lot : elle est
+//  routee a la coordination (un seul mot y suffit — `isoDay` doit rendre
+//  `berlinTag(d)`, que le meme fichier exporte deja). En attendant, CE module
+//  nomme son fuseau : etalon n°252, l entreprise decide, pas le navigateur.
+// ------------------------------------------------------------
 
 export const FG_STATUS = ["Vorschlag", "Bestätigt", "Abgelehnt", "Änderung erforderlich", "Problem", "Beendet"];
 
