@@ -1475,9 +1475,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoChat(d); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoChat(d).catch(e=>console.warn("[demo] Chat",e)); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
-    seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
+    seedeDemoDateien(d.weeks).catch(e=>console.warn("[demo] Dateien",e)); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoLohn(); // P7 : Lohn-Konfig einstellbar (Ausfall bezahlt ohne Zuschläge, Rundung, Ziel h)
@@ -1486,10 +1486,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
-    seedeDemoUnterkunft(); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
-    seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
-    seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
-    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
+    seedeDemoUnterkunft().catch(e=>console.warn("[demo] Unterkunft",e)); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
+    seedeDemoFahrgemeinschaft().catch(e=>console.warn("[demo] Fahrgemeinschaft",e)); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
+    seedeDemoBuero().catch(e=>console.warn("[demo] Buero",e)); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
+    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag).catch(e=>console.warn("[demo] LN-Klaerung",e)); // n°92 : Klärung LN offen + close (Durchführung-Board)
     seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
     // 11.09.2026 (23 h 50), ordre de Wilfrid « la démo adaptée à toute l app » : le semis du reste (Lohnsätze, Fahrgemeinschaften,
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
@@ -3015,9 +3015,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoChat(d); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoChat(d).catch(e=>console.warn("[demo] Chat",e)); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
-    seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
+    seedeDemoDateien(d.weeks).catch(e=>console.warn("[demo] Dateien",e)); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoLohn(); // P7 : Lohn-Konfig einstellbar (Ausfall bezahlt ohne Zuschläge, Rundung, Ziel h)
@@ -3026,10 +3026,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
-    seedeDemoUnterkunft(); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
-    seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
-    seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
-    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
+    seedeDemoUnterkunft().catch(e=>console.warn("[demo] Unterkunft",e)); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
+    seedeDemoFahrgemeinschaft().catch(e=>console.warn("[demo] Fahrgemeinschaft",e)); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
+    seedeDemoBuero().catch(e=>console.warn("[demo] Buero",e)); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
+    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag).catch(e=>console.warn("[demo] LN-Klaerung",e)); // n°92 : Klärung LN offen + close (Durchführung-Board)
     // n°94 : sans ce seed, la cloche restait VIDE quand la démo est chargée
     // depuis un compte réel (backend kv) — le trou signalé par Wilfrid.
     seedeDemoNotifications();

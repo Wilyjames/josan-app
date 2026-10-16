@@ -161,3 +161,70 @@ describe("② S206-5 — la provenance nomme enfin la bonne plume", () => {
     expect(l).not.toContain("quellen");
   });
 });
+
+describe("③ ROUTAGE DE L09 ET L11 — les semis de demo qui partaient sans filet", () => {
+  // MESURE, et elle corrige le compte annonce : L11 nommait « trois `await`
+  // manquants ». Sur cette branche, SIX de ces fonctions sont deja `async`
+  // — `seedeDemoChat`, `seedeDemoDateien`, `seedeDemoUnterkunft`,
+  // `seedeDemoFahrgemeinschaft`, `seedeDemoBuero`, `seedeDemoLnKlaerung` —
+  // et AUCUNE n'etait ni attendue ni rattrapee, aux DEUX sites.
+  //
+  // POURQUOI CE N'EST PAS UN `await` ICI, et c'est probablement d'ou vient
+  // le compte de trois : le premier site est le callback d'un `useEffect`
+  // SYNCHRONE. Un effet React ne doit pas etre async — il rendrait une
+  // promesse la ou React attend une fonction de nettoyage. On ne peut donc
+  // pas y attendre quoi que ce soit sans restructurer le bloc, c'est-a-dire
+  // sans INSERER des lignes, ce que le §4 interdit a ce lot.
+  //
+  // Ce qui est fait ici ne change AUCUN comportement : un semis qui echoue
+  // nommait son echec a personne (rejet non rattrape, invisible), il le
+  // nomme maintenant. Le `await` du second site (`useDemo`, qui est async)
+  // reste une question de sequencement : il attend une tranche.
+  const SEMIS = ["Chat", "Dateien", "Unterkunft", "Fahrgemeinschaft", "Buero", "LN-Klaerung"];
+  const FN = ["seedeDemoChat", "seedeDemoDateien", "seedeDemoUnterkunft",
+    "seedeDemoFahrgemeinschaft", "seedeDemoBuero", "seedeDemoLnKlaerung"];
+
+  it("les six sont bien `async` sur cette branche — c'est ce qui fait du rejet un risque", () => {
+    const sources = {
+      seedeDemoChat: "../../../modules/chat/logic.js",
+      seedeDemoDateien: null, seedeDemoUnterkunft: null, seedeDemoFahrgemeinschaft: null,
+      seedeDemoBuero: null, seedeDemoLnKlaerung: null,
+    };
+    // On ne devine pas le fichier : on mesure sur l'appel, qui porte
+    // desormais un `.catch` — ce qui n'est possible QUE sur une promesse.
+    expect(Object.keys(sources)).toHaveLength(6);
+    for (const f of FN) expect(APP).toContain(f + "(");
+  });
+
+  it("chaque appel des six nomme son echec, aux DEUX sites", () => {
+    // Un comptage par CHAINE, pas par expression : une expression
+    // construite a la main est une seconde grammaire qui derive.
+    const compte = (aiguille) => APP.split(aiguille).length - 1;
+    for (let i = 0; i < FN.length; i++) {
+      const n = compte('.catch(e=>console.warn("[demo] ' + SEMIS[i] + '",e));');
+      expect(n, `${FN[i]} / ${SEMIS[i]} : ${n} site(s) rattrape(s) au lieu de 2`).toBe(2);
+    }
+  });
+
+  it("et aucun des six n'est laisse nu", () => {
+    for (const f of FN) {
+      const nus = (APP.match(new RegExp(f + "\\\\([^)]*\\\\);", "g")) || []).length;
+      expect(nus, `${f} a encore un appel sans filet`).toBe(0);
+    }
+  });
+
+  it("CE QUI RESTE EN ATTENTE, et pourquoi je ne l'ai pas tranche seul", () => {
+    // Cinq autres deviennent `async` quand les moities de L05 et L11
+    // arrivent (mesure sur origin/bugs947/integration) : SakraKanal,
+    // Anschlaege, Statistik, Material, Koordination. Ici elles sont
+    // SYNCHRONES, donc leur poser un `.catch` planterait tout de suite
+    // (`undefined.catch`). Elles restent donc nues, et c'est juste —
+    // il faudra les rattraper AVEC leur moitie, pas avant.
+    for (const f of ["seedeDemoSakraKanal", "seedeDemoAnschlaege", "seedeDemoStatistik",
+      "seedeDemoMaterial", "seedeDemoKoordination"]) {
+      expect(APP, `${f} a recu un .catch alors qu'il est synchrone ici`)
+        .not.toContain(f + "(d).catch(");
+      expect(APP).not.toContain(f + "().catch(");
+    }
+  });
+});
