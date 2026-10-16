@@ -291,15 +291,45 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     expect(doppel[0].orte.sort()).toEqual(["P-BANC-N319-HAUS", "P-BANC-N319-ZWEITES"]);
   });
 
-  it("⑮ LE MÊME CAS AVEC L'ANCIEN PRÉDICAT : deux clés, et la double miete disparaît", async () => {
+  // ============================================================
+  //  ⑮ RÉÉCRIT LE 16.10.2026 · BUGS-947 · S198-5.
+  //
+  //  CE QUE CE CAS MESURAIT : avec l'ancien prédicat (`a === b`), la saisie
+  //  « Dorian  Hellmann » ne résolvait aucun compte ; l'occupation partait
+  //  donc SANS `maId`, `doppelBelegungen` groupait par `b.maId ||
+  //  clean(b.name)` — deux clés — et la double miete disparaissait. La
+  //  conclusion « personne ne voit rien » était juste, et c'était le rouge
+  //  que le n°319 nommait.
+  //
+  //  CE QUI A CHANGÉ : S198-5 répare la clé elle-même. Elle ne dépend plus
+  //  de ce que la résolution d'écran a réussi ou raté : un nom se résout
+  //  vers le compte que le parc porte déjà, par `gleicherName`. La donnée
+  //  MIXTE — une occupation avec compte, une autre avec le seul nom — fait
+  //  désormais UN homme, quel que soit le prédicat de l'écran.
+  //
+  //  CE QUI RESTE MESURÉ, ET OÙ : le différentiel du n°319 sur la
+  //  RÉSOLUTION et sa cloche vit dans ⑫ et ⑬ (un nom connu trouve son
+  //  compte et reçoit son avis ; un nom vraiment inconnu reste `namenlos`),
+  //  et `resoudre(…, ANCIEN)` continue de rendre `null` ici même — c'est
+  //  l'assertion qui ouvre ce cas. Rien n'est effacé : la conclusion AVAL
+  //  change parce que l'aval a été réparé.
+  // ============================================================
+  it("⑮ L'ANCIEN PRÉDICAT NE RÉSOUT TOUJOURS RIEN — mais la double miete se voit quand même", async () => {
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, ANCIEN);
+    expect(ma, "le prédicat d'avant le n°319 ne reconnaît pas l'espace double").toBeNull();
     await unterkunftRepository.belegen("u1",
       { maId: "ma-hellmann", name: "Dorian Hellmann", von: HEUTE, bis: HEUTE }, AKTEUR);
     await unterkunftRepository.belegen("u2",
       { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
 
     const liste = await unterkunftRepository.liste();
-    expect(doppelBelegungen(liste, HEUTE)).toHaveLength(0);    // ROUGE-AVANT : personne ne voit rien
+    // L'occupation de u2 est bien partie SANS compte : c'est la donnée mixte.
+    expect(liste.find((u) => u.id === "u2").belegungen[0].maId).toBeNull();
+    // Et S198-5 la rattache quand même à son homme : deux loyers, une tête.
+    const doppel = doppelBelegungen(liste, HEUTE);
+    expect(doppel).toHaveLength(1);
+    expect(doppel[0].ma).toBe("ma-hellmann");
+    expect(doppel[0].orte.sort()).toEqual(["P-BANC-N319-HAUS", "P-BANC-N319-ZWEITES"]);
   });
 
   it("⑯ MODULE → CONSOMMATEUR AVAL : la cloche du destinataire compte et groupe ce qui est arrivé", async () => {

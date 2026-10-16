@@ -56,9 +56,26 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
       toast && toast(tt("Zuordnung angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
+  // ============================================================
+  //  BUGS-947 · S197-4 — UN CHAMP VIDÉ N'EST PAS UN ZÉRO.
+  //
+  //  `+wert || 0` : l'homme efface « 12 » pour retaper, sort du champ par
+  //  mégarde (un clic ailleurs, une tabulation), et `+"" = 0` s'écrivait —
+  //  « 0 geplant » sur cette Baustelle, donc un besoin éteint et une part de
+  //  loyer qui ne se répartit plus, avec un toast « Zuordnung angepasst ✓ »
+  //  pour le dire. Une absence et un zéro ne disent pas la même chose : le
+  //  vide ne s'écrit plus, il se refuse et se dit. Le zéro VOULU, lui, passe
+  //  comme avant.
+  // ============================================================
   const zahlSetzen = async (z, feld, wert) => {
+    const roh = String(wert == null ? "" : wert).trim();
+    const n = roh === "" ? NaN : Number(roh);
+    if (!Number.isFinite(n) || n < 0) {
+      toast && toast(tt("Bitte eine Zahl eintragen — ein leeres Feld ändert nichts."), "err");
+      return;
+    }
     try {
-      await unterkunftZuordnungRepository.aendern(z.id, { [feld]: +wert || 0 }, akteur);
+      await unterkunftZuordnungRepository.aendern(z.id, { [feld]: n }, akteur);
       toast && toast(tt("Zuordnung angepasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
@@ -217,13 +234,33 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                             largeur nommée de la maison (`w-menge`, 6 ch)
                             remplace le 64 px réinventé ici. `.r` garde
                             l'alignement à droite et les chiffres tabulaires. */}
-                        <td className="r" data-label={tt("geplant")}><input className="inp cell r w-menge" type="number" min="0"
-                          defaultValue={z.geplant}
-                          onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} /></td>
-                        <td className="r" data-label={tt("tatsächlich")}><input className="inp cell r w-menge" type="number" min="0"
-                          defaultValue={z.tatsaechlich}
-                          onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} /></td>
-                        <td className="no-print uk-zplan-akt"><button className="linkbtn" data-anker="unterkunft-zuordnung-beenden" data-id={z.id} onClick={() => beenden(z)}>⏹ {tt("beenden")}</button></td>
+                        {/* ============================================================
+                              BUGS-947 · S197-3 — LA PORTE DU RÔLE TIENT AUSSI
+                              SUR CETTE LIGNE.
+
+                              Le ↺ « wieder öffnen » du tableau d'à côté est
+                              derrière `darfIchSchreiben`, et c'est la règle de
+                              la maison : ce qu'un rôle ne peut pas écrire, il
+                              ne le voit pas proposer. Ici les deux nombres et
+                              le ⏹ s'offraient à tous — un chef de chantier les
+                              posait, le dépôt refusait, et il ne lisait qu'un
+                              message d'erreur sur un geste qu'on venait de lui
+                              tendre. Les nombres restent LISIBLES (c'est leur
+                              colonne), ils ne sont plus modifiables ; le ⏹ s'en
+                              va comme son frère.
+                            ============================================================ */}
+                        <td className="r" data-label={tt("geplant")}>{darfIchSchreiben
+                          ? <input className="inp cell r w-menge" type="number" min="0"
+                            defaultValue={z.geplant}
+                            onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} />
+                          : <span className="tnum">{z.geplant}</span>}</td>
+                        <td className="r" data-label={tt("tatsächlich")}>{darfIchSchreiben
+                          ? <input className="inp cell r w-menge" type="number" min="0"
+                            defaultValue={z.tatsaechlich}
+                            onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} />
+                          : <span className="tnum">{z.tatsaechlich}</span>}</td>
+                        <td className="no-print uk-zplan-akt">{darfIchSchreiben && (
+                          <button className="linkbtn" data-anker="unterkunft-zuordnung-beenden" data-id={z.id} onClick={() => beenden(z)}>⏹ {tt("beenden")}</button>)}</td>
                       </tr>))}
                   </tbody></table>
                 </div>

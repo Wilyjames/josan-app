@@ -222,11 +222,39 @@ const _roh = {
     const meineZahl = (await _zahlungenNeu.liste()).filter((z) => z
       && (z.unterkunftId === id || vertragIds.has(z.vertragId)));
 
+    // ------------------------------------------------------------
+    //  BUGS-947 · R1-17 — LA CASCADE OUBLIAIT LES DÉCISIONS.
+    //
+    //  `state:unterkunft_entscheidungen` porte un `unterkunftId` quand
+    //  l'offre choisie était UNE DE NOS MAISONS (`entscheidungFesthalten`).
+    //  La maison partie, ce champ nommait un logement qui n'existe plus :
+    //  un orphelin, et la réévaluation ciblée (`neubewertung.js`) comme la
+    //  préparation de Zuordnung allaient le chercher dans le parc sans
+    //  jamais le trouver.
+    //
+    //  ON MARQUE, ON N'EFFACE PAS. Une décision porte un coût, un auteur et
+    //  un motif : c'est une trace, de la même famille que les contrats et
+    //  les échéances que le n°125 garde exprès. Elle reste lisible et dit
+    //  désormais POURQUOI sa maison a disparu — le nom est recopié dans la
+    //  décision, sinon la ligne ne nommerait plus rien du tout.
+    // ------------------------------------------------------------
+    const entschAlt = await _entscheidungen.liste();
+    const meineEntsch = entschAlt.filter((e) => e && e.unterkunftId === id);
+    if (meineEntsch.length) {
+      const jetzt = new Date().toISOString();
+      await entscheidungSchreiben({
+        entscheidungen: entschAlt.map((e) => (e && e.unterkunftId === id
+          ? { ...e, unterkunftEntfernt: true, unterkunftEntferntAm: jetzt,
+            unterkunftName: clean(e.unterkunftName) || clean(u.name) || null }
+          : e)),
+      });
+    }
+
     await logEreignis({ domaene: "unterkunft", aktion: "geloescht", akteur,
       grund: grund || null,
       details: { geloescht: [u.name], belegungen: (u.belegungen || []).length,
         vertraege: meineVertraege.length, zuordnungen: meineZuord.length,
-        zahlungen: meineZahl.length } });
+        zahlungen: meineZahl.length, entscheidungen: meineEntsch.length } });
     invalidiere();
     // n°315 : la cascade emportait les affectations et laissait la cloche.
     // Les deux `uk-kap` de production le prouvent : elles nomment encore
@@ -252,6 +280,18 @@ const _roh = {
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
   async belegen(id, { maId, name, von, bis = "", bett = "" }, akteur) {
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
+    // ============================================================
+    //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
+    //
+    //  La porte ne pesait que la présence de `von`. Un séjour du 10 au 5
+    //  s'écrivait donc, et ce qui le lit ensuite n'a aucun moyen de le dire :
+    //  il compte zéro nuit (donc zéro loyer, zéro tankgeld), il n'entre dans
+    //  aucune collision de lit, et il reste à l'écran comme un séjour vrai.
+    //  Un silence, là où il fallait un refus. Les bornes égales restent
+    //  permises : c'est un séjour d'un seul jour, et la maison en compte.
+    // ============================================================
+    if (clean(bis) && clean(bis).slice(0, 10) < clean(von).slice(0, 10))
+      throw new Error("Ende vor Beginn.");
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
@@ -447,7 +487,22 @@ const _roh = {
             // couvrait à partir de ce jour : le séjour recommence demain ? Non —
             // le jour part ; s'il restait des jours après, la période repart au lendemain.
             aktionen.push({ aktion: "tag_entfernt", haus: u.name, vorher: `${b.von}→${b.bis || "offen"}` });
-            if (!b.bis || b.bis === datum) { wegBelegungen.push(b.id); return []; }
+            // ============================================================
+            //  BUGS-947 · JOSAN-V2-L10 (C-SUR) — RETIRER LE PREMIER JOUR
+            //  D'UN SÉJOUR OUVERT EFFAÇAIT TOUT LE SÉJOUR.
+            //
+            //  `!b.bis` veut dire « fin inconnue, le séjour court toujours » —
+            //  pas « séjour d'un seul jour ». La condition confondait les
+            //  deux : décocher le premier jour d'une occupation ouverte la
+            //  SUPPRIMAIT, avec toutes ses nuits suivantes, et le loyer de
+            //  ces nuits disparaissait des coûts. Le geste de la colonne de
+            //  l'Einsatztabelle est censé retirer UN jour.
+            //
+            //  Un séjour d'un seul jour, c'est `b.bis === datum` — et c'est
+            //  le seul cas où il ne reste rien. Le séjour ouvert, lui, repart
+            //  au lendemain, comme la branche d'en dessous le fait déjà.
+            // ============================================================
+            if (b.bis === datum) { wegBelegungen.push(b.id); return []; }
             const morgen = new Date(datum + "T12:00:00"); morgen.setDate(morgen.getDate() + 1);
             return [{ ...b, von: morgen.toISOString().slice(0, 10) }];
           }

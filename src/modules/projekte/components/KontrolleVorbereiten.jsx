@@ -148,8 +148,18 @@ export default function KontrolleVorbereiten({
       gabarit, umfang: vorbereitung.umfang, nachfuehrung: true, von: u.von || null,
       grund: u.ohneDatum ? NACHFUEHRUNG_GRUND_OHNE_DATUM : NACHFUEHRUNG_GRUND,
     }))
-      .then((r) => { if (r && r.refus) setRefusText(r.refus.text || ""); })
-      .catch(() => { /* le bouton reste là, et dira le motif */ });
+      // BUGS-947 · S184-6 — UNE MISE À JOUR RATÉE NE SE RETENTAIT JAMAIS.
+      // `nachgefuehrt.current` est posé AVANT l'appel (pour qu'un rendu de
+      // plus ne relance pas le même geste) et n'était remis à zéro ni sur
+      // `refus` ni dans le `.catch`. Un échec — réseau, porte qui refuse —
+      // gelait donc la mise à jour automatique de CE contenu pour toute la
+      // vie de l'écran : l'homme devait s'en apercevoir et appuyer sur le
+      // bouton. On libère la marque quand rien n'a été écrit : le prochain
+      // rendu réessaiera, et le bouton reste là de toute façon.
+      .then((r) => {
+        if (r && r.refus) { nachgefuehrt.current = ""; setRefusText(r.refus.text || ""); }
+      })
+      .catch(() => { nachgefuehrt.current = ""; /* le bouton reste là, et dira le motif */ });
     // Seuls le plan et la version rangée déclenchent ; les fils de l'hôte
     // changent d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -158,10 +168,22 @@ export default function KontrolleVorbereiten({
   // Choisir « une Schicht » ramène à UN jour : le formulaire n'a qu'un
   // `Datum:`, et laisser trois jours cochés sous ce mot serait un mensonge de
   // portée. Le dernier jour touché reste, c'est celui qu'on vient de viser.
+  // BUGS-947 · S184-7 — « LE DERNIER JOUR TOUCHÉ » ÉTAIT LE PLUS TARD DANS
+  // LA SEMAINE. En mode multi-jours, `gewaehlt` est tenu TRIÉ : son dernier
+  // élément est donc le jour le plus tardif, pas celui qu'on vient de
+  // cocher. Un homme qui cochait lundi, mercredi, puis vendredi, et qui
+  // repassait à « une Schicht » visait mercredi — mais gardait vendredi.
+  // Le jour vraiment touché en dernier se garde là où le tri ne l'atteint
+  // pas : dans une ref, posée par le geste lui-même.
+  const letzterTag = useRef(null);
   const umfangWaehlen = (art) => {
     setUmfang(art);
     setRefusText("");
-    if (art === UMFANG_SCHICHT && gewaehlt.length > 1) setGewaehlt([gewaehlt[gewaehlt.length - 1]]);
+    if (art === UMFANG_SCHICHT && gewaehlt.length > 1) {
+      const letzte = gewaehlt.includes(letzterTag.current)
+        ? letzterTag.current : gewaehlt[gewaehlt.length - 1];
+      setGewaehlt([letzte]);
+    }
   };
 
   const tagUmschalten = (d) => {
@@ -170,6 +192,8 @@ export default function KontrolleVorbereiten({
       if (umfang === UMFANG_SCHICHT) return alt.length === 1 && alt[0] === d ? [] : [d];
       return alt.includes(d) ? alt.filter((x) => x !== d) : [...alt, d].sort((a, b) => a - b);
     });
+    // S184-7 : décocher ne « touche » plus ce jour-là — il n'est plus là.
+    letzterTag.current = gewaehlt.includes(d) ? null : d;
   };
 
   const vorbereiten = async () => {
@@ -213,6 +237,13 @@ export default function KontrolleVorbereiten({
       if (r && r.refus) { setRefusText(r.refus.text || ""); return; }
       setRefusText("");
       if (toast) toast(fertig);
+    } catch (e) {
+      // BUGS-947 · S184-8 — LE SEUL try SANS catch DE CET ÉCRAN. `vorbereiten`
+      // et `herunterladen` disent leur panne au toast ; ici, un jet de `tat()`
+      // partait en rejet non géré : le voyant s'éteignait (le `finally`) et
+      // l'homme n'apprenait RIEN — la libération semblait simplement ne pas
+      // avoir eu lieu.
+      if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err");
     } finally { setFreigabeLaeuft(false); }
   };
   const freigeben = async () => {

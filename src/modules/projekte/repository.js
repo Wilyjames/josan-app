@@ -169,6 +169,36 @@ export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
+/* ============================================================
+ *  BUGS-947 · S185-7 / S186-6 / S186-7 — LE DOUBLE CLIC ÉTAIT DEVENU UN
+ *  INTERDIT PERMANENT.
+ *
+ *  Les trois dédoublonnages du 23.09 (Gate Sweep ⑦) visaient UN SEUL cas :
+ *  le formulaire resté ouvert le temps de l'écriture, et le second clic qui
+ *  passe derrière le premier dans la file. Ils comparaient pourtant les
+ *  champs SANS BORNE DE TEMPS. Conséquence, mesurée en relisant le code :
+ *
+ *   · un second projet au même titre, avec une Projekt-Nr vide (et une
+ *     Projekt-Nr vide est « égale » à une autre), chez le même Kunde — deux
+ *     tronçons d'une même rue, deux semaines plus tard — ne se créait PAS.
+ *     `anlegen` rendait l'ancien, sans message, sans ligne de Verlauf :
+ *     l'écran ouvrait un projet de novembre en croyant ouvrir celui de
+ *     décembre ;
+ *   · un second Nachtrag voulu (même objet, même montant, le mois suivant)
+ *     rendait le premier tant qu'il n'avait pas quitté « erfasst ». Une
+ *     seule créance enregistrée pour deux.
+ *
+ *  LA BORNE : le double clic d'un homme vit en secondes, pas en semaines.
+ *  Au-delà, une saisie identique est une saisie VOULUE, et elle a droit à sa
+ *  propre ligne. `schonVorhanden: true` voyage avec l'objet rendu pour que
+ *  l'écran puisse enfin le DIRE, au lieu de faire comme si de rien n'était.
+ *
+ *  Une fiche sans `angelegt`/`ts` lisible (donnée d'avant) n'est jamais un
+ *  double clic : `NaN < DOPPELKLICK_MS` est faux, et c'est la bonne réponse.
+ * ========================================================== */
+const DOPPELKLICK_MS = 10000;
+const frischGeschrieben = (iso) => Date.now() - Date.parse(iso || "") < DOPPELKLICK_MS;
+
 const _projekteRepositoryRoh = {
   // ---------- Projekte ----------
   async liste() { return await sGet(PROJEKTE_KEY, []); },
@@ -188,8 +218,10 @@ const _projekteRepositoryRoh = {
       // second clic APRÈS le premier : il relit le magasin et y trouve le
       // projet qu'il allait créer — même titre, même Projekt-Nr, même Kunde.
       // C'est celui-là ; on le rend, sans seconde ligne au Verlauf.
+      // S185-7 / S186-6 : le même triplet ET une écriture de l'instant.
       schon = alle.find((p) => p && (p.titel || "") === clean(felder.titel)
-        && (p.pnr || "") === clean(felder.pnr) && (p.kunde || "") === clean(felder.kunde)) || null;
+        && (p.pnr || "") === clean(felder.pnr) && (p.kunde || "") === clean(felder.kunde)
+        && frischGeschrieben(p.angelegt)) || null;
       if (schon) return;
       neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
         pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
@@ -203,7 +235,9 @@ const _projekteRepositoryRoh = {
         anforderungen: clean(felder.anforderungen), angelegt: new Date().toISOString(), von_wem: akteurPerson(akteur) };
       await sSet(PROJEKTE_KEY, [...alle, neu]);
     });
-    if (schon) return schon;
+    // S185-7 : l'écran apprend que rien n'a été créé. Sans ce drapeau, il
+    // annonçait « Projekt angelegt ✓» sur un projet d'il y a quinze jours.
+    if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
       ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
     invalidiere();
@@ -455,7 +489,10 @@ const _projekteRepositoryRoh = {
       // le circuit (Prüfung et au-delà), une nouvelle saisie est un acte neuf.
       schon = alle.find((x) => x && x.projektId === projektId && x.status === "erfasst"
         && (x.ref || null) === (ref || null) && x.typ === typ && x.betreff === clean(betreff)
-        && x.betrag === Math.round((+betrag || 0) * 100) / 100 && x.menge === (+menge || 0)) || null;
+        && x.betrag === Math.round((+betrag || 0) * 100) / 100 && x.menge === (+menge || 0)
+        // S186-7 : et saisi à l'instant. Au-delà, c'est une seconde créance
+        // VOULUE — le même objet se réclame deux fois dans deux mois.
+        && frischGeschrieben(x.ts)) || null;
       if (schon) return;
       neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
         ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
@@ -464,7 +501,7 @@ const _projekteRepositoryRoh = {
         status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
-    if (schon) return schon;
+    if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
       ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
     invalidiere();

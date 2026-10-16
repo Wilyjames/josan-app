@@ -250,7 +250,25 @@ describe("Les trois écrans lisent le lit AVEC sa Baustelle", () => {
     // l'extraction a renommée. Il pince maintenant ce qui compte : l'appel
     // reçoit l'homme, le jour et SA Baustelle — c'est ce dernier argument qui
     // fait toute la différence entre « il a un lit » et « il a un lit ICI ».
-    expect(src).toMatch(/bettFuerBaustelle\([a-zA-Z]+, \(ma && ma\.id\) \|\| e\.name, tage\[0\] \|\| tag, e\.baustelle\)/);
+    // ============================================================
+    //  BUGS-947 · S199-1, 16.10.2026 — LE MOTIF PINÇAIT ENCORE UN DÉTAIL.
+    //
+    //  Le fait gardé par cette mesure est le QUATRIÈME ARGUMENT : le lit se
+    //  demande AVEC la Baustelle, jamais nu. Il n'a pas changé et ne change
+    //  pas. Ce qui a changé, c'est le JOUR passé en troisième : S199-1
+    //  sondait le seul `tage[0]`, donc un homme logé le lundi passait pour
+    //  logé toute la semaine ; la Prüfung sonde maintenant CHAQUE jour du
+    //  cas (`.map((t) => ...)`). Le motif pinçait « tage[0] || tag » — une
+    //  forme qui n'existe plus, et qui était précisément le défaut.
+    //
+    //  Le motif pince donc le premier, le deuxième et le QUATRIÈME argument,
+    //  et laisse libre le jour. La garde reste entière : l'appel nu est
+    //  toujours refusé trois lignes plus bas (`not.toMatch(maUnterkunftAm)`),
+    //  et le fait que chaque jour soit sondé est mesuré — sur le
+    //  COMPORTEMENT, pas sur le texte — par
+    //  `src/__tests__/bugs947/l13/S199-1.test.js`.
+    // ============================================================
+    expect(src).toMatch(/bettFuerBaustelle\([a-zA-Z]+, \(ma && ma\.id\) \|\| e\.name, [^)]+, e\.baustelle\)/);
     expect(src).toMatch(/andereUnterkunft: bett\.andere/);
     expect(src).toMatch(/vorhandeneUnterkunft: bett\.hier/);
     // L'ancien appel nu ne revient pas par la porte de derrière, sous aucun

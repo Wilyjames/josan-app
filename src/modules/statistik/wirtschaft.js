@@ -20,6 +20,43 @@ import { median } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
+/* ------------------------------------------------------------
+ *  BUGS-947 · S189-4 / S190-2 — UN NOMBRE ALLEMAND SE LIT AVEC UN
+ *  ANALYSEUR, PAS AVEC `+x`.
+ *
+ *  Le clavier de la maison écrit « 1.150,50 ». `+"1.150,50"` vaut NaN, et
+ *  `NaN || 0` vaut 0 : les deux écritures du même loyer — avec et sans
+ *  séparateur de milliers — entraient toutes les deux comme ZÉRO, et ce
+ *  zéro était enregistré comme une MESURE (`abschlussBild`, plus bas).
+ *
+ *  La règle, et c'est elle qui compte : une absence et un zéro ne disent
+ *  pas la même chose. Ce qui n'est pas un nombre rend `null`, jamais 0 —
+ *  à l'appelant de refuser d'écrire.
+ * ---------------------------------------------------------- */
+/** « 1.150,50 » · « 1150,50 » · « 1 150,50 » · « 1.150 » · « 1150.50 » → nombre.
+ *  Tout le reste (vide, texte, deux virgules) → `null`. */
+/** NOM : « la valeur AUS un texte allemand ». Mon premier jet l'appelait
+ *  `zahlDe` — or `src/modules/kraftstoff/verbrauchSchaetzung.js` porte deja
+ *  un `zahlDe` prive qui fait l'INVERSE (un nombre vers « 12,3 »). Deux
+ *  fonctions de sens oppose sous le meme nom sont un piege muet : celui qui
+ *  importe la mauvaise obtient une valeur du mauvais TYPE sans qu'aucun banc
+ *  ne crie. On cherche le nom dans tout le depot avant d'exporter.
+ *  (Pour la meme raison, le `monateZwischen` de `src/lib/lnw.js` — des Date
+ *  vers « MM/AAAA » — a laisse son nom : la mienne s'appelle `monatsSpanne`.)
+ */
+export function zahlAusDe(roh) {
+  if (roh == null) return null;
+  if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
+  let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  if (!/^-?\d*\.?\d+$/.test(t)) return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
 // ------------------------------------------------------------
 //  §E — L'IDENTIFIANT ÉCONOMIQUE STABLE : un coût = une identité.
 //  kostenart + quellmodul + quellobjektId + zeitraum + baustelleId.
@@ -222,7 +259,30 @@ export function projektZeitraeume({ projekte = [], zeilen = [], heute = new Date
       const trifft = zugeordnet.has(k)
         || (clean(z.anr) && anrs.has(norm(z.anr)))
         || (titel && k === titel);
-      if (trifft) by[k] = { tageGelaufen: gelaufen, tageRest: rest };
+      if (!trifft) continue;
+      // ============================================================
+      //  BUGS-947 · S192-5 — LE DERNIER PROJET DE LA LISTE GAGNAIT.
+      //
+      //  `by[k] = …` écrasait : quand DEUX projets en cours touchent la même
+      //  Baustelle (un projet-cadre et un lot, deux tronçons d'une même
+      //  rue), la Prognose de ce chantier prenait les jours du projet lu en
+      //  DERNIER. Autrement dit elle dépendait de l'ordre de
+      //  `state:projekte` — une prévision qui change quand on réordonne une
+      //  liste n'est pas une prévision — et rien ne le signalait.
+      //
+      //  ON FUSIONNE, et dans le sens qui ne raccourcit rien : le plus de
+      //  jours DÉJÀ courus (la base du taux journalier est la plus large) et
+      //  le plus de jours RESTANTS (l'engagement le plus long). Et le cas se
+      //  NOMME, comme `budgetAbweichung` nomme les siens : `projekte` compte
+      //  ceux qui ont contribué, pour qu'un écran puisse le dire au lieu de
+      //  servir un chiffre dont personne ne connaît la source.
+      // ============================================================
+      const da = by[k];
+      by[k] = da
+        ? { tageGelaufen: Math.max(da.tageGelaufen, gelaufen),
+          tageRest: Math.max(da.tageRest, rest),
+          projekte: (da.projekte || 1) + 1, mehrdeutig: true }
+        : { tageGelaufen: gelaufen, tageRest: rest, projekte: 1 };
     }
   }
   return by;
@@ -1178,8 +1238,20 @@ export function aufgabeAusBefund(b) {
  * ---------------------------------------------------------- */
 
 export function abschlussBild({ vorher = null, nachher = null } = {}) {
-  const v = vorher == null || vorher === "" ? null : R2(vorher);
-  const n = nachher == null || nachher === "" ? null : R2(nachher);
+  // BUGS-947 · S189-4 — ICI NAISSAIT LE ZÉRO MESURÉ. `R2(x)` est
+  // `Math.round((+x||0)*100)/100` : « 1.150,50 » comme « 1150,50 » donnaient
+  // `+x = NaN`, donc 0, donc `messbar: true` — et `befundAbschliessen`
+  // enregistrait 0 € comme résultat d'après, sans un mot d'erreur. Un
+  // nombre allemand se lit avec `zahlAusDe`, et ce qui n'est PAS un nombre
+  // reste `null` : la clôture est alors refusée (« nicht messbar »), au
+  // lieu d'inventer une mesure.
+  const mess = (x) => {
+    if (x == null || x === "") return null;
+    const z = zahlAusDe(x);
+    return z == null ? null : R2(z);
+  };
+  const v = mess(vorher);
+  const n = mess(nachher);
   if (v == null && n == null)
     return { vorher: null, nachher: null, veraenderung: null, messbar: false,
       satz: "Weder Vorher noch Nachher gemessen — nicht messbar." };

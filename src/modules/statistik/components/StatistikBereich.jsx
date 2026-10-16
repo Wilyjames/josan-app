@@ -195,8 +195,31 @@ function verschiebe(anker, periode, richtung) {
   const d = new Date(anker);
   if (periode === "tag") d.setDate(d.getDate() + richtung);
   else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
-  else if (periode === "monat") d.setMonth(d.getMonth() + richtung);
-  else d.setFullYear(d.getFullYear() + richtung);
+  else if (periode === "monat") {
+    // ============================================================
+    //  BUGS-947 · JOSAN-V2-L17 (C-SUR) — LE 31 SAUTAIT UN MOIS, OU NE
+    //  BOUGEAIT PAS.
+    //
+    //  `setMonth` garde le jour, et un jour qui n'existe pas dans le mois
+    //  visé DÉBORDE. Ancré au 31 janvier, « › » visait le 31 février,
+    //  c'est-à-dire le 3 mars : février était INATTEIGNABLE, et le clic
+    //  suivant ramenait au 3 avril. Ancré au 31 mars, « ‹ » visait le 31
+    //  février, donc le 3 mars : le bouton ne changeait pas de mois, et
+    //  l'homme cliquait sans que l'écran bouge.
+    //
+    //  Un pas de MOIS se compte en mois : on pose le premier du mois avant
+    //  de changer, et le jour ne peut plus déborder. L'ancre ne sert qu'à
+    //  nommer la période (`periodenKey` → « AAAA-MM »), donc le jour
+    //  n'emporte aucune information ici.
+    // ============================================================
+    d.setDate(1);
+    d.setMonth(d.getMonth() + richtung);
+  } else {
+    // Même piège, un cran plus haut : le 29 février d'une année bissextile
+    // devient le 1er mars l'année suivante. L'ancre ne nomme qu'une année.
+    d.setDate(1);
+    d.setFullYear(d.getFullYear() + richtung);
+  }
   return d;
 }
 
@@ -425,20 +448,35 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     setBusy(true);
     // Une reprise EN MASSE ne doit pas franchir le verrou du mois : les
     // positions d'un mois clos sont sautées et NOMMÉES, jamais avalées.
-    let uebernommen = 0; const gesperrt = [];
-    try {
-      for (const kp of offen) {
-        // S59 : la serrure de la paie ne retient qu'un coût de paie.
-        try { await monatsWache(kp.datum, kp.kategorie || null); }
-        catch { gesperrt.push(kp); continue; }
+    // ============================================================
+    //  BUGS-947 · S188-6 — UNE PANNE AU MILIEU EFFAÇAIT LE DÉCOMPTE.
+    //
+    //  Le `try` enveloppait TOUTE la boucle : si `kostenZuordnen` jetait sur
+    //  la septième position, le message final ne partait jamais et l'homme ne
+    //  lisait que l'erreur. Les six premières étaient pourtant DÉCIDÉES, et
+    //  écrites : il ne savait pas lesquelles, ni s'il devait recliquer (au
+    //  risque de rien, la porte étant idempotente, mais il ne le sait pas).
+    //
+    //  Chaque position porte donc son propre `try` — comme le verrou du mois
+    //  juste au-dessus le faisait déjà — et le toast part TOUJOURS, avec les
+    //  trois comptes : repris, sautés (mois clos), échoués. Le geste de masse
+    //  rend compte de lui-même.
+    // ============================================================
+    let uebernommen = 0; const gesperrt = []; const fehler = [];
+    for (const kp of offen) {
+      // S59 : la serrure de la paie ne retient qu'un coût de paie.
+      try { await monatsWache(kp.datum, kp.kategorie || null); }
+      catch { gesperrt.push(kp); continue; }
+      try {
         await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
           akteur: akteurName(drole), drole, datum: kp.datum, kategorie: kp.kategorie || null });
         uebernommen++;
-      }
-      toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
-        + (gesperrt.length ? ` · ⚠ ${gesperrt.length} ${tt("im abgeschlossenen Monat übersprungen")}` : ""),
-      gesperrt.length ? "err" : undefined);
-    } catch (e) { toast && toast(String(e.message || e), "err"); }
+      } catch (e) { fehler.push({ kp, text: String((e && e.message) || e) }); }
+    }
+    toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
+      + (gesperrt.length ? ` · ⚠ ${gesperrt.length} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
+      + (fehler.length ? ` · ✕ ${fehler.length} ${tt("fehlgeschlagen")}: ${fehler[0].text}` : ""),
+    gesperrt.length || fehler.length ? "err" : undefined);
     setBusy(false);
   };
 

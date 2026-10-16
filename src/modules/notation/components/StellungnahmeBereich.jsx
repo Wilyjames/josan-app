@@ -36,6 +36,13 @@ import {
 // écrit rien.
 import { useBestaetigung, alleSchichtenVon, offeneVon } from "../../bestaetigung/index.js";
 
+/** La clef d'idempotence d'un envoi de point objectif — une par (homme,
+ *  motif), frappee au premier clic. Au MODULE : le corps d'un composant ne
+ *  doit rien tirer d'impur (react-hooks/purity), et cette frappe n'a jamais
+ *  eu lieu pendant un rendu de toute facon. */
+const neueObjRufKlef = () => "r-" + Math.random().toString(36).slice(2, 12)
+  + "-" + Date.now().toString(36);
+
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id) => (mitarbeiter.find((m) => m.id === id) || {}).name || id;
 
@@ -378,9 +385,9 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
               innocence — sinon la sortie clémente coûterait plus cher. */}
           <button className="btn-ghost sm" disabled={!clean(grund)}
             title={clean(grund) ? "" : tt("Ohne Begründung kann kein Verschulden festgestellt werden")}
-            onClick={() => { onEntscheiden("verschuldet", grund); setOffenForm(false); }} data-anker="notation.notation.schuld-entscheiden" data-wert="verschuldet">
+            onClick={async () => { if (await onEntscheiden("verschuldet", grund)) setOffenForm(false); }} data-anker="notation.notation.schuld-entscheiden" data-wert="verschuldet">
             ⚠ {tt("Verschulden festgestellt")}</button>
-          <button className="btn-ghost sm" onClick={() => { onEntscheiden("kein_verschulden", grund); setOffenForm(false); }} data-anker="notation.notation.schuld-entscheiden" data-wert="kein_verschulden">
+          <button className="btn-ghost sm" onClick={async () => { if (await onEntscheiden("kein_verschulden", grund)) setOffenForm(false); }} data-anker="notation.notation.schuld-entscheiden" data-wert="kein_verschulden">
             ✓ {tt("kein Verschulden")}</button>
           <button className="linkbtn" onClick={() => setOffenForm(false)}>{tt("Abbrechen")}</button>
         </>}
@@ -407,8 +414,12 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
             onChange={(e) => setAntwortAm(e.target.value)} /></label>
         <button className="btn-ghost sm" disabled={!clean(antwortText)}
           title={clean(antwortText) ? "" : tt("Antworttext ist Pflicht")} data-anker="notation.notation.stellungnahme-antworten"
-          onClick={() => {
-            onAntwort(antwortText, antwortAm);
+          onClick={async () => {
+            // BUGS-947 · S179-3 — ON ATTEND L'ÉCRITURE AVANT DE FERMER. Le
+            // formulaire se vidait et se refermait sur un appel non attendu :
+            // la porte refusait (mois clos, motif, réseau), le toast rouge le
+            // disait, et la déposition de l'homme était déjà perdue.
+            if (!await onAntwort(antwortText, antwortAm)) return;
             setAntwortForm(false); setAntwortText(""); setAntwortAm("");
           }}>✓ {tt("Antwort speichern")}</button>
         <button className="linkbtn" onClick={() => setAntwortForm(false)}>{tt("Abbrechen")}</button>
@@ -484,7 +495,9 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
                     gefahr: true,
                     okLabel: tt("Ja, Punkt zurücknehmen"),
                   })) return;
-                  onLoeschen(e.id, grund[e.id]);
+                  // S179-3 : le motif ne s'effface qu'une fois le point
+                  // vraiment retiré — sinon il faudrait le retaper.
+                  if (!await onLoeschen(e.id, grund[e.id])) return;
                   setGrund((g) => ({ ...g, [e.id]: "" }));
                 }}>
                 ↺ {tt("Zurücknehmen")}</button>
@@ -567,10 +580,10 @@ export function VorschlagZeile({ v, name, onEntscheiden }) {
           onChange={(e) => setGrund(e.target.value)} />
         <button className="btn-ghost sm" disabled={!clean(grund)}
           title={clean(grund) ? "" : tt("Grund ist Pflicht")}
-          onClick={() => { onEntscheiden("angenommen", grund); setGrund(""); }} data-anker="notation.notation.ereignis-entscheiden" data-wert="angenommen">
+          onClick={async () => { if (await onEntscheiden("angenommen", grund)) setGrund(""); }} data-anker="notation.notation.ereignis-entscheiden" data-wert="angenommen">
           ✓ {tt("Annehmen")}</button>
         <button className="btn-ghost sm"
-          onClick={() => { onEntscheiden("abgelehnt", grund); setGrund(""); }} data-anker="notation.notation.ereignis-entscheiden" data-wert="abgelehnt">
+          onClick={async () => { if (await onEntscheiden("abgelehnt", grund)) setGrund(""); }} data-anker="notation.notation.ereignis-entscheiden" data-wert="abgelehnt">
           ✕ {tt("Ablehnen")}</button>
       </span>
     </div>
@@ -674,7 +687,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       await no.schuldEntscheiden({ id, mitarbeiterId, entscheidung, begruendung, entschiedenVon: akteur });
       toast && toast("✓ " + tt(entscheidung === "verschuldet" ? "Verschulden festgestellt"
         : entscheidung === "kein_verschulden" ? "kein Verschulden" : "Entscheidung zurückgenommen"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   // 05.09.2026 — S65 : la réponse entre DANS l'affaire. `eingegangenAm` est
   // l'heure de SAISIE de l'homme (le train, le hors-ligne) quand elle est
@@ -684,7 +698,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       await no.stellungnahmeAntworten({ id, mitarbeiterId, text, wer: akteur,
         eingegangenAm: clean(eingegangenAm) ? new Date(eingegangenAm).toISOString() : null });
       toast && toast("✓ " + tt("Stellungnahme beantwortet"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   // 05.09.2026 — décision n°20 : la main qui tranche la proposition. Le refus
   // de la porte (motif manquant, proposition introuvable, mois clos) remonte
@@ -702,7 +717,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       await no.ereignisEntscheiden({ id, entscheidung, begruendung, wer: akteur });
       toast && toast("✓ " + tt(entscheidung === "angenommen"
         ? "Vorschlag angenommen" : "Vorschlag abgelehnt"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   // 04.09.2026 — R6 : le retour du point posé à la main. Le motif part avec
   // le geste (il devient la colonne `grund` du Verlauf) ; le refus — rôle,
@@ -711,7 +727,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
     try {
       await no.bewertungLoeschen({ bewertungId, grund, akteur, drole });
       toast && toast("✓ " + tt("Zurücknehmen"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   // Composante objective (LN verspätet / Tankbeleg fehlt / Dokument spät) — baisse
   // la note de fiabilité de façon transparente (Wortlaut §2.6, note de fiabilité).
@@ -720,9 +737,15 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   // tout l'ecran ferait passer le point d'un second homme pour un doublon du
   // premier. Frappee au premier clic et gardee tant que l'envoi n'a pas
   // reussi — un double clic retirait deux fois les memes points.
+  // BUGS-947 — LA FRAPPE DE LA CLEF SORT DU CORPS DU COMPOSANT. `Math.random`
+  // et `Date.now` lus ici faisaient dire a react-hooks/purity « Cannot call
+  // impure function during render », et il a raison sur la LETTRE : le corps
+  // d'un composant doit se relire sans changer de resultat. La clef, elle, ne
+  // se frappe qu'au premier clic (`objRuf` n'est appele que par
+  // `objektivBuchen`) et ne change pas ensuite. Meme valeur, meme
+  // comportement, meme memoire : seule la fonction demenage au module.
   const objRufRef = useRef({});
-  const objRuf = (k) => (objRufRef.current[k] = objRufRef.current[k]
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  const objRuf = (k) => (objRufRef.current[k] = objRufRef.current[k] || neueObjRufKlef());
   const objektivBuchen = async (mId, a) => {
     const rufKey = `${mId}|${a.quelle}`;
     try {

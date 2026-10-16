@@ -175,6 +175,23 @@ export function mitLohnkosten(res, agregat) {
       lohn: eur2(lohnCt), kosten: eur2(kostenCt), gewinn: eur2(gewinnCt),
       marge: c.erloes > 0 ? Math.round((gewinnCt / c.erloes) * 1000) / 10 : null,
       defizit: c.erloes > 0 && gewinnCt < 0,
+      // ============================================================
+      //  BUGS-947 · S192-1 — `erloesFehlt` SURVIVAIT À SON PROPRE CALCUL.
+      //
+      //  Cette fonction recalcule `kosten`, `gewinn`, `marge` et `defizit`
+      //  après avoir posé le vrai Lohn — mais recopiait `erloesFehlt` tel
+      //  quel. Or ce drapeau dit « ce chantier a des coûts et AUCUN Erlös »
+      //  (`logic.js` : `erloesCt === 0 && kostenCt > 0`). Un chantier dont
+      //  les SEULS coûts arrivent par le Lohn (agrégat du serveur) en avait
+      //  zéro au premier calcul : `erloesFehlt` valait false, et il le
+      //  restait après qu'on lui ait ajouté sa masse salariale. L'écran ne
+      //  signalait donc pas la facture manquante du chantier le plus
+      //  coûteux — exactement celui qu'il faut voir.
+      //
+      //  Même formule, même autorité qu'en amont : on la relit, on ne
+      //  l'invente pas.
+      // ============================================================
+      erloesFehlt: (c.erloes || 0) === 0 && kostenCt > 0,
       _ct: { ...c, lohn: lohnCt, kosten: kostenCt, gewinn: gewinnCt } };
   });
   const s = zeilen.reduce((a, z) => {
@@ -182,12 +199,16 @@ export function mitLohnkosten(res, agregat) {
     return { lohn: a.lohn + (c.lohn || 0), kosten: a.kosten + (c.kosten || 0),
       erloes: a.erloes + (c.erloes || 0), gewinn: a.gewinn + (c.gewinn || 0) };
   }, { lohn: 0, kosten: 0, erloes: 0, gewinn: 0 });
+  // S192-1 : et le COMPTE du bandeau se recompte, comme `defizitaer` juste
+  // en dessous. `res.summe.erloesFehlt` restait celui d'avant le Lohn.
+  const erloesFehlt = zeilen.filter((z) => z.erloesFehlt).length;
   return {
     res: { ...res, zeilen,
       summe: { ...res.summe,
         lohn: eur2(s.lohn), kosten: eur2(s.kosten), gewinn: eur2(s.gewinn),
         marge: s.erloes > 0 ? Math.round((s.gewinn / s.erloes) * 1000) / 10 : null,
-        defizitaer: zeilen.filter((z) => z.defizit).length } },
+        defizitaer: zeilen.filter((z) => z.defizit).length,
+        erloesFehlt } },
     ergaenzt, fehlend,
   };
 }
