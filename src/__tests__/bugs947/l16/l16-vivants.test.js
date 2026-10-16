@@ -306,14 +306,22 @@ describe("L16 · partie A — VIVANTS prouves en jouant la fonction accusee", ()
   //  jamais essayee. La regex est celle de 0b556f1, mot pour mot.
   // ----------------------------------------------------------
   it("A#46 — tt coupe sur la premiere parenthese et manque la cle complete", async () => {
-    const d = (await import("../../../i18n.auto.js")).default.fr;
-    expect(d["Datei (optional)"]).toBeTruthy();         // la bonne cle est la
+    // 16.10.2026 — L02 a mesure que ce test, dans sa forme d'avant, ne pouvait
+    // PAS detecter sa propre reparation : il recopiait la regex en litteral au
+    // lieu d'appeler `tt`. Un vert qui ne mesure rien est pire qu'un rouge. On
+    // APPELLE donc `tt` : c'est lui qui rougira quand il preferera la clef la
+    // plus longue.
+    const i18n = await import("../../../i18n.js");
+    const auto = (await import("../../../i18n.auto.js")).default;
+    i18n.uebersetzungenEinmischen(auto);
+    i18n.setActiveLang("fr");
+    const d = auto.fr;
+    expect(d["Datei (optional)"]).toBeTruthy();         // la bonne clef est au dictionnaire
     expect(d["Datei (optional) (2)"]).toBeUndefined();  // la longue, non — d'ou le repli
-    // le repli de `tt`, recopie ici au caractere pres (src/i18n.js l.2838)
-    const m = "Datei (optional) (2)".match(/^(.*?)(\s*[(（].+[)）])$/);
-    expect(m[1]).toBe("Datei");                         // et pas « Datei (optional) »
-    expect(d[m[1]] + m[2]).toBe(d["Datei"] + " (optional) (2)");
-    expect(d[m[1]] + m[2]).not.toContain(d["Datei (optional)"]);
+    const rendu = i18n.tt("Datei (optional) (2)");
+    expect(rendu).toBe(d["Datei"] + " (optional) (2)");          // « Datei » traduit, « (optional) » laisse en allemand
+    expect(rendu).not.toBe(d["Datei (optional)"] + " (2)");      // alors que la clef complete existait
+    i18n.setActiveLang("de");                                    // on rend la langue comme on l'a trouvee
   });
 
   // ----------------------------------------------------------
@@ -417,7 +425,15 @@ describe("L16 · partie A — VIVANTS prouves par la ligne accusee (admin-accoun
   // #24 — setRole impose `role:"disposition"` sans verifier le role actuel :
   // un master y perd le sien.
   it("A#24 — setRole ecrase le role sans regarder celui d'avant", () => {
-    expect(ADMIN).toContain('.update({ role: "disposition", drole, droles: [drole] })');
+    // 16.10.2026 — MON ANCRE ETAIT FAUSSE, et c'est ma mesure sur
+    // `origin/bugs947/integration` qui l'a montre : la ligne `.update(…)`
+    // SURVIT a la reparation (changer le `drole` d'un acces Dispo reste
+    // permis), donc la citer seule donnait un vert eternel. Ce qui manque,
+    // c'est la LECTURE du role actuel avant l'ecriture : on cite son absence.
+    const setRole = tranche(ADMIN, 'if (action === "setRole")', 'if (action === "setDroles")');
+    expect(setRole).toContain('.update({ role: "disposition", drole, droles: [drole] })');
+    expect(setRole).not.toMatch(/\.select\("role/);     // le role ACTUEL n'est jamais lu
+    expect(setRole).not.toMatch(/kein_dispo|role !== "disposition"/);
   });
 
   // #39 — setRole se protege de soi-meme ; setActive et delete, non.
@@ -503,15 +519,17 @@ describe("L16 · partie A — VIVANTS prouves par la ligne accusee (legacy/App.j
   // #47 — le fichier « app » destine aux employes emporte les salaires et
   // les PIN : seul `dispoPin` est masque.
   it("A#47 — le seed exporte pour les employes ne masque que dispoPin", () => {
+    // 16.10.2026 — meme correction d'ancre qu'au A#24, meme mesure : une
+    // reparation passe par une fonction de filtrage APPELEE ici
+    // (`seedStammdaten(…)` sur integration), et mes `not.toContain("loehne")`
+    // seraient restes verts puisque le filtre vit ailleurs dans le fichier.
+    // On cite donc ce qui doit DISPARAITRE : la fiche passee telle quelle.
     const seed = tranche(APP, "function exportSeedApp(data,hinweise,toast){", "// ---------- Icons ----------");
+    expect(seed).toContain("stammdaten:{...data.stammdaten,");   // la fiche entiere, brute
     expect(seed).toContain('dispoPin:"x"+Math.random().toString(36).slice(2,10)');
     expect(seed).toContain("window.__SEED__=");
-    // rien n'ecarte les salaires, les PIN, les telephones ni les contacts
-    // d'urgence de `data.stammdaten` avant la serialisation
-    expect(seed).not.toContain("loehne");
-    expect(seed).not.toContain("notfall");
-    expect(seed).not.toMatch(/pin:\s*(""|null|undefined)/);
-    expect(seed).not.toMatch(/\bomit\b|\bohneGeheim\b|\bscrub/i);
+    // et aucun filtre n'est appele avant la serialisation
+    expect(seed).not.toMatch(/seedStammdaten|ohneGeheim|\bscrub|\bomit\b/i);
   });
 
   // #53 — la facture entiere entre dans chaque semaine qui porte son A-Nr,

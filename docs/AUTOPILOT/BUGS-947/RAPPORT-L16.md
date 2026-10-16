@@ -28,6 +28,15 @@
 
 **Aucun INTROUVABLE** : les 122 lignes ont ete localisees dans `v2-socle`.
 
+> **Ces quatre comptes sont ceux de `bugs947/base`**, l'arbre que l'audit
+> confronte a l'ancienne `main`. Ils ne bougent pas : c'est l'etat de depart de
+> la campagne. **Pour savoir ou en sont ces defauts MAINTENANT**, dans l'arbre
+> qui porte les seize lots (`origin/bugs947/integration`, `1c0908036`), lire la
+> section **E.6** : mesure du 16.10, **32 de mes 36 gardes y sont rouges —
+> c'est-a-dire reparees**, verifiees une par une en lisant le code qui a
+> remplace la ligne accusee, et **deux defauts seulement y vivent encore**
+> (le 5, chez L01 ; A.2/L536-540-②, chez L04).
+
 ## Ce que la refonte a change, et ce que ca implique
 
 `main` portait un `src/App.jsx` de 4 790 lignes. Dans `v2-socle` ce fichier
@@ -558,3 +567,138 @@ simulee reste, mais apres les ancres, comme ce qu'elle est : la consequence.
 mesure (E.4), mon `A#44` n'accuse plus rien : il **temoigne du contrat de
 l'etalon** et doit rester vert, comme `A#1` et `A.2/LL238-240`. Les gardes qui
 rougiront sont donc 36, et les temoins 3.
+
+## E.6 Mesure du 16.10.2026 sur `origin/bugs947/integration` — l'etat de l'ancienne `main` dans l'arbre qui porte les seize lots
+
+La fenetre de bureau a designe cette branche (tete `1c0908036`) et demande que
+j'y mesure et que j'y vise mes retournements. Mesure faite comme la precedente :
+worktree **detache**, mon seul fichier de tests copie dedans, suite jouee en
+`TZ=Europe/Berlin`, worktree retire. Rien d'ecrit, rien de fusionne.
+
+**Resultat : 32 rouges / 7 verts sur 39.** Et un rouge, ici, est une bonne
+nouvelle.
+
+**Je n'ai pas lu un rouge comme une reparation.** Un rouge peut aussi venir
+d'une ancre qui a bouge pour une autre raison — un renommage, un deplacement —
+pendant que le defaut vit encore. J'ai donc ouvert le code de chacun des 32 et
+je cite ce qui a remplace la ligne accusee. C'est la regle de la consigne, et
+elle vaut dans ce sens-la aussi : *ne declare jamais CORRIGE parce qu'un nom a
+change — lis ce que la fonction fait.*
+
+### Les 32 reparations, verifiees une par une
+
+| Defaut | Ce que porte `integration` | Lot |
+|---|---|---|
+| 16 | `if(!istHM(von)||!istHM(bis))` — un predicat de FORMAT (`lib/bugs947/zeit.js`, regex `HM` stricte) au lieu de `!parseHM(x)` : minuit passe | L01 |
+| 17 | les deux champs Ist retiennent la frappe dans une ref (`istTipp.current[e.id]`) : un re-rendu ne la remonte plus | L01 |
+| 21 | compteur de generation `kmLauf.current++` ; la boucle en vol sort (`if(lauf!==kmLauf.current)return;`) | L01 |
+| 30 | `wochenMonate(week.monday).includes(monthKey(dd))` — une semaine a cheval compte dans ses DEUX mois | L01 |
+| 33 | le titre suit le mode : `mode==="woche"?"…WOCHENBERICHT …":"…MONATSBERICHT …"` | L01 |
+| 34 | la Vorwoche est le lundi **−7 jours** (`weekTagFor(mPrev)`), plus l'entree precedente de la liste | L01 |
+| 35 | tri par `montagVonWeekTag(tag)` et non par le texte du tag | L01 |
+| 41 | `verbrauch`/`preis` : `e.target.value===""?"":+e.target.value` — le champ se vide | L01 |
+| 43 | `const created=!((frisch.current.weeks||[]).some(…))` — calcule HORS de l'updater React | L01 |
+| 45 | `disabled={busyK===a.email}` — l'e-mail du COMPTE des deux cotes | L01 |
+| 47 | `seedStammdaten(…)` (`lib/bugs947/seedAusgabe.js`) : liste BLANCHE de champs (`SEED_MITARBEITER_FELDER=["id","name","sprache","setupOk"]`), `SEED_VERBOTEN`/`SEED_VERBOTEN_MA` epingles par un banc. `loehne`, `pin`, `tel`, `notfall*`, `start`, `geburtstag` ne partent plus | L01 |
+| 53 | `wochenEinnahmen({fin,rechnreg,anrs,montag:revDate(week.monday)})` — plus la facture entiere dans chaque semaine | L01 |
+| 54 | `soll = new Set(all.map(e=>e.weekTag)).size*ziel*60` — les semaines SANS service de la personne ne creent plus de dette | L01 |
+| 56 | la clef des km est `e.id`, l'identifiant de l'Einsatz, plus `i+"_"+nom` | L01 |
+| 37 | `profilFuer.current !== werJetzt` → `setProfile(undefined)` **seulement pour un autre `user.id`** : exactement la nuance que ma ligne 37 demandait, et le renouvellement de jeton garde son profil | L02 |
+| 46 | `tt("Datei (optional) (2)")` rend « Fichier (optionnel) (2) » : la clef COMPLETE est preferee | L02 |
+| X9 | `sessionStorage.removeItem(DEMO_KEY)` dans `signOut` | L02 |
+| 50 | `statusWirkung("storniert").zaehlt === false` : la casse ne decide plus du paiement | L03 |
+| 29 | `arbzgMap` leve `<11h Ruhe` sur le poste court intercale | L03 |
+| A.2/L192-193 | `normSd({istToleranz:0})` rend **0** : le 0 voulu est respecte. **La decision a donc ete prise**, dans le sens que l'annexe demandait | L03 |
+| 42 | `quartalLabel` rend « Dez 2026–Jan 2027 » | L04 |
+| 51 | une facture `bezahlt` sans brut encaisse rend **1000**, plus 0 | L04 |
+| A.2/L536-540-① | « 1.234,56 » rend **1234.56** | L04 |
+| A.2/L249 | `normTel("+49 (0)151 …")` rend `491512345678` | L04 |
+| A.2/LL635-643 | `ruheVerstoesse` signale le double engagement | L04 |
+| A.2/LL657-659 | `nextShifts` refuse le jour illisible | L04 |
+| 2 | `.select("role,drole,droles,aktiv")` + `ichBinAktiv = prof?.aktiv !== false` + 403 | L15 |
+| 22 | `alleAuthKonten()` tourne les pages jusqu'a une page incomplete | L15 |
+| 23 | les deux erreurs sont rendues (`profilFehler`, `authFehler`, `grund:"auth_rest"`), l'ordre est garde | L15 |
+| 24 | le compte cible est LU avant d'etre ecrit ; `role !== "disposition"` → 409 `kein_dispo_konto` | L15 |
+| 39 | `delete` porte la meme garde de soi que `setRole` | L15 |
+| A.2/invite | `if (pErr)` retire le compte Auth (`deleteUser`) et le DIT (`zurueckgenommen`, ou `grund:"konto_ohne_profil"`) | L15 |
+
+Deux nuances a porter, parce qu'une reparation partielle qu'on annonce entiere
+est un mensonge utile a personne :
+
+- **33** : le corps du rapport suit le mode, mais l'en-tete de section
+  (`legacy/App.jsx:17489`) dit encore `MONATSBERICHT ${monthLabel(selM)}` quel
+  que soit le mode. Residu, pas defaut nouveau — a L01 de juger s'il le veut.
+- **54** : le `soll` compte desormais les semaines ou la personne a
+  effectivement un service. C'est une autre doctrine que « absences approuvees
+  + date d'entree », et elle guerit bien le solde beaucoup trop negatif ; une
+  semaine de maladie sans service ne cree plus de dette non plus. Je le note
+  pour que personne ne croie que les absences sont, elles, entrees dans le
+  calcul.
+
+### Ce qui vit encore dans l'arbre d'integration : deux defauts, et c'est tout
+
+| Defaut | Preuve sur `integration` | Adresse |
+|---|---|---|
+| **5** (notes de chantier) | la clef est toujours `const hk=\`${wi}_${bi}\`` (`:9818`) avec `wi` POSITIONNEL (`:3441`) et `addWeek` qui re-trie (`:2622`) ; et `dupB` (`:8584`) ne lit pas `state:hinweise` et ne passe pas `plan.wi`, alors que L04 a pose la troisieme liste qui l'attend | **L01** (tache deja portee) |
+| **A.2/L536-540-②** | `lib/excel.js` : `const seen=new Set()` hors de la boucle des feuilles, `seen.has(nr)` / `seen.add(nr)` — un numero reutilise sur une AUTRE feuille est toujours jete en silence | **L04** |
+
+Les trois temoins (`A#44`, `A.2/LL238-240`, `A#1`) sont verts sur
+`integration` : les contrats qu'ils gardent tiennent.
+
+### Ce que ma propre mesure m'a appris sur mon instrument
+
+L02 m'a signale que mon `A#46` ne pouvait pas detecter sa reparation : il
+recopiait la regex de `tt` en litteral au lieu d'appeler `tt`. **Il avait
+raison**, et la mesure sur `integration` m'en a fait trouver **deux autres de
+la meme famille** :
+
+- **`A#24`** citait `.update({ role: "disposition", … })` — une ligne qui
+  SURVIT a la reparation (changer le `drole` d'un acces Dispo reste permis).
+  Vert eternel. Il cite desormais l'absence de la lecture du role actuel.
+- **`A#47`** verifiait qu'aucun des mots `loehne` / `notfall` n'apparait dans
+  `exportSeedApp` — or la reparation vit dans une fonction APPELEE
+  (`seedStammdaten`), ailleurs dans le fichier. Vert eternel. Il cite
+  desormais `stammdaten:{...data.stammdaten,` — la fiche passee telle quelle —
+  et l'absence de tout filtre appele.
+
+Les trois sont corriges et mesures dans les deux sens : **verts sur
+`bugs947/base`** (le defaut y vit) et **rouges sur `origin/bugs947/integration`**
+(il y est repare). C'est le seul test valable d'un test : il doit rougir **la
+ou** la reparation existe. J'ai audite les 39 pour cette forme-la ; aucun autre
+ne reproduit du code de la maison sans l'appeler ni citer sa ligne.
+
+**`A#5-②` est le quatrieme cas, et il attend L01.** Sur `integration` il est
+vert alors que L04 a fait sa moitie : il ne regarde que les deux anciennes
+listes, et la troisieme (`DUPLIKATION_HINWEIS_SPEICHER`) lui est invisible. Le
+re-viser demande de citer cette troisieme liste — ce qui le rendrait rouge sur
+`bugs947/base`, ou elle n'existe pas. Il sera donc re-vise avec les 32 autres,
+et pour la meme raison mecanique, dite au paragraphe suivant.
+
+### Pourquoi les retournements ne sont pas dans ce commit
+
+Un test retourne affirme la REPARATION : il est vert la ou elle existe, rouge
+ailleurs. Les 32 ne peuvent donc pas vivre sur `bugs947/l16-ancienne-main`,
+dont la base est `bugs947/base` — ils y seraient rouges par construction, et
+une suite rouge a dessein dans un chantier a seize lots est un piege a lecture,
+pas une preuve. Pour les ecrire il me faut l'arbre d'`integration` dans mon
+depot de travail, et les deux chemins qui y menent me sont fermes :
+`push --force` est dans mes interdits, et la fusion d'`integration` dans ma
+branche a ete **refusee par ma propre couche de permission** (action mesuree le
+16.10, « Modify Shared Resources »). Je ne la contourne pas.
+
+Deux sorties, et la fenetre choisit :
+
+1. **Elle me donne une branche qui porte deja `integration`** et sur laquelle
+   j'ai le droit de pousser. J'y ecris les 32 retournements plus le re-visage
+   de `A#5-②` en un commit, mesure avant d'etre pousse.
+2. **Elle ne veut pas d'une branche de plus** : alors, au moment ou mon travail
+   entre dans `integration`, **les 32 tests rouges sont a supprimer** — ils ont
+   fait ce pour quoi ils ont ete ecrits, et la table ci-dessus dit, defaut par
+   defaut, ce que chacun prouvait et ce qui l'a remplace. Les 4 verts restants
+   (`A#5-①`, `A#5-②` re-vise, `A#5-③`, `A.2/L536-540-②`) et les 3 temoins
+   restent : ce sont les seuls qui gardent encore quelque chose.
+
+Je recommande la premiere : des gardes de non-regression sur 32 defauts repares
+valent plus que leur suppression, et ce fichier est le seul endroit du depot ou
+l'ancienne `main` est encore confrontee a la nouvelle.
+
