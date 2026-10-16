@@ -68,9 +68,9 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum, inWoche } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum, inWoche } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { istHM } from "../lib/bugs947/zeit.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
-import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
@@ -4377,7 +4377,7 @@ function Dispo(props){
   const ubBadge=allow.includes("unbest")?ub.badge:0;
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
-  const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));
+  const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));const bilanzLt=useLeitstand({enabled:["master","chefin","kraftstoff"].includes(drole||"")});
   // ============================================================
   //  SECTION 4A · 29.09.2026 (clause 219) — LES COMPTEURS DE LA PHASE C.
   //
@@ -5201,7 +5201,7 @@ function Dispo(props){
     if(torFehler)throw new Error(torFehler);
     // Le plan ne change de main qu'ICI : après le verdict (pur) ET après la
     // porte. `updateWeek` écrit la semaine et la fait enregistrer.
-    props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});
+
     // ------------------------------------------------------------
     //  05.09.2026 · S38 (confirmation KONF2) — LA PROCURATION S'ÉCRIVAIT SANS
     //  SA SIGNATURE.
@@ -5234,7 +5234,7 @@ function Dispo(props){
       tag:r.weekTag, name:ma.name, schichtKey:bstKey({block:r.block,tag:r.tag,pi:r.pi}),
       status:"bestaetigt", snap:verdikt.snap, quelle:"tausch",
       grund:tauschGrund, stellvertretend:true, erfasstVon:tauschErfasstVon,
-    });};
+    });props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});};
   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
   const bandUnten=bandInDerReihe(telefonHoch,view);
@@ -5756,7 +5756,7 @@ function Dispo(props){
           josanBandZahl={bandUnten&&josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0))||null:null}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
-        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<KeineWoche go={go}/>)}
+        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
@@ -9813,7 +9813,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // 15.10.2026 — la ligne supprimée se note par son nom : « Zuletzt geändert »
     // propose alors sa Löschung aux autres jours.
     if(clean(m.name))uebMerken(bi,+(m.tag??0),"matweg:"+clean(m.name).toLowerCase());
-    mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
+    mutMat(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
@@ -12239,7 +12239,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 }
 
 // ---------- BILANZ (9 Blöcke) ----------
-function Bilanz({week,sd,drole}){
+function Bilanz({week,sd,drole,anfragen}){
   // 03.09 : le repli d'un profil absent de la table était `BILANZ_SECS.master`
   // — les neuf blocs, dont l'argent du 04. Le découpage se demande maintenant
   // à roles.js, qui ne donne RIEN à un nom que la matrice ignore (Q06/Q41).
@@ -12282,7 +12282,7 @@ function Bilanz({week,sd,drole}){
       <tbody>{Object.entries(S.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
         <tr key={n}><td className="b" data-lbl={tt("Mitarbeiter")}>{n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
         <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
-    {showSec("04")&&<FuelSec week={week} sd={sd}/>}
+    {showSec("04")&&<FuelSec week={week} sd={sd} anfragen={anfragen}/>}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
@@ -14454,7 +14454,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     //  PARLE. Une seule décision, un seul chemin.
     // ============================================================
     if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}
-    if(!st){const n={...lnState};delete n[lnKey(week.tag,r.bi,r.d)];setLnState(n);
+    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
       updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
     const rec={...(r.rec&&r.rec.st!=="excel"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||"",
       ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"};
@@ -17741,9 +17741,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     setBusyK("role");try{const result=await callAdmin({action:"invite",email:ziel,role:"disposition",drole:nrRole,redirectTo:location.origin});
       // n°169 — ACCORDER un accès est l'acte le plus lourd de toute l'app :
       // il crée un droit d'entrer, avec un rôle. Il ne laissait aucune trace.
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        vorher:"kein Zugang",nachher:nrRole,details:{email:ziel,rollen:nrRole}});
+        vorher:"kein Zugang",nachher:nrRole,details:{email:ziel,rollen:nrRole}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(result?.delivery==="smtp_accepted"
         ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
         : tt("Einladung gesendet"));
@@ -17780,10 +17780,10 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const toggleActive=async(p)=>{setBusyK(p.id);
     const an=p.aktiv===false;
     try{await callAdmin({action:"setActive",userId:p.id,aktiv:an});
-      await logEreignis({domaene:"zugaenge",aktion:an?"zugang_aktiviert":"zugang_deaktiviert",
+      logEreignis({domaene:"zugaenge",aktion:an?"zugang_aktiviert":"zugang_deaktiviert",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:p.id},vorher:an?"inaktiv":"aktiv",nachher:an?"aktiv":"inaktiv",
-        details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}});
+        details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(an?tt("Zugang aktiviert ✓"):tt("Zugang deaktiviert — im Verlauf dokumentiert"));
       if(!an)meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","deaktiviert");
       await loadKonten();}
@@ -17792,8 +17792,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(!await frage({titel:tt("Diesen Zugang endgültig löschen?"),text:p&&p.email,
       details:tt("Die Person kann sich danach nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
     setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",akteur:verlaufAkteur(),
-        ref:{userId:p.id},vorher:p.email||"",details:{email:p.email||""}});
+      logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",akteur:verlaufAkteur(),
+        ref:{userId:p.id},vorher:p.email||"",details:{email:p.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(tt("Zugang gelöscht"));
       meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
@@ -17809,8 +17809,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
       // n'entre pas au Verlauf.
-      await logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
-        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}});
+      logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
+        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       // Le mot de passe est DÉJÀ posé sur le serveur quand cette ligne
       // s'exécute. L'`alert()` qui l'affichait se refermait d'un doigt, et
       // rien ne permettait de le retrouver : la personne restait dehors
@@ -17850,10 +17850,10 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel});
       // n°169 — changer les rôles de quelqu'un change ce qu'il peut VOIR et
       // ÉCRIRE dans toute l'app. L'ancien et le nouvel état, tous les deux.
-      await logEreignis({domaene:"zugaenge",aktion:"rollen_geaendert",
+      logEreignis({domaene:"zugaenge",aktion:"rollen_geaendert",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:ziel.id},vorher:alt,nachher:rollenSel.join(", "),
-        details:{email:ziel.email||""}});
+        details:{email:ziel.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       // ============================================================
       //  03.09.2026 — WILFRID TRANCHE (Q21) : L'INTÉRESSÉ APPREND SON RETRAIT
       //  DE SA CLOCHE, IL NE LE DÉCOUVRE PLUS AU HASARD D'UN ÉCRAN DISPARU.
@@ -18682,10 +18682,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{mitarbeiter:m.name||m.id},vorher:"kein Zugang",nachher:"mitarbeiter",
-        details:{email:m.email.trim(),rollen:"mitarbeiter"}});
+        details:{email:m.email.trim(),rollen:"mitarbeiter"}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(result?.delivery==="smtp_accepted"
         ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
         : "Einladung gesendet an "+m.email);
@@ -18726,10 +18726,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     setBusyK(m.id);
     try{
       await callAdmin({action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin});
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{mitarbeiter:m.name||m.id},vorher:"eingeladen, ohne Antwort",nachher:"erneut eingeladen",
-        details:{email:(m.email||"").trim(),rollen:"mitarbeiter",art:"passwort_link"}});
+        details:{email:(m.email||"").trim(),rollen:"mitarbeiter",art:"passwort_link"}}).catch(e=>console.warn("[zugaenge] journal",e));
       // On ne promet pas « une nouvelle invitation » : ce qui part est un lien
       // de mot de passe, et c'est ce que la personne va lire.
       toast&&toast("Link zum Passwort-Setzen an "+m.email+" gesendet · Bitte auch den Spam-Ordner prüfen.");
@@ -18793,12 +18793,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         await callAdmin(erneut
           ?{action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin}
           :{action:"invite",email:(m.email||"").trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
-        await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+        logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
           akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
           ref:{mitarbeiter:m.name||m.id},
           vorher:erneut?"eingeladen, ohne Antwort":"kein Zugang",
           nachher:erneut?"erneut eingeladen":"mitarbeiter",
-          details:{email:(m.email||"").trim(),rollen:"mitarbeiter",sammel:true}});
+          details:{email:(m.email||"").trim(),rollen:"mitarbeiter",sammel:true}}).catch(e=>console.warn("[zugaenge] journal",e));
         geschafft.push(m.name||m.email);
       }catch(e){
         // La limite d'envoi ARRÊTE la série : continuer brûlerait les autres
@@ -18828,8 +18828,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
       // n'entre pas au Verlauf.
-      await logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
-        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}});
+      logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
+        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       await frage({titel:tt("Neues Passwort"),gefahr:false,text:acc.email,
         geheimnis:{label:"Neues Passwort — jetzt notieren oder kopieren",wert:temp},
         details:tt("Bitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern“ selbst ändern.")});
@@ -18846,10 +18846,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});
       // n°169 — l'écran des Stammdaten supprime aussi des accès : la trace
       // ne peut pas dépendre de la porte par laquelle on est passé.
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:acc.id},vorher:acc.email||"",nachher:"kein Zugang",
-        details:{email:acc.email||""}});
+        details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(tt("Zugang gelöscht"));
       // Q21 — l'écran des Stammdaten supprime AUSSI un accès : la cloche ne
       // peut pas dépendre de la porte par laquelle on est passé (n°169).
@@ -20531,7 +20531,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   //  reconnexion après la panne ne fait pas une seconde cloche.
   // ============================================================
   const saveIst=async(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
-    if(parseHM(von)==null||parseHM(bis)==null)return toast(tt("Zeiten im Format HH:MM"),"warn");
+    if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
     const istN=netMinutes(von,bis);
     const st=Math.abs(istN-e.net)<=tol?"ok":"offen";
     const mon=dd?monthKey(dd):(e.date?monthKey(e.date):null);
