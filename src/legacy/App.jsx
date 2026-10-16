@@ -8934,6 +8934,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     toast(betroffen.size
       ?tt("Zwilling fertig")+" — "+betroffen.size+" "+tt("Person(en) benachrichtigt — nur was sich geändert hat")
       :tt("Zwilling fertig")+" — "+tt("nichts geändert, niemand benachrichtigt"));};
+  //  16.10.2026, Wilfrid (« je ne vois pas tjrs mon bouton bien visible pour
+  //  chaque baustellekasten pour simuler ») : LA porte du Zwilling, une seule,
+  //  appelee par la grille, par l en-tete du Kasten ouvert et par chaque jour
+  //  du Kasten ouvert — trois boutons, un geste.
+  const zwillingAuftrag=(bi,d,aktion)=>{
+    // « fertig » : la bulle se ferme et le diff decide qui est prevenu.
+    if(aktion==="fertig"){zwillingFertig();return;}
+    if(zwillingBlase&&week&&zwillingBlase.tag===week.tag){
+      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}
+    // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
+    const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
+    // La bulle s'arme sur le perimetre du brouillon : la LIGNE de la
+    // Baustelle (Spuren comprises), ou la seule case du jour clique.
+    const linie=zeilenBilden(week).find(L2=>L2.kaesten.some(k=>k.bi===bi));
+    const kaesten=d!=null?[bi]:(linie?linie.kaesten.map(k=>k.bi):[bi]);
+    setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0});
+    const tor=zwillingRef.current;
+    if(tor)tor({bi,d:d==null?null:d,baustelle:name});
+    try{const z=document.querySelector('[data-anker="planung.panel"]');if(z)z.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){console.warn("[plan] zwilling",e);}
+  };
   // A1 : bascule storniert/Ausfall → « Baustelle storniert » au SEUL Mitarbeiter
   // planifié (non abgelehnt) de ce Schicht (block+jour). Jamais de diffusion.
   const meldeStorno=(bi,d,status,grund)=>{
@@ -9970,6 +9990,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return<span className="wchip blue"
             title={tt("Unterkunft dieser Baustelle mit freiem Platz")}>🏠 {u.name}</span>;})()}
         <div className="k2-hbtns">
+          {/* 16.10.2026, Wilfrid : le bouton du Zwilling EN TOUTES LETTRES sur
+              le Kasten ouvert — « simuler cette Baustelle sans toucher les
+              autres, personne n est prevenu avant Zwilling fertig ». */}
+          {!nurLesen&&(zwillingBlase&&week&&zwillingBlase.tag===week.tag&&zwillingBlase.kaesten.includes(bi)
+            ?<button className="k2-mini k2-zwilling" data-anker="kasten.zwilling-fertig"
+              title={tt("Zwilling fertig: nur wer sich geändert hat, bekommt eine Nachricht")}
+              onClick={()=>zwillingAuftrag(bi,null,"fertig")}>✓ {tt("Zwilling fertig")}</button>
+            :<button className="k2-mini k2-zwilling" data-anker="kasten.zwilling"
+              title={tt("Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+              onClick={()=>zwillingAuftrag(bi,null)}>⟳ {tt("Zwilling")}</button>)}
           <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
           {!nurLesen&&<button className="k2-mini" data-anker="kasten.duplizieren" data-id={bi} title={tt("Duplizieren")} onClick={()=>{dupB(bi).catch(e=>console.warn("[plan] duplizieren",e));}}>{I.copy}</button>}
           {/* S77 — pendant la cascade (~50 magasins), le Kasten est encore là :
@@ -10058,6 +10088,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             {!nurLesen&&<button type="button" className="k2-tag-dup" data-anker="kasten.tag-duplizieren"
               title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
               onClick={()=>dupOeffnen(bi,d)}>⧉ {tt("Tag duplizieren")}</button>}
+            {/* 16.10.2026, Wilfrid : le Zwilling d UN jour, en toutes lettres,
+                sur le jour lui-meme. */}
+            {!nurLesen&&<button type="button" className="k2-tag-dup k2-zwilling" data-anker="kasten.tag-zwilling"
+              title={tt("Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+              aria-label={tt("Zwilling")+" · "+tt(DAYS[d])}
+              onClick={()=>zwillingAuftrag(bi,d)}>⟳ {tt("Zwilling")}</button>}
             {/* 14.10.2026 : porter les changements de CE jour sur d'autres jours de la
                 Baustelle, poste par poste. Le chiffre dit combien de changements
                 tout frais attendent d'être portés. */}
@@ -11934,22 +11970,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </>),
     plan:(<>
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
-      onZwilling={nurLesen?null:(bi,d,aktion)=>{
-        // « fertig » : la bulle se ferme et le diff decide qui est prevenu.
-        if(aktion==="fertig"){zwillingFertig();return;}
-        if(zwillingBlase&&week&&zwillingBlase.tag===week.tag){
-          toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}
-        // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
-        const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
-        // La bulle s'arme sur le perimetre du brouillon : la LIGNE de la
-        // Baustelle (Spuren comprises), ou la seule case du jour clique.
-        const linie=zeilenBilden(week).find(L2=>L2.kaesten.some(k=>k.bi===bi));
-        const kaesten=d!=null?[bi]:(linie?linie.kaesten.map(k=>k.bi):[bi]);
-        setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0});
-        const tor=zwillingRef.current;
-        if(tor)tor({bi,d:d==null?null:d,baustelle:name});
-        try{const z=document.querySelector('[data-anker="planung.panel"]');if(z)z.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){console.warn("[plan] zwilling",e);}
-      }}
+      onZwilling={nurLesen?null:zwillingAuftrag}
       zwillingLage={zwillingBlase&&week&&zwillingBlase.tag===week.tag?zwillingBlase:null}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
       onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}

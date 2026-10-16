@@ -32,9 +32,14 @@ describe("le Zwilling du Kasten (ordre de Wilfrid, 16.10.2026)", () => {
   it("③ l'hôte relie le clic à la porte que le panneau enregistre", () => {
     expect(APP).toMatch(/const zwillingRef=useRef\(null\)/);
     expect(APP).toMatch(/onZwillingBereit=\{\(tor\)=>\{zwillingRef\.current=tor;\}\}/);
-    const i = APP.indexOf("onZwilling={nurLesen?null:(bi,d,aktion)=>");
-    expect(i, "le fil de la grille a disparu").toBeGreaterThan(0);
+    expect(APP, "la grille recoit LA porte de l'hote").toContain("onZwilling={nurLesen?null:zwillingAuftrag}");
+    const i = APP.indexOf("const zwillingAuftrag=(bi,d,aktion)=>");
+    expect(i, "la porte unique du Zwilling a disparu").toBeGreaterThan(0);
     expect(APP.slice(i, i + 1400)).toMatch(/zwillingRef\.current/);
+    // 16.10 : « je ne vois pas mon bouton » — le Kasten ouvert porte le mot,
+    // sur son en-tete et sur chaque jour, par la MEME porte.
+    expect(APP).toContain('data-anker="kasten.zwilling"');
+    expect(APP).toContain('data-anker="kasten.tag-zwilling"');
   });
 
   it("④ le panneau joue le MÊME brouillon sur le périmètre demandé : le jour seul, ou la ligne entière", () => {

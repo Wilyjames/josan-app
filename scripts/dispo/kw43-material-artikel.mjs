@@ -31,7 +31,9 @@ import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 
 const APP_STATE = "public.app_state";
-const KEY = "plan:week:19.10-25.10.26";
+//  16.10.2026 : « planifie bien egalement le KW42 » — la semaine devient un
+//  parametre (--woche=12.10-18.10.26), la KW43 reste le defaut historique.
+const KEY = "plan:week:" + ((process.argv.slice(2).find((x) => x.startsWith("--woche=")) || "").slice(8) || "19.10-25.10.26");
 const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
 const jsonOderNull = (v) => { if (v == null) return null; if (typeof v === "object") return v; try { return JSON.parse(v); } catch { return null; } };
 const hatFlag = (nom) => process.argv.slice(2).includes(`--${nom}`);
@@ -60,8 +62,13 @@ function artikelVon(name) {
   //  les règles restent ici pour les prochains classeurs.
   if (n === "fa") return { id: "std-fa-normal", name: "FA Normal" };
   if (n === "atws") return { id: "std-atws-zollner", name: "ATWS Zollner" };
+  //  16.10.2026, KW42 : le classeur ecrit parfois le nom d inventaire entier —
+  //  il recoit alors son artikelId, rien d autre ne change.
+  if (n === "atws zollner") return { id: "std-atws-zollner", name: "ATWS Zollner" };
   if (n === "atws se") return { id: "std-atws-se", name: "ATWS SE" };
-  let m = /^sh2 scheiben?(?: (mit .+))?$/.exec(n);
+  //  « Sh2 Sheiben » (c manquant) est la faute du classeur de la KW42 : la
+  //  regle de Wilfrid est que l orthographe corresponde a l inventaire.
+  let m = /^sh2 sc?heiben?(?: (mit .+))?$/.exec(n);
   if (m) return { id: "std-sh2-scheibe", name: "SH2 Scheibe" + (m[1] ? ` (${zusatzForm(m[1])})` : "") };
   m = /^el6 tafel(?: (mit .+))?$/.exec(n);
   if (m) return { id: "std-el6-signal", name: "EL6 Signal" + (m[1] ? ` (${zusatzForm(m[1])})` : "") };

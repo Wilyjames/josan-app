@@ -18999,6 +18999,10 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .k2-werkzeug-t em{font-style:normal;letter-spacing:0;text-transform:none;font-size:var(--t-klein);color:var(--tinte)}
 .k2-werkzeug-knoepfe{display:inline-flex;gap:6px;flex-wrap:wrap}
 .k2-werkzeug .btn-ghost{font-size:var(--t-klein);padding:0 var(--sp-3);border-radius:var(--r-s);box-shadow:none}
+/* 16.10.2026, Wilfrid : le Zwilling se VOIT — liseré et mot à l'accent de la
+   maison, sur l'en-tête du Kasten et sur chaque jour. */
+.k2-zwilling{border-color:${C.prim};color:${C.primDeep};font-weight:700}
+.k2-zwilling:hover{background:${C.primPale}}
 .k2-tag-dup{margin-left:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
  color:var(--tinte);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);padding:0 var(--sp-3);cursor:pointer;white-space:nowrap}
 .k2-tag-dup:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
