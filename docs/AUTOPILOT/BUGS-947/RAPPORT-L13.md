@@ -74,6 +74,35 @@ ont été relancées sur `origin/bugs947/base` avant de commencer, et elles
    *Le lot qui tient `src/lib/**` devrait les remplacer par un export unique,
    et garder ce nom-là : voir le point 4 ci-dessous.*
 
+   > **FAIT — la fenêtre de bureau a tranché que ce serait L13, avec un
+   > *critère* de nom et pas un nom imposé : « le nom dit ce que la valeur
+   > EST, et il ne collisionne pas ».** Les deux contraintes étaient déjà
+   > mesurées, et elles donnent `zahlAusDe` : la fonction **lit** une
+   > écriture allemande vers un nombre (elle ne formate pas), et `zahlDe`
+   > est **déjà pris** par un const privé de
+   > `kraftstoff/verbrauchSchaetzung.js` qui fait l'**inverse** — piège n°3,
+   > et deux fonctions de sens opposé sous un même nom ne font crier aucun
+   > banc. **Une seule définition dans tout le dépôt** (`src/lib/format.js`),
+   > **six importeurs** qui vont la chercher à sa source (les 3 modules et
+   > les 3 écrans), **zéro copie survivante**, comportement inchangé au
+   > centime. L'histoire et le pourquoi du nom déménagent avec elle, et
+   > chaque module garde un pointeur qui dit où la lecture est partie.
+   > · banc `l13/UNIFICATION-zahlAusDe.test.js`, 11 cas.
+   >
+   > **Et cette correction a fait tomber un de mes propres bancs — ma loi
+   > appliquée à moi.** Le cas ③ de `S184-6-marque-du-suivi.test.js` lisait
+   > l'échappement de l'euro **dans les trois copies** ; les copies ayant
+   > disparu, il rougissait **sur une correction qui avait réussi**. C'est
+   > exactement la loi de L10. Il mesure maintenant la même exigence là où
+   > elle vit, **plus** l'absence de toute copie survivante : le constat est
+   > plus fort qu'avant, pas plus faible.
+   >
+   > *Réserve que je signale plutôt que de la taire : `src/lib/format.js`
+   > n'est pas mon périmètre d'origine — cette pose m'a été assignée par la
+   > fenêtre via la coordination. Si le lot qui tient `src/lib/**` a touché
+   > le même fichier, le conflit est à la fusion, et la version à garder est
+   > celle qui ne laisse qu'une définition.*
+
 2. **`src/modules/dokumentation/repository.js` L760-761 — un argument qui
    tombe.** Second appelant de production d'`abgeleiteteKosten`. Il charge
    `state:unterkunft_zuordnungen` et `state:unterkunft_vertraege`, mais **pas

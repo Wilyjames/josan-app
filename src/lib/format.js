@@ -277,3 +277,61 @@ export function fmtCountdown(ms){const vorbei=ms<0,ab=Math.abs(ms);
   // Le turc n'a pas de préposition (i:"") : son marqueur du passé se place APRÈS.
   if(vorbei)return w.i?`${w.s} ${kern}`:`${kern} ${w.s}`;
   return w.i?`${w.i} ${kern}`:kern;}
+
+// ============================================================
+//  BUGS-947 · L13 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+//  PAS AVEC `+x`. ET IL SE LIT D'UN SEUL ENDROIT.
+//
+//  Le clavier de la maison écrit « 1.150,50 ». `+"1.150,50"` vaut NaN, et
+//  `NaN || 0` vaut 0 : les deux écritures du même loyer — avec et sans
+//  séparateur de milliers — entraient toutes les deux comme ZÉRO, et ce
+//  zéro était enregistré comme une MESURE.
+//
+//  LA RÈGLE, et c'est elle qui compte : une absence et un zéro ne disent
+//  pas la même chose. Ce qui n'est pas un nombre rend `null`, jamais 0 —
+//  à l'appelant de refuser d'écrire.
+//
+//  POURQUOI ELLE EST ICI, ET PLUS DANS TROIS MODULES. Trois lots de la
+//  campagne en ont eu besoin le même jour (S189-4 / S190-2 pour la
+//  Statistik, S196-* pour l'Unterkunft, les mengen des Nachträge pour les
+//  Projekte) et chacun a écrit sa copie, parce qu'aucun n'avait le droit de
+//  toucher `src/lib/**`. Trois copies d'une règle d'ARGENT est exactement
+//  la forme qui dérive : il a suffi d'une irrégularité d'écriture — l'euro
+//  en glyphe littéral dans l'une, en échappement dans les autres — pour
+//  qu'on le remarque. Une seule lecture, 57 points d'appel, n°319.
+//
+//  LE NOM dit ce que la valeur EST : « la Zahl AUS un texte allemand ».
+//  Il ne se choisit pas tout seul : `zahlDe` était le premier jet, or
+//  `src/modules/kraftstoff/verbrauchSchaetzung.js` porte déjà un `zahlDe`
+//  privé qui fait l'INVERSE (un nombre vers « 12,3 »). Deux fonctions de
+//  sens opposé sous le même nom sont un piège MUET — celui qui importe la
+//  mauvaise obtient une valeur du mauvais type sans qu'aucun banc ne crie.
+//  On cherche donc le nom dans tout le dépôt avant d'exporter. (Même
+//  raison, même jour : le `monateZwischen` de `src/lib/lnw.js` — des Date
+//  vers « MM/AAAA » — a gardé son nom, et celui de la Statistik s'appelle
+//  `monatsSpanne`.)
+// ============================================================
+/** « 1.150,50 » · « 1150,50 » · « 1 150,50 » · « 1.150 » · « 1150.50 » → nombre.
+ *  Tout le reste (vide, texte, deux virgules, « 1.15 ») → `null`, jamais 0.
+ *
+ *  L'ordre des gestes n'est pas indifférent :
+ *   ① un nombre reste lui-même, mais un NaN ou un Infinity rend `null` ;
+ *   ② l'espace, l'espace INSÉCABLE et le signe euro tombent — le champ est
+ *      souvent recopié depuis un écran qui les affiche — et les trois tirets
+ *      unicode (−, –, —) deviennent le moins ASCII ;
+ *   ③ LA VIRGULE DÉCIDE : s'il y en a une, les points sont des milliers ;
+ *   ④ sinon, des points en groupes de trois sont des milliers (« 1.150 »),
+ *      et un point isolé reste une décimale anglaise (« 1150.50 ») ;
+ *   ⑤ ce qui ne ressemble toujours pas à un nombre rend `null`. */
+export function zahlAusDe(roh) {
+  if (roh == null) return null;
+  if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
+  let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  if (!/^-?\d*\.?\d+$/.test(t)) return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}

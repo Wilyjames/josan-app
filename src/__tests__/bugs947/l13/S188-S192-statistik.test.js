@@ -16,7 +16,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
-import { zahlAusDe, nennerWert, vergleichsReferenz, projektZeitraeume,
+import { zahlAusDe } from "../../../lib/format.js";
+import { nennerWert, vergleichsReferenz, projektZeitraeume,
   abschlussBild } from "../../../modules/statistik/wirtschaft.js";
 import { kostenAusFuhrpark, monatsSpanne } from "../../../modules/statistik/hooks.js";
 import { kostenAusMaterial } from "../../../modules/statistik/sammler.js";

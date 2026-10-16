@@ -13,7 +13,8 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
-import { zahlAusDe, nachtragKandidaten, PROJEKTE_KEY,
+import { zahlAusDe } from "../../../lib/format.js";
+import { nachtragKandidaten, PROJEKTE_KEY,
   NACHTRAG_KEY } from "../../../modules/projekte/logic.js";
 import { nachtragUebersicht } from "../../../modules/projekte/nachtrag.js";
 import { projekteRepository } from "../../../modules/projekte/repository.js";

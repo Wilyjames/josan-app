@@ -69,10 +69,10 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // agenten-datumfeld) — l'ouvrier lirait « tt.mm.jjjj » ; DatumFeld garde la
 // même `value` ISO et le même `onChange(e)`.
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { euro, clean } from "../../../lib/format.js";
-// BUGS-947 · S196-3 : l'analyseur de nombres allemands du module. Un prix
-// tapé « 1.200,50 » doit valoir 1200,50 €, ici comme partout ailleurs.
-import { zahlAusDe } from "../logic.js";
+// BUGS-947 · S196-3, puis L13 : l'analyseur de nombres allemands. Un prix
+// tapé « 1.200,50 » doit valoir 1200,50 €, ici comme partout ailleurs — et
+// « partout » est devenu un seul endroit, `lib/format.js`.
+import { euro, clean, zahlAusDe } from "../../../lib/format.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,

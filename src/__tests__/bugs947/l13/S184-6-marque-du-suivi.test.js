@@ -171,17 +171,31 @@ describe("Aucun identifiant a accent ou umlaut dans mon lot", () => {
     }
   });
 
-  it("et mes trois analyseurs ecrivent l euro en ECHAPPEMENT, comme ses voisins", () => {
+  it("et l euro s ecrit en ECHAPPEMENT a la source — qui n est plus ici", () => {
     // Un signe euro litteral dans une classe de caracteres n est PAS un
     // identifiant : la reponse a L08 reste non. Mais beaucoup de bancs d ici
     // lisent le TEXTE des sources, et un glyphe litteral pose a cote de deux
-    // echappements (l espace insecable et le moins unicode, ecrits eux en
-    // u00a0 et u2212) est une irregularite qui finit par couter : les
-    // trois copies ecrivent le meme echappement.
+    // echappements (l espace insecable et le moins unicode) est une
+    // irregularite qui finit par couter.
+    //
+    //  CE CAS A CHANGE DE CIBLE, ET C EST MA PROPRE LOI QUI ME L A IMPOSE.
+    //  Il lisait les TROIS copies de l analyseur dans mes trois modules.
+    //  La fenetre a depuis fait unifier la lecture dans `lib/format.js`
+    //  (n°319) : les trois copies n existent plus, et un cas qui les lit
+    //  encore rougit sur une correction qui a REUSSI. C est exactement la
+    //  loi de L10 — une correction qui deplace une source fait tomber les
+    //  decors qui lisaient l ancien endroit — appliquee a moi.
+    //  Il mesure donc la meme exigence a l endroit ou elle vit maintenant,
+    //  ET l absence de toute copie survivante : le constat est plus fort
+    //  qu avant, pas plus faible.
+    const FORMAT = lis("../../../lib/format.js");
+    expect(FORMAT).toMatch(/replace\(\/\[\\s\\u00a0\\u20ac\]\/g, ""\)/);
+    expect(FORMAT).not.toMatch(/\\s\\u00a0€/);
     for (const rel of MIENS.slice(0, 3)) {
       const src = lis(rel);
-      expect(src, rel).toMatch(/replace\(\/\[\\s\\u00a0\\u20ac\]\/g, ""\)/);
-      expect(src, rel).not.toMatch(/\\s\\u00a0€/);
+      expect(src, `${rel} ne garde aucune copie`).not.toMatch(/function zahlAusDe/);
+      expect(src, `${rel} prend la lecture a sa source`)
+        .toMatch(/import \{[^}]*\bzahlAusDe\b[^}]*\} from "\.\.\/\.\.\/lib\/format\.js";/);
     }
   });
 });
