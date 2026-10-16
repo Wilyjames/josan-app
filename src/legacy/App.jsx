@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum, inWoche } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { istHM } from "../lib/bugs947/zeit.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheFuerDatum, inWoche } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
@@ -1709,7 +1709,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           // 09.10.2026 : lue SANS déplacer la base W2 ; elle ne devient la base
           // que si l'écran l'applique (sinon la saisie suivante défaisait le
           // serveur, KW 42 du 09.10).
-          const w=await planungRepository.readWeek(tag,{basis:false});
+          const w=await planungRepository.readWeek(tag,{basis:false}).catch(e=>{console.warn("[plan] readWeek",tag,e);return undefined;});
           // Périmée : on ne l'applique pas — mais le reste du cycle continue,
           // les autres clés n'ont rien à voir avec cette semaine-là.
           if(!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){
@@ -16372,7 +16372,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   // de « rien mesuré » ; la barre lit les mêmes cinq champs qu'avant.
   const tot=einheit.tot;
   const abM=lohnAb[mk]||{};
-  const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;
+  const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
     // AUDIT 06.08 (JOSAN-P1-047) — la case « abgerechnet » EST la libération du
     // salaire, par Mitarbeiter et par mois. Le §10 exige : « Son salaire ne
     // doit pas non plus pouvoir être libéré ou payé tant que la Verwaltung n'a
@@ -16777,7 +16777,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           <div key={i} className="drow"><span className="mono">{tt(DAYS_S[r.b.tag])} {dateLabel(r.dd)}</span>
             <span className="b w150">{r.b.name}</span><span className="grow fns">{r.b.kunde}</span>
             <span className="fns">{r.w.tag}</span>
-            <button className="linkbtn" onClick={()=>updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";})}>{tt("LO setzen ✓")}</button></div>))
+            <button className="linkbtn" disabled={!!(lohnAb[mk]||{}).zu} onClick={()=>{if((lohnAb[mk]||{}).zu)return;updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";});}}>{tt("LO setzen ✓")}</button></div>))
           :<div className="okrow">{I.check}<span>{tt("Alle Tage des Monats sind LO-freigegeben.")}</span></div>;})()}
     </Sec>
     <div className="hint">{tt("Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.")}</div></>}
@@ -17736,7 +17736,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const kontoPasst=(p)=>maPasst({email:p.email,name:droleListe(p).map(d=>tt(DROLE_LABEL[d]||d)).join(" ")},kontoSuche);
   const roleKontenGefiltert=roleKonten.filter(kontoPasst);
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
-  const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
+  const inviteRole=async()=>{if(!String(nrEmail||"").trim())return toast&&toast("E-Mail eingeben","warn");
     const ziel=nrEmail.trim();
     setBusyK("role");try{const result=await callAdmin({action:"invite",email:ziel,role:"disposition",drole:nrRole,redirectTo:location.origin});
       // n°169 — ACCORDER un accès est l'acte le plus lourd de toute l'app :
@@ -17804,7 +17804,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(!await frage({titel:tt("Passwort zurücksetzen?"),text:acc.email||"",
       details:tt("Das bisherige Passwort gilt sofort nicht mehr. Die Person muss das neue Passwort erhalten."),
       gefahr:true,okLabel:tt("Ja, zurücksetzen")}))return;
-    const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
+    const temp=tempPasswort();
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
@@ -18130,7 +18130,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     const upd=(dispoMsgs||[]).map(m=>{const rcpt=[...(m.to||[]),...(m.cc||[])].map(emLow);
       return(emLow(m.from)!==me&&rcpt.includes(me)&&!(m.readBy||[]).map(emLow).includes(me))?{...m,readBy:[...(m.readBy||[]),me]}:m;});
     if(upd.some((m,i)=>m!==(dispoMsgs||[])[i]))setDispoMsgs(upd);
-   },[view]);
+   },[view,dispoMsgs]);
 
   const ChipPerson=(p,list,setter)=>{const e=emLow(p.email);const dis=setter===setCc&&toPeople.includes(e);
     // S38 (11.09.2026) — la pastille éteinte disait seulement « non ». Elle
@@ -18294,12 +18294,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   };
   const dokRegelWechseln=async(r)=>{
     if(dokumentRegel(sd)===r)return;
-    let satz=null;
+    let satz;
     try{
       const S=await verwaltungRepository.uebersicht();
       satz=vorschauSatz(regimeVorschau({mitarbeiter:sd.mitarbeiter||[],maDokumente:S.maDokumente,
         dokumentTypen:S.dokumentTypen,maFunktionen:S.maFunktionen,einstellungen:sd,regime:r}));
-    }catch(e){console.warn("[sperrregel] Vorschau nicht gemessen",e);}
+    }catch(e){console.warn("[sperrregel] Vorschau nicht gemessen",e);satz={anzahl:null,text:"nicht gemessen",grund:e&&e.message};}
     const zeile=vorschauZeile(satz);
     if(!await frage({titel:tt("Sperrregel für die Planung ändern?"),gefahr:r==="auch_fehlend",
       text:tt(dokumentRegelLabel(r)),
@@ -18823,7 +18823,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     if(!await frage({titel:tt("Passwort zurücksetzen?"),text:acc.email||"",
       details:tt("Das bisherige Passwort gilt sofort nicht mehr. Die Person muss das neue Passwort erhalten."),
       gefahr:true,okLabel:tt("Ja, zurücksetzen")}))return;
-    const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
+    const temp=tempPasswort();
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
@@ -19709,20 +19709,20 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));
       toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
     }catch(err){toast(err.message,"err");}};
-  const bd=(()=>{const g=me?.geburtstag;if(!g)return null;
-    const b=new Date(g);if(isNaN(b))return null;const t=new Date();
-    return(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth())?{age:t.getFullYear()-b.getFullYear()}:null;})();
+  const bd=geburtstagHeute(me?.geburtstag);
+  const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
+  const bdNeu=!!bdId&&!(msgs||[]).some(m=>m.id===bdId);
   // n°303 : le seul fait d'OUVRIR la vue empruntée un jour d'anniversaire
   // déposait un message dans sa boîte. Même famille que le n°302 : une visite
   // n'est pas un geste. Le vœu n'est pas perdu — il naîtra quand LUI ouvrira
   // son app (la garde `msgs.some(idb)` le rend idempotent).
-  useEffect(()=>{if(!bd||!me||nurLesen)return;
-    const idb="bday-"+me.id+"-"+new Date().getFullYear();
-    if(msgs.some(m=>m.id===idb))return;
-    setMsgs([...msgs,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
+  useEffect(()=>{if(!bdNeu||!me||nurLesen)return;
+    const idb=bdId;
+    if(!idb)return;
+    setMsgs(p=>{const a=p||[];if(a.some(m=>m.id===idb))return a;return[...a,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
       text:"🎂 "+tt("Herzlichen Glückwunsch zum Geburtstag! Das ganze Josan-Team wünscht dir alles Gute, Gesundheit und einen wunderbaren Tag.")+" 🎉",
-      ts:new Date().toISOString(),rd:false,rm:false}]);
-  },[!!bd]);
+      ts:new Date().toISOString(),rd:false,rm:false}];});
+  },[bdNeu,bdId,me?.id,nurLesen]);
   return(<div className="maapp">
     {/* CLAUSE 395 — ET LE MITARBEITER D'ABORD. Le garde posé dans le pied du
         tiroir ne couvre que les profils de bureau : cet écran-ci n'a pas ce
