@@ -32,9 +32,9 @@ describe("le Zwilling du Kasten (ordre de Wilfrid, 16.10.2026)", () => {
   it("③ l'hôte relie le clic à la porte que le panneau enregistre", () => {
     expect(APP).toMatch(/const zwillingRef=useRef\(null\)/);
     expect(APP).toMatch(/onZwillingBereit=\{\(tor\)=>\{zwillingRef\.current=tor;\}\}/);
-    const i = APP.indexOf("onZwilling={nurLesen?null:(bi,d)=>");
+    const i = APP.indexOf("onZwilling={nurLesen?null:(bi,d,aktion)=>");
     expect(i, "le fil de la grille a disparu").toBeGreaterThan(0);
-    expect(APP.slice(i, i + 600)).toMatch(/zwillingRef\.current/);
+    expect(APP.slice(i, i + 1400)).toMatch(/zwillingRef\.current/);
   });
 
   it("④ le panneau joue le MÊME brouillon sur le périmètre demandé : le jour seul, ou la ligne entière", () => {
@@ -43,6 +43,31 @@ describe("le Zwilling du Kasten (ordre de Wilfrid, 16.10.2026)", () => {
     const corps = PANEL.slice(i, i + 500);
     expect(corps).toMatch(/art: "schicht", tage: \[o\.d\], kaesten: \[o\.bi\]/);
     expect(corps).toMatch(/art: "baustelle", kaesten: linieVon\(o\.bi\)/);
+  });
+
+  it("⑥ LA BULLE : pendant le Zwilling, un avis né pour une case de la bulle ne part pas", () => {
+    const i = APP.indexOf("const bl=zwillingBlase;const z=n&&n.ziel;");
+    expect(i, "la porte des avis a perdu sa bulle").toBeGreaterThan(0);
+    const corps = APP.slice(i, i + 400);
+    expect(corps).toMatch(/bl\.kaesten\.includes\(z\.block\)/);
+    expect(corps).toMatch(/return Promise\.resolve\(false\)/);
+  });
+
+  it("⑦ « Zwilling fertig » : le DIFF décide — seuls ceux dont une case a changé sont prévenus", () => {
+    const i = APP.indexOf("const zwillingFertig=()=>");
+    expect(i, "la clôture de la bulle a disparu").toBeGreaterThan(0);
+    const corps = APP.slice(i, i + 1600);
+    expect(corps, "le diff compare la photo d'armement à l'état présent").toMatch(/JSON\.stringify\(av\)===JSON\.stringify\(ap\)/);
+    expect(corps, "l'avis part par personne CHANGÉE, jamais à tous").toMatch(/betroffen\.forEach/);
+    expect(corps).toMatch(/schichtAenderungNotif/);
+    expect(corps, "rien de changé : personne n'est prévenu").toMatch(/nichts geändert, niemand benachrichtigt/);
+  });
+
+  it("⑧ la bande dit la bulle et offre sa clôture", () => {
+    expect(APP).toContain('data-anker="wochenplan.zwilling-aktiv"');
+    const i = APP.indexOf('data-anker="wochenplan.zwilling-fertig"');
+    expect(i).toBeGreaterThan(0);
+    expect(APP.slice(i, i + 300)).toMatch(/onZwilling\(L\.kopf\.bi,null,"fertig"\)/);
   });
 
   it("⑤ rien ne s'écrit sans le oui : la porte ne fait que proposer (vorschlagen), jamais poser", () => {

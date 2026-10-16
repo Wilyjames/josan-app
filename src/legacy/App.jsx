@@ -6503,7 +6503,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6852,9 +6852,18 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 Le Zwilling ouvre le brouillon du Planungsassistent sur CETTE
                 ligne seule : les autres chantiers ne sont pas touches, et rien
                 ne s ecrit sans le oui, ligne par ligne. */}
-            {onZwilling&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.zwilling"
-              title={tt("Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen")}
-              onClick={e=>{e.stopPropagation();onZwilling(L.kopf.bi,null);}}>⟳ {tt("Zwilling")}</button>}
+            {onZwilling&&(zwillingLage&&zwillingLage.kaesten.includes(L.kopf.bi)
+              ?<>
+                <span className="wm-band-tag wm-zl-rund" data-anker="wochenplan.zwilling-aktiv"
+                  title={tt("Zwilling aktiv — keine Benachrichtigungen, bis du fertig stellst")}>
+                  ⟳ {tt("Zwilling aktiv")}{zwillingLage.zahl?` · ${zwillingLage.zahl} ${tt("stumm")}`:""}</span>
+                <button type="button" className="wm-zl-plus" data-anker="wochenplan.zwilling-fertig"
+                  title={tt("Zwilling fertig: nur wer sich geändert hat, bekommt eine Nachricht")}
+                  onClick={e=>{e.stopPropagation();onZwilling(L.kopf.bi,null,"fertig");}}>✓ {tt("Zwilling fertig")}</button>
+              </>
+              :<button type="button" className="wm-zl-plus" data-anker="wochenplan.zwilling"
+                title={tt("Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+                onClick={e=>{e.stopPropagation();onZwilling(L.kopf.bi,null);}}>⟳ {tt("Zwilling")}</button>)}
             {/* Wortlaut 435 : « on doit egalement pouvoir löschen un baustelle
                 ..on doit pouvoir löschen une ligne ». Les deux portees, sur
                 la ligne meme : cette semaine seule, ou la Baustelle partout. */}
@@ -7105,6 +7114,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const matNotifiziert=useRef(new Set());
   const zuweisNotifiziert=useRef(new Set()); // dédup notif « MA planifié » (weekTag:bi:d:maId)
   const aendNotifiziert=useRef(new Set());   // dédup notif « Schicht geändert » (weekTag:bi:d)
+  // ============================================================
+  //  16.10.2026 · ORDRE DE WILFRID — LA BULLE DU ZWILLING. « ce n'est que
+  //  les mitarbeiter de ce baustellenkasten precis qui entrent dans une
+  //  simulation et quoi qu'on fasse dans ce baustelle PERSONNE ne recoit la
+  //  notification... la notification ou le neubestaetigung se fait
+  //  uniquement sur ce qui a change ; ceux qui avaient deja bestaetigt et
+  //  dont la simulation n'a rien change ne doivent rien recevoir ».
+  //  Pendant la bulle, `melde` retient tout avis ne pour une case de la
+  //  bulle ; a « Zwilling fertig », le diff contre la photo d'armement dit
+  //  QUI a change, et seuls ceux-la recoivent « Schicht geandert — neu
+  //  bestaetigen ». La Bestaetigung, elle, est deja au diff par la marque de
+  //  divergence : une case inchangee garde son vert (regle de la maison,
+  //  « une correction administrative sans impact n'annule pas la
+  //  confirmation »).
+  // ============================================================
+  const[zwillingBlase,setZwillingBlase]=useState(null); // {tag,kaesten:[bi],d|null,seit,zahl}
   const entferntNotifiziert=useRef(new Set()); // dédup notif « aus Schicht entfernt » (weekTag:bi:d:pi:maId)
   // ============================================================
   //  05.09.2026 · S77 — LE KASTEN QUE LA CASCADE N'AVAIT PAS ENCORE EMPORTÉ.
@@ -8868,11 +8893,47 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  appelants l'utilisent comme un ordre et ignorent la valeur : rien ne
   //  change pour eux.
   // ============================================================
-  const melde=(n)=>notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);
+  const melde=(n)=>{
+    //  16.10.2026 — LA BULLE DU ZWILLING : un avis ne pour une case de la
+    //  bulle ne part pas ; il se compte (le bandeau le dit), et « Zwilling
+    //  fertig » n'ecrira qu'aux personnes dont une case a change. Les avis
+    //  des autres chantiers passent, intacts.
+    const bl=zwillingBlase;const z=n&&n.ziel;
+    if(bl&&z&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){
+      setZwillingBlase(s=>s?{...s,zahl:(s.zahl||0)+1}:s);
+      return Promise.resolve(false);}
+    return notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);
     logEreignis({domaene:"plan",aktion:"notification_nicht_zugestellt",ref:(n&&n.id)||null,
       vorher:(n&&n.titel)||null,nachher:null,
       details:{typ:(n&&n.typ)||null,an:(n&&n.an)||null,fehler:String((e&&e.message)||e)}}).catch(()=>{});
     return false;});
+  };
+  //  La photo d'une bulle : ce que chaque case du perimetre porte (l'effectif,
+  //  l'heure, la fonction). Le diff de deux photos nomme QUI a change.
+  const zwillingFoto=(kaesten,d)=>{const foto={};(kaesten||[]).forEach(bi=>{const b=week&&week.blocks[bi];if(!b)return;
+    (b.pers||[]).forEach((p,pi)=>{for(let t2=0;t2<7;t2++){if(d!=null&&t2!==d)continue;
+      const pd=(p.perDay||[])[t2]||{};const eff=effektivePerson(pd,data.stammdaten);const D=(b.days||[])[t2]||{};
+      if(!eff.name&&!clean(D.uhrzeit))continue;
+      foto[bi+"|"+pi+"|"+t2]={name:clean(eff.name)||"",maId:eff.maId||null,uhrzeit:clean(D.uhrzeit)||"",funktion:clean(pd.funktion)||""};}});});
+    return foto;};
+  //  « Zwilling fertig » : le diff decide, et lui seul. Ceux qui avaient deja
+  //  bestaetigt et que la simulation n'a pas touches ne recoivent RIEN.
+  const zwillingFertig=()=>{const bl=zwillingBlase;setZwillingBlase(null);
+    if(!bl||!week||week.tag!==bl.tag)return;
+    const jetzt=zwillingFoto(bl.kaesten,bl.d);
+    const alle=new Set([...Object.keys(bl.seit||{}),...Object.keys(jetzt)]);
+    const betroffen=new Map();
+    alle.forEach(k=>{const av=(bl.seit||{})[k]||null,ap=jetzt[k]||null;
+      if(JSON.stringify(av)===JSON.stringify(ap))return;
+      const teile=k.split("|");const bi=Number(teile[0]);const t2=Number(teile[2]);
+      const bst=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||"—";
+      [av,ap].forEach(x=>{if(x&&x.maId&&!betroffen.has(x.maId))betroffen.set(x.maId,{baustelle:bst,block:bi,tag:t2});});});
+    betroffen.forEach((ctx,id)=>{notificationsRepository.sende(
+      schichtAenderungNotif(id,ctx.baustelle,{wi,weekTag:week.tag,block:ctx.block,tag:ctx.tag}))
+      .catch(e=>console.warn("[plan] zwilling fertig",e));});
+    toast(betroffen.size
+      ?tt("Zwilling fertig")+" — "+betroffen.size+" "+tt("Person(en) benachrichtigt — nur was sich geändert hat")
+      :tt("Zwilling fertig")+" — "+tt("nichts geändert, niemand benachrichtigt"));};
   // A1 : bascule storniert/Ausfall → « Baustelle storniert » au SEUL Mitarbeiter
   // planifié (non abgelehnt) de ce Schicht (block+jour). Jamais de diffusion.
   const meldeStorno=(bi,d,status,grund)=>{
@@ -11865,13 +11926,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </>),
     plan:(<>
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
-      onZwilling={nurLesen?null:(bi,d)=>{
+      onZwilling={nurLesen?null:(bi,d,aktion)=>{
+        // « fertig » : la bulle se ferme et le diff decide qui est prevenu.
+        if(aktion==="fertig"){zwillingFertig();return;}
+        if(zwillingBlase&&week&&zwillingBlase.tag===week.tag){
+          toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}
         // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
         const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
+        // La bulle s'arme sur le perimetre du brouillon : la LIGNE de la
+        // Baustelle (Spuren comprises), ou la seule case du jour clique.
+        const linie=zeilenBilden(week).find(L2=>L2.kaesten.some(k=>k.bi===bi));
+        const kaesten=d!=null?[bi]:(linie?linie.kaesten.map(k=>k.bi):[bi]);
+        setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0});
         const tor=zwillingRef.current;
         if(tor)tor({bi,d:d==null?null:d,baustelle:name});
         try{const z=document.querySelector('[data-anker="planung.panel"]');if(z)z.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){console.warn("[plan] zwilling",e);}
       }}
+      zwillingLage={zwillingBlase&&week&&zwillingBlase.tag===week.tag?zwillingBlase:null}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
       onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}
       vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun}/>
