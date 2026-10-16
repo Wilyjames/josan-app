@@ -150,10 +150,40 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 //  pas vert — un inconnu peint en vert est la pire des quinze formes du faux
 //  vert.
 // ============================================================
-const DIM_FARBE = {
+//  16.10.2026 · lot L05 — LA PASTILLE DE « heruntergeladen », ET POURQUOI ELLE
+//  N'A PAS DE COULEUR A ELLE.
+//
+//  L05 fait de `heruntergeladen` une situation a part entiere de la dimension
+//  CIRCULATION (`DIMENSION_LAGEN.umlauf`, vertrauen.js) : jusqu'ici, un PDF
+//  descendu sur un appareil etait rendu comme `app_gesendet`, avec
+//  `weg: HERUNTERLADEN` dans ses details (vertrauen.js l.973-974).
+//
+//  SANS ENTREE ICI, LA PASTILLE NE SERAIT PAS « SANS COULEUR » : elle serait
+//  SLATE, par le repli ci-dessous — et slate, dans cet ecran, VEUT DIRE
+//  quelque chose (le bloc au-dessus : « slate pour ce qui n'a pas ete
+//  mesure »). Un telechargement EST mesure, avec sa date et son auteur : le
+//  peindre en slate serait une affirmation fausse, pas une absence.
+//
+//  ELLE RECOIT DONC `blue`, LA COULEUR DE SES TROIS VOISINES, et pas une
+//  teinte neuve. La couleur de cette pastille ne dit pas QUEL pas a eu lieu —
+//  la phrase de `DIMENSION_SATZ` le dit deja — elle dit la CLASSE : amber,
+//  quelque chose est du ; green, c'est fait ; red, c'est refuse ; slate, on ne
+//  sait pas ; blue, un pas de distribution est OBSERVE. `app_gesendet`,
+//  `app_geoeffnet` et `teilen_angefragt` partagent blue pour cette raison, et
+//  un telechargement est de cette famille — la maison le disait deja en le
+//  rendant comme `app_gesendet`. Lui donner une cinquieme teinte ferait croire
+//  a une classe de plus ; l'amber, lui, rendrait un telechargement PLUS
+//  alarmant qu'un envoi non ouvert, ce qui est a l'envers.
+//
+//  Le banc `src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js`
+//  tient l'invariant : AUCUNE situation de `DIMENSION_LAGEN` ne tombe dans le
+//  repli. Il rougira a la prochaine situation ajoutee sans sa couleur.
+// eslint-disable-next-line react-refresh/only-export-components -- meme idiome que `betragAus` dans BaustellenPostfach.jsx : le banc doit pouvoir confronter cette table au vocabulaire ferme de `DIMENSION_LAGEN` sans rendre l'ecran.
+export const DIM_FARBE = {
   "entwurf": "slate", "zu_ergaenzen": "amber", "freigegeben": "green", "ersetzt": "slate",
   "zone_offen": "amber", "digital_erfasst": "blue", "papier_zu_pruefen": "amber", "papier_geprueft": "green",
   "zu_senden": "amber", "app_gesendet": "blue", "app_geoeffnet": "blue", "teilen_angefragt": "blue",
+  "heruntergeladen": "blue",
   "erwartet": "amber", "teilweise_erhalten": "amber", "vollstaendig_erhalten": "green",
   "zu_pruefen": "amber", "korrektur_angefordert": "amber", "angenommen": "green", "abgelehnt": "red",
   "nicht_gemessen": "slate",

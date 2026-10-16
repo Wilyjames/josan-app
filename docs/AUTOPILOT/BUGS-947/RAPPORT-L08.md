@@ -266,6 +266,81 @@ Aucun plafond, aucun seuil de banc n'a été relevé dans tout ce lot.
 | `src/lib/dokument/textIndex.js` | **L05** | `textSetzen` efface `grund` dès qu'un texte est rendu. Un texte **partiel** ne peut donc pas nommer ce qui lui manque dans l'entrée (voir S105-4, où le motif part à la console à la place). |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` | **L12** | **rien à faire** : routage reçu d'une session voisine, vérifié et **faux**. Le fichier accusé (`src/modules/dokumentation/Verwaltung.jsx`) n'existe pas, et sur les deux appels cités **un seul** était périmé. Consigné dans le message du commit `6be91647f`. |
 
+## Demande du lot L05 — la pastille de « heruntergeladen »
+
+Reçue de la session L05 **après la clôture du lot**, et conditionnelle : L05
+fait de `heruntergeladen` une situation à part entière de la dimension
+CIRCULATION (`DIMENSION_LAGEN.umlauf`, `src/lib/dokument/vertrauen.js` —
+périmètre **L05**), et la pastille de `DokumentAnsicht.jsx` n'avait pas de
+couleur pour elle.
+
+**Verdict : elle reçoit `blue`, la couleur de ses trois voisines — pas une
+teinte à elle.** Commit `1243f5fb1`, banc
+`src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (8 mesures).
+
+**Pourquoi une entrée était bel et bien nécessaire.** Sans elle, la pastille ne
+serait pas « sans couleur » : elle serait **slate**, par le repli
+`DIM_FARBE[lage] || "slate"`. Et slate, dans cet écran, **veut dire** quelque
+chose — le bloc de commentaire du fichier le dit en toutes lettres : « slate
+pour ce qui n'a pas été mesuré, et surtout pas vert ». Un téléchargement **est**
+mesuré, avec sa date et son auteur. Le peindre en slate serait une affirmation
+fausse, pas une absence.
+
+**Pourquoi `blue`, et pas une couleur distincte.** La couleur de cette pastille
+ne dit pas **quel** pas a eu lieu — la phrase de `DIMENSION_SATZ` le dit déjà —
+elle dit la **classe** : amber, quelque chose est dû ; green, c'est fait ; red,
+c'est refusé ; slate, on ne sait pas ; blue, un pas de distribution est
+**observé**. `app_gesendet`, `app_geoeffnet` et `teilen_angefragt` partagent
+blue pour cette raison exacte, et un téléchargement est de cette famille — la
+maison le disait **déjà** en le rendant comme `app_gesendet` (`vertrauen.js`
+l.973-974, avec `weg: HERUNTERLADEN` dans ses détails). Deux conséquences :
+
+* une cinquième teinte ferait croire à une **classe de plus** qui n'existe pas ;
+* l'**amber** rendrait un téléchargement plus alarmant qu'un envoi non ouvert,
+  ce qui est à l'envers — `zu_senden` (rien n'est parti) est la seule situation
+  **due** de cette dimension, et c'est elle qui porte l'amber.
+
+La couleur ne change donc **rien** à ce qu'un lecteur voyait : elle le conserve
+au moment où la situation gagne son nom propre.
+
+**Le banc tient l'invariant, pas la clef.** Il lit le catalogue **à
+l'exécution** (`DIMENSION_LAGEN` importé de `vertrauen.js`) et vérifie
+qu'**aucune** situation du vocabulaire fermé ne tombe dans le repli. Il rougira
+à la prochaine situation ajoutée sans sa couleur, par n'importe quel lot.
+
+**Les deux états mesurés**, puisque la demande est conditionnelle :
+
+| état de `vertrauen.js` | couleur présente | banc |
+|---|---|---|
+| aujourd'hui (`heruntergeladen` pas encore dans le catalogue) | oui | **8/8 vert** |
+| `heruntergeladen` posé dans `DIMENSION_LAGEN.umlauf` (simulé localement, puis **annulé**) | oui | **8/8 vert** |
+| idem, **sans** la couleur | non | **4 rouges**, dont `[ 'umlauf.heruntergeladen' ] ≠ []` |
+
+`src/lib/dokument/vertrauen.js` **n'est pas touché** par ce lot : la simulation
+a été faite en local et le fichier remis à son état d'avant.
+
+`DIM_FARBE` est désormais exporté, avec l'idiome documenté de la maison
+(`eslint-disable-next-line react-refresh/only-export-components` **et son
+motif**, comme `betragAus` dans `BaustellenPostfach.jsx`) : le banc confronte la
+vraie table au vrai catalogue, au lieu de lire du texte source. La table **reste
+dans l'écran** — le fichier pose en doctrine que la couleur est « un fait
+d'affichage, qu'un lecteur sans écran n'a pas à connaître », et la déplacer dans
+`logic.js` l'aurait rendue lisible par les lecteurs sans écran.
+
+### Le piège d'alternance signalé par L05 — vérifié, il ne mord pas ici
+
+L05 prévient que dans une alternance d'expression régulière le **premier**
+membre qui colle gagne (`^(R|RE|NR|BELEG|LN)-?` fait de « RE-0112 » un « R ») :
+le plus **long** doit passer devant.
+
+Balayage de mes trois dossiers : la seule alternance de ce genre est
+`(png|jpe?g|webp)` (`dokumentation/repository.js`:911), dont les membres sont
+disjoints — aucun n'est le préfixe d'un autre. Les deux alternances que ce lot a
+écrites (`KORREKTUR` et `KEINE_KORREKTUR`, `buecher/_gemeinsam.js`) sont
+employées par `.test()` : elles rendent un **booléen**, sans capture ni
+troncature, donc l'ordre des membres n'y change rien. Aucun numéro de pièce
+n'est analysé dans ce lot.
+
 ## Notes de méthode
 
 * **Le texte a été vérifié avant chaque modification.** Quand la ligne citée ne
