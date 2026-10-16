@@ -29,7 +29,8 @@ import { ttFor } from "../../../i18n.js";
 
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
-//  Les douze clefs, dans l'ordre où le diff de L01 les donne.
+//  Les clefs routées par L01, dans l'ordre où son diff les donne
+//  (douze mesurées le 16.10 au matin, une treizieme portée dans l'apres-midi).
 const CLEFS = {
   DEMO_FELDER: "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.",
   BIS_VOR_VON: "Bis-Datum liegt vor Von-Datum.", //  (non routée)
@@ -43,6 +44,11 @@ const CLEFS = {
   DEMO_OK: "OK, Demo laden",
   VERDIENST: "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.", //  (non routée)
   ZU_ALT: "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.",
+  //  Arrivee APRES les douze, par la meme route (son `audit-knopf-ohne-grund` :
+  //  deux boutons qui refusaient sans dire pourquoi). La treizieme, donc — et
+  //  le compte du titre de ce fichier reste « les textes routes par L01 », pas
+  //  un nombre, precisement parce qu'il a bouge deux fois.
+  KEINE_IST: "Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen.",
 };
 
 // ------------------------------------------------------------
@@ -51,7 +57,7 @@ const CLEFS = {
 //  l'allemand — un avertissement allemand devant un Polonais n'avertit
 //  personne.
 // ------------------------------------------------------------
-describe("① les douze textes routés par L01 parlent les cinq langues", () => {
+describe("① les textes routés par L01 parlent les cinq langues", () => {
   for (const [nom, de] of Object.entries(CLEFS)) {
     it(`⭐ ${nom} est traduit partout, jamais laissé en allemand`, () => {
       for (const l of LANGUES) {
@@ -67,7 +73,7 @@ describe("① les douze textes routés par L01 parlent les cinq langues", () => 
     for (const de of Object.values(CLEFS)) expect(ttFor("de", de)).toBe(de);
   });
 
-  it("les douze sont DISTINCTES dans chaque langue — deux messages qui se confondent n'en font qu'un", () => {
+  it("elles sont toutes DISTINCTES dans chaque langue — deux messages qui se confondent n'en font qu'un", () => {
     for (const l of [...LANGUES, "de"]) {
       const vues = new Map();
       for (const [nom, de] of Object.entries(CLEFS)) {
