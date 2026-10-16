@@ -202,8 +202,10 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       // banc mesurait un code qu'il ne pouvait plus executer. Le double est la
       // vraie forme d'un `useRef(null)`, et il est NEUF a chaque `bank()` —
       // chaque cas copie une fois, donc la garde ne doit rien retenir d'un cas
-      // precedent.
-      kopierRef: { current: null },
+      // precedent. La dependance est servie par la forme abregee kopierRef
+      // posee plus haut dans cet objet : UNE clef, la declaration du banc
+      // (resolution de fusion 16.10, prescrite par L01 : ses deux clefs en
+      // double retirees, la declaration gardee, l adresse gardee ici).
     });
     return { copyWeek, etat: () => d, toasts, persiste, wi: () => wi, kopierRef };
   }
@@ -371,8 +373,9 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // defined » DANS la cascade ; l'erreur etait avalee par le `catch` du
       // semis, le banc n'en voyait que la consequence — « le LN du voisin a
       // SUIVI son Kasten » rendait `undefined` — et le motif etait introuvable.
-      // Le banc ne monte qu'UNE semaine (`KW35()`), donc son index est 0.
-      wi: 0,
+      // Le banc ne monte qu'UNE semaine (`KW35()`), donc son index est 0 —
+      // la clef wi est deja posee plus haut dans cet objet : UNE clef
+      // (meme resolution de fusion, l adresse App.jsx l.8585 reste ci-dessus).
       tuerFuerName: tuer,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),
