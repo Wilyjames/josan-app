@@ -251,7 +251,33 @@ describe("③ LES SIX, NOMMEMENT — et ce que le type change VRAIMENT", () => {
     expect(m, "les trois durees sont nommees").toBeTruthy();
     // Un refus doit rester a l'ecran PLUS LONGTEMPS qu'une confirmation.
     expect(+m[3]).toBeGreaterThan(+m[1]);
-    expect(APP, "et un toast sans type retombe sur la duree d'un succes")
+    // 16.10.2026 — CORRECTION DE MECANISME, ET ELLE AGGRAVE LE DEFAUT
+    // D'ORIGINE. Ce cas disait « un toast sans type RETOMBE sur la duree
+    // d'un succes », en citant le `||`. Le RESULTAT etait juste, le CHEMIN
+    // faux : `toast` a une VALEUR PAR DEFAUT (`type="ok"`, App.jsx:1209),
+    // donc un appel nu n'atteint jamais le `||` — il arrive deja TYPE
+    // « ok ». Le `||` ne protege que d'un type INCONNU (« info »), jamais
+    // d'un type absent. Mesure de L01, verifiee ici a sa source.
+    //
+    // CE QUE CA CHANGE POUR n°437, ET C'EST PIRE QUE CE QU'ON CROYAIT : un
+    // refus non type n'etait pas « sans couleur ». IL ENTRAIT COMME UN
+    // SUCCES. Sa classe etait `toast ok` — jamais `toast undefined` — et
+    // `.toast.ok` n'a AUCUNE regle dans la feuille, donc rien ne le
+    // repeignait ensuite. Le refus n'etait donc pas seulement NON PEINT :
+    // il etait peint en SUCCES, c'est-a-dire le CONTRAIRE, et non le
+    // neutre. La doctrine n°158 (« le silence n'est pas une couleur
+    // neutre ») se lit ici un cran plus loin : ce silence-la avait deja
+    // une couleur, et c'etait la mauvaise.
+    //
+    // LE CORRECTIF NE BOUGE PAS D'UN CARACTERE — c'est la troisieme fois
+    // que ce dossier gagne en exactitude sans que le `, "err"` change. On
+    // epingle donc les DEUX chemins, pour qu'aucune relecture ne refasse
+    // ma confusion : la valeur par defaut (le type ABSENT) et le `||` (le
+    // type INCONNU).
+    expect(APP, "le type a une valeur par defaut : un appel nu arrive type ok")
+      .toContain('(msg,type="ok")');
+    expect(APP, "et le || ne couvre que le type INCONNU, pas l'absent")
       .toContain("TOAST_MS[type]||TOAST_MS.ok");
+    expect(STYLES.match(/\.toast\.ok/g), "et rien ne repeint un `toast ok`").toBeNull();
   });
 });

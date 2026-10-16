@@ -1008,16 +1008,35 @@ export function RentabilitaetTab({ ctx, goto }) {
   //  `.css`, c'est un gabarit JavaScript, et une recherche menee sur
   //  `*.css` conclut a tort que la couleur n'existe pas.
   //
-  //    src/styles.js:172-173
-  //      .toast{background:${C.shell};color:#fff;…}
-  //      .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+  //    src/styles.js — on cherche la PROPRIETE qui decide, pas les
+  //    endroits ou elle pourrait etre : `.toast` + `background` rend
+  //    TROIS regles, et pas une de plus.
+  //      :172   .toast{background:${C.shell};color:#fff;…}
+  //      :173   .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+  //      :1307  .toast{background:rgba(19,26,38,.92);…}
   //      et C.red = "#A2332F" (l.23) — du rouge, litteralement
-  //    src/legacy/App.jsx:3734 et :1211
-  //      TOAST_MS={ok:2600,warn:7000,err:9000}
+  //    src/legacy/App.jsx:1209 · :1211 · :3734
+  //      const toast=useCallback((msg,type="ok")=>…   ← VALEUR PAR DEFAUT
   //      setTimeout(…, TOAST_MS[type] || TOAST_MS.ok)
+  //      TOAST_MS={ok:2600,warn:7000,err:9000}
   //
-  //  Sans type : le fond neutre de la coque, et 2600 ms. Avec « err » :
-  //  rouge, et 9000 ms. Un export rate passait donc dans la COULEUR et
+  //  16.10.2026 — CE QU'UN APPEL NU FAIT VRAIMENT, ET CE BLOC L'A D'ABORD
+  //  DIT FAUX. Il n'existe pas de toast « sans type » : `type` a une valeur
+  //  par defaut, donc un appel nu arrive TYPE « ok », sa classe est
+  //  `toast ok`, et `.toast.ok` n'a AUCUNE regle dans la feuille. Le fond
+  //  n'est pas davantage celui de la coque : `.toast` est ecrit DEUX fois a
+  //  specificite EGALE (0,1,0), donc la plus tardive gagne — :1307, soit
+  //  rgba(19,26,38,.92) ; la l.172 est deja ecrasee. (Le quatrieme
+  //  `.toast`, indente dans un `@media` l.5505, ne pose ni background ni
+  //  couleur : la reserve « un media passe avant l'ordre de source » est
+  //  vraie en CSS et sans effet sur cette mesure-ci.)
+  //
+  //  DONC LE DEFAUT ETAIT PIRE QUE NEUTRE. Un export rate n'etait pas « non
+  //  peint » : IL ETAIT PEINT EN SUCCES — meme fond et memes 2600 ms qu'une
+  //  confirmation, parce qu'il entrait par la meme porte avec le meme type.
+  //  Avec « err », `.toast.err` (0,2,0) bat les deux `.toast` : rouge, et
+  //  9000 ms. La doctrine n°158 se lit un cran plus loin ici — ce
+  //  silence-la avait deja une couleur, et c'etait celle du succes. Un export rate passait donc dans la COULEUR et
   //  dans la DUREE d'une confirmation — et la moitie duree etait deja
   //  nommee par la maison, dans un banc de `unterkunft` (S98, « la duree
   //  n'est plus la meme pour tous »), avant que ce defaut soit vu ici.
