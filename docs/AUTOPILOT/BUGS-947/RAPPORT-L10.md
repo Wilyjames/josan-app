@@ -391,3 +391,60 @@ npx eslint src/modules/einsatzsteuerung src/modules/durchfuehrung src/modules/ab
 
 Le lint global du depot n est PAS a zero avant toute modification (23 problemes preexistants,
 hors de mes dossiers) : il appartient a la coordination.
+
+## Train 2 — le banc `agenten-widerlegt-r08` (16.10.2026)
+
+**Verdict : TEMOIN A RETOURNER, pas regression.** Sept rouges a la fusion
+(`0531d6c8f`), diagnostiques a l arrivee comme « sa refonte a renomme/retire
+`kopierRef` ». **Mesure : aucun des trois noms en cause n est a moi, et mon lot
+n en a renomme ni retire aucun.** `kopierRef` et `setHinweise` sont des membres
+de la fermeture de `PlanEdit` (`src/legacy/App.jsx:1379` et `:6937`), et la
+garde `kopierRef` est exigee mot pour mot par le banc d un autre lot
+(`src/__tests__/bugs947/l01/lot10-les-cinq-derniers.test.js:22`). Ce banc-ci
+n importe pas `copyWeek` ni `dupB` : il EXTRAIT leur source et l EXECUTE avec
+les vraies dependances, et son entete porte deja cinq precedents dates du meme
+geste (28.09, 08.10, 03.09, 04.09 x2).
+
+| banc joue | arbre | resultat |
+|---|---|---|
+| AVANT | ma branche `328a86975` (App.jsx sans les trois noms) | 15 verts |
+| AVANT | `0531d6c8f`, banc identique | **7 rouges / 8 verts** |
+| APRES | `0531d6c8f` + ce correctif | **16 verts** |
+| APRES | ma branche | 15 verts + 1 saute |
+
+Les sept rouges ne venaient pas d une seule cause, contrairement au diagnostic :
+**6** levaient `ReferenceError: kopierRef is not defined` dans `copyWeek` ; **le
+septieme** tombait sur une AssertionError a propos du LN du Kasten voisin (F1),
+dont la cause reelle etait `ReferenceError: wi is not defined` levee **dans l
+IIFE du reindex que `dupB` n attend pas** et avalee par son `catch` : le banc ne
+voyait pas une erreur mais un resultat faux, trois etages plus loin que la cause.
+
+**Un troisieme nom ne criait nulle part.** `setHinweise` est appele sur la MEME
+ligne que `setLnState` (`App.jsx:8600`), apres les ecritures que F1 mesure : sa
+reference levait, le `catch` l avalait, et le banc restait **vert** alors que
+les deux derniers syncs du reindex ne se faisaient pas. Mesure a la sonde :
+**7 appels** une fois le nom injecte, donc la ligne est bien atteinte. D ou la
+garde ajoutee au cas F1 — le reindex ne doit avoir pose **aucun** toast d
+erreur ; sans `setHinweise` injecte, cette seule ligne passe le cas au rouge.
+
+**Ce que la forme neuve garde**, mesure et non suppose : `kopierRef` est une
+garde, et elle tient ce que le cas A6 ne tient pas. A6 compte des semaines
+apres deux CLICS ; la garde repond a l updateur **rejoue**, que React appelle
+deux fois avec le meme etat alors que les effets de bord de `copyWeek`
+(`persistAll`, `setWi`, `toast`) vivent DANS l updateur. Le cas ajoute imite
+cette invocation double et exige UNE seule ecriture persistee et UNE seule
+annonce. Il ne se joue que la ou la garde est ecrite (`it.skipIf`) : l exiger
+sur un arbre qui ne la porte pas serait mesurer le code d un autre lot et
+rougir pour un manque qui n est pas un defaut (la lecon `S125-7`, appliquee a
+l avance). **Aucune assertion retiree ni affaiblie ; le banc en gagne deux.**
+
+### Hors perimetre, route a L01 et a la coordination
+
+Le `catch` de l IIFE du reindex (`App.jsx:8602`) transforme n importe quel nom
+libre manquant en `console.warn` + `toast`, **jamais en echec**. En production
+les deux noms sont de vrais props de `PlanEdit`, donc rien ne manque ; mais la
+forme fait qu une panne de renumerotation se tairait. Je n ai pas touche
+`App.jsx`. `wi` reste injecte a `0` : ce banc n a qu une semaine, et
+`nachDuplikationReindexieren` ne lit que `weekTag`, `speicher` et `bi`
+(`baustelleCascade.js:354-359`) — il ignore ce champ, mais la reference doit
+exister pour que la source s evalue.
