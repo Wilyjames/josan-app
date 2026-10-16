@@ -1169,6 +1169,64 @@ et non pas seulement ce que le conflit affiche.
     porte sur le LIEN.**
 
 
+28. **LE REMEDE STRUCTUREL DE MES TROIS ROUGES EXISTE, IL EST DE WILFRID, ET IL N'EST SUR AUCUN
+    ARBRE DE LA CAMPAGNE — verifie plutot que cru sur parole. ET EN LE VERIFIANT J'AI TROUVE UNE
+    CITATION QUI MENT A COTE, DU MEME MAL, NON REMEDIEE.**
+
+    La coordination me relaie que ma formule du n°25 — « un registre garde l'ADRESSE au lieu de la
+    PROPRIETE » — a ete ecrite avant moi. **Je suis alle lire le commit plutot que de le croire :**
+
+    ```
+    2da42ab5f  15.10.2026 17:37:59 +0200  Wilfrid
+      « App.jsx rend ses 15 lignes de commentaire, et la citation de la cloche se DERIVE du
+        texte : elle mentait de 63 lignes en restant verte »
+    sur origin/corr-citations-cloche SEULE · ancetre de l'integration : NON · de la base : NON
+    ```
+
+    **Le texte exact, et il dit mieux que ma phrase** : « Un numero non derive du contenu ne CASSE
+    pas quand le code bouge, il MENT. » Et la ligne qui fait le plus mal : « son banc est reste
+    VERT tout ce temps : **il comparait cette citation a une copie du meme numero, jamais au
+    code.** » Le geste est dans `scripts/v10/lauf4/ecran/p5.mjs` : une constante
+    `CLOCHE_TEXT = '<NotificationBell who={glockeWer}'`, un `findIndex` sur `App.jsx`, et `null`
+    si le texte a disparu — **la table dit « absente » au lieu d'inventer une ligne.** Je le cite
+    avec son wording a lui parce que le relais me l'avait donne en paraphrase, et qu'une maxime
+    qu'on route doit porter ses mots.
+
+    **CE QUE CA CHANGE A MES DEUX REMEDES, et c'est la coordination qui l'a vu** : `liens` se
+    REGENERE, donc il derive — **mais il STOCKE le resultat**, ce qui le remet dans la famille un
+    cran plus bas. C'est pourquoi il rougit a chaque commit qui deplace une ligne au lieu de ne
+    jamais rougir. **La regeneration est le bon geste pour aujourd'hui ; la sortie est celle de
+    Wilfrid, et elle appartient au train 3.**
+
+    **ET LA TROUVAILLE, en verifiant le voisin du fichier qu'il a repare — meme mal, non
+    remediee, sur la tete d'integration `8d847a275` :**
+
+    ```
+    scripts/v10/lauf4/harmonie/p5-ancres-vivantes.mjs:89
+      ["lage.bilanz-tor", "VIVANTE", "l emplacement dans la Lage (App.jsx:5653)"]
+      App.jsx:5653 porte  ->  « ecrit donc "nicht gemessen" sous "Vertagungen und Ablehnungen" »
+      lage.bilanz-tor vit ->  App.jsx:5714          ECART : 61 lignes
+    ```
+
+    **ET LA CITATION VOISINE, SUR LA MEME LIGNE DE TABLE, EST JUSTE** :
+    `["bilanz.tor", …, "la section du panneau (BilanzWoche.jsx:38)"]` — et
+    `src/modules/smart/components/BilanzWoche.jsx:38` porte bien
+    `data-anker="bilanz.tor"`. **Deux citations cote a cote, de la meme forme, dans la meme
+    table : l'une mente de 61 lignes, l'autre tient. La difference n'est pas le soin de qui les a
+    ecrites — c'est que l'un des deux fichiers a bouge et l'autre pas.** C'est la generalisation
+    que je retiens du mot de Wilfrid : **la verite d'une citation par adresse est fonction du
+    hasard, pas de la rigueur.**
+
+    **CE QUE JE BORNE, parce que c'est la moitie qui decide de l'urgence** : ces deux citations
+    sont de la PROSE, dans le troisieme champ d'un cas de `--controle` ; le cas lui-meme designe
+    l'ancre par son NOM (`lage.bilanz-tor`), qui est derive du contenu. **Aucun banc ne depend du
+    litteral `5653`** — mesure : `grep -rn 5653 --include=*.test.* src scripts` rend zero.
+    **Donc ca MENT et ca ne CASSE PAS, et c'est exactement le cas que Wilfrid designe comme le
+    plus dangereux, parce qu'il reste vert.** Hors de mon perimetre, je n'y touche pas : route.
+    **Et c'est la deuxieme fois aujourd'hui qu'une verification faite par scrupule — relire la
+    source d'une maxime qu'on me relaie — rend un defaut que personne ne cherchait.**
+
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
