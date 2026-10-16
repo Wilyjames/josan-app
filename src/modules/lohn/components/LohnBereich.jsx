@@ -379,7 +379,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // affiché au Prüfassistent annonçait un saut de masse salariale qui
   // n'existait pas. Un faux chiffre plausible, dans la seule colonne qui
   // prétend dire ce qui a été versé.
-  const katMapFuer = useCallback((monat) => {
+  const kategorienJeMaFuer = useCallback((monat) => {
     const map = new Map();
     const antraege = antraegeQ.data || [];
     const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
@@ -394,7 +394,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     }
     return map;
   }, [antraegeQ.data, vwQ.data, sd, einsaetze]);
-  const kategorienJeMa = useMemo(() => katMapFuer(mk), [katMapFuer, mk]);
+  const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]);
 
   const res = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund }),
@@ -488,8 +488,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [mk, imFenster]);
   const vormonatBrutto = useMemo(() => (vormonat
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
-      kategorienJeMa: katMapFuer(vormonat), befund }).summe.brutto
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, katMapFuer, befund]);
+      kategorienJeMa: kategorienJeMaFuer(vormonat), befund }).summe.brutto
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
@@ -499,9 +499,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
       monat: m,
       res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
-        kategorienJeMa: katMapFuer(m), befund }),
+        kategorienJeMa: kategorienJeMaFuer(m), befund }),
     }));
-  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, katMapFuer, befund]);
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.

@@ -135,7 +135,15 @@ describe("LOHNKERN · la somme des Lohnarten et le Brutto", () => {
 
     // (c) LE FAIT DANS LA SOURCE, chez les deux seuls appelants qui
     // fabriquent le `kategorienJeMa` de `berechneLohnMonat`.
-    const blocModul = fenster(SRC_LOHNBEREICH, "const kategorienJeMa = useMemo(", 700);
+    // BUGS-947 / L12 (S165-3) : la porte du module s'appelle desormais
+    // `kategorienJeMaFuer(monat)` — un `useCallback` qui construit la carte
+    // pour un mois QUELCONQUE, parce que le brut du mois PRECEDENT se
+    // calculait sans elle (le Vormonat paraissait trop bas, et l'ecart
+    // annoncait un faux saut de masse salariale). `kategorienJeMa` est
+    // maintenant le resultat de cet appel pour le mois affiche. CE QUI EST
+    // MESURE ICI NE CHANGE PAS : c'est la porte du Lohn, et le fait qu'elle
+    // passe par `kategorienAusDaten` SANS source `buero`. Seul son nom a bouge.
+    const blocModul = fenster(SRC_LOHNBEREICH, "const kategorienJeMaFuer = useCallback(", 700);
     expect(blocModul, "le bloc kategorienJeMa du module est introuvable").toContain("kategorienAusDaten(");
     expect(blocModul).not.toContain("buero");
     const blocLegacy = fenster(SRC_APP, "const kats=kategorienAusDaten({monat:mk,ma,", 300);

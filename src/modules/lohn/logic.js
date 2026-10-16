@@ -119,7 +119,14 @@ export function periodenKey(date, periode) {
 
 export function periodenTitel(key, periode) {
   if (!key) return "—";
-  if (periode === "tag") return dateLabel(new Date(key));
+  // BUGS-947 · S167-1 — `new Date("2026-03-01")` EST MINUIT UTC, pas minuit
+  // ici. À l'ouest de Greenwich, `dateLabel` rendait donc la VEILLE :
+  // « 28.02 » pour la période « 2026-03-01 », en tete d'un écran de paie et
+  // dans le nom des fichiers qu'il exporte. Dans l'Europe/Berlin de
+  // l'application le résultat était juste, et c'est pourquoi personne ne
+  // l'avait vu. Le suffixe « T00:00:00 » fait lire la clé en heure LOCALE,
+  // comme `tagStart` et `folgeMonat` le font déjà partout ailleurs.
+  if (periode === "tag") return dateLabel(new Date(`${key}T00:00:00`));
   if (periode === "woche") { const [y, w] = String(key).split("-W"); return `KW ${w} · ${y}`; }
   if (periode === "monat") return monthLabel(key);
   return String(key);
@@ -455,10 +462,19 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   const rows = Object.values(map)
     .map((A) => ({ ...A, bruttoGerundet: rundeBetrag(A.brutto, K.rundung) }))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+  // BUGS-947 · S167-3 — TROIS SOMMES D'ARGENT N'ÉTAIENT JAMAIS ARRONDIES.
+  // Chaque LIGNE passe par `geldLinie` (n°230, « chaque ligne d'argent du mois
+  // passe par là »), et `katBetrag` comme `vma` sont déjà repris à chaque pas
+  // par `rund2` ci-dessous. `grund`, `zuschlagSum` et `brutto`, eux, se
+  // cumulaient en flottants nus : le total du mois sortait à
+  // 7 300,300000000001, et `bruttoGerundet` en mode « none » rendait ce
+  // flottant tel quel — c'est la case que l'écran, le PDF et le CSV montrent
+  // comme le total de la masse salariale. Même geste à chaque pas que ses
+  // deux voisines : la somme de centimes reste des centimes.
   const summe = rows.reduce((s, A) => ({
     count: s.count + A.count, netMin: s.netMin + A.netMin,
-    grund: s.grund + A.grund, zuschlagSum: s.zuschlagSum + A.zuschlagSum,
-    brutto: s.brutto + A.brutto, ausfallMin: s.ausfallMin + A.ausfallMin,
+    grund: rund2(s.grund + A.grund), zuschlagSum: rund2(s.zuschlagSum + A.zuschlagSum),
+    brutto: rund2(s.brutto + A.brutto), ausfallMin: s.ausfallMin + A.ausfallMin,
     katStunden: rund2(s.katStunden + (A.katStunden || 0)),
     katBetrag: rund2(s.katBetrag + (A.katBetrag || 0)),
     vmaTage: s.vmaTage + (A.vmaTage || 0),
@@ -946,13 +962,22 @@ export function mitAbzuegen(res, jeMa) {
   // ============================================================
   const nachId = (jeMa instanceof Map && jeMa.nachId instanceof Map) ? jeMa.nachId : new Map();
   const verbraucht = new Set();
+  // BUGS-947 · S167-6 — `verbraucht` ÉTAIT ÉCRIT ET JAMAIS LU ICI. Il garde
+  // les clés déjà posées, et la boucle du bas s'en sert pour ne pas ouvrir une
+  // ligne fantôme ; mais `abzugFuer` lui-même ne le consultait pas. Deux
+  // lignes de paie qui atteignent la MÊME coupe — l'une par le nom, l'autre
+  // par l'identifiant à travers `nachId` : un homme renommé, ou deux
+  // homonymes — ajoutaient donc toutes les deux le même `jeSchluessel`. La
+  // retenue était prise DEUX FOIS, sur deux lignes, et le total des
+  // virements la comptait deux fois. On saute ce qui est déjà consommé : la
+  // première ligne atteinte porte la coupe, la seconde ne la reprend pas.
   const abzugFuer = (A) => {
     const treffer = new Set();
     const k = namensSchluessel(A && A.name);
-    if (jeSchluessel.has(k)) treffer.add(k);
+    if (!verbraucht.has(k) && jeSchluessel.has(k)) treffer.add(k);
     const id = String((A && A.maId) == null ? "" : A.maId).trim();
     const perId = id ? namensSchluessel(nachId.get(id)) : "";
-    if (perId && jeSchluessel.has(perId)) treffer.add(perId);
+    if (perId && !verbraucht.has(perId) && jeSchluessel.has(perId)) treffer.add(perId);
     let s = 0;
     const pos = [];
     for (const t of treffer) {

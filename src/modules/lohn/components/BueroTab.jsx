@@ -657,7 +657,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         </>
                       : darfBuchen && !geschlossen
                         ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} onClick={async () => {
-                            try { await bueroRepository.pruefen(e.id, wer); toast && toast(tt("Validiert ✓")); }
+                            // BUGS-947 · S161-8 : la validation NOMME son profil,
+                            // comme `pruefungAufheben` juste au-dessus. La porte
+                            // juge quand l'ecran le nomme ; sans ce mot, elle se
+                            // taisait, et des heures d'un mois libere pouvaient
+                            // encore passer au vert.
+                            try { await bueroRepository.pruefen(e.id, wer, drole || null, schreibRechte); toast && toast(tt("Validiert ✓")); }
                             catch (err) { toast && toast(err.message, "err"); }
                           }}>{tt("Validieren")}</button>
                         : <span className="wchip red">{tt("offen")}</span>}</td>

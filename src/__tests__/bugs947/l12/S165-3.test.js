@@ -85,13 +85,13 @@ describe("S165-2 · ② le mois d'avant est celui du CALENDRIER", () => {
 
 describe("S165-3/2/5 · ③ ce que l'ecran passe vraiment a ses trois appels", () => {
   it("le mois courant garde sa carte", () => {
-    expect(LOHN).toContain("const kategorienJeMa = useMemo(() => katMapFuer(mk)");
+    expect(LOHN).toContain("const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk)");
   });
   it("le brut du mois PRECEDENT recoit la carte de SON mois", () => {
-    expect(LOHN).toContain("kategorienJeMa: katMapFuer(vormonat)");
+    expect(LOHN).toContain("kategorienJeMa: kategorienJeMaFuer(vormonat)");
   });
   it("la memoire du Prufassistent aussi, mois par mois", () => {
-    expect(LOHN).toContain("kategorienJeMa: katMapFuer(m)");
+    expect(LOHN).toContain("kategorienJeMa: kategorienJeMaFuer(m)");
   });
   it("plus un seul appel a berechneLohnMonat sans carte dans cet ecran", () => {
     const appels = LOHN.split("berechneLohnMonat({").length - 1;

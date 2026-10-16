@@ -1335,7 +1335,28 @@ export function einTagEineKategorie(liste) {
   for (const e of liste) {
     const alt = proTag.get(e.datum);
     if (!alt) { proTag.set(e.datum, e); continue; }
-    if (alt.kuerzel === e.kuerzel) continue;       // deux fois la même : un seul jour
+    if (alt.kuerzel === e.kuerzel) {
+      // BUGS-947 · S167-8 — DEUX BLOCS DE BUREAU LE MÊME JOUR SONT DEUX
+      // BLOCS, PAS UN DOUBLON. Le `continue` jetait le second sans un mot.
+      // Pour une ABSENCE (Krank, Urlaub, UP, Feiertag) il a raison : deux
+      // entrées sur un jour sont le même jour d'absence, et les additionner
+      // paierait deux fois une journée qui n'a eu lieu qu'une fois. Pour
+      // « Büro » c'est l'inverse : ce sont des HEURES CONSTATÉES et VALIDÉES
+      // (une par ligne de `bueroRepository`, Bloc 15), et une journée
+      // coupée — matin au bureau, retour le soir — en pose deux. Le second
+      // bloc disparaissait de la paie sans erreur.
+      //  · les heures s'AJOUTENT ;
+      //  · `von`/`bis` ne décrivent plus la journée entière dès qu'il y a deux
+      //    blocs : on les retire plutôt que de laisser ceux du premier
+      //    passer pour toute la journée, et `bloecke` dit combien il y en a
+      //    — un lecteur qui veut le détail le lit dans le Büro-Kalender,
+      //    qui porte chaque ligne.
+      if (alt.kuerzel !== "Büro") continue;      // une absence reste un jour
+      proTag.set(e.datum, { ...alt,
+        stunden: Math.round(((+alt.stunden || 0) + (+e.stunden || 0)) * 100) / 100,
+        von: "", bis: "", bloecke: (+alt.bloecke || 1) + 1 });
+      continue;
+    }
     const [gagne, perd] = rang(e.kuerzel) < rang(alt.kuerzel) ? [e, alt] : [alt, e];
     proTag.set(e.datum, { ...gagne, verdraengt: perd.kuerzel });
   }
