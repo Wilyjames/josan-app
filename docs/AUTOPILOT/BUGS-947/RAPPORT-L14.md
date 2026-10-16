@@ -122,6 +122,27 @@ Ce que cela change pour la decision : si la fenetre repare `isoDay` et considere
 
 **Surface de la famille, pour mesurer le levier sans l'exagerer :** 92 sites dans `src/lib`, `src/modules` et `src/components` composent une date avec `getFullYear()` + `getMonth()` + `getDate()`. **Ce n'est PAS un compte de defauts** — le motif n'est faux que si l'entree etait un instant lu en UTC ; une Date batie localement est saine. 92 est la surface a examiner, pas le nombre de bugs. Contre-exemple pris dans mon propre perimetre : `src/lib/zwilling/machbarkeit.js` L200 et L253 portent le motif et sont **sains**, parce que le fichier parse d'abord l'ISO en Date LOCALE (`const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d)`). La maison connait donc deja le bon idiome.
 
+### LE PIEGE DE LA CORRECTION, mesure — `berlinTag` n'est PAS un envelopement universel
+
+Cinq lots convergent sur cette famille et L07 propose « un seul mot » : `isoDay` doit rendre `berlinTag(d)`. **Sur sa fonction, c'est juste.** Mais j'ai mesure la substitution sous quatre fuseaux avant de la croire universelle, et elle a UNE contre-indication nette :
+
+| Entree | | `Europe/Berlin` | `UTC` | `America/Los_Angeles` | `Asia/Tokyo` |
+|---|---|---|---|---|---|
+| Date batie LOCALEMENT (`new Date(2026,0,1)`) — « le 1er janvier », tape par un humain | `isoDay` | 2026-01-01 | 2026-01-01 | 2026-01-01 | **2026-01-01** |
+| | `berlinTag` | 2026-01-01 | 2026-01-01 | 2026-01-01 | **2025-12-31** |
+| jour nu lu en UTC (`new Date("2026-01-01")`) | `isoDay` | 2026-01-01 | 2026-01-01 | **2025-12-31** | 2026-01-01 |
+| | `berlinTag` | 2026-01-01 | 2026-01-01 | **2026-01-01** | 2026-01-01 |
+| `dayDate("2026-08-31", 0)` — l'exemple de L07 | `isoDay` | 2026-08-31 | 2026-08-31 | **2026-08-30** | 2026-08-31 |
+| | `berlinTag` | 2026-08-31 | 2026-08-31 | **2026-08-31** | 2026-08-31 |
+| un instant du SOIR a Berlin (22:00 UTC le 31.08) | `isoDay` | 2026-09-01 | **2026-08-31** | **2026-08-31** | 2026-09-01 |
+| | `berlinTag` | 2026-09-01 | **2026-09-01** | **2026-09-01** | 2026-09-01 |
+
+**LA REGLE QUE CELA DONNE :** `berlinTag` est la bonne reponse quand l'entree est un **INSTANT** (un jour nu lu en UTC, un horodatage, une date venue du serveur) — et c'est le cas de tous les constats de L07, L16, L04 et du mien. Elle est la **MAUVAISE** reponse quand l'entree est une Date batie depuis des PARTIES DE CALENDRIER LOCALES et signifie « le jour que l'humain a nomme ». Les deux ne divergent que sur une machine a l'EST de Berlin.
+
+**Risque reel, dit sans le gonfler :** la production est a Berlin (les deux colonnes sont identiques) et ce conteneur est en UTC (`berlinTag` y est strictement meilleur). Pour les deux fuseaux ou la maison tourne vraiment, le geste de L07 est donc sain ou meilleur. La divergence ne mord qu'a l'est de Berlin — un poste de developpement, **ou un banc joue sous un tel fuseau**. Et c'est a surveiller : je joue les miens sous `Asia/Tokyo`, donc un banc qui batit une Date locale et attend ce jour-la **rougira** apres le geste de L07. Ce rouge ressemblera a « le changement de L07 a casse quelque chose » alors qu'il dira « ce banc epinglait l'ancienne semantique ». Qu'on ne le lise pas a l'envers.
+
+**ET LE PIEGE PRECIS POUR MON (A), pour qui le reprendra :** `datevDatum` a trois chemins, et **le chemin allemand (`01.01.2026`) batit justement une Date LOCALE depuis ses parties**. Il est correct aujourd'hui dans les quatre fuseaux. **Envelopper `datevDatum` dans `berlinTag` sans distinguer les chemins casserait donc un chemin qui marche**, sous tout fuseau a l'est de Berlin. Le geste juste ne porte que sur le chemin du **jour nu** — celui qui entre en UTC. Un seul mot ne suffit pas ici, contrairement a `isoDay`.
+
 **Ce n'est pas urgent et je ne l'ai pas corrige :** les deux fuseaux ou l'application tourne (la production a Berlin, ce conteneur en UTC) rendent la bonne valeur, aucun banc du depot n'est rouge, et ce defaut n'est pas dans mon fichier de lot. Le corriger toucherait `datevDatum`, que beaucoup de bancs couvrent et que Q51 vient de retravailler : cela merite sa propre passe, pas un ajout en marge d'un lot. **Mon banc F08 ne l'encode pas** : il mesure que le champ 13 porte bien ce que `datevDatum8` produit, et non une chaine ecrite en dur — il est donc vert sous les quatre fuseaux.
 
 ### ② `src/lib/ketten/repository.js` — une etape DEFAITE ne se rejoue plus jamais dans son dossier
