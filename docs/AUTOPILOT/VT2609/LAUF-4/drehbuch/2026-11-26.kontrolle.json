@@ -49707,7 +49707,8 @@
      "zeile": "src/modules/notation/repository.js:337",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "rejouée avec les mêmes valeurs, la porte ne fait RIEN : le point est déjà parti, donc `entfernt` vaut 0, le magasin n'est pas réécrit, aucune seconde ligne `bewertung_zurueckgenommen` n'entre au Verlauf et aucune seconde cloche ne part, la répétition est détectée par l'absence de sa cible, et le retour la DIT (`{entfernt: 0}` contre `{entfernt: 1}` au premier appel). MAIS tant que l'appelant ne nomme pas son événement, le filtre porte sur le FAIT (mitarbeiterId + refId + quelle optionnelle) et non sur l'identité : un point REPOSÉ entre-temps sur le même fait tombe au rejeu, bien qu'il n'ait rien à voir avec le geste d'origine. Avec `ereignisId` (S179-8) le rejeu est exact et ne peut plus emporter un voisin",
+     "quelle": "src/modules/notation/repository.js:334"
     },
     {
      "porte": "notationRepository.bewertungZuruecknehmen",

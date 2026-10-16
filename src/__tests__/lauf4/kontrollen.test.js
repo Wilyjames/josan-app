@@ -251,7 +251,17 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     const tagDesPassages = new Map();
     for (const p of nachKontrolle("GOOD ACTOR")) tagDesPassages.set(p.porte, p.geste.tag);
     for (const p of nachKontrolle("CLOSED MONTH")) {
-      if (p.stand === "gruen") { expect(p.geste.tag >= TAGE.monatZu, p.geste.id).toBe(true); expect(p.geste.erwartet.ergebnis).toBe("refus"); }
+      if (p.stand === "gruen") {
+        expect(p.geste.tag >= TAGE.monatZu, p.geste.id).toBe(true);
+        // 16.10.2026 · BUGS-947 · S133-6 (L07) — une garde de mois peut ECARTE
+        // au lieu de refuser : la cascade du storno saute les Fahrgemeinschaften
+        // d'un mois clos (continue) pour ne pas abandonner les voisines a moitie
+        // faites. L'essai declare alors `ergebnis: "ok"` et porte le FAIT a
+        // mesurer (`zaehlt`) avec sa source — jamais un motif invente, que le
+        // banc ⑦ punirait. Tout autre cas reste un refus.
+        if (p.geste.erwartet.ergebnis === "ok") expect(!!p.geste.erwartet.zaehlt && !!p.geste.erwartet.quelle, `${p.geste.id} : un ok sans son fait`).toBe(true);
+        else expect(p.geste.erwartet.ergebnis).toBe("refus");
+      }
       if (p.grund === "M2" || p.grund === "M0") expect(p.geste.tag >= TAGE.monatM2, p.geste.id).toBe(true);
     }
     for (const p of [...nachKontrolle("RÜCKWEG")]) {
