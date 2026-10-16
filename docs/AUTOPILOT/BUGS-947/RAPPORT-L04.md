@@ -5,6 +5,25 @@ Perimetre tenu : les `src/lib/*.js` A LA RACINE, moins ceux de L03, moins `torwa
 Aucun sous-dossier de `src/lib/` n'a ete modifie (L05, L14). Aucun deploiement, aucun
 `push --force`, aucune fusion dans `v2-socle`, aucune PR, aucun plafond de banc releve.
 
+## Pour la coordination — a lire avant la fusion
+
+Le canal de message entre sessions m'est refuse depuis ce conteneur (« this cloud session
+cannot message other sessions yet ») : tout ce que j'aurais repondu est donc ICI, et pas
+dans un message. Trois points ne peuvent pas attendre la lecture du tableau :
+
+1. **`isoDay`, route par L06 : le constat est juste, la correction proposee ne l'est pas**,
+   et je ne peux pas finir le travail sans un renseignement. Le relais ne nomme pas le SITE
+   que L06 a mesure rouge sous `TZ=America/Los_Angeles`. La reparation est au site d'appel,
+   par `berlinTag` — la maison l'a deja ecrit le 12.10. **Donnez-moi le nom du banc ou de la
+   fonction** : si le fichier est un `src/lib/*.js` a la racine, il est a moi et je le corrige.
+   Le motif complet du refus est au paragraphe « Routes par d'autres lots ».
+2. **Les cinq gardes de la partie C que L16 a ecrites** ne vivent que sur
+   `origin/bugs947/l16-ancienne-main` : je ne peux pas y toucher. Verdict par verdict au
+   paragraphe « A router » n°10 — **deux sont a GARDER TELLES QUELLES** (`A#44` et `A#5-②`,
+   elles ont raison), trois sont a retourner.
+3. **Le defaut 5 de L16 n'etait pas « une ligne chez L04 »** : la ligne proposee aurait ete un
+   no-op silencieux. Le motif, et le banc qui le montre, au paragraphe « Routes par le lot L16 ».
+
 ## Le compte
 
 | | Corriges | Rejetes avec preuve | Non faits |
