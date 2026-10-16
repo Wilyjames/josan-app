@@ -753,3 +753,23 @@ grant execute on function public.app_state_schreibbar(text)    to authenticated,
 --  f) desarmer, si la production crie :
 --       update public.app_state_matrix_schalter set scharf = false;
 -- ------------------------------------------------------------
+
+-- ------------------------------------------------------------
+--  16.10.2026 (pose par la fenetre, loi de wache1) — CHAQUE TABLE DIT SA
+--  CLASSE DANS LA MIGRATION QUI LA CREE : on ne devine pas, a la sortie
+--  d'usine, si une table se vide ou se garde.
+-- ------------------------------------------------------------
+insert into public.tabellen_klassen (tabelle, klasse, begruendung)
+values
+  ('app_state_dispo_profil', 'referenz',
+   'BUGS-947 T1 : la carte drole -> profil Dispo, semee par la migration. Un reglage de la maison, pas une donnee d''exploitation : elle se garde a la sortie d''usine.'),
+  ('app_state_bereich_standard', 'referenz',
+   'BUGS-947 T1 : la matrice STANDARD des domaines d''ecriture par profil, semee par la migration. Reference de la maison : se garde.'),
+  ('app_state_bereich_override', 'betrieb',
+   'BUGS-947 T1 : les droits accordes ou retires EN EXPLOITATION (l''override vivant). Des decisions d''exploitation : elles partent a la sortie d''usine.'),
+  ('app_state_schreibmatrix', 'referenz',
+   'BUGS-947 T1 : la matrice d''ecriture clef -> domaine, semee par la migration et recalculee par elle seule. Se garde.'),
+  ('app_state_matrix_schalter', 'system',
+   'BUGS-947 T1 : l''interrupteur d''armement de la matrice (scharf). Un etat de systeme, jamais efface par une sortie d''usine : desarmer est un geste, pas un nettoyage.')
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();

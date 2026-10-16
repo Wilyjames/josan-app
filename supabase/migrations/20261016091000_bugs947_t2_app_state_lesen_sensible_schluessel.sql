@@ -166,3 +166,14 @@ grant execute on function public.app_state_lesbar(text)      to authenticated, s
 --       update public.app_state_lesematrix set scharf = false
 --        where grundschluessel = 'state:finanzen';
 -- ------------------------------------------------------------
+
+-- ------------------------------------------------------------
+--  16.10.2026 (pose par la fenetre, loi de wache1) — la classe de la table,
+--  dans la migration qui la cree.
+-- ------------------------------------------------------------
+insert into public.tabellen_klassen (tabelle, klasse, begruendung)
+values
+  ('app_state_lesematrix', 'referenz',
+   'BUGS-947 T2 : la matrice de LECTURE des clefs sensibles, semee par la migration, armement clef par clef. Reference de la maison : se garde.')
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();

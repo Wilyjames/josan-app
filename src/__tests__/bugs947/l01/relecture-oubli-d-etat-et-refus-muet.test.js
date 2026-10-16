@@ -41,6 +41,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const RACINE = new URL("../../../", import.meta.url);
@@ -196,7 +197,9 @@ describe("③ aucun identifiant accentue — ni dans App.jsx, ni dans mes fichie
   });
 
   it("ni dans aucun de mes bancs — ils lisent le TEXTE des sources", () => {
-    const dir = path.dirname(new URL(import.meta.url).pathname);
+    // 16.10 (fenetre) : sous Windows, URL.pathname rend « /C:/... » et scandir
+    // fabriquait « C:\C:\... ». fileURLToPath est la seule lecture juste.
+    const dir = path.dirname(fileURLToPath(import.meta.url));
     const fichiers = fs.readdirSync(dir).filter((f) => f.endsWith(".test.js"));
     expect(fichiers.length).toBeGreaterThanOrEqual(46);
     for (const f of fichiers) {

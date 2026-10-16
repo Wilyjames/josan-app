@@ -217,6 +217,6 @@ describe("④ Ce que la correction ne doit PAS changer", () => {
     // resserre aucun refus.
     const appels = [...SRC.matchAll(/rechnungMonatVerriegelt\(([^)]*)\)/g)]
       .map((m) => m[1].trim()).filter((a) => a !== "datum");
-    expect(appels).toEqual(["zrVon", "von", "`20${wo[3]}-${wo[2]}-01`"]);
+    expect(appels).toEqual(["tag", "zrVon", "von"]); // 16.10 BUGS-947 (L09, tranche 2) : meme retournement que befunde-05
   });
 });

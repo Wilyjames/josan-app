@@ -95,8 +95,8 @@ beforeEach(() => {
 //  ① LA LECTURE DE DÉPART, RELUE DANS LE CODE D'AUJOURD'HUI
 // ------------------------------------------------------------
 describe("① Ce que le fichier de la porte contient — et ne contient pas", () => {
-  it("`bestaetigen` est bien à la ligne 102 du fichier d'aujourd'hui", () => {
-    expect(REPO_SRC.split("\n")[101]).toContain("async bestaetigen({ key, nr, betrag");
+  it("`bestaetigen` est bien à la ligne 132 du fichier (16.10 : déplacée par la fusion) d'aujourd'hui", () => {
+    expect(REPO_SRC.split("\n")[131] /* 16.10 : deplacee par la fusion */).toContain("async bestaetigen({ key, nr, betrag");
   });
 
   it("le mot « storn » n'apparaît nulle part dans rechnungRepository.js", () => {
@@ -109,7 +109,7 @@ describe("① Ce que le fichier de la porte contient — et ne contient pas", ()
     const l = LOGIK_SRC.split("\n");
     expect(l[30]).toContain("export const istStorno = (row) => isRegStorno(row && row.status)");
     expect(l[56]).toContain("storno_konflikt");
-    expect(l[343]).toContain("!istStorno(r)");
+    expect(l[355]).toContain("!istStorno(r)"); // 16.10 : deplacee
     expect(istStorno({ status: "Storno" })).toBe(true);
     expect(istStorno({ status: "bez." })).toBe(false);
   });

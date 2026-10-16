@@ -90,9 +90,9 @@ beforeEach(() => {
 //  ① LA LIGNE D'AUJOURD'HUI (clause 546 : le code fait foi)
 // ------------------------------------------------------------
 describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
-  it("`freigeben` est bien à la ligne 529, et `monatSperrePruefen` à la ligne 56", () => {
+  it("`freigeben` est bien à la ligne 584 (16.10 : déplacée par la fusion des seize), et `monatSperrePruefen` à la ligne 56", () => {
     const lignes = REPO_SRC.split("\n");
-    expect(lignes[528]).toContain("async freigeben(id, belegungId, bis, akteur)");
+    expect(lignes[583]).toContain("async freigeben(id, belegungId, bis, akteur)");
     expect(lignes[55]).toContain("async function monatSperrePruefen(monat, was)");
   });
 
@@ -208,7 +208,7 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     expect(preuve.zeile).toBe(56);
     expect(preuve.beleg).toContain("async function monatSperrePruefen");
     // La porte commence l.529 : la preuve est 473 lignes AVANT elle.
-    expect(t.zeile).toBe(529);
+    expect(t.zeile).toBe(584);
     expect(preuve.zeile).toBeLessThan(t.zeile);
   });
 
@@ -222,8 +222,8 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     // cas. Quand l'appel manque, il se rabat sur la définition et peint vert
     // quand même — c'est le mécanisme du faux vert, pas un accident de
     // lecture.
-    expect(voisine.zeile).toBe(580);
-    expect(p.zeile).toBe(587);
+    expect(voisine.zeile).toBe(635);
+    expect(p.zeile).toBe(642); // 16.10 : la fusion a deplace l appel, meme preuve
     expect(p.zeile).toBeGreaterThan(voisine.zeile);
     expect(p.beleg).toContain("await monatSperrePruefen");
   });

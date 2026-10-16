@@ -190,7 +190,12 @@ describe("C5 · CHAÎNE — un inconnu n'est jamais montré comme un fait", () =
   it("le compteur de menu ne compte pas ZÉRO sur une lecture non faite", () => {
     // Un `|| []` ici aurait peint un menu calme sur une lecture qui n'a pas
     // eu lieu — et personne n'aurait su qu'il manquait quelque chose.
-    expect(APP).toMatch(/dokBadgeQ\.data===undefined\?0/);
+    // BUGS-947 S027-6 (L01) : la propriete, et plus le litteral `?0` qui la
+    // contredisait. Le canal « pas mesure » de `menueZaehler` est la clef a
+    // `null` ; rendre `undefined` seul ne suffisait pas. (Remplacement prescrit
+    // par L10, pose par la fenetre la ou les deux moities existent.)
+    expect(APP).toMatch(/const dokOffen=dokBadgeQ\.data===undefined\?undefined/);
+    expect(APP).toContain('if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;');
   });
 });
 

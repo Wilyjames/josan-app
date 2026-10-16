@@ -14,7 +14,7 @@
 //       src/modules/antraege/repository.js:263 ;
 //    ② LA DÉCISION — `sonstigeAntraegeRepository.antragBearbeiten`, l.447
 //       (status « genehmigt » / « abgelehnt » / « rueckfrage ») ;
-//    ③ et la coupe sur la paie — `vorschussAbziehen`, l.767, qui est le seul
+//    ③ et la coupe sur la paie — `vorschussAbziehen`, l.784 (16.10 : déplacée), qui est le seul
 //       étage où l'argent bouge vraiment.
 //
 //  CE QUE CE BANC ÉTABLIT. Les trois étages sont JOUÉS sur le magasin en
@@ -66,11 +66,11 @@ beforeEach(() => {
 //  ① LES LIGNES D'AUJOURD'HUI
 // ------------------------------------------------------------
 describe("① Les deux portes du Vorschuss, relues dans le code d'aujourd'hui", () => {
-  it("la DEMANDE est `antragStellen` l.263, la DÉCISION `antragBearbeiten` l.447", () => {
+  it("la DEMANDE est `antragStellen` l.267, la DÉCISION `antragBearbeiten` l.464 (16.10 : déplacées)", () => {
     const l = SRC.split("\n");
-    expect(l[262]).toContain("async antragStellen(a)");
-    expect(l[446]).toContain("async antragBearbeiten({ id, status, notiz, bearbeitetVon");
-    expect(l[766]).toContain("async vorschussAbziehen({ id, abgezogenVon");
+    expect(l[266]).toContain("async antragStellen(a)"); // 16.10 : deplacee
+    expect(l[463]).toContain("async antragBearbeiten({ id, status, notiz, bearbeitetVon"); // 16.10 : deplacee
+    expect(l[783]).toContain("async vorschussAbziehen({ id, abgezogenVon"); // 16.10 : deplacee
   });
 });
 

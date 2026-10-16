@@ -56,6 +56,15 @@ function teilErgebnis(e, dossierVon) {
     fehlend: [{ art: "beleg", text: "Ausnahme genehmigt: der Nachweis fehlt trotzdem" }] };
   if (e.deckende.length > 1) return { ergebnis: DECKUNG.KONFLIKT,
     fehlend: [{ art: "konflikt", text: "Zwei Nachweise beanspruchen dieselbe Leistung" }] };
+  // 16.10.2026 · BUGS-947 (L05, cause S159-8 chez L09) — UN REFUS TRANCHE N'EST
+  // PAS UNE ABSENCE. Depuis que le Postfach sort les refus de `deckende` et
+  // les nomme dans `abgelehnte` (postfach.js), le lecteur doit les lire la :
+  // `fehlt` dit « on ne sait pas », `abgelehnt` dit « quelqu'un a decide ».
+  // La garde `!e.deckende.length` n'est pas decorative : un refus A COTE d'un
+  // Nachweis valable ne doit pas faire dire « refuse » a une prestation couverte.
+  if (!e.deckende.length && e.abgelehnte && e.abgelehnte.length) {
+    return { ergebnis: DECKUNG.ABGELEHNT, fehlend: [{ art: "annahme", text: "Vom LN-Management abgelehnt" }] };
+  }
   switch (e.stand) {
     case ERWARTUNG_STAND.GEDECKT: return { ergebnis: DECKUNG.GEDECKT, fehlend: [] };
     case ERWARTUNG_STAND.PRUEFUNG_ERWARTET: {

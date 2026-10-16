@@ -84,7 +84,10 @@ describe("LAUF 4 · K9 · les écrans P5 et leur porte", () => {
 
   it("⑤ la cloche est sur chaque écran, et sa ligne porte sa preuve", () => {
     expect(Object.keys(UEBERALL)).toEqual(["cloche"]);
-    expect(UEBERALL.cloche.weg).toMatch(/App\.jsx:5536/);
+    // 16.10.2026 — l epingle se dit par le CONTENU : la fusion des seize a
+    // deplace la ligne de la cloche ; le fait (NotificationBell dans la coque)
+    // ne bouge pas, le numero oui.
+    expect(UEBERALL.cloche.weg).toMatch(/NotificationBell, src\/legacy\/App\.jsx:\d+/);
     const c = schirmAdresse("cloche", "2026-11-26");
     expect(c).toMatchObject({ pfad: null, p5: "cloche", voletAnker: ["schale-glocke-knopf"] });
   });
