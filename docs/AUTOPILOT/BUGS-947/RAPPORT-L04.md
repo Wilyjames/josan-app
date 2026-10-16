@@ -790,20 +790,40 @@ et non pas seulement ce que le conflit affiche.
          --include="*.test.*" src scripts
     ```
 
-    | | sur ma branche |
-    |---|---|
-    | bancs arpenteurs dans tout le depot | **117** |
-    | ... dont ceux qui balayent `src/lib` | **53** |
-    | ... dont ceux qui NOMMENT un de mes 36 `src/lib/*.js` modifies | **39** |
-    | **... qui me voient SANS me nommer — mes aveugles** | **14** |
+    | | critere | |
+    |---|---|---|
+    | bancs arpenteurs dans tout le depot | forme L01 ci-dessus | **117** |
+    | ... dont ceux qui ECRIVENT « lib » | `"src/lib\|/lib"\|lib/\|SRC, *"lib"\|join([^)]*lib` | **53** |
+    | ... dont ceux qui balayent TOUT `src` | `"src"\|'src'\|src/**\|["src\|, *"src"\|readdirSync("src"` | **50** |
+    | **UNION — les bancs qui VOIENT `src/lib`** | les deux ci-dessus | **81** |
+    | ... dont ceux qui NOMMENT un de mes 37 fichiers | chemin complet, ou import relatif du module | **42** |
+    | **... qui me voient SANS me nommer — mes aveugles** | le reste | **39** |
+
+    **LA PREMIERE VERSION DE CETTE LIGNE DISAIT 53 / 39 / 14, ET C'ETAIT FAUX — CORRECTION DU
+    16.10.2026, 13h40, ET LA FAUTE EST LA MIENNE DEUX FOIS DANS LA MEME MESURE.** Mon critere
+    de balayage exigeait que le banc **ECRIVE « lib »**. Un banc qui balaye `src` EN ENTIER
+    (`readdirSync("src")`, `"src/**"`) voit `src/lib` dedans **sans jamais ecrire « lib »**, et
+    mon critere le jetait : 50 bancs de plus, dont 25 aveugles de plus. **C'est mot pour mot la
+    faute du `--include='*.test.js'`, un etage plus haut — et c'est la plus bete des deux,
+    parce que l'objet MEME du troisieme terme est « voir sans nommer ».** Je ne l'ai pas
+    trouvee en relisant : je l'ai trouvee parce que le QUATRIEME terme m'a force a re-ecrire le
+    critere du troisieme et que **je n'ai pas retrouve mes propres chiffres** — j'ai du aller
+    relire ma commande dans mon transcript pour savoir ce que j'avais mesure. **La loi de L07
+    se verifie donc sur moi : l'angle mort d'une methode est invisible depuis cette methode.**
+    Ce qui ne bouge pas : le 117, la lecon sur `*.test.*`, les quatre manques lus un par un, le
+    refus du vert de ma branche et son motif, et le rouge de `m4`. **C'est le filtre du
+    denominateur INTERMEDIAIRE qui etait faux, pas la forme d'enumeration ni la mesure jouee.**
+    Et je retire une phrase : « les 53 moins 39 sont ces 14 » etait de l'arithmetique sur un
+    denominateur faux. La forme juste n'est pas une soustraction mais **l'union des deux
+    criteres de balayage, puis la soustraction du nommage strict.**
 
     **ET LA PREMIERE CHOSE QUE CETTE MESURE M'A APPRISE EST CONTRE MOI : ma propre forme
     sous-comptait le denominateur.** J'avais ecrit `--include='*.test.js'` et trouve **113**.
     La forme de L01 dit `*.test.*` et ajoute `from "glob"` : elle en trouve **117**. Les quatre
     manques sont `verdrahtung-lauf3.test.mjs`, `l3-recours-datiert.test.mjs`,
     `agenten-datumfeld.test.jsx` et `agenten-responsive-planung.test.jsx` — **lus un par un,
-    aucun des quatre ne balaye `src/lib`**, donc 53 et 14 tiennent et le reste de la mesure
-    n'est pas touche. Mais la lecon est la meme que celle du n°18 : **une extension de fichier
+    aucun des quatre n'ECRIT « lib »** ; trois d'entre eux balayent en revanche tout `src`, et
+    c'est le critere corrige ci-dessous qui les recupere. Mais la lecon est la meme que celle du n°18 : **une extension de fichier
     ecrite trop etroit ne rend pas une erreur, elle rend un chiffre plus petit** — et un
     chiffre plus petit se lit comme une bonne nouvelle.
 
@@ -846,8 +866,42 @@ et non pas seulement ce que le conflit affiche.
     nommee ci-dessus, les 14 bancs qui balayent `src/lib` sans nommer mes fichiers sont verts
     sauf `m4-rejeu-des-presumes`, dont les trois cas sont ceux de l'arbitrage en cours. Je ne
     dis pas « zero rouge sur mon perimetre » — je dis quelle population a ete jouee, sur quel
-    arbre, avec quelle forme d'enumeration, et ce qu'elle a rendu. Les 39 qui me nomment
-    relevent du terme « symboles », deja couvert plus haut ; les 53 moins 39 sont ces 14.
+    arbre, avec quelle forme d'enumeration, et ce qu'elle a rendu. Les 42 qui me nomment
+    relevent du terme « symboles » ; les aveugles sont l'union moins eux.
+
+23. **LE QUATRIEME TERME — CE QU'UN BANC VOIT PAR CE QU'IL IMPORTE. Enumere chez moi, avec une
+    narrowing que la consigne ne portait pas et qui me parait necessaire.** Les trois premiers
+    termes sont tous de la citation ou du parcours DIRECT. Le quatrieme dit : **un banc voit mes
+    fichiers si QUELQUE CHOSE QU'IL IMPORTE les voit** — il n'arpente pas lui-meme, il importe un
+    module qui arpente. La forme est de L01 ; la coordination ne me l'a pas demandee, et c'est
+    mon propre argument qui m'y obligeait : **un terme qu'on n'a pas cherche n'est pas un terme
+    absent.** (C'est en le mesurant que j'ai trouve la faute du troisieme, ci-dessus.)
+
+    | | |
+    |---|---|
+    | modules NON-test qui arpentent (forme L01, hors `*.test.*` et `__tests__`) | **85** |
+    | ... dont ceux qui balayent un arbre contenant `src/lib` | **50** |
+    | bancs qui importent un de ces 50 | **73** |
+    | moins mes 81 voyants, moins les bancs qui nomment un de mes 37 | |
+    | **QUATRIEME TERME — population NEUVE pour L04** | **51** |
+
+    **Les 85 de L01 sont retrouves a l'identique, et le delta est explique plutot qu'arrondi** :
+    ma forme en trouvait 87, parce que j'y avais ajoute `from 'glob'` (apostrophes simples) et
+    `glob(` nu. Les deux fichiers de plus sont `scripts/build-schein-archive.py` et
+    `scripts/extract-personalakte.py` — **des scripts PYTHON** (`glob.glob`), qu'aucun banc JS ne
+    peut importer. **85 est donc le bon nombre du cote JS, et mes deux marqueurs en plus ne sont
+    pas inutiles pour autant : ils trouvent des arpenteurs reels, simplement hors de la chaine
+    d'import des bancs.** Un marqueur de plus qui ramene un objet hors-sujet n'est pas une
+    erreur de forme — c'est un objet a classer, et il faut le dire plutot que de l'effacer.
+
+    **LA NARROWING QUE JE PROPOSE AUX SEIZE : le quatrieme terme doit filtrer les modules sur CE
+    QU'ILS BALAYENT.** Sur les 85, **35 ne balayent que des arbres de `scripts/`** (la machinerie
+    de campagne) : un banc qui les importe n'a jamais vu `src/lib`, et le compter gonfle le rayon
+    sans rien mesurer. Sans ce filtre j'obtenais **81** bancs neufs au lieu de 51 — **30 de faux
+    positifs, c'est-a-dire la faute INVERSE de celle du troisieme terme, et elle coute du temps
+    de banc a tous les lots.** Les deux fautes se repondent et la lecon est une seule : **un
+    denominateur n'est juste que si son critere nomme CE QUI EST MESURE — ni le fichier qui se
+    nomme, ni le module qui arpente ailleurs.**
 
 ## Les pieges du lot, et ce qu'ils ont donne
 
