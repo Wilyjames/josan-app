@@ -276,7 +276,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const akzeptieren = async (e) => {
       let r;
       try {
-        r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer) });
+        // BUGS-947 S159-1 : le mois du jour jugé voyage jusqu'à la porte,
+        // comme il le fait déjà pour `akzeptanzZurueck` et `ablehnen`.
+        r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer),
+          monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
@@ -408,6 +411,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         r = await lnManagementRepository.boxAkzeptieren({
           tag: week.tag, bi: box.bi, von: isoTag(box.von), bis: isoTag(box.bis),
           vonD: box.vonD, bisD: box.bisD, tage, baustelle: box.title, akteur: ref.current.akteur, lnId: box.lnId,
+          monat: box.vonD != null ? (isoTag(dayDate(week.monday, box.vonD)) || "").slice(0, 7) : null,
         });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
@@ -426,11 +430,24 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const behalten = zaehl.filter((d) => d >= vonD && d <= bisD);
       const entfernen = zaehl.filter((d) => d < vonD || d > bisD);
       if (!behalten.length) { toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn"); return; }
+      // 16.10.2026 · BUGS-947 S159-1 — LE HAKEN APRÈS LA PORTE, PLUS AVANT.
+      // Exactement la correction du 24.09 pour `boxAkzeptieren` juste au
+      // dessus : la porte peut désormais refuser (mois clos), et poser le
+      // haken d'abord aurait affirmé à l'écran que le LN couvre la période
+      // alors que rien n'est écrit. `behalten` ne vient pas de la réponse :
+      // le déplacer ne change rien au cas passant.
+      let r;
+      try {
+        r = await lnManagementRepository.boxManuellZuordnen({
+          tag: week.tag, bi: box.bi, von: isoTag(dayDate(week.monday, vonD)), bis: isoTag(dayDate(week.monday, bisD)),
+          vonD, bisD, tage: behalten, baustelle: box.title, akteur: ref.current.akteur, lnId: box.lnId,
+          monat: (isoTag(dayDate(week.monday, vonD)) || "").slice(0, 7),
+        });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return null;
+      }
       setHakenTage(box.bi, behalten, entfernen);
-      const r = await lnManagementRepository.boxManuellZuordnen({
-        tag: week.tag, bi: box.bi, von: isoTag(dayDate(week.monday, vonD)), bis: isoTag(dayDate(week.monday, bisD)),
-        vonD, bisD, tage: behalten, baustelle: box.title, akteur: ref.current.akteur, lnId: box.lnId,
-      });
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(`${tt("LN-Zeitraum manuell zugeordnet")} · ${box.title} (${behalten.length} ${tt("Tage")}) ✓`);
@@ -452,13 +469,6 @@ export function useLnManagement(data, week, wi, opts = {}) {
         return 0;
       }
       const { updateWeek: uw, wi: w } = ref.current;
-      if (uw) uw(w, (ww) => {
-        covered.forEach((box) => {
-          const b = ww.blocks[box.bi];
-          if (!b) return;
-          box.gedeckteTage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
-        });
-      });
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       const von = iso(dayDate(week.monday, Math.min(vonD, bisD)));
@@ -471,10 +481,37 @@ export function useLnManagement(data, week, wi, opts = {}) {
           tage: box.gedeckteTage, akteur: ref.current.akteur, ts: new Date().toISOString(),
           baustelle: box.title, zeitraumAlle: !A, ...(A ? { anr: A } : {}) },
       }));
-      const r = await lnManagementRepository.zeitraumAlleZuordnen({
-        tag: week.tag, von, bis, boxRecs, baustellen: covered.map((b) => b.title),
-        anzahlTage: covered.reduce((n, b) => n + b.gedeckteTage.length, 0), akteur: ref.current.akteur,
-        anr: A,
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S158-4 — LE PLAN ÉTAIT MARQUÉ AVANT QUE LA
+      //  PORTE N'AIT DIT OUI.
+      //
+      //  Le haken (`ln`/`re` = « X ») partait dans le plan par `updateWeek`
+      //  AVANT l'écriture du magasin. Les portes appelées ici refusent (mois
+      //  clos, droit d'écriture, et depuis S159-1 les portes de période aussi) :
+      //  sur un refus, le plan gardait ses croix et aucun rec n'était écrit.
+      //  L'écran affirmait alors une couverture que rien ne justifie — et c'est
+      //  ce plan-là que lisent la facturation et le Baustellen-Postfach.
+      //
+      //  Même ordre que `boxAkzeptieren` depuis le 24.09 : la porte d'abord,
+      //  le plan ensuite, et le refus se dit.
+      // ------------------------------------------------------------
+      let r;
+      try {
+        r = await lnManagementRepository.zeitraumAlleZuordnen({
+          tag: week.tag, von, bis, boxRecs, baustellen: covered.map((b) => b.title),
+          anzahlTage: covered.reduce((n, b) => n + b.gedeckteTage.length, 0), akteur: ref.current.akteur,
+          anr: A,
+        });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return 0;
+      }
+      if (uw) uw(w, (ww) => {
+        covered.forEach((box) => {
+          const b = ww.blocks[box.bi];
+          if (!b) return;
+          box.gedeckteTage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
+        });
       });
       sync(r.ln);
       verlaufQ.refetch();
@@ -747,7 +784,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const alsErhalten = async (e) => {
       let r;
       try {
-        r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra });
+        r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
+          monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
@@ -980,8 +1018,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const rechnungBestaetigen = async (e) => {
       const nr = e.vorschlag && e.vorschlag.nr;
       if (!nr) return;
+      // BUGS-947 S158-4 (voir le bloc de `zeitraumAufAlleAnwenden`) : la porte
+      // d'abord — `rechnungRepository.bestaetigen` refuse un mois clos.
+      try {
+        await rechnungRepository.bestaetigen({ key: e.key, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: false });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return;
+      }
       setRechnung(e, nr, true);
-      await rechnungRepository.bestaetigen({ key: e.key, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: false });
       zuordnungQ.refetch();
       verlaufQ.refetch();
       const g = reAufGleicheBaustellen(e);
@@ -1020,8 +1065,14 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // Corriger / attribuer manuellement une facture choisie (file manuelle, multi-chantiers…).
     const rechnungManuellZuordnen = async (e, nr, betrag = null) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung wählen"), "warn"); return; }
+      // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
+      try {
+        await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: true });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return;
+      }
       setRechnung(e, nr, true);
-      await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: true });
       zuordnungQ.refetch();
       verlaufQ.refetch();
       const gm = reAufGleicheBaustellen(e);
@@ -1047,8 +1098,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund"), pflicht: true },
       });
       if (!ja || !ja.ok) return;
+      // BUGS-947 S158-4 : effacer les coches RE avant que la porte n'accepte
+      // laissait, sur un refus, un chantier sans facture au plan et une
+      // Zuordnung intacte au magasin.
+      try {
+        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim() });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return;
+      }
       setRechnung(e, "", false);
-      await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim() });
       zuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Rechnungs-Zuordnung aufgehoben"));
@@ -1061,6 +1120,20 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const ziele = baustellenImZeitraum(week, vonD, bisD);
       if (!ziele.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
       const { updateWeek: uw, wi: w } = ref.current;
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
+      // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
+      try {
+        await rechnungRepository.zeitraumZuordnen({
+          keys: ziele.map((o) => o.key), nr, betrag,
+          von: iso(dayDate(week.monday, Math.min(vonD, bisD))),
+          bis: iso(dayDate(week.monday, Math.max(vonD, bisD))),
+          baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
+        });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return 0;
+      }
       if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
@@ -1068,14 +1141,6 @@ export function useLnManagement(data, week, wi, opts = {}) {
           b.rechnr = nr;
           (o.tage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
         });
-      });
-      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
-      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      await rechnungRepository.zeitraumZuordnen({
-        keys: ziele.map((o) => o.key), nr, betrag,
-        von: iso(dayDate(week.monday, Math.min(vonD, bisD))),
-        bis: iso(dayDate(week.monday, Math.max(vonD, bisD))),
-        baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
@@ -1094,6 +1159,21 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const ziele = baustellenNachAnr(week, anr, vonD, bisD);
       if (!ziele.length) { toast && toast(tt("Keine Baustelle mit dieser A-Nummer"), "warn"); return 0; }
       const { updateWeek: uw, wi: w } = ref.current;
+      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
+      const hatZr = vonD != null && bisD != null;
+      // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
+      try {
+        await rechnungRepository.zeitraumZuordnen({
+          keys: ziele.map((o) => o.key), nr, betrag, anr: String(anr).trim(),
+          von: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
+          bis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
+          baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
+        });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return 0;
+      }
       if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
@@ -1101,15 +1181,6 @@ export function useLnManagement(data, week, wi, opts = {}) {
           b.rechnr = nr;
           (o.gedeckteTage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
         });
-      });
-      // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
-      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      const hatZr = vonD != null && bisD != null;
-      await rechnungRepository.zeitraumZuordnen({
-        keys: ziele.map((o) => o.key), nr, betrag, anr: String(anr).trim(),
-        von: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
-        bis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
-        baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
