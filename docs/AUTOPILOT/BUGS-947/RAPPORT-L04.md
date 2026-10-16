@@ -1315,6 +1315,71 @@ et non pas seulement ce que le conflit affiche.
     mentent.**
 
 
+29. **ETAT FINAL DES TROIS ROUGES SUR LA TETE DEPLOYEE `cc74a289c` — DEUX SONT VERTS, LE
+    TROISIEME EST ENCORE ROUGE ET SA CAUSE A CHANGE D'ECHELLE : 1633 ENTREES AU LIEU DE 210. Et
+    c'est la demonstration que la journee cherchait.**
+
+    La coordination m'annonce les trois fermes. **Les statiques le confirment** : `3844d9b8c` est
+    ancetre, les cinq « Keine Berechtigung » sont la, le blob de `LeitstandBelege.jsx` est
+    identique a celui de L07 ; `LIENS-LAUF-4.json` est passe de `2631602da` a `bca99d48a` et ses
+    210 entrees `main.jsx` citent **197** et non plus 194 ; les six `preuveGebaut` sont relues
+    ligne par ligne et **aucune n'est perimee** (193 · 583 · 145 · 425 · 429 · 182 — exactement la
+    distribution que la regle 6/6 avait predite AVANT la re-signature). **Mais je n'ai pas declare
+    les bancs verts sur cette foi** : un blob dit qu'une cause est partie, pas qu'un banc passe.
+    Joues sur `cc74a289c`, recette du n°20 :
+
+    ```
+    audit-knopf-ohne-grund.test.js        VERT        (S38 ferme)
+    leser-anker-uebertragen.test.js       VERT        (les deux ort re-signes)
+    liens.test.js                         ROUGE  ⑦ ET ⑨
+    Test Files  1 failed | 2 passed (3)      Tests  2 failed | 25 passed (27)
+    ```
+
+    **DEUX ROUGES LA OU IL Y EN AVAIT UN, et le nouveau nomme une commande que personne n'a
+    lancee** : ⑨ « table en retard : relancer `node scripts/v10/lauf4/liens.mjs --plan` ». **Le
+    registre a DEUX productions et la regeneration n'en a fait qu'une.**
+
+    **ET LE ⑦, rejoue avec le predicat du banc sur tout le registre :**
+
+    ```
+    entrees perimees sur la tete deployee : 1633   -   et TOUTES citent src/legacy/App.jsx
+       (les 210 de main.jsx sont saines : rien n'a touche main.jsx depuis la regeneration)
+    ```
+
+    **LA SEQUENCE, ET ELLE EST LA LECON :**
+
+    ```
+    a83403478   16:56 Berlin   « Les digues tiennent… »   REGENERE le registre — juste a cet instant
+                                                          App.jsx : 22 035 lignes
+    cc74a289c   le commit SUIVANT, la tete DEPLOYEE       App.jsx : 22 061   (+26)
+                                                          -> 1633 entrees perimees
+    ```
+
+    **Le registre a ete regenere, puis invalide PAR LE COMMIT SUIVANT — celui-la meme qui a ete
+    deploye.** Un seul commit, vingt-six lignes inserees, **1633 mensonges**. Et l'ordre de
+    grandeur est huit fois celui du probleme d'origine : `0b584f34e` avait peri 210 entrees avec
+    +3 lignes dans `main.jsx` ; `cc74a289c` en perime 1633 avec +26 dans `App.jsx`, parce que
+    `App.jsx` est cite 1633 fois.
+
+    > **« Regenerer une fois au point de fusion » ne peut pas marcher : la regeneration est
+    > invalidee par le premier commit qui insere une ligne, et il n'y a aucun moment ou plus rien
+    > n'arrive. Un registre par adresse n'a pas de fenetre de validite — il a un instant.**
+
+    **C'est l'argument que le remede de Wilfrid attendait, et il est mesure plutot que raisonne.**
+    La cellule DERIVEE a suivi les deux deplacements sans que personne la touche (5 605 → 5 601) ;
+    le registre par adresse a ete regenere a la main et il mentait de nouveau un commit plus tard.
+    **Ce n'est donc pas une question de discipline de regeneration : c'est que la regeneration ne
+    peut pas gagner la course.**
+
+    **CE QUE JE CORRIGE DE MA PROPRE CLOTURE** : j'avais marque les trois « ENCORE ROUGE ». Deux
+    sont verts et je l'ecris avec leur mesure ; le troisieme l'est toujours, pour une cause qui
+    n'est plus la mienne (`App.jsx`, pas `main.jsx`) et avec un second volet que je n'avais pas vu
+    (`--plan`). **Hors de mon perimetre, et je n'y touche pas : route.** Remede d'aujourd'hui :
+    **les DEUX commandes, `liens.mjs` et `liens.mjs --plan`, sur la tete finale et pas sur une
+    tete intermediaire.** Remede du train 3 : celui de Wilfrid, et la mesure ci-dessus est son
+    dossier.
+
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
