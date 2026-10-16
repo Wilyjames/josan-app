@@ -987,9 +987,45 @@ export const RANG_SCHWERE = Object.freeze({ rot: 40, orange: 20, info: 0 });
 const STUNDE = 3600 * 1000;
 const TAG_MS = 24 * STUNDE;
 
+// ------------------------------------------------------------
+//  DEFAUTS JOSAN-V2-R14 et S061-3 — LIRE UN JOUR COMME LA MAISON LE LIT.
+//
+//  R14 : `istDatum` accepte la date allemande (« 05.10.2026 », « 05.10.26 »),
+//  elle est gardee telle quelle comme `tag` et sert de `frist` de repli. Mais
+//  `new Date("05.10.2026")` lit l americaine MM.JJ et rend le 10 MAI : le rang
+//  d urgence se trompait de cinq mois, et « 13.10.2026 » rendait Invalid Date,
+//  donc aucune urgence du tout.
+//
+//  S061-3 : `new Date("2026-10-05")` rend MINUIT UTC, soit 01:00 ou 02:00 a
+//  Berlin. Un jour nu se lit donc en minuit LOCAL, exactement comme `zuDatum`
+//  de dates.js le fait pour toute la maison, sans decalage ecrit a la main.
+// ------------------------------------------------------------
+const DE_DATUM = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/;
+const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
+
 function alsZeit(v) {
   if (!v) return null;
-  const d = v instanceof Date ? v : new Date(v);
+  if (v instanceof Date) {
+    const t0 = v.getTime();
+    return Number.isNaN(t0) ? null : t0;
+  }
+  // Un horodatage en nombre reste un horodatage : `new Date(n)` le lit,
+  // `new Date(String(n))` non.
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  const s = text(v);
+  const de = DE_DATUM.exec(s);
+  if (de) {
+    const jahr = de[3].length === 2 ? 2000 + Number(de[3]) : Number(de[3]);
+    const d0 = new Date(jahr, Number(de[2]) - 1, Number(de[1]));
+    // Le 31.02 ne rentre pas : une date qui se replie sur un autre jour
+    // n est pas une date.
+    if (d0.getFullYear() !== jahr || d0.getMonth() !== Number(de[2]) - 1
+      || d0.getDate() !== Number(de[1])) return null;
+    return d0.getTime();
+  }
+  const iso = ISO_TAG.exec(s);
+  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+  const d = new Date(s);
   const t = d.getTime();
   return Number.isNaN(t) ? null : t;
 }

@@ -152,7 +152,11 @@ export function arbzgMessung(woche, name) {
   const ruheLuecken = [];
   for (let i = 1; i < seg.length; i += 1) {
     const luecke = seg[i].s - seg[i - 1].en;
-    if (luecke >= 0) ruheLuecken.push({ tag: seg[i].tag, minuten: luecke });
+    // DEFAUT JOSAN-V2-R06 — une lacune NEGATIVE veut dire que deux services
+    // se CHEVAUCHENT, donc le pire manquement au repos qui soit. Le code la
+    // jetait, et la regle du repos ne se declenchait jamais pour elle. Un
+    // chevauchement compte desormais pour zero minute de repos.
+    ruheLuecken.push({ tag: seg[i].tag, minuten: Math.max(0, luecke) });
   }
   return Object.freeze({
     gemessen: true,

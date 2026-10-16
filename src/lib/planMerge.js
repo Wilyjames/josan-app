@@ -315,6 +315,13 @@ function listeFusion(lauf, pfad, b, m, s, elementFusion, anker) {
   const aM = nachAnker[0] && nachAnker[1] ? nachAnker[0] : ausrichten(basis, meins);
   const aS = nachAnker[0] && nachAnker[1] ? nachAnker[1] : ausrichten(basis, server);
   const raus = [];
+  // DEFAUT JOSAN-V2-R16 — LE CHEMIN D UN CONFLIT EST CELUI DU RESULTAT.
+  // Les chemins se batissaient sur l index de la BASE (`${pfad}.${i}`), et
+  // `konfliktAnwenden` les applique a la semaine FUSIONNEE, ou l index n est
+  // pas le meme des qu une ligne a ete ajoutee ou retiree avant. « Garder la
+  // mienne » reposait donc ma valeur sur la LIGNE D UN AUTRE. L index du
+  // resultat est `raus.length` au moment ou l element y entre.
+  const verschwunden = [];
   const einfuegen = (nach) => {
     // Le serveur d'abord (c'est l'enregistré), puis moi : deux ajouts au même
     // endroit tiennent tous les deux, et l'ordre est le même à chaque rejeu.
@@ -330,7 +337,7 @@ function listeFusion(lauf, pfad, b, m, s, elementFusion, anker) {
       // modification enregistrée ne meurt pas d'une suppression non
       // enregistrée : elle reste, et la question est posée.
       if (gleichwertig(server[is], basis[i])) { einfuegen(i); continue; }
-      lauf.konflikte.push({ pfad: `${pfad}.${i}`, meins: null, server: kopie(server[is]), basis: kopie(basis[i]) });
+      lauf.konflikte.push({ pfad: `${pfad}.${raus.length}`, meins: null, server: kopie(server[is]), basis: kopie(basis[i]) });
       raus.push(kopie(server[is])); einfuegen(i); continue;
     }
     if (is < 0) {
@@ -338,13 +345,20 @@ function listeFusion(lauf, pfad, b, m, s, elementFusion, anker) {
       // ce que quelqu'un a supprimé : la suppression tient, et ce que
       // j'avais tapé part dans le conflit — rien n'est perdu du rapport.
       if (!gleichwertig(meins[im], basis[i])) {
-        lauf.konflikte.push({ pfad: `${pfad}.${i}`, meins: kopie(meins[im]), server: null, basis: kopie(basis[i]) });
+        // L element n est PAS dans le resultat : son chemin ne doit designer
+        // aucune autre ligne. Il se fixe apres la boucle, au-dela de la
+        // longueur finale, pour que `konfliktAnwenden` reponde « ce chemin
+        // n existe plus » au lieu d ecrire sur la ligne du voisin.
+        const k = { pfad: "", meins: kopie(meins[im]), server: null, basis: kopie(basis[i]) };
+        verschwunden.push(k);
+        lauf.konflikte.push(k);
       }
       einfuegen(i); continue;
     }
-    raus.push(elementFusion(lauf, `${pfad}.${i}`, basis[i], meins[im], server[is]));
+    raus.push(elementFusion(lauf, `${pfad}.${raus.length}`, basis[i], meins[im], server[is]));
     einfuegen(i);
   }
+  verschwunden.forEach((k, n) => { k.pfad = `${pfad}.${raus.length + n}`; });
   return raus;
 }
 
@@ -454,6 +468,13 @@ export function planZusammenfuehren(basis, meins, server) {
 
   const blocks = [];
   const gelegt = new Set();
+  // DEFAUT JOSAN-V2-R16 — LE CHEMIN D UN CONFLIT EST CELUI DU RESULTAT.
+  // `blocks.${iB}` est l index du Kasten dans la BASE ; `konfliktAnwenden`
+  // applique ce chemin a la semaine FUSIONNEE, ou un Kasten ajoute ou
+  // supprime decale tout ce qui suit. « Garder la mienne » ecrivait donc ma
+  // valeur dans UN AUTRE Kasten. L index du resultat est `blocks.length` au
+  // moment ou le Kasten y entre.
+  const verschwundeneKaesten = [];
   const lege = (k) => {
     if (gelegt.has(k)) return;
     gelegt.add(k);
@@ -465,7 +486,7 @@ export function planZusammenfuehren(basis, meins, server) {
       blocks.push(kopie(M.blocks[iM]));
       return;
     }
-    const pfad = `blocks.${iB}`;
+    const pfad = `blocks.${blocks.length}`;
     if (iM === undefined && iS === undefined) return; // supprimé des deux côtés
     if (iM === undefined) {
       if (gleichwertig(S.blocks[iS], B.blocks[iB])) return;   // je l'ai supprimé, lui pas touché
@@ -476,7 +497,13 @@ export function planZusammenfuehren(basis, meins, server) {
     }
     if (iS === undefined) {
       if (!gleichwertig(M.blocks[iM], B.blocks[iB])) {
-        lauf.konflikte.push({ pfad, meins: kopie(M.blocks[iM]), server: null, basis: kopie(B.blocks[iB]) });
+        // Ce Kasten n est PAS dans le resultat : son chemin ne doit designer
+        // aucun autre Kasten. Il se fixe apres la marche, au-dela de la
+        // longueur finale, pour que `konfliktAnwenden` reponde « ce chemin
+        // n existe plus » plutot que d ecrire sur le Kasten du voisin.
+        const kf = { pfad: "", meins: kopie(M.blocks[iM]), server: null, basis: kopie(B.blocks[iB]) };
+        verschwundeneKaesten.push(kf);
+        lauf.konflikte.push(kf);
         merkeHinweis(lauf, HINWEIS.kastenGeloeschtUndGeaendert, pfad);
       }
       return;                                          // la suppression enregistrée tient
@@ -492,6 +519,7 @@ export function planZusammenfuehren(basis, meins, server) {
   for (const k of reihe) lege(k);
   for (const k of andere) lege(k);
   for (const k of kB) lege(k);
+  verschwundeneKaesten.forEach((kf, n) => { kf.pfad = `blocks.${blocks.length + n}`; });
 
   const ergebnis = {
     tag: werteFusion(lauf, "tag", B.tag, M.tag, S.tag, false),
@@ -566,6 +594,14 @@ export function konfliktAnwenden(woche, pfad, wert) {
     w[teile[0]] = kopie(wert);
     return { woche: w, gesetzt: true };
   }
+  // DEFAUT JOSAN-V2-R17 — L ORDRE DES KAESTEN N EST PAS UN CHAMP DE TABLEAU.
+  // `blocks.reihenfolge` menait la marche jusqu a `w.blocks`, puis posait
+  // `blocks["reihenfolge"] = valeur` sur le TABLEAU. La fonction rendait
+  // `gesetzt: true` alors que rien ne changeait : `packWeek` jette cette
+  // propriete au premier enregistrement. Un chemin qu on ne sait pas appliquer
+  // se dit, il ne se simule pas — l appelant annonce alors « Pfad gibt es
+  // nicht mehr » au lieu de certifier un ordre qui n a pas bouge.
+  if (pfad === PFAD_REIHENFOLGE) return { woche: w, gesetzt: false };
   let ziel = w;
   for (let i = 0; i < teile.length - 1; i++) {
     const t = teile[i];

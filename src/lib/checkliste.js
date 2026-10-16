@@ -662,7 +662,13 @@ export function datumsIntervalle(daten) {
   const spannen = [];
   let a = tage[0], v = tage[0];
   for (let i = 1; i < tage.length; i++) {
-    if (tage[i] - v === 86400000) { v = tage[i]; continue; }
+    // DEFAUT JOSAN-V2-R01 — la suite des jours se mesurait en 86 400 000 ms.
+    // Les bornes sont des minuits LOCAUX : au changement d heure de Berlin
+    // l ecart entre deux jours consecutifs vaut 23 h (29.03) ou 25 h (25.10),
+    // et la plage se coupait en deux. On compare donc au JOUR CIVIL suivant.
+    const naechster = new Date(v);
+    naechster.setDate(naechster.getDate() + 1);
+    if (tage[i] === naechster.getTime()) { v = tage[i]; continue; }
     spannen.push({ von: new Date(a), bis: new Date(v) });
     a = tage[i]; v = tage[i];
   }
