@@ -144,21 +144,46 @@ describe("L16 · I — reparations gardees, prouvees en jouant le code", () => {
 
   // A.2/LL635-643 (etait : `gap>=0` ecartait les chevauchements en silence).
   it("A.2/LL635-643 — un double engagement est signale, et nomme comme chevauchement", () => {
-    // PIEGE DE FIXTURE, signale par L04 le 16.10 et garde ici : `namensSchluessel`
-    // ne normalise pas l'umlaut, donc « Anna Müller » et « anna muller » font
-    // DEUX groupes — aucune paire adjacente, aucune violation vue, et ce test
-    // passerait au vert en mesurant l'INVERSE de ce qu'il affirme. Le nom vient
-    // donc d'UNE seule constante, et les deux postes ne peuvent pas diverger.
-    const NOM = "Anna Muller";
-    const data = { stammdaten: { mitarbeiter: [{ id: "m1", name: NOM }] }, weeks: [
+    // PIEGE DE FIXTURE, signale par L04 le 16.10. Sa forme exacte compte, donc
+    // elle est LUE et non supposee : `namensSchluessel` (format.js:103) est
+    // `clean(x).toLowerCase()` — il normalise la casse et les espaces, il NE
+    // normalise PAS l'umlaut. « Anna Müller » et « anna muller » feraient donc
+    // deux groupes, aucune paire adjacente, aucune violation vue : ce test
+    // passerait au vert en mesurant l'INVERSE de ce qu'il affirme.
+    //
+    // D'ou les deux orthographes ci-dessous : elles diffèrent par la SEULE
+    // chose que la clef normalise (la casse), toutes deux en ASCII. Si elles
+    // formaient deux groupes, `v.length` tomberait a 0 et le test rougirait —
+    // le piege reste donc garde, et la difference achète DEUX mesures de plus.
+    const TOT = "anna muller";          // le poste le plus TOT, ecrit en bas de casse
+    const TARD = "Anna Muller";         // le poste le plus TARD, ecrit en capitales
+    const data = { stammdaten: { mitarbeiter: [{ id: "m1", name: TARD }] }, weeks: [
       woche("KW20", new Date(2026, 4, 11).toISOString(), [
-        block({ titel: "BAU-A", schichten: [{ d: 1, uhrzeit: "06:00-14:00", name: NOM }] }),
-        block({ titel: "BAU-B", schichten: [{ d: 1, uhrzeit: "10:00-18:00", name: NOM }] }),
+        block({ titel: "BAU-A", schichten: [{ d: 1, uhrzeit: "06:00-14:00", name: TOT }] }),
+        block({ titel: "BAU-B", schichten: [{ d: 1, uhrzeit: "10:00-18:00", name: TARD }] }),
       ]),
     ] };
     const v = ruheVerstoesse(data);
-    expect(v.length).toBe(1);
-    expect(v[0].name).toBe(NOM);                   // le poste le plus tard porte le nom (n°345)
+    expect(v.length).toBe(1);                      // n°321 : deux orthographes, UN seul groupe
+    // n°345 : ce qui sort porte le nom D'ORIGINE de l'Einsatz, jamais la clef
+    // abaissee — et c'est le poste le plus TARD qui le porte. Avec deux
+    // orthographes, l'assertion distingue enfin les deux postes : avant, les
+    // deux portaient le meme nom et le commentaire affirmait une mesure que le
+    // code ne faisait pas (remarque de L04, juste).
+    expect(v[0].name).toBe(TARD);
+    expect(v[0].name).not.toBe(TOT);
+    // Et la meme scene avec les orthographes ECHANGEES : le nom suit alors
+    // l'autre. C'est ce qui prouve qu'il suit la CHRONOLOGIE et non l'ordre de
+    // declaration des Kasten — sans ce second passage, les deux coincidaient
+    // et l'assertion ci-dessus ne departageait rien.
+    const echange = ruheVerstoesse({ stammdaten: { mitarbeiter: [{ id: "m1", name: TARD }] }, weeks: [
+      woche("KW20", new Date(2026, 4, 11).toISOString(), [
+        block({ titel: "BAU-A", schichten: [{ d: 1, uhrzeit: "06:00-14:00", name: TARD }] }),
+        block({ titel: "BAU-B", schichten: [{ d: 1, uhrzeit: "10:00-18:00", name: TOT }] }),
+      ]),
+    ] });
+    expect(echange.length).toBe(1);
+    expect(echange[0].name).toBe(TOT);
     // et ce n'est pas un repos court mal calcule : c'est un CHEVAUCHEMENT
     expect(v[0].ueberschneidung).toBe(true);
     expect(v[0].gap).toBeLessThan(0);
