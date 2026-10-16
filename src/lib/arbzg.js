@@ -38,6 +38,7 @@
 //  pas, et un paragraphe faux resterait au Verlauf.
 // ============================================================
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { istAbgeleiteteSid } from "./schichtId.js";
 import { namensSchluessel } from "./format.js";
 import { isoDay } from "./dates.js";
 
@@ -147,21 +148,133 @@ export function arbzgMessung(woche, name, vorwoche = null) {
   if (!woche || !Array.isArray(woche.blocks) || !schluessel) {
     return Object.freeze({ gemessen: false, jeTag: null, ruheLuecken: null });
   }
+  // Le `sid` de la cellule : `weekEinsaetze` ne le porte pas (woche.js, F1 Z3),
+  // il se relit sur le jour du Kasten. C'est l'IDENTITÉ de la Schicht dans
+  // cette maison, et elle sert juste en dessous.
+  const zelleSid = (w, e) => {
+    const D = w.blocks && w.blocks[e.block] && w.blocks[e.block].days && w.blocks[e.block].days[e.tag];
+    return text(e.sid) || text(D && D.sid);
+  };
   const meine = (w) => weekEinsaetze(w)
     .filter((e) => e && e.name && e.von && e.bis && geplanteSchicht(e))
-    .filter((e) => namensSchluessel(e.name) === schluessel);
-  const alle = meine(woche);
+    .filter((e) => namensSchluessel(e.name) === schluessel)
+    .map((e) => ({ ...e, sid: zelleSid(w, e) }));
+
+  // ------------------------------------------------------------
+  //  UNE SCHICHT SAISIE DEUX FOIS N'EST PAS DEUX SCHICHTEN.
+  //
+  //  Mesuré à la fusion avec le lot L05 (son banc S084-6). Une même vacation
+  //  écrite dans DEUX Kästen — le même `sid` sur les deux cellules — comptait
+  //  pour deux services, et la maison en tirait DEUX infractions inventées,
+  //  chacune sur une journée parfaitement légale :
+  //   · ses minutes s'ADDITIONNAIENT (`jeTag`) : une vacation de huit heures
+  //     écrite deux fois pesait seize heures, donc « plus de dix heures dans
+  //     la journée » ;
+  //   · l'écart entre les deux copies était NÉGATIF, et JOSAN-V2-R06 le compte
+  //     désormais pour zéro minute de repos — un creux de zéro entre une
+  //     Schicht et SA PROPRE COPIE, et « <11h Ruhe » sur le plan.
+  //  Sur une règle qui refuse de planifier, un faux positif coûte autant qu'un
+  //  silence : celui qui le lit cherche une infraction qui n'existe pas, et la
+  //  fois suivante il cesse de croire l'avertissement.
+  //
+  //  LE DISCRIMINANT EST LA CELLULE, PAS LES HORAIRES — et c'est ce qui rend
+  //  la réunion sûre. `weekEinsaetze` fabrique un Einsatz par LIGNE D'ÉQUIPE
+  //  et lit les bornes sur le JOUR (woche.js l.780) : deux lignes d'une même
+  //  cellule sont donc, PAR CONSTRUCTION, deux écritures d'une seule
+  //  vacation. Une clé qui réunirait des bornes ÉGALES, elle, confondrait une
+  //  ligne en double avec un double engagement réel sur deux Kästen aux mêmes
+  //  heures — et tairait la pire des infractions. La clé de cellule ne
+  //  regarde aucun horaire : elle ne peut pas se tromper ainsi.
+  //
+  //  S'y ajoute l'identité POSÉE (`sid`), pour la même Schicht écrite dans
+  //  DEUX Kästen — le cas du banc S084-6 de L05.
+  //
+  //  Ce qui est retenu ne flatte jamais : l'enveloppe la plus LARGE (début le
+  //  plus tôt, fin la plus tard) et les minutes les PLUS NOMBREUSES, parce
+  //  qu'une Schicht plus large laisse moins de repos et qu'un décompte plus
+  //  grand s'approche davantage du plafond. On ne fabrique jamais du repos, et
+  //  on n'efface jamais des heures.
+  //
+  //  CE QUI N'EST PAS RÉUNI, ET C'EST VOULU :
+  //   · deux `sid` DIFFÉRENTS qui se chevauchent restent deux services, donc
+  //     un creux de zéro (JOSAN-V2-R06 intact : son cas est 06:00-18:00 et
+  //     10:00-14:00, deux vraies vacations) ;
+  //
+  //  CE QUE CETTE RÉUNION NE FAIT PAS, ET IL FAUT LE DIRE. Qu'une personne
+  //  soit DÉCOMPTÉE deux fois sur la même case est un problème de PAIE, et il
+  //  reste exactement où il est : on répare la lecture de la loi du repos et
+  //  du plafond, on ne touche ni au décompte, ni à la pastille « Doppel » du
+  //  Cockpit, ni à la saisie. Le prochain lecteur ne doit pas croire que la
+  //  paie a été traitée ici.
+  //
+  //  ET LA MAISON NE SURVEILLE QU'UNE DES DEUX ROUTES VERS LE DOUBLON. La
+  //  pastille « Doppel: 2× » compte sur `gemeldet` SEUL (App.jsx:7762), alors
+  //  que le nom retenu ici vient d'`effektiveZelle`, où `abgerechnet` GAGNE.
+  //  Un REMPLACEMENT — ligne 0 `gemeldet` Adel, ligne 1 `gemeldet` Sinan mais
+  //  `abgerechnet` Adel — ne déclenche donc AUCUNE pastille et faisait quand
+  //  même sortir deux manquements au repos : le quotidien du métier produisait
+  //  une infraction que rien à l'écran n'expliquait.
+  //   · deux Kästen DIFFÉRENTS sans `sid` posé, aux mêmes heures, restent deux
+  //     services. C'est peut-être la même vacation écrite deux fois, c'est
+  //     peut-être un homme promis à deux chantiers à la même heure : rien ne
+  //     les distingue, et entre taire la pire des infractions et en nommer une
+  //     qui demande vérification, la maison garde le constat qui se nomme
+  //     (c'est déjà sa règle pour une date illisible). La pastille « Doppel »
+  //     du Cockpit nomme cet état par ailleurs, et ne l'efface pas non plus.
+  //   · deux écritures du même `sid` sur DEUX JOURS différents ne se
+  //     réunissent pas non plus : déplacer des minutes d'un jour à l'autre
+  //     changerait le plafond de deux journées, et rien n'énonce ce qu'une
+  //     telle donnée voudrait dire.
+  // ------------------------------------------------------------
+  const dienste = (w) => {
+    const out = [];
+    const index = new Map();
+    for (const e of meine(w)) {
+      const [vh, vm] = text(e.von).split(":").map(Number);
+      const [bh, bm] = text(e.bis).split(":").map(Number);
+      const tag = zahl(e.tag);
+      const s = tag * 1440 + zahl(vh) * 60 + zahl(vm);
+      let en = tag * 1440 + zahl(bh) * 60 + zahl(bm);
+      if (en <= s) en += 1440;
+      const sid = text(e.sid);
+      // LA CELLULE : même Kasten, même jour, même personne. `weekEinsaetze`
+      // fabrique un Einsatz par LIGNE D'ÉQUIPE et prend les bornes sur le
+      // JOUR (woche.js l.780) — deux lignes d'une même cellule portent donc
+      // forcément les mêmes horaires, et ce sont deux écritures d'une seule
+      // vacation. La clé ne regarde pas les bornes : elle ne peut donc PAS
+      // confondre une ligne en double avec deux vacations qui se chevauchent.
+      const zelle = `z:${zahl(e.block)}|${tag}`;
+      // L'IDENTITÉ POSÉE, pour la même Schicht écrite dans DEUX Kästen. Un
+      // `sid` de PONT (`s0-`) est exclu : il se dérive de la POSITION, donc
+      // s'en servir pour réunir deux Kästen serait réunir par la position —
+      // la faute exacte que S077-1 a réparée dans `planMerge`. La clé de
+      // CELLULE couvre déjà, elle, les lignes en double d'une semaine
+      // ancienne, et sans rien supposer d'une empreinte.
+      const kennung = sid && !istAbgeleiteteSid(sid) ? `s:${sid}|${tag}` : "";
+      const schon = index.get(zelle) || (kennung ? index.get(kennung) : null);
+      if (!schon) {
+        const d = { tag, sid, s, en, net: zahl(e.net) };
+        out.push(d);
+        index.set(zelle, d);
+        if (kennung) index.set(kennung, d);
+        continue;
+      }
+      // La même Schicht, deux écritures : on garde la plus EXIGEANTE —
+      // l'enveloppe la plus large et les minutes les plus nombreuses.
+      if (s < schon.s) schon.s = s;
+      if (en > schon.en) schon.en = en;
+      if (zahl(e.net) > schon.net) schon.net = zahl(e.net);
+      index.set(zelle, schon);
+      if (kennung) index.set(kennung, schon);
+    }
+    return out;
+  };
+
+  const alle = dienste(woche);
   const jeTag = {};
-  for (const e of alle) jeTag[e.tag] = zahl(jeTag[e.tag]) + zahl(e.net);
+  for (const d of alle) jeTag[d.tag] = zahl(jeTag[d.tag]) + d.net;
   // Les bornes d'un service en minutes depuis le LUNDI 00:00 de SA semaine.
-  const segmente = (liste) => liste.map((e) => {
-    const [vh, vm] = text(e.von).split(":").map(Number);
-    const [bh, bm] = text(e.bis).split(":").map(Number);
-    const s = zahl(e.tag) * 1440 + zahl(vh) * 60 + zahl(vm);
-    let en = zahl(e.tag) * 1440 + zahl(bh) * 60 + zahl(bm);
-    if (en <= s) en += 1440;
-    return { tag: e.tag, s, en };
-  }).sort((a, b) => a.s - b.s);
+  const segmente = (liste) => [...liste].sort((a, b) => a.s - b.s);
   const seg = segmente(alle);
   const ruheLuecken = [];
   // ------------------------------------------------------------
@@ -180,7 +293,7 @@ export function arbzgMessung(woche, name, vorwoche = null) {
   //  des cases de plan, pas des instants, donc 7 × 1440 minutes exactement.
   // ------------------------------------------------------------
   if (vorwoche && Array.isArray(vorwoche.blocks)) {
-    const vor = segmente(meine(vorwoche));
+    const vor = segmente(dienste(vorwoche));
     if (vor.length && seg.length) {
       const letztesEnde = Math.max(...vor.map((x) => x.en)) - 7 * 1440;
       // Le bord de DEPART est dans l'autre semaine : son jour ne se dit pas

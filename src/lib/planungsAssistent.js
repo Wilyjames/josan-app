@@ -18,6 +18,7 @@ import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from ".
 import { isoDay, dayDate } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { istAbgeleiteteSid } from "./schichtId.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
 import { funktionsCode } from "./funktionen.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
@@ -51,19 +52,82 @@ export function arbzgMap(week) {
   // chez tous les lecteurs. Un avertissement ArbZG qui manque est un
   // avertissement de SÉCURITÉ qui manque.
   const byName = {}; E.forEach((e) => { const k = namensSchluessel(e.name); (byName[k] = byName[k] || []).push(e); });
+  // ------------------------------------------------------------
+  //  UNE SCHICHT SAISIE DEUX FOIS N'EST PAS DEUX SCHICHTEN.
+  //
+  //  Mesure a la fusion avec le lot L05 (son banc S084-6). Une meme vacation
+  //  ecrite dans DEUX Kaesten — le meme `sid` sur les deux cellules — comptait
+  //  pour deux services, et la cellule en tirait DEUX avertissements inventes
+  //  sur une journee parfaitement legale : ses minutes s ADDITIONNAIENT, donc
+  //  « >10h » sur huit heures ecrites deux fois ; et l ecart entre les deux
+  //  copies etait negatif, donc « <11h Ruhe » entre une Schicht et SA PROPRE
+  //  COPIE. Un faux avertissement coute autant qu un silence : celui qui le
+  //  lit cherche une infraction qui n existe pas, puis cesse d y croire.
+  //
+  //  LE DISCRIMINANT EST LA CELLULE, PAS LES HORAIRES. `weekEinsaetze`
+  //  fabrique un Einsatz par LIGNE D EQUIPE et lit les bornes sur le JOUR :
+  //  deux lignes d une meme cellule sont donc, PAR CONSTRUCTION, deux
+  //  ecritures d une seule vacation. Une clef qui reunirait des bornes EGALES
+  //  confondrait, elle, une ligne en double avec un homme promis a deux
+  //  chantiers a la meme heure, et tairait la pire des infractions. S y ajoute
+  //  l identite POSEE (`sid`) pour la meme Schicht ecrite dans deux Kaesten.
+  //  Ce qui est retenu ne flatte jamais : enveloppe la plus LARGE, minutes les
+  //  plus NOMBREUSES — on ne fabrique pas du repos, on n efface pas d heures.
+  //
+  //  CE QUE CETTE REUNION NE FAIT PAS : qu une personne soit DECOMPTEE deux
+  //  fois sur la meme case reste un probleme de PAIE, intact. Et la maison ne
+  //  surveille qu une des deux routes vers le doublon — la pastille
+  //  « Doppel » compte sur `gemeldet` SEUL (App.jsx:7762), alors que le nom
+  //  retenu ici vient d `effektiveZelle`, ou `abgerechnet` GAGNE : un
+  //  REMPLACEMENT ne declenchait aucune pastille et sortait quand meme deux
+  //  faux manquements au repos.
+  //
+  //  LA MEME REUNION VIT DANS `arbzgMessung` (lib/arbzg.js), et le banc G2
+  //  croise les deux : deux lois du meme nom qui divergent sont pires qu une
+  //  seule qui se trompe.
+  // ------------------------------------------------------------
+  const sidDerZelle = (e) => {
+    const D = week.blocks && week.blocks[e.block] && week.blocks[e.block].days
+      && week.blocks[e.block].days[e.tag];
+    return clean(e.sid) || clean(D && D.sid);
+  };
+  const dienste = (list) => {
+    const out = []; const index = new Map();
+    for (const e of list) {
+      const [vh, vm] = (e.von || "0:0").split(":").map(Number);
+      const [bh, bm] = (e.bis || "0:0").split(":").map(Number);
+      let s0 = e.tag * 1440 + vh * 60 + vm, en = e.tag * 1440 + bh * 60 + bm;
+      if (en <= s0) en += 1440;
+      const sid = sidDerZelle(e);
+      // LA CELLULE — meme Kasten, meme jour, meme personne : deux lignes d
+      // equipe d une seule vacation (`weekEinsaetze` prend les bornes sur le
+      // JOUR). La clef ne regarde AUCUN horaire, donc elle ne peut pas
+      // confondre une ligne en double avec un vrai chevauchement.
+      const zelle = `z:${e.block}|${e.tag}`;
+      // Plus l identite POSEE, pour la meme Schicht ecrite dans deux Kaesten.
+      const kennung = sid && !istAbgeleiteteSid(sid) ? `s:${sid}|${e.tag}` : "";
+      const schon = index.get(zelle) || (kennung ? index.get(kennung) : null);
+      if (!schon) {
+        const d = { tag: e.tag, s: s0, en, net: e.net || 0 };
+        out.push(d); index.set(zelle, d); if (kennung) index.set(kennung, d);
+        continue;
+      }
+      if (s0 < schon.s) schon.s = s0;
+      if (en > schon.en) schon.en = en;
+      if ((e.net || 0) > schon.net) schon.net = e.net || 0;
+      index.set(zelle, schon); if (kennung) index.set(kennung, schon);
+    }
+    return out;
+  };
   Object.values(byName).forEach((list) => {
-    const nm = namensSchluessel(list[0].name); const perDay = {};
-    list.forEach((e) => { perDay[e.tag] = (perDay[e.tag] || 0) + (e.net || 0); });
+    const nm = namensSchluessel(list[0].name);
+    const dienst = dienste(list);
+    const perDay = {};
+    dienst.forEach((d) => { perDay[d.tag] = (perDay[d.tag] || 0) + d.net; });
     Object.entries(perDay).forEach(([d, mins]) => {
       if (mins > 600) { const k = arbzgSchluessel(nm, d); out[k] = out[k] || []; if (!out[k].includes(">10h")) out[k].push(">10h"); }
     });
-    const seg = list.map((e) => {
-      const [vh, vm] = (e.von || "0:0").split(":").map(Number);
-      const [bh, bm] = (e.bis || "0:0").split(":").map(Number);
-      let s = e.tag * 1440 + vh * 60 + vm, en = e.tag * 1440 + bh * 60 + bm;
-      if (en <= s) en += 1440; return { tag: e.tag, s, en };
-    }).sort((a, b) => a.s - b.s);
-    // ------------------------------------------------------------
+    const seg = [...dienst].sort((a, b) => a.s - b.s);
     //  DEFAUT 29 (route par le lot L16) — LE REPOS SE COMPTE DEPUIS LA
     //  DERNIERE FIN, PAS DEPUIS LA FIN DU VOISIN DANS LA LISTE.
     //
