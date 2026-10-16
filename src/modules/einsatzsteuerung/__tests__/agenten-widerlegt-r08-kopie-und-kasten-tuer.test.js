@@ -175,6 +175,16 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       // mesure. Il rend desormais une promesse, comme la vraie porte.
       persistAll: (nd) => { persiste.push(nd); return Promise.resolve(); },
       setWi: (i) => { wi = i; },
+      // 16.10.2026 (BUGS-947 L01) — `copyWeek` a gagne une GARDE
+      // D'IDEMPOTENCE : `kopierRef` retient le `tag` deja copie, et un second
+      // passage sur le meme tag ressort sans re-persister (App.jsx l.2729).
+      // Sans cette dependance, la source de production levait « kopierRef is
+      // not defined » et les six mesures de ce describe etaient ROUGES : le
+      // banc mesurait un code qu'il ne pouvait plus executer. Le double est la
+      // vraie forme d'un `useRef(null)`, et il est NEUF a chaque `bank()` —
+      // chaque cas copie une fois, donc la garde ne doit rien retenir d'un cas
+      // precedent.
+      kopierRef: { current: null },
     });
     return { copyWeek, etat: () => d, toasts, persiste, wi: () => wi };
   }
@@ -293,6 +303,15 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // refus a son propre cas, juste après.
       nurLesen: false,
       frage: async () => true,
+      // 16.10.2026 (BUGS-947 L01, tache tranchee par la fenetre) — la cascade
+      // de reindexation recoit desormais l'INDEX DE SEMAINE en plus du
+      // `weekTag` : `nachDuplikationReindexieren({weekTag,wi,speicher},bi)`
+      // (App.jsx l.8585). Sans cette dependance, la source levait « wi is not
+      // defined » DANS la cascade ; l'erreur etait avalee par le `catch` du
+      // semis, le banc n'en voyait que la consequence — « le LN du voisin a
+      // SUIVI son Kasten » rendait `undefined` — et le motif etait introuvable.
+      // Le banc ne monte qu'UNE semaine (`KW35()`), donc son index est 0.
+      wi: 0,
       tuerFuerName: tuer,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),

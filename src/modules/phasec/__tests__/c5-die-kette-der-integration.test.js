@@ -190,7 +190,25 @@ describe("C5 · CHAÎNE — un inconnu n'est jamais montré comme un fait", () =
   it("le compteur de menu ne compte pas ZÉRO sur une lecture non faite", () => {
     // Un `|| []` ici aurait peint un menu calme sur une lecture qui n'a pas
     // eu lieu — et personne n'aurait su qu'il manquait quelque chose.
-    expect(APP).toMatch(/dokBadgeQ\.data===undefined\?0/);
+    //
+    // 16.10.2026 (BUGS-947 L01) — CETTE ANCRE EPINGLAIT `dokBadgeQ.data===undefined?0`,
+    // ET CE `0` EST EXACTEMENT CE QUE LE TITRE DE CE CAS INTERDIT. Le `|| []`
+    // dont parle le commentaire ci-dessus peint un menu calme ; un `0` aussi, et
+    // par le meme chemin. L'ancre gardait donc la faute qu'elle nommait, et elle
+    // etait verte dessus.
+    //
+    // La lecture non faite rend desormais `undefined`, et le compteur du
+    // `postfach` est mis a `null` tant que la liste n'est pas lue : l'ecran
+    // n'affiche RIEN au lieu d'un zero rassurant. Le FAIT est mesure ici, plus
+    // la forme : la branche « non lue » ne doit pas rendre un nombre, et la
+    // chaine jusqu'au menu doit porter l'inconnu.
+    const t = APP.match(/const dokOffen=dokBadgeQ\.data===undefined\?(\w+)/);
+    expect(t, "le compteur de documents ne distingue plus la lecture non faite").not.toBeNull();
+    expect(t[1], "une lecture non faite est rendue comme un NOMBRE").not.toMatch(/^\d+$/);
+    expect(t[1]).toBe("undefined");
+    // et l'inconnu voyage jusqu'au menu, au lieu de s'arreter a cette ligne :
+    expect(APP, "le menu ne sait pas que la lecture n'a pas eu lieu")
+      .toMatch(/if\(dokBadgeQ\.data===undefined&&!\("postfach" in f\)\)f\.postfach=null;/);
   });
 });
 

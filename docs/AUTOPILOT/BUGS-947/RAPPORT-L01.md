@@ -778,6 +778,91 @@ celui qui la pose n'a rien a re-mesurer.
 
 ---
 
+## LE RAYON DE MON LOT, DERIVE AU LIEU D'ETRE DEVINE — ET LES DEUX ROUGES QU'IL A SORTIS (16.10)
+
+**Mon rayon etait faux, et c'est la plus grosse omission de mon lot.** J'avais joue des
+**REPERTOIRES** — ceux ou vivaient les bancs que je venais de toucher — et j'appelais ca
+une « passe large ». Le rayon correct d'un lot dont l'unique source est lue **comme du
+texte** se derive :
+
+    grep -rln "legacy/App.jsx" --include="*.test.js" --include="*.test.jsx" --include="*.test.mjs" src/ scripts/
+      → 343 fichiers de banc LISENT src/legacy/App.jsx
+
+| | |
+|---|---|
+| bancs qui lisent `App.jsx` | **343** |
+| joues avant cette passe | **108** |
+| **jamais joues** | **235** |
+
+La cause est celle que L09 a nommee pour son propre lot : **rayon choisi par intuition de
+voisinage au lieu d'etre derive des imports.** Chez moi c'etait pire, parce que mon lot n'a
+qu'UN fichier source : le rayon derive n'est pas un raffinement, **c'est la seule
+definition correcte.** Et j'avais ecrit, une heure avant de le mesurer, « il n'y a plus une
+seule mesure de chez moi qui attende d'etre dite » — vrai pour les mesures **prises**, et
+c'est exactement le genre de phrase que cette journee a appris a ne pas croire.
+
+**Resultat de la passe des 343 : `2 fichiers / 8 cas` rouges sur `4930`. Les deux sont a
+moi, et aucun n'est un defaut du code.**
+
+### ① `agenten-widerlegt-r08-kopie-und-kasten-tuer` — 7 cas : le banc EXECUTE mon code, et il manquait deux noms
+
+Ce banc ne lit pas mon fichier, **il l'execute** : il prend la source de `copyWeek` et de
+`dupB` **verbatim** et l'evalue avec un `new Function(...deps)`. Deux identifiants que j'ai
+introduits n'etaient pas dans son `deps` :
+
+| identifiant | d'ou il vient chez moi | ce que le banc voyait |
+|---|---|---|
+| `kopierRef` | la **garde d'idempotence** de `copyWeek` (`App.jsx:2729`) — un second passage sur le meme `tag` ne re-persiste pas | `ReferenceError: kopierRef is not defined` × 6 |
+| `wi` | la **cascade de reindexation** de `dupB` (`App.jsx:8585`), tache tranchee par la fenetre | `ReferenceError: wi is not defined` **avale par le `catch` du semis** — le banc n'en voyait que la consequence : « le LN du voisin a SUIVI son Kasten » rendait `undefined` |
+
+**Le second est le plus instructif de la journee** : l'erreur etait **invisible**. Le
+`catch` du semis l'avalait, le banc rougissait sur une **consequence** (un LN qui ne suit
+pas), et le motif etait introuvable depuis le message. Un rouge dont la cause est masquee
+par un filet que j'ai moi-meme pose ailleurs.
+
+**Le remede est celui que le banc documente lui-meme, trois fois, dans ses propres
+commentaires** : « les deux portes de production sont injectees telles quelles, **sinon la
+source levait “is not defined”** ». J'ai donc injecte les deux, avec leur motif :
+`kopierRef: { current: null }` — la vraie forme d'un `useRef(null)`, **neuf a chaque
+`bank()`**, puisque chaque cas copie une fois et que la garde ne doit rien retenir du cas
+precedent — et `wi: 0`, puisque le banc ne monte qu'**une** semaine. **Rien n'est
+affaibli : on donne au contexte synthetique ce que le contexte reel a.** **15 / 15 vert**,
+et **vert sur la base aussi** (deux noms inutilises n'y changent rien).
+
+### ② `c5-die-kette-der-integration` — 1 cas : L'ANCRE GARDAIT LA FAUTE QUE SON TITRE INTERDIT
+
+C'est le cas le plus net de la famille du jour, et il est pire que les autres.
+
+· **Titre du cas** : « le compteur de menu ne compte pas **ZERO** sur une lecture non
+  faite ». **Titre du describe** : « un inconnu n'est jamais montre comme un fait ».
+· **Son commentaire** : « un `|| []` ici aurait peint un menu calme sur une lecture qui n'a
+  pas eu lieu ».
+· **Son ancre** : `/dokBadgeQ\.data===undefined\?0/`.
+
+**Ce `0` EST un menu calme sur une lecture qui n'a pas eu lieu.** Le `|| []` que le
+commentaire interdit et le `?0` que l'ancre exige peignent la meme chose par le meme
+chemin. **L'ancre gardait donc la faute qu'elle nommait, et elle etait verte dessus.**
+
+Chez moi, la lecture non faite rend **`undefined`**, et `fileZaehler` met
+`f.postfach = null` tant que la liste n'est pas lue (`App.jsx:4409`, `:4603`) : l'ecran
+**n'affiche rien** au lieu d'un zero rassurant. **Temoin retourne par derivation** — on
+capture la branche « non lue » et on exige qu'elle **ne rende pas un nombre**, puis on
+verifie que l'inconnu **voyage jusqu'au menu** au lieu de s'arreter a la ligne.
+
+**Dents mesurees : la derivation est ROUGE SUR LA BASE**, avec le bon motif — « une lecture
+non faite est rendue comme un NOMBRE : expected '0' not to match /^\d+$/ ». **L'ancienne
+ancre ne pouvait pas rougir la ; la nouvelle y rougit.**
+
+### Ce que cette passe change dans ma facon de rendre
+
+Le rayon d'un lot **se derive de ce qui lit son code**, jamais du voisinage de ses
+fichiers. Pour un lot dont la source est lue comme du texte, la commande est au-dessus et
+elle prend trois secondes. **Je l'ai apprise d'un message de la coordination marque « pour
+information, je ne te le demande pas »** — comme l'ouverture du second fichier `b3`. Les
+deux plus grosses corrections de ma journee viennent de la, et ca vaut d'etre ecrit.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
