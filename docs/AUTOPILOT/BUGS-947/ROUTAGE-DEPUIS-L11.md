@@ -1249,3 +1249,78 @@ branche conflicte sur **un seul fichier**, `src/__tests__/lauf4/ecran-p5.test.js
 `git merge-tree` : un conflit, celui-la, et `App.jsx` se fond seul).
 
 Ni ce banc ni ce script ne sont de mon perimetre : je mesure et je route.
+
+---
+
+## 16. CLOTURE DE LA SECTION 15 — LA CHRONOLOGIE, ET POURQUOI PERSONNE N'AVAIT
+## TRACE LE SYMPTOME
+
+Ajoute le 16.10 au soir. La section 15 disait « il a du tenir un temps, puis le
+producteur est passe a 5542 ». La chronologie exacte se mesure, et elle est
+pire :
+
+| commit | heure | ce qu'il fait | ancetre du socle / de ma fourche / de la base / de l'integration |
+|---|---|---|---|
+| `cdd7ae912` | 15.10 **15h18** | **recale** le litteral `5536` → `5542` | **OUI · OUI · OUI · OUI** |
+| `2da42ab5f` | 15.10 **17h37** | le vrai remede : citation **derivee du texte** | **NON · NON · NON · NON** |
+
+**Deux heures dix-neuf entre le symptome et le remede. Le symptome a voyage
+partout, le remede nulle part.** Et le rouge que la section 15 trouve se
+constate par simple LECTURE, puisque les deux termes sont des litteraux : banc
+`/App\.jsx:5536/` contre producteur `App.jsx:5542`. **Donc ce rouge est une
+REVELATION, jamais une regression** — il est apparu a l'instant ou le recalage
+a rompu l'accord qui couvrait le mensonge.
+
+### ET VOICI POURQUOI PERSONNE NE L'AVAIT TRACE — CE QUI CORRIGE MA PROPRE REGLE
+
+Je venais d'ecrire pour moi : **avant de proposer un geste sur un fichier,
+passer `git log` dessus.** Je l'ai passee. Elle n'aurait pas suffi :
+
+```
+$ git log --oneline -- scripts/v10/lauf4/ecran/p5.mjs
+cdd7ae912 URGENCE 15.10 : le Lohnmanager decide les Urlaub, temps reel sans
+          tempete, Uebertragen porte le nom ajoute et les Loeschungen
+```
+
+**Le commit qui recale la citation de la cloche s'intitule « le Lohnmanager
+decide les Urlaub ».** Le recalage a voyage en passager d'un commit d'urgence
+qui nomme autre chose ; deux lignes sur 2 insertions / 2 suppressions dans ce
+fichier, invisibles dans le titre. **Un `git log --oneline` sur ce fichier
+affiche un titre qui parle de conges.**
+
+> **La regle complete : `git log -S<le litteral>`, pas `git log <le fichier>`.
+> Un titre de commit est une etiquette, et une etiquette n'est pas derivee du
+> contenu — donc, par la loi de la section 15, elle ne CASSE pas quand le
+> contenu bouge : elle MENT.**
+
+C'est la meme faute que tout ce document decrit, un etage plus haut : **chercher
+l'adresse d'un changement (son titre) au lieu du changement (son contenu).**
+Et la sortie est la meme : deriver. `git log -S` cherche le texte dans les
+diffs ; il trouve les deux commits, et il les trouve meme quand leurs titres
+parlent d'autre chose.
+
+### SEIZIEME FORME, ECRITE PAR LA MAISON CONTRE SON PROPRE REMEDE
+
+Le second commit (`c1866c35f`, deux heures plus tard) corrige le premier :
+`clocheZeile()` rendait **un seul `null` pour deux causes** — « le texte a
+disparu » et « la mesure n'a pas eu lieu ». Il rend desormais trois etats
+nommes (`gefunden`, `fehlt`, `ungelesen`) avec un `motif` qui **voyage avec
+l'echec** au lieu d'etre avale par un `catch` muet.
+
+**Un remede qui derive, mais qui confond ses causes d'echec, dit « introuvable »
+quand le fichier etait illisible.** Cinquieme ligne de la table de la section
+15 :
+
+| la question posee | le remede | ce qui le casse |
+|---|---|---|
+| pourquoi la mesure a-t-elle echoue ? | nommer chaque cause et faire voyager son motif | **un seul `null` pour deux causes** |
+
+### CE QUI RESTE A ROUTER
+
+Inchange depuis la section 15 : **le transport de `origin/corr-citations-cloche`**,
+son unique conflit (`src/__tests__/lauf4/ecran-p5.test.js`, contre le `\d+` pose
+entre-temps), et **rien a corriger dans `p5.mjs`** — le correctif existe et il
+est meilleur que celui que j'avais propose. Ce qui s'ajoute : **le symptome,
+lui, est deja partout** (`cdd7ae912` est ancetre des quatre arbres), donc la
+cellule est rouge sur tout ce qui descend de lui et le restera jusqu'a ce
+transport.
