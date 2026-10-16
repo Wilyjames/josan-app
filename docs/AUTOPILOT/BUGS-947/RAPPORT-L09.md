@@ -572,3 +572,80 @@ ou de remise à zéro (`scripts/db-apply*`, `production-factory-reset`, `scripts
 aucune touche à la base Supabase de production. Aucun plafond ni seuil de banc relevé —
 les digues de la maison n'ont pas monté d'un centimètre. Aucune réécriture d'histoire,
 aucun `push --force`, aucune fusion dans `v2-socle`, aucune pull request.
+
+---
+
+## ⑭ DEUX RELECTURES DEMANDÉES PAR LA COORDINATION — REJOUÉES, PAS RÉCITÉES
+
+La coordination a posé deux questions nées de défauts trouvés dans d'autres lots. Les
+deux ont été **rejouées sur le diff**, et aucune n'a changé une ligne de code : la
+relecture n'a pas trouvé de défaut. Les mesures sont consignées ici parce qu'un « non »
+sans mesure ne vaut rien.
+
+### A) Un oubli d'état ajouté **par symétrie** avec un voisin ? (défaut L02)
+
+Le défaut de L02 : `setWelt(null); weltRef.current = null;` posés « par symétrie » avec
+trois endroits voisins, et un compte **sans** droit Disposition passant de REFUSÉ à
+ADMIS EN SILENCE sur un appareil partagé. La leçon — *la symétrie apparente est un
+mauvais guide* — s'applique mot pour mot à ce lot, qui touche beaucoup de handlers.
+
+Filet large sur les lignes ajoutées (`set[A-Z]\w*\((null|\[\]|""|\{\}|0|false)\)`,
+`.current = null`, `delete <ident>`, `setzen(..., undefined)`, `wert: null`) : 43
+lignes. 38 sont des remises à zéro de **banc** ou des assertions qui nomment un setter
+sans l'appeler. Restent 5 sites de production, dont **un seul est un oubli AJOUTÉ** :
+
+* **`setKlaerDateien([])`** — `LnManagementView.jsx:659` (bascule du bouton ❓) et
+  `:795` (Abbrechen). Le troisième, après un envoi réussi (`:790`), était déjà dans la
+  base. La ligne se pose bien à côté d'un `setKlaerTxt("")` préexistant : la symétrie
+  est visible. Mais le motif n'est pas la ressemblance, c'est la fuite nommée par
+  **S154-7** — des pièces jointes choisies sur la Schicht A repartant avec la question
+  de la Schicht B.
+  Le risque de forme L02 — *quelque chose a-t-il ÉCRIT cet état juste avant l'oubli ?* —
+  a été vérifié, pas supposé : `klaerDateien` n'a **qu'un écrivain**
+  (`LnManagementView.jsx:1542`, le `onWaehlen` de `DokumentWaehler`) ; ce sélecteur rend
+  dans `.modal-bg` (`DokumentWaehler.jsx:41`), qui vaut
+  `position:fixed;inset:0;z-index:50` (`src/styles.js:854`), donc les deux boutons qui
+  vident sont **derrière le voile** et ne sont pas cliquables tant qu'un choix est en
+  vol ; et aucun `useEffect` du fichier ne touche cet état (il n'en a que deux, `l.134`
+  et `l.300`, aucun ne nomme `klaer*`). L'oubli n'est atteint que par un clic explicite.
+  **Mesure avec et sans** — worktree détaché à HEAD, les deux lignes retirées, même banc,
+  `TZ=Europe/Berlin` : **avec** 28/28 vert ; **sans** exactement 2 rouges (les deux tests
+  S154-7), 26 verts, rien d'autre ne bouge. Worktree supprimé.
+  **Réserve nommée plutôt que taire** : la bascule part aussi quand on referme le panneau
+  de *la même* ligne — rouvrir montre désormais une liste vide. C'est voulu (la base
+  jetait déjà le TEXTE de la question sur ce geste), mais c'est un changement de
+  comportement **au-delà** de la fuite. Rien hors du panneau ne lit `klaerDateien`
+  (lecteurs : `:785` le compteur, `:789` l'envoi), donc personne d'autre ne perd rien.
+
+Les **quatre autres** sites sont des oublis qui existaient déjà, resserrés ou déplacés —
+et la base le prouve :
+
+| Site | Ce que la base faisait | Ce que la branche fait |
+|---|---|---|
+| `zeitbefund/repository.js:283` `spiegelEintragWennGleich` | `spiegelEintrag`, base `l.209` : `if (wert == null) delete neu[schluessel]` — **sans condition** | une garde sur les bornes relues au frais ; la branche `erwartet === null` reproduit exactement la base (c'est la Tranche 1 remontée au ⑩) |
+| `LnwBearbeiten.jsx:131-143` | écrivait `{wert: null}` — « rends cette case inconnue » — sur une case qui ne savait rien | passe `undefined`, que `setzen` (`l.86`) traite en suppression du brouillon ; on cesse d'écrire un oubli au lieu d'en ajouter un |
+| `UnbestaetigtBoard.jsx` `projiziere` | `delete n[key]` déjà présent, bâti sur la copie `conf` reçue au rendu | même suppression, bâtie sur `await sGet(CONF_KEY, {})` : **moins** d'oubli, puisqu'il cesse de se fonder sur un instantané périmé |
+| `LnManagementView` `loescheEntsch` / `setDcBox(null)`, et les six `setX("")` de `Zeiterfassung.jsx:1376` | lignes de la base | même oubli, par id au lieu de global, et déplacé **après** l'await et derrière un `catch` pour que la saisie survive à un refus |
+
+Le compte brut de 26 lignes attribué à ce lot ne décrit donc rien : le compte juste est
+**2 lignes sur 1 site**, et ce site est mesuré avec et sans.
+
+### B) Un identifiant portant un accent ou un umlaut ? (défaut L08)
+
+L08 a trouvé `prüfen` — un identifiant unique dans 312 000 lignes, invisible aux linters
+et dangereux parce que beaucoup de bancs de la maison lisent le **texte** des sources.
+
+Réponse pour L09 : **aucun**. Mesure : un scanner écrit pour cela (hors dépôt,
+scratchpad) blanchit commentaires, chaînes et gabarits en gardant les positions, puis
+signale tout jeton d'identifiant portant un caractère hors ASCII. Il est **validé avant
+usage** sur une fixture — il trouve `const prüfen`, `obj.zähler()` et `function höhe`, et
+il ignore le même mot dans un commentaire et dans une chaîne ; un zéro rendu par un
+détecteur non exercé ne vaudrait rien. Passé sur les **51 fichiers du lot, entiers** (pas
+seulement les lignes ajoutées) : zéro identifiant. Les seuls jetons non-ASCII qui
+sortent sont des **textes JSX** entre balises (emoji, `·`, `„ “`, `—`, `€`, `↺`) ; aucun
+ne porte de lettre ASCII, aucun n'est en position d'identifiant.
+
+Limite assumée : la mesure de L08 à l'échelle du dépôt n'a pas été reconfirmée. Ce
+dépouilleur laisse debout les littéraux de regex et le texte JSX, ce qui rend une passe
+globale bruyante. Sur le périmètre de ce lot c'est sans effet, puisqu'il n'en sort aucun
+jeton porteur de lettre.
