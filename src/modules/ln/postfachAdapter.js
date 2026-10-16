@@ -164,6 +164,9 @@ export function ausKlassisch(lnState, { kaesten = null } = {}) {
   const gruppen = new Map();
   let boxen = 0;
   let unlesbar = 0;
+  // S160-4 : `kastenKey#fileId` → la signature du groupe qui porte deja cette
+  // piece. Une piece appartient a UN document, dans UN Kasten.
+  const gidVonDatei = new Map();
 
   for (const key of Object.keys(lnState)) {
     const rec = lnState[key];
@@ -178,8 +181,22 @@ export function ausKlassisch(lnState, { kaesten = null } = {}) {
     // La signature du rapprochement : le Kasten et la PREMIÈRE pièce. Sans
     // pièce, l'entrée reste seule — deux jours sans fichier ne sont pas la
     // preuve d'un même document.
-    const erste = dateien.length ? dateien[0].fileId : "";
-    const gid = erste ? `${s.kastenKey}#${erste}` : `${s.kastenKey}#${s.d}`;
+    // 16.10.2026 (BUGS-947 S160-4) — DEUX ENTREES QUI PARTAGENT UNE PIECE
+    // SONT LE MEME DOCUMENT. La signature ne retenait que la PREMIERE piece :
+    // un jour depose avec [f1, f2] et un autre avec [f2] portaient deux
+    // signatures differentes (`#f1` et `#f2`) et faisaient deux dossiers pour
+    // un seul document — alors que f2 les relie. On cherche donc chaque
+    // fileId dans les signatures deja vues, et on rejoint la premiere qui
+    // reconnait l'une des pieces ; sinon on ouvre la sienne. Sans piece, rien
+    // ne change : l'entree reste seule, deux jours sans fichier ne sont pas
+    // la preuve d'un meme document.
+    let gid = "";
+    for (const d of dateien) {
+      const treffer = gidVonDatei.get(`${s.kastenKey}#${d.fileId}`);
+      if (treffer) { gid = treffer; break; }
+    }
+    if (!gid) gid = dateien.length ? `${s.kastenKey}#${dateien[0].fileId}` : `${s.kastenKey}#${s.d}`;
+    for (const d of dateien) gidVonDatei.set(`${s.kastenKey}#${d.fileId}`, gid);
 
     const kasten = idx ? idx.get(s.kastenKey) || null : null;
     const iso = kasten && kasten.tage && Object.prototype.hasOwnProperty.call(kasten.tage, s.d)

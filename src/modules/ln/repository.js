@@ -28,7 +28,8 @@ import { notificationsRepository } from "../notifications/repository.js";
 // déposé sans une ligne au journal universel. Le module n'appelait pas encore
 // lib/verlauf.js ; il le fait maintenant, comme koordination et material.
 import { logEreignis } from "../../lib/verlauf.js";
-import { sakraSchichten } from "./logic.js";
+// S161-4 : le mois d'une cle de LN — le JOUR depose, annee comprise.
+import { sakraSchichten, lnMonatAusKey } from "./logic.js";
 
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
@@ -73,12 +74,22 @@ const kv = {
     // refacturer un mois dont les chiffres sont arrêtés — et personne ne le
     // verrait. La date illisible ne refuse jamais : l'absence de donnée n'est
     // pas une preuve de faute.
-    const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
-    if (wo) {
+    // 16.10.2026 (BUGS-947 S161-4) — ET LA CLE SE LIT JUSTE. La regex prenait
+    // le MOIS du lundi (`wo[2]`) et l'ANNEE de la fin de semaine (`wo[3]`) :
+    // pour `29.12-04.01.27` elle demandait « 2027-12 » au lieu de
+    // « 2026-12 », et un Nachweis entrait dans un decembre deja cloture —
+    // une fois par an, la semaine a cheval. Et sur une semaine a cheval sur
+    // deux MOIS, elle jugeait toujours le mois du lundi, quel que soit le
+    // jour depose : le 1er octobre etait refuse parce que septembre etait
+    // clos. Le mois d'un Nachweis est celui du JOUR qu'il prouve :
+    // `lnMonatAusKey` (logic.js) le calcule par `montagVonWeekTag` + l'index
+    // du jour — la seule regle de calendrier de la maison.
+    const monat = lnMonatAusKey(key);
+    if (monat) {
       let zu;
-      try { zu = !!(await abschlussRepository.istGeschlossen(`20${wo[3]}-${wo[2]}`)); }
+      try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
       catch { zu = false; }
-      if (zu) throw new Error(`Monat 20${wo[3]}-${wo[2]} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.`);
+      if (zu) throw new Error(`Monat ${monat} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.`);
     }
     const alt = ln[key] || null;
     const alle = Array.isArray(dateien) && dateien.length
@@ -283,7 +294,16 @@ const _lnRepositoryRoh = {
     if (dualSchreiben())
       await (async () => {
         const lnId = args.lnId || await lnIdFinden(args.key);
-        return rpcEinreichen({ lnId, dateiId: args.fileId });
+        // 16.10.2026 (BUGS-947 S161-3) — LE SERVEUR RECOIT LE FICHIER QUI
+        // EXISTE. La garde juste au-dessus accepte un depot qui ne porte que
+        // `dateien[]` (le cas du depot multiple), mais la RPC n'envoyait que
+        // `args.fileId` : elle partait avec `dateiId: null`, et le serveur
+        // enregistrait un Nachweis sans sa piece, alors que le KV, lui,
+        // l'avait. Le premier fichier de la liste est celui que `einreichen`
+        // range en tete (`alle[0]`) — jamais un autre.
+        const erste = (Array.isArray(args.dateien) ? args.dateien : [])
+          .find((d) => d && d.fileId) || null;
+        return rpcEinreichen({ lnId, dateiId: args.fileId || (erste && erste.fileId) || null });
       })().catch((e) => console.error("[ln] RPC", e));
     const vorher = (await kv.list())[args.key] || null;
     const res = await kv.einreichen(args);

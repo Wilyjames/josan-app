@@ -192,8 +192,14 @@ export default function LnDossier({
 
   async function phaseZurueck() {
     if (!darfSchreiben || typeof onPhaseZuruecknehmen !== "function" || !dossier) return;
-    const ziel = dossier.tage.find((t) => clean(t.rec && t.rec.phase)) || null;
-    if (!ziel) return;
+    // 16.10.2026 · BUGS-947 S154-2 — LA MEME JOURNEE QUE LA POSE.
+    // `phaseSetzen` ecrit sur la premiere journee PFLICHTIG ; le retour
+    // cherchait la premiere journee PORTANT UNE PHASE. Les deux ne sont pas
+    // la meme des qu'une journee non pflichtig en porte une : le retour
+    // defaisait alors une autre journee que celle qu'on venait de marquer.
+    // Une pose et son retour s'adressent au meme endroit.
+    const ziel = dossier.tage.find((t) => t.pflichtig) || dossier.tage[0];
+    if (!ziel || !clean(ziel.rec && ziel.rec.phase)) return;
     try {
       await onPhaseZuruecknehmen({ key: ziel.key, grund: clean(grund) });
       setGrund("");
