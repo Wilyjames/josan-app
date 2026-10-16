@@ -1,0 +1,189 @@
+[
+  {
+    "code": "L01",
+    "nom": "legacy-appjsx",
+    "perimetre": "src/legacy/App.jsx (ce fichier et lui seul)",
+    "n": 113,
+    "byGrav": {
+      "C-SUR": 4,
+      "HIGH": 1,
+      "MEDIUM": 38,
+      "LOW": 70
+    },
+    "fichiers": 1
+  },
+  {
+    "code": "L02",
+    "nom": "coque-et-composants",
+    "perimetre": "src/App.jsx, src/AuthGate.jsx, src/i18n.js, src/components/**, src/modules/schale/**",
+    "n": 17,
+    "byGrav": {
+      "C-SUR": 2,
+      "MEDIUM": 5,
+      "LOW": 10
+    },
+    "fichiers": 12
+  },
+  {
+    "code": "L03",
+    "nom": "lib-paie-et-plan",
+    "perimetre": "src/lib/lnw*.js, plan*.js, lohn.js, nachweis.js, kontrolle.js, checkliste.js, arbzg.js, konsequenzen.js, entscheidungen.js, impakt.js, zustaendigkeit.js, sollBesetzung.js",
+    "n": 64,
+    "byGrav": {
+      "C-SUR": 5,
+      "MEDIUM": 31,
+      "LOW": 28
+    },
+    "fichiers": 19
+  },
+  {
+    "code": "L04",
+    "nom": "lib-donnees-et-formats",
+    "perimetre": "tous les autres src/lib/*.js a la racine (format, baustelleCascade, diagnose, excel, backup, dates, storage, roles, verlauf...)",
+    "n": 77,
+    "byGrav": {
+      "C-SUR": 6,
+      "MEDIUM": 28,
+      "LOW": 43
+    },
+    "fichiers": 32
+  },
+  {
+    "code": "L05",
+    "nom": "lib-dokument-et-assistent",
+    "perimetre": "src/lib/dokument/**, src/lib/assistent/**, src/lib/smart/**, src/modules/smart/**, src/modules/assistent/**",
+    "n": 102,
+    "byGrav": {
+      "C-SUR": 8,
+      "HIGH": 1,
+      "MEDIUM": 30,
+      "LOW": 63
+    },
+    "fichiers": 46
+  },
+  {
+    "code": "L06",
+    "nom": "material",
+    "perimetre": "src/modules/material/**",
+    "n": 56,
+    "byGrav": {
+      "HIGH": 2,
+      "MEDIUM": 29,
+      "LOW": 25
+    },
+    "fichiers": 13
+  },
+  {
+    "code": "L07",
+    "nom": "fahrzeuge",
+    "perimetre": "src/modules/kraftstoff/**, src/modules/fuhrpark/**, src/modules/fahrgemeinschaft/**",
+    "n": 91,
+    "byGrav": {
+      "C-SUR": 1,
+      "HIGH": 1,
+      "MEDIUM": 32,
+      "LOW": 57
+    },
+    "fichiers": 29
+  },
+  {
+    "code": "L08",
+    "nom": "dokumentation-datencenter",
+    "perimetre": "src/modules/dokumentation/**, src/modules/datencenter/**, src/modules/dateien/**",
+    "n": 77,
+    "byGrav": {
+      "C-SUR": 4,
+      "HIGH": 3,
+      "MEDIUM": 27,
+      "LOW": 43
+    },
+    "fichiers": 36
+  },
+  {
+    "code": "L09",
+    "nom": "ln-und-bestaetigung",
+    "perimetre": "src/modules/ln/**, src/modules/bestaetigung/**, src/modules/zeitbefund/**",
+    "n": 71,
+    "byGrav": {
+      "C-SUR": 2,
+      "HIGH": 1,
+      "MEDIUM": 41,
+      "LOW": 27
+    },
+    "fichiers": 28
+  },
+  {
+    "code": "L10",
+    "nom": "einsatz-durchfuehrung",
+    "perimetre": "src/modules/einsatzsteuerung/**, src/modules/durchfuehrung/**, src/modules/abwesenheit/**, src/modules/abschluss/**, src/modules/phasec/**",
+    "n": 57,
+    "byGrav": {
+      "C-SUR": 2,
+      "HIGH": 1,
+      "MEDIUM": 22,
+      "LOW": 32
+    },
+    "fichiers": 27
+  },
+  {
+    "code": "L11",
+    "nom": "koordination-todo",
+    "perimetre": "src/modules/koordination/**, src/modules/todo/**, src/modules/chat/**, src/modules/notifications/**, src/modules/anschlaege/**",
+    "n": 76,
+    "byGrav": {
+      "C-SUR": 5,
+      "HIGH": 6,
+      "MEDIUM": 20,
+      "LOW": 45
+    },
+    "fichiers": 23
+  },
+  {
+    "code": "L12",
+    "nom": "lohn-verwaltung",
+    "perimetre": "src/modules/lohn/**, src/modules/verwaltung/**, src/modules/antraege/**",
+    "n": 62,
+    "byGrav": {
+      "C-SUR": 2,
+      "HIGH": 1,
+      "MEDIUM": 21,
+      "LOW": 38
+    },
+    "fichiers": 16
+  },
+  {
+    "code": "L13",
+    "nom": "statistik-unterkunft",
+    "perimetre": "src/modules/statistik/**, src/modules/unterkunft/**, src/modules/projekte/**, src/modules/notation/**",
+    "n": 62,
+    "byGrav": {
+      "HIGH": 2,
+      "MEDIUM": 31,
+      "LOW": 29
+    },
+    "fichiers": 29
+  },
+  {
+    "code": "L14",
+    "nom": "audit-diagnose-et-reste",
+    "perimetre": "src/modules/{audit,diagnose,demo,tutorial,ketten,pflichten,erfahrung}/**, src/lib/{audit,export,ketten,erfahrung,dispo,pflichten,zwilling,fitElba}/**",
+    "n": 77,
+    "byGrav": {
+      "C-SUR": 19,
+      "MEDIUM": 19,
+      "LOW": 39
+    },
+    "fichiers": 44
+  },
+  {
+    "code": "L15",
+    "nom": "gardes-et-droits",
+    "perimetre": "src/lib/torwache.js, supabase/**",
+    "n": 5,
+    "byGrav": {
+      "MEDIUM": 3,
+      "LOW": 2
+    },
+    "fichiers": 3
+  }
+]
