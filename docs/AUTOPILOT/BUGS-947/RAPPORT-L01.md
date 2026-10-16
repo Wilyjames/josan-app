@@ -18,21 +18,36 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 |---|---|
 | Defauts nommes dans `L01-legacy-appjsx.md` | 109 |
 | Annexe R1-25 | 1 |
-| Routes par L16 (section de routage, lignes L01) | 38 |
+| Routes par L16 (section de routage, lignes L01) | 38 — **29 faits, 9 NON FAIT avec leurs coordonnees** |
 | Routes par L10 (S125-7, S125-5) | 2 |
 | Demande de L06 (S178-2, cote appelant) | 1 |
 | Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) |
 
-`App.jsx` : **22050 lignes avant, 22050 lignes apres.** Chaque commit montre autant
-de lignes ajoutees que de lignes otees. **Aucun commentaire ajoute** dans `App.jsx` :
-toute regle qui demandait plusieurs lignes est partie dans un fichier neuf de
+**Resultat.** 109 defauts nommes **CORRIGES**, annexe R1-25 **CORRIGEE**, les deux
+defauts de L10 et la demande de L06 **CORRIGES**, le rouge prealable **repare chez
+lui** (c'etait un defaut du banc, section 2). **Aucun REJETE** : aucun des defauts
+nommes ne s'est revele faux. **Aucun NON FAIT** parmi les defauts nommes. Ce qui
+reste NON FAIT vient du **routage de L16** et porte ses coordonnees exactes et ce
+qu'il faudrait y mettre, plus bas.
+
+| | |
+|---|---|
+| Commits sur la branche | 26 |
+| `App.jsx` lignes remplacees | **291 ajoutees / 291 otees**, 22050 lignes avant comme apres |
+| Fichiers neufs de `src/lib/bugs947/` | 12 |
+| Bancs neufs de `src/__tests__/bugs947/l01/` | 45 fichiers, **333 cas verts** (`TZ=Europe/Berlin`) |
+| Bancs hors perimetre reancres (geste autorise par la coordination) | 18 |
+| Commentaires ajoutes dans `App.jsx` | **0** |
+
+Chaque commit, pris seul, montre autant de lignes ajoutees que de lignes otees.
+Toute regle qui demandait plusieurs lignes est partie dans un fichier neuf de
 `src/lib/bugs947/`, ou un commentaire ne deplace rien de cite, et `App.jsx` ne porte
 qu'une ligne d'appel qui en remplace une.
 
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # N  N  (egaux)
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 291  291
 wc -l src/legacy/App.jsx                                            # 22050
 ```
 
@@ -146,6 +161,97 @@ que j'etends par remplacement, qui ne deplace rien). Le texte exact de la ligne 
 est epingle par **deux bancs hors de mon perimetre** : c'est a toi de faire bouger les
 ancres. Dis-moi quand, je remplace la ligne dans la minute.
 
+### 6. Le constat de L05 sur `dayCount` : il tient, mais la question a porter a Wilfrid n'est pas celle qu'on croit
+
+*(Reponse a la session « Correction bugs application », 16.10.2026. `SendMessage`
+refuse toujours : « this cloud session cannot message other sessions yet ». **Je
+n'ai rien corrige a ce site et je n'y toucherai pas sans reponse.**)*
+
+Les trois faits transmis sont exacts, verifies un par un : `App.jsx:7762` construit
+`dayCount` sur `e.gm` seul ; la cellule se marque `doppelt` a `:10025` via le `dbl`
+pose a `:10667` ; la pastille ambre sort a `:10748` et lit
+`dayCount[pd.gemeldet+"|"+d]`.
+
+**① Est-ce voulu ? Oui — et pas seulement « voulu ».** Le choix de `gemeldet` est
+declare trois fois, dont une **par Wilfrid lui-meme** :
+
+1. `lib/woche.js:770` : « Name = ABGERECHNET ALS ueberall - **Ausnahme:
+   Doppelschicht = GEMELDET ALS** ».
+2. `lib/woche.js:924-925` : « Doppelschicht : se juge sur le PLAN (une double
+   reservation doit se voir **avant meme la confirmation**), pas seulement sur ce
+   qui compte deja. »
+3. `App.jsx:10756-10760` — ses mots, **dates du 09.10.2026**, recopies au site
+   exact : « les statistiques (les chiffres de calcul) se font sur le nom qui est
+   sur la colonne abgerechnet als… **seul le double Schicht reste a gemeldet als**
+   ». Puis : « tout le reste, absence, Schein expire… c'est toujours sur abgerechnet
+   als ».
+
+Il ne faut donc **pas** lui porter « est-ce voulu » : il a tranche il y a une
+semaine, et la raison est bonne — une double reservation doit se voir avant qu'il
+existe le moindre decompte, sinon l'avertissement arrive apres la faute.
+
+**Mais le constat ne tombe pas, parce que ce n'est pas la meme question.** Il a dit
+quel nom la pastille du Doppel doit LIRE. Il n'a jamais dit que personne ne doit
+surveiller un **double DECOMPTE**. J'ai cherche cette garde : **elle n'existe
+nulle part**. Les trois compteurs de doublon par jour du depot sont tous clefes sur
+`e.gm` — `App.jsx:7762` (la pastille), `lib/woche.js:926` (la liste `doppel`),
+`App.jsx:12484` (le KPI `doppel` de la Statistik). La route du nom effectif
+(`e.ab||e.gm`, aux lignes `App.jsx:12253`, `:12258`,
+`modules/dokumentation/logic.js:583`) sert a **mesurer**, jamais a compter un
+doublon. Le plan est surveille trois fois, le decompte **zero fois**. C'est une
+garde **absente**, pas une garde fausse. Le cas a d'ailleurs deja un nom dans la
+maison : `modules/ln/klaerung.js:235` pose
+`ersatz: !!(e.gm && e.ab && e.gm !== e.ab)` — le remplacement est un concept connu
+du code ; seul son doublon ne l'est pas.
+
+**② Ce que coute le remede — et une correction au cadrage.** D'abord la correction,
+parce qu'elle change la gravite : **`dayCount` n'alimente AUCUNE somme.** C'est un
+avertissement, rien d'autre ; les chiffres de paie viennent de `perMA` /
+`computeWeek`. Donc aucun remede ici ne peut faire payer quelqu'un deux fois —
+**seul le trou peut**. Ce n'est pas « on touche un chiffre de paie », c'est « on
+touche ce qui previent d'un chiffre de paie faux ».
+
+Faire compter `dayCount` sur le nom effectif a l'air d'une ligne et c'est le
+**mauvais** remede, pour trois raisons :
+
+- cela contredit une instruction debout du 09.10 et retire l'avertissement
+  d'avant-confirmation que `woche.js:924` nomme — on echangerait un trou contre un
+  autre ;
+- cela casse **trois** consommateurs, pas un ;
+- le pire : la pastille est dessinee **dans la colonne « Gemeldet als »** et lit
+  `pd.gemeldet`. Avec une clef effective, une ligne ou `abgerechnet` differe de
+  `gemeldet` afficherait un compte **a cote d'un nom qui n'est pas celui qu'on a
+  compte**, et une ligne au `gemeldet` vide n'afficherait rien. Une pastille qui
+  designe la mauvaise personne est pire que pas de pastille.
+
+**La forme que je recommande : une SECONDE mesure, pas une modification de la
+premiere.** `dayCount` reste sur `gm`. On ajoute un compte par jour sur le nom
+**effectif**, avec ses propres mots (« Doppelt abgerechnet » / « Am selben Tag
+zweimal abgerechnet »), dessine dans la colonne **abgerechnet**, la ou vit le nom
+qu'on a compte. Deux faits differents, deux avertissements, aucun qui remplace
+l'autre en silence. La regle se calcule **une** fois, dans `lib/woche.js` a cote de
+`doppel` (il y a deja trois copies du compte sur `gm` ; une quatrieme derivation
+pour une regle neuve pourrirait avant un an) — donc chez **L04**, pas chez moi. Cote
+`App.jsx` c'est peu : la colonne abgerechnet porte **deja** un attribut `chips` qui
+rend plusieurs pastilles (`App.jsx:10761`), donc la nouvelle y entre **par
+remplacement** de cette ligne et ma regle de nombre de lignes n'est pas un obstacle.
+
+**③ Ce qu'il faut porter a Wilfrid** — pas « changeons la pastille du Doppel », il a
+tranche cela ; mais ceci, qui est neuf pour lui :
+
+> « Rien n'avertit quand la MEME personne est decomptee deux fois sur le meme jour,
+> par exemple un remplacement ou l'un est en *gemeldet* et l'autre en *abgerechnet*.
+> La pastille du Doppel surveille le plan, comme vous l'avez demande le 09.10, et
+> c'est bien. Voulez-vous un SECOND avertissement, distinct, pour le decompte ? Si
+> oui : dans quelle colonne, et avec quels mots ? »
+
+Posee ainsi, elle ne risque pas de lui faire defaire sa propre decision.
+
+Si la reponse est oui, la ligne de `App.jsx` est a moi et je la ferai par
+remplacement ; la regle est a L04. Si c'est non, dites-le aussi : je l'ecrirai ici
+comme un trou **connu et assume**, pour que le prochain qui le trouve ne le
+reouvre pas.
+
 ---
 
 ## FICHIERS A ROUTER (hors de mon perimetre)
@@ -164,16 +270,32 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 | `src/lib/format.js` | `parseHM` : la regex accepte `25:99` et `08:00xyz` | la vraie borne est dans `src/lib/bugs947/zeit.js` (`istHM`), que `App.jsx` appelle desormais ; la fonction partagee reste a corriger chez elle |
 | `src/i18n.js` (lot L02) | une cle neuve : `"Der Plan hat sich geändert — bitte erneut versuchen."` | je n'ajoute aucune cle i18n (consigne) ; `tt()` retombe sur sa cle, donc le texte s'affiche en allemand en attendant |
 | `src/modules/material/hooks.js:56`, `src/modules/material/repository.js:2275` | **a verifier par L06 seulement si** sa garde lit le role en 2e argument | les deux relais ne passent que le premier argument (section 1) |
+| `src/lib/dates.js:59` (L04) | `revDate` : lire un `AAAA-MM-JJ` comme un jour **LOCAL** | minuit UTC fait glisser la date d'un jour a l'ouest de l'UTC (defaut 44). La regle est ecrite et jouee dans `src/lib/bugs947/wochenGeld.js` (`tagVon`) : elle peut y etre remontee telle quelle |
+| `src/lib/lohn.js:752` (L03) | `||` → `??` sur `istToleranz` et `urlaubTage` | un 0 voulu est remplace par le defaut (A.2/L192-193) |
+| `src/lib/woche.js:795` (L04) | l'id d'un Einsatz doit porter `maId`, pas une POSITION | `ist[e.id]` suit la position : deplacer une ligne deplace les heures declarees (A.2/LL480-L4186) |
+| `src/lib/woche.js:1250` + `src/lib/plan*` (L04) | la clef des Hinweise doit cesser d'etre `${wi}_${bi}` | defaut 5 / X5 : un cote seul perd les notes deja ecrites ; il faut une migration |
+| `src/components/MaSearch.jsx` | ajouter `weekTag: w.tag` (4e site du repli `z.wi`) **et** corriger `e.tag*86400000` l.46 | le 4e site du defaut ne peut etre repare que la ; l'arithmetique en millisecondes casse au changement d'heure |
+| `src/lib/__tests__/b3-qualis-ungelesen-garde.test.js` | l'entree `ecrivain-racine` epingle `nachher` | ancre de texte sur une ligne corrigee |
+| `src/i18n.js` (lot L02) | **quatre textes allemands neufs** : « Demo laden — bestehende Planung ersetzen? », « Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten. », « Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben. », « OK, Demo laden » | je n'ajoute aucune cle i18n (consigne) ; `tt()` retombe sur sa cle, donc l'allemand s'affiche en attendant |
+| la regle `seesAntrag` / `sees`, ecrite **deux fois** | de-dupliquer : une seule autorite | les deux copies divergeaient sur l'exclusion de `lohn` ; j'ai aligne le site de `App.jsx`, la de-duplication n'est pas dans mon perimetre |
+| `src/components/StammdatenZugriff.jsx` (**a creer**) | la section ZUGRIFF absente, et le PIN master fige a 2026 | T5 / X8 : une section ne tient pas sur une ligne. Dans un composant neuf, `App.jsx` ne porte qu'une ligne d'appel — un remplacement, pas une insertion |
 
 ---
 
 ## INSERTIONS QUE JE N'AI PAS FAITES — le recalage appartient a la coordination
 
-Aucune. Les 109 defauts nommes et les defauts routes se sont tous corriges **par
-remplacement**, parce que les regles qui demandaient plusieurs lignes sont parties
-dans `src/lib/bugs947/` (11 fichiers neufs) et que `App.jsx` ne porte qu'une ligne
-d'appel. Si l'un des defauts restants l'exige, il apparaitra ici avec ses
-coordonnees exactes et ce qu'il faudrait y mettre.
+**Aucune, et le compte le prouve : 291 lignes ajoutees pour 291 otees, 22050 lignes
+avant comme apres, zero commentaire ajoute.** Les 109 defauts nommes, l'annexe et
+les defauts routes que j'ai pris se sont tous corriges **par remplacement**, parce
+que les regles qui demandaient plusieurs lignes sont parties dans
+`src/lib/bugs947/` (12 fichiers neufs) et que `App.jsx` ne porte qu'une ligne
+d'appel qui en remplace une.
+
+Les 27 222 citations `App.jsx:<n>` de la campagne LAUF 4 sont donc **toutes encore
+justes** : aucun numero de ligne de ce fichier n'a bouge.
+
+Ce qui n'est pas fait n'est pas une insertion qui manque : c'est une regle qui
+s'etend au-dela de ce fichier. La section suivante le dit un par un.
 
 ---
 
@@ -198,6 +320,229 @@ demandait : seuls les champs nommes sortent. Banc de 18 cas sur de vraies donnee
 
 ---
 
+## LES 38 DEFAUTS ROUTES PAR L16 — ce qui est fait, et ce qui ne l'est pas
+
+L16 est un lot en lecture seule : son rapport route **38 lignes** vers
+`src/legacy/App.jsx`. Je les ai toutes reprises **par ce qu'elles SONT** (nom de
+fonction, texte du libelle, forme de l'expression), pas par leur numero, et j'ai
+verifie le texte avant chaque geste.
+
+### Faits (29)
+
+| L16 | Ce qui etait faux | Commit |
+|---|---|---|
+| 3 | `PasswordModal` sans `demo` : le mode demo changeait le vrai mot de passe | `3c781f412` |
+| 9 | l'`art` d'un Antrag etait ignore a la source : formation et conge sans solde se deduisaient des conges payes | `feaa794ae` |
+| 16 | `parseHM` rend `0` pour « 00:00 », donc `!0` refusait minuit | `bd82a7d6c` (`lib/bugs947/zeit.js`, `istHM`) |
+| 17 | l'heure Ist tapee etait remplacee par celle du plan au premier rendu etranger | `21baa47b4` |
+| 21 | course au changement de semaine dans le calcul des km | `b99a92d86` |
+| 30 | tri « equitable » faux sur les semaines a cheval | `3c781f412` |
+| 33 | le rapport de SEMAINE portait une phrase sur le mois precedent | `b99a92d86` |
+| 34 | « Vorwoche » = la semaine precedente de la LISTE, pas du calendrier | `3c781f412` |
+| 35 | historique LN trie en TEXTE sur « JJ.MM-JJ.MM.AA » | `f606cab1d` |
+| 40 | une demande `bis < von` etait acceptee | `9367a5173` |
+| 41 | `+e.target.value||8` : Verbrauch et Preis impossibles a vider (4 sites) | `bd82a7d6c` |
+| 43 | le retour de `addWeek` se lisait dans un updateur React | `a2296c6b3` |
+| 45 / A.2 L~4080 | le bouton Reset comparait `m.email` quand `resetPw` posait `acc.email` | `bd82a7d6c` |
+| 47 | le fichier HTML remis aux employes portait les PIN et les taux horaires | `5b74220fc` |
+| 53 | la facture entiere comptee dans CHAQUE semaine de son A-Nummer | `48b23802f` puis `cbd9dbbbf` |
+| 54 | Stundenkonto beaucoup trop negatif (`weeks.length*ziel`) | `f606cab1d` |
+| 56 | corrections de km manuelles attachees a `indice_nom` | `4aec7c5b0` |
+| X7 ② | PIN par defaut « 0000 » accepte sans un mot | `bd82a7d6c` |
+| X18 | compteurs du Cockpit non filtres par role | `3c781f412` |
+| A.2/LL4183-4186 (S1) | `saveIst` ressuscitait une Ist refusee | `124b94033` |
+| A.2/L~3800-3810 | `isAdmin` inclut `chefin` et l'invitation offrait `master` — **deux sites, pas un** | `124b94033` |
+| A.2/L~3990 (S4) | `accOf` appariait un compte Dispo a un employe sur l'e-mail seul | `124b94033` |
+| A.2/LL3063 | le filtre « nur OK » comparait `e.status` brut | `124b94033` |
+| A.2/L~3924 | l'effet « marquer lu » ne dependait que de `[view]` | `124b94033` |
+| A.2/LL1132-1141 | « Demo laden » ecrasait le plan sans confirmation | `cbd9dbbbf` |
+| A.2/LL1811 | le total du bandeau Geld ignorait le registre `rechnreg` | `cbd9dbbbf` |
+| A.2/L1998 | **DISPARU** — le libelle « ohne Zuschlage » que L16 cite n'est pas attache a ce montant dans ce fichier (ses 6 occurrences sont un commentaire de demo et trois sous-titres de Stammdaten) ; rien a corriger, et je ne touche pas a un texte qui dit vrai | — |
+| A.2/L192-193 (sites App) | les replis `\|\|` qui mangent un 0 voulu : les sites de `App.jsx` sont faits | `bd82a7d6c` |
+| 44 (sites App) | `revDate` rend minuit UTC : les sites de `App.jsx` qui comparaient des jours locaux sont faits, et mon fichier neuf `wochenGeld.js` ne s'appuie plus sur lui | `a2296c6b3`, `cbd9dbbbf` |
+
+### NON FAIT — et pourquoi, et quoi y mettre (9)
+
+Ce ne sont pas des insertions qui manquent : ce sont des regles qui **sortent de ce
+fichier**. Les faire a moitie serait pire que de ne pas les faire, et je le dis pour
+chacune.
+
+| L16 | Pourquoi NON FAIT | Ce qu'il faut y mettre |
+|---|---|---|
+| **5 / X5** — Hinweise indexes par la POSITION de la semaine (`${wi}_${bi}`) | la clef est ecrite dans `App.jsx:9917` **et lue** dans `lib/woche.js:1250` et `lib/plan*`. Changer un seul cote perd toutes les notes deja ecrites ; changer les deux demande une MIGRATION des clefs existantes, qui n'est le lot de personne aujourd'hui | une clef par **identite** : `${week.tag}_${block.id}`. Il faut (a) un `id` stable sur le bloc, (b) une lecture qui accepte l'ancienne clef en repli le temps d'une migration, (c) une migration unique qui reecrit `state:hinweise`. C'est un geste coordonne L01 + L04, pas une ligne |
+| **X11** — renommer un employe casse tous ses liens | `Stammdaten.upd(id,"name",v)` (`App.jsx:18445-18481`) ecrit le nom et pose une ligne de Verlauf. Le nom est la clef dans **cinq** autres endroits : `perDay.gemeldet` (dans CHAQUE document de semaine du depot), `antraege[].name`, les clefs `${tag}_${nom}` de `conf` et de `wa`, `absences`, `msgs[].maId`. Une propagation partielle est la pire issue : le plan renomme et les clefs `conf`/`wa` restees sur l'ancien nom, ce sont les **confirmations perdues en silence** | une migration unique en `src/lib/`, appelee par UNE ligne de `upd` : elle reecrit les six familles dans la meme transaction logique et echoue entiere. Elle doit ecrire dans le depot (`planungRepository.writeWeek` pour chaque semaine) — donc elle a besoin d'un accord, pas d'un lot |
+| **X17 / A.2/L~3420** — deux sources dans l'ecran Finanzen | `agg()` (`App.jsx:11095`) compte sur l'Ist (`G.netBy`), `proMonat` / `proWoche` / `totNet` (`:17090`, `:17114`) comptent sur le plan (`e.net`). **Les deux sont defendables** : les series veulent ce qui est planifie, les tableaux de periode veulent ce qui a ete fait. Choisir seul, c'est changer des chiffres que des gens lisent chaque mois sans que personne l'ait demande | une **decision**, puis une seule autorite. Si c'est l'Ist : `proMonat`/`proWoche`/`totNet` appellent `istFuer`. Si c'est le plan : `agg()` lit `e.net`. Dans les deux cas l'ecran doit **dire** laquelle des deux il montre — c'est ce qui manque le plus |
+| **T5 / X8** — la section ZUGRIFF est annoncee trois fois et n'existe pas, le PIN master est fige a 2026 | une section absente ne se corrige **que par insertion** : un `<Sec>` ne tient pas sur une ligne, et une ligne inseree ici deplace quatorze mille citations. C'est le seul cas du lot ou la regle de recalage mord vraiment | la section va dans un **composant neuf** (`src/components/StammdatenZugriff.jsx`), et `App.jsx` ne porte qu'une ligne : `{isAdmin&&<StammdatenZugriff sd={sd} setStammdaten={setStammdaten} dispoPin={…}/>}` — un remplacement, pas une insertion. Le PIN master doit y devenir un champ, et son defaut cesser d'etre une annee en dur. **Coordonnees : `App.jsx:18192-19470` (le balayage des `<Sec>` de `Stammdaten`), l'appel va apres la derniere `<Sec>` de la famille « acces »** |
+| **A.2/LL954** — la session ne stocke que le nom, deux homonymes se partagent une fiche | les **six** points d'entree posent `setSession({role:"ma",name:…})` sans id. Ajouter l'id aux six est facile ; le probleme est que la session est **relue** ailleurs par son `name`, y compris dans du stockage deja ecrit chez les gens. Une session a l'ancienne forme doit continuer de fonctionner | `setSession({role:"ma",id:m.id,name:m.name})` aux six sites, **et** une lecture qui prefere l'`id` et retombe sur le nom quand il n'y a pas d'id. La lecture est hors de `App.jsx` : geste coordonne |
+| **A.2/LL480 / L4186** — l'id d'un Einsatz est `semaine_bloc_jour_creneau`, et `ist[e.id]` est lu sans controle de nom | la forme de l'id est fabriquee par `lib/woche.js:795`, **hors de mon perimetre**. Tant qu'elle porte une POSITION, `ist[e.id]` suit la position et non la personne : deplacer une ligne dans un Kasten deplace les heures declarees | l'id doit porter l'identite de la personne (`maId`), qui voyage deja sur l'Einsatz (`lib/woche.js:800`). A faire chez L04, avec un repli sur l'ancienne forme pour les heures deja ecrites. Le site `App.jsx:20533` suivra en une ligne |
+| **A.2/L192-193** (le site partage) | `lib/lohn.js:752` porte `istToleranz:(sd&&sd.istToleranz)||15` et `urlaubTage:…||…` : un 0 voulu y est remplace. **Hors perimetre** | `??` au lieu de `||`, chez L03 |
+| **44** (le site partage) | `lib/dates.js:59` : `revDate` fait `new Date(x)`, donc minuit **UTC** pour un jour nu. A Berlin rien ne se voit ; a l'ouest de l'UTC la date glisse d'un jour. **Hors perimetre** | lire un `AAAA-MM-JJ` comme un jour LOCAL (`new Date(y,m-1,d)`), et garder l'instant d'un horodatage complet. J'ai ecrit exactement cette regle dans `src/lib/bugs947/wochenGeld.js` (`tagVon`) pour ne pas batir une regle d'argent sur le defaut : **elle est prete a etre remontee dans `lib/dates.js` telle quelle**, chez L04 |
+| **`App.jsx:4349`** (hors partie A, signale par L16) | `ROLE_TOPICS[drole]||Object.keys(TOPICS)` donne les six sujets, dont `lohn`, a un `drole` inconnu. Deux bancs **hors de mon perimetre** epinglent le TEXTE EXACT de cette ligne et sont **verts sur la base** | le remplacement est ecrit en section 5 de ce rapport. Un seul geste coordonne : la ligne chez L01, les deux ancres chez L04 et au niveau du depot |
+
+### Le banc de L16 rougira, et c'est voulu
+
+`src/__tests__/bugs947/l16/l16-vivants.test.js` **n'existe pas sur cette branche**
+(L16 ne l'a pas encore poussee ici), donc je n'ai rien pu y faire. Quand il
+arrivera, **quatre de ses cas deviendront rouges par ma faute et c'est la preuve que
+la reparation a eu lieu** : `A#16`, `A#5-①`, `A#44`, et le cas groupe
+`A#17/#21/#33/#41/#43/#45/#53/#54`. L16 ecrit lui-meme que ce fichier est **a lui** :
+« le lot qui repare retire ou retourne le test ». Ce dossier est hors de mon
+perimetre et je ne l'ai pas touche — c'est a router.
+
+---
+
 ## LES DEFAUTS, UN PAR UN
 
-*(Cette section est completee au fil du lot ; chaque ligne porte son commit.)*
+Les 109 defauts nommes dans `L01-legacy-appjsx.md`, plus l'annexe R1-25. **Aucun
+rejet** : aucun ne s'est revele faux ou deja corrige sur la base. Le commit est le
+**premier** qui porte la correction ; plusieurs defauts partagent un commit quand
+ils partagent un site ou une racine.
+
+| Defaut | Site (du rapport) | Verdict | Commit |
+|---|---|---|---|
+| `S011-2` | src/legacy/App.jsx L10813-10819 | CORRIGE | `bcaf7ed4a` |
+| `S011-3` | src/legacy/App.jsx L10932 | CORRIGE | `bcaf7ed4a` |
+| `S011-4` | src/legacy/App.jsx L11107-11108 | CORRIGE | `feaa794ae` |
+| `S011-5` | src/legacy/App.jsx L11213-11222 | CORRIGE | `bd82a7d6c` |
+| `S011-6` | src/legacy/App.jsx L11303-11307 | CORRIGE | `bd82a7d6c` |
+| `S012-1` | src/legacy/App.jsx L11791,11829 | CORRIGE | `bcd5bccf8` |
+| `S012-4` | src/legacy/App.jsx L12067-12068 | CORRIGE | `bd82a7d6c` |
+| `S012-5` | src/legacy/App.jsx L12100-12102 | CORRIGE | `bd82a7d6c` |
+| `S012-7` | src/legacy/App.jsx L12356-12358 | CORRIGE | `4aec7c5b0` |
+| `S012-8` | src/legacy/App.jsx L12405-12407 | CORRIGE | `bd82a7d6c` |
+| `S013-3` | src/legacy/App.jsx L12612-12615 | CORRIGE | `bcaf7ed4a` |
+| `S013-4` | src/legacy/App.jsx L12764-12787 | CORRIGE | `9367a5173` |
+| `S013-6` | src/legacy/App.jsx L1291 | CORRIGE | `bd82a7d6c` |
+| `S013-7` | src/legacy/App.jsx L12929-12940 | CORRIGE | `f606cab1d` |
+| `S014-1` | src/legacy/App.jsx L13353-13368 | CORRIGE | `bd82a7d6c` |
+| `S014-2` | src/legacy/App.jsx L13599 | CORRIGE | `bd82a7d6c` |
+| `S014-3` | src/legacy/App.jsx L13607-13610 | CORRIGE | `bd82a7d6c` |
+| `S014-4` | src/legacy/App.jsx L13790 | CORRIGE | `bd82a7d6c` |
+| `S014-5` | src/legacy/App.jsx L13804 | CORRIGE | `bd82a7d6c` |
+| `S014-6` | src/legacy/App.jsx L13831-13832,13780 | CORRIGE | `98a622b4c` |
+| `S014-7` | src/legacy/App.jsx L1385-1403 | CORRIGE | `bcaf7ed4a` |
+| `S014-8` | src/legacy/App.jsx L13922 | CORRIGE | `bd82a7d6c` |
+| `S015-1` | src/legacy/App.jsx L13983-13984 | CORRIGE | `bcaf7ed4a` |
+| `S015-3` | src/legacy/App.jsx L14457-14458,14302,14550 | CORRIGE | `7c26c831a` |
+| `S015-6` | src/legacy/App.jsx L14504 | CORRIGE | `bd82a7d6c` |
+| `S015-8` | src/legacy/App.jsx L14651 | CORRIGE | `bd82a7d6c` |
+| `S016-2` | src/legacy/App.jsx L14814-14817,14838 | CORRIGE | `bd82a7d6c` |
+| `S016-3` | src/legacy/App.jsx L14821-14822,14839-14840 | CORRIGE | `bd82a7d6c` |
+| `S016-4` | src/legacy/App.jsx L14943-14962 | CORRIGE | `bd82a7d6c` |
+| `S016-5` | src/legacy/App.jsx L15050-15052 | CORRIGE | `bd82a7d6c` |
+| `S016-7` | src/legacy/App.jsx L1514 | CORRIGE | `bcaf7ed4a` |
+| `S017-3` | src/legacy/App.jsx L15419 | CORRIGE | `a2296c6b3` |
+| `S017-4` | src/legacy/App.jsx L15420 | CORRIGE | `a2296c6b3` |
+| `S017-6` | src/legacy/App.jsx L15451 | CORRIGE | `bd82a7d6c` |
+| `S017-7` | src/legacy/App.jsx L15503 | CORRIGE | `bd82a7d6c` |
+| `S017-8` | src/legacy/App.jsx L15614-15619 | CORRIGE | `bd82a7d6c` |
+| `S018-3` | src/legacy/App.jsx L15868-15869 | CORRIGE | `a2296c6b3` |
+| `S018-5` | src/legacy/App.jsx L16018-16026, 16087, 16113 | CORRIGE | `feaa794ae` |
+| `S018-6` | src/legacy/App.jsx L16120 | CORRIGE | `bd82a7d6c` |
+| `S018-7` | src/legacy/App.jsx L16375-16412 | CORRIGE | `29ddc9b8e` |
+| `S019-1` | src/legacy/App.jsx L16540-16542 | CORRIGE | `a2296c6b3` |
+| `S019-2` | src/legacy/App.jsx L1661-1666, 1723-1730, 1744-1750 | CORRIGE | `feaa794ae` |
+| `S019-4` | src/legacy/App.jsx L16780 | CORRIGE | `29ddc9b8e` |
+| `S019-5` | src/legacy/App.jsx L16830 | CORRIGE | `bd82a7d6c` |
+| `S019-6` | src/legacy/App.jsx L16914 | CORRIGE | `bd82a7d6c` |
+| `S019-7` | src/legacy/App.jsx L17067-17074,17271-17278 | CORRIGE | `bd82a7d6c` |
+| `S019-8` | src/legacy/App.jsx L17081-17082 | CORRIGE | `feaa794ae` |
+| `S020-1` | src/legacy/App.jsx L1712, 1735-1736 | CORRIGE | `29ddc9b8e` |
+| `S020-5` | src/legacy/App.jsx L17169 | CORRIGE | `29ddc9b8e` |
+| `S020-6` | src/legacy/App.jsx L1736 | CORRIGE | `feaa794ae` |
+| `S020-7` | src/legacy/App.jsx L1736 | CORRIGE | `feaa794ae` |
+| `S020-8` | src/legacy/App.jsx L17397-17399 | CORRIGE | `f606cab1d` |
+| `S021-1` | src/legacy/App.jsx L17696 | CORRIGE | `feaa794ae` |
+| `S021-2` | src/legacy/App.jsx L17739-17741 | CORRIGE | `29ddc9b8e` |
+| `S021-4` | src/legacy/App.jsx L17807 | CORRIGE | `29ddc9b8e` |
+| `S021-5` | src/legacy/App.jsx L18083,18086,18093,18096,18101 | CORRIGE | `feaa794ae` |
+| `S021-6` | src/legacy/App.jsx L18129-18133 | CORRIGE | `29ddc9b8e` |
+| `S021-7` | src/legacy/App.jsx L18302-18303 | CORRIGE | `29ddc9b8e` |
+| `S022-1` | src/legacy/App.jsx L18449-18480 | CORRIGE | `feaa794ae` |
+| `S022-3` | src/legacy/App.jsx L18583-18590 | CORRIGE | `f606cab1d` |
+| `S022-4` | src/legacy/App.jsx L18685,18796,18831,18849 | CORRIGE | `7c26c831a` |
+| `S022-5` | src/legacy/App.jsx L18826 | CORRIGE | `29ddc9b8e` |
+| `S022-6` | src/legacy/App.jsx L18895-18903 | CORRIGE | `29ddc9b8e` |
+| `S023-1` | src/legacy/App.jsx L19178 | CORRIGE | `f606cab1d` |
+| `S023-2` | src/legacy/App.jsx L19306 | CORRIGE | `29ddc9b8e` |
+| `S023-3` | src/legacy/App.jsx L19631-19673 | CORRIGE | `feaa794ae` |
+| `S023-4` | src/legacy/App.jsx L19712-19714 | CORRIGE | `29ddc9b8e` |
+| `S023-5` | src/legacy/App.jsx L19712-19714 | CORRIGE | `29ddc9b8e` |
+| `S023-6` | src/legacy/App.jsx L19719-19725 | CORRIGE | `29ddc9b8e` |
+| `S023-7` | src/legacy/App.jsx L19719-19725 | CORRIGE | `29ddc9b8e` |
+| `S024-1` | src/legacy/App.jsx L19800 | CORRIGE | `f606cab1d` |
+| `S024-2` | src/legacy/App.jsx L20275-20280 | CORRIGE | `f606cab1d` |
+| `S024-4` | src/legacy/App.jsx L20466 | CORRIGE | `feaa794ae` |
+| `S024-5` | src/legacy/App.jsx L20466 | CORRIGE | `feaa794ae` |
+| `S024-6` | src/legacy/App.jsx L20479 | CORRIGE | `9367a5173` |
+| `S024-8` | src/legacy/App.jsx L20564 | CORRIGE | `feaa794ae` |
+| `S025-3` | src/legacy/App.jsx L21028 | CORRIGE | `9367a5173` |
+| `S025-4` | src/legacy/App.jsx L21032 | CORRIGE | `9367a5173` |
+| `S025-7` | src/legacy/App.jsx L21299 | CORRIGE | `feaa794ae` |
+| `S026-1` | src/legacy/App.jsx L21391 | CORRIGE | `9367a5173` |
+| `S026-2` | src/legacy/App.jsx L21618 | CORRIGE | `9367a5173` |
+| `S026-3` | src/legacy/App.jsx L21900-21908 | CORRIGE | `feaa794ae` |
+| `S026-4` | src/legacy/App.jsx L21909,21931 | CORRIGE | `feaa794ae` |
+| `S026-7` | src/legacy/App.jsx L2614-2618 | CORRIGE | `feaa794ae` |
+| `S027-1` | src/legacy/App.jsx L2638-2645 | CORRIGE | `9367a5173` |
+| `S027-2` | src/legacy/App.jsx L2682-2736 | CORRIGE | `48b23802f` |
+| `S027-3` | src/legacy/App.jsx L2981-2982 | CORRIGE | `feaa794ae` |
+| `S027-6` | src/legacy/App.jsx L4403-4410 | CORRIGE | `bcd5bccf8` |
+| `S027-8` | src/legacy/App.jsx L4549-4602 | CORRIGE | `48b23802f` |
+| `S028-2` | src/legacy/App.jsx L4888 | CORRIGE | `f606cab1d` |
+| `S028-5` | src/legacy/App.jsx L5204-5237 | CORRIGE | `7c26c831a` |
+| `S028-6` | src/legacy/App.jsx L5635-5640 | CORRIGE | `bcd5bccf8` |
+| `S028-8` | src/legacy/App.jsx L6444 | CORRIGE | `4aec7c5b0` |
+| `S029-1` | src/legacy/App.jsx L6463-6467 | CORRIGE | `feaa794ae` |
+| `S029-2` | src/legacy/App.jsx L6467,6477 | CORRIGE | `feaa794ae` |
+| `S029-3` | src/legacy/App.jsx L865-871 | CORRIGE | `bcd5bccf8` |
+| `S029-4` | src/legacy/App.jsx L872-876 | CORRIGE | `bcd5bccf8` |
+| `S029-5` | src/legacy/App.jsx L9169-9213 | CORRIGE | `feaa794ae` |
+| `S029-6` | src/legacy/App.jsx L937-943 | CORRIGE | `bcd5bccf8` |
+| `S029-7` | src/legacy/App.jsx L9808-9816 | CORRIGE | `7c26c831a` |
+| `S029-8` | src/legacy/App.jsx L9922-9923 | CORRIGE | `feaa794ae` |
+| `S030-1` | src/legacy/App.jsx L~11110 | CORRIGE | `48b23802f` |
+| `S030-3` | src/legacy/App.jsx L~12360 | CORRIGE | `7c26c831a` |
+| `S030-5` | src/legacy/App.jsx L~12520 | CORRIGE | `48b23802f` |
+| `S030-6` | src/legacy/App.jsx L~16375-16412 | CORRIGE | `feaa794ae` |
+| `S030-8` | src/legacy/App.jsx L~17128 | CORRIGE | `48b23802f` |
+| `S031-1` | src/legacy/App.jsx L~20535 | CORRIGE | `7c26c831a` |
+| `S031-4` | src/legacy/App.jsx L~6440 | CORRIGE | `4aec7c5b0` |
+| `S031-5` | src/legacy/App.jsx L~7292,7322 | CORRIGE | `bcd5bccf8` |
+| `R1-25` | annexe | CORRIGE | `feaa794ae` |
+
+### Les trois defauts dont le remede PROPOSE etait faux, et ce que j'ai fait a la place
+
+| Defaut | Le remede du rapport | Pourquoi il ne tient pas | Ce que j'ai fait |
+|---|---|---|---|
+| ~15 defauts, tous lots | « passe une mise a jour fonctionnelle au setter » | **neuf setters de ce fichier sont des enveloppes a MIROIR** : ils prennent une VALEUR et ecrivent aussi `spiegelSchreiben("state:*", v)`. Leur passer une fonction ecrivait la FONCTION dans le miroir | les neuf passent par `frischerWert`, qui resout la mise a jour fonctionnelle **avant** l'ecriture du miroir (section 3) |
+| `S027-6` | « ajoute la clef `postfach` au compteur » | le compteur n'a **qu'un seul** canal « non lu » — la table des FICHIERS, avec une clef nulle. Ajouter la clef ne suffisait pas : une lecture **non faite** comptait zero, ce que l'ecran montrait comme « rien a lire » | `dokOffen` rend `undefined` tant que la lecture n'a pas repondu, et le compteur distingue « zero » de « je ne sais pas encore » |
+| `S012-1` | « compte les evenements appliques » | l'appelant comptait `plan.anwendbar`, c'est-a-dire ce qu'il **voulait** faire, pas ce que `setP` avait accepte | `setP` rend un booleen franc (trois refus a `false`, le succes a `true`) et l'appelant partage en `getan` / `verweigert` ; le rapport ne compte plus que `getan` |
+
+### Trois defauts que les rapports ne nommaient pas, trouves en verifiant le texte
+
+- **le repli `z.wi` est a TROIS sites**, pas un seul comme ecrit ; un **quatrieme**
+  est dans `src/components/MaSearch.jsx` et ne peut etre repare que la (route).
+- **la regle `seesAntrag` / `sees` est ecrite DEUX FOIS** et les deux copies
+  **divergeaient** sur l'exclusion de `lohn` : `App.jsx:13266` suit desormais la
+  regle, et la de-duplication est a router.
+- **deux de mes propres bancs epinglaient une signature caractere par caractere**
+  (L06 me l'a montre) : « un banc qui epingle une signature se casse des qu'un autre
+  lot ajoute un parametre legitime ». Je les ai relaches.
+
+---
+
+## COMMENT REJOUER TOUT CECI
+
+```
+git fetch origin && git checkout bugs947/l01-legacy-appjsx && npm ci
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 45 fichiers, 333 verts
+npx eslint src/legacy/App.jsx src/lib/bugs947 src/__tests__/bugs947/l01    # zero
+npx vite build                                                            # passe
+wc -l src/legacy/App.jsx                                                  # 22050
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 291  291
+```
+
+Je n'ai **pas** lance la suite complete (consigne). J'ai en revanche joue, a chaque
+geste, **les bancs hors perimetre qui nomment les noms que je touchais** — la
+derniere fois, neuf fichiers, 140 cas verts.
