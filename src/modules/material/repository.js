@@ -2197,11 +2197,24 @@ const kv = {
     // fait, et elle vit deja dans les cinq langues — la dette des motifs de
     // refus ne grandit pas (banc agenten-axe-r11-a8).
     //
-    // UNE PART RESTE OUVERTE ET ELLE EST ECRITE AU RAPPORT : une
-    // contre-ecriture dont la MENGE a ete corrigee se dement encore sans un
-    // mot. Le stock, lui, est tenu par le plafond ci-dessous ; c'est la trace
-    // qui manque, et la nommer demande une phrase neuve, donc cinq
-    // traductions dans `src/i18n.auto.js` — hors du perimetre de ce lot.
+    // ET LE DERNIER CAS, celui qui reste ouvert : une contre-ecriture dont la
+    // MENGE a deja ete corrigee. Le stock est tenu par le plafond ci-dessous,
+    // mais la TRACE manque — on dement encore en silence la correction d'un
+    // autre. LA CORRECTION EST ECRITE ET PRETE : il manque sa phrase, et la
+    // phrase manque ses cinq traductions dans `src/i18n*.js`, hors perimetre.
+    //
+    // ET ELLE NE PEUT PAS PASSER PAR LA DETTE : le banc des six langues
+    // (`agenten-axe-r11-a8`) plafonne `DETTE_SANS_UEBERSETZUNG` a DEUX
+    // entrees, en dur (`toHaveLength(2)`). Y ajouter la phrase demanderait de
+    // monter ce plafond, ce qui est interdit — et ce plafond a raison : c'est
+    // lui qui empeche la dette de dormir. L'ordre est donc impose, et c'est
+    // le bon : les cinq traductions d'abord (elles sont au rapport, section
+    // 4 · D, pretes a poser), la ligne ensuite. Elle tient en une condition :
+    // un `altRueck` sans `transferId` et portant `mengeKorrigiertTs` jette la
+    // phrase allemande du rapport. La phrase n'est pas RECOPIEE ici, et c'est
+    // voulu : ce meme banc lit la SOURCE au motif `new Error("…")`, sans
+    // distinguer le code du commentaire — une phrase citee en exemple serait
+    // comptee comme une phrase emise, et le banc rougirait a juste titre.
     if (altRueck && !altRueck.transferId && (altRueck.storniert || altRueck.fehlgeschlagen))
       throw new Error("Diese Buchung ist storniert oder fehlgeschlagen — erst aufheben, dann korrigieren");
     const gestrichen = new Set([altRueck && altRueck.id, altStrittig && altStrittig.id].filter(Boolean));
