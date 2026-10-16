@@ -207,6 +207,18 @@ export const DOKUMENT_REFUS = {
   // 30.09.2026 · Wortlaut 263 ⑥ — le retour au Leistungsnachweis-Manager.
   ohne_unterschrift_kein_rueckweg:
     "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
+  //  BUGS-947/S050-8 — UN ÉCHEC DU RETOUR N'EST PAS UNE SIGNATURE MANQUANTE.
+  //  Le `catch` de `unterschreiben` rendait `ohne_unterschrift_kein_rueckweg`
+  //  pour TOUTE panne du chemin de retour (le tirage du PDF, la cloche), alors
+  //  que la signature venait d'être enregistrée : le motif envoyait chercher
+  //  une signature qui était là. Un refus dit SON motif, pas celui du voisin.
+  //  Le texte est volontairement le libellé GÉNÉRIQUE déjà traduit dans les
+  //  cinq langues : `extra.grund` porte la cause, et `extra.unterschrift`
+  //  dit que la signature, elle, est bien rangée. La phrase taillée pour ce
+  //  cas (« Die Unterschrift ist gespeichert, aber der Rückweg … ist
+  //  fehlgeschlagen. ») demanderait cinq clés neuves dans `src/i18n.auto.js`,
+  //  qui n'appartient pas à ce lot : c'est noté au rapport, à router.
+  rueckweg_fehlgeschlagen: "Aktion fehlgeschlagen",
   // 01.10.2026 · Wortlaut 312 — qui peut rendre le document au manager.
   rueckweg_nur_beteiligte:
     "Nur wer dieses Dokument erhalten oder unterschrieben hat, kann es an den Leistungsnachweis-Manager zurückgeben.",
