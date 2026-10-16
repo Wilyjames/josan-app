@@ -395,9 +395,17 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     // CLOTURE DU MOIS. C'est exactement l'enonce du faux vert, et il tient
     // quel que soit le numero.
     const VERROU_DU_MOIS = /\bABRECHNUNG_NACH_ABSCHLUSS\b|\bkorrektur\.fehler\b/;
+    // 16.10.2026 · BUGS-947, fusion de la seconde vague — L'ENTREE
+    // `zeitbefundRepository.abrechnungSetzen` EST RETIREE PAR LA MESURE que
+    // cette clause exigeait : le faux vert est mort par REPARATION, pas par
+    // excuse. La porte porte desormais une vraie garde de rejeu
+    // (`clientRequestId`, meme idiome que ses quatre voisines, posee APRES
+    // toutes les gardes — zeitbefund/repository.js, bloc « DEUX CLICS
+    // FAISAIENT DEUX LIGNES DE PAIE »), et la preuve ⑦ du registre cite
+    // cette garde reelle (`if (schon) return schon;`), plus le verrou du
+    // mois. Le vert est devenu juste ; l'epingle n'a plus d'objet.
     const epingles = [
       ["durchfuehrungRepository.setzen", "ce lot : korrekturKontext prise pour une relecture"],
-      ["zeitbefundRepository.abrechnungSetzen", "deja faux dans la base, sans rien de ce lot"],
     ];
     for (const [porte, pourquoi] of epingles) {
       const t = TORE.find((x) => x.porte === porte);
