@@ -426,3 +426,127 @@ const dokRuf = () => (dokRufRef.current = dokRufRef.current || neuerRuf());
 
 Le `useRef` reste dedans — c'est lui qui fait que deux clics gardent la MEME
 clef, et c'est le coeur de la garde d'idempotence. Seul l'appel impur sort.
+
+---
+
+## 9. POUR TOUS LES LOTS — `accept="image/*"` REND UN BANC AVEUGLE, ET C'EST
+## MESURE
+
+Ajoute le 16.10 apres-midi, en reponse a la question 1 de la coordination. Ce
+point ne demande rien a personne dans le code de production : il demande a
+chaque lot de **verifier ses propres bancs**, en dix secondes.
+
+### Le fait
+
+Beaucoup de bancs d'ici lisent le TEXTE d'une source et retirent d'abord les
+commentaires, presque toujours avec cette forme :
+
+```js
+const code = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^[ \t]*\/\/.*$/gm, "");
+```
+
+Elle est fausse des que le fichier lu porte un **litteral contenant `/*`**. Le
+cas du depot, et il y en a **21 fichiers de production** :
+
+```jsx
+<input type="file" accept="image/*,application/pdf" />
+```
+
+Le `/*` de cette chaine ouvre un faux commentaire, et le retrait non gourmand
+avale tout **jusqu'au `*/` suivant** — c'est-a-dire jusqu'au prochain vrai
+commentaire, souvent des centaines de lignes plus bas.
+
+### Ce que ca coute, chez moi, en chiffres
+
+`src/modules/todo/components/TodoEcke.jsx` : `accept=` aux l.299 et 705, et le
+prochain `*/` aux l.507 et 834. **10 915 caracteres de vrai code manges** (il
+restait 23 678 sur 34 593). Les trois appels que ma mesure cherchait a ne PAS
+voir memorises tombaient dans la zone mangee. Une assertion
+`.not.toContain(...)` sur un texte qui ne contient plus la zone **passe
+toujours** : deux mesures de `JOSAN-V2-F19-F21.test.jsx` ne mesuraient rien.
+
+Preuve, et c'est la seule qui compte : j'ai reinjecte la forme fautive dans
+`TodoEcke.jsx` et demande aux deux retraits ce qu'ils voyaient.
+
+| | la forme gourmande voit le defaut | la forme ligne-par-ligne le voit |
+|---|---|---|
+| `useMemo(() => bereichZaehler(td.meine, new Date()), [td.meine])` reinjecte | **non** | **oui** |
+
+### Qui est concerne, mesure sur tout `src/`
+
+Sur les 109 bancs du depot qui retirent les commentaires en forme gourmande,
+**5 couples banc/source** appliquent ce retrait a un fichier porteur du poison.
+Un est le mien, repare. Les quatre autres lisent tous `src/legacy/App.jsx` :
+
+* `src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js` — `APP.replace(gourmand)`
+* `src/__tests__/agenten-finition-app-reste-der-welle.test.js` — `APP.replace(gourmand)`
+* `src/__tests__/agenten-r06-unbekanntes-profil-erbt-den-master.test.js` — `APP.replace(gourmand)`
+* `src/__tests__/n156-eigener-startbildschirm.test.js` — `APP_ROH.replace(gourmand)`
+
+Les quatre portent des assertions NEGATIVES (`not.toContain`, `not.toMatch`,
+`toEqual([])`) sur le texte retire — donc le cas est exactement le mien.
+
+**MAIS LE CHIFFRE EST BEAUCOUP PLUS PETIT LA-BAS, ET IL FAUT LE DIRE** :
+`App.jsx` perd **1 234 caracteres**, pas 10 915, parce que ses neuf `accept=`
+(l.21612 et suivantes) ont un vrai commentaire juste apres. Le risque est donc
+reel mais etroit : il faut regarder si l'un des quatre bancs affirme quelque
+chose SUR ces 1 234 caracteres. Je ne le fais pas moi-meme — ces quatre
+fichiers sont hors de mon perimetre, et deux d'entre eux appartiennent de fait
+a L01. Je signale, avec la mesure.
+
+Ces quatre bancs sont dans `src/__tests__/`, qui n'appartient a aucun lot : si
+personne ne les prend, c'est a la coordination.
+
+### La verification, en dix secondes, pour n'importe quel banc
+
+```sh
+node -e '
+const fs=require("fs"); const f=process.argv[1];
+const S=fs.readFileSync(f,"utf8");
+const g=S.replace(/\/\*[\s\S]*?\*\//g,"").replace(/^[ \t]*\/\/.*$/gm,"");
+const sur=S.replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g,"")
+           .replace(/^[ \t]*\/\*[\s\S]*?\*\//gm,"").replace(/^[ \t]*\/\/.*$/gm,"");
+console.log("mange par la forme gourmande :", sur.length-g.length, "caracteres");
+' src/modules/<mon>/components/<MonEcran>.jsx
+```
+
+Zero : rien a faire. Un nombre : le banc qui lit ce fichier en forme gourmande
+affirme peut-etre sur du vide.
+
+### Le remede
+
+Retirer **les seuls commentaires en debut de ligne**, plus la forme JSX, et
+**donner au retrait son propre garde-fou** :
+
+```js
+const ohneKommentar = (t) => t
+  .replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, "")
+  .replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, "")
+  .replace(/^[ \t]*\/\/.*$/gm, "");
+```
+
+Le garde-fou est la vraie lecon, et il tient en deux mesures : le texte retire
+garde au moins N caracteres, **et** il contient encore nommement le code que
+les assertions negatives cherchent a ne pas voir. Exemple complet en fin de
+`src/__tests__/bugs947/l11/JOSAN-V2-F19-F21.test.jsx`.
+
+---
+
+## 10. POUR TOUS LES LOTS — l'outil qui cherche un identifiant a umlaut
+
+Reponse a la question 2 (de L08). Pour L11 : **zero** sur 191 fichiers. L'outil
+est dans `src/__tests__/bugs947/l11/QUESTIONS-COORDINATION-16-10.test.js`
+(fonctions `nurCode` et `umlautIds`) et il est reutilisable tel quel sur
+n'importe quel perimetre — il suffit de changer la liste `RACINES`.
+
+Ce qui le rend utilisable plutot qu'agacant : il **prouve d'abord qu'il sait
+voir** le cas de L08 (`const prüfen = 1`), et il ne crie pas sur un umlaut qui
+dort dans une chaine, un commentaire, une regex, un gabarit, un **gabarit
+imbrique** ou du texte JSX. Mon premier essai signalait 6 occurrences :
+**toutes** etaient de faux positifs de ce genre. Un outil qui crie faux ne sera
+pas relu deux fois.
+
+Piege de forme, si vous le reprenez : la classe `[^\u0000-\u007F]` fait rougir
+`no-control-regex`, et la maison ne desactive pas une regle pour un banc. Lire
+le point de code (`codePointAt(0) > 127`) sur des jetons `/[\p{L}\p{N}_$]+/gu`
+est plus juste de toute facon.

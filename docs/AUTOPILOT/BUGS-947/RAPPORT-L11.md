@@ -34,7 +34,11 @@ demandait un banc de regression que pour C-SUR, HIGH et MEDIUM.
 
 | | TZ=Europe/Berlin | TZ=UTC |
 |---|---|---|
-| Les cinq modules du lot + `src/__tests__/bugs947` | 138 fichiers, 2039 mesures, **0 rouge** | 138 fichiers, 2039 mesures, **0 rouge** |
+| Les cinq modules du lot + `src/__tests__/bugs947` | 139 fichiers, 2059 mesures, **0 rouge** | 139 fichiers, 2059 mesures, **0 rouge** |
+
+(138 fichiers / 2039 mesures a la livraison du 16.10 au matin ; +1 fichier et
++20 mesures l'apres-midi, en reponse aux deux questions de la coordination —
+voir la derniere section.)
 
 `npx eslint` sur les cinq modules du lot et sur `src/__tests__/bugs947` :
 **0 probleme**.
@@ -445,3 +449,133 @@ par les bancs existants du module (seuls des LOW).
 | S195-3 | LOW | CORRIGE | e7bab805c | banc de module |
 | S195-4 | LOW | CORRIGE | e7bab805c | banc de module |
 | 004 | B | REJETE | deja ferme : `seriellesRepository` + `clientRequestId` tiennent la course, prouve par 7 mesures dont 2 et 10 departs concurrents. Reste declare : la clef vit SUR l annonce, donc `.slice(-MAX)` l evince | B004-anschlaege-erstellen.test.js |
+
+---
+
+## 16.10.2026, apres-midi — les deux questions de la coordination, mesurees
+
+La coordination a relaye deux questions de la fenetre de bureau. Je n'ai pas
+repondu de memoire : j'ai rejoue. Les deux reponses tiennent dans un banc neuf,
+`src/__tests__/bugs947/l11/QUESTIONS-COORDINATION-16-10.test.js` (18 mesures).
+
+**Et la question 1 a trouve un defaut chez moi — pas dans le code livre, dans
+un de mes propres bancs.** C'est le resultat le plus utile de la journee.
+
+### Le defaut que la question a trouve : une mesure qui passait a vide
+
+`JOSAN-V2-F19-F21.test.jsx` retirait les commentaires de `TodoEcke.jsx` avec
+la forme gourmande `/\/\*[\s\S]*?\*\//g` avant d'y chercher une forme fautive.
+Or `TodoEcke.jsx` porte, l.299 et l.705 :
+
+```jsx
+<input className="inp" type="file" accept="image/*,application/pdf"
+```
+
+Le `/*` de ce **litteral** ouvre un faux commentaire. Le retrait non gourmand
+avale alors tout jusqu'au `*/` suivant — **l.299 a 507, puis l.705 a 834**.
+
+Mesure : **10 915 caracteres de vrai code disparaissaient** (23 678 restants
+sur 34 593). Et les trois appels que la mesure F19 cherche justement a ne PAS
+voir memorises — `bereichZaehler(td.meine, new Date());`, `meinArbeitstag`,
+`offeneFristen` — tombaient **dans la zone mangee**. Une assertion
+`.not.toContain(...)` sur un texte qui ne contient plus la zone passe toujours.
+**Deux mesures negatives de ce banc ne mesuraient rien.**
+
+Preuve que la mesure etait aveugle, et qu'elle ne l'est plus : j'ai reinjecte
+la forme fautive (`useMemo(() => bereichZaehler(td.meine, new Date()), [td.meine])`)
+dans `TodoEcke.jsx`, puis demande aux deux retraits ce qu'ils voyaient.
+
+| | la forme gourmande voit le defaut | la forme ligne-par-ligne le voit |
+|---|---|---|
+| defaut reinjecte | **non** | **oui** |
+
+Le banc, avec la nouvelle forme, passe au ROUGE sur 3 mesures. `TodoEcke.jsx`
+a ete restaure aussitot (aucun diff).
+
+Corrige : retrait des seuls commentaires **en debut de ligne** plus la forme
+JSX `{/* … */}`, et un `describe` de garde-fou qui epingle les deux faits —
+la forme gourmande laisse au moins 8 000 caracteres de moins, et le code que
+les deux mesures cherchent est bien encore la. Les 4 autres bancs du lot qui
+utilisent encore la forme gourmande ont ete **mesures un par un** : aucun ne
+lit un fichier porteur du poison (`notifications/repository.js`,
+`chat/repository.js`, `todo/AufgabePanel.jsx` n'ont aucun `/*` dans un
+litteral ; `JOSAN-V2-F16` lit une TRANCHE de `TeamleiterBereich.jsx`,
+l.1287-1413, qui ne contient pas l'`accept=`). Ils restent justes.
+
+C'est le quatrieme piege que j'avais signale le matin, **confirme chez moi
+par la mesure** : un banc qui lit la source doit retirer les commentaires, et
+ce retrait a besoin de son propre garde-fou.
+
+### Question 1 — « as-tu ajoute un oubli d'etat par symetrie ? »
+
+Le comptage brut annonce **17** chez moi. Mesure faite ligne par ligne sur
+`git diff origin/bugs947/base...HEAD` : **17 lignes de cette forme, dont 3
+seulement en code de production**. Les 14 autres sont des `afterEach` de banc
+(`setVerlaufAkteur(null)`, `setDemo(false)`, `_resetDemo()`) et des
+commentaires qui **citent** la forme fautive pour l'expliquer.
+
+Les trois vraies :
+
+1. **`zuletzt.current = null`** — `koordination/components/KoordinationWaechter.jsx:89`
+   (S140-8). Elle n'oublie **que dans le `.catch`**, et l'etat qu'elle oublie
+   est celui que la ligne d'au-dessus venait d'ecrire : elle le defait expres,
+   pour qu'une escalade perdue dans un echec d'ecriture **se rejoue**. Ce
+   n'est donc pas le cas de L02 : rien d'autre n'ecrit cet etat (mesure : il
+   n'y a que **2** ecritures de `zuletzt.current` dans tout le fichier).
+   Le risque reel n'est pas la perte, c'est **la sonnerie en double au tour
+   suivant**. Rejoue, pour de vrai, sur le magasin en memoire : le second
+   envoi du meme lot ne pose **aucune cloche de plus**, ne rajeunit **aucun**
+   `created_at`, et n'ecrit **aucune** seconde ligne de Verlauf. Preuve que la
+   mesure n'est pas complaisante : en desactivant la de-duplication de
+   `sendeAlle` (`if (false && meldungUnveraendert(...))`), elle passe au
+   ROUGE. Et l'oubli reste utile : une escalade dont le TEXTE a change passe,
+   elle, et **remplace** au lieu d'empiler.
+2. et 3. **`feld.value = ""`** — `koordination/components/TeamleiterBereich.jsx:609`
+   (S142-6) et `todo/components/TodoEcke.jsx:727` (S194-3). **La 3 a bel et
+   bien ete ecrite PAR SYMETRIE avec la 2** : c'est exactement le geste que
+   L02 incrimine, donc c'est celle-la qu'il fallait mesurer. Verdict : les
+   deux cas sont identiques et tiennent. Ce que l'homme perdrait si l'oubli
+   etait de trop vit dans `f.dateien`, ecrit par `setF((x) => …)` **avant**,
+   dans le `try` ; le vidage est dans le `finally`, il ne touche que la valeur
+   du `<input type="file">`, et **rien ne relit `feld.value` ni `feld.files`
+   apres** (mesure). Sans ce vidage, rechoisir LE MEME fichier apres un echec
+   ne declenche aucun `change` et le second essai ne part jamais.
+
+Et dans l'autre sens, le cas de L02 **a bel et bien existe chez moi, mais en
+defaut a corriger, pas en regression a introduire** : S140-3,
+`koordination/components/Entscheidungsfeld.jsx:603`. Un `setFehler("")`
+inconditionnel en fin de flux effacait la phrase que `melden` venait d'ecrire
+quatre lignes plus haut (« Die Aufgabe ist geschrieben; der Gesprächsfaden
+wurde nicht geöffnet. »). L'homme voyait la boite se fermer et rien d'autre.
+Corrige en `if (!fadenFehlt) setFehler("")` : on ne n'efface que quand il n'y
+a rien a dire. **La porte venait d'ecrire** — la meme mesure que L02, au mot
+pres.
+
+### Question 2 — « un identifiant a accent ou a umlaut ? »
+
+**Zero**, dans tout le perimetre : **191 fichiers** balayes (les cinq modules
+du lot + `src/__tests__/bugs947`).
+
+L'outil ne se croit pas sur parole : il **prouve d'abord qu'il sait voir le cas
+de L08**. Il trouve `prüfen` dans `const prüfen = 1; prüfen();` et dans
+`o.geprüft`, il ne crie pas sur un umlaut qui dort dans une chaine, un
+commentaire, une regex, un gabarit, un **gabarit imbrique** (le cas qui faisait
+crier mon premier essai) ou du texte JSX, et il crie bien sur un umlaut dans
+le `${…}` d'un gabarit. Les 6 occurrences que mon premier outil signalait
+etaient **toutes** des faux positifs de ce genre, relus a la main un par un.
+
+Note de forme : la classe `[^\u0000-\u007F]` porte des caracteres de controle
+et faisait rougir `no-control-regex`. **La maison ne desactive pas une regle
+pour un banc** : l'outil lit le point de code (`codePointAt(0) > 127`) sur des
+jetons `/[\p{L}\p{N}_$]+/gu`. Plus juste, et ca se lit.
+
+### Ce que L15 m'a transmis, et que je ne defais pas
+
+L15 ecrit que ma factorisation de la decision de retrait dans
+`zuruecknehmenEntscheid` (`chat/repository.js:146`) a fait tomber une cellule
+de son Gate Sweep au ROUGE, que **« factoriser la decision etait LE BON
+GESTE, et l'instrument l'a punie »**, et qu'il a corrige **son instrument, pas
+mon code** — un second chemin qui reconnait une fonction pure, exportee, de
+premier niveau, qui refuse le manque de motif sur-le-champ. Acte : le geste
+reste, les deux juges partages (`bearbeitenEntscheid` et
+`zuruecknehmenEntscheid`) restent la seule autorite des deux backends.
