@@ -1,0 +1,170 @@
+# RAPPORT L10 — einsatzsteuerung / durchfuehrung / abwesenheit / abschluss / phasec
+
+Commits : `bc564928a` (C-SUR + HIGH) · `6864fff11` · `2ca328f93` · `51389d85a` · `d138435e3` (LOW + S130-1).
+
+Branche : `bugs947/l10-einsatz` — base `origin/bugs947/base` (contient `76b259d1c`, verifie
+ancetre : les numeros de ligne du rapport d audit sont donc valides sur cette base).
+
+## Bilan
+
+| | |
+|---|---|
+| Defauts du lot | 57 (C-SUR 2 · HIGH 1 · MEDIUM 22 · LOW 32) |
+| CORRIGE | 56 |
+| REJETE (avec preuve) | 1 (S119-6) |
+| NON FAIT | 0 |
+| Tests neufs | 51 fichiers / 264 cas dans `src/__tests__/bugs947/l10/` |
+| Bancs existants corriges | 2 (ils gardaient le defaut — voir plus bas) |
+| Lint sur mes cinq dossiers + `src/__tests__/bugs947` | 0 probleme |
+
+Aucun deploiement, aucun `wrangler`, aucun `npm run test:db`, aucun script d ecriture ou de
+remise a zero, aucun plafond ni seuil de banc monte, aucune fusion dans `v2-socle`, aucun
+`push --force`, aucune PR.
+
+## Hors perimetre — a router par la coordination
+
+Ces corrections de fond demandent des fichiers qui ne sont pas a moi. La correction posee dans
+mon perimetre tient seule et ne depend pas d elles ; chacune est citee dans le code et dans le
+test correspondant.
+
+| Fichier | Ce qu il faudrait | Pour quel defaut | Lot probable |
+|---|---|---|---|
+| `src/legacy/App.jsx` l.2000 (`setQualis`), l.2066 (`setIst`) | Accepter une fonction de mise a jour, ou rendre un verdict. Aujourd hui `setQualis` refuse ce qui n est pas un tableau et `setIst` ecrirait la fonction dans le miroir : la seule forme possible dans mon perimetre est la relecture de la derniere valeur rendue. | S125-7 | L01 |
+| `src/legacy/App.jsx` (`setP`) | Rendre `false` sur refus et `true` sur succes ; elle rend `undefined` dans les deux cas. Mon panneau lit deja le verdict (`=== false`), donc `undefined` vaut OUI et l ecran se comporte comme avant. | S125-5 | L01 |
+| `src/lib/geo.js` | Nommer ses propres echecs : un 429 n est pas une adresse introuvable, et une panne reseau n est pas une adresse inconnue. J ai ferme le cote appelant (`strecke-holen.js` distingue `navigator.onLine === false`), mais la cause exacte vit la-bas. | S128-6 | L03/L04 |
+| `src/lib/nachweis.js` l.551-563 (`gemeldetSetzen`) | Une cle de LIGNE, pas seulement l article, pour qu un meme article planifie deux fois puisse etre declare deux fois. En attendant, mon panneau regroupe par article : un article, un champ — l ecran ne promet plus une precision que le rangement n a pas. | S124-7 | L04 |
+| `src/modules/einsatzsteuerung/repository.js` (`faelleRepository`) — une porte de retrait pour UNE reponse | Le Gate Sweep passe cette porte de « ohne / R2 » a ROUGE sur RÜCKWEG depuis S130-4 : tant que le fil de l appelant REMPLACAIT le fil range, le balayage y lisait un ecrasement ; maintenant qu une ligne S AJOUTE, il demande un chemin de retour, et il n y en a pas pour une seule reponse (seul `entfernenWo` retire le fil entier). C est la verite, pas un faux rouge : ecrire une porte de retrait est une FONCTION (libelle i18n, geste a l ecran, regle de droit), pas la correction d un defaut — je ne l ai donc pas inventee. Le volet IDEMPOTENCE du meme constat, lui, etait un vrai trou ouvert par la correction : il est ferme (le garde du doublon regarde desormais tout le fil) et le balayage le voit vert. | S130-4 (consequence) | decision produit |
+| `src/diagnose/gate-sweep.json` | Hors de mon perimetre et REGENERE par `src/__tests__/gate-sweep.test.js` : je l ai donc rendu a son etat d origine. Le prochain lancement complet l ecrira avec `rot: 12` au lieu de `11` (la ligne RÜCKWEG ci-dessus) et `gruen: 4087` au lieu de `4086`. Le banc reste VERT : sa garde ne compte que ce qui etait vert et ne l est plus. | S130-4 (consequence) | coordination |
+| `src/lib/baustelleCascade.js` | La cascade de suppression d une Baustelle ignore `steuerfaelle` et `distanzmatrix`. Signale ici parce que c est l un des deux defauts qui font disparaitre du travail sans erreur ; le fichier appartient au lot L04. | (hors liste L10) | L04 |
+
+## Textes allemands neufs — cinq traductions dues (lot i18n L02)
+
+Je n ai ajoute aucune cle dans `src/i18n.js`. Trois textes neufs sont neanmoins indispensables :
+sans eux, l ecran continuerait a dire une chose fausse. `tt` rend l allemand tant qu ils ne sont
+pas traduits, ce que fait tout texte neuf de ce depot.
+
+| Texte | Ou | Pourquoi |
+|---|---|---|
+| `Eine Fremdfirma passt nicht zu einer Josan-Maßnahme` | `einsatzsteuerung/zusatz.js` | S130-8 : le refus que la doc promettait et que le code ne faisait pas. |
+| `Kein Bedarf für diesen Zeitraum gefunden.` | `components/AssistentPanel.jsx` | S121-7 : l etat vide du BESOIN parlait des propositions. |
+| `plant gerade` et `Weitere Sitzungen planen gerade` | `components/PlanPraesenz.jsx` | S125-4 : sans filtre sur un Kasten, la pastille ne peut pas dire « diesen Kasten ». |
+
+## Bancs existants qui gardaient le defaut
+
+Aucun banc n a ete desarme ni verdi : dans les deux cas la mesure est conservee, seule la forme
+mesuree change, et le comportement garde est assure ailleurs (cite dans le banc).
+
+| Banc | Ce qu il exigeait | Ce qu il exige maintenant |
+|---|---|---|
+| `einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm.test.js` | Que la PRESENCE nomme l auteur d une valeur en conflit (« l auteur est NOMME quand la presence le donne ») — c est exactement le defaut S125-3 : une presence dit « cette session tient ce Kasten maintenant », jamais « cette session a ecrit CETTE valeur ». | Que le CONFLIT porte son auteur, et un cas neuf : une presence sur le meme Kasten ne devient PAS une signature. |
+| `einsatzsteuerung/__tests__/u7-4-barem-nie-still.test.js` F1 | Que le texte du cockpit contienne `2026-08-10` — la forme ISO, contre la promesse du commentaire de `baremAnzeige` (« seit 10.08.2026 »). | Que le texte contienne `10.08.2026`. Le fait mesure (« le cockpit dit DEPUIS QUAND ») est garde, et la forme ISO reste exigee la ou elle est une donnee (`a.seit`, deja dans le meme cas). |
+
+## Fuseau horaire
+
+Le conteneur tourne en UTC, le depot suppose Europe/Berlin. Tous les lancements de banc ont
+utilise `TZ=Europe/Berlin`. Aucune correction ne tient parce que le fuseau ambiant vaut Berlin :
+quatre bancs (`S121-1`, `S126-2`, `S128-7`, et `JOSAN-V2-R19` cote Berlin) pilotent
+`process.env.TZ` et verifient le resultat a Los Angeles, Londres, Sao Paulo et Auckland. Les
+corrections nomment Europe/Berlin explicitement (`berlinTag`, `berlinTageDiff` de
+`src/lib/dates.js`) ou se passent de fuseau (construction d une date depuis ses morceaux, midi
+local pour un jour civil).
+
+## Ce qui n a pas pu etre verifie
+
+- Le depot n a ni jsdom ni testing-library : aucun banc ne peut monter un composant et cliquer.
+  Les bancs de composants mesurent donc (a) le comportement reel au joint pur le plus proche,
+  (b) un harnais qui reproduit la forme EXACTE du fragment corrige, et (c) des citations du
+  source — la forme que la maison emploie deja. Chaque banc de ce genre le dit dans son en-tete.
+- `PlanPraesenz` est rendu pour de vrai (`renderToStaticMarkup`), donc S125-4 est mesure a l ecran.
+- Rien n a ete mesure contre la base de donnees de production : interdit, et inutile ici.
+
+## Defauts, un par ligne
+
+### C-SUR
+
+| Id | Etat | Commit ou motif | Test |
+|---|---|---|---|
+| JOSAN-V2-R02 | CORRIGE | `bc564928a` — `kontaktePaare()` garde l indice BRUT a cote du contact trie ; `SchichtDetail` supprime par cet indice. L indice de la liste triee ne designait pas la meme personne. | `JOSAN-V2-R02.test.js` |
+| JOSAN-V2-R19 | CORRIGE | `bc564928a` — `heute` devient un jour de BERLIN (`berlinTag`) dans `abwesenheit/logic.js`, pour tous les appelants ; la vue passe l instant, plus une chaine UTC. Entre minuit et 2h, hier etait traite comme aujourd hui. | `JOSAN-V2-R19.test.js` |
+
+### HIGH
+
+| Id | Etat | Commit ou motif | Test |
+|---|---|---|---|
+| S183-4 | CORRIGE | `bc564928a` — `kontrollZeitraum` formate ses dates avec `berlinTag` : `einsaetze.datum` est toujours un `Date`, que `clean()` rendait « Mon Sep 07 2026 », donc le test YYYY-MM-DD echouait TOUJOURS et chaque Kontrolle partait sans son Einsatzzeitraum, sans erreur. | `S183-4.test.js` |
+
+### MEDIUM
+
+| Id | Etat | Commit ou motif | Test |
+|---|---|---|---|
+| S089-2 | CORRIGE | `6864fff11` — `stundenText` (abschluss/logic.js) : `-30` min donnait `-1:30`. | `S089-2.test.js` |
+| S089-6 | CORRIGE | `6864fff11` — la liste des demandes est relue apres l envoi du fichier (ref + effet), plus celle capturee au rendu. | `S089-6.test.js` |
+| S089-8 | CORRIGE | `6864fff11` — `abwesenheitDatumFehler` refuse `bis < von` ; un intervalle inverse ne chevauchait rien, donc ne genait rien. | `S089-8.test.js` |
+| S119-1 | CORRIGE | `6864fff11` — le board lit `D.uhrzeit` avec `splitUhrzeit` (il acceptait `-` mais pas `–` ni `.`), donc plus de fausse difference « zeit ». | `S119-1.test.js` |
+| S119-2 | CORRIGE | `6864fff11` — `istJeSchicht(liste, zeiten)` : les heures REELLES entrent dans la comparaison au lieu des heures planifiees. | `S119-2.test.js` |
+| S119-3 | CORRIGE | `6864fff11` — `widersprueche` recoit les personnes PLANIFIEES (`blk.pers` via `effektiveZelle`), plus la liste de l ecran. | `S119-3.test.js` |
+| S119-4 | CORRIGE | `6864fff11` — `normierteIstZeit` : `7:5`, `07.00`, `25:00` ne deviennent plus des heures silencieusement fausses. | `S119-4.test.js` |
+| S119-5 | CORRIGE | `6864fff11` — l ecriture de la presence est attendue et son refus s affiche (`schreibFehlerText`) ; le `.catch(()=>{})` avalait le mois clos. | `S119-5.test.js` |
+| S119-6 | REJETE | Le defaut n existe pas : `kontrolleRepository = seriellesRepository(KONTROLLE_KEY, _roh, { nurLesen: ["liste"] })` serialise la paire `sGet`+`sSet` par cle, et `sGet` enregistre la version du serveur que `sSet` rejoue — une ecriture concurrente d un AUTRE client est refusee par collision (defaut n°428), pas perdue en silence. Preuve : citations + deux `setzen` concurrents qui persistent tous les deux. | `S119-6.test.js` (banc de preuve) |
+| S123-6 | CORRIGE | `2ca328f93` — `GeoLauf` ecrit le paquet mesure avant de s arreter et son bilan dit l arret (`Stopp`) ; un lot entier pouvait disparaitre. | `S123-6.test.js` |
+| S125-3 | CORRIGE | `2ca328f93` — `urheber()` ne lit plus que `konflikt.urheber` : une presence n est pas une signature. Banc existant corrige (ci-dessus). | `S125-3.test.js` |
+| S125-5 | CORRIGE | `2ca328f93` — `uebernehmen` / `zuruecknehmen` / `ersetzen` ATTENDENT le verdict de l hote (`await … === false`) avant de marquer la ligne. | `S125-5.test.js` |
+| S126-3 | CORRIGE | `51389d85a` — `meineAngaben` n attribue plus les Scheine d un homonyme (`!nameGeteilt && …`). | `S126-3.test.js` |
+| S126-6 | CORRIGE | `51389d85a` — `belegt` est pre-rempli de tous les noms partages : un homonyme ne prend plus la place de l autre. | `S126-6.test.js` |
+| S127-8 | CORRIGE | `51389d85a` — `zahlOderNull` refuse le vide et le booleen : `0` decide et « rien dit » ne s ecrivent plus pareil. | `S127-8.test.js` |
+| S128-6 | CORRIGE | `51389d85a` — `geoTakt` ne prend plus une reponse non-objet pour un succes, et `strecke-holen.js` distingue la panne reseau de l adresse introuvable. Cote `src/lib/geo.js` : a router. | `S128-6.test.js` |
+| S129-1 | CORRIGE | `51389d85a` — `expiredCerts(..., { nurId: true })` quand la cellule porte un identifiant : plus de titre perime impute a un homonyme. | `S129-1.test.js` |
+| S129-2 | CORRIGE | `51389d85a` — le besoin de lit vient de l AUTORITE (`maBedarfStufe`) avec l adresse du Kasten, plus d un drapeau devine. | `S129-2.test.js` |
+| S129-3 | CORRIGE | `51389d85a` — `schichtLage()` rend trois reponses (`weg` / `da` / `unbekannt`) : un fait HINFAELLIG ne se reouvre que si la Schicht est VRAIMENT revenue, et survit a l ignorance. | `S129-3.test.js` |
+| S129-4 | CORRIGE | `51389d85a` — `distanzEintrag` n accepte qu un nombre ou une chaine numerique non vide. | `S129-4.test.js` |
+| S130-1 | CORRIGE | `d138435e3` — `systematischeFehler` pose `achse` sur ses QUATRE constats ; sans elle, le lecteur ne savait pas sur quel axe porter la correction. | `S130-1.test.js` |
+| S130-4 | CORRIGE | `51389d85a` — le fil de reponse ecrit ET rend `[...bisher, neue]` : la reponse enregistree etait absente de ce qui etait rendu. | `S130-4.test.js` |
+| S130-6 | CORRIGE | `51389d85a` — le semis ne remplace plus un taux horaire existant (il ne comble qu un trou) et sa purge ne retire `fahrzeugKostenTag` que si c est elle qui l a pose. | `S130-6.test.js` |
+
+### LOW
+
+| Id | Etat | Commit ou motif | Test |
+|---|---|---|---|
+| S089-5 | CORRIGE | `6864fff11` — le cache de session ne retient que ce qui est PARTI : un envoi rate laissait la relance d AU marquee « deja envoyee » pour toute la session. | `S089-5.test.js` |
+| S089-7 | CORRIGE | `6864fff11` — `krankOhneAU` compte en jours civils de Berlin (`berlinTageDiff`), plus en millisecondes divisees ; un changement d heure decalait l etage de relance. | `S089-7.test.js` |
+| S120-1 | CORRIGE | `d138435e3` — `korrekturKontext` lit son jour avec `tagIso` (deja present dix lignes plus haut) : sur un objet `Date`, `String(d).slice(0,10)` donnait « Mon Aug 0 », la fonction rendait `null` et la garde du mois clos SAUTAIT. | `S120-1.test.js` |
+| S121-1 | CORRIGE | `d138435e3` — le lundi de la semaine se construit depuis ses morceaux : le croisement conge / plan glissait d un jour hors de Berlin, donc un homme en conge restait planifie sans que rien ne le dise. | `S121-1.test.js` |
+| S121-2 | CORRIGE | `d138435e3` — le collage « Nom<TAB>Adresse » coupe au PREMIER separateur : un point-virgule dans l adresse ressortait en virgule, et l adresse enregistree n etait plus celle collee. | `S121-2.test.js` |
+| S121-4 | CORRIGE | `d138435e3` — un nom porte par deux personnes, ou colle deux fois, part dans « non reconnu » au lieu d etre pose sur la premiere fiche trouvee. | `S121-2.test.js` |
+| S121-7 | CORRIGE | `d138435e3` — l etat vide du BESOIN parle du besoin, plus des propositions de l assistant. Texte neuf signale ci-dessus. | `S121-7.test.js` |
+| S122-4 | CORRIGE | `d138435e3` — un seul lecteur `zahlVon` : un champ vide n entre plus dans la ponderation comme un zero. | `S122-4.test.js` |
+| S122-6 | CORRIGE | `d138435e3` — le meme `zahlVon` decide aussi `ungueltig` : plus deux verdicts pour une saisie. | `S122-4.test.js` |
+| S122-8 | CORRIGE | `d138435e3` — porte `laeuft` fermee avant la premiere attente, rouverte dans le `finally` ; deux clics ne font plus deux ecritures (et deux lignes de Verlauf). | `S122-8.test.js` |
+| S123-1 | CORRIGE | `d138435e3` — `kmVon` lit « 1.234 » comme mille deux cent trente-quatre et refuse l ambigu ; `parseFloat` en faisait 1,234 km. | `S123-1.test.js` |
+| S123-3 | CORRIGE | `2ca328f93` — le sauvetage d ecriture du `catch` de `GeoLauf` est garde : son echec n efface plus le motif d origine. | `S123-3.test.js` |
+| S124-1 | CORRIGE | `d138435e3` — « Sonstiges » ouvre le champ sans ecrire : il effacait le nom du client, et avec lui la Vorlage deduite. | `S124-1.test.js` |
+| S124-2 | CORRIGE | `d138435e3` — la bulle d un bouton bloque nomme le mois clos quand c est lui ; aucun texte neuf. | `S124-1.test.js` |
+| S124-4 | CORRIGE | `d138435e3` — le selecteur de statut se souvient de la CLE de la ligne (celle de son ecriture), plus de son rang ; une cle qui a quitte la liste vaut « ferme ». Deduit au rendu, sans effet. | `S124-4.test.js` |
+| S124-6 | CORRIGE | `d138435e3` — le refus de l hote sur la lettre du Nachweis arrive dans le champ d erreur, plus dans la console. | `S124-4.test.js` |
+| S124-7 | CORRIGE | `d138435e3` — un article, un champ de Meldung (regroupement, quantites planifiees additionnees) : deux lignes du meme article montraient deux champs pour une seule valeur. Rangement par ligne : a router (`src/lib/nachweis.js`). | `S124-7.test.js` |
+| S125-4 | CORRIGE | `d138435e3` — sans filtre sur un Kasten, la pastille NOMME le Kasten de l entree au lieu d affirmer « diesen Kasten ». Textes neufs signales ci-dessus. | `S125-4.test.js` |
+| S125-7 | CORRIGE | `d138435e3` — le semis ecrit sur la derniere valeur RENDUE (ref + effet), plus sur les props capturees au clic, dix `await` plus tot. Porte fonctionnelle : a router (`App.jsx`). | `S125-7.test.js` |
+| S125-8 | CORRIGE | `d138435e3` — `aendern` rend son verdict et les trois formulaires ne se vident que sur un succes : un refus prenait la saisie qu il refusait. | `S125-8.test.js` |
+| S126-2 | CORRIGE | `d138435e3` — `dayDateVon` construit un lundi ISO depuis ses morceaux : `new Date("2026-08-17")` est minuit UTC alors que `setDate` travaille en local, et toute la semaine glissait d un cran hors de Berlin. | `S126-2.test.js` |
+| S126-4 | CORRIGE | `d138435e3` — `!!iso && tag >= iso` : un `heute` illisible faisait de tout le passe des « jours a venir » (`tag >= ""` est toujours vrai). | `S126-4.test.js` |
+| S127-6 | CORRIGE | `d138435e3` — le texte du cockpit ecrit `10.08.2026` comme son commentaire le promet ; le champ `seit` reste ISO. Banc existant corrige (ci-dessus). | `S127-6.test.js` |
+| S128-7 | CORRIGE | `d138435e3` — `sperrText` lit un jour seul a midi local : minuit UTC faisait nommer la veille au motif de refus hors de Berlin. | `S128-7.test.js` |
+| S128-8 | CORRIGE | `d138435e3` — meme ligne, meme cause que S128-7 : la correction ferme les deux, et le banc mesure les deux. | `S128-7.test.js` |
+| S129-7 | CORRIGE | `d138435e3` — `aktion()` n accepte qu un entier (ou son ecriture) : `+null`, `+""` et `+true` visaient la cellule 0/0 — ou 0/0/1 — bien reelle. | `S129-7.test.js` |
+| S130-3 | CORRIGE | `51389d85a` — `ENTZUG_GRUND.gemeldet` dit la colonne qui a change, et un motif neutre sert de repli ; « Abgerechnet als geändert » s affichait pour un `wegen` vide. | `S130-3.test.js` |
+| S130-5 | CORRIGE | `51389d85a` — le journal compte les paires VRAIMENT changees (`filter`), plus la taille de la liste. | `S130-5.test.js` |
+| S130-7 | CORRIGE | `51389d85a` — la purge du semis compare des SEGMENTS de cle entiers, plus un prefixe de 24 caracteres : un vrai salarie a la meme adresse perdait ses distances. | `S130-7.test.js` |
+| S130-8 | CORRIGE | `51389d85a` — la branche `firma` refuse une Fremdfirma sur une mesure `josan`, comme sa doc le promettait. Texte neuf signale ci-dessus. | `S130-8.test.js` |
+| S182-4 | CORRIGE | `bc564928a` — meme correction que S183-4 : `PhaseCSchirme` formate ses jours avec `berlinTag` (Europe/Berlin nomme explicitement), plus `getFullYear/getDate` dans le fuseau de l appareil. | `S183-4.test.js` |
+
+## Commandes de verification
+
+```
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l10 --maxWorkers=1
+TZ=Europe/Berlin npx vitest run src/modules/einsatzsteuerung src/modules/durchfuehrung --maxWorkers=1
+TZ=Europe/Berlin npx vitest run src/modules/abwesenheit src/modules/abschluss src/modules/phasec src/__tests__ --maxWorkers=1
+npx eslint src/modules/einsatzsteuerung src/modules/durchfuehrung src/modules/abwesenheit src/modules/abschluss src/modules/phasec src/__tests__/bugs947
+```
+
+Le lint global du depot n est PAS a zero avant toute modification (23 problemes preexistants,
+hors de mes dossiers) : il appartient a la coordination.
