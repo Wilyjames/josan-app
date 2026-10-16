@@ -107,18 +107,36 @@ export function rueckmeldungMerken(speicher, eintrag) {
   if (!eintrag || eintrag.refus) return null;
   const alt = rueckmeldungenLesen(speicher);
   if (alt === null) return null;
-  const neu = [eintrag, ...alt.filter((e) => e && txt(e.schluessel) !== eintrag.schluessel)]
+  //  BUGS-947/S038-6 — SUR UN APPAREIL PARTAGÉ, UN PROFIL EFFAÇAIT L'AUTRE.
+  //  La clé d'une réponse est la question en minuscules — la même pour tout le
+  //  monde. Le filtre retirait donc TOUTE entrée portant cette clé, quel que
+  //  soit son profil : le « pas utile » de la Lohnbuchhaltung emportait le
+  //  « utile » de la Koordination, et la mesure (`rueckmeldungKennzahl`, qui
+  //  compte PAR PROFIL) perdait des avis. Un jugement remplace celui du MÊME
+  //  profil sur la MÊME question, et rien d'autre.
+  const selbes = (e) => txt(e.schluessel) === eintrag.schluessel
+    && txt(e.profil) === txt(eintrag.profil);
+  const neu = [eintrag, ...alt.filter((e) => e && !selbes(e))]
     .slice(0, RUECKMELDUNG_MAX);
   return listeSchreiben(speicher, neu) ? neu : null;
 }
 
 /** Le jugement déjà posé sur cette réponse, ou `null` : l'écran montre alors
- *  son bouton comme choisi, au lieu de demander deux fois. */
-export function urteilFuer(liste, frage) {
+ *  son bouton comme choisi, au lieu de demander deux fois.
+ *
+ *  S038-6 : la liste peut désormais porter DEUX jugements sur la même question,
+ *  un par profil. Avec un profil donné, c'est le SIEN qu'on rend — sinon
+ *  l'écran de la Lohnbuchhaltung montrerait le bouton choisi par la
+ *  Koordination. Sans profil (un appel ancien), le plus récent, comme avant. */
+export function urteilFuer(liste, frage, profil = undefined) {
   if (!Array.isArray(liste)) return null;
   const s = rueckmeldungSchluessel(frage);
   if (!s) return null;
-  const e = liste.find((x) => x && txt(x.schluessel) === s);
+  const meine = liste.filter((x) => x && txt(x.schluessel) === s);
+  if (!meine.length) return null;
+  if (profil === undefined) return txt(meine[0].urteil);
+  const p = txt(profil);
+  const e = meine.find((x) => txt(x.profil) === p);
   return e ? txt(e.urteil) : null;
 }
 

@@ -29,7 +29,15 @@ describe("Lot L · UNIT — le repli des mots, partagé avec l'index", () => {
   it("accents et casse disparaissent : les manuels sont en français ET en allemand", () => {
     expect(wortNormal("Leistungsnachweis")).toBe("leistungsnachweis");
     expect(wortNormal("Véhicule")).toBe("vehicule");
-    expect(wortNormal("Geschäftsführung")).toBe("geschaeftsfuehrung".replace("ae", "a").replace("ue", "u"));
+    //  BUGS-947/S039-1 : le repli TRANSLITTERE a l allemande avant de retirer
+    //  les accents. Ce banc attendait l ancienne forme (« geschaftsfuhrung »),
+    //  qui ne rencontrait ni « Geschaeftsfuehrung » tape sans tremas, ni les
+    //  mots vides du fichier, ecrits eux-memes en translittere. Ce qu il garde
+    //  — un seul repli pour les deux orthographes — est desormais VRAI dans
+    //  les deux sens, et les deux assertions qui suivent le prouvent.
+    expect(wortNormal("Geschäftsführung")).toBe("geschaeftsfuehrung");
+    expect(wortNormal("Geschaeftsfuehrung")).toBe("geschaeftsfuehrung");
+    expect(wortNormal("Straße")).toBe(wortNormal("Strasse"));
     expect(wortNormal("  Lohn,  ")).toBe("lohn");
     expect(wortNormal(null)).toBe("");
   });
@@ -137,9 +145,13 @@ describe("Lot L · UNIT — ce que l'assistant dit, et ce qu'il ne dit pas", () 
     // deux réserves ferment la réponse : « je cite » et l'AGE du manuel
     const reserves = s.filter((x) => x.grenze);
     expect(reserves.some((x) => x.text.includes("Ich zitiere die Handbücher"))).toBe(true);
-    expect(reserves.some((x) => /Stand|vom 20/.test(x.text) && x.text.includes("veraltet")),
+    expect(reserves.some((x) => /vom \d{2}\.\d{2}\.\d{4}/.test(x.text) && x.text.includes("veraltet")),
       "l'age du manuel est dit, sinon une citation vieille passe pour la regle d'aujourd hui").toBe(true);
-    expect(cite.text, "la citation elle-meme porte sa date").toMatch(/\(Stand \d{4}-\d{2}-\d{2}\)/);
+    //  BUGS-947/S037-2 : la date est desormais ECRITE EN ALLEMAND dans une
+    //  phrase allemande (« Stand 09.08.2026 »), et non plus en ISO. Ce que ce
+    //  banc garde ne change pas — la citation PORTE sa date, et l'age du manuel
+    //  est dit — seule la forme attendue suit le correctif.
+    expect(cite.text, "la citation elle-meme porte sa date").toMatch(/\(Stand \d{2}\.\d{2}\.\d{4}\)/);
   });
 
   it("AUCUNE phrase ne contient de marche à suivre", () => {

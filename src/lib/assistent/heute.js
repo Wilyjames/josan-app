@@ -61,6 +61,11 @@ export const WOCHENTAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donn
 export function rhythmusWorte(r) {
   if (!r || typeof r !== "object") return null;
   if (r.taeglich) return { tag: "Täglich", uhrzeit: r.uhrzeit || "" };
+  //  BUGS-947/S037-3 — UN JOUR ABSENT DEVENAIT LUNDI. `Number(null)` et
+  //  `Number("")` valent ZÉRO, et zéro est le lundi de la maison : un rythme
+  //  sans jour s'affichait « Montag », un jour que personne n'avait choisi. Un
+  //  jour qu'on n'a pas vaut `null` — l'écran dira qu'il manque.
+  if (r.wochentag == null || r.wochentag === "") return null;
   const t = WOCHENTAGE[Number(r.wochentag)];
   return t ? { tag: t, uhrzeit: r.uhrzeit || "" } : null;
 }

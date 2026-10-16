@@ -172,10 +172,22 @@ export function kundenModusPruefen({ dokument = null, gabarit = null, person = n
   const signiert = new Set(d.unterschriften.map((u) => u.zone));
   const zone = zonen.find((z) => !signiert.has(z.id)) || null;
   if (!zone) {
-    const schon = d.unterschriften.find((u) => u.zone === zonen[0].id) || null;
+    //  BUGS-947/S051-6 — LE REFUS NOMMAIT TOUJOURS LA PREMIÈRE ZONE. Avec
+    //  plusieurs zones client, toutes signées, il annonçait `zonen[0]` et le
+    //  nom de SON signataire : la personne devant l'écran lisait une zone et
+    //  une heure qui n'étaient pas celles qu'elle venait de remplir. On nomme
+    //  la DERNIÈRE signature posée dans une zone client — celle dont elle vient
+    //  — et sa zone. Sans aucune signature retrouvée (une zone fermée
+    //  autrement), la première zone reste le repère, faute de mieux.
+    const kundenIds = new Set(zonen.map((z) => z.id));
+    const schon = d.unterschriften
+      .filter((u) => u && kundenIds.has(u.zone))
+      .slice()
+      .sort((a, b) => String(a.zeit || "").localeCompare(String(b.zeit || "")))
+      .pop() || null;
     return {
       refus: refus("zone_schon_unterschrieben", {
-        zone: zonen[0].id, version: d.version,
+        zone: schon ? schon.zone : zonen[0].id, version: d.version,
         am: schon ? schon.zeit || null : null, name: schon ? schon.name || null : null,
       }),
     };

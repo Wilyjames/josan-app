@@ -33,7 +33,7 @@
 //     (`glocke: false`), elle ne l'avale pas.
 // ============================================================
 import { clean } from "../format.js";
-import { dayDate, isoDay } from "../dates.js";
+import { dayDate, isoDay, berlinTag } from "../dates.js";
 import { funktionsCode } from "../funktionen.js";
 import { niemandVorOrt } from "../woche.js";
 import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
@@ -88,10 +88,25 @@ function tagFinden(weeks, anzeige, zeit, jetzt) {
   let isos;
   if (z.iso) isos = [clean(z.iso)];
   else if (z.datum && z.datum.tag && z.datum.monat) {
+    //  BUGS-947/S038-5 — « LE 5 MARS » SANS ANNÉE DÉSIGNAIT L'ANNÉE ÉCOULÉE.
+    //  Les candidats étaient essayés dans l'ordre [cette année, la suivante, la
+    //  précédente] : un jour déjà PASSÉ de cette année gagnait donc contre le
+    //  même jour de l'année qui vient, alors que c'est elle que la personne a
+    //  en tête quand elle planifie. Et l'année venait de `getFullYear()`,
+    //  l'horloge DE L'APPAREIL : la maison décide en Europe/Berlin (n°252), et
+    //  le code le NOMME.
+    //  On garde les trois candidats — un plan peut porter la semaine passée —
+    //  mais on essaie d'abord ceux qui tombent AUJOURD'HUI OU APRÈS, le plus
+    //  proche en tête.
     const p2 = (n) => String(n).padStart(2, "0");
-    const j0 = new Date(jetzt || Date.now()).getFullYear();
+    const heute = berlinTag(jetzt || new Date()) || berlinTag(new Date());
+    const j0 = Number(heute.slice(0, 4)) || new Date().getFullYear();
     const jahre = z.datum.jahr ? [Number(z.datum.jahr)] : [j0, j0 + 1, j0 - 1];
     isos = jahre.map((j) => `${j}-${p2(z.datum.monat)}-${p2(z.datum.tag)}`);
+    if (!z.datum.jahr && heute) {
+      isos = isos.slice().sort((a, b) => ((a >= heute ? 0 : 1) - (b >= heute ? 0 : 1))
+        || (a >= heute ? a.localeCompare(b) : b.localeCompare(a)));
+    }
   } else if (Number.isInteger(z.wochentag) && z.wochentag >= 0 && z.wochentag <= 6) {
     const w = liste[anzeige];
     const iso = w ? isoDay(dayDate(w.monday, z.wochentag)) : "";
