@@ -30,9 +30,13 @@ describe("S012-7 — la clef de la ligne de km est stable", () => {
   });
 
   it("une ligne neuve recoit ses km sans qu'on clique sur ↻", () => {
-    const i = APP.indexOf("useEffect(()=>{setMan({});setManStart({});setAkm({});setFail(0);");
-    expect(i).toBeGreaterThan(0);
-    const bloc = APP.slice(i, i + 400);
+    // 16.10.2026 — CE BANC EPINGLAIT L'OUVERTURE DE L'EFFET, et le n°21 de
+    // L16 y a pose l'ouverture d'une generation (`kmLauf.current++`). Je
+    // m'applique ma propre regle : on trouve l'effet par SON ROLE — celui
+    // qui remet les km a zero — et non par son premier caractere.
+    const i = APP.search(/useEffect\(\(\)=>\{[^\n]*setAkm\(\{\}\);setFail\(0\);/);
+    expect(i, "l'effet qui remet les km a zero a disparu").toBeGreaterThan(0);
+    const bloc = APP.slice(i, i + 460);
     // Deux effets, et c'est VOULU : le changement de semaine remet tout a
     // zero et recalcule tout ; un changement du plan ne remet RIEN a zero
     // (sinon une saisie manuelle de km serait effacee par une retouche du

@@ -12332,7 +12332,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   const[akm,setAkm]=useState({});
   const[run,setRun]=useState(false);
   const[fail,setFail]=useState(0);
-  const busy=useRef(false);
+  const busy=useRef(false);const kmLauf=useRef(0);
   // n°322 : `startVon` (l. 2535) posait déjà la question par `maByName` ;
   // celui-ci, même concept, comparait à l'octet — la tournée partait de nulle
   // part pour un nom divergent.
@@ -12342,7 +12342,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   // Start effectif = surcharge libre de la ligne, sinon adresse du Stammdaten
   const effStart=(k,n)=>{const m=manStart[k];return (m!=null&&m!=="")?m:startOf(n);};
   const recalcRow=async(k,n,e)=>{const s=effStart(k,n),z=endOf(e);if(!s||!z){setAkm(a=>({...a,[k]:null}));return;}const km=await distanceKm(s,z);setAkm(a=>({...a,[k]:km}));};
-  const calc=async(force,schon)=>{
+  const calc=async(force,schon)=>{const lauf=kmLauf.current;
     if(busy.current||!autos.length)return;busy.current=true;setRun(true);
     if(force)setAkm({});const vorhanden=force?{}:(schon||{});
     let f=0;
@@ -12351,9 +12351,9 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
       if(!s||!z){f++;continue;}
       const km=await distanceKm(s,z);
       if(km==null)f++;
-      setAkm(a=>({...a,[k]:km}));}
-    setFail(f);setRun(false);busy.current=false;};
-  useEffect(()=>{setMan({});setManStart({});setAkm({});setFail(0);
+      if(lauf!==kmLauf.current)return;setAkm(a=>({...a,[k]:km}));}
+    if(lauf!==kmLauf.current)return;setFail(f);setRun(false);busy.current=false;};
+  useEffect(()=>{kmLauf.current++;busy.current=false;setMan({});setManStart({});setAkm({});setFail(0);
     if(autos.length)calc(true);
   },[week.tag]);useEffect(()=>{if(autos.length)calc(false,akm);},[autos]);
   const effKm=(k)=>{const m=man[k];if(m!=null&&m!=="")return +m;const a=akm[k];return a!=null?Math.round(a*2*10)/10:null;};
@@ -17126,13 +17126,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   // Radar
   const radar=useMemo(()=>{const out=[];
     const mks=Object.keys(proMonat).sort();const i=mks.indexOf(selM);
-    if(i>0){const cur=proMonat[selM],prev=proMonat[vorMonatSchluessel(selM)]||null;
+    if(i>0&&mode!=="woche"){const cur=proMonat[selM],prev=proMonat[vorMonatSchluessel(selM)]||null;
       const m1=cur.ein>0?(cur.ein-cur.lohn-cur.fuel)/cur.ein:null;
       const m0=prev&&prev.ein>0?(prev.ein-prev.lohn-prev.fuel)/prev.ein:null;
       if(m1!=null&&m0!=null&&(m0-m1)>0.05)out.push({c:C.red,t:`Marge ${Math.round(m1*100)} % — ${Math.round((m0-m1)*100)} Pkt. unter Vormonat.`});}
     KM.zeilen.forEach(z=>{const istA=ausGedeckt.filter(a=>a.typ===z.kat&&(!z.funktion||a.funktion===z.funktion)).reduce((s,a)=>s+a.eff,0);
       if(z.soll>0&&istA>z.soll*1.2)out.push({c:C.amber,t:`Pauschale „${z.kat}${z.funktion?" · "+z.funktion:""}“ zu niedrig: Ist ${euro(istA)} vs. eingerechnet ${euro(z.soll)} (${label}).`});});
-    return out;},[proMonat,selM,G,KM,ausGedeckt]);
+    return out;},[proMonat,selM,G,KM,ausGedeckt,mode]);
   // CRUD & Daten
   const[na,setNa]=useState({typ:AUSGABE_TYPEN[0],betrag:"",datum:isoDay(new Date()),monatlich:false,funktion:"",baustelle:"",notiz:""});
   const[nk,setNk]=useState({kat:KM_KAT[0],funktion:"",betrag:"",einheit:"monat_ma"});
