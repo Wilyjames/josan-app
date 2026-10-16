@@ -1326,3 +1326,74 @@ durcissement juste. C est une seconde liste qu il faut, « nouveaux verdicts »,
 regression, et il ne doit jamais bloquer le resserrement qui l a produite.
 C est la difference entre « l instrument a cesse de juger » et « l instrument a
 commence a juger » — les deux sont des nouvelles, une seule est une mauvaise.
+
+## J AI MESURE LES 48 DE L12, ET MA PROPRE RECOMMANDATION ETAIT A COTE DE L ESSENTIEL
+
+Le lot L12 a releve que `rot` valait **11** sur la base et **59** sur la tete
+fondue, et s est refuse a classer les 48 sans l arbre sous les yeux. **J avais
+les deux arbres et les deux registres.** Mesure, `c3462c6ea` contre
+`bb0d0ef3e`, 672 portes de part et d autre, aucune porte neuve, aucune
+disparue :
+
+| Les 48 cellules devenues rouges | Nombre |
+|---|---|
+| `gruen → rot` | **47** |
+| `ohne → rot` | **1** |
+
+**Ma recommandation visait le mauvais phenomene.** J avais dit : le manque est
+un pendant pour les `ohne → rot`, les decouvertes que rien ne rapporte. C est
+vrai, et **ca fait UNE cellule.** Les 47 autres sont des pertes depuis le vert
+— exactement ce que `verlusteVon` surveille. Mon cadrage etait juste sur mes
+cinq cellules (qui viennent du correctif de L15, hors de cet arbre) et faux sur
+les 48.
+
+**LE VRAI TROU EST BIEN PLUS GRAND, ET IL EST DANS LA DIRECTION SURVEILLEE.**
+Pertes depuis le vert entre la base et la tete fondue :
+
+| Colonne | Pertes | dont `→ rot` | dont `→ ohne` | Sort |
+|---|---|---|---|---|
+| IDEMPOTENCE | 41 | 20 | 21 | **pardonnee** |
+| DOUBLE CLICK | 39 | 27 | 12 | **pardonnee** |
+| **Total** | **80** | 47 | **33** | **0 ferait rougir le banc** |
+
+La cause est `src/__tests__/gate-sweep.test.js:186` :
+
+```js
+function unerklaerteVerluste(verluste, erklaert, gleicheRegel) {
+  if (gleicheRegel) return verluste;
+  return verluste.filter((v) => !erklaert[v.kontrolle]);
+}
+```
+
+**Une declaration de deux lignes dans `regelGeaendert` pardonne TOUTES les
+pertes de sa colonne, sans les compter et sans borne.** Ici : deux colonnes
+declarees, **80 pertes effacees, zero rougissement.** Le banc passe
+legitimement — il fait ce qui est ecrit — mais personne ne lit les 80.
+
+**ET 33 DE CES PERTES SONT DU MAUVAIS GENRE.** `gruen → rot` dit que
+l instrument juge encore et refuse : c est une trouvaille. **`gruen → ohne` dit
+qu il a CESSE DE JUGER** — une couverture perdue, pas un defaut trouve. Il y en
+a **33**, et c est precisement la nouvelle que `verlusteVon` a ete ecrit pour
+attraper. Un resserrement peut legitimement en produire (la regle demande une
+autre preuve, la porte n en a plus a montrer), mais cela se **compte**, cela ne
+se **balaye** pas.
+
+**LA RECOMMANDATION CORRIGEE, PAR ORDRE D IMPORTANCE.**
+
+1. **`regelGeaendert` doit etre un BUDGET, pas un pardon general** : la
+   declaration porte le nombre — ou la liste — de cellules qu elle s attend a
+   deplacer, et tout ce qui depasse rougit. Une regle qui bouge 80 cellules
+   n est pas la meme nouvelle qu une regle qui en bouge 2, et aujourd hui les
+   deux s ecrivent pareil.
+2. **Un `gruen → ohne` ne devrait pas etre pardonnable par un changement de
+   regle sur sa colonne** — ou alors separement, et toujours compte : perdre
+   un juge n est pas la meme chose que gagner un verdict.
+3. **Et la seconde liste pour les `ohne → rot`**, rapportee et non fatale.
+   Elle reste utile, mais c est la troisieme priorite, pas la premiere — une
+   cellule ici, cinq dans le correctif de L15 encore dehors.
+
+**Ce que cela dit de ma propre methode** : j ai raisonne sur un echantillon de
+cinq cellules issues d un patch, et generalise a une population que je n avais
+pas comptee. C est la deuxieme fois de la journee — apres « quatre faux sur
+six » — et c est le meme geste. **Un chiffre pris sur ce qu on a sous la main
+n est pas un chiffre sur la population.**
