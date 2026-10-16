@@ -91,3 +91,27 @@ export function leserAnsicht(modus, fenster, pdfBreite, pdfHoehe) {
 export function leserQuer(pdfBreite, pdfHoehe) {
   return num(pdfBreite) > num(pdfHoehe);
 }
+
+/** BUGS-947 · JOSAN-V2-F23 — L'INDEX DE PAGE, RAMENÉ DANS LA LISTE.
+ *
+ *  `DokumentLeser` garde la page courante dans un `useState`, borné À
+ *  L'INITIALISATION seulement. Quand l'hôte repasse une liste de pages PLUS
+ *  COURTE — une version relue du document, un aperçu qui se vide, le passage
+ *  d'un Leistungsnachweis de trois feuilles à un d'une seule — l'index reste
+ *  celui d'avant. `liste[idx]` rend alors `undefined`, la feuille devient
+ *  `null`, et `seite.bild` lève au rendu : le lecteur plein écran disparaît
+ *  sur un écran blanc, au moment précis où quelqu'un allait signer.
+ *
+ *  La borne se pose donc À L'USAGE, pas seulement à la naissance. Une liste
+ *  vide rend 0 — le lecteur a sa propre porte pour ce cas (il DIT que
+ *  l'original manque, clause 449), et un index négatif ne doit jamais
+ *  voyager. Un index absurde (NaN, négatif, non entier) retombe sur la
+ *  première page : on montre la première feuille, jamais rien.
+ */
+export function leserSeiteSicher(idx, laenge) {
+  const n = Math.max(0, Math.floor(num(laenge)));
+  const letzte = Math.max(0, n - 1);
+  const i = Math.floor(num(idx));
+  if (!(i > 0)) return 0;
+  return Math.min(i, letzte);
+}
