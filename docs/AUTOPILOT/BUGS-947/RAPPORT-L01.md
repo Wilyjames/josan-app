@@ -1244,13 +1244,66 @@ joue. Trois mesures, et la troisieme est celle qui compte :
    (`9b33cf28c`, « clef par empreinte de contenu, collision FORCEE, 28 -> 28 »),
    **apres** la derniere ecriture du JSON (`c5dec37da`, 15.10 08:00). Personne ne
    l'a regenere depuis.
-3. **Et ce changement de lecteur ne bouge AUCUN verdict.** Compare cellule par
-   cellule entre la version commise et le rejeu : **767 lignes des deux cotes,
-   zero clef en plus ou en moins, et ZERO cellule dont le `stand` change**, au
-   banc comme a l'ecran. Les sommes sont identiques au chiffre :
+3. ~~**Et ce changement de lecteur ne bouge AUCUN verdict.**~~ **FAUX A LA
+   PROFONDEUR, ET JE LE RETIRE — voir la retractation juste en dessous.** Ce que
+   j'ai mesure est vrai : **767 lignes des deux cotes, zero clef en plus ou en
+   moins, et zero cellule de PREMIER RANG dont le `stand` change** (`result`,
+   `banc.stand`, `ecran.stand`), sommes identiques au chiffre —
    `banc {pass 250, fail 318, nichtGespielt 199}`, `ecran {pass 2, nichtGespielt 765}`,
-   `beideGruen 2`. Les 183 lignes qui changent sont du **detail de preuve**
-   (octets lus, empreinte, champs `beweis`), pas du jugement.
+   `beideGruen 2`. **Mais j'en ai conclu « pas du jugement », et ca, c'est faux.**
+
+### RETRACTATION — ma mesure s'arretait au PREMIER RANG, et le mouvement est en dessous
+
+L09 a compte son propre blob au lieu de reprendre mon inventaire, et il a trouve ce
+que ma mesure ne pouvait pas voir. **J'ai rejoue sa correction sur MES propres
+fichiers** — le JSON commis contre la regeneration sur la **base intacte**, donc
+sans aucun code de lot dans l'equation :
+
+```
+lignes communes                            767
+  result                 qui change          0
+  banc.stand             qui change          0     ← ce que j'avais mesure
+  ecran.stand            qui change          0     ← ce que j'avais mesure
+  banc.beweis            qui change         28     (le meme 28 que lui)
+  folgen.*.banc.stand    QUI CHANGE        243     ← CE QUE JE N'AVAIS PAS REGARDE
+  folgen.*.ecran.stand   qui change          0
+
+transitions des 243 :  nicht gespielt → PASS  103
+                       FAIL → PASS             90
+                       PASS → nicht gespielt   26
+                       nicht gespielt → FAIL   14
+                       FAIL → nicht gespielt    8
+                       PASS → FAIL              2
+```
+
+**Quatre-vingt-dix `FAIL → PASS` et deux `PASS → FAIL`, par la seule regeneration,
+sur une base ou aucun code de lot n'a bouge.** Donc ma phrase « les 183 lignes qui
+changent sont du detail de preuve, **pas du jugement** » etait **fausse** : 243
+d'entre elles sont des verdicts de CONSEQUENCE, et quatre-vingt-dix retournent un
+echec en reussite.
+
+**Ce que ma faute etait exactement** : j'ai compare les trois sommes que le fichier
+expose (`banc`, `ecran`, `beideGruen`) — qui sont toutes de premier rang — et j'ai
+rendu une conclusion sur « le jugement ». **Les sommes du fichier ne somment pas
+`folgen`.** J'ai pris la portee de l'INSTRUMENT DE RESUME pour la portee du
+fichier. C'est la meme famille que mes deux fautes precedentes de la journee — un
+chiffre vrai sous une population que je n'ai pas nommee — a ceci pres que cette
+fois **la population etait imposee par le resume que je lisais**, et qu'il fallait
+descendre dans l'arbre pour la voir.
+
+**Et ce que ca change au fond** : j'avais rendu ce negatif comme une porte fermee
+(« ce n'est pas la piste des 47 »). **La porte n'etait pas fermee, je ne l'avais
+ouverte qu'au rez-de-chaussee.** Un changement de lecteur posterieur a la derniere
+ecriture d'un registre **retourne 90 echecs en reussites au rang des consequences**,
+et c'est precisement la forme que la campagne cherche. Je ne dis pas que c'est la
+cause des 47 — **je dis que ma raison de l'ecarter ne tenait pas**, et qu'il faut
+la reprendre a cette profondeur par qui en a la charge.
+
+**Je borne celle-ci aussi, pour ne pas refaire la meme faute d'un etage** : j'ai
+compte les feuilles `stand` qui changent de valeur a l'interieur de `folgen`. **Je
+n'ai pas lu les 243**, je n'ai pas verifie si `folgen` contient d'autres verdicts
+sous un autre nom que `stand`, et je n'ai pas descendu plus bas que
+`folgen.<nom>.<canal>.stand`.
 
 ### Et ils sont TROIS, pas un — mesure complete apres les deux rayons
 
