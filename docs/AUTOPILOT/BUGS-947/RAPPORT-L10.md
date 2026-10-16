@@ -163,6 +163,77 @@ n importe ou dans le fichier — donc aussi apres la disparition du texte des
 propositions. Elle nomme desormais le texte exact et verifie qu il vit AILLEURS
 que dans l etat vide du besoin (`S121-7.test.js`).
 
+## Mesure sur l arbre d integration (`origin/bugs947/integration`, tete `1c0908036`)
+
+Verifie en lecture git, puis JOUE dans un worktree detache de cet arbre (aucune
+fusion, aucun push, rien de commite la-bas) :
+
+· Ma tete `fc1b77fad` y est bien (ancetre), mes 51 fichiers de banc y sont, et
+  les deux contenus dont depend le banc `phasec/f1` y sont ENSEMBLE : mon decor
+  corrige ET la ligne resserree de L03. `eb0ee210a` n y est PAS encore — il ne
+  porte que deux bancs et une section de rapport, aucun code de produit.
+· `phasec/f1-die-unterschrift-hat-ihre-draehte` : 7 cas VERTS sur cet arbre.
+  Ma verification « dans les deux mondes » est donc confirmee sur le vrai monde
+  fusionne, et non plus seulement par la ligne de L03 appliquee chez moi.
+· `src/__tests__/bugs947/l10` sur cet arbre : 51 fichiers / 264 cas verts APRES
+  la correction ci-dessous. Avant elle, un de mes bancs tombait.
+
+### Mon banc S125-7 citait le fichier d un AUTRE lot, et il est tombe
+
+`S125-7.test.js` exigeait le texte de `src/legacy/App.jsx` pour prouver que la
+relecture par ref etait la seule forme possible : « setQualis refuse ce qui n est
+pas un tableau », « setIst ecrit `v` tel quel ». C etait vrai sur ma base — et
+c etait le defaut meme que j avais ROUTE a L01. Il l a corrige : ses portes
+acceptent desormais une fonction de mise a jour
+(`typeof v==="function"?v(frisch.current.qualis||qualis):v`). Ma justification a
+donc disparu, et un banc a moi ne doit pas rougir parce qu un autre lot a REPARE
+son fichier.
+
+L assertion mesure maintenant MON fichier et la propriete vraie dans les deux
+mondes : ce panneau tend toujours une VALEUR aux portes de l hote, jamais une
+fonction. Vert sur ma branche (265 cas) et sur l arbre d integration (264).
+A FAIRE APRES LA FUSION, pas avant : la forme
+`setIst((cur) => ({ ...(cur || {}), ...saatIst(…) }))` devient disponible et se
+passe des deux refs ; sur ma branche seule elle serait refusee par `setQualis` et
+ecrite dans le miroir par `setIst`. C est un allegement, pas une correction.
+
+### `phasec/c5` et L01 se CONTREDISENT a la fusion — a lander avec le train
+
+Ce banc n est pas de moi, il vit dans mon perimetre et il n est pas rouge chez
+moi : il est FAUSSEMENT VERT. Il exige `dokBadgeQ.data===undefined?0` alors que
+son propre commentaire decrit la propriete inverse (« un `|| []` ici aurait peint
+un menu calme sur une lecture qui n a pas eu lieu »). Or un `?0` PEINT justement
+un menu calme : le banc epinglait l ancienne ecriture au lieu de la propriete
+qu il raconte.
+
+L01 a corrige le fond (`?undefined`, plus `f.postfach=null` pour que le canal
+« pas mesure » existe) et le MESURE chez lui (`bugs947/l01/lot5-bas-du-fichier`,
+S027-6, trois cas) — dont `expect(APP).not.toContain("…undefined?0")`, qui est la
+NEGATION EXACTE de la ligne de `c5`. Sur l arbre d integration les deux bancs ne
+peuvent donc pas etre verts ensemble ; c est `c5` qui doit ceder.
+
+Remplacement prescrit, a appliquer LA OU LES DEUX MOITIES EXISTENT (l arbre
+d integration), `c5-die-kette-der-integration.test.js` l.190-193 :
+
+```js
+  it("le compteur de menu ne compte pas ZÉRO sur une lecture non faite", () => {
+    // Un `|| []` ici aurait peint un menu calme sur une lecture qui n'a pas
+    // eu lieu — et personne n'aurait su qu'il manquait quelque chose.
+    // BUGS-947 S027-6 (L01) : la propriete, et plus le litteral `?0` qui la
+    // contredisait. Le canal « pas mesure » de `menueZaehler` est la clef a
+    // `null` ; rendre `undefined` seul ne suffisait pas.
+    expect(APP).toMatch(/const dokOffen=dokBadgeQ\.data===undefined\?undefined/);
+    expect(APP).toContain('if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;');
+  });
+```
+
+POURQUOI JE NE L AI PAS APPLIQUE ICI, et ce n est pas du silence : sur ma branche
+seule `App.jsx` porte encore `?0`, donc cette version serait ROUGE chez moi pour
+un defaut d un fichier qui n est pas le mien. La mesure qu elle garde est assuree
+ailleurs — par le banc S027-6 de L01, strictement plus fort — et la correction
+voyage avec la sienne. Je la nomme, je donne le texte, et je laisse le train la
+poser.
+
 ## Fuseau horaire
 
 Le conteneur tourne en UTC, le depot suppose Europe/Berlin. Tous les lancements de banc ont

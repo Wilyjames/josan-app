@@ -24,7 +24,6 @@ import { readFileSync } from "node:fs";
 
 const SRC = readFileSync(
   new URL("../../../modules/einsatzsteuerung/components/SaatPanel.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 // Le harnais : la cascade, avec un `ref` qui suit les rendus.
 function cascade({ mitRef }) {
@@ -56,10 +55,35 @@ describe("S125-7 · le semis ecrit ce qui est, pas ce qui etait au clic", () => 
     expect(c.lire()).toEqual({ "a:0": "07:00", "c:2": "06:30", "b:1": "08:00" });
   });
 
-  it("les portes de l'hote refusent bien une fonction — la relecture est la seule forme ici", () => {
-    expect(APP).toMatch(/const setQualis=\(v\)=>\{if\(!Array\.isArray\(v\)\)return;/);
-    // `setIst` ecrit `v` tel quel dans le miroir : une fonction y partirait.
-    expect(APP).toMatch(/return spiegelSchreiben\("state:ist",v\);/);
+  it("le panneau ne tend JAMAIS une fonction aux portes de l'hote", () => {
+    // 16.10.2026, mesure sur l arbre d integration — CETTE LIGNE CITAIT LE
+    // FICHIER D UN AUTRE LOT, ET ELLE EST TOMBEE.
+    //
+    // Elle exigeait le texte de `src/legacy/App.jsx` (« setQualis refuse ce qui
+    // n est pas un tableau », « setIst ecrit v tel quel ») pour prouver que la
+    // relecture par ref etait la seule forme possible dans mon perimetre.
+    // C etait vrai sur ma base, et c est le defaut meme que j avais route a
+    // L01 : il l a corrige. Ses portes acceptent desormais une fonction de
+    // mise a jour (`typeof v==="function"?v(frisch.current.qualis||qualis):v`).
+    // Ma justification a donc disparu — et un banc a moi ne doit pas rougir
+    // parce qu un autre lot a REPARE son fichier.
+    //
+    // CE QUI RESTE VRAI DANS LES DEUX MONDES, et c est la propriete qui
+    // compte : ce panneau tend toujours une VALEUR, jamais une fonction. Sur
+    // ma base c est la seule forme acceptee ; apres la fusion c est l une des
+    // deux, et elle reste correcte. Le banc mesure donc MON fichier, pas celui
+    // du voisin.
+    //
+    // A FAIRE APRES LA FUSION, pas avant (sur ma branche seule, passer une
+    // fonction serait refuse par `setQualis` et ecrit dans le miroir par
+    // `setIst`) : la forme `setIst((cur) => ({ ...(cur || {}), ...saatIst(…) }))`
+    // devient disponible et se passe des deux refs. Signale en coordination.
+    const gestenZeilen = SRC.split("\n").filter((l) => /set(Ist|Qualis|Stammdaten)\(/.test(l));
+    expect(gestenZeilen.length, "les ecritures d etat du semis se lisent").toBeGreaterThanOrEqual(3);
+    for (const l of gestenZeilen) {
+      expect(l, "une porte de l hote recoit une valeur, jamais une fonction")
+        .not.toMatch(/set(Ist|Qualis|Stammdaten)\(\s*(\(|function\b)/);
+    }
   });
 
   it("le panneau tient ses deux refs et les trois ecritures les lisent", () => {
