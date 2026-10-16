@@ -667,7 +667,23 @@ et non pas seulement ce que le conflit affiche.
 
     **Et le plus desagreable : sa version reparait DEJA le defaut que j'avais trouve.** La troisieme ligne du tableau le montre — le numero NU se trouve par la recherche prefixee chez elle AUSSI, et son alternance est ordonnee du plus long au plus court comme la mienne. **Les deux correctifs n'etaient donc pas en concurrence : le mien etait seulement moins bon, et il n'apportait rien qu'elle n'avait pas.** Il n'y a aucun arbitrage a faire ici, et reprendre le sien ne coute rien a personne. Je l'ai repris a l'identique sur ma branche, avec un banc qui mesure les deux moities ensemble (piece etrangere refusee, piece trouvable par son propre numero, numero nu toujours trouve) et sa preuve rouge contre le `suche.js` de l'arbre fondu.
 
-    **AUCUN BANC NE L'A VU** : `k3-retrouver-mit-den-woertern-des-hauses` passe 14/14 sur l'arbre fondu. C'est la forme la plus chere d'une regression, celle qui ne rougit nulle part — et c'est la demonstration de ma propre phrase du matin : un conflit se voit, une resolution de conflit non.
+    **~~AUCUN BANC NE L'A VU~~ — CETTE PHRASE ETAIT FAUSSE, et c'est L05 qui l'a montre.** J'ai ecrit que rien ne voyait la regression parce que `k3-retrouver-mit-den-woertern-des-hauses` passe 14/14 sur l'arbre fondu. **Mais `src/__tests__/bugs947/l05/S056-7.test.js` TOMBE sur l'arbre fondu — trois echecs, verifies par moi** : « × « R-12 » ne ramene plus « RE-2026-0112 » », « × et les deux ensemble ne rendent que la bonne », « × un segment ENTIER de quatre chiffres compte, un fragment non ». **La regression etait tenue par un banc du depot depuis le debut. J'avais lance le banc VOISIN et pas le banc DU DEFAUT**, et L16 a confirme ma mesure sans la rejouer sur le bon fichier non plus. Le motif de L05 pour le dire est le bon et je le garde tel quel : pas pour rouvrir la decision, **« pour qu'elle ne serve pas de precedent »**. Ce qui reste vrai de ma phrase du matin — un conflit se voit, une resolution de conflit non — n'avait pas besoin de celle-la pour tenir.
+
+    **ET MON « A PICORER » ETAIT UNE ETIQUETTE INCOMPLETE, LA CINQUIEME DE LA JOURNEE ET LA PLUS CHERE, PARCE QU'ELLE A PRODUIT UNE CONSIGNE.** La coordination a mesure ma colonne et conclu qu'il ne fallait PAS picorer `0f69d3691`, puisque mon `suche.js` n'a ni `anrGrenze`, ni les milliers, ni le retrait du point — **et sur le FICHIER elle a entierement raison** : greffe sur l'integration, mon fichier fait tomber `S057-1` (4 echecs, « 1.234,50 € est reconnu », « sans le signe la virgule suffit », « plusieurs groupes de milliers aussi », « et la piece se retrouve par sa somme »). **Mais picorer une COMMIT n'est pas greffer un FICHIER**, et sur ce fichier les deux disent le contraire :
+
+    | | arbre fondu | mon FICHIER | **FONDU + PATCH `0f69d3691`** |
+    |---|---|---|---|
+    | `const anrGrenze` | 1 | 0 | **1** |
+    | `(?:\.\d{3})+` (milliers) | 2 | 0 | **2** |
+    | `.replace(/\./g, "")` | 1 | 0 | **1** |
+    | `ziffern.length >= 4` | 0 | 1 | **1** |
+    | `isoJahr` | 3 | 3 | **3** |
+    | `endsWith(roh.replace` (le mien) | 1 | 0 | **0** |
+    | **`S056-7` + `S057-1` de L05** | **3 echecs / 8** | **4 echecs / 7** | **11 VERTS / 11** |
+
+    `0f69d3691` ne touche QU'UN hunk (`@@ -165,11 +165,27 @@`, 21 insertions / 5 suppressions, tout entier dans le bloc `BELEGNR`), et `git apply --check` de ce diff sur le `suche.js` de l'arbre fondu passe proprement. **Le remede que la coordination a porte — « integration + les trois lignes » — EST le resultat du picorage, pas une alternative a lui.** Marqueurs mesures en recherche LITTERALE, apres m'etre fait mentir deux fois dans la journee par mes propres regex de grep.
+
+    **Ma part de la faute est nette : j'ai ecrit « a picorer » en sachant mon fichier incomplet, sans ecrire « la commit, pas le fichier ».** Pour quelqu'un qui passe la journee a repeter qu'il faut noter a cote de chaque nombre ce qu'il compte, j'ai livre un correctif sans noter a cote de quoi il s'applique.
 
     **LA LECON EST CONTRE MOI, ET ELLE COMPLETE CELLE DU MATIN.** J'ai passe la matinee a dire « mesurez ce que l'integration a ajoute depuis la base avant de dire *prends ma version* ». Sur ce bloc precis j'avais trouve un vrai defaut **DU SOCLE** — et je n'ai pas verifie qu'un autre lot l'avait deja mieux repare. **Trouver un defaut reel ne suffit pas : il faut encore mesurer que son correctif est le MEILLEUR DES DEUX.** Ma regle etait incomplete, et c'est ce bloc qui l'a montre.
 
