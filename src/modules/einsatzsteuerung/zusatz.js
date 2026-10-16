@@ -380,15 +380,26 @@ export function hinweiseSortiert(hinweise) {
     .map((x) => x.h);
 }
 
-export function kontakteSortiert(kontakte) {
+/** 16.10.2026 · BUGS-947 JOSAN-V2-R02 — L'INDICE BRUT SURVIT AU TRI. Le tri
+ *  range par `KONTAKT_ARTEN` et jette les cases vides : la position d'une
+ *  ligne a l'ecran n'est donc PAS sa position dans `z.kontakte`.
+ *  `kontaktEntfernen(z, i)` filtre la liste brute par cet indice — avec
+ *  l'indice trie, il supprimait un autre contact que celui montre. Les paires
+ *  portent `ri`, l'indice brut, et c'est lui que l'ecran rend au contrat. */
+export function kontaktePaare(kontakte) {
   return liste(kontakte)
-    .map(kontaktNormalisieren).filter(Boolean)
-    .map((k, i) => ({ k, i }))
+    .map((roh, ri) => { const k = kontaktNormalisieren(roh); return k ? { k, ri } : null; })
+    .filter(Boolean)
+    .map((p, i) => ({ ...p, i }))
     .sort((a, b) => {
       const ia = KONTAKT_ARTEN.indexOf(a.k.art), ib = KONTAKT_ARTEN.indexOf(b.k.art);
       return ia !== ib ? ia - ib : a.i - b.i;
     })
-    .map((x) => x.k);
+    .map(({ k, ri }) => ({ k, ri }));
+}
+
+export function kontakteSortiert(kontakte) {
+  return kontaktePaare(kontakte).map((x) => x.k);
 }
 
 /** Les quatre tons d'une pastille, et ce sont EXACTEMENT les quatre classes

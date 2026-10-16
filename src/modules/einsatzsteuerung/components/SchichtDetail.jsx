@@ -72,7 +72,7 @@ import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
-  kontakteSortiert, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
+  kontaktePaare, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
   bemerkungNormalisieren, zusatzBadges, istTelefon,
   einweisungSetzen, einweisungPflichtSetzen, klassifizierungBestaetigen,
   hinweisSetzen, hinweisEntfernen, kontaktSetzen, kontaktEntfernen, textFeldSetzen,
@@ -208,7 +208,10 @@ export default function SchichtDetail({
   const lesen = nurLesen === true;
   const zed = z && typeof z === "object" ? z : {};
 
-  const kontakte = kontakteSortiert(zed.kontakte);
+  // 16.10.2026 · BUGS-947 JOSAN-V2-R02 — chaque ligne garde `ri`, son indice
+  // dans `zed.kontakte` brut : c'est le seul indice que `kontaktEntfernen`
+  // comprend. L'indice de la boucle, lui, est celui du tri.
+  const kontakte = kontaktePaare(zed.kontakte);
   const hinweise = hinweiseSortiert(zed.hinweise);
   const einweisung = einweisungNormalisieren(zed.einweisung);
   const eigentum = eigentumNormalisieren(zed.eigentum);
@@ -326,8 +329,8 @@ export default function SchichtDetail({
             {tt("Noch kein Kontakt hinterlegt — weder die Dispo-Mappe noch eine Hand hat hier einen eingetragen.")}
           </div>
         )}
-        {kontakte.map((k, i) => (
-          <div key={k.art + "-" + i} className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.zeile">
+        {kontakte.map(({ k, ri }) => (
+          <div key={k.art + "-" + ri} className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.zeile">
             <span className="wchip slate">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
             <span className="sd-wert">{k.name || tt("noch einzutragen")}</span>
             <span className="sd-wert sd-tel">{k.tel || ""}</span>
@@ -338,7 +341,7 @@ export default function SchichtDetail({
             <Roh wert={k} />
             {!lesen && (
               <button className="btn-ghost sm sd-weg" data-anker="schicht-detail.kontakte.entfernen"
-                onClick={() => aendern(() => kontaktEntfernen(zed, i))}>
+                onClick={() => aendern(() => kontaktEntfernen(zed, ri))}>
                 {tt("Entfernen")}
               </button>
             )}

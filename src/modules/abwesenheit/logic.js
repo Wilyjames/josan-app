@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum } from "../../lib/dates.js";
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag } from "../../lib/dates.js";
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -71,7 +71,15 @@ export function verfPerioden(tage) {
  *  n'agit encore nulle part) ; verf : { maId: { iso: "ja"|"nein" } } ;
  *  mitarbeiter : les Stammdaten (pour nommer les maId de verf). */
 export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], heute } = {}) {
-  const heuteIso = tag(heute || "");
+  // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — AUJOURD'HUI EST UN JOUR DE BERLIN.
+  // `tag()` coupait l'instant reçu aux dix premiers caractères : sur un
+  // horodatage ISO (ce que l'écran passait, `new Date().toISOString()`) cela
+  // rend le jour UTC. Entre minuit et 01h/02h de Berlin, l'écran tenait donc
+  // la veille pour aujourd'hui — un Urlaub commencé ce matin s'affichait
+  // encore « zukünftig ». `berlinTag` lit le jour CALENDAIRE de Berlin d'un
+  // instant ; le repli `tag()` garde les chaînes qu'aucune horloge ne lit.
+  const roh = heute || new Date();
+  const heuteIso = berlinTag(roh) || tag(roh);
   const mach = (a, art) => ({
     name: a.name, art, von: tag(a.von), bis: tag(a.bis || a.von),
     status: periodenStatus(a.von, a.bis, heuteIso),

@@ -449,7 +449,10 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   const liste = useMemo(() => abwesenheitsListe({
     antraege: antraege || [], verf: verf || {},
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
-    heute: new Date().toISOString(),
+    // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — l'instant part tel quel ; c'est
+    // `abwesenheitsListe` qui en nomme le jour de Berlin. Une chaîne ISO
+    // coupée à dix caractères aurait été le jour UTC.
+    heute: new Date(),
   }), [antraege, verf, data]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
 
