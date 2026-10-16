@@ -5,6 +5,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { vorMonatSchluessel } from "../../../lib/bugs947/periode.js";
+import { wochenEinnahmen } from "../../../lib/bugs947/wochenGeld.js";
 
 const APP = fs.readFileSync(
   new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -77,14 +78,40 @@ describe("S027-8 — les regles d'heure du menu ne restent plus figees", () => {
 });
 
 describe("S030-1 — le Saldo ne compte plus des factures hors de la semaine", () => {
+  // 16.10.2026 — CES DEUX CAS EPINGLAIENT LA LIGNE 11108 MOT POUR MOT. Le
+  // defaut « LL1811 » de l'annexe A.2 (le meme total ignorait le registre
+  // importe) a sorti la regle du rendu : elle vit dans
+  // `lib/bugs947/wochenGeld.js`. Le FAIT garde n'a pas change — une facture
+  // hors de la semaine ne compte pas, et c'est la date de PRESTATION qui
+  // decide, la date de facture a defaut. Je ne restaure donc pas le
+  // litteral : je joue la vraie regle sur les deux cas, et je verifie que le
+  // bandeau l'appelle au lieu de refaire la somme.
+  const MO = "2026-10-05";
+
+  it("le bandeau de la semaine appelle la regle du dehors", () => {
+    const l = ligneAvec(/^.*const rech=.*$/m);
+    expect(l).toContain("wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)})");
+  });
+
   it("la somme des factures est filtree par la date, dans la semaine lue", () => {
-    const l = ligneAvec(/^.*const rech=\(normFin\(fin\)\.rechnungen\|\|\[\]\).*$/m);
-    expect(l).toContain("inWoche(revDate(r.leistungsdatum||r.datum),revDate(week.monday))");
+    const dedans = { rechnungen: [{ nr: "m1", anr: "A-1", betrag: 100, datum: "2026-10-07" }] };
+    const dehors = { rechnungen: [{ nr: "m1", anr: "A-1", betrag: 100, datum: "2026-11-07" }] };
+    expect(wochenEinnahmen({ fin: dedans, rechnreg: null, anrs: ["A-1"], montag: MO })).toBe(100);
+    expect(wochenEinnahmen({ fin: dehors, rechnreg: null, anrs: ["A-1"], montag: MO })).toBe(0);
   });
 
   it("c'est la date de prestation qui compte, et la date de facture a defaut", () => {
-    const l = ligneAvec(/^.*const rech=\(normFin\(fin\)\.rechnungen\|\|\[\]\).*$/m);
-    expect(l.indexOf("r.leistungsdatum")).toBeLessThan(l.indexOf("r.datum"));
+    // la prestation est dans la semaine, la facture est datee d'un autre mois :
+    const fin = { rechnungen: [{ nr: "m1", anr: "A-1", betrag: 100,
+      leistungsdatum: "2026-10-07", datum: "2026-11-30" }] };
+    expect(wochenEinnahmen({ fin, rechnreg: null, anrs: ["A-1"], montag: MO })).toBe(100);
+    // et l'inverse : la facture est dans la semaine, la prestation est ailleurs.
+    const fin2 = { rechnungen: [{ nr: "m2", anr: "A-1", betrag: 100,
+      leistungsdatum: "2026-11-30", datum: "2026-10-07" }] };
+    expect(wochenEinnahmen({ fin: fin2, rechnreg: null, anrs: ["A-1"], montag: MO })).toBe(0);
+    // sans prestation, la date de facture decide :
+    const fin3 = { rechnungen: [{ nr: "m3", anr: "A-1", betrag: 100, datum: "2026-10-07" }] };
+    expect(wochenEinnahmen({ fin: fin3, rechnreg: null, anrs: ["A-1"], montag: MO })).toBe(100);
   });
 });
 
