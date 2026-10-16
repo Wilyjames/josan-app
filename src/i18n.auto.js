@@ -13665,6 +13665,10 @@ export default {
     "plant gerade": "planifie en ce moment",
     "Weitere Sitzungen planen gerade": "D'autres sessions planifient en ce moment",
     "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "La quantité de cette contre-écriture a déjà été corrigée — cette réception ne se modifie plus",
+    "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.": "Certains travaux ne portent pas d'heure lisible ; ils ne peuvent être rattachés à aucun jour.",
+    "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Il y a déjà trop d'ordres permanents en cours. Termines-en un, et le nouveau passera.",
+    "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "La signature est enregistrée, mais le chemin de retour a échoué.",
+    "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Téléchargé : rien ne prouve une remise",
   },
   "en": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Switching request documents (form, switching order, confirmation number)",
@@ -27310,6 +27314,10 @@ export default {
     "plant gerade": "is planning right now",
     "Weitere Sitzungen planen gerade": "More sessions are planning right now",
     "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "The quantity of this counter-entry has already been corrected — this acceptance can no longer be changed",
+    "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.": "Some jobs carry no readable time; they cannot be assigned to any day.",
+    "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "There are already too many standing orders running. End one, then the new one will go through.",
+    "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "The signature is saved, but the return path failed.",
+    "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Downloaded: no delivery is proven by this",
   },
   "tr": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Kesme talebi belgeleri (form, anahtarlama emri, geri bildirim numarası)",
@@ -40955,6 +40963,10 @@ export default {
     "plant gerade": "şu anda planlıyor",
     "Weitere Sitzungen planen gerade": "Başka oturumlar da şu anda planlıyor",
     "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "Bu karşı kaydın miktarı daha önce düzeltilmiş — bu kabul artık değiştirilemez",
+    "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.": "Bazı görevlerde okunabilir bir saat yok; hiçbir güne atanamıyorlar.",
+    "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Zaten çalışan çok fazla kalıcı talimat var. Birini bitir, sonra yenisi geçer.",
+    "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "İmza kaydedildi, ancak geri dönüş başarısız oldu.",
+    "Heruntergeladen — eine Zustellung ist damit nicht belegt": "İndirildi: bu bir teslimi kanıtlamaz",
   },
   "pl": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Dokumenty wniosku o wyłączenie (formularz, polecenie łączeniowe, numer potwierdzenia)",
@@ -54606,6 +54618,10 @@ export default {
     "plant gerade": "teraz planuje",
     "Weitere Sitzungen planen gerade": "Kolejne sesje teraz planują",
     "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "Ilość tego zapisu przeciwstawnego została już poprawiona — tego odbioru nie można już zmienić",
+    "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.": "Niektóre zadania nie mają czytelnej godziny; nie można ich przypisać do żadnego dnia.",
+    "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Jest już za dużo działających zleceń stałych. Zakończ jedno, wtedy nowe przejdzie.",
+    "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "Podpis jest zapisany, ale droga powrotna nie powiodła się.",
+    "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Pobrane: to nie dowodzi dostarczenia",
   },
   "ro": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Documentele cererii de scoatere de sub tensiune (formular, ordin de comutare, număr de confirmare)",
@@ -68252,5 +68268,9 @@ export default {
     "plant gerade": "planifică acum",
     "Weitere Sitzungen planen gerade": "Alte sesiuni planifică acum",
     "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "Cantitatea acestei contra-înregistrări a fost deja corectată — această recepție nu se mai poate modifica",
+    "Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.": "Unele sarcini nu au o oră lizibilă; nu pot fi atribuite niciunei zile.",
+    "Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.": "Există deja prea multe comenzi permanente în desfășurare. Încheie una, apoi trece cea nouă.",
+    "Die Unterschrift ist gespeichert, aber der Rückweg ist fehlgeschlagen.": "Semnătura este salvată, dar calea de retur a eșuat.",
+    "Heruntergeladen — eine Zustellung ist damit nicht belegt": "Descărcat: aceasta nu dovedește o livrare",
   }
 };
