@@ -34,11 +34,22 @@ demandait un banc de regression que pour C-SUR, HIGH et MEDIUM.
 
 | | TZ=Europe/Berlin | TZ=UTC |
 |---|---|---|
-| Les cinq modules du lot + `src/__tests__/bugs947` | 140 fichiers, 2070 mesures, **0 rouge** | 140 fichiers, 2070 mesures, **0 rouge** |
+| Les cinq modules du lot + `src/__tests__/bugs947` | 140 fichiers, 2072 mesures, **0 rouge** | 140 fichiers, 2072 mesures, **0 rouge** |
+
+`npx eslint` sur le meme perimetre : **0 probleme** (code de sortie 0).
 
 (138 fichiers / 2039 mesures a la livraison du 16.10 au matin ; +1 fichier et
 +20 mesures l'apres-midi, en reponse aux deux questions de la coordination —
 voir la derniere section.)
+
+**CORRIGE LE 16.10 AU SOIR : cette case disait 2070, et c'est 2072.** Les deux
+qui manquaient sont les deux gardes de cout ajoutees en reparant le quadratique
+(derniere section : « le banc passe de 20 a 22 mesures ») — j'avais mis a jour
+la section et pas l'en-tete. **Trouve en rejouant la commande au lieu de
+recopier le chiffre**, qui est la lecon de la journee : un chiffre qu'on
+recopie d'une mesure dont on n'a pas rejoue la commande peut avoir cesse d'etre
+vrai depuis, et rien ne le dira. Les deux colonnes sont rejouees separement
+(`TZ=Europe/Berlin` puis `TZ=UTC`), pas deduites l'une de l'autre.
 
 `npx eslint` sur les cinq modules du lot et sur `src/__tests__/bugs947` :
 **0 probleme**.
