@@ -1237,3 +1237,41 @@ nommée au ⑭ et au ⑱ — `Number("")` qui vaut 0, `slice(-1)` qui rend un ca
 `ttFor` qui rend sa clé. Les trois **répondent quelque chose de vrai quand la donnée
 manque** ; le dernier est le plus perfide, parce qu'il ne ressemble pas à un garde qui passe,
 il ressemble à une **confirmation**.
+
+---
+
+## ㉒ MON VRAI RAYON DE CONSÉQUENCES — 166 BANCS, ET MON PREMIER CHIFFRE ÉTAIT FAUX
+
+La règle énoncée au ⑳ — « un périmètre dit où j'ÉCRIS, il ne dit pas jusqu'où mes écritures
+se font SENTIR » — je l'avais appliquée à moitié. **L07 l'a appliquée entièrement à son
+propre lot dans l'heure** (son rapport annonçait 68 fichiers, la vérité était 128 ; il a joué
+les 60 jamais passés sous ses mains : 1417 verts, un rouge déjà de la base), et c'est son
+résultat qui m'a fait recompter le mien.
+
+**Ce que j'avais annoncé** : mon rayon = `dateien` + `kraftstoff`, 96 fichiers, 1141 verts.
+**Ce que la mesure dit** : les bancs **hors de mes trois dossiers qui importent mes modules**
+(`modules/ln/`, `modules/zeitbefund/`, `modules/bestaetigung/`) sont **166 fichiers** sur la
+tête fondue.
+
+```
+22  src/__tests__/lauf4        (à la coordination — non touchés)
+19  src/__tests__/bugs947      (les bancs de lots, les miens compris)
+16  src/lib/__tests__
+ 6  src/__tests__/vt10f
+ 4  src/lib/dokument
+ 1  chacun : abschluss · anschlaege · antraege · dateien · einsatzsteuerung · erfahrung ·
+    gemeinsam · koordination · kraftstoff · material · phasec · lib/smart · lib/pflichten ·
+    lib/ketten · lib/erfahrung · lib/demo …
+```
+
+**Mon premier chiffre était faux dans les DEUX sens** : trop étroit (166 bancs me mesurent,
+pas 96) **et** trop large (un seul fichier de `dateien` et un seul de `kraftstoff` importent
+mes modules, alors que j'avais joué les deux dossiers entiers). La cause est nommable :
+j'avais choisi mon rayon **par intuition de voisinage** — « les modules dont mes portes
+touchent les clés » — au lieu de le **dériver des imports**. C'est une symétrie apparente de
+plus, dans le raisonnement cette fois et non dans le code.
+
+**MESURE, sur la tête FONDUE `bb0d0ef3e` — l'arbre qui déploie, pas ma branche :**
+**166 fichiers, 3574 tests, 166/166 et 3574/3574 verts. Zéro rouge dans tout mon rayon.**
+Aucun des rouges qui resteront après le recomptage des 28 commits n'est donc à moi, et ce
+n'est pas une déduction : c'est joué.
