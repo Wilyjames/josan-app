@@ -1,0 +1,63 @@
+# BUGS-947 · TRAIN 3 — LE REGISTRE DES DETTES NOMMÉES
+
+Ouvert le 16.10.2026 au soir, tête `1519e9b0e`. Une dette entre ici avec son
+rang, son motif et son périmètre ; elle n'en sort que jouée ou rayée avec
+cause. Les éléments viennent des rapports des lots (L01–L16), des verdicts de
+la coordinatrice cloud et des mesures de la fenêtre du bureau.
+
+## 1 · Zeiterfassung : le repli du jour masque une garde
+
+**Rang (corrigé par la coordinatrice, 16.10) : affichage dans quatre vues,
+PLUS une garde inatteignable dans la cinquième.** Pas urgent — aucune
+écriture fausse, aucun refus de garde faux — mais le rang étroit
+(« affichage ») était une faute de rang.
+
+- `Zeiterfassung.jsx:164` ne change pas : le `useMemo` est le bon gardien de
+  la valeur qu'il reçoit (un jour qui bascule sous le doigt est pire).
+- Le défaut est l'ASYMÉTRIE : un seul des cinq montages passe `heute`
+  (`App.jsx:20871`, vue sakra) ; les quatre autres (`App.jsx:5793`, `:5885`,
+  `:16959`, `LnManagementView.jsx:1318`) laissent le repli
+  `isoDay(new Date())` répondre.
+- **Motif du remède (formulation L09, retenue par la coordinatrice) :
+  « supprimer le repli, et la garde `SAKRA_OHNE_TAG` redevient atteignable ».**
+  `sichtHindernis` ne teste la présence du jour que pour `nurHeute` (sakra),
+  et `heuteIso` n'est jamais vide — la garde est morte à ses DEUX sites
+  (`Zeiterfassung.jsx:266` et `zeiterfassung.js:194` via `zeilenAus`), par la
+  même cause. Seul un banc (`z2-schirm`) atteint `SAKRA_OHNE_TAG`, en
+  appelant la règle en direct : un banc peut couvrir une branche que la
+  production ne peut pas emprunter.
+- Geste : passer `heute` par prop dans les quatre montages, supprimer le
+  repli de la ligne 164, et donner à la garde un chemin de production qui la
+  fait rougir (le cadre : une garde qui ne PEUT PAS rougir n'est pas une
+  garde).
+- Périmètre : fenêtre du bureau (App.jsx ×3) et L01 ; LnManagementView ×1.
+
+## 2 · Les citations d'adresse restées ambiguës après la passe du 16.10
+
+La passe générale a recalé ~70 citations de `kontrollen.mjs` ; le RESTE
+nommé par l'outil (`citations-recaler.py`, phrase ambiguë même à 40
+caractères) : `auditMappe.js` 'veraltet' ×4 · `befunde.js` 'Monat' ×6 ·
+`bestaetigung` 518 'ohne_grund' · `buero.js` 238 'Büro-Monat'. Chacune se
+tranche en lisant son contexte, pas par l'outil.
+
+## 3 · Les douze mensonges d'adresse en prose
+
+Douze commentaires/proses citent des lignes qui ont bougé (inventaire L11) —
+un correctif périme des PHRASES, pas seulement des numéros.
+
+## 4 · Les fenêtres figées
+
+- Les 22 fenêtres à largeur fixe de l'inventaire L11 (deux de
+  `p1.schirme-premium` déjà dérivées le 16.10 : la borne suit `</table>`).
+- La liste des fenêtres en octets de L13. Loi : une borne se dérive du
+  contenu (début du composant → prochain `export function`), jamais d'un
+  chiffre.
+
+## 5 · Rappels hors train 3 (pour mémoire, rangés ailleurs)
+
+- Train 2 : les deux portes qui écrivent sans droit
+  (`materialRepository.uebersicht`, `chatRepository.abteilungPosteingang`) —
+  « une porte qui écrit demande un droit ».
+- `"J-" + n` construit hors `tt()` dans `VerwaltungBereich.jsx` (hors banc).
+- Dix noms du KW42 sans fiche sûre : décision de Wilfrid, pas une dette de
+  code.

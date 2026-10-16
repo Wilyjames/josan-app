@@ -1,0 +1,30 @@
++
+
+ ❯ src/modules/notifications/__tests__/agenten-konf2-S17-die-glocke-die-losflog-und-nie-ankam.test.js:232:8
+    230|   it("⑦ `melde` REND ce qu'il a fait, et n'avale plus l'échec", () => {
+    231|     expect(APP, "la valeur de retour de l'émission cesse d'être jetée")
+    232|       .toContain('const melde=(n)=>notificationsRepository.sende(n).th…
+       |        ^
+    233|     expect(APP, "et la perte laisse sa ligne au Verlauf (n°158)")
+    234|       .toContain('logEreignis({domaene:"plan",aktion:"notification_nic…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  src/__tests__/bugs947/l01/rouge-prealable-delMat.test.js > rouge prealable · delMat : la question precede l'ecriture > LE PROXY QUI A CASSE, mesure : plus de 120 caracteres, et pourquoi
+AssertionError: expected 91 to be greater than 120
+ ❯ src/__tests__/bugs947/l01/rouge-prealable-delMat.test.js:95:19
+     93|     const q = c.indexOf('}))return;') + '}))return;'.length;
+     94|     const m = c.indexOf("mutMat(");
+     95|     expect(m - q).toBeGreaterThan(120);          // la fenetre du banc…
+       |                   ^
+     96|     // Et ce qui occupe l'espace est la ligne legitime du 15.10.2026.
+     97|     expect(c.slice(q, m)).toContain('uebMerken(bi,+(m.tag??0),"matweg:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+
+ Test Files  13 failed | 2709 passed | 1 skipped (2723)
+      Tests  22 failed | 35885 passed | 6 skipped (35913)
+   Start at  19:41:31
+   Duration  1749.17s (transform 263.05s, setup 1860.49s, import 1461.18s, tests 2508.44s, environment 599ms)
+
