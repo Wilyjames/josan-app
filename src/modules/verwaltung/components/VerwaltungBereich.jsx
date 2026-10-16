@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- BUGS-947 (S203-1, S203-2) : `zahl` est la LECTURE des montants de cet ecran - celle qui lisait 1,234 EUR dans « 1.234,50 ». Elle est exportee pour que le banc l'eprouve graphie par graphie, sans monter l'ecran ni la file de requetes. Meme precedent, mot pour mot, que `stellungnahmeLoeschenMitFrage` en tete de notation/components/StellungnahmeBereich.jsx et `kraftstoffModusInfo` en tete de koordination/components/GfCockpit.jsx. */
 // ============================================================
 //  VerwaltungBereich — écran du profil VERWALTUNG (P5, PLAN-V2 §7-P5,
 //  Wortlaut décision 18.07 : profil administratif RH + coûts véhicules).
@@ -91,7 +92,32 @@ const typFunktionenText = (t) => voraussetzungsFunktionen(t)
   .map((c) => `${c} ${funktionsKuerzel(c)}`).join(" · ");
 
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
+// BUGS-947 · S203-1 / S203-2 — UN MILLIER PERDU PAR UN POINT. `String(s)
+// .replace(",", ".")` sur « 1.234,50 » rend « 1.234.50 », et `parseFloat`
+// s'arrête au deuxième point : 1,234 € au lieu de 1 234,50 €, sans une
+// erreur. La graphie allemande des milliers est un POINT ; il tombe donc
+// d'abord, et la virgule devient le séparateur décimal.
+//
+// MAIS SEULEMENT QUAND LA VIRGULE EST LÀ, et c'est la moitié qui compte : les
+// six appelants de `zahl` lisent des `<input type="number">`, dont la valeur
+// est TOUJOURS canonique (« 12.5 »), et l'édition d'une Schulung y pose le
+// nombre du magasin (`setForm({ ...s, kosten: s.kosten })`, l. 1559), donc
+// « 12.5 » encore. Dépouiller les points sans condition y lirait 125 — un
+// facteur dix sur un coût de formation, c'est-à-dire la même famille de
+// panne, dans l'autre sens. Sans virgule, le point reste le séparateur
+// décimal.
+export const zahl = (s) => {
+  const t = clean(String(s));
+  if (t === "") return null;
+  return parseFloat(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t);
+};
+// BUGS-947 — LA CLEF D'ENVOI SE FRAPPE HORS DU RENDU. Les six `…Ruf()` de cet
+// écran portaient cette même ligne DANS le corps d'un composant :
+// `react-hooks/purity` le refusait à raison (`Math.random`, `Date.now`), et
+// c'était l'un des rouges de lint de la base. Une seule écriture, au niveau du
+// module, où la règle de pureté ne s'applique pas — et six copies de moins.
+const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
+  + "-" + Date.now().toString(36);
 
 // Chip statut d'un document/Schulung (gültig/läuft ab/abgelaufen/unbefristet).
 function StatusChip({ status, tage }) {
@@ -1034,7 +1060,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
   // avec l'envoi et la porte la relit.
   const dokRufRef = useRef(null);
   const dokRuf = () => (dokRufRef.current = dokRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const speichernDok = async () => {
     // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
     // ete choisi : un document sans type nomme est un document range au
@@ -1404,7 +1430,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
   // donc un envoi neuf, et reste une formation de plus.
   const schulRufRef = useRef(null);
   const schulRuf = () => (schulRufRef.current = schulRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const speichern = async () => {
     try {
       await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
@@ -2068,13 +2094,13 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
   // clef, et la porte rend l'ecriture deja faite. Apres un succes elle retombe.
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   // ET LA VERPFLEGUNG A UNE CLEF PAR BAUSTELLE : chaque bouton est un envoi a
   // lui, donc une clef a lui. Une clef unique pour tous les chantiers ferait
   // passer le second chantier pour un doublon du premier.
   const vpfRufRef = useRef({});
   const vpfRuf = (b) => (vpfRufRef.current[b] = vpfRufRef.current[b]
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const vpfSpeichern = async (b) => {
     const betrag = zahl(vpf[b]);
     if (!(betrag >= 0)) { toast && toast(tt("Betrag angeben")); return; }
@@ -2347,7 +2373,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   // clef, et la porte rend la piece deja versee. Apres un succes elle retombe.
   const medRufRef = useRef(null);
   const medRuf = () => (medRufRef.current = medRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const medTypen = vw.dokumentTypen.filter((t) => istMedizinisch(t.kategorie));
   const medById = useMemo(() => new Map(mitarbeiter.map((m) => [m.id, m.name])), [mitarbeiter]);
   const docs = useMemo(() => {
@@ -2573,7 +2599,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
   // le même casque dans une autre taille est donc un envoi neuf.
   const psaRufRef = useRef(null);
   const psaRuf = () => (psaRufRef.current = psaRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || neuerRuf());
   const artSpeichern = async () => {
     try { await vw.psaArtikelSpeichern({ ...artForm, clientRequestId: psaRuf() });
       psaRufRef.current = null;
