@@ -280,6 +280,18 @@ const _roh = {
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
   async belegen(id, { maId, name, von, bis = "", bett = "" }, akteur) {
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
+    // ============================================================
+    //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
+    //
+    //  La porte ne pesait que la présence de `von`. Un séjour du 10 au 5
+    //  s'écrivait donc, et ce qui le lit ensuite n'a aucun moyen de le dire :
+    //  il compte zéro nuit (donc zéro loyer, zéro tankgeld), il n'entre dans
+    //  aucune collision de lit, et il reste à l'écran comme un séjour vrai.
+    //  Un silence, là où il fallait un refus. Les bornes égales restent
+    //  permises : c'est un séjour d'un seul jour, et la maison en compte.
+    // ============================================================
+    if (clean(bis) && clean(bis).slice(0, 10) < clean(von).slice(0, 10))
+      throw new Error("Ende vor Beginn.");
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");

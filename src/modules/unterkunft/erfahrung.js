@@ -151,11 +151,18 @@ export function istBilanz({ entscheidung = null, anfragen = [], weeks = [], heut
   //  Une absence n'est pas un zéro : "" et `null` disent tous deux « non
   //  renseigné », et un vrai 0 saisi (un logement offert par le client)
   //  reste un vrai 0.
+  //
+  //  16.10 — ET UN CHAMP D'ESPACES EST LA MÊME ABSENCE. Mon premier jet ne
+  //  comparait qu'à la chaîne vide ; `Number("   ")` vaut 0 lui aussi, et
+  //  un champ où l'homme a laissé une espace rouvrait très exactement le
+  //  même trou. Mon propre banc l'a trouvé. On coupe donc les blancs avant
+  //  de juger, une fois pour toutes les écritures du vide.
   // ============================================================
-  const istGesagt = e.istUnterkunftEuro != null && e.istUnterkunftEuro !== ""
-    && Number.isFinite(Number(e.istUnterkunftEuro));
+  const istRoh = e.istUnterkunftEuro;
+  const istGesagt = istRoh != null && String(istRoh).trim() !== ""
+    && Number.isFinite(Number(istRoh));
   const uIst = istGesagt
-    ? Number(e.istUnterkunftEuro) : (e.kostenEuro != null ? Number(e.kostenEuro) : null);
+    ? Number(istRoh) : (e.kostenEuro != null ? Number(e.kostenEuro) : null);
   const uQuelle = istGesagt ? "ist" : (e.kostenEuro != null ? "angebot" : null);
   const istGesamt = uIst == null ? null : rund2(uIst + tankIst);
   const ersparnisIst = p && istGesamt != null ? rund2(p.pendelnEuro - istGesamt) : null;

@@ -295,7 +295,14 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
 
   // §11.4 — contrats : fin ET deadline de résiliation dans la fenêtre réglée.
   const vertragsAlarm = useMemo(() => {
-    const warnTage = +regeln.vertragWarnTage || 60;
+    // BUGS-947 · S197-1 — UN ZÉRO RÉGLÉ EST UN RÉGLAGE, PAS UN SILENCE.
+    // `+x || 60` ramenait à 60 jours tout ce qui vaut faux : le 0 que la
+    // chefin pose pour ÉTEINDRE l'avertissement rallumait la fenêtre la plus
+    // large qui soit. Le défaut ne se prend donc plus que sur une absence
+    // (null, undefined, champ vidé) ou sur un illisible.
+    const warnRoh = regeln.vertragWarnTage;
+    const warnZahl = warnRoh == null || String(warnRoh).trim() === "" ? NaN : Number(warnRoh);
+    const warnTage = Number.isFinite(warnZahl) && warnZahl >= 0 ? warnZahl : 60;
     const out = [];
     for (const v of vertraege || []) {
       if ((v.status || "Aktiv") === "Beendet") continue;

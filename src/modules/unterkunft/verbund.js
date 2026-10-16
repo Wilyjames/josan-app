@@ -46,7 +46,7 @@
 // l'endroit, et un montant mal écrit dans une phrase qui parle d'argent se
 // lit comme une erreur de calcul. C'est le banc n91-euro-in-den-texten qui
 // m'a repris, sur ce fichier même, le jour où je l'ai écrit.
-import { clean, euro, gleicherName } from "../../lib/format.js";
+import { clean, euro, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { naehe } from "../../lib/geo.js";
 import { betragDerAnfrage, rund2 } from "../kraftstoff/logic.js";
 import { tageInFolge } from "./entscheidung.js";
@@ -88,16 +88,32 @@ const tageVon = (f) => [...new Set((f && f.tage) || [])].map((t) => clean(t)).fi
  *   ligne qui ne dit rien.
  */
 export function verbundeBilden({ faelle = [], baustellenAdr = {} } = {}) {
+  // ============================================================
+  //  BUGS-947 · S200-2 — UN SEUL HOMME, MÊME ÉCRIT DE DEUX FAÇONS.
+  //
+  //  Le groupement se faisait sur `clean(nom)` — la casse distinguait donc
+  //  « Hans Müller » du plan de « hans müller » de la fiche, et l'homme se
+  //  retrouvait en DEUX paquets d'un seul chantier chacun : aucun Verbund,
+  //  donc aucun regroupement de séjour, et le Tank du séjour entier restait
+  //  invisible (c'est très exactement ce que ce fichier existe pour voir).
+  //  `verbundVon`, lui, cherche déjà avec `gleicherName` : les deux moitiés
+  //  ne disaient pas la même chose — le piège du n°319, à nouveau.
+  //
+  //  On groupe donc sur la clé normalisée de la maison (`namensSchluessel`,
+  //  celle qui DÉFINIT `gleicherName`), et on garde la PREMIÈRE écriture
+  //  rencontrée pour l'afficher : la clé groupe, le nom se lit.
+  // ============================================================
   const jeMann = new Map();
   for (const f of faelle || []) {
     const n = clean(f && f.mitarbeiterName);
     const bs = clean(f && f.baustelle);
     if (!n || !bs) continue;
-    if (!jeMann.has(n)) jeMann.set(n, []);
-    jeMann.get(n).push(f);
+    const k = namensSchluessel(n);
+    if (!jeMann.has(k)) jeMann.set(k, { name: n, liste: [] });
+    jeMann.get(k).liste.push(f);
   }
   const out = [];
-  for (const [name, liste] of jeMann) {
+  for (const { name, liste } of jeMann.values()) {
     // Union-find à la main sur les dossiers de cet homme : l'indice du
     // groupe de chacun, fusionné dès qu'une paire est proche.
     const groupe = liste.map((_, i) => i);

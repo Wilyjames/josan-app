@@ -262,8 +262,21 @@ export function tankVergleich({ proTag = null, planTage = 0, nachtSchicht = fals
   const t = Math.trunc(Number(planTage)) || 0;
   const p = Number(proTag);
   const naechte = naechteRechnen({ tage: t, nachtSchicht: nachtSchicht === true });
+  // ============================================================
+  //  BUGS-947 · S199-8 — LE MOTIF DIT CE QUI MANQUE VRAIMENT.
+  //
+  //  `grund` ne regardait que `proTag == null` : dès qu'un Tank était dit
+  //  mais illisible (0, négatif, « k.A. » → NaN), le refus sortait avec
+  //  « keine_tage » — et l'écran annonçait « aucun jour planifié » alors que
+  //  les jours étaient là et que c'était le PRIX qui manquait. L'homme
+  //  cherchait au mauvais endroit. Le motif suit donc la cause : tant que le
+  //  Tank d'un jour n'est pas un nombre utilisable, c'est lui qui manque ;
+  //  « keine_tage » ne reste que pour le seul cas où il l'est et où la
+  //  période est vide.
+  // ============================================================
   if (proTag == null || !Number.isFinite(p) || p <= 0 || t <= 0)
-    return { bekannt: false, grund: proTag == null ? "tank_unbekannt" : "keine_tage",
+    return { bekannt: false,
+      grund: proTag == null || !Number.isFinite(p) || p <= 0 ? "tank_unbekannt" : "keine_tage",
       pendelnEuro: null, anAbreiseEuro: null, lohntBisEuro: null, lohntBisProNacht: null,
       naechte, ersparnisEuro: null, formel: "" };
   const pendeln = rund2(t * p);
@@ -502,10 +515,31 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
   const folge = tageInFolge(planRoh.tage);
   const bloc = folge.bloecke.find((b) => b.von <= tagIso && tagIso <= b.bis) || null;
   const blocTage = bloc ? planRoh.tage.filter((t) => t >= bloc.von && t <= bloc.bis) : [];
+  // ============================================================
+  //  BUGS-947 · S200-1 — « EN FOLGE » SE COMPTE AUSSI DANS LE REPLI.
+  //
+  //  Sans plan chargé, le repli prenait `tank.tage` — le NOMBRE de jours
+  //  demandés dans la semaine, trous compris — et le texte du repos en
+  //  faisait « X Tage in Folge täglich hin und zurück ». Lundi, mercredi et
+  //  vendredi devenaient « 3 Tage in Folge », et sept jours épars
+  //  « ganzeWoche: von Montag bis Sonntag fahren ». La phrase affirmait une
+  //  fatigue qui n'avait pas eu lieu, et le `von→bis` annonçait une période
+  //  pleine là où il n'y avait que ses deux bouts.
+  //
+  //  Le repli se compte donc comme la branche du plan juste au-dessus : le
+  //  BLOC de jours qui se suivent et qui contient le jour jugé. Les autres
+  //  blocs de la semaine ne disparaissent pas du signal pour autant —
+  //  `tageBasis` garde `tank.tage` par son `Math.max`.
+  // ============================================================
+  const folgeAnfr = tageInFolge(tank.tageListe);
+  const blocAnfr = folgeAnfr.bloecke.find((b) => b.von <= tagIso && tagIso <= b.bis)
+    || folgeAnfr.bloecke[0] || null;
+  const anfrTage = blocAnfr
+    ? tank.tageListe.filter((t) => t >= blocAnfr.von && t <= blocAnfr.bis) : [];
   const plan = blocTage.length
     ? { tage: blocTage.length, von: bloc.von, bis: bloc.bis, quelle: "plan", nacht: planRoh.nacht === true }
-    : { tage: tank.tage, von: tank.tageListe[0] || "", bis: tank.tageListe.at(-1) || "",
-      quelle: "anfragen", nacht: false };
+    : { tage: anfrTage.length, von: blocAnfr ? blocAnfr.von : "",
+      bis: blocAnfr ? blocAnfr.bis : "", quelle: "anfragen", nacht: false };
 
   const vergleich = tankVergleich({ proTag: tank.proTag, planTage: plan.tage, nachtSchicht: plan.nacht });
   const gruende = [];
