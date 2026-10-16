@@ -32,11 +32,33 @@ export function statusInfo(status) {
 // ---------- TÜV-Ampel (badge couleur selon échéance) ----------
 //  Même logique d'alerte que les documents (J-30 / J-7, PLAN-V2 §4.3) :
 //  vert > 30 jours · orange ≤ 30 · rouge ≤ 7 ou dépassé. null sans date.
+// ============================================================
+//  BUGS-947 S137-7 — UNE DATE NUE SE LIT EN HEURE LOCALE.
+//
+//  `new Date("2026-09-10")` est minuit UTC ; `setHours(0,0,0,0)` qui suit
+//  travaille en heure LOCALE. Sur une machine a l OUEST d UTC, minuit UTC du
+//  10 est encore le 9 au soir : le jour reculait d un cran, et la TÜV-Ampel
+//  passait au rouge — ou se taisait — vingt-quatre heures a cote. La maison
+//  vise Berlin, donc a l EST d UTC : le defaut ne mord pas en production, mais
+//  il mord sur un banc en UTC, un portable en voyage, et toute machine en
+//  heure negative. Une date sans heure est un JOUR : on la lit comme un jour.
+//
+//  `tuevMeldungStufen` plus bas faisait deja ainsi (`+ "T23:59:59"`) : les
+//  trois lecteurs de ce fichier parlent desormais la meme langue.
+// ============================================================
+/** Le debut du JOUR d une date, en heure locale. `null` si illisible. */
+function tagAnfang(wert) {
+  const s = String(wert ?? "");
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(s + "T00:00:00") : new Date(wert);
+  if (isNaN(d)) return null;
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
 export function tuevInfo(tuevBis, now = new Date()) {
   if (!tuevBis) return null;
-  const d = new Date(tuevBis);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  const d0 = tagAnfang(tuevBis);
+  if (!d0) return null;
   const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
   const tage = Math.round((d0 - n0) / 86400000);
   if (tage < 0)   return { stufe: "abgelaufen", farbe: "rot",    tage };
@@ -353,6 +375,29 @@ export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis, fahrzeugId, id
     const anderes = zuordnungen.find((z) => z && z.id !== id && z.mitarbeiterId === mitarbeiterId
       && !z.bis && z.fahrzeugId && z.fahrzeugId !== fahrzeugId);
     if (anderes) return "Mitarbeiter hat bereits ein anderes Fahrzeug offen — Grund angeben";
+    // ============================================================
+    //  BUGS-947 S137-8 — UNE RELEVE NE REMONTE PAS LE TEMPS.
+    //
+    //  Le controle de chevauchement ci-dessus exige `(bis || z.bis)` : pour
+    //  DEUX periodes OUVERTES il ne tourne donc jamais, parce qu une periode
+    //  ouverte qui succede a une periode ouverte est la releve nominale du
+    //  §126. Mais c est vrai dans un seul sens. Quand la nouvelle commence
+    //  AVANT l ancienne — B au 01.09 derriere un A ouvert au 10.09 —
+    //  `zuordnungMitPeriode` ferme A a son propre `von` (il refuse une duree
+    //  negative) : A devient 10.09→10.09, et B, ouverte depuis le 01.09, la
+    //  recouvre. Deux conducteurs portent le meme vehicule le 10.09, et les
+    //  Fahrten de ce jour s imputent a la mauvaise plaque.
+    //
+    //  La releve ne vaut donc que vers l AVANT. Comme le reste de cette porte,
+    //  elle cede a un MOTIF explicite (`grund`, teste plus haut) : l homme qui
+    //  sait ce qu il fait corrige l historique, l ecran distrait ne le fait pas.
+    // ============================================================
+    const spaeter = fahrzeugId && zuordnungen.find((z) => z && z.id !== id
+      && z.fahrzeugId === fahrzeugId && !z.bis
+      && z.mitarbeiterId && z.mitarbeiterId !== mitarbeiterId
+      && dtag(z.von) && dtag(z.von) > dtag(von));
+    if (spaeter) return `Fahrzeug ist seit dem ${dtag(spaeter.von)} offen vergeben (${spaeter.mitarbeiterName || spaeter.mitarbeiterId})`
+      + " — eine Übernahme kann nicht davor beginnen; Grund angeben";
   }
   return null;
 }
@@ -463,9 +508,9 @@ export const WARTUNG_WARNUNG = { bald: 60, dringend: 30 };
 
 export function tuevWartungInfo(tuevBis, now = new Date()) {
   if (!tuevBis) return null;
-  const d = new Date(tuevBis);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  // BUGS-947 S137-7 : le jour se lit en heure locale (voir `tagAnfang`).
+  const d0 = tagAnfang(tuevBis);
+  if (!d0) return null;
   const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
   const tage = Math.round((d0 - n0) / 86400000);
   if (tage < 0) return { stufe: "abgelaufen", farbe: "rot", tage };
@@ -525,9 +570,9 @@ export function ereignisTypInfo(t) {
  *  @returns {kuenftig, tage} ou null si pas de date lisible. */
 export function ereignisZeitlage(datum, now = new Date()) {
   if (!datum) return null;
-  const d = new Date(datum);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  // BUGS-947 S137-7 : le jour se lit en heure locale (voir `tagAnfang`).
+  const d0 = tagAnfang(datum);
+  if (!d0) return null;
   const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
   const tage = Math.round((d0 - n0) / 86400000);
   return { kuenftig: tage > 0, tage };

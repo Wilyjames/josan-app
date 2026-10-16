@@ -213,8 +213,13 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     // Ereignis ×2, Kfz-Kosten ×2, Versicherung ×2, Dokument ×2, Anfrage
     // erledigen) demandent le droit à leur tour. Ce chiffre est un VERROU :
     // il doit être relevé à la main quand une porte s'ajoute, jamais assoupli.
+    // BUGS-947 S138-2 — le compte passe de 17 a 18 portes : `panneStatusSetzen`
+    // demande le droit a son tour. Elle pose une ESTIMATION et envoie une
+    // facture a la Leitung, et elle etait la seule des portes d argent de ce
+    // depot a n avoir aucune serrure de parametre. Le verrou est RELEVE, comme
+    // la ligne au-dessus l exige quand une porte s ajoute — jamais assoupli.
     expect((REPO.match(/fuhrparkRechtFehler\(/g) || []).length,
-      "1 définition + 17 portes gardées").toBe(18);
+      "1 définition + 18 portes gardées").toBe(19);
   });
 
   it("⑦ UNE PORTE QUI REFUSE SANS QUE L'ÉCRAN LE DISE EST PIRE QU'UNE PORTE OUVERTE — le geste a désormais une bouche", () => {

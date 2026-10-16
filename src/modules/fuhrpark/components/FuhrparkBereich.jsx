@@ -80,7 +80,26 @@ import { PostfachDownload } from "../../dokumentation/components/DokumentationBe
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
+// ============================================================
+//  BUGS-947 S136-7 — UN POINT MILLIER N EST PAS UN POINT DECIMAL.
+//
+//  Mesure : `zahl("1.234,56")` rendait 1.234 — `replace(",", ".")` fabriquait
+//  « 1.234.56 », et `parseFloat` s arrete au second point. Le montant FAUX
+//  partait en magasin sans un mot : beitrag d une Versicherung, betrag d un
+//  Kfz-Kosten, kosten d un Ereignis — mille deux cent trente-quatre euros
+//  devenaient un euro vingt-trois.
+//
+//  Trois formes arrivent du clavier, et la maison est allemande : « 1234,56 »,
+//  « 1.234,56 » et — pave numerique — « 1234.56 ». La virgule, quand elle est
+//  la, EST la decimale : tout point qui la precede est donc un millier. Sans
+//  virgule, le point reste la decimale, exactement comme avant (« 12.5 » vaut
+//  toujours douze et demi).
+// ============================================================
+const zahl = (s) => {
+  const t = clean(String(s));
+  if (t === "") return null;
+  return parseFloat((t.includes(",") ? t.replace(/\./g, "") : t).replace(",", "."));
+};
 
 const LEERES_FORMULAR = {
   id: null, kennzeichen: "", name: "", typ: "auto",
@@ -218,6 +237,22 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
 function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const [f, setF] = useState(start);
   const [busy, setBusy] = useState(false);
+  // ============================================================
+  //  BUGS-947 S136-1 — LE FORMULAIRE QUI FERMAIT CELUI DU VOISIN.
+  //
+  //  Passe la Frist de 6 s, « Abbrechen » revit et rend l ecran a l homme
+  //  (S46/KONF2) — mais `tuSpeichern` CONTINUE. Quand l ecriture revenait, elle
+  //  appelait encore `schliessen()`, c est-a-dire `setForm(null)` chez le
+  //  parent : le formulaire ALORS ouvert — un autre vehicule, deja a moitie
+  //  rempli — se fermait tout seul, et sa saisie etait perdue. Et le toast
+  //  « Fahrzeug gespeichert » parlait d un geste que l homme avait abandonne.
+  //
+  //  Une fois parti, il est parti : ce formulaire-ci ne ferme plus rien et ne
+  //  dit plus rien. La phrase deja affichee tient sa promesse — ce qui est
+  //  arrive, c est la LISTE qui le dira.
+  // ============================================================
+  const verlassen = useRef(false);
+  const verlassenUndSchliessen = () => { verlassen.current = true; schliessen(); };
   // 05.09.2026, S11 — LE REFUS QUE PERSONNE NE LISAIT. Le mesureur a tenté
   // DEUX fois de semer `H-JS 412` par ce formulaire ; il a rendu « n'ont pas
   // persisté » sans pouvoir dire pourquoi, parce que le seul mot que la porte
@@ -277,22 +312,30 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       await speichern({
         ...f,
         kennzeichen: clean(f.kennzeichen), name: clean(f.name) || null,
-        verbrauch: clean(String(f.verbrauch)) === "" ? null : parseFloat(String(f.verbrauch).replace(",", ".")),
+        // BUGS-947 S136-7 : la MEME lecture que partout ailleurs dans cet
+        // ecran — une consommation tapee « 8,5 » ou « 8.5 » se lit pareil.
+        verbrauch: zahl(f.verbrauch),
         tuevBis: f.tuevBis || null, notiz: clean(f.notiz) || null,
       });
+      // BUGS-947 S136-1 : l homme a ferme — on ne touche plus a l ecran.
+      if (verlassen.current) return;
       toast && toast("✓ " + tt("Fahrzeug gespeichert"));
       schliessen();
     } catch (e) {
+      if (verlassen.current) return;
       // Le formulaire NE SE FERME PAS et garde la saisie : l'homme corrige ce
       // qu'on vient de lui nommer, il ne retape pas huit champs.
       setFehler(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert"));
       toast && toast(tt(e.message), "err");
+    } finally {
+      // La réponse est là (bonne ou mauvaise) : l'attente s'éteint AVANT que le
+      // bouton se rende, sinon un envoi lent laisserait sa phrase derrière lui.
+      // Dans un `finally` depuis S136-1 : les deux sorties ci-dessus rendent
+      // la main, et l horloge ne doit pas leur survivre.
+      if (wartUhr.current) { clearTimeout(wartUhr.current); wartUhr.current = null; }
+      setWartet(false);
+      setBusy(false);
     }
-    // La réponse est là (bonne ou mauvaise) : l'attente s'éteint AVANT que le
-    // bouton se rende, sinon un envoi lent laisserait sa phrase derrière lui.
-    if (wartUhr.current) { clearTimeout(wartUhr.current); wartUhr.current = null; }
-    setWartet(false);
-    setBusy(false);
   };
   return (
     <div className="kf-item blau" data-anker="fuhrpark-fahrzeug-anlegen">
@@ -376,7 +419,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
         {/* S46/KONF2 : `busy && !wartet` et non `busy`. Tant que la réponse peut
             encore venir vite, on ne laisse pas partir au milieu d'un envoi ;
             passé la Frist, l'homme n'est plus l'otage d'une promesse pendante. */}
-        <button className="btn-ghost sm" disabled={busy && !wartet} onClick={schliessen}>{tt("Abbrechen")}</button>
+        <button className="btn-ghost sm" disabled={busy && !wartet} onClick={verlassenUndSchliessen}>{tt("Abbrechen")}</button>
       </div>
     </div>
   );
