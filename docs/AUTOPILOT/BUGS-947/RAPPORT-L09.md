@@ -3182,4 +3182,20 @@ qui diagnostiquait la confusion d'unité*. Neuvième occurrence de la classe auj
 démonstrative de toutes : **nommer la classe ne protège pas de la classe.** Seule la vérification
 mécanique protège, et c'est précisément pourquoi la règle doit être un déclencheur et non une
 maxime — ce que je lui ai reproché sur sa vingt-cinquième forme et qui vaut ici contre elle comme
-contre moi.
+contre moi. Elle l'a vérifié de sa main et déclaré dans l'heure.
+
+**ET LA DÉCOMPOSITION QUI SERT VRAIMENT, pour qui fusionnera** — parce qu'un diffstat de fusion
+n'est l'apport de personne, mais ses deux côtés le sont :
+
+```
+git diff --shortstat 9d4519a88^1 9d4519a88 -- src/
+    → 923 fichiers, 68747 insertions, 4477 retraits
+      = ce que L'INTÉGRATION m'a apporté (ce que j'ai reçu)
+
+git diff --shortstat 9d4519a88^2 9d4519a88 -- src/
+    →   4 fichiers,   199 insertions,   31 retraits
+      = ce que J'APPORTAIS et qu'elle n'avait pas (ce que je tenais déjà)
+```
+
+**Aucun des deux n'est « l'apport de ma fusion ».** Et c'est le second qu'il faut lire pour savoir
+ce que ma branche ajoutait au moment de la fonte : quatre fichiers, pas neuf cent vingt-trois.
