@@ -82,9 +82,27 @@ ont été relancées sur `origin/bugs947/base` avant de commencer, et elles
    n'atteignent PAS le rapport de rentabilité de la Dokumentation — le loyer
    d'une maison supprimée (R1-16) et les positions « bezahlt » (R1-20) y
    restent invisibles, alors qu'ils apparaissent maintenant partout ailleurs.
+
+   > **CORRIGÉ APRÈS COUP — cette phrase était à moitié fausse, et c'est L08
+   > qui l'a prouvé en mesurant.** R1-16 **atteignait déjà cet écran** : la
+   > maison supprimée est portée par `unterkunftVertraege`, que ce point
+   > d'appel chargeait et passait depuis toujours (`verwaist` se construit
+   > depuis les Verträge). Ce qui manquait est **l'Ist, et lui seul** —
+   > 743 € sur 2243. Refait chez moi dans le producteur plutôt que cru :
+   > 3 positions / 1500 € sans la clé, 5 / 2243 avec, **0 perdue**, et les
+   > deux positions neuves sont bien `unterkunft:ist:h-viv:2026-04` et
+   > `unterkunft:ist:h-sup-zahlung:2026-04` — la seconde étant une maison
+   > supprimée **sans contrat**, que rien d'autre que son argent ne connaît.
+   > Le trou était donc réel et valait les deux lignes, mais **il n'avait pas
+   > la forme que j'ai annoncée**, et ma qualification « constat prioritaire à
+   > moitié réparé » ne valait pas pour la part contrats. · banc
+   > `l13/R1-16-R1-20-ecran-dokumentation.test.js`, 12 cas.
    Le correctif tient en deux mots : ajouter
    `sGet("state:unterkunft_zahlungen", {})` au `Promise.all` et
-   `unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen)` à l'appel.
+   `unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen)` à l'appel —
+   **et la forme compte** : le magasin est un objet `{ zahlungen: [...] }`,
+   donc un tableau passé brut serait éternellement vide (relevé par L08, et
+   gardé par un cas du banc ci-dessus).
    *Trouvé grâce au piège n°1 remonté par L06 : quand une porte gagne un
    argument, il faut le suivre sur TOUT son chemin.*
 
