@@ -2873,3 +2873,106 @@ Et les deux items que je n'ai pas levés restent nommés et non levés : les deu
 portée de rendu (`UnbestaetigtBoard.jsx:69` et `:193`), `Zeiterfassung.jsx:164` à demander, et les
 deux bancs de base que cette session ne peut pas exécuter — **dont un, `z1-migration-zeitbefunde`,
 borné sans être joué, et l'autre, `gardien-ln-anfordern`, le seul vrai inconnu.**
+
+---
+
+## ㊵ APRÈS-TRAIN · LES DEUX LECTURES D'HORLOGE SONT FERMÉES — ET C'ÉTAIT MON PROPRE REMÈDE, LAISSÉ À MOITIÉ
+
+Le gel levé, les deux cellules que je gardais ouvertes depuis ce matin
+(`UnbestaetigtBoard.jsx:69` et `:193`) redevenaient du travail. Elles sont fermées, commit
+`81030f7e3`, périmètre `src/modules/bestaetigung/**` plus un banc neuf.
+
+### ㊵.1 Ce que c'était, et la part qui m'accuse
+
+```
+stundenBisNaechste(z, monday)     lisait new Date() elle-même   → appelée depuis le JSX
+vergangen(e)                      lisait new Date() elle-même   → appelée deux fois dans le rendu
+```
+
+Deux effets, et le second se voyait à l'écran :
+
+1. **rien ne rappelait l'écran quand l'heure passait** — le barème d'escalade (`relanceStufe`) et le
+   « c'est passé » restaient figés sur l'instant du dernier rendu, jusqu'à ce qu'autre chose
+   redessine ;
+2. **les deux lectures pouvaient se contredire dans la même passe**, de part et d'autre d'une
+   seconde : « encore le temps » pour une Schicht marquée terminée ailleurs sur le même écran.
+
+> **Et c'est exactement le défaut S096-7, que j'ai corrigé ce matin UN ÉTAGE PLUS HAUT** — `hooks.js`,
+> `useMinutenTakt`, avec le bandeau *« deux listes lisaient l'heure, et rien ne les recalculait quand
+> elle passait »* — **et que j'ai laissé ici.** J'ai écrit le remède et je n'ai pas regardé si la
+> maladie vivait ailleurs dans le même module. **Un remède qui ne cherche pas ses autres porteurs
+> n'est pas fini.**
+
+### ㊵.2 Le remède est celui de la maison, et je n'en ai inventé aucun
+
+```
+jetzt = new Date() en paramètre        ← l'idiome de auMahnungen et des autres règles pures
+le batteur d'une minute de hooks.js    ← EXPORTÉ, pas recopié : un second batteur aurait donné
+                                         deux horloges à un seul écran
+UN SEUL instant par passe              ← partagé par l'escalade et par le « c'est passé »
+eslint-disable-next-line … -- rappelé par la minute   ← la forme employée 4 fois dans mon hooks.js
+```
+
+**Et le lint a corrigé une erreur de domicile que j'avais commise** : j'avais d'abord exporté
+`stundenBisNaechste` **depuis le fichier de composant**, et
+`react-refresh/only-export-components` l'a refusé. **Il avait raison, et pas seulement
+mécaniquement : une règle pure n'habite pas un fichier d'écran.** Elle vit désormais chez
+`versionierung.js`, à côté de `relanceStufe` **qui la consomme**. C'est la deuxième fois aujourd'hui
+qu'un instrument m'apprend quelque chose que je n'avais pas vu — après le ㉓ où j'avais pris le
+mauvais.
+
+### ㊵.3 Le banc tombe sur le code d'avant — et j'ai dû isoler un rouge émoussé
+
+```
+worktree détaché sur 9e1400982, checkout --force, status vérifié VIDE   (ma règle du ㊴)
+
+premier essai                 →  10 rouges / 10, mais SIX tombaient sur l'import
+                                 « stundenBisNaechste is not a function »  ← rouge émoussé
+
+l'ANCIENNE fonction posée telle quelle, seulement EXPORTÉE :
+                              →  9 rouges / 10, et les échecs sont des VALEURS :
+                                 « expected -58.6 to be 24 »
+                                 « expected 'keine' to be 'el_alarm' »
+seule ④ passe                 →  la seule vraie garde : sans instant donné, l'horloge réelle
+```
+
+**Un rouge qui tombe sur un import absent ne prouve pas que le comportement était faux ; il prouve
+que le symbole n'était pas là.** Isoler les deux a coûté une manipulation et ça valait le coup :
+c'est la différence entre « mon banc est rouge avant » et « mon banc mesure le défaut ».
+
+**Et l'isolement a exposé une inexactitude de mon premier jet** : j'avais étiqueté ⑤ et ⑥
+**« GARDE »**, et elles tombent — parce que la règle qu'elles mesurent n'est atteignable que par la
+porte neuve. **Étiquettes corrigées : une seule vraie garde, ④.** Une garde qui rougit n'est pas une
+garde ; c'est une clause rouge mal nommée, et mal nommée elle aurait fait croire à une régression.
+
+### ㊵.4 Ce que ce banc NE prouve pas, écrit dans son propre bandeau
+
+**Il démontre que l'instant n'arrivait pas par la porte. Il ne démontre pas les deux effets à
+l'écran** — l'écran figé, et les deux lectures qui se contredisent. Ceux-là se lisent dans la
+structure du code. **Les démontrer demanderait de monter l'écran avec une horloge feinte, ce que ce
+banc ne fait pas**, et je préfère l'écrire que de laisser dix clauses vertes suggérer plus qu'elles
+ne mesurent.
+
+### ㊵.5 Vérifications, et un chiffre que j'ai corrigé en le vérifiant
+
+```
+mes bancs de lot                                      21 fichiers · 286 tests  VERTS
+les bancs du dépôt qui lisent versionierung.js ou
+UnbestaetigtBoard — joués parce que j'ai DÉPLACÉ
+une fonction, dont n464-eine-const-vor-ihrer-zeile    32 fichiers · 460 tests  VERTS
+lint sur mes trois modules                            0
+```
+
+**Pas la suite complète**, conformément à la consigne. Et un détail que je corrige plutôt que de le
+laisser passer : **j'ai d'abord annoncé 33 fichiers, par comptage à l'œil d'une liste. Le compte est
+32**, vérifié par `wc -l`. Aucune conséquence sur le verdict ; c'est néanmoins exactement la faute
+du jour — un nombre donné sans l'avoir compté.
+
+### ㊵.6 Ce qui reste, sans arrondi
+
+* **`Zeiterfassung.jsx:164` est À DEMANDER et non à fermer.** Je ne l'ai pas touché, et je ne le
+  toucherai pas sans qu'on tranche : ce n'est pas la même situation que les deux fermées ici.
+* **Les deux bancs de base** que cette session ne peut pas exécuter — `z1-migration-zeitbefunde`
+  (borné sans être joué) et `gardien-ln-anfordern` (le seul vrai inconnu).
+* **L'étape ③** (`maId` dans `bestaetigung/repository.js`) attend la lecture de la section 13 du
+  `ROUTAGE-DEPUIS-L11.md`, qui est le seul document encore hors de la tête fondue.
