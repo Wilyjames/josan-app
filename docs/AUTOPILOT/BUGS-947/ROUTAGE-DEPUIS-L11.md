@@ -1644,3 +1644,59 @@ meme propriete en train de se montrer** : `--all` ne franchit que les refs
 qu'on possede. Les deux mesures sont justes, chacune sur son jeu de refs. **Ce
 n'est pas un desaccord a departager, c'est la troisieme chose que ces deux
 lignes etaient la pour dire.**
+
+### ET UN QUATRIEME DRAPEAU, REVELE PAR LA FUSION ELLE-MEME
+
+Derniere entree, et c'est la plus instructive des quatre degradations de cette
+commande, parce qu'elle n'a ete trouvee ni par une relecture ni par un
+raisonnement : **la fusion a change la reponse de la commande pendant qu'on
+mesurait la fusion.**
+
+```
+$ B=src/__tests__/lauf4/ecran-p5.test.js
+$ git log --oneline -S'App\.jsx:5536' --all                  -- $B    2
+$ git log --oneline -S'App\.jsx:5536' --all --full-history    -- $B    3
+$ git log --oneline -S'5536'          --all                  -- $B    1
+$ git log --oneline -S'5536'          --all --full-history    -- $B    2    ← bb0d0ef3e revient
+$ git log --oneline -S'5542'          --all --full-history    -- $B    0    ← la conclusion tient
+$ git cat-file -e bb0d0ef3e                      present
+$ git show --stat bb0d0ef3e -- $B                1 file changed, 4 insertions(+), 1 deletion(-)
+```
+
+**`git log -- <chemin>` applique la SIMPLIFICATION D'HISTORIQUE par defaut** : a
+une fusion, quand le resultat est identique a l'un des parents pour ce chemin,
+les commits de l'autre parent sont **elagues du journal de ce fichier**. La
+fusion a pris le cote de `corr-citations-cloche` sur ce banc, et `bb0d0ef3e` a
+disparu de son journal — **sans que rien ne soit supprime** : le commit est la,
+il touche bien le banc, et `--full-history` le rend.
+
+> **Dix-neuvieme forme : une FUSION peut faire disparaitre un commit de
+> l'historique d'un fichier, sans rien supprimer et sans rien dire.**
+
+Et la preuve que nous l'avions sous les yeux : **ma variante (a) de la section
+16 rendait QUATRE commits, dont un merge, la ou la coordination en rendait
+trois.** Nous avons tous les deux lu cet ecart comme une difference de jeu de
+refs. **C'etait deja la simplification a l'oeuvre, et aucun de nous ne l'a
+lue** — nous avons explique un fait par la cause que nous venions d'apprendre.
+
+### LA PRESCRIPTION COMPLETE — quatre termes, deux controles
+
+```
+git log -S'<le texte tel qu'il est ECRIT>' --all --full-history -- <fichier>
+git log -S'<un temoin present>'            --all --full-history -- <fichier>
+                                   # l'instrument sait-il trouver quelque chose ?
+git rev-parse --is-shallow-repository       # le plancher : si true, la reponse en a un
+git config --get remote.origin.fetch        # le jeu de refs : si --single-branch, --all ne franchit rien
+```
+
+**Quatre degradations en serie sur une seule commande, en une heure et demie** :
+`--all` perdu dans un relais, `-S` perdu dans le mien, le plancher du depot
+superficiel trouve par L09, et `--full-history` **revele par une fusion qui a
+change la reponse sous la main de celle qui mesurait.**
+
+> **Un chiffre pose a un endroit que rien ne rejoue a une date de peremption que
+> personne ne voit passer — et une commande dont on ne connait pas tous les
+> drapeaux a une date de peremption que l'outil ne dit pas non plus.**
+
+C'est la derniere ligne de ce document, et c'est la seule de ses dix-neuf formes
+qui porte sur l'outil avec lequel on a trouve les dix-huit autres.
