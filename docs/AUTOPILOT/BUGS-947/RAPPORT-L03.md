@@ -6,15 +6,15 @@ Branche : `bugs947/l03-lib-paie-plan` · base : `origin/bugs947/base` (audit `76
 
 | | Lot L03 | Routes par d autres lots | Total |
 |---|---|---|---|
-| CORRIGE | 63 | 3 | **66** |
+| CORRIGE | 63 | 4 | **67** |
 | REJETE (avec preuve) | 1 | 2 | **3** |
 | NON FAIT | 0 | 0 | **0** |
-| **Total** | **64** | **5** | **69** |
+| **Total** | **64** | **6** | **70** |
 
 Lot L03 : 64 defauts annonces (C-SUR 5, MEDIUM 31, LOW 28) — les 64 sont traites,
-aucun reste. Les 5 defauts routes viennent des lots L16 (4) et L10 (1).
+aucun reste. Les 6 defauts routes viennent des lots L16 (4), L10 (1) et L05 (1).
 
-**Bancs de ce lot** : 33 fichiers, 233 tests, dans `src/__tests__/bugs947/l03/`.
+**Bancs de ce lot** : 34 fichiers, 241 tests, dans `src/__tests__/bugs947/l03/`.
 Tous verts sous `TZ=Europe/Berlin` ET sous `TZ=UTC`. Chaque banc de correction a
 ete verifie ROUGE sur le code precedent avant d etre retenu ; les bancs qui
 CONSTATENT un refus sont nommes comme tels.
@@ -108,6 +108,37 @@ verts sous `TZ=Europe/Berlin`. La suite complete n a pas ete lancee (consigne).
 | A.2 / L192-193 | L16 | `lohn.js:752` (`normSd`) | CORRIGE | `5ee6af19e` — c est le MEME defaut que S074-2 et S074-3 de mon lot : les replis `\|\|` qui nient un zero voulu (`istToleranz`, `urlaubTage`, `verbrauch`, `preis`, `zielStunden`) | `S046-3-S074-3` |
 | A.2 / LL480-L4186 | L16 | `lohn.js:624` (`istEinsatz`) | **REJETE** | voir « Les refus » ③ | `L16-A2-istEinsatz` (constat) |
 | S124-7 | L10 | `nachweis.js` (`gemeldetSetzen`) | **REJETE** | voir « Les refus » ② | `S124-7` (constat) |
+| creux de repos a un seul bord | L05 | `arbzg.js` (`ruheLuecken`) + `planungsAssistent.js` (`arbzgMap`) | CORRIGE | `682bd0f4c` | `L05-ruheLuecken-zwei-raender` |
+
+### Le defaut de L05, et ce qui a tranche
+
+`ruheLuecken` ne portait que le jour de la vacation d ARRIVEE : un repos
+manquant entre le samedi soir et le dimanche matin n etait nomme que par le
+dimanche, et la cellule du samedi — la Schicht qu il faudrait raccourcir — ne
+portait aucune marque.
+
+Ce qui a tranche n est pas un avis : **la maison nomme DEJA les deux bords
+ailleurs.** `ruheVerstoesse` (`lib/woche.js`, lot L04), l AUTRE loi du repos,
+rend `vonE` ET `zuE` depuis toujours, et le texte de la maison nomme lui-meme
+les deux cotes — « Weniger als elf Stunden Ruhe ZWISCHEN ZWEI SCHICHTEN »
+(`ARBZG_TEXT.ruhe`). C est donc ma mesure qui etait en retard sur sa jumelle,
+et le defaut n°177 a deja coute cher pour deux lectures de la meme loi qui ne
+s accordaient pas. Le banc APPELLE `ruheVerstoesse` pour comparer les deux lois
+au lieu de recopier sa forme.
+
+Le creux porte maintenant `vonTag` a cote de `tag` (`null` + `vonVorwoche:
+true` quand le bord de depart est dans la semaine precedente : il n a pas de
+jour dans le repere de celle-ci, et on ne l invente pas). Nouvel export
+`ruheLueckenAmTag(messung, tag)` : les creux qui touchent un jour par l un ou
+l autre bord, repondu a un seul endroit (doctrine n°321) au lieu de chez chaque
+lecteur. Et `arbzgMap` pose « <11h Ruhe » sur les DEUX jours.
+
+**A.2/ruheVerstoesse n est PAS chez moi** : le rapport de L16 le route a **L04**
+(`lib/woche.js`, table de routage). Son defaut est que `gap >= 0 && gap < 11`
+ecarte un chevauchement en silence ; mon cote le compte deja pour zero minute
+de repos (JOSAN-V2-R06), donc sur un chevauchement l ecran marque et le radar
+se tait. **C est la derniere divergence entre les deux lois du repos, et elle
+est du cote L04.**
 
 ### Les trois bancs de L16 a RETOURNER a la fusion — mesure, pas prediction
 
@@ -259,12 +290,22 @@ perimetre.
 Voir « Les refus » ③. `src/lib/woche.js:795` (lot L04) et
 `src/legacy/App.jsx:20533` (lot L01) portent la moitie vivante du defaut.
 
-### ⑤ Deux copies de `zahlVon`, et trois noms d export pris deux fois
+### ⑤ La derniere divergence des deux lois du repos est chez L04
+
+Voir « Le defaut de L05 » ci-dessus. Apres ma correction, les deux lois nomment
+les memes deux bords ; il reste UN desaccord, et il n est pas de mon cote :
+`ruheVerstoesse` (`lib/woche.js:1112`, lot L04) filtre `gap >= 0`, donc un
+CHEVAUCHEMENT de deux services — le pire manquement au repos qui soit — sort de
+son filtre en silence. `arbzgMessung` et `arbzgMap` le comptent pour zero
+minute depuis JOSAN-V2-R06. C est exactement A.2/ruheVerstoesse, que le rapport
+de L16 route a L04.
+
+### ⑥ Deux copies de `zahlVon`, et trois noms d export pris deux fois
 
 Observation faite en appliquant le piege que L10 a signale (« avant d exporter un
-nom, cherche-le dans tout le depot »). Mes DEUX seuls exports neufs,
-`deutscheFeiertage` et `feiertageFuerJahr` (`lohn.js`), sont uniques dans le
-depot — verifie. Mais trois noms de ma bibliotheque etaient DEJA pris deux fois,
+nom, cherche-le dans tout le depot »). Mes TROIS seuls exports neufs,
+`deutscheFeiertage`, `feiertageFuerJahr` (`lohn.js`) et `ruheLueckenAmTag`
+(`arbzg.js`), sont uniques dans le depot — verifie avant chaque export. Mais trois noms de ma bibliotheque etaient DEJA pris deux fois,
 AVANT ce lot :
 
 | Nom | Les deux definitions | Risque |
@@ -284,6 +325,30 @@ Les reunir touche des lecteurs de plusieurs lots, donc je ne l ai pas fait :
 pieges muets pour qui ecrira un `import` de memoire.
 
 ## Ce que je n ai PAS change, et pourquoi
+
+### Le VERDICT de `arbzgPruefung` sur le jour de depart du creux
+
+La mesure nomme desormais les deux bords d un creux de repos, mais
+`arbzgPruefung` garde son contrat ecrit : « le repos qui PRECEDE ce jour ». Un
+jour dont la Schicht du soir ne laisse qu une heure de repos passe donc encore
+« frei » a cette porte, alors qu il est la moitie d une infraction.
+
+Je ne l ai pas change parce que c est la SORTIE D UNE PORTE LEGALE : refuser
+aussi le jour de depart refuserait une Schicht a cause d une Schicht
+POSTERIEURE, et c est un choix de politique, pas une lecture. Fait a savoir
+pour trancher : `arbzgPruefung` n a AUCUN appelant en production (seulement
+lui-meme et des bancs), donc le changement ne casserait rien — et
+`ruheLueckenAmTag` le rend d UNE LIGNE le jour ou Wilfrid tranche
+(`l.tag !== tag` devient l appel au helper).
+
+### Le quatrieme piege de L05 ne s applique pas a mes fichiers
+
+L ordre d une alternance d expression reguliere (`^(R|RE|NR|BELEG|LN)-?`
+s arrete au premier membre qui colle, donc « RE-0112 » matche « R »). Verifie
+mecaniquement sur mes dix-neuf fichiers : **ils ne contiennent AUCUNE alternance
+d expression reguliere**, donc aucun piege de cette famille. Le site reel est
+`src/lib/dokument/suche.js:51,103,151` — un sous-dossier de `src/lib/`, donc le
+perimetre de L05/L14, qui l a trouve chez lui.
 
 ### La seconde moitie de S032-3 — les minutes imputees au jour de debut
 
