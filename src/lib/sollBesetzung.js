@@ -40,7 +40,17 @@ export function sollAbgleich(b, d) {
   for (const p of (b.pers || [])) {
     const x = p && p.perDay && p.perDay[d];
     if (!x || !(clean(x.abgerechnet) || clean(x.gemeldet))) continue;
-    for (const f of [clean(x.funktion), clean(x.zweitfunktion)]) if (f) ist.set(f, (ist.get(f) || 0) + 1);
+    // DEFAUT S085-1 — UNE PERSONNE NE COMPTE QU UNE FOIS PAR FONCTION.
+    // Quand `funktion` et `zweitfunktion` portent LE MEME code — saisie en
+    // double, ligne recopiee —, la personne comptait DEUX fois pour cette
+    // fonction. Sur un Soll de 2 × 100 SI, un seul homme a « 100 SI /
+    // 100 SI » suffisait : `sollAbgleich` rendait [] et le deuxieme homme
+    // manquant ne se signalait plus. Un ensemble ote le doublon ; les deux
+    // fonctions DIFFERENTES d une personne comptent toujours chacune pour une
+    // (17.09.2026, « une personne, deux fonctions »).
+    for (const f of new Set([clean(x.funktion), clean(x.zweitfunktion)])) {
+      if (f) ist.set(f, (ist.get(f) || 0) + 1);
+    }
   }
   const out = [];
   for (const s of soll) {

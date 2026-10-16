@@ -214,16 +214,28 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
      *  l'autre, et personne n'est planifie. `zeileRef` est stable a
      *  l'interieur d'une proposition : l'integrateur le resout UNE fois, en
      *  creant la ligne au premier passage. */
+    //  DEFAUT S078-3 — LA PLACE REND AUSSI LA FONCTION QU ELLE PORTE.
+    //  Sans fonction demandee, `platzFuer` prend N IMPORTE QUELLE ligne
+    //  ouverte — y compris la ligne du Sakra. La porte etait alors
+    //  interrogee SANS fonction, donc elle laissait passer, et la carte s
+    //  affichait « applicable » ; a l application, `setP` repose la question
+    //  AVEC la fonction REELLE de la ligne et refuse. Personne n atterrissait
+    //  dans la ligne du Sakra, et l ecran avait promis le contraire : une
+    //  carte trompeuse, exactement la panne JOSAN-P1-022 retournee. La place
+    //  dit donc quelle fonction elle porte, et c est CELLE-LA qu on demande.
     const platzFuer = (funktion, benutzt) => {
       const code = funktionsCode(funktion);
       const passend = offeneZeilen.find((z) => !benutzt.has(z.pi) && (!code || funktionsCode(z.funktion) === code));
-      if (passend) return { pi: passend.pi, neueZeile: false, funktionSetzen: false, ref: `pi:${passend.pi}` };
+      if (passend) {
+        return { pi: passend.pi, neueZeile: false, funktionSetzen: false,
+          ref: `pi:${passend.pi}`, funktion: passend.funktion };
+      }
       const leer = leereZeilen.find((z) => !benutzt.has(z.pi));
-      if (leer) return { pi: leer.pi, neueZeile: false, funktionSetzen: true, ref: `pi:${leer.pi}` };
+      if (leer) return { pi: leer.pi, neueZeile: false, funktionSetzen: true, ref: `pi:${leer.pi}`, funktion };
       // Une ligne NEUVE n'a pas encore d'index : son nom se fabrique dans
       // `aenderungenFuer`, a partir de la personne — unique dans une
       // proposition, puisqu'une personne n'y figure qu'une fois.
-      return { pi: null, neueZeile: true, funktionSetzen: true, ref: "" };
+      return { pi: null, neueZeile: true, funktionSetzen: true, ref: "", funktion };
     };
 
     /** Les ecritures d'une pose : la fonction quand la ligne ne l'a pas, puis
@@ -248,7 +260,8 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
     const anbieten = ({ art, name, funktion, person, titelSchluessel, erklaerungSchluessel, extraDaten }) => {
       if (!name || belegt.has(norm(name)) || vorgeschlagen.has(norm(name))) return null;
       const platz = platzFuer(funktion, benutzt);
-      const tuer = tuerFragen(ctx, name, datum, funktion);
+      // S078-3 : la porte se demande avec la fonction de la LIGNE visee.
+      const tuer = tuerFragen(ctx, name, datum, clean(platz.funktion) || funktion);
       const hindernis = nurLesen ? HINDERNIS.NUR_LESEN : (monatZu ? HINDERNIS.MONAT : null);
       const v = bauen({
         art, weekTag, bi, d,
@@ -311,6 +324,29 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
           titelSchluessel: "Sakra wie sonst",
           erklaerungSchluessel: "Dem Team fehlt ein Sakra — diese Person stellt ihn hier meistens.",
         });
+      } else if (belegt.has(norm(s.name))) {
+        // DEFAUT S078-4 — LE SAKRA MANQUANT NE SE DISAIT PLUS DU TOUT.
+        // Quand la Sakra habituelle est connue (`anteil >= seuil`) mais DEJA
+        // OCCUPEE sur ce Kasten ce jour-la — posee sur une autre fonction —,
+        // la garde interne refusait la carte et la branche `else` du dessous,
+        // celle qui porte l avertissement, ne s executait pas : l equipe
+        // partait sans Sakra et RIEN ne le disait. C est la seule proposition
+        // qui touche a la securite, donc la seule ou un silence coute une voie
+        // ferree. L avertissement se pose ici, avec le MEME libelle (aucun
+        // texte neuf n entre dans ce fichier).
+        //
+        // On ne le pose PAS quand une carte precedente propose deja cette
+        // personne (`vorgeschlagen`) : la place du Sakra est alors offerte, et
+        // crier qu elle manque serait un faux manque — la faute exactement
+        // inverse.
+        out.push(bauen({
+          art: VORSCHLAG_ART.WARNUNG, weekTag, bi, d,
+          titelSchluessel: "Kein Sakra im Team",
+          erklaerungSchluessel: "Es ist keine übliche Sakra-Besetzung bekannt — der Assistent schlägt niemanden vor.",
+          daten: { baustelle: titel, kunde, namen: [], wochen: quelle.wochen, vonWochen: quelle.wochen,
+            quelle: quelleArt },
+          aenderungen: [], vertrauen: null, basis: basisVon(null), gruende: [], hindernis: null,
+        }));
       }
     } else if (!hatSakra && !(quelle.sakra && quelle.sakra.anteil >= SCHWELLE_ANTEIL)) {
       out.push(bauen({
@@ -357,7 +393,8 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
         const platz = platzFuer(funktion, benutztGruppe);
         if (platz.pi != null) benutztGruppe.add(platz.pi);
         aend.push(...aenderungenFuer(platz, funktion, p.name));
-        const tuer = tuerFragen(ctx, p.name, datum, funktion);
+        // S078-3 : la porte se demande avec la fonction de la LIGNE visee.
+        const tuer = tuerFragen(ctx, p.name, datum, clean(platz.funktion) || funktion);
         for (const g of tuer.gruende) gruendeGruppe.push({ ...g, name: p.name });
       }
       const vTeam = bauen({

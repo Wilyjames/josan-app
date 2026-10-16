@@ -63,12 +63,53 @@ export function arbzgMap(week) {
       let s = e.tag * 1440 + vh * 60 + vm, en = e.tag * 1440 + bh * 60 + bm;
       if (en <= s) en += 1440; return { tag: e.tag, s, en };
     }).sort((a, b) => a.s - b.s);
+    // ------------------------------------------------------------
+    //  DEFAUT 29 (route par le lot L16) — LE REPOS SE COMPTE DEPUIS LA
+    //  DERNIERE FIN, PAS DEPUIS LA FIN DU VOISIN DANS LA LISTE.
+    //
+    //  La boucle comparait des paires CONSECUTIVES apres un tri
+    //  par heure de DEBUT : un service COURT englobe par un service LONG
+    //  cassait la chaine. Trois services le meme jour — 06:00-22:00,
+    //  08:00-10:00, puis 23:00 — donnaient :
+    //    · paire 1 : 480 − 1 320 = −840, negatif, donc ignore ;
+    //    · paire 2 : 1 380 − 600 = 780 ≥ 660, donc aucun avertissement ;
+    //  alors que la derniere fin reelle est 22:00 (1 320) et que le repos vaut
+    //  UNE heure. « >10h » sortait, « <11h Ruhe » jamais — un avertissement de
+    //  securite qui manque. On garde donc la fin MAXIMALE deja vue.
+    //
+    //  Et une lacune NEGATIVE veut dire que deux services se CHEVAUCHENT : le
+    //  pire manquement au repos qui soit. Elle compte pour zero minute, comme
+    //  `arbzgMessung` depuis JOSAN-V2-R06 — sans quoi les deux mesures de la
+    //  maison divergeraient en silence sur le meme cas.
+    // ------------------------------------------------------------
+    //  DEFAUT ROUTE PAR LE LOT L05 — UN CREUX DE REPOS A DEUX BORDS, ET LA
+    //  CELLULE N EN MARQUAIT QU UN.
+    //
+    //  L avertissement ne se posait que sur le jour d ARRIVEE. Un repos
+    //  manquant entre le samedi soir et le dimanche matin ne marquait que le
+    //  dimanche : l Einsatzleiter qui regarde la Schicht du SAMEDI — celle
+    //  qu il faudrait raccourcir — ne voyait rien, alors que c est de la duree
+    //  legale de travail qu il s agit.
+    //
+    //  Et la maison le dit deja des deux cotes ailleurs : `ruheVerstoesse`
+    //  (`lib/woche.js`), l autre loi du repos, rend `vonE` ET `zuE` depuis
+    //  toujours. Le texte de la maison lui-meme nomme les deux bords —
+    //  « Weniger als elf Stunden Ruhe ZWISCHEN ZWEI SCHICHTEN »
+    //  (`ARBZG_TEXT.ruhe`). Les deux cellules portent donc la marque, et la
+    //  garde `includes` qui existait deja evite de la poser deux fois sur un
+    //  jour qui est le bord de deux creux.
+    let maxEn = seg.length ? seg[0].en : 0;
+    let maxTag = seg.length ? seg[0].tag : null;
     for (let i = 1; i < seg.length; i++) {
-      const gap = seg[i].s - seg[i - 1].en;
-      if (gap >= 0 && gap < 660) {
-        const k = arbzgSchluessel(nm, seg[i].tag); out[k] = out[k] || [];
-        if (!out[k].includes("<11h Ruhe")) out[k].push("<11h Ruhe");
+      const gap = Math.max(0, seg[i].s - maxEn);
+      if (gap < 660) {
+        for (const d of new Set([seg[i].tag, maxTag])) {
+          if (d == null) continue;
+          const k = arbzgSchluessel(nm, d); out[k] = out[k] || [];
+          if (!out[k].includes("<11h Ruhe")) out[k].push("<11h Ruhe");
+        }
       }
+      if (seg[i].en > maxEn) { maxEn = seg[i].en; maxTag = seg[i].tag; }
     }
   });
   return out;
@@ -366,7 +407,15 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
   // n°177 — une Schicht ANNULEE ne rend plus personne « occupe ». Sans ce tri,
   // quelqu un dont la seule Schicht du jour est stornierte etait presente comme
   // « SCHON EINGEPLANT » — un motif faux, sur une personne libre.
-  const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x)).map((x) => x.name));
+  // DEFAUT S078-1 — LA CLE DU NOM SE NORMALISE DES DEUX COTES, ICI AUSSI.
+  // `busy` se remplissait du nom BRUT de la cellule (`eff.name`, woche.js) et
+  // se lisait avec le nom des STAMMDATEN, sans normalisation : « Hans Müller »
+  // et « hans müller » ne se reconnaissaient pas, et une personne qui
+  // travaille deja ce jour-la ressortait comme LIBRE — donc proposee pour une
+  // seconde Schicht. C est la meme faute que les n°321 et n°393, soignee pour
+  // la cle `nom|jour` juste au-dessus et oubliee pour celle-ci.
+  const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x))
+    .map((x) => namensSchluessel(x.name)));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
   const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
   // U0.2 — LES INTERDITS VIENNENT D'UNE SEULE PORTE.
@@ -383,7 +432,7 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
   // appelle donc la porte DIRECTEMENT quand il en a le contexte.
   const frei = [], abgewiesen = [];
   for (const n of alle) {
-    if (busy.has(n)) continue;
+    if (busy.has(namensSchluessel(n))) continue;   // S078-1 : la meme cle des deux cotes
     if (tuerKontext) {
       const ma = (sd.mitarbeiter || []).find((m) => m && clean(m.name) === clean(n));
       // n°343 · Wortlaut (171) : le nom part AVEC la personne. Un nom que
