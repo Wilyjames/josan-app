@@ -2095,7 +2095,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.",
-      "quelle": "src/lib/audit/nichtkonformitaeten.js:98"
+      "quelle": "src/lib/audit/nichtkonformitaeten.js:97"
      },
      "gelesen": "une seule non-conformité ouverte pour la même origine, la même référence, le même objet et le même titre (NK-20261202-0001) ; une seule ligne nichtkonformitaet_erfasst"
     },
@@ -2294,7 +2294,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:98",
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
     "werte": [
      {
       "was": "collision du magasin",
@@ -2334,7 +2334,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:98",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

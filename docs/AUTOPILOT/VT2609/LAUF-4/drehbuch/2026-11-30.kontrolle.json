@@ -6006,7 +6006,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Auf der Quell-Baustelle liegt nicht so viel",
-      "quelle": "src/modules/material/repository.js:1596"
+      "quelle": "src/modules/material/repository.js:1612"
      },
      "gelesen": "un seul transfert (deux mouvements liés par un transferId, un seul avis au receveur) quand la quantité transférée est tout ce qui est dehors sur la Baustelle source : le second appel ne trouve plus rien à transférer"
     },
@@ -9310,7 +9310,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für {name} ab dem {von} ist bereits eine Entscheidung festgehalten {(wahl)}. Erst zurücknehmen, dann neu entscheiden.",
-      "quelle": "src/modules/unterkunft/repository.js:1809"
+      "quelle": "src/modules/unterkunft/repository.js:1895"
      },
      "gelesen": "une seule décision vivante pour m05, B07 et le 2026-12-01, une seule ligne unterkunft_entscheidung_festgehalten, un seul avis par destinataire : le second appel trouve la décision déjà tenue et se fait refuser"
     },
@@ -12535,7 +12535,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -12614,7 +12614,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -12717,7 +12717,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -14721,7 +14721,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -14810,7 +14810,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15054,7 +15054,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15983,7 +15983,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -31145,7 +31145,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-    "quelle": "src/modules/unterkunft/repository.js:1912"
+    "quelle": "src/modules/unterkunft/repository.js:1999"
    },
    "lesen": [
     {
@@ -31167,7 +31167,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-     "quelle": "src/modules/unterkunft/repository.js:1912"
+     "quelle": "src/modules/unterkunft/repository.js:1999"
     }
    ],
    "deckt": [
@@ -31293,7 +31293,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-      "quelle": "src/modules/unterkunft/repository.js:1917"
+      "quelle": "src/modules/unterkunft/repository.js:2004"
      },
      "gelesen": "une seule reprise, une seule ligne unterkunft_entscheidung_zurueckgenommen, un seul avis par destinataire : le second appel trouve la décision déjà reprise et se fait refuser"
     },
@@ -31497,7 +31497,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-    "quelle": "src/modules/unterkunft/repository.js:1917",
+    "quelle": "src/modules/unterkunft/repository.js:2004",
     "werte": [
      {
       "was": "collision du magasin",
@@ -31537,7 +31537,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-     "quelle": "src/modules/unterkunft/repository.js:1917",
+     "quelle": "src/modules/unterkunft/repository.js:2004",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -31593,7 +31593,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete.",
-    "quelle": "src/modules/unterkunft/repository.js:1322"
+    "quelle": "src/modules/unterkunft/repository.js:1382"
    },
    "lesen": [
     {
@@ -31615,7 +31615,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete.",
-     "quelle": "src/modules/unterkunft/repository.js:1322",
+     "quelle": "src/modules/unterkunft/repository.js:1382",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
     }
    ],
@@ -32019,7 +32019,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Korrektur ist Pflicht — ein Euro ändert sich nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:1507"
+    "quelle": "src/modules/unterkunft/repository.js:1594"
    },
    "lesen": [
     {
@@ -32041,7 +32041,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund der Korrektur ist Pflicht — ein Euro ändert sich nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:1507",
+     "quelle": "src/modules/unterkunft/repository.js:1594",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
     }
    ],
@@ -32445,7 +32445,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:1545"
+    "quelle": "src/modules/unterkunft/repository.js:1632"
    },
    "lesen": [
     {
@@ -32467,7 +32467,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:1545"
+     "quelle": "src/modules/unterkunft/repository.js:1632"
     }
    ],
    "deckt": [
@@ -33156,7 +33156,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -33312,7 +33312,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -33393,7 +33393,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -33495,7 +33495,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -36523,7 +36523,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"

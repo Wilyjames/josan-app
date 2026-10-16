@@ -193,6 +193,20 @@ describe("M4 · rejeu des verdicts présumés, geste réel et monde du jour", ()
         // L'AFFIRMATION. Chaque cause présumée doit retomber telle que le rejeu
         // du 15.10 l'a mesurée : même verdict de contrôle, même écart LAVÉ.
         for (const att of CHAINE.includes(c.id) ? [] : attenduDe(c.id)) {
+          //  16.10.2026 · UNE FAMILLE PARTIE SE VÉRIFIE, ELLE NE S'AFFIRME PAS.
+          //  Quand D-IDEM a fermé la porte, le Drehbuch a cessé de déclarer la
+          //  famille sur ce geste (train 1) : le rejeu n'a plus d'instrument.
+          //  Le banc mesure alors l'ABSENCE (la famille a bien quitté le
+          //  Drehbuch ET le rejeu) et montre le gardien qui tient désormais la
+          //  loi — jamais un contrôle fantôme.
+          if (att.famille_partie) {
+            expect((gesteDe(c.id).kontrollen || []).includes(att.famille),
+              `${att.famille} est revenu au Drehbuch de ${c.id} — relire la file`).toBe(false);
+            expect(k(att.famille), `le rejeu mesure encore ${att.famille} sur ${c.id}`).toBeNull();
+            expect(existsSync(join(RACINE, att.famille_partie.gardien)),
+              `le gardien a disparu : ${att.famille_partie.gardien}`).toBe(true);
+            continue;
+          }
           const x = k(att.famille);
           expect(x, `contrôle ${att.famille} absent sur ${c.id}`).toBeTruthy();
           expect(x.verdict, `${att.famille} sur ${c.id}`).toBe(att.rejeu);

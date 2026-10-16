@@ -980,9 +980,82 @@
    ]
   },
   {
-   "id": "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle",
+   "id": "2026-12-05|lohn|ohne-v1|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T18:09",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
+   "tor": "chatRepository.abteilungPosteingang",
+   "torOrt": "src/modules/chat/repository.js:1189",
+   "eingabe": {
+    "drole": "lohn",
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "chatRepository.abteilungPosteingang",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "ok",
+     "erwartung": "V1 : il n'y a aucune vérification de droit, donc rien qui doive rester vivant."
+    }
+   ],
+   "deckt": [
+    "kontrolle:chatRepository.abteilungPosteingang|LIVE RIGHT REMOVED",
+    "tor:chatRepository.abteilungPosteingang"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de chatRepository.abteilungPosteingang : V1 : il n'y a aucune vérification de droit, donc rien qui doive rester vivant.",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
+   },
+   "nach": [
+    "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T18:10",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1032,7 +1105,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:10",
+   "uhr": "2026-12-05T18:11",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1116,7 +1189,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:11",
+   "uhr": "2026-12-05T18:12",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1196,7 +1269,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:12",
+   "uhr": "2026-12-05T18:13",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1281,7 +1354,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:13",
+   "uhr": "2026-12-05T18:14",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1365,7 +1438,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:14",
+   "uhr": "2026-12-05T18:15",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1451,7 +1524,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:15",
+   "uhr": "2026-12-05T18:16",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1537,7 +1610,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:16",
+   "uhr": "2026-12-05T18:17",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1616,7 +1689,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:17",
+   "uhr": "2026-12-05T18:18",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1709,7 +1782,7 @@
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|lohn#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:18",
+   "uhr": "2026-12-05T18:19",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1769,7 +1842,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:19",
+   "uhr": "2026-12-05T18:20",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1837,7 +1910,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:20",
+   "uhr": "2026-12-05T18:21",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1907,7 +1980,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:21",
+   "uhr": "2026-12-05T18:22",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -1983,7 +2056,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:22",
+   "uhr": "2026-12-05T18:23",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2049,7 +2122,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:23",
+   "uhr": "2026-12-05T18:24",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2122,7 +2195,7 @@
   {
    "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:24",
+   "uhr": "2026-12-05T18:25",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2281,7 +2354,7 @@
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:25",
+   "uhr": "2026-12-05T18:26",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -2364,7 +2437,7 @@
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:26",
+   "uhr": "2026-12-05T18:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2452,7 +2525,7 @@
   {
    "id": "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:27",
+   "uhr": "2026-12-05T18:28",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2528,7 +2601,7 @@
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:28",
+   "uhr": "2026-12-05T18:29",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -2616,7 +2689,7 @@
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:29",
+   "uhr": "2026-12-05T18:30",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2715,7 +2788,7 @@
   {
    "id": "2026-12-05|lohn|ohne-r2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:30",
+   "uhr": "2026-12-05T18:31",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2787,7 +2860,7 @@
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:31",
+   "uhr": "2026-12-05T18:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"

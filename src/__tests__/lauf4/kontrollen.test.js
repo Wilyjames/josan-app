@@ -261,8 +261,13 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
-    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
-    expect(wa.length).toBeGreaterThanOrEqual(491);
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern).
+    // 16.10.2026 — 490, cause nommée : materialRepository.uebersicht est sorti
+    // du compte quand L06 a mesuré que qm VOIT material sans l'écrire — une
+    // garde posée sur la LECTURE viderait son écran Lager ; le refus mesuré ne
+    // vaut que pour l'écriture du semis. Le Gate Sweep dit depuis WRONG ACTOR
+    // rot (garde absente à dessein), et un rot ne compte pas dans les verts.
+    expect(wa.length).toBeGreaterThanOrEqual(490);
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -273,8 +278,11 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (g.akteur.profil === "mitarbeiter" && p.bereich) expect(g.banc.spielbar, g.id).toBe(false);
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
-    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
-    expect(lrr.length).toBeGreaterThanOrEqual(491);
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern).
+    // 16.10.2026 — 490, même porte et même cause que WRONG ACTOR ci-dessus :
+    // sans garde de lecture (L06), il n'y a pas de droit vivant à retirer sur
+    // materialRepository.uebersicht — son LRR est « ohne V1 », plus gruen.
+    expect(lrr.length).toBeGreaterThanOrEqual(490);
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;

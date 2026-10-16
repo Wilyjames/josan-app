@@ -265,7 +265,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:471"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:496"
      },
      {
       "was": "état final",
@@ -302,7 +302,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:471"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:496"
      },
      "endzustand": "les deux décalages sont appliqués l'un après l'autre sur l'état frais (blocs à partir de 3, puis à partir de 5) ; sSeriell relit conf2 avant de rejouer la seconde mutation"
     }
@@ -11183,7 +11183,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "ausnahme_schon_gesetzt",
-      "quelle": "src/modules/ln/postfachRepository.js:382"
+      "quelle": "src/modules/ln/postfachRepository.js:387"
      },
      "gelesen": "une seule exception non retirée pour cette Schicht dans ausnahmen, une seule ligne ln_ausnahme_gesetzt ; le second appel trouve l'exception déjà posée et rend { refus } avec sa date et son auteur"
     },
@@ -18372,7 +18372,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-      "quelle": "src/lib/smart/dossierBestand.js:183"
+      "quelle": "src/lib/smart/dossierBestand.js:184"
      },
      "gelesen": "un seul report, une seule vertagung à la Koordination et une seule ligne dossier_aufgeschoben : le second clic porte la version d'avant le premier, la règle le refuse"
     },
@@ -18549,7 +18549,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-    "quelle": "src/lib/smart/dossierBestand.js:183",
+    "quelle": "src/lib/smart/dossierBestand.js:184",
     "werte": [
      {
       "was": "collision du magasin",
@@ -18589,7 +18589,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-     "quelle": "src/lib/smart/dossierBestand.js:183",
+     "quelle": "src/lib/smart/dossierBestand.js:184",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -18777,7 +18777,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-      "quelle": "src/lib/smart/dossierBestand.js:183"
+      "quelle": "src/lib/smart/dossierBestand.js:184"
      },
      "gelesen": "une seule décision, une seule fermeture à la Koordination et une seule ligne dossier_entschieden : le second clic porte la version d'avant le premier, la règle le refuse"
     },
@@ -18957,7 +18957,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-    "quelle": "src/lib/smart/dossierBestand.js:183",
+    "quelle": "src/lib/smart/dossierBestand.js:184",
     "werte": [
      {
       "was": "collision du magasin",
@@ -18997,7 +18997,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-     "quelle": "src/lib/smart/dossierBestand.js:183",
+     "quelle": "src/lib/smart/dossierBestand.js:184",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -19506,7 +19506,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-      "quelle": "src/lib/smart/dossierBestand.js:183"
+      "quelle": "src/lib/smart/dossierBestand.js:184"
      },
      "gelesen": "une seule confirmation et une seule ligne dossier_loesung_bestaetigt : le second clic porte la version d'avant le premier, la règle le refuse"
     },
@@ -19682,7 +19682,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-    "quelle": "src/lib/smart/dossierBestand.js:183",
+    "quelle": "src/lib/smart/dossierBestand.js:184",
     "werte": [
      {
       "was": "collision du magasin",
@@ -19722,7 +19722,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-     "quelle": "src/lib/smart/dossierBestand.js:183",
+     "quelle": "src/lib/smart/dossierBestand.js:184",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -19910,7 +19910,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-      "quelle": "src/lib/smart/dossierBestand.js:183"
+      "quelle": "src/lib/smart/dossierBestand.js:184"
      },
      "gelesen": "un seul relais, une seule cloche dossier-relais:<id>:v<version> et une seule ligne dossier_weitergegeben : le second clic porte la version d'avant le premier, la règle le refuse avant toute cloche"
     },
@@ -20090,7 +20090,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-    "quelle": "src/lib/smart/dossierBestand.js:183",
+    "quelle": "src/lib/smart/dossierBestand.js:184",
     "werte": [
      {
       "was": "collision du magasin",
@@ -20130,7 +20130,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-     "quelle": "src/lib/smart/dossierBestand.js:183",
+     "quelle": "src/lib/smart/dossierBestand.js:184",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -27881,7 +27881,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/bestaetigung/repository.js:522"
+    "quelle": "src/modules/bestaetigung/repository.js:540"
    },
    "lesen": [
     {
@@ -27903,7 +27903,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/bestaetigung/repository.js:522"
+     "quelle": "src/modules/bestaetigung/repository.js:540"
     }
    ],
    "deckt": [
@@ -27922,7 +27922,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10739 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    }
   },
   {
@@ -27997,7 +27997,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10739 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle"
@@ -28038,7 +28038,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:523"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:548"
      },
      {
       "was": "état final",
@@ -28075,7 +28075,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:523"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:548"
      },
      "endzustand": "les deux rangées sont effacées de conf2 (Kasten 2 et Kasten 3) ; la seconde mutation, rejouée sur l'état frais, relit conf2 avant de réécrire"
     }
@@ -28096,7 +28096,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10739 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle"
@@ -28130,7 +28130,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/bestaetigung/repository.js:399"
+    "quelle": "src/modules/bestaetigung/repository.js:424"
    },
    "lesen": [
     {
@@ -28152,7 +28152,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/bestaetigung/repository.js:399"
+     "quelle": "src/modules/bestaetigung/repository.js:424"
     }
    ],
    "deckt": [
@@ -38906,7 +38906,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-      "quelle": "src/lib/smart/dossierBestand.js:183"
+      "quelle": "src/lib/smart/dossierBestand.js:184"
      },
      "gelesen": "une seule réouverture, une seule reprise à la Koordination et une seule ligne dossier_wieder_geoeffnet : le second clic porte la version d'avant le premier, la règle le refuse"
     },
@@ -39097,7 +39097,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-    "quelle": "src/lib/smart/dossierBestand.js:183",
+    "quelle": "src/lib/smart/dossierBestand.js:184",
     "werte": [
      {
       "was": "collision du magasin",
@@ -39137,7 +39137,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
-     "quelle": "src/lib/smart/dossierBestand.js:183",
+     "quelle": "src/lib/smart/dossierBestand.js:184",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -39190,7 +39190,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Wiedereröffnung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:641"
+    "quelle": "src/modules/unterkunft/repository.js:701"
    },
    "lesen": [
     {
@@ -39212,7 +39212,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund der Wiedereröffnung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:641",
+     "quelle": "src/modules/unterkunft/repository.js:701",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
     }
    ],
@@ -40342,7 +40342,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.",
-    "quelle": "src/modules/unterkunft/repository.js:1216"
+    "quelle": "src/modules/unterkunft/repository.js:1276"
    },
    "lesen": [
     {
@@ -40364,7 +40364,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.",
-     "quelle": "src/modules/unterkunft/repository.js:1216",
+     "quelle": "src/modules/unterkunft/repository.js:1276",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
     }
    ],

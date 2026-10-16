@@ -735,7 +735,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:600"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:625"
      },
      {
       "was": "état final",
@@ -772,7 +772,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:600"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:625"
      },
      "endzustand": "la file state:warueck porte les deux retours (Emre Kaya et Kamil Nowak) : la seconde écriture, rejouée par sSeriell sur l'état frais, relit la file avant d'y ajouter le sien"
     }
@@ -1088,7 +1088,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:erinner",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:666"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:691"
      },
      {
       "was": "état final",
@@ -1125,7 +1125,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:erinner",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:666"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:691"
      },
      "endzustand": "state:erinner porte un cran pour Emre Kaya, Kamil Nowak et Oliver Grant : la seconde mutation, rejouée sur l'état frais, relit state:erinner avant d'y ajouter le sien"
     }
@@ -1418,7 +1418,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:planungsfaelle",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:821"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:846"
      },
      {
       "was": "état final",
@@ -1455,7 +1455,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:planungsfaelle",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:821"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:846"
      },
      "endzustand": "le cas est entschieden une seule fois (auteur et heure du premier) ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà tranché et le rend"
     }
@@ -5095,7 +5095,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Sitzt schon in diesem Auto.",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:300"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:293"
      },
      "gelesen": "un seul passager m02 à bord, une place prise, une ligne eingestiegen ; le second appel le trouve déjà assis et le refuse"
     },
@@ -8681,7 +8681,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_archiviert",
-     "quelle": "src/lib/dokument/ablage.js:1516"
+     "quelle": "src/lib/dokument/ablage.js:1510"
     },
     {
      "porte": "dokumentAblage.archivieren",
@@ -20946,7 +20946,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10739 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-29|master|rechte-entzug|bestaetigung|einsatzleiter#kontrolle"
@@ -24857,7 +24857,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:792"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:817"
      },
      {
       "was": "état final",
@@ -24894,7 +24894,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:792"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:817"
      },
      "endzustand": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null"
     }
@@ -26630,7 +26630,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgestiegen",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:330"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:326"
     },
     {
      "porte": "fahrgemeinschaftRepository.aussteigen",
@@ -34386,7 +34386,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:567"
+    "quelle": "src/modules/unterkunft/repository.js:627"
    },
    "lesen": [
     {
@@ -34408,7 +34408,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:567"
+     "quelle": "src/modules/unterkunft/repository.js:627"
     }
    ],
    "deckt": [
