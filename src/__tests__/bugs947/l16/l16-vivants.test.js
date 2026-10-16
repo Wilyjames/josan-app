@@ -170,6 +170,14 @@ describe("L16 · partie A — VIVANTS prouves en jouant la fonction accusee", ()
   //     SUPPRESSION le reindexe (`remapHinweise`, baustelleCascade.js).
   // ----------------------------------------------------------
   it("A#5-① — une semaine inseree fait pointer la cle `wi_bi` sur une autre semaine", () => {
+    // 16.10.2026 — L04 a eu raison de me reprendre : ce temoin etait
+    // ENTIEREMENT simule, donc il n'aurait jamais rougi quand L01 reparerait.
+    // Les trois lignes de la maison qui FONT le defaut sont donc citees ici,
+    // et ce sont elles qui le feront rougir.
+    expect(APP).toContain("const hk=`${wi}_${bi}`;");                    // la clef porte l'INDICE de semaine
+    expect(APP).toContain("setWi(Math.min(data.weeks.length-1,wi+1))");  // et `wi` est bien une POSITION
+    expect(APP).toContain("const weeks=[...(d?.weeks||[]),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));");  // qu'`addWeek` re-trie
+    // La consequence, rejouee ici : ce que l'ecran lit apres l'insertion.
     const parTag = (a, b) => String(a.monday).localeCompare(String(b.monday));
     const avant = [
       { tag: "KW10", monday: "2026-03-02T00:00:00.000Z" },

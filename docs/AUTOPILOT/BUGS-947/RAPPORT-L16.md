@@ -76,19 +76,21 @@ sur la base, dans les deux fuseaux :
 TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l16 --maxWorkers=1
 ```
 
-Trente-sept prouvent qu'un defaut est VIVANT (ils **rougiront** quand son lot
-le reparera : c'est voulu, c'est leur role de garde). Deux prouvent une
-reparation (1 et A.2/LL238-240, `netMinutes`), pour qu'elle ne soit pas refaite.
+Trente-six prouvent qu'un defaut est VIVANT (ils **rougiront** quand son lot
+le reparera : c'est voulu, c'est leur role de garde). Trois sont des temoins
+qui doivent rester **verts** : deux pour une reparation deja faite (1 et
+A.2/LL238-240, `netMinutes`), un pour un contrat voulu et mesure (`A#44`, le
+jour nu comme instant stable — voir E.4 et E.5).
 
 **Un defaut = un test, sans exception.** Quatorze tests FONT TOURNER le code
-de la maison et constatent le resultat faux ; vingt-trois citent la ligne, la
-liste ou la clef accusee la ou rien ne se monte ici — quatorze dans un
-composant React de `legacy/App.jsx` (22 050 lignes, ni DOM ni Supabase), six
-dans la fonction Deno `admin-accounts`, une dans `AuthGate.jsx#signOut`, une
-sur les listes de `lib/baustelleCascade.js`, une qui reconstruit la clef
-positionnelle de `state:hinweise`. Aucun test ne couvre deux defauts : quinze
+de la maison et constatent le resultat — faux pour treize d'entre eux, voulu
+pour `A#44` ; vingt-trois citent la ligne, la liste ou la clef accusee la ou
+rien ne se monte ici — quinze dans un composant React de `legacy/App.jsx`
+(22 050 lignes, ni DOM ni Supabase), six dans la fonction Deno
+`admin-accounts`, une dans `AuthGate.jsx#signOut`, une sur les listes de
+`lib/baustelleCascade.js`. Aucun test ne couvre deux defauts : quinze
 lots travaillent en parallele, et un test partage aurait rougi au premier
-correctif en masquant l'etat des autres. Les 37 tests epinglent **35 des 65
+correctif en masquant l'etat des autres. Les 36 gardes epinglent **34 des 65
 VIVANT** : deux tests pour la ligne A.2/L536-540, qui porte deux defauts
 independants, et trois pour le defaut 5, qui a trois visages dont deux chez
 deux lots differents (section E.4).
@@ -154,7 +156,7 @@ deux lots differents (section E.4).
 | 41 | Champs Verbrauch / Preis impossibles a vider | **VIVANT** | Quatre sites, inchanges : `legacy/App.jsx:12377` et `:18895` (`verbrauch:+e.target.value||8`), `:12381` et `:18899` (`preis:+e.target.value||2`). Test `A#41` compte deux occurrences de chaque | `legacy/App.jsx` (`FuelSec`, `Stammdaten`) → **L01** |
 | 42 | Libelle de periode « Dez–Jan 2026 » | **VIVANT** | `lib/dates.js` (`quartalLabel`) : la branche « deux mois » rend `` `${ml(f[0],f[1])}–${ml(l[0],l[1])} ${l[1]}` `` — **seule l'annee de FIN** est posee. Test `A#42` : une periode 21.12.2026 → 10.01.2027 rend un libelle qui contient `2027` et **pas** `2026` | `lib/dates.js` (`quartalLabel`) → **L04** |
 | 43 | Retour de `addWeek` peu fiable | **VIVANT** | `legacy/App.jsx:2619-2627` : `let created=false;` … `setData(d=>{ … created=true; … });` … `return created?"ok":"existiert";` — l'affectation est toujours **dans l'updater React**, qui ne tourne pas au moment du `return`. L'appelant (l.7757) affiche alors « Woche existiert schon » a tort. Test `A#43` (texte cite) | `legacy/App.jsx:2614` (`addWeek`) → **L01** |
-| 44 | Dates decalees d'un jour a l'ouest de l'UTC | **VIVANT** | `lib/dates.js:59` : `revDate` fait toujours `new Date(x)` — minuit UTC pour un `AAAA-MM-JJ`, alors que `zuDatum` (prive, meme fichier) sait parser en local. Memes sites : `buildAbsences` (`lib/woche.js:1142`, `new Date(a.von)`), anniversaires (`legacy/App.jsx:6350-6353`, `new Date(m.geburtstag)`), `addWeek` (`:2614`, `new Date(mondayStr)`), `excelDate` (`lib/dates.js`, epoch UTC). Test `A#44` : `revDate("2026-03-30").getTime() === Date.UTC(2026,2,30)`, donc la veille a l'ouest de l'UTC | `lib/dates.js:59` (`revDate`), `lib/woche.js:1140` → **L04** ; `legacy/App.jsx:2614`/`:6350` → **L01** |
+| 44 | Dates decalees d'un jour a l'ouest de l'UTC | **VIVANT, mais pas la ou je l'avais adresse** — voir E.4 | `lib/dates.js:164` : `revDate` fait toujours `new Date(x)` — minuit UTC pour un `AAAA-MM-JJ`. Memes sites : `buildAbsences` (`lib/woche.js:1142`), anniversaires (`legacy/App.jsx:6350-6353`), `addWeek` (`:2614`), `excelDate`. **Mais `revDate` NE DOIT PAS changer**, et ce n'est pas mon avis : L04 a pose la correction, l'a mesuree et l'a retiree — `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin` ⑧ et `agenten-zeit-datumsautoritaet` ⑫ **rouges**, « un jour nu doit rester un instant stable ». Le refus est ecrit au-dessus de `revDate`. Le defaut vit donc **aux sites d'appel** qui font parler cet instant comme un jour de calendrier, et le remede est celui que L04 prescrit : `berlinTag` / `berlinTageDiff`. Mon test `A#44` n'accuse donc plus rien : c'est le **temoin du contrat de l'etalon**, et il doit rester vert | **sites d'appel** (104 appels de `revDate` hors bancs) : `legacy/App.jsx:2614`/`:6350`/`:7766` → **L01** ; `lib/woche.js:1140` → **L04**. `lib/dates.js:164` : **ne pas toucher** |
 | 55 | Fenetre Krankmeldung bloquee sur « Wird gesendet … » | **CORRIGE** | `legacy/App.jsx:21945` : `await onSubmit(...)` puis, sur la ligne suivante, `sendetRef.current=false; setBusy(false);` — avec le commentaire « un verrou qui ne se rouvre jamais est une seconde panne ». *Residu, hors du defaut nomme : il n'y a pas de `try/finally`, donc un `onSubmit` qui REJETTE laisse encore `busy` a vrai* | — |
 | 56 | Corrections de km manuelles attachees a la mauvaise ligne | **VIVANT** | `legacy/App.jsx:12349` et `:12360` et `:12385` : la cle est toujours `i+"_"+e.name` — **index positionnel** + nom. Apres l'ajout ou la suppression d'un service, la correction passe sur un autre service du meme employe ou disparait. Le correctif demande (`tag_block_nom`) n'est pas fait | `legacy/App.jsx:12320` (`FuelSec`) → **L01** |
 
@@ -384,8 +386,8 @@ Correspondance test → lot, pour que personne ne cherche :
 | `A#16` | 16 | L01 |
 | `A#50` | 50 | L03 |
 | `A#42` | 42 | L04 |
-| `A#44` | 44 | L04 (puis L01) |
-| `A#5-①` | 5 | L01 |
+| `A#44` | 44 — **temoin de l'etalon**, pas une accusation (E.4) | — (doit rester vert) |
+| `A#5-①` | 5 (clef positionnelle `wi_bi`) | L01 |
 | `A#5-②` | 5 (volet magasin) | L04 |
 | `A#5-③` | 5 (volet appelant `dupB`) | L01 |
 | `A#29` | 29 | L03 |
@@ -498,11 +500,18 @@ n'est plus la.
 Et ce qui reste vivant sur cette meme branche, mesure et non devine :
 
 - **Defaut 44 (`revDate`)** : `lib/dates.js:164` est mot pour mot celui de
-  `0b556f1` — `new Date(x)`, donc minuit UTC pour un jour du calendrier. Non
-  touche, alors que L04 a par ailleurs pose `berlinInstant` / `berlinTeile` :
-  le remede existe maintenant chez lui. C'est le defaut le plus transversal de
-  ma liste (il nourrit 1, 4, 6, 19). Si L04 l'a **rejete**, la raison doit etre
-  ecrite quelque part — elle ne l'est pas dans le code.
+  `0b556f1`. **Et il doit le rester** : L04 a REJETE ce defaut avec une mesure,
+  pas avec un avis — correction posee puis retiree,
+  `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin` ⑧ (« CE QUI NE CHANGE
+  PAS : un jour nu reste l'instant stable que les deux etalons exigent ») et
+  `agenten-zeit-datumsautoritaet` ⑫ tous deux **rouges**. Le refus et sa mesure
+  sont ecrits au-dessus de `revDate`. **J'accepte ce refus** : un jour ecrit
+  doit rendre le meme instant pour tous les lecteurs, sinon le navigateur
+  decide au lieu de l'entreprise. Consequence pour la coordination : le defaut
+  44 n'est pas mort pour autant, il **change d'adresse** — il vit aux sites
+  d'appel qui font parler cet instant comme un jour de calendrier, et le
+  remede est celui que L04 prescrit (`berlinTag` / `berlinTageDiff`). J'ai
+  corrige la ligne 44 de la partie A en consequence.
 - **A.2/L536-540-②** : un numero de facture reutilise sur une AUTRE feuille est
   toujours jete en silence (`seen` global aux feuilles). La moitie « nombre
   allemand » de cette ligne est reparee, pas celle-la.
@@ -519,3 +528,33 @@ branche part de `bugs947/base`, ou les six defauts sont vivants. Le retournement
 se fait donc **apres** la fusion de L04 (ou sur une branche qui la porte), en un
 seul commit, mesure avant d'etre pousse. Fait avant, il laisserait six rouges a
 dessein dans un chantier a seize lots — un piege a lecture, pas une preuve.
+
+## E.5 Les verdicts de L04 sur mes gardes, et ce que j'en fais
+
+Portes par la coordination le 16.10 : deux a garder (`A#44`, `A#5-②`), deux a
+retourner (`A.2/ruheVerstoesse`, `A.2/nextShifts`), et une qu'elle n'a pas
+voulu me porter sans certitude (`A#42`). Ma mesure de E.4 **concorde** sur les
+quatre premieres. Trois faits a ajouter, chacun avec sa mesure.
+
+**① `A#42` : la valeur attendue, mesuree et non devinee.** La coordination a vu
+deux ancres differentes dans le rapport de L04 (« Dez 2026–Jan 2027 » au n°10,
+« Dez 2025–Jan 2026 » au n°1) et a refuse de deviner laquelle est la mienne.
+Elle a bien fait, et je peux trancher sans lui : ce sont **deux bancs avec deux
+jeux de donnees**. Le mien construit deux semaines (`21.12-27.12.26` lundi
+21.12.2026, `04.01-10.01.27` lundi 04.01.2027), et `quartalLabel` rend sur la
+branche de L04 exactement **`Dez 2026–Jan 2027`**. Le n°1 parle du banc de
+caracterisation de `src/lib/__tests__/dates.test.js`, qui part de 2025. Les
+deux sont justes, chacun pour ses donnees.
+
+**② `A#5-①` : L04 a eu raison, et je l'ai corrige.** Il ecrit que ce temoin
+etait « entierement simule ». C'est exact, et c'est un defaut de MA preuve : il
+n'aurait jamais rougi quand L01 reparerait. Il cite desormais les trois lignes
+de la maison qui FONT le defaut — `const hk=\`${wi}_${bi}\`` (`:9818`), `wi`
+comme position (`setWi(Math.min(data.weeks.length-1,wi+1))`, `:3441`) et le
+re-tri d'`addWeek` (`:2622`) — et c'est ce qui le fera rougir. La demonstration
+simulee reste, mais apres les ancres, comme ce qu'elle est : la consequence.
+
+**③ `A#44` change de nature.** Puisque le contrat de `revDate` est voulu et
+mesure (E.4), mon `A#44` n'accuse plus rien : il **temoigne du contrat de
+l'etalon** et doit rester vert, comme `A#1` et `A.2/LL238-240`. Les gardes qui
+rougiront sont donc 36, et les temoins 3.
