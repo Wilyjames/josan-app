@@ -75,7 +75,23 @@ export function gruppenLesen() {
 export function gruppenSchreiben(karte) {
   try {
     const roh = globalThis.localStorage.getItem(UI_LOKAL_KEY);
-    const frisch = roh ? JSON.parse(roh) : {};
+    // BUGS-947 · S187-2 — UNE CLÉ ABÎMÉE EMPÊCHAIT TOUT RANGEMENT, POUR
+    // TOUJOURS. Le `JSON.parse` vivait sous le même `try` que l'écriture :
+    // un contenu illisible (une écriture coupée, un autre outil passé par
+    // là) le faisait lever, la fonction rendait `false`, et le repli des
+    // groupes n'était PLUS JAMAIS rangé sur cet appareil — chaque ouverture
+    // repartait des 62 entrées dépliées, sans qu'aucun message ne le dise.
+    // La lecture est donc isolée : illisible, on repart d'un objet propre.
+    //
+    // CE QUE ÇA COÛTE, ET C'EST ASSUMÉ : les autres réglages que portait la
+    // clé abîmée (la police, par exemple) ne sont pas récupérés — ils ne
+    // l'étaient pas davantage avant, puisque personne ne pouvait les lire.
+    // Le soin du commentaire ci-dessus — ne jamais écraser ce qu'un autre
+    // écran vient d'écrire — tient toujours pour une clé LISIBLE, qui est le
+    // cas de tous les jours.
+    let frisch = {};
+    try { frisch = roh ? JSON.parse(roh) : {}; }
+    catch { /* clé abîmée : rien à préserver, on repart propre */ }
     const basis = frisch && typeof frisch === "object" && !Array.isArray(frisch) ? frisch : {};
     const propre = {};
     for (const k of Object.keys(karte || {})) if (typeof karte[k] === "boolean") propre[k] = karte[k];

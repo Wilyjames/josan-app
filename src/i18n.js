@@ -2167,6 +2167,34 @@ Object.assign(I18N.ro, {
 //  avait traduit — sans qu'aucun banc ne s'en aperçoive.
 // ============================================================
 function nachtraege(){
+const S007_2_WARNUNG = "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.";
+// ============================================================
+//  BUGS-947 · L02 · S007-2 — LA PHRASE QUI PREVIENT QUE LES AUTRES
+//  APPAREILS SONT PEUT-ETRE RESTES OUVERTS.
+//
+//  Elle est NEUVE, et c est le seul texte neuf de ce lot. AuthGate.jsx
+//  l affiche quand `signOut({ scope: "global" })` a ete rejete apres un
+//  changement de mot de passe : la sortie n a alors ferme que CET appareil,
+//  et l ecran disait quand meme « Passwort gesetzt » tout court.
+//
+//  Ses cinq traductions sont posees ICI parce que `src/i18n.auto.js` est
+//  hors du perimetre du lot L02 (consignes §3) et que seul ce lot touche a
+//  `src/i18n.js` (§5). Elles sont donc VRAIES a l ecran dans les six
+//  langues des maintenant — `nachtraege()` tourne apres
+//  `Object.assign(I18N[lang], I18N_AUTO[lang])`.
+//
+//  CE QUI RESTE A ROUTER, ET QUI EST DANS LE RAPPORT : le banc
+//  `src/__tests__/i18n.coverage.test.js` ne lit pas `I18N`, il lit le
+//  tableau `auto` de `src/i18n.auto.js`, clef par clef. Tant que la meme
+//  clef n y figure pas, ses cinq mesures de langue rougissent. Le plafond
+//  de dette de l ecran d accueil (`GATE_SCHULD_KEYS`) vaut zero et NE DOIT
+//  PAS remonter : la dette se paie dans le dictionnaire, pas dans le garde.
+// ============================================================
+Object.assign(I18N.fr,{[S007_2_WARNUNG]:"Mot de passe enregistré. La déconnexion sur les autres appareils n’a pas pu être confirmée : une session ouverte avec l’ancien mot de passe peut y subsister."});
+Object.assign(I18N.en,{[S007_2_WARNUNG]:"Password set. Signing out on other devices could not be confirmed: a session opened with the old password may still be open there."});
+Object.assign(I18N.tr,{[S007_2_WARNUNG]:"Şifre kaydedildi. Diğer cihazlarda oturum kapatma doğrulanamadı: eski şifreyle açılmış bir oturum orada hâlâ açık olabilir."});
+Object.assign(I18N.pl,{[S007_2_WARNUNG]:"Hasło zostało ustawione. Nie udało się potwierdzić wylogowania na innych urządzeniach: sesja otwarta starym hasłem może tam nadal działać."});
+Object.assign(I18N.ro,{[S007_2_WARNUNG]:"Parola a fost setată. Deconectarea pe alte dispozitive nu a putut fi confirmată: o sesiune deschisă cu parola veche poate fi încă activă acolo."});
 Object.assign(I18N.fr,{"KW":"Sem."});
 Object.assign(I18N.en,{"KW":"Week"});
 Object.assign(I18N.tr,{"KW":"Hafta"});
@@ -2815,7 +2843,15 @@ export function uebersetzungenLaden(lang){
   if (!autoLaufend) {
     autoLaufend = import("./i18n.auto.js")
       .then((m) => uebersetzungenEinmischen(m && m.default))
-      .catch(() => false);
+      // BUGS-947 · S010-5 — UN ECHEC NE SE REDEMANDAIT JAMAIS. Le `.catch`
+      // transformait `autoLaufend` en une promesse qui tient `false` POUR
+      // TOUJOURS : la garde `if (!autoLaufend)` voyait une promesse, donc le
+      // morceau ne repartait plus. Un reseau coupe une seconde au demarrage —
+      // le cas normal sur un chantier — laissait l ecran en allemand jusqu au
+      // prochain rechargement complet de la page, pour un Polonais comme pour
+      // un Roumain. Le verrou revient donc a `null` : le prochain appel
+      // (`setActiveLang`, ou simplement le retour du reseau) redemande.
+      .catch(() => { autoLaufend = null; return false; });
   }
   return autoLaufend;
 }
@@ -2828,12 +2864,19 @@ export function uebersetzungenLaden(lang){
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 
-function ttFor(lang,str){if(!str||!lang||lang==="de")return str;
-  const d=I18N[lang];return (d&&d[String(str)]!=null)?d[String(str)]:str;}
-function tt(str){
-  if(str==null)return str;
-  if(LANG==="de")return str;
-  const d=I18N[LANG];if(!d)return str;
+// BUGS-947 · S010-6 — LE PLI VIVAIT DANS UNE SEULE DES DEUX PORTES.
+// `tt` (la langue active) savait couper une chaine composee ; `ttFor` (une
+// langue NOMMEE) ne cherchait que la clef exacte. Or `ttFor` est ce que le
+// code de production appelle quand il ecrit pour QUELQU UN D AUTRE que le
+// lecteur courant — planNachricht, le Leistungsnachweis (ln), l assistent,
+// qui ecrivent dans la langue du salarie. « Unbekannte Rolle: controlling »
+// sortait donc en allemand sur un document polonais alors que
+// « Unbekannte Rolle » est au dictionnaire : exactement le defaut que le pli
+// du 03.09 a repare, et seulement du cote de `tt`. Le corps est desormais
+// UNIQUE et les deux portes l appellent — « un garde arme sur UNE porte
+// n est pas arme sur LES portes » (n°340). Rien du pli n a ete reecrit :
+// ses lignes sont deplacees mot pour mot.
+function ausWoerterbuch(d,str){
   const s0=String(str);
   if(d[s0]!=null)return d[s0];
   const m=s0.match(/^(.*?)(\s*[(（].+[)）])$/);           // "TITEL (3)" → "TITEL" übersetzen, Zusatz behalten
@@ -2848,6 +2891,14 @@ function tt(str){
     if(i>0){const a=s0.slice(0,i),b=s0.slice(i+sep.length);
       if(d[a]!=null)return d[a]+sep+(d[b]!=null?d[b]:b);}}
   return s0;}
+
+function ttFor(lang,str){if(!str||!lang||lang==="de")return str;
+  const d=I18N[lang];if(!d)return str;return ausWoerterbuch(d,str);}
+function tt(str){
+  if(str==null)return str;
+  if(LANG==="de")return str;
+  const d=I18N[LANG];if(!d)return str;
+  return ausWoerterbuch(d,str);}
 
 export { LANG, LANGS, tt, ttFor, activeLocale };
 // ------------------------------------------------------------

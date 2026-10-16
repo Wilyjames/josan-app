@@ -840,7 +840,14 @@ export default function AuthGate() {
     // fonction ne peut pas repartir, et le doigt ne peut pas la rappeler.
     if (busy) return;
     if (!email.trim()) { setErr(tt("Bitte zuerst deine E-Mail eingeben.")); return; }
-    setErr(""); setBusy(true);
+    // BUGS-947 · S007-1 — LA PHRASE DE SUCCES SURVIVAIT A L ECHEC SUIVANT.
+    // `setErr("")` nettoyait l erreur, jamais `info`. Apres un premier envoi
+    // reussi (`setInfo(...)` plus bas), un second clic tombe sur le
+    // rate-limit d auth : l ecran montrait alors les DEUX phrases cote a cote
+    // — « une E-Mail a ete envoyee » et « trop de tentatives ». La personne
+    // qui attend son lien lit la premiere et ne sait plus laquelle est vraie.
+    // Les deux lignes se vident donc ENSEMBLE, avant la requete.
+    setErr(""); setInfo(""); setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
     if (error) setErr(anmeldeFehlerText(error));
@@ -893,7 +900,21 @@ export default function AuthGate() {
     // dans l'application au lieu du formulaire.
     if (sortFehler) { sitzungOertlichSchliessen(); setSession(null); }
     setBusy(false);
-    setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
+    // BUGS-947 · S007-2 — LA PHRASE DE SUCCES MENTAIT QUAND LA PORTE GLOBALE
+    // AVAIT ECHOUE. La sortie est GLOBALE a dessein (decision de Wilfrid du
+    // 24.09, ecrite plus haut) : qui reinitialise son mot de passe l a perdu,
+    // ou craint qu un autre le connaisse, donc TOUTE session ouverte avec
+    // l ancien mot de passe doit tomber avec lui. Quand `signOut({ scope:
+    // "global" })` est rejete — verrou de navigateur tenu par un autre
+    // onglet, reseau coupe, serveur muet — seules les lignes ci-dessus
+    // tombent, et elles ne ferment QUE CET APPAREIL. Les sessions des autres
+    // appareils restent ouvertes avec l ancien mot de passe, et l ecran
+    // disait quand meme « Passwort gesetzt » tout court : la personne repart
+    // en croyant avoir referme toutes les portes. Elle est desormais
+    // prevenue, et ce qui lui reste a faire est nomme.
+    setInfo(sortFehler
+      ? tt("Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.")
+      : tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };
 
   // ============================================================
