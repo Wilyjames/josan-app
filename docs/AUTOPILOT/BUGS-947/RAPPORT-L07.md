@@ -1208,3 +1208,57 @@ if (p.status === "geklaert") return p;            // apres le if (!p)
 
 C est a la coordination de router, et la decision lui appartient. **Mesure et
 correctif sont ici pour qu elle decide sur des faits.**
+
+## LE RAYON, TROISIEME ET DERNIERE MESURE — 160 FICHIERS, ET LES DEUX CRITERES SONT COMPLEMENTAIRES
+
+Ce rapport a annonce **68**, puis **128**. La vraie reponse est **160**, et c est
+le lot L09 qui a donne l instrument manquant apres avoir trouve que son propre
+recompte lui donnait tort **dans les deux sens** :
+
+> **Un lot qui croit connaitre son rayon le sous-estime probablement, et le
+> sur-estime au mauvais endroit.**
+
+Son outil ne part pas des symboles qu on a touches mais des **imports** :
+
+```
+grep -rln "modules/<le-mien>/" --include="*.test.js" --include="*.test.jsx" src/ \
+  | grep -v "^src/modules/<le-mien>/"
+```
+
+**Passe sur mes trois modules, il me donne tort dans les deux sens aussi :**
+
+| Critere | Fichiers |
+|---|---|
+| par SYMBOLES — celui que j avais employe | 128 |
+| par IMPORTS — celui de L09 | 134 |
+| recouvrement | 102 |
+| imports seuls — **ce que j avais manque** | **32** |
+| symboles seuls — ce que j avais joue en trop | 26 |
+| **UNION : le rayon reel** | **160** |
+
+Sur les 32 manques, **16 sont mes propres bancs `bugs947/l07/`** (deja verts,
+215 clauses) ; restaient donc **16 fichiers de maison jamais joues**. Joues,
+`TZ=Europe/Berlin` :
+
+```
+16 fichiers · 226 clauses vertes · 0 rouge
+```
+
+Parmi eux `audit.storno-kaskade`, `audit.storno-kraftstoff`,
+`szenario.31-storno-ueberall`, `n482-fuenf-kopien-eines-arrondis`,
+`optimierung.scores` et cinq bancs de `src/lib/` — c est-a-dire exactement le
+genre de banc transversal qu une liste de symboles ne voit pas, parce qu il
+n ecrit pas le nom de mon depot : il IMPORTE mon module et l exerce.
+
+**LES DEUX CRITERES NE SE REMPLACENT PAS, ILS S ADDITIONNENT.** L import attrape
+le banc qui EXERCE mon code sans le nommer. Le symbole attrape le banc qui ANCRE
+mon texte source sans l importer — et dans cette maison, ou les defauts d ecran
+se mesurent par assertion sur le texte, ces 26-la ne sont pas du gaspillage :
+ce sont precisement les bancs qu une rupture de forme fait rougir, comme mes
+deux temoins retournes l ont prouve. **Un rayon derive des seuls imports aurait
+manque `v10.be-semoire` et `lauf500.familie06`.**
+
+**Le rayon de L07 est donc clos a 160 fichiers, tous joues, zero rouge
+imputable** — un seul rouge rencontre en chemin, `agenten-bauB` C6, mesure
+rouge sur la base et deja vert dans l arbre fondu, qui lit le fichier exclusif
+du lot L01 sur un sujet du lot L06.
