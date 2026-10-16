@@ -11,7 +11,7 @@ Branche `bugs947/l15-gardes-droits`, base `origin/bugs947/base` (= `76b259d1c`).
 | REJETE | 0 |
 | NON FAIT | 3 (JOSAN-V2-012 en partie, R3-54, R2-60 hors quart) |
 | En plus du lot | 8 (JOSAN-V2-004, T2 lecture app_state, escalades admin-accounts, le trou de la garde de memoire du Gate Sweep, et les quatre de la derniere porte : fenetre de 40 lignes, carte qui jugeait au nom, citation par numero de ligne, fenetres qui comptaient les commentaires) |
-| Migrations ecrites, NON APPLIQUEES | 2 (`20261016090000`, 755 lignes ; `20261016091000`, 168 lignes) |
+| Migrations ecrites | 2 (`20261016090000`, 755 lignes ; `20261016091000`, 168 lignes). **Je n en ai applique aucune** ; elles ont ete posees le 16.10 par une autre fenetre — voir le chapitre suivant, qui dit par qui, dans quel etat, et ce que j ai verifie moi-meme. |
 | Bancs neufs | 6 fichiers dans `src/__tests__/bugs947/l15/` |
 | Mes bancs | verts, sur ma branche ET sur l arbre des seize lots (`gate-sweep.test.js` 30/30 des deux cotes) |
 | Lint de mes fichiers | 0 probleme |
@@ -19,6 +19,59 @@ Branche `bugs947/l15-gardes-droits`, base `origin/bugs947/base` (= `76b259d1c`).
 | Seuils ou plafonds deplaces | **AUCUN**, nulle part. Un seul aurait du bouger : il est nomme plus bas et laisse intact. |
 
 ## CE QUE WILFRID DOIT JOUER LUI-MEME
+
+> ### 16.10, EN FIN DE JOURNEE — CE CHAPITRE EST DEPASSE PAR LES FAITS, ET C EST UNE BONNE NOUVELLE
+>
+> **Les deux migrations sont posees.** L information vient de la coordination,
+> qui relaie la fenetre qui les a jouees : « Les trois migrations SONT
+> appliquees ET inscrites (`supabase_migrations.schema_migrations`) sur
+> STAGING ET PROD — par moi, ce matin, une a une, staging d abord, chacune
+> relue apres pose. T1 (`090000`) posee et **ARMEE** ; T2 (`091000`) posee et
+> **DESARMEE A DESSEIN** (`update app_state_matrix_schalter set scharf =
+> false`), l armement se fera clef par clef. » La troisieme, `20261016150000`,
+> n est pas de mon lot et n est pas dans mon arbre.
+>
+> **Ce n est pas ma mesure, et je ne la maquille pas en mesure.** Ma borne de
+> consigne n a pas bouge : je n ai interroge aucune base, donc je rapporte
+> cela comme une DECLARATION, avec son auteur. Celui qui tient les
+> identifiants peut la contre-mesurer en une requete : les quatre sont plus
+> bas, au chapitre « SONT-ELLES APPLIQUEES ? », avec le tableau de decision
+> des cinq reponses possibles. Elles gardent tout leur sens : un rapport qui
+> dit quoi demander sert encore quand quelqu un a deja repondu — il dit si la
+> reponse est complete.
+>
+> **CE QUE J AI VERIFIE MOI-MEME, DANS LA SOURCE, ET QUI FERME LE POINT
+> SILENCIEUX.** J avais nomme un seul risque dont la panne ne leve rien et ne
+> vide aucun ecran a l oeil : T2 desarmee pendant que le client croit les
+> clefs gardees. Mesure faite dans **mon propre fichier**
+> `20261016091000_bugs947_t2_app_state_lesen_sensible_schluessel.sql` :
+>
+> - `scharf` ne commande QU UNE chose : `app_state_lese_urteil`, a sa l.109,
+>   `when not m.scharf then null`.
+> - et dans `app_state_lesbar`, les branches sont, DANS CET ORDRE :
+>   `state:lohnsaetze`, **`state:lohnkosten`**, `app_state_ist_lohn`,
+>   `app_state_ist_personal`, **puis** `app_state_lese_urteil(p_key) is not
+>   null`, puis `else true`.
+>
+> Donc T2 desarmee rend `null` a la **cinquieme** branche, qui echoue sur son
+> `is not null` et tombe dans `else true` : **l etage est totalement inerte,
+> et il ne peut pas toucher la branche `lohnkosten`, qui est la deuxieme.**
+> Mes deux inquietudes ne peuvent pas se croiser — la matrice de lecture est
+> sans effet, et la lecture legitime des couts est vivante. C est la mesure
+> que je n avais pas faite, et la coordination l a faite de son cote sur
+> `0b584f34e` : deux lectures, meme conclusion.
+>
+> **Ce qui reste, et il est mince** : que la definition VIVANTE dans chaque
+> base egale celle du fichier. La source ne peut pas le dire ; seul le « chacune
+> relue apres pose » de la fenetre le dit. La requete qui le trancherait est
+> la troisieme du chapitre « SONT-ELLES APPLIQUEES ? ».
+>
+> **Les etapes ci-dessous restent ecrites telles quelles**, pour deux raisons :
+> elles disent dans quel ORDRE on pose ces deux migrations si l on doit le
+> refaire (un autre monde, un rejeu, un retour en arriere), et l etape 4 — le
+> desarmement sans revert — est la manoeuvre de secours si une ecriture
+> legitime se ferme. Ne pas re-jouer les etapes 2 et 5 sur un monde ou elles
+> sont deja posees.
 
 Je n ai applique aucune migration, lance aucun `npm run test:db`, aucun
 `scripts/db-apply`, et touche aucune base. Les deux migrations sont ecrites et
