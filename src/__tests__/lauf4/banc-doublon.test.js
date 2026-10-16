@@ -91,10 +91,38 @@ describe("LAUF 4 · constat ① · deux saisies du même Bürotag font deux jour
     lignes = (await bueroRepository.alle()).filter((e) => e.maId === ma.id && e.datum === TAG && !e.geloescht);
   }, 300000);
 
-  it("① le registre du Gate Sweep déclare cette porte verte sur les deux contrôles", () => {
+  it("① le registre du Gate Sweep NE DÉCLARE PLUS cette porte verte : il dit ce que ② et ③ mesurent", () => {
+    // ============================================================
+    //  16.10.2026 · BUGS-947 · L15 — CETTE CLAUSE EXIGEAIT « gruen », ET
+    //  C'ÉTAIT LE NŒUD DU CONSTAT : le registre déclarait verte une porte que
+    //  les clauses ② et ③ mesurent fausse, et le constat valait exactement par
+    //  cet écart. L'écart est fermé — non pas du côté de la porte (elle pose
+    //  toujours deux lignes, et ③ le mesure encore), mais du côté de
+    //  l'instrument : une garde d'EXISTENCE (`if (!dok) …`) ne compte plus
+    //  comme garde de second clic, et une identité frappée à l'écriture ne
+    //  compte plus comme idempotence.
+    //
+    //  LA CLAUSE GARDE SA PLACE, retournée : elle veillait à ce que l'écart
+    //  soit nommé, elle veille maintenant à ce qu'il ne se rouvre pas. Un
+    //  rouge porte toujours son motif, sans quoi l'écran n'aurait rien à
+    //  montrer et « rouge » vaudrait « inconnu ».
+    // ============================================================
     const k = torZeile("bueroRepository.eintragen").kontrollen;
-    expect(k["DOUBLE CLICK"].stand).toBe("gruen");
-    expect(k.IDEMPOTENCE.stand).toBe("gruen");
+    expect(k.IDEMPOTENCE.stand, "le registre redéclare vert ce que ② et ③ mesurent faux").toBe("rot");
+    expect(k.IDEMPOTENCE.grund, "un rouge sans motif ne dit rien").toBeTruthy();
+    // ET LE VERT QUI RESTE EST NOMMÉ, parce qu'il est FAUX et qu'on sait le
+    // dire : DOUBLE CLICK cite `if (sperre) throw new Error(sperre)`
+    // (buero.js:222), c'est-à-dire le verrou de la FREIGABE de la paie — qui
+    // rend la même chose au premier et au second clic. La vraie garde de cette
+    // porte vit trente lignes plus bas (`if (gleicherRuf) return gleicherRuf`,
+    // :251, posée le 14.10) et ne protège QUE l'appelant qui frappe sa clef ;
+    // ② et ③ appellent sans clef, et mesurent les deux lignes. Trois règles de
+    // lecture ont été essayées pour écarter ce vert : chacune faisait perdre
+    // des gardes bien réelles ailleurs (mesure en tête de ⑦ dans
+    // gate-sweep.mjs, et RAPPORT-L15). Le vert reste donc, NOMMÉ ici : une
+    // clause qui le passe sous silence le rendrait invisible.
+    expect(k["DOUBLE CLICK"].stand, "le vert faux a bougé : relire la mesure en tête de ⑦").toBe("gruen");
+    expect(k["DOUBLE CLICK"].zeile, "le vert faux ne cite plus le verrou de la Freigabe").toBe(222);
   });
 
   it("② MESURE : deux appels en vol posent DEUX lignes, chacune son id", () => {

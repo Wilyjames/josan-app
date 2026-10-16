@@ -1106,7 +1106,19 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       }), fph === "E" ? 10 - tiefe(t) : rang + (k === "RÜCKWEG" ? 50 : 0));
     }
     // ⑥ CLOSED MONTH gruen : après la clôture de novembre
-    if (K["CLOSED MONTH"].stand === "gruen") {
+    // 16.10.2026 · BUGS-947 · L15 — MEME TROU QUE DOUBLE CLICK ET IDEMPOTENCE,
+    // par le meme bout : `monatSoeur` fait devenir vertes deux portes
+    // (`durchfuehrungRepository.setzen`, `kontrolleRepository.setzen`) dont la
+    // fiche de faits ne porte aucun bloc `monat` — elle n'en avait pas besoin
+    // tant que l'instrument ne voyait pas leur verrou. Le generateur lisait
+    // alors `f.monat.eingabe` et TOMBAIT. On ne fabrique pas l'essai qu'on n'a
+    // pas : la porte est NOMMEE dans `kontrollFaktenFehlen`, et son banc tient
+    // la liste. Ce que la maison doit faire : ecrire le bloc `monat` de ces
+    // deux fiches (l'essai, le refus attendu, son motif) et les retirer de la
+    // liste connue du banc — jamais lever le plancher pour s'en passer.
+    if (K["CLOSED MONTH"].stand === "gruen" && !f.monat) {
+      bericht.kontrollFaktenFehlen.push(`${t.porte}#CLOSED MONTH (fiche sans bloc monat)`);
+    } else if (K["CLOSED MONTH"].stand === "gruen") {
       const ctag = max(eigenTag, TAGE.monatZu);
       ablage(ctag, "C", geste({
         tag: ctag, profil: a, k: ak, familie: "monat-zu", t, tor: t.porte, eingabe: f.monat.eingabe,

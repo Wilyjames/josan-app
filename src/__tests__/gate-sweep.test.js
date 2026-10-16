@@ -100,8 +100,11 @@ const SUMME = zaehle(TORE);
 const ALT = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
 const GLEICHE_REGEL = !!ALT && ALT.kriterien === KRITERIEN;
 
-/** Les contrôles qui étaient VERTS et ne le sont plus. */
-function rueckschritte(alt, neu) {
+/** Les contrôles qui étaient VERTS et ne le sont plus — une ligne par
+ *  cellule, avec l'état qu'elle a PRIS : un `rot` dit que l'instrument juge
+ *  encore et refuse, un `ohne` dit qu'il a cessé de juger. Les deux sont des
+ *  pertes ; elles ne se lisent pas de la même façon. */
+function verlusteVon(alt, neu) {
   if (!alt || !Array.isArray(alt.tore)) return [];
   const jetzt = new Map(neu.map((t) => [t.porte, t]));
   const raus = [];
@@ -111,13 +114,78 @@ function rueckschritte(alt, neu) {
     for (const k of KONTROLLEN) {
       const avant = ((a.kontrollen || {})[k] || {}).stand;
       const apres = ((n.kontrollen || {})[k] || {}).stand;
-      if (avant === "gruen" && apres !== "gruen") raus.push(`${a.porte} · ${k} : ${avant} → ${apres || "absent"}`);
+      if (avant !== "gruen" || apres === "gruen") continue;
+      raus.push({
+        porte: a.porte, kontrolle: k, vorher: avant, nachher: apres || "absent",
+        text: `${a.porte} · ${k} : ${avant} → ${apres || "absent"}`,
+      });
     }
   }
   return raus;
 }
 
-const RUECK = GLEICHE_REGEL ? rueckschritte(ALT, TORE) : [];
+/** LES PERTES, TOUJOURS MESURÉES — même quand la règle a changé. La garde ②
+ *  ne PARLE que sous la même règle, et c'est juste ; mais la mesure, elle, se
+ *  fait dans tous les cas, parce que la garde ② bis en a besoin. */
+const VERLUSTE = verlusteVon(ALT, TORE);
+
+const RUECK = GLEICHE_REGEL ? VERLUSTE.map((v) => v.text) : [];
+
+// ============================================================
+//  16.10.2026 · BUGS-947 (L15) — LE TROU DE LA GARDE DE MÉMOIRE.
+//
+//  Quand l'empreinte des critères change, la garde ② SE TAIT : elle refuse de
+//  comparer deux mesures faites avec deux mètres différents. C'est juste, et
+//  c'est aussi une porte ouverte : sous couvert d'un changement de règle,
+//  TOUTE perte de vert passe, y compris celle qu'aucun changement de règle
+//  n'explique.
+//
+//  CE N'EST PAS UNE CRAINTE, C'EST ARRIVÉ. Mesure rapportée par la
+//  coordination cette nuit : quatre portes du module `ln` passent de « gruen »
+//  à « ohne » sur CLOSED MONTH. Les lignes de preuve que le registre citait
+//  existent encore à l'identique, et l'une des portes a gagné deux verrous de
+//  plus — la protection n'a pas bougé, elle est plus forte. Ce qui a bougé,
+//  c'est le CODE : le calcul du mois est parti dans une fonction d'appui. La
+//  règle de CLOSED MONTH, elle, n'avait pas changé d'un mot. Une garde qui se
+//  tait sur tout dès qu'un SEUL contrôle change de règle laisserait passer
+//  cela sans un bruit, et le registre dirait « ohne », qui se lit « rien à
+//  surveiller ici ».
+//
+//  LA RÈGLE NEUVE : un changement de règle ne peut faire perdre des verts QUE
+//  sur les contrôles dont la règle a changé, et ces contrôles sont NOMMÉS
+//  ici, chacun avec le mot que le moteur a inscrit dans son empreinte. La
+//  déclaration ne se croit pas : son mot doit être DANS l'empreinte (sans
+//  quoi n'importe qui s'autoriserait n'importe quelle perte en écrivant une
+//  ligne de banc), et elle n'autorise rien du tout quand l'empreinte n'a pas
+//  bougé — là, c'est ② qui parle, et elle n'accepte aucune perte. Une
+//  déclaration oubliée ne protège donc jamais rien.
+//
+//  MESURÉ SUR CE LOT, contre le registre de `76b259d1c` : 87 verts perdus,
+//  50 devenus `rot` et 37 devenus `ohne`, et TOUS sur ces deux contrôles —
+//  DOUBLE CLICK 41, IDEMPOTENCE 46. Aucun autre contrôle n'a perdu une seule
+//  cellule. Les 87 étaient des verts FAUX : ils se tenaient sur une forme
+//  présente, jamais sur un comportement.
+// ============================================================
+const REGEL_GEAENDERT = {
+  "DOUBLE CLICK": {
+    wort: "zweiterKlickZustand",
+    motif: "une garde d'EXISTENCE (if (!alt) throw) ne compte plus comme garde de second clic : "
+      + "la condition doit interroger ce que le premier clic a CHANGE",
+  },
+  "IDEMPOTENCE": {
+    wort: "kennungStabil",
+    motif: "l'idempotence ne se lit plus dans la PRESENCE du mot id: mais dans une ADRESSE stable : "
+      + "une identite fabriquee a l'ecriture sur une porte qui empile ne reprend rien",
+  },
+};
+
+/** Les pertes qu'AUCUNE règle déclarée n'explique. Sous une règle inchangée,
+ *  la déclaration ne vaut rien : ② refuse déjà toute perte, et une
+ *  déclaration laissée là ne doit pas devenir un passe-droit permanent. */
+function unerklaerteVerluste(verluste, erklaert, gleicheRegel) {
+  if (gleicheRegel) return verluste;
+  return verluste.filter((v) => !erklaert[v.kontrolle]);
+}
 
 // Wortlaut 541 : les preuves du LAUF 4, et les colonnes banc et écran qu'elles portent.
 const BEWEISE = beweiseLaden();
@@ -261,15 +329,70 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
     expect(RUECK, `régressions : ${RUECK.slice(0, 12).join(" | ")}`).toEqual([]);
   });
 
+  it("GARDE — un changement de règle ne perd des verts QUE sur les contrôles dont la règle a changé", () => {
+    // La déclaration ne s'auto-autorise pas : chaque contrôle nommé existe, et
+    // le mot de son changement est DANS l'empreinte du moteur. Sans ce lien,
+    // une ligne de banc suffirait a excuser n'importe quelle perte.
+    for (const [k, d] of Object.entries(REGEL_GEAENDERT)) {
+      expect(KONTROLLEN, `${k} n'est pas un contrôle de la maison`).toContain(k);
+      expect(d.motif && d.motif.length, `${k} est déclaré changé sans motif`).toBeGreaterThan(30);
+      expect(KRITERIEN.includes(JSON.stringify(d.wort)),
+        `${k} se dit changé par « ${d.wort} », mot absent de l'empreinte du moteur`).toBe(true);
+    }
+    const unerklaert = unerklaerteVerluste(VERLUSTE, REGEL_GEAENDERT, GLEICHE_REGEL);
+    expect(unerklaert.map((v) => v.text),
+      "des verts perdus sur un contrôle dont la règle n'a PAS changé : "
+      + "le code a bougé, ou l'instrument a cessé de regarder — "
+      + unerklaert.slice(0, 12).map((v) => v.text).join(" | ")).toEqual([]);
+  });
+
+  it("GARDE — le détecteur voit une surveillance qui TOMBE, sur un témoin écrit ici", () => {
+    // 16.10.2026 — la clause au-dessus est muette le jour où rien ne se perd,
+    // et une clause muette ne prouve rien. On lui donne donc une MÉMOIRE
+    // FABRIQUÉE : une porte bien vivante, dont le registre d'hier disait que
+    // son CLOSED MONTH était vert. C'est exactement la forme du cas `ln`.
+    const echt = TORE.find((t) => t.schreibend && t.kontrollen["CLOSED MONTH"].stand === "ohne");
+    expect(echt, "aucune porte d'écriture sans objet sur CLOSED MONTH : le témoin n'est plus écrivable").toBeTruthy();
+    const gedaechtnis = {
+      kriterien: "la-regle-d-hier",
+      tore: [{ porte: echt.porte, kontrollen: { "CLOSED MONTH": { stand: "gruen", zeile: 1, beleg: "témoin" } } }],
+    };
+    const v = verlusteVon(gedaechtnis, TORE);
+    expect(v.map((x) => `${x.porte} · ${x.kontrolle}`)).toEqual([`${echt.porte} · CLOSED MONTH`]);
+    expect(v[0].nachher, "la perte ne dit pas que l'instrument a CESSÉ de juger").toBe("ohne");
+    // Règle changée ailleurs : la perte reste accusée, parce que CLOSED MONTH
+    // n'est pas du voyage. C'est le cas `ln`, et il doit rougir.
+    expect(unerklaerteVerluste(v, REGEL_GEAENDERT, false)).toHaveLength(1);
+    // Règle changée SUR CE CONTRÔLE : la perte est portée, et elle passe.
+    expect(unerklaerteVerluste(v, { "CLOSED MONTH": { wort: "monatSoeur", motif: "x" } }, false)).toEqual([]);
+    // Et sous une règle INCHANGÉE, aucune déclaration n'excuse quoi que ce
+    // soit : une déclaration oubliée ne devient pas un passe-droit.
+    expect(unerklaerteVerluste(v, { "CLOSED MONTH": { wort: "monatSoeur", motif: "x" } }, true)).toHaveLength(1);
+  });
+
   it("le registre est écrit dans src/diagnose/gate-sweep.json, pour l'écran du Master", () => {
     // Une régression ne se réécrit JAMAIS : le fichier est la mémoire, et
     // une mémoire qui s'aligne sur la faute ne garde plus rien.
     expect(RUECK).toEqual([]);
+    // …et sous une règle neuve, on n'écrit pas davantage une perte que
+    // personne n'a portée : sinon la mémoire avalerait la chute.
+    expect(unerklaerteVerluste(VERLUSTE, REGEL_GEAENDERT, GLEICHE_REGEL).map((v) => v.text)).toEqual([]);
     const neu = {
       erzeugtAm: new Date().toISOString(),
       quelle: "src/__tests__/gate-sweep.test.js",
       cahier: "docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md §16, bloc BF",
       kriterien: KRITERIEN,
+      // 16.10.2026 (L15) — QUELS CONTROLES ONT CHANGE DE REGLE, et ce qui a
+      // ete perdu en les changeant. Une empreinte dit QUE la regle a bouge ;
+      // elle ne dit pas OU, et un lecteur du diff ne peut donc pas savoir si
+      // un « ohne » neuf est un sujet devenu hors sujet ou une surveillance
+      // qui est tombee. Ces deux champs le disent.
+      regelGeaendert: Object.fromEntries(
+        Object.entries(REGEL_GEAENDERT).map(([k, d]) => [k, { wort: d.wort, motif: d.motif }])),
+      verlusteDieserMessung: VERLUSTE.map((v) => ({
+        porte: v.porte, kontrolle: v.kontrolle, nachher: v.nachher,
+        wort: (REGEL_GEAENDERT[v.kontrolle] || {}).wort || "",
+      })),
       gruende: GRUENDE,
       kontrollen: KONTROLLEN,
       summe: SUMME,

@@ -66,10 +66,21 @@ const lignes = async () => ((await sGet(BUERO_KEY, [])) || []).filter((e) => !e.
 describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fait huit heures`, () => {
   beforeEach(() => monde());
 
-  it("① LE REGISTRE déclare cette porte VERTE sur DOUBLE CLICK et sur IDEMPOTENCE", () => {
+  it("① LE REGISTRE NE DÉCLARE PLUS cette porte verte : il dit enfin ce que les clauses ci-dessous mesurent", () => {
+    // 16.10.2026 · BUGS-947 · L15 — cette clause exigeait « gruen » sur les
+    // deux contrôles, et c'était le constat lui-même : le registre déclarait
+    // verte une porte dont ② et ③ mesurent qu'une matinée saisie deux fois
+    // fait huit heures. L'écart s'est fermé du côté de l'INSTRUMENT, pas de la
+    // porte : une garde d'existence n'est plus une garde de second clic, une
+    // identité frappée à l'écriture n'est plus une idempotence. La porte, elle,
+    // double toujours — ce que les clauses suivantes mesurent, inchangées.
     const r = registreDitVert(PORTE);
+    expect(r.idempotence, "IDEMPOTENCE au registre").toBe("rot");
+    // DOUBLE CLICK reste vert, et ce vert est FAUX : il cite le verrou de la
+    // Freigabe de la paie (buero.js:222), qui rend la même chose aux deux
+    // clics. On le NOMME au lieu de le taire — les trois règles essayées pour
+    // l'écarter faisaient perdre des gardes réelles ailleurs (RAPPORT-L15).
     expect(r.doubleClick, "DOUBLE CLICK au registre").toBe("gruen");
-    expect(r.idempotence, "IDEMPOTENCE au registre").toBe("gruen");
   });
 
   it("② L'ID RENDU NE GARDE TOUJOURS RIEN — et c'est voulu : la clef est celle de l'ENVOI", async () => {

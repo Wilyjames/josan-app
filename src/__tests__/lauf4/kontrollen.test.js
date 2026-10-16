@@ -53,8 +53,20 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // de droits d'autres lots ne dise plus « porte absente de FAKTEN ». Ce
     // générateur n'en engendre aucun geste (fehlendeFakten suffit déjà à garantir
     // qu'aucune porte SCHREIBEND ne manque).
+    // 16.10.2026 · BUGS-947 · L15 — UNE PORTE QUE LE GENERATEUR NE PEUT PAS
+    // ENGENDRER N'A PAS DE FICHE, ET C'EST JUSTE. `materialRepository.
+    // uebersicht` est une facade declaree `nurLesen` dont le corps delegue a
+    // une methode qui ECRIT : elle est donc une porte d'ecriture (JOSAN-V2-015)
+    // et elle n'a AUCUNE garde. Une fiche de faits part du DROIT qu'on va
+    // essayer de retirer ; sans garde il n'y a aucun droit a essayer, et une
+    // fiche ecrite quand meme inventerait l'essai. Ces portes sont NOMMEES par
+    // le generateur (`bericht.schreibtOhneGarde`) et la clause ② bis tient la
+    // liste — ici on ne leur demande donc pas de fiche. Sans cette exemption,
+    // ① exigeait `p in FAKTEN` la ou ② bis exige l'inverse : deux clauses du
+    // meme banc se contredisaient.
+    const ohneGarde = new Set(ERZ.bericht.schreibtOhneGarde);
     const schreibPortes = new Set(SCHREIB.map((t) => t.porte));
-    for (const p of schreibPortes) expect(p in FAKTEN, p).toBe(true);
+    for (const p of schreibPortes) if (!ohneGarde.has(p)) expect(p in FAKTEN, p).toBe(true);
     const soll = Object.keys(ERZ.tage).map((t) => `${t}.${QUELLE}.json`).sort();
     expect(DATEIEN).toEqual(soll);
     for (const [tag, gesten] of Object.entries(ERZ.tage))
@@ -109,6 +121,22 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     "faelleRepository.antworten#IDEMPOTENCE (fiche sans bloc idempotenz)",
     "materialRepository.vorschlagEntscheiden#IDEMPOTENCE (fiche sans bloc idempotenz)",
     "todoRepository.aufgabeErinnerungenSenden#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    // 16.10.2026 (L15, `monatSoeur`) — LE VERROU DU MOIS SE LIT MAINTENANT
+    // AUSSI DANS UNE FONCTION D'APPUI que la porte appelle. Ces deux portes
+    // atteignent `abschlussRepository.istGeschlossen` par `korrekturKontext`
+    // (durchfuehrung/repository.js:157) : leur CLOSED MONTH devient vert, et
+    // leur fiche de faits n'a jamais eu de bloc `monat` — elle n'en avait pas
+    // besoin tant que l'instrument ne voyait pas leur verrou.
+    //
+    // CE N'EST PAS UN SEUIL QUI MONTE, C'EST UN TROU QUI SE NOMME : le
+    // generateur ne fabrique pas l'essai qu'il n'a pas, il le DIT. Ce que la
+    // maison doit faire, dans cet ordre : ecrire le bloc `monat` de ces deux
+    // fiches (l'essai, le refus attendu, son motif, sa ligne de source), puis
+    // rejouer la chaine du Drehbuch, puis retirer ces deux lignes d'ici. La
+    // liste a ete mesuree, elle n'est pas un plancher : la clause ci-dessous
+    // refuse toute entree qui ne serait pas ecrite ici.
+    "durchfuehrungRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
+    "kontrolleRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
   ];
 
   it("② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas", () => {

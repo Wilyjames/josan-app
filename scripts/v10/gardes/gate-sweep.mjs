@@ -1065,7 +1065,12 @@ export function kontrollenVon(tor) {
 
   // ④ CLOSED MONTH — le verrou du mois de paie clos, là où un mois clos
   //    gèle vraiment quelque chose (une date, un mois, un montant).
-  const monatWo = suche(korpus, IDIOM.monat);
+  // Le verrou, LA OU IL EST : dans le corps de la porte, ou dans une fonction
+  // d'appui qu'elle appelle et dont le corps le consulte (carte dressee sur
+  // les definitions, `monatsPrueferVon` — voir son en-tete : factoriser le
+  // calcul du mois faisait disparaitre quatre portes de la surveillance).
+  const monatWo = suche(korpus, IDIOM.monat)
+    || (tor.monatsPruefer ? suche(korpus, tor.monatsPruefer) : null);
   // CE QU'UN MOIS DE PAIE CLOS GÈLE, C'EST DE L'ARGENT ET DES HEURES. Le
   // premier jeu ajoutait « une date, un mois » dès que le module connaissait
   // le verrou : il demandait alors le verrou du mois de paie à une SCHULUNG
@@ -1239,6 +1244,41 @@ export function kontrollenVon(tor) {
       if (schreib < 0 && IDIOM.sSet.test(korpus[i].code)) schreib = i;
     }
     if (lies < 0 || (schreib >= 0 && schreib < lies)) continue;
+    // ============================================================
+    //  16.10.2026 · BUGS-947 · L15 — MESURE FAITE, REGLE NON ECRITE.
+    //
+    //  `bueroRepository.eintragen` (buero.js:208) est VERTE ici en citant
+    //  `if (sperre) throw new Error(sperre)` (:222). `sperre` vient de
+    //  `lohnRepository.freigabeSperre` : c'est le verrou de la paie liberee,
+    //  qui rend la MEME chose au premier et au second clic et ne dit donc rien
+    //  d'un rejeu. Pendant ce temps le banc du doublon (banc-doublon, D-IDEM
+    //  ⑬) mesure que deux saisies de la matinee posent DEUX lignes et huit
+    //  heures payables. La vraie garde de cette porte vit trente lignes plus
+    //  bas (`if (gleicherRuf) return gleicherRuf`, :251) : le vert est pose au
+    //  bon endroit par accident, avec une preuve FAUSSE — et une preuve fausse
+    //  qui se verifie ligne par ligne est la pire sorte.
+    //
+    //  TROIS REGLES ESSAYEES, TROIS REGLES REJETEES SUR MESURE. (a) « le refus
+    //  doit interroger un nom qui vient de la relecture arrivant a l'ecriture »
+    //  : 41 verts DOUBLE CLICK perdus, dont des gardes bien reelles
+    //  (`if (schonAbgelehnt) return`, `if (gleicherRuf) return`). (b) « la
+    //  fenetre commence a cette relecture-la » : perd
+    //  `notificationsRepository.markAlleGelesen`, dont le `if (!offen.length)
+    //  return` (:465) est la garde que la maison a posee le 23.09 POUR ce
+    //  controle — son ecriture relit `raw` plus bas, dans la file. (c) « une
+    //  relecture d'un AUTRE magasin ne commence pas la fenetre » : perd
+    //  `dokumentationRepository.senden`, dont la garde (`if (schon) return`,
+    //  :1213) interroge justement le magasin des cloches pour savoir si CET
+    //  envoi est deja parti.
+    //
+    //  Ce qui separe `sperre` de `schon`, c'est que l'un demande un VERROU et
+    //  l'autre demande « ce que je vais ecrire est-il deja la ». Mesurer cette
+    //  difference demande de savoir que la valeur comparee est la clef que la
+    //  porte ecrit — on ne sait pas le faire ici sans refaire du neuf a chaque
+    //  porte. Une regle qui punit le bon geste ne vaut pas mieux qu'une regle
+    //  qui le rate : rien n'est donc change, la mesure est au rapport
+    //  (RAPPORT-L15, JOSAN-V2-004 bis) et le faux vert y est NOMME.
+    // ============================================================
     for (let i = lies + 1; i <= bis; i++) {
       if (schreib >= 0 && i >= schreib) break;
       if (IDIOM.refus.test(korpus[i].code) && zweiterKlick(korpus, i, von)) { iRefus = i; break; }
@@ -1647,6 +1687,70 @@ export function gruendePrueferVon(wurzel = SRC) {
   return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(") : null;
 }
 
+// ============================================================
+//  16.10.2026 · BUGS-947 · L15 — FACTORISER NE DOIT PAS FAIRE DISPARAITRE UNE
+//  PORTE DE LA SURVEILLANCE.
+//
+//  MESURE RAPPORTEE PAR LA COORDINATION CETTE NUIT, sur l'arbre
+//  d'integration : quatre portes du lot L09 passent de « gruen » a « ohne »
+//  sur CLOSED MONTH. Les trois lignes de preuve que le registre citait
+//  EXISTENT ENCORE, a l'identique ; l'une des portes a meme gagne deux
+//  verrous de plus. La protection n'a pas bouge — elle est plus forte.
+//
+//  CE QUI A BOUGE, C'EST L'INSTRUMENT. L09 a sorti le calcul du mois dans des
+//  fonctions d'appui (`lnMonatVerriegeltFuer`, `lnZeitraumVerriegelt`). Les
+//  mots du verrou sont partis avec elles, le corps de la porte ne les montre
+//  plus, et le balayage a conclu « sans objet ». Une porte qui etait REGARDEE
+//  ne l'est plus, et le registre ne dit pas qu'il a cesse de regarder : il
+//  dit « ohne », qui se lit « rien a surveiller ici ».
+//
+//  C'EST LE MEME MAL QUE LES VERTS DOUBLE CLICK, PAR L'AUTRE BOUT : la-bas
+//  une forme PRESENTE faisait conclure a un comportement, ici une forme
+//  ABSENTE fait conclure a une absence de sujet. Et le pire est qu'un
+//  instrument qui punit le bon geste (factoriser) pousse a ne pas le faire.
+//
+//  LE REMEDE EST CELUI QUE LA MAISON EMPLOIE DEJA DEUX FOIS — la carte des
+//  validateurs de motif (`gruendePrueferVon`) et celle des predicats de droit
+//  (`rechtePrueferVon`) : on dresse la carte des fonctions dont LE CORPS
+//  porte le verrou du mois, et un appel a l'une d'elles vaut le verrou. Le
+//  vert cite alors la ligne de l'APPEL, ce qui est la verite : c'est la que
+//  la porte atteint le verrou.
+//
+//  LA CARTE SE DRESSE SUR LES DEFINITIONS, jamais sur les noms : une fonction
+//  qui s'appelle `monatPruefen` sans rien verifier n'entre pas, et
+//  `lnZeitraumVerriegelt` entre parce que son corps consulte le verrou.
+// ============================================================
+export function monatsPrueferVon(wurzel = SRC) {
+  const namen = new Set();
+  for (const p of quellDateien(wurzel)) {
+    const text = readFileSync(p, "utf8");
+    if (!IDIOM.monat.test(text)) continue;
+    const zeilen = text.split(/\r?\n/);
+    // Les lignes DESHABILLEES : un verrou cite dans un commentaire n'est pas
+    // un verrou (lecon de legacy/App.jsx, qui parle de sept domaines qu'il ne
+    // garde pas).
+    const nz = nacktAlle(zeilen);
+    // Les bornes de chaque fonction du fichier, par le compte des accolades
+    // de la maison — jamais par une fenetre de soixante lignes, qui deborde
+    // sur la voisine et ramasse `const q = (` parce qu'un verrou passe plus
+    // bas (premier essai du 16.10 : 311 noms, dont `a`, `S` et `ws`).
+    for (const [name, fn] of hilfsFunktionen(zeilen, nz)) {
+      if (name.length < 4) continue;                  // ni `q`, ni `ab`, ni `st`
+      // UN CORPS A ACCOLADES, et la raison est mesuree : `hilfsFunktionen`
+      // ferme une constante d'une ligne a la ligne SUIVANTE (`j > i`), donc
+      // une flechette d'une ligne (`const gleich = (x) => String(x)…`) se
+      // voit preter le corps de sa voisine. Trois faux noms venaient de la :
+      // `gleich`, `akteurName`, `WhatsAppExport`.
+      if (!/\{/.test(nz[fn.zeile - 1] || "")) continue;
+      const koerper = nz.slice(fn.zeile - 1, fn.bis).join("\n");
+      if (IDIOM.monat.test(koerper)) namen.add(name);
+    }
+  }
+  // La porte elle-meme ne s'auto-satisfait pas : `hilfsFunktionen` ne lit que
+  // les fonctions de premier niveau, jamais les methodes d'un magasin.
+  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s*\\(") : null;
+}
+
 /** LES APPELS D'UNE PORTE DEPUIS UN AUTRE FICHIER. Une porte déclarée
  *  CASCADE (`ohneWache`) prétend qu'une autre porte la joue et a déjà jugé le
  *  droit : cette carte le VÉRIFIE. Le fichier qui DÉFINIT le repository ne
@@ -1740,6 +1844,8 @@ export function balayen(wurzel = SRC, opt = {}) {
   const gruendePruefer = gruendePrueferVon(wurzel);
   // …et celle des predicats de droit (meme methode, meme prudence).
   const rechtePruefer = rechtePrueferVon(wurzel);
+  // …et celle des fonctions d'appui qui consultent le verrou du mois.
+  const monatsPruefer = monatsPrueferVon(wurzel);
   for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     // Les trois formes d'un magasin : la file (`seriellesRepository`), la
@@ -1768,7 +1874,8 @@ export function balayen(wurzel = SRC, opt = {}) {
       if (!/(Repository|Tor)$/.test(repo.exportName) && !istMagasinKonstruiert(text, repo.exportName) && !repo.domaene) continue;
       tore.push(...portenAusRepo(repo, {
         zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
-        rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt,
+        rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
+        monatsPruefer, opt,
       }));
     }
   }
@@ -1791,7 +1898,8 @@ export function balayen(wurzel = SRC, opt = {}) {
     const rel = relSrc(repo.datei);
     tore.push(...portenAusRepo(repo, {
       zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
-      rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt,
+      rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
+      monatsPruefer, opt,
     }));
   }
   tore.sort((a, b) => (a.modul + a.porte).localeCompare(b.modul + b.porte));
@@ -1806,7 +1914,8 @@ export function balayen(wurzel = SRC, opt = {}) {
  *  balayés : même entrées, même sorties, même ordre. */
 function portenAusRepo(repo, ctx) {
   const { zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
-    rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt } = ctx;
+    rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
+    monatsPruefer, opt } = ctx;
   const raus = [];
   const namen = new Set(repo.methoden.map((m) => m.name));
   // ============================================================
@@ -1855,6 +1964,8 @@ function portenAusRepo(repo, ctx) {
       // l'appariement d'un retour se mesure au lieu de se deviner sur le nom.
       geschwisterFelder,
       rueckwegErklaert: rueckwegErklaert(zeilen, m.zeile),
+      // La carte des appuis qui consultent le verrou du mois (BUGS-947, L15).
+      monatsPruefer,
       // Q-B1 — les trois marques neuves, contrôlées dans `kontrollenVon`.
       feststellung: feststellungErklaert(zeilen, m.zeile),
       leser: leserErklaert(zeilen, m.zeile, p, text),
@@ -1938,7 +2049,7 @@ function portenAusRepo(repo, ctx) {
     tor.kontrollen = kontrollenVon(tor);
     delete tor.signatur; delete tor.geschwister; delete tor.name; delete tor.rueckwegErklaert;
     delete tor.grundAmSchirm; delete tor.glocken; delete tor.gruendePruefer;
-    delete tor.rechtePruefer; delete tor.primitivBelegt;
+    delete tor.rechtePruefer; delete tor.primitivBelegt; delete tor.monatsPruefer;
     delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;
     delete tor.feststellung; delete tor.leser; delete tor.tatsache; delete tor.ohneDomaene;
     // `ohneGarde` ne dit quelque chose que d'une porte qui ECRIT : sur une
@@ -2010,9 +2121,21 @@ export const KRITERIEN = JSON.stringify({
     //    dont le corps propre n'est QU'UNE delegation compte comme ecriture
     //    quand le delegue ecrit. Mesure : portes d'ecriture 513 -> 514,
     //    lectures 159 -> 158 (`materialRepository.uebersicht`).
+    //  · `monatSoeur` (mesure de L09, cette nuit) — le verrou du mois se lit
+    //    aussi dans une fonction d'appui que la porte APPELLE, et dont le
+    //    corps consulte le verrou (`monatsPrueferVon`, carte dressee sur les
+    //    definitions). Factoriser le calcul du mois ne fait plus disparaitre
+    //    une porte de la surveillance. Mesure : 14 noms d'appuis, DEUX
+    //    bascules, les deux « ohne » -> « gruen »
+    //    (`durchfuehrungRepository.setzen`, `kontrolleRepository.setzen`,
+    //    qui atteignent `abschlussRepository.istGeschlossen` par
+    //    `korrekturKontext`), verts 4007 -> 4009, rouges inchanges a 61.
+    //    AUCUN vert perdu : une regle qui ne fait que VOIR PLUS ne peut pas
+    //    en perdre, et la garde ② bis ci-dessous le verifie au lieu de le
+    //    croire.
     // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
-    "fassadeSchreibt"],
+    "fassadeSchreibt", "monatSoeur"],
 });
 
 // ------------------------------------------------------------
