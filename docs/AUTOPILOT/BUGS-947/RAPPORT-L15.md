@@ -1906,6 +1906,38 @@ demande :
 
 1. `git diff 12d5b06e7 HEAD -- src/modules/ln/kanalRepository.js` est **vide**.
    Le fichier est byte-identique au socle du rejeu : il n y a rien a redater.
+   **ET CETTE PHRASE EST VRAIE DE MA BRANCHE, PAS DE L ARBRE QUI FOND** — la
+   coordination me l a signale, et c est juste. Les blobs, mesures :
+
+   | arbre | `kanalRepository.js` |
+   |---|---|
+   | `12d5b06e7` (socle du rejeu) | `cdb9520dd` |
+   | `origin/v2-socle` | `cdb9520dd` |
+   | **ma tete** | `cdb9520dd` — identique, rien a redater **ici** |
+   | `origin/bugs947/integration` | **`3901d2639`** — le fichier A change la-bas |
+
+   Donc : qui mesure ce fichier sur l arbre d integration doit le remesurer, et
+   ma phrase ne le dispense de rien. **Une adresse sans son arbre, encore — et
+   cette fois c est la mienne.**
+
+   **En revanche, la RAISON qu on m a donnee de ce changement est fausse, et je
+   la corrige au lieu de la relayer** : on me dit « c est L09 qui y a pose la
+   moitie magasin `clientRequestId` ». Mesure : `git show
+   origin/bugs947/integration:src/modules/ln/kanalRepository.js | grep -c
+   clientRequestId` rend **0**. Ce que l integration y a pose est **l inverse
+   d une clef d appelant** : elle RESSERRE la garde du jumeau de 4 secondes en
+   lui ajoutant deux empreintes, celle des pieces jointes
+   (`dateienSchluessel`) et celle des destinataires (`zielSchluessel`), si bien
+   qu un second message avec une autre piece ou un autre destinataire n est
+   plus avale comme un doublon.
+
+   **Et c est pourquoi mon epinglage TIENT sur l arbre fusionne, verifie avant
+   la fusion et non apres** : la ligne qui empile est toujours la-bas
+   (`[...((store && store.messages) || []), msg]`, l.72), et la garde resserree
+   laisse donc PLUS de gestes devenir de vraies ecritures, pas moins. Mon
+   `kanalRepository.senden` ⑧ = `rot` n est pas seulement conserve, il est
+   renforce. Ma clause de banc l epingle par la NATURE, pas par le numero de
+   ligne : c est exactement le cas pour lequel je l avais ecrite comme ca.
 2. Sur ma tete, ce fichier ne porte **pas** 20 cellules contredites mais
    **une** : `kanalRepository.senden` / `GOOD ACTOR`, banc `FAIL`, motif
    « refuse au bon acteur (lnb) ». Les 20 sont ses cellules mesurees, tous
