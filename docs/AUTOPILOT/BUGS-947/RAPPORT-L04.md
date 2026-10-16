@@ -1345,9 +1345,28 @@ et non pas seulement ce que le conflit affiche.
     Test Files  1 failed | 2 passed (3)      Tests  2 failed | 25 passed (27)
     ```
 
-    **DEUX ROUGES LA OU IL Y EN AVAIT UN, et le nouveau nomme une commande que personne n'a
-    lancee** : ⑨ « table en retard : relancer `node scripts/v10/lauf4/liens.mjs --plan` ». **Le
-    registre a DEUX productions et la regeneration n'en a fait qu'une.**
+    **DEUX ROUGES LA OU IL Y EN AVAIT UN** : ⑨ « table en retard : relancer
+    `node scripts/v10/lauf4/liens.mjs --plan` ».
+
+    **ET J'AI ECRIT DE CE ⑨ UNE CHOSE FAUSSE QUE LA COORDINATION A CORRIGEE, ET LA CORRECTION
+    RENFORCE LA CONCLUSION AU LIEU DE L'AFFAIBLIR.** J'avais ecrit « le registre a DEUX
+    productions et la regeneration n'en a fait qu'une ». **Faux. Mesure du diffstat de
+    `a83403478`, verifiee chez moi :**
+
+    ```
+    docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json    1635 / 1635 lignes
+    docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json        26 /   26 lignes
+      (plus APP-STRUKTUR, JOUBAR-TABELLE et les drehbuch : la passe a tout rejoue)
+    LIENS-PLAN.json : edb4557ad -> 0d8fc4313 a 16h56, puis INCHANGE sur cc74a289c et 1ca1fa880
+    ```
+
+    **Les DEUX productions ont tourne a 16h56, sur l'arbre complet, et les DEUX ont ete perimees
+    par le commit suivant.** Le ⑨ n'est donc pas un `--plan` oublie : **c'est la meme invalidation
+    que le ⑦, sur l'autre registre.** Et c'est pire dans le bon sens : **si c'etait une commande
+    oubliee, le remede serait « n'oublie pas la seconde ». Ce n'en est pas une. Les deux ont ete
+    lancees correctement et les deux mentent.** Il n'existe donc aucune discipline de regeneration
+    qui puisse gagner, et la phrase du paragraphe suivant tient sans amendement. **J'avais tire la
+    bonne conclusion d'un fait faux ; le fait juste la tire mieux.**
 
     **ET LE ⑦, rejoue avec le predicat du banc sur tout le registre :**
 
@@ -1384,9 +1403,13 @@ et non pas seulement ce que le conflit affiche.
     **CE QUE JE CORRIGE DE MA PROPRE CLOTURE** : j'avais marque les trois « ENCORE ROUGE ». Deux
     sont verts et je l'ecris avec leur mesure ; le troisieme l'est toujours, pour une cause qui
     n'est plus la mienne (`App.jsx`, pas `main.jsx`) et avec un second volet que je n'avais pas vu
-    (`--plan`). **Hors de mon perimetre, et je n'y touche pas : route.** Remede d'aujourd'hui :
-    **les DEUX commandes, `liens.mjs` et `liens.mjs --plan`, sur la tete finale et pas sur une
-    tete intermediaire.** Remede du train 3 : celui de Wilfrid, et la mesure ci-dessus est son
+    (`--plan`, qui n'etait pas un oubli mais la meme invalidation sur l'autre registre). **Hors de
+    mon perimetre, et je n'y touche pas : route.** Remede d'aujourd'hui : **les deux productions,
+    relancees sur la tete FINALE** — et la condition que je croyais introuvable existe desormais,
+    la coordination l'a mesuree : **les dix-huit branches sont ancetres de la tete, plus rien n'est
+    a fondre.** Une regeneration faite maintenant tiendrait donc, **tant qu'aucun commit n'arrive
+    apres elle — et c'est exactement ce qui a manque a celle de 16h56, puisque les trois ordres du
+    soir sont tombes apres.** Remede du train 3 : celui de Wilfrid, et la mesure ci-dessus est son
     dossier.
 
 
