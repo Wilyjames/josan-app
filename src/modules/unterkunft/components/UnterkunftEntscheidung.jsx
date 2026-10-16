@@ -999,13 +999,41 @@ export default function UnterkunftEntscheidung({
                       taille de la cible, pas un changement d'allure. */}
                   <summary className="uke-fiche-auf">{tt("Suchfiche")}</summary>
                   <pre className="uke-fiche">{fiche}</pre>
+                  {/* ============================================================
+                      BUGS-947 · n 437 — LE SUCCES ET L'ECHEC DU MEME BOUTON
+                      SE RESSEMBLAIENT, DE DEUX FACONS MESUREES.
+
+                      Les deux chemins d'echec de ce bouton peignaient
+                      « Kopieren nicht möglich » SANS le type. Ce que cela
+                      coute, aux deux endroits ou la maison l'a ecrit :
+
+                        src/styles.js:172-173
+                          .toast{background:${C.shell};color:#fff;…}
+                          .toast.err{background:${C.red}}   ← #A2332F, du rouge
+                        src/legacy/App.jsx:3734 · :1211
+                          TOAST_MS={ok:2600,warn:7000,err:9000}
+                          setTimeout(…, TOAST_MS[type] || TOAST_MS.ok)
+
+                      Sans type : le fond neutre de la coque, et 2600 ms.
+                      Avec « err » : rouge, et 9000 ms. Un echec passait donc
+                      dans la couleur ET dans la duree d'une confirmation.
+                      Le banc S98 de ce module mesure deja les trois durees
+                      (« la duree n'est plus la meme pour tous ») : la moitie
+                      duree etait nommee par la maison avant nous.
+
+                      LES DEUX CHEMINS, PAS UN : le `.catch` de la promesse
+                      (navigateur qui refuse l'acces au presse-papier) et le
+                      `catch` du bloc (pas de `navigator.clipboard` du tout).
+                      N'en peindre qu'un laisserait la moitie des echecs
+                      ressembler a un succes.
+                      ============================================================ */}
                   <button type="button" className="btn-ghost"
                     onClick={() => {
                       try {
                         navigator.clipboard.writeText(fiche)
                           .then(() => toast && toast(tt("Suchfiche kopiert.")))
-                          .catch(() => toast && toast(tt("Kopieren nicht möglich — bitte markieren und kopieren.")));
-                      } catch { if (toast) toast(tt("Kopieren nicht möglich — bitte markieren und kopieren.")); }
+                          .catch(() => toast && toast(tt("Kopieren nicht möglich — bitte markieren und kopieren."), "err"));
+                      } catch { if (toast) toast(tt("Kopieren nicht möglich — bitte markieren und kopieren."), "err"); }
                     }}>{tt("Suchfiche kopieren")}</button>
                 </details>
               </div>

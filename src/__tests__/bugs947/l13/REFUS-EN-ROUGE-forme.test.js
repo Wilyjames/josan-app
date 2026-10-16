@@ -180,36 +180,25 @@ describe("① SAIN — le detecteur se prouve sur un temoin ecrit ici, avec ses 
   });
 });
 
-describe("② LE LOT — la liste des refus neutres est NOMMEE, et elle ne grandit pas", () => {
+describe("② LE LOT — plus un seul refus peint en neutre, et la liste est VIDE", () => {
   // ============================================================
-  //  UNE EXEMPTION NOMMEE, PAS UN PARDON. Deux refus neutres subsistent
-  //  dans ce lot, mesures et rapportes : ils sont dans mon perimetre mais
-  //  leur pose n'a pas ete routee — la coordination avait accorde les
-  //  quatre de `statistik` avant de lire le relevé des six, et j'ai dit
-  //  que je ne poserais pas les deux sans son mot. Le banc ne se taira
-  //  donc pas dessus : il les NOMME, un par un, avec leur fichier et leur
-  //  ligne.
+  //  LA LISTE NOMMEE EST TOMBEE A VIDE. Elle a porte deux lignes pendant
+  //  une demi-heure — les deux echecs d'`UnterkunftEntscheidung.jsx`,
+  //  mesures et rapportes, dont la pose n'etait pas encore routee. Le banc
+  //  ne s'est pas tu dessus : il les a NOMMEES, par fichier et par compte,
+  //  jamais par numero de ligne. Elles sont posees, la liste est vide, et
+  //  ce cas est redevenu « aucun ».
   //
-  //  POURQUOI UNE LISTE ET PAS UNE TOLERANCE. Une declaration qui pardonne
-  //  « la colonne » pardonne aussi ce qu'elle n'a jamais vu : mesure faite
-  //  ailleurs dans la campagne, deux lignes de declaration effacaient
-  //  quatre-vingts pertes sans les compter. Une liste nommee pardonne
-  //  exactement ce qu'elle nomme — tout refus neutre de plus, ou le
-  //  deplacement d'un de ces deux, fait rougir ce cas. C'est un budget,
-  //  pas une indulgence.
-  //
-  //  A RETIRER DES QUE LES DEUX SONT POSES : la liste doit tomber a vide,
-  //  et ce cas devient « aucun ».
+  //  POURQUOI ON GARDE LA FORME « LISTE » PLUTOT QU'UN SIMPLE ZERO : un
+  //  zero ne dit pas ce qu'il a cesse de compter. Si une exemption devait
+  //  revenir, elle devra se nommer ici, une ligne par fichier — jamais une
+  //  tolerance de colonne. Mesure faite ailleurs dans la campagne : deux
+  //  lignes de declaration generale effacaient quatre-vingts pertes sans
+  //  les compter. Un budget nomme pardonne exactement ce qu'il nomme.
   // ============================================================
-  //  ET LA LISTE NE PORTE PAS DE NUMERO DE LIGNE, volontairement : un
-  //  temoin qui ancre une ligne rougit des qu'une correction DEPLACE, sans
-  //  qu'aucun comportement ait change — c'est la jumelle de l'erreur
-  //  d'orthographe nommee en tete. On nomme le FICHIER et le COMPTE.
-  const RESTE_NOMME = [
-    "components/UnterkunftEntscheidung.jsx ×2",
-  ];
+  const RESTE_NOMME = [];
 
-  it("l'ensemble des refus neutres du lot est EXACTEMENT la liste nommee", () => {
+  it("l'ensemble des refus neutres du lot est EXACTEMENT la liste nommee (vide)", () => {
     const fautifs = [];
     for (const mod of MEINE) {
       for (const f of jsxDateien(join(RACINE, mod))) {
@@ -217,30 +206,52 @@ describe("② LE LOT — la liste des refus neutres est NOMMEE, et elle ne grand
         if (lignes.length) fautifs.push(`${f.split(/[\\/]/).slice(-2).join("/")} ×${lignes.length}`);
       }
     }
-    expect(fautifs.sort(), "un refus neutre de plus — ou un de moins — doit se voir ici").toEqual(RESTE_NOMME.sort());
+    expect(fautifs.sort(), "un refus attrape ne se peint jamais comme un succes").toEqual(RESTE_NOMME.sort());
   });
 
-  it("statistik, projekte et notation : aucun", () => {
-    const fautifs = [];
-    for (const mod of ["statistik", "projekte", "notation"]) {
+  for (const mod of MEINE) {
+    it(`${mod} : aucun`, () => {
+      const fautifs = [];
       for (const f of jsxDateien(join(RACINE, mod))) {
         if (refusNeutres(readFileSync(f, "utf8")).length)
           fautifs.push(f.split(/[\\/]/).slice(-2).join("/"));
       }
-    }
-    expect(fautifs).toEqual([]);
-  });
+      expect(fautifs).toEqual([]);
+    });
+  }
 });
 
-describe("③ LES QUATRE POSES, NOMMEMENT", () => {
+describe("③ LES SIX, NOMMEMENT — et ce que le type change VRAIMENT", () => {
   it("StatistikBereich.jsx : les quatre exports disent leur echec en rouge", () => {
     const t = readFileSync(join(RACINE, "statistik", "components", "StatistikBereich.jsx"), "utf8");
-    const peints = (t.match(/toast\(tt\("Export fehlgeschlagen"\), "err"\)/g) || []).length;
-    expect(peints, "les quatre exports de l'ecran Statistik").toBe(4);
+    expect((t.match(/toast\(tt\("Export fehlgeschlagen"\), "err"\)/g) || []).length).toBe(4);
+    expect((t.match(/toast\(tt\("Export fehlgeschlagen"\)\)/g) || []).length).toBe(0);
   });
 
-  it("et aucun n'est reste sans son type", () => {
-    const t = readFileSync(join(RACINE, "statistik", "components", "StatistikBereich.jsx"), "utf8");
-    expect((t.match(/toast\(tt\("Export fehlgeschlagen"\)\)/g) || []).length).toBe(0);
+  it("UnterkunftEntscheidung.jsx : LES DEUX chemins d'echec du meme bouton", () => {
+    const t = readFileSync(join(RACINE, "unterkunft", "components", "UnterkunftEntscheidung.jsx"), "utf8");
+    expect(t, "le succes reste tel quel").toMatch(/toast\(tt\("Suchfiche kopiert\."\)\)/);
+    // Le `.catch` de la promesse ET le `catch` du bloc : n'en peindre qu'un
+    // laisserait la moitie des echecs ressembler a un succes.
+    expect((t.match(/toast\(tt\("Kopieren nicht möglich[^"]*"\), "err"\)/g) || []).length).toBe(2);
+  });
+
+  it("CE QUE « err » CHANGE, mesure la ou la maison l'ecrit — et pas seulement la couleur", () => {
+    // Deux couts, deux fichiers. On les epingle parce qu'une justification
+    // sans son LIEU invite a chercher au mauvais endroit : la feuille de
+    // style de cette maison n'est pas un `.css`, c'est un gabarit
+    // JavaScript, et une recherche menee sur `*.css` conclut a tort que la
+    // couleur n'existe pas. Un grep vide ne prouve rien tant qu'on n'a pas
+    // montre qu'il aurait trouve quelque chose s'il y en avait.
+    const STYLES = readFileSync(join(RACINE, "..", "styles.js"), "utf8");
+    expect(STYLES, "la regle du refus rouge existe").toMatch(/\.toast\.err\{background:\$\{C\.red\}\}/);
+    expect(STYLES, "et le rouge est une vraie couleur").toMatch(/red:\s*"#A2332F"/);
+    const APP = readFileSync(join(RACINE, "..", "legacy", "App.jsx"), "utf8");
+    const m = APP.match(/export const TOAST_MS=\{ok:(\d+),warn:(\d+),err:(\d+)\}/);
+    expect(m, "les trois durees sont nommees").toBeTruthy();
+    // Un refus doit rester a l'ecran PLUS LONGTEMPS qu'une confirmation.
+    expect(+m[3]).toBeGreaterThan(+m[1]);
+    expect(APP, "et un toast sans type retombe sur la duree d'un succes")
+      .toContain("TOAST_MS[type]||TOAST_MS.ok");
   });
 });

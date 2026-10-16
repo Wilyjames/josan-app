@@ -993,15 +993,34 @@ export function RentabilitaetTab({ ctx, goto }) {
     : null;
 
   // ============================================================
-  //  BUGS-947 · n°437 — LES QUATRE EXPORTS DISAIENT LEUR ECHEC DE LA MEME
-  //  COULEUR QUE LEUR SUCCES.
+  //  BUGS-947 · n°437 — LES QUATRE EXPORTS DISAIENT LEUR ECHEC COMME UNE
+  //  CONFIRMATION, DE DEUX FACONS MESUREES.
   //
   //  Doctrine : « un refus se peint en rouge, jamais en neutre » — et la
   //  forme du motif fait partie du motif. Les quatre exports ci-dessous
   //  annoncaient leur reussite (« PDF exportiert », « ✓ DATEV-Buchungen
   //  exportiert (n) ») puis, en cas d'echec, « Export fehlgeschlagen »
-  //  SANS le type : un seul argument, donc la couleur d'un succes. Vu de
-  //  l'ecran, l'export rate et l'export reussi se ressemblaient.
+  //  SANS le type : un seul argument.
+  //
+  //  CE QUE LE TYPE CHANGE, AUX DEUX ENDROITS OU LA MAISON L'A ECRIT —
+  //  cites ici parce qu'une justification sans son LIEU fait chercher au
+  //  mauvais endroit : la feuille de style de cette maison n'est pas un
+  //  `.css`, c'est un gabarit JavaScript, et une recherche menee sur
+  //  `*.css` conclut a tort que la couleur n'existe pas.
+  //
+  //    src/styles.js:172-173
+  //      .toast{background:${C.shell};color:#fff;…}
+  //      .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+  //      et C.red = "#A2332F" (l.23) — du rouge, litteralement
+  //    src/legacy/App.jsx:3734 et :1211
+  //      TOAST_MS={ok:2600,warn:7000,err:9000}
+  //      setTimeout(…, TOAST_MS[type] || TOAST_MS.ok)
+  //
+  //  Sans type : le fond neutre de la coque, et 2600 ms. Avec « err » :
+  //  rouge, et 9000 ms. Un export rate passait donc dans la COULEUR et
+  //  dans la DUREE d'une confirmation — et la moitie duree etait deja
+  //  nommee par la maison, dans un banc de `unterkunft` (S98, « la duree
+  //  n'est plus la meme pour tous »), avant que ce defaut soit vu ici.
   //
   //  POURQUOI LE BANC NE LE VOYAIT PAS, et c'est la lecon : le temoin
   //  negatif de n°437 cherche UN LITTERAL EXACT — l'appel nu qui peint le
