@@ -48,7 +48,7 @@ changements. Chaque ligne porte son renvoi.
 | | |
 |---|---|
 | Bancs neufs | **14 fichiers**, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **236 / 236** |
+| Mesures vertes sur ma branche | **237 / 237** |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
@@ -57,6 +57,7 @@ changements. Chaque ligne porte son renvoi.
 | Le 13e (S032-1), joue sur la base | **3 echecs sur 13** |
 | Bancs existants du lecteur (`wortlaut-475`, `-507`, `-510`, `-513`) | **92 / 92 verts** apres S032-1 |
 | Le 14e (les 12 textes de L01), joue sur ma tete d'avant | **16 echecs sur 22** |
+| Audit de provenance de mes bancs (3e forme de L10) | **4 bancs citent 6 fichiers hors perimetre** : 4 les SUIVENT (import de la porte ou de la constante), 2 s'y ADOSSAIENT — corriges (voir RELECTURE · G) |
 | Mesure de L10 — chaque region remise a l'etat de la base | **39 regions : 37 ROUGE, 1 tenue avec sa soeur, 1 tenue par le lint** — zero intention sans preuve (voir RELECTURE · F) |
 | `src/__tests__/i18n.coverage.test.js` sur ma branche | **5 rouges, les memes qu'avant** : la seule clef nommee est celle de S007-2. Les douze clefs de L01 n'en ajoutent **aucun** ici — leur `tt()` vit dans le `App.jsx` de L01, pas sur ma branche |
 
@@ -619,6 +620,99 @@ ne mesure rien.
 Chaque region est tenue par un banc (37), par un banc avec sa region soeur (1),
 ou par le lint (1). C'est la mesure la moins chere de tout mon lot, et elle ne
 vient pas de moi : elle vient de L10.
+
+### G. TROIS MOTIFS DE PLUS, DE L04, L07 ET L10 — et un de mes bancs reparé
+
+**L10 (troisieme forme) — « une preuve adossee au fichier d'un AUTRE lot tombe
+quand cet autre lot se corrige, et d'autant plus surement si c'est nous qui lui
+avons route la correction ».** C'est le seul des trois qui ait mordu, et il a
+mordu sur **mes bancs**, pas sur mon code.
+
+Audit : sur mes 14 bancs, **quatre** citent des fichiers hors de mon perimetre,
+six references en tout. La distinction qui tranche n'est pas *dedans / dehors*,
+c'est **suivre / s'adosser** :
+
+| Reference | Usage | Verdict |
+|---|---|---|
+| `lib/frage.js` (F22) | importe la **porte reelle** et l'exerce | **suit** — robuste |
+| `lib/sitzungsablauf.js` (S010-1) | importe la **regle reelle** | **suit** — robuste |
+| `lib/profil-laden.js` (L16 #37) | importe les **fonctions reelles** | **suit** — robuste |
+| `lib/geraete-schluessel.js` (S187-2) | importe `UI_LOKAL_KEY` | **suit** — et c'est deja une correction : ce banc **recopiait** la chaine avant |
+| `lib/tutorial/welt.js` (X9) | importe les constantes **mais epinglait aussi leurs valeurs litterales** | **s'adossait** — corrige |
+| `src/i18n.auto.js` (L16 #46) | affirmait l'existence/absence de trois clefs precises | **s'adossait** — corrige |
+
+Les deux derniers sont le cas de L10, et `src/i18n.auto.js` est le plus
+exposé : **la coordination le modifie pendant la campagne** (elle y a pose la
+clef de S007-2, les douze de L01 doivent suivre, et il est **genere** par
+`scripts/complete-i18n.cjs`). Si une regeneration y faisait entrer
+`Datei (optional) (2)`, mon banc rougissait alors que `#46` serait toujours
+repare.
+
+**Mesure d'abord, dans les deux sens** (c'est le test de L16) : les cinq
+premisses tiennent **aussi** sur `origin/bugs947/integration`, qui porte **10
+clefs de plus** que ma branche par langue. Elles ne sont donc pas tombees. Puis
+**correction**, en deux temps :
+
+1. Les premisses restent, mais **chaque message dit desormais ce qu'un rouge
+   veut dire** — « le dictionnaire du voisin a bouge », « le voisin a renomme
+   sa clef » — et non plus rien. Un futur lecteur ne confondra pas « le voisin
+   a bouge » avec « L02 est casse ».
+2. **Une mesure de PROPRIETE qui ne nomme aucune clef** est ajoutee : elle
+   **cherche** dans le dictionnaire tel qu'il est les paires `tete (queue)`
+   dont la `tete` est aussi au dictionnaire, et verifie sur chacune que le pli
+   retient la tete **la plus longue**. Elle **suit** le fichier du voisin au
+   lieu de s'y adosser : elle vaut sur ma branche, sur l'integration, et apres
+   n'importe quelle regeneration. **Rouge sur la base** (11 echecs sur 38),
+   verte chez moi.
+
+   **Et cette mesure-la s'est trompee avant de mesurer juste.** Premiere
+   version : elle affirmait sur **toutes** les paires que le resultat n'est pas
+   l'ancien. Faux — pour « Kosten ohne Mobilität (€) », la traduction longue
+   **EST** la traduction de la tete suivie du meme suffixe (« (€) » ne se
+   traduit pas), donc l'ancien et le nouveau **se confondent** et rien ne peut
+   les departager. Les paires qui **tranchent** sont desormais isolees, et le
+   banc **exige qu'il y en ait au moins une** — sinon il ne mesurerait rien.
+   C'est le banc qui s'est corrige, pas le code.
+
+**L07 — « un verrou qui se prend APRES une boite de dialogue n'est pas un
+verrou », et « une garde d'entree manquante fait que le `finally` libere le
+verrou de L'AUTRE porte ».** Joue sur mon perimetre : **zero cas**.
+· `await frage(` suivi d'une prise de verrou : **0**.
+· `finally` qui relache un verrou : 6 sites. Ma premiere passe en annonçait
+  **cinq sans garde d'entree** — **faux** : mon balayeur ne regardait que 9
+  lignes en amont, alors que les gardes sont 12, 19 et 29 lignes plus haut.
+  Les six ont leur garde (`if (laeuft || …) return;`), le verrou est pris
+  **synchroniquement** juste apres, et aucun dialogue ne s'interpose. Les trois
+  portes de `KundenModus` partagent **un** `laeuft`, mais c'est un booleen —
+  pas l'etat compare par identifiant qui a piege L07 sur un ecran a une ligne
+  par Mitarbeiter.
+
+**L04 — « une ligne qui ECRIT juste avant une ligne qui OUBLIE merite d'etre
+relue meme quand les deux sont de la meme main, dans le meme geste ».** Joue
+sur mon perimetre : **zero defaut**. Ma premiere passe annonçait **8 couples**
+— dont 6 faux, par un defaut de regex que je nomme parce qu'il est instructif :
+`\s*=\s*(?!null|undefined)` **ne refuse pas** `= null`. Le `\s*` recule a une
+largeur **nulle** et la lookahead negative est alors evaluee sur l'**espace**,
+qui n'est ni `null` ni `undefined` : elle passe. Il faut ancrer sur un
+caractere non blanc (`\S`). Corrigee : **2 couples reels**, les deux sains —
+le motif du refus d'onglet (deja tranche en **E**) et un `if`/`else` aux
+branches exclusives.
+
+Et le perimetre porte la **bonne** forme du motif de L04, qui vaut d'etre
+montree a cote de la sienne. `DokumentLeser.jsx:147` :
+
+```js
+const h = halten.current;                        //  on LIT d'abord
+if (!el || !h || !(h.s1 > 0) || !(h.s0 > 0)) { halten.current = null; return; }
+halten.current = null;                           //  puis on oublie
+el.scrollLeft = (h.links + h.px) * k - h.px;     //  et on se sert de `h`
+```
+
+La valeur est **capturee dans un local avant** que la reference ne soit
+effacee. Chez L04 elle ne l'etait pas : `GEO[key]=p;` puis
+`if(grund)delete GEO[key];` — « elle rangeait puis reprenait ». **C'est la
+lecture qui doit preceder l'oubli, pas l'inverse**, et c'est la seule
+difference entre les deux formes.
 
 ### Ce que la relecture n'a PAS trouve
 

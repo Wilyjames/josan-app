@@ -52,10 +52,63 @@ const GATE = fs.readFileSync(path.resolve(process.cwd(), "src/AuthGate.jsx"), "u
 // ============================================================
 describe("#46 — « Datei (optional) (2) » n'est plus traduit a moitie", () => {
   it("le terrain : la clef longue EST au dictionnaire, la plus longue encore ne l'est pas", () => {
-    // Sans ces deux faits, ce bloc ne mesurerait rien.
-    expect(auto.fr["Datei (optional)"], "la bonne clef doit exister").toBeTruthy();
-    expect(auto.fr["Datei"], "et la courte aussi, d'ou le repli d'avant").toBeTruthy();
-    expect(auto.fr["Datei (optional) (2)"], "la composee, non").toBeUndefined();
+    //  PREMISSE, PAS PROPRIETE. Ces trois faits vivent dans `src/i18n.auto.js`,
+    //  qui est HORS de mon perimetre et que la coordination modifie pendant la
+    //  campagne (elle y a pose la clef de S007-2, et les douze de L01 doivent
+    //  suivre). Un rouge ICI ne dit donc PAS que la correction #46 est cassee :
+    //  il dit que le dictionnaire du voisin a bouge sous la demonstration.
+    //  C'est la forme que L10 a fait circuler — « une preuve adossee au
+    //  fichier d'un autre lot tombe quand cet autre lot se corrige ». La
+    //  PROPRIETE, elle, est mesuree juste en dessous sans nommer aucune clef.
+    //  Mesure du 16.10 : les trois faits tiennent aussi sur
+    //  `origin/bugs947/integration` (qui porte 10 clefs de plus que ma branche).
+    expect(auto.fr["Datei (optional)"], "le dictionnaire du voisin a bouge : la clef longue a disparu").toBeTruthy();
+    expect(auto.fr["Datei"], "le dictionnaire du voisin a bouge : la clef courte a disparu").toBeTruthy();
+    expect(auto.fr["Datei (optional) (2)"], "le dictionnaire du voisin a bouge : la composee y est entree").toBeUndefined();
+  });
+
+  it("⭐ LA PROPRIETE, sans nommer aucune clef : le pli prend TOUJOURS la tete la plus longue", () => {
+    //  On ne cite plus « Datei » : on CHERCHE dans le dictionnaire tel qu'il
+    //  est une paire qui met la regle a l'epreuve — une clef `tete (queue)`
+    //  dont la `tete` est AUSSI au dictionnaire. La mesure suit alors le
+    //  fichier du voisin au lieu de s'y adosser : elle vaut sur ma branche,
+    //  sur l'integration, et apres n'importe quelle regeneration.
+    const paires = [];
+    for (const k of Object.keys(auto.fr)) {
+      const m = k.match(/^(.*\S)\s*\([^()]*\)$/);
+      if (!m) continue;
+      const tete = m[1];
+      if (auto.fr[tete] == null) continue;
+      if (auto.fr[k + " (2)"] != null) continue;   // la composee existe : elle gagnerait en direct
+      paires.push({ k, tete });
+      if (paires.length >= 25) break;
+    }
+    expect(paires.length, "aucune paire `tete (queue)` dans le dictionnaire : la regle n'est plus mise a l'epreuve").toBeGreaterThan(0);
+
+    //  ET IL FAUT DISTINGUER LES PAIRES QUI TRANCHENT DE CELLES QUI NE
+    //  TRANCHENT PAS. Pour beaucoup de clefs, la traduction longue EST la
+    //  traduction de la tete suivie du meme suffixe — « Kosten ohne
+    //  Mobilität (€) » donne « Coûts hors mobilité (€) », et « (€) » ne se
+    //  traduit pas. Sur celles-la, l'ancien resultat et le nouveau SE
+    //  CONFONDENT : rien ne peut les departager, et l'affirmer serait faux.
+    //  (Premiere version de cette mesure : elle l'affirmait, et elle avait
+    //  tort — c'est le banc qui s'est corrige, pas le code.)
+    const tranchantes = paires.filter(({ k, tete }) =>
+      auto.fr[k] !== auto.fr[tete] + k.slice(tete.length));
+    expect(tranchantes.length, "aucune paire ne departage l'ancien du nouveau : cette mesure ne mesurerait rien").toBeGreaterThan(0);
+
+    for (const { k } of paires) {
+      //  Vrai pour TOUTES : la clef entiere gagne quand elle existe, et sur
+      //  `k + " (2)"` le pli retient `k` — la tete la PLUS LONGUE.
+      expect(ttFor("fr", k), k).toBe(auto.fr[k]);
+      expect(ttFor("fr", k + " (2)"), k + " (2)").toBe(auto.fr[k] + " (2)");
+    }
+    for (const { k, tete } of tranchantes) {
+      //  Et seulement sur celles qui tranchent : ce n'est PAS l'ancien
+      //  resultat, celui qui coupait sur la premiere parenthese.
+      expect(ttFor("fr", k + " (2)"), "retombe sur la tete courte : c'est le defaut #46")
+        .not.toBe(auto.fr[tete] + k.slice(tete.length) + " (2)");
+    }
   });
 
   it("⭐ la tete retenue est « Datei (optional) », pas « Datei »", () => {
@@ -312,8 +365,15 @@ describe("X9 — `josan_demo` ne survit plus a la deconnexion", () => {
   }
 
   it("le terrain : les deux clefs du monde d'exercice sont bien celles-la", () => {
-    expect(DEMO_KEY).toBe("josan_demo");
-    expect(AUFTRAG_KEY).toBe("josan_tutorial");
+    //  PREMISSE, PAS PROPRIETE — meme remarque que pour le dictionnaire.
+    //  Ces deux valeurs vivent dans `src/lib/tutorial/welt.js`, hors de mon
+    //  perimetre. Un rouge ici dit que le voisin a RENOMME sa clef, pas que
+    //  la correction X9 est cassee : `AuthGate.jsx` IMPORTE ces constantes et
+    //  suit donc le renommage tout seul — c'est exactement pour cela qu'il les
+    //  importe au lieu de recopier les chaines. Les mesures de propriete, en
+    //  dessous, n'utilisent que les constantes importees.
+    expect(DEMO_KEY, "le voisin a renomme sa clef de demonstration").toBe("josan_demo");
+    expect(AUFTRAG_KEY, "le voisin a renomme sa clef d'ordre de mission").toBe("josan_tutorial");
   });
 
   it("⭐ apres le depart, la demonstration est eteinte", () => {
