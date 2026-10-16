@@ -191,7 +191,15 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // deux planchers qui suivent ne sont qu'un repère de grandeur, jamais une
     // égalité (mesure du 12.10 soir : 4086 gruen, 1546 ohne).
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4086);
+    // 16.10.2026 · BUGS-947 — PLANCHER FIXE A LA MESURE, cause nommee : 4086
+    // datait du 12.10, AVANT la reparation de l'instrument (K12 « le corps
+    // gagne sur la declaration », JOSAN-V2-003/004 de L15 : le balayage ne
+    // voyait que les .js et resolvait mal les fonctions d'appui). L'instrument
+    // repare RETIRE des faux verts et en GAGNE de vrais (mesure L15 sur deux
+    // arbres : gruen->rot 0, gruen->ohne 0, ohne->gruen +2/+3) ; le solde sur
+    // l'arbre d'integration est 4040. Un plancher ne descend qu'avec sa cause
+    // ecrite, et il remonte a la mesure apres chaque fusion.
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4040);
     expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
   });
 
