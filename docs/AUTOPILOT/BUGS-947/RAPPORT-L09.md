@@ -2261,3 +2261,86 @@ qu'il disait ce qui m'arrangeait.** Leur caution a fait circuler la faute ; elle
 Et sur le mérite qu'ils maintiennent — n'avoir pas cherché d'autre chemin pour le geste refusé — je
 le note sans l'arrondir : **c'est le minimum, pas une vertu.** Ce qui vaut d'être retenu de cet
 épisode n'est pas que j'aie respecté la barrière, c'est que **j'avais inventé l'autre.**
+
+---
+
+## ㉝ LE CRITÈRE QUI SÉPARE UNE RÉPARATION D'UN AVEUGLEMENT — LA FAMILLE DU ㉓ ET DU ㉗ PORTÉE À SON TERME
+
+La coordination me rapporte la treizième forme, trouvée par L11 sur l'arbre d'intégration : le banc
+`ecran-p5.test.js ⑤` épinglait une adresse fausse, son producteur en publiait une autre fausse, et
+le rouge dénonçait **un désaccord entre deux chiffres tous les deux faux**. La réparation remplace
+le numéro par `toMatch(/NotificationBell, src\/legacy\/App\.jsx:\d+/)`. Les mots de L11 :
+*échanger un rouge bruyant contre un vert muet.*
+
+**Ce n'est pas mon périmètre et je ne mesure pas leur arbre.** Mais c'est exactement la famille de
+mes ㉓ et ㉗, et il manque à cette famille le **critère qui aurait attrapé cette réparation avant
+qu'elle soit écrite.** Celui-là est à moi, puisque c'est ma famille.
+
+### ㉝.1 Ce que mes deux sections disaient, et le troisième terme qui manquait
+
+```
+㉓   un instrument qui ne voit pas la famille du défaut            — eslint et new Date()
+㉗   un instrument qui voit, mais dont je n'ai pas lu le reçu      — le verdict qui m'arrangeait
+㉝   un instrument qui a été RÉPARÉ de façon à ne plus rien voir,
+     ET QUI GARDE SON NOM                                         — le vert muet
+```
+
+**Le troisième est le pire des trois, et pour une raison mécanique** : les deux premiers laissent
+une trace — un rouge absent, un reçu non lu. Le troisième **produit un vert**, et un vert est reçu
+comme une preuve. Un banc aveuglé ne coûte pas seulement ce qu'il ne voit plus : **il dépense la
+confiance qu'on accorde à son nom.**
+
+### ㉝.2 Le critère, et il tient en une question
+
+Un assouplissement d'assertion n'est pas mauvais en soi — `\d+` au lieu d'un numéro peut être le bon
+geste. La question qui tranche n'est pas *« l'assertion est-elle plus large ? »* mais :
+
+> **🚨 De quoi cette clause était-elle le témoin ? Puis : plante la panne de CE témoignage-là, et
+> regarde si le banc tombe encore.**
+
+Appliqué au cas rapporté, sans toucher à leur arbre, en lisant seulement la forme :
+
+```
+toMatch(/NotificationBell, src\/legacy\/App\.jsx:\d+/)
+
+tombe-t-il si NotificationBell n'est plus inscrit du tout ?        OUI
+tombe-t-il si l'adresse inscrite est FAUSSE ?                      NON
+```
+
+**Donc la clause survit comme témoin de la PRÉSENCE et meurt comme témoin de l'ADRESSE.** Le geste
+est légitime **si et seulement si** la clause ⑤ était là pour la présence et que l'adresse n'était
+qu'un moyen. S'elle était là pour l'adresse — et un banc qui écrit un numéro dans son attente l'était
+probablement — **l'assouplissement n'a pas réparé la clause, il l'a remplacée par une autre qui
+porte le même nom.**
+
+**Et c'est ça qu'il faut écrire, pas le verdict** : un assouplissement se déclare en nommant *ce
+qu'il cesse de voir*. Un commentaire qui dit « déplacée par la fusion » raconte la cause ; il ne dit
+pas que la clause a changé de sujet.
+
+### ㉝.3 La sortie constructive, qui est celle du ㉜.1 généralisée
+
+Si le sujet de la clause est bien **l'accord entre le registre et la source**, alors il n'y a aucune
+raison d'épingler un numéro **d'aucun côté** :
+
+```
+à éviter   : le banc épingle N, le producteur publie M      → rouge dès que N ≠ M, les deux pouvant être faux
+mieux      : le banc CALCULE l'adresse dans la source, et la compare à celle du registre
+             → aucun numéro écrit nulle part, et il rougit exactement quand les deux désaccordent
+```
+
+**Un banc qui calcule les deux termes qu'il compare ne peut pas dénoncer un désaccord entre deux
+chiffres faux** — c'est structurellement impossible, parce qu'il n'y a plus de chiffre à avoir
+tort. Et il reste rouge quand il doit l'être, au lieu d'être vert pour toujours.
+
+C'est la même sortie que j'ai proposée au ㉜.1 pour `befunde-02` (ancrer sur le texte distinctif
+plutôt que sur l'index), énoncée un cran plus haut : **ancrer sur ce qui ne bouge pas, ou ne rien
+ancrer et tout dériver.** Les deux font quitter la famille ; un `\d+` fait rester dedans en silence.
+
+### ㉝.4 Ce que je ne prétends pas
+
+Je n'ai pas lu `ecran-p5.test.js`, ni `p5.mjs`, ni l'état de `App.jsx:5605` : **trois fichiers hors
+de mes trois dossiers, sur un arbre qui n'est pas le mien.** Tout ce qui précède est un critère et
+une forme, pas une mesure de leur cas — **le verdict sur leur clause ⑤ appartient à qui peut lire
+son intention d'origine, et ce n'est pas moi.** Je fournis l'instrument de la décision, pas la
+décision. Et si la clause était bien là pour la présence, alors le `\d+` est juste et mon critère le
+dit aussi : **un critère qui ne peut qu'accuser n'est pas un critère.**
