@@ -1,3 +1,6 @@
+//  16.10.2026, a la fonte : le fichier s appelait n437-… et entrait en
+//  collision avec la serie n<NNN> de la maison (n340 ⑯). Le defaut qu il
+//  documente RESTE le n°437 — la reference vit ici, pas dans le nom.
 // ============================================================
 //  BUGS-947 L12 · n°437 et les quatre voisines — UN ECHEC NE PARLE PAS
 //  COMME UN SUCCES.
