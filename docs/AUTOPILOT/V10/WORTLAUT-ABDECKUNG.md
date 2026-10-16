@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-15 00:55.
+Compile le 2026-10-16 05:10.
 
 ## Le compte
 
@@ -389,7 +389,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 114 | — |
 | 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | code | — | 11 | — |
 | 221 | LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES. | code | — | 1 | — |
-| 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 13 | — |
+| 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 14 | — |
 | 223 | LES ONZE RÈGLES OUVERTES REÇOIVENT LEUR RÉPONSE. Ce qui est RÈGLE | code | — | 22 | — |
 | 224 | SIX RÉPONSES, SIX RÈGLES. ① « Helfer » sans autre précision vaut | code | — | 18 | — |
 | 225 | LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE | code | — | 1 | — |
@@ -403,7 +403,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 233 | « GS/SR » N'EXISTE PAS : LA COLONNE DU LEISTUNGSNACHWEIS INFRAGO EST | code | — | 7 | — |
 | 234 | « ART DER ARBEIT » DANS LE SCHICHT-DETAIL SERT À LA BAUSTELLEN- | code | — | 1 | — |
 | 235 | UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE | code | — | 9 | — |
-| 236 | LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR | code | — | 1 | — |
+| 236 | LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR | code | — | 2 | — |
 | 237 | UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce | code | — | 15 | — |
 | 238 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne | code | — | 12 | — |
 | 239 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET | code | — | 7 | — |
@@ -423,7 +423,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 254 | LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI | code | — | 20 | — |
 | 255 | UN DOCUMENT PART AU SAKRA DE LA SCHICHT, OU À QUI DE DROIT, COMME | code | — | 6 | — |
 | 256 | L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les | code | — | 2 | — |
-| 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 13 | — |
+| 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 14 | — |
 | 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 13 | — |
 | 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 16 | — |
 | 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 52 | — |
@@ -702,7 +702,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | code | — | 2 | — |
 | 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU | dossier | — | 0 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 545 | CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master, | code | — | 2 | — |
-| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | code | — | 10 | — |
+| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | code | — | 11 | — |
 | 547 | LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Re | dossier | — | 0 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 548 | SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages q | code+dossier | — | 1 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'E | code | — | 2 | — |

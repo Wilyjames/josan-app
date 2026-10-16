@@ -58,15 +58,36 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
   // On calcule le verdict À CHAQUE FRAPPE, pas au moment d'enregistrer :
   // découvrir qu'une clé a été écartée APRÈS avoir cliqué « enregistrer »
   // laisse croire qu'elle a été acceptée puis perdue.
+  // ============================================================
+  //  16.10.2026 · BUGS-947 S122-4 et S122-6 (le même défaut, deux fois) —
+  //  UN CHAMP VIDE N'EST PAS UN POIDS DE ZERO.
+  //
+  //  `Number(String("").replace(",", "."))` vaut 0, et 0 est fini : un champ
+  //  qu'on vient de vider (ou qui ne porte que des espaces) passait les deux
+  //  tests à la fois — il entrait dans `eigene` comme un poids ZERO, et il
+  //  était absent de `ungueltig`, donc aucun avertissement. Le critère
+  //  disparaissait du barème sans un mot, et l'ordre des propositions
+  //  changeait pour tout le monde.
+  //
+  //  Un seul lecteur de la saisie, maintenant, pour les deux usages : vider
+  //  un champ ne vaut pas « zéro », cela veut dire « je n'ai rien dit », et
+  //  l'écran le dit à son tour (le champ entre dans `ungueltig`). Qui veut
+  //  vraiment zéro tape zéro.
+  // ============================================================
+  const zahlVon = (x) => {
+    const roh = String(x == null ? "" : x).trim();
+    if (roh === "") return null;
+    const n = Number(roh.replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  };
   const eigene = {
     ...fremde,
     ...Object.fromEntries(GEWICHT_SCHLUESSEL
-      .map((k) => [k, Number(String(werte[k]).replace(",", "."))])
-      .filter(([, v]) => Number.isFinite(v))),
+      .map((k) => [k, zahlVon(werte[k])])
+      .filter(([, v]) => v !== null)),
   };
   const pruefung = gfEinstellungPruefen(eigene);
-  const ungueltig = GEWICHT_SCHLUESSEL.filter((k) =>
-    !Number.isFinite(Number(String(werte[k]).replace(",", "."))));
+  const ungueltig = GEWICHT_SCHLUESSEL.filter((k) => zahlVon(werte[k]) === null);
 
   return (
     <div className="geld-banner no-print reihe gb-fokus gb-gold" id="barem-editor"

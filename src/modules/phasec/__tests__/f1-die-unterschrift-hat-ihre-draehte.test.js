@@ -61,7 +61,19 @@ const STRICH = "data:image/png;base64,iVBORw0KGgo=";
 // ------------------------------------------------------------
 function wochen() {
   const b = emptyBlock();
-  b.titles[0] = "Beispielstrecke Ost";
+  // 16.10.2026 · BUGS-947 — LE KASTEN NOMME LE JOUR QU'ON CONTROLE.
+  //
+  // Le titre ne vivait qu'au jour 0, alors que ce banc planifie une Schicht
+  // les jours 0 ET 1, et prepare sa Kontrolle sur le jour 1 (`kontrolleRangen`,
+  // `tage: [1]`). Le nom de la Baustelle ne tombait donc juste que par le repli
+  // « n'importe quel jour du Kasten » de `kontrolleVorbereiten` — repli que le
+  // lot L03 retire a dessein (S069-1/2/3 : « le nom vient des jours choisis, et
+  // d'aucun autre », pour que le MANQUE se signale au lieu d'etre comble par le
+  // titre d'un autre jour). Sa correction est juste, et c'est le decor de ce
+  // banc qui etait mince : un Baustellenkasten reel porte le nom de la
+  // Baustelle sur chacun de ses jours planifies. Le decor le porte donc aussi,
+  // et aucune assertion n'a bouge — celle du bas en gagne une.
+  for (const d of [0, 1]) b.titles[d] = "Beispielstrecke Ost";
   b.addr = "Beispielweg 1, 00000 Beispielstadt";
   for (const d of [0, 1]) {
     b.days[d] = {
@@ -300,6 +312,14 @@ describe("CHAÎNE · la branche KONTROLLE passe les mêmes fils", () => {
     const kon = await kontrolleRangen();
     const { offenePflicht } = await import("../../../lib/dokument/objekt.js");
     expect(offenePflicht(kon), "la Kontrolle du banc n'a aucune case obligatoire ouverte").toEqual([]);
+    // 16.10.2026 · BUGS-947 — ET ON NOMME CE QU'ELLE A LU. Une liste vide dit
+    // « rien ne manque » sans dire ce qui a ete trouve : quand le nom de la
+    // Baustelle a cesse de se lire, ce banc montrait un tableau contre un
+    // tableau vide, et il fallait fouiller `kontrolleVorbereiten` pour savoir
+    // de quel champ il parlait. Il nomme desormais le champ, sa valeur et sa
+    // provenance — le jour CONTROLE, pas un autre.
+    expect(kon.felder.baustelle, "la Kontrolle lit le nom du jour qu'elle controle")
+      .toMatchObject({ wert: "Beispielstrecke Ost", schicht: "plan", herkunft: "Wochenplan" });
     lesen([kon]);
     await sitzung("Gerda Beispiel", "chefin");
     let { props } = await rendern({ schirm: PHASEC_SCHIRME.KONTROLLE, baustelleKey: KEY, tag: 1 }, "chefin");

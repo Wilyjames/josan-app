@@ -161,18 +161,37 @@ const _faelle = {
     const neue = r.fall.antwort[r.fall.antwort.length - 1];
     const bisher = (alle[r.fall.schluessel] && Array.isArray(alle[r.fall.schluessel].antwort))
       ? alle[r.fall.schluessel].antwort : [];
-    const zuletzt = bisher.length ? bisher[bisher.length - 1] : null;
-    if (zuletzt && zuletzt.wer === neue.wer && zuletzt.text === neue.text
-      && zuletzt.am === neue.am && (zuletzt.bereich || "") === (neue.bereich || ""))
+    // 16.10.2026 · BUGS-947 S130-4 (suite) — LE GARDE DU DOUBLON REGARDE TOUT
+    // LE FIL, PAS SEULEMENT SA DERNIERE LIGNE. Tant que le fil de l'appelant
+    // REMPLACAIT le fil range, un rejeu ne pouvait rien doubler : il ecrasait.
+    // Maintenant que la ligne neuve S'AJOUTE au fil relu (plus bas), un rejeu
+    // arrive APRES la reponse d'un autre service ne tombe plus en derniere
+    // position — et le doublon que ce garde existe pour refuser passerait.
+    // L'identite d'une reponse est la meme qu'au 23.09 : la main, le texte, le
+    // jour et le domaine.
+    const gleich = (x) => x && x.wer === neue.wer && x.text === neue.text
+      && x.am === neue.am && (x.bereich || "") === (neue.bereich || "");
+    if (bisher.findIndex(gleich) >= 0)
       return { ...r, fall: { ...r.fall, antwort: bisher }, schon: true };
+    // 16.10.2026 · BUGS-947 S130-4 — LE FIL S'ECRIT SUR CE QUI EST RANGE,
+    // PAS SUR CE QUE L'ECRAN TENAIT. `r.fall.antwort` est construit par
+    // `fallBeantworten` A PARTIR DU `fall` QUE L'APPELANT A PASSE : un objet
+    // rendu a l'ecran, qui peut dater de plusieurs minutes. La relecture
+    // (`alle`) ne servait QU'au garde du doublon juste au-dessus, puis le fil
+    // de l'appelant REMPLACAIT le fil range. Une reponse qu'un autre service
+    // venait de poser entre-temps disparaissait — et « une reponse est un
+    // fait humain : elle ne se recalcule pas », dit l'en-tete de ce magasin.
+    // Le fil ecrit est donc le fil RELU, plus la ligne neuve ; et c'est lui
+    // qu'on rend, pour que l'ecran montre le dossier entier.
+    const zusammen = [...bisher, neue];
     await sSet(FAELLE_KEY, { faeden: { ...alle,
-      [r.fall.schluessel]: { antwort: r.fall.antwort } } });
+      [r.fall.schluessel]: { antwort: zusammen } } });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "fall_beantwortet",
       akteur, ref: r.fall.schluessel,
       details: { baustelle: r.fall.baustelle, datum: r.fall.datum,
         wer, bereich, text } });
     invalidiere();
-    return r;
+    return { ...r, fall: { ...r.fall, antwort: zusammen } };
   },
 
   /** Retire les fils dont la clé satisfait le prédicat — pour la purge. */
@@ -273,16 +292,24 @@ const _roh = {
     // seul passage — plus une invalidation, donc un re-rendu complet du plan
     // pour rien. Si aucune case du paquet ne diffère de ce qui est rangé, il
     // n'y a rien à écrire ni à raconter.
-    const geaendert = liste.some((p) => {
+    // 16.10.2026 · BUGS-947 S130-5 — ON COMPTE CE QUI A CHANGE, PAS CE QU'ON
+    // A RECU. Le garde ci-dessus répond « quelque chose a-t-il bougé ? », et
+    // c'est la bonne question pour décider d'écrire. Mais le nombre rendu et
+    // celui du Verlauf étaient `liste.length`, la taille du PAQUET : un
+    // paquet de vingt cases dont une seule diffère faisait lire
+    // « 20 distanzen_gesetzt » à qui relit la trace, et le runner géo
+    // affichait vingt écritures pour une. Les données étaient justes, le
+    // compte mentait — et c'est le compte qu'on relit un mois plus tard.
+    const geaendert = liste.filter((p) => {
       const k = distanzSchluessel(p.kriterien);
       return JSON.stringify(vorher[k] || null) !== JSON.stringify(neu[k] || null);
     });
-    if (!geaendert) return 0;
+    if (!geaendert.length) return 0;
     await sSet(DISTANZ_KEY, { eintraege: neu });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "distanzen_gesetzt",
-      akteur, ref: null, details: { anzahl: liste.length } });
+      akteur, ref: null, details: { anzahl: geaendert.length } });
     invalidiere();
-    return liste.length;
+    return geaendert.length;
   },
 
   /** UNE ADRESSE A CHANGÉ — on retire ce qui la mentionne.

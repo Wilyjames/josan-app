@@ -46,6 +46,13 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
   const [offen, setOffen] = useState(false);
   const [filter, setFilter] = useState("");
   const [bearb, setBearb] = useState(null); // { schluessel, km, grund }
+  // 16.10.2026 · BUGS-947 S122-8 — UN SEUL ENVOI PAR GESTE. Le bouton restait
+  // actif pendant l'attente de `setzen` : un double clic envoyait DEUX
+  // corrections et posait DEUX lignes `distanz_gesetzt` au journal, avec deux
+  // horodatages, pour un seul geste. Le kilométrage rangé est le même — c'est
+  // la trace qui mentait, et c'est elle qu'on relit pour savoir qui a corrigé
+  // quoi, et combien de fois.
+  const [laeuft, setLaeuft] = useState(false);
 
   // La garde de la maison depuis le n°302 : sans le droit, pas de bouton —
   // on ne montre pas une porte pour la refuser au clic.
@@ -53,12 +60,33 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
 
   const zeilen = zeilenAusMatrix(matrix, filter);
 
+  // 16.10.2026 · BUGS-947 S123-1 — « 1.234 » N'EST PAS 1,234 KM.
+  // `Number("1.234")` vaut 1,234, arrondi à 1,2 km, et c'était enregistré
+  // sans un mot : mille deux cent trente-quatre kilomètres devenaient un
+  // kilomètre deux. Le point est le séparateur des MILLIERS dans l'écriture
+  // allemande des nombres, et la virgule celui des décimales. On retire donc
+  // les points de groupement avant de lire la virgule — et un nombre qui
+  // porte DEUX virgules, ou un point décimal après la virgule, n'est pas un
+  // nombre : il est refusé plutôt que deviné.
+  const kmVon = (x) => {
+    const roh = String(x == null ? "" : x).trim();
+    if (!/^-?\d{1,3}(\.\d{3})*(,\d+)?$|^-?\d+(,\d+)?$|^-?\d+(\.\d+)?$/.test(roh)) return NaN;
+    // « 1.234 » (trois chiffres après le point) est un millier, pas un
+    // décimal : c'est la seule lecture qu'une saisie allemande autorise.
+    const ohnePunkte = /^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(roh) ? roh.replace(/\./g, "") : roh;
+    return Number(ohnePunkte.replace(",", "."));
+  };
+
   const speichern = async (z) => {
+    // S122-8 : la porte se ferme AVANT la premiere attente, et se rouvre dans
+    // le `finally` — un refus ne doit pas la laisser close.
+    if (laeuft) return;
     if (!bearb || !String(bearb.grund || "").trim()) {
       toast && toast(tt("Grund ist Pflicht"), "warn"); return;
     }
-    const km = Number(String(bearb.km).replace(",", "."));
+    const km = kmVon(bearb.km);
     if (!isFinite(km) || km <= 0) { toast && toast(tt("Bitte eine gültige Kilometerzahl eingeben"), "warn"); return; }
+    setLaeuft(true);
     try {
       await distanzRepository.setzen(
         { art: z.art, von: z.von, nach: z.nach },
@@ -69,6 +97,7 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
       toast && toast("✎ " + tt("Entfernung korrigiert"));
       onGeaendert && onGeaendert();
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { setLaeuft(false); }
   };
 
   return (
@@ -101,8 +130,9 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
                       aria-label={tt("Grund (Pflicht)")}
                       value={bearb.grund}
                       onChange={(e) => setBearb({ ...bearb, grund: e.target.value })} />
-                    <button className="btn-ghost sm" onClick={() => setBearb(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim" data-anker="distanz.speichern" disabled={!String(bearb.grund || "").trim()}
+                    <button className="btn-ghost sm" disabled={laeuft} onClick={() => setBearb(null)}>{tt("Abbrechen")}</button>
+                    <button className="btn-prim" data-anker="distanz.speichern"
+                      disabled={laeuft || !String(bearb.grund || "").trim()}
                       title={String(bearb.grund || "").trim() ? "" : tt("Grund ist Pflicht")}
                       onClick={() => speichern(z)}>{tt("Speichern")}</button>
                   </>

@@ -160,14 +160,41 @@ export const AKTION_EMPFAENGER_GEAENDERT = "schicht_empfaenger_geaendert";
 /** Le motif que reçoit celui qu'on retire. Deux chaînes, traduites en cinq
  *  langues : « un refus exige son motif » — un retrait aussi. Celui qui lit
  *  « tu n'es plus planifié » a le droit de savoir ce qui l'a remplacé. */
+// ============================================================
+//  16.10.2026 · BUGS-947 S130-3 — LE MOTIF NOMMAIT LA MAUVAISE COLONNE.
+//
+//  `wegen` dit QUELLE colonne a fait basculer le destinataire :
+//  « abgerechnet » ou « gemeldet ». Le second motif disait pourtant
+//  « Abgerechnet als geändert » — un changement de la colonne « gemeldet als »
+//  était donc annoncé à l'homme retiré comme un changement de l'AUTRE colonne.
+//  Et la même phrase servait de REPLI quand `wegen` est vide : un retrait dont
+//  on ne connait pas la cause affirmait tout de même une cause.
+//
+//  Chaque cas dit maintenant ce qui est vrai, et le repli est neutre. Les
+//  deux phrases retenues sont des libellés que la maison porte DÉJÀ dans ses
+//  cinq langues (`i18n.auto.js`) : « Empfänger der Schicht geändert » est le
+//  libellé même de cette action (`AKTION_EMPFAENGER_GEAENDERT`).
+//
+//  A ROUTER (hors périmètre L10, lot L02 pour `i18n`) : un motif PROPRE au
+//  cas « gemeldet », du type « Jemand anderes ist als „gemeldet als“
+//  eingetragen. », serait plus précis que le libellé neutre — mais c'est un
+//  texte NEUF, qui exige ses cinq traductions. Tant qu'il n'existe pas, un
+//  motif neutre et vrai vaut mieux qu'un motif précis et faux.
+// ============================================================
 export const ENTZUG_GRUND = {
   abgerechnet: "Jemand anderes ist als „abgerechnet als“ eingetragen.",
-  gemeldet: "Abgerechnet als geändert",
+  gemeldet: "Empfänger der Schicht geändert",
+  /** Le repli : la colonne n'est pas connue, donc on ne la nomme pas. */
+  standard: "Empfänger der Schicht geändert",
 };
 
-/** Le motif du retrait, pour un `wechsel` rendu par `empfaengerWechsel`. */
-export const entzugGrund = (wechsel) =>
-  ENTZUG_GRUND[(wechsel && wechsel.wegen) || ""] || ENTZUG_GRUND.gemeldet;
+/** Le motif du retrait, pour un `wechsel` rendu par `empfaengerWechsel`.
+ *  Jamais vide : un retrait sans motif est un retrait muet. */
+export const entzugGrund = (wechsel) => {
+  const wegen = (wechsel && wechsel.wegen) || "";
+  return (wegen === "abgerechnet" || wegen === "gemeldet")
+    ? ENTZUG_GRUND[wegen] : ENTZUG_GRUND.standard;
+};
 
 // ============================================================
 //  LA TRACE — ET POURQUOI ELLE EST ICI, PAS DANS L'ÉCRAN.
