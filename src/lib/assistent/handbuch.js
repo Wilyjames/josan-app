@@ -252,10 +252,10 @@ export function handbuchSaetze(treffer, frage) {
   //  du manuel était posée telle qu'elle est écrite dans la table, en ISO :
   //  « Dieses Handbuch ist vom 2026-08-09 ». Le tri, lui, A BESOIN de l'ISO
   //  (il est chronologique) : on trie d'abord, on met en forme ensuite.
-  const stände = new Set();
+  const staende = new Set();
   for (const x of t) {
     const stand = tagDeutsch(handbuchStand(x.handbuch));
-    if (stand) stände.add(handbuchStand(x.handbuch));
+    if (stand) staende.add(handbuchStand(x.handbuch));
     s.push({
       text: `${x.name}, Abschnitt „${x.titel}“${stand ? ` (Stand ${stand})` : ""}.`,
       quelle: `Handbuch ${x.handbuch}${x.anker ? "#" + x.anker : ""}`,
@@ -268,7 +268,7 @@ export function handbuchSaetze(treffer, frage) {
   // LA RÉSERVE QUI COMPTE LE PLUS AUJOURD'HUI. Les manuels sont plus vieux
   // que l'application. Une citation qui tairait cela ferait passer une
   // ancienne marche à suivre pour la bonne.
-  const liste = [...stände].sort().map(tagDeutsch);
+  const liste = [...staende].sort().map(tagDeutsch);
   if (liste.length) {
     s.push({
       grenze: true,
