@@ -13664,6 +13664,7 @@ export default {
     "Kein Bedarf für diesen Zeitraum gefunden.": "Aucun besoin trouvé sur cette période.",
     "plant gerade": "planifie en ce moment",
     "Weitere Sitzungen planen gerade": "D'autres sessions planifient en ce moment",
+    "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "La quantité de cette contre-écriture a déjà été corrigée — cette réception ne se modifie plus",
   },
   "en": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Switching request documents (form, switching order, confirmation number)",
@@ -27308,6 +27309,7 @@ export default {
     "Kein Bedarf für diesen Zeitraum gefunden.": "No demand found for this period.",
     "plant gerade": "is planning right now",
     "Weitere Sitzungen planen gerade": "More sessions are planning right now",
+    "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "The quantity of this counter-entry has already been corrected — this acceptance can no longer be changed",
   },
   "tr": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Kesme talebi belgeleri (form, anahtarlama emri, geri bildirim numarası)",
@@ -40952,6 +40954,7 @@ export default {
     "Kein Bedarf für diesen Zeitraum gefunden.": "Bu dönem için ihtiyaç bulunamadı.",
     "plant gerade": "şu anda planlıyor",
     "Weitere Sitzungen planen gerade": "Başka oturumlar da şu anda planlıyor",
+    "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "Bu karşı kaydın miktarı daha önce düzeltilmiş — bu kabul artık değiştirilemez",
   },
   "pl": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Dokumenty wniosku o wyłączenie (formularz, polecenie łączeniowe, numer potwierdzenia)",
@@ -54602,6 +54605,7 @@ export default {
     "Kein Bedarf für diesen Zeitraum gefunden.": "Nie znaleziono potrzeby w tym okresie.",
     "plant gerade": "teraz planuje",
     "Weitere Sitzungen planen gerade": "Kolejne sesje teraz planują",
+    "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "Ilość tego zapisu przeciwstawnego została już poprawiona — tego odbioru nie można już zmienić",
   },
   "ro": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Documentele cererii de scoatere de sub tensiune (formular, ordin de comutare, număr de confirmare)",
@@ -68247,5 +68251,6 @@ export default {
     "Kein Bedarf für diesen Zeitraum gefunden.": "Niciun necesar găsit în această perioadă.",
     "plant gerade": "planifică acum",
     "Weitere Sitzungen planen gerade": "Alte sesiuni planifică acum",
+    "Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern": "Cantitatea acestei contra-înregistrări a fost deja corectată — această recepție nu se mai poate modifica",
   }
 };
