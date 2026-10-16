@@ -125,7 +125,7 @@ export function arbzgEinstellungen(einstellungen) {
  *  une Schicht annulée ne contraint plus le repos (n°177), et la clé du nom
  *  se normalise des deux côtés (n°321 puis n°393).
  */
-export function arbzgMessung(woche, name) {
+export function arbzgMessung(woche, name, vorwoche = null) {
   const schluessel = namensSchluessel(text(name));
   // UNE SEMAINE EST LUE QUAND ELLE PORTE SES BLOCS. Un objet sans `blocks`
   // n'est pas une semaine vide, c'est une semaine qu'on n'a pas lue, et
@@ -136,12 +136,14 @@ export function arbzgMessung(woche, name) {
   if (!woche || !Array.isArray(woche.blocks) || !schluessel) {
     return Object.freeze({ gemessen: false, jeTag: null, ruheLuecken: null });
   }
-  const alle = weekEinsaetze(woche)
+  const meine = (w) => weekEinsaetze(w)
     .filter((e) => e && e.name && e.von && e.bis && geplanteSchicht(e))
     .filter((e) => namensSchluessel(e.name) === schluessel);
+  const alle = meine(woche);
   const jeTag = {};
   for (const e of alle) jeTag[e.tag] = zahl(jeTag[e.tag]) + zahl(e.net);
-  const seg = alle.map((e) => {
+  // Les bornes d'un service en minutes depuis le LUNDI 00:00 de SA semaine.
+  const segmente = (liste) => liste.map((e) => {
     const [vh, vm] = text(e.von).split(":").map(Number);
     const [bh, bm] = text(e.bis).split(":").map(Number);
     const s = zahl(e.tag) * 1440 + zahl(vh) * 60 + zahl(vm);
@@ -149,14 +151,48 @@ export function arbzgMessung(woche, name) {
     if (en <= s) en += 1440;
     return { tag: e.tag, s, en };
   }).sort((a, b) => a.s - b.s);
+  const seg = segmente(alle);
   const ruheLuecken = [];
+  // ------------------------------------------------------------
+  //  DEFAUT S032-3 — LE REPOS AVANT LE PREMIER SERVICE DE LA SEMAINE.
+  //
+  //  La mesure ne lisait qu UNE semaine : le premier service n avait donc
+  //  aucune lacune devant lui, et le repos du dimanche soir au lundi matin
+  //  n etait JAMAIS mesure. Un dimanche 23:00-07:00 suivi d un lundi
+  //  06:00-14:00 laisse sept heures de repos, bien en dessous des onze, et
+  //  aucun constat ne sortait.
+  //
+  //  `vorwoche` est FACULTATIVE, et son absence ne s invente pas : sans elle
+  //  la mesure se comporte comme avant, elle ne fabrique pas un repos de onze
+  //  heures qu elle n a pas lu. Les bornes de la semaine precedente se
+  //  ramenent au repere de CETTE semaine en retranchant sept jours — ce sont
+  //  des cases de plan, pas des instants, donc 7 × 1440 minutes exactement.
+  // ------------------------------------------------------------
+  if (vorwoche && Array.isArray(vorwoche.blocks)) {
+    const vor = segmente(meine(vorwoche));
+    if (vor.length && seg.length) {
+      const letztesEnde = Math.max(...vor.map((x) => x.en)) - 7 * 1440;
+      ruheLuecken.push({ tag: seg[0].tag, minuten: Math.max(0, seg[0].s - letztesEnde) });
+    }
+  }
+  // DEFAUT 29 (route par le lot L16), SUR LA JUMELLE DE `arbzgMap` — le repos
+  // se compte depuis la DERNIERE FIN, pas depuis la fin du voisin dans la
+  // liste. La liste est triee par heure de DEBUT : un service court englobe
+  // par un service long cassait la chaine. Trois services le meme jour —
+  // 06:00-22:00, 08:00-10:00, puis 23:00 — faisaient mesurer 1 380 − 600 =
+  // 780 minutes de repos alors que la derniere fin reelle est 22:00 et que le
+  // repos vaut UNE heure. La correction porte ici ET dans `arbzgMap` : le
+  // banc G2 croise les deux mesures sur la meme semaine, et deux lois du
+  // meme nom qui divergent sont pires qu une seule qui se trompe.
+  let maxEn = seg.length ? seg[0].en : 0;
   for (let i = 1; i < seg.length; i += 1) {
-    const luecke = seg[i].s - seg[i - 1].en;
+    const luecke = seg[i].s - maxEn;
     // DEFAUT JOSAN-V2-R06 — une lacune NEGATIVE veut dire que deux services
     // se CHEVAUCHENT, donc le pire manquement au repos qui soit. Le code la
     // jetait, et la regle du repos ne se declenchait jamais pour elle. Un
     // chevauchement compte desormais pour zero minute de repos.
     ruheLuecken.push({ tag: seg[i].tag, minuten: Math.max(0, luecke) });
+    if (seg[i].en > maxEn) maxEn = seg[i].en;
   }
   return Object.freeze({
     gemessen: true,
@@ -175,7 +211,17 @@ export function ausgleichFenster(bis, wahl) {
   if (Number.isNaN(ende.getTime())) return null;
   const start = new Date(ende);
   if (wahl === "24_wochen") start.setDate(start.getDate() - (24 * 7) + 1);
-  else start.setMonth(start.getMonth() - 6);
+  else {
+    // DEFAUT S032-4 — `setMonth` NE RACCOURCIT PAS LE JOUR, IL DEBORDE.
+    // Depuis le 31 aout, « moins six mois » donne le 31 fevrier, que la date
+    // reporte au 3 mars : la fenetre de la moyenne perdait trois jours, et la
+    // moyenne par jour ouvrable changeait avec le jour du mois ou quelqu un
+    // ouvrait l ecran. Quand le jour a bouge, on le ramene au DERNIER jour du
+    // mois vise — `setDate(0)` recule au dernier jour du mois precedent.
+    const zielTag = start.getDate();
+    start.setMonth(start.getMonth() - 6);
+    if (start.getDate() !== zielTag) start.setDate(0);
+  }
   return Object.freeze({ von: isoDay(start), bis: isoDay(ende), wahl: text(wahl) });
 }
 

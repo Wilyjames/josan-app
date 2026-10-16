@@ -63,11 +63,38 @@ export function lohnMonatSperrtKosten(kosten) {
 }
 
 // ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
-export function statusWirkung(st){st=clean(st);
-  if(st==="Storniert")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Storniert"};
-  if(st==="Ausfallschicht unbezahlt")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Ausfall · unbezahlt"};
-  if(st==="Ausfallschicht bezahlt")return{zaehlt:true,lohn:true,zuschl:false,fuel:false,pending:false,label:"Ausfall · bezahlt"};
-  if(st==="Ausfallschicht")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Ausfall · Entscheidung offen"};
+// ============================================================
+//  DEFAUT 50 (route par le lot L16) — « storniert » EN MINUSCULES ETAIT PAYE.
+//
+//  La comparaison portait sur la CASSE EXACTE, et `clean` (format.js) ne
+//  touche pas a la casse : un classeur ou un import qui ecrit « storniert »,
+//  « STORNIERT » ou « Ausfallschicht Bezahlt » tombait dans la branche finale
+//  et rendait `{zaehlt:true, lohn:true, zuschl:true, fuel:true}`. Une
+//  prestation ANNULEE etait donc payee au salarie, facturee au client et
+//  comptee en carburant — dans les deux sens de la caisse — parce qu un mot
+//  avait perdu sa majuscule. Aucun controle ne l attrapait : le chiffre est
+//  plausible, c est une Schicht normale de plus.
+//
+//  `excel.js:117` ne normalisait qu UNE variante (« Ausfallschicht nicht
+//  bezahlt »), donc l import ne rattrapait rien. La serrure se ferme ICI,
+//  parce que c est le seul endroit par lequel tous les lecteurs passent.
+//
+//  Le mot se lit sans casse ET sans l espace de trop, exactement comme
+//  `katSchluessel` le fait quelques lignes plus haut pour les categories de
+//  cout. Le `label` rendu reste celui de la maison, dans sa graphie propre :
+//  une casse d entree fautive ne se recopie pas a l ecran.
+// ============================================================
+const statusSchluessel=(x)=>clean(x).toLowerCase().replace(/\s+/g," ");
+export function statusWirkung(st){const k=statusSchluessel(st);
+  if(k==="storniert")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Storniert"};
+  // « Ausfallschicht nicht bezahlt » est la graphie des classeurs ; `excel.js`
+  // la traduit a l import, mais une donnee entree par une autre porte ne
+  // passe pas par la, et « nicht bezahlt » ne doit JAMAIS tomber dans la
+  // branche « bezahlt » ni dans la branche finale qui paie.
+  if(k==="ausfallschicht unbezahlt"||k==="ausfallschicht nicht bezahlt")
+    return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Ausfall · unbezahlt"};
+  if(k==="ausfallschicht bezahlt")return{zaehlt:true,lohn:true,zuschl:false,fuel:false,pending:false,label:"Ausfall · bezahlt"};
+  if(k==="ausfallschicht")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Ausfall · Entscheidung offen"};
   return{zaehlt:true,lohn:true,zuschl:true,fuel:true,pending:false,label:""};}
 
 // ============================================================

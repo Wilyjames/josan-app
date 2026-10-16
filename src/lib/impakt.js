@@ -64,8 +64,14 @@ export function abwesenheitsImpakt({ abwesenheit, einsaetze = [],
   }
 
   // ---- la Fahrgemeinschaft : conducteur tombé = tout le monde à pied ----
+  // DEFAUT S066-2 — UNE FAHRGEMEINSCHAFT PAS ENCORE CONFIRMEE EST QUAND MEME
+  // UNE FAHRGEMEINSCHAFT. Le filtre ne gardait que « Bestätigt » : un trajet
+  // planifie ou encore ouvert dont le CONDUCTEUR tombe malade ne se signalait
+  // pas du tout, et les passagers restaient a pied sans que personne le sache.
+  // Seule l annulation retire un trajet de la liste — c est la meme regle que
+  // pour les Schichten quelques lignes plus haut.
   const fgs = (fahrgemeinschaften || []).filter((f) => f && imZeitraum(f.datum)
-    && f.status === "Bestätigt"
+    && clean(f.status) !== "Storniert"
     && ((f.fahrer && norm(f.fahrer.name) === n)
       || (f.mitfahrer || []).some((m) => norm(m.name) === n)));
   if (fgs.length) {

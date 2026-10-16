@@ -31,6 +31,7 @@
 // ============================================================
 import { SCHREIB_BEREICHE, schreibRollen, istProfil } from "./roles.js";
 import { ZUGRIFF_VERWEIGERT } from "./verlauf.js";
+import { berlinTag } from "./dates.js";
 
 /** Les neuf processus du système qualité, dans l'ordre de la réforme R11.
  *  La liste est FERMÉE : un processus inconnu n'aurait ni domaine ni preuve,
@@ -248,9 +249,19 @@ export function verweigerungenZaehlen(verlauf, { von = null, bis = null } = {}) 
   let gesamt = 0;
   for (const e of verlauf) {
     if (!e || e.aktion !== ZUGRIFF_VERWEIGERT) continue;
-    const ts = txt(e.ts).slice(0, 10);
-    if (a && ts && ts < a) continue;
-    if (b && ts && ts > b) continue;
+    // DEFAUT S088-4 — DIX CARACTERES D UN HORODATAGE UTC NE SONT PAS UN JOUR
+    // DE BERLIN. `txt(e.ts).slice(0, 10)` prenait la date UTC : un refus
+    // d acces survenu entre 22:00 et 24:00 UTC le dernier jour d une periode
+    // porte en realite le jour SUIVANT a Berlin, et se comptait donc dans la
+    // mauvaise periode — un chiffre cite en revue de direction. Le jour de
+    // Berlin se demande a `berlinTag` (Intl, jamais un decalage ecrit).
+    const ts = berlinTag(txt(e.ts));
+    // Et une entree SANS horodatage ne passe plus toutes les bornes : elle
+    // n appartient a aucune periode, donc elle sort des qu une borne est
+    // posee. La compter partout gonflait chaque periode du meme bruit.
+    if ((a || b) && !ts) continue;
+    if (a && ts < a) continue;
+    if (b && ts > b) continue;
     gesamt += 1;
     const bereich = txt((e.details && e.details.porte) || e.ref) || "unbekannt";
     const profil = txt((e.details && e.details.rolle) || e.rolle) || "unbekannt";

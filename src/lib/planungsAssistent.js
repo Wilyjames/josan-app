@@ -63,12 +63,33 @@ export function arbzgMap(week) {
       let s = e.tag * 1440 + vh * 60 + vm, en = e.tag * 1440 + bh * 60 + bm;
       if (en <= s) en += 1440; return { tag: e.tag, s, en };
     }).sort((a, b) => a.s - b.s);
+    // ------------------------------------------------------------
+    //  DEFAUT 29 (route par le lot L16) — LE REPOS SE COMPTE DEPUIS LA
+    //  DERNIERE FIN, PAS DEPUIS LA FIN DU VOISIN DANS LA LISTE.
+    //
+    //  La boucle comparait des paires CONSECUTIVES apres un tri
+    //  par heure de DEBUT : un service COURT englobe par un service LONG
+    //  cassait la chaine. Trois services le meme jour — 06:00-22:00,
+    //  08:00-10:00, puis 23:00 — donnaient :
+    //    · paire 1 : 480 − 1 320 = −840, negatif, donc ignore ;
+    //    · paire 2 : 1 380 − 600 = 780 ≥ 660, donc aucun avertissement ;
+    //  alors que la derniere fin reelle est 22:00 (1 320) et que le repos vaut
+    //  UNE heure. « >10h » sortait, « <11h Ruhe » jamais — un avertissement de
+    //  securite qui manque. On garde donc la fin MAXIMALE deja vue.
+    //
+    //  Et une lacune NEGATIVE veut dire que deux services se CHEVAUCHENT : le
+    //  pire manquement au repos qui soit. Elle compte pour zero minute, comme
+    //  `arbzgMessung` depuis JOSAN-V2-R06 — sans quoi les deux mesures de la
+    //  maison divergeraient en silence sur le meme cas.
+    // ------------------------------------------------------------
+    let maxEn = seg.length ? seg[0].en : 0;
     for (let i = 1; i < seg.length; i++) {
-      const gap = seg[i].s - seg[i - 1].en;
-      if (gap >= 0 && gap < 660) {
+      const gap = Math.max(0, seg[i].s - maxEn);
+      if (gap < 660) {
         const k = arbzgSchluessel(nm, seg[i].tag); out[k] = out[k] || [];
         if (!out[k].includes("<11h Ruhe")) out[k].push("<11h Ruhe");
       }
+      if (seg[i].en > maxEn) maxEn = seg[i].en;
     }
   });
   return out;
