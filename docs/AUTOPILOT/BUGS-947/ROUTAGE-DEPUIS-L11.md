@@ -789,6 +789,14 @@ vraiment du fichier reste rouge, ce qui est tout ce que la cellule doit dire.
 C'est le geste de L15, applique une cellule plus loin : corriger l'instrument,
 pas le code.
 
+**MAIS CE REMEDE A UN DOMAINE, ET IL NE COUVRE PAS TOUT — ajoute le 16.10 au
+soir.** L'unicite sert quand on CHERCHE une ligne ; elle **nuit** quand on
+VERIFIE qu'un numero publie designe la bonne. Le contre-exemple est mesure a la
+section 15 (`<NotificationBell` apparait deux fois dans `App.jsx`, et
+legitimement). Les trois remedes et leurs domaines y sont en table : **choisir
+cellule par cellule, d'apres la question qu'elle pose, jamais d'apres la
+commodite du geste.**
+
 ---
 
 ## 12. COORDINATION — `anschlaegeRepository.erstellen#IDEMPOTENCE` : les deux
@@ -1121,6 +1129,46 @@ porte `<NotificationBell`. Autrement dit, la forme meme du banc ⑦ de
 `leser-anker-uebertragen` — qui, lui, rejoue bien son `preuveGebaut.ort`. Alors
 `5542` rougit (et c'est ce qu'on veut : il est faux), la correction est de
 mettre `5605` dans `p5.mjs`, et la cellule redevient ce que son nom dit.
+
+### ET ICI MON REMEDE GENERAL NE MARCHERAIT PAS — LES DEUX NE SONT PAS
+### INTERCHANGEABLES
+
+Je recommande ailleurs dans ce document (section 11, « le remede durable »)
+de **chercher l'aiguille dans le FICHIER en exigeant qu'elle y soit unique**.
+**Sur cette cellule-la, ce remede echouerait**, et la mesure le dit :
+
+```
+$ git show <arbre>:src/legacy/App.jsx | grep -n '<NotificationBell'
+5605:          <NotificationBell who={glockeWer} toast={props.toast}
+19784:        {me&&<NotificationBell who={{art:"ma",id:me.id,kontoId}} toast={toast}
+```
+
+**Deux occurrences, aux memes lignes dans les cinq arbres.** Et ce n'est pas un
+defaut du code : l'app rend legitimement deux cloches. Exiger l'unicite ici,
+c'est exiger que l'app change — l'instrument dicterait au code, qui est
+exactement l'inverse du geste de L15.
+
+> **Les deux remedes repondent a deux questions differentes, et il faut savoir
+> laquelle on pose. L'unicite sert quand on CHERCHE une ligne — on tient un
+> fait, on veut son adresse. La boucle fermee sert quand on VERIFIE un numero
+> PUBLIE — on tient une adresse, on veut savoir si elle designe la bonne
+> chose. Une aiguille non unique est fatale au premier et inoffensive au
+> second.**
+
+Et il y a un **troisieme** remede, que L09 degage de `befunde-02` et qui est le
+meilleur des trois quand il s'applique : **ancrer sur le TEXTE DISTINCTIF des
+deux lignes qui se ressemblent**, et alors il n'y a plus d'index du tout — ni a
+chercher, ni a verifier, ni a recaler.
+
+| la question posee | le remede | ce qui le casse |
+|---|---|---|
+| ou est cette ligne ? | aiguille unique dans le fichier | une aiguille qui apparait deux fois |
+| ce numero publie est-il juste ? | boucle fermee (lire, ouvrir, exiger le texte) | rien de ce qu'on a vu aujourd'hui |
+| ces deux lignes se ressemblent | ancrer sur leur texte distinctif | rien : il n'y a plus d'index |
+
+**Qui generalisera un remede a l'ensemble de `lauf4` devra choisir cellule par
+cellule, et la question a se poser est celle de la premiere colonne, jamais la
+commodite de la seconde.**
 
 **Et le geste a faire tout de suite, independamment du banc : corriger
 `scripts/v10/lauf4/ecran/p5.mjs` l.74 et l.83, `5542` → `5605`.** C'est le
