@@ -42,6 +42,11 @@ import { schichtVonSchluessel, sidIndex, schluesselTeile } from "../schichtId.js
 import { aktuelleVersion, versionsKette, normDokument } from "./objekt.js";
 import { zeigerId as registerZeigerId, verschmelzeMitRegister } from "./register.js";
 import { dokumentPruefung } from "../../modules/verwaltung/logic.js";
+//  BUGS-947/S051-7 — l'etalon n 252 de la maison (« la fin de l'Einsatz est
+//  23:59:59 A BERLIN, jamais dans le fuseau du lecteur »). Il est importe, pas
+//  recopie : une seconde lecture de l'heure de Berlin divergerait au premier
+//  correctif.
+import { berlinTagEnde } from "../../modules/material/logic.js";
 import { regelVon } from "../entscheidungen.js";
 
 /** L'autorité des pièces du personnel : le `besitzer` que la file unique
@@ -93,6 +98,11 @@ const MAX_TAGE = 400;
 function tageZwischen(von, bis) {
   const a = tagIso(von);
   const b = tagIso(bis);
+  //  BUGS-947/S051-8 — UNE SEULE BORNE EST UN JOUR, LAQUELLE QUE CE SOIT. Le
+  //  repli ne nommait que `von` : une prestation qui ne porte que son `bis`
+  //  rendait une liste vide, donc la piece tombait dans « sans date » alors
+  //  qu'elle en portait une.
+  if (!a && b) return [b];
   if (!a || !b || a > b) return a && !b ? [a] : [];
   const out = [];
   const d = new Date(a + "T12:00:00");
@@ -556,7 +566,15 @@ export function fuerObjekt(eintraege, ziel, { zeitraum = null, stichtag = null }
   const art = txt(ziel && ziel.art);
   const id = txt(ziel && ziel.id);
   if (!art || !id) return [];
-  const grenze = stichtag ? new Date(stichtag).getTime() : null;
+  //  BUGS-947/S051-7 — UN JOUR NU N'EST PAS SON PREMIER INSTANT. `new
+  //  Date("2026-10-05")` vaut minuit UTC, soit 01:00 ou 02:00 a Berlin : un
+  //  Zeiger pose a 08:00 ce meme jour tombait APRES la limite, et la piece
+  //  sortait de la vue de son propre jour. Un `stichtag` ecrit en JOUR veut
+  //  dire « a la fin de ce jour-la », a Berlin (etalon n 252). Un instant
+  //  complet, lui, reste l'instant qu'on a donne.
+  const nurTag = /^\d{4}-\d{2}-\d{2}$/.test(txt(stichtag));
+  const tagEnde = nurTag ? berlinTagEnde(txt(stichtag)) : null;
+  const grenze = stichtag ? (tagEnde ? tagEnde.getTime() : new Date(stichtag).getTime()) : null;
   const out = [];
   for (const e of eintraege || []) {
     if (!e || e.geloescht) continue;

@@ -448,7 +448,13 @@ export function entscheidungEintrag(e) {
     anfrageArt: txt(e.anfrageArt) || null,
     zellen: zel === null ? null : zel.map((z) => ({
       tabelle: txt(z && z.tabelle) || null,
-      zeile: Number.isInteger(Number(z && z.zeile)) ? Number(z.zeile) : null,
+      //  BUGS-947/S052-7 — `Number(null)` et `Number("")` valent ZÉRO, donc
+      //  une cellule sans ligne nommée désignait la LIGNE 0 : une demande de
+      //  correction « sur ce tableau, pas sur une ligne » devenait une demande
+      //  sur sa première ligne. `undefined` donnait `NaN` et tombait bien sur
+      //  `null`, ce qui rendait les deux cas incohérents entre eux.
+      zeile: z && z.zeile !== null && z.zeile !== ""
+        && Number.isInteger(Number(z.zeile)) ? Number(z.zeile) : null,
       feld: txt(z && z.feld) || null,
     })),
   };
@@ -741,7 +747,24 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null, stempel = 
   // Le champ renseigné sort de la liste « à compléter » : deux vérités sur la
   // même page (« il manque X » en tête, X imprimé plus bas) est exactement le
   // défaut du damier du Nachweis (09.08).
-  const reste = (d.zuErgaenzen || []).filter((z) => txt(z && z.feld) !== n);
+  //
+  //  BUGS-947/S053-1 — MAIS UN CHAMP VIDÉ N'EST PAS UN CHAMP RENSEIGNÉ. La
+  //  liste se vidait de ce champ QUELLE QUE SOIT la valeur, `null` et la chaîne
+  //  vide comprises. Or `dokumentFeld` (l.710) ne lit qu'une valeur non vide :
+  //  le champ redevenait INCONNU pour tout le monde, et il sortait pourtant de
+  //  la seule liste que lit `offenePflicht`. Un champ OBLIGATOIRE efface ne
+  //  bloquait donc plus le passage à GESENDET — un faux vert exactement de la
+  //  forme que le damier du Nachweis avait déjà coûté.
+  //
+  //  Ce que cette correction ne fait PAS, et ne peut pas faire d'ici : REMETTRE
+  //  dans la liste un champ qui en était déjà sorti à un geste précédent. Il
+  //  faudrait le gabarit pour savoir qu'il est obligatoire, et `feldSetzen` ne
+  //  le reçoit pas. C'est aussi la règle que la maison s'est donnée
+  //  (`ablage.js` l.661 : « la liste zu ergänzen n'invente rien de plus
+  //  qu'avant le geste »).
+  const leer = wert == null || (typeof wert === "string" && wert.trim() === "");
+  const reste = leer ? (d.zuErgaenzen || [])
+    : (d.zuErgaenzen || []).filter((z) => txt(z && z.feld) !== n);
   return { dokument: { ...d, felder, zuErgaenzen: reste } };
 }
 
