@@ -572,6 +572,44 @@ expect(entre, "un AUTRE depart s'est glisse entre l'armement et cette sortie")
   .not.toMatch(/supabase\.auth\.signOut\(/);
 ```
 
+**TABLE DE VERITE DES DEUX FORMES, EXECUTEE** (16.10, apres-midi — la
+coordination a execute mon trou de son cote et l'a confirme ; j'ai alors joue
+les deux formes sur cinq etats, parce qu'elle avait trouve **deux autres**
+defaillances et que la mienne emploie le meme `lastIndexOf`) :
+
+| Etat | forme relayee | **forme corrigee** | attendu |
+|---|---|---|---|
+| **A** intact, chaque sortie armee | vert | vert | vert |
+| **B** l'armement de la 2e sortie retire | ROUGE | **ROUGE** | ROUGE |
+| **C** aucun armement nulle part | **vert — FAUX** | **ROUGE** | ROUGE |
+| **D** la marque a l'index 0 | **ROUGE — FAUX** | **vert** | vert |
+| **E** armee, mais un commentaire cite l'appel | **ROUGE — FAUX** | **vert** | vert |
+
+**La forme relayee se trompe sur trois etats sur cinq ; la forme corrigee passe
+les cinq.** Les deux autres defaillances ne sont pas de moi : **D** vient de la
+coordination (a l'index 0, `slice(0)` rend la chaine entiere, donc faux ROUGE
+« jamais arme » — elle l'a trouvee en corrigeant son propre banc d'essai avant
+de conclure, et l'a declaree), et **E** est mon piege du matin, ici mesure comme
+un etat a part entiere.
+
+**UN SEUL POINT RESTE A AMELIORER, et il est dans LA MIENNE.** En **B**, elle
+rougit — ce qui est juste — mais **par la mauvaise clause** : `lastIndexOf`
+remonte jusqu'a l'armement de la sortie *precedente*, l'intervalle contient donc
+l'autre `signOut(`, et le message parle d'« un autre depart ». La cause vraie
+est que **cette** sortie n'a pas d'armement qui lui soit propre. C'est la
+reserve que L01 avait declaree lui-meme sur sa propre mutation, et elle vaut
+pour ma forme aussi. Le message, pas la condition, demande un mot plus juste :
+
+```js
+expect(entre, "cette sortie n'a pas d'armement qui lui soit propre — celui qu'on trouve est d'un depart precedent")
+  .not.toMatch(/supabase\.auth\.signOut\(/);
+```
+
+**Et le fond : L01 et moi ne nous contredisons pas.** Son rouge est reel (etat
+**B**, une mutation qui retire *un* armement sur deux) ; mon faux vert est reel
+(etat **C**, aucun armement). **Sa mutation n'atteignait jamais C**, la mienne
+part de C : deux cas, deux mesures justes, rien a arbitrer.
+
 Deux precisions mesurees pour qui le posera : le `ohneKommentare` n'est pas un
 ornement — **c'est le piege ou je suis tombe ce matin** (un commentaire citant
 l'appel fabrique un site imaginaire) ; et la clause `\breturn\b` de la forme
