@@ -39,7 +39,10 @@ import {
 //  Un battement d'une minute suffit : c'est la finesse de la règle (une heure
 //  de fin s'écrit en minutes), et il ne réveille qu'un recalcul pur.
 // ------------------------------------------------------------
-function useMinutenTakt() {
+// 16.10.2026 · BUGS-947 (apres-train) — EXPORTE, parce que le meme defaut
+// vivait encore dans `UnbestaetigtBoard`. Un second batteur copie aurait
+// donne deux horloges a un seul ecran : celui-ci est le seul.
+export function useMinutenTakt() {
   const [minute, setMinute] = useState(() => Math.floor(Date.now() / 60000));
   useEffect(() => {
     const id = setInterval(() => setMinute(Math.floor(Date.now() / 60000)), 60000);
