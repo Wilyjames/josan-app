@@ -47,8 +47,8 @@ changements. Chaque ligne porte son renvoi.
 
 | | |
 |---|---|
-| Bancs neufs | **14 fichiers**, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **250 / 250** (mes 14 bancs : 238 ; plus `n338` de L01 : 13, vert apres correction) |
+| Bancs neufs | **15 fichiers**, `src/__tests__/bugs947/l02/` |
+| Mesures vertes sur ma branche | **267 / 267** (mes 15 bancs : 254 ; plus `n338` de L01 : 13, vert apres correction) |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
@@ -57,6 +57,7 @@ changements. Chaque ligne porte son renvoi.
 | Le 13e (S032-1), joue sur la base | **3 echecs sur 13** |
 | Bancs existants du lecteur (`wortlaut-475`, `-507`, `-510`, `-513`) | **92 / 92 verts** apres S032-1 |
 | Le 14e (les 12 textes de L01), joue sur ma tete d'avant | **16 echecs sur 22** |
+| Le 15e (les alphabets des cinq langues) | **16 vertes, et vertes aussi sur la base** : c'est une digue, pas un temoin de defaut — son rouge est prouve par un temoin en memoire (RELECTURE · H) |
 | Audit de provenance de mes bancs (3e forme de L10) | **4 bancs citent 6 fichiers hors perimetre** : 4 les SUIVENT (import de la porte ou de la constante), 2 s'y ADOSSAIENT — corriges (voir RELECTURE · G) |
 | Mesure de L10 — chaque region remise a l'etat de la base | **39 regions : 37 ROUGE, 1 tenue avec sa soeur, 1 tenue par le lint** — zero intention sans preuve (voir RELECTURE · F) |
 | `src/__tests__/i18n.coverage.test.js` sur ma branche | **5 rouges, les memes qu'avant** : la seule clef nommee est celle de S007-2. Les douze clefs de L01 n'en ajoutent **aucun** ici — leur `tt()` vit dans le `App.jsx` de L01, pas sur ma branche |
@@ -1156,6 +1157,135 @@ effacee. Chez L04 elle ne l'etait pas : `GEO[key]=p;` puis
 lecture qui doit preceder l'oubli, pas l'inverse**, et c'est la seule
 difference entre les deux formes.
 
+### H. UNE FAUTE QUE RIEN NE MESURAIT : LA CEDILLE TURQUE DANS LE ROUMAIN
+
+En traduisant les textes de L01 j'ai ecrit huit fois `ş` / `ţ` (s et t
+**cedille**) dans le roumain, la ou la maison ecrit `ș` / `ț` (s et t
+**virgule souscrite**). La cedille est turque, la virgule est roumaine ; les
+deux se ressemblent a l'oeil et se lisent pareil a voix haute. **Rien ne
+rougissait** : ni le lint, ni `tt`, ni mon propre banc des douze textes, qui
+mesure « ce n'est pas reste en allemand » et non « c'est ecrit dans le bon
+alphabet ». Un Roumain, lui, voit tout de suite qu'un Turc a ecrit sa phrase.
+
+La faute a ete vue a la relecture, dans l'heure, et corrigee avant le commit :
+mesure faite sur les **quatre commits de ma branche qui touchent
+`src/i18n.js`** — zero cedille dans `I18N.ro` sur chacun. Elle n'est donc
+jamais sortie de ma machine. Ce qui manquait, ce n'etait pas la correction,
+c'etait **la mesure** : la meme faute pouvait revenir demain par la meme
+porte, et repartir de la meme facon, sans un rouge.
+
+**Banc neuf : `i18n-alphabets.test.js` (16 mesures).** Il lit le texte de
+`src/i18n.js`, en extrait les valeurs de chaque bloc `I18N.<langue>` et
+mesure qu'aucune langue ne porte une lettre **propre** a une autre des cinq.
+La propriete est entiere : elle couvre les ~1 500 valeurs du fichier, pas
+seulement les miennes.
+
+| Langue | Valeurs lues dans mon fichier | Lettres etrangeres |
+|---|---|---|
+| fr | > 400 | 0 |
+| en | > 400 | 0 |
+| tr | > 400 | 0 |
+| pl | > 400 | 0 |
+| ro | > 400 | 0 |
+
+Trois precautions sont ecrites dans le banc lui-meme, parce que chacune
+repare une maniere de rendre un vert faux :
+
+1. **`â` et `î` ne sont PAS dans la liste roumaine.** Le francais les ecrit
+   aussi (age, ile) : leur presence en roumain ne prouve rien. Une liste trop
+   large aurait rougi sur du texte juste.
+2. **Le banc verifie d'abord qu'il lit quelque chose** (> 400 valeurs par
+   langue). Sans ce garde, une regex cassee rendrait zero valeur et tout
+   serait vert.
+3. **La moitie positive de la propriete est mesuree aussi** : le roumain doit
+   porter la virgule souscrite **quelque part** (> 50 valeurs), le turc la
+   cedille. Un dictionnaire roumain vide passerait sinon pour un dictionnaire
+   roumain propre.
+
+**Ce banc est une digue, pas un temoin de defaut** : il est vert sur la base
+comme sur chacun de mes etats, puisque la faute n'a jamais ete poussee. Ce
+qui prouve qu'il sait rougir est son **temoin ④**, qui rejoue la faute en
+memoire — toutes les virgules roumaines changees en cedilles sur une copie —
+et exige que la mesure la compte. Un banc vert dont personne n'a vu le rouge
+ne prouve rien.
+
+#### Trois fois l'instrument a menti avant de dire vrai, toujours par le meme `i`
+
+C'est la sixieme fois de la campagne que la discipline de mesure se paie, et
+cette fois la cause est unique : **le `i` sans point du turc ne suit pas les
+regles de casse des autres langues**, et les deux outils que j'ai employes
+mentent dessus en silence.
+
+| Essai | Ce qu'il annoncait | Pourquoi c'etait faux |
+|---|---|---|
+| Desechappement par `unicode_escape` (Python) | **469** fautes en francais | Il re-encode tout le fichier en latin-1 avant de lire les `\uXXXX` : les caracteres UTF-8 deja presents devenaient du mojibake. Pas une des 469 n'existait. Correction : ne toucher QUE les `\uXXXX`, par substitution. |
+| Compter « la majuscule de `ı` » via `.upper()` | **469** fautes, encore | `"ı".toUpperCase()` rend le **`I` ASCII** — en Python comme en JavaScript. Compter « la majuscule du i sans point » comptait donc chaque I majuscule du francais. Correction : **les deux casses sont ecrites a la main**, jamais calculees. |
+| Audit de vocabulaire (mots de 5+ lettres inconnus du reste du fichier) | un mot turc inexistant, `taşinmaz` | `"TAŞINMAZ".toLowerCase()` rend `taşinmaz`, qui n'est pas un mot — le `I` ASCII redescend sur `i`, pas sur `ı`. La valeur du dictionnaire, `TAŞINMAZ`, est **juste** : c'est la majuscule correcte de `taşınmaz`. |
+
+Le premier test du banc (`①`) mesure **ce piege lui-meme** :
+`expect("ı".toUpperCase()).toBe("I")`, et
+`expect("TAŞINMAZ".toLowerCase()).toBe("taşinmaz")`. Il est la pour qu'une
+main qui trouverait la liste des deux casses verbeuse ne la « simplifie » pas
+en la recalculant : le jour ou elle le ferait, le banc deviendrait vert pour
+toujours, et personne ne saurait pourquoi.
+
+#### L'audit de vocabulaire, lui, n'a rien trouve — et c'est une mesure
+
+Les **70 valeurs** que j'ai posees dans `src/i18n.js` (les cinq de S007-2 et
+les 65 des treize textes de L01) ont ete passees au crible
+des mots de 5 lettres et plus inconnus du reste du dictionnaire de la meme
+langue : 19 en francais, 13 en anglais, 39 en turc, 40 en polonais, 30 en
+roumain (compte du script ci-dessous, rejoue sur le fichier tel qu'il est). (Le premier essai lisait une fenetre de lignes trop
+large : elle emportait `"KW":"Sem."` et `"KW":"Week"`, qui ne sont pas de moi
+— d'ou un compte annonce de 71 au lieu de **70**. Aucune des deux ne porte un
+mot de cinq lettres, donc les mots trouves etaient les bons ; c'est en
+verifiant le COMPTE qu'on voit la fenetre fausse, et pas en lisant la liste.) **Tous relus un par un, tous legitimes** — c'est du vocabulaire neuf
+parce que les phrases sont neuves (deductions, surcharges, avizierul,
+potrąceń, doğrulanamadı). Un seul candidat a l'air d'une faute,
+`taşinmaz`, et c'est l'outil qui l'avait fabrique (ci-dessus).
+
+Cette mesure **n'est pas devenue un banc** : elle rougirait sur chaque mot
+neuf legitime, donc elle apprendrait a ignorer son rouge. Elle est faite une
+fois, ici, et la commande est gardee pour la refaire :
+
+```python
+# -- audit de vocabulaire des valeurs que L02 a posees dans src/i18n.js --
+import re
+src = open('src/i18n.js', encoding='utf-8').read(); L = src.split("\n")
+des = lambda s: re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), s)
+MIENS = [(2193, 2197), (2784, 2921)]        # S007-2, puis l'abri des textes de L01
+mien  = des("\n".join("\n".join(L[d-1:f]) for d, f in MIENS))
+def bloc(t, i):
+    p = 0
+    for j in range(i, len(t)):
+        if t[j] == "{": p += 1
+        elif t[j] == "}":
+            p -= 1
+            if p == 0: return t[i:j+1]
+def valeurs(t, lang):
+    out = []
+    for m in re.finditer(r"Object\.assign\(I18N\." + lang + r"\s*,\s*\{", t):
+        out += re.findall(r':\s*"((?:[^"\\]|\\.)*)"', bloc(t, m.end() - 1))
+    return out
+mots = lambda s: set(w.lower() for w in re.findall(r"[^\W\d_]{5,}", s, re.UNICODE))
+reste = "\n".join(l for i, l in enumerate(L, 1)
+                  if not any(d <= i <= f for d, f in MIENS))
+for lang in ("fr", "en", "tr", "pl", "ro"):
+    vocab = mots(des(reste)); mes = valeurs(mien, lang)
+    inconnus = sorted({m for v in mes for m in mots(v) if m not in vocab})
+    print(lang, len(mes), "valeurs,", len(inconnus), "mots inconnus :", inconnus)
+```
+
+**Avertissement, et c'est le troisieme essai du tableau ci-dessus :** la
+casse de ce script est celle de Python, qui n'est pas celle du turc. Tout mot
+que cet audit designe se relit **dans le fichier**, jamais dans sa sortie.
+
+**Ce que le banc des alphabets ne mesure pas, et qui reste a l'oeil :** une
+lettre **perdue** dans un mot. `artık` ecrit `artk` reste entierement dans
+l'alphabet turc — c'est une faute que j'ai faite aussi, le meme matin, et
+c'est une relecture qui l'a attrapee, pas une mesure. Le banc le dit dans son
+en-tete plutot que de laisser croire qu'il couvre la famille entiere.
+
 ### Ce que la relecture n'a PAS trouve
 
 - `FrageHost` copie l'entree (`{ ...eintrag, __nr }`). Verifie : les treize
@@ -1193,6 +1323,7 @@ difference entre les deux formes.
 | `src/components/UnterwegsLeiste.jsx` | S010-4 |
 | `src/modules/schale/gruppen.js` | S187-2 |
 | `src/modules/schale/mobbar.js` | S187-3 |
+| `src/__tests__/bugs947/l02/i18n-alphabets.test.js` | **neuf** — la digue des alphabets (RELECTURE H) |
 
 `src/components/Bestaetigen.jsx` est **inchange** : son defaut (S007-3) se
 reparait chez son appelant, comme le rapport le prescrivait.
