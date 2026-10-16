@@ -1167,6 +1167,50 @@ un arbre qui ne les a pas.
 
 ---
 
+## UN FICHIER SUIVI QU'UN BANC REECRIT, TROUVE DANS MON PROPRE `git status` (16.10)
+
+Hors perimetre, donne par courtoisie, et **borne** : ce n'est PAS la cause des
+cellules qui bougent, et je le prouve plutot que de le supposer.
+
+En nettoyant mon arbre apres avoir joue les 93 arpenteurs, `git status` portait une
+ligne que je n'avais pas ecrite :
+
+```
+ M src/diagnose/seiten-abdeckung.json      183 insertions(+), 183 deletions(-)
+```
+
+`src/__tests__/seiten-abdeckung.test.js` **reecrit un fichier suivi** quand on le
+joue. Trois mesures, et la troisieme est celle qui compte :
+
+1. **Ce n'est pas ma branche.** Joue dans l'arbre de travail sur la base intacte
+   `e551f9635`, le meme banc produit le meme fichier. Compares apres neutralisation
+   du seul `erzeugtAm` : **identiques**. Mon lot ne deplace rien dans ce registre.
+2. **Le fichier commis est perime, sur la base elle-meme.** Il dit avoir lu
+   `12 158 426` octets avec l'empreinte de lecteur `c987a29d`, genere le
+   `15.10 05:58`. Le rejeu lit `15 095 425` octets — **memes 21 fichiers, memes
+   6 774 lignes** — et rend l'empreinte `a51f7011`. La cause est datee : le
+   lecteur `scripts/v10/lauf4/register-spalten.mjs` a change le **15.10 a 10:18**
+   (`9b33cf28c`, « clef par empreinte de contenu, collision FORCEE, 28 -> 28 »),
+   **apres** la derniere ecriture du JSON (`c5dec37da`, 15.10 08:00). Personne ne
+   l'a regenere depuis.
+3. **Et ce changement de lecteur ne bouge AUCUN verdict.** Compare cellule par
+   cellule entre la version commise et le rejeu : **767 lignes des deux cotes,
+   zero clef en plus ou en moins, et ZERO cellule dont le `stand` change**, au
+   banc comme a l'ecran. Les sommes sont identiques au chiffre :
+   `banc {pass 250, fail 318, nichtGespielt 199}`, `ecran {pass 2, nichtGespielt 765}`,
+   `beideGruen 2`. Les 183 lignes qui changent sont du **detail de preuve**
+   (octets lus, empreinte, champs `beweis`), pas du jugement.
+
+Donc, dit pour que ca serve sans induire en erreur : il existe un mecanisme par
+lequel un fichier de registre suivi change **sans que personne l'ait voulu** — il
+suffit de jouer son banc — et quelqu'un qui commiterait ce diff distraitement
+aurait l'air d'avoir deplace le registre. Mais **ce mecanisme-la n'a deplace
+aucune cellule**, mesure faite : ce n'est pas la piste des 47. Ce qu'il faudrait,
+et ce n'est pas a moi : regenerer et commiter le JSON une fois, pour que jouer le
+banc cesse de salir l'arbre de tout le monde.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
