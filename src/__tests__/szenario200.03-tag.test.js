@@ -140,7 +140,7 @@ describe("③ 05 h 30 — le départ : qui monte avec qui", () => {
 // ============================================================
 describe("③ 06 h 15 — le matériel quitte le Lager", () => {
   const lager = async () => {
-    const a = await materialRepository.inventarSpeichern({
+    const a = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "ATWS-Signalgeber", kategorie: "atws", bestand: 12, einheit: "Stk", preis: 320 });
     return a.id;
   };
@@ -264,7 +264,7 @@ describe("③ 06 h 15 — le matériel quitte le Lager", () => {
     const b = await materialRepository.bewegungBuchen({ artikelId: id, typ: "ausgabe",
       baustelle: "Kaiserslautern Hbf", menge: 3, wer: "Romuald",
       empfaenger: "Dorian Hellmann", empfaengerGeplant: true });
-    const r = await materialRepository.ausgabeStornieren(b.id, "Romuald Nya", "Falsch gebucht");
+    const r = await materialRepository.ausgabeStornieren(b.id, "Romuald Nya", "Falsch gebucht", { rolle: "material" });
     expect(r.storniert.storniert, "l'historique ne se réécrit pas").toBe(true);
     expect(r.rueck.menge).toBe(3);
   });
@@ -274,7 +274,8 @@ describe("③ 06 h 15 — le matériel quitte le Lager", () => {
     const b = await materialRepository.bewegungBuchen({ artikelId: id, typ: "ausgabe",
       baustelle: "Kaiserslautern Hbf", menge: 1, wer: "R",
       empfaenger: "Dorian Hellmann", empfaengerGeplant: true });
-    await expect(materialRepository.ausgabeStornieren(b.id, "Romuald")).rejects.toThrow(/Pflicht/);
+    await expect(materialRepository.ausgabeStornieren(b.id, "Romuald", undefined, { rolle: "material" }))
+      .rejects.toThrow(/Pflicht/);
   });
 
   it("090 · le soir, Dorian rend le matériel avec photo — la Prüfung s'ouvre", async () => {

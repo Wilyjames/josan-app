@@ -87,7 +87,7 @@ describe("A) Antrag : le MA demande, la Verwaltung décide", () => {
 // ============================================================
 describe("B) Material : sortie, remise au MA, demande de retour", () => {
   it("① une remise à un Mitarbeiter doit lui être signalée (il en est responsable)", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Karlsruhe Gbf", menge: 1,
       wer: "Materialwirtschaft", empfaenger: MA.name, empfaengerId: MA.id,
@@ -98,7 +98,7 @@ describe("B) Material : sortie, remise au MA, demande de retour", () => {
   });
 
   it("② la demande de retour du MA doit atteindre la Materialwirtschaft", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Handlampe", bestand: 3, kategorie: "Licht" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Handlampe", bestand: 3, kategorie: "Licht" });
     await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf",
       menge: 1, wer: "Materialwirtschaft", empfaenger: MA.name, empfaengerId: MA.id });
     await materialRepository.rueckgabeEinreichen({
@@ -111,14 +111,14 @@ describe("B) Material : sortie, remise au MA, demande de retour", () => {
   });
 
   it("③ la décision sur le retour doit revenir au Mitarbeiter", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Warnweste", bestand: 10, kategorie: "PSA" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Warnweste", bestand: 10, kategorie: "PSA" });
     await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf",
       menge: 1, wer: "Materialwirtschaft", empfaenger: MA.name, empfaengerId: MA.id });
     const r = await materialRepository.rueckgabeEinreichen({
       artikelId: art.id, baustelle: "Speyer Bf", menge: 1, maId: MA.id, maName: MA.name,
       fotoId: "foto-2",
     });
-    await materialRepository.rueckgabeEntscheiden({
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: r.id, status: "akzeptiert", wer: "Materialwirtschaft", notiz: "im Lager verbucht",
     });
     const n = await fuerMa();

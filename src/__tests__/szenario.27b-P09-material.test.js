@@ -18,7 +18,7 @@ const BERND = { id: "ma-bernd", name: "Bernd Klein" };
 const repo = materialRepository;
 
 const artikelNeu = (extra = {}) =>
-  repo.inventarSpeichern({ name: "ATWS-Signalgeber", bestand: 10, kategorie: "ATWS", ...extra });
+  repo.inventarSpeichern({ rolle: "material", name: "ATWS-Signalgeber", bestand: 10, kategorie: "ATWS", ...extra });
 const ausgabeNeu = (artikelId, extra = {}) => repo.bewegungBuchen({
   artikelId, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
   wer: MW, empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot", ...extra,
@@ -194,12 +194,13 @@ describe("C · Fehlschlag & Storno — le cercle se referme toujours", () => {
   it("C5 · le motif du Storno est PFLICHT", async () => {
     const a = await artikelNeu();
     const bew = await ausgabeNeu(a.id);
-    await expect(repo.ausgabeStornieren(bew.id, MW)).rejects.toThrow(/Grund .* Pflicht/);
+    await expect(repo.ausgabeStornieren(bew.id, MW, undefined, { rolle: "material" }))
+      .rejects.toThrow(/Grund .* Pflicht/);
   });
   it("C6 · Storno : l'écriture reste marquée, le stock revient au Lager", async () => {
     const a = await artikelNeu();
     const bew = await ausgabeNeu(a.id);
-    const r = await repo.ausgabeStornieren(bew.id, MW, "Baustelle storniert");
+    const r = await repo.ausgabeStornieren(bew.id, MW, "Baustelle storniert", { rolle: "material" });
     expect(r.storniert.storniert).toBe(true);
     const u = await repo.uebersicht();
     expect(u.bewegungen.find((b) => b.quelle === "storno").menge).toBe(3);
@@ -207,8 +208,8 @@ describe("C · Fehlschlag & Storno — le cercle se referme toujours", () => {
   it("C7 · le Storno est idempotent", async () => {
     const a = await artikelNeu();
     const bew = await ausgabeNeu(a.id);
-    await repo.ausgabeStornieren(bew.id, MW, "x");
-    await repo.ausgabeStornieren(bew.id, MW, "x");
+    await repo.ausgabeStornieren(bew.id, MW, "x", { rolle: "material" });
+    await repo.ausgabeStornieren(bew.id, MW, "x", { rolle: "material" });
     const u = await repo.uebersicht();
     expect(u.bewegungen.filter((b) => b.quelle === "storno")).toHaveLength(1);
   });
@@ -216,7 +217,7 @@ describe("C · Fehlschlag & Storno — le cercle se referme toujours", () => {
     const a = await artikelNeu();
     const bew = await ausgabeNeu(a.id);
     await repo.uebergabeBestaetigen(bew.id, ANNA.name, { zustand: "einsatzbereit" });
-    const r = await repo.ausgabeStornieren(bew.id, MW, "Einsatz entfällt");
+    const r = await repo.ausgabeStornieren(bew.id, MW, "Einsatz entfällt", { rolle: "material" });
     expect(r.rueck.menge).toBe(3);
   });
 });
@@ -319,7 +320,7 @@ describe("E · le cycle Rückgabe du Mitarbeiter", () => {
     const a = await mitBeiMa();
     const r = await repo.rueckgabeEinreichen({
       artikelId: a.id, baustelle: "Speyer Bf", menge: 2, maId: ANNA.id, maName: ANNA.name, fotoId: "f-r" });
-    await repo.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: MW });
+    await repo.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: MW });
     const u = await repo.uebersicht();
     expect(u.bewegungen.some((b) => b.typ === "rueckgabe" && b.menge === 2)).toBe(true);
   });
@@ -327,7 +328,7 @@ describe("E · le cycle Rückgabe du Mitarbeiter", () => {
     const a = await mitBeiMa();
     const r = await repo.rueckgabeEinreichen({
       artikelId: a.id, baustelle: "Speyer Bf", menge: 2, maId: ANNA.id, maName: ANNA.name, fotoId: "f-r" });
-    await repo.rueckgabeEntscheiden({ id: r.id, status: "abgelehnt", wer: MW, notiz: "beschädigt — klären" });
+    await repo.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "abgelehnt", wer: MW, notiz: "beschädigt — klären" });
     const u = await repo.uebersicht();
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe")).toHaveLength(0);
     expect(u.rueckgaben.find((x) => x.id === r.id).status).toBe("abgelehnt");
@@ -352,7 +353,7 @@ describe("E · le cycle Rückgabe du Mitarbeiter", () => {
     const a = await mitBeiMa();
     const r = await repo.rueckgabeEinreichen({
       artikelId: a.id, baustelle: "Speyer Bf", menge: 1, maId: ANNA.id, maName: ANNA.name, fotoId: "f-r" });
-    await repo.rueckgabeEntscheiden({ id: r.id, status: "abgelehnt", wer: MW, notiz: "Riss im Gehäuse" });
+    await repo.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "abgelehnt", wer: MW, notiz: "Riss im Gehäuse" });
     const rec = (await repo.uebersicht()).rueckgaben.find((x) => x.id === r.id);
     expect(JSON.stringify(rec)).toContain("Riss im Gehäuse");
   });
@@ -410,7 +411,7 @@ describe("F · QR, corrections, audit & synchro (n°85)", () => {
   it("F7 · le Verlauf global du matériel dit qui a fait quoi", async () => {
     const a = await artikelNeu();
     const bew = await ausgabeNeu(a.id);
-    await repo.ausgabeStornieren(bew.id, MW, "Baustelle storniert");
+    await repo.ausgabeStornieren(bew.id, MW, "Baustelle storniert", { rolle: "material" });
     const v = await verlaufListe("material");
     // n°159 : « Material » est un RÔLE — il dit QUOI, pas QUI. Le storno
     // reste imputable par sa colonne `rolle` ; `storniertVon` garde en plus
@@ -423,7 +424,7 @@ describe("F · QR, corrections, audit & synchro (n°85)", () => {
     await repo.uebergabeBestaetigen(bew.id, ANNA.name, { annahme: "teilweise", mengeErhalten: 2, notiz: "1 fehlte" });
     const r = await repo.rueckgabeEinreichen({
       artikelId: a.id, baustelle: "Speyer Bf", menge: 1, maId: ANNA.id, maName: ANNA.name, fotoId: "f-r" });
-    await repo.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: MW });
+    await repo.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: MW });
     const u = await repo.uebersicht();
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe").length).toBeGreaterThanOrEqual(2);
     expect(u.audit.length).toBeGreaterThanOrEqual(2);

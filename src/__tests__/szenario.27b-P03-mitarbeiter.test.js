@@ -488,7 +488,7 @@ describe("G · mes chats (Schicht, privé, pièces jointes, synchro)", () => {
 // ============================================================
 describe("H · matériel, Fuhrpark, photos, annonces, documents", () => {
   it("H1 · matériel remis au dépôt : MON accusé de réception engage ma responsabilité", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
     const bew = await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot",
@@ -498,7 +498,7 @@ describe("H · matériel, Fuhrpark, photos, annonces, documents", () => {
     expect(mat.bewegungen.find((b) => b.id === bew.id).empfangBestaetigtTs).toBeTruthy();
   });
   it("H2 · « Mein Material » : je vois ce qui est sorti à MON nom", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Funkgerät", bestand: 3, kategorie: "Funk" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Funkgerät", bestand: 3, kategorie: "Funk" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 1,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot",

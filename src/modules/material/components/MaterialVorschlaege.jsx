@@ -16,7 +16,12 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import ContactActions from "../../../components/ContactActions.jsx";
-import { materialVorschlaege } from "../logic.js";
+import { materialVorschlaege, geplanteNamenAuf, normName } from "../logic.js";
+// BUGS-947 · S178-8 — les deux portes de `bewegungBuchen` ont besoin du PLAN
+// du jour : quels chantiers existent encore, et qui y est prevu. `weeks` est
+// deja la ; il manquait les deux lectures. Memes autorites que l'ecran de
+// suivi (`MaterialVerfolgung.jsx`), pas une seconde regle.
+import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 // 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4) sur la
 // préparation d'une sortie de matériel ; l'action ouvre la Checkliste du
 // chantier par la porte de la phase C, toujours montée.
@@ -48,13 +53,39 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
     if (status === "akzeptiert" && onAktion && (v.aktion.typ === "ausgabe" || v.aktion.typ === "rueckgabe")) {
       onAktion(v); return;
     }
+    // BUGS-947 · S178-8 — LE PLAN DU JOUR, LU AVANT LA QUESTION.
+    // Les deux portes de `bewegungBuchen` ont besoin de savoir quels chantiers
+    // existent encore et si le receveur y est prevu. Ce chemin ne leur passait
+    // ni l'un ni l'autre : une proposition nee avant la suppression d'un
+    // Kasten se bookait sur un chantier que plus rien ne nomme. Memes
+    // autorites que l'ecran de suivi, pas une seconde regle.
+    const gueltigeBaustellen = aktiveBaustellenNamen(weeks);
+    const empfaengerGeplant = clean(v.empfaenger)
+      ? geplanteNamenAuf(weeks, v.baustelle, mitarbeiter)
+        .some((n) => normName(n) === normName(v.empfaenger))
+      : null;
+    let abweichungGrund = null;
     if (status === "akzeptiert") {
-      if (!await frage({
+      // Un receveur NON prevu sur ce chantier reste possible — la porte exige
+      // alors un motif (`bewegungBuchen`, regle du Bloc 20). La boite le
+      // demande donc ICI, exactement comme le formulaire de transfert le fait
+      // deja : sinon la porte refuserait un geste que l'ecran a promis, et le
+      // magasinier n'aurait aucun champ pour y repondre.
+      const a = await frage({
         titel: v.titel, gefahr: false, text: v.detail,
         details: `${tt("Baustelle")}: ${v.baustelle || "—"}\n${tt("Menge")}: ${v.menge || "—"}\n\n`
           + tt("Erst nach Ihrer Bestätigung werden Bestand, QR-Verfolgung und Einsatzplanung aktualisiert."),
         okLabel: tt("Übernehmen"),
-      })) return;
+        ...(empfaengerGeplant === false
+          ? { eingabe: { label: tt("Warum NICHT ein Eingeplanter? (Pflicht)"), pflicht: true,
+            platzhalter: tt("Warum NICHT ein Eingeplanter? (Pflicht)") } }
+          : {}),
+      });
+      if (!a || (typeof a === "object" && !a.ok)) return;
+      if (empfaengerGeplant === false) {
+        abweichungGrund = clean(a && a.text);
+        if (!abweichungGrund) return;
+      }
     }
     // 04.09.2026, DÉCISION DE LA SESSION (sur la règle 1 de Wilfrid) : une
     // décision non destructrice mais IMPORTANTE, prise d'un seul clic avec son
@@ -72,7 +103,8 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
     }
     setBusy(true);
     try {
-      await mat.vorschlagEntscheiden({ vorschlag: v, status, wer, notiz, empfaenger: v.empfaenger });
+      await mat.vorschlagEntscheiden({ vorschlag: v, status, wer, notiz,
+        empfaenger: v.empfaenger, gueltigeBaustellen, empfaengerGeplant, abweichungGrund });
       toast && toast(status === "akzeptiert" ? "✓ " + tt("Vorschlag übernommen") : tt("Vorschlag abgelehnt"));
       setAblehnenId(null); setMotiv("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -113,8 +145,17 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                 <dl className="mv-fakten">
                   {(v.fakten || []).map(([f, w]) => (
                     <div key={f} className="mv-fakt"><dt>{tt(f)}</dt><dd>{datumLesbar(w)}</dd></div>))}
-                  {(v.traeger || []).map((t) => (
-                    <div key={"t-" + t.name} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
+                  {/* BUGS-947 · S174-5 — DEUX PORTEURS NE PARTAGENT PAS UNE
+                      CLE. `traegerAnteile` groupe par ecriture, pas par nom :
+                      deux hommes du meme nom — ou deux lignes dont le nom est
+                      VIDE — produisaient la meme cle React. La liste pouvait
+                      alors perdre une ligne ou echanger deux porteurs au
+                      re-rendu, c'est-a-dire mettre une quantite sous le
+                      mauvais nom. L'id du receveur tranche (c'est ce que
+                      `positionsTraeger` rend) ; le rang suit, et il est unique
+                      par construction. */}
+                  {(v.traeger || []).map((t, i) => (
+                    <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
                 </dl>
                 {v.detail && <div className="mv-detail">{v.detail}</div>}
                 {/* 01.10.2026 · S6 — « Le dernier chantier comparable a
@@ -150,10 +191,13 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   {/* Conversation avec CHAQUE porteur en cas de non-retour
                       (n°294) : un porteur sans coordonnées ne masque plus
                       celui qu'on peut atteindre. */}
-                  {v.typ === "rueckgabe_faellig" && traegerMitMa.map((t) => (t.ma && (t.ma.tel || t.ma.email)
-                    ? <ContactActions key={t.name} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
+                  {/* BUGS-947 · S174-5 — meme regle sur la rangee de contacts :
+                      sans cle unique, le bouton d'appel d'un homme pouvait
+                      etre reutilise pour un autre. */}
+                  {v.typ === "rueckgabe_faellig" && traegerMitMa.map((t, i) => (t.ma && (t.ma.tel || t.ma.email)
+                    ? <ContactActions key={`k-${t.empfaengerId ?? t.name}|${i}`} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
                       waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring das Material „" + v.artikelName + "“ von der Baustelle „" + v.baustelle + "“ zurück ins Lager. Danke!"} />
-                    : <span key={t.name} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
+                    : <span key={`k-${t.empfaengerId ?? t.name}|${i}`} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
                   {ablehnenId === v.key
                     ? <span className="mat-vorschlag-reject">
                         {/* 04.09.2026, audit des champs (l.110) : le motif d'un

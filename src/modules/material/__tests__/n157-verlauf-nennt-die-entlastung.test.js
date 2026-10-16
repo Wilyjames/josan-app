@@ -158,7 +158,7 @@ const QUELLE = readFileSync(new URL("../components/MaterialMaBereich.jsx", impor
 
 describe("n°157 · KETTE — du geste de la Disposition jusqu'à l'écran du MA", () => {
   it("⑦ repository → logic : un STORNO réel apparaît dans le registre du MA", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Leitkegel n157", kategorie: "absperrung", bestand: 20 });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Leitkegel n157", kategorie: "absperrung", bestand: 20 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
       baustelle: "T12-B", menge: 4, wer: "lager@josan", empfaenger: "Timon" });
     // avant : il a 4 pièces, et une ligne dans son registre
@@ -167,7 +167,7 @@ describe("n°157 · KETTE — du geste de la Disposition jusqu'à l'écran du MA
     expect(meinVerlauf(S.bewegungen, [], { maName: "Timon" })).toHaveLength(1);
 
     // la Disposition annule — ni `wer` ni `empfaenger` ne le nomment
-    await materialRepository.ausgabeStornieren(aus.id, "disponent@josan", "Ausgabe irrtümlich erfasst");
+    await materialRepository.ausgabeStornieren(aus.id, "disponent@josan", "Ausgabe irrtümlich erfasst", { rolle: "material" });
     S = JSON.parse(JSON.stringify(await materialRepository.uebersicht()));
     const rueck = S.bewegungen.find((b) => b.typ === "rueckgabe" && b.stornoVon === aus.id);
     expect(rueck, "le storno n'a écrit aucune compensation").toBeTruthy();
@@ -187,7 +187,7 @@ describe("n°157 · KETTE — du geste de la Disposition jusqu'à l'écran du MA
   });
 
   it("⑧ repository → logic : un FEHLSCHLAG réel apparaît aussi", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Signalhorn n157", kategorie: "signalmittel", bestand: 10 });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Signalhorn n157", kategorie: "signalmittel", bestand: 10 });
     // n°311 (21.08) : `uebergabeArt: "depot"` AJOUTÉ au décor. Un Fehlschlag
     // ne se déclare que sur une remise DÉPOSÉE — le bouton et la veille ne
     // l'offrent nulle part ailleurs (n°148 ④bis), et la porte l'exige

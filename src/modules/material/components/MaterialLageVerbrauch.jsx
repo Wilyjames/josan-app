@@ -35,6 +35,10 @@ import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+// BUGS-947 · S171-4 — `berlinZeit` est l'autorite d'affichage du depot pour
+// « quelle heure etait-il a Berlin » (lib/dates.js, etalon n°252). Deux autres
+// ecrans du module la lisent deja (MaterialMaBereich, MaterialVerfolgung).
+import { berlinZeit } from "../../../lib/dates.js";
 import {
   ZUSTAND_WORT, REGEL_QUELLE, REGEL_WORT, QUELLE_WORT, schichtBilanz, istWert, stornoWirkung,
   verbrauchFehler, stornoGrundFehler, IST_UNBEKANNT,
@@ -81,7 +85,11 @@ function Herkunft({ zeile }) {
             {[tt(ZUSTAND_WORT[h.feld] || h.feld),
               h.text,
               h.wer,
-              h.wann ? String(h.wann).slice(0, 16).replace("T", " ") : null,
+              // BUGS-947 · S171-4 — l'horodatage vient de `toISOString()`, donc
+              // d'UTC : coupe a la main, il s'affichait 1 a 2 h en retard, et
+              // le JOUR etait faux pres de minuit. `berlinZeit` nomme le
+              // fuseau. Affichage seul — rien de calcule ici.
+              h.wann ? berlinZeit(h.wann) : null,
               h.quelle ? tt(QUELLE_WORT[h.quelle] || h.quelle) : tt("Quelle unbekannt"),
               h.beleg ? (h.beleg.name || tt("Beleg")) : null,
             ].filter(Boolean).join(" · ")}
@@ -184,6 +192,8 @@ export default function MaterialLageVerbrauch({
 }) {
   const [neu, setNeu] = useState({ schluessel: "", menge: "" });
   const [fehler, setFehler] = useState("");
+  // BUGS-947 · S170-8 — le drapeau d'occupation de la buchung.
+  const [busy, setBusy] = useState(false);
   const [stornoId, setStornoId] = useState("");
   const [stornoGrund, setStornoGrund] = useState("");
 
@@ -195,6 +205,16 @@ export default function MaterialLageVerbrauch({
   const gewaehlt = bilanz.zeilen.find((z) => z.schluessel === neu.schluessel) || null;
 
   const buchen = async () => {
+    // BUGS-947 · S170-8 — UN CLIC, UNE BUCHUNG. Le bouton n'etait ferme que
+    // sur « aucun article » ou « menge vide » : les deux restent VRAIES
+    // pendant toute l'attente de `onVerbrauchBuchen`, donc un double clic
+    // bookait la consommation DEUX fois. Le formulaire ne se vide qu'apres le
+    // retour, ce qui laissait la fenetre grande ouverte.
+    if (busy) return;
+    setBusy(true);
+    try { await buchenJetzt(); } finally { setBusy(false); }
+  };
+  const buchenJetzt = async () => {
     setFehler("");
     if (!gewaehlt) { setFehler(tt("Zuerst einen Artikel wählen")); return; }
     const eingabe = {
@@ -377,7 +397,7 @@ export default function MaterialLageVerbrauch({
           </label>
           <div className="aktionen-unten mlv-neu-akt">
             <button type="button" className="btn-prim" data-anker="mlv-neu-buchen"
-              onClick={buchen} disabled={!gewaehlt || !txt(neu.menge)}
+              onClick={buchen} disabled={busy || !gewaehlt || !txt(neu.menge)}
               title={!gewaehlt ? tt("Zuerst einen Artikel wählen")
                 : (!txt(neu.menge) ? tt("Ohne Menge ist der Verbrauch nicht erfasst — eine leere Menge ist keine Null.") : "")}>
               {tt("Verbrauch bestätigen")}
@@ -413,7 +433,9 @@ export default function MaterialLageVerbrauch({
                   </td>
                   <td className="num mlv-zahl">{menge(v.menge, v.einheit)}</td>
                   <td>{txt(v.akteur) || tt("unbekannt")}</td>
-                  <td>{txt(v.ts).slice(0, 16).replace("T", " ")}</td>
+                  {/* BUGS-947 · S171-4 — meme regle dans le tableau : l'heure
+                      du geste se lit a Berlin, pas a UTC. */}
+                  <td>{berlinZeit(v.ts)}</td>
                   <td>
                     {!v.storniert && !lesen && (stornoId === v.id ? (
                       <>

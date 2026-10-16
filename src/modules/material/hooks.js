@@ -78,10 +78,15 @@ export function useMaterial() {
       uebergabeBestaetigen: aktion((id, maName, details) => materialRepository.uebergabeBestaetigen(id, maName, details)),
       // Cahier §8 (Bloc 4.1) : transfert lié + storno avec retour au stock.
       transferBuchen: aktion((a) => materialRepository.transferBuchen(a)),
-      ausgabeStornieren: aktion((id, wer, grund) => materialRepository.ausgabeStornieren(id, wer, grund)),
+      // BUGS-947 · S176-8 / S176-7 — les deux portes prennent desormais
+      // `{ rolle, schreibRechte }`, comme les quatre portes de l'ARGENT plus
+      // bas. Le hook le transporte ; c'est l'ecran qui le nomme.
+      ausgabeStornieren: aktion((id, wer, grund, opt) =>
+        materialRepository.ausgabeStornieren(id, wer, grund, opt)),
       fehlschlagVerbuchen: aktion((id, wer, grund) => materialRepository.fehlschlagVerbuchen(id, wer, grund)),
       // 04.09.2026, R6 — un Fehlschlag posé par l'automate se lève par un homme.
-      fehlschlagAufheben: aktion((id, wer, grund) => materialRepository.fehlschlagAufheben(id, wer, grund)),
+      fehlschlagAufheben: aktion((id, wer, grund, opt) =>
+        materialRepository.fehlschlagAufheben(id, wer, grund, opt)),
       qrEinzelKategorieSetzen: aktion((kategorie, aktiv, wer) => materialRepository.qrEinzelKategorieSetzen(kategorie, aktiv, wer)),
       vorschlagEntscheiden: aktion((a) => materialRepository.vorschlagEntscheiden(a)),
       rueckgabeEinreichen: aktion((a) => materialRepository.rueckgabeEinreichen(a)),

@@ -32,7 +32,7 @@ afterAll(() => vi.useRealTimers());
 // ============================================================
 describe("① Material · Inventar — l'article se pose par la porte, pas ailleurs", () => {
   it("inventarSpeichern crée l'article, uebersicht() le rend", async () => {
-    ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({
+    ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({ rolle: "material",
       name: "VT10F-G5 Helm", kategorie: "Schutz", einheit: "Stk",
       bestand: 20, mindest: 5, preis: 12.5, standort: "Lager B01",
     }));
@@ -80,7 +80,7 @@ describe("③ Material · Ausgabe/Rückgabe — le stock suit le mouvement, au V
       fotoId: "vt10f-g5-foto-rueckgabe", fotoName: "rueckgabe.jpg",
     }));
     expect(rg.id).toBeTruthy();
-    const decided = await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({
+    const decided = await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: rg.id, status: "akzeptiert", wer: AKTEURE.material.name, notiz: "geprüft",
     }));
     expect(decided.status).toBe("akzeptiert");

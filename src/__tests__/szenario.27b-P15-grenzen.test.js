@@ -362,7 +362,7 @@ describe("D · LN & Rechnung aux limites", () => {
 // ============================================================
 describe("E · Material aux limites", () => {
   const artikelNeu = (extra = {}) =>
-    materialRepository.inventarSpeichern({ name: "Grenz-Artikel", bestand: 10, kategorie: "ATWS", ...extra });
+    materialRepository.inventarSpeichern({ rolle: "material", name: "Grenz-Artikel", bestand: 10, kategorie: "ATWS", ...extra });
   const ausgabe = (artikelId, extra = {}) => materialRepository.bewegungBuchen({
     artikelId, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
     wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot", ...extra });
@@ -373,10 +373,10 @@ describe("E · Material aux limites", () => {
   it("E2 · le storno quand PLUS RIEN n'est dehors échoue avec son motif", async () => {
     const a = await artikelNeu();
     const bew = await ausgabe(a.id);
-    await materialRepository.ausgabeStornieren(bew.id, "Material", "einmal");
+    await materialRepository.ausgabeStornieren(bew.id, "Material", "einmal", { rolle: "material" });
     const zweite = await ausgabe(a.id, { baustelle: "Karlsruhe Gbf" });
-    await materialRepository.ausgabeStornieren(zweite.id, "Material", "zwei");
-    await expect(materialRepository.ausgabeStornieren("gibt-es-nicht", "Material", "x")).rejects.toThrow();
+    await materialRepository.ausgabeStornieren(zweite.id, "Material", "zwei", { rolle: "material" });
+    await expect(materialRepository.ausgabeStornieren("gibt-es-nicht", "Material", "x", { rolle: "material" })).rejects.toThrow();
   });
   it("E3 · la Teilannahme à la quantité PLEINE est refusée — c'est un « voll », pas un « teilweise »", async () => {
     const a = await artikelNeu();

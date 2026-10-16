@@ -266,7 +266,16 @@ describe("Suivi QR du matériel", () => {
         days: [{ uhrzeit: "07-15" }, { uhrzeit: "07-15" }, {}, {}, {}, {}, {}] }] }];
     const ende = baustelleEnde(wk, "Bf Süd");
     expect(ende).toBeTruthy();
-    expect(ende.getDate()).toBe(14); // mardi 14.07
+    // BUGS-947 — LE JOUR SE LIT AU CALENDRIER DE BERLIN, PAS A CELUI DE LA
+    // MACHINE. `baustelleEnde` rend l'instant 23:59:59 DE BERLIN ; `getDate()`
+    // lit le fuseau du runtime, et sous un fuseau a l'est de Berlin (mesure
+    // sous TZ=Asia/Tokyo) ce meme instant tombe le 15. Le code etait juste ;
+    // c'est la lecture du banc qui dependait de la machine. On nomme le
+    // fuseau, et le fait mesure — « le dernier jour planifie est le mardi
+    // 14.07 » — devient verifiable partout.
+    expect(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin",
+      year: "numeric", month: "2-digit", day: "2-digit" }).format(ende),
+    "mardi 14.07, a Berlin").toBe("2026-07-14");
   });
 
   it("offeneRueckgaben : liste ce qui est dehors + überfällig si chantier fini", () => {

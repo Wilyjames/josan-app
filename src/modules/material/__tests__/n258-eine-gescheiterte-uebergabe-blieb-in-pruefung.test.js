@@ -192,7 +192,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
   /** Rejoue en vrai la séquence du Journal : 6 pièces dehors, une remise au
    *  dépôt, puis l'échec déclaré par un humain avec son motif. */
   async function terrain() {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-TEST40-Kegel", kategorie: "absperrung", bestand: 10, mindest: 3, preis: 120 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "T12-C", menge: 6, wer: "wilfried_r@yahoo.fr", empfaenger: "Alex Nguefack" });

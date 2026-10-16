@@ -99,7 +99,7 @@ const MOTIF = "P-K62-20260820-001 Falsche Ware geliefert — nicht bestellt";
 /** Pose la remise `depot` telle que la production l'a produite : un
  *  transfert T12-C → T12-A de 2 pièces, en attente de confirmation. */
 async function remisePosee() {
-  const artikel = await materialRepository.inventarSpeichern({
+  const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
     name: "P-N291-Kegel", kategorie: "sonstiges", bestand: 10, mindest: 0 });
   await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
     baustelle: "P-N291-C", menge: 6, wer: "banc-n291", empfaenger: "P-N291-MA-A" });

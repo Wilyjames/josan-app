@@ -207,7 +207,7 @@ describe("B · la journée du chantier", () => {
     expect((await glockeDispo("material")).some((x) => x.id === "tag-b3")).toBe(true);
   });
   it("B4 · 8h15 : la sortie du matériel — l'accusé d'Anna engage sa responsabilité", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Funkgerät X", bestand: 5, kategorie: "Funk" });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Funkgerät X", bestand: 5, kategorie: "Funk" });
     const bew = await materialRepository.bewegungBuchen({
       artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot" });
@@ -216,7 +216,7 @@ describe("B · la journée du chantier", () => {
     expect(u.bewegungen.find((b) => b.id === bew.id).empfangBestaetigtTs).toBeTruthy();
   });
   it("B5 · 10h00 : une pièce est défectueuse — Teilannahme documentée, le reste repart", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Lampe Y", bestand: 5, kategorie: "Licht" });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Lampe Y", bestand: 5, kategorie: "Licht" });
     const bew = await materialRepository.bewegungBuchen({
       artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot" });
@@ -915,7 +915,7 @@ describe("J · 7h05 un lundi — tout le monde travaille EN MÊME TEMPS", () => 
   it("J1 · cinq profils écrivent au même instant dans cinq modules — rien ne se perd", async () => {
     const week = macheWoche();
     const mo = schichtVon(week, ANNA.name, 0, 0);
-    const art = await materialRepository.inventarSpeichern({ name: "ATWS-J1", bestand: 5, kategorie: "ATWS" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS-J1", bestand: 5, kategorie: "ATWS" });
     await Promise.all([
       antworte(week, mo, ANNA.name, "bestaetigt"),
       kraftstoffRepository.einreichen({ maId: BERND.id, name: BERND.name, zielAdresse: "Talstr. 4, Homburg", km: 80, betragGeschaetzt: 35 }),

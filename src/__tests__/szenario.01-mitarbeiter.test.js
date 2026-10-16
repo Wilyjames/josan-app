@@ -232,7 +232,7 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
     expect(hatGelesen(lesungen, an.id, ANNA.id), "⑱ sa lecture doit être enregistrée").toBe(true);
 
     // ⑳ accusé de réception du matériel
-    const art = await materialRepository.inventarSpeichern({ name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
     const bew = await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id,

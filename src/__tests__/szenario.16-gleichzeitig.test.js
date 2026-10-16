@@ -80,7 +80,7 @@ describe("16A — personne n'attend son tour : aucune écriture ne doit dispara�
     const fuenf = (f) => Promise.all([1, 2, 3, 4, 5].map(f));
 
     // ① MATERIALWIRTSCHAFT — cinq articles
-    await fuenf((i) => materialRepository.inventarSpeichern({
+    await fuenf((i) => materialRepository.inventarSpeichern({ rolle: "material",
       name: "Artikel " + i, kategorie: "sicherung", einheit: "St" }));
     expect((await materialRepository.uebersicht()).inventar.filter((a) => /^Artikel /.test(a.name)),
       "① cinq articles saisis = cinq articles").toHaveLength(5);
@@ -148,7 +148,7 @@ describe("16A — personne n'attend son tour : aucune écriture ne doit dispara�
   it("le pire cas : DIX services différents écrivent dans la même milliseconde", async () => {
     // Le lundi 7 h 05. Chacun fait son travail, personne ne se concerte.
     await Promise.all([
-      materialRepository.inventarSpeichern({ name: "Absperrbake", kategorie: "sicherung", einheit: "St" }),
+      materialRepository.inventarSpeichern({ rolle: "material", name: "Absperrbake", kategorie: "sicherung", einheit: "St" }),
       koordinationRepository.todoSpeichern({ titel: "Woche prüfen", besitzerRolle: "einsatzleiter", quelle: "selbst" }),
       verwaltungRepository.dokumentSpeichern({ mitarbeiterId: ANNA.id, typId: "sakra", ablaufAm: "2027-01-01" }),
       anschlaegeRepository.erstellen({ titel: "Betriebsversammlung", text: "Freitag", zielgruppe: { alle: true }, von: "GF" }),
@@ -178,9 +178,9 @@ describe("16A — personne n'attend son tour : aucune écriture ne doit dispara�
     // La file d'attente est une file, pas un bouchon : si un enregistrement
     // est refusé (validation), les suivants doivent passer quand même.
     const resultate = await Promise.allSettled([
-      materialRepository.inventarSpeichern({ name: "Gut 1", kategorie: "sicherung", einheit: "St" }),
-      materialRepository.inventarSpeichern({ name: "", kategorie: "sicherung", einheit: "St" }), // refusé
-      materialRepository.inventarSpeichern({ name: "Gut 2", kategorie: "sicherung", einheit: "St" }),
+      materialRepository.inventarSpeichern({ rolle: "material", name: "Gut 1", kategorie: "sicherung", einheit: "St" }),
+      materialRepository.inventarSpeichern({ rolle: "material", name: "", kategorie: "sicherung", einheit: "St" }), // refusé
+      materialRepository.inventarSpeichern({ rolle: "material", name: "Gut 2", kategorie: "sicherung", einheit: "St" }),
     ]);
     expect(resultate[1].status, "le mauvais est bien rejeté").toBe("rejected");
     const inv = (await materialRepository.uebersicht()).inventar.filter((a) => /^Gut /.test(a.name));
@@ -249,7 +249,7 @@ describe("16B — le même objet touché par deux personnes en même temps", () 
   });
 
   it("deux mouvements de stock simultanés ne font pas apparaître d'article", async () => {
-    await materialRepository.inventarSpeichern({
+    await materialRepository.inventarSpeichern({ rolle: "material",
       name: "Warnweste", kategorie: "psa", einheit: "St", bestand: 10 });
     const art = (await materialRepository.uebersicht()).inventar.find((a) => a.name === "Warnweste");
 

@@ -158,7 +158,7 @@ describe("n394 KETTE — un seul juge, de l'écran jusqu'au magasin", () => {
   });
 
   const semis = async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N394-Kegel", kategorie: "sonstiges", bestand: 7, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "P-N394-BAU", menge: 1, wer: "banc-n394", empfaenger: "P-N394-MA" });
