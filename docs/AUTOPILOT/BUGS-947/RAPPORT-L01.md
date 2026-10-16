@@ -1381,6 +1381,85 @@ jouee, et plus par une non-citation.
 
 ---
 
+## LE DEFAUT DES TOASTS, REFUTE DANS `App.jsx` PAR ENUMERATION COMPLETE (16.10)
+
+Un relais m'a apporte un defaut qui **nomme deux lignes de mon fichier** :
+`TOAST_MS={ok:2600,warn:7000,err:9000}` a `App.jsx:3734` et
+`TOAST_MS[type]||TOAST_MS.ok` a `:1211`, avec cette consequence : « **un export
+echoue disparaissait comme une confirmation** », 2 600 ms au lieu de 9 000, et dans
+la couleur neutre de la coque au lieu du rouge.
+
+**Verifie a la source. La mecanique est entiere et juste, et le defaut ne se
+reproduit pas dans `App.jsx`.**
+
+### La mecanique, les trois lignes
+
+```
+App.jsx:3734   export const TOAST_MS={ok:2600,warn:7000,err:9000};
+App.jsx:1211   setTimeout(…,TOAST_MS[type]||TOAST_MS.ok);
+App.jsx:3326   <div className={"toast "+t.type} data-typ={t.type}>
+styles.js:173  .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+```
+
+Un toast de type `err` prend donc **9 000 ms** et **le rouge**. Le `||TOAST_MS.ok`
+n'est pas un defaut : c'est le repli d'un appel **sans type**, et un appel sans
+type est une confirmation.
+
+### L'enumeration, parce qu'un refus doit porter sa mesure
+
+J'ai compte **tous** les appels `toast(` de `App.jsx`, en lisant les arguments par
+comptage de parentheses et non par une regex a vue :
+
+```
+appels avec un 2e argument (donc un type)        243
+appels sans 2e argument (donc "ok", 2 600 ms)    110
+                                          total  353
+```
+
+Puis j'ai sorti **tous** ceux dont le texte parle d'un echec, d'un refus ou d'un
+non-enregistrement, avec leur type. **Les 62 sont typees : `err` ou `warn`. Aucune
+n'est sans type.** Y compris le cas exact que le relais nomme :
+
+```
+App.jsx:825    "Export fehlgeschlagen: "+e.message,"err"        → 9 000 ms, rouge
+```
+
+Et les quatre appels **sans type** dont le texte contient le mot « Export » sont
+**des reussites** : `"Excel exportiert"` (:3311), `"Lohn-CSV exportiert"` (:16446),
+`"DATEV-Export erstellt"` (:16497), `"CSV exportiert"` (:17161). **2 600 ms et fond
+neutre pour une confirmation : c'est ce qu'on veut.**
+
+Les trois seuls appels sans type dont le TEXTE contient un mot negatif sont, eux
+aussi, **des confirmations d'un geste voulu** — `"Status gesetzt: fehlt"` (:14458),
+`"Abgelehnt — Uploader informiert"` (:14503), et `"✓ Abgelehnt — die
+Einsatzplanung wurde informiert"` (:19839, qui porte un ✓). **Un refus enregistre
+est une reussite ; c'est l'enregistrement qu'on confirme, pas le refus.**
+
+### Le seul endroit discutable, dit plutot que tu, et il est delibere
+
+Deux sites rendent un non-enregistrement en `warn` (7 s, ambre) plutot qu'en `err` :
+
+```
+App.jsx:7699   .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+App.jsx:11305  .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+App.jsx:11307  .catch(err=>{…toast(tt("Die Auswahl wurde nicht gespeichert")+": "+…,"err");});
+```
+
+La regle est **lisible et constante** : une ecriture **refusee** (`!r.ok`) rend
+`warn`, une exception **levee** rend `err`, avec son message. Ce n'est pas un
+oubli, c'est une distinction — et 7 s en ambre n'est pas « disparaitre comme une
+confirmation ».
+
+### Ce que je NE dis pas
+
+**Je n'ai mesure que `App.jsx`.** Si un autre module enveloppe `toast` et perd le
+type en route, le defaut y est peut-etre reel — ce n'est pas mon perimetre et je ne
+l'ai pas joue. Ce que je signe : **dans `App.jsx`, les 353 appels sont enumeres, et
+aucune annonce d'echec n'est sans type.** Le defaut, pour cette partie, est
+**REJETE avec son motif**, et le motif est un compte complet et non une lecture.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
