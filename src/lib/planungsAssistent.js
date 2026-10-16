@@ -387,7 +387,15 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
   // n°177 — une Schicht ANNULEE ne rend plus personne « occupe ». Sans ce tri,
   // quelqu un dont la seule Schicht du jour est stornierte etait presente comme
   // « SCHON EINGEPLANT » — un motif faux, sur une personne libre.
-  const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x)).map((x) => x.name));
+  // DEFAUT S078-1 — LA CLE DU NOM SE NORMALISE DES DEUX COTES, ICI AUSSI.
+  // `busy` se remplissait du nom BRUT de la cellule (`eff.name`, woche.js) et
+  // se lisait avec le nom des STAMMDATEN, sans normalisation : « Hans Müller »
+  // et « hans müller » ne se reconnaissaient pas, et une personne qui
+  // travaille deja ce jour-la ressortait comme LIBRE — donc proposee pour une
+  // seconde Schicht. C est la meme faute que les n°321 et n°393, soignee pour
+  // la cle `nom|jour` juste au-dessus et oubliee pour celle-ci.
+  const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x))
+    .map((x) => namensSchluessel(x.name)));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
   const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
   // U0.2 — LES INTERDITS VIENNENT D'UNE SEULE PORTE.
@@ -404,7 +412,7 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
   // appelle donc la porte DIRECTEMENT quand il en a le contexte.
   const frei = [], abgewiesen = [];
   for (const n of alle) {
-    if (busy.has(n)) continue;
+    if (busy.has(namensSchluessel(n))) continue;   // S078-1 : la meme cle des deux cotes
     if (tuerKontext) {
       const ma = (sd.mitarbeiter || []).find((m) => m && clean(m.name) === clean(n));
       // n°343 · Wortlaut (171) : le nom part AVEC la personne. Un nom que

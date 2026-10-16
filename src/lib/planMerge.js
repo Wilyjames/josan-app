@@ -82,6 +82,7 @@
 //  src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js (KETTE).
 // ============================================================
 import { packWeek, unpackWeek } from "./woche.js";
+import { istAbgeleiteteSid } from "./schichtId.js";
 
 /** Les codes de `hinweise` : un fait nommé, jamais un silence. */
 export const HINWEIS = {
@@ -130,11 +131,20 @@ const kopie = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)
 /** Le `sid` de la première cellule qui en porte un, ou "" si le Kasten n'a
  *  aucune identité — et alors l'appelant le NOMME dans `hinweise`. */
 export function kastenSchluessel(block) {
+  // DEFAUT S077-1 — UN SID POSE PASSE DEVANT UN SID DERIVE. `unpackWeek`
+  // pose un sid DERIVE sur toute cellule qui n en a pas, et ce sid-la est la
+  // position deguisee (`schichtId.js` : « pont de migration, pas un
+  // identifiant »). Un Kasten dont le lundi est encore sur le pont mais dont
+  // le mercredi porte un vrai sid a bien une identité : on la cherche
+  // partout avant de se rabattre sur le pont.
+  let bruecke = "";
   for (const d of (block && block.days) || []) {
     const s = d && d.sid ? String(d.sid).trim() : "";
-    if (s) return s;
+    if (!s) continue;
+    if (!istAbgeleiteteSid(s)) return s;
+    if (!bruecke) bruecke = s;
   }
-  return "";
+  return bruecke;
 }
 
 /** Les clés d'une liste de Kästen, avec le pont de position pour ceux qui
@@ -145,6 +155,15 @@ function kastenSchluessels(blocks) {
   const gesehen = new Set();
   (blocks || []).forEach((b, i) => {
     let k = kastenSchluessel(b);
+    // DEFAUT S077-1 — UN SID DERIVE N EST PAS UNE IDENTITE. Il se recalcule
+    // a chaque lecture depuis `tag|index|jour` : apres une insertion, le
+    // Kasten de Nordstrecke et celui de Suedtunnel echangent leurs clés, et
+    // la fusion apparie le mauvais Kasten chez l un avec le mauvais chez l
+    // autre. `istAbgeleiteteSid` existe pour que le lecteur le SACHE au lieu
+    // de le croire : un Kasten dont tous les sid sont sur le pont n a pas
+    // d identité, et il se rapproche par son CONTENU (voir
+    // `planZusammenfuehren`).
+    if (istAbgeleiteteSid(k)) k = "";
     // Un sid en double (semaine bâtie à la main, duplication sans
     // `blockMitNeuenSids`) ne doit pas faire disparaître un Kasten : on le
     // distingue par sa position, et l'appelant l'apprend.
@@ -455,8 +474,53 @@ export function planZusammenfuehren(basis, meins, server) {
   const lauf = neuerLauf();
 
   const kB = kastenSchluessels(B.blocks), kM = kastenSchluessels(M.blocks), kS = kastenSchluessels(S.blocks);
+  // ------------------------------------------------------------
+  //  DEFAUT S077-1 — LE PONT DE POSITION SE DECALE AVEC UNE INSERTION.
+  //
+  //  Un Kasten sans `sid` (ou avec un `sid` en double) retombe sur la clé
+  //  `@pos:<son index>`, et cet index est celui de SON cote. Des qu un cote
+  //  insere un Kasten devant, TOUS les Kästen sans identité qui suivent se
+  //  retrouvent apparies au mauvais : le Kasten de Nordstrecke de l un se
+  //  fusionnait avec celui de Suedtunnel de l autre, et la regle ③ qui
+  //  promet « un Kasten insere par l un ne decale pas les modifications de
+  //  l autre » tombait precisement ou elle est le plus fragile.
+  //
+  //  Ces Kästen se rapprochent donc par leur CONTENU, par le meme
+  //  alignement que les lignes de personnel (regle ④, `ausrichten`) : les
+  //  ancres identiques d abord, puis l appariement positionnel DANS chaque
+  //  intervalle — c est ce qui fait qu un Kasten MODIFIE se reconnait comme
+  //  le meme et non comme une suppression suivie d un ajout. Un Kasten sans
+  //  identité qui ne correspond a rien dans la base recoit une clé PROPRE
+  //  (`@neu:`), pour qu il ne se confonde avec aucun autre.
+  // ------------------------------------------------------------
+  const ohneKennung = (k) => k.startsWith("@pos:") || k.startsWith("@neu:");
+  const posIndizes = (ks) => ks.reduce((a, k, i) => (k.startsWith("@pos:") ? [...a, i] : a), []);
+  // L empreinte de comparaison LAISSE DE COTE les `sid` : ceux qui restent sur
+  // ces Kästen sont des ponts de migration, recalcules depuis la POSITION. Les
+  // garder dans l empreinte ferait differer deux Kästen identiques des qu un
+  // voisin est insere — et c est exactement le decalage qu on repare.
+  const ohneSid = (b) => ({
+    ...(b && typeof b === "object" ? b : {}),
+    days: (((b && b.days) || []).map((d) => {
+      if (!d || typeof d !== "object") return d;
+      const kopieTag = { ...d };
+      delete kopieTag.sid;
+      return kopieTag;
+    })),
+  });
+  const basisOhne = posIndizes(kB);
+  const neuKeyen = (ks, blocks, seite) => {
+    const eigene = posIndizes(ks);
+    if (!eigene.length) return;
+    const a = ausrichten(basisOhne.map((i) => ohneSid(B.blocks[i])), eigene.map((i) => ohneSid(blocks[i])));
+    const zuSchluessel = new Array(eigene.length).fill(null);
+    a.zu.forEach((js, j) => { if (js >= 0) zuSchluessel[js] = `@pos:${basisOhne[j]}`; });
+    eigene.forEach((i, j) => { ks[i] = zuSchluessel[j] || `@neu:${seite}:${i}`; });
+  };
+  neuKeyen(kM, M.blocks, "m");
+  neuKeyen(kS, S.blocks, "s");
   for (const ks of [kB, kM, kS]) {
-    ks.forEach((k, i) => { if (k.startsWith("@pos:")) merkeHinweis(lauf, HINWEIS.kastenOhneKennung, `blocks.${i}`); });
+    ks.forEach((k, i) => { if (ohneKennung(k)) merkeHinweis(lauf, HINWEIS.kastenOhneKennung, `blocks.${i}`); });
   }
   const idxB = new Map(kB.map((k, i) => [k, i]));
   const idxM = new Map(kM.map((k, i) => [k, i]));
@@ -614,6 +678,20 @@ export function konfliktAnwenden(woche, pfad, wert) {
   if (ziel == null || typeof ziel !== "object") return { woche: w, gesetzt: false };
   const k = /^\d+$/.test(letzt) ? Number(letzt) : letzt;
   if (Array.isArray(ziel) && (k < 0 || k >= ziel.length)) return { woche: w, gesetzt: false };
+  // DEFAUT S077-2 — « MA VALEUR ETAIT UNE SUPPRESSION ».
+  // `planKonfliktWahlSetzen` (planung.js) appelle cette porte avec `k.meins`,
+  // et sur un conflit « je l ai retire, le serveur l a garde » ce `meins`
+  // vaut `null` : c est la SUPPRESSION qu il faut reposer. La ligne
+  // `ziel[k] = null` ecrivait une entree NULLE dans `blocks`, `pers` ou
+  // `mat` au lieu de retirer l element, et toute la maison compte ensuite
+  // des lignes — `weekEinsaetze`, `packWeek`, les bancs. Dans un TABLEAU,
+  // retirer veut dire `splice`. Dans un objet, `null` reste une valeur vide
+  // legitime (la convention de `pfadeGeaendert` : vide et absent sont le
+  // meme fait), et rien ne change la.
+  if (wert === null && Array.isArray(ziel)) {
+    ziel.splice(k, 1);
+    return { woche: w, gesetzt: true };
+  }
   ziel[k] = kopie(wert);
   return { woche: w, gesetzt: true };
 }
