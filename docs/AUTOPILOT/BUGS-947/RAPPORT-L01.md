@@ -142,9 +142,11 @@ tic s'enchainent. Les neuf enveloppes passent par lui. `setX(p=>…)` est donc
 
 ### 4. Deux « temoins » : tu avais raison de me corriger, et j'ai ecrit mes propres gardes
 
-A#16 (`saveIst` et minuit) recopie la garde au lieu de l'appeler, et A#5-① est
+A#16 (`saveIst` et minuit) recopiait la garde au lieu de l'appeler, et A#5-① est
 entierement simule : verts avant comme apres ma reparation. Je n'ai pas attendu leur
-rouge. Mes gardes a moi, qui appellent le vrai code ou citent le vrai texte, sont
+rouge. **Corrige le 16.10 : L16 a depuis reecrit `A#16` pour qu'il cite la ligne
+d'`App.jsx`, et ce cas rougit maintenant sur ma branche — le temoin est redevenu une
+garde. Voir la correction de ma mesure plus bas.** Mes gardes a moi, qui appellent le vrai code ou citent le vrai texte, sont
 dans `src/__tests__/bugs947/l01/`, et **je les ai verifiees rouges sur la base avant
 de corriger**.
 
@@ -411,7 +413,7 @@ moities de L05 et L11 arrivent : ici elles sont synchrones, donc un `.catch`
 planterait (`undefined.catch`) — elles restent nues et le banc garde ce fait, pour
 que personne ne « complete » la liste trop tot.
 
-### TROIS FAUX VERTS DU BANC DE L16 TOUCHENT MON LOT — mesure sur l'arbre reel
+### LE BANC DE L16 ET MON LOT — mesure, PUIS CORRECTION DE MA MESURE (16.10)
 
 L02 a prevenu que `A#46` ne peut pas detecter sa propre reparation et qu'il fallait
 chercher d'autres cas de la meme forme. **Mesure faite** : j'ai joue
@@ -427,12 +429,28 @@ joue dans mon arbre puis retire, non commis) contre mon `App.jsx` repare. Result
 | `A#5-①` | **FAUX VERT** | entierement simule, il ne lit pas `App.jsx` (L04 l'avait dit) |
 | `A#44` | vert — **et c'est juste** | `revDate` est toujours casse dans `lib/dates.js`, qui n'est pas de mon perimetre |
 
-**Consequence a router :** le defaut 16 et les deux volets du defaut 5 **n'ont aucun
-detecteur** — ils ne sont pas dans le cas groupe, et leurs trois cas ne peuvent pas
-rougir. Un lot qui attend leur rouge attendra toujours. Mes propres bancs les
-couvrent (`istHM` dans `src/lib/bugs947/zeit.js` et son banc ; le volet `dupB` dans
-`l09-s206-5-provenance-et-canal.test.js`), mais le fichier de L16 est a lui : c'est
-a lui de les retourner.
+**CORRECTION DU 16.10, ET ELLE EST DE MOI : J'AI MESURE UNE VERSION PERIMEE DE SON
+FICHIER.** `integration` transporte `l16-vivants.test.js` dans sa version a **15**
+cas, celle d'AVANT le commit `7dd7631c3` de L16. C'est celle-la que j'ai jouee, et
+**mes verdicts ci-dessus restent vrais POUR ELLE** — ce qui n'est pas sans objet,
+puisque c'est la version qu'une fusion fera tourner tant qu'`integration` ne porte
+pas `7dd7631c3`. Mais sur sa version d'aujourd'hui (**39** cas), L16 a mesure et
+me corrige :
+
+| Cas | Sur sa version d'aujourd'hui | Ce que cela change pour moi |
+|---|---|---|
+| `A#16` | **ROUGE** — il cite desormais la ligne d'`App.jsx` | il voit bien ma reparation `istHM`. Mon « faux vert structurellement permanent » ne vaut plus que pour la version a 15 cas |
+| `A#5-①` | **VERT, et a juste titre** — il cite `const hk=\`${wi}_${bi}\``, `setWi(Math.min(…))` et le re-tri d'`addWeek` | la clef est toujours positionnelle sur `integration` : ce vert mesure un fait vrai, il n'est pas aveugle |
+| `A#5-②` | **FAUX VERT confirme** | L16 me donne raison ; il part avec les retournements de son fichier |
+| `A#44` | vert, **declare temoin** | d'accord des deux cotes |
+
+**Donc ma conclusion « le defaut 16 et les deux volets du defaut 5 n'ont aucun
+detecteur » EST FAUSSE et je la retire.** Elle ne vaut plus que pour `A#5-②`. Un lot
+qui attend le rouge d'`A#5-②` attendra toujours ; les deux autres sont couverts.
+Mes propres bancs les couvrent de toute facon (`istHM` dans
+`src/lib/bugs947/zeit.js` et son banc ; le volet `dupB` dans
+`l09-s206-5-provenance-et-canal.test.js`), et le fichier de L16 est a lui : les
+retournements sont les siens.
 
 ---
 
@@ -461,6 +479,69 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 | `src/i18n.js` (lot L02) | **quatre textes allemands neufs** : « Demo laden — bestehende Planung ersetzen? », « Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten. », « Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben. », « OK, Demo laden » | je n'ajoute aucune cle i18n (consigne) ; `tt()` retombe sur sa cle, donc l'allemand s'affiche en attendant |
 | la regle `seesAntrag` / `sees`, ecrite **deux fois** | de-dupliquer : une seule autorite | les deux copies divergeaient sur l'exclusion de `lohn` ; j'ai aligne le site de `App.jsx`, la de-duplication n'est pas dans mon perimetre |
 | `src/components/StammdatenZugriff.jsx` (**a creer**) | la section ZUGRIFF absente, et le PIN master fige a 2026 | T5 / X8 : une section ne tient pas sur une ligne. Dans un composant neuf, `App.jsx` ne porte qu'une ligne d'appel — un remplacement, pas une insertion |
+
+---
+
+## LA FAMILLE `isoDay` — CE QUE L16 ET L07 ME PRETENT, MESURE CHEZ MOI (16.10)
+
+L16 me nomme dans le remede alternatif au `revDate` de `lib/dates.js` : « ce que L01
+a prepare dans `lib/bugs947/wochenGeld.js#tagVon` — PRET A ETRE REMONTE », et il le
+met dans la meme phrase que `heuteIso`, `heuteMonat`, `dokument/leser.js` et
+`dokument/suche.js`. **C'est exact pour une moitie et faux pour l'autre, et la
+difference compte pour la decision d'une ligne qui est chez la fenetre.**
+
+**Ce qui est exact.** `tagVon` (`src/lib/bugs947/wochenGeld.js:83`) est remontable
+TEL QUEL : il n'a **aucune dependance** (une regex locale et `new Date(a,m-1,j)`), il
+est joue, et il rend ce que `revDate` refuse de rendre — un `AAAA-MM-JJ` nu lu comme
+un jour **LOCAL**. C'est le remede du **defaut 44**, cote **LECTURE**.
+
+**Ce qui est faux.** `isoDay` est l'autre sens — **ECRITURE** : une `Date` vers
+`AAAA-MM-JJ`. `tagVon` n'en est pas le remede et ne l'a jamais ete. Si cette piece
+est portee a la fenetre comme « le remede au site d'appel » de la famille `isoDay`,
+elle fait decider sur une equivalence qui n'existe pas. **Et le remede d'`isoDay`
+n'est pas a inventer : `berlinTag` EXISTE DEJA, `src/lib/dates.js:199`, par `Intl`,
+avec son raisonnement ecrit** (« Intl, jamais un decalage ecrit a la main, parce que
+l'heure d'ete se deplace »).
+
+**Une precision sur la mesure de L07, et elle change le compte.** `isoDay` ne lit
+**pas** l'horloge : il lit la **ZONE DU POSTE**, par `getFullYear/getMonth/getDate`
+sur la `Date` qu'on lui donne. Ce qui lit l'horloge, ce sont ses appelants qui lui
+passent `new Date()`. Chez moi, mesure :
+
+| mesure dans `src/legacy/App.jsx` | compte |
+|---|---|
+| `isoDay(` en tout | **76** |
+| `isoDay(new Date())` exactement — « quel jour sommes-nous ? » | **26** |
+| `isoDay(new Date(…))` avec un argument | 8 |
+| `isoDay(revDate(…))` — aller-retour lecture puis ecriture | **3** (`:4910`, `:8145`, `:15185`) |
+
+**Consequence pour le cout de la decision : « remedier au site d'appel » n'est pas un
+mot chez moi, c'est 26 remplacements** — alors que `heuteIso` existe deja
+(`src/lib/dates.js:84`, `()=>isoDay(new Date())`) et que mes 26 sites le **recopient**
+au lieu de l'appeler. Un seul mot dans `heuteIso` (ou dans `isoDay`) repare les 26
+d'un coup **si** les 26 passent par lui ; tant qu'ils ne passent pas par lui, aucun
+mot dans `lib/` ne les atteint. C'est la vraie forme du choix, et elle n'est pas
+dans mon perimetre de decision.
+
+**`src/legacy/App.jsx:15185`, que L07 nomme comme son second appelant hors
+perimetre, est bien chez moi** — `startIso={isoDay(revDate(week.monday))}`. Ce que
+j'y mesure, pour que la fenetre ne le croie pas en train de saigner :
+
+- `monday` est ecrit `m.toISOString()` d'un **minuit LOCAL** (`App.jsx:2618`, `:2640`,
+  `:2722`). A Berlin en ete cela donne `…T22:00:00.000Z`.
+- `isoDay(revDate(monday))` relu **dans la meme zone** rend le bon lundi. Relu **en
+  UTC** — c'est-a-dire dans ce conteneur, ou dans n'importe quel export serveur — il
+  rend **la veille**.
+- Il n'y a **pas** de piege d'heure d'ete ici : les accesseurs locaux de `Date`
+  appliquent le decalage de l'instant, pas celui d'aujourd'hui. J'ai verifie avant
+  de l'ecrire, pour ne pas preter a cette ligne un defaut qu'elle n'a pas.
+
+Donc : **defaut latent, pas defaut vif en production** ; il mord des que l'ecrivain
+et le lecteur ne sont pas dans la meme zone. Les trois sites sont nommes ci-dessus.
+**Je ne les ai pas touches** : ils ne sont dans aucune des 114 lignes de mon lot, et
+la racine (`lib/dates.js`) est hors de mon perimetre — une correction chez moi seul
+laisserait les 73 autres appels dans l'etat ou ils sont. Un mot et les 3, ou les 26,
+partent en un commit a lignes constantes.
 
 ---
 
@@ -640,9 +721,10 @@ plus les bancs des homonymes et des demandes (`n321`, `n345`,
 
 `src/__tests__/bugs947/l16/l16-vivants.test.js` **n'existe pas sur cette branche**
 (L16 ne l'a pas encore poussee ici), donc je n'ai rien pu y faire. Quand il
-arrivera, **quatre de ses cas deviendront rouges par ma faute et c'est la preuve que
-la reparation a eu lieu** : `A#16`, `A#5-①`, `A#44`, et le cas groupe
-`A#17/#21/#33/#41/#43/#45/#53/#54`. L16 ecrit lui-meme que ce fichier est **a lui** :
+arrivera, **plusieurs de ses cas deviendront rouges par ma faute et c'est la preuve
+que la reparation a eu lieu** : le cas groupe `A#17/#21/#33/#41/#43/#45/#53/#54`, et
+`A#16` depuis que L16 l'a reecrit (`7dd7631c3`). `A#5-①` et `A#44` restent verts a
+juste titre — ils mesurent des faits qui ne sont pas de mon perimetre. L16 ecrit lui-meme que ce fichier est **a lui** :
 « le lot qui repare retire ou retourne le test ». Ce dossier est hors de mon
 perimetre et je ne l'ai pas touche — c'est a router.
 
