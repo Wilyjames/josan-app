@@ -68,33 +68,46 @@ describe("« heruntergeladen » — sa couleur, et la raison de ce choix", () =>
     expect(DIM_FARBE.heruntergeladen).not.toBe("slate");
   });
 
-  it("elle est celle de ses trois voisines de la dimension CIRCULATION", () => {
-    // La couleur dit la CLASSE (un pas de distribution est observe), pas quel
-    // pas : la phrase de DIMENSION_SATZ dit lequel.
-    expect(DIM_FARBE.heruntergeladen).toBe("blue");
+  it("elle est AMBER, par decision de charte — et sa jumelle de clause avec elle", () => {
+    // DECISION DE CHARTE : amber = non prouve. La couleur ne dit pas QUEL pas
+    // a eu lieu (la phrase de DIMENSION_SATZ le dit), elle dit la CLASSE — et
+    // un pas de distribution dont la remise n'est PAS prouvee n'est pas de la
+    // meme classe qu'un envoi que l'app a reellement porte.
+    expect(DIM_FARBE.heruntergeladen).toBe("amber");
+    expect(DIM_FARBE.teilen_angefragt).toBe("amber");
+    // Les deux pas PROUVES de la dimension restent blue, et c'est ce qui donne
+    // son sens au changement : sans eux, amber ne distinguerait plus rien.
     expect(DIM_FARBE.app_gesendet).toBe("blue");
     expect(DIM_FARBE.app_geoeffnet).toBe("blue");
-    expect(DIM_FARBE.teilen_angefragt).toBe("blue");
   });
 
-  it("elle n'est PAS amber : un telechargement n'est pas plus alarmant qu'un envoi non ouvert", () => {
-    expect(DIM_FARBE.heruntergeladen).not.toBe("amber");
-    // `zu_senden` — rien n'est parti — est la seule situation due de cette
-    // dimension, et c'est elle qui porte l'amber.
+  it("LES DEUX ENSEMBLE, JAMAIS UN SEUL — c'est le coeur de la decision", () => {
+    // Deux reserves identiques dans deux couleurs seraient l'ecran se
+    // contredisant lui-meme. Ce banc rougit si un lot n'en repeint qu'une.
+    expect(DIM_FARBE.heruntergeladen).toBe(DIM_FARBE.teilen_angefragt);
+  });
+
+  it("amber couvre desormais deux choses, et la dimension le montre", () => {
+    // `zu_senden` — rien n'est parti, c'est DU — et les deux etats a reserve
+    // — ce n'est pas PROUVE. La charte range les deux sous amber ; green,
+    // red et slate gardent chacun leur sens exclusif.
     expect(DIM_FARBE.zu_senden).toBe("amber");
+    const amber = Object.entries(DIM_FARBE).filter(([, f]) => f === "amber").map(([l]) => l);
+    for (const l of ["zu_senden", "teilen_angefragt", "heruntergeladen"]) expect(amber).toContain(l);
   });
 
   it("elle n'ajoute AUCUNE sixieme teinte a l'ecran", () => {
     expect(new Set(Object.values(DIM_FARBE)).size).toBeLessThanOrEqual(KLASSEN.length);
   });
 
-  it("le choix suit ce que la maison disait deja de ce fait", () => {
-    // Avant L05, vertrauen.js rendait un telechargement comme `app_gesendet`.
-    // La couleur ne change donc rien a ce qu'un lecteur voyait : elle le
-    // conserve au moment ou la situation gagne son nom propre.
+  it("le choix NE suit PLUS `app_gesendet` — et c'est precisement la decision", () => {
+    // Avant L05, vertrauen.js rendait un telechargement comme `app_gesendet` :
+    // l'ecran disait « In der App versendet » d'une piece que l'app n'avait
+    // jamais envoyee. C'etait le defaut S058-8, pas une reference. La charte
+    // separe donc les deux classes, et ce banc tient cette separation.
     const src = String(DIMENSION_SATZ && DIMENSION_SATZ["umlauf.app_gesendet"] || "");
     expect(src.length).toBeGreaterThan(0);
-    expect(DIM_FARBE.heruntergeladen).toBe(DIM_FARBE.app_gesendet);
+    expect(DIM_FARBE.heruntergeladen).not.toBe(DIM_FARBE.app_gesendet);
   });
 });
 
@@ -118,7 +131,8 @@ describe("l'ecran ne contredit pas le texte qu'il affiche", () => {
     expect(lagen.length).toBeGreaterThan(0);
     const farben = new Set(lagen.map((l) => DIM_FARBE[l]));
     expect([...farben], `situations a reserve : ${lagen.join(", ")}`).toHaveLength(1);
-    expect([...farben][0]).toBe("blue");
+    // DECISION DE CHARTE : amber = non prouve.
+    expect([...farben][0]).toBe("amber");
   });
 
   it("aucune situation a reserve ne porte le vert de l'abouti", () => {
@@ -161,20 +175,31 @@ describe("la reserve reste dite — par la ligne de la prochaine action", () => 
 });
 
 // ------------------------------------------------------------
-//  LE FAIT QUI A FAILLI SE PERDRE : UN TELECHARGEMENT N'EST PAS
-//  `zu_senden`, C'EST CE QU'IL QUITTE.
+//  CE QUI RESTE DE MA MESURE DE `zu_senden`, ET CE QUI EN TOMBE.
+//
+//  RECTIFICATION — ce bloc mesurait l'arbre de BASE, et L05 a raison de le
+//  dire. La ligne « un telechargement rend `app_gesendet` » y est vraie, mais
+//  elle EST le defaut S058-8 : l'ecran disait « In der App versendet » d'une
+//  piece que l'app n'avait jamais envoyee. Ce qui tient : la premisse « avant
+//  la correction l'etat tombait sur `zu_senden` » etait bien fausse, et ce
+//  banc le mesure encore. Ce qui tombe : « donc la continuite plaide pour
+//  blue » — une continuite avec un defaut ne plaide pour rien, et la couleur
+//  est tranchee par la charte (amber = non prouve), pas par cette mesure.
+//  Une mesure qui ne nomme pas l'arbre sur lequel elle a ete prise n'est pas
+//  une mesure.
 //
 //  Le lot L05 a propose `amber` « par continuite avec `zu_senden`, qui portait
-//  l'etat avant ». La premisse est INVERSEE, et ce banc la MESURE sur le vrai
-//  moteur plutot que de la lire : dans la chaine de `dokumentDimensionen`, la
-//  branche du telechargement passe AVANT le repli `zu_senden`. Un
-//  telechargement faisait donc lire `app_gesendet` — donc `blue` — et
-//  `zu_senden` est precisement l'etat ou l'on est TANT QU'IL N'Y A PAS eu de
-//  telechargement. La continuite plaide donc pour blue, pas pour amber.
+//  l'etat avant ». CETTE premisse est inversee, et ce banc la mesure sur le
+//  vrai moteur plutot que de la lire : dans la chaine de `dokumentDimensionen`,
+//  la branche du telechargement passe AVANT le repli `zu_senden`, qui est donc
+//  precisement l'etat ou l'on est TANT QU'IL N'Y A PAS eu de telechargement.
+//  L05 arrive a `amber` par un chemin faux ; la charte y arrive par un chemin
+//  vrai — la reserve de la phrase. La conclusion etait la sienne, la raison
+//  n'etait pas la bonne, et c'est la raison qui est inscrite ici.
 //
-//  L'assertion est ecrite pour tenir des DEUX cotes de la livraison L05 :
-//  apres son renommage la situation s'appellera `heruntergeladen`, jamais
-//  `zu_senden`, et sa couleur restera celle de la classe blue.
+//  Les assertions tiennent des DEUX cotes de la livraison L05 : avant, la
+//  situation lue est `app_gesendet` ; apres, `heruntergeladen`. Jamais
+//  `zu_senden`, et jamais slate.
 // ------------------------------------------------------------
 describe("un telechargement ne lit jamais « zu_senden »", () => {
   const gabarit = { zonen: [], felder: [] };
@@ -185,13 +210,20 @@ describe("un telechargement ne lit jamais « zu_senden »", () => {
   };
   const TELECHARGE = [{ art: UMLAUF_ART.HERUNTERGELADEN, am: "2026-10-16T08:00:00.000Z", von: "Tester", version: 1 }];
 
-  it("un telechargement seul ne rend pas `zu_senden`, et sa pastille est blue", () => {
+  it("un telechargement seul ne rend pas `zu_senden`, et sa pastille n'est ni slate ni verte", () => {
     const lage = lageVon(TELECHARGE);
     expect(lage).not.toBe("zu_senden");
     expect(lage).not.toBe("nicht_gemessen");
-    // Avant la livraison L05 : `app_gesendet`. Apres : `heruntergeladen`.
+    // Avant la livraison L05 : `app_gesendet` — et c'etait le defaut S058-8
+    // lui-meme. Apres : `heruntergeladen`. Ce banc tourne sur les deux arbres,
+    // donc il n'affirme ici que ce qui vaut des deux cotes : la situation est
+    // MESUREE (jamais slate) et elle n'est pas ABOUTIE (jamais green).
     expect(["app_gesendet", "heruntergeladen"]).toContain(lage);
-    expect(DIM_FARBE[lage]).toBe("blue");
+    expect(DIM_FARBE[lage]).toBeTruthy();
+    expect(DIM_FARBE[lage]).not.toBe("slate");
+    expect(DIM_FARBE[lage]).not.toBe("green");
+    // Et la couleur de CHAQUE situation est celle que la charte lui donne.
+    expect(DIM_FARBE[lage]).toBe(lage === "heruntergeladen" ? "amber" : "blue");
   });
 
   it("`zu_senden` est l'etat SANS telechargement — c'est lui qui est amber", () => {
