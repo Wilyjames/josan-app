@@ -1557,9 +1557,18 @@ export function kontrollenVon(tor) {
     return korpus.some((z) => {
       const c = z.code;
       if (/\belse\b/.test(c)) return false;
+      //  16.10.2026 (la fenetre, au point de fusion ; loi de L10) — LA
+      //  NEGATION A DEUX ORTHOGRAPHES. S144-1 a recrit le retrait en egalite
+      //  niee garde-nulle (`!(x && clean(x.id) === kennung)`), meme sens que
+      //  `!==`, et le detecteur ne voyait que la seconde : la cellule
+      //  `koordinationRepository.entscheidungZuruecknehmen · DOUBLE CLICK`
+      //  passait gruen → rot sur une porte factuellement gardee (mesure :
+      //  diff des 7392 contre la memoire de L15, une seule perte, regle
+      //  inchangee). L'instrument apprend l'orthographe ; le code ne se
+      //  recrit pas pour le compteur.
       if (liste && new RegExp("\\b" + regexSicher(liste)
         + "\\s*(?:\\|\\|[^\\n]*?)?\\)?\\s*\\.\\s*(?:filter|splice)\\s*\\(").test(c)
-        && /!==|!=/.test(c)) return true;
+        && (/!==|!=/.test(c) || /!\s*\([^\n]*===/.test(c))) return true;
       // la lecture de membre : meme CLEF, le conteneur pouvant etre une copie
       // (`const rest = { ...les }` puis `delete rest[leserId]`).
       return !!schluessel && new RegExp("\\bdelete\\s+[A-Za-z_$][\\w$]*\\s*\\[\\s*"

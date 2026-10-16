@@ -8909,6 +8909,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -8936,9 +8940,9 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "DOUBLE CLICK",
     "NOTIFICATION"
    ],
    "pruefungen": [
@@ -8946,9 +8950,19 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:320",
+     "zeile": "src/modules/statistik/entscheidungen.js:348",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
+    },
+    {
+     "porte": "entscheidungRepository.statusSetzen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/statistik/entscheidungen.js:161",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "un seul statut courant In Prüfung ; aucune garde de répétition : le second appel ajoute un second pas au verlauf de la carte et une seconde ligne entscheidung_status (vorher In Prüfung, nachher In Prüfung)"
     },
     {
      "porte": "entscheidungRepository.statusSetzen",
@@ -8964,20 +8978,11 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:138",
+     "zeile": "src/modules/statistik/entscheidungen.js:166",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_status",
      "quelle": "src/modules/statistik/entscheidungen.js:138"
-    },
-    {
-     "porte": "entscheidungRepository.statusSetzen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D4",
-     "bedeutung": "Das Tor ersetzt einen GANZEN Schlüssel durch den übergebenen Wert (ohne Verschmelzung mit dem vorigen Zustand, ohne Anhäufung): ein zweiter Klick setzt denselben Wert an dieselbe Stelle — nichts verdoppelt sich, und es gibt keinen Vorzustand zu vergleichen",
-     "ergebnis": "ok",
-     "erwartung": "ohne D4 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "entscheidungRepository.statusSetzen",
@@ -8991,9 +8996,9 @@
    ],
    "deckt": [
     "kontrolle:entscheidungRepository.statusSetzen|GOOD ACTOR",
+    "kontrolle:entscheidungRepository.statusSetzen|DOUBLE CLICK",
     "kontrolle:entscheidungRepository.statusSetzen|IDEMPOTENCE",
     "kontrolle:entscheidungRepository.statusSetzen|AUDIT",
-    "kontrolle:entscheidungRepository.statusSetzen|DOUBLE CLICK",
     "kontrolle:entscheidungRepository.statusSetzen|NOTIFICATION",
     "tor:entscheidungRepository.statusSetzen"
    ],
@@ -9066,7 +9071,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:320",
+     "zeile": "src/modules/statistik/entscheidungen.js:348",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -9136,7 +9141,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:137"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:165"
      },
      {
       "was": "état final",
@@ -9166,14 +9171,14 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:137",
+     "zeile": "src/modules/statistik/entscheidungen.js:165",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik_entscheidungen",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:137"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:165"
      },
      "endzustand": "la carte porte le statut du second onglet (Entschieden) et deux pas dans son verlauf (In Prüfung puis Entschieden) ; la seconde mutation, rejouée sur l'état frais, relit la carte avant de réécrire"
     }
@@ -9213,9 +9218,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:241)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:241",
+   "torOrt": "src/modules/statistik/entscheidungen.js:269",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
@@ -9280,7 +9285,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:320",
+     "zeile": "src/modules/statistik/entscheidungen.js:348",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9288,7 +9293,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:270",
+     "zeile": "src/modules/statistik/entscheidungen.js:298",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9298,7 +9303,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:246",
+     "zeile": "src/modules/statistik/entscheidungen.js:274",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "mesurer deux fois la même valeur laisse le même état (erreicht, wirkung, statut) ; l'historique grossit d'un pas",
@@ -9308,7 +9313,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:301",
+     "zeile": "src/modules/statistik/entscheidungen.js:329",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_wirkung",
@@ -9366,9 +9371,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:241)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:241",
+   "torOrt": "src/modules/statistik/entscheidungen.js:269",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
@@ -9408,7 +9413,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:320",
+     "zeile": "src/modules/statistik/entscheidungen.js:348",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -9453,9 +9458,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:241)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:241",
+   "torOrt": "src/modules/statistik/entscheidungen.js:269",
    "eingabe": {
     "id": "{id d'une seconde proposition}",
     "erreicht": 120,
@@ -9476,7 +9481,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:296"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:324"
      },
      {
       "was": "état final",
@@ -9506,14 +9511,14 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:296",
+     "zeile": "src/modules/statistik/entscheidungen.js:324",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik_entscheidungen",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:296"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:324"
      },
      "endzustand": "les deux décisions portent leur mesure et leur jugement ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -9546,9 +9551,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2095)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2182)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2095",
+   "torOrt": "src/modules/unterkunft/repository.js:2182",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -9617,9 +9622,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2095)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2182)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2095",
+   "torOrt": "src/modules/unterkunft/repository.js:2182",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -9681,7 +9686,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2095",
+     "zeile": "src/modules/unterkunft/repository.js:2182",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9689,7 +9694,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2097",
+     "zeile": "src/modules/unterkunft/repository.js:2184",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
@@ -9699,7 +9704,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2098",
+     "zeile": "src/modules/unterkunft/repository.js:2185",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
@@ -9709,7 +9714,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2101",
+     "zeile": "src/modules/unterkunft/repository.js:2188",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -9776,9 +9781,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2095)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2182)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2095",
+   "torOrt": "src/modules/unterkunft/repository.js:2182",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -9845,9 +9850,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:752)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:692",
+   "torOrt": "src/modules/unterkunft/repository.js:752",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -9904,7 +9909,7 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:778",
+     "zeile": "src/modules/unterkunft/repository.js:838",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9912,7 +9917,7 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:697",
+     "zeile": "src/modules/unterkunft/repository.js:757",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée le même jour, nachgefasstAm reprend la même valeur (heuteIso) : aucune Belegung de plus, une ligne nachfass_bestaetigt de plus",
@@ -9922,7 +9927,7 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:706",
+     "zeile": "src/modules/unterkunft/repository.js:766",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachfass_bestaetigt",
@@ -9992,9 +9997,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:752)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:692",
+   "torOrt": "src/modules/unterkunft/repository.js:752",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -10030,7 +10035,7 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:778",
+     "zeile": "src/modules/unterkunft/repository.js:838",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -10080,9 +10085,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:752)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:692",
+   "torOrt": "src/modules/unterkunft/repository.js:752",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une autre Belegung fällig dans vt2609-uk-01>",
@@ -10099,7 +10104,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/unterkunft/repository.js:702"
+      "clefQuelle": "src/modules/unterkunft/repository.js:762"
      },
      {
       "was": "état final",
@@ -10129,14 +10134,14 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:702",
+     "zeile": "src/modules/unterkunft/repository.js:762",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:702"
+      "clefQuelle": "src/modules/unterkunft/repository.js:762"
      },
      "endzustand": "les deux Belegungen portent nachgefasstAm : la seconde, rejouée sur l'état frais, relit la maison avec la première date de regard et y ajoute la sienne"
     }
@@ -12944,9 +12949,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2095)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2182)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2095",
+   "torOrt": "src/modules/unterkunft/repository.js:2182",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -13513,7 +13518,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:320",
+     "zeile": "src/modules/statistik/entscheidungen.js:348",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -13563,9 +13568,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:241)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:241",
+   "torOrt": "src/modules/statistik/entscheidungen.js:269",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
@@ -13605,7 +13610,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:320",
+     "zeile": "src/modules/statistik/entscheidungen.js:348",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -15134,6 +15139,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -15194,10 +15203,10 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "DOUBLE CLICK",
     "RÜCKWEG"
    ],
    "pruefungen": [
@@ -15208,6 +15217,21 @@
      "zeile": "src/modules/fahrgemeinschaft/repository.js:1434",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
+    },
+    {
+     "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1250",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Für diese Person liegt keine Zusage vor.",
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:1250"
+     },
+     "gelesen": "un seul retrait de Zusage : une ligne empfang_zurueckgezogen, une volée d'avis à l'équipage ; le second appel ne trouve plus de Zusage et la refuse"
     },
     {
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
@@ -15247,15 +15271,6 @@
     },
     {
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D4",
-     "bedeutung": "Das Tor ersetzt einen GANZEN Schlüssel durch den übergebenen Wert (ohne Verschmelzung mit dem vorigen Zustand, ohne Anhäufung): ein zweiter Klick setzt denselben Wert an dieselbe Stelle — nichts verdoppelt sich, und es gibt keinen Vorzustand zu vergleichen",
-     "ergebnis": "ok",
-     "erwartung": "ohne D4 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
-    },
-    {
-     "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R0",
@@ -15266,10 +15281,10 @@
    ],
    "deckt": [
     "kontrolle:fahrgemeinschaftenRepository.empfangZurueckziehen|GOOD ACTOR",
+    "kontrolle:fahrgemeinschaftenRepository.empfangZurueckziehen|DOUBLE CLICK",
     "kontrolle:fahrgemeinschaftenRepository.empfangZurueckziehen|IDEMPOTENCE",
     "kontrolle:fahrgemeinschaftenRepository.empfangZurueckziehen|AUDIT",
     "kontrolle:fahrgemeinschaftenRepository.empfangZurueckziehen|NOTIFICATION",
-    "kontrolle:fahrgemeinschaftenRepository.empfangZurueckziehen|DOUBLE CLICK",
     "kontrolle:fahrgemeinschaftenRepository.empfangZurueckziehen|RÜCKWEG",
     "tor:fahrgemeinschaftenRepository.empfangZurueckziehen"
    ],
@@ -16864,6 +16879,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -16891,11 +16910,11 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "RÜCKWEG",
-    "DOUBLE CLICK"
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -16905,6 +16924,16 @@
      "zeile": "src/modules/projekte/repository.js:574",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
+    },
+    {
+     "porte": "projekteRepository.loeschen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/projekte/repository.js:312",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule ligne projekt_geloescht : le second clic trouve le projet déjà parti, la porte rend sans rien écrire ni tracer"
     },
     {
      "porte": "projekteRepository.loeschen",
@@ -16945,15 +16974,6 @@
      "erwartung": "R0 : la porte défait le projet posé par projekteRepository.anlegen ; l'écran Projekte relit la liste sans lui et le Verlauf garde projekt_geloescht avec son motif"
     },
     {
-     "porte": "projekteRepository.loeschen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "rot",
-     "grund": "D1",
-     "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
-     "ergebnis": "ok",
-     "erwartung": "rot D1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
-    },
-    {
      "porte": "projekteRepository.anlegen",
      "kontrolle": "RÜCKWEG",
      "stand": "gruen",
@@ -16964,11 +16984,11 @@
    ],
    "deckt": [
     "kontrolle:projekteRepository.loeschen|GOOD ACTOR",
+    "kontrolle:projekteRepository.loeschen|DOUBLE CLICK",
     "kontrolle:projekteRepository.loeschen|IDEMPOTENCE",
     "kontrolle:projekteRepository.loeschen|AUDIT",
     "kontrolle:projekteRepository.loeschen|NOTIFICATION",
     "kontrolle:projekteRepository.loeschen|RÜCKWEG",
-    "kontrolle:projekteRepository.loeschen|DOUBLE CLICK",
     "kontrolle:projekteRepository.anlegen|RÜCKWEG",
     "tor:projekteRepository.loeschen",
     "tor:projekteRepository.anlegen"
@@ -20648,7 +20668,7 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2905",
+     "zeile": "src/modules/verwaltung/repository.js:2904",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -21061,7 +21081,7 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1927",
+     "zeile": "src/modules/verwaltung/repository.js:1926",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -22320,9 +22340,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:241)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:241",
+   "torOrt": "src/modules/statistik/entscheidungen.js:269",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
@@ -22402,9 +22422,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2095)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2182)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2095",
+   "torOrt": "src/modules/unterkunft/repository.js:2182",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -22476,9 +22496,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:752)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:692",
+   "torOrt": "src/modules/unterkunft/repository.js:752",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",

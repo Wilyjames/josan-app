@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-16T10:58:39.489Z",
+ "erzeugtAm": "2026-10-16T14:12:35.202Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7286
+   "gestes": 7282
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 1677,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7286,
-  "gestesPorteurs": 5385,
+  "gestes": 7282,
+  "gestesPorteurs": 5381,
   "liensOuverts": 1677,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 514,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13324,
+  "lectures": 13320,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -4605,14 +4605,6 @@
       "lien:lohnRepository.freigeben>kv:state:lohnfreigabe",
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|qm|falscher-akteur|materialRepository.uebersicht#kontrolle",
-     "tor": "materialRepository.uebersicht",
-     "akteur": "qm",
-     "deckt": [
-      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -31206,14 +31198,6 @@
      ]
     },
     {
-     "id": "2026-11-30|material|recht-entzogen|materialRepository.uebersicht#kontrolle",
-     "tor": "materialRepository.uebersicht",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.uebersicht>kv:state:material"
-     ]
-    },
-    {
      "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchBuchen#kontrolle",
      "tor": "materialRepository.verbrauchBuchen",
      "akteur": "material",
@@ -35061,7 +35045,6 @@
     "materialRepository.uebergabeBestaetigen>kv:state:material",
     "materialRepository.uebergabeBestaetigen>kv:state:notifv2",
     "materialRepository.uebergabeBestaetigen>tabelle:notifications",
-    "materialRepository.uebersicht>kv:state:material",
     "materialRepository.verbrauchBuchen>kv:state:eventlog",
     "materialRepository.verbrauchBuchen>kv:state:material",
     "materialRepository.verbrauchBuchen>kv:state:notifv2",
@@ -50384,15 +50367,6 @@
      ]
     },
     {
-     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
-     "tor": "chatRepository.abteilungPosteingang",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
-      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
-     ]
-    },
-    {
      "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
      "tor": "chatRepository.alsGelesen",
      "akteur": "lohn",
@@ -50548,15 +50522,6 @@
       "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:nichtkonformitaeten",
       "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
-     "tor": "chatRepository.abteilungPosteingang",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
-      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
      ]
     },
     {

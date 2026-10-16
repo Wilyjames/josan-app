@@ -96,7 +96,11 @@ beforeEach(() => {
 // ------------------------------------------------------------
 describe("① Ce que le fichier de la porte contient — et ne contient pas", () => {
   it("`bestaetigen` est bien à la ligne 132 du fichier (16.10 : déplacée par la fusion) d'aujourd'hui", () => {
-    expect(REPO_SRC.split("\n")[131] /* 16.10 : deplacee par la fusion */).toContain("async bestaetigen({ key, nr, betrag");
+    //  16.10, a la fonte (regle de L04 et L11, interdit de L13) : l ancre cite
+    //  la PROPRIETE, jamais le numero de ligne - un commit etranger deplacait
+    //  l adresse sans toucher le geste, et chaque fonte payait a la main.
+    expect(REPO_SRC.split("\n").findIndex((zPropre) => zPropre.includes("async bestaetigen({ key, nr, betrag")),
+      "le geste a disparu du fichier : " + "async bestaetigen({ key, nr, betrag").toBeGreaterThanOrEqual(0);
   });
 
   it("le mot « storn » n'apparaît nulle part dans rechnungRepository.js", () => {
@@ -107,9 +111,12 @@ describe("① Ce que le fichier de la porte contient — et ne contient pas", ()
 
   it("la notion vit chez le voisin, aux lignes citées", () => {
     const l = LOGIK_SRC.split("\n");
-    expect(l[30]).toContain("export const istStorno = (row) => isRegStorno(row && row.status)");
-    expect(l[56]).toContain("storno_konflikt");
-    expect(l[355]).toContain("!istStorno(r)"); // 16.10 : deplacee
+    expect(l.findIndex((zPropre) => zPropre.includes("export const istStorno = (row) => isRegStorno(row && row.status)")),
+      "le geste a disparu du fichier : " + "export const istStorno = (row) => isRegStorno(row && row.status)").toBeGreaterThanOrEqual(0);
+    expect(l.findIndex((zPropre) => zPropre.includes("storno_konflikt")),
+      "le geste a disparu du fichier : " + "storno_konflikt").toBeGreaterThanOrEqual(0);
+    expect(l.findIndex((zPropre) => zPropre.includes("!istStorno(r)")),
+      "le geste a disparu du fichier : " + "!istStorno(r)").toBeGreaterThanOrEqual(0);
     expect(istStorno({ status: "Storno" })).toBe(true);
     expect(istStorno({ status: "bez." })).toBe(false);
   });

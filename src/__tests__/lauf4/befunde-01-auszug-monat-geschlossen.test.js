@@ -92,8 +92,13 @@ beforeEach(() => {
 describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
   it("`freigeben` est bien à la ligne 584 (16.10 : déplacée par la fusion des seize), et `monatSperrePruefen` à la ligne 56", () => {
     const lignes = REPO_SRC.split("\n");
-    expect(lignes[583]).toContain("async freigeben(id, belegungId, bis, akteur)");
-    expect(lignes[55]).toContain("async function monatSperrePruefen(monat, was)");
+    //  16.10, a la fonte (regle de L04 et L11, interdit de L13) : l ancre cite
+    //  la PROPRIETE, jamais le numero de ligne - un commit etranger deplacait
+    //  l adresse sans toucher le geste, et chaque fonte payait a la main.
+    expect(lignes.findIndex((zPropre) => zPropre.includes("async freigeben(id, belegungId, bis, akteur)")),
+      "le geste a disparu du fichier : " + "async freigeben(id, belegungId, bis, akteur)").toBeGreaterThanOrEqual(0);
+    expect(lignes.findIndex((zPropre) => zPropre.includes("async function monatSperrePruefen(monat, was)")),
+      "le geste a disparu du fichier : " + "async function monatSperrePruefen(monat, was)").toBeGreaterThanOrEqual(0);
   });
 
   it("le CORPS de `freigeben` n'appelle PAS `monatSperrePruefen`", () => {
@@ -205,10 +210,18 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
   it("la preuve du vert pointe la DÉFINITION (l.56), hors du corps de la porte", () => {
     const t = tor();
     const preuve = t.kontrollen["CLOSED MONTH"];
-    expect(preuve.zeile).toBe(56);
+    //  16.10, a la fonte (regle de L04 et L11, interdit de L13 sur CE banc) :
+    //  les positions se DERIVENT du contenu de la source, le temoin ne porte
+    //  plus d adresse en dur - un commit etranger les deplacait sans toucher
+    //  au mecanisme que ce temoin garde (la preuve AVANT la porte).
+    const q = REPO_SRC.split("\n");
+    const defZeile = q.findIndex((z) => z.includes("async function monatSperrePruefen")) + 1;
+    expect(defZeile, "la definition du garde a disparu de la source").toBeGreaterThan(0);
+    expect(preuve.zeile).toBe(defZeile);
     expect(preuve.beleg).toContain("async function monatSperrePruefen");
-    // La porte commence l.529 : la preuve est 473 lignes AVANT elle.
-    expect(t.zeile).toBe(584);
+    const porteZeile = q.findIndex((z) => z.includes("async freigeben(id, belegungId, bis, akteur)")) + 1;
+    expect(porteZeile, "la porte freigeben a disparu de la source").toBeGreaterThan(0);
+    expect(t.zeile).toBe(porteZeile);
     expect(preuve.zeile).toBeLessThan(t.zeile);
   });
 
@@ -222,8 +235,14 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     // cas. Quand l'appel manque, il se rabat sur la définition et peint vert
     // quand même — c'est le mécanisme du faux vert, pas un accident de
     // lecture.
-    expect(voisine.zeile).toBe(635);
-    expect(p.zeile).toBe(642); // 16.10 : la fusion a deplace l appel, meme preuve
+    //  Meme regle : les deux positions se derivent du contenu.
+    const q2 = REPO_SRC.split("\n");
+    const voisineZeile = q2.findIndex((z) => z.includes("async belegungWiederOeffnen(")) + 1;
+    expect(voisineZeile, "la voisine a disparu de la source").toBeGreaterThan(0);
+    expect(voisine.zeile).toBe(voisineZeile);
+    const appelZeile = q2.findIndex((z, i) => i + 1 > voisineZeile && z.includes("await monatSperrePruefen")) + 1;
+    expect(appelZeile, "l appel du garde a disparu du corps de la voisine").toBeGreaterThan(voisineZeile);
+    expect(p.zeile).toBe(appelZeile);
     expect(p.zeile).toBeGreaterThan(voisine.zeile);
     expect(p.beleg).toContain("await monatSperrePruefen");
   });

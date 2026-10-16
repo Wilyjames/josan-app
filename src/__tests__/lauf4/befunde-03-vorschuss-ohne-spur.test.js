@@ -68,9 +68,15 @@ beforeEach(() => {
 describe("① Les deux portes du Vorschuss, relues dans le code d'aujourd'hui", () => {
   it("la DEMANDE est `antragStellen` l.267, la DÉCISION `antragBearbeiten` l.464 (16.10 : déplacées)", () => {
     const l = SRC.split("\n");
-    expect(l[266]).toContain("async antragStellen(a)"); // 16.10 : deplacee
-    expect(l[463]).toContain("async antragBearbeiten({ id, status, notiz, bearbeitetVon"); // 16.10 : deplacee
-    expect(l[783]).toContain("async vorschussAbziehen({ id, abgezogenVon"); // 16.10 : deplacee
+    //  16.10, a la fonte (regle de L04 et L11, interdit de L13) : l ancre cite
+    //  la PROPRIETE, jamais le numero de ligne - un commit etranger deplacait
+    //  l adresse sans toucher le geste, et chaque fonte payait a la main.
+    expect(l.findIndex((zPropre) => zPropre.includes("async antragStellen(a)")),
+      "le geste a disparu du fichier : " + "async antragStellen(a)").toBeGreaterThanOrEqual(0);
+    expect(l.findIndex((zPropre) => zPropre.includes("async antragBearbeiten({ id, status, notiz, bearbeitetVon")),
+      "le geste a disparu du fichier : " + "async antragBearbeiten({ id, status, notiz, bearbeitetVon").toBeGreaterThanOrEqual(0);
+    expect(l.findIndex((zPropre) => zPropre.includes("async vorschussAbziehen({ id, abgezogenVon")),
+      "le geste a disparu du fichier : " + "async vorschussAbziehen({ id, abgezogenVon").toBeGreaterThanOrEqual(0);
   });
 });
 

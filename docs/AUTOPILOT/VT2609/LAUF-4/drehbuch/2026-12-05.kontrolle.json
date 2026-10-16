@@ -67,14 +67,15 @@
     "AUDIT",
     "MISSING REASON",
     "NOTIFICATION",
-    "RÜCKWEG"
+    "RÜCKWEG",
+    "WRONG ACTOR"
    ],
    "pruefungen": [
     {
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1404",
+     "zeile": "src/modules/chat/repository.js:1189",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -134,6 +135,15 @@
      "bedeutung": "Das Tor folgt einem Ereignis (Abgleich, Erinnerung, Migration, Prüfung) oder stellt einen Fakt fest, der das Haus verlassen hat (@feststellung: geöffnet, heruntergeladen, geteilt, exportiert, versendet): es schafft nichts, was zurückzunehmen wäre",
      "ergebnis": "ok",
      "erwartung": "R3 : la réparation constate un fait (le fil manquait à l'index) ; après l'appel l'entrée reste dans state:chatindex et la ligne chatindex_repariert reste au Verlauf, rien à défaire ; un second passage ne répare plus"
+    },
+    {
+     "porte": "chatRepository.abteilungPosteingang",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "rot",
+     "grund": "W1",
+     "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
+     "ergebnis": "ok",
+     "erwartung": "rot W1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -144,6 +154,7 @@
     "kontrolle:chatRepository.abteilungPosteingang|MISSING REASON",
     "kontrolle:chatRepository.abteilungPosteingang|NOTIFICATION",
     "kontrolle:chatRepository.abteilungPosteingang|RÜCKWEG",
+    "kontrolle:chatRepository.abteilungPosteingang|WRONG ACTOR",
     "tor:chatRepository.abteilungPosteingang"
    ],
    "banc": {
@@ -159,89 +170,9 @@
    }
   },
   {
-   "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
-   "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:01",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
-   "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1189",
-   "eingabe": {
-    "drole": "statistiker",
-    "michId": "d:vt2609.lohn@josan.de",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:chatindex"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
-    "quelle": "src/modules/chat/components/DispoPosteingang.jsx:46"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "msgs",
-     "anker": "msgs",
-     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "chatRepository.abteilungPosteingang",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1404",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
-     "quelle": "src/modules/chat/components/DispoPosteingang.jsx:46",
-     "sieht": true,
-     "garde": "eigen"
-    }
-   ],
-   "deckt": [
-    "kontrolle:chatRepository.abteilungPosteingang|WRONG ACTOR",
-    "tor:chatRepository.abteilungPosteingang"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente chatRepository.abteilungPosteingang : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "msgs",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
-   },
-   "nach": [
-    "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
    "id": "2026-12-05|lohn|veraltet|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:02",
+   "uhr": "2026-12-05T18:01",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -328,7 +259,7 @@
   {
    "id": "2026-12-05|lohn|ohne-g0|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:03",
+   "uhr": "2026-12-05T18:02",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -386,7 +317,7 @@
   {
    "id": "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:04",
+   "uhr": "2026-12-05T18:03",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -519,7 +450,7 @@
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:05",
+   "uhr": "2026-12-05T18:04",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -603,7 +534,7 @@
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:06",
+   "uhr": "2026-12-05T18:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -692,7 +623,7 @@
   {
    "id": "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:07",
+   "uhr": "2026-12-05T18:06",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -865,7 +796,7 @@
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:08",
+   "uhr": "2026-12-05T18:07",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -953,7 +884,7 @@
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:09",
+   "uhr": "2026-12-05T18:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1051,7 +982,7 @@
   {
    "id": "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:10",
+   "uhr": "2026-12-05T18:09",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1099,87 +1030,9 @@
    }
   },
   {
-   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
-   "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:11",
-   "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
-   "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:1189",
-   "eingabe": {
-    "drole": "lohn",
-    "michId": "d:vt2609.lohn@josan.de",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:chatindex"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "msgs",
-     "anker": "msgs",
-     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "chatRepository.abteilungPosteingang",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1404",
-     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "halter": "lohn",
-     "bereich": "nachrichten"
-    }
-   ],
-   "deckt": [
-    "kontrolle:chatRepository.abteilungPosteingang|LIVE RIGHT REMOVED",
-    "tor:chatRepository.abteilungPosteingang"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.abteilungPosteingang : refus",
-   "rezept": {
-    "schirm": "msgs",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
-   },
-   "nach": [
-    "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "nachrichten"
-    }
-   }
-  },
-  {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:12",
+   "uhr": "2026-12-05T18:10",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1263,7 +1116,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:13",
+   "uhr": "2026-12-05T18:11",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1343,7 +1196,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:14",
+   "uhr": "2026-12-05T18:12",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1428,7 +1281,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:15",
+   "uhr": "2026-12-05T18:13",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1512,7 +1365,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:16",
+   "uhr": "2026-12-05T18:14",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1598,7 +1451,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:17",
+   "uhr": "2026-12-05T18:15",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1684,7 +1537,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:18",
+   "uhr": "2026-12-05T18:16",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1763,7 +1616,7 @@
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:19",
+   "uhr": "2026-12-05T18:17",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1856,7 +1709,7 @@
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|lohn#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:20",
+   "uhr": "2026-12-05T18:18",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1903,7 +1756,6 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
     "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
     "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
     "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
@@ -1917,7 +1769,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:21",
+   "uhr": "2026-12-05T18:19",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -1985,7 +1837,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:22",
+   "uhr": "2026-12-05T18:20",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2055,7 +1907,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:23",
+   "uhr": "2026-12-05T18:21",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2131,7 +1983,7 @@
   {
    "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:24",
+   "uhr": "2026-12-05T18:22",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2197,7 +2049,7 @@
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:25",
+   "uhr": "2026-12-05T18:23",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2270,7 +2122,7 @@
   {
    "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:26",
+   "uhr": "2026-12-05T18:24",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2429,7 +2281,7 @@
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:27",
+   "uhr": "2026-12-05T18:25",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -2512,7 +2364,7 @@
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:28",
+   "uhr": "2026-12-05T18:26",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2600,7 +2452,7 @@
   {
    "id": "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:29",
+   "uhr": "2026-12-05T18:27",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2676,7 +2528,7 @@
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:30",
+   "uhr": "2026-12-05T18:28",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -2764,7 +2616,7 @@
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:31",
+   "uhr": "2026-12-05T18:29",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -2863,7 +2715,7 @@
   {
    "id": "2026-12-05|lohn|ohne-r2|chatRepository.archivieren#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:32",
+   "uhr": "2026-12-05T18:30",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -2935,7 +2787,7 @@
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:33",
+   "uhr": "2026-12-05T18:31",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
