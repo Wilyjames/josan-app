@@ -278,9 +278,11 @@ de code qui la rendent vivante suivent.
 > `"Heruntergeladen — eine Zustellung ist damit nicht belegt"`
 > → « Téléchargé : rien ne prouve une remise »
 
-**Verdict : elle reçoit `blue`.** Commit *« Die Pastille von heruntergeladen:
-blau, wie ihre drei Nachbarinnen »*, précisé par *« Die Klausel entscheidet,
-nicht die Analogie »* ; banc
+**Verdict : elle reçoit `blue`** — livré, puis **tranché `blue` par la
+coordination** après la mesure (voir « La question est tranchée » plus bas).
+Commits *« Die Pastille von heruntergeladen: blau, wie ihre drei
+Nachbarinnen »*, *« Die Klausel entscheidet, nicht die Analogie »* et
+*« Gemessen: ein Download liest nie "zu_senden" »* ; banc
 `src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (16 mesures).
 
 ### Une entrée était bel et bien nécessaire
@@ -419,23 +421,37 @@ sémantique ; aucun document du dépôt ne définit « amber = non prouvé ». C
 la charte soutient, c'est ce sur quoi nous sommes d'accord — slate pour le non
 mesuré, et jamais le faux vert.
 
-### La question qui reste, et à qui elle appartient
+### La question est tranchée : (a), `blue`, tel que livré
 
-Si la règle voulue est bien « réserve de remise ⇒ amber », alors elle ne vaut
+La coordination a tranché **(a)** après la mesure, et a retiré les trois points
+de fait de sa rectification : la prémisse `zu_senden` (« j'avais déduit au lieu
+de mesurer »), la lecture de la base au lieu de la branche pour l'entrée
+« manquante », et l'affirmation qu'aucun banc ne couplait les deux tables. Elle
+a également retiré la charte de l'argument : `DESIGN-PREMIUM.md` énumère les
+cinq tons sans leur donner de sémantique, et aucun document ne définit « amber
+= non prouvé ».
+
+Ce qui a emporté la décision est l'argument de la **clause jumelle** :
+`umlauf.teilen_angefragt` porte la même réserve mot pour mot et il est `blue`
+— la maison avait déjà répondu. **Aucun changement de code** : la couleur
+livrée est la bonne.
+
+Si la règle voulue était bien « réserve de remise ⇒ amber », elle ne vaudrait
 pas pour une situation seulement : **`teilen_angefragt` devrait passer amber
-aussi**, puisqu'il porte la clause identique. Trois options, et une seule est
-incohérente :
+aussi**. Trois options, une seule incohérente :
 
-| | effet |
-|---|---|
-| **(a) `heruntergeladen` blue** — livré | les deux situations à réserve s'accordent ; `naechsteAktion` continue de dire « senden » |
-| **(b) les deux en amber** | cohérent également, mais **change la couleur d'un état existant** — décision de charte, hors de mes 77, et aucun banc de la maison n'y est attaché (vérifié) |
-| **(c) `heruntergeladen` amber seul** | les deux réserves identiques dans deux classes : **l'écran se contredit lui-même**, le défaut même que L05 veut éviter |
+| | effet | sort |
+|---|---|---|
+| **(a) `heruntergeladen` blue** | les deux situations à réserve s'accordent ; `naechsteAktion` continue de dire « senden » | **tranchée, livrée** |
+| **(b) les deux en amber** | cohérent également, mais **change la couleur d'un état existant que des gens lisent déjà** — décision de charte, pas un correctif de campagne ; aucun banc de la maison n'y est attaché (vérifié) | **portée à Wilfrid** par la coordination ; une ligne dans `DIM_FARBE`, posée sur demande |
+| **(c) `heruntergeladen` amber seul** | deux réserves identiques dans deux classes : **l'écran se contredit lui-même** | écartée |
 
-J'ai livré **(a)**. **(b)** est défendable et reste la décision de L05 et de la
-charte, pas la mienne : c'est une ligne dans `DIM_FARBE`, que je pose sur
-demande. **(c)** est la seule que je n'écrirai pas sans qu'on me dise pourquoi
-deux phrases identiques méritent deux couleurs.
+**Le routage vers L05 est enregistré** : `src/lib/dokument/textIndex.js`,
+`textSetzen` efface `grund` dès qu'un texte est rendu, donc un texte **partiel**
+ne peut pas nommer ce qui lui manque (famille « la cause de l'inconnu se
+distingue » : une absence et une absence motivée ne disent pas la même chose).
+L05 ayant clos son lot, la coordination le porte au registre plutôt que de le
+rouvrir pour une ligne.
 
 ### Le piège d'alternance signalé par L05 — vérifié, il ne mord pas ici
 
