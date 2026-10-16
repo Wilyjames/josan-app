@@ -30,12 +30,15 @@
 
 > **Ces quatre comptes sont ceux de `bugs947/base`**, l'arbre que l'audit
 > confronte a l'ancienne `main`. Ils ne bougent pas : c'est l'etat de depart de
-> la campagne. **Pour savoir ou en sont ces defauts MAINTENANT**, dans l'arbre
-> qui porte les seize lots (`origin/bugs947/integration`, `1c0908036`), lire la
-> section **E.6** : mesure du 16.10, **32 de mes 36 gardes y sont rouges —
-> c'est-a-dire reparees**, verifiees une par une en lisant le code qui a
-> remplace la ligne accusee, et **deux defauts seulement y vivent encore**
-> (le 5, chez L01 ; A.2/L536-540-②, chez L04).
+> la campagne. **Pour savoir ou en sont ces defauts MAINTENANT**, lire la
+> section **E.11** : mesure du 16.10 sur la tete FONDUE des seize
+> (`0f91709b6`), **34 de mes 36 gardes y sont rouges — c'est-a-dire
+> reparees**, chacune verifiee en lisant le code qui a remplace la ligne
+> accusee, et **UN SEUL defaut de l'ancienne `main` survit a la fusion** :
+> `A#5-①`, la clef positionnelle `${wi}_${bi}` de `state:hinweise`. La
+> section **E.6** garde la mesure d'etape (32 rouges sur l'arbre
+> d'integration d'avant la fusion), parce qu'un chiffre sans sa date ne vaut
+> rien.
 
 ## Ce que la refonte a change, et ce que ca implique
 
@@ -943,3 +946,120 @@ mauvais total, il efface une journee payable.
 l'enregistrement est `modules/zeitbefund/` (lot du module). La fenetre tranche ;
 rien ici ne se pose a quelques heures d'une fusion de seize branches.
 
+
+## E.11 Mesure du 16.10.2026 sur la tete FONDUE des seize — il reste UN defaut de l'ancienne `main`
+
+**Ce qui a ete mesure, nommement.** `bugs947/l16-retournements` = `0f91709b6`,
+remise a niveau par la coordination : c'est le commit de fusion qui joint
+l'arbre des seize lots (`183644205`) a mes 39 cas. Verifie par moi :
+`3cc9efb8b`, `16d0a56bd`, `79043b3e6` (L01), `6507b76f9`, `441b08b39` (L04)
+sont tous ancetres de cette tete.
+
+**Ce qui n'a PAS ete mesure, et il faut le dire** : `9889895da`, la tete de
+`origin/bugs947/integration` au moment de ma mesure, n'est PAS ancetre de ce
+que j'ai joue — un commit d'ecart (les neuf citations de fiches de L10). Mes
+verdicts portent donc sur `0f91709b6`, pas sur `9889895da`.
+
+### Le resultat : deux rouges, les deux annonces, et aucun troisieme
+
+39 cas joues sous `TZ=Europe/Berlin` : **2 rouges, 37 verts.** Les deux rouges
+sont exactement les deux que j'avais annoncees a la coordination avant de
+mesurer, et c'etait la bonne nouvelle dans les deux cas.
+
+| Garde | Ce qu'elle accusait | Le code qui la fait rougir aujourd'hui |
+|---|---|---|
+| `A.2/L536-540-②` | `seen` global aux feuilles : un numero de facture reutilise sur une AUTRE feuille etait jete en silence | `lib/excel.js:337` — `const vu=sn+"\u0000"+nr;`, la clef porte le nom de la feuille devant |
+| `A#5-③` | la famille et le parametre poses par L04 existaient sans servir : `dupB` ne lisait pas `state:hinweise` et ne passait pas l'index de semaine | `legacy/App.jsx:8580` — `const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,` ; `:8584-8585` — `nachDuplikationReindexieren({weekTag:week.tag,wi,speicher:…},bi)` |
+
+**Le troisieme rouge que je guettais n'est pas venu.** Ma regle etait posee
+d'avance : si une garde rougissait en dehors des deux attendues, ce serait une
+vraie information — soit une reparation defaite par une resolution de conflit,
+soit un defaut que je n'avais pas vu bouger. Aucune ne l'a fait. C'est le
+premier emploi utile de l'instrument : il n'a rien trouve, et c'est un
+resultat, pas une absence de resultat.
+
+### Les deux gardes retournees, et prouvees DANS LES DEUX SENS
+
+Un retournement qui ne se mesure que d'un cote ne prouve rien : une garde
+toujours verte passerait pour une reparation tenue. Les deux nouvelles sont
+donc jouees sur **deux arbres** :
+
+- **vertes sur `0f91709b6`** (la tete fondue) ;
+- **rouges sur `f3d64267f`** (la tete d'avant la fusion, ou les imports
+  resolvent encore — mesure en arbre de travail detache, retire depuis).
+
+`A.2/L536-540-②` mesure desormais **les deux moities ensemble** : meme numero
+sur deux feuilles = deux lignes, le meme numero double DANS une feuille = une
+ligne. Separer les deux aurait laisse passer une reparation qui casse le
+dedoublonnage intra-feuille — lequel sert, et servait deja.
+
+`A#5-③` se mesure **en deux temps**, parce que le bout de chaine franchit une
+frontiere que ce lot ne peut pas franchir d'un seul test : `dupB` vit dans
+`legacy/App.jsx` et ne se monte pas dans un banc, donc son branchement se lit
+dans la source ; la reindexation, elle, se **joue** — Kasten 0 duplique en
+semaine 3, le rang du Kasten copie ne bouge pas, le suivant glisse d'un cran,
+une AUTRE semaine n'est pas touchee. Et un second appel **sans `wi`** rend la
+famille intacte : c'est ce qui montre que le parametre de L04 n'est pas
+decoratif.
+
+### Le compte, avec son critere
+
+36 de mes 39 cas etaient accusateurs (les 3 autres gardent des contrats
+voulus). Sur ces 36 :
+
+- **32 ont rougi sur l'arbre d'integration d'avant la fusion** (E.6), chacune
+  verifiee en lisant le code qui remplace la ligne accusee ;
+- **2 ont rougi sur la tete fondue**, ci-dessus ;
+- **1 (`A#5-②`) a ete re-visee en temoin de reparation** quand L04 a pose la
+  troisieme famille `DUPLIKATION_HINWEIS_SPEICHER` — elle n'a pas rougi parce
+  que je l'ai retournee avant la mesure, pas parce que rien n'avait bouge ;
+- **1 (`A#5-①`) reste accusatrice.**
+
+**Donc : un seul defaut de l'ancienne `main` survit a cette fusion.** C'est
+`A#5-①` — la clef de `state:hinweise` porte la POSITION de la semaine
+(`App.jsx` : `const hk=\`${wi}_${bi}\`;`) et `addWeek` re-trie la liste, si
+bien qu'une semaine inseree avant decale toutes les notes deja ecrites. Son
+remede n'est pas une ligne de code : les clefs **deja ecrites** sont fausses
+des que l'ordre change, donc il faut une **migration**, geste coordonne
+L01 + L04, pas un correctif de lot.
+
+### Une note de routage pour L01, qui n'est pas un defaut
+
+Dans le bloc repare, le magasin est epele **a la main** —
+`const namen=["state:hinweise",...]` — au lieu d'etre lu par la famille
+`DUPLIKATION_HINWEIS_SPEICHER` que L04 a posee pour ca. Le commentaire du bloc
+juste au-dessus argumente pourtant, a propos de `state:conf2`, qu'« une liste
+recopiee divergerait au premier magasin ajoute ». Aujourd'hui la famille ne
+contient qu'un nom : ca ne fait **aucune difference de comportement**, et je ne
+le compte pas comme un defaut. Ca en fera une le jour ou la famille en portera
+deux. **Ma garde accepte les deux ecritures expres** (`/"state:hinweise"|DUPLIKATION_HINWEIS_SPEICHER/`) :
+si L01 passe a la famille, elle ne rougira pas.
+
+### Et un commit de L01 que la fusion perd en silence — mesure ici
+
+En verifiant l'ancetrage pour cette section, j'ai mesure que
+**`dedd781ce` n'est pas ancetre de la tete fondue.** C'est le troisieme commit
+de L01 (`App.jsx:15185`, « le lundi d'une semaine est un jour de Berlin »). La
+coordination me l'avait signale ; je ne l'ai ecrit ici qu'apres l'avoir
+rouvert moi-meme, parce que c'est ma regle depuis l'episode du nom d'etalon
+repete sur parole.
+
+Les trois mesures :
+
+1. **la forme d'avant est encore dans l'arbre fondu** —
+   `git show 2c7a11cb1:src/legacy/App.jsx` rend, ligne 15185,
+   `startIso={isoDay(revDate(week.monday))}` ;
+2. **le banc de L01 est absent** — `src/__tests__/bugs947/l01/l07-15185-lundi-de-berlin.test.js`
+   (91 lignes, 4 cas) existe chez `dedd781ce` et pas dans l'arbre fondu. La
+   perte serait donc visible comme un banc manquant, pas seulement comme une
+   ligne manquante ;
+3. **l'entree est propre** — `git merge-tree --write-tree 2c7a11cb1 dedd781ce`
+   rend un arbre sans conflit (`11b394097`), et cet arbre porte **les trois
+   choses a la fois** : `startIso={berlinTag(week.monday)}` a la ligne 15185,
+   `berlinTag` dans l'import de `lib/dates.js` a la ligne 38, le banc de L01,
+   et mes 39 cas. `isoDay` y reste importe et ses **deux autres** sites
+   (`:4910`, `:8145`) ne sont pas touches, comme L01 l'avait annonce.
+
+Ce n'est pas un defaut de l'ancienne `main` et ca ne change aucun de mes
+verdicts. C'est une **perte silencieuse de fusion**, la troisieme que ce lot
+attrape, et elle se repare par une entree qui ne demande aucun arbitrage.
