@@ -166,6 +166,44 @@ async function abschlussWachePruefen(kontext) {
 }
 
 // ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S206-8 — UNE PÉRIODE TOUCHE PARFOIS DEUX MOIS.
+//
+//  `abschlussKontext` juge UN jour. Les deux portes qui écrivent sur une
+//  PÉRIODE — `abwesenheitEintragen` et `abwesenheitZuruecknehmen` — ne lui
+//  passaient que le PREMIER jour : une absence du 28.09 au 03.10 entrait
+//  entièrement alors qu'octobre était clos, et une reprise effaçait de la
+//  même façon des journées d'un mois arrêté. Le verrou se pose donc sur
+//  CHAQUE mois que la période traverse : le premier jour réel pour le mois
+//  de départ (c'est lui que `korrekturPruefen` doit voir), puis le 1er de
+//  chaque mois suivant. La borne de 120 mois arrête une date aberrante ;
+//  elle n'est pas une règle métier.
+// ------------------------------------------------------------
+function monatsPruefTage(von, bis) {
+  const v = String(von || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return [];
+  const out = [v];
+  const b = String(bis || von || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b) || b < v) return out;
+  let jahr = +v.slice(0, 4);
+  let monat = +v.slice(5, 7);
+  for (let i = 0; i < 120; i++) {
+    monat += 1;
+    if (monat > 12) { monat = 1; jahr += 1; }
+    const erste = `${jahr}-${String(monat).padStart(2, "0")}-01`;
+    if (erste > b) break;
+    out.push(erste);
+  }
+  return out;
+}
+
+/** Le verrou du mois sur TOUTE une période, un mois après l'autre. */
+async function abschlussWacheZeitraum({ von, bis, rolle, grund, betrifftGeld = true } = {}) {
+  for (const t of monatsPruefTage(von, bis)) {
+    await abschlussWachePruefen(await abschlussKontext({ tag: t, rolle, grund, betrifftGeld }));
+  }
+}
+
+// ------------------------------------------------------------
 //  LE SIDECAR — la provenance et les corrections, et RIEN d'autre.
 //
 //  Il ne porte AUCUN fait que les quatre clés portent déjà : deux vérités pour
@@ -209,6 +247,51 @@ async function spiegelEintrag(key, schluessel, wert) {
     if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;
     await sSet(key, neu);
     return neu;
+  });
+}
+
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S207-1 — « SCHON ERFASST » SE DEMANDE AU MAGASIN,
+//  PAS A UN INSTANTANE.
+//
+//  `kastenNachPlan` lisait `state:ist` UNE fois, avant la boucle, puis
+//  attendait le verrou du mois pour chaque ligne. Pendant ces attentes, un
+//  autre écran peut enregistrer un Ist à la main : la garde « schon erfasst »
+//  regardait encore l'état d'avant, et `spiegelEintrag` écrasait des heures
+//  que quelqu'un venait de saisir. La question se pose donc DANS la file du
+//  magasin, sur la valeur fraîche, et la ligne repart dans `uebersprungen`.
+// ------------------------------------------------------------
+/** Pose une case SEULEMENT si elle ne porte encore aucune heure. Rend `true`
+ *  quand elle a été posée, `false` quand une heure était déjà là. */
+async function spiegelEintragWennFrei(key, schluessel, wert) {
+  if (!schluessel) return false;
+  // Miroir éteint pour cette clé : il n'y a rien à protéger, et rien à écrire.
+  if (!spiegelNoetig(key)) return true;
+  return sSeriell(key, async () => {
+    const frisch = (await sGet(key, {})) || {};
+    const da = frisch[schluessel];
+    if (da && (clean(da.von) || clean(da.bis))) return false;
+    await sSet(key, { ...frisch, [schluessel]: wert });
+    return true;
+  });
+}
+
+/** Retire une case SEULEMENT si elle porte encore les bornes données — dans
+ *  la file du magasin, sur la valeur fraîche (BUGS-947 S206-5). `erwartet`
+ *  `null` = aucune borne connue : on retire comme avant. Rend `true` quand la
+ *  case a été retirée. */
+async function spiegelEintragWennGleich(key, schluessel, erwartet) {
+  if (!schluessel) return false;
+  if (!spiegelNoetig(key)) return true;
+  return sSeriell(key, async () => {
+    const frisch = (await sGet(key, {})) || {};
+    const da = frisch[schluessel];
+    if (erwartet && da && (clean(da.von) !== clean(erwartet.von)
+      || clean(da.bis) !== clean(erwartet.bis))) return false;
+    const neu = { ...frisch };
+    delete neu[schluessel];
+    await sSet(key, neu);
+    return true;
   });
 }
 
@@ -429,7 +512,8 @@ const _roh = {
     if (b < v) throw new Error(ABWESENHEIT_VERDREHT);
     const a = clean(art);
     if (!a) throw new Error(ABWESENHEIT_OHNE_ART);
-    await abschlussWachePruefen(await abschlussKontext({ tag: v, rolle, grund }));
+    // S206-8 : chaque mois que la période traverse, pas seulement le premier.
+    await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
 
     // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 absences
@@ -958,14 +1042,29 @@ const _roh = {
         continue;
       }
       const ts = jetztIso();
-      await spiegelEintrag("state:ist", k, { von: v, bis: b, ts,
+      // S207-1 : la dernière question se pose sur la valeur FRAÎCHE, dans la
+      // file du magasin — l'instantané `I` ci-dessus a pu vieillir pendant
+      // les attentes du verrou du mois.
+      const gelegt = await spiegelEintragWennFrei("state:ist", k, { von: v, bis: b, ts,
         ...(z.abgleich ? { st: clean(z.abgleich) } : {}),
         ...(z.planNetto == null ? {} : { plan: z.planNetto }) });
+      if (!gelegt) {
+        uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
+        continue;
+      }
       const id = zeitbefundId({ sid: z.sid, tag: z.tag, person: z.person });
       await zusatzSchreiben(id, (alt) => {
         const zz = leeresZusatz(alt, { sid: z.sid, tag: z.tag, person: z.person, ort: z.ort });
+        // 16.10.2026 · BUGS-947 S206-5 — LA PROVENANCE DIT AUSSI CE QU'ELLE A
+        // POSÉ. La reprise ne lisait que le CANAL : or l'écran legacy écrit
+        // encore `state:ist` en direct (App.jsx, « bleibt beim alten
+        // Schreiber ») SANS toucher à `quellen.ist`. Des heures saisies à la
+        // main après coup gardaient donc la provenance `nach_plan`, et la
+        // reprise les effaçait — exactement ce que son propre commentaire
+        // promet de ne jamais faire. On garde les bornes écrites : la reprise
+        // ne retire que ce qu'elle reconnaît.
         zz.quellen = { ...zz.quellen,
-          ist: quelleVon({ wer: akteur, wann: ts, kanal: "nach_plan" }) };
+          ist: { ...quelleVon({ wer: akteur, wann: ts, kanal: "nach_plan" }), von: v, bis: b } };
         return zz;
       });
       gesetzt.push({ id, name: clean(z.person && z.person.name), von: v, bis: b });
@@ -1031,7 +1130,8 @@ const _roh = {
     const weg = (Array.isArray(listeVorher) ? listeVorher : [])
       .find((a) => a && a.id === antragId && a.quelle === "buero") || null;
     if (!weg) throw new Error(ANTRAG_UNBEKANNT);
-    await abschlussWachePruefen(await abschlussKontext({ tag: weg.von, rolle, grund }));
+    // S206-8 : idem pour la reprise — elle efface sur toute la période.
+    await abschlussWacheZeitraum({ von: weg.von, bis: weg.bis || weg.von, rolle, grund });
     await sSeriell("state:antraege", async () => {
       const frisch = await sGet("state:antraege", []);
       const liste = Array.isArray(frisch) ? frisch : [];
@@ -1080,7 +1180,18 @@ const _roh = {
         uebersprungen.push({ name, grund: kontext.fehler.join(" · ") });
         continue;
       }
-      await spiegelEintrag("state:ist", k, null);
+      // S206-5 : on ne retire que ce que `nach_plan` a posé. Quand la
+      // provenance porte ses bornes (tout ce qui est écrit depuis le
+      // 16.10.2026), elles doivent encore être là : sinon quelqu'un a saisi
+      // ses propres heures par-dessus, et elles ne sont pas à cette porte.
+      // Une provenance SANS bornes est d'avant : elle garde l'ancienne règle,
+      // faute de quoi aucune reprise ne marcherait plus sur ces lignes.
+      const entfernt = await spiegelEintragWennGleich("state:ist", k,
+        clean(q.von) || clean(q.bis) ? { von: clean(q.von), bis: clean(q.bis) } : null);
+      if (!entfernt) {
+        uebersprungen.push({ name, grund: "von Hand geändert" });
+        continue;
+      }
       await zusatzSchreiben(id, (alt) => {
         if (!alt) return null;
         const zz = { ...alt }; const qq = { ...(zz.quellen || {}) }; delete qq.ist; zz.quellen = qq;

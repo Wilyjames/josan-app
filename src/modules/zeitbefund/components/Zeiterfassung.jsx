@@ -96,6 +96,20 @@ const feldWort = (f) => FELD_WORT[f] || String(f || "");
 const plage = (o) => (o && clean(o.von) && clean(o.bis))
   ? `${clean(o.von)}–${clean(o.bis)}` : null;
 
+// 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+// L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
+// CHARGE : c'est ce qui la rend utile. Les trois gestes de cet ecran partent
+// derriere une boite (`frage`), donc un double clic n'arrive pas a la porte ;
+// ce qui y arrive deux fois, c'est LE MEME ENVOI REJOUE — la file hors-ligne
+// qui repart a la reconnexion renvoie la charge telle quelle, clef comprise,
+// et la porte rend alors l'ecriture deja faite.
+//  Elle n'est PAS gardee dans un ref : un geste neuf passe par une boite
+// neuve, et reutiliser la clef du precedent ferait avaler une vraie seconde
+// saisie (deux corrections voulues, deux absences voulues, deux Nachtraege
+// voulus restent deux ecritures — c'est ce que le banc didem-17 exige).
+const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
+  + "-" + Date.now().toString(36);
+
 export default function Zeiterfassung({
   // La semaine, ou le mois : l'une des deux, jamais les deux à vide.
   week = null, wochen = null, monat = "",
@@ -287,8 +301,12 @@ export default function Zeiterfassung({
   // neuve, et reutiliser la clef du precedent ferait avaler une vraie seconde
   // saisie (deux corrections voulues, deux absences voulues, deux Nachtraege
   // voulus restent deux ecritures — c'est ce que le banc didem-17 exige).
-  const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
-    + "-" + Date.now().toString(36);
+  //  16.10.2026 · BUGS-947 — la frappe de la clef vit DESORMAIS AU NIVEAU DU
+  // MODULE (`neuerRuf`, en tete de fichier). Ecrite ici, `react-hooks/purity`
+  // la refusait : une fonction du corps du composant peut etre appelee pendant
+  // le rendu, et `Math.random()` / `Date.now()` y sont interdits. Elle ne lit
+  // rien du composant — le deplacement ne change pas un geste, et les deux
+  // erreurs de lint que la base portait disparaissent.
 
   const mitLauf = async (fn) => {
     setLaeuft(true);
@@ -485,12 +503,27 @@ export default function Zeiterfassung({
     if (!await bestaetige(tt("Alle anwesend"),
       tt("Für diesen Kasten wird jede noch offene Zeile auf „anwesend“ gesetzt."),
       auftraege, uebersprungen, tt("Alle anwesend"))) return;
-    for (const a of auftraege) await zeitbefundRepository.qualifizieren(a);
-    // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
-    // l'écran. Les sautées n'y entrent donc jamais, et une annulation ne peut
-    // pas reprendre ce que ce geste n'a pas posé.
-    merkeRuecknahme({ art: "qualifizierung", zeilen: auftraege, label: tt("Alle anwesend") });
-    sage(`${tt("Gesetzt")}: ${auftraege.length}`);
+    // 16.10.2026 · BUGS-947 S206-2 — CE QUI A ETE POSE RESTE REPRENABLE, MEME
+    // SI LA BOUCLE CASSE EN CHEMIN. Un refus sur la troisieme ligne (mois
+    // clos, reseau) sautait `merkeRuecknahme` : les deux premieres etaient
+    // bien qualifiees, et la pile ne les connaissait pas — plus aucun moyen
+    // d'annuler depuis l'ecran. On note donc ce qui est VRAIMENT passe, et on
+    // le pose a la pile dans tous les cas.
+    const gelegt = [];
+    try {
+      for (const a of auftraege) {
+        await zeitbefundRepository.qualifizieren(a);
+        gelegt.push(a);
+      }
+    } finally {
+      // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
+      // l'écran. Les sautées n'y entrent donc jamais, et une annulation ne
+      // peut pas reprendre ce que ce geste n'a pas posé.
+      if (gelegt.length) {
+        merkeRuecknahme({ art: "qualifizierung", zeilen: gelegt, label: tt("Alle anwesend") });
+      }
+    }
+    sage(`${tt("Gesetzt")}: ${gelegt.length}`);
   });
 
   const kastenNachPlan = (k) => mitLauf(async () => {
@@ -1316,19 +1349,31 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const blickSperre = !darfSehen ? refusSehen
     : schonGesehen ? tt("Von diesem Profil bereits als gesehen markiert.") : "";
 
-  const speichern = () => {
+  // 16.10.2026 · BUGS-947 S206-1 — LA SAISIE N'EST VIDEE QU'APRES L'ECRITURE.
+  // `onAbrechnen` / `onNachtrag` partaient sans `await`, et les six champs
+  // etaient remis a zero dans la meme foulee : un refus de la porte (mois
+  // clos, droit d'ecriture, reseau) laissait la personne devant un formulaire
+  // vide, avec ses minutes, sa categorie, son texte et son motif a retaper.
+  // Rien n'etait ecrit de faux — mais une saisie se perdait.
+  const speichern = async () => {
     if (formFehler) return;
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt (id + nom), jamais un
     // fichier ; facultative — sans choix, `null`.
     const wahl = belegId && Array.isArray(belegListe)
       ? belegListe.find((b) => b.id === belegId) || null : null;
     const beleg = wahl ? { id: wahl.id, name: wahl.name } : null;
-    if (offen === "nachtrag") {
-      if (!nachtrag || !nachtrag.onNachtrag) return;
-      nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg });
-    } else {
-      if (!onAbrechnen) return;
-      onAbrechnen(z, { minuten, kategorie, text, beleg });
+    try {
+      if (offen === "nachtrag") {
+        if (!nachtrag || !nachtrag.onNachtrag) return;
+        await nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg });
+      } else {
+        if (!onAbrechnen) return;
+        await onAbrechnen(z, { minuten, kategorie, text, beleg });
+      }
+    } catch {
+      // Le motif est dit par la porte elle-meme (`mitLauf` toaste) : ici, on
+      // garde seulement la saisie a l'ecran.
+      return;
     }
     setOffen(""); setMinuten(""); setKategorie(""); setText("");
     setNachtragGrund(""); setBelegId("");

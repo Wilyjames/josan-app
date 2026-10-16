@@ -278,7 +278,13 @@ export function blickRolleFehler(rolle) {
 export const MINUTEN_MAX = 1440;
 
 export function minutenZahl(v) {
-  if (v == null || v === "") return null;
+  // 16.10.2026 (BUGS-947 S205-5) — UN CHAMP D'ESPACES N'EST PAS UN ZERO.
+  // `Number(" ")` et `Number("\t")` valent 0 : un champ qu'on croit vide
+  // rendait donc 0, et `abrechnungFehler` ne refusait que la chaine
+  // EXACTEMENT vide. « Zero minute » et « pas decide » sont deux choses que
+  // cette fonction separe sur toute sa longueur — « enlever toutes les
+  // heures » est un droit de la clause 223, pas un champ qu'on a laisse.
+  if (v == null || String(v).trim() === "") return null;
   const n = typeof v === "number" ? v : Number(String(v).replace(",", "."));
   if (!Number.isFinite(n)) return null;
   if (!Number.isInteger(n)) return null;
@@ -373,7 +379,13 @@ export function abweichungVon({ vorschlagMinuten = null, abrechnungMinuten = nul
     vorschlagFehlt: vor == null,
     richtung: minuten > 0 ? "mehr" : (minuten < 0 ? "weniger" : "gleich"),
     satzBekannt: satz != null,
-    euroCent: satz == null ? null : Math.round((minuten * satz) / 60),
+    // 16.10.2026 (BUGS-947 S205-6) — L'ARRONDI SYMETRIQUE. `Math.round`
+    // arrondit le demi vers +infini : -1,5 rend -1 et +1,5 rend +2. Un ecart
+    // negatif qui tombe pile sur un demi-cent valait donc un cent de moins
+    // que le positif de meme taille — la maison ne rend pas deux reponses
+    // differentes a la meme question selon son signe.
+    euroCent: satz == null ? null
+      : Math.sign(minuten * satz) * Math.round(Math.abs((minuten * satz) / 60)),
   };
 }
 
