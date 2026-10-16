@@ -225,11 +225,53 @@ describe("BUGS-947 L11 · Q1②③ — vider le champ de fichier n'oublie rien d
  *  de ligne, sinon les numeros de ligne mentent. Les `${…}` d'un gabarit
  *  retournent au code (c'est la ou un identifiant peut se cacher). */
 function nurCode(src) {
-  const n = src.length; let i = 0; let out = "";
+  const n = src.length; let i = 0; const stuecke = [];
   const pile = [];
-  const blanc = (a, b) => { out += src.slice(a, b).replace(/[^\n]/g, " "); };
+  // ------------------------------------------------------------
+  //  16.10.2026 — CE BANC A ETE ROUGE PAR SON PROPRE POIDS, ET LA CAUSE
+  //  TENAIT EN UN `replace` SUR TOUT LE DEJA-ECRIT.
+  //
+  //  `regexMoeglich` lisait `out.replace(/\s+$/, "")` : une COPIE de tout le
+  //  code deja accumule, A CHAQUE « / » rencontre. Le cout est donc
+  //  QUADRATIQUE en taille de fichier. Mesure de L09, en doublant l'entree :
+  //  4 Kio -> 6 ms, 8 -> 12, 15 -> 42, 31 -> 161, 61 -> 646 — le temps
+  //  QUADRUPLE quand la taille double ; et le temoin du MEME volume (51 Kio)
+  //  sans aucun « / » coute 5 ms. Le fichier le plus lourd de la maison,
+  //  `koordination/components/TeamleiterBereich.jsx` (106 Kio), coutait a lui
+  //  seul 7,5 s (remesure ici).
+  //
+  //  Ce qui a fait sortir le rouge n'est pas un changement de MON code : c'est
+  //  que le perimetre balaye a TRIPLE pendant la campagne (177 fichiers a la
+  //  base, 571 sur la tete fondue, dont 394 bancs des seize lots). Le plafond
+  //  de 20 s a ete franchi PAR ACCUMULATION COLLECTIVE. Et la reponse mesuree
+  //  n'a pas bouge d'un cheveu : zero identifiant non-ASCII, balayage de L09
+  //  sans limite de temps a l'appui.
+  //
+  //  LE REMEDE, nomme par L09 et pose ici : garder le dernier caractere
+  //  non-blanc au lieu de rescanner. On tient une QUEUE BORNEE (24 caracteres
+  //  suffisent : le plus long mot-clef en fait 6, et il faut au moins un
+  //  caractere avant lui pour que `\b` juge juste). Le plafond n'a PAS ete
+  //  monte — un plafond de banc ne monte pas, c'est ce que ce banc interdit
+  //  ailleurs.
+  //
+  //  Et l'accumulation passe par un tableau joint une fois a la fin : un
+  //  `out += …` dans une boucle n'est pas le coupable ici, mais le tableau
+  //  rend le cout independant de ce que le moteur fait des chaines.
+  // ------------------------------------------------------------
+  //  `schwanz` tient les 24 derniers caracteres ecrits APRES retrait des
+  //  blancs de fin — exactement ce que `out.replace(/\s+$/, "")` rendait, et
+  //  pour la meme raison : un `/` precede de vingt espaces se juge sur ce qui
+  //  precede ces espaces, pas sur les espaces. Un morceau tout blanc ne
+  //  change donc rien a la queue (et `blanc()` n'ecrit QUE des blancs, donc
+  //  la concatenation bornee ci-dessous ne voit jamais un gros morceau).
+  let schwanz = "";
+  const schiebe = (s) => {
+    stuecke.push(s);
+    if (/\S/.test(s)) schwanz = (schwanz + s).replace(/\s+$/, "").slice(-24);
+  };
+  const blanc = (a, b) => { schiebe(src.slice(a, b).replace(/[^\n]/g, " ")); };
   const regexMoeglich = () => {
-    const t = out.replace(/\s+$/, "");
+    const t = schwanz.replace(/\s+$/, "");
     if (!t) return true;
     if ("(,=:[!&|?{};+-*%~^<>".includes(t[t.length - 1])) return true;
     return /\b(return|typeof|case|in|of|new|delete|void|do|else|yield|await)$/.test(t);
@@ -267,9 +309,9 @@ function nurCode(src) {
       while (i < n && /[a-z]/.test(src[i])) i++;
       blanc(a, i); continue;
     }
-    out += c; i++;
+    schiebe(c); i++;
   }
-  return out;
+  return stuecke.join("");
 }
 
 // Un jeton d'identifiant, au sens d'ECMAScript : lettres (de n'importe quelle
@@ -311,6 +353,44 @@ describe("BUGS-947 L11 · Q2 — le parcours sait d'abord voir le cas de L08", (
   it("mais il crie bien sur un umlaut DANS le `${…}` d'un gabarit", () => {
     expect(umlautIds("const t = `Stand: ${geprüft}`;").map((x) => x.wort))
       .toEqual(["geprüft"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  LE GARDE-FOU DU COUT. Ce banc a ete rouge par son propre poids : un
+//  `out.replace(/\s+$/, "")` a chaque « / » rendait `nurCode` quadratique, et
+//  le perimetre balaye a triple pendant la campagne. Ces deux mesures
+//  empechent la forme fautive de revenir — et elles mesurent LE COUT REEL,
+//  pas une horloge arbitraire.
+// ------------------------------------------------------------
+describe("BUGS-947 L11 · Q2 — le parcours ne redevient pas quadratique", () => {
+  const MOI = lies("__tests__", "bugs947", "l11", "QUESTIONS-COORDINATION-16-10.test.js");
+  const CORPS = MOI.slice(MOI.indexOf("function nurCode("), MOI.indexOf("\nconst JETON"));
+
+  it("`regexMoeglich` ne relit plus l'accumulateur", () => {
+    expect(CORPS, "le corps de nurCode n'a pas ete trouve").toContain("regexMoeglich");
+    const juge = CORPS.slice(CORPS.indexOf("const regexMoeglich"));
+    const fin = juge.indexOf("};");
+    const bloc = juge.slice(0, fin > 0 ? fin : 400);
+    // La forme fautive, nommement : une copie de tout le deja-ecrit.
+    expect(bloc, "le juge relit tout l'accumulateur : le cout redevient quadratique")
+      .not.toMatch(/\bout\b|stuecke/);
+    expect(bloc, "le juge ne lit plus la queue bornee").toContain("schwanz");
+  });
+
+  it("le fichier le plus lourd de la maison se lit en un clin d'oeil", () => {
+    // 106 Kio, et c'est lui qui coutait 7,5 s a lui seul sous la forme
+    // fautive. Mesure apres correction : 26 ms. Le plafond est pose tres
+    // large (une machine lente reste tres loin dessous) et il attrape quand
+    // meme le defaut par un facteur 3,7.
+    const lourd = lies("modules", "koordination", "components", "TeamleiterBereich.jsx");
+    expect(lourd.length, "ce n'est plus le fichier lourd attendu").toBeGreaterThan(80000);
+    const t0 = Date.now();
+    const code = nurCode(lourd);
+    const ms = Date.now() - t0;
+    expect(code.length, "le parcours n'a rien rendu").toBeGreaterThan(1000);
+    expect(ms, `le parcours a coute ${ms} ms : la forme quadratique est revenue`)
+      .toBeLessThan(2000);
   });
 });
 
