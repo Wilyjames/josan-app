@@ -3067,6 +3067,30 @@ L'écart, et je le dis plutôt que de le laisser trouver : le §13 proposait
 **ne porte aucun `?.`** (mesure : zéro occurrence) et que la maison y chaîne par `&&`. Quand la
 forme de la maison et la forme du routage disent la même chose, c'est la maison qui l'emporte.
 
+**TRANCHÉ PAR LA COORDINATION sous mandat, le 16.10 au soir : je garde ma forme**, et le motif
+qu'elle en donne vaut mieux que le mien, parce qu'il est général — *une correction qui introduit un
+idiome que le fichier n'emploie pas crée une seconde dette pour rembourser la première*. Le `?.` du
+routage était un raccourci pour dire « prends le `maId` s'il y en a un », pas une exigence de forme ;
+l'exigence était le **prédicat** `find((f) => f && f.maId)`, et celui-là je l'ai gardé mot pour mot.
+La substance de L11, l'idiome du fichier.
+
+**ET J'AI MESURÉ SON REÇU AVANT DE L'INSCRIRE, parce que le verdict était en ma faveur** — c'est
+précisément le cas où le §㉗ dit de lire le reçu et non le verdict. Deux de ses trois nombres sont
+faux, et **les deux affaiblissent sa propre conclusion** :
+
+| son chiffre | ma mesure | ce qui l'a produit |
+|---|---|---|
+| `&&` → **38** | occurrences → **46** | `grep -c` compte les **lignes** qui en portent, pas les occurrences. 38 est exact — comme compte de lignes. |
+| « **huit** autres fichiers du module : 0 partout » | **dix** autres fichiers hors bancs, `?.` = 0 dans les dix | deux fichiers manquaient au dénominateur |
+| `?.` → **0** | **0** | juste, et c'est le seul chiffre qui discrimine |
+
+Le verdict ne bouge donc pas : zéro contre quarante-six, et zéro dans les dix autres. Mais c'est
+**la même faute que j'ai commise cinq fois dans ce rapport** — un nombre lu sans vérifier ce qui l'a
+produit (`--diff-merges` qui allume le diff et fait compter des lignes pour des commits, `$?` pris
+après un tube, un glob de noms de fichiers pris pour un compte d'imports, deux comptages à l'œil).
+`grep -c` compte des lignes ; `grep -o | wc -l` compte des occurrences. Je le rends à la
+coordination, parce qu'un reçu qui circule faux est pire qu'un reçu qu'on n'a pas donné.
+
 ### ㊶.6 Une erreur de banc corrigée par la mesure, pas par le raisonnement
 
 `melde(...)` **n'est attendu par aucun des deux sites** — aucun `await` devant les deux appels,
