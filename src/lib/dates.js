@@ -327,6 +327,70 @@ export function berlinTag(x){const d=revDate(x);if(!d||isNaN(d))return "";
 export function berlinTagPlus(tag,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag||""));
   if(!m)return "";const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]+Number(n||0)));
   return isNaN(d)?"":d.toISOString().slice(0,10);}
+// ============================================================
+//  BUGS-947 · 16.10.2026 — FONDATION POSEE, PAS ENCORE ADOPTEE.
+//  `berlinTeile` / `berlinInstant` : les deux portes de l'heure MURALE.
+//
+//  Signale par le lot L05. Jusqu'ici dates.js savait rendre le JOUR de
+//  Berlin (`berlinTag`) et compter des jours (`berlinTagPlus`,
+//  `berlinTageDiff`), mais pas rendre L'INSTANT qu'une heure murale de
+//  Berlin designe — ni lire les six nombres de cette heure murale. Faute de
+//  cette porte, trois modules s'en sont fabrique une :
+//
+//    · `src/modules/material/logic.js` l.73-98 — `BERLIN_TEILE_FMT`,
+//      `berlinTeile`, `berlinOffsetMs` et un `berlinInstant` a deux passes,
+//      prives, avec dans son propre en-tete l'aveu de ce manque : « Ce que
+//      dates.js n'expose pas encore, c'est l'ARITHMETIQUE de jours DANS ce
+//      fuseau ».
+//    · `src/lib/dokument/leser.js` l.97 et `lib/dokument/suche.js` l.137 —
+//      l'EMPRUNT : `new Date(a + "T12:00:00")`, midi, pour que l'ecart de
+//      fuseau ne franchisse pas la frontiere du jour. Ca tient a Berlin et
+//      ca tient a Los Angeles ; ca ne dit pas quelle heure il est.
+//    · `src/lib/smart/dossierBestand.js` — compare des chaines de jour
+//      (`aufschub.bis <= now`), sans fuseau du tout.
+//
+//  Trois ecritures d'une seule regle de fuseau : une regle, une maison.
+//
+//  LA FONDATION EST POSEE ICI, AVEC SON BANC, ET ELLE N'A ENCORE AUCUN
+//  APPELANT. Les trois consommateurs appartiennent aux lots L05 et L06, qui
+//  ont fini : les reecrire depuis L04 serait sortir du perimetre. La
+//  coordination fera adopter (voir RAPPORT-L04.md, section « A ROUTER »).
+//  Tant que l'adoption n'est pas faite, ces deux exports ne reparent rien —
+//  ils rendent la reparation possible sans la recopier une quatrieme fois.
+//
+//  LA TECHNIQUE : `Intl`, jamais un decalage ecrit a la main, parce que
+//  l'heure d'ete se deplace et qu'un « +01:00 » en dur est faux la moitie de
+//  l'annee. L'inverse — d'une heure murale vers l'instant — demande DEUX
+//  passes : la premiere suppose le decalage du jour vise tel qu'on le
+//  devine, la seconde le corrige quand l'heure visee tombe de l'autre cote
+//  d'une bascule. Une seule passe se trompe d'une heure les deux nuits de
+//  bascule de chaque annee.
+//
+//  Une date illisible rend `null` : un instant inconnu n'est pas l'epoque.
+// ------------------------------------------------------------
+const BERLIN_TEILE_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:BERLIN_TZ,hourCycle:"h23",
+  year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+/** Les six nombres de l'heure MURALE de Berlin pour un instant donne, ou
+ *  `null` si l'instant est illisible. */
+export function berlinTeile(x){const d=revDate(x);if(!d||isNaN(d))return null;
+  const p={};for(const t of BERLIN_TEILE_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
+  return {jahr:+p.year,monat:+p.month,tag:+p.day,stunde:+p.hour%24,minute:+p.minute,sekunde:+p.second};}
+/** Decalage Berlin <-> UTC, en millisecondes, a un instant donne. Prive :
+ *  les deux portes publiques sont la lecture et l'ecriture, pas le detour. */
+const berlinOffsetMs=(d)=>{const t=berlinTeile(d);if(!t)return 0;
+  return Date.UTC(t.jahr,t.monat-1,t.tag,t.stunde,t.minute,t.sekunde)-Math.floor(d.getTime()/1000)*1000;};
+/** L'INSTANT qu'une heure murale de Berlin designe. Les champs debordants
+ *  sont normalises comme chez `Date.UTC` (`tag` 32 passe au mois suivant),
+ *  ce qui permet d'avancer de N jours CALENDAIRES sans compter des tranches
+ *  de 24 h. Un champ non fini rend `null`. */
+export function berlinInstant(jahr,monat,tag,stunde=0,minute=0,sekunde=0,ms=0){
+  const n=[jahr,monat,tag,stunde,minute,sekunde,ms].map(Number);
+  if(!n.every(Number.isFinite))return null;
+  const naiv=Date.UTC(n[0],n[1]-1,n[2],n[3],n[4],n[5],n[6]);
+  if(!Number.isFinite(naiv))return null;
+  const eins=naiv-berlinOffsetMs(new Date(naiv));
+  const d=new Date(naiv-berlinOffsetMs(new Date(eins)));
+  return isNaN(d)?null:d;}
 // 13.10.2026, LAUF 4 (annexe des treize paires du relevé n°101) — COMBIEN DE
 // JOURS SÉPARENT DEUX INSTANTS. La soustraction de millisecondes divisée par
 // 86 400 000 ne compte pas des jours : elle compte des tranches de 24 h. Deux
