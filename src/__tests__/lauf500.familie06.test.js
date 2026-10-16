@@ -246,7 +246,30 @@ describe("S144 · Belegverlust — le premier du mois", () => {
       { transaktionId: r.transaktion.id, grund: "Beleg im Regen verloren" }, "KM", "kraftstoff");
     const S = await sGet(FUELREQ_KEY, {});
     expect(S.belegverluste).toHaveLength(1);
-    expect(S.anfragen.find((a) => a.id === "a1").belegVerlust).toBe(true);
+    // ------------------------------------------------------------
+    //  BUGS-947 L07, 16.10.2026 — TEMOIN RETOURNE, ET CE QU IL GARDE.
+    //
+    //  Cette ligne cherchait la demande par l id « a1 » recopie en dur, que le
+    //  montage passait a `einreichen`. Le correctif S152-8 — « la maison pose
+    //  l identite, pas le client » — fait desormais poser l `id` et le `status`
+    //  par le depot : une demande ne peut plus naitre avec un identifiant
+    //  choisi, ni deja « angenommen ». `find` rendait donc `undefined`, et la
+    //  lecture de `.belegVerlust` levait un TypeError.
+    //
+    //  CE QUE LA NOUVELLE FORME GARDE, et c est tout ce que cette clause
+    //  mesurait : le Belegverlust est enregistre (`belegverluste` en porte un),
+    //  LA DEMANDE EST MARQUEE (`belegVerlust === true`), et AUCUN mouvement
+    //  d argent n est cree. Les trois garanties sont intactes. Seule change la
+    //  facon de RETROUVER la demande : par l id que la porte a rendu, et non
+    //  par un litteral. Ce n est pas une mise a vide, et ce n est pas un
+    //  affaiblissement — c est la meme question posee a la bonne piece.
+    //
+    //  Le reste de ce fichier le faisait DEJA ainsi (`a.id`, `r.anfrage.id`) :
+    //  cette ligne etait la seule a avoir recopie « a1 ». Et dans tout le
+    //  depot, ce fichier est le seul qui choisisse l id d une demande — mesure
+    //  faite avant de toucher quoi que ce soit.
+    // ------------------------------------------------------------
+    expect(S.anfragen.find((a) => a.id === r.anfrage.id).belegVerlust).toBe(true);
     // et AUCUN mouvement d'argent n'a été créé
     expect((S.bewegungen || []).filter((b) => b.grund === "belegverlust")).toHaveLength(0);
   });
