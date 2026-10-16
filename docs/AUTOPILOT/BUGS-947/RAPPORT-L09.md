@@ -1950,3 +1950,77 @@ ici. **Mais en général elles peuvent différer, et alors la tête de la base i
 base a elle-même rectifié après sa fourche.** Le terme exact est donc
 `git merge-base <lot> origin/bugs947/base` — **le point de fourche, pas la tête de la base.** Je le
 dis en ayant vérifié que ça ne me sert à rien : chez moi les deux coïncident.
+
+---
+
+## ㉙ UN BANC DE MON PROPRE PÉRIMÈTRE QUE JE N'AI JAMAIS PU JOUER, ET QUE CE RAPPORT NE NOMMAIT NULLE PART
+
+En vérifiant une phrase que j'avais **affirmée sans la mesurer** au ㉖.4 — *« les dix-sept autres
+citants sont déjà dans mon rayon à quatre termes »* — j'ai trouvé mieux que la confirmation.
+
+### ㉙.1 D'abord la phrase, vérifiée : elle tient, à une exception qui est le même trou
+
+```
+25 bancs hors périmètre citant un de mes fichiers
+24 sont dans mon rayon de 298
+ 1 n'y est pas :  src/__tests__/lauf4/gardien-ln-anfordern-pglite.test.js
+```
+
+**L'unique absent est précisément celui que je refuse de jouer**, et il est absent du rayon pour la
+même raison qu'il n'est pas joué : les bancs de base de données y étaient **écartés avec leur
+motif**. Le trou est cohérent, et c'est le même trou nommé deux fois — pas deux trous.
+
+### ㉙.2 Et voici ce que la mesure a sorti en plus
+
+```
+bancs de base de données du dépôt (import réel de PGlite, vérifié un par un) :  16
+dont gardien-*-pglite dans src/__tests__/lauf4/ :                                9
+dont DANS MON PÉRIMÈTRE :                                                        1
+  → src/modules/zeitbefund/__tests__/z1-migration-zeitbefunde-pglite.test.js   (292 lignes)
+```
+
+**Ce banc est dans `src/modules/zeitbefund/**`. C'est mon périmètre. Je ne l'ai jamais joué et je ne
+le jouerai pas — banc de base de données, interdit absolu — et il n'était nommé dans aucune ligne de
+ce rapport.** Partout où j'ai écrit que les bancs de mes trois modules étaient verts, **celui-là
+était silencieusement absent du compte.** Un zéro mal borné est pire qu'un chiffre faux, et c'était
+un compte mal borné.
+
+Et je précise au passage la portée du chiffre du ㉔ : *« 8 écartés (`gardien-*-pglite`) »* était
+exact **dans la population des 98 marcheurs muets**, pas dans le dépôt. Le dépôt en porte **16**.
+Que personne ne lise ce 8 comme « tous les bancs de base de données ».
+
+### ㉙.3 Le trou, mais avec sa BORNE — et elle est démontrable
+
+Un trou nommé sans borne ne vaut pas beaucoup mieux qu'un trou caché. Celui-ci se borne
+entièrement, parce que **tout ce que ce banc lit est mesurable sans le jouer** :
+
+```
+ses entrées :
+  src/modules/zeitbefund/logic.js   (PRAESENZ_STATUS, DURCH_STATUS)   ← mon périmètre
+  src/lib/roles.js                  (SCHREIB_BEREICHE)                ← hors périmètre
+  supabase/migrations/<DATEI>        (le SQL, lu par readFileSync)     ← hors périmètre
+
+blob de src/modules/zeitbefund/logic.js :
+  point de fourche e551f9635  42e517cb1
+  tête de la base  c3462c6ea  42e517cb1
+  ma branche                  42e517cb1
+  intégration                 42e517cb1      → IDENTIQUE partout
+```
+
+**Son unique dépendance dans mon périmètre est `zeitbefund/logic.js`, que ma branche laisse
+octet pour octet identique à la base de campagne** ; ses deux autres entrées sont hors de mes
+trois dossiers, et ma branche ne change que 56 fichiers, tous au périmètre plus ce rapport.
+
+> **Donc : ce banc ne peut pas avoir été affecté par mon travail. Je ne dis pas qu'il est vert — je
+> n'en sais rien et je n'ai pas le droit de le savoir. Je dis que RIEN DE CE QUE J'AI ÉCRIT NE PEUT
+> L'AVOIR CHANGÉ, et ça se démontre sans le jouer.**
+
+Il porte en plus une clause d'ancrage de source (`:165`, *« les trois mots du schéma sont
+EXACTEMENT ceux du module JS »*), donc il appartient à la famille des ancres — mais son ancre pointe
+sur `logic.js`, le seul de mes quatre fichiers que je n'ai pas touché. **Vert ou rouge, il l'était
+déjà avant moi.**
+
+**Ce qui reste à un lot qui a le droit de jouer la base** : ce banc et
+`gardien-ln-anfordern-pglite.test.js` (celui-là ancre `postfach.js:248`, fichier que j'ai bien
+modifié — **sa borne, elle, n'est PAS démontrable sans le jouer**). Deux items, et la différence
+entre eux est exactement ce qui fait qu'un trou se route : **l'un est borné, l'autre pas.**
