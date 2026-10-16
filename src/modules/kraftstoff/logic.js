@@ -1390,7 +1390,12 @@ export function pauschalKraftstoff(fuelreq, { kaesten = [], tankbelegZuordnung =
   const S = fuelreq || {};
   const anfragen = Array.isArray(S.anfragen) ? S.anfragen : [];
   const txByAnfrage = new Map((S.transaktionen || []).map((t) => [t.anfrageId, t]));
-  const belegByTx = new Map((S.belege || []).map((b) => [b.transaktionId, b]));
+  // BUGS-947 S151-2 : un Beleg EFFACE gardait sa Zuordnung, et cette
+  // Zuordnung sortait sa demande du pot pauschal — l argent d une piece qui
+  // n existe plus manquait au chantier. Ce qui est efface ne compte plus,
+  // ici comme partout ailleurs dans ce module.
+  const belegByTx = new Map((S.belege || []).filter((b) => b && !b.geloescht)
+    .map((b) => [b.transaktionId, b]));
   const Z = tankbelegZuordnung || {};
   const pool = [];
   for (const a of anfragen) {

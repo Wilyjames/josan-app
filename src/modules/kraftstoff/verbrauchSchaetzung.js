@@ -178,8 +178,18 @@ export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL
 //  defalque. Hors planning dans la semaine : il compte a part, sous son
 //  motif. Une demande refusee ou encore a decider ne coute rien.
 // ------------------------------------------------------------
-const gleicheMa = (a, maId, name) =>
-  !!((maId && (a.maId === maId)) || gleicherName(a.name || a.maName, name));
+// BUGS-947 S153-5 — DEUX HOMMES, UN MEME NOM. Le OU laissait le nom
+// l emporter sur l identite : une demande portant un maId DIFFERENT mais le
+// meme nom se rangeait sous le premier homonyme rencontre, et son argent
+// changeait de proprietaire dans la semaine. Quand les DEUX cotes portent un
+// id, c est l id qui tranche — il est unique, le nom non. Le nom ne sert que
+// la ou il est seul : une piece sans id (import, saisie a la main) doit
+// continuer a trouver son homme, c est tout le propos de ce lecteur.
+const gleicheMa = (a, maId, name) => {
+  const aId = a && a.maId;
+  if (maId && aId) return aId === maId;
+  return !!gleicherName(a && (a.name || a.maName), name);
+};
 
 function tagDerAnfrage(a) {
   const d = new Date(a && a.createdAt);
