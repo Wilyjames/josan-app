@@ -1019,7 +1019,20 @@ et non pas seulement ce que le conflit affiche.
     retenir, et elle n'etait dans aucune des dix-neuf de la journee : un interdit se relaie a une
     liste, sa levee doit se relayer a LA MEME liste. Un canal qui ne tient pas la liste de ses
     destinataires leve un gel pour les uns et le maintient pour les autres — et ceux qui le
-    tiennent encore travaillent plus mal en croyant bien faire.** Ce qui m'a sauve ici n'est pas
+    tiennent encore travaillent plus mal en croyant bien faire.**
+
+    **ET L'HORODATAGE, PUISQU'IL DECIDE DE LA NATURE DE LA FAUTE : le relais du gel m'est arrive
+    APRES la levee.** Mon cote est dur — l'en-tete de notification porte `queued at
+    2026-10-16T14:45:33Z`, soit **16h45:33 Berlin**, arrive 3 secondes avant ma lecture, et mon
+    horloge concorde avec celle du serveur a deux minutes pres (verifie : lecture `13:33:04Z`
+    contre un envoi date `13:30:16Z`). **Mon propre « ton message de 14h47 » etait un arrondi de ma
+    part : le chiffre juste est 14:45:33Z.** Le cote de la levee est INFERE et je ne le durcis pas :
+    la coordination la place « juste avant » `7317ac398` (15h51:12 Berlin = 13h51:12Z). **Sous cette
+    lecture, le gel m'a ete transmis 54 minutes et 21 secondes apres sa levee — donc un interdit
+    MORT transmis comme vivant, et non une levee omise.** Ce qui est dur des deux cotes : le relais
+    est arrive **1h57 apres** `70ae1603e`, donc sous toute lecture ou la levee precede 16h45 Berlin,
+    il etait mort a l'arrivee. **Je rends les deux moities avec leur statut plutot qu'un seul
+    chiffre : l'une est horodatee par un serveur, l'autre est deduite d'un sujet de commit.** Ce qui m'a sauve ici n'est pas
     une vigilance : c'est que mes seize interdits de depart m'interdisaient DEJA de deployer, donc
     un gel de plus ne changeait rien a mes gestes. **Il changeait ce que j'ECRIVAIS, et c'est cette
     ligne-la qu'il a fallu corriger.** Rien de cela n'est a moi — je n'ai jamais
