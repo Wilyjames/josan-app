@@ -780,3 +780,75 @@ jamais comme fiche de porte : elle n'est pas l'une des vingt-cinq entrees
 verrou de mois n'est donc **essaye par aucun controle**. Je n'ecris pas sa
 fiche : une fiche de porte entiere pour un geste que mon lot n'a pas touche
 sortirait de mon perimetre. Mais la coordination doit le savoir.
+
+---
+
+## 12. CORRECTION AU §9 — un de mes rouges n'etait pas ce que j'ai dit
+
+La suite complete rejouee sur la tete `dd41b2fb3` (apres la correction
+d'`uebersicht`) rend **exactement les memes neuf fichiers rouges** que la
+course precedente, nom pour nom : `agenten-bauB`, `lauf4/ecran-p5`,
+`lauf4/invariant-refus-motif-plein`, `lauf4/kontrollen-motif`,
+`lauf4/kontrollen`, `lauf4/liens`, `band-nennt-was-wartet-n404-suite`,
+`agenten-szenario-s19-recht-entzogen-lohnwoche`,
+`agenten-bauD-glocke-brett-chat-fragen`. **La correction d'`uebersicht`
+n'ajoute aucun rouge.**
+
+```
+Test Files  9 failed | 2314 passed | 4 skipped (2327)
+     Tests  9 failed | 32509 passed | 13 skipped (32531)
+  Duration  869.36s
+```
+
+Mais les deux courses ne tombent pas de la MEME FACON sur
+`lauf4/kontrollen`, et en cherchant pourquoi j'ai trouve que **ma
+classification du §9 etait incomplete**.
+
+| Course | `lauf4/kontrollen` |
+|---|---|
+| precedente | **8 tests passes (skipped)** — `TypeError: Cannot read properties of undefined (reading 'eingabe')` dans le `beforeAll`, a `kontrollen.mjs:1056` |
+| celle-ci | 8 tests joues, **2 tombent** : ① et ⑦ |
+
+J'avais rattache ce fichier au meme fait mecanique que `lauf4/liens` — des
+numeros de ligne epingles qui ont bouge. **C'est vrai pour ① et ⑦. Ce n'est pas
+vrai pour le TypeError, et celui-la est de mon lot.** Voici la chaine, mesuree :
+
+1. `erzeugeKontrollen()` lit le **gate-sweep** (`src/diagnose/gate-sweep.json`)
+   et, pour chaque porte dont le controle `CLOSED MONTH` est `gruen`, il va
+   chercher `f.monat.eingabe` dans le registre (`kontrollen.mjs:1053-1056`).
+2. Le gate-sweep est un **artefact genere** : d'autres bancs le **reecrivent en
+   cours de course**, a partir du code du jour. Il fait partie des six fichiers
+   que je remets a leur etat d'origine apres chaque suite (voir §9).
+3. Le sweep **regenere** par la suite d'aujourd'hui marque **155** portes
+   `CLOSED MONTH: gruen`, contre **150** dans le sweep commite. **Les cinq de
+   difference sont exactement les cinq verrous de mois que mon lot a poses** —
+   et ce sont les cinq seules portes `gruen` de tout le registre qui **n'ont pas
+   de bloc `monat`**.
+4. Donc `f.monat` est `undefined`, et le generateur **plante**.
+
+Verifie des deux cotes, le fichier joue seul :
+
+```
+sweep COMMITE              : CLOSED MONTH gruen = 150, sans bloc monat = 0
+                             -> 8 tests joues, 2 tombent (① et ⑦)
+sweep REGENERE par la suite: CLOSED MONTH gruen = 155, sans bloc monat = 5
+                             -> TypeError kontrollen.mjs:1056, 8 tests skipped
+   les cinq : ausgabeStornieren, fehlschlagAufheben, inventarLoeschen,
+              rueckgabeEntscheiden, rueckgabeNeuEntscheiden
+```
+
+**CE QUE CELA CHANGE POUR LA COORDINATION.** Les cinq blocs `monat` du §11 ne
+sont pas un complement de confort : **sans eux, le generateur de LAUF 4 ne
+tourne plus** des que le gate-sweep est regenere, et il ne rend pas un rouge
+propre — il **meurt dans son `beforeAll` et emporte les huit controles du
+fichier**. L'ordre des travaux n'est donc pas indifferent : **les blocs doivent
+entrer AVANT que le sweep regenere ne soit commite**, sinon la course suivante
+perd les huit controles du Gate Sweep d'un coup, sur toute la campagne et pas
+seulement sur material.
+
+Et c'est pourquoi la course precedente ne montrait pas ① et ⑦ : le plantage les
+avait avalees. Je les avais nommees au §9 **par les re-jeux isoles**, qui
+tournaient sur le sweep commite — la mesure etait juste, c'est le rattachement
+a « une seule cause, et elle est mecanique » qui etait faux. **Il y a deux
+causes dans ce fichier** : les numeros de ligne (①, ⑦ — reglees par une course
+des generateurs) et les cinq blocs manquants (le TypeError — regle par le §11).
