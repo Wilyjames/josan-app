@@ -15047,6 +15047,44 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .wm-linien .wm-foot{flex-wrap:wrap;row-gap:2px}
  .wm-linien .wm-foot .wm-warn{order:9;flex-basis:100%;margin-left:0;line-height:1.25}
 }
+/* ============================================================
+   16.10.2026 — LE WOCHENPLAN AU TELEPHONE, REDESSINE. Ordre de Wilfrid :
+   « la version mobile doit etre redesignee qu on puisse egalement planifier
+   du telephone dans le confort » et « ne change pas la version desktop ».
+   Tout vit sous 620 px : au bureau, pas un trait ne bouge.
+   Les lois tiennent : les jours restent COTE A COTE dans le cadre a
+   defilement, jamais empiles (clause 348), et l ensemble d analyse reste
+   AU-DESSUS du plan (clauses 338, 343, 344). Le confort vient de trois
+   choses :
+   ① UN JOUR SOUS LE POUCE : la colonne du jour prend presque toute la
+     largeur, le glissement s accroche au jour (mandatory), et le bord du
+     jour suivant reste visible — un geste du pouce = un jour.
+   ② LES GESTES SOUS LE DOIGT : le telephone n a pas de survol, donc
+     dupliquer et retirer sont toujours visibles, cibles >= 44 px
+     (loi du pouce, 04.09.2026).
+   ③ LA CARTE RESPIRE : l equipe, l heure et le materiel se lisent a
+     hauteur d ecriture (fs-md / fs-sm), le materiel revient a la ligne au
+     lieu d etre coupe.
+   ============================================================ */
+@media screen and (max-width:620px){
+ /* ① un jour sous le pouce : 72 px du jour suivant restent en bord d ecran */
+ .wm-linien .wm-kopfzeile,.wm-linien .wm-woche{grid-template-columns:repeat(7,calc(100vw - 72px))}
+ .wm-scroll:has(.wm-linien){scroll-snap-type:x mandatory;scroll-padding-left:8px}
+ .wm-linien .wm-kopfzeile .wm-kopf{scroll-snap-align:start}
+ /* ② les gestes sous le doigt : pas de survol au telephone */
+ .wm-linien .wm-k1 .wm-dup,.wm-linien .wm-k1 .wm-del{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;opacity:1}
+ .wm-linien .wm-leer{min-height:56px}
+ .wm-linien .wm-leer .wm-tag-plus{min-width:44px;min-height:44px}
+ /* ③ la carte respire */
+ .wm-linien .wm-crow{font-size:var(--fs-md);line-height:1.6}
+ .wm-zeit{font-size:var(--fs-md)}
+ .wm-fn{max-width:64px;font-size:var(--fs-xs)}
+ .wm-linien .wm-meta{font-size:var(--fs-sm)}
+ .wm-linien .wm-mat{font-size:var(--fs-sm);white-space:normal;overflow:visible;text-overflow:clip}
+ .wm-linien .wm-band .wm-zl-name{font-size:var(--fs-lg)}
+ /* le tiroir d edition monte a 84vh : on planifie dedans, pas a travers */
+ .k2-detail{max-height:84vh}
+}
 /* ---- fin WOCHENPLAN EN LIGNES ---- */
 
 /* ============================================================
