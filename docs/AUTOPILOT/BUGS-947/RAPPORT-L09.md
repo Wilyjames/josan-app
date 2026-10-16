@@ -19,7 +19,8 @@ et ce fichier. **Aucun fichier hors de ce périmètre n'a été modifié.**
 | NON FAIT | **0** |
 | En plus : défauts de la partie C reroutés par la coordination | **4** (JOSAN-V2-L05, L06, L11, L13) |
 | En plus : constat HORS LISTE trouvé au Gate Sweep ⑧, corrigé dans mon périmètre (§㉓) | **1** (`kanalRepository.senden`) |
-| Total traité | **79** |
+| En plus : **travail d'après-train**, routé après la fonte | **3** — les deux lectures d'horloge en portée de rendu de `UnbestaetigtBoard` (§㊵) et l'étape ③ du `maId` de semaine (§㊶) |
+| Total traité | **82** |
 
 Répartition du lot : C-SÛR 2 · HIGH 1 · MEDIUM 41 · LOW 27 · annexe partie B 3.
 
@@ -27,11 +28,16 @@ Répartition du lot : C-SÛR 2 · HIGH 1 · MEDIUM 41 · LOW 27 · annexe partie
 
 ```
 TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l09 --maxWorkers=1
-    → 17 fichiers, 248 mesures, toutes vertes
+    → 22 fichiers, 294 mesures, toutes vertes
+      (17 fichiers / 248 mesures avant le train 3 ; les cinq bancs neufs et
+       leurs 46 mesures sont ceux des §㉙, §㊵ et §㊶)
 
 TZ=Europe/Berlin npx vitest run src/modules/ln src/modules/bestaetigung \
                                 src/modules/zeitbefund --maxWorkers=1
-    → 104 fichiers, 1634 mesures, toutes vertes
+    → 104 fichiers, 1635 mesures, toutes vertes
+      (1634 avant le train 3 ; la mesure de plus est RE-RELEVÉE et non
+       déduite — un nombre que je n'ai pas compté n'entre pas dans ce
+       rapport, c'est la faute que j'ai déjà commise cinq fois ici)
 
 npx eslint src/modules/ln src/modules/bestaetigung src/modules/zeitbefund \
            src/__tests__/bugs947/l09
