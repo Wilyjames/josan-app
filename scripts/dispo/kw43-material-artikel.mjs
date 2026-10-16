@@ -54,6 +54,13 @@ const zusatzForm = (s) => s.toLowerCase().replace(/\b([a-zäöüß])([a-zäöü�
 function artikelVon(name) {
   const n = norm(name);
   if (n === "erdungsgarnitur") return { id: "std-erdungsgarnitur", name: "Erdungsgarnitur" };
+  //  16.10.2026, tranché par Wilfrid après la pose : « Rattache les 7 FA à
+  //  FA Normal » et « Rattache les 2 ATWS de la KW42 à ATWS Zollner ».
+  //  Joué en prod (KW43 v29, KW42 v492-493) par la copie scratchpad ;
+  //  les règles restent ici pour les prochains classeurs.
+  if (n === "fa") return { id: "std-fa-normal", name: "FA Normal" };
+  if (n === "atws") return { id: "std-atws-zollner", name: "ATWS Zollner" };
+  if (n === "atws se") return { id: "std-atws-se", name: "ATWS SE" };
   let m = /^sh2 scheiben?(?: (mit .+))?$/.exec(n);
   if (m) return { id: "std-sh2-scheibe", name: "SH2 Scheibe" + (m[1] ? ` (${zusatzForm(m[1])})` : "") };
   m = /^el6 tafel(?: (mit .+))?$/.exec(n);
