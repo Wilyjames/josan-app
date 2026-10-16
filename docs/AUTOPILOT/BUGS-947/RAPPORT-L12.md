@@ -41,7 +41,7 @@ porte son banc, rouge sur `origin/bugs947/base` et vert apres.
 **Bancs neufs** : 26 fichiers dans `src/__tests__/bugs947/l12/`.
 
 **VERDICT — PERIMETRE.** `lohn`, `verwaltung`, `antraege`, `verlauf` plus les
-bancs du lot : **326 fichiers, 3706 mesures, tout vert**, joues sous
+bancs du lot : **326 fichiers, 3707 mesures, tout vert**, joues sous
 `TZ=Europe/Berlin` **et** sous `TZ=UTC`, meme verdict (le conteneur tourne en
 UTC, la maison se nomme en Europe/Berlin : une mesure d'argent ou de jour de
 conge doit rendre le MEME verdict sous les deux). Deux bancs de mon perimetre
@@ -696,3 +696,188 @@ touche sa reference, qui est une piece de campagne. Voir §5.4.
 **Prouver la course de R1-21 sur MEM.** Le magasin de test est synchrone ; la
 perte d'ecriture concurrente n'y est pas reproductible. Le banc est structurel
 et le dit.
+
+---
+
+## 9. Reponses aux questions de la coordination (16.10.2026)
+
+### 9.1 Le bloc `monat` de `verwaltungRepository.urlaubStornieren`
+
+Phrase relue A SA LIGNE DE SOURCE, pas de memoire. Le monde du Drehbuch
+cloture novembre le 03.12 ; l'entree deja decomptee de M15 est
+`{"von":"2026-11-30","bis":"2026-11-30","tage":1}`
+(`SCHNAPPSCHUSS-BANC-2026-12-31.json`), donc en NOVEMBRE. L'essai se joue le
+04.12 : la garde lit `eintrag.von`, trouve « 2026-11 » clos, et refuse.
+
+`von` et `bis` sont des dates NUES (« AAAA-MM-JJ ») : `monatsWache` les lit
+telles quelles, sans conversion de fuseau (c'est la branche non-`T` de S205-4).
+L'essai est donc deterministe sous n'importe quel `TZ`. Ici `von === bis`, donc
+un seul appel tire ; un conge a cheval sur deux mois serait juge sur SES DEUX
+BORNES (c'est la correction B que ce lot a posee, `repository.js:2662-2664`).
+
+<<<BUGS947-MONAT-L12-DEBUT>>>
+{ "verwaltungRepository.urlaubStornieren": { "monat": { "eingabe": { "maId": "m15", "antragId": "vt2609-urlaub-m15-2026-11-30", "akteur": "Bettina Rau", "rolle": "gf", "grund": "LAUF 4, essai : storno tente apres la cloture de novembre" }, "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen", "quelle": "src/modules/verwaltung/repository.js:311" } } }
+<<<BUGS947-MONAT-L12-FIN>>>
+
+**Precision sur `quelle`.** Le refus est PRODUIT a `repository.js:311`, dans
+`monatsWache`, le verrou « une seule fois ecrit » que tout ce fichier partage.
+L'APPEL propre a cette porte est a `repository.js:2662` (et `:2664` pour la
+seconde borne). Si le banc ⑦ veut la ligne qui porte le `throw`, c'est 311 ; si
+elle veut la ligne qui arme la garde dans la porte mesuree, c'est 2662. J'ai
+mis 311 parce que c'est la ligne qui porte le texte du motif, ce que le banc
+lit. **Les deux numeros se perimeront** : les citer par leur texte est plus
+sur — `throw new Error(\`Monat ${monat} ist abgeschlossen` pour la premiere,
+`await monatsWache(stornoVon);` pour la seconde.
+
+### 9.2 Ou vit le motif de `antraege/repository.js:519`, et le recalage de TOUTES les citations
+
+**Le motif n'a pas change d'un caractere ; il a change de ligne.**
+
+| | |
+|---|---|
+| Texte exact | `throw new Error("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen");` |
+| Fichier | `src/modules/antraege/repository.js` |
+| Ligne sur la base | 519 |
+| Ligne sur ma branche | **536** |
+| Porte englobante | `antragBearbeiten` |
+| Unicite | **le texte est UNIQUE dans le fichier** |
+
+Il tombe donc dans les **1146 recalables par leur texte**, pas dans les 367
+ambigus.
+
+**Qui cite cette ligne** : `scripts/v10/lauf4/kontrollen.mjs:1698`, fiche
+`sonstigeAntraegeRepository.antragBearbeiten`, deux fois — dans
+`ohne["MISSING REASON"].quelle` et dans le texte de `zweifel`. Fichier tenu a
+la main, hors de tout perimetre : **ce n'est pas a moi.** Les artefacts
+derives qui le citent aussi (`drehbuch/2026-11-26.kontrolle.json`,
+`RAPPORTS/K4.md`) se regenerent.
+
+**ET J'AI FAIT LE TRAVAIL POUR TOUTES LES AUTRES**, puisque la question valait
+pour chaque citation que mon lot a perimee. Methode : prendre le texte de la
+ligne citee sur la base **avec son indentation**, le chercher dans mon fichier,
+et quand il apparait plusieurs fois, departager par la **porte englobante**.
+
+| Fichier cite dans `kontrollen.mjs` | Citations | Texte+indentation unique | + porte englobante | Irrecuperable |
+|---|---|---|---|---|
+| `antraege/repository.js` | 56 | 51 | 5 | **0** |
+| `verwaltung/repository.js` | 164 | 123 | 35 | **6** |
+| **total** | **220** | **174** | **40** | **6** |
+
+**214 des 220 se recalent par programme** — 97 %. Deux remarques pour la
+fenetre, qui a mesure 367 ambigus de son cote :
+
+1. **L'indentation est un discriminant GRATUIT, et `trim()` le jette.** Mon
+   premier passage trimait : il laissait 7 ambigus en `verwaltung`. En gardant
+   l'indentation, il n'en reste 6, et un cas s'est resolu seul — deux `await
+   spure({ aktion: "urlaub_storniert"` existent dans `urlaubStornieren`
+   (branche orpheline a 8 espaces, chemin ordinaire a 4). **Les deux etaient
+   deja sur la base** : cette ambiguite est dans la SOURCE, pas dans mon lot.
+2. **L'OUTIL EST GENERIQUE ET SE REJOUE** :
+   `scratchpad/recalage.mjs` de cette session prend une ref de base et
+   N'IMPORTE QUELS fichiers, et rend la table des recalages plus la liste de
+   ce qui doit etre repointe a la main :
+   `node recalage.mjs origin/bugs947/base <fichier> [<fichier>...]`.
+   Il ne lit que `kontrollen.mjs` comme citeur — le pointer sur
+   `register-spalten.mjs` est une ligne a changer. **Les seize lots peuvent le
+   passer sur leurs propres fichiers** : c'est la reponse que je peux donner
+   aux 1842 citations sans toucher a un fichier qui n'est pas le mien.
+3. **Les 6 qui resistent citent une ligne SANS CONTENU** : `//`, `},`, `*`,
+   `return neu;`, un trait de separation, `}`. Aucun algorithme ne les
+   recalera, parce que la citation ne designait deja rien de stable. **Celles-la
+   doivent etre repointees a la main sur ce qu'elles VOULAIENT dire** — et
+   c'est la vraie lecon : ce n'est pas le recalage qui echoue, c'est la
+   citation qui etait vide des le depart.
+
+### 9.3 L'oubli d'etat « par symetrie » (lecon de L02) — REJOUE, pas repondu de memoire
+
+**Balayage.** Quatre lignes ajoutees par mon lot remettent un etat a zero, hors
+bancs (`setX(null)`, `setX({})`, `.current = null`) :
+
+| Ligne ajoutee | Forme |
+|---|---|
+| `antraege/components/MaSonstigeAntraege.jsx:347` | `finally { setAntwortet(null); }` |
+| `verwaltung/components/VerwaltungBereich.jsx:1131` | `formSetzen = (f) => { dokRufRef.current = null; setForm(f); }` |
+| `verwaltung/components/VerwaltungBereich.jsx:1518` | `formSetzen = (f) => { schulRufRef.current = null; setForm(f); }` |
+| `verwaltung/components/VerwaltungBereich.jsx:1569` | meme remise a zero, en ligne, sur « ＋ Schulung » |
+
+**Verdict : AUCUN n'est de la forme de L02**, et je le dis par la FORME, comme
+L15, pas par le compte.
+
+- **`setAntwortet(null)`** est apparie a MON PROPRE `setAntwortet(a.id)` dans la
+  meme fonction (l.340 pose, l.347 rend). `antwortet` n'a **aucun autre
+  ecrivain** dans le fichier (relu : l.312 declaration, 317 et 339 lectures de
+  garde, 422/424 lectures d'affichage). Personne d'autre n'y ecrit, donc rien
+  ne peut etre detruit. C'est exactement le cas que L15 dit innocent.
+- **Les trois `formSetzen`** ne sont **copies d'aucun voisin** : le motif
+  n'existait pas, je l'ai NOMME pour le creer. Et surtout l'oubli n'est pas
+  pose « la ou la porte venait d'ecrire » : la clef n'est ecrite que par
+  `dokRuf()`/`schulRuf()` **a l'interieur de** `speichernDok`/`speichernSchul`,
+  et `formSetzen` n'est jamais sur ce chemin. Son absence ETAIT le defaut
+  (S201-6 : un document neuf avale en silence par une clef d'idempotence
+  survivante).
+
+**LE REJEU, ET IL A TROUVE UN TROU DANS MA MESURE.** La garantie a deux
+moities, et je n'avais mesure qu'une :
+
+- ① la clef **meurt** avec le formulaire — mesuree par `S201-6.test.js` ②.
+- ② la clef **survit a la frappe** — **n'etait mesuree par personne.** Or c'est
+  l'exact miroir du defaut : si un jour quelqu'un fait passer les `onChange`
+  par `formSetzen` **« par symetrie »** avec les ouvertures (precisement le
+  geste que L02 nomme), alors un envoi REFUSE, suivi d'une correction de champ
+  et d'un second clic, partirait avec une clef NEUVE — la garde d'idempotence
+  ne reconnaitrait plus rien et **POSERAIT UNE SECONDE PIECE**.
+
+Relu a la main : les quatre appels de `formSetzen` (l.1306, 1320, 1350, 1375)
+sont tous des ouvertures, annulations ou bascules de formulaire ; **tous les
+champs** (l.1327, 1332, 1334, 1340 pour Dokument ; 1589-1632 pour Schulung)
+ecrivent par `setForm` NU et ne touchent pas la clef. Le rejeu apres refus est
+donc intact.
+
+**Et j'ai pose la clause qui manquait** (`S201-6.test.js` ③) : aucun `onChange`
+du fichier ne passe par `formSetzen`, et les champs gardes sont cites par leur
+TEXTE. **Verifiee en la cassant** : un `onChange` branche sur `formSetzen` la
+fait rougir, puis le fichier a ete rendu intact. La lecon de L02 n'a pas
+trouve de defaut chez moi — elle a trouve une MESURE MANQUANTE, ce qui est le
+meilleur rendement qu'une question puisse avoir.
+
+### 9.4 Identifiant a umlaut ou accent (question de L08) — ZERO, mesure a l'AST
+
+Pas au grep : un balayage textuel confond la prose francaise des commentaires
+et les regex des bancs avec des identifiants (mon premier passage a rendu 59
+faux positifs, tous des mots de commentaire). Mesure donc par un VRAI
+analyseur, `@babel/parser` avec le greffon `jsx`, en visitant chaque noeud
+`Identifier` et `JSXIdentifier` des 56 fichiers `.js`/`.jsx` que ma branche
+touche :
+
+| | |
+|---|---|
+| Fichiers analyses | 56 |
+| Identifiants visites | **59 198** |
+| Portant un caractere non-ASCII | **0** |
+
+Le `pruefen` de `lohn/buero.js` auquel S161-8 ajoute deux parametres s'ecrit
+bien en ASCII, comme toutes ses voisines.
+
+### 9.5 Les trois autres points
+
+**Les trois erreurs de lint routees par L11 : DEJA CLOSES.** Mesure, les deux
+fichiers nommes dans `ROUTAGE-DEPUIS-L11.md` :
+
+| | base (`c3462c6ea`) | ma branche |
+|---|---|---|
+| `verwaltung/components/VerwaltungBereich.jsx` + `lohn/__tests__/n-buero-papierkorb-…` | **3 erreurs** (`react-hooks/purity` ×2 sur `Math.random`/`Date.now` l.1037, `no-unused-vars` `sd`) | **0** |
+
+Le compte de L11 est juste au defaut pres, et sa conclusion aussi : ces trois
+erreurs sont des **rouges de base**, pas des degats de lot. Elles figurent
+depuis le debut dans ma ligne « rouges de base dans mon perimetre » (§1).
+
+**Le defaut mal route par L14 : RECU, CORRIGE, MESURE.** L14 n'a rendu qu'UN
+defaut a L12 — `JOSAN-V2-L15`,
+`lohn/components/LohnabzuegeTab.jsx` l.390, `euro(teil ?? a.betrag)` qui
+affichait le total de l'avance au lieu du montant retenu. Il est corrige au
+commit `414613cc1` (le toast lit le retour de la porte, `abzugBetrag`) et porte
+son banc, `src/__tests__/bugs947/l12/JOSAN-V2-L15.test.js`. **Rien de L14 ne
+s'est perdu chez moi.**
+
+**La rectification de L05 sur `agenten-szenario-s19` est notee** et concorde
+avec ce que ce lot a mesure.
