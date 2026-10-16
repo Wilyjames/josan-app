@@ -15004,6 +15004,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-k1 .wm-dup{margin-left:auto}
 .wm-linien .wm-k1 .wm-dup,.wm-linien .wm-k1 .wm-del{display:none}
 .wm-linien .wm-card:hover .wm-k1 .wm-dup,.wm-linien .wm-card:hover .wm-k1 .wm-del,.wm-linien .wm-card:focus-within .wm-k1 .wm-dup,.wm-linien .wm-card:focus-within .wm-k1 .wm-del{display:inline-flex}
+/* 16.10.2026, Wilfrid : « je ne vois tjrs pas le bouton » — le Zwilling du
+   jour ne se cache PAS derriere le survol : il reste visible sur chaque case,
+   bureau comme telephone, la ou dupliquer et supprimer n'apparaissent qu'a la
+   main posee. */
+.wm-ztag{opacity:1}
+.wm-linien .wm-k1 .wm-ztag{display:inline-flex;align-items:center;justify-content:center}
 .wm-linien .wm-k1 .wm-state{flex:0 0 auto;padding:0;margin:0;border:0;background:none;display:inline-flex}
 .wm-linien .wm-k1 .wm-state .wm-sd{width:8px;height:8px;margin:0}
 .wm-k1 .wm-marke~.wm-dup{margin-left:0}

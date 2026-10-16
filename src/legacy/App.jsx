@@ -6727,7 +6727,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                   onClick={e=>{e.stopPropagation();onDuplizieren(c.bi,d);}}>⧉</button>}
                 {/* 16.10.2026 : le Zwilling d UN jour d UN Kasten (ordre de
                     Wilfrid) — meme brouillon, perimetre d une seule case. */}
-                {onZwilling&&<button type="button" className="wm-dup" data-anker="wochenplan.zwilling-tag"
+                {onZwilling&&<button type="button" className="wm-dup wm-ztag" data-anker="wochenplan.zwilling-tag"
                   title={tt("Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen")}
                   aria-label={tt("Zwilling")+" · "+tt(DAYS[d])}
                   onClick={e=>{e.stopPropagation();onZwilling(c.bi,d);}}>⟳</button>}
