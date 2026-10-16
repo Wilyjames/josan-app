@@ -1114,6 +1114,207 @@ et non pas seulement ce que le conflit affiche.
     « zero rouge sur mon perimetre » : je signe **quelles populations, quel arbre, quelle heure,
     quelle forme d'enumeration, et ce que chacune a rendu.**
 
+26. **RE-VERIFICATION DES TROIS ROUGES SUR LA TETE SUIVANTE (`8d847a275`), PAR LES BLOBS ET NON
+    PAR UN RE-RUN — les trois sont intacts.** L'integration a avance pendant que je rendais mes
+    mesures. Plutot que de rejouer 92 bancs pour le savoir, j'ai compare les objets dont depend
+    chaque rouge :
+
+    ```
+                                  70ae1603e    8d847a275
+    LIENS-LAUF-4.json             2631602da  = 2631602da    non regenere
+    ANKER-LECTEUR-KONTROLLE.json  cc066c51a  = cc066c51a    non re-signe
+    LeitstandBelege.jsx           9aec535b0  = 9aec535b0    S38 inchange
+    main.jsx : registerNachfuehrerStarten toujours l.197  ·  0b584f34e toujours ancetre
+    git merge-base --is-ancestor 3844d9b8c 8d847a275  ->  NON
+    ```
+
+    **Et j'ai recompte les ancres sur CETTE tete et non sur la precedente** : 264 decisions, 6
+    avec `preuveGebaut`, **exactement 2 perimees — les deux memes, aux memes lignes reelles**
+    (583 ; et pour `plan-konflikt-0-nimm-meins` la ligne 182, celle qui porte `-nimm-meins`, parmi
+    les cinq `data-anker` du bloc). **Rien n'a derive sur cette famille entre les deux tetes.**
+    **Une comparaison de blobs vaut un re-run quand le rouge ne depend que d'objets nommes — et
+    elle coute trois secondes au lieu de dix minutes. Ce qu'elle ne vaut PAS : un rouge dont la
+    cause est ailleurs que dans les objets compares.** Je ne l'emploie donc que la ou j'ai deja
+    etabli la cause.
+
+    **LE POINT DE FOURCHE DE LA BASE, et pourquoi il RENFORCE mes mesures au lieu de les menacer.**
+    La coordination a etabli que `76b259d1c` → `e551f9635` → `c3462c6ea` ne diffèrent que par des
+    `docs/` — zero fichier de code. Mes deux « vert sur la base » ont ete joues contre
+    `c3462c6ea` : ils sont donc **independants du choix de base**, le diagnostic aurait rendu la
+    meme chose contre les trois. Je l'ecris parce que je ne l'avais pas verifie moi-meme et que
+    je l'aurais du : **un « vert sur la base » ne vaut que si l'on sait DE QUELLE base.**
+
+27. **LA QUESTION DU « PGlite SANS IMPORT » DANS MON PERIMETRE — REPONDUE, ET CE N'EST PAS UN
+    DEFAUT.** La coordination me passe deux fichiers d'une liste de sept « mentions sans import »,
+    dont un est a moi : `src/lib/lohnsaetze.js`. Mesure :
+
+    ```
+    src/lib/lohnsaetze.js:426   « …et le banc PGlite le dit deja (⑨ : einsatzleiter est refuse) »
+    ```
+
+    **C'est de la PROSE, dans l'en-tete de documentation du fichier.** Aucun symbole, rien a
+    importer, rien a corriger. **Et la citation est VRAIE** :
+    `src/modules/lohn/__tests__/agenten-nachspiel-nichtreste-lohnsaetze-rls.test.js` l.107-108
+    asserte « einsatzleiter recoit false sur les taux horaires » sur `state:lohnsaetze`. **Ce que
+    je verifie et ce que je ne verifie pas** : la SUBSTANCE de la citation est exacte ; le label
+    « ⑨ » n'apparait pas tel quel dans le banc cite, donc je ne confirme pas la numerotation,
+    seulement l'assertion. **Et je n'ai pas touche ce fichier** : `lohnsaetze.js` n'est pas dans
+    mes 37 modifies. `src/modules/notifications/repository.js` n'est pas mon perimetre.
+
+    **LE VRAI ENSEIGNEMENT EST UNE LECON D'ENUMERATION, ET C'EST LA MIENNE RETOURNEE.** Un `grep`
+    de nom de technologie compte **la prose avec le code** : les 28 de la coordination sont 21
+    dependances et 7 phrases. **Mon denominateur du n°22 etait trop PETIT parce que mon critere
+    exigeait qu'un fichier se NOMME ; le sien est trop GRAND parce qu'il compte ce qui se
+    RACONTE. Les deux fautes ont la meme racine : un critere qui mesure le TEXTE la ou la question
+    porte sur le LIEN.**
+
+
+28. **LE REMEDE STRUCTUREL DE MES TROIS ROUGES EXISTE, IL EST DE WILFRID, ET IL N'EST SUR AUCUN
+    ARBRE DE LA CAMPAGNE — verifie plutot que cru sur parole. ET EN LE VERIFIANT J'AI TROUVE UNE
+    CITATION QUI MENT A COTE, DU MEME MAL, NON REMEDIEE.**
+
+    La coordination me relaie que ma formule du n°25 — « un registre garde l'ADRESSE au lieu de la
+    PROPRIETE » — a ete ecrite avant moi. **Je suis alle lire le commit plutot que de le croire :**
+
+    ```
+    2da42ab5f  15.10.2026 17:37:59 +0200  Wilfrid
+      « App.jsx rend ses 15 lignes de commentaire, et la citation de la cloche se DERIVE du
+        texte : elle mentait de 63 lignes en restant verte »
+    sur origin/corr-citations-cloche SEULE · ancetre de l'integration : NON · de la base : NON
+    ```
+
+    **Le texte exact, et il dit mieux que ma phrase** : « Un numero non derive du contenu ne CASSE
+    pas quand le code bouge, il MENT. » Et la ligne qui fait le plus mal : « son banc est reste
+    VERT tout ce temps : **il comparait cette citation a une copie du meme numero, jamais au
+    code.** » Le geste est dans `scripts/v10/lauf4/ecran/p5.mjs` : une constante
+    `CLOCHE_TEXT = '<NotificationBell who={glockeWer}'`, un `findIndex` sur `App.jsx`, et `null`
+    si le texte a disparu — **la table dit « absente » au lieu d'inventer une ligne.** Je le cite
+    avec son wording a lui parce que le relais me l'avait donne en paraphrase, et qu'une maxime
+    qu'on route doit porter ses mots.
+
+    **CE QUE CA CHANGE A MES DEUX REMEDES, et c'est la coordination qui l'a vu** : `liens` se
+    REGENERE, donc il derive — **mais il STOCKE le resultat**, ce qui le remet dans la famille un
+    cran plus bas. C'est pourquoi il rougit a chaque commit qui deplace une ligne au lieu de ne
+    jamais rougir. **La regeneration est le bon geste pour aujourd'hui ; la sortie est celle de
+    Wilfrid, et elle appartient au train 3.**
+
+    **ET LA TROUVAILLE, en verifiant le voisin du fichier qu'il a repare — meme mal, non
+    remediee, sur la tete d'integration `8d847a275` :**
+
+    ```
+    scripts/v10/lauf4/harmonie/p5-ancres-vivantes.mjs:89
+      ["lage.bilanz-tor", "VIVANTE", "l emplacement dans la Lage (App.jsx:5653)"]
+      App.jsx:5653 porte  ->  « ecrit donc "nicht gemessen" sous "Vertagungen und Ablehnungen" »
+      lage.bilanz-tor vit ->  App.jsx:5714          ECART : 61 lignes
+    ```
+
+    **ET LA CITATION VOISINE, SUR LA MEME LIGNE DE TABLE, EST JUSTE** :
+    `["bilanz.tor", …, "la section du panneau (BilanzWoche.jsx:38)"]` — et
+    `src/modules/smart/components/BilanzWoche.jsx:38` porte bien
+    `data-anker="bilanz.tor"`. **Deux citations cote a cote, de la meme forme, dans la meme
+    table : l'une mente de 61 lignes, l'autre tient. La difference n'est pas le soin de qui les a
+    ecrites — c'est que l'un des deux fichiers a bouge et l'autre pas.** C'est la generalisation
+    que je retiens du mot de Wilfrid : **la verite d'une citation par adresse est fonction du
+    hasard, pas de la rigueur.**
+
+    **CE QUE JE BORNE, parce que c'est la moitie qui decide de l'urgence** : ces deux citations
+    sont de la PROSE, dans le troisieme champ d'un cas de `--controle` ; le cas lui-meme designe
+    l'ancre par son NOM (`lage.bilanz-tor`), qui est derive du contenu. **Aucun banc ne depend du
+    litteral `5653`** — mesure : `grep -rn 5653 --include=*.test.* src scripts` rend zero.
+    **Donc ca MENT et ca ne CASSE PAS, et c'est exactement le cas que Wilfrid designe comme le
+    plus dangereux, parce qu'il reste vert.** Hors de mon perimetre, je n'y touche pas : route.
+    **Et c'est la deuxieme fois aujourd'hui qu'une verification faite par scrupule — relire la
+    source d'une maxime qu'on me relaie — rend un defaut que personne ne cherchait.**
+
+    **LA SORTIE POUR LE REGISTRE SIGNE, MESUREE : SON `ort` N'A PAS BESOIN D'EXISTER.** La
+    coordination fait l'observation qui ouvre la porte : **les deux ancres perimees sont des
+    GABARITS** (`data-anker={`plan-konflikt-${i}-nimm-meins`}`, `data-anker={"bericht-leser-status-" + s}`),
+    donc le nom STOCKE est produit a l'execution et **le numero est la seule chose en dur**. On ne
+    peut pas retrouver `bericht-leser-status-in_bearbeitung` dans le source : `in_bearbeitung` est
+    la VALEUR de `s`. D'ou l'objection evidente — « ici on ne PEUT pas deriver ». **Elle est
+    fausse, et voici la mesure.** Le registre tient deja de quoi deriver : le `praefix`, et le nom
+    de la decision. La regle :
+
+    > chercher les lignes du fichier qui portent `data-anker={` ET le `praefix` ; s'il n'en reste
+    > qu'une, c'est elle ; sinon, prendre **le plus LONG suffixe du nom de la decision qui ne
+    > laisse qu'un seul candidat**.
+
+    ```
+    sur 8d847a275, les 6 entrees `preuveGebaut` :
+      kette.schritt-bestaetigung_anfordern   prefixe seul -> 193   = ort
+      kette.kandidat-1                       prefixe seul -> 145   = ort
+      machbarkeit.annehmen-0                 prefixe seul -> 425   = ort
+      machbarkeit.verwerfen-0                prefixe seul -> 429   = ort
+      bericht-leser-status-in_bearbeitung     prefixe seul -> 583   (ort 537 PERIME)
+      plan-konflikt-0-nimm-meins       suffixe «-nimm-meins» -> 182   (ort 161 PERIME)
+                                                      6 / 6, zero ambiguite
+    ```
+
+    **La regle retrouve les quatre justes a l'identique ET les deux periment, sans qu'on lui dise
+    lesquelles.** C'est le geste de Wilfrid applique a ce registre-ci : **le `praefix` est deja la
+    propriete derivable, le nom fournit la desambiguisation, et `ort` devient un cache — ou rien du
+    tout.** Le suffixe est necessaire precisement la ou le prefixe est partage : `plan-konflikt-`
+    porte cinq ancres voisines (167, 178, **182**, 189, 193) et seule la 182 porte `-nimm-meins`.
+    **Je rends la regle et sa mesure, pas un correctif : le fichier n'est pas a moi, la chaine K7
+    n'est pas a moi, et une re-signature se fait a la main — jamais par `--resigner`, qui
+    effacerait le `preuveGebaut` que le fichier est cense tenir.**
+
+    **ET LA REGLE N'EST PAS UNE REINTERPRETATION DU CHAMP `praefix` : C'EST SON INTENTION
+    D'ORIGINE. La coordination l'a vu, je l'ai verifie, et j'ajoute la piece qui le cloue.**
+    Regarde la deuxieme entree : son `praefix` est **`KETTEN_KANDIDAT_ANKER`** — pas le debut d'un
+    nom, **le nom d'une CONSTANTE.** Les deux lignes de gabarit, lues dans le source :
+
+    ```
+    145 :  data-anker={KETTEN_KANDIDAT_ANKER + k.rang}>
+    193 :  data-anker={"kette.schritt-" + s.code}>
+    et    src/modules/ketten/anker.js:54 :  export const KETTEN_KANDIDAT_ANKER = "kette.kandidat-";
+    ```
+
+    **Donc le champ ne contient ni « le debut du nom » ni meme « une chaine » : il contient LE
+    JETON QUE LA LIGNE SOURCE EMPLOIE POUR CONSTRUIRE L'ANCRE** — une chaine dans cinq cas, un
+    identificateur dans le sixieme, et la valeur de cet identificateur est justement
+    `"kette.kandidat-"`. **Celui qui a concu `preuveGebaut` avait donc DEJA la propriete
+    derivable ; il a ajoute l'adresse a cote, et c'est l'adresse qui a pourri. Le champ qui ne
+    mente pas etait la depuis le debut.**
+
+    **ET DE LA SORT UNE PRECISION D'IMPLEMENTATION QUI DECIDE DE LA JUSTESSE DE LA REGLE, et que
+    quelqu'un qui la reprendrait de memoire raterait** : il faut chercher **le champ `praefix` tel
+    qu'il est ecrit**, et surtout PAS le prefixe recalcule depuis le nom de la decision. Pour
+    `kette.kandidat-1`, le prefixe du nom est `kette.kandidat-` — **et cette chaine n'apparait PAS
+    sur la ligne 145**, qui porte l'identificateur. Une regle qui derive depuis le nom casse donc
+    sur une entree des six ; celle qui lit le champ passe 6/6. **C'est la lecon de la journee
+    appliquee a mon propre remede : un instrument qui recalcule ce qu'il pourrait lire se trompe
+    exactement la ou la donnee n'avait pas la forme attendue.**
+
+    **ET LA PRECISION QUI CHANGE L'URGENCE DE CETTE CLAUSE — elle vient de la coordination, et
+    elle est MEILLEURE que mon alarme. Mesure :**
+
+    ```
+    occurrences de la CHAINE « kette.kandidat- » dans ErsatzVorbereiten.jsx  ->  0
+    lignes `data-anker={` dans ce meme fichier                              ->  2
+    donc la regle RECALCULEE rend ZERO candidat, et non un MAUVAIS candidat.
+    ```
+
+    **Elle ne rend pas une ligne fausse : elle ne rend rien.** Elle ANNONCE donc sa panne au lieu
+    de la taire, et un zero est lisible — un prefixe qui ne trouve aucun `data-anker={` dans un
+    fichier qui en porte deux est un prefixe faux, pas une ancre disparue. **La clause reste
+    necessaire et sa raison change : pas parce que la regle amputee mentirait, mais parce qu'elle
+    refuserait de repondre sur un cas sur six, et qu'un reprenant conclurait « le registre est
+    casse » au lieu de « ma reformulation est fausse ».** Et c'est la propriete que toute cette
+    page reclame depuis le matin : **les defauts de la journee echouent en silence ou en vert ;
+    celui-la, meme ampute, echoue en ZERO.** Un remede qui se trompe bruyamment vaut mieux qu'un
+    banc qui a raison en silence.
+
+    **Et je corrige une abreviation de mon propre tableau du n°25** : j'y ai ecrit
+    `PlanKonflikte.jsx:161` sans son chemin. Le chemin est
+    `src/modules/einsatzsteuerung/components/PlanKonflikte.jsx` — perimetre de L10, coherent avec
+    `2ca328f93`. **Et l'abreviation n'etait pas un detail de style : `koordination/` existe aussi
+    et porte `BerichtLeser.jsx`, donc elle menait a chercher `PlanKonflikte` dans le mauvais
+    dossier — la coordination l'avait d'ailleurs ecrit sous `koordination/` avant de le mesurer.
+    Une adresse abregee est une adresse de moins, le jour ou la page entiere parle d'adresses qui
+    mentent.**
+
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
