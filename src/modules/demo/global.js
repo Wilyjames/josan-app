@@ -512,7 +512,18 @@ export async function demoRaumLeeren() {
   const leer = async (k) => {
     if (getan.has(k)) return;      // le compte reste honnête : une clé, une fois
     getan.add(k);
-    await sSet("demo:" + k, null); n++;
+    // S106-3 (BUGS-947) : `n++` partait pour CHAQUE clef parcourue — les
+    //  entrees d index orphelines et les clefs qui n ont jamais existe
+    //  comprises. Le journal de la sortie d usine annoncait donc un menage plus
+    //  large qu il ne fut (`demo: n`). C est la doctrine que ce fichier ecrit
+    //  deja, trente lignes plus bas, pour le compte des blobs : « On ne compte
+    //  que ce qui EXISTAIT […] un journal qui exagere ne sert plus a rien le
+    //  jour ou il faut le croire. » Elle valait pour un compteur et pas pour
+    //  l autre. L effacement, lui, ne change pas d un iota : la clef est mise a
+    //  `null` dans tous les cas, orpheline comprise.
+    const vorhanden = (await sGet("demo:" + k, null)) != null;
+    await sSet("demo:" + k, null);
+    if (vorhanden) n++;
   };
   for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);
   for (const fileId of await beideIndizes("state:fileindex")) await leer("file:" + fileId);

@@ -116,7 +116,13 @@ export const NK_REFUS = {
   //  l avis d efficacite manquait. L utilisateur lisait alors une phrase sur la
   //  question « wesentlich » de l Auftraggeber, qui n a rien a voir avec le geste
   //  qu il vient de faire. Deux questions, deux refus.
-  ohne_wirksam: "Es fehlt die Angabe, ob die Maßnahme wirksam war.",
+  //  LE LIBELLE EST UN LIBELLE EXISTANT, deja traduit dans les cinq langues
+  //  (garde `i18n.logik`) : les cles neuves de `src/i18n.auto.js` appartiennent
+  //  au lot L02. La phrase plus longue qu on aurait voulue
+  //  (« Es fehlt die Angabe, ob die Maßnahme wirksam war. ») est signalee dans
+  //  le rapport du lot. Ce qui compte pour S040-2 est tenu : le refus ne parle
+  //  plus de la question « wesentlich » de l Auftraggeber.
+  ohne_wirksam: "Wirksamkeit nicht geprüft",
   //  01.10.2026 · QM2 — LE REFUS DE DROIT PREND LA MÊME FORME QUE LES AUTRES.
   //  Sans lui, la garde du dépôt LÈVE une exception pendant que les vingt et
   //  un refus ci-dessus se RENDENT : l'écran aurait eu deux manières de

@@ -23,7 +23,7 @@
 //
 //  DONNEES INVENTEES : « Max Muster », « Ali », « Alina Becker », « A-9001 ».
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { verlaufFuerProbe } from "../../../lib/audit/quellen.js";
 import { namenZuordnen, alleNamenAufloesen } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { fichesEntfernen } from "../../../lib/fitElba/bereinigen.js";

@@ -111,7 +111,16 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
     const neu = fortschrittMerken(geraet(), id);
     if (neu) setFortschritt(neu);
     // L'ordre garde le profil et perd le chapitre : un rechargement ramène à la page d'accueil.
-    if (auftrag) auftragSetzen(sitzung(), { profil: auftrag.profil, kapitel: null, von: auftrag.von });
+    // S196-1 (BUGS-947) : le retour de `auftragSetzen` etait ignore ICI, alors
+    //  qu il est lu a l OUVERTURE (vingt lignes plus haut, avec son toast). Si
+    //  le `sessionStorage` refuse l ecriture, l ordre garde son chapitre : au
+    //  prochain rechargement, le Tutorial rejoue le chapitre que la personne
+    //  vient de terminer, sans fin visible et sans un mot. On le dit, avec le
+    //  libelle que cet ecran emploie deja pour le meme magasin.
+    if (auftrag) {
+      const ok = auftragSetzen(sitzung(), { profil: auftrag.profil, kapitel: null, von: auftrag.von });
+      if (!ok && toast) toast(tt("Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."), "err");
+    }
     setSpielt(null);
     onOeffnen();
   };

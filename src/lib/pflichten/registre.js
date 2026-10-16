@@ -392,9 +392,20 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
     const vorhanden = exemplare.length > 0;
     const gueltig = exemplare.some((d) => (!d.ablaufAm || tageBis(d.ablaufAm, stichtag) >= 0)
       && dokumentPruefung(d) === "geprueft");
-    const blockierend = gueltig ? false
-      : vorhanden ? true
-        : regime === "auch_fehlend";
+    // S076-3 (BUGS-947) — UN BLOCAGE AFFIRME SUR UNE SOURCE MUETTE.
+    //  Quand `maDokumente` n a pas ete lue, `LISTE` rend `null` et la ligne
+    //  au-dessus retombe sur `(dokumente || [])` : chaque type se lisait donc
+    //  « aucun exemplaire », donc `vorhanden: false`, et le blocage valait
+    //  `regime === "auch_fehlend"` — un VRAI pour le regime usuel. La limite
+    //  etait bien notee (`QUELLE_STUMM`), mais la ligne affirmait quand meme un
+    //  blocage ferme : un homme pouvait etre refuse d un chantier parce qu une
+    //  lecture etait tombee. La doctrine de la maison est ecrite ailleurs dans
+    //  ce fichier : une source muette rend « non mesure », jamais un verdict.
+    //  `null` est ce mot-la, et `blockierendGrund` le nomme.
+    const blockierend = dokumente === null ? null
+      : gueltig ? false
+        : vorhanden ? true
+          : regime === "auch_fehlend";
     out.push(pflicht({
       art: PFLICHT_ART.DOKUMENT,
       objekt, taetigkeit,
@@ -419,7 +430,7 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
       frist,
       freigabeAutoritaet: autoritaet,
       blockierend,
-      blockierendGrund: null,
+      blockierendGrund: blockierend === null ? GRENZE.QUELLE_STUMM : null,
       grundlage: GRUNDLAGE_BEFUND,
       schluessel: txt(t.id) || txt(t.name),
     }));

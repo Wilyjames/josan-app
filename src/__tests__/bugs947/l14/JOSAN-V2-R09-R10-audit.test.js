@@ -227,6 +227,8 @@ describe("S040-2 / S040-3 — le refus et la cloche de l'efficacite", () => {
     expect(r.refus.text, "et non la phrase sur le « wesentlich » de l Auftraggeber")
       .toBe(NK_REFUS.ohne_wirksam);
     expect(r.refus.text).not.toBe(NK_REFUS.ohne_wesentlich);
+    expect(r.refus.text, "le libelle ne parle plus de l Auftraggeber")
+      .not.toMatch(/Auftraggeber/);
   });
 
   it("deux controles identiques font DEUX cloches distinctes", async () => {

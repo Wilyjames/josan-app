@@ -155,7 +155,12 @@ describe("CHAÎNE · les sept indicateurs sur le chantier inventé", () => {
   it("le délai du LN : deux cas mesurés sur trois, le troisième n'est pas accepté", () => {
     const m = mass(k, "ln_annahme");
     expect(m.mittel).toBe(4);
-    expect(m.median).toBe(2);
+    // S039-4 (BUGS-947) — CE BANC MESURAIT LE DEFAUT. Les deux cas valent 2 et
+    //  6 jours : la mediane est 4, pas 2. L ancien calcul rendait la valeur du
+    //  BAS du milieu (`sortiert[Math.floor((n - 1) / 2)]`), donc le plus petit
+    //  des deux pour tout nombre PAIR de cas — un delai median minore de
+    //  moitie, et c est precisement le chiffre qu un auditeur vient verifier.
+    expect(m.median, "la mediane de [2, 6] est 4").toBe(4);
     expect(m.schlechtester).toBe(6);
     expect(m.population).toEqual({ gemessen: 2, gesamt: 3, ohneDatum: 0 });
   });

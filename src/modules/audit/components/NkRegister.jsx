@@ -276,7 +276,18 @@ export default function NkRegister({
               <Dossier
                 key={n.id} n={n} drole={drole} schreibRechte={schreibRechte} busy={busy}
                 panel={panel && panel.id === n.id ? panel : null}
-                onPanel={(p) => { setRefus(null); setPanel(p ? { ...p, id: n.id } : null); }}
+                // S093-6 (BUGS-947) : fermer le panneau par « Abbrechen »
+                //  gardait la clef d envoi (`rufeRef`), que seul
+                //  `schliessenPanel` remet a zero. Apres un geste qui a LEVE
+                //  apres l ecriture, la mesure suivante, DIFFERENTE, repartait
+                //  avec la MEME clef : la porte la reconnaissait comme « deja
+                //  envoyee » (`unveraendert`) et la jetait en silence — une
+                //  mesure corrective perdue, avec son responsable et son
+                //  delai. Fermer, c est fermer : la clef part avec le panneau.
+                onPanel={(p) => {
+                  if (!p) { schliessenPanel(); return; }
+                  setRefus(null); setPanel({ ...p, id: n.id });
+                }}
                 onPorte={porte} mitarbeiter={mitarbeiter}
               />
             ))}
@@ -476,6 +487,14 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
 
       {panel
         ? <GestenPanel
+          /* S093-8 (BUGS-947) : sans clef, React reutilise le MEME element a la
+             meme place quand le geste ou la mesure change — avec ses
+             `useState` (le texte, le nachweis, la date). Celui qui annulait
+             « Korrektur melden » sur une mesure et ouvrait la meme porte sur
+             une AUTRE y retrouvait le texte de la premiere, et pouvait
+             l envoyer sans le relire. Une clef par (geste, mesure) : chaque
+             panneau s ouvre vide, comme il le promet. */
+          key={panel.geste + ":" + (panel.massnahmeId || "")}
           geste={panel.geste} massnahmeId={panel.massnahmeId || ""} n={n} busy={busy}
           mitarbeiter={mitarbeiter}
           onAbbrechen={() => onPanel(null)}
@@ -783,10 +802,17 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
   const [titel, setTitel] = useState("");
   const [beschreibung, setBeschreibung] = useState("");
 
+  // S094-2 (BUGS-947) : `id: b.id || b.name` donnait le NOM comme identifiant
+  //  aux entrees qui n en ont pas. Deux chantiers sans identifiant et de meme
+  //  nom — donnee inhabituelle, mais le depot en porte — partageaient alors une
+  //  clef React et une valeur d option : l ecart partait sur l un des deux au
+  //  hasard, et le dossier visait un objet que personne ne pouvait retrouver.
+  //  On ne montre que ce qu on peut DESIGNER : les entrees sans identifiant
+  //  sont ecartees, plutot que de fabriquer un identifiant qui n en est pas un.
   const kandidaten = zielArt === "akte"
-    ? (baustellen || []).map((b) => ({ id: b.id || b.name, name: b.name || b.id }))
+    ? (baustellen || []).filter((b) => b && b.id).map((b) => ({ id: b.id, name: b.name || b.id }))
     : zielArt === "person"
-      ? (mitarbeiter || []).map((m) => ({ id: m.id || m.name, name: m.name || m.id }))
+      ? (mitarbeiter || []).filter((m) => m && m.id).map((m) => ({ id: m.id, name: m.name || m.id }))
       : [];
 
   const bezeichnung = (kandidaten.find((k) => k.id === zielId) || {}).name || zielId;

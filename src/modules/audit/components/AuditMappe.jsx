@@ -30,7 +30,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
-import { isoDay } from "../../../lib/dates.js";
+import { isoDay, berlinZeit } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 import { FUNKTION_SCHEIN } from "../../../lib/planungsAssistent.js";
 import { SICHERUNGSPLAN_FORMEN } from "../../../lib/gleissicherung.js";
@@ -518,7 +518,14 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <ol className="amp-liste">
                   {mappe.versionen.slice().reverse().map((v) => (
                     <li key={v.version} className="amp-satz">
-                      {tt("Version")} {v.version} · {String(v.am || "").slice(0, 16).replace("T", " ")}{v.von ? " · " + v.von : ""}
+                      {/* S093-2 (BUGS-947) : la date se composait en coupant la
+                          chaine ISO aux 16 premiers caracteres — donc l heure de
+                          Greenwich. Une version posee a 00:30 a Berlin
+                          s affichait la veille a 22:30, et l auditeur qui lit
+                          l historique de la mappe ne lisait pas l heure a
+                          laquelle le geste a eu lieu. `berlinZeit` est la porte
+                          de la maison pour cela, et elle nomme Europe/Berlin. */}
+                      {tt("Version")} {v.version} · {v.am ? berlinZeit(v.am) : "—"}{v.von ? " · " + v.von : ""}
                     </li>
                   ))}
                 </ol>
