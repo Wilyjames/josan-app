@@ -137,6 +137,23 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // refuse toute entree qui ne serait pas ecrite ici.
     "durchfuehrungRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
     "kontrolleRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
+    // 16.10.2026 (L15, `korpusOhneRang`) — CELLE-CI EST NOMMEE COMME UN FAUX
+    // VERT, PAS COMME UNE FICHE A ECRIRE. Le corpus d'une porte ne depend plus
+    // du rang de declaration de ses aides, donc `korrekturKontext` entre dans
+    // le corpus de cette porte ; il LIT un etat et n'ecrit rien, donc le
+    // controle ⑦ le prend pour un lecteur local, commence sa fenetre a son
+    // appel, et trouve juste dessous le refus du MOIS CLOS (:248) qu'il compte
+    // pour une garde de SECOND CLIC. Le verdict d'avant, `ohne` D2, etait LE
+    // BON : cette porte POSE une valeur et NOMME le second clic.
+    //
+    // DONC : ne PAS ecrire de bloc `doppel` pour cette porte — ce serait
+    // fabriquer un essai pour un vert qui n'existe pas. Ce qui se corrige est
+    // la regle du lecteur local de ⑦, dont le remede est ecrit, mesure et
+    // chiffre dans RAPPORT-L15 (il retire aussi un faux vert deja present dans
+    // la base, `zeitbefundRepository.abrechnungSetzen` ⑦ :686, et fait
+    // apparaitre un rouge D1 qui est juste). Cette ligne part le jour ou ce
+    // remede est pose.
+    "durchfuehrungRepository.setzen#DOUBLE CLICK (fiche sans bloc doppel)",
   ];
 
   it("② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas", () => {

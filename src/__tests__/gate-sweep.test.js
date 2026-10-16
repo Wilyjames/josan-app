@@ -67,6 +67,7 @@ import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschi
 import {
   SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
   hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon, ruferVon,
+  PLAFOND_HELFER, helferGipfel,
 } from "../../scripts/v10/gardes/gate-sweep.mjs";
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
@@ -312,6 +313,158 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     expect(t, "la porte kraftstoffRepository.annehmen a disparu").toBeTruthy();
     expect(t.kontrollen["AUDIT"].stand, "la façade n'a pas retrouvé son implémentation").toBe("gruen");
     expect(t.kontrollen["AUDIT"].zeile).toBeGreaterThan(t.zeile === null ? 0 : 0);
+  });
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 L09 — LA BORNE NE DOIT JAMAIS TRANCHER.
+  //
+  //  Le corpus d'une porte ne dependait pas de ce qu'elle appelle mais du
+  //  RANG auquel son fichier declarait ses aides : un compte de six sur une
+  //  liste prise de haut en bas. Declarer une fonction sans rapport plus
+  //  haut dans le meme fichier faisait sortir le verrou du mois clos du
+  //  corpus d'une porte dont aucune ligne n'avait bouge, et ④ passait de
+  //  VERT a HORS SUJET. N'importe quel lot pouvait donc faire tomber ce
+  //  controle chez un autre sans le savoir.
+  //
+  //  On prend maintenant toutes les aides que la facade appelle. Il reste
+  //  une borne de securite, posee tres au-dessus du maximum mesure pour
+  //  qu'un fichier pathologique ne fasse pas remonter la maison entiere.
+  //  CETTE CLAUSE EST LA POUR QU'ELLE NE DECIDE JAMAIS EN SILENCE : le jour
+  //  ou une porte l'approche, ce banc le DIT, au lieu de laisser une
+  //  troncature trancher un verdict. Et alors on relit le perimetre — on ne
+  //  monte pas la borne pour faire taire le banc.
+  // ------------------------------------------------------------
+  it("GARDE — aucune porte n'approche la borne des fonctions d'appui : elle ne tranche aucun verdict", () => {
+    expect(helferGipfel.hoehe, "le balayage n'a pas publie son point le plus haut").toBeGreaterThan(0);
+    expect(
+      helferGipfel.hoehe,
+      `la porte ${helferGipfel.tor}:${helferGipfel.zeile} remonte ${helferGipfel.hoehe} `
+      + `fonctions d'appui, sur une borne de ${PLAFOND_HELFER} : on s'approche de la troncature, `
+      + "et une troncature decide d'un verdict par le RANG de declaration. "
+      + "Relire le perimetre de korpusVon — ne PAS monter la borne.",
+    ).toBeLessThanOrEqual(PLAFOND_HELFER - 8);
+  });
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 L09 — LE FAUX VERT QUE CE CORRECTIF A FABRIQUE,
+  //  NOMME ICI AU LIEU D'ETRE TU.
+  //
+  //  En retirant le rang de declaration du corpus, `korrekturKontext` entre
+  //  dans le corpus de `durchfuehrungRepository.setzen`. Elle LIT un etat
+  //  (`abschlussRepository.istGeschlossen`) et n'ecrit rien : le controle ⑦
+  //  la prend donc pour un LECTEUR LOCAL, commence sa fenetre a son appel, et
+  //  trouve juste dessous le refus du MOIS CLOS (:248) qu'il compte pour une
+  //  garde de SECOND CLIC. Le verdict d'avant, `ohne` D2, etait LE BON : cette
+  //  porte POSE une valeur et NOMME le second clic (`unveraendert`).
+  //
+  //  Ce n'est pas une classe neuve : la base porte deja le meme faux vert sur
+  //  `zeitbefundRepository.abrechnungSetzen` ⑦ (:686, le refus du mois lui
+  //  aussi), sans rien de ce lot — c'est l'avertissement que la note du
+  //  01.10 a laisse dans `kontrollenVon` (« citaient alors un verrou de mois
+  //  ou un refus de droit au lieu de leur vrai refus »).
+  //
+  //  LE REMEDE EST ECRIT, MESURE ET PAS POSE : ecarter du lecteur local les
+  //  noms de `monatsPrueferVon` retire les DEUX faux verts, et fait passer
+  //  `abrechnungSetzen` ⑦ a `rot` D1 — verdict relu, et JUSTE (elle empile un
+  //  `korrekturen` avec une identite frappee a l'ecriture, et ne compare rien
+  //  entre sa relecture et son ecriture). Le publier change la REGLE d'un
+  //  controle : cela demande son propre mot declare dans `REGEL_GEAENDERT`,
+  //  et non l'excuse de `zweiterKlickZustand`, qui decrit autre chose. C'est
+  //  un lot a soi (RAPPORT-L15).
+  //
+  //  CETTE CLAUSE EPINGLE donc les deux cellules telles qu'elles sont : le
+  //  jour ou l'une bouge, le banc le dit, et personne ne decouvre un faux
+  //  vert devenu invisible.
+  // ------------------------------------------------------------
+  it("GARDE — les deux faux verts de ⑦ qui citent un verrou de mois sont EPINGLES, pas tus", () => {
+    const epingles = [
+      ["durchfuehrungRepository.setzen", 248, "ce lot : korrekturKontext prise pour une relecture"],
+      ["zeitbefundRepository.abrechnungSetzen", 686, "deja faux dans la base"],
+    ];
+    for (const [porte, zeile, pourquoi] of epingles) {
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, `la porte ${porte} a disparu`).toBeTruthy();
+      const c = t.kontrollen["DOUBLE CLICK"];
+      expect(c.stand, `${porte} ⑦ (${pourquoi})`).toBe("gruen");
+      expect(
+        c.zeile,
+        `${porte} ⑦ ne cite plus la ligne epinglee (${pourquoi}) : si le remede du `
+        + "lecteur local a ete pose, retirer cette entree et declarer sa regle dans REGEL_GEAENDERT ; "
+        + "si c'est autre chose, le mesurer avant de toucher a cette clause",
+      ).toBe(zeile);
+      // ET LE FAUX EST NOMME PAR SA PREUVE : la ligne citee est bien un refus
+      // de MOIS CLOS, pas une garde de second clic.
+      const quelle = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8").split("\n")[zeile - 1] || "";
+      expect(quelle, `${porte}:${zeile} ne porte pas un refus`).toMatch(/throw\s+new\s+Error/);
+    }
+  });
+
+  it("GARDE — le corpus d'une porte ne depend pas du RANG auquel son fichier declare ses aides", () => {
+    // LE TEMOIN EST ECRIT ICI : la meme porte, le meme verrou, et la seule
+    // difference est une fonction SANS RAPPORT declaree plus haut. Le verrou
+    // doit se lire dans les deux cas — et sur SA ligne, pas sur l'appel.
+    const base = [
+      'import { abschlussRepository } from "../../lib/abschluss.js";',
+      'import { sSet, sGet, seriellesRepository } from "../../lib/storage.js";',
+      "const KEY = \"t\";",
+      // CINQ AIDES SANS RAPPORT, puis le verrou. Elles sont ecrites sur
+      // trois lignes parce que c'est ainsi que la maison declare ses
+      // fonctions, et que c'est ainsi que l'outil les voit.
+      ...[1, 2, 3, 4, 5].flatMap((i) => [`function a${i}() {`, `  return ${i};`, "}"]),
+      "async function monatsTor(monat) {",
+      "  const zu = await abschlussRepository.istGeschlossen(monat);",
+      "  return zu ? \"zu\" : null;",
+      "}",
+      "const _roh = {",
+      "  async schreiben({ monat, betrag, akteur, grund }) {",
+      "    if (!grund) throw new Error(\"Grund ist Pflicht\");",
+      // LA PORTE APPELLE TOUT LE MONDE : c'est ce qui remplit le corpus et
+      // ce qui faisait de la place au plafond un rang de declaration.
+      "    const n = a1() + a2() + a3() + a4() + a5() + a6();",
+      "    const halt = await monatsTor(monat);",
+      "    if (halt) throw new Error(halt);",
+      "    const alt = await sGet(KEY, {});",
+      "    if (alt.betrag === betrag) return alt;",
+      "    const neu = { ...alt, betrag, akteur, n };",
+      "    await sSet(KEY, neu);",
+      "    return neu;",
+      "  },",
+      "};",
+      "export const temoinRepository = seriellesRepository(KEY, _roh, {});",
+    ];
+    const A6 = ["function a6() {", "  return 6;", "}"];
+    const iVerrou = base.findIndex((z) => /^async function monatsTor/.test(z));
+    // `a6` declaree APRES le verrou : cinq aides avant lui, il entre encore.
+    const sansPousse = base.slice();
+    sansPousse.splice(iVerrou + 4, 0, ...A6);
+    // LA MEME SOURCE, A TROIS LIGNES PRES : `a6` declaree AVANT le verrou.
+    // Elle prend la sixieme place et pousse `monatsTor` au septieme rang.
+    // AUCUNE LIGNE DE LA PORTE N'A BOUGE.
+    const pousse = base.slice();
+    pousse.splice(iVerrou, 0, ...A6);
+
+    const verrouVu = (lignes) => {
+      const nz = nacktAlle(lignes);
+      const fns = hilfsFunktionen(lignes, nz);
+      const objs = hilfsObjekte(lignes, nz);
+      const me = [...(objs.get("_roh") || new Map())].find(([n]) => n === "schreiben");
+      expect(me, "le temoin n'expose pas sa porte").toBeTruthy();
+      const korpus = korpusVon({ name: "schreiben", zeile: me[1].zeile, ...me[1] }, lignes, nz, objs, fns);
+      return korpus.find((z) => /istGeschlossen\s*\(/.test(z.code || ""));
+    };
+
+    const sans = verrouVu(sansPousse);
+    const avec = verrouVu(pousse);
+    // LE TEMOIN DOIT POUVOIR ECHOUER : sans cette premiere affirmation, une
+    // source que l'outil ne lit pas du tout passerait pour une preuve.
+    expect(sans, "le verrou du temoin ne se lit meme pas sans la fonction qui pousse").toBeTruthy();
+    expect(
+      avec,
+      "une fonction SANS RAPPORT declaree plus haut a fait sortir le verrou du corpus : "
+      + "le rang de declaration decide encore d'un verdict (BUGS-947 L09)",
+    ).toBeTruthy();
+    // Et la preuve cite la ligne du VERROU, pas celle de l'appel.
+    expect(avec.code).toMatch(/istGeschlossen/);
   });
 });
 

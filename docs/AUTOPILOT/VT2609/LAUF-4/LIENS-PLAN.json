@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-16T04:06:45.225Z",
+ "erzeugtAm": "2026-10-16T07:25:26.034Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 1670,
+  "liens": 1672,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7283,
   "gestesPorteurs": 5382,
-  "liensOuverts": 1669,
+  "liensOuverts": 1671,
   "liensFermes": 0,
   "liensSansGeste": 1,
   "portesSansGeste": 1,
@@ -57078,7 +57078,9 @@
      "akteur": "gf",
      "deckt": [
       "lien:lehrenRepository.lehreSchreiben>kv:state:eventlog",
-      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren"
+      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren",
+      "lien:lehrenRepository.lehreSchreiben>kv:state:notifv2",
+      "lien:lehrenRepository.lehreSchreiben>tabelle:notifications"
      ]
     },
     {
@@ -57109,7 +57111,9 @@
      "akteur": "gf",
      "deckt": [
       "lien:lehrenRepository.lehreSchreiben>kv:state:eventlog",
-      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren"
+      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren",
+      "lien:lehrenRepository.lehreSchreiben>kv:state:notifv2",
+      "lien:lehrenRepository.lehreSchreiben>tabelle:notifications"
      ]
     },
     {
@@ -57180,7 +57184,9 @@
      "akteur": "qm",
      "deckt": [
       "lien:lehrenRepository.lehreSchreiben>kv:state:eventlog",
-      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren"
+      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren",
+      "lien:lehrenRepository.lehreSchreiben>kv:state:notifv2",
+      "lien:lehrenRepository.lehreSchreiben>tabelle:notifications"
      ]
     },
     {
@@ -57243,7 +57249,9 @@
      "akteur": "teamleiter",
      "deckt": [
       "lien:lehrenRepository.lehreSchreiben>kv:state:eventlog",
-      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren"
+      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren",
+      "lien:lehrenRepository.lehreSchreiben>kv:state:notifv2",
+      "lien:lehrenRepository.lehreSchreiben>tabelle:notifications"
      ]
     },
     {
@@ -57315,7 +57323,9 @@
      "akteur": "teamleiter",
      "deckt": [
       "lien:lehrenRepository.lehreSchreiben>kv:state:eventlog",
-      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren"
+      "lien:lehrenRepository.lehreSchreiben>kv:state:lehren",
+      "lien:lehrenRepository.lehreSchreiben>kv:state:notifv2",
+      "lien:lehrenRepository.lehreSchreiben>tabelle:notifications"
      ]
     },
     {
@@ -58459,6 +58469,8 @@
     "lehrenRepository.lehreSchliessen>tabelle:notifications",
     "lehrenRepository.lehreSchreiben>kv:state:eventlog",
     "lehrenRepository.lehreSchreiben>kv:state:lehren",
+    "lehrenRepository.lehreSchreiben>kv:state:notifv2",
+    "lehrenRepository.lehreSchreiben>tabelle:notifications",
     "lehrenRepository.lehreWiederoeffnen>kv:state:eventlog",
     "lehrenRepository.lehreWiederoeffnen>kv:state:lehren",
     "lehrenRepository.lehreWiederoeffnen>kv:state:notifv2",
