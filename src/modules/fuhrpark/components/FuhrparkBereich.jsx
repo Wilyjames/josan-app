@@ -2231,6 +2231,18 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       fahrzeugDokumentAnlegen: (a) => fpRoh.fahrzeugDokumentAnlegen({ ...a, ...recht }),
       fahrzeugDokumentLoeschen: (a) => fpRoh.fahrzeugDokumentLoeschen(mitRecht(a, recht)),
       fahrzeugAnfrageErledigen: (a) => fpRoh.fahrzeugAnfrageErledigen({ ...a, ...recht }),
+      // BUGS-947 S138-2 (16.10.2026) — ET LA ONZIEME. La porte
+      // `panneStatusSetzen` demande le droit en parametre depuis le paquet
+      // `1c5d23f60` — elle etait la seule porte d argent de ce depot sans
+      // serrure de parametre, ses trois voisines en ont une. Mais elle
+      // n entrait PAS dans cette injection : le dépôt lisait
+      // `patch?.rolle`, l ecran ne le posait jamais, et
+      // `fuhrparkRechtFehler(null, …)` rend `null` — donc la serrure ne
+      // fermait rien depuis l ecran. C est exactement le trou que ce bloc
+      // existe pour boucher (« l'écran injecte, la porte refuse »), et ce
+      // n est pas un geste du Mitarbeiter : chiffrer une reparation et
+      // envoyer la facture a la Leitung, c est le Fuhrpark-Manager.
+      panneStatusSetzen: (a) => fpRoh.panneStatusSetzen({ ...a, ...recht }),
       // `fahrzeugAnfrageStellen` et `panneMelden` restent SANS droit : ce sont
       // les deux gestes du Mitarbeiter, et il n'a aucun droit d'écriture ici.
     };

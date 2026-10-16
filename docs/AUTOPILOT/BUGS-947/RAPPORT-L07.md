@@ -15,22 +15,22 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 | REJETES AVEC PREUVE | **1** (S134-7 — la preuve est dans la table, et une clause la porte) |
 | NON FAIT | **0** |
 | **Reste** | **0** |
-| En plus du fichier de lot | 3 defauts de la partie C reroutes par la coordination (deja faits), 1 releve du lot L06 (`periodenKey`), 3 defauts trouves en chemin, 1 lecteur d octet trouve en chemin (S134-2 etendu), **34 rouges de la base sous un autre fuseau** |
+| En plus du fichier de lot | 3 defauts de la partie C reroutes par la coordination (deja faits), 1 releve du lot L06 (`periodenKey`), 3 defauts trouves en chemin, 1 lecteur d octet trouve en chemin (S134-2 etendu), **34 rouges de la base sous un autre fuseau**, **4 serrures posees mais non nourries** (voir « le relais du droit ») |
 
 ## Les preuves, en un bloc
 
 | Mesure | Resultat |
 |---|---|
-| `TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l07` | **177 clauses, 0 rouge** |
-| `TZ=UTC` (meme chemin) | **177 clauses, 0 rouge** |
-| `TZ=America/Los_Angeles` (meme chemin) | **177 clauses, 0 rouge** |
-| `TZ=Europe/Berlin` sur les trois dossiers `__tests__` du lot + mes clauses | **1890 clauses, 0 rouge** |
-| `TZ=UTC` (idem) | **1890 clauses, 0 rouge** |
-| `TZ=America/Los_Angeles` (idem) | **1890 clauses, 0 rouge** |
+| `TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l07` | **185 clauses, 0 rouge** |
+| `TZ=UTC` (meme chemin) | **185 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (meme chemin) | **185 clauses, 0 rouge** |
+| `TZ=Europe/Berlin` sur les trois dossiers `__tests__` du lot + mes clauses | **1896 clauses, 0 rouge** |
+| `TZ=UTC` (idem) | **1896 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (idem) | **1896 clauses, 0 rouge** |
 | `npx eslint` sur mes trois modules et mes clauses | **0 probleme** |
+| `npm run build` (construction de production) | **passe** — `vite build` + les deux scripts d apres-coup ; les trois avertissements `INEFFECTIVE_DYNAMIC_IMPORT` pre-existent et ne touchent aucun de mes fichiers |
 
-Le dossier de clauses compte **treize fichiers**, un par paquet, **177
-clauses en tout**. Chacun a ete verifie ROUGE sur le code d avant (`git stash
+Le dossier de clauses compte **quatorze fichiers**, **185 clauses en tout**. Chacun a ete verifie ROUGE sur le code d avant (`git stash
 -- src/modules`, puis rejeu ; le nombre entre parentheses est le nombre de
 clauses rouges avant le correctif) :
 
@@ -49,6 +49,7 @@ clauses rouges avant le correctif) :
 | `S146-S150-ecrans-kraftstoff.test.js` | 15 | 13 |
 | `S151-S153-kraftstoff-low.test.js` | 19 | 13 |
 | `S145-S150-ecrans-kraftstoff-low.test.js` | 32 | 26 |
+| `L07-RELAIS-du-droit.test.js` | 6 | 4 (elle nomme les quatre portes) |
 
 **Je n ai pas joue la suite complete** (consigne 7), ni `npm run lint` en
 entier : la base porte 23 problemes de lint qui ne sont pas de moi (releve de
@@ -67,6 +68,8 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | `8e413ac83` | kraftstoff : le depot ecrit dans les champs que ses pieces portent |
 | `24043c70c` | kraftstoff : les ecrans cessent de mentir, le mois cesse de dependre du poste |
 | `0f6f5dafb` | les 34 rouges de la base sous un autre fuseau |
+| `ea70ccdd6` | le rapport |
+| *(ce paquet)* | le relais du droit : quatre serrures posees mais non nourries |
 
 ## Un defaut par ligne
 
@@ -88,13 +91,13 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | MEDIUM | S137-3 | CORRIGE | `1c5d23f60` | les clefs n entrent au cache qu APRES que `sendeAlle` a tenu. |
 | MEDIUM | S137-6 | CORRIGE | `1c5d23f60` | `monatsTage` + `einsatzTageImMonat` : un jour d affectation n est plus un mois entier, et le mois a sa vraie longueur. |
 | MEDIUM | S137-8 | CORRIGE | `1c5d23f60` | `zuordnungPeriodeFehler` refuse une remise ouverte qui commencerait AVANT une periode ouverte existante ; un `grund` la leve, comme le veut la regle §IV. |
-| MEDIUM | S138-2 | CORRIGE | `1c5d23f60` | `panneStatusSetzen` demande le droit en parametre, comme ses trois voisines. |
+| MEDIUM | S138-2 | CORRIGE | `1c5d23f60` + **`RELAIS`** | `panneStatusSetzen` demande le droit en parametre, comme ses trois voisines. **Rectifie au dernier paquet :** la serrure etait posee mais l ecran ne la nourrissait pas (elle manquait a la liste d injection du droit) — elle ne fermait donc rien en production. Voir « le relais du droit » plus bas. |
 | MEDIUM | S138-3 | CORRIGE | `1c5d23f60` | `leer()` : une estimation vide ne part plus a la Leitung comme un zero. |
 | MEDIUM | S138-6 | CORRIGE | `1c5d23f60` | `monatsWache` lit aussi la date ANCIENNE : un Ereignis ou une ligne de cout d un mois arrete ne se corrige ni ne sort plus. |
 | MEDIUM | S146-1 | CORRIGE | `34ab96261` | `umwegStatusOhne` redecale les verdicts d adresse quand un detour est retire : un « unbekannt » ne se pose plus sur une autre adresse. |
 | MEDIUM | S146-5 | CORRIGE | `34ab96261` | une demande multi-Baustelle sans aucune case cochee est refusee avec son mot. |
 | MEDIUM | S146-6 | CORRIGE | `34ab96261` | `pruefungVon` rend null si les listes ne sont pas des listes : plus de jet sur une forme inattendue. |
-| MEDIUM | S147-1 | CORRIGE | `34ab96261` | `belegPruefen` demande le droit (ecran ET depot) et refuse un montant qui n est pas un nombre. |
+| MEDIUM | S147-1 | CORRIGE | `34ab96261` + **`RELAIS`** | `belegPruefen` demande le droit (ecran ET depot) et refuse un montant qui n est pas un nombre. Le composant passait bien son droit ; le relais du hook, non — il passe par `entscheidung` depuis le dernier paquet, pour que la porte ne dependent plus de la memoire d un seul site d appel. |
 | MEDIUM | S148-3 | CORRIGE | `34ab96261` | un compteur de course : seule la derniere lecture OCR lancee a le droit d ecrire (formulaire « nachreichen »). |
 | MEDIUM | S148-7 | CORRIGE | `34ab96261` | meme compteur de course sur le formulaire « einreichen » : une lecture perimee ne part plus avec le Beleg. |
 | MEDIUM | S149-2 | CORRIGE | `34ab96261` | ajustement d etat au rendu : changer de semaine change l ancre du recap (pas un `useEffect` — la maison l interdit ici). |
@@ -102,7 +105,7 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | MEDIUM | S151-1 | CORRIGE | `34ab96261` | un plein SANS compteur ne jette plus son argent : son montant rejoint l intervalle qui le ferme, et ce qui ne se compte pas est dit « verworfen ». |
 | MEDIUM | S151-4 | CORRIGE | `34ab96261` | une DATE n est plus lue comme un montant par l OCR. |
 | MEDIUM | S151-5 | CORRIGE | `34ab96261` | « 1.234,56 » n est plus lu « 234,56 » : la borne de 500 EUR du Q27 reprend son sens. |
-| MEDIUM | S152-5 | CORRIGE | `34ab96261` | `rueckzahlungAnfordern` et `rueckzahlungErledigen` demandent le droit, comme `annehmen`. |
+| MEDIUM | S152-5 | CORRIGE | `34ab96261` + **`RELAIS`** | `rueckzahlungAnfordern` et `rueckzahlungErledigen` demandent le droit, comme `annehmen`. **Rectifie au dernier paquet :** les deux etaient servies par `aktion`, qui ne passe ni role ni surcharge — la serrure ne fermait rien depuis l ecran. Voir « le relais du droit » plus bas. |
 | MEDIUM | S152-8 | CORRIGE | `34ab96261` | `...anfrage` passe AVANT `id`/`status`/`createdAt` : une demande ne nait plus acceptee, ni dans le mois de son choix. |
 | MEDIUM | S153-2 | CORRIGE | `34ab96261` | la sortie de corbeille a une garde de mois, un objet (plus de `{ok:true}` sur un id inconnu) et un Verlauf qui lit les champs portes. |
 | MEDIUM | S153-3 | CORRIGE | `34ab96261` | une date ALLEMANDE ne fait plus taire la garde du retour (`monatAus` au lieu de `slice(0,7)`). |
@@ -395,11 +398,48 @@ locaux a leur fichier. Et je suis bien un appelant de `schichtLage` :
 c est l asynchrone de `data/schichtTor.js`, correctement attendu. Rien a
 reparer de ce cote.
 
-L autre piege (un argument qui tombe en silence dans une facade) s est
-presente une fois : `vorschussFehlend` prend desormais `schreibRechte`. Sa
-facade est `({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)`
-dans `hooks.js` — le champ voyage dans `a`, donc il arrive. Verifie avant de
-pousser : 746 bancs kraftstoff verts.
+## LE RELAIS DU DROIT — trois serrures que personne ne nourrissait
+
+Le second piege relaye par la coordination (« un objet de facade qui laissait
+tomber le quatrieme argument en silence ») ne s est pas presente une fois : il
+s est presente **trois fois, chez moi**, et je ne l avais pas vu au moment ou
+j ai ecrit les premieres versions de ces lignes de rapport. Je l ai trouve en
+remontant chaque porte du site d appel jusqu au depot, apres le message de la
+coordination. **Une serrure que personne ne nourrit ne ferme rien.**
+
+| Porte | Le releve | Ce qui etait vrai | Ce qui ne l etait pas |
+|---|---|---|---|
+| `fuhrpark` · `panneStatusSetzen` | S138-2 | le depot refuse bien ce qu il recoit, et la clause le prouve en l appelant en direct | l ecran du Fuhrpark injecte le droit **en un seul endroit**, dans une liste de dix portes — celle-ci n y figurait pas. Le depot lit `patch?.rolle`, l ecran ne le posait jamais, et `fuhrparkRechtFehler(null, …)` rend `null`. |
+| `kraftstoff` · `rueckzahlungAnfordern` | S152-5 | idem | servie par `aktion`, qui ne passe **ni role ni surcharge** — alors que `entscheidung`, ecrit vingt lignes plus haut dans le meme fichier, existe exactement pour cela. |
+| `kraftstoff` · `rueckzahlungErledigen` | S152-5 | idem | idem. |
+
+Et un quatrieme cas, moins grave mais de la meme famille : `belegPruefen`
+(S147-1) recevait son droit **parce que le composant pensait a le passer**.
+C est fragile : le prochain site d appel l oubliera. Elle passe maintenant par
+`entscheidung`, comme ses voisines ; `...args` restant pose en dernier dans le
+relais, le droit explicite du composant garde la main.
+
+`vorschussFehlend` (S147-5), lui, est le seul `aktion` legitime : son relais
+DESTRUCTURE `rolle` des arguments pour le passer en troisieme position a
+l ancienne signature du depot
+(`({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)`).
+Le droit arrive bien, et `schreibRechte` voyage dans `a`.
+
+**Les clauses d origine n avaient pas menti** — elles mesuraient le depot, et
+le depot est juste. Ce qu elles ne mesuraient pas, c est le CHEMIN. Les
+paquets d avant restent valables ; il manquait le relais.
+
+**La nouvelle clause ne vise pas mes trois portes : elle les balaye toutes.**
+`src/__tests__/bugs947/l07/L07-RELAIS-du-droit.test.js` liste, dans le depot,
+TOUTE porte qui appelle `entscheidungsRechtFehler`, `revisionRechtFehler` ou
+`fuhrparkRechtFehler` (il y en a 11 cote kraftstoff, 15 cote fuhrpark), et
+exige que chacune recoive le droit de son relais — avec deux exceptions
+nommees et motivees sur place : `fahrzeugAnfrageStellen` et `panneMelden`, les
+deux gestes du Mitarbeiter, qui n a aucun droit d ecriture dans ce module. La
+prochaine porte a qui l on ajoutera un controle tombera donc dans cette
+clause, et pas en production. Verifiee rouge avant le correctif : elle nomme
+exactement `belegPruefen, rueckzahlungAnfordern, rueckzahlungErledigen` et
+`panneStatusSetzen`.
 
 ## Un mot sur une porte que je n ai PAS ouverte
 
