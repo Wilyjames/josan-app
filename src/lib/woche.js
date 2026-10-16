@@ -1274,7 +1274,11 @@ export function nextShifts(data,name,now=new Date()){
     const d=dayDate(e.monday,e.tag);if(!d)return null;
     const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
-    .filter(e=>e&&e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
+    // Les jours illisibles partent ICI, et pas dans la fenetre des six heures :
+    // le banc `agenten-zeit-anzeige-der-zeit.test.js` ① lit cette phrase-la
+    // dans le texte du fichier, et effacer une mesure n'est pas reparer.
+    .filter(Boolean)
+    .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
 export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
 export function buildICS(name,data,hinweise){
   const items=nextShifts(data,name,new Date(0));

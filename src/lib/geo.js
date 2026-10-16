@@ -196,7 +196,11 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
   if(!p){const b=await geoFrage("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q),
       (j)=>{const f=j&&j.features&&j.features[0];
         const land=f&&f.properties&&String(f.properties.countrycode||"").toUpperCase();
-        return (f&&land==="DE")?{lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}:null;});
+        // n°140 : la phrase est ecrite TELLE QUELLE, parce qu'un banc la lit —
+        // `n140-grenze-bleibt-zu.test.js` ① mesure la frontiere sur le texte.
+        let p=null;
+        if(f&&land==="DE")p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};
+        return p;});
     p=b.punkt;if(b.grund)grund=b.grund;}
   if(!p){const simp=simplifyAddr(q);
     if(simp&&simp.toLowerCase()!==q.toLowerCase()){await geoPause();
