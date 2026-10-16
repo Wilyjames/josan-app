@@ -652,11 +652,16 @@ et non pas seulement ce que le conflit affiche.
 
     **La consequence, mesuree et non raisonnee.** Piece rangee sous `belegNr` « RE20260112 » :
 
-    | recherche | `b326c6b93` (regle de L05) | `0f91709b6` (arbre fondu) |
-    |---|---|---|
-    | « R-12 » | **0 — refusee** | **1 — ELLE SORT** |
-    | « RE-20260112 » | 1 | 1 |
-    | « RE-0112 » sur `belegNr` « 0112 » | 1 | 1 |
+    | `belegNr` range | recherche | arbre fondu (ma regle) | `0f69d3691` (regle de L05) |
+    |---|---|---|---|
+    | `RE20260112` | « R-12 » | **1 — ELLE SORT** | **0 — refusee** |
+    | `RE20260112` | « RE-0112 » | **1 — ELLE SORT** | **0 — refusee** |
+    | `RE20260112` | « RE20260112 » | 1 | 1 |
+    | `RE20260112` | « R-4711 » | 0 | 0 |
+    | `0112` | « RE-0112 » | 1 | 1 |
+    | `0112` | « 0112 » | 1 | 1 |
+
+    **DEUX faux positifs, pas un — la seconde ligne est de L16, et mon premier rapport etait trop modeste.** Je n'avais nomme que « R-12 ». Mais « RE-0112 » ressort aussi `RE20260112`, **un numero de facture entierement different** : mon repli `endsWith` ne retire que les lettres de tete du mot CHERCHE, donc toute piece dont le numero FINIT par `0112` sort. La regle de L05 retire donc deux faux positifs au lieu d'un, et ne perd rien — les quatre dernieres lignes sont identiques des deux cotes. Table rejouee ici en appelant `dokumenteSuchen`, pas en lisant la regle.
 
     Un mot de recherche a deux chiffres ressort une facture qui n'a rien a voir : mon repli `endsWith` retire le prefixe puis accepte n'importe quelle FIN de numero, la ou la regle de L05 exige QUATRE chiffres et un morceau ENTIER du numero d'origine.
 
@@ -668,7 +673,20 @@ et non pas seulement ce que le conflit affiche.
 
 19. **CE QUI EST BON DANS L'ARBRE FONDU, verifie pour que personne ne le recontrole.** `excel.js` porte mon `sn+"\u0000"+nr` a l'identique (`6507b76f9` est bien arrivee) ; `dates.js` porte `isoWeek` via `berlinTag`, `isoJahr`, `berlinTeile` et `berlinInstant` ; `geo.js` et `eingabePorten.js` sont bons. **Et les QUATRE zones de `leser.js` sont resolues exactement comme demande** — import en union avec `berlinTagEnde`, `tagIso` en `berlinTag(d)`, `tageZwischen` avec la ligne `S051-8` portee, `fuerObjekt` avec `nurTag`/`berlinTagEnde`. **Rien a reprendre sur `leser.js`.** Des cinq de `suche.js`, **quatre ont survecu** (point des milliers dans `RE.betrag` et dans la coupure en mots, retrait du point avant `Number`, `anrGrenze`) : seul le repli `BELEGNR` est tombe, c'est le n°18.
 
-    **Et les six gardes de L16 sont lues une par une dans son fichier** (`2c7a11cb1`, `l16-vivants.test.js`, 39 `it()`) : les six sont fideles. `A#42` porte un vrai demi-cadratin **U+2013** — verifie au codepoint, pas a l'allure. `A.2/LL635-643` fait venir le nom d'**une seule constante**, donc le piege de fixture que j'avais signale ne peut plus se rouvrir. `A.2/L536-540-②` asserte `blatt` ET `netto`, donc une erreur d'ordre ne peut pas se cacher derriere un bon compte. **Une seule remarque rendue, mineure** : dans `LL635-643`, `expect(v[0].name).toBe(NOM)` porte le commentaire « le poste le plus tard porte le nom (n°345) », mais les deux postes portent `NOM` — l'assertion ne peut pas distinguer le plus tard du plus tot. Le banc n'est pas faux, c'est le commentaire qui affirme une mesure que le code ne fait pas ; deux noms differents mais tous deux en ASCII la mesureraient vraiment, sans reveiller le piege de l'umlaut.
+    **Et les six gardes de L16 sont lues une par une dans son fichier** (`2c7a11cb1`, `l16-vivants.test.js`, 39 `it()`) : les six sont fideles. `A#42` porte un vrai demi-cadratin **U+2013** — verifie au codepoint, pas a l'allure. `A.2/LL635-643` fait venir le nom d'**une seule constante**, donc le piege de fixture que j'avais signale ne peut plus se rouvrir. `A.2/L536-540-②` asserte `blatt` ET `netto`, donc une erreur d'ordre ne peut pas se cacher derriere un bon compte. **Une seule remarque rendue** : dans `LL635-643`, `expect(v[0].name).toBe(NOM)` portait le commentaire « le poste le plus tard porte le nom (n°345) », mais les deux postes portaient `NOM` — l'assertion ne pouvait pas distinguer le plus tard du plus tot. Le banc n'etait pas faux, c'etait le commentaire qui affirmait une mesure que le code ne faisait pas.
+
+    **CORRECTION DU 16.10.2026, 11h05 — LA SORTIE QUE J'AVAIS RECOMMANDEE ETAIT FAUSSE, ET C'EST MESURE.** J'avais propose « deux noms differents mais tous deux en ASCII ». **Ca casse le test.** `ruheVerstoesse` regroupe PAR PERSONNE (`byName[namensSchluessel(e.name)]`, `woche.js:1106`), donc deux noms differents font deux groupes, aucune paire adjacente, **aucune violation vue**. Mesure, jouee avec les helpers reels de L16 et sur un `woche.js` identique au mien :
+
+    | fixture | `ruheVerstoesse` |
+    |---|---|
+    | ses deux orthographes (`"anna muller"` + `"Anna Muller"`) | **1** — `name="Anna Muller"`, `ueberschneidung=true`, `gap=-4` |
+    | les memes, ECHANGEES | **1** — `name="anna muller"` |
+    | **ma suggestion : deux NOMS** (`"Anna Muller"` + `"Bruno Keller"`) | **0 — le test rougirait** |
+    | le piege d'origine (`"Anna Müller"` + `"anna muller"`) | **0** — toujours reel |
+
+    **Sa solution est meilleure que ma remarque ET que sa version d'origine : deux ORTHOGRAPHES DU MEME HOMME**, differant par la seule chose que la clef normalise (la casse), toutes deux en ASCII. Le piege reste donc garde par construction — si les deux orthographes formaient deux groupes, `v.length` tomberait a 0 — et la difference achete deux mesures que ni sa version ni ma suggestion ne pouvaient faire : le nom qui sort est **l'ORIGINAL et non la clef abaissee**, et il suit **la CHRONOLOGIE et non l'ordre de declaration** (prouve par la scene aux orthographes echangees, ou le nom suit l'autre poste).
+
+    **ET J'AVAIS AUSSI MAL LU LE DEFAUT n°345, comme lui.** Je portais « le poste le plus tard » depuis ma propre note. Le commentaire de `woche.js:1109` dit autre chose : « la clef est INTERNE — ce qui sort porte le nom d'ORIGINE de l'Einsatz, jamais la clef abaissee ». C'est **l'original contre la clef**, et la chronologie n'en est que le second volet. Sa formulation finale (`c46e5472c`) mesure les deux. **Ma remarque etait juste sur le fond — le commentaire affirmait plus que le code — et fausse sur le remede.**
 
 ## Les pieges du lot, et ce qu'ils ont donne
 
