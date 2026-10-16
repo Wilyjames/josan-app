@@ -1315,6 +1315,46 @@ Test Files  1 failed | 65 passed | 1 skipped (67)
      Tests  2 failed | 997 passed | 1 skipped (1000)
 ```
 
+### Le filtre que L04 ajoute a ce terme, et ce qu'il coute chez moi : UN fichier
+
+L04 a mesure le meme terme chez lui et lui a ajoute un filtre que ma description ne
+portait pas : **il faut filtrer les arpenteurs sur CE QU'ILS BALAYENT.** Un banc
+qui n'importe qu'un arpenteur balayant `scripts/` n'a jamais vu mon fichier. Chez
+lui, sans ce filtre, 81 bancs neufs au lieu de 51 — **30 faux positifs**.
+
+Mesure chez moi, parce qu'une correction venue d'ailleurs se joue avant de
+s'accepter :
+
+```
+arpenteurs en tout                                         85
+  pouvant atteindre src/ (ou la racine, ou sans indice)     80
+  balayant SEULEMENT docs/ ou scripts/                       5
+
+mes 67
+  n'important QUE des arpenteurs incapables de voir src/     1
+  gardant au moins un arpenteur qui peut voir src/          66
+```
+
+**Un seul faux positif** : `src/__tests__/v10.be-passwort-ausnahme.test.js`, qui
+n'importe que `scripts/v10/oeil/vt2609-passwort-ausnahme.mjs`, lequel ne balaye que
+`scripts/`. Ma population aurait du etre **66**, pas 67. Le resultat ne bouge pas —
+jouer un banc de trop coute du temps, pas une conclusion — et le rouge trouve n'est
+pas touche.
+
+**Et voici ce que la comparaison de nos deux chiffres apprend aux autres lots, qui
+vaut mieux que le filtre tout seul : le rendement du filtre depend de la PROFONDEUR
+de la cible du lot.** Ma cible est `src/legacy/App.jsx`, sous `src`, que la plupart
+des arpenteurs balayent en entier : le filtre m'ote 1 sur 67. Sa cible est
+`src/lib`, un sous-arbre plus etroit : il lui ote 30 sur 81. **Un lot dont les
+fichiers sont dans une racine largement balayee n'a presque rien a gagner a ce
+filtre ; un lot dont la cible est un sous-arbre etroit a tout a y gagner.** C'est
+la question a se poser avant de le poser.
+
+**Et la limite de ma propre mesure, dite** : mon classement garde par prudence les
+arpenteurs **sans aucun litteral de chemin** et ceux qui balayent la racine. Mes
+**5** sont donc un **plancher** : une lecture plus serree de chaque module pourrait
+en trouver davantage. Je donne le chiffre avec son critere, pas a la place.
+
 ### Le rouge, et il est a moi
 
 `src/__tests__/lauf4/liens.test.js`, cas ⑦ et ⑪, **meme cause unique** :
