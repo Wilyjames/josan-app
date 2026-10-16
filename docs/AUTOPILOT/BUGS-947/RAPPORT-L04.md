@@ -728,6 +728,26 @@ et non pas seulement ce que le conflit affiche.
 
     **③ LA CONVENTION QUI MANQUAIT, et qui vaut mieux que nos trois aveux.** Nous sommes trois — moi, L16, la coordination — a revendiquer la meme faute sur le « a picorer » : signe qu'il manquait une convention et non une vigilance. Celle de L16, dans sa forme finale : **nommer ce qu'on compte, ET nommer a quelle granularite un correctif s'applique.** « Prends ma version » est ambigu exactement comme un nombre sans son critere — **il manque l'unite** — et sur `suche.js` le FICHIER, le HUNK et la COMMIT donnent trois resultats differents.
 
+21. **TROUVE EN FIN DE TRAIN, HORS DE MON PERIMETRE, ET LIVE SUR L'ARBRE FINAL : LA DESCRIPTION DU `statistiker` TOMBE EN ALLEMAND DANS LES CINQ LANGUES.** Point de depart : L16 m'a passe un FAIT sans la deduction — « `bugs947/coordination` porte encore ton repli large, je ne conclus rien sur son role, je n'ai pas son arbre ». J'ai fait la deduction, et elle mene ailleurs que son repli.
+
+    **`bugs947/coordination` n'est pas simplement en retard : elle est DIVERGENTE.** `integration +357 · coordination +1`, et elle n'est pas ancetre. Son commit unique est **`7f3df4d23`** (16.10, 08h26, donc AVANT le gel) : « La description du statistiker, sans le cockpit qu'il ne porte pas, dans les cinq langues », +5 lignes dans `src/i18n.auto.js`.
+
+    **Et ce ne sont PAS des doublons — ce sont DEUX CLEFS.** Ma premiere lecture comptait 5 contre 10 occurrences et concluait a une clef dupliquee ; c'etait faux. L'ancienne clef finit par `« · Gewinn-Cockpit »`, la nouvelle non. Le commit traduit la clef COURTE, celle d'un `statistiker` qui ne porte plus le cockpit.
+
+    **La mesure qui decide, sur les refs poussees :**
+
+    | | `integration` (`0531d6c8f`) | `coordination` (`7f3df4d23`) |
+    |---|---|---|
+    | `roles.js:83` emet | la chaine **COURTE** (sans `Gewinn-Cockpit`) | la chaine **LONGUE** |
+    | clef COURTE dans `i18n.auto.js` | **0 occurrence** | presente (5 langues) |
+    | clef LONGUE dans `i18n.auto.js` | presente (5 langues) | presente |
+
+    **Les deux branches ont fait chacune UNE MOITIE, et la fusion a pris le code sans la traduction.** Quelqu'un a retire `Gewinn-Cockpit` de `roles.js` — ce changement EST dans l'integration ; quelqu'un a traduit la chaine courte — ce changement n'est QUE sur `coordination`. Donc sur l'arbre final, la description du role `statistiker` **n'a aucune traduction** et retombe en allemand pour un lecteur francais, anglais, turc, polonais ou roumain.
+
+    **C'est exactement la classe que L16 avait nommee** — « une branche dont le dernier commit arrive apres la coupe se perd sans bruit » — et c'est sa deuxieme occurrence mesuree de la journee apres ma propre garde `S056-7`. Le remede est de fondre `7f3df4d23`, ou de retraduire la chaine courte ; **la premiere voie est plus sure, la traduction existe deja en cinq langues et elle est faite.**
+
+    **CE QUE JE N'AI PAS MESURE, ET JE LE DIS PLUTOT QUE DE LE SUPPOSER** : je n'ai PAS etabli qu'aucun banc ne garde la completude des cinq langues. Beaucoup de fichiers citent `i18n.auto`, et trancher demanderait une passe que ce n'est pas a moi de faire. **Je ne repete donc pas l'erreur de mon n°18** : je ne dis pas « aucun banc ne le voit », je dis que je ne l'ai pas verifie. **Hors de mon perimetre — `i18n.auto.js` et `lib/roles.js` ne sont pas a moi, je n'y touche pas.** Route a la coordination avec la mesure.
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
