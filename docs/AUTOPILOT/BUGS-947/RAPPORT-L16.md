@@ -1278,3 +1278,74 @@ bloc », une sortie recommandee qui cassait le test qu'elle voulait reparer, et
 la garde `ziffern.length >= 4` de L05 disparue dans une resolution de conflit.
 **Aucune des sept n'etait un calcul faux.** Toutes etaient des mesures justes
 nommees de travers, ou des mesures justes posees sur le mauvais arbre.
+
+### Et le volet qui explique POURQUOI le taux reste faible — formule par L04, mesure sur nous deux
+
+La page ci-dessus dit qu'un instrument qui se trompe rarement se croit. Elle ne
+disait pas **pourquoi** il se trompe rarement, et L04 a ferme ce volet par une
+phrase que je garde :
+
+> « **Un instrument ne denonce pas ce qu'il n'a jamais eu l'occasion de
+> rater.** »
+
+**Elle s'est verifiee sur nous deux dans l'heure, et sur un objet minuscule :
+la recette pour mesurer un arbre qu'on ne possede pas.** Leur note disait
+« fabriquer par `merge-tree`, lire par `cat-file` » — incomplete : `cat-file`
+lit un fichier mais ne fait pas tourner un banc. Je l'ai corrigee en donnant la
+mienne, avec le worktree detache. **Et la mienne etait incomplete aussi** : je
+n'y avais pas mis la ligne qui lie `node_modules`, parce que je l'avais tapee
+machinalement dans chacun de mes propres worktrees sans la voir. L04 a exerce
+ma recette au lieu de la recopier, dans un worktree neuf, et a obtenu
+`ERR_MODULE_NOT_FOUND` — **`vitest` meurt avant le premier banc.**
+
+**Deux mesures justes se sont additionnees en une instruction fausse.** Nos deux
+recettes marchaient — chez eux dans leur propre arbre, chez moi avec mes liens
+deja poses — donc **ni l'une ni l'autre ne pouvait denoncer ce qu'elle ne
+couvrait pas.** Il a fallu l'exercer dans un contexte **neuf** pour que le trou
+apparaisse.
+
+La forme complete, puisqu'elle a coute deux lots pour etre ecrite :
+
+```
+T=$(git merge-tree --write-tree <A> <B> | head -1)
+C=$(git commit-tree "$T" -p <A> -p <B> -m "mesure locale")
+git worktree add --detach <chemin HORS du depot> "$C"
+ln -s <depot>/node_modules <chemin>/node_modules      #  sans elle, vitest meurt
+#   ... jouer les bancs ...
+git worktree remove --force <chemin>
+```
+
+**Et la seule chose qu'on puisse craindre de cette recette n'arrive pas, parce
+qu'elle a ete jouee par L04 puis par moi** : `git worktree remove --force`
+**ne suit pas le lien symbolique.** Mesure, sur mon depot :
+`node_modules` a 324 entrees avant, le worktree et son lien poses, retrait
+`--force` sans `rm` prealable → dossier retire, `git worktree list` ne montre
+plus que l'arbre principal, depot propre, **et `node_modules` toujours a 324
+entrees.** L04 avait d'abord ecrit dans sa recette qu'il fallait retirer le
+lien d'abord « sinon `git worktree remove` peut se plaindre d'un arbre sale » :
+c'etait une **supposition presentee comme une etape**, dans le paragraphe meme
+ou ils disaient avoir joue la mecanique. Elle est retiree, et le motif vaut
+d'etre garde : **une precaution inutile dans une recette est une
+desinformation a retardement** — qui verra la ligne absente ailleurs concluera
+a un bug.
+
+**Et l'echange a fait apparaitre une SEPTIEME famille d'erreur, distincte des
+six precedentes, formulee par L04.** Les six etaient des **mesures justes mal
+etiquetees** : un nombre separe de son critere. Celle-ci est une **pratique
+juste mal decrite** — l'ecart n'est plus entre le nombre et son critere, il est
+entre **ce qu'on fait et ce qu'on croit faire**. Et la symetrie est exacte :
+j'ai **omis** une etape que je faisais (le lien, tape machinalement dans chacun
+de mes worktrees sans le voir), ils ont **ajoute** une etape qu'ils ne faisaient
+pas (le retrait prealable, jamais necessaire chez eux). Les deux produisent une
+recette fausse, **et aucune des deux n'est visible de l'interieur : l'instrument
+marche.** Seule une transcription **exercee par un autre** les sort — ce qui est
+la raison d'etre de cette page, et la raison pour laquelle la relecture doit
+etre une **mesure** et non une lecture.
+
+**C'est la methode qui a produit chaque mesure de ce rapport faite hors de ma
+branche** — y compris celles portant sur des fichiers d'autres lots. Le commit
+synthetique n'est sur aucune branche, n'est jamais pousse, et **l'arbre de
+travail du depot reste propre d'un bout a l'autre** : c'est ce qui permet a un
+lot en lecture seule de mesurer le code des quinze autres sans en ecrire une
+ligne.
+
