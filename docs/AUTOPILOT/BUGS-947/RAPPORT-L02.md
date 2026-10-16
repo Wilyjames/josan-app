@@ -2,7 +2,9 @@
 
 **Branche :** `bugs947/l02-coque` · **Base :** `origin/bugs947/base` = `e551f9635`,
 enfant direct de `76b259d1c` (le commit de l'audit). Les numeros de ligne du
-rapport de lot sont donc justes sur cette base, et ils l'ont tous ete.
+rapport de lot sont donc justes sur cette base, et **les 17 l'ont tous ete**.
+La seule mis-citation rencontree vient d'ailleurs : `S032-1`, route plus tard
+par la coordination depuis un autre classeur (voir sa section).
 
 **Perimetre tenu :** `src/AuthGate.jsx`, `src/i18n.js`, `src/components/**`,
 `src/modules/schale/**`, et mes fichiers neufs dans `src/__tests__/bugs947/l02/`.
@@ -227,6 +229,25 @@ fonction a ete trouvee par son NOM et par le texte decrit, comme les consignes
 le prescrivent — aucune modification au hasard. (Le chemin cite,
 `src/lib/../components/leserGeometrie.js`, portait en plus un `..` au milieu,
 ce qui est ce qui a fait tomber ce defaut hors des seize lots.)
+
+**ET CELA NE GENERALISE PAS — c'est mesure, et ce n'est pas moi qui l'ai
+mesure.** Averti par ce decalage, j'ai suggere a la coordination de verifier
+les autres entrees. Elle a teste toute la campagne, obtenu d'abord **23 ecarts
+dont trois enormes**, puis verifie ces trois a la main AVANT de me les
+transmettre : les trois etaient des citations **exactes** (`geld.js:217` porte
+bien la tolerance de 86399000 ms ; `backup.js:1302` le journal vide avant sa
+garde ; `verwaltung/repository.js:2790` le geste decrit). C'etait son
+instrument qui attrapait un mot de la PROSE du rapport au lieu de la fonction
+du site.
+
+`S032-1` reste donc la **seule** mis-citation confirmee des 1007 defauts, et
+elle est probablement liee a sa source : c'est aussi la seule entree dont le
+chemin porte un `..` au milieu — les deux defauts de forme arrivent ensemble.
+**Les numeros de ligne sont fiables ailleurs.** Ce qui nous a protege n'est pas
+la mefiance envers les numeros, c'est la consigne : localiser par le TEXTE,
+verifier, et ne jamais modifier au hasard. Elle reste la bonne, et ce
+paragraphe existe pour que personne ne rouvre la question sur la foi d'un
+chiffre qui etait faux.
 
 ---
 
