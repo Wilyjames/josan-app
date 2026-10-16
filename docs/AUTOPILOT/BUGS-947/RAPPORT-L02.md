@@ -21,8 +21,9 @@ Aucun autre fichier touche. `src/legacy/App.jsx` ouvert en LECTURE seule.
 |---|---|
 | Defauts du lot | **17** (C-SUR 2, MEDIUM 5, LOW 10) |
 | Defauts **routes par L16** (survivants de l'ancienne `main`) | **3** (#37, #46, X9) |
-| **Total tenu** | **20** |
-| **CORRIGE** | **20** |
+| Defaut **route tardivement par la coordination** | **1** (S032-1) |
+| **Total tenu** | **21** |
+| **CORRIGE** | **21** |
 | REJETE | 0 |
 | NON FAIT | 0 |
 
@@ -36,13 +37,15 @@ changements. Chaque ligne porte son renvoi.
 
 | | |
 |---|---|
-| Bancs neufs | 12 fichiers, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **189 / 189** |
+| Bancs neufs | 13 fichiers, `src/__tests__/bugs947/l02/` |
+| Mesures vertes sur ma branche | **202 / 202** |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
 | Suite ciblee (42 fichiers qui nomment mes fichiers) | **696 / 702** sur ma branche, contre **701 / 702** sur la base — l'ecart est exactement les cinq mesures nommees ci-dessous |
 | Bancs de L16 (`l16-vivants.test.js`) joues contre ma branche | **15 / 15 verts** — voir §6 : aucun ne rougit, et c'est un fait sur `A#46` |
+| Le 13e (S032-1), joue sur la base | **3 echecs sur 13** |
+| Bancs existants du lecteur (`wortlaut-475`, `-507`, `-510`, `-513`) | **92 / 92 verts** apres S032-1 |
 
 Commande utilisee, fuseau compris (le conteneur tourne en UTC, le depot
 suppose Europe/Berlin) :
@@ -204,6 +207,29 @@ reste a mesurer au navigateur, et je ne pretends pas l'avoir fait.
 
 ---
 
+## Le defaut route tardivement par la coordination
+
+| Id | Etat | Commit ou motif | Banc ajoute |
+|---|---|---|---|
+| **S032-1** (`components/leserGeometrie.js`) | CORRIGE | `leserGrenzen` posait `max: Math.max(LESER_MAX_SKALA, breite)`. Trois echelles d'ouverture existent — `SEITE`, `BREITE` et `HOEHE` — et la ligne n'en accordait son egard qu'a deux. Or `HOEHE` n'est pas un zoom exotique : c'est celui que `AUTO` **choisit** pour une feuille COUCHEE sur un appareil DEBOUT (`leserModus`), le cas du Leistungsnachweis tenu au telephone, qui est la raison d'etre du lecteur (Wortlaut 475). Quand `h / H` depassait le plafond, le lecteur s'ouvrait donc au-dessus de `max` ; des que le doigt se posait, le mode passait a `FREI` et `leserBegrenzen` rabattait la feuille. **On pince pour agrandir, et la feuille RETRECIT.** Mesure avant correction, 200 x 100 points a 375 x 812 px : ouverture 8,12, plafond 6, **saut de 2,12** au premier doigt pose. | `S032-1.test.js` (13) |
+
+**CE N'EST PAS UNE DIGUE QUI MONTE**, et le banc le mesure en trois endroits :
+`LESER_MAX_SKALA` vaut toujours **6** ; une vraie page (A4 couche au telephone,
+page debout a toute fenetre) garde un plafond de **6** a l'identique ; et on ne
+pince toujours pas plus loin que le plafond sur une feuille ordinaire. La ligne
+d'origine accordait DEJA cet egard a `BREITE` — l'oubli portait sur `HOEHE`
+seule, et le plafond redevient simplement coherent avec les echelles que le
+lecteur emploie lui-meme pour ouvrir.
+
+**Le numero de ligne du rapport ne tombait pas dessus.** Il cite `L64-68`, ou
+vit `leserKlemmen` ; `leserGrenzen` est a **L52-56** sur cette base. La
+fonction a ete trouvee par son NOM et par le texte decrit, comme les consignes
+le prescrivent — aucune modification au hasard. (Le chemin cite,
+`src/lib/../components/leserGeometrie.js`, portait en plus un `..` au milieu,
+ce qui est ce qui a fait tomber ce defaut hors des seize lots.)
+
+---
+
 ## Fichiers touches
 
 | Fichier | Defauts |
@@ -213,7 +239,7 @@ reste a mesurer au navigateur, et je ne pretends pas l'avoir fait.
 | `src/components/FrageHost.jsx` | JOSAN-V2-F22, S007-3, S008-4 |
 | `src/components/frageHostWarteschlange.js` | **neuf** — la regle de F22 |
 | `src/components/DokumentLeser.jsx` | JOSAN-V2-F23, S008-2 |
-| `src/components/leserGeometrie.js` | JOSAN-V2-F23 (`leserSeiteSicher`) |
+| `src/components/leserGeometrie.js` | JOSAN-V2-F23 (`leserSeiteSicher`), **S032-1** (`leserGrenzen`) |
 | `src/components/SitzungsWache.jsx` | S010-1 |
 | `src/components/sitzungsPraesenz.js` | **neuf** — la regle de S010-1 |
 | `src/components/DatumFeld.jsx` | S007-5, S007-6 |
