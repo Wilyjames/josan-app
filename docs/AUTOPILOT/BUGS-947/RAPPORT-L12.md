@@ -4,10 +4,18 @@ Branche : `bugs947/l12-lohn-verwaltung`, basee sur `origin/bugs947/base`
 (= `76b259d1c` + les documents de la campagne, donc **les numeros de ligne de
 l'audit sont justes sur cette base**).
 
-Perimetre tenu, sans aucune exception : `src/modules/lohn/**`,
-`src/modules/verwaltung/**`, `src/modules/antraege/**`, et les bancs neufs dans
-`src/__tests__/bugs947/l12/`. Aucun fichier hors de ces trois dossiers n'a ete
-modifie. Ni deploiement, ni `wrangler`, ni `npm run test:db`, ni script
+Perimetre : `src/modules/lohn/**`, `src/modules/verwaltung/**`,
+`src/modules/antraege/**`, et les bancs neufs dans `src/__tests__/bugs947/l12/`.
+
+**UNE SEULE EXCEPTION, ET ELLE EST DECLAREE** : `src/modules/verlauf/aktionen.js`
+(+16 lignes, un libelle d'action), que la coordination m'a route explicitement
+(k1676). J'ai verifie que `src/modules/verlauf/**` n'est dans le perimetre
+d'AUCUN des seize lots avant d'y toucher ; le detail est en §5.3bis. Aucun
+autre fichier hors de ces trois dossiers n'a ete modifie — en particulier ni
+`src/lib/lohn.js` (L03), ni `src/legacy/App.jsx` (L01), ni `src/i18n.auto.js`
+(coordination), ni aucun des sept bancs rouges routes en §5.1 et §5.2bis.
+
+Ni deploiement, ni `wrangler`, ni `npm run test:db`, ni script
 d'ecriture ou de remise a zero, ni plafond de banc monte, ni fusion dans
 `v2-socle`, ni `push --force`, ni pull request.
 
@@ -22,7 +30,7 @@ d'ecriture ou de remise a zero, ni plafond de banc monte, ni fusion dans
 | **Total du lot** | **68** |
 | Defauts ROUTES par la coordination, en plus | **2** (L16-9, JOSAN-V2-L15) |
 | Rouges de base dans mon perimetre | **5** (2 problemes de lint, 1 banc S19, 1 banc golden zone-dependant, 1 banc zone-aveugle) |
-| Bancs d'autres dossiers rougis par mes corrections, et traites | **3** (k1676 corrige ici, i18n.coverage et i18n.logik en attente du bloc §5.2bis) |
+| Bancs d'autres dossiers rougis par mes corrections | **12**, trouves par la suite complete : **5 repares** (dont 2 de pur ordre d'execution), **7 routes** (6 en §5.1, `i18n.logik` en §5.2bis) — plus k1676, corrige ici |
 | **CORRIGES** | **70 / 70** |
 | **REJETES** | 0 |
 | **NON FAIT** | 0 |
@@ -31,15 +39,60 @@ Rien ne reste. Chaque correction de calcul, de montant ou de jour de conge
 porte son banc, rouge sur `origin/bugs947/base` et vert apres.
 
 **Bancs neufs** : 26 fichiers dans `src/__tests__/bugs947/l12/`.
-**Verdict** : les trois suites de module (`lohn`, `verwaltung`, `antraege`) plus
-les bancs du lot — 313 fichiers, 3519 mesures — joues sous `TZ=Europe/Berlin`
-**et** sous `TZ=UTC`, meme verdict. Deux bancs de mon perimetre ne tenaient PAS
-cette exigence et ont ete repares pour elle (§4, derniere section). `npx eslint src/modules/lohn src/modules/verwaltung src/modules/antraege
-src/__tests__/bugs947` → **0**.
+
+**VERDICT — PERIMETRE.** `lohn`, `verwaltung`, `antraege`, `verlauf` plus les
+bancs du lot : **326 fichiers, 3707 mesures, tout vert**, joues sous
+`TZ=Europe/Berlin` **et** sous `TZ=UTC`, meme verdict (le conteneur tourne en
+UTC, la maison se nomme en Europe/Berlin : une mesure d'argent ou de jour de
+conge doit rendre le MEME verdict sous les deux). Deux bancs de mon perimetre
+ne tenaient PAS cette exigence et ont ete repares pour elle (§4, derniere
+section). `npx eslint src/modules/lohn src/modules/verwaltung
+src/modules/antraege src/modules/verlauf src/__tests__/bugs947` → **0**.
+
+**VERDICT — SUITE COMPLETE, ET CE QU'ELLE A CHANGE.** Jouee en entier sur ma
+branche ET sur la base intacte, les deux sous `TZ=Europe/Berlin`, pour que la
+difference seule compte :
+
+| | Fichiers rouges | Mesures rouges |
+|---|---|---|
+| base intacte (`origin/bugs947/base`) | 6 | 9 |
+| ma branche, avant reparation | 16 | 26 |
+| les 12 qui sont a MOI, rejouees seules apres reparation | **7** | **15** |
+
+Les 6 rouges de la base sont a elle et hors de mon perimetre : je ne les
+compte pas comme miens et je ne les ai pas touches
+(`agenten-bauB-app-material-monatsschloss-und-rollen`, `lauf4/ecran-p5`,
+`band-nennt-was-wartet-n404-suite`, `agenten-bauD-glocke-brett-chat-fragen`,
+`v10.oeil-sol-propre-port-libre`, `agenten-szenario-s19-recht-entzogen-lohnwoche`).
+
+**DEUX DES SIX SONT VERTS SUR MA BRANCHE**, donc reparees par ce lot :
+`agenten-szenario-s19-recht-entzogen-lohnwoche` (c'etait un rouge de base de
+mon perimetre, explicitement ajoute au lot) et
+`v10.oeil-sol-propre-port-libre`.
+
+Les **12** qui restent etaient verts sur la base et rouges sur ma branche.
+Ce sont les miennes, et elles se repartissent ainsi :
+
+- **5 reparees** (§5.1 (c)) — dont une vraie regression de ma part
+  (`wortlaut-249`), deux reparees **dans mes fichiers sans toucher au banc**,
+  et deux qui n'etaient rouges que par l'ordre d'execution de la suite.
+- **7 routees** — les **6** de §5.1 (a) et (b), plus `i18n.logik`, qui attend
+  la seule clef de dictionnaire que la coordination doit poser (§5.2bis).
+
+**Aucune des 7 routees n'est un defaut de comportement** : deux sont des
+mesures devenues caduques parce que j'ai repare ce qu'elles epinglaient,
+quatre sont des artefacts generes en retard sur le code, la septieme est une
+clef de dictionnaire. **Je n'ai silencie aucun banc, ni touche aucun des
+sept fichiers.**
+
+Rejouees seules sur l'arbre propre apres reparation, ces 12 donnent **7
+fichiers rouges / 15 mesures** — exactement les 7 routees. Les 4 derniers
+rouges de la suite complete sur ma branche sont les 4 rouges de base
+partages, qui ne sont pas a moi.
 
 ---
 
-## 2. Les sept commits
+## 2. Les commits
 
 | Commit | Ce qu'il porte |
 |---|---|
@@ -51,6 +104,11 @@ src/__tests__/bugs947` → **0**.
 | `414613cc1` | S161-8, S161-5, S161-7, S166-7, S167-6, S167-1, S167-3, S167-8, S168-3, S168-2, R1-4, R1-5, JOSAN-V2-L15 (routed) |
 | `3a171e388` | S091-4, S091-5, S091-6, S091-7, S091-8, S092-1, S092-2, S092-4, S091-1, S091-2 |
 | `d31eba51c` | S162-3, S162-8, S163-2, S163-4, S163-5, S163-7, S164-1, S164-2, S164-4, S164-5, S164-6, S164-7, S165-1, S165-4, S165-6, S166-1 |
+| `3f6916fa2` | k1676 (route) — le libelle de `urlaub_nicht_angerechnet` |
+| `501762a72` | **suite complete** : les 5 rouges reparees de §5.1 (c), dont ma regression `wortlaut-249` ; 2 dettes i18n evitees par reutilisation (`Kondition nicht gespeichert`, `Regel fehlt`) ; `Fall verworfen` dans `klaerung.js` |
+
+`git log origin/bugs947/base..HEAD` en montre **douze** : les dix ci-dessus
+plus deux qui ne touchent QUE ce rapport (`48dd31876`, `c532e8cd6`).
 
 ---
 
@@ -217,23 +275,122 @@ largement qu'avant.
 
 ## 5. A ROUTER — hors de mon perimetre, deliberement non touche
 
-### 5.1 Deux bancs rouges a cause de mes corrections d'application
+### 5.1 SIX bancs `lauf4` rouges a cause de mes corrections
 
-**`src/__tests__/lauf4/m4-avis-les-six.test.js`** — rouge PARCE QUE ma
-correction B-002 fait sonner `urlaubStornieren`. Retirer de `SIX` l'entree
+Trouves par la **suite complete** (326 fichiers de mon perimetre verts sous les
+deux fuseaux, mais 16 fichiers rouges dans l'arbre entier contre 6 sur la base
+intacte). Les **six** ci-dessous sont a moi : ils sont rouges sur ma branche et
+verts sur la base. Tous vivent dans `src/__tests__/lauf4/**`, **hors de mon
+perimetre** ; je n'ai truque aucune regex, silencie aucune clause et touche
+aucun de ces fichiers.
+
+**DEUX FAMILLES, ET ELLES NE SE REPARENT PAS DE LA MEME FACON.**
+
+#### (a) Deux MESURES que ma correction a rendues caduques — a mettre a jour a la main
+
+**`m4-avis-les-six.test.js`** — rouge PARCE QUE ma correction B-002 fait
+sonner `urlaubStornieren` : la clause attend `verdict === "FAIL"` (l'avis qui
+ne part pas) et lit maintenant `"PASS"`. Retirer de `SIX` l'entree
 `2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle`.
 Attention : elle est guerie par une **CORRECTION D'APPLICATION**, pas par un
 monde de banc plus riche — elle n'appartient donc PAS a
 `GUERIES_PAR_LE_MONDE_DU_BANC`. Apres retrait, seul
-`durchfuehrungRepository.setzen` (D1) reste dans la liste.
+`durchfuehrungRepository.setzen` (D1) reste dans la liste. **C'est un avis de
+moins qui manque a l'homme : le banc doit enregistrer un progres, pas etre
+desarme.**
 
-**`src/__tests__/lauf4/d2-buero-rolle-die-haelfte-springt.test.js`** — deux
-mesures, par S161-8. La clause ① attend EXACTEMENT 6 portes declarant
-`rolle = null` : il y en a 7 maintenant (`pruefen` a rejoint). La clause ③
-attend EXACTEMENT 2 sauts de la forme
+**`d2-buero-rolle-die-haelfte-springt.test.js`** — deux mesures, par S161-8.
+La clause ① attend EXACTEMENT 6 portes declarant `rolle = null` : il y en a 7
+(`pruefen` a rejoint). La clause ③ attend EXACTEMENT 2 sauts de la forme
 `if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))` : il y en
-a 3. Les deux comptes sont a monter. Je n'ai truque aucune regex et n'ai pas
-touche le fichier.
+a 3. Les deux comptes sont a monter, et l'en-tete du banc a completer :
+`pruefen` prend l'idiome de `loeschen`/`wiederherstellen` (profil facultatif,
+et quand l'ecran le nomme, il tranche), parce que quinze appelants de la maison
+passent encore `(id, akteur)`. Le banc existe pour qu'un tel changement **se
+voie ici et nulle part ailleurs** : c'est exactement ce qu'il vient de faire.
+
+#### (b) Quatre ARTEFACTS GENERES devenus en retard sur le code — a REGENERER
+
+Ces bancs comparent un fichier sur disque a ce que leur generateur rend
+**depuis le code d'aujourd'hui**. Mes corrections ont deplace des lignes dans
+`src/modules/antraege/repository.js`, `src/modules/verwaltung/repository.js` et
+`src/modules/lohn/components/LohnBereich.jsx` : l'artefact, juste au moment ou
+il a ete ecrit, cite donc des lignes d'avant. **Aucune de ces quatre n'est un
+defaut de comportement** — c'est un registre a rafraichir.
+
+**Je ne les ai pas regeneres, et c'est deliberement** : les generateurs
+(`scripts/v10/lauf4/*.mjs`) ECRIVENT, et les scripts qui ecrivent sont
+interdits a ce lot ; leurs artefacts sont de surcroit hors de mon perimetre.
+C'est a la coordination de lancer chaque generateur **une fois mes trois
+depots fusionnes**, et pas avant — regenerer trop tot ne ferait que figer un
+autre etat intermediaire.
+
+| Banc | Artefact a regenerer | Symptome exact |
+|---|---|---|
+| `kontrollen.test.js` ① | `docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/<jour>.kontrolle.json` | `clefQuelle` dit `antraege/repository.js:538` (juste sur la base), le generateur rend `:555` |
+| `liens.test.js` | `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` (+ `LIENS-PLAN.json`) | « registre en retard sur le code » : `verwaltung/repository.js:2743, 2932, 2972, 3015, 3050` « ne lit pas » |
+| `leser-anker-poser.test.js` ⓬ | `docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md` | « l'extraction a bouge sans etre regeneree » : l'ancre `chefin-monat-oeffnen` est citee a `LohnBereich.jsx:1113` (juste sur la base), elle vit maintenant vers `:1274` |
+| `befunde-03-vorschuss-ohne-spur.test.js` ⑤ | `src/diagnose/gate-sweep.json` | la ligne citee pour AUDIT de `antragStellen` ne porte plus `spure(` |
+
+**`befunde-03` demande EN PLUS une retouche a la main**, parce qu'il epingle
+des numeros de ligne **en dur** (clause ①, `SRC.split("\n")`, indices a base
+zero). Valeurs a poser, relues dans `src/modules/antraege/repository.js` tel
+qu'il est sur ma branche :
+
+| Signature | Pin actuel | Pin a poser | Ligne reelle |
+|---|---|---|---|
+| `async antragStellen(a)` | `l[262]` | `l[266]` | 267 (base : 263) |
+| `async antragBearbeiten({ id, status, not…` | `l[446]` | `l[463]` | 464 (base : 447) |
+| `async vorschussAbziehen({ id, abgezogenV…` | `l[766]` | `l[783]` | 784 (base : 767) |
+
+**UNE REMARQUE DE FOND, PUISQUE LA CAMPAGNE VA CONTINUER A DEPLACER DES
+LIGNES.** Un banc qui epingle un numero de ligne en dur rougit a chaque
+correction d'un autre lot, sans rien dire du comportement. Les quinze autres
+lots vont en rencontrer. `befunde-03` gagnerait a chercher sa signature
+(`SRC.split("\n").findIndex(…)`) au lieu de la compter, comme le font deja les
+bancs du perimetre que j'ai adaptes (section 4, « Bancs du perimetre adaptes »).
+Ce n'est pas mon fichier : je le signale, je ne le change pas.
+
+#### (c) Et cinq bancs qui etaient rouges et que j'ai REPARES
+
+La meme suite complete en a montre cinq autres, rouges sur ma branche et verts
+sur la base. Ceux-la, je les ai repares — ils sont verts :
+
+- **`wortlaut-249-…`** : **ma propre regression**. Ma correction S164-1 avait
+  mis un `toast()` dans un `onChange` par touche (`setNachweisSatz`), que ce
+  banc classe « crie lettre par lettre ». Le toast est retire ; le refus reste,
+  et un jeton ambre **permanent** (`Regel fehlt`) le dit AVANT la frappe,
+  ce qui est mieux que de le crier apres.
+- **`i18n.coverage.test.js`** : voir 5.2bis — deux clefs reutilisees.
+- **`der-monat-in-dem-man-lebt-laesst-sich-oeffnen.test.js`** ③ : ce banc lit
+  `MonatTab` dans une **fenetre de 4000 caracteres** a partir du nom de la
+  fonction et y exige l'atterrissage `monateMitDaten[monateMitDaten.length - 1]`.
+  Mon commentaire S165-1, pose AU-DESSUS de la derivation, l'avait chasse de la
+  fenetre (3705 caracteres sur la base, 5328 sur ma branche). **Repare dans MON
+  fichier, sans toucher au banc** : la prose est descendue SOUS la mesure, il
+  reste un renvoi d'une ligne au-dessus, et l'atterrissage est revenu a 3827
+  (marge 133). Le banc n'a pas bouge d'une ligne.
+  **A SIGNALER QUAND MEME** : la base n'avait que **255 caracteres** de marge
+  dans cette fenetre. Le prochain lot qui commente `MonatTab` la fera rougir
+  sans rien casser. Borner la fenetre a la `function` suivante, au lieu d'un
+  compte fixe, reglerait la question pour de bon — c'est la reparation que
+  j'ai faite sur `agenten-konf2-S30`, dans mon perimetre, pour le meme motif.
+- **`lauf4/invariant-refus-motif-plein.test.js`** et
+  **`lauf4/kontrollen-motif.test.js`** : rouges dans la suite complete,
+  **verts des qu'on les rejoue** sur l'arbre propre. Ils lisent
+  `src/diagnose/gate-sweep.json`, qu'un autre banc de la meme suite REECRIT
+  pendant la course : ils jugeaient un fichier en train de changer sous eux.
+  Rien a corriger chez moi ; **c'est une dependance d'ordre entre bancs**, et
+  elle merite d'etre dite a la coordination parce qu'elle rendra n'importe
+  quel lot faussement rouge, au hasard du parallelisme.
+
+**Les artefacts reecrits pendant la course ne sont PAS dans mes commits.** La
+suite complete a laisse six fichiers generes modifies dans l'arbre
+(`src/diagnose/gate-sweep.json`, `seiten-abdeckung.json`, `flex-zeilen.json`,
+`docs/…/WELT-DUMP.json`, `k3-datencenter-messung.json`,
+`WORTLAUT-ABDECKUNG.md`) — horodatages, mesures de performance et registres
+re-derives, tous hors de mon perimetre. Je les ai **rendus a leur etat
+d'origine** : un lot ne commite pas le produit de sa propre course.
 
 ### 5.2 Dettes i18n — `src/i18n.js` et `src/i18n.auto.js` (lot L02)
 
@@ -256,65 +413,114 @@ traduit. **Une dette qu'on peut ne pas contracter ne se declare pas.**
 
 ### 5.2bis BLOC A POSER DANS `src/i18n.auto.js` — cinq traductions, pretes
 
-Fichier de la coordination ; je ne l'ai pas touche. Les deux premieres clefs
-rendent VERTS deux bancs que mes corrections ont fait rougir et qui etaient
-verts sur la base intacte (`src/__tests__/i18n.coverage.test.js` et
-`src/__tests__/i18n.logik.test.js`, verifie dans un worktree detache sur
-`origin/bugs947/base`) ; les trois suivantes payent la dette declaree de R20.
+Fichier de la coordination ; je ne l'ai pas touche. **SIX clefs**, obtenues par
+un balayage de TOUTES les chaines allemandes visibles que ma branche ajoute
+(`tt("…")`, `throw new Error("…")`, et la valeur d'`AKTION_LABEL`), chacune
+confrontee aux cinq dictionnaires : 37 chaines ajoutees, **31 deja traduites —
+donc aucune dette — et 6 sans leurs cinq langues.**
+
+Le balayage est reproductible : `scratchpad/sweep.mjs` de cette session relit la
+branche entiere, confronte chaque chaine neuve aux cinq dictionnaires, ET
+recoupe le resultat avec le bloc ci-dessous (une dette non declaree, une clef du
+bloc qui n'en est plus une, une clef sans ses cinq langues — les trois sont
+dites). Il vaut d'etre rejoue par la coordination apres la pose : il doit
+alors annoncer **zero dette**.
+
+**ETAIENT HUIT ; DEUX ONT ETE EVITEES APRES COUP.** La suite complete a montre
+que `i18n.coverage` et `i18n.logik` — VERTS sur la base intacte — etaient
+rouges par ma faute, sur deux de mes phrases. Plutot que de les laisser en
+dette, j'ai cherche une clef **deja traduite qui dit la meme chose** :
+
+- `Konditionen nicht gespeichert — die Regel bleibt, wie sie war.` (S163-7 /
+  S164-2) est devenue **`Kondition nicht gespeichert`** (« Condition non
+  enregistree »), qui existe et est traduite dans les cinq langues. Le
+  singulier est d'ailleurs plus juste : `setKonfig` enregistre UN champ a la
+  fois. Que la regle d'avant reste intacte n'a pas besoin d'etre dit — rien
+  n'a ete ecrit.
+- `Keine aktive Regel` (S164-1, le jeton ambre) est devenue **`Regel fehlt`**
+  (« Regle manquante »), egalement deja traduite cinq fois.
+
+`i18n.coverage` est **repasse au VERT** par ces deux reutilisations.
+
+**UNE SEULE DES SIX FAIT ENCORE ROUGIR UN BANC**, et elle ne peut pas etre
+evitee : `Abwesenheit nicht auf den Urlaubsanspruch angerechnet`, le libelle
+d'action de `urlaub_nicht_angerechnet` (voir 5.3bis). `i18n.logik` exige la
+clef ENTIERE au dictionnaire — il ne connait pas le decoupage de `tt` sur
+« — » — et **aucune phrase existante ne dit cela** : `urlaub_verbucht`
+(« Urlaub verbucht ») dirait l'INVERSE de ce qui s'est passe. Ecrire un
+libelle approchant pour eteindre un rouge ferait mentir le journal sur un
+compteur de conges ; je ne l'ai pas fait. **`src/__tests__/i18n.logik.test.js`
+reste donc rouge sur cette seule clef, et repasse au vert des qu'elle est
+posee.** C'est le seul rouge de ma branche qu'une clef de dictionnaire ferme.
+
+Des cinq autres, **aucune ne fait rougir quoi que ce soit** — personne n'aurait
+ete rappele a l'ordre, et elles seraient parties en production en allemand
+devant un lecteur turc ou polonais. C'est le balayage qui les a trouvees, pas
+une mesure. Deux precisions qui changent leur lecture :
+
+- **`Dokument nicht gefunden` n'est PAS une dette que L12 cree.** Elle existait
+  deja **cinq fois** en litteral nu dans `verwaltung/repository.js` sur la base
+  intacte ; j'en ai ajoute une sixieme a l'identique, par le meme idiome que ses
+  cinq voisines, pour la meme condition. Ne traduire QUE la mienne l'aurait
+  separee d'elles sans rien gagner. La clef paie donc les six d'un coup.
+- **`Konditionen nicht gespeichert — …` etait deja la, nue, avant moi**
+  (`LohnBereich.jsx:1747` de la base) : un allemand affiche aux six langues que
+  **aucun banc ne voyait**, parce qu'une chaine nue hors de `tt()` echappe a
+  `i18n.coverage`. C'est en l'enveloppant de `tt()` (S163-7) que je l'ai rendue
+  VISIBLE, donc rouge. La reutilisation decrite plus haut la paie vraiment :
+  le lecteur non germanophone lit enfin sa langue, ce qui n'etait pas le cas
+  sur la base.
+
+Deux autres dettes ont ete EVITEES de la meme facon pendant le lot :
+`Fall verworfen` (« Cas ecarte ») au lieu d'une troisieme phrase sur le cas
+verworfen dans `klaerung.js`, et `kein Vorschuss` au lieu d'un refus de type
+neuf dans `antraege/repository.js` (S091-7).
+**Une dette qu'on peut ne pas contracter ne se declare pas.**
 
 ```json
 {
   "fr": {
-    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absence non imputee sur le droit a conges",
-    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Conditions non enregistrees — la regle reste telle qu'elle etait.",
-    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "La demande est caduque — la reponse ne peut plus etre reprise",
-    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "La demande est supprimee — la reponse ne peut plus etre reprise",
-    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "L'encadrement a deja decide — reprendre d'abord la decision"
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absence non imputée sur le droit à congés",
+    "Datum ungültig": "Date invalide",
+    "Dokument nicht gefunden": "Document introuvable",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "La demande est caduque — la réponse ne peut plus être reprise",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "La demande est supprimée — la réponse ne peut plus être reprise",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "L'encadrement a déjà décidé — reprendre d'abord la décision"
   },
   "en": {
     "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absence not counted against leave entitlement",
-    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Conditions not saved — the rule stays as it was.",
+    "Datum ungültig": "Invalid date",
+    "Dokument nicht gefunden": "Document not found",
     "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "The request has lapsed — the answer can no longer be withdrawn",
     "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "The request has been deleted — the answer can no longer be withdrawn",
     "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "The site management has already decided — withdraw the decision first"
   },
   "tr": {
-    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Devamsizlik yillik izin hakkindan dusulmedi",
-    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Kosullar kaydedilmedi — kural oldugu gibi kaliyor.",
-    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Talep gecersiz kaldi — yanit artik geri alinamaz",
-    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Talep silindi — yanit artik geri alinamaz",
-    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Saha yonetimi zaten karar verdi — once karari geri alin"
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Devamsızlık yıllık izin hakkından düşülmedi",
+    "Datum ungültig": "Tarih geçersiz",
+    "Dokument nicht gefunden": "Belge bulunamadı",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Talep geçersiz kaldı — yanıt artık geri alınamaz",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Talep silindi — yanıt artık geri alınamaz",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Saha yönetimi zaten karar verdi — önce kararı geri alın"
   },
   "pl": {
-    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Nieobecnosc nieodliczona od wymiaru urlopu",
-    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Warunkow nie zapisano — zasada pozostaje bez zmian.",
-    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Wniosek wygasl — odpowiedzi nie mozna juz wycofac",
-    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Wniosek zostal usuniety — odpowiedzi nie mozna juz wycofac",
-    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Kierownictwo juz zdecydowalo — najpierw wycofaj decyzje"
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Nieobecność nieodliczona od wymiaru urlopu",
+    "Datum ungültig": "Nieprawidłowa data",
+    "Dokument nicht gefunden": "Nie znaleziono dokumentu",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Wniosek wygasł — odpowiedzi nie można już wycofać",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Wniosek został usunięty — odpowiedzi nie można już wycofać",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Kierownictwo już zdecydowało — najpierw wycofaj decyzję"
   },
   "ro": {
-    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absenta neimputata asupra dreptului la concediu",
-    "Konditionen nicht gespeichert — die Regel bleibt, wie sie war.": "Conditiile nu au fost salvate — regula ramane neschimbata.",
-    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Cererea a devenit caduca — raspunsul nu mai poate fi retras",
-    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Cererea a fost stearsa — raspunsul nu mai poate fi retras",
-    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Conducerea a decis deja — retrageti mai intai decizia"
+    "Abwesenheit nicht auf den Urlaubsanspruch angerechnet": "Absență neimputată asupra dreptului la concediu",
+    "Datum ungültig": "Dată invalidă",
+    "Dokument nicht gefunden": "Document negăsit",
+    "Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen": "Cererea a devenit caducă — răspunsul nu mai poate fi retras",
+    "Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen": "Cererea a fost ștearsă — răspunsul nu mai poate fi retras",
+    "Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen": "Conducerea a decis deja — retrageți mai întâi decizia"
   }
 }
 ```
-
-Les clefs allemandes sont a recopier TELLES QUELLES, trema et tiret cadratin
-compris : `tt` cherche d'abord la clef ENTIERE, et la seconde porte un « — »
-que `tt` emploie aussi comme separateur de repli — une clef complete gagne, une
-clef approchante ne sert a rien.
-
-**Deux phrases d'ecran** attendent une clef dans `src/i18n.js` :
-
-- `Keine aktive Regel — bitte zuerst aktivieren` (S164-1). Le nom de la section vers laquelle elle pointe passe deja par `tt` (clef `ZUSCHLAG-SÄTZE`, qui existe).
-- `Konditionen nicht gespeichert — die Regel bleibt, wie sie war.` (S163-7/S164-2). Elle existait DEJA en litteral nu avant moi ; je l'ai seulement enveloppee de `tt()`, donc elle suivra le jour ou la clef sera posee, sans qu'on y revienne.
-
-**S202-7** : la phrase exacte de l'audit (`Pflicht — abgelaufen/ungeprüft sperrt
-ALLE Funktionen`) serait une clef neuve. L'etiquette est composee de clefs
-existantes ; si L02 pose la phrase, le composer peut etre remplace.
 
 ### 5.3 Une moitie de S164-7
 
@@ -490,3 +696,188 @@ touche sa reference, qui est une piece de campagne. Voir §5.4.
 **Prouver la course de R1-21 sur MEM.** Le magasin de test est synchrone ; la
 perte d'ecriture concurrente n'y est pas reproductible. Le banc est structurel
 et le dit.
+
+---
+
+## 9. Reponses aux questions de la coordination (16.10.2026)
+
+### 9.1 Le bloc `monat` de `verwaltungRepository.urlaubStornieren`
+
+Phrase relue A SA LIGNE DE SOURCE, pas de memoire. Le monde du Drehbuch
+cloture novembre le 03.12 ; l'entree deja decomptee de M15 est
+`{"von":"2026-11-30","bis":"2026-11-30","tage":1}`
+(`SCHNAPPSCHUSS-BANC-2026-12-31.json`), donc en NOVEMBRE. L'essai se joue le
+04.12 : la garde lit `eintrag.von`, trouve « 2026-11 » clos, et refuse.
+
+`von` et `bis` sont des dates NUES (« AAAA-MM-JJ ») : `monatsWache` les lit
+telles quelles, sans conversion de fuseau (c'est la branche non-`T` de S205-4).
+L'essai est donc deterministe sous n'importe quel `TZ`. Ici `von === bis`, donc
+un seul appel tire ; un conge a cheval sur deux mois serait juge sur SES DEUX
+BORNES (c'est la correction B que ce lot a posee, `repository.js:2662-2664`).
+
+<<<BUGS947-MONAT-L12-DEBUT>>>
+{ "verwaltungRepository.urlaubStornieren": { "monat": { "eingabe": { "maId": "m15", "antragId": "vt2609-urlaub-m15-2026-11-30", "akteur": "Bettina Rau", "rolle": "gf", "grund": "LAUF 4, essai : storno tente apres la cloture de novembre" }, "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen", "quelle": "src/modules/verwaltung/repository.js:311" } } }
+<<<BUGS947-MONAT-L12-FIN>>>
+
+**Precision sur `quelle`.** Le refus est PRODUIT a `repository.js:311`, dans
+`monatsWache`, le verrou « une seule fois ecrit » que tout ce fichier partage.
+L'APPEL propre a cette porte est a `repository.js:2662` (et `:2664` pour la
+seconde borne). Si le banc ⑦ veut la ligne qui porte le `throw`, c'est 311 ; si
+elle veut la ligne qui arme la garde dans la porte mesuree, c'est 2662. J'ai
+mis 311 parce que c'est la ligne qui porte le texte du motif, ce que le banc
+lit. **Les deux numeros se perimeront** : les citer par leur texte est plus
+sur — `throw new Error(\`Monat ${monat} ist abgeschlossen` pour la premiere,
+`await monatsWache(stornoVon);` pour la seconde.
+
+### 9.2 Ou vit le motif de `antraege/repository.js:519`, et le recalage de TOUTES les citations
+
+**Le motif n'a pas change d'un caractere ; il a change de ligne.**
+
+| | |
+|---|---|
+| Texte exact | `throw new Error("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen");` |
+| Fichier | `src/modules/antraege/repository.js` |
+| Ligne sur la base | 519 |
+| Ligne sur ma branche | **536** |
+| Porte englobante | `antragBearbeiten` |
+| Unicite | **le texte est UNIQUE dans le fichier** |
+
+Il tombe donc dans les **1146 recalables par leur texte**, pas dans les 367
+ambigus.
+
+**Qui cite cette ligne** : `scripts/v10/lauf4/kontrollen.mjs:1698`, fiche
+`sonstigeAntraegeRepository.antragBearbeiten`, deux fois — dans
+`ohne["MISSING REASON"].quelle` et dans le texte de `zweifel`. Fichier tenu a
+la main, hors de tout perimetre : **ce n'est pas a moi.** Les artefacts
+derives qui le citent aussi (`drehbuch/2026-11-26.kontrolle.json`,
+`RAPPORTS/K4.md`) se regenerent.
+
+**ET J'AI FAIT LE TRAVAIL POUR TOUTES LES AUTRES**, puisque la question valait
+pour chaque citation que mon lot a perimee. Methode : prendre le texte de la
+ligne citee sur la base **avec son indentation**, le chercher dans mon fichier,
+et quand il apparait plusieurs fois, departager par la **porte englobante**.
+
+| Fichier cite dans `kontrollen.mjs` | Citations | Texte+indentation unique | + porte englobante | Irrecuperable |
+|---|---|---|---|---|
+| `antraege/repository.js` | 56 | 51 | 5 | **0** |
+| `verwaltung/repository.js` | 164 | 123 | 35 | **6** |
+| **total** | **220** | **174** | **40** | **6** |
+
+**214 des 220 se recalent par programme** — 97 %. Deux remarques pour la
+fenetre, qui a mesure 367 ambigus de son cote :
+
+1. **L'indentation est un discriminant GRATUIT, et `trim()` le jette.** Mon
+   premier passage trimait : il laissait 7 ambigus en `verwaltung`. En gardant
+   l'indentation, il n'en reste 6, et un cas s'est resolu seul — deux `await
+   spure({ aktion: "urlaub_storniert"` existent dans `urlaubStornieren`
+   (branche orpheline a 8 espaces, chemin ordinaire a 4). **Les deux etaient
+   deja sur la base** : cette ambiguite est dans la SOURCE, pas dans mon lot.
+2. **L'OUTIL EST GENERIQUE ET SE REJOUE** :
+   `scratchpad/recalage.mjs` de cette session prend une ref de base et
+   N'IMPORTE QUELS fichiers, et rend la table des recalages plus la liste de
+   ce qui doit etre repointe a la main :
+   `node recalage.mjs origin/bugs947/base <fichier> [<fichier>...]`.
+   Il ne lit que `kontrollen.mjs` comme citeur — le pointer sur
+   `register-spalten.mjs` est une ligne a changer. **Les seize lots peuvent le
+   passer sur leurs propres fichiers** : c'est la reponse que je peux donner
+   aux 1842 citations sans toucher a un fichier qui n'est pas le mien.
+3. **Les 6 qui resistent citent une ligne SANS CONTENU** : `//`, `},`, `*`,
+   `return neu;`, un trait de separation, `}`. Aucun algorithme ne les
+   recalera, parce que la citation ne designait deja rien de stable. **Celles-la
+   doivent etre repointees a la main sur ce qu'elles VOULAIENT dire** — et
+   c'est la vraie lecon : ce n'est pas le recalage qui echoue, c'est la
+   citation qui etait vide des le depart.
+
+### 9.3 L'oubli d'etat « par symetrie » (lecon de L02) — REJOUE, pas repondu de memoire
+
+**Balayage.** Quatre lignes ajoutees par mon lot remettent un etat a zero, hors
+bancs (`setX(null)`, `setX({})`, `.current = null`) :
+
+| Ligne ajoutee | Forme |
+|---|---|
+| `antraege/components/MaSonstigeAntraege.jsx:347` | `finally { setAntwortet(null); }` |
+| `verwaltung/components/VerwaltungBereich.jsx:1131` | `formSetzen = (f) => { dokRufRef.current = null; setForm(f); }` |
+| `verwaltung/components/VerwaltungBereich.jsx:1518` | `formSetzen = (f) => { schulRufRef.current = null; setForm(f); }` |
+| `verwaltung/components/VerwaltungBereich.jsx:1569` | meme remise a zero, en ligne, sur « ＋ Schulung » |
+
+**Verdict : AUCUN n'est de la forme de L02**, et je le dis par la FORME, comme
+L15, pas par le compte.
+
+- **`setAntwortet(null)`** est apparie a MON PROPRE `setAntwortet(a.id)` dans la
+  meme fonction (l.340 pose, l.347 rend). `antwortet` n'a **aucun autre
+  ecrivain** dans le fichier (relu : l.312 declaration, 317 et 339 lectures de
+  garde, 422/424 lectures d'affichage). Personne d'autre n'y ecrit, donc rien
+  ne peut etre detruit. C'est exactement le cas que L15 dit innocent.
+- **Les trois `formSetzen`** ne sont **copies d'aucun voisin** : le motif
+  n'existait pas, je l'ai NOMME pour le creer. Et surtout l'oubli n'est pas
+  pose « la ou la porte venait d'ecrire » : la clef n'est ecrite que par
+  `dokRuf()`/`schulRuf()` **a l'interieur de** `speichernDok`/`speichernSchul`,
+  et `formSetzen` n'est jamais sur ce chemin. Son absence ETAIT le defaut
+  (S201-6 : un document neuf avale en silence par une clef d'idempotence
+  survivante).
+
+**LE REJEU, ET IL A TROUVE UN TROU DANS MA MESURE.** La garantie a deux
+moities, et je n'avais mesure qu'une :
+
+- ① la clef **meurt** avec le formulaire — mesuree par `S201-6.test.js` ②.
+- ② la clef **survit a la frappe** — **n'etait mesuree par personne.** Or c'est
+  l'exact miroir du defaut : si un jour quelqu'un fait passer les `onChange`
+  par `formSetzen` **« par symetrie »** avec les ouvertures (precisement le
+  geste que L02 nomme), alors un envoi REFUSE, suivi d'une correction de champ
+  et d'un second clic, partirait avec une clef NEUVE — la garde d'idempotence
+  ne reconnaitrait plus rien et **POSERAIT UNE SECONDE PIECE**.
+
+Relu a la main : les quatre appels de `formSetzen` (l.1306, 1320, 1350, 1375)
+sont tous des ouvertures, annulations ou bascules de formulaire ; **tous les
+champs** (l.1327, 1332, 1334, 1340 pour Dokument ; 1589-1632 pour Schulung)
+ecrivent par `setForm` NU et ne touchent pas la clef. Le rejeu apres refus est
+donc intact.
+
+**Et j'ai pose la clause qui manquait** (`S201-6.test.js` ③) : aucun `onChange`
+du fichier ne passe par `formSetzen`, et les champs gardes sont cites par leur
+TEXTE. **Verifiee en la cassant** : un `onChange` branche sur `formSetzen` la
+fait rougir, puis le fichier a ete rendu intact. La lecon de L02 n'a pas
+trouve de defaut chez moi — elle a trouve une MESURE MANQUANTE, ce qui est le
+meilleur rendement qu'une question puisse avoir.
+
+### 9.4 Identifiant a umlaut ou accent (question de L08) — ZERO, mesure a l'AST
+
+Pas au grep : un balayage textuel confond la prose francaise des commentaires
+et les regex des bancs avec des identifiants (mon premier passage a rendu 59
+faux positifs, tous des mots de commentaire). Mesure donc par un VRAI
+analyseur, `@babel/parser` avec le greffon `jsx`, en visitant chaque noeud
+`Identifier` et `JSXIdentifier` des 56 fichiers `.js`/`.jsx` que ma branche
+touche :
+
+| | |
+|---|---|
+| Fichiers analyses | 56 |
+| Identifiants visites | **59 198** |
+| Portant un caractere non-ASCII | **0** |
+
+Le `pruefen` de `lohn/buero.js` auquel S161-8 ajoute deux parametres s'ecrit
+bien en ASCII, comme toutes ses voisines.
+
+### 9.5 Les trois autres points
+
+**Les trois erreurs de lint routees par L11 : DEJA CLOSES.** Mesure, les deux
+fichiers nommes dans `ROUTAGE-DEPUIS-L11.md` :
+
+| | base (`c3462c6ea`) | ma branche |
+|---|---|---|
+| `verwaltung/components/VerwaltungBereich.jsx` + `lohn/__tests__/n-buero-papierkorb-…` | **3 erreurs** (`react-hooks/purity` ×2 sur `Math.random`/`Date.now` l.1037, `no-unused-vars` `sd`) | **0** |
+
+Le compte de L11 est juste au defaut pres, et sa conclusion aussi : ces trois
+erreurs sont des **rouges de base**, pas des degats de lot. Elles figurent
+depuis le debut dans ma ligne « rouges de base dans mon perimetre » (§1).
+
+**Le defaut mal route par L14 : RECU, CORRIGE, MESURE.** L14 n'a rendu qu'UN
+defaut a L12 — `JOSAN-V2-L15`,
+`lohn/components/LohnabzuegeTab.jsx` l.390, `euro(teil ?? a.betrag)` qui
+affichait le total de l'avance au lieu du montant retenu. Il est corrige au
+commit `414613cc1` (le toast lit le retour de la porte, `abzugBetrag`) et porte
+son banc, `src/__tests__/bugs947/l12/JOSAN-V2-L15.test.js`. **Rien de L14 ne
+s'est perdu chez moi.**
+
+**La rectification de L05 sur `agenten-szenario-s19` est notee** et concorde
+avec ce que ce lot a mesure.

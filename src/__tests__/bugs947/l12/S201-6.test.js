@@ -108,4 +108,38 @@ describe("S201-6 / S202-2 · ② la clef meurt avec le formulaire", () => {
     expect(VB).toContain("dokRufRef.current = null;");
     expect(VB).toContain("schulRufRef.current = null;");
   });
+
+  // ============================================================
+  //  ③ L'AUTRE MOITIE DE LA GARANTIE, ET C'EST ELLE QU'UN RANGEMENT CASSERAIT.
+  //
+  //  Pose le 16.10.2026 apres la question de la fenetre de bureau relayee par
+  //  la coordination (la lecon de L02 : « LA SYMETRIE APPARENTE EST UN MAUVAIS
+  //  GUIDE » — un oubli d'etat ajoute par ressemblance avec un voisin).
+  //
+  //  ② mesure que la clef MEURT avec le formulaire. Mais la garantie a deux
+  //  moities, et l'autre est muette : la clef doit SURVIVRE a la frappe. Si un
+  //  jour quelqu'un trouve plus propre de faire passer les `onChange` par
+  //  `formSetzen` « par symetrie » avec les ouvertures, alors un envoi REFUSE
+  //  (hors ligne, ou refus du serveur) suivi d'une correction de champ et d'un
+  //  second clic partirait avec une clef NEUVE : la garde d'idempotence du
+  //  magasin ne reconnaitrait plus rien et POSERAIT UNE SECONDE PIECE. Le
+  //  defaut serait l'exact miroir de S201-6, et aucune clause ne le disait.
+  //
+  //  On mesure donc les deux sens : chaque champ de ces deux formulaires ecrit
+  //  par `setForm` NU, et aucun `onChange` de ce fichier n'appelle `formSetzen`.
+  // ============================================================
+  it("③ la clef SURVIT a la frappe : aucun champ ne passe par le poseur", () => {
+    // Aucun onChange, nulle part dans ce fichier, ne remet la clef a zero.
+    expect(VB, "un onChange qui passe par formSetzen tuerait le rejeu")
+      .not.toMatch(/onChange=\{\([^)]*\)\s*=>\s*formSetzen\(/);
+    // Et les champs des DEUX formulaires gardes par une clef ecrivent bien
+    // par `setForm` nu — cite par le texte, jamais par un numero de ligne.
+    for (const champ of [
+      "setForm({ ...form, typId: e.target.value })",          // Dokument
+      "setForm({ ...form, ausgestelltAm: e.target.value })",
+      "setForm({ ...form, notiz: e.target.value })",
+      "setForm({ ...form, thema: e.target.value })",          // Schulung
+      "setForm({ ...form, kosten: e.target.value })",
+    ]) expect(VB, `le champ doit garder la clef : ${champ}`).toContain(champ);
+  });
 });

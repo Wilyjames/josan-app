@@ -358,36 +358,41 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [monateMitJetzt, monatJetzt]);
   // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
-  // ============================================================
-  //  16.10.2026 · BUGS-947 (S165-1) — L'ATTERRISSAGE SE RATTRAPE QUAND LES
-  //  DONNÉES ARRIVENT.
-  //
-  //  L'atterrissage vivait dans l'initialiseur d'un `useState`, qui ne tourne
-  //  QU'UNE FOIS, au montage. Or `einsaetze` descend d'une `useQuery` du
-  //  parent : au premier rendu la liste est VIDE, le choix tombe donc sur le
-  //  mois courant, et il n'y revient JAMAIS. La Lohnbuchhaltung ouvrait un
-  //  mois vide alors que le dernier mois travaillé était juste à côté dans
-  //  la barre : elle lisait un zéro qui n'était pas le sien.
-  //
-  //  PAS D'EFFET, UNE DÉRIVATION. Un `useEffect` qui appelle `setMk` est ce
-  //  que l'audit proposait, et c'est ce que l'eslint de la maison refuse
-  //  (`react-hooks/set-state-in-effect`) — à raison : il rendrait deux fois
-  //  et laisserait un rendu intermédiaire sur le mauvais mois. L'état ne
-  //  porte donc plus LE MOIS AFFICHÉ mais LE MOIS CHOISI À LA MAIN, `null`
-  //  tant que personne n'a cliqué. Le mois affiché est dérivé à chaque rendu,
-  //  donc il suit les données qui arrivent, sans un rendu de trop.
-  //
-  //  LA MAIN GARDE LA MAIN : dès qu'un clic pose un mois, la dérivation se
-  //  tait pour de bon. Un mois VIDE choisi reste donc affiché — K-1417 (« le
-  //  zéro est la réponse juste ») et la décision 43 (le mois suivant est
-  //  offert, vide) tiennent inchangées. `setMk` garde son nom : les deux
-  //  flèches de la barre ne changent pas d'une ligne.
-  // ============================================================
+  // BUGS-947 (S165-1) : derive, pas un effet — le POURQUOI juste apres.
   const [mkGewaehlt, setMk] = useState(null);
   const mk = mkGewaehlt
     || (monateMitDaten.includes(monatJetzt)
       ? monatJetzt
       : (monateMitDaten[monateMitDaten.length - 1] || monatJetzt));
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S165-1) — L'ATTERRISSAGE SE RATTRAPE QUAND LES
+  //  DONNEES ARRIVENT.  (Ecrit SOUS la derivation, et non au-dessus : le banc
+  //  `src/__tests__/der-monat-in-dem-man-lebt-laesst-sich-oeffnen.test.js` ③
+  //  lit `MonatTab` dans une fenetre de 4000 caracteres a partir du nom de la
+  //  fonction, et y exige de voir cet atterrissage. Un commentaire pose plus
+  //  haut l'en chasse — la prose se range donc apres la mesure, jamais devant.)
+  //
+  //  L'atterrissage vivait dans l'initialiseur d'un `useState`, qui ne tourne
+  //  QU'UNE FOIS, au montage. Or `einsaetze` descend d'une `useQuery` du
+  //  parent : au premier rendu la liste est VIDE, le choix tombe donc sur le
+  //  mois courant, et il n'y revient JAMAIS. La Lohnbuchhaltung ouvrait un
+  //  mois vide alors que le dernier mois travaille etait juste a cote dans
+  //  la barre : elle lisait un zero qui n'etait pas le sien.
+  //
+  //  PAS D'EFFET, UNE DERIVATION. Un `useEffect` qui appelle `setMk` est ce
+  //  que l'audit proposait, et c'est ce que l'eslint de la maison refuse
+  //  (`react-hooks/set-state-in-effect`) — a raison : il rendrait deux fois
+  //  et laisserait un rendu intermediaire sur le mauvais mois. L'etat ne
+  //  porte donc plus LE MOIS AFFICHE mais LE MOIS CHOISI A LA MAIN, `null`
+  //  tant que personne n'a clique. Le mois affiche est derive a chaque rendu,
+  //  donc il suit les donnees qui arrivent, sans un rendu de trop.
+  //
+  //  LA MAIN GARDE LA MAIN : des qu'un clic pose un mois, la derivation se
+  //  tait pour de bon. Un mois VIDE choisi reste donc affiche — K-1417 (« le
+  //  zero est la reponse juste ») et la decision 43 (le mois suivant est
+  //  offert, vide) tiennent inchangees. `setMk` garde son nom : les deux
+  //  fleches de la barre ne changent pas d'une ligne.
+  // ============================================================
   const [open, setOpen] = useState({});
   const mi = monate.indexOf(mk);
   /** DÉCISION 43 — ce mois-ci est-il le mois OFFERT, encore vide ? Un mois du
@@ -1957,8 +1962,6 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       await kf.konfigSetzen(patch);
     } catch (e) {
       console.warn("[lohn] Konditionen", e);
-      // i18n : pas de nouvelle clef inventée ici — texte allemand nu, à
-      // traduire quand la clef sera posée dans src/i18n.js.
       // BUGS-947 (S163-7, S164-2) — LE REJET NE REPART PLUS NU. Les quatre
       // appelants sont des `onChange`/`onCommit` SANS catch (les deux cases, le
       // choix d'arrondi, les Ziel-Wochenstunden) : la relance devenait une
@@ -1967,10 +1970,15 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       // dont une sous une forme qui ressemble à un plantage. Le refus est DIT,
       // la fonction REND « faux » — un appelant qui voudra décider le pourra,
       // et aucun n'est obligé de l'attraper.
-      // Et le mot passe par `tt` : la clef n'est pas encore posée dans
-      // `src/i18n.js` (hors de ce lot), mais le jour où elle l'est, la phrase
-      // suit sans qu'on y revienne.
-      toast && toast(tt("Konditionen nicht gespeichert — die Regel bleibt, wie sie war."));
+      // AUCUNE CLEF NEUVE : `Kondition nicht gespeichert` existe deja et est
+      // traduite dans les cinq langues. J'avais d'abord ecrit une phrase a moi
+      // (« Konditionen nicht gespeichert — die Regel bleibt, wie sie war. ») :
+      // elle etait plus bavarde et NON traduite, donc un allemand nu pour les
+      // cinq autres langues, et `i18n.coverage` le disait. Le singulier est
+      // d'ailleurs plus juste ici : `setKonfig` enregistre UN champ a la fois
+      // (une case, le choix d'arrondi, les Ziel-Wochenstunden). Que la regle
+      // d'avant reste intacte n'a pas besoin d'etre dit : rien n'a ete ecrit.
+      toast && toast(tt("Kondition nicht gespeichert"));
       return false;
     }
     for (const [k, v] of Object.entries(patch || {}))
@@ -2024,15 +2032,17 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
     //  sa valeur d'avant, et rien ne dit pourquoi. On tape 30, on relâche, le
     //  champ affiche 25. C'est la panne qui apprend à taper trois fois.
     //
-    //  Le mot est un littéral allemand nu, par le même précédent que le refus
-    //  de `setKonfig` : la clef vit dans `src/i18n.js`, qui n'est pas de ce
-    //  lot. Elle est nommée au rapport. Le nom de la section est, lui, une
-    //  clef qui existe : il passe par `tt` et pointe là où le clic se fait.
+    //  ET LE REFUS NE SE CRIE PAS À CHAQUE LETTRE. Ma première forme posait
+    //  un `toast` ICI, dans un gestionnaire qui part À LA FRAPPE : taper
+    //  « 30 » aurait fait deux bulles, une par chiffre. C'est la loi du
+    //  Wortlaut 249 (« aucune saisie ne crie lettre par lettre »), que le
+    //  banc `wortlaut-249` tient et qui m'a repris. La porte se contente donc
+    //  de NE PAS ÉCRIRE, et la raison se lit à côté du champ, en permanence :
+    //  un jeton ambre, posé par le même geste que celui de S164-7 vingt
+    //  lignes plus bas. Elle se lit AVANT la frappe, pas après chaque lettre
+    //  — ce qui est mieux que le toast, et pas seulement plus discret.
     // ============================================================
-    if (!ziel) {
-      toast && toast(`Keine aktive Regel — bitte zuerst aktivieren: ${tt("ZUSCHLAG-SÄTZE")}`, "err");
-      return;
-    }
+    if (!ziel) return;
     const standard = { nz: 25, sz: 50, fz: 125 }[k];
     const regeln = (Z.regeln || []).map((r) => (ziel && r.id === ziel.id
       ? { ...r, proz: v === "" ? standard : +v } : r));
@@ -2149,13 +2159,22 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
         <div className="sec-b">
           <div className="hint">{tt("EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.")}</div>
           <div className="st-form" style={{ marginTop: 6 }}>
-            {[["uez", "ÜZ (Überzeit)"], ["nz", "NZ (Nacht)"], ["sz", "SZ (Sonntag)"], ["fz", "FZ (Feiertag)"]].map(([k, l]) => (
+            {[["uez", "ÜZ (Überzeit)"], ["nz", "NZ (Nacht)"], ["sz", "SZ (Sonntag)"], ["fz", "FZ (Feiertag)"]].map(([k, l]) => {
+              /* BUGS-947 (S164-1) : NZ, SZ et FZ SONT les règles de Zuschlag.
+                 La règle désactivée, il n'y a rien à écrire — et c'est le jeton
+                 qui le dit, en permanence, au lieu d'un toast par lettre. */
+              const ohneRegel = k !== "uez" && !regelFuer(k);
+              return (
               <label key={k}>{tt(l)}
+                {ohneRegel && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}
+                  title={tt("ZUSCHLAG-SÄTZE")}>{tt("Regel fehlt")}</span>}
                 <input className="inp" type="number" step="5" min="0"
                   value={satzWert(k)} placeholder={String(k === "fz" ? 125 : NACHWEIS_SAETZE_STANDARD[k])}
+                  title={ohneRegel ? tt("ZUSCHLAG-SÄTZE") : undefined}
                   {...spur(`ns|${k}`, "nachweis_satz_geaendert", { satz: l, einheit: "%" })}
                   onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
-              </label>))}
+              </label>);
+            })}
           </div>
         </div>
       </section>
