@@ -16240,7 +16240,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const[qMa,setQMa]=useState("");
   const passtMa=(n)=>!qMa||String(n||"").toLowerCase().includes(qMa.toLowerCase());
   const mi=months.indexOf(mk);
-  const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||e.status==="Erfolgreich"||e.status==="Ausfallschicht bezahlt"));
+  const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||statusWirkung(e.status).lohn));
   // ============================================================
   //  06.09.2026 · S34 (CONFIRMATION KONF2, 2e PASSE) — CE QUE CETTE TABLE
   //  TAISAIT, ET C'EST DE L'ARGENT.
@@ -17827,7 +17827,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const openPw=()=>setPwOpen(true);
   // Multi-profils (Wortlaut 18.07) : un compte peut porter PLUSIEURS rôles.
   // On n'invite pas 2× le même e-mail (Auth refuse) → on édite ses droles ici.
-  const ALLE_DROLES=["master",...DROLE_ORDER];
+  const WAEHLBARE_DROLES=drole==="master"?["master",...DROLE_ORDER]:DROLE_ORDER;
   const[rollenEdit,setRollenEdit]=useState(null);
   const[rollenSel,setRollenSel]=useState([]);
   const openRollen=(p)=>{setRollenEdit(p);setRollenSel(droleListe(p));};
@@ -17991,7 +17991,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       <div className="rowbtns" style={{alignItems:"flex-end",flexWrap:"wrap",gap:10}}>
         <label className="lbl" style={{flex:"1 1 200px",margin:0}}>E-Mail<input className="inp" type="email" value={nrEmail} placeholder="name@…" onChange={e=>setNrEmail(e.target.value)}/></label>
         <label className="lbl" style={{flex:"0 1 210px",margin:0}}>{tt("Rolle")}<JosanWahl className="inp" value={nrRole} onChange={e=>setNrRole(e.target.value)}>
-          {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl></label>
+          {(drole==="master"?["master",...DROLE_ORDER]:DROLE_ORDER).map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl></label>
         <button className="btn-prim" style={{width:"auto"}} disabled={busyK==="role"} onClick={inviteRole}>{busyK==="role"?"…":tt("Einladen")}</button>
       </div>
       <div className="hint" style={{marginTop:6}}>{tt("Mehrere Profile für eine Person? Nicht dieselbe E-Mail erneut einladen (ein Konto pro E-Mail) — sondern unten beim Konto über „✎ Rollen“ mehrere Rollen zuweisen.")}</div>
@@ -18003,7 +18003,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
               feuille, parce qu un style en ligne gagne toujours. La seule facon
               de respecter le plancher du doigt ici est de l ecrire au meme
               endroit que ce qui le violait. */}
-          {ALLE_DROLES.map(d=>(<label key={d} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"7px 11px",minHeight:44,boxSizing:"border-box",
+          {WAEHLBARE_DROLES.map(d=>(<label key={d} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"7px 11px",minHeight:44,boxSizing:"border-box",
             border:"1.5px solid "+(rollenSel.includes(d)?C.prim:C.line),borderRadius:11,cursor:"pointer",
             background:rollenSel.includes(d)?C.primPale:"transparent",fontSize:"var(--fs-md)",fontWeight:700}}>
             <input type="checkbox" checked={rollenSel.includes(d)} onChange={()=>toggleRolle(d)}/>
@@ -18130,7 +18130,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     const upd=(dispoMsgs||[]).map(m=>{const rcpt=[...(m.to||[]),...(m.cc||[])].map(emLow);
       return(emLow(m.from)!==me&&rcpt.includes(me)&&!(m.readBy||[]).map(emLow).includes(me))?{...m,readBy:[...(m.readBy||[]),me]}:m;});
     if(upd.some((m,i)=>m!==(dispoMsgs||[])[i]))setDispoMsgs(upd);
-   },[view,dispoMsgs]);
+   },[view,dispoMsgs,me]);
 
   const ChipPerson=(p,list,setter)=>{const e=emLow(p.email);const dis=setter===setCc&&toPeople.includes(e);
     // S38 (11.09.2026) — la pastille éteinte disait seulement « non ». Elle
@@ -18678,7 +18678,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin||darfEinladen)loadKonten(); },[]);
-  const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
+  const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
@@ -20533,7 +20533,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   const saveIst=async(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
     if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
     const istN=netMinutes(von,bis);
-    const st=Math.abs(istN-e.net)<=tol?"ok":"offen";
+    const vorherIst=ist[e.id];const neuerWert=!vorherIst||vorherIst.von!==von||vorherIst.bis!==bis;const entschieden=!!(vorherIst&&vorherIst.st&&vorherIst.st!=="offen");const st=(entschieden&&neuerWert)?"offen":(entschieden?vorherIst.st:(Math.abs(istN-e.net)<=tol?"ok":"offen"));
     const mon=dd?monthKey(dd):(e.date?monthKey(e.date):null);
     let zu=false;
     // On ne refuse jamais sur une ignorance : une lecture ratée laisse passer
