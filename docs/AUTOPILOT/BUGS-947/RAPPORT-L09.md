@@ -1187,3 +1187,53 @@ Lint zéro.
 trois dossiers. Je l'écris sur l'autorisation explicite de la fenêtre relayée par la
 coordination (« le témoin se retourne chez lui »), et le fichier ne contient qu'un témoin —
 aucune ligne de production d'un autre lot n'est touchée.
+
+---
+
+## ㉑ TEXTE SIGNALÉ, NON PRIS — `"LN fehlt"` PORTE CINQ SIGLES QUI N'EXISTENT NULLE PART
+
+Trouvé par **L12** en vérifiant ma tranchée du sigle, et confirmé ici par mesure — avec un
+périmètre plus large que celui qu'il décrivait : ce n'est pas une anomalie polonaise, c'est
+**les cinq langues**.
+
+```
+src/i18n.auto.js:5978    "LN fehlt": "JP manquant"     (fr)
+src/i18n.auto.js:19625   "LN fehlt": "PoW missing"     (en)
+src/i18n.auto.js:33263   "LN fehlt": "HB eksik"        (tr)
+src/i18n.auto.js:46902   "LN fehlt": "Brak DW"         (pl)
+src/i18n.auto.js:60549   "LN fehlt": "DP lipsă"        (ro)
+```
+Et aucun de ces cinq sigles n'a **d'entrée explicite ailleurs** : `DW`, `JP`, `PoW`, `HB`,
+`DP` → **0 occurrence** dans `i18n.auto.js` comme dans `i18n.js`.
+
+**Pourquoi c'est un défaut et pas un goût** : partout ailleurs la maison nomme ce document
+`LN`, et elle l'a écrit à la main cinq fois (`"LN": "LN"` dans les cinq langues, comme
+`RE` et `ANR` ; seul `KW`, abréviation de calendrier, est localisé — `Sem. / Week / Hafta /
+Tydz. / Săpt.`). **Cette seule chaîne invente donc cinq noms pour la chose que tout le reste
+de l'écran appelle `LN`** : l'ouvrier qui lit « Brak DW » ou « JP manquant » n'a aucun autre
+endroit dans l'application où ce sigle apparaît. La correction serait, à chaque ligne, le
+sigle de la maison : `"LN manquant"`, `"LN missing"`, `"LN eksik"`, `"Brak LN"`,
+`"LN lipsă"`.
+
+**JE NE LE PRENDS PAS, et pour une raison mesurée, pas par étiquette de périmètre :**
+`src/i18n.auto.js` porte en première ligne « **Généré par `scripts/complete-i18n.cjs`** », et
+plusieurs scripts y écrivent (`scripts/smart/i18n-einfuegen.mjs`,
+`i18n-dedoublonner.py`, `katalog-sprachen.mjs`). Une retouche à la main, **pendant un train
+dont la passe des générateurs fait partie**, serait soit écrasée, soit transformée en diff de
+génération que personne n'a demandé. Et c'est une **chaîne existante vue par un ouvrier**,
+pas une dette à poser : elle se décide, elle ne se glisse pas.
+
+Donc : **signalé à la coordination avec la mesure et le remplacement exact**, pour le
+dictionnaire et son générateur (territoire de L02), après le train. Rien n'est rouge, rien
+ne bloque, et personne ne m'a attribué cet item.
+
+**Et la méthode de L12 est meilleure que la mienne, je la retiens** : il a mesuré l'entrée
+**explicite** (`hasOwnProperty`) au lieu de se fier au rendu, parce que `ttFor` **rend la clé
+elle-même quand elle est inconnue** — lire une preuve de sigle au travers du rendu
+« confirmerait » donc `DW` et `JP`, qui n'existent nulle part. Ma propre preuve portait bien
+sur les lignes littérales du fichier et non sur `ttFor`, mais sa garde est la bonne et c'est
+celle qu'il faut écrire : **le repli d'identité est le troisième membre de la famille**
+nommée au ⑭ et au ⑱ — `Number("")` qui vaut 0, `slice(-1)` qui rend un caractère, et
+`ttFor` qui rend sa clé. Les trois **répondent quelque chose de vrai quand la donnée
+manque** ; le dernier est le plus perfide, parce qu'il ne ressemble pas à un garde qui passe,
+il ressemble à une **confirmation**.
