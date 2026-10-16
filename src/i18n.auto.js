@@ -13659,6 +13659,7 @@ export default {
     "nie gemessen (BLOCKED)": "jamais mesuré (BLOCKED)",
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "La recette n'a jamais pu poser la question (BLOCKED) : la précondition manquait. Ce n'est pas une réponse fausse de l'application, et cela ne compte pas dans le jouable.",
     "(der Beweis nennt es nicht)": "(la preuve ne le dit pas)",
+    "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Mot de passe enregistré. La déconnexion sur les autres appareils n’a pas pu être confirmée : une session ouverte avec l’ancien mot de passe peut y subsister.",
   },
   "en": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Switching request documents (form, switching order, confirmation number)",
@@ -27298,6 +27299,7 @@ export default {
     "nie gemessen (BLOCKED)": "never measured (BLOCKED)",
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "The recipe could never ask the question (BLOCKED): the precondition was missing. This is not a wrong answer from the application, and it does not count towards what is playable.",
     "(der Beweis nennt es nicht)": "(the evidence does not say)",
+    "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Password set. Signing out on other devices could not be confirmed: a session opened with the old password may still be open there.",
   },
   "tr": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Kesme talebi belgeleri (form, anahtarlama emri, geri bildirim numarası)",
@@ -40937,6 +40939,7 @@ export default {
     "nie gemessen (BLOCKED)": "hiç ölçülmedi (BLOCKED)",
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Tarif soruyu hiç soramadı (BLOCKED): ön koşul yoktu. Bu, uygulamanın yanlış bir yanıtı değildir ve oynanabilir sayıya girmez.",
     "(der Beweis nennt es nicht)": "(kanıt bunu söylemiyor)",
+    "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Şifre kaydedildi. Diğer cihazlarda oturum kapatma doğrulanamadı: eski şifreyle açılmış bir oturum orada hâlâ açık olabilir.",
   },
   "pl": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Dokumenty wniosku o wyłączenie (formularz, polecenie łączeniowe, numer potwierdzenia)",
@@ -54582,6 +54585,7 @@ export default {
     "nie gemessen (BLOCKED)": "nigdy nie zmierzono (BLOCKED)",
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Przepis nigdy nie mógł zadać pytania (BLOCKED): brakowało warunku wstępnego. To nie jest błędna odpowiedź aplikacji i nie liczy się do grywalnego.",
     "(der Beweis nennt es nicht)": "(dowód tego nie podaje)",
+    "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Hasło zostało ustawione. Nie udało się potwierdzić wylogowania na innych urządzeniach: sesja otwarta starym hasłem może tam nadal działać.",
   },
   "ro": {
     "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Documentele cererii de scoatere de sub tensiune (formular, ordin de comutare, număr de confirmare)",
@@ -68222,5 +68226,6 @@ export default {
     "nie gemessen (BLOCKED)": "niciodată măsurat (BLOCKED)",
     "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Rețeta nu a putut pune niciodată întrebarea (BLOCKED): precondiția lipsea. Aceasta nu este un răspuns greșit al aplicației și nu intră în numărul jucabil.",
     "(der Beweis nennt es nicht)": "(dovada nu o spune)",
+    "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.": "Parola a fost setată. Deconectarea pe alte dispozitive nu a putut fi confirmată: o sesiune deschisă cu parola veche poate fi încă activă acolo.",
   }
 };
