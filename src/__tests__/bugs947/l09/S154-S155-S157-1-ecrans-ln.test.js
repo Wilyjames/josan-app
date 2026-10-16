@@ -36,7 +36,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../../lib/woche.js";
-import { kwSpanne, kwVonIso } from "../../../modules/ln/postfach.js";
+import { kwSpanneVonTag, kwVonIso } from "../../../modules/ln/postfach.js";
 import { lnManagementListe } from "../../../modules/ln/management.js";
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -206,27 +206,27 @@ describe("S154-4 — « alleWochen » voit vraiment toutes les semaines", () => 
 
 // ------------------------------------------------------------
 describe("S155-5 / S155-6 — la clôture d'une semaine se mesure sur la SEMAINE", () => {
-  it("kwSpanne rend lundi→dimanche, quel que soit le jour montré", () => {
+  it("kwSpanneVonTag rend lundi→dimanche, quel que soit le jour montré", () => {
     for (const iso of ["2026-08-17", "2026-08-19", "2026-08-23"]) {
-      expect(kwSpanne(iso), iso).toEqual({ von: "2026-08-17", bis: "2026-08-23" });
+      expect(kwSpanneVonTag(iso), iso).toEqual({ von: "2026-08-17", bis: "2026-08-23" });
     }
   });
 
   it("une semaine à cheval sur deux années reste UNE semaine", () => {
-    expect(kwSpanne("2027-01-01")).toEqual({ von: "2026-12-28", bis: "2027-01-03" });
+    expect(kwSpanneVonTag("2027-01-01")).toEqual({ von: "2026-12-28", bis: "2027-01-03" });
     // et c'est bien la même KW ISO des deux côtés du 1er janvier
     expect(kwVonIso("2026-12-28").schluessel).toBe(kwVonIso("2027-01-03").schluessel);
   });
 
   it("un jour illisible ne désigne aucune semaine", () => {
     for (const x of ["", null, undefined, "irgendwas", "2026-02-31"]) {
-      expect(kwSpanne(x), String(x)).toBe(null);
+      expect(kwSpanneVonTag(x), String(x)).toBe(null);
     }
   });
 
   it("l'écran mesure la clôture sur SON deck, sans filtre de chantier ni de file", () => {
     expect(POSTFACH_VUE).toMatch(/const abschlussErwartungen = useMemo\(/);
-    expect(POSTFACH_VUE).toMatch(/const sp = kwSpanne\(clean\(von\)\);/);
+    expect(POSTFACH_VUE).toMatch(/const sp = kwSpanneVonTag\(clean\(von\)\);/);
     expect(POSTFACH_VUE).toMatch(/return e\.filter\(\(x\) => x\.datum >= sp\.von && x\.datum <= sp\.bis\);/);
     expect(POSTFACH_VUE).toMatch(/const abschlussDeck = useMemo\(\(\) => deckung\(abschlussErwartungen, lesung\.dossiers/);
     expect(POSTFACH_VUE).toMatch(/const schliessbar = useMemo\(\(\) => kwSchliessbar\(abschlussDeck\), \[abschlussDeck\]\);/);

@@ -81,7 +81,7 @@ import { registerRepository } from "../../datencenter/registerRepository.js";
 import { lnPostfachRepository, LN_POSTFACH_QK, LN_POSTFACH_STAND_QK } from "../postfachRepository.js";
 import {
   fuerBaustelle, nachZeitraum, filtern,
-  deckung, kwSchliessbar, kwVonIso, kwSpanne,
+  deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
   AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT,
@@ -305,7 +305,7 @@ export default function LnPostfach({
   const abschlussErwartungen = useMemo(() => {
     const e = rechnung.erwartungen;
     if (!Array.isArray(e)) return null;
-    const sp = kwSpanne(clean(von));
+    const sp = kwSpanneVonTag(clean(von));
     if (!sp) return null;      // aucune semaine désignée : rien à mesurer
     return e.filter((x) => x.datum >= sp.von && x.datum <= sp.bis);
   }, [rechnung.erwartungen, von]);

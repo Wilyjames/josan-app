@@ -163,7 +163,11 @@ export function kwVonIso(iso) {
 // ------------------------------------------------------------
 /** `{ von, bis }` — lundi et dimanche, en jours ISO, de la semaine du jour
  *  donné. Un jour illisible rend `null` : aucune semaine n'est désignée. */
-export function kwSpanne(iso) {
+// Le nom porte « VonTag » parce que `src/lib/assistent/faktenraum.js` exporte
+// deja un `kwSpanne(kw, jahr)` — meme mot, tout autre sens (un numero de KW et
+// une annee, pas un jour). Un nom deja pris est un piege muet : qui prend le
+// mauvais recoit une autre forme sans qu'aucun banc ne crie.
+export function kwSpanneVonTag(iso) {
   const d = tagAusIso(iso);
   if (!d) return null;
   const montag = new Date(d.getTime());
