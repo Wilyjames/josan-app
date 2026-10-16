@@ -5742,7 +5742,7 @@ function Dispo(props){
           <span>🗓 {tt("Noch keine Woche angelegt — die Disposition beginnt direkt in der App.")}</span>
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
           <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
-        {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
+        {view==="cockpit"&&<Cockpit {...props} antraegeSicht={(antraege||[]).filter(seesAntrag)} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {/* 05.09.2026, S79 : `goto` — le panneau de l'Abschluss renvoie vers
             l'écran où un point ouvert se traite ; sans lui les chiffres du
             panneau ne mènent nulle part (même contrat qu'au Cockpit). */}
@@ -6238,7 +6238,7 @@ function Dispo(props){
         title={tt("Das ganze Menü öffnen")} aria-expanded={menuOpen} aria-controls="side-nav"
         onClick={()=>setMenuOpen(true)}>☰<span>{tt("Mehr")}</span></button>
     </nav>}
-    {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast}/>}
+    {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast} demo={props.demoOn}/>}
   </div>);
 }
 
@@ -6246,7 +6246,7 @@ function Dispo(props){
 // `conf` (l'ancien magasin « semaine entière ») a quitté la signature le
 // 08.08 : le Cockpit lit désormais le tri-état par vacation, comme l'écran
 // Bestätigungen. Le prop reste passé par le spread, simplement plus lu.
-function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
+function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
   const now=today0();
   const twi=weekIndexForDate(data,now);
   const week=twi>=0?data.weeks[twi]:null;
@@ -6292,7 +6292,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
   const bestC=useBestaetigung(week);
   const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
-  const openA=antraege.filter(a=>a.status==="eingereicht");
+  const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd).length;
   const warns=[];
   // 04.09.2026, règle (2) — C-1 : ces quatre-là nomment une Schicht qui vit dans
@@ -7763,7 +7763,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);
     // n°321 : carte indexée par nom, remplie depuis le plan et lue (l. 3347)
     // avec un nom de Stammdaten — même autorité des deux côtés.
-    if(dd&&week.monday&&monthKey(dd)===monthKey(revDate(week.monday)||dd)){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});
+    if(dd&&week.monday&&wochenMonate(week.monday).includes(monthKey(dd))){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});
   // Auslastung der ANGEZEIGTEN Woche je Mitarbeiter (Wortlaut §10: nicht überlasten).
   const weekH=weekAuslastung(week);
   const noten=data.stammdaten.noten||{};
@@ -13263,7 +13263,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
   // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
   const sees=(a)=>{
-    if(a.typ==="tausch"||a.typ==="vorschuss")return false;
+    if(a.typ==="tausch"||a.typ==="vorschuss"||drole==="lohn")return false;
     return limited?(a.typ==="urlaub"||a.typ==="krank"):true;
   };
   // n°119 (S-144) : TOUT ce qui suit attend que l'écriture ait tenu. Sans
@@ -15112,8 +15112,8 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const wkBericht=(wt)=>{const w=data.weeks.find(x=>x.tag===wt);const rec=fuelwk[wt];
     if(!rec)return null;
     const m=w?revDate(w.monday):null;const kw=m?isoWeek(m):"?";
-    const i=data.weeks.findIndex(x=>x.tag===wt);
-    const prev=i>0?fuelwk[data.weeks[i-1].tag]:null;
+    const mPrev=m?new Date(m.getTime()):null;if(mPrev)mPrev.setDate(mPrev.getDate()-7);
+    const prev=mPrev?(fuelwk[weekTagFor(mPrev)]||null):null;
     const cmp=prev&&prev.eur>0?Math.round((rec.eur-prev.eur)/prev.eur*100):null;
     // 03.09.2026 — Q23 (finition) : LE RAPPORT DE SEMAINE DIT SON/SES MOIS.
     // Le total KW ne change pas — c'est bien la semaine qu'on rapporte — mais
