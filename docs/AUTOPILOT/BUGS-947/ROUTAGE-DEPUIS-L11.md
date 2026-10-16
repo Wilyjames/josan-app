@@ -550,3 +550,224 @@ Piege de forme, si vous le reprenez : la classe `[^\u0000-\u007F]` fait rougir
 `no-control-regex`, et la maison ne desactive pas une regle pour un banc. Lire
 le point de code (`codePointAt(0) > 127`) sur des jetons `/[\p{L}\p{N}_$]+/gu`
 est plus juste de toute facon.
+
+---
+
+## 11. COORDINATION (ou LOT L15) — J'AI CASSE DEUX CELLULES DE
+## `src/__tests__/lauf4/kontrollen.test.js`, ET C'EST MECANIQUE
+
+Ajoute le 16.10 apres-midi. **Je le dis d'abord parce que c'est a ma charge, et
+je ne peux pas le reparer moi-meme : les deux fichiers a corriger
+(`scripts/v10/lauf4/kontrollen.mjs` et
+`docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.kontrolle.json`) n'appartiennent a
+aucun perimetre, et mon cahier m'interdit les scripts qui ecrivent.**
+
+### La mesure
+
+| | `kontrollen.test.js` |
+|---|---|
+| perimetre L11 remis a `origin/bugs947/base` | **8 / 8 vert** |
+| perimetre L11 de ma branche (`9649719be`) | **6 / 8** — ① et ⑦ rouges |
+
+Mesure faite en remettant mes cinq modules a la base
+(`git checkout origin/bugs947/base -- src/modules/<m>`), en jouant le banc,
+puis en restaurant (arbre identique a HEAD apres coup, verifie).
+
+### ⑦ « chaque motif cite se lit a sa ligne de source »
+
+Le registre FAKTEN de `scripts/v10/lauf4/kontrollen.mjs` cite ses motifs par
+**`fichier:ligne`**, en dur. Exemple, la cellule que le banc nomme :
+
+```
+chatRepository.nachrichtBearbeiten · "motif":"nichtMeins",
+  "quelle":"src/modules/chat/logic.js:862"
+```
+
+A la base, `chat/logic.js:862` portait bien
+`if (!michId || msg.vonId !== michId) return { ok: false, grund: "nichtMeins" };`.
+Mon travail a ajoute des lignes AU-DESSUS (S099-5 : `abteilungNamensKonflikte`
+rend desormais une `Map`), donc **la meme ligne, octet pour octet, se lit
+maintenant l.929**. `logic.js:862` porte aujourd'hui `partnerAus`.
+
+**Le code n'a pas change : c'est la ligne qui a bouge.** C'est exactement le
+cas que L15 a tranche pour `zuruecknehmenEntscheid` — la carte jugeait au nom,
+il a corrige son instrument, pas le code. Ici la carte juge au NUMERO DE LIGNE.
+
+Mesure complete : **34 citations FAKTEN perimees sur les 82 qui visent mes cinq
+modules**, et les 34 sont des deplacements purs. La liste exacte, ancienne
+ligne -> nouvelle ligne, avec le contenu de la ligne pour que la substitution
+se verifie :
+
+```
+src/modules/chat/logic.js:862  ->  src/modules/chat/logic.js:929  ·  if (!michId || msg.vonId !== michId) return { ok: false, grund: "nichtMe
+src/modules/chat/repository.js:364  ->  src/modules/chat/repository.js:154  ·  if (!clean(grund)) return { verboten: "grund" };
+src/modules/koordination/repository.js:1070  ->  src/modules/koordination/repository.js:1169  ·  if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+src/modules/koordination/repository.js:1222  ->  src/modules/koordination/repository.js:1347  ·  if (!darfBerichtArchivieren(rolle, schreibRechte)) throw new Error("Kein
+src/modules/koordination/repository.js:1244  ->  src/modules/koordination/repository.js:1347  ·  if (!darfBerichtArchivieren(rolle, schreibRechte)) throw new Error("Kein
+src/modules/koordination/repository.js:1246  ->  src/modules/koordination/repository.js:1371  ·  if (!g) throw new Error("Grund ist Pflicht");
+src/modules/koordination/repository.js:1282  ->  src/modules/koordination/repository.js:1407  ·  if (!darfBerichteLesen(rolle, schreibRechte)) throw new Error("Keine Ber
+src/modules/koordination/repository.js:1361  ->  src/modules/koordination/repository.js:1407  ·  if (!darfBerichteLesen(rolle, schreibRechte)) throw new Error("Keine Ber
+src/modules/koordination/repository.js:1472  ->  src/modules/koordination/repository.js:1597  ·  if (!darfAnlageEntfernen(b, akteur, rolle)) throw new Error("Keine Berec
+src/modules/koordination/repository.js:1509  ->  src/modules/koordination/repository.js:1634  ·  if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+src/modules/koordination/repository.js:1546  ->  src/modules/koordination/repository.js:1671  ·  if (!clean(grund)) throw new Error("Ohne Grund wird nichts geschlossen")
+src/modules/koordination/repository.js:1549  ->  src/modules/koordination/repository.js:1674  ·  throw new Error("Diese Entscheidung ist bereits geschlossen");
+src/modules/koordination/repository.js:1611  ->  src/modules/koordination/repository.js:1736  ·  if (!clean(grund)) throw new Error("Ohne Grund wird nichts vertagt");
+src/modules/koordination/repository.js:1649  ->  src/modules/koordination/repository.js:1774  ·  if (!clean(grund)) throw new Error("Ohne Grund wird nichts abgelehnt");
+src/modules/koordination/repository.js:1693  ->  src/modules/koordination/repository.js:1829  ·  if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur 
+src/modules/koordination/repository.js:1723  ->  src/modules/koordination/repository.js:1829  ·  if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur 
+src/modules/koordination/repository.js:1726  ->  src/modules/koordination/repository.js:1862  ·  if (!alt) throw new Error("Entscheidung nicht gefunden");
+src/modules/koordination/repository.js:596  ->  src/modules/koordination/repository.js:633  ·  throw new Error("Organisation ist nicht akzeptiert");
+src/modules/koordination/repository.js:597  ->  src/modules/koordination/repository.js:634  ·  if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur 
+src/modules/koordination/repository.js:599  ->  src/modules/koordination/repository.js:636  ·  throw new Error("Keine Berechtigung für diese Korrektur");
+src/modules/koordination/repository.js:641  ->  src/modules/koordination/repository.js:678  ·  if (t.status !== "geprueft") throw new Error("Aufgabe ist nicht geprüft"
+src/modules/koordination/repository.js:644  ->  src/modules/koordination/repository.js:634  ·  if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur 
+src/modules/koordination/repository.js:646  ->  src/modules/koordination/repository.js:636  ·  throw new Error("Keine Berechtigung für diese Korrektur");
+src/modules/koordination/repository.js:740  ->  src/modules/koordination/repository.js:757  ·  if (!t) throw new Error("Aufgabe nicht gefunden");
+src/modules/koordination/repository.js:746  ->  src/modules/koordination/repository.js:794  ·  if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+src/modules/koordination/repository.js:906  ->  src/modules/koordination/repository.js:991  ·  throw new Error("Nur die betroffene Abteilung kann dieses Ziel melden");
+src/modules/koordination/repository.js:911  ->  src/modules/koordination/repository.js:996  ·  ? "Rückmeldung liegt bereits vor — sie wartet auf Prüfung"
+src/modules/koordination/repository.js:963  ->  src/modules/koordination/repository.js:1062  ·  throw new Error("Nur wer das Ziel gesetzt hat, kann es prüfen");
+src/modules/notifications/repository.js:504  ->  src/modules/notifications/repository.js:512  ·  if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur 
+src/modules/notifications/repository.js:509  ->  src/modules/notifications/repository.js:517  ·  if (!lot) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+src/modules/notifications/repository.js:512  ->  src/modules/notifications/repository.js:520  ·  if (schonZurueck) throw new Error("Diese Lesemarkierung wurde bereits zu
+src/modules/notifications/repository.js:699  ->  src/modules/notifications/repository.js:707  ·  if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur 
+src/modules/notifications/repository.js:702  ->  src/modules/notifications/repository.js:710  ·  if (!alt.b) throw new Error("Diese Meldung wurde nicht abgelehnt");
+src/modules/todo/repository.js:137  ->  src/modules/todo/repository.js:186  ·  if (!clean(grund)) throw new Error("Grund ist Pflicht: warum wird die Er
+```
+
+Une seule remonte au lieu de descendre : `chat/repository.js:364 -> :154`,
+parce que la factorisation de `zuruecknehmenEntscheid` a porte le juge en haut
+du fichier. C'est la cellule que L15 a nommee.
+
+### ① « les fichiers de jour sont exactement ce que le generateur rend »
+
+Celle-la se repare **toute seule**, et c'est important : le generateur
+RE-DERIVE ses ancres du code courant, donc il rend deja les bons numeros ; ce
+sont les fichiers de jour, engendres avant mon travail, qui sont en retard.
+
+Mesure sur le premier jour qui differe, `2026-11-26.kontrolle.json` :
+**39 lignes differentes, toutes des numeros de ligne**, par exemple
+
+| le fichier dit | le generateur rend |
+|---|---|
+| `BerichtLeser.jsx:183` | `BerichtLeser.jsx:208` |
+| `koordination/repository.js:1382` | `koordination/repository.js:1507` |
+| `TodoEcke.jsx:147` | `TodoEcke.jsx:153` |
+| `koordination/repository.js:1171` | `koordination/repository.js:1296` |
+
+`erzeugeKontrollen().bericht.fehlendeFakten` vaut `[]` : aucune porte ne
+manque, rien de structurel n'a bouge. **Il suffit de rejouer le generateur et
+de committer les fichiers de jour.** Je ne le fais pas : mon cahier interdit
+les scripts qui ecrivent, et ce dossier n'est pas mon perimetre.
+
+### ET LE POINT QUI DEPASSE MON LOT
+
+**Ces deux cellules seront rouges apres la fusion QUOI QU'IL ARRIVE.** Tout lot
+qui a ajoute une ligne au-dessus d'un motif cite par FAKTEN decale ce motif.
+Seize lots ont travaille dans `src/modules/`. Mon lot seul en deplace 34 ; je
+ne vois pas les branches des autres, mais le mecanisme est le meme chez
+chacun.
+
+Donc, pour le train 1 : il faut UNE passe de regeneration apres la fusion, pas
+seize. Ordre propose :
+1. fusionner les seize lots ;
+2. rejouer le generateur (`scripts/v10/lauf4/kontrollen.mjs`) et committer les
+   fichiers de jour — ① redevient vert ;
+3. mettre a jour les `quelle` tenues en dur dans FAKTEN — ⑦ redevient vert. La
+   substitution se derive mecaniquement : pour chaque citation `f:n`, prendre
+   la ligne `n` de `origin/bugs947/base:f` et chercher cette ligne exacte dans
+   `f` tel qu'il est apres la fusion. Mon script de derivation est reproductible
+   en vingt lignes, et la liste de mes 34 est au-dessus, deja derivee.
+
+### LE REMEDE DURABLE, qui est la vraie lecon
+
+Une citation qui epingle un NUMERO DE LIGNE casse a chaque edition au-dessus
+d'elle. Elle ne mesure pas ce qu'elle croit mesurer : elle mesure la stabilite
+du fichier. Le banc ⑦ cherche deja la phrase dans une fenetre de +-3 lignes
+autour de la ligne citee ; **elargir cette fenetre au FICHIER, en exigeant que
+la phrase y soit unique (ou en prenant la plus proche), rend le registre
+insensible a la derive sans rien perdre de sa force** — un motif qui disparait
+vraiment du fichier reste rouge, ce qui est tout ce que la cellule doit dire.
+
+C'est le geste de L15, applique une cellule plus loin : corriger l'instrument,
+pas le code.
+
+---
+
+## 12. COORDINATION — `anschlaegeRepository.erstellen#IDEMPOTENCE` : les deux
+## descriptions disent LA MEME CHOSE, et l'attribution est fausse
+
+La coordination m'a rapporte un desaccord entre la fenetre de bureau et L15 sur
+cette cellule, et m'a demande si je savais lequel des deux sens etait le bon.
+Reponse mesuree : **aucun des deux n'est faux, ils disent la meme chose** — et
+ce qui est faux, c'est **a qui le changement est attribue**.
+
+### Les deux descriptions, cote a cote
+
+* La fenetre : « la fiche FAKTEN dit `ohne` alors que le balayage dit
+  maintenant `gruen` ».
+* L15 : « le jour dit `gruen`, le registre corrige dit `ohne` ».
+
+« le jour » = le fichier de jour engendre. « le registre » = la fiche FAKTEN.
+Les deux phrases mettent donc le `gruen` du MEME cote (le balayage et son
+fichier de jour) et le `ohne` du MEME cote (la fiche). **Il n'y a pas deux sens,
+il y a deux noms pour les deux memes cotes.** Rien a reconcilier.
+
+### La mesure, piece par piece
+
+| source | ce qu'elle dit |
+|---|---|
+| `src/diagnose/gate-sweep.json`, engendre le **2026-10-15T14:27:59Z** | `erstellen#IDEMPOTENCE` : `stand: "gruen"`, ligne 73, beleg `clientRequestId = null }) {` — et `banc.stand: "FAIL"` |
+| `drehbuch/2026-11-26.kontrolle.json` | `IDEMPOTENCE : gruen` — d'accord avec le balayage, la cellule ③ passe |
+| fiche FAKTEN, `kontrollen.mjs:1319` | `idempotenz.verhalten` : « **repeter la publication ajoute un second Aushang a chaque appel (id neuf)** » ; `zweifel` : « DOUBLE CLICK : la garde l.84 ne refuse que le vide, **deux appels identiques ecrivent deux Aushaenge** » |
+
+Donc : **la prose de la fiche est perimee, le verdict du balayage est a jour.**
+C'est la fiche qui doit suivre, et la fenetre a raison sur ce point.
+
+### MAIS CE N'EST PAS MOI QUI AI CHANGE CE VERDICT
+
+La fenetre ecrit « c'est TOI qui as repare la course, donc le verdict a
+legitimement change ». C'est faux, et il vaut mieux le corriger : une
+attribution fausse dans un registre se paie deux fois.
+
+Trois mesures :
+
+1. **La garde d'idempotence d'`erstellen` etait DEJA dans la base.**
+   `git show origin/bugs947/base:src/modules/anschlaege/repository.js` la
+   porte, avec son commentaire date : « **15.10.2026 (LAUF 4, D-IDEM — forme
+   (a), tranchee par Wilfrid)** — UN DOUBLE ENVOI N'EST PAS DEUX ANNONCES ».
+   Le `clientRequestId` et le `gleicherRuf` sont de Wilfrid, pas de moi.
+2. **`gate-sweep.json` n'a pas bouge sur ma branche**
+   (`git log origin/bugs947/base..HEAD -- src/diagnose/gate-sweep.json` est
+   vide), et il a ete engendre le 15.10 a 14:27 UTC. **Mon premier commit est
+   du 16.10 a 01:46 UTC**, dix heures plus tard. Le `gruen` precede tout mon
+   travail.
+3. **Je n'ai pas touche `erstellen`.** Mon seul changement dans
+   `anschlaege/repository.js` est `seedeDemoAnschlaege` — le SEMIS de
+   demonstration, devenu `async` et entre dans la file serialisee de la clef
+   (defaut P1 `JOSAN-V2-L04`, commit `911423e4c`).
+
+Et c'est precisement pour cela que **j'ai REJETE le constat 004 de l'annexe B**
+(« course `anschlaege.erstellen` ») : il etait deja ferme avant moi, par
+`seriellesRepository` et par ce `clientRequestId`, et je l'ai prouve par 7
+mesures (`B004-anschlaege-erstellen.test.js`). Un rejet avec preuve, pas une
+correction.
+
+### Le reste du desaccord, qui est reel et que personne n'a encore nomme
+
+Dans la MEME cellule, le balayage porte deux verdicts qui ne s'accordent pas
+entre eux : `stand: "gruen"` (la colonne CODE) et `banc.stand: "FAIL"` (la
+colonne JOUEUR), avec pour grief « le geste rejoue change le monde ». Idem sur
+`DOUBLE CLICK` : `gruen` au code, `FAIL` au banc, « deux appels en vol
+n'egalent pas un appel ».
+
+Lecture : le code PORTE la garde (donc `gruen` au code est juste), mais le
+joueur du banc ne la DECLENCHE pas, parce que ses deux appels ne passent pas de
+`clientRequestId` — or la garde ne peut rien sans clef, c'est son contrat
+meme (« deux publications DELIBEREES portent deux clefs »). Ce n'est donc ni le
+code ni le balayage qui sont en tort : **c'est l'essai du joueur qui doit
+porter la clef**, et la prose de la fiche qui doit cesser de dire le contraire.
+Les deux se corrigent au meme endroit, dans FAKTEN.
+
+Je n'y touche pas : hors perimetre, et c'est une lecture — elle appartient a la
+fenetre. Je remonte la mesure.

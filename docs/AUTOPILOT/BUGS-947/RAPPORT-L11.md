@@ -569,6 +569,43 @@ et faisait rougir `no-control-regex`. **La maison ne desactive pas une regle
 pour un banc** : l'outil lit le point de code (`codePointAt(0) > 127`) sur des
 jetons `/[\p{L}\p{N}_$]+/gu`. Plus juste, et ca se lit.
 
+### Deux cellules de `lauf4/kontrollen.test.js` que j'ai cassees
+
+A declarer, parce que c'est a ma charge et que je ne peux pas le reparer
+moi-meme. Mesure : perimetre remis a la base, `kontrollen.test.js` est **8/8
+vert** ; avec ma branche, **6/8** — ① et ⑦ rouges.
+
+Les deux sont **mecaniques, et aucune n'est une regle enfreinte** : le registre
+FAKTEN de `scripts/v10/lauf4/kontrollen.mjs` cite ses motifs par
+`fichier:ligne`, en dur, et mes ajouts ont decale les lignes. **34 citations
+perimees sur les 82 qui visent mes cinq modules**, toutes des deplacements purs
+(la ligne est identique octet pour octet, elle a juste change de numero : par
+exemple `nichtMeins`, cite a `chat/logic.js:862`, se lit maintenant l.929).
+Pour ① les 39 differences du premier jour sont des numeros de ligne que le
+generateur RE-DERIVE : il rend deja les bons, ce sont les fichiers de jour qui
+sont en retard, et une regeneration suffit.
+
+Je ne corrige ni l'un ni l'autre : `scripts/v10/lauf4/` et
+`docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/` n'appartiennent a aucun perimetre, et
+mon cahier m'interdit les scripts qui ecrivent. **Et ces deux cellules seront
+rouges apres la fusion quoi qu'il arrive** : seize lots ont ajoute des lignes
+dans `src/modules/`. Il faut UNE passe de regeneration apres la fusion, pas
+seize. Liste des 34, ordre propose et remede durable : section 11 de
+`ROUTAGE-DEPUIS-L11.md`.
+
+### `anschlaegeRepository.erstellen#IDEMPOTENCE` n'est pas de moi
+
+La coordination m'a rapporte que la fenetre de bureau attribue a mon correctif
+le passage de cette cellule a `gruen`. Mesure : non. La garde `clientRequestId`
+d'`erstellen` est **dans la base**, datee « 15.10.2026 (LAUF 4, D-IDEM — forme
+(a), tranchee par Wilfrid) » ; `gate-sweep.json` a ete engendre le 15.10 a
+14:27 UTC et n'a pas bouge sur ma branche ; mon premier commit est du 16.10 a
+01:46 UTC. Mon seul changement dans `anschlaege/repository.js` est
+`seedeDemoAnschlaege`, pas `erstellen`. C'est precisement pourquoi j'ai REJETE
+le constat 004 : il etait deja ferme avant moi. Detail et le desaccord reel
+qui reste (`stand: gruen` au code contre `banc: FAIL` au joueur, parce que
+l'essai ne porte pas de `clientRequestId`) : section 12 du routage.
+
 ### Ce que L15 m'a transmis, et que je ne defais pas
 
 L15 ecrit que ma factorisation de la decision de retrait dans
