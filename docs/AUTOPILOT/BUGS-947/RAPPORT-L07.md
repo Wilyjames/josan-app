@@ -1755,3 +1755,195 @@ par `datencenter/__tests__/k3-die-messung-auf-einem-benannten-korpus.test.js`.
 celui-la. Les trois sont a reverter, jamais a commiter : un lot qui pousse un
 registre genere par SA passe l impose a la fusion comme s il etait une mesure
 de la maison.
+
+---
+
+## UN DE MES CINQ ECHANGES A ACHETE L ALLEMAND-POUR-TOUS AVEC DU FAUX FRANCAIS
+
+Le lot L02 — c est son catalogue — m a releve que la clef que j avais choisie
+pour `KraftstoffAnfrage.jsx` porte une mauvaise traduction francaise. Il a
+raison. Voici la mesure, puis la decision, puis ce que je route.
+
+### LA MESURE : UNE SEULE CELLULE, ET C EST LE FRANCAIS
+
+J ai lu les cinq langues des **six** clefs que mes echanges de ce matin ont
+posees. Une seule cellule est fausse, sur une seule clef :
+
+| `"Diese Schicht steht nicht mehr im Plan."` | rendu | verdict |
+|---|---|---|
+| fr | `"Ce changement n'est plus prévu."` | **FAUX DEUX FOIS** |
+| en | `"This shift is no longer on the schedule."` | juste |
+| tr | `"Bu vardiya artık programda yer almıyor."` | juste |
+| pl | `"Tej zmiany nie ma już w harmonogramie."` | juste |
+| ro | `"Această tură nu mai este în program."` | juste |
+
+Faux deux fois, et non pas approximatif : `Schicht` rendu par
+« changement » — une vacation n est pas un changement, et la maison, elle,
+dit « vacation » (`"Schichten angelegt"` → « Vacations créées »,
+`"Geprüfte Schichten"` → « Vacations examinées », et une quarantaine d autres).
+Et `Plan` rendu par « prévu » : le plan, qui est un objet de la maison,
+disparait de la phrase.
+
+Les cinq autres clefs que j ai posees sont justes dans les cinq langues,
+verifiees ligne par ligne : `"Aufteilung: mindestens eine Baustelle wählen"`,
+`"Dieser Bereich konnte nicht geladen werden."`,
+`"Kein Mitarbeiter gefunden"`, `"Keine Berechtigung"`,
+`"Benachrichtigung nicht zugestellt"`.
+
+### LE FAIT QUI CHANGE LA NATURE DU DEFAUT : LA CELLULE ETAIT DEJA LUE
+
+J ai cherche qui lisait cette clef **avant** mon echange. Reponse mesuree :
+
+```
+a la base (origin/bugs947/base) :
+  src/legacy/App.jsx:19803   toast(tt("Diese Schicht steht nicht mehr im Plan."),"err")
+a ma tete :
+  src/legacy/App.jsx:19803                                     (inchange, ce n est pas mon fichier)
+  src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:412  setFehler(...)
+  src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:413  toast(..., "warn")
+```
+
+La cellule fausse est **anterieure a moi et deja en production** : les lecteurs
+francais voient « Ce changement n'est plus prévu. » a cette porte de
+`src/legacy/App.jsx` depuis avant la campagne. Mon echange n a pas cree
+l exposition ; il a ajoute **un second lieu qui lit la meme cellule deja
+fausse**. Et `src/legacy/App.jsx` n est pas a moi non plus — c est le fichier
+reserve au lot L01. Le defaut d origine n a jamais ete dans mon perimetre.
+
+### CE QUE J AI COMPARE AVANT DE DECIDER : LE RECENSEMENT DES QUINZE
+
+Le catalogue contient **quinze** clefs qui portent `Schicht` et `Plan`
+ensemble. Trois d entre elles disent exactement la phrase que je veux, avec un
+francais juste — et chaque fois avec le mauvais sujet :
+
+| clef | francais | pourquoi je ne la prends pas |
+|---|---|---|
+| `"Diese Woche steht nicht mehr im Plan."` | « Cette semaine n'est plus dans le plan. » | le sujet est la **semaine**, pas la Schicht |
+| `"Der Einsatz steht nicht mehr im Plan"` | « L'intervention n'est plus au plan » | le sujet est l **Einsatz** |
+| `"Für heute steht keine Schicht in deinem Plan."` | « Aucune vacation n'est prévue aujourd'hui dans ton plan. » | portee **du jour**, pas de LA Schicht que l utilisateur vient de confirmer |
+| `"Schicht nicht mehr im Plan — die bestätigte Erwartung entfällt"` | « Vacation absente du plan — l'attente confirmée tombe » | sujet juste, francais juste, mais la queue **affirme une consequence de paie** qui n a pas lieu ici : elle dirait du faux dans les CINQ langues |
+
+**La seule clef dont le sujet allemand est juste est celle dont le francais est
+faux.** Ce n est pas une coincidence que j aurais pu deviner : il n y avait que
+la lecture pour le voir.
+
+Au passage, et c est pour L02 : le catalogue rend `Schicht` en francais de
+**quatre** manieres differentes dans le meme fichier — « vacation » (la forme
+de la maison), `Schicht` laisse en allemand, « changement » (faux), et
+« quart de travail » a la ligne `10223`, dans une cellule qui lit comme une
+sortie de machine (« Vous n'êtes actuellement pas programmé pour un quart de
+travail - dès que vous êtes programmé... »). Le defaut d uniformite est plus
+large que ma cellule.
+
+### LA DECISION, ET POURQUOI ELLE N EST PAS UN COMPROMIS
+
+Je **garde** la clef. Non pas faute de mieux : parce que la seule autre option
+dans mon perimetre est pire, et mesurablement.
+
+Inventer un litteral juste donnerait **une** cellule francaise correcte et
+**cinq cellules allemandes** a ma porte — une clef neuve n a aucune traduction
+jusqu a ce que `scripts/complete-i18n.cjs` tourne et que quelqu un ecrive les
+cinq cellules. C est exactement la regression que j ai trouvee et reparee ce
+matin : cinq clefs inventees que cinq groupes de langues lisaient en allemand.
+Je ne vais pas la refaire pour reparer une cellule.
+
+Le solde est donc : ma porte dit juste en allemand, en anglais, en turc, en
+polonais et en roumain, et elle repete en francais une faute que la maison
+porte deja ailleurs. **La reparation est d une cellule, dans un fichier qui
+n est pas le mien.**
+
+### CE QUE JE ROUTE A L02, QUI EN EST LE PROPRIETAIRE
+
+`src/i18n.auto.js` est **genere** par `scripts/complete-i18n.cjs`, et
+`src/i18n.js` est hors de mon perimetre par les CONSIGNES. Une correction de ma
+main y serait soit hors perimetre, soit effacee a la prochaine generation. Je
+route donc, avec le numero de ligne et la forme proposee :
+
+1. `src/i18n.auto.js:9878` (bloc `fr`) —
+   `"Diese Schicht steht nicht mehr im Plan."` : remplacer
+   « Ce changement n'est plus prévu. » par
+   **« Cette vacation n'est plus au plan. »** — « vacation » est le mot de la
+   maison pour `Schicht`, et « au plan » est la forme qu elle emploie deja aux
+   trois clefs freres ci-dessus. Deux lecteurs en beneficient d un coup :
+   `src/legacy/App.jsx:19803` (L01) et mes deux lignes.
+2. `src/i18n.auto.js:10223` (bloc `fr`) — la cellule « quart de travail », a
+   reecrire avec le mot de la maison ; elle lit comme une sortie de machine.
+3. Le defaut d uniformite : `Schicht` a quatre rendus francais dans le meme
+   catalogue. Ce n est pas a moi de trancher lequel gagne, mais il faut qu un
+   seul gagne.
+
+Et les **deux clefs ideales** que j avais signalees hier restent du meme
+ressort : une amelioration de libelle pour L02 au train 2, pas un bloquant.
+
+### CE QUE CA M APPREND, ET QUI N EST PAS UNE REGLE QUE J AVAIS
+
+J ai verifie, ce matin, que mes clefs **existaient** au catalogue — c est la
+mesure qui a repare la regression des cinq clefs muettes. Je n ai pas verifie
+qu elles **disaient juste**. Exister et dire juste sont deux proprietes
+differentes d une clef, et mon instrument ne mesurait que la premiere.
+
+> **Une clef presente au catalogue n est pas une clef juste. L appartenance se
+> mesure par un ensemble ; la justesse ne se mesure qu en lisant les cinq
+> cellules.**
+
+Et le corollaire, qui est la raison pour laquelle ce defaut m est revenu par
+L02 et non par moi : **le frere le plus ressemblant peut etre le mauvais, et il
+n y a que la lecture pour le voir.** Mon echange avait la bonne forme
+allemande ; c est precisement ce qui le rendait credible.
+
+Enfin, le fait de methode, qui rejoint les quatre criteres de la section
+precedente : ce defaut-la n a pas ete trouve par le lot qui l avait introduit.
+Il a ete trouve par le lot dont c etait le fichier. **Cinquieme occurrence
+aujourd hui du meme fait : l angle mort d une methode est invisible depuis
+cette methode.**
+
+### ET MA CLAUSE DE POPULATION PASSE DE UN ENSEMBLE A CINQ
+
+La meme lecture m a montre un trou dans **mon propre instrument**. La clause
+`S147-3 ter` versait les cinq langues dans **un seul** ensemble : une clef
+presente dans le seul bloc `fr` y passait donc pour traduite cinq fois.
+
+Ce n etait pas une inquietude theorique. Les cinq blocs n ont pas la meme
+population :
+
+| bloc | clefs |
+|---|---|
+| fr | 13350 |
+| en | 13350 |
+| tr | 13216 |
+| pl | 13215 |
+| ro | 13377 |
+
+**294 clefs du catalogue n existent que dans certaines langues** — 158 dans le
+seul `ro`, 131 dans les seuls `fr`+`en`, 5 ailleurs. Un seul ensemble pouvait
+donc cacher exactement le trou que la clause cherche.
+
+La clause lit maintenant **chaque bloc separement** et exige la clef dans les
+cinq. Elle a aussi perdu son ancrage `^` en debut de ligne : `src/i18n.js` met
+plusieurs clefs sur une meme ligne (`"Adressen":"Adresses","BAUSTELLEN-ADRESSEN":…`)
+et l ancrage en cachait toutes sauf la premiere. **Mesure : 1295 appels `tt()`
+dans mes trois modules, zero manque dans aucune des cinq langues.**
+
+Et la preuve que la nouvelle forme est **strictement** plus forte, parce qu une
+clause renforcee qui n attrape rien de plus n est pas renforcee :
+
+```
+clefs acceptees par UN ensemble et refusees par CINQ : 160
+  "A-Nummer/Baustelle & Betrag angeben"       ancienne : presente — nouvelle : manque tr,pl,ro
+  "ABGELEGTE ABRECHNUNGEN"                    ancienne : presente — nouvelle : manque tr,pl,ro
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"   ancienne : presente — nouvelle : manque tr,pl,ro
+```
+
+Si l une de mes 1295 clefs avait ete l une de ces 160, l ancienne clause
+l aurait declaree verte. Une seconde clause nomme d ailleurs l asymetrie
+elle-meme (`> 100` clefs partielles), pour que la forme a cinq ensembles porte
+sa propre raison d etre : si le catalogue etait uniforme, un seul ensemble
+aurait dit la meme chose.
+
+Les 294 clefs partielles sont **hors de mon perimetre** et routees a L02 avec
+le reste. Aucune n est a moi — c est precisement ce que la premiere clause
+prouve.
+
+**Mesures apres ce renforcement** : `S145-S150-ecrans-kraftstoff-low.test.js`
+passe de 36 a **37 clauses**, toutes vertes ; **220 clauses l07** vertes sous
+`TZ=Europe/Berlin` ; `npx eslint` a **0** sur mon perimetre.

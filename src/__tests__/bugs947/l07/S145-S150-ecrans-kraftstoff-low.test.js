@@ -484,13 +484,62 @@ describe("S147-3 bis — un bouton qui refuse pour un DROIT dit pourquoi", () =>
 //  EXACTES, parce que mon premier scanner acceptait une clef trouvee a
 //  l INTERIEUR d une clef plus longue et m en avait cache une des cinq.
 // ------------------------------------------------------------
+//  TROISIEME ETAT DE CETTE CLAUSE : CINQ ENSEMBLES, PAS UN.
+//
+//  La forme precedente versait les cinq langues dans UN SEUL ensemble. Une
+//  clef presente dans le seul bloc `fr` y passait donc pour traduite cinq
+//  fois. Ce n etait pas une inquietude theorique : les cinq blocs n ont PAS
+//  la meme population — fr 13350, en 13350, tr 13216, pl 13215, ro 13377 — et
+//  294 clefs du catalogue n existent que dans certaines langues. Un seul
+//  ensemble pouvait donc cacher exactement le trou que cette clause cherche.
+//  La clause lit maintenant chaque bloc de langue separement et exige la clef
+//  dans LES CINQ. Mesure a l ecriture : 1295 appels `tt()` dans mes trois
+//  modules, zero manque.
+//
+//  ET CE QU ELLE NE MESURE PAS, qu il faut dire : l APPARTENANCE se mesure
+//  par un ensemble, la JUSTESSE ne se mesure qu en lisant la cellule. Cette
+//  clause aurait laisse passer la cellule francaise de
+//  « Diese Schicht steht nicht mehr im Plan. » — presente dans les cinq
+//  langues, fausse dans une. C est le lot L02 qui l a lue. Voir le rapport.
+// ------------------------------------------------------------
 describe("S147-3 ter — aucune clef tt() de mes modules n est sans traduction", () => {
-  it("les cinq langues ont chaque clef que mes trois modules demandent", () => {
-    const catalogue = new Set();
-    for (const f of ["src/i18n.auto.js", "src/i18n.js"]) {
-      for (const g of lies(f).matchAll(/^\s*"((?:[^"\\]|\\.)*)"\s*:/gm)) catalogue.add(g[1]);
+  const LANGS = ["fr", "en", "tr", "pl", "ro"];
+
+  // Les deux catalogues ne declarent pas leurs langues de la meme facon.
+  const blocsDe = (txt, marqueur) => {
+    const pos = LANGS.map((l) => [l, txt.indexOf(marqueur(l))])
+      .filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1]);
+    const out = {};
+    for (let k = 0; k < pos.length; k++) {
+      const fin = k + 1 < pos.length ? pos[k + 1][1] : txt.length;
+      out[pos[k][0]] = txt.slice(pos[k][1], fin);
     }
-    expect(catalogue.size, "le catalogue doit etre lu").toBeGreaterThan(10000);
+    return out;
+  };
+  const SOURCES = [
+    ["src/i18n.auto.js", (l) => `  "${l}": {`],
+    ["src/i18n.js", (l) => `I18N.${l}={`],
+  ];
+  // Pas d ancrage en debut de ligne : `src/i18n.js` met plusieurs clefs sur
+  // une meme ligne, et `^` en cachait toutes sauf la premiere.
+  const parLangue = () => {
+    const par = {};
+    for (const l of LANGS) par[l] = new Set();
+    for (const [f, m] of SOURCES) {
+      const b = blocsDe(lies(f), m);
+      for (const l of LANGS) {
+        expect(b[l], `${f} doit declarer le bloc ${l}`).toBeTruthy();
+        for (const g of b[l].matchAll(/"((?:[^"\\\n]|\\.)*)"\s*:/g)) par[l].add(g[1]);
+      }
+    }
+    return par;
+  };
+
+  it("les cinq langues ont chaque clef que mes trois modules demandent", () => {
+    const par = parLangue();
+    for (const l of LANGS) {
+      expect(par[l].size, `le bloc ${l} doit etre lu`).toBeGreaterThan(10000);
+    }
 
     const parcours = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const p = path.join(dir, e.name);
@@ -499,15 +548,38 @@ describe("S147-3 ter — aucune clef tt() de mes modules n est sans traduction",
     });
 
     const orphelines = [];
+    let appels = 0;
     for (const modul of ["kraftstoff", "fuhrpark", "fahrgemeinschaft"]) {
       for (const f of parcours(path.join(RACINE, "src/modules", modul))) {
         const src = fs.readFileSync(f, "utf8");
         for (const g of src.matchAll(/\btt\(\s*"((?:[^"\\]|\\.)*)"/g)) {
-          if (!catalogue.has(g[1])) orphelines.push(path.relative(RACINE, f) + " :: " + g[1]);
+          appels++;
+          const absentes = LANGS.filter((l) => !par[l].has(g[1]));
+          if (absentes.length) {
+            orphelines.push(path.relative(RACINE, f) + " :: " + g[1]
+              + " :: manque dans " + absentes.join(","));
+          }
         }
       }
     }
-    expect(orphelines, "une clef sans traduction se lit en allemand dans les cinq langues :\n  "
+    expect(appels, "la population mesuree doit etre celle de mes trois modules")
+      .toBeGreaterThan(1200);
+    expect(orphelines, "une clef absente d une langue se lit en allemand dans cette langue :\n  "
       + orphelines.join("\n  ")).toEqual([]);
+  });
+
+  it("et UN SEUL ensemble n aurait pas suffi : les cinq blocs n ont pas la meme population", () => {
+    const par = parLangue();
+    const toutes = new Set();
+    for (const l of LANGS) for (const k of par[l]) toutes.add(k);
+    const partielles = [...toutes].filter((k) => !LANGS.includes(k)
+      && LANGS.some((l) => !par[l].has(k)));
+    // C est la raison d etre de la forme a cinq ensembles : si le catalogue
+    // etait uniforme, un seul ensemble aurait dit la meme chose. Il ne l est
+    // pas. (Ces 294 clefs sont hors de mon perimetre — elles sont routees au
+    // lot L02, qui tient les catalogues.)
+    expect(partielles.length, "des clefs n existent que dans certaines langues")
+      .toBeGreaterThan(100);
+    // Et aucune d elles n est a moi : c est ce que la clause precedente prouve.
   });
 });
