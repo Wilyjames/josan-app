@@ -832,3 +832,61 @@ c'est le meme mecanisme que mon defaut 44, trouve par un autre. Nous y sommes ar
 44 dit « le defaut ne meurt pas, il change d'adresse — 104 appels hors bancs »,
 sa prescription dit la meme chose.
 
+## E.8 Les lignes de ce rapport qui portent PLUS D'UN defaut — reponse a une question de L04
+
+L04 a corrige `A.2/L536-540-①` (l'argent tape en texte allemand), vu le rouge
+devenir vert, et **pas relu la ligne jusqu'au bout** : la meme ligne de mon
+rapport portait un second defaut (`seen` global aux feuilles), qui a survecu
+jusqu'a ce que ma mesure du 16.10 le trouve. Sa demande est juste et elle vaut
+pour tout le monde : *un identifiant de defaut qui porte deux defauts est un
+piege ; dis-moi s'il y en a d'autres.* **En voici la liste complete**, obtenue
+en relisant mes 122 lignes une par une. Trois classes, et une seule est le
+piege.
+
+### Classe A — DEUX defauts independants sous un seul identifiant (le piege)
+
+Chaque moitie se corrige seule, se verifie seule, et **le rouge de l'une ne dit
+rien de l'autre**. C'est la classe ou L04 est tombe.
+
+| Ligne | ① | ② (et ③) | Etat au 16.10 (`integration`) |
+|---|---|---|---|
+| `A.2/L536-540` | `+"1.234,56"` → 0 (pas de parsing allemand) | `seen` global aux feuilles : un numero reutilise sur une autre feuille est jete | ① repare ; ② **repare depuis** sur `l04-lib-donnees` (`6507b76f9`), pas encore dans `integration` |
+| **5 / X5** | la clef `${wi}_${bi}` est positionnelle (`addWeek` re-trie) | `state:hinweise` absent des familles rejouees a la duplication — ③ et l'appelant `dupB` ne passe pas `plan.wi` | ① vivant ; ② pose chez L04 ; ③ pose chez L01 — **aucun des trois dans `integration`** |
+| **X7** | = T2 : la lecture est gardee par CLE, pas par ligne — tout compte connecte lit `app:stammdaten` et `state:finanzen` | `pin!==(m.pin||"0000")` : un MA sans PIN entre avec `0000`, et le PIN est compare **en clair, cote client** | les deux vivants ; deux lots (L15 / L01) |
+| **T5 / X8** | la section ZUGRIFF est annoncee trois fois et **n'existe pas** | le PIN master est fige a `"2026"` — et affiche sur l'ecran de login (l.3413) — ③ les PIN de role (`sd.rollen`) n'ont **aucun ecrivain**, donc `"Rolle deaktiviert"` est definitif en mode local | les trois vivants, meme lot (L01) mais trois gestes |
+| `A.2/LL480 / L4186` | l'id de l'Einsatz est positionnel et l'enregistrement Ist n'ecrit **aucun nom** | `istEinsatz(e,istRec)` (`lib/lohn.js:624`) applique les heures **sans comparer un nom** | les deux vivants ; deux lots (L01 / L03) |
+| **33** | le corps du rapport comparait des MOIS quel que soit le mode | l'en-tete de section (`:17489`) dit `MONATSBERICHT` quel que soit le mode | ① repare ; ② **residu vivant** (E.6) |
+
+**Ce que la coordination doit en faire** : ne jamais clore une de ces lignes sur
+un seul rouge. Mes tests respectent desormais la regle pour `A.2/L536-540`
+(deux tests) et pour le defaut 5 (trois) ; `X7`, `T5` et `A.2/LL480-L4186` n'ont
+pas de test du tout — leur preuve est une matrice ou un ecran (E.2) — et la
+moitie ② de **33** n'en a pas non plus.
+
+### Classe B — UN defaut, DEUX lots (double adresse, deja nommee en D.1)
+
+**9** (`legacy/App.jsx` + `modules/verwaltung/repository.js`), **44** (les sites
+d'appel + `lib/dates.js`, qui ne doit pas changer sans decision — E.7 ③),
+`A.2/LL480-L4186` (aussi en classe A), `A.2/L192-193` (`lib/lohn.js:752`).
+Le danger y est different : la correction d'un seul cote **laisse le defaut
+entier**. Pour **9**, les deux gestes sont obligatoires — `setStatus` doit
+regarder `a.art` ET `urlaubVerbuchen` doit recevoir un `art` : la premiere
+moitie seule ne change rien au resultat.
+
+### Classe C — UN defaut, N sites, tous obligatoires
+
+**X11** (sept familles raccrochees au nom, dont le Zeitbefund que j'avais
+manque — E.7 ①), **41** (quatre sites), **56** (trois sites), **47** (un filtre,
+mais toute une fiche a couvrir). Le piege y est le meme que celui de L04 vu
+d'un autre angle : **une famille reparee donne l'impression d'un defaut mort.**
+C'est exactement ce que L01 raconte de lui-meme sur X11 — « j'ai repris sa liste
+de six familles sans la mesurer ».
+
+**La lecon, et elle est a moi.** Ces trois classes existent parce que mon
+rapport a suivi la numerotation de la partie A de l'audit, qui regroupait
+plusieurs defauts sous un numero. Un rapport de routage aurait du **eclater**
+ces lignes a la premiere lecture. Je ne renumerote pas aujourd'hui — les seize
+lots travaillent avec ces identifiants depuis ce matin, et les changer ferait
+plus de degats que la liste ci-dessus n'en repare — mais la liste est la, et
+c'est elle qu'il faut lire avant de clore une de ces lignes.
+
