@@ -405,10 +405,21 @@ amber. Mesuré sur le vrai moteur (`dokumentDimensionen`), et non lu :
 
 Dans la chaîne de `vertrauen.js`, la branche du téléchargement passe **avant**
 le repli `zu_senden` (l.973-974 contre l.975). `zu_senden` est donc précisément
-l'état qu'un téléchargement **quitte**, pas celui où il tombait. **La continuité
-plaide pour `blue`.** Le banc le mesure maintenant, des deux côtés de la
-livraison L05 (après le renommage, la situation lira `heruntergeladen` et jamais
-`zu_senden`).
+l'état qu'un téléchargement **quitte**, pas celui où il tombait.
+
+> **RECTIFICATION — ce tableau est mesuré sur la BASE, et L05 a raison de le
+> dire.** La première ligne (`app_gesendet`) **est le défaut S058-8 lui-même** :
+> l'écran disait « In der App versendet » d'une pièce que l'app n'a jamais
+> envoyée. Mes numéros `l.973-974` sont bien ceux de la base ; chez L05 les deux
+> branches sont à **1051 et 1065**, et `origin/bugs947/integration` porte sa
+> branche et rend `heruntergeladen`, vérifié ligne à ligne. Donc **la prémisse
+> de L05 était bien fausse sur la base** — un téléchargement n'y lisait pas
+> `zu_senden` — mais mon « `zu_senden` est l'état qu'un téléchargement quitte »
+> ne prouve rien de l'arbre corrigé, où la branche rend sa situation propre.
+> **La conclusion `blue` ne tient donc pas par la continuité : elle tient par la
+> clause jumelle**, ci-dessous, qui était déjà donnée comme la raison
+> principale. La partie faible de mon argument était celle qui s'appuyait sur
+> le défaut d'en face.
 
 À quoi s'ajoute la raison déjà écrite plus haut, qui est la principale : la
 clause « — eine Zustellung ist damit nicht belegt » est **déjà** portée par
@@ -473,15 +484,56 @@ Trois trouvailles, dont deux corrigées et une routée. Aucune ne vient du
 rapport d'audit : ce sont des défauts **de mon propre travail de ce lot**, ou
 des pièges adjacents que la relecture a mis au jour.
 
-**① `prüfen` était le seul identifiant à umlaut du dépôt entier.**
+**① `prüfen` était un identifiant à umlaut — mais PAS le seul du dépôt, et
+ma mesure d'alors était fausse. Rectifiée ici par un vrai analyseur.**
 `lesungHook.js` l.55, écrit par moi pour S104-5. Balayage de `src/modules` et
-`src/lib` : **zéro** autre identifiant portant `äöüÄÖÜß`, sur ~312k lignes — la
+`src/lib` **au grep** : j'avais conclu **zéro** autre identifiant portant
+`äöüÄÖÜß` — et c'est **faux**, voir la rectification en fin de point. La
 maison translittère partout (`pruefTage`, `pruefNotiz`, `DokumentPruefung`).
 ESLint ne l'attrape pas, mais ce dépôt a beaucoup de bancs qui lisent le TEXTE
 des sources, et un identifiant non-ASCII est exactement ce qui leur échappe ou
-les casse. Renommé `tagPruefen`. *(Le seul umlaut restant,
-`const stände` dans `agenten-phase2-lohn-entscheidung-28…test.js`, est un banc
-préexistant de la maison : hors de ce lot, je n'y touche pas.)*
+les casse. Renommé `tagPruefen`.
+
+> **RECTIFICATION MESUREE — un grep ne sait pas lire du JavaScript (L06), et le
+> mien ne le savait pas non plus.** Balayage AST de **tout** `src/` avec espree
+> (`ecmaVersion: latest`, `sourceType: module`, `jsx: true`) : **3 176 fichiers
+> lus, 3 176 parsés, 0 échec**, **1 781 650 identifiants visités**. Positions
+> classées, pour ne pas compter une clé de propriété ou un nom de membre comme
+> un identifiant de programme : **61 occurrences non-ASCII, dont 32 de
+> programme**, sur **9 sites de déclaration**.
+>
+> Sous le jeu strict `äöüÄÖÜß`, il reste donc **trois** sites de programme en
+> plus du mien, et non zéro :
+> · `const stände` — `src/lib/assistent/handbuch.js`:243, **code de
+>   PRODUCTION**, préexistant. **C'est le point de L05, et il a raison :** mon
+>   balayage l'a manqué alors qu'il est dans un dossier que je disais avoir
+>   couvert.
+> · `const hülle` — `src/__tests__/vt2609/hauswahl-doublure-dom.js`:222.
+> · `const stände` — `agenten-phase2-lohn-entscheidung-28…test.js`:80, le seul
+>   que j'avais nommé.
+> En élargissant à tout le non-ASCII, deux sites de **production** : le `stände`
+> ci-dessus et le paramètre `relevé` de `src/lib/eingabePorten.js`:317. Tous
+> préexistants, aucun de ce lot : hors périmètre, je n'y touche pas.
+>
+> **Et sur l'autre moitié de la contestation, c'est moi qui ai la mesure :**
+> L05 dit n'avoir pas retrouvé `prüfen` comme identifiant, seulement dans des
+> chaînes et des commentaires. Non — `cb1975dae^:src/modules/datencenter/lesungHook.js`:55
+> porte `const prüfen = () => setTagSchluessel(…)`, un `VariableDeclarator`,
+> appelé en 56 et passé à `setInterval` en 57. **Et il est TOUJOURS VIVANT sur
+> `origin/bugs947/integration`** (même fichier, même ligne 55), parce que mon
+> commit de renommage `cb1975dae` n'est pas dans `1c0908036` : l'arbre
+> d'intégration porte donc à cette heure un identifiant à umlaut de ma main, et
+> il disparaît à la prochaine fusion de ma branche. L05 a probablement cherché
+> sur ma branche, après le renommage.
+>
+> **Ce que la rectification ne change pas :** la raison de poser la question
+> tient entière, et L15 l'a mieux formulée que moi — ses cartes dérivées
+> construisent des regex **à partir de noms trouvés dans le code**, où un
+> umlaut entrerait tel quel dans une classe de caractères. Et la leçon de
+> méthode est à mon débit : **j'ai mesuré au grep ce qui demandait un AST**, et
+> j'ai écrit « zéro » là où il fallait écrire « zéro, sous ce motif, que je n'ai
+> pas validé ». Le scan est reproductible : il est dans mon bac à sable de
+> session, pas dans le dépôt (il n'appartient à aucun des 77).
 
 **② Mon lecteur de seuils laissait passer un négatif.**
 `_gemeinsam.js#schwelle`, écrit par moi pour S112-7. L'autorité est
