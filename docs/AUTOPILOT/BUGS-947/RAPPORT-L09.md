@@ -1087,3 +1087,52 @@ pour un lecteur local, le refus du MOIS CLOS compté pour une garde de SECOND CL
 passer `abrechnungSetzen` ⑦ à `rot` D1 — **est le sien, et elle le pose elle-même après la
 fusion**. Je n'ai touché ni le balayage ni le registre. Ce qui est écrit ici est la garde
 que son verdict réclamait, pas le verdict.
+
+---
+
+## ⑲ VERDICT DE LA SUITE · `n210` — TÉMOIN RETOURNÉ, ET L ACTION N ÉTAIT PAS LA MIENNE
+
+Item reçu sur l'arbre fusionné (`0531d6c8f`) : « `ln_entfernt` n'est pas du vocabulaire
+commun », avec un remède relayé — « ta nouvelle action doit entrer au vocabulaire `k1676`
+avec ses cinq langues ».
+
+**Verdict : TÉMOIN À RETOURNER.** Et le remède relayé ne s'applique pas, pour deux raisons
+mesurées avant de toucher quoi que ce soit :
+
+1. **L'action n'est pas de moi, et elle n'est pas neuve.**
+   `git log -S"ln_entfernt" origin/bugs947/base..HEAD -- src/` rend **zéro commit**. Le nom
+   existe depuis avant la campagne (`src/modules/verlauf/aktionen.js:585`,
+   « Leistungsnachweis entfernt », et `src/modules/ln/management.js:983` avec son icône 🗑 et
+   sa couleur). Ce qui est neuf, c'est **l'APPEL** : `src/legacy/App.jsx` l'émet désormais
+   depuis le chemin `if(!st)` (ligne 14457 de l'arbre fusionné), qui effaçait `lnState`
+   **sans une ligne de Verlauf**. C'est une réparation de **L01**, commit `7c26c831a`, dans
+   `src/legacy/App.jsx` — hors de mon périmètre, et je n'y ai pas touché.
+2. **Rien n'est à ajouter à un vocabulaire : tout y est déjà.** Le libellé est traduit
+   **cinq fois** dans `src/i18n.auto.js` (et zéro fois dans `src/i18n.js`, où il m'est de
+   toute façon interdit d'écrire — territoire de L02). Les cinq langues sont donc couvertes
+   sans qu'une clé bouge.
+
+Ce qui était périmé — pas faux, périmé — c'est la liste à trois écrite en dur dans le témoin,
+`src/modules/ln/__tests__/n210-…test.js` (mon périmètre) : le legacy journalise maintenant
+une **quatrième** décision.
+
+**CE QUE LA NOUVELLE FORME GARDE — et elle en garde plus qu'avant**, puisque la consigne
+interdit une mise à vide :
+* l'exigence **aval** est inchangée (chaque action de la liste doit avoir un libellé lisible
+  **et** une icône) et `ln_entfernt` y entre, donc le `it.each` le mesure maintenant :
+  **le banc passe de 15 à 16 tests** ;
+* l'exigence **amont** est inchangée (tout ce que le legacy émet doit être **dans** la
+  liste — une action inventée échoue toujours) ;
+* la contre-preuve reste (`ln_zzz_inexistant` retombe sur son identifiant) ;
+* le plancher `>= 4` **reste un plancher** et n'est pas relevé au nombre d'appels du jour :
+  il mesure « le legacy journalise ses décisions », pas « il en a exactement cinq ». Un
+  compte exact rougirait à la prochaine décision tracée sans rien prouver de plus.
+
+**MESURE, le banc joué AVANT et APRÈS sur le legacy FUSIONNÉ** (worktree détaché, le
+`App.jsx` de `0531d6c8f` copié dedans — je n'écris pas dans le fichier de L01) :
+* **avant : 1 rouge / 14 verts**, et c'est exactement le message du verdict
+  (`ln_entfernt n est pas du vocabulaire commun`, ligne 136) ;
+* **après : 16/16**.
+Et sur **ma** branche, dont le legacy ne porte pas encore la ligne de L01 : **16/16** aussi
+— le témoin n'EXIGE pas que l'appel existe, il exige que ce qui est émis soit nommé. Lint
+zéro.
