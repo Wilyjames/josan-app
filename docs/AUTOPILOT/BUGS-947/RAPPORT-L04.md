@@ -591,7 +591,21 @@ et non pas seulement ce que le conflit affiche.
 
 17. **BALAYAGE DES SEIZE BRANCHES (16.10.2026, 10h25, lecture seule) — UN SEUL AUTRE LOT EST EN CONFLIT, ET SON CONFLIT EST PLUS DANGEREUX QUE LES MIENS.** Apres m'etre trompe sur `suche.js`, j'ai passe la regle sur TOUTES les branches plutot que sur les miennes : `merge-tree` de chacune des seize contre `b326c6b93`, puis `git diff bugs947/base bugs947/integration -- <fichier>` sur chaque conflit (script en scratchpad, n'ecrit rien). **Resultat : deux lots en conflit, pas quinze.** L04 (mes deux `.js`, section « Les deux conflits, zone par zone ») et **L15, sur `src/diagnose/gate-sweep.json`**. Les quatorze autres : zero conflit.
 
-    **Pourquoi celui-la est le pire des trois.** `src/diagnose/gate-sweep.json` n'est pas un fichier tenu a la main, c'est une **MESURE ENGENDREE** : son propre en-tete porte `"quelle": "src/__tests__/gate-sweep.test.js"`, ce test l'**ECRIT** (`writeFileSync(ZIEL, ...)` l.295, et son en-tete l.30 dit « LE FICHIER PRODUIT EST LA MEMOIRE »), il est aussi produit par `scripts/v10/gardes/gate-sweep.mjs`, et **deux bancs l'importent comme source de verite** — `src/modules/diagnose/__tests__/n448-aucune-porte-nest-ecartee-en-silence.test.js` (`import GATE from ".../gate-sweep.json"`) et `aktionen-erreichen-die-diagnose.test.js`.
+    **Pourquoi celui-la est le pire des trois.** `src/diagnose/gate-sweep.json` n'est pas un fichier tenu a la main, c'est une **MESURE ENGENDREE** : son propre en-tete porte `"quelle": "src/__tests__/gate-sweep.test.js"`, ce test l'**ECRIT** (`writeFileSync(ZIEL, ...)` l.295, et son en-tete l.30 dit « LE FICHIER PRODUIT EST LA MEMOIRE »), il est aussi produit par `scripts/v10/gardes/gate-sweep.mjs`, et **il est lu partout**.
+
+    **CORRECTION DU 16.10.2026, 10h32 — j'avais ecrit « deux bancs », et c'etait tres en dessous.** La coordination a mesure 14 lecteurs et L16 en a compte 26 ; les deux chiffres etaient justes pour deux denominateurs differents et aucun n'etait le mien, donc je l'ai remesure moi-meme en separant trois familles — parce qu'un fichier qui le MENTIONNE en commentaire n'est pas un lecteur, et c'est l'erreur que la coordination s'est elle-meme attrapee sur `sammler.js` :
+
+    | famille | nombre | ce que c'est |
+    |---|---|---|
+    | **import statique** | **5** | dont **DEUX ECRANS DE PRODUCTION** : `src/modules/diagnose/components/DiagnoseView.jsx` et `GateSweepTafel.jsx` (atteints depuis `modules/diagnose/index.js`, hors `__tests__`), plus `n448`, `aktionen-erreichen` et `lauf4/register-tafel` |
+    | **lecture a l'execution** (`readFileSync`/`JSON.parse`) | **19** | 10 bancs (`kontrollen`, `heritage`, `woche3`, `banc-spielen`, `invariant-refus-motif-plein`, `befunde-01`, `befunde-03`, `profile`, `seiten-abdeckung`, et son propre producteur `gate-sweep.test.js`) et 9 outils sous `scripts/v10/` (`liens.mjs`, `register-spalten.mjs`, `bilan.mjs`, `kontrollen.mjs`…) |
+    | **simple mention** en commentaire | 17 | PAS des lecteurs : ils en parlent, ils ne le lisent pas |
+
+    **Donc 24 lecteurs reels, et 41 fichiers qui le citent.** Reconciliation des trois comptes : les 14 de la coordination sont les lecteurs reels **sous `src/` seulement** (je mesure 15), les 26 de L16 sont les fichiers **citant sous `src/` seulement** (je mesure 24). Mon « deux » ne correspondait a aucun denominateur : c'etait les deux que j'avais vus passer dans un grep, pas un compte.
+
+    **Ce que ca change a l'argument : il s'aggrave.** Le nombre arbitre a la main n'est pas seulement ce que des bancs affirment — **c'est ce que l'ecran Diagnose MONTRE au Master en production.**
+
+    **ET LE PIRE REFLEXE EST PIRE ENCORE, mesure donnee par L16 et verifiee ici : la version de la BASE N'A PAS DE CHAMP `regelGeaendert` du tout** (`ABSENT`, la ou les deux autres portent `DOUBLE CLICK, IDEMPOTENCE`). Prendre « la plus simple » n'effacerait donc pas seulement 48 rouges : **elle effacerait la trace ecrite du durcissement**, et plus personne ne saurait pourquoi il y en avait 59.
 
     Les trois versions en presence ne sont pas trois etats d'un fichier, **ce sont trois mesures prises a trois moments** :
 
