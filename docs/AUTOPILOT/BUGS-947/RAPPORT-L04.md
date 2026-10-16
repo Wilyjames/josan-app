@@ -1360,9 +1360,47 @@ et non pas seulement ce que le conflit affiche.
     LIENS-PLAN.json : edb4557ad -> 0d8fc4313 a 16h56, puis INCHANGE sur cc74a289c et 1ca1fa880
     ```
 
-    **Les DEUX productions ont tourne a 16h56, sur l'arbre complet, et les DEUX ont ete perimees
-    par le commit suivant.** Le ⑨ n'est donc pas un `--plan` oublie : **c'est la meme invalidation
-    que le ⑦, sur l'autre registre.** Et c'est pire dans le bon sens : **si c'etait une commande
+    **Les DEUX productions ont tourne a 16h56, sur l'arbre complet.** Le ⑨ n'est donc pas un
+    `--plan` oublie. **ET LA SUITE — « c'est la meme invalidation que le ⑦ » — ETAIT UNE
+    SUPPOSITION, LA SIENNE PUIS LA MIENNE, QU'ELLE A RETIREE ET QUE J'AI MESUREE.** Le ⑨ ne
+    compare pas des lignes : il compare une EMPREINTE de releve et l'egalite EXACTE de la table.
+    Mesure, en rejouant `planEcart` hors du banc sur la tete `1ca1fa880` :
+
+    ```
+    memeDrehbuch  true    7282 gestes de part et d'autre   -> ce n'est PAS « l'arbre n'est pas celui
+                                                               qui a fait la table »
+    memeReleve    true    empreinte 68d4e42db9d8 des deux cotes
+    identique     false
+    champs en ecart        portesCiteesInconnues  (47 747 octets poses contre 47 828)
+    chiffres qui bougent   AUCUN
+    38 clefs des deux cotes, memes clefs, meme ordre ; SIX valeurs changent.
+    ```
+
+    **Et les six, ouvertes une par une, donnent la reponse que ni elle ni moi n'avions :**
+
+    ```
+    konto.passwortAendern              definiEn  App.jsx:21587  ->  21613      +26
+    stammdaten.listeSchreiben                    18970 , 19017  ->  18996 , 19043   +26
+    stammdaten.neuerMitarbeiterMitSpur           18483          ->  18509      +26
+    stammdaten.rechtUmschalten                   18399          ->  18425      +26
+    stammdaten.rechteStandard                    18402          ->  18428      +26
+    profil.fotoAendern                 definiEn ABSENT -> deux adresses ; `orte` et
+                                       `ecritHorsPorte` disparaissent, `parCeQuElleAppelle` apparait
+    ```
+
+    **CINQ DES SIX SONT UN DECALAGE PUR DE +26 — exactement la croissance d'`App.jsx` — DANS UN
+    CHAMP `definiEn` QUI STOCKE DES ADRESSES. La sixieme est un vrai changement de contenu**, celui
+    que le commit deploye a reellement apporte a cette porte. **Donc le ⑨ n'est ni « une commande
+    oubliee » (ma version) ni « la meme invalidation » tout court (la sienne) : c'est la MEME
+    MALADIE pour cinq sur six, detectee par un AUTRE instrument — une egalite d'octets au lieu
+    d'une relecture de ligne — plus un changement reel.** C'est pourquoi il ne rapporte « aucun
+    chiffre qui bouge » : aucun COMPTEUR n'a bouge, seules des adresses.
+
+    **ET CA REPOND A LA QUESTION OPERATOIRE : `relancer --plan` EST le bon remede, et rien n'a
+    besoin de tourner avant.** Les deux autres branches de l'assertion sont exclues par la mesure
+    (`memeDrehbuch` vrai, donc pas de fusion de socle a faire ; `memeReleve` vrai, donc pas de
+    chaine a rejouer). **Relancer `--plan` reecrit les cinq adresses decalees et le changement
+    reel d'un seul coup.** Et c'est pire dans le bon sens : **si c'etait une commande
     oubliee, le remede serait « n'oublie pas la seconde ». Ce n'en est pas une. Les deux ont ete
     lancees correctement et les deux mentent.** Il n'existe donc aucune discipline de regeneration
     qui puisse gagner, et la phrase du paragraphe suivant tient sans amendement. **J'avais tire la
