@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T16:19:03.020Z",
+ "erzeugtAm": "2026-10-16T04:06:45.225Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 1669,
+  "liens": 1670,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7283,
   "gestesPorteurs": 5382,
   "liensOuverts": 1669,
   "liensFermes": 0,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 513,
+  "liensSansGeste": 1,
+  "portesSansGeste": 1,
+  "portesEcriture": 514,
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13319,
@@ -65806,7 +65806,115 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "materialRepository.uebersicht",
+   "modul": "material",
+   "datei": "src/modules/material/repository.js",
+   "zeile": 2274,
+   "profile": [
+    "master",
+    "gf",
+    "teamleiter",
+    "einsatzleiter",
+    "material",
+    "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/components/GlobalSearch.jsx",
+     "zeile": 34,
+     "ecran": "GlobalSearch",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "schale-suche",
+      "schale-suche-",
+      "schale-suche-feld",
+      "schale-suche-hinweis",
+      "schale-suche-josan",
+      "schale-suche-leer"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/components/MaSearch.jsx",
+     "zeile": 20,
+     "ecran": "MaSearch",
+     "ansichten": [
+      "*ma"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7146,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "einsatzleiter-plan-material-auto",
+      "k2-abgerechnet",
+      "k2-eigentum",
+      "k2-einheit"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15320,
+     "ecran": "MatVerfolgungStandalone",
+     "ansichten": [
+      "matverfolgung"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4451,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterialMenueQuellen"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4458,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterialVorschauQuellen"
+    }
+   ],
+   "liens": [
+    "materialRepository.uebersicht>kv:state:material"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [

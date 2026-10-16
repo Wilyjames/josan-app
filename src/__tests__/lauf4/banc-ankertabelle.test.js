@@ -25,7 +25,7 @@
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import process from "node:process";
-import { existsSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { liesDrehbuch, DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
@@ -114,4 +114,33 @@ describe.skipIf(!AN)("LAUF 4 · la table du balisage du banc", () => {
     expect(Object.keys(rapport.nonRendus).length + Object.keys(rapport.identiteNonEtablie).length)
       .toBeGreaterThan(0);
   }, 900000);
+});
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · R1-3 — UN BANC GARDE PAR UNE VARIABLE D'ENVIRONNEMENT
+//  DOIT DIRE QU'IL A ETE SAUTE, ET DIRE COMMENT ON LE JOUE.
+//
+//  `describe.skipIf(...)` saute proprement, et vitest compte les clauses
+//  sautees — mais un lecteur du resume d'une suite de 680 fichiers lit
+//  « vert » et ne voit nulle part que CE banc-la n'a rien mesure. La clause
+//  ci-dessous tourne TOUJOURS : elle nomme la variable, elle nomme la
+//  commande, et elle verifie que l'etat du depot est coherent avec le mode
+//  dans lequel on se trouve. Un saut cesse d'etre un silence.
+//
+//  POURQUOI CES BANCS SONT GARDES, et c'est legitime : ils ECRIVENT dans
+//  l'arbre qu'ils mesurent. Ils ne doivent donc jamais partir avec la suite.
+// ============================================================
+describe("LAUF 4 · la table du balisage · ce que ce banc n'a PAS joué", () => {
+  it("la table est gardée par K2_ANKER, et le banc dit s'il a joué", () => {
+    if (!AN) {
+      // Pour la jouer :
+      //   K2_ANKER=1 npx vitest run src/__tests__/lauf4/banc-ankertabelle.test.js
+      // Elle ECRIT BANC-ANKER.json : elle ne part jamais avec la suite.
+      expect(process.env.K2_ANKER === undefined || process.env.K2_ANKER !== "1",
+        "K2_ANKER vaut 1 et la table n'a pourtant pas joue").toBe(true);
+      expect(existsSync(DREHBUCH_DIR), "le drehbuch que cette table baliserait n'existe pas").toBe(true);
+      return;
+    }
+    expect(existsSync(SORTIE), "la table a joue sans ecrire BANC-ANKER.json").toBe(true);
+  });
 });

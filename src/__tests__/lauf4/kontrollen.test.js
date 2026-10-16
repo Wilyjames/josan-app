@@ -53,8 +53,20 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // de droits d'autres lots ne dise plus « porte absente de FAKTEN ». Ce
     // générateur n'en engendre aucun geste (fehlendeFakten suffit déjà à garantir
     // qu'aucune porte SCHREIBEND ne manque).
+    // 16.10.2026 · BUGS-947 · L15 — UNE PORTE QUE LE GENERATEUR NE PEUT PAS
+    // ENGENDRER N'A PAS DE FICHE, ET C'EST JUSTE. `materialRepository.
+    // uebersicht` est une facade declaree `nurLesen` dont le corps delegue a
+    // une methode qui ECRIT : elle est donc une porte d'ecriture (JOSAN-V2-015)
+    // et elle n'a AUCUNE garde. Une fiche de faits part du DROIT qu'on va
+    // essayer de retirer ; sans garde il n'y a aucun droit a essayer, et une
+    // fiche ecrite quand meme inventerait l'essai. Ces portes sont NOMMEES par
+    // le generateur (`bericht.schreibtOhneGarde`) et la clause ② bis tient la
+    // liste — ici on ne leur demande donc pas de fiche. Sans cette exemption,
+    // ① exigeait `p in FAKTEN` la ou ② bis exige l'inverse : deux clauses du
+    // meme banc se contredisaient.
+    const ohneGarde = new Set(ERZ.bericht.schreibtOhneGarde);
     const schreibPortes = new Set(SCHREIB.map((t) => t.porte));
-    for (const p of schreibPortes) expect(p in FAKTEN, p).toBe(true);
+    for (const p of schreibPortes) if (!ohneGarde.has(p)) expect(p in FAKTEN, p).toBe(true);
     const soll = Object.keys(ERZ.tage).map((t) => `${t}.${QUELLE}.json`).sort();
     expect(DATEIEN).toEqual(soll);
     for (const [tag, gesten] of Object.entries(ERZ.tage))
@@ -83,6 +95,63 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // porte, un nom s'écrit « repository.methode ») — ferme la famille plutôt
     // que le seul cas déjà corrigé.
     for (const g of GESTEN) if (g.tor) expect(g.tor, g.id).toMatch(/^[A-Za-z_][\w]*\.[A-Za-z_][\w]*$/);
+  });
+
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · L15 — CE QUE LE GENERATEUR N'A PAS PU ENGENDRER
+  //  EST NOMME, ET LA LISTE NE PEUT QUE MAIGRIR.
+  //
+  //  Le balayage elargi (constats 003, 004, 007, 015, 016) change les
+  //  verdicts du registre, et ce generateur en derive son drehbuch. Trois
+  //  manques en resultent, tous NOMMES ici au lieu d'arreter l'instrument :
+  //   · une porte qui ECRIT sans qu'aucune garde ne juge son droit n'a pas de
+  //     fiche de faits a avoir (`schreibtOhneGarde`) ;
+  //   · un controle qui passe de « ohne » a « gruen » peut trouver sa fiche
+  //     sans le bloc correspondant (`kontrollFaktenFehlen`) ;
+  //   · et le drehbuch COMMITE ne correspond plus au registre : le
+  //     regenerer change ce que la campagne jouera, donc c'est une decision
+  //     de la maison, pas de ce lot. Clause ① le dit en rougissant, et le
+  //     rapport RAPPORT-L15.md nomme la commande.
+  //
+  //  SOUS-ENSEMBLE, jamais egalite : un manque repare laisse ce banc vert, un
+  //  manque NEUF le fait rougir.
+  // ============================================================
+  const OHNE_GARDE_BEKANNT = ["materialRepository.uebersicht"];
+  const KONTROLL_FAKTEN_BEKANNT = [
+    "faelleRepository.antworten#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    "materialRepository.vorschlagEntscheiden#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    "todoRepository.aufgabeErinnerungenSenden#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    // 16.10.2026 (L15, `monatSoeur`) — LE VERROU DU MOIS SE LIT MAINTENANT
+    // AUSSI DANS UNE FONCTION D'APPUI que la porte appelle. Ces deux portes
+    // atteignent `abschlussRepository.istGeschlossen` par `korrekturKontext`
+    // (durchfuehrung/repository.js:157) : leur CLOSED MONTH devient vert, et
+    // leur fiche de faits n'a jamais eu de bloc `monat` — elle n'en avait pas
+    // besoin tant que l'instrument ne voyait pas leur verrou.
+    //
+    // CE N'EST PAS UN SEUIL QUI MONTE, C'EST UN TROU QUI SE NOMME : le
+    // generateur ne fabrique pas l'essai qu'il n'a pas, il le DIT. Ce que la
+    // maison doit faire, dans cet ordre : ecrire le bloc `monat` de ces deux
+    // fiches (l'essai, le refus attendu, son motif, sa ligne de source), puis
+    // rejouer la chaine du Drehbuch, puis retirer ces deux lignes d'ici. La
+    // liste a ete mesuree, elle n'est pas un plancher : la clause ci-dessous
+    // refuse toute entree qui ne serait pas ecrite ici.
+    "durchfuehrungRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
+    "kontrolleRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
+  ];
+
+  it("② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas", () => {
+    const neufA = ERZ.bericht.schreibtOhneGarde.filter((x) => !OHNE_GARDE_BEKANNT.includes(x));
+    expect(neufA, `porte(s) NEUVE(s) qui ecrivent sans garde : ${neufA.join(", ")}`).toEqual([]);
+    const neufB = (ERZ.bericht.kontrollFaktenFehlen || []).filter((x) => !KONTROLL_FAKTEN_BEKANNT.includes(x));
+    expect(neufB, `controle(s) vert(s) NEUF(s) sans leur bloc de faits : ${neufB.join(", ")}`).toEqual([]);
+    // Et une porte nommee ici est bien ce qu'elle dit : elle ecrit, et le
+    // registre la marque sans garde.
+    for (const p of ERZ.bericht.schreibtOhneGarde) {
+      const t = SWEEP.tore.find((x) => x.porte === p);
+      expect(t && t.schreibend, `${p} ne serait pas une porte d'ecriture`).toBe(true);
+      expect(t.ohneGarde, `${p} n'est pas marquee sans garde au registre`).toBe(true);
+      expect(p in FAKTEN, `${p} a une fiche : elle ne devrait plus etre nommee ici`).toBe(false);
+    }
   });
 
   it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {

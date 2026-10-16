@@ -1551,6 +1551,28 @@ export const SPALTEN_SEITEN = Object.freeze({
   banc: SPALTEN_GATE.banc,
   ecran: SPALTEN_GATE.ecran,
   folgen: "Rückweg, Monatssperre, Meldung et Verlauf lus dans les contrôles JOUÉS (RÜCKWEG, CLOSED MONTH, NOTIFICATION, AUDIT) des portes d'écriture que les gestes de la fonction appellent ; « ohne Objekt » pour une fonction qui ne fait que lire.",
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · R3-57 — CE QUE LES QUATRE COLONNES « erwartet /
+  //  nicht erwartet » SONT VRAIMENT, ECRIT DANS LE REGISTRE.
+  //
+  //  Elles ne viennent PAS du code : elles viennent d'un motif de texte passé
+  //  sur la PROSE de la fiche du document (`zeileVon`, src/__tests__/
+  //  seiten-abdeckung.test.js) — « le mot cloche, Meldung ou Glocke apparait
+  //  dans le corps de la fiche, donc une cloche est attendue ». C'est une
+  //  ATTENTE lue dans un document, pas une mesure, et elle se lisait comme un
+  //  verdict a cote des colonnes qui, elles, mesurent (`folgen`).
+  //
+  //  MESURE DU 16.10, et c'est elle qui justifie de l'ecrire : sur les 3 068
+  //  paires fonction x suite, 328 portent « nicht erwartet » alors que le
+  //  contrôle correspondant est PASSE au banc, et 19 portent « erwartet »
+  //  alors que les portes de la fonction n'ont aucun objet de ce genre. Le
+  //  document et le code se contredisent une fois sur dix.
+  //
+  //  LA COLONNE N'EST PAS SUPPRIMEE : une attente ecrite par la maison vaut
+  //  d'etre comparee a ce que le code fait, et c'est ce que `folgen` permet.
+  //  Elle est NOMMEE pour ce qu'elle est, et le desaccord est compte.
+  // ============================================================
+  erwartungen: "Rückweg, Monatssperre, Meldung et Verlauf en « erwartet / nicht erwartet » : une ATTENTE lue par motif de texte dans la prose de la fiche du document du 05.09, jamais une mesure du code. Ce que le code fait se lit dans `folgen`. Le désaccord entre les deux est compté dans `summe.erwartungWidersprochen` et `summe.erwartungOhneObjekt`.",
   staende: STAENDE,
   folgeStaende: FOLGE_STAENDE,
   fenster: { von: FENSTER.von, bis: FENSTER.bis },
