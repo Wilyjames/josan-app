@@ -71,7 +71,24 @@ Mon perimetre, tel que mon brief le fixe, plus `src/lib/planung/**` que la coord
 
 Les trois ids en gras sont ceux que j'avais signales comme orphelins : aucun fichier de lot ne les porte dans sa liste de defauts, mais le PERIMETRE de leurs fichiers est bien declare par un lot. C'est la que le classeur de la coordination a derape, et c'est verifiable en une ligne par fichier.
 
-**Quatorze des dix-neuf C-SUR de mon lot sont dans cette liste**, et aucun n'est dans un fichier que j'aie le droit d'ouvrir. Je n'ai pas pu le dire a la coordination par message — cette session cloud n'a pas le droit d'ecrire a une autre session (`auth: this cloud session cannot message other sessions yet`) — donc ce rapport est le seul canal, et c'est par lui que la correction de routage est arrivee.
+**LES QUINZE SONT PRIS. ALARME LEVEE, ET C'EST MESURE.** J'avais ecrit : « si ces lots ne les prennent pas, la campagne garde quatorze P1 ouverts et mon rapport ne le montrera pas. » La coordination a verifie lot par lot, et j'ai mesure moi-meme le seul cas qui restait sans reponse :
+
+| Lot | Etat | Preuve |
+|---|---|---|
+| L13 | 5 / 5 clos | ses commits `fbf25c2f4` (L01, L10, L16, L17) et `72cc3ac43` (L09), banc `l13/C-SUR-routes.test.js` |
+| L09 | 4 / 4 clos | sa Tranche 2, banc `partie-C-L05-L06-L11-L13.test.js` ; `JOSAN-V2-L06` corrige **deux fois** (la fenetre ayant defait sa premiere instruction) |
+| L07 | 3 / 3 clos | commit `d73b2d0a2` |
+| L11 | 1 / 1 clos | dans ses 78 traites |
+| L02 | 1 / 1 | routage porte nommement ; son lot est a 21/21 |
+| L12 | **1 / 1 clos — mesure par moi** | voir ci-dessous |
+
+**`JOSAN-V2-L15` (L12) : le seul dont personne n'avait de confirmation, et il est fait.** L12 n'a jamais repondu a la coordination, sur trois relances. Plutot que de laisser le defaut en suspens, je l'ai lu sur sa branche — une mesure en lecture seule, qui ne touche ni son travail ni le mien :
+
+- sur `origin/bugs947/base`, `LohnabzuegeTab.jsx` L390 porte bien la ligne accusee : ``toast(`✂ ${tt("Vom Lohn abgezogen")} — ${euro(a.betrag)}`)`` ;
+- sur `origin/bugs947/l12-lohn-verwaltung`, elle est remplacee, et le commentaire nomme le defaut : « **16.10.2026 · BUGS-947 (JOSAN-V2-L15) — LE TOAST DIT LE MONTANT REELLEMENT RETENU, PAS LE TOTAL DE L'AVANCE** » ; commit **`414613cc1`** ;
+- et **L12 est alle plus loin que la correction recommandee.** Mon fichier de lot proposait `euro(teil ?? a.betrag)`. L12 objecte que le montant DEMANDE n'est pas non plus le montant pris : la porte le plafonne (`abzugKappung` sur `verfuegbar`, le Brutto du mois) avant d'ecrire. Il lit donc `abzugBetrag`, ce que la porte REND, et ne garde `teil` que comme repli. C'est plus juste que ce que mon lot demandait.
+
+**Quatorze des dix-neuf C-SUR de mon lot etaient dans cette liste**, et aucun n'etait dans un fichier que j'aie le droit d'ouvrir. Je n'ai pas pu le dire a la coordination par message — cette session cloud n'a pas le droit d'ecrire a une autre session (`auth: this cloud session cannot message other sessions yet`) — donc ce rapport est le seul canal, et c'est par lui que la correction de routage est arrivee.
 
 ## Autres choses a router (hors de mon perimetre, trouvees en chemin)
 
@@ -86,6 +103,24 @@ Les trois ids en gras sont ceux que j'avais signales comme orphelins : aucun fic
 ### ① `src/lib/export/datev.js` — `datevDatum` relit un jour nu dans le fuseau de la MACHINE
 
 `datevDatum("2026-01-01")` fait `new Date("2026-01-01")` (minuit UTC) puis compose la sortie avec `dt.getDate()`, `dt.getMonth()`, `dt.getFullYear()`, qui sont LOCAUX. Mesure faite en jouant mon banc F08 sous quatre fuseaux : sous `TZ=UTC` et `TZ=Europe/Berlin` la sortie est juste (`20260101`) ; sous `TZ=America/New_York` elle rend **`20251231`** — le WJ-Beginn, les Datum-vom/bis de l'en-tete et chaque Belegdatum du Buchungsstapel partent d'un jour en arriere.
+
+**PRECISION IMPORTANTE, mesuree apres coup : ce defaut est de la MEME FAMILLE qu'`isoDay` (`src/lib/dates.js:15`, que L07 a nomme), mais PAS du meme chemin de code — et une correction d'`isoDay` ne le repare PAS.**
+
+`src/lib/export/datev.js` n'importe **rien** de `dates.js` : `datevDatum` ne passe jamais par `isoDay`, il compose lui-meme. Mesure des trois chemins d'entree :
+
+| Entree | `TZ=Europe/Berlin` | `TZ=America/New_York` |
+|---|---|---|
+| `datevDatum("2026-01-01")` — jour nu | `01012026` | **`31122025`** |
+| `datevDatum("01.01.2026")` — date allemande | `01012026` | `01012026` (sain) |
+| `datevDatum(new Date(2026,0,1))` — Date locale | `01012026` | `01012026` (sain) |
+| `isoDay(new Date("2026-01-01"))` | `2026-01-01` | **`2025-12-31`** |
+| `isoDay(new Date(2026,0,1))` | `2026-01-01` | `2026-01-01` (sain) |
+
+**La racine n'est donc pas « `isoDay` lit l'horloge du poste ».** C'est : **un jour nu entre dans la maison comme MINUIT UTC (`new Date("2026-01-01")`) et est ensuite relu avec des accesseurs LOCAUX.** Une Date batie depuis ses parties (`new Date(y, m-1, d)`) ou une date allemande traversent sans dommage — dans les deux fonctions. C'est un probleme de FRONTIERE d'entree, pas de formateur.
+
+Ce que cela change pour la decision : si la fenetre repare `isoDay` et considere la famille close, **l'export DATEV reste faux**. Les deux sites sont independants et demandent chacun leur geste.
+
+**Surface de la famille, pour mesurer le levier sans l'exagerer :** 92 sites dans `src/lib`, `src/modules` et `src/components` composent une date avec `getFullYear()` + `getMonth()` + `getDate()`. **Ce n'est PAS un compte de defauts** — le motif n'est faux que si l'entree etait un instant lu en UTC ; une Date batie localement est saine. 92 est la surface a examiner, pas le nombre de bugs. Contre-exemple pris dans mon propre perimetre : `src/lib/zwilling/machbarkeit.js` L200 et L253 portent le motif et sont **sains**, parce que le fichier parse d'abord l'ISO en Date LOCALE (`const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d)`). La maison connait donc deja le bon idiome.
 
 **Ce n'est pas urgent et je ne l'ai pas corrige :** les deux fuseaux ou l'application tourne (la production a Berlin, ce conteneur en UTC) rendent la bonne valeur, aucun banc du depot n'est rouge, et ce defaut n'est pas dans mon fichier de lot. Le corriger toucherait `datevDatum`, que beaucoup de bancs couvrent et que Q51 vient de retravailler : cela merite sa propre passe, pas un ajout en marge d'un lot. **Mon banc F08 ne l'encode pas** : il mesure que le champ 13 porte bien ce que `datevDatum8` produit, et non une chaine ecrite en dur — il est donc vert sous les quatre fuseaux.
 
