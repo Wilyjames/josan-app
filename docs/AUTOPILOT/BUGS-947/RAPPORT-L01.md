@@ -50,7 +50,10 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 320  320
+# ATTENTION : la ref origin/bugs947/base A BOUGE le 16.10 a 03:25 (section dediee
+# plus bas). La base de CE rapport est le sha e551f9635. Les deux donnent 320/320,
+# mesure, mais c'est le sha qu'il faut passer.
+git diff --numstat e551f9635..HEAD -- src/legacy/App.jsx             # 320  320
 wc -l src/legacy/App.jsx                                            # 22050
 
 # et la preuve qu'aucun commentaire n'a ete AJOUTE, plutot que ma parole :
@@ -1646,6 +1649,65 @@ type en route, le defaut y est peut-etre reel — ce n'est pas mon perimetre et 
 l'ai pas joue. Ce que je signe : **dans `App.jsx`, les 353 appels sont enumeres, et
 aucune annonce d'echec n'est sans type.** Le defaut, pour cette partie, est
 **REJETE avec son motif**, et le motif est un compte complet et non une lecture.
+
+---
+
+## LA REF DE BASE A BOUGE SOUS MA BRANCHE — ET UNE REF N'EST PAS UN TERME (16.10)
+
+Trouve en verifiant une regle qu'on venait de me passer (« le seul terme qui
+discrimine est la base de campagne »). **Je l'ai appliquee a ma propre branche et
+j'ai trouve autre chose : le terme que tout mon rapport cite n'est pas un commit,
+c'est un POINTEUR, et il a bouge.**
+
+```
+historique de la ref origin/bugs947/base :
+  c3462c6ea  16.10 03:25  Rectification : la base des lots est la VRAIE tete, …
+  e551f9635  16.10 03:12  Campagne BUGS-947 : le rapport d audit decoupe en seize lots
+  76b259d1c  15.10 22:32  Le J0 est tranche par Wilfrid, …
+
+j'ai branche sur e551f9635 ; la ref vaut aujourd'hui c3462c6ea
+→ origin/bugs947/base N'EST PAS ancetre de ma tete
+```
+
+**Ce que ca change a mes chiffres : RIEN, et je le mesure au lieu de le supposer.**
+`c3462c6ea` ne touche qu'un fichier, `docs/AUTOPILOT/BUGS-947/README.md`
+(+12 / −3) — aucun code, aucun banc, aucun `src/lib`. Les deux termes donnent le
+meme resultat :
+
+```
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 320  320
+git diff --numstat e551f9635..HEAD           -- src/legacy/App.jsx   # 320  320
+```
+
+**Ce que ca change a la LECTURE de ma branche : un piege, et il m'accuserait.**
+Diffee contre la ref telle qu'elle vaut aujourd'hui, ma branche rend :
+
+```
+3  12  docs/AUTOPILOT/BUGS-947/README.md
+```
+
+**Douze lignes otees : ma branche a l'air de DEFAIRE la rectification de Wilfrid.**
+Je n'ai jamais touche ce fichier — `git log origin/bugs947/base..HEAD --
+docs/AUTOPILOT/BUGS-947/README.md` rend **0 commit de moi**. Ma branche est
+seulement **anterieure** a la rectification. Et il n'y a pas de danger reel, je
+l'ai verifie : la tete d'integration **porte** la rectification, et
+`git merge-tree` ne signale **aucun conflit** sur ce fichier — git garde la
+rectification, puisque mon cote n'y change rien.
+
+**La lecon, et elle corrige la regle qu'on venait de m'apprendre d'un cran :
+« comparer a la base de campagne » ne suffit pas si on la nomme par sa REF. Une
+ref est un pointeur mobile ; un terme de comparaison doit etre un SHA.** Mon
+rapport dit « `origin/bugs947/base` » partout, et ce nom designe aujourd'hui autre
+chose qu'au moment ou j'ai mesure. Les chiffres tiennent par chance — la
+rectification est un doc — mais la formule ne tenait pas. **Donc : pour rejouer ce
+rapport, la base est `e551f9635`**, et c'est ce sha qu'il faut passer aux commandes
+de verification, pas le nom de la branche.
+
+C'est la troisieme fois aujourd'hui que ma branche porte une **copie perimee** d'un
+objet que la tete a deja corrige : le registre `liens` (mon rouge), le banc `r08`
+cote fenetre, et maintenant ce README. **Dans les trois cas le rouge ou l'ecart est
+reel, local, et se ferme a la fonte** — et dans les trois cas la seule chose a
+faire est de le DIRE, pas de le reparer chez moi.
 
 ---
 
