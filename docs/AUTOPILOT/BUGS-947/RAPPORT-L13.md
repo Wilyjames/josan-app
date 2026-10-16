@@ -392,3 +392,72 @@ fusion sont **inchangés**, et `FUSION-chaines-kraftstoff.test.js` ajoute **15
 cas** qui NOMMENT : six maillons pour la chaîne ①, deux pour la chaîne ②, et
 sept pour la fenêtre vide — dont un (« des demandes HORS de la période et
 aucune dedans : le doute SE DIT ») vérifié rouge sans le correctif.
+
+---
+
+## ADDENDUM 2 — les deux questions de la fenêtre, rejouées
+
+### Question 1 (leçon de L02) : un oubli d'état ajouté « par symétrie » ?
+
+**Rejoué, pas répondu de mémoire.** J'ai extrait mon diff complet et cherché
+toute ligne ajoutée qui oublie un état (`setX(null|""|false|0)`,
+`.current = …`, une remise à zéro) : **six**, pas les dix du comptage brut.
+
+**Cinq vont dans le sens inverse du défaut de L02** (S179-1, S179-3,
+`notation/components/`) : la base vidait le champ **sans condition**
+(`onAntwort(s.id, text); setText("")`), et ma correction l'a rendu
+**conditionnel à un vrai succès**. J'ai *retiré* un oubli, je n'en ai pas
+ajouté. Deux cas le mesurent désormais.
+
+**La sixième est un vrai défaut, et il est le mien.** S184-6,
+`projekte/components/KontrolleVorbereiten.jsx`. Appliquée à la lettre, la
+question de L02 — *« vérifie que rien n'a ÉCRIT cet état juste avant ton
+oubli »* — tombe juste : `nachgefuehrt.current = zeichen` est écrit **douze
+lignes au-dessus**, juste avant l'appel dont le `.then`/`.catch` portait mon
+oubli, et **mon oubli était inconditionnel**.
+
+La course, rejouée et épinglée :
+
+1. l'effet part sur la signature Z₁ et pose Z₁ ; l'appel A vole ;
+2. les fils de l'hôte (`entwurf`, `aktuellesDokument`, `schonDa`) changent,
+   l'effet repart sur Z₂, pose Z₂ et lance un **second** appel B ;
+3. l'appel A échoue → mon `current = ""` **effaçait Z₂**, la marque de l'appel
+   **encore en vol** ;
+4. le rendu suivant relançait donc Z₂ **une seconde fois** — très exactement le
+   geste double que cette marque existe pour empêcher, et dont la phrase se
+   trouve dix-huit lignes plus haut dans le même fichier.
+
+Corrigé : l'oubli passe par un libérateur qui **compare la signature** avant
+d'effacer (`markeFreigeben(zeichen)`). La correction d'origine tient — un échec
+seul se réessaie bien — et la course est fermée. *Le nom dit « marke » parce
+que `freigeben` était **déjà pris** dans ce même fichier (la porte de la
+Vorlage) : ici c'eût été une erreur de compilation, ailleurs un piège muet.*
+
+**Banc** : `S184-6-marque-du-suivi.test.js`, **11 cas**. La course est mesurée
+**sans React** (une case et deux signatures suffisent à la dire), quatre cas
+en couvrent les quatre issues, et deux cas de texte sont **rouges sur ma propre
+version d'avant** — vérifié en remettant l'oubli inconditionnel en place.
+
+### Question 2 (leçon de L08) : un identifiant à accent ou umlaut ?
+
+**Non.** Vérifié mécaniquement, pas de mémoire : un dépouilleur de
+commentaires et de chaînes passé sur mes **45 fichiers** (30 sources +
+15 bancs), puis une recherche d'identifiants dont un point de code dépasse
+127. **Zéro.** Les 138 « touches » brutes sont toutes du **texte JSX**
+(les glyphes `✓ ⚖ ⏹ ↺ →`, les tirets cadratins) ou du **texte allemand dans
+un gabarit** — aucune en position de déclaration ou de référence. Le `prüfen`
+que L08 a trouvé n'est pas chez moi : mes deux occurrences sont dans des
+chaînes allemandes (`tankgeld.js` L366 et L562).
+
+**Mais sa question en a découvert une irrégularité voisine, et je l'ai
+réparée.** Mes trois copies de `zahlAusDe` écrivaient le **signe euro
+littéralement** dans une classe de caractères — `/[\s €]/` — à côté de
+deux échappements (` `, et `−–—` juste après). Ce n'est pas
+un identifiant, donc la réponse à L08 reste « non » ; mais beaucoup de bancs
+d'ici lisent le **texte** des sources, et un glyphe littéral posé entre deux
+échappements est précisément la classe d'ennui qu'il signale. Les trois copies
+écrivent maintenant `€`, et un cas le garde.
+
+**État après ces deux réponses** : lot L13 **16 fichiers / 232 cas** verts ·
+statistik 55 / 728 · unterkunft 78 / 1067 · projekte + notation 40 / 571 ·
+lint **0**.

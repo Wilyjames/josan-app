@@ -53,7 +53,7 @@ import { naehe } from "../../lib/geo.js";
 export function zahlAusDe(roh) {
   if (roh == null) return null;
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
-  let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
+  let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
   if (!t) return null;
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
   // Que des points, et tous en groupes de trois : des milliers (« 1.200 »).
