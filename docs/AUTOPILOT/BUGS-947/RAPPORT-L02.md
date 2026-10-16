@@ -32,8 +32,9 @@ Aucun autre fichier touche. `src/legacy/App.jsx` ouvert en LECTURE seule.
 | Defauts du lot | **17** (C-SUR 2, MEDIUM 5, LOW 10) |
 | Defauts **routes par L16** (survivants de l'ancienne `main`) | **3** (#37, #46, X9) |
 | Defaut **route tardivement par la coordination** | **1** (S032-1) |
-| **Total tenu** | **21** |
-| **CORRIGE** | **21** |
+| Defaut **trouve par mon propre approfondissement** | **1** (le roumain ecrit a la turque, RELECTURE I) |
+| **Total tenu** | **22** |
+| **CORRIGE** | **22** |
 | REJETE | 0 |
 | NON FAIT | 0 |
 
@@ -47,8 +48,8 @@ changements. Chaque ligne porte son renvoi.
 
 | | |
 |---|---|
-| Bancs neufs | **15 fichiers**, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **267 / 267** (mes 15 bancs : 254 ; plus `n338` de L01 : 13, vert apres correction) |
+| Bancs neufs | **16 fichiers**, `src/__tests__/bugs947/l02/` |
+| Mesures vertes sur ma branche | **277 / 277** (mes 16 bancs : 264 ; plus `n338` de L01 : 13, vert apres correction) |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
@@ -58,6 +59,8 @@ changements. Chaque ligne porte son renvoi.
 | Bancs existants du lecteur (`wortlaut-475`, `-507`, `-510`, `-513`) | **92 / 92 verts** apres S032-1 |
 | Le 14e (les 12 textes de L01), joue sur ma tete d'avant | **16 echecs sur 22** |
 | Le 15e (les alphabets des cinq langues) | **16 vertes, et vertes aussi sur la base** : c'est une digue, pas un temoin de defaut — son rouge est prouve par un temoin en memoire (RELECTURE · H) |
+| Le 16e (les 21 valeurs roumaines ecrites a la turque), joue sur la base | **2 echecs sur 10** — `expected 'Şantier (nume)' to be 'Șantier (nume)'` (RELECTURE · I) |
+| `src/__tests__/i18n.coverage.test.js` apres la pose des 21 valeurs | **5 rouges, les memes cinq qu'avant** — aucune clef nouvelle, `GATE_SCHULD_KEYS` toujours a zero |
 | Audit de provenance de mes bancs (3e forme de L10) | **4 bancs citent 6 fichiers hors perimetre** : 4 les SUIVENT (import de la porte ou de la constante), 2 s'y ADOSSAIENT — corriges (voir RELECTURE · G) |
 | Mesure de L10 — chaque region remise a l'etat de la base | **39 regions : 37 ROUGE, 1 tenue avec sa soeur, 1 tenue par le lint** — zero intention sans preuve (voir RELECTURE · F) |
 | `src/__tests__/i18n.coverage.test.js` sur ma branche | **5 rouges, les memes qu'avant** : la seule clef nommee est celle de S007-2. Les douze clefs de L01 n'en ajoutent **aucun** ici — leur `tt()` vit dans le `App.jsx` de L01, pas sur ma branche |
@@ -867,6 +870,18 @@ chiffre qui etait faux.
 
 ---
 
+## Le defaut que mon propre approfondissement a trouve
+
+| Id | Etat | Commit ou motif | Banc ajoute |
+|---|---|---|---|
+| **Le roumain ecrit a la turque** (`i18n.auto.js` → cure dans `i18n.js`) | CORRIGE | 21 des 13 105 valeurs roumaines portent le `ş`/`ţ` CEDILLE, qui est turc, la ou le reste du meme dictionnaire ecrit `ș`/`ț` VIRGULE SOUSCRITE — 3 662 fois pour le seul `ș`. Douze mots y sont ecrits des DEUX facons, et deux valeurs portent les deux conventions dans la MEME phrase : « Căutare — **Ş**antier · A-Nr. · Angaja**ț**i » met un mot turc et un mot roumain cote a cote dans un champ de recherche. Vingt des vingt et une commencent par « șantier » : une famille, pas du bruit. **Trouve par la digue de la section H**, posee apres ma propre faute des huit cedilles. Les valeurs curees sont dans `nachtraege()` — seul endroit ou la correction TIENNE, puisque le generateur relit `ttFor` et jamais `i18n.auto.js`. **Rouge avant : 2 sur 10 sur la base.** | `ro-cedille-curee.test.js` (10) |
+
+Ce defaut n'etait **dans aucun rapport**. Il n'est pas compte parmi les 17 du
+lot, ni parmi les 4 routes : il est compte a part, et c'est la seule ligne de
+ce rapport dont personne ne m'avait parle.
+
+---
+
 ## RELECTURE DE MES PROPRES CORRECTIONS
 
 Le lot etant clos cote defauts, j'ai relu mon diff complet en cherchant ce que
@@ -1286,6 +1301,156 @@ l'alphabet turc — c'est une faute que j'ai faite aussi, le meme matin, et
 c'est une relecture qui l'a attrapee, pas une mesure. Le banc le dit dans son
 en-tete plutot que de laisser croire qu'il couvre la famille entiere.
 
+### I. LE ROUMAIN ECRIT A LA TURQUE : 21 VALEURS, TROUVEES PAR LE BANC DES ALPHABETS
+
+La digue de la section H ne couvre que `src/i18n.js`. Rien n'empechait de la
+**mesurer** sur `src/i18n.auto.js`, qui est hors de mon perimetre : lire un
+fichier n'est pas y toucher. Resultat :
+
+| | |
+|---|---|
+| Valeurs roumaines dans `src/i18n.auto.js` | **13 105** |
+| Portant une forme CEDILLE (`ş` `Ş` `ţ` — turques) | **21** |
+| Portant la forme VIRGULE SOUSCRITE (`ș` `ț` — roumaines, la maison) | **5 331** |
+| Occurrences fautives | **33** (5 `ş`, 20 `Ş`, 8 `ţ`) |
+| Mots ecrits des DEUX facons dans le meme dictionnaire | **12** (`şantier`/`șantier`, `opţional`/`opțional`, `construcţii`/`construcții`, `roşu`/`roșu`, `verificaţi`/`verificați`, `aceluiaşi`/`aceluiași`, `aplicaţie`/`aplicație`, `poştală`/`poștală`, `ţintă`/`țintă`, `operaţională`/`operațională`, `şantiere`/`șantiere`, `şantierul`/`șantierul`) |
+| Valeurs portant les DEUX conventions dans la MEME phrase | **2** |
+| Les cinq autres langues | **0 lettre etrangere** — `tr`, `pl`, `fr`, `en` sont propres |
+
+**Les deux phrases qui portent les deux conventions a la fois** sont le coeur
+de l'affaire, parce qu'on n'a meme pas besoin de connaitre le roumain pour
+les voir :
+
+```
+Căutare — Şantier · A-Nr. · Angajați · Material · Punct de întâlnire · Funcție...
+          ^^^^^^^ cedille turque      ^^^^^^^^ virgule roumaine
+```
+
+Un mot turc et un mot roumain cote a cote sur la meme ligne d'ecran, dans un
+champ de recherche. **Vingt des vingt et une commencent par le mot
+« șantier »** : c'est une famille — un lot de traduction d'une autre epoque —
+et non du bruit reparti au hasard.
+
+#### Pourquoi la correction est posee dans `src/i18n.js`, qui EST mon perimetre
+
+`src/i18n.auto.js` est hors de mon perimetre, et je n'y ai pas touche. Mais
+la correction n'y tiendrait pas non plus : mesure faite dans
+`scripts/complete-i18n.cjs` (lu, jamais lance — les scripts qui ecrivent sont
+interdits, consignes §5), le generateur **ne relit pas `i18n.auto.js`**. Il
+repart d'un objet vide ou du partiel `.i18n-auto-partial.json`, puis :
+
+```js
+const current = ttFor(lang, key);
+if (current !== key) auto[lang][key] = current;          // la valeur CUREE entre
+else if (!auto[lang][key]) missing.push(key);            // sinon : Google Translate
+```
+
+Une main qui corrigerait les 21 valeurs dans `i18n.auto.js` les verrait donc
+**effacees a la regeneration suivante**. Posees dans `nachtraege()`, elles
+sont relues par `ttFor` et entrent dans le fichier regenere. C'est le
+mecanisme que le bloc du n°168 nomme en propres termes — *« le bloc cure sert
+a CORRIGER la machine, pas a la contourner »* — et la precaution que le bloc
+du TEST 27 ecrit juste a cote : *« posés ICI, après le merge de I18N_AUTO,
+pour que le générateur ne les écrase pas »*.
+
+Et ce n'est pas une dette nouvelle : **les 21 clefs existent deja** dans
+`i18n.auto.js`, donc `i18n.coverage` ne compte pas une clef de plus. Mesure
+apres la pose : **5 rouges, les memes cinq qu'avant** (la seule clef nommee
+reste celle de S007-2), et `GATE_SCHULD_KEYS` vaut toujours zero. Rien n'est
+monte.
+
+#### Rouge AVANT, mesure sur la base
+
+Banc neuf `ro-cedille-curee.test.js`, 10 mesures. Joue sur
+`origin/bugs947/base` dans un arbre detache :
+
+```
+FAIL ① les 21 valeurs curees sortent par ttFor > chacune rend la valeur curee
+     AssertionError: « Baustelle (Name) » ne rend pas la valeur curee:
+       expected 'Şantier (nume)' to be 'Șantier (nume)'
+FAIL ② le vrai tableau auto est entre, et il n'a pas gagne > et les 21 valeurs
+       ne sont pas retombees sur les siennes
+```
+
+**2 rouges sur 10 sur la base, 10 vertes sur ma branche.**
+
+#### Ce que le banc mesure, et la mesure qui l'a fait changer de forme
+
+Son test ② devait d'abord fabriquer sa propre fusion : un faux tableau auto
+portant les anciennes valeurs, pour verifier que `nachtraege()` passe apres.
+`uebersetzungenEinmischen` rendait **`false`** et le test ne prouvait rien.
+Raison, mesuree : `src/__tests__/setup-uebersetzungen.mjs` — un fichier de
+`setupFiles` de la maison — appelle deja `uebersetzungenEinmischen(AUTO)`
+avant **chaque** banc, avec le vrai tableau de 13 105 valeurs. La fusion
+etait donc faite, et avec un meilleur adversaire que le mien.
+
+Le banc mesure maintenant **cette** fusion au lieu d'en refaire une :
+`uebersetzungenDa()` doit rendre `true`, et un second appel a
+`uebersetzungenEinmischen` doit rendre `false`. Si l'une des deux tombe, le
+test ① serait vert par accident et le banc le dit.
+
+C'est la **septieme** fois de la campagne que la discipline de mesure se
+paie, et cette fois la lecon est neuve : *avant de fabriquer un etat pour une
+mesure, regarder si la maison ne l'a pas deja pose — et si elle l'a pose, le
+mesurer plutot que le refaire.*
+
+#### Les 21 valeurs, une par ligne
+
+| | Clef allemande | `i18n.auto.js` | Valeur curee |
+|---|---|---|---|
+|  1 | `Baustelle (Name)` | Şantier (nume) | Șantier (nume) |
+|  2 | `Baustelle (aus der Einsatzplanung)` | Şantier (din planificarea operaţională) | Șantier (din planificarea operațională) |
+|  3 | `Baustelle (h)` | Şantier de construcţii (h) | Șantier de construcții (h) |
+|  4 | `Baustelle (optional)` | Şantier (opţional) | Șantier (opțional) |
+|  5 | `Baustelle (optional, für direkte Zuordnung)` | Şantier (opţional, pentru atribuire directă) | Șantier (opțional, pentru atribuire directă) |
+|  6 | `Baustelle (€)` | Şantier (€) | Șantier (€) |
+|  7 | `Baustelle nicht gefunden.` | Şantier nu a fost găsit. | Șantier nu a fost găsit. |
+|  8 | `Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.` | Şantier(e) de construcţii în roşu - verificaţi în fila de analiză a deficitului. | Șantier(e) de construcții în roșu - verificați în fila de analiză a deficitului. |
+|  9 | `Baustelle, Kunde, A-Nr …` | Şantier, client, A număr... | Șantier, client, A număr... |
+| 10 | `Baustelle, Material, Antrag …` | Şantier, material, aplicaţie... | Șantier, material, aplicație... |
+| 11 | `Baustellen desselben Kunden` | Şantiere ale aceluiaşi client | Șantiere ale aceluiași client |
+| 12 | `Baustellen im Minus` | Şantiere în roşu | Șantiere în roșu |
+| 13 | `Baustellen verteilt` | Şantiere distribuite | Șantiere distribuite |
+| 14 | `Betroffene Baustellen` | Şantiere afectate | Șantiere afectate |
+| 15 | `Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.` | Cahier §6 + Bloc 15: Şantier şi birou se calculează SEPARAT. Office urmărește ceea ce înregistrează managerul de salarizare și VALIDĂ - contează doar orele validate. Salariul de bază sau salariul fix, fără funcții suplimentare, fără suplimente. | Cahier §6 + Bloc 15: Șantier și birou se calculează SEPARAT. Office urmărește ceea ce înregistrează managerul de salarizare și VALIDĂ - contează doar orele validate. Salariul de bază sau salariul fix, fără funcții suplimentare, fără suplimente. |
+| 16 | `Datum · Baustelle` | Data · Şantier | Data · Șantier |
+| 17 | `Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert.` | Şantierul în sine rămâne pe loc - doar în această zi va fi golit. | Șantierul în sine rămâne pe loc - doar în această zi va fi golit. |
+| 18 | `Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …` | Căutare — Şantier · A-Nr. · Angajați · Material · Punct de întâlnire · Funcție... | Căutare — Șantier · A-Nr. · Angajați · Material · Punct de întâlnire · Funcție... |
+| 19 | `Ventilation — Baustelle · Büro · Gesamt (Büro: nur validierte Stunden)` | Ventilatie — Şantier · Birou · Total (Birou: numai ore validate) | Ventilație — Șantier · Birou · Total (Birou: numai ore validate) |
+| 20 | `Ziel-Baustelle` | Şantier ţintă | Șantier țintă |
+| 21 | `postfach` | cutie poştală | cutie poștală |
+
+#### Ce que je n'ai PAS touche, et pourquoi
+
+Seules les **lettres** changent. Trois de ces valeurs ont aussi un defaut de
+**sens**, et je les laisse telles quelles :
+
+| Valeur | Ce qui cloche | Pourquoi je n'y touche pas |
+|---|---|---|
+| `Şantier, material, aplicaţie...` | `Antrag` est une **demande**, pas une « application » logicielle | C'est un choix de traduction, pas une orthographe |
+| `… managerul de salarizare și VALIDĂ` | `validiert` se dit `validează` ; `VALIDĂ` n'est pas la bonne forme | Idem — et la phrase entiere est a relire |
+| `Şantier, client, A număr...` | `A-Nr.` est un numero d'affaire, pas « A număr » | Idem |
+
+Une quatrieme, `Ventilatie`, est **reparee** : elle ecrit une lettre roumaine
+en squelette ASCII (`Ventilație`), c'est la meme famille, et elle est dans
+une valeur que je reecris de toute facon. Le banc exclut cette seule ligne de
+sa mesure « meme phrase, meme longueur », et le dit.
+
+**Corriger l'orthographe d'un mot n'est pas decider de quel mot il faut.**
+Les trois lignes ci-dessus attendent qui tient la langue.
+
+#### Ce qui reste a router, et qui n'urge pas
+
+`src/i18n.auto.js` garde ses 21 valeurs fautives. **Rien ne casse** : mon
+bloc les recouvre a l'execution, dans les six langues et pour tous les
+postes, et la prochaine regeneration les remplacera par les miennes toute
+seule. Qui tient ce fichier peut donc les aligner quand il veut, ou ne rien
+faire. Ce qui vaudrait mieux que l'alignement, c'est **la mesure** : la
+propriete du banc H, portee a cote du tableau auto (dans
+`src/__tests__/i18n.coverage.test.js`, qui l'importe deja), empecherait la
+famille de revenir par une clef neuve. Elle n'est pas chez moi, et je ne la
+pose pas chez les autres.
+
 ### Ce que la relecture n'a PAS trouve
 
 - `FrageHost` copie l'entree (`{ ...eintrag, __nr }`). Verifie : les treize
@@ -1309,7 +1474,7 @@ en-tete plutot que de laisser croire qu'il couvre la famille entiere.
 | Fichier | Defauts |
 |---|---|
 | `src/AuthGate.jsx` | S007-1, S007-2, **L16 #37**, **L16 X9** |
-| `src/i18n.js` | S010-5, S010-6, **L16 #46**, + les cinq traductions de S007-2, + **les douze textes allemands routes par L01** (60 traductions ; §7) |
+| `src/i18n.js` | S010-5, S010-6, **L16 #46**, + les cinq traductions de S007-2, + **les treize textes allemands routes par L01** (65 traductions ; §7), + **les 21 valeurs roumaines ecrites a la turque** (RELECTURE I) |
 | `src/components/FrageHost.jsx` | JOSAN-V2-F22, S007-3, S008-4 |
 | `src/components/frageHostWarteschlange.js` | **neuf** — la regle de F22 |
 | `src/components/DokumentLeser.jsx` | JOSAN-V2-F23, S008-2 |
@@ -1324,6 +1489,7 @@ en-tete plutot que de laisser croire qu'il couvre la famille entiere.
 | `src/modules/schale/gruppen.js` | S187-2 |
 | `src/modules/schale/mobbar.js` | S187-3 |
 | `src/__tests__/bugs947/l02/i18n-alphabets.test.js` | **neuf** — la digue des alphabets (RELECTURE H) |
+| `src/__tests__/bugs947/l02/ro-cedille-curee.test.js` | **neuf** — les 21 valeurs roumaines curees (RELECTURE I) |
 
 `src/components/Bestaetigen.jsx` est **inchange** : son defaut (S007-3) se
 reparait chez son appelant, comme le rapport le prescrivait.
