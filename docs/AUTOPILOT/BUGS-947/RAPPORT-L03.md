@@ -74,7 +74,7 @@ verts sous `TZ=Europe/Berlin`. La suite complete n a pas ete lancee (consigne).
 | S046-4 | LOW | `checkliste.js` | CORRIGE | `5ee6af19e` | — |
 | S046-5 | LOW | `checkliste.js` | CORRIGE | `5ee6af19e` | — |
 | S061-3 | LOW | `entscheidungen.js` | CORRIGE | `332217c3f` | `JOSAN-V2-R14` |
-| S066-2 | LOW | `impakt.js` | CORRIGE | `c131909ce` | `S066-2` |
+| S066-2 | LOW | `impakt.js` | CORRIGE | `c131909ce`, puis **resserre par `285cc060f`** — voir « Mes propres angles morts » | `S066-2` |
 | S068-2 | LOW | `konsequenzen.js` | CORRIGE | `c131909ce` | `S068-1-S068-2-S068-3` |
 | S069-5 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
 | S069-6 | LOW | `kontrolle.js` | CORRIGE | `5ee6af19e` | `S069-5-S069-6-S069-7-S069-8` |
@@ -306,6 +306,82 @@ fermer la position, c est `e.id` et la clef de `state:ist` qu il faut porter sur
 le `sid`, des deux cotes a la fois — `lib/woche.js` est hors de mon perimetre
 (L04), et un changement d un seul cote perdrait tous les releves deja ecrits.
 
+## Mes propres angles morts, cherches et trouves
+
+Le fantome de R06 m a appris une regle que j ai ensuite appliquee a MES
+soixante-quatre corrections : **quand une correction ELARGIT ce qu une mesure
+accepte, il faut nommer ce qu elle doit continuer a REFUSER.** R06 disait « un
+chevauchement compte » et oubliait « une ligne en double n est pas un
+chevauchement ». J ai donc relu tous mes elargissements. Un seul autre avait le
+meme defaut, et il etait a deux fichiers de la.
+
+### S066-2 — mon elargissement acceptait un trajet REFUSE (`285cc060f`)
+
+Ma premiere ecriture remplaçait `f.status === "Bestätigt"` par
+`clean(f.status) !== "Storniert"`, en empruntant le vocabulaire des SCHICHTEN
+de la ligne 55 du meme fichier. Or **« Storniert » n est pas un statut de
+Fahrgemeinschaft** : le vocabulaire est `FG_STATUS` — Vorschlag, Bestätigt,
+Abgelehnt, « Änderung erforderlich », Problem, Beendet
+(`modules/fahrgemeinschaft/logic.js:598`). Mon filtre acceptait donc TOUT, y
+compris un trajet **REFUSE** et un trajet **DEJA CLOS** : le conducteur d un
+trajet refuse se declarait malade, et l ecran annonçait des passagers a pied
+pour une course qui n aurait jamais lieu.
+
+Et **mon banc testait la meme fiction** — il verifiait « Geplant » et
+« Storniert », deux statuts qui n existent pas pour un trajet. Un banc qui
+invente son vocabulaire ne garde rien.
+
+Resserre sur les deux statuts qui veulent dire « ce trajet n aura pas lieu »,
+Abgelehnt et Beendet — la regle que `fgAktualitaet` applique deja. Le banc lit
+maintenant `FG_STATUS` DEPUIS la maison et tranche chaque statut : si la maison
+en ajoute un, il force une decision. Il est rouge des deux cotes : 4 echecs sur
+la base (le defaut d origine) et 2 sur ma premiere ecriture (l elargissement de
+trop).
+
+### Les autres elargissements, verifies et sains
+
+- **S032-3** (repos avant le premier service) : une `vorwoche` absente ne
+  fabrique rien, et passer la MEME semaine comme `vorwoche` donne un ecart
+  enorme, donc aucun faux constat.
+- **L16 #29** (le repos depuis la DERNIERE fin) : prendre la fin maximale ne
+  peut que rapprocher du vrai repos.
+- **S071-6** (`gemeldetTabelle` additionne au lieu d ecraser) : deux entrees du
+  meme article sont deux quantites du meme article — c est le fait, et
+  `gemeldetSetzen` n en pose qu une.
+- **L16 #50** (`statusWirkung` insensible a la casse) : seule la casse change,
+  aucune chaine nouvelle ne correspond.
+- **S070-5** (la ligne Sakra non imprimee) : le constat est garde par
+  `materialVorhanden`, il ne sort pas sur un jour sans materiel.
+- **S078-4** (l avertissement « Kein Sakra ») : deja resserre pendant le lot
+  sur `belegt` seul, pour ne pas crier un faux manque quand une carte
+  precedente propose deja la personne.
+
+### Une observation adjacente, MESUREE et NON changee
+
+S046-3 rend l equipe de la checkliste coherente avec ses Einsaetze : les deux
+ecartent desormais un `Storniert`. Mais les DEUX s arretent a ce seul statut,
+la ou la maison a une autorite ecrite et testee, `niemandVorOrt`, qui couvre
+« Storniert ET les trois Ausfall » — et le depot documente deja cette etroitesse
+comme une famille de defauts (`modules/fahrgemeinschaft/logic.js:565`, mot pour
+mot : « le filtre comparait la chaîne à UN seul statut là où la règle métier
+existe »). Mesure sur une grappe d un Kasten, le mardi marque :
+
+| statut du mardi | `niemandVorOrt` | dans `team` | dans `einsaetze` |
+|---|---|---|---|
+| (aucun) | non | oui | oui |
+| `Storniert` | oui | **non** | **non** |
+| `Ausfallschicht bezahlt` | oui | oui | oui |
+| `Ausfallschicht unbezahlt` | oui | oui | oui |
+
+Donc la checkliste — un document qui PART AU CLIENT — nomme un homme comme
+present un jour ou `niemandVorOrt` dit que personne n y etait. Je ne l ai PAS
+change : la ligne du seul statut porte une decision numerotee (n°116), ce
+n est pas un de mes 64 defauts, et surtout **rien dans le depot n enonce ce que
+la checkliste doit faire d un Ausfall paye** — l annexe Personal a peut-etre
+besoin de l y voir. Changer en silence ce qu un document client affirme serait
+exactement ce que ce lot combat. C est une question pour Wilfrid, comme la
+seconde moitie de S032-3.
+
 ## A ROUTER — ce que je n ai pas pu faire dans mon perimetre
 
 ### ① `arbzgMessung` a un troisieme parametre : trois appelants doivent le passer
@@ -344,7 +420,15 @@ perimetre.
 Voir « Les refus » ③. `src/lib/woche.js:795` (lot L04) et
 `src/legacy/App.jsx:20533` (lot L01) portent la moitie vivante du defaut.
 
-### ⑤ La derniere divergence des deux lois du repos est chez L04
+### ⑤ Le predicat « ce trajet n aura pas lieu » est recopie
+
+`src/lib/impakt.js` nomme desormais `["Abgelehnt", "Beendet"]` a la main, parce
+que `modules/fahrgemeinschaft/logic.js` n exporte aucun predicat et appartient a
+un autre lot. `fgAktualitaet` y applique la MEME regle (l.1121). Deux copies
+d une regle divergeront : a la coordination de les reunir apres la fusion, en
+exportant le predicat depuis le module et en l appelant ici.
+
+### ⑥ La derniere divergence des deux lois du repos est chez L04
 
 Voir « Le defaut de L05 » ci-dessus. Apres ma correction, les deux lois nomment
 les memes deux bords ; il reste UN desaccord, et il n est pas de mon cote :
@@ -354,7 +438,7 @@ son filtre en silence. `arbzgMessung` et `arbzgMap` le comptent pour zero
 minute depuis JOSAN-V2-R06. C est exactement A.2/ruheVerstoesse, que le rapport
 de L16 route a L04.
 
-### ⑥ Deux copies de `zahlVon`, et trois noms d export pris deux fois
+### ⑦ Deux copies de `zahlVon`, et trois noms d export pris deux fois
 
 Observation faite en appliquant le piege que L10 a signale (« avant d exporter un
 nom, cherche-le dans tout le depot »). Mes TROIS seuls exports neufs,
