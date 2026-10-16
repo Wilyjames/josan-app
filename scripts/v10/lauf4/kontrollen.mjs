@@ -431,9 +431,12 @@ const ERWARTUNG_GRUEN = {
  * @returns {{ tage: Object<string, object[]>, bericht: object }}
  */
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
-  const tore = sweep.tore.filter((t) => t.schreibend);
+  const alleSchreib = sweep.tore.filter((t) => t.schreibend);
+  // Une porte SANS GARDE et sans fiche sort du jeu (voir le bloc ci-dessous) :
+  // le generateur ne doit pas la rencontrer, sinon il lit `undefined.recht`.
+  const tore = alleSchreib.filter((t) => fakten[t.porte] || !t.ohneGarde);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [], ruckwegSansInverse: [] };
+  const bericht = { fehlendeFakten: [], schreibtOhneGarde: [], kontrollFaktenFehlen: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [], ruckwegSansInverse: [] };
   const F = (p) => fakten[p];
   // Le nom de la porte, retrouvé depuis SA FICHE (par référence d'objet, pas
   // par contenu) : `objektLesen` ne reçoit que `f`, jamais le nom qui l'a
@@ -441,7 +444,35 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   // `SCHIRM_PAR_FICHE_ET_PROFIL` sans changer la signature des huit sites
   // d'appel d'`objektLeser`.
   const NOM_PAR_FICHE = new Map(Object.entries(fakten).map(([nom, v]) => [v, nom]));
-  for (const t of tore) if (!F(t.porte)) bericht.fehlendeFakten.push(t.porte);
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · L15 — UNE PORTE SANS GARDE N'A PAS DE FICHE DE
+  //  FAITS A AVOIR, ET LUI EN DEMANDER UNE ARRETE LE GENERATEUR POUR RIEN.
+  //
+  //  Les onze controles parlent tous du DROIT et du REFUS : GOOD ACTOR,
+  //  WRONG ACTOR, LIVE RIGHT REMOVED, le motif, le mois clos… Une porte que
+  //  les listes d'exclusion de `seriellesRepository` sortent de la garde
+  //  (`nurLesen`, `ohneWache`) n'a aucun droit a interroger : le balayage la
+  //  marque `ohneGarde` depuis le 16.10, et il en mesure VINGT-SIX.
+  //
+  //  CE QUI S'EST PASSE : le balayage a appris a voir l'ecriture d'une facade
+  //  d'une ligne (`materialRepository.uebersicht` : `return kv.uebersicht()`,
+  //  et `kv.uebersicht` ecrit). La porte est donc passee de LECTURE a
+  //  ECRITURE — c'est vrai, et c'est un defaut nomme — et ce generateur s'est
+  //  arrete net sur « faits absents », rendant TROIS clauses de son banc
+  //  rouges. Or inventer une fiche de faits pour elle, ce serait inventer un
+  //  geste de campagne : un jour, un acteur, un ecran, un objet. On
+  //  n'invente pas une preuve pour faire taire un instrument.
+  //
+  //  DONC : une porte SANS GARDE et sans fiche est NOMMEE a part
+  //  (`schreibtOhneGarde`) et le generateur continue. Une porte AVEC garde
+  //  et sans fiche arrete toujours tout, comme avant — c'est la, et
+  //  seulement la, qu'une fiche manque vraiment.
+  // ============================================================
+  for (const t of alleSchreib) {
+    if (F(t.porte)) continue;
+    if (t.ohneGarde) bericht.schreibtOhneGarde.push(t.porte);
+    else bericht.fehlendeFakten.push(t.porte);
+  }
   if (bericht.fehlendeFakten.length) return { tage: {}, bericht };
 
   // ---- la forme d'un geste ----
@@ -806,11 +837,36 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     const werte = [];
     const lesen = objektLeser(f, a);
     // Un contrôle vert s'essaie sur ce qu'il affirme ; ce que la lecture de la source en dit reste à côté (`gelesen`).
-    if (K["DOUBLE CLICK"].stand === "gruen") {
+    if (K["DOUBLE CLICK"].stand === "gruen" && !f.doppel) {
+      bericht.kontrollFaktenFehlen.push(`${t.porte}#DOUBLE CLICK (fiche sans bloc doppel)`);
+      im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", attenduFehlt: "doppel" }));
+    } else if (K["DOUBLE CLICK"].stand === "gruen") {
       im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zaehlt: "une seule écriture", ...(f.doppel.ergebnis === "refus" ? { zweiterAufruf: { ergebnis: "refus", ...motifVon(f.doppel, `${t.porte}#DOUBLE CLICK`) } } : {}), gelesen: glatt(f.doppel.zaehlt) }));
       werte.push({ was: "écritures après deux appels en vol", wert: 1 });
     }
     if (K["IDEMPOTENCE"].stand === "gruen") {
+      // ============================================================
+      //  16.10.2026 · BUGS-947 · L15 — UN CONTROLE QUI DEVIENT VERT SANS QUE
+      //  SA FICHE PORTE LE BLOC CORRESPONDANT.
+      //
+      //  Le balayage elargi fait passer TROIS portes de « ohne » a « gruen »
+      //  sur IDEMPOTENCE (faelleRepository.antworten,
+      //  materialRepository.vorschlagEntscheiden,
+      //  todoRepository.aufgabeErinnerungenSenden) : leur fiche de faits n'a
+      //  pas de bloc `idempotenz`, parce qu'au jour ou elle a ete ecrite ce
+      //  controle n'avait pas d'objet. Le generateur lisait
+      //  `f.idempotenz.verhalten` et TOMBAIT — huit clauses de son banc
+      //  sautees par une exception, ce qui est le pire des trois etats.
+      //
+      //  La paire reste COUVERTE (le controle est vert, il cite sa ligne) et
+      //  ce qui manque est NOMME : `attenduFehlt`, releve dans
+      //  `bericht.kontrollFaktenFehlen`. On n'invente pas ce que l'ecran
+      //  devrait relire — c'est une decision de la maison, pas du generateur.
+      // ============================================================
+      if (!f.idempotenz) {
+        bericht.kontrollFaktenFehlen.push(`${t.porte}#IDEMPOTENCE (fiche sans bloc idempotenz)`);
+        im.push(pruefung(t, "IDEMPOTENCE", { ergebnis: "ok", attenduFehlt: "idempotenz" }));
+      } else
       im.push(pruefung(t, "IDEMPOTENCE", { ergebnis: "ok", gelesen: glatt(f.idempotenz.verhalten), quelle: f.idempotenz.quelle || null }));
       werte.push({ was: "écritures après la répétition du geste", wert: 1 });
     }

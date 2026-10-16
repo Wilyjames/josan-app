@@ -1864,6 +1864,35 @@ function portenAusRepo(repo, ctx) {
         const w = wachen.get(repo.exportName);
         return !!w && w.ohneWache.has(m.name);
       })(),
+      // ============================================================
+      //  16.10.2026 · BUGS-947 · L15 — UNE ECRITURE QUE LA PORTE NE JUGE PAS.
+      //
+      //  `seriellesRepository` et `mitWache` portent DEUX listes d'exclusion,
+      //  et une methode qui y figure echappe a la garde du droit :
+      //   · `nurLesen` : la methode sort de la file ET de la garde ;
+      //   · `ohneWache` (dans `torWache`) : la file la garde, le droit non.
+      //  Quand une telle methode ECRIT, son ecriture ne passe par AUCUN
+      //  jugement de droit — ni au navigateur, ni (depuis la migration
+      //  20261016090000) a la base, puisque sa cle doit alors sortir de la
+      //  matrice sous peine de casser l'ecran.
+      //
+      //  MESURE DU 16.10 : vingt-trois methodes de ce genre ecrivent, sur
+      //  onze cles de `app_state`. Ce drapeau les NOMME dans le registre, a
+      //  cote de `schreibend` : la porte ecrit (c'est vrai, et le balayage
+      //  l'a mesure), et personne ne demande son droit (c'est le defaut).
+      //
+      //  IL VOYAGE JUSQU'AU REGISTRE, a la difference d'`ohneDomaene` : le
+      //  generateur de la campagne (scripts/v10/lauf4/kontrollen.mjs) a
+      //  besoin de le lire pour ne pas exiger une FICHE DE FAITS d'une porte
+      //  qui n'a pas de garde a interroger — les onze controles, eux, parlent
+      //  tous du droit et du refus.
+      // ============================================================
+      ohneGarde: (() => {
+        const w = wachen.get(repo.exportName);
+        const ohneDomaene = !!w && w.ohneWache.has(m.name);
+        const nurLesen = !!repo.nurLesen && repo.nurLesen.has(m.name);
+        return ohneDomaene || nurLesen;
+      })(),
       wacheAlias,
       fremdRecht,
       grundAmSchirm: grundAmSchirm(zeilen, m.zeile, SRC, m.name),
@@ -1912,6 +1941,9 @@ function portenAusRepo(repo, ctx) {
     delete tor.rechtePruefer; delete tor.primitivBelegt;
     delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;
     delete tor.feststellung; delete tor.leser; delete tor.tatsache; delete tor.ohneDomaene;
+    // `ohneGarde` ne dit quelque chose que d'une porte qui ECRIT : sur une
+    // lecture, « sans garde » est la normale et n'apprend rien.
+    if (!tor.schreibend) delete tor.ohneGarde;
     delete tor.wacheAlias; delete tor.fremdRecht;
     if (!opt.mitKorpus) delete tor.korpus;   // le corps ne va pas au registre : 450 ko deviendraient 12 Mo
     raus.push(tor);

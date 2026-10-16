@@ -38,6 +38,26 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+// ============================================================
+//  16.10.2026 · BUGS-947 · L15 — LA MATRICE DEMANDE AU BALAYAGE, AU LIEU DE
+//  REFAIRE SON TRAVAIL MOINS BIEN.
+//
+//  Ma detection des methodes exclues de leur porte (`ausnahmenDieSchreiben`,
+//  en bas de ce fichier) suivait UN niveau de delegation, et seulement sous
+//  la forme `objet.methode(`. Elle a donc manque
+//  `chatRepository.abteilungPosteingang` — declaree `nurLesen`, qui ecrit
+//  `state:chatindex` par `chatIndexEintragen(…)`, un appel de fonction NUE.
+//  La cle restait dans la matrice, et le defaut que je venais de nommer
+//  m'avait echappe une seconde fois sur une autre cle.
+//
+//  Le balayage, lui, assemble le corps reel de chaque porte (`korpusVon`,
+//  objets et fonctions auxiliaires compris) et connait les deux listes
+//  d'exclusion. Il mesure VINGT-SIX portes qui ecrivent sans qu'aucune garde
+//  ne juge leur droit, la ou j'en voyais vingt-trois. On lui demande donc, et
+//  on garde ma detection comme SECONDE source : deux mesures qui se
+//  completent valent mieux qu'une qui se croit complete.
+// ============================================================
+import { balayen } from "../../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const EXEMPT = /^src\/(modules\/demo\/|lib\/demo|lib\/backup\.js$|modules\/einsatzsteuerung\/saat\.js$)/;
 export const KASKADE = { "src/lib/baustelleCascade.js": ["plan"] };
@@ -156,6 +176,34 @@ export function matrixAusDemCode(root) {
     tabelle.set(f, m);
   }
 
+  // ------------------------------------------------------------
+  //  La table du balayage : fichier -> [porte, cles que SON corps ecrit].
+  //
+  //  On n'exclut PAS toutes les cles du fichier : `unterkunft/repository.js`
+  //  porte une cascade sans garde (`mitarbeiterEntfernt`) et HUIT magasins,
+  //  dont sept que cette cascade ne touche pas. Exclure les huit rendrait la
+  //  migration inutile par prudence mal placee. On lit donc le CORPS de la
+  //  porte sans garde — celui que le balayage assemble lui-meme — et on
+  //  n'exclut que les cles qu'il ecrit.
+  // ------------------------------------------------------------
+  const vomBalayage = new Map();
+  for (const tor of balayen(path.join(root, "src"), { mitKorpus: true })) {
+    if (!tor.schreibend || !tor.ohneGarde) continue;
+    // `z.code` est la ligne DESHABILLEE (le balayage vide les chaines pour que
+    // ses motifs ne s'y trompent pas) : la cle y est devenue `""`. On lit donc
+    // le TEXTE, et on retire les commentaires soi-meme.
+    const korpus = (tor.korpus || []).map((z) => z.txt || "").join("\n");
+    const konst = tabelle.get(tor.datei) || new Map();
+    const cles = new Set();
+    for (const m of ohneKommentar(korpus).matchAll(SCHREIB_PRIMITIVE)) {
+      const tok = m[1];
+      const k = tok.startsWith('"') ? tok.slice(1, -1).replace(/^demo:/, "") : konst.get(tok);
+      if (k) cles.add(k);
+    }
+    if (!vomBalayage.has(tor.datei)) vomBalayage.set(tor.datei, []);
+    vomBalayage.get(tor.datei).push({ porte: tor.porte, cles });
+  }
+
   const perKey = new Map();
   const offen = new Map();
   const befreit = new Map();
@@ -200,6 +248,15 @@ export function matrixAusDemCode(root) {
       const k = aufloesen(m[1]);
       if (k) keys.add(k);
     }
+    // ① ce que le BALAYAGE mesure sur ce fichier : une porte qui ecrit et
+    //    qu'aucune garde ne juge. Toutes les cles du fichier sortent alors.
+    for (const { porte, cles } of vomBalayage.get(f) || []) {
+      for (const k of cles) {
+        if (!ausnahmen.has(k)) ausnahmen.set(k, new Set());
+        ausnahmen.get(k).add(`${f} · ${porte} (balayage: ecrit sans garde)`);
+      }
+    }
+    // ② et ma propre detection, gardee comme seconde source.
     for (const [zielKey, methoden] of ausnahmenDieSchreiben(t2, konst)) {
       for (const k of zielKey === "*" ? keys : [zielKey]) {
         if (!k) continue;

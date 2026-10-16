@@ -85,6 +85,47 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     for (const g of GESTEN) if (g.tor) expect(g.tor, g.id).toMatch(/^[A-Za-z_][\w]*\.[A-Za-z_][\w]*$/);
   });
 
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · L15 — CE QUE LE GENERATEUR N'A PAS PU ENGENDRER
+  //  EST NOMME, ET LA LISTE NE PEUT QUE MAIGRIR.
+  //
+  //  Le balayage elargi (constats 003, 004, 007, 015, 016) change les
+  //  verdicts du registre, et ce generateur en derive son drehbuch. Trois
+  //  manques en resultent, tous NOMMES ici au lieu d'arreter l'instrument :
+  //   · une porte qui ECRIT sans qu'aucune garde ne juge son droit n'a pas de
+  //     fiche de faits a avoir (`schreibtOhneGarde`) ;
+  //   · un controle qui passe de « ohne » a « gruen » peut trouver sa fiche
+  //     sans le bloc correspondant (`kontrollFaktenFehlen`) ;
+  //   · et le drehbuch COMMITE ne correspond plus au registre : le
+  //     regenerer change ce que la campagne jouera, donc c'est une decision
+  //     de la maison, pas de ce lot. Clause ① le dit en rougissant, et le
+  //     rapport RAPPORT-L15.md nomme la commande.
+  //
+  //  SOUS-ENSEMBLE, jamais egalite : un manque repare laisse ce banc vert, un
+  //  manque NEUF le fait rougir.
+  // ============================================================
+  const OHNE_GARDE_BEKANNT = ["materialRepository.uebersicht"];
+  const KONTROLL_FAKTEN_BEKANNT = [
+    "faelleRepository.antworten#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    "materialRepository.vorschlagEntscheiden#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    "todoRepository.aufgabeErinnerungenSenden#IDEMPOTENCE (fiche sans bloc idempotenz)",
+  ];
+
+  it("② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas", () => {
+    const neufA = ERZ.bericht.schreibtOhneGarde.filter((x) => !OHNE_GARDE_BEKANNT.includes(x));
+    expect(neufA, `porte(s) NEUVE(s) qui ecrivent sans garde : ${neufA.join(", ")}`).toEqual([]);
+    const neufB = (ERZ.bericht.kontrollFaktenFehlen || []).filter((x) => !KONTROLL_FAKTEN_BEKANNT.includes(x));
+    expect(neufB, `controle(s) vert(s) NEUF(s) sans leur bloc de faits : ${neufB.join(", ")}`).toEqual([]);
+    // Et une porte nommee ici est bien ce qu'elle dit : elle ecrit, et le
+    // registre la marque sans garde.
+    for (const p of ERZ.bericht.schreibtOhneGarde) {
+      const t = SWEEP.tore.find((x) => x.porte === p);
+      expect(t && t.schreibend, `${p} ne serait pas une porte d'ecriture`).toBe(true);
+      expect(t.ohneGarde, `${p} n'est pas marquee sans garde au registre`).toBe(true);
+      expect(p in FAKTEN, `${p} a une fiche : elle ne devrait plus etre nommee ici`).toBe(false);
+    }
+  });
+
   it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {
     // plancher, jamais une égalité : le nombre de portes écrivantes ne recule
     // pas, il grandit quand l'app grandit (mesure du 12.10 soir : 513)

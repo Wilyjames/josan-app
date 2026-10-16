@@ -12,7 +12,7 @@
 --  quel compte connecte pouvait ECRIRE des dizaines de cles de production par
 --  la porte REST — le plan, les projets, les chaines, les regles de logement,
 --  les constats, les decisions de statistique — sans jamais ouvrir un ecran.
---  Cette migration en garde 69, dont CINQUANTE-NEUF qu'aucune regle serveur ne
+--  Cette migration en garde 65, dont CINQUANTE-CINQ qu'aucune regle serveur ne
 --  nommait. Une garde qui ne vit que dans le navigateur n'est pas une garde :
 --  c'est la lecon du 13.09 (« app:ui »), appliquee ici a toute la maison.
 --
@@ -74,7 +74,7 @@
 --  coup »). Le predicat fait pareil : un compte sans `drole`, ou dont le
 --  `drole` n'est pas un des quinze profils, passe comme avant.
 --
---  ONZE CLES RESTENT DEHORS, ET C'EST UNE CORRECTION DU 16.10 SUR CETTE
+--  QUINZE CLES RESTENT DEHORS, ET C'EST UNE CORRECTION DU 16.10 SUR CETTE
 --  MIGRATION ELLE-MEME. La regle de construction veut que TOUS les ecrivains
 --  d'une cle passent par une porte declaree. Or `seriellesRepository` et
 --  `mitWache` acceptent deux listes d'EXCLUSION — `nurLesen` et `ohneWache` —
@@ -86,16 +86,30 @@
 --  `qm` ouvre « material » (DISPO_ALLOW) sans etre dans la liste d'ecriture du
 --  domaine : armee sur cette cle, la matrice lui aurait refuse une ecriture que
 --  l'ecran ne lui demandait meme pas — un ecran casse par la garde censee le
---  proteger. Les onze cles sortent donc :
+--  proteger.
+--
+--  ET MA PROPRE DETECTION ETAIT TROP COURTE : elle suivait un seul niveau de
+--  delegation, sous la forme `objet.methode(` seulement, et manquait donc
+--  `chatRepository.abteilungPosteingang` (declaree `nurLesen`, qui ecrit
+--  `state:chatindex` par `chatIndexEintragen(…)`, un appel de fonction NUE).
+--  La matrice DEMANDE desormais au balayage (`balayen`, gate-sweep.mjs), qui
+--  assemble le corps reel de chaque porte et connait les deux listes
+--  d'exclusion : il mesure VINGT-SIX portes qui ecrivent sans garde la ou ma
+--  detection en voyait vingt-trois. On n'exclut pas pour autant toutes les
+--  cles de leurs fichiers — on lit le CORPS de la porte sans garde et on
+--  n'ecarte que les cles qu'il ecrit. Quinze cles sortent :
 --    state:anschlaege (migriereVomLegacy), state:dateien_status (statusSetzen,
 --    baustelleArchivieren), state:dokumente (unterschreiben,
 --    anManagerZurueck, geoeffnet, heruntergeladen, korrekturAnfordern),
 --    state:fahrgemeinschaft et state:fahrgemeinschaften (mitarbeiterEntfernt,
 --    stornoKaskade), state:fuhrpark, state:material et state:unterkunft
 --    (mitarbeiterEntfernt), state:koordination (berichtGelesen),
---    state:notation (quatre cascades), state:verwaltung (trois gestes
---    systeme — cette derniere reste de toute facon jugee par sa branche
---    nommee du 24.09, plus haut dans le CASE).
+--    state:notation (quatre cascades), state:anschlag_lesungen et
+--    state:dateien_archiv (ecrites par les memes portes sans garde),
+--    state:chatindex (abteilungPosteingang), state:personalakte
+--    (personalakteTrennen), state:verwaltung (trois gestes systeme — cette
+--    derniere reste de toute facon jugee par sa branche nommee du 24.09,
+--    plus haut dans le CASE).
 --  Leur trou RESTE OUVERT, nomme dans RAPPORT-L15.md : il se fermera quand la
 --  methode cessera d'ecrire (cas `uebersicht`) ou portera la porte de son
 --  appelant. Mieux vaut un trou nomme qu'un ecran casse.
@@ -204,7 +218,7 @@ insert into public.app_state_dispo_profil (drole) values
   ('verwaltung')
 on conflict do nothing;
 
--- LE STANDARD DE CHAQUE DOMAINE (207 lignes, 36 domaines)
+-- LE STANDARD DE CHAQUE DOMAINE (169 lignes, 33 domaines)
 insert into public.app_state_bereich_standard (bereich, drole) values
   ('abschluss', 'master'),
   ('abschluss', 'chefin'),
@@ -217,14 +231,6 @@ insert into public.app_state_bereich_standard (bereich, drole) values
   ('abwesenheit', 'fahrgemeinschaft'),
   ('abwesenheit', 'verwaltung'),
   ('abwesenheit', 'lohn'),
-  ('anschlaege', 'master'),
-  ('anschlaege', 'chefin'),
-  ('anschlaege', 'teamleiter'),
-  ('anschlaege', 'einsatzleiter'),
-  ('anschlaege', 'material'),
-  ('anschlaege', 'unterkunft'),
-  ('anschlaege', 'verwaltung'),
-  ('anschlaege', 'projektmanager'),
   ('antraege', 'master'),
   ('antraege', 'chefin'),
   ('antraege', 'teamleiter'),
@@ -294,21 +300,6 @@ insert into public.app_state_bereich_standard (bereich, drole) values
   ('kraftstoff', 'master'),
   ('kraftstoff', 'chefin'),
   ('kraftstoff', 'kraftstoff'),
-  ('lesequittung', 'master'),
-  ('lesequittung', 'chefin'),
-  ('lesequittung', 'teamleiter'),
-  ('lesequittung', 'einsatzleiter'),
-  ('lesequittung', 'unterkunft'),
-  ('lesequittung', 'fahrgemeinschaft'),
-  ('lesequittung', 'statistiker'),
-  ('lesequittung', 'kraftstoff'),
-  ('lesequittung', 'fuhrpark'),
-  ('lesequittung', 'verwaltung'),
-  ('lesequittung', 'lohn'),
-  ('lesequittung', 'material'),
-  ('lesequittung', 'lnb'),
-  ('lesequittung', 'projektmanager'),
-  ('lesequittung', 'qm'),
   ('ln', 'master'),
   ('ln', 'chefin'),
   ('ln', 'lnb'),
@@ -341,21 +332,6 @@ insert into public.app_state_bereich_standard (bereich, drole) values
   ('meldungen', 'lnb'),
   ('meldungen', 'projektmanager'),
   ('meldungen', 'qm'),
-  ('nachrichten', 'master'),
-  ('nachrichten', 'chefin'),
-  ('nachrichten', 'teamleiter'),
-  ('nachrichten', 'einsatzleiter'),
-  ('nachrichten', 'unterkunft'),
-  ('nachrichten', 'fahrgemeinschaft'),
-  ('nachrichten', 'statistiker'),
-  ('nachrichten', 'kraftstoff'),
-  ('nachrichten', 'fuhrpark'),
-  ('nachrichten', 'verwaltung'),
-  ('nachrichten', 'lohn'),
-  ('nachrichten', 'material'),
-  ('nachrichten', 'lnb'),
-  ('nachrichten', 'projektmanager'),
-  ('nachrichten', 'qm'),
   ('nichtkonformitaet', 'master'),
   ('nichtkonformitaet', 'chefin'),
   ('nichtkonformitaet', 'teamleiter'),
@@ -415,13 +391,11 @@ insert into public.app_state_bereich_standard (bereich, drole) values
   ('zeitbefund', 'lnb')
 on conflict do nothing;
 
--- MATRICE CLE -> DOMAINE (109 lignes, 69 cles)
+-- MATRICE CLE -> DOMAINE (100 lignes, 65 cles)
 insert into public.app_state_schreibmatrix (grundschluessel, bereich) values
   ('app:stammdaten', 'plan'),
   ('app:stammdaten', 'verwaltung'),
   ('state:akten', 'projekte'),
-  ('state:anschlag_lesungen', 'anschlaege'),
-  ('state:anschlag_lesungen', 'lesequittung'),
   ('state:antraege', 'abwesenheit'),
   ('state:antraege', 'einsatz_freigabe'),
   ('state:antraege', 'meldungen'),
@@ -434,9 +408,6 @@ insert into public.app_state_schreibmatrix (grundschluessel, bereich) values
   ('state:buero', 'buero'),
   ('state:bueroabschluss', 'buero'),
   ('state:buerokonfig', 'buero'),
-  ('state:chatindex', 'nachrichten'),
-  ('state:chatindex', 'plan'),
-  ('state:dateien_archiv', 'dateien'),
   ('state:datencenter', 'dateien'),
   ('state:distanzmatrix', 'plan'),
   ('state:dokumentation_regeln', 'dokumentation'),
@@ -486,10 +457,6 @@ insert into public.app_state_schreibmatrix (grundschluessel, bereich) values
   ('state:notifstatus', 'plan'),
   ('state:notifv2', 'meldungen'),
   ('state:notifv2', 'plan'),
-  ('state:personalakte', 'abwesenheit'),
-  ('state:personalakte', 'einsatz_freigabe'),
-  ('state:personalakte', 'meldungen'),
-  ('state:personalakte', 'verwaltung'),
   ('state:planungsfaelle', 'bestaetigung'),
   ('state:projekte', 'projekte'),
   ('state:qm_freigaben', 'qm_freigabe'),
@@ -718,7 +685,7 @@ $$;
 
 comment on function public.app_state_schreibbar(text) is
   'Qui peut ECRIRE cette cle de app_state. L''ordre EST la regle. « app:ui » : le standard d''affichage, seul le master (anzeige.write). « state:verwaltung » : verwaltung.write. « state:lohnklaerung » : la paie ou la reponse de l''Einsatzleitung. « state:woerterbuch » : seul l''Administrator (woerterbuch.write). Toute autre cle de paie : lohn.write. '
-  'BUGS-947-001 (16.10.2026) : ensuite la MATRICE DES DOMAINES (app_state_schreibmatrix + app_state_bereich_standard + la surcharge des Stammdaten), qui porte cote serveur ce que torwache.js:78 ne jugeait que dans le navigateur — 59 cles de production etaient ecrivables par tout compte connecte. Les cles qu''un chemin sans porte ecrit encore (les sept de legacy/App.jsx) restent au repli, sinon l''ecran legacy cassait. Repli final inchange : app_state_lesbar.';
+  'BUGS-947-001 (16.10.2026) : ensuite la MATRICE DES DOMAINES (app_state_schreibmatrix + app_state_bereich_standard + la surcharge des Stammdaten), qui porte cote serveur ce que torwache.js:78 ne jugeait que dans le navigateur — 55 cles de production etaient ecrivables par tout compte connecte. Les cles qu''un chemin sans porte ecrit encore (les sept de legacy/App.jsx) restent au repli, sinon l''ecran legacy cassait. Repli final inchange : app_state_lesbar.';
 
 -- ------------------------------------------------------------
 -- 12) LES DROITS SUR LES QUATRE TABLES NEUVES. Elles PORTENT la matrice :
