@@ -1,0 +1,198 @@
+# RAPPORT-L04 — la bibliotheque des donnees, des formats et des cascades
+
+Branche : `bugs947/l04-lib-donnees`, depuis `origin/bugs947/base` (arbre du commit `76b259d1c`).
+Perimetre tenu : les `src/lib/*.js` A LA RACINE, moins ceux de L03, moins `torwache.js` (L15).
+Aucun sous-dossier de `src/lib/` n'a ete modifie (L05, L14). Aucun deploiement, aucun
+`push --force`, aucune fusion dans `v2-socle`, aucune PR, aucun plafond de banc releve.
+
+## Le compte
+
+| | Corriges | Rejetes avec preuve | Non faits |
+|---|---|---|---|
+| C-SUR (6) | 6 | 0 | 0 |
+| MEDIUM (28) | 25 | 3 | 0 |
+| LOW (43) | 38 | 5 | 0 |
+| Annexe partie B (4) | 3 | 1 | 0 |
+| **Les 81 du lot** | **72** | **9** | **0** |
+| Routes par L16 (8 + la liste du defaut 5) | 7 | 2 | 0 |
+| Routes par L06 (`isoDay`) | 0 | 1 | 0 |
+| Routes par L10 (`S128-6`) | 1 | 0 | 0 |
+| **Total** | **80** | **12** | **0** |
+
+Chaque refus porte son motif ci-dessous, et chaque motif se montre : le code cite, ou un banc.
+
+## Les commits
+
+| Commit | Ce qu'il porte |
+|---|---|
+| `7dede69ad` | les six C-SUR |
+| `619313e63` | format, kontakt, diagnose |
+| `c380f3298` | la cascade de suppression, R1-13, R1-15, le defaut 5 de L16 |
+| `0a98b2e20` | prevision des besoins, import Excel, releve temps reel, champ patient, messages de connexion |
+| `37c855eab` | le filet de sauvegarde, les visages restaures, l'accuse de lecture (annexe 014), la file d'attente |
+| `049b15f03` | les jours de Berlin, les bornes, les gardes de domaine, les motifs du geocodage |
+| `fe4d3747f` | les bancs de non-regression et les bancs de refus |
+
+## Les bancs
+
+Dans `src/__tests__/bugs947/l04/`. Chaque banc d'une correction a ete joue ROUGE sur le
+code d'avant (le fichier remis a son etat de base, le banc relance) avant d'etre vert.
+Les bancs de refus, eux, mesurent ce que la maison a fixe : ils sont verts des deux cotes,
+par construction, et c'est leur objet — une correction future qui passerait outre les
+trouvera rouges.
+
+Lances sous `TZ=Europe/Berlin` :
+`npx vitest run src/__tests__/bugs947/l04 --maxWorkers=1` → vert.
+`npx vitest run src/lib/__tests__ --maxWorkers=1` → vert, sauf la ligne nommee au
+paragraphe « A router », n°1.
+`npx eslint` sur mes fichiers → zero. Les 23 problemes de la base vivent hors du perimetre
+(dont un dans `src/lib/dokument/__tests__/`, sous-dossier de L05/L14).
+
+---
+
+## C-SUR — 6 corriges
+
+| Id | Fichier | Etat | Commit |
+|---|---|---|---|
+| JOSAN-V2-F07 | `eingabeUrteil.js` | CORRIGE — `deZahl`, lecteur unique du nombre allemand : le point n'est un separateur de milliers que suivi d'exactement trois chiffres ; l'ambigu rend NaN, et la porte refuse AVEC son motif | `7dede69ad` |
+| JOSAN-V2-L02 | `geld.js` | CORRIGE — les bornes du registre de factures se lisent en jours LOCAUX (`tagStart`/`tagEnde`), plus en UTC avec une tolerance | `7dede69ad` |
+| JOSAN-V2-L03 | `woche.js` | CORRIGE — `buildAbsences` lit ses deux bornes en jours locaux : une absence qui couvre le changement d'heure ne perd plus son dernier jour | `7dede69ad` |
+| JOSAN-V2-R11 | `backup.js` | CORRIGE — `adminProtokolleLoeschen` lit les tranches d'archive ET les tranches vives AVANT les deux effacements, et leve si la lecture echoue | `7dede69ad` |
+| JOSAN-V2-R12 | `dispoImport.js` | CORRIGE — `zusatzFusionieren` ne perd plus le `lnw` du Zusatz a la refusion | `7dede69ad` |
+| JOSAN-V2-R18 | `ui-schrift.js` | CORRIGE — `lokaleAnzeigeLoeschen` repart de l'objet BRUT du magasin, plus de la lecture normalisee qui remettait les defauts | `7dede69ad` |
+
+## MEDIUM — 25 corriges, 3 rejetes
+
+| Id | Fichier | Etat | Commit |
+|---|---|---|---|
+| S041-8 | `backup.js` | CORRIGE — l'index du filet « avant restauration » part EN PREMIER ; un filet coupe au milieu se lit comme ABSENT, ce que la note du fichier promettait deja | `37c855eab` |
+| S042-6 | `baustelleCascade.js` | CORRIGE — `key` n'est reindexe que quand il est la SEULE designation du Kasten | `c380f3298` |
+| S042-7 | `baustelleCascade.js` | **REJETE** — le mecanisme decrit est faux : `/^.+\|\d+$/` reconnait bien « KW12\|3\|2 » (`.` accepte la barre verticale, `+` est gourmand). Banc `S042-7.test.js`, qui le montre sur le code d'avant. La garde a quand meme ete ALIGNEE sur `PIPE_KEY_FORM` par precaution documentee | `c380f3298` |
+| S043-3 | `baustelleCascade.js` | CORRIGE — les Schichten suivent la renumerotation des Kaesten (`indexMap`) | `c380f3298` |
+| S043-7 | `baustelleCascade.js` | CORRIGE — la branche « chat » du journal de cascade ne se declare plus finie avant l'ecriture de `state:chatindex` ; elle attend le resultat du lot | `c380f3298` |
+| S044-1 | `bedarfsprognose.js` | CORRIGE — la clef et le tri portent l'annee ISO ET la semaine : KW 01 de 2027 ne passe plus devant KW 52 de 2026 | `0a98b2e20` |
+| S044-6 | `bedarfsprognose.js` | CORRIGE — meme correction, meme clef | `0a98b2e20` |
+| S048-1 | `diagnose.js` | CORRIGE — les centimes passent par `euro(summeCt / 100)` | `619313e63` |
+| S048-2 | `diagnose.js` | **REJETE** — le cas suppose n'existe pas : `gueltigeZieleFuerDiagnose` (`modules/diagnose/sammler.js` l.362-369) rend `null` des qu'une source manque, et rend le tronc commun (« dispo », « ma:* », un « dispo:<rolle> » par profil) meme avec deux listes vides : jamais un ensemble vide. La correction proposee contredit en outre nommement le banc n°448 ④, « une liste vide des deux cotes reste une MESURE, pas une absence ». Banc `S048-2-et-S087-4.test.js` ① a ④ | — |
+| S048-5 | `diagnose.js` | CORRIGE — un poste qui franchit minuit est etire avant comparaison ; deux endroits la meme nuit sont enfin une contradiction | `619313e63` |
+| S048-6 | `diagnose.js` | CORRIGE — meme passage en euros | `619313e63` |
+| S048-7 | `diagnose.js` | CORRIGE — meme correction que S048-5 | `619313e63` |
+| S060-2 | `echtzeitAbgleich.js` | CORRIGE — le curseur du releve ne depasse plus MAINTENANT : une horloge en avance ne fait plus sauter les ecritures des autres postes | `0a98b2e20` |
+| S062-2 | `excel.js` | CORRIGE — les colonnes d'argent passent par `zahlAusZelle` | `0a98b2e20` |
+| S062-3 | `excel.js` | CORRIGE — la boucle d'import va jusqu'a `sheetMaxRow(sd)` | `0a98b2e20` |
+| S062-6 | `excel.js` | CORRIGE — meme correction | `0a98b2e20` |
+| S062-8 | `excel.js` | CORRIGE — `neuePin()` (crypto, biais du modulo rejete) remplace le repli « 0000 ». Le volet porte de connexion est a router, voir « A router » n°4 | `0a98b2e20` |
+| S064-7 | `format.js` | CORRIGE — `normTel` retire le zero de transit : « +49 (0)151… » ne devient plus « 490151… » | `619313e63` |
+| S065-4 | `format.js` | CORRIGE — `fmtH` lit son signe AVANT le calcul | `619313e63` |
+| S065-5 | `geduldigesFeld.js` | CORRIGE — une valeur acceptee EST desormais la valeur du champ (`extern` la suit) : plus de seconde ecriture a la sortie du champ. Lecon 21 : `GeduldigesFeld.jsx` l.90 compensait de son cote | `0a98b2e20` |
+| S068-4 | `kontakt.js` | CORRIGE — `telHref` coupe les blancs avant de juger la place du « + » | `619313e63` |
+| S068-5 | `kontakt.js` | CORRIGE — meme correction | `619313e63` |
+| S079-7 | `sakra-mappe.js` | CORRIGE — un LN de grappe se voit depuis CHACUN de ses Kaesten (appartenance, plus egalite de nom) ; l'ancienne voie d'acces reste | `37c855eab` |
+| S081-3 | `sessionMeldungen.js` | CORRIGE — le motif se lit d'abord ; le `st === 0` nu ne tranche qu'en dernier | `0a98b2e20` |
+| S085-3 | `stammdatenZeilen.js` | CORRIGE — les lignes de paie retirees sont NOMMEES (`lohnVerschwunden`). Les EFFACER demande une primitive d'ecriture absente de ce module : voir « A router » n°5 | `37c855eab` |
+| S085-4 | `storage.js` | CORRIGE — le rejeu de la file ne retire l'entree que si elle porte encore la valeur envoyee | `37c855eab` |
+| S086-1 | `tagDuplizieren.js` | CORRIGE — `VERLEBT_TAG` ne part que si les infos ou l'equipe sont copiees ; « geplant » et « copie de » ne s'affirment que si une part a ete choisie | `37c855eab` |
+| S087-4 | `verlauf.js` | **REJETE** — le controle de version EXISTE : `sSet` envoie `versionen.get(key)` comme attente au serveur (`storage.js` l.720), et `sSeriell` passe par `mitWiederholung` (l.1538-1549), qui rejoue la MUTATION ENTIERE — lecture comprise — sur collision, jusqu'a dix fois, avec decalage croissant ; la doctrine est ecrite l.727-736. Banc `S048-2-et-S087-4.test.js` ⑤ et ⑥, qui provoque la collision avec deux « navigateurs » et verifie que les deux entrees survivent | — |
+
+## LOW — 38 corriges, 5 rejetes
+
+| Id | Fichier | Etat | Commit |
+|---|---|---|---|
+| S032-2 | `aktionen.js` | CORRIGE — le jour du classement est celui de Berlin, nomme | `049b15f03` |
+| S039-2 | `atws.js` | CORRIGE — un champ blanc rend `null`, plus 0 ; et le nombre se lit par `deZahl` (« 1.000 » valait 1) | `049b15f03` |
+| S041-2 | `backup.js` | CORRIGE — l'echec du photographe des tables voyage avec la photo et dans l'audit du reset | `37c855eab` |
+| S041-4 | `backup.js` | CORRIGE — `backupWiederherstellen(backup, { wer })` | `37c855eab` |
+| S041-5 | `backup.js` | CORRIGE — le filet d'avant restauration photographie les DEUX etages | `37c855eab` |
+| S041-7 | `backup.js` | CORRIGE — une image de profil nee APRES la photo ne survit plus au retour dans le temps | `37c855eab` |
+| S042-4 | `baustelleCascade.js` | CORRIGE — les orphelins sont dedoublonnes et tries | `c380f3298` |
+| S042-5 | `baustelleCascade.js` | CORRIGE — l'ecriture de la semaine et l'invalidation ont lieu meme si la cascade leve ; l'erreur est relancee apres | `c380f3298` |
+| S043-6 | `baustelleCascade.js` | CORRIGE — l'echec de `baustellen_loeschlauf_schliessen` est dit | `c380f3298` |
+| S043-8 | `baustelleCascade.js` | CORRIGE — `unvollstaendig` garde la liste des clefs KV, et la dette du second etage se nomme dans `tabellenOffen` (le banc `n455` hors perimetre exige `unvollstaendig: []` et reste vert) | `c380f3298` |
+| S044-4 | `bedarfsprognose.js` | CORRIGE — une fenetre de n semaines a 7n jours, le dernier compris | `0a98b2e20` |
+| S044-5 | `bedarfsprognose.js` | CORRIGE — meme correction | `0a98b2e20` |
+| S044-7 | `bedarfsprognose.js` | CORRIGE — `belegt` est range par identifiant quand la Schicht en porte un : deux homonymes ne partagent plus un etat | `0a98b2e20` |
+| S047-3 | `dates.js` | CORRIGE (= defaut 42 de L16) — a cheval sur deux annees, chaque mois porte la sienne. Le banc de caracterisation hors perimetre qui epinglait la bizarrerie est a retourner : voir « A router » n°1 | `049b15f03` |
+| S047-4 | `dates.js` | CORRIGE — `zukunftsWochen` travaille sur une COPIE de l'ancre, et ne remet plus a minuit l'objet de l'appelant | `049b15f03` |
+| S047-5 | `demoWeltRest.js` | CORRIGE — « zahlungen » ne s'annonce que si un paiement a eu lieu | `049b15f03` |
+| S047-6 | `demoWeltRest.js` | CORRIGE — avec une seule semaine, le semeur ne constate rien et le DIT | `049b15f03` |
+| S048-3 | `diagnose.js` | CORRIGE — ⑨ dit « Schlüssel nicht geprüft » quand il manque la liste des prefixes, et ⑪ nomme la matrice des roles au lieu d'un vert qui n'a rien mesure | `619313e63` |
+| S050-2 | `dispoImport.js` | CORRIGE — les bornes de la fenetre se lisent comme des JOURS (`isoZuDatum`), plus comme des instants UTC relus en local | `049b15f03` |
+| S060-4 | `eingabePorten.js` | CORRIGE — une profondeur de zero reste zero | `049b15f03` |
+| S060-6 | `eingabePorten.js` | CORRIGE — deux regles de la LANGUE : une chaine simple ne traverse pas une fin de ligne, et un litteral regulier se saute. « <p>l'Urlaub</p>\n// secret » rend desormais le commentaire efface. Un analyseur lexical complet (acorn-jsx) demanderait une dependance de plus, et cet outil rend un rapport, pas un verdict de porte : la limite est ecrite dans le fichier | `049b15f03` |
+| S061-2 | `eingabeUrteil.js` | CORRIGE — meme defaut que JOSAN-V2-F07, meme correction (`deZahl`) | `7dede69ad` |
+| S062-4 | `excel.js` | CORRIGE — S7/S8 passent par `zahlAusZelle` : « 8,5 » n'est plus NaN, donc plus ignore | `0a98b2e20` |
+| S064-3 | `format.js` | CORRIGE — la comparaison des cartes se fait sur la valeur, plus sur l'ordre des clefs | `619313e63` |
+| S064-4 | `format.js` | **REJETE** — voir S065-3, meme constat | — |
+| S064-5 | `format.js` | **REJETE** — l'absence de borne dans `parseHM` est une bizarrerie CONNUE et FIXEE : `src/lib/__tests__/format.test.js` l.27-28 l'epingle sous son nom (« AUCUNE validation de bornes : 99:99 → 6039 (bizarrerie) »). Et `parseHM` est la porte de TOUTES les heures de la maison : lui faire rendre `null` ferait disparaitre des Schichten chez ses appelants, qui testent `== null` pour « pas d'heure donnee ». La borne appartient a la SAISIE (`eingabeUrteil`), pas au lecteur de format. Banc `S064-4-S064-5-S065-2-S065-3.test.js` ③ et ④ | — |
+| S064-6 | `format.js` | CORRIGE — meme correction que S065-4 | `619313e63` |
+| S064-8 | `format.js` | CORRIGE — `landesVorwahl` et un ensemble FERME d'indicatifs a deux chiffres (zones 1 et 7 a un chiffre, le reste a trois) | `619313e63` |
+| S065-2 | `format.js` | **REJETE** — `rund2(1.005)` rend 1 parce que la machine ne porte pas 1,005 (`1.005 * 100 < 100.5`). Aucune des deux corrections proposees ne supprime l'erreur de representation : elles la DEPLACENT sur d'autres valeurs. Et `rund2` est l'arrondi de TOUT l'argent de la maison : `src/modules/kraftstoff/__tests__/logic.test.js` calcule ses attentes AVEC lui. Banc ⑤ et ⑥ du meme fichier | — |
+| S065-3 | `format.js` | **REJETE** — `euro` est fixe AU CARACTERE par quatre bancs, dont un de caracterisation : `src/lib/__tests__/format.test.js` (« 1234,50 € »), `src/__tests__/szenario200.01-mikro.test.js`, `src/modules/verwaltung/__tests__/agenten-format-kosten.test.jsx` (« 1599,75 € ») et `src/modules/fuhrpark/__tests__/agenten-fuhrpark-stille-schreibungen.test.js` (« 1200,00 € » — un montant ECRIT AU JOURNAL, donc une valeur stockee, pas un affichage). Le MONTANT est juste ; seul le separateur de milliers manque, et un commentaire du fichier le promet. Un commentaire contre quatre mesures : c'est le commentaire qui a tort, et il est a corriger hors de ce lot (« A router » n°2). Banc ① et ② | — |
+| S066-4 | `kaskade-journal.js` | CORRIGE — l'archive des intentions fermees se range par instant de FERMETURE, plus par position | `049b15f03` |
+| S067-1 | `kollisionsText.js` | CORRIGE — `state:personalakte` a son nom humain | `049b15f03` |
+| S075-2 | `menue.js` | CORRIGE — le rang est celui de la PREMIERE place de l'ecran | `049b15f03` |
+| S078-6 | `roles.js` | **REJETE** — le commit `bb017ec2c` (03.09.2026), celui qui POSE Q9, ajoute Q9 a la section « validation a la saisie » de `src/lib/__tests__/schreibrechte.test.js` (l.74-77) et laisse, DANS LE MEME COMMIT, le banc « …et un autre se la voir retirer » (l.32-36) exiger `darfSchreiben("plan","teamleiter",{plan:["einsatzleiter"]}) === false`. La section « garde-fous » du meme fichier nomme `master` SEUL comme non retirable de la liste effective. Deux etages voulus : la PORTE D'ENTREE refuse de retirer un indecochable, la LISTE EFFECTIVE obeit a ce qui est ecrit — « la decision de la direction s'applique ». Mesure : la correction posee rend ce banc rouge. Banc `S078-6-et-S078-7.test.js` ③ et ④ | — |
+| S078-7 | `roles.js` | CORRIGE — `bereichDef` pose la question sur les clefs PROPRES aux trois portes : « constructor » n'ouvre plus rien et ne fait plus lever | `049b15f03` |
+| S080-1 | `schichtSpeicher.js` | CORRIGE — un souvenir dont la clef interieure vaut « weg » s'en va, comme s'en va celui dont la clef exterieure vaut « weg » | `049b15f03` |
+| S080-2 | `schichtSpeicher.js` | CORRIGE — meme correction, meme endroit : les deux releves nomment la meme boucle (le fichier a 95 lignes, les numeros du rapport ne s'y appliquent pas ; la fonction a ete trouvee par son nom, `nachZeilenLoeschungReindexieren`) | `049b15f03` |
+| S081-1 | `sentinelle.js` | CORRIGE — le jour du temoin est celui de Berlin, nomme | `049b15f03` |
+| S081-2 | `sentinelle.js` | CORRIGE — la marque est retiree quand l'ecriture echoue : le meme fait grave peut se dire a nouveau | `049b15f03` |
+| S085-2 | `stammdatenZeilen.js` | CORRIGE — `maSchluessel(null)` ne jette plus (`&&` liait plus fort que `?:`) | `37c855eab` |
+| S085-5 | `storage.js` | CORRIGE — le repli hors ligne rend une COPIE, par `withFallback` | `37c855eab` |
+| S087-5 | `verlauf.js` | CORRIGE — la marque `ZUGRIFF_GESEHEN` est retiree quand `logEreignis` jette : un refus d'acces n'est plus saute pour le reste de la minute | `37c855eab` |
+| S088-2 | `vorschauAblauf.js` | CORRIGE — le plafond de 365 jours s'applique aussi a l'horizon passe par l'appelant | `049b15f03` |
+
+## Annexe partie B — 3 corriges, 1 rejete
+
+| Id | Etat |
+|---|---|
+| 008 (`verlauf.js:319`) | **REJETE** — la garde du n°159 est DEJA a la ligne citee (role, `[object Object]` interpole et identifiant brut refuses, le role verse dans SA colonne). Le « texte libre » qui reste est une decision scellee : `src/modules/lohn/__tests__/agenten-nachspiel-lohn-konfig-akteur.test.js` ② exige qu'un acteur nomme par l'appelant GAGNE sur l'acteur de session (« c'est lui qui a clique »), et ③ exige que, hors session, la PORTE signe encore — `akteur === "Lohnbüro"` — ce que `agenten-lohnkern-konfig-spur.test.js` redit. Les deux corrections possibles (inverser l'ordre ; elargir le jeu de mots non-personnes) sont donc interdites l'une et l'autre. Le reste du defaut appartient aux APPELANTS (chaque repository), et l'en-tete du banc cite le nomme ainsi. Banc `008-akteur-journal.test.js` |
+| 014 (`backup.js:1929`) | CORRIGE (`37c855eab`) — `wiederherstellungAbbruchQuittieren` reste une LECTURE, sans motif obligatoire, mais elle se SIGNE et la coupure SURVIT, marquee `quittiert: {am, wer}`. Le bandeau part quand meme : `abgebrocheneWiederherstellung` rend `null` pour une coupure lue, et `quittierterAbbruch` garde le fait entier pour la sauvegarde et la Diagnose. Le lecteur existe avant l'ecriture — le piege du lot. Banc `014-abbruch-quittieren.test.js` |
+| R1-13 | CORRIGE (`c380f3298`) — `material.verbrauch` et `material.nichtErhalten` sont filtres par Baustelle dans la cascade, et reecrits dans `state:material` |
+| R1-15 | CORRIGE (`c380f3298`) — `state:steuerfaelle` et `state:distanzmatrix` entrent dans `LESE_KEYS`, avec leur purge par segment (le meme constat est arrive independamment par L10 : deux lectures separees, meme point) |
+
+## Routes par le lot L16 — 7 corriges, 2 rejetes
+
+| Defaut | Etat |
+|---|---|
+| 5 — notes de chantier (`baustelleCascade.js:299`) | CORRIGE (`c380f3298`) — **ce n'etait PAS une ligne.** Ajouter « state:hinweise » a `DUPLIKATION_PIPE_SPEICHER` aurait ete un no-op silencieux : `pipeKeyVerschieben` rend INTACTE une clef sans barre verticale, donc la note serait restee ou elle etait, avec le nom en plus dans la liste — l'illusion d'une couverture, exactement le piege du lot. `${wi}_${bi}` est une TROISIEME forme de clef : elle a sa propre famille, `DUPLIKATION_HINWEIS_SPEICHER`, pilotee par un `plan.wi` OPTIONNEL — absent, la famille passe intacte, parce que deviner la semaine deplacerait les notes d'une AUTRE semaine. Banc `L16-defaut-5-hinweise.test.js` ①, qui montre le no-op. Le volet appelant (`dupB`, `legacy/App.jsx:8472`) appartient a L01 |
+| 42 — libelle de periode | CORRIGE (`049b15f03`) = S047-3 |
+| 44 — `revDate` rend minuit UTC | **REJETE** — la maison l'a deja essaye et deux etalons l'ont refuse ; c'est ecrit dans l'en-tete de `berlinTag` (`dates.js`, 12.10.2026, LAUF 4) : « La reponse n'est pas de changer `revDate` — on l'a essaye, et les bancs du n°278 et de l'etalon n°252 l'ont refuse d'une meme voix : un jour nu doit rester un instant stable. » Mesure du 16.10.2026, la correction posee puis retiree : `src/lib/__tests__/wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin.test.js` ⑧ — nomme « CE QUI NE CHANGE PAS : un jour nu reste l'instant stable que les deux etalons exigent » — et `agenten-zeit-datumsautoritaet.test.js` ⑫, tous deux ROUGES. Un jour ecrit doit rendre le MEME instant pour tous les lecteurs, sinon le navigateur decide au lieu de l'entreprise. La reparation est au SITE D'APPEL, par `berlinTag` / `berlinTageDiff`. Le refus et sa mesure sont ecrits dans `dates.js`, au-dessus de `revDate` |
+| 51 — facture payee, encaisse de 0 | CORRIGE (`0a98b2e20`) — c'est l'ENCAISSE qui commande le calcul proportionnel ; sans lui, le statut tranche, comme il le faisait deja sans brut |
+| T4 / A.2 `statistiker` | CORRIGE (`049b15f03`) — `DROLE_DESC.statistiker` ne promet plus un « Gewinn-Cockpit » que `DISPO_ALLOW.statistiker` ne porte pas. **La maison annonce desormais MOINS, jamais plus** — l'inverse du n°107. Les cinq traductions de l'ancienne phrase sont a reposer : « A router » n°3 |
+| A.2 `normTel` | CORRIGE (`619313e63`) = S064-7 |
+| A.2 `parseRegister`, moitie « nombre allemand » | CORRIGE (`0a98b2e20`) = S062-2 |
+| A.2 `parseRegister`, moitie « clef `seen` par feuille » | **REJETE** — la correction proposee (`sn + "/" + nr`) ferait entrer DEUX FOIS la meme facture quand deux feuilles du meme classeur portent le meme numero, ce qui est le cas normal d'un registre exporte par annee puis reimporte en bloc. `buildGeld` crediterait alors deux fois les memes Schichten. Le dedoublonnage GLOBAL est voulu : le `blatt` est deja rendu dans chaque ligne, pour que celui qui lit sache d'ou elle vient. Un doublon de numero entre deux feuilles est une question pour Wilfrid, pas une consequence d'un import |
+| A.2 `ruheVerstoesse` | CORRIGE (`049b15f03`) — un repos NEGATIF (deux postes qui se chevauchent) sortait du radar en silence ; la borne basse etait un filtre de trop. Le chevauchement se NOMME (`ueberschneidung: true`), et `gap` reste la mesure telle quelle |
+| A.2 `nextShifts` | CORRIGE (`049b15f03`) — un lundi illisible posait un rendez-vous en 1970, rappels compris, dans le calendrier du salarie. La garde `if(!d)` est posee, et le filtre des six heures reste ECRIT TEL QUEL parce qu'un banc le lit dans le texte |
+| X5 — lecteurs `woche.js:1250`, `planNachricht.js:159` | Rien a corriger ICI : ces deux-la LISENT `${wi}_${bi}`, et la clef reste celle-la. Le volet ecrivain (`addWeek`, `copyWeek` re-trient sans remapper) appartient a L01 ; `planNachricht.js` n'est pas dans mon perimetre. Voir « A router » n°6 |
+
+## Routes par d'autres lots
+
+| Constat | Etat |
+|---|---|
+| `isoDay` (`dates.js`), trouve par L06 sous `TZ=America/Los_Angeles` | **REJETE** — le constat est juste (`isoDay(revDate("2026-03-30"))` rend « 2026-03-29 » a l'ouest de l'UTC), la correction proposee ne l'est pas. Mesure du 16.10.2026, `isoDay` delegue a `berlinTag` puis retire : sous `TZ=UTC`, `agenten-zeit-datumsautoritaet.test.js` « tagStart / tagEnde ramenent un jour ISO aux bornes LOCALES » devient ROUGE — `isoDay(tagEnde("2026-08-11"))` rend alors « 2026-08-12 », parce que 23:59 UTC vaut 01:59 a Berlin le lendemain. Ce banc est celui de l'etalon n°252 que le constat invoque. `isoDay` sert DEUX familles d'entrees — des INSTANTS (`new Date()`, le minuit UTC de `revDate`) et des BORNES CONSTRUITES EN LOCAL (`tagStart`, `tagEnde`, `dayDate`) — et nommer un fuseau est juste pour l'une et faux pour l'autre ; rien dans la valeur recue ne dit laquelle. La reparation est au SITE D'APPEL, par `berlinTag`, et la maison l'a deja ecrit (en-tete de `berlinTag`, 12.10). **Le site precis que L06 a mesure rouge n'est pas nomme dans le relais : qu'il me soit donne et je le corrige, s'il est chez moi.** Le refus et sa mesure sont ecrits dans `dates.js`, au-dessus de `isoDay`. CE QUI A ETE CORRIGE de cette famille, en revanche : `heuteIso` et `heuteMonat` nomment desormais `Europe/Berlin` au lieu de lire l'horloge de la machine — elles ne recoivent RIEN, donc toujours un instant, donc aucune des deux faces du dilemme (`049b15f03`) |
+| `S128-6` (`geo.js`), trouve par L10 | CORRIGE (`049b15f03`) — un 429 revenait indistinguable d'une adresse introuvable, et l'ecran du carburant en faisait « Adresse nicht gefunden » puis BLOQUAIT la demande. Chaque interrogation rend un MOTIF (`offline`, `netz`, `zu_viele_anfragen`, `server`, `abgelehnt`), un point trouve par une autre source efface le motif, et **un refus ne se met pas en cache** — un incident de reseau ne condamne pas une adresse. `geocode` garde son contrat exact ; `geocodeMitGrund` rend les deux faits. `adressePruefen` porte `grund` et `geprueft` SANS changer le vocabulaire de `status` : les trois ecrans qui le lisent ne connaissent que « leer », « geprueft » et « unbekannt », et leur inventer une quatrieme valeur ferait disparaitre leur message au lieu de l'ameliorer. Volet ecran a router : n°7. Banc `S128-6.test.js` |
+
+---
+
+## A ROUTER — ce qui tombe hors de mon perimetre
+
+1. **`src/lib/__tests__/dates.test.js` l.76-79** (sous-dossier de `src/lib/`, donc L05/L14) — banc de caracterisation nomme « quartalLabel a cheval sur deux annees : l'annee de depart est PERDUE (bizarrerie) ». S047-3 / defaut 42 corrige cette bizarrerie, demandee par mon lot ET par L16 (dont le test `A#42` exige l'inverse de ce banc). **Attendu a retourner : `"Dez 2025–Jan 2026"`.** C'est le SEUL rouge que mes corrections laissent dans `src/lib/__tests__` sous `TZ=Europe/Berlin`.
+2. **`src/lib/format.js` l.203 (commentaire)** — il promet « 1.750,00 € » quand `euro` rend « 1750,00 € », et c'est ce commentaire qui a cause S064-4 / S065-3. Le corriger demande de trancher : soit le commentaire s'aligne sur les quatre bancs (ma recommandation, une ligne), soit `euro` change et les quatre bancs avec lui, dont un montant ECRIT AU JOURNAL. Ce n'est pas une question de lot, c'est une question pour Wilfrid.
+3. **`src/i18n.auto.js`** — la nouvelle phrase de `DROLE_DESC.statistiker` (« Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse ») n'a pas d'entree : les cinq langues autres que l'allemand afficheront l'allemand pour cette seule ligne. L'ancienne clef (avec « · Gewinn-Cockpit ») est a remplacer dans les cinq blocs. Les bancs de traduction restent verts.
+4. **`src/legacy/App.jsx:3296`** (L01) — le repli « 0000 » de la porte de connexion. S062-8 a ferme la fabrique du PIN ; tant que la porte accepte « 0000 » pour une fiche sans PIN, une fiche posee par un AUTRE chemin garde le trou. Et il reste a exiger un changement a la premiere ouverture.
+5. **La primitive de SUPPRESSION d'un Lohnsatz / Funktionszusatz** (`src/data/repositories/stammdatenTabellen.js`) — S085-3 les NOMME (`bericht.lohnVerschwunden`) ; les effacer demande une ecriture que `STANDARD_SCHREIBER` ne porte pas. Celui qui retire un taux le voit maintenant dans le compte rendu, mais la ligne reste dans sa table.
+6. **`src/legacy/App.jsx:2614` et `:2682`** (L01) — `addWeek` et `copyWeek` inserent puis re-trient `data.weeks` sans remapper `state:hinweise`, dont la clef porte l'INDEX de semaine (defaut X5). Les lecteurs (`lib/woche.js:1250` chez moi, `lib/planNachricht.js:159` hors de mon perimetre) lisent la bonne clef ; c'est l'ecrivain qui la fait mentir. Et `src/legacy/App.jsx:8472` (`dupB`) doit passer `plan.wi` a `nachDuplikationReindexieren` pour que ma troisieme famille serve.
+7. **`src/modules/kraftstoff/components/KraftstoffAnfrage.jsx` l.131 et l.359, `src/legacy/App.jsx:15265`** — ils ne lisent que `status` d'`adressePruefen`. Le motif est desormais la (`grund`, `geprueft`) : une ligne par site suffit pour qu'un 429 ou un tunnel cesse de s'annoncer « Adresse nicht gefunden » et de bloquer la demande de carburant d'un salarie dont l'adresse est juste.
+8. **`src/modules/verlauf/aktionen.js`** — rien a faire, et c'est une decision : l'annexe 014 N'OUVRE PAS de nouveau code d'action de journal, precisement pour ne pas reclamer une entree `AKTION_LABEL` et cinq traductions hors perimetre. La trace vit dans l'enregistrement lui-meme (`quittiert`). Si la coordination prefere une ligne de Verlauf, le code et son libelle sont a poser ensemble.
+9. **`src/__tests__/lauf4/ecran-p5.test.js` ⑤** — ROUGE SUR LA BASE INTACTE, et pas de mon fait : il attend `App.jsx:5536` quand le registre dit `App.jsx:5542`. Les fichiers accuses (`scripts/v10/lauf4/ecran/p5.mjs`, `src/legacy/App.jsx`) sont hors de mon perimetre. Verifie sur `origin/bugs947/base`.
+10. **Les cinq gardes de la partie C que L16 a ecrites** (`src/__tests__/bugs947/l16/`) — ce dossier ne vit que sur `origin/bugs947/l16-ancienne-main`, je ne peux donc pas les retourner. Elles rougiront a la fusion, et c'est leur objet : **`A#42`** (quartalLabel — attendre « Dez 2026–Jan 2027 »), **`A#44`** (revDate en minuit UTC — **a GARDER tel quel** : voir le refus du defaut 44, c'est la mesure de l'etalon), **`A#5-②`** (`DUPLIKATION_PIPE_SPEICHER` sans « state:hinweise » — **a GARDER tel quel** : la clef est bien dans sa propre famille, `DUPLIKATION_HINWEIS_SPEICHER`, et c'est le point du refus de la « ligne unique »), **`A.2/ruheVerstoesse`** (exige `[]` sur deux postes qui se chevauchent — a retourner : un chevauchement EST une violation, et le texte `if(gap>=0&&gap<11` n'existe plus), **`A.2/nextShifts`** (exige une Schicht en 1970 — a retourner : un lundi illisible ne produit plus de Schicht). `A#5-①` est un temoin entierement simule et appartient a L01.
+
+## Les pieges du lot, et ce qu'ils ont donne
+
+**« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
+
+**« La cascade est deja accusee d'oublier des clefs : quand tu en ajoutes une, verifie qu'elle a un ECRIVAIN et un LECTEUR. »** `state:steuerfaelle` et `state:distanzmatrix` (R1-15) ont les deux, et leur purge passe par un decoupage par segment calque sur `schluesselTeil`. `state:hinweise` (defaut 5 de L16) a les deux aussi — et c'est en cherchant son ecrivain que j'ai trouve que la « ligne unique » proposee par le routage etait un no-op : sa clef n'a pas de barre verticale. Le banc le montre, plutot que de l'affirmer.
+
+**Et un troisieme, donne en chemin : chercher un nom d'export dans tout le depot avant de le poser.** Les neuf noms que j'ai ajoutes (`deZahl`, `landesVorwahl`, `zahlAusZelle`, `neuePin`, `DUPLIKATION_HINWEIS_SPEICHER`, `geocodeMitGrund`, `geoGrundVonAntwort`, `quittierterAbbruch`, et les locaux `isoJahr`, `kwSchluessel`, `geldAusZelle`, `bereichDef`) ont ete verifies uniques dans `src/` et `scripts/`.

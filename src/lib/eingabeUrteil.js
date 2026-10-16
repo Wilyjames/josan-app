@@ -18,9 +18,10 @@ const text = (v) => String(v == null ? "" : v).trim();
 
 /** Un nombre tel qu'un clavier allemand l'ecrit — ou NaN.
  *
- *  JOSAN-V2-F07 : `Number(t.replace(",", "."))` ne remplacait que la PREMIERE
- *  virgule et ne voyait jamais le point comme separateur de milliers. « 1.500 »
- *  devenait 1,5 sans un mot : un resultat faux, pas un refus.
+ *  JOSAN-V2-F07 et S061-2 — MEME DEFAUT, DEUX RELEVES.
+ *  `Number(t.replace(",", "."))` ne remplacait que la PREMIERE virgule et ne
+ *  voyait jamais le point comme separateur de milliers. « 1.500 » devenait 1,5
+ *  sans un mot : un resultat faux, pas un refus.
  *
  *  La regle de la maison :
  *   - le point n'est un separateur de milliers que s'il est suivi d'exactement
