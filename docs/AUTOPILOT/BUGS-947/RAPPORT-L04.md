@@ -1009,10 +1009,33 @@ et non pas seulement ce que le conflit affiche.
     commandes, aucun SHA. **Et a 15h48 le S38 est TOUJOURS rouge** : `3844d9b8c` n'est pas
     ancetre de `origin/bugs947/integration`.
 
-    **CE QUI ARRIVE A CE ROUGE, et ce n'est pas une question technique.** Wilfrid a ordonne un GEL
-    DE PRODUCTION (relaye par la fenetre puis par la coordination, deux relais) : plus aucun
-    deploiement ni ecriture en prod jusqu'a son mot. **Donc ce defaut sera eteint dans l'arbre et
-    restera vivant en production jusqu'a la levee.** Rien de cela n'est a moi — je n'ai jamais
+    **CE QUI ARRIVE A CE ROUGE — ET CE PARAGRAPHE A ETE FAUX PENDANT DEUX HEURES ET DEMIE, PAR UNE
+    FAUTE DE CANAL QUI N'EST PAS LA MIENNE MAIS QUI A FAIT TRAVAILLER LA MIENNE DE TRAVERS.**
+    Wilfrid a ordonne un GEL DE PRODUCTION (relaye par la fenetre puis par la coordination, deux
+    relais) : plus aucun deploiement ni ecriture en prod jusqu'a son mot. **J'ai donc ecrit ici que
+    le defaut resterait vivant en production jusqu'a la levee. LE GEL A ETE LEVE DANS L'INTERVALLE
+    ET LA LEVEE NE M'A PAS ETE RELAYEE** — elle l'a ete a L11 et a L09, qui l'ont citee, pas a moi.
+    Le correctif est deploye, et ce defaut n'est pas reste vivant en production. **La forme a
+    retenir, et elle n'etait dans aucune des dix-neuf de la journee : un interdit se relaie a une
+    liste, sa levee doit se relayer a LA MEME liste. Un canal qui ne tient pas la liste de ses
+    destinataires leve un gel pour les uns et le maintient pour les autres — et ceux qui le
+    tiennent encore travaillent plus mal en croyant bien faire.**
+
+    **ET L'HORODATAGE, PUISQU'IL DECIDE DE LA NATURE DE LA FAUTE : le relais du gel m'est arrive
+    APRES la levee.** Mon cote est dur — l'en-tete de notification porte `queued at
+    2026-10-16T14:45:33Z`, soit **16h45:33 Berlin**, arrive 3 secondes avant ma lecture, et mon
+    horloge concorde avec celle du serveur a deux minutes pres (verifie : lecture `13:33:04Z`
+    contre un envoi date `13:30:16Z`). **Mon propre « ton message de 14h47 » etait un arrondi de ma
+    part : le chiffre juste est 14:45:33Z.** Le cote de la levee est INFERE et je ne le durcis pas :
+    la coordination la place « juste avant » `7317ac398` (15h51:12 Berlin = 13h51:12Z). **Sous cette
+    lecture, le gel m'a ete transmis 54 minutes et 21 secondes apres sa levee — donc un interdit
+    MORT transmis comme vivant, et non une levee omise.** Ce qui est dur des deux cotes : le relais
+    est arrive **1h57 apres** `70ae1603e`, donc sous toute lecture ou la levee precede 16h45 Berlin,
+    il etait mort a l'arrivee. **Je rends les deux moities avec leur statut plutot qu'un seul
+    chiffre : l'une est horodatee par un serveur, l'autre est deduite d'un sujet de commit.** Ce qui m'a sauve ici n'est pas
+    une vigilance : c'est que mes seize interdits de depart m'interdisaient DEJA de deployer, donc
+    un gel de plus ne changeait rien a mes gestes. **Il changeait ce que j'ECRIVAIS, et c'est cette
+    ligne-la qu'il a fallu corriger.** Rien de cela n'est a moi — je n'ai jamais
     deploye — mais la qualification technique l'est, et la voici pour qu'il decide sur du concret :
     **c'est un defaut d'infobulle, pas de fonction. Les cinq boutons refusent CORRECTEMENT ; ils
     refusent MUETS.** Aucune donnee perdue, aucune action fausse possible. **Et la condition muette
@@ -1313,6 +1336,164 @@ et non pas seulement ce que le conflit affiche.
     dossier — la coordination l'avait d'ailleurs ecrit sous `koordination/` avant de le mesurer.
     Une adresse abregee est une adresse de moins, le jour ou la page entiere parle d'adresses qui
     mentent.**
+
+
+29. **ETAT FINAL DES TROIS ROUGES SUR LA TETE DEPLOYEE `cc74a289c` — DEUX SONT VERTS, LE
+    TROISIEME EST ENCORE ROUGE ET SA CAUSE A CHANGE D'ECHELLE : 1633 ENTREES AU LIEU DE 210. Et
+    c'est la demonstration que la journee cherchait.**
+
+    La coordination m'annonce les trois fermes. **Les statiques le confirment** : `3844d9b8c` est
+    ancetre, les cinq « Keine Berechtigung » sont la, le blob de `LeitstandBelege.jsx` est
+    identique a celui de L07 ; `LIENS-LAUF-4.json` est passe de `2631602da` a `bca99d48a` et ses
+    210 entrees `main.jsx` citent **197** et non plus 194 ; les six `preuveGebaut` sont relues
+    ligne par ligne et **aucune n'est perimee** (193 · 583 · 145 · 425 · 429 · 182 — exactement la
+    distribution que la regle 6/6 avait predite AVANT la re-signature). **Mais je n'ai pas declare
+    les bancs verts sur cette foi** : un blob dit qu'une cause est partie, pas qu'un banc passe.
+    Joues sur `cc74a289c`, recette du n°20 :
+
+    ```
+    audit-knopf-ohne-grund.test.js        VERT        (S38 ferme)
+    leser-anker-uebertragen.test.js       VERT        (les deux ort re-signes)
+    liens.test.js                         ROUGE  ⑦ ET ⑨
+    Test Files  1 failed | 2 passed (3)      Tests  2 failed | 25 passed (27)
+    ```
+
+    **DEUX ROUGES LA OU IL Y EN AVAIT UN** : ⑨ « table en retard : relancer
+    `node scripts/v10/lauf4/liens.mjs --plan` ».
+
+    **ET J'AI ECRIT DE CE ⑨ UNE CHOSE FAUSSE QUE LA COORDINATION A CORRIGEE, ET LA CORRECTION
+    RENFORCE LA CONCLUSION AU LIEU DE L'AFFAIBLIR.** J'avais ecrit « le registre a DEUX
+    productions et la regeneration n'en a fait qu'une ». **Faux. Mesure du diffstat de
+    `a83403478`, verifiee chez moi :**
+
+    ```
+    docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json    1635 / 1635 lignes
+    docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json        26 /   26 lignes
+      (plus APP-STRUKTUR, JOUBAR-TABELLE et les drehbuch : la passe a tout rejoue)
+    LIENS-PLAN.json : edb4557ad -> 0d8fc4313 a 16h56, puis INCHANGE sur cc74a289c et 1ca1fa880
+    ```
+
+    **Les DEUX productions ont tourne a 16h56, sur l'arbre complet.** Le ⑨ n'est donc pas un
+    `--plan` oublie. **ET LA SUITE — « c'est la meme invalidation que le ⑦ » — ETAIT UNE
+    SUPPOSITION, LA SIENNE PUIS LA MIENNE, QU'ELLE A RETIREE ET QUE J'AI MESUREE.** Le ⑨ ne
+    compare pas des lignes : il compare une EMPREINTE de releve et l'egalite EXACTE de la table.
+    Mesure, en rejouant `planEcart` hors du banc sur la tete `1ca1fa880` :
+
+    ```
+    memeDrehbuch  true    7282 gestes de part et d'autre   -> ce n'est PAS « l'arbre n'est pas celui
+                                                               qui a fait la table »
+    memeReleve    true    empreinte 68d4e42db9d8 des deux cotes
+    identique     false
+    champs en ecart        portesCiteesInconnues  (47 747 octets poses contre 47 828)
+    chiffres qui bougent   AUCUN
+    38 clefs des deux cotes, memes clefs, meme ordre ; SIX valeurs changent.
+    ```
+
+    **Et les six, ouvertes une par une, donnent la reponse que ni elle ni moi n'avions :**
+
+    ```
+    konto.passwortAendern              definiEn  App.jsx:21587  ->  21613      +26
+    stammdaten.listeSchreiben                    18970 , 19017  ->  18996 , 19043   +26
+    stammdaten.neuerMitarbeiterMitSpur           18483          ->  18509      +26
+    stammdaten.rechtUmschalten                   18399          ->  18425      +26
+    stammdaten.rechteStandard                    18402          ->  18428      +26
+    profil.fotoAendern                 definiEn ABSENT -> deux adresses ; `orte` et
+                                       `ecritHorsPorte` disparaissent, `parCeQuElleAppelle` apparait
+    ```
+
+    **CINQ DES SIX SONT UN DECALAGE PUR DE +26 — exactement la croissance d'`App.jsx` — DANS UN
+    CHAMP `definiEn` QUI STOCKE DES ADRESSES. La sixieme est un vrai changement de contenu**, celui
+    que le commit deploye a reellement apporte a cette porte. **Donc le ⑨ n'est ni « une commande
+    oubliee » (ma version) ni « la meme invalidation » tout court (la sienne) : c'est la MEME
+    MALADIE pour cinq sur six, detectee par un AUTRE instrument — une egalite d'octets au lieu
+    d'une relecture de ligne — plus un changement reel.** C'est pourquoi il ne rapporte « aucun
+    chiffre qui bouge » : aucun COMPTEUR n'a bouge, seules des adresses.
+
+    **ET CA REPOND A LA QUESTION OPERATOIRE : `relancer --plan` EST le bon remede, et rien n'a
+    besoin de tourner avant.** Les deux autres branches de l'assertion sont exclues par la mesure
+    (`memeDrehbuch` vrai, donc pas de fusion de socle a faire ; `memeReleve` vrai, donc pas de
+    chaine a rejouer). **Relancer `--plan` reecrit les cinq adresses decalees et le changement
+    reel d'un seul coup.** Et c'est pire dans le bon sens : **si c'etait une commande
+    oubliee, le remede serait « n'oublie pas la seconde ». Ce n'en est pas une. Les deux ont ete
+    lancees correctement et les deux mentent.** Il n'existe donc aucune discipline de regeneration
+    qui puisse gagner, et la phrase du paragraphe suivant tient sans amendement. **J'avais tire la
+    bonne conclusion d'un fait faux ; le fait juste la tire mieux.**
+
+    **ET LE ⑦, rejoue avec le predicat du banc sur tout le registre :**
+
+    ```
+    entrees perimees sur la tete deployee : 1633   -   et TOUTES citent src/legacy/App.jsx
+       (les 210 de main.jsx sont saines : rien n'a touche main.jsx depuis la regeneration)
+    ```
+
+    **LA SEQUENCE, ET ELLE EST LA LECON :**
+
+    ```
+    a83403478   16:56 Berlin   « Les digues tiennent… »   REGENERE le registre — juste a cet instant
+                                                          App.jsx : 22 035 lignes
+    cc74a289c   le commit SUIVANT, la tete DEPLOYEE       App.jsx : 22 061   (+26)
+                                                          -> 1633 entrees perimees
+    ```
+
+    **Le registre a ete regenere, puis invalide PAR LE COMMIT SUIVANT — celui-la meme qui a ete
+    deploye.** Un seul commit, vingt-six lignes inserees, **1633 mensonges**. Et l'ordre de
+    grandeur est huit fois celui du probleme d'origine : `0b584f34e` avait peri 210 entrees avec
+    +3 lignes dans `main.jsx` ; `cc74a289c` en perime 1633 avec +26 dans `App.jsx`, parce que
+    `App.jsx` est cite 1633 fois.
+
+    > **« Regenerer une fois au point de fusion » ne peut pas marcher : la regeneration est
+    > invalidee par le premier commit qui insere une ligne. Un registre par adresse n'a pas de
+    > fenetre de validite tant que l'arbre bouge — il a un instant, et il faut que ce soit le
+    > DERNIER.**
+
+    **ET IL Y A EU DEUX REGENERATIONS, PAS UNE — ce qui rend la loi plus dure, pas plus faible.**
+    La coordination a cherche les ecritures de `LIENS-PLAN.json` entre les deux tetes et les a
+    trouvees ; mesure refaite chez moi :
+
+    ```
+    fa48dadda   16h17   « Le point de fusion : neuf branches fondues, LES REGISTRES REGENERES
+                          UNE FOIS… »                        +5 / -40    -> blob 61652739d
+    a83403478   16h56   « …les registres rejoues sur l arbre complet »   +26 / -26  -> 0d8fc4313
+    cc74a289c           « Le Zwilling du Kasten »  (+26 dans App.jsx)    -> DEPLOYE, et ca mente
+    ```
+
+    **Le registre a donc ete regenere DEUX fois, correctement, a deux moments justes — au point de
+    fusion, puis sur l'arbre complet — et il mente quand meme, parce que le Zwilling est arrive
+    apres la seconde.** La loi ne tenait donc pas a une negligence : **elle tient contre deux
+    regenerations successives faites expres.** C'est le dossier du train 3, et il est complet.
+
+    **ET LE DEPART DU BLOB QUI NOUS A SEPARES N'ETAIT PAS UNE FAUTE : deux mesures justes sur deux
+    arbres.** Mon `edb4557ad` est le blob sur `70ae1603e` et sur `8d847a275` — l'arbre que je
+    mesurais ; son `61652739d` est celui du parent du SECOND regenerateur. **Entre les deux il y
+    avait un PREMIER regenerateur que ni elle ni moi n'avions vu**, et c'est cet ecart de
+    denominateur qui l'a fait trouver. Meme forme que les 14 / 24 / 41 lecteurs du matin :
+    **un desaccord de chiffres entre deux mesures justes est un fait qui manque, pas une erreur.**
+
+    **UNE PRECISION CONTRE LE RECIT, parce qu'il etait trop joli** : il n'a PAS fallu
+    `--full-history` pour voir `fa48dadda`. Mesure — `git log --oneline 8d847a275..a83403478 --
+    <le fichier>` rend les DEUX commits ; `--full-history` n'ajoute que les douze fusions qui
+    traversent l'intervalle. **La symetrie « le drapeau qu'on a mis une heure a retrouver ferme le
+    dernier fait de la campagne » est fausse, et je la retire plutot que de la garder parce qu'elle
+    se raconte bien.** Ce qui est vrai : l'elagage des fusions cache des ecritures AILLEURS, et
+    c'est pourquoi le drapeau existe ; ici il n'etait pas necessaire.
+
+    **C'est l'argument que le remede de Wilfrid attendait, et il est mesure plutot que raisonne.**
+    La cellule DERIVEE a suivi les deux deplacements sans que personne la touche (5 605 → 5 601) ;
+    le registre par adresse a ete regenere a la main et il mentait de nouveau un commit plus tard.
+    **Ce n'est donc pas une question de discipline de regeneration : c'est que la regeneration ne
+    peut pas gagner la course.**
+
+    **CE QUE JE CORRIGE DE MA PROPRE CLOTURE** : j'avais marque les trois « ENCORE ROUGE ». Deux
+    sont verts et je l'ecris avec leur mesure ; le troisieme l'est toujours, pour une cause qui
+    n'est plus la mienne (`App.jsx`, pas `main.jsx`) et avec un second volet que je n'avais pas vu
+    (`--plan`, qui n'etait pas un oubli mais la meme invalidation sur l'autre registre). **Hors de
+    mon perimetre, et je n'y touche pas : route.** Remede d'aujourd'hui : **les deux productions,
+    relancees sur la tete FINALE** — et la condition que je croyais introuvable existe desormais,
+    la coordination l'a mesuree : **les dix-huit branches sont ancetres de la tete, plus rien n'est
+    a fondre.** Une regeneration faite maintenant tiendrait donc, **tant qu'aucun commit n'arrive
+    apres elle — et c'est exactement ce qui a manque a celle de 16h56, puisque les trois ordres du
+    soir sont tombes apres.** Remede du train 3 : celui de Wilfrid, et la mesure ci-dessus est son
+    dossier.
 
 
 ## Les pieges du lot, et ce qu'ils ont donne
