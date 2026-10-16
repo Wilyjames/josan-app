@@ -509,7 +509,14 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
           // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
           // messages « miens » quand les deux côtés étaient nuls/vides — le
           // repli par le nom n'a de sens que si le nom du lecteur existe.
-          const mine = (michId && m.vonId === michId) || (!!name && m.vonName === name);
+          // BUGS-947 S099-4 — ET LE NOM N'EST UN REPLI QUE QUAND L'IDENTITE
+          // MANQUE. Le `||` faisait des deux lectures des EGALES : un message
+          // portant un `vonId` d'une AUTRE personne mais le meme nom (deux
+          // homonymes, ce que la maison a deja paye au n°175 et au n°189)
+          // etait dessine comme la bulle du lecteur. Quand le message NOMME
+          // son auteur par son id, cet id tranche seul ; le nom ne sert que
+          // s'il n'y a pas d'id a lire.
+          const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);
           // 04.09.2026 — R6 : la promesse « 30 Minuten bearbeiten oder
           // löschen » (App.jsx l.11220) était FAUSSE ici — la bulle n'avait
           // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,

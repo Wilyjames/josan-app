@@ -8,7 +8,7 @@
 //  Backend : 'kv' (sert aussi la démo, en mémoire). Realtime : topic Broadcast
 //  « anschlaege » → invalidation debouncée (§1.3).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -450,22 +450,57 @@ export const anschlaegeRepository = seriellesRepository(ANSCHLAEGE_KEY, _anschla
 //  Seed DÉMO — 2 annonces au Schwarzes Brett dont 1 CIBLÉE (Sakras).
 //  Idempotent (flag `demo` sur les items seedés).
 // ============================================================
-export function seedeDemoAnschlaege() {
-  const store = sGet(ANSCHLAEGE_KEY, { items: [] });
-  if (store && Array.isArray(store.items) && store.items.some((a) => a.demo)) return store; // déjà semé
-  const t = (min) => new Date(Date.now() - min * 60000).toISOString();
-  const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return isoDay(x); };
-  const mk = (o) => ({ ...baueAnschlag(o), demo: true });
-  const items = [
-    mk({ titel: "Betriebsversammlung am Freitag", zielgruppe: "alle",
-      text: "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet unsere Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen — es geht um die Planung des nächsten Quartals.",
-      von: "Geschäftsführung", vonRolle: "chefin", gueltigBis: inTagen(7), ts: t(600) }),
-    mk({ titel: "Leistungsnachweise: neue Frist", zielgruppe: ["sakra"],
-      text: "An alle Sakras: Bitte die Leistungsnachweise künftig bis spätestens Freitag 12:00 Uhr hochladen. Danke für eure Mithilfe!",
-      von: "LN-Management", vonRolle: "lnb", gueltigBis: inTagen(14), ts: t(120) }),
-  ];
-  const neu = { ...(store || {}), items: [...((store && store.items) || []), ...items] };
-  sSet(ANSCHLAEGE_KEY, neu);
-  invalidate();
-  return neu;
+//  BUGS-947 L04 (P1) — LE SEMIS DE DEMONSTRATION EFFACAIT LE BRETT.
+//
+//  `sGet` rend une PROMESSE, et rien ne l'attendait. Trois consequences, dans
+//  cet ordre :
+//    ① `store.items` valait `undefined` sur la promesse, donc la garde
+//       d'idempotence (`.some((a) => a.demo)`) ne pouvait JAMAIS se declencher :
+//       le flag `demo` promis par l'en-tete ci-dessus ne protegeait rien ;
+//    ② `{ ...(store || {}) }` ne copiait rien (une promesse n'a aucune
+//       propriete propre enumerable) et la liste repartait de `[]` ;
+//    ③ le `sSet` qui suit ECRASAIT donc le magasin par les deux seules annonces
+//       de demonstration — de vraies annonces disparaissaient, avec les
+//       Lesebestaetigungen qui les visaient, et sans un mot (doctrine n°158 a
+//       l'envers : une disparition qui ne laisse rien derriere elle).
+//  On attend les deux acces. La garde reprend vie du meme coup, et c'est elle
+//  qui rend le second appel inoffensif.
+//
+//  ET ON ENTRE DANS LA FILE DU MAGASIN (constat 004 de la partie B, regarde
+//  avec celui-ci : les deux portent sur l'ecriture concurrente des Aushaenge).
+//  `erstellen`, `aendern`, `loeschen` passent par `seriellesRepository`, donc
+//  par `sSeriell(ANSCHLAEGE_KEY, …)` ; ce semis ecrivait A COTE de cette file.
+//  Lire-modifier-ecrire hors file contre une porte qui ecrit dedans, c'est la
+//  course du constat 004 par une autre porte : le semis tourne au DEMARRAGE
+//  (legacy/App.jsx l.1479), au moment meme ou le Brett se charge, et la
+//  publication qui se glisse entre son `sGet` et son `sSet` est perdue. Meme
+//  file, meme clef : les deux ne se chevauchent plus. (Precedent de la maison :
+//  einsatzsteuerung/saat.js l.575.)
+//
+//  LES APPELANTS QUI NE L'ATTENDENT PAS sont hors de ce lot et ne sont pas plus
+//  mal qu'avant — un `await` leur donnerait la meme garantie, signale au
+//  rapport : src/legacy/App.jsx l.1479 et l.3019,
+//  src/__tests__/demo.integritaet.test.js l.63. `demo-welt-deckung.test.js`
+//  l.91 l'attend deja (son `lauf` est `async`).
+// ============================================================
+export async function seedeDemoAnschlaege() {
+  return sSeriell(ANSCHLAEGE_KEY, async () => {
+    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
+    if (store && Array.isArray(store.items) && store.items.some((a) => a.demo)) return store; // déjà semé
+    const t = (min) => new Date(Date.now() - min * 60000).toISOString();
+    const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return isoDay(x); };
+    const mk = (o) => ({ ...baueAnschlag(o), demo: true });
+    const items = [
+      mk({ titel: "Betriebsversammlung am Freitag", zielgruppe: "alle",
+        text: "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet unsere Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen — es geht um die Planung des nächsten Quartals.",
+        von: "Geschäftsführung", vonRolle: "chefin", gueltigBis: inTagen(7), ts: t(600) }),
+      mk({ titel: "Leistungsnachweise: neue Frist", zielgruppe: ["sakra"],
+        text: "An alle Sakras: Bitte die Leistungsnachweise künftig bis spätestens Freitag 12:00 Uhr hochladen. Danke für eure Mithilfe!",
+        von: "LN-Management", vonRolle: "lnb", gueltigBis: inTagen(14), ts: t(120) }),
+    ];
+    const neu = { ...(store || {}), items: [...((store && store.items) || []), ...items] };
+    await sSet(ANSCHLAEGE_KEY, neu);
+    invalidate();
+    return neu;
+  });
 }

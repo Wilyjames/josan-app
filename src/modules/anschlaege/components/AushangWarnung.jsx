@@ -36,10 +36,27 @@ import { offeneLesebestaetigungen } from "../logic.js";
 export default function AushangWarnung({ personen = [], istSakra = () => false }) {
   const storeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
   const lesQ = useQuery({ queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
+  // ------------------------------------------------------------
+  //  BUGS-947 S090-1 — LE PREDICAT MANQUAIT AUX DEPS, ET LA REGLE ETAIT
+  //  DESACTIVEE AU-DESSUS DU TROU.
+  //
+  //  `istSakra` entre dans le calcul (`offeneLesebestaetigungen` l'appelle
+  //  pour chaque personne) et ne figurait pas dans les deps ; le
+  //  `eslint-disable-next-line` de la ligne suivante empechait la regle de le
+  //  dire. Le parent passe une fleche EN LIGNE, donc un predicat NEUF a
+  //  chaque rendu : si `istSakra` change de verdict pendant que `personen`
+  //  reste la meme reference, le jeton garde son ancien compte jusqu'au
+  //  prochain refetch des deux requetes.
+  //
+  //  On met `istSakra` dans les deps et on RETIRE la desactivation : la regle
+  //  tient la ligne, et c'est elle qui dira le prochain oubli. Le cout d'un
+  //  recalcul par rendu est nul a cote d'un bandeau qui ment : le parent peut
+  //  stabiliser son predicat avec `useCallback` quand il veut economiser le
+  //  memo — signale au rapport, le parent etant hors de ce lot.
+  // ------------------------------------------------------------
   const offen = useMemo(
     () => offeneLesebestaetigungen(storeQ.data, lesQ.data || {}, personen, { istSakra }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [storeQ.data, lesQ.data, personen]
+    [storeQ.data, lesQ.data, personen, istSakra]
   );
   // Rien à signaler ⇒ rien à l'écran. Un jeton vert « tout le monde a signé »
   // ferait du bruit sur chaque Kasten de chaque semaine pour ne rien dire.

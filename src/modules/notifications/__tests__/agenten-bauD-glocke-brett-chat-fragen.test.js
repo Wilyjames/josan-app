@@ -153,11 +153,29 @@ describe("ANSCHLÄGE · le Brett dit ce qui part et ce qui reste", () => {
   });
 
   it("le MOTIF traverse la porte jusqu'au Verlauf (n°158)", () => {
-    expect(BRETT).toMatch(/an\.loeschen\(a\.id, r\.text\)/);
-    expect(lis("../../anschlaege/hooks.js")).toMatch(/loeschen: async \(id, grund\)/);
+    // BUGS-947 (rouge deja present sur la base, sous TZ=Berlin comme sous
+    // TZ=UTC) — CE BANC CITAIT UNE FORME QUI N'EXISTE PLUS, et il mesurait la
+    // bonne chose. Les deux appels ont pris un TROISIEME argument depuis :
+    // la clef d'idempotence du retrait (`delRuf(a.id)` a l'ecran,
+    // `clientRequestId` au crochet), posee pour qu'un double clic ne compte
+    // pas deux retraits. Les regex exigeaient la parenthese fermante
+    // IMMEDIATEMENT apres le motif, donc elles interdisaient cette clef.
+    // Ce que ce banc garde — le motif ne s'arrete pas a l'ecran, il traverse
+    // le crochet et la porte jusqu'au Verlauf — est intact et les quatre
+    // lignes ci-dessous le prouvent de bout en bout : l'ecran passe `r.text`
+    // en DEUXIEME position, le crochet le nomme `grund` en deuxieme position,
+    // la porte l'accepte, et elle l'ecrit au journal. On cesse seulement de
+    // figer ce qui vient APRES lui.
+    expect(BRETT, "l'ecran passe le motif saisi, en deuxieme position")
+      .toMatch(/an\.loeschen\(a\.id, r\.text[,)]/);
+    expect(lis("../../anschlaege/hooks.js"), "le crochet le nomme `grund`, en deuxieme position")
+      .toMatch(/loeschen: async \(id, grund[,)]/);
     const repo = lis("../../anschlaege/repository.js");
     // 05.09 (S72) : la porte reçoit aussi les surcharges des Schreibrechte.
-    expect(repo).toMatch(/async loeschen\(\{ id, von, vonRolle, grund = null, schreibRechte = null \}\)/);
+    // BUGS-947 — meme staleness que ci-dessus : la porte a gagne
+    // `clientRequestId` apres coup. On exige les quatre champs qui comptent
+    // pour CE banc, sans figer l'accolade fermante.
+    expect(repo).toMatch(/async loeschen\(\{ id, von, vonRolle, grund = null, schreibRechte = null[,}]/);
     expect(repo, "un motif qui s'arrête à l'écran n'est pas une trace")
       .toMatch(/grund: \(typeof grund === "string" && grund\.trim\(\)\) \|\| null/);
   });
