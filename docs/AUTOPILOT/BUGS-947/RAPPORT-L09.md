@@ -2688,3 +2688,103 @@ l'écrivant :**
 *« App.jsx illisible n'est PAS une cloche absente »* — avec `git log` dans le rôle de
 `clocheZeile()`. **Le remède a la même forme que le sien : faire voyager le motif avec le résultat**,
 ce qui est précisément ce que font les deux lignes d'auto-contrôle du ㊱.2.
+
+---
+
+## ㊳ LA FUSION EST FAITE — ET `git log -S` SAUTE LES FUSIONS, CE QUE PERSONNE N'AVAIT DIT
+
+### ㊳.1 L'état de ma livraison, vérifié
+
+```
+$ git log --oneline cc74a289c..HEAD | wc -l            →  14 commits dehors
+$ git diff --name-only cc74a289c...HEAD                →  docs/AUTOPILOT/BUGS-947/RAPPORT-L09.md
+                                                           (ce fichier SEUL)
+$ src/modules/ln/kanalRepository.js    intégration 6e23d5d10  =  moi 6e23d5d10
+$ src/modules/ln/components/SakraKanal.jsx            72560bfa0  =  72560bfa0
+```
+
+**Mon code est entièrement dans l'arbre déployé. Ce qui reste dehors est ce rapport, et rien
+d'autre.** Ma signature du ㉟ tient donc à la lettre : **zéro ligne d'application de ma part depuis
+la décision de ne pas séparer les deux `doppelt`**, et la porte déployée porte les deux `return`
+avec le résidu nommé.
+
+### ㊳.2 Leur zéro de `-S`, reproduit chez moi — et la cause est plus précise que « le point »
+
+```
+$ B=src/__tests__/lauf4/ecran-p5.test.js
+  -S'App.jsx:5536'                    →  0
+  -S'App\.jsx:5536'                   →  2        ← la vraie
+  -S'5536'                            →  1
+  -S'5542'                            →  0
+  -S'App.jsx:5536' --pickaxe-regex    →  0        ← la regex ne sauve pas non plus
+```
+
+**La cause exacte : dans un banc, l'adresse vit à l'intérieur d'un littéral de regex** —
+`toMatch(/App\.jsx:5536/)` — **donc les octets du fichier portent la contre-oblique.** Chercher la
+forme lisible par un humain (`App.jsx:5536`) ne peut pas la rencontrer, et `--pickaxe-regex` échoue
+aussi, parce que la contre-oblique est un **vrai caractère dans la botte de foin**.
+
+> **Donc : quand ce qu'on cherche vit dans une regex, on cherche les OCTETS, pas l'adresse.** Et
+> leur filet général attrape le cas sans qu'on ait à savoir pourquoi : **tout zéro de `-S` se rend
+> avec son témoin positif.**
+
+### ㊳.3 🚨 ET VOICI CE QUE PERSONNE N'AVAIT DIT : `-S` SAUTE LES FUSIONS
+
+```
+$ git log --format=%h -S'App\.jsx:5536' --all -- $B | sort -u | wc -l        →   2
+$ git log --format=%h -S'App\.jsx:5536' -m --all -- $B | sort -u | wc -l     →  78
+```
+
+**Les 76 de plus sont toutes des fusions** (`Merge remote-tracking branch 'origin/lauf4-k9-ecran'`,
+`LAUF 4 : integre …`, `Train 1, la tête qui part`…). Par défaut, `git log -S` ne lit **pas** le diff
+d'un commit de fusion.
+
+**Et pour une fois ce n'est pas un piège : c'est le bon réglage pour la question qu'on posait.** Le
+défaut rend les deux commits qui ont **écrit** la chose — l'auteur du lot K9 et le remède de Wilfrid
+— et tait les 76 qui l'ont seulement **transportée**. Mais il faut le savoir, parce que les deux
+questions sont différentes :
+
+```
+« qui a ÉCRIT ce littéral ? »        →  git log -S …          (défaut : les auteurs)
+« par où a-t-il VOYAGÉ ? »           →  git log -S … -m       (les fusions comprises)
+```
+
+**Un dépôt qui intègre par fusions — celui-ci, soixante-seize fois — répond donc deux choses très
+différentes à deux variantes d'une commande qu'on croit unique.** Quatrième terme de la série, après
+`-S`, `--all` et le plancher.
+
+### ㊳.4 Et une faute à moi dans la mesure même, attrapée par moi
+
+**Mon premier essai a rendu `--diff-merges=1 → 678` et `-m → 79`, et j'ai failli les rapporter comme
+des nombres de commits.** Ce ne sont pas des commits : **`--diff-merges` allume la sortie de diff**,
+donc mon `wc -l` comptait des lignes de diff. Refait avec `--format=%h` et `sort -u` : **2 et 78.**
+
+C'est, pour la cinquième fois aujourd'hui, la même faute — **j'ai lu un nombre sans vérifier la
+forme de la sortie qui le produisait.** Mon ㉗ disait *lire le reçu et pas le verdict* ; ici je n'ai
+pas regardé **de quoi le nombre était le compte.** Et la pente était la même : le gros chiffre
+rendait ma trouvaille plus spectaculaire.
+
+### ㊳.5 Ce que je ne peux pas expliquer, et que je n'invente pas
+
+Leurs comptes sont **3** et **2** là où les miens sont **2** et **1**. J'ai vérifié que je possède
+`cc74a289c`, que ma ref d'intégration pointe plus loin (`785b0ffe1`, une fusion de L11), et que les
+deux commits auteurs sont les mêmes. **Je ne sais pas d'où vient leur unité de plus, et je ne lui
+donne pas de cause.** C'est peut-être un ref qu'ils ont et que je n'ai pas, peut-être un moment de
+fetch différent — **mais « peut-être » n'est pas une mesure, et l'écart est à eux de nommer s'il
+compte.** Ce que je peux dire : la conclusion que nous partageons (`-S'5542'` → 0, le littéral n'a
+jamais existé dans ce banc) tombe pareil des deux côtés.
+
+### ㊳.6 Le cas positif de mon troisième terme, mesuré par la fenêtre
+
+La fenêtre écrit que **son dépôt local est complet, et que c'est lui qui a vu `corr-citations-cloche`.**
+
+```
+trois conteneurs cloud  :  is-shallow = true  ·  frontière eafc5e85d  ·  12.07.2026  (identiques)
+la fenêtre              :  dépôt complet
+```
+
+**Donc le remède n'était pas trouvable depuis une session cloud par propriété de la machine, et il
+l'était depuis la fenêtre par la même propriété.** Ce n'est plus une hypothèse : la réciproque est
+mesurée. **À inscrire pour la prochaine campagne : une campagne à seize lots en session cloud ne
+peut pas, structurellement, découvrir un remède plus vieux que son provisionnement — seule la
+fenêtre voit tout le dépôt.**
