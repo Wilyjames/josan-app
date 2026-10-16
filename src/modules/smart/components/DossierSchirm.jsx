@@ -43,7 +43,8 @@ import { quelleWort, schichtWort, herkunftTeile } from "../../../lib/smart/quell
 // Wortlaut 454 : le dossier qui DURE. Son état, ses décisions et ses gestes
 // viennent du registre (`lib/smart/dossierBestand.js`) ; la page ne décide
 // d'aucun geste qu'elle offre, elle montre ceux que la règle rend.
-import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten } from "../../../lib/smart/dossierBestand.js";
+import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten,
+  dossierAufschubBis, dossierMorgen } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
@@ -131,20 +132,14 @@ function Zustand({ akte, ausAkte }) {
   );
 }
 
-/** Demain, au format de la boîte de date (AAAA-MM-JJ), heure de l'appareil. */
-function morgenTag(jetzt) {
-  const d = jetzt ? new Date(jetzt) : new Date();
-  if (Number.isNaN(d.getTime())) return "";
-  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-  return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`;
-}
-/** Le jour choisi, à six heures du matin, en ISO : la forme que le Kompass compare. */
-const TAG_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const tagAlsIso = (tag) => {
-  const m = TAG_RE.exec(String(tag || ""));
-  if (!m) return "";
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 6, 0, 0, 0).toISOString();
-};
+//  BUGS-947/S187-7, S188-3 — « demain » et « six heures du matin » se
+//  fabriquaient ici avec l'horloge DE L'APPAREIL : sur un poste hors
+//  d'Allemagne, la borne du report changeait de jour de Berlin, et le dossier
+//  revenait la veille ou le lendemain. Les deux sont une règle du dossier, pas
+//  un détail d'écran : elles vivent dans `dossierBestand.js`, qui nomme son
+//  fuseau, et l'écran les appelle.
+const morgenTag = (jetzt) => dossierMorgen(jetzt);
+const tagAlsIso = (tag) => dossierAufschubBis(tag);
 
 const GESTE_WORT = {
   entscheiden: "Entscheiden", aufschieben: "Aufschieben", loesung: "Lösung bestätigen",
@@ -314,7 +309,14 @@ export default function DossierSchirm({
     <div className="ds" data-anker="dossier.schirm">
       {akte && <Zustand akte={akte} ausAkte={!!dossier.ausAkte} />}
       {akte && typeof onGeste === "function" && (
-        <Gesten akte={akte} onGeste={onGeste} traeger={traeger} mitKette={!!mitKette} jetzt={jetzt} />
+        //  BUGS-947/S187-8 — SANS `key`, REACT GARDE L'ÉTAT D'UN AUTRE
+        //  DOSSIER. `Gesten` porte dans son état la question ouverte, le texte
+        //  tapé, la date du report et la quittance. Rendu sans identité, il
+        //  n'était pas remonté quand la page passait au dossier B : la
+        //  question ouverte sur A restait là, avec son texte, et le « Ja »
+        //  l'écrivait SUR B. L'identité du dossier devient la clé.
+        <Gesten key={akte.id || (dossier.kopf && dossier.kopf.id) || "akte"}
+          akte={akte} onGeste={onGeste} traeger={traeger} mitKette={!!mitKette} jetzt={jetzt} />
       )}
       {/* ---- LA TÊTE : le fait, sa dimension, son urgence ---- */}
       <header className={`ds-head ds-${kopf.schwere || "info"}`} data-anker="dossier.kopf">

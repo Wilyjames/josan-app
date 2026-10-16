@@ -23,7 +23,7 @@
 //   ③ LE MAGASIN EST BORNÉ (clauses 442 et 457) : douze semaines, la plus
 //     ancienne sort la première.
 // ============================================================
-import { isoWeek } from "../dates.js";
+import { isoWeek, berlinTag, berlinTagPlus } from "../dates.js";
 import { bilanzFuer, BILANZ_STAND } from "./bilanz.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -38,13 +38,37 @@ export const BILANZ_WOCHE_REFUS = Object.freeze({
   schon_da: { code: "schon_da", text: "Für diese Woche gibt es schon eine Momentaufnahme; sie bleibt, wie sie ist." },
 });
 
-/** Le lundi local d'une date, en jour ISO (AAAA-MM-JJ), ou `null`. */
+/**  BUGS-947/S082-2 — UNE SEMAINE DE LA MAISON EST UNE SEMAINE DE BERLIN.
+ *
+ *  Deux lectures du même instant se croisaient dans ce fichier. `montagVon` et
+ *  `wocheVon` prenaient le jour avec les accesseurs LOCAUX de l'appareil ;
+ *  `bilanzZeitraeume` le prenait en tranchant la chaîne ISO, c'est-à-dire en
+ *  UTC. Entre minuit et deux heures du matin à Berlin, les deux ne nomment pas
+ *  le même jour : la photo était rangée sous une semaine et la période affichée
+ *  commençait la veille — ou une semaine plus tôt, la nuit du dimanche au
+ *  lundi. Et sur un poste hors d'Allemagne, l'écart devenait permanent.
+ *
+ *  La maison décide en Europe/Berlin (n°252) et le code le NOMME : `berlinTag`.
+ *  Un fuseau d'ambiance qui se trouve être Berlin ne fait pas une correction.
+ *
+ *  À ROUTER (hors de mon lot) : `isoWeek` (src/lib/dates.js l.6) lit le jour
+ *  LOCAL de la Date qu'on lui donne. On lui passe donc midi du jour voulu —
+ *  l'idiome de `dokument/suche.js` — pour qu'aucun fuseau ne la fasse changer
+ *  de date ; la corriger à la source appartient aux lots L03/L04. */
+const berlinTagOderNull = (jetzt) => {
+  const t = jetzt instanceof Date ? jetzt : (txt(jetzt) || new Date());
+  return berlinTag(t) || null;
+};
+
+/** Le lundi du jour de Berlin, en jour ISO (AAAA-MM-JJ), ou `null`. */
 export function montagVon(jetzt) {
-  const d = jetzt instanceof Date ? new Date(jetzt) : new Date(txt(jetzt) || Date.now());
-  if (Number.isNaN(d.getTime())) return null;
-  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
-  const p = (n) => String(n).padStart(2, "0");
-  return `${m.getFullYear()}-${p(m.getMonth() + 1)}-${p(m.getDate())}`;
+  const tag = berlinTagOderNull(jetzt);
+  if (!tag) return null;
+  const [y, mo, da] = tag.split("-").map(Number);
+  //  L'arithmétique du jour de la semaine se fait en UTC, où aucun jour ne
+  //  dure 23 ni 25 heures : seule la DATE est en jeu (cf. `berlinTagPlus`).
+  const wt = (new Date(Date.UTC(y, mo - 1, da)).getUTCDay() + 6) % 7;
+  return berlinTagPlus(tag, -wt) || null;
 }
 
 /** La semaine d'une date : `{ woche: "2026-W41", montag, kw }`, ou `null`.
@@ -52,10 +76,10 @@ export function montagVon(jetzt) {
 export function wocheVon(jetzt) {
   const montag = montagVon(jetzt);
   if (!montag) return null;
-  const [y, mo, da] = montag.split("-").map(Number);
-  const donnerstag = new Date(y, mo - 1, da + 3);
-  const kw = isoWeek(donnerstag);
-  return { woche: `${donnerstag.getFullYear()}-W${String(kw).padStart(2, "0")}`, montag, kw };
+  const donnerstag = berlinTagPlus(montag, 3);
+  if (!donnerstag) return null;
+  const kw = isoWeek(new Date(`${donnerstag}T12:00:00`));
+  return { woche: `${donnerstag.slice(0, 4)}-W${String(kw).padStart(2, "0")}`, montag, kw };
 }
 
 /** Ce qu'une photo garde d'une tâche : rien qui ne serve au bilan. */
@@ -123,13 +147,14 @@ export function wochenbildFaellig(alt, { file, jetzt = null } = {}) {
 export function bilanzZeitraeume(wochen, { jetzt = null } = {}) {
   const liste = wochenLesen(wochen);
   if (!Array.isArray(liste)) return null;
-  const heute = (txt(jetzt) || new Date().toISOString()).slice(0, 10);
+  //  S082-2 — les bornes se lisent du même côté que la semaine : à Berlin.
+  const heute = berlinTagOderNull(jetzt) || "";
   return liste.map((w, i) => {
     const danach = i > 0 ? liste[i - 1] : null;
     return {
       woche: w.woche, kw: w.kw ?? null,
-      von: txt(w.zeit).slice(0, 10) || w.montag,
-      bis: danach ? (txt(danach.zeit).slice(0, 10) || danach.montag) : heute,
+      von: berlinTag(txt(w.zeit)) || w.montag,
+      bis: danach ? (berlinTag(txt(danach.zeit)) || danach.montag) : heute,
       vorher: w.file,
       nachher: danach ? danach.file : "jetzt",
     };

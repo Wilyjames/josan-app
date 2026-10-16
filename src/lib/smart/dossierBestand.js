@@ -62,8 +62,64 @@ import { empreinte } from "../navigation/adresse.js";
 import {
   entscheidungenFuer, entscheidungAbgleich, entscheidungsAktenIndex, ABSCHLUSS,
 } from "../entscheidungen.js";
+import { BERLIN_TZ, berlinTag, berlinTagPlus } from "../dates.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
+
+// ------------------------------------------------------------
+//  BUGS-947/S187-7, S188-3 — « IL REVIENT DEMAIN À SIX HEURES » EST UNE HEURE
+//  DE BERLIN, PAS CELLE DU TÉLÉPHONE.
+//
+//  L'écran du dossier (modules/smart/components/DossierSchirm.jsx) fabriquait
+//  lui-même les deux : « demain » avec `new Date().getDate() + 1`, et six
+//  heures avec `new Date(a, m, j, 6).toISOString()`. Les deux lisent l'horloge
+//  DE L'APPAREIL. Mesuré : pour le jour « 2026-10-10 », la borne vaut
+//  2026-10-10T10:00Z sur un poste à New York et 2026-10-09T19:00Z à Sydney —
+//  LA VEILLE. Le Kompass compare cette borne à l'instant présent
+//  (`letzte.bis <= now`, lib/kompass.js l.306) : un dossier reporté à demain
+//  revenait donc aujourd'hui, ou un jour trop tard, selon le fuseau du poste.
+//
+//  La règle est au dossier, pas à l'écran : elle vit donc ici, une seule fois,
+//  et l'écran l'appelle. L'étalon n°252 veut que l'entreprise décide, pas le
+//  navigateur, et le code NOMME son fuseau.
+//
+//  SIX HEURES DU MATIN NE SE CALCULE PAS À LA MAIN. Berlin est à UTC+1 ou
+//  UTC+2 selon la saison, et l'heure d'été se déplace ; on essaie donc les
+//  deux instants possibles et on garde celui dont l'horloge MURALE de Berlin
+//  lit vraiment six heures ce jour-là (la technique Intl de `berlinTeile`,
+//  material/logic.js, étalon n°252 — jamais un décalage écrit en dur).
+//  À ROUTER (hors de mon lot) : trois modules fabriquent maintenant chacun
+//  leur instant mural de Berlin (material/logic.js `berlinInstant`, celui-ci,
+//  et dokument/leser.js par emprunt). Un `berlinInstant` exporté par
+//  src/lib/dates.js les réunirait — lots L03/L04.
+// ------------------------------------------------------------
+const TAG_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const BERLIN_STUNDE_FMT = new Intl.DateTimeFormat("en-GB", {
+  timeZone: BERLIN_TZ, hour: "2-digit", hour12: false,
+});
+const berlinStunde = (d) => {
+  const p = BERLIN_STUNDE_FMT.formatToParts(d).find((t) => t.type === "hour");
+  return p ? +p.value % 24 : null;
+};
+
+/** L'instant que « six heures du matin, à Berlin, le jour `tag` » désigne, en
+ *  ISO ; `""` si `tag` n'est pas un jour écrit (AAAA-MM-JJ). */
+export function dossierAufschubBis(tag) {
+  const m = TAG_RE.exec(String(tag || ""));
+  if (!m) return "";
+  for (const stunde of [4, 5]) {           // 06:00 CEST puis 06:00 CET
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], stunde, 0, 0, 0));
+    if (berlinTag(d) === m[0] && berlinStunde(d) === 6) return d.toISOString();
+  }
+  return "";
+}
+
+/** Demain, au jour de Berlin (AAAA-MM-JJ), ou `""`. C'est la valeur que la
+ *  boîte de date propose quand on reporte un dossier. */
+export function dossierMorgen(jetzt) {
+  const heute = berlinTag(jetzt || new Date());
+  return heute ? berlinTagPlus(heute, 1) : "";
+}
 
 export const DOSSIER_STAND = Object.freeze({
   OFFEN: "offen",
@@ -182,7 +238,13 @@ export function schnappschussAbdruck(s) {
 // ------------------------------------------------------------
 function zeile(d, { aktion, wer = null, rolle = null, grund = null, jetzt, details = null }) {
   return {
-    id: `${d.id}:${(d.verlauf || []).length + 1}`,
+    //  BUGS-947/S082-4 — L'IDENTIFIANT D'UNE LIGNE NE SE COMPTE PAS SUR UNE
+    //  LISTE QUI SE VIDE PAR LA TÊTE. La chronique est bornée à
+    //  DOSSIER_VERLAUF_MAX ; une fois pleine, `length + 1` rendait « :61 » à
+    //  TOUTES les lignes suivantes, et deux écritures portaient le même
+    //  identifiant. La version du dossier, elle, ne recule jamais : c'est elle
+    //  qui numérote — la même valeur que la ligne porte déjà en `version`.
+    id: `${d.id}:${(Number(d.version) || 0) + 1}`,
     ts: txt(jetzt) || null, aktion,
     akteur: txt(wer) || null, rolle: txt(rolle) || null,
     grund: txt(grund) || null, version: (Number(d.version) || 0) + 1,

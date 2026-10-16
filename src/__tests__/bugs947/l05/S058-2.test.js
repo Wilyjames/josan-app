@@ -15,7 +15,7 @@
 //  obligations, liberait donc un document dont une obligation manuscrite
 //  n'avait aucune place pour etre fermee.
 import { describe, it, expect } from "vitest";
-import { freigabePapierPruefen, planOrt } from "../../../lib/dokument/vertrauen.js";
+import { freigabePapierPruefen, planPlatzFuer } from "../../../lib/dokument/vertrauen.js";
 import { messeDokumentPdf } from "../../../lib/dokument/pdf.js";
 
 await import("jspdf");
@@ -59,17 +59,17 @@ describe("S058-2 / S058-3 — une obligation que le plan ne situe pas est refuse
     expect(r.pflichten).toEqual(["stunden.zeichen"]);
   });
 
-  it("planOrt dit OU se trouve chaque obligation", async () => {
+  it("planPlatzFuer dit OU se trouve chaque obligation", async () => {
     const g = gabarit(true);
     const plan = await messeDokumentPdf(g, DOK);
-    expect(planOrt(plan, { quelle: "spalte", tabelle: "stunden", spalte: "zeichen", id: "stunden.zeichen" }))
+    expect(planPlatzFuer(plan, { quelle: "spalte", tabelle: "stunden", spalte: "zeichen", id: "stunden.zeichen" }))
       .toMatchObject({ art: "tabelle", tabelle: "stunden", spalte: "zeichen" });
-    expect(planOrt(plan, { quelle: "unterschriften", id: "bu", label: "Bauueberwacher" }))
+    expect(planPlatzFuer(plan, { quelle: "unterschriften", id: "bu", label: "Bauueberwacher" }))
       .toMatchObject({ art: "unterschrift", id: "bu" });
     //  Et elle ne trouve pas ce qui n'est pas la.
-    expect(planOrt(plan, { quelle: "spalte", tabelle: "stunden", spalte: "nirgends", id: "x" })).toBe(null);
-    expect(planOrt(plan, { quelle: "unterschriften", id: "niemand", label: "Niemand" })).toBe(null);
-    expect(planOrt(null, { quelle: "unterschriften", id: "bu", label: "Bauueberwacher" })).toBe(null);
+    expect(planPlatzFuer(plan, { quelle: "spalte", tabelle: "stunden", spalte: "nirgends", id: "x" })).toBe(null);
+    expect(planPlatzFuer(plan, { quelle: "unterschriften", id: "niemand", label: "Niemand" })).toBe(null);
+    expect(planPlatzFuer(null, { quelle: "unterschriften", id: "bu", label: "Bauueberwacher" })).toBe(null);
   });
 
   it("un plan trop maigre pour etre interroge ne fabrique pas de refus", async () => {

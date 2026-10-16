@@ -336,8 +336,13 @@ export function freigabeGemessen(gabarit, { plan = null, einsaetze = null, empfa
  *  colonne se cherche dans la table qui la porte ; une obligation de zone, par
  *  son id dans le bloc des signatures — ou par son libellé quand le gabarit
  *  n'a pas nommé la zone (`papierPflichten` lui donne alors un id de secours).
+ *
+ *  SON NOM N'EST PAS `planOrt` : `planOrt` est déjà, dans la maison, l'ADRESSE
+ *  du chantier passée aux écrans du Kasten (App.jsx l.12213 → SchichtDetail,
+ *  NachweisPanel, KastenAuftrag). Deux sens sous un seul nom est un piège muet
+ *  — celui qui importe le mauvais ne voit aucune erreur de compilation.
  */
-export function planOrt(plan, pflicht) {
+export function planPlatzFuer(plan, pflicht) {
   const bloecke = plan && typeof plan === "object" && Array.isArray(plan.bloecke) ? plan.bloecke : null;
   if (!bloecke || !pflicht || typeof pflicht !== "object") return null;
   if (pflicht.quelle === "spalte") {
@@ -383,7 +388,7 @@ export function freigabePapierPruefen(dokument, gabarit, plan) {
   //  absence. Ce que la maison sait, elle le verifie ; ce qu'elle ne peut pas
   //  lire, elle ne l'invente pas.
   if (Array.isArray(plan.bloecke)) {
-    const ohneOrt = pflichten.filter((p) => !planOrt(plan, p));
+    const ohneOrt = pflichten.filter((p) => !planPlatzFuer(plan, p));
     if (ohneOrt.length) {
       return refus("freigabe_ohne_papierweg", {
         pruefung: FREIGABE_PRUEFUNG.PAPIER, pflichten: ohneOrt.map((p) => p.id),

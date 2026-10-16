@@ -111,8 +111,13 @@ export function lageMitarbeiter({
 
   const horizonte = LAGE_HORIZONTE.map((h) => {
     const bis = plusTage(heute, h.tage - 1);
+    //  BUGS-947/S084-2 — LE PLAN NON LU N'EFFACE PAS LES PIÈCES LUES. Cette
+    //  branche annonçait `gelesen: meine !== null` avec une liste VIDE : la
+    //  dimension « vorschau » se disait donc mesurée à zéro alors que la
+    //  personne avait des pièces périmées sous les yeux ailleurs dans l'app.
+    //  Les pièces ne dépendent pas du plan ; on les compte comme partout.
     if (!planGelesen) return { id: h.id, wort: h.wort, von: heute, bis, stand: LAGE_STAND.NICHT_GELESEN,
-      schichten: 0, kompass: { gelesen: false, punkte: [] }, nachweise: { gelesen: meine !== null, liste: [] } };
+      schichten: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
     const drin = schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= bis; });
     const kompass = kompassFuer(welt, drin, name);
     const nachweise = nachweiseBis(meine, bis);
