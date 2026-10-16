@@ -1405,6 +1405,53 @@ porte dont la clef est frappée dans son propre corps n'obtient pas ce vert.*
 L15, `anschlaege` / `einsatzsteuerung` / `lohn` sont trois lots qui ne sont pas le mien.
 **La coordination route ; moi, je mesure et je nomme.**
 
+### 5. LE RÉSIDU DE MA PROPRE PAIRE, MESURÉ ET NON CORRIGÉ
+
+Une garde de rejeu ne supprime pas le cas de **l'écriture réussie dont la réponse est perdue** ;
+elle en choisit la forme. Mesuré dans mon fichier :
+
+```
+l.91  await sSet(SAKRA_KANAL_KEY, neu);     ← le message EST posé
+l.92  await logEreignis({ … });             ← et CECI peut lever
+      logEreignis (lib/verlauf.js:310) → sSeriell(EVENTLOG_KEY) → mitWiederholung,
+      qui RELÈVE après ses essais (lib/storage.js:1519)
+```
+
+Donc : message posé, journal en échec, la porte rejette, l'écran annonce « échec » et garde la
+phrase **et** la clef. Ensuite — **même phrase recliquée** : même clef, la porte rend le message
+déjà posé, l'écran dit « gesendet » et vide. **Juste.** **Phrase corrigée** : `neueGeste()`
+relâche la clef, la correction part, **et l'originale reste dans le fil** (le canal n'a pas de
+suppression : `senden` · `pinnen` · `alsGelesen`, rien d'autre).
+
+**Je garde ce choix, et pas pour la raison que j'ai d'abord donnée.** J'avais écrit qu'un
+doublon visible est auto-correcteur ; L13 a mesuré que **la visibilité n'est pas une propriété
+du résidu mais de la FORME DE L'ÉCRITURE EN DESSOUS** — sa porte qui *cumule* affiche
+« Bezahlt » sur un trop-payé, la mienne qui *empile* montre les deux paroles à l'endroit même
+du geste. **Mon argument marchait parce que ma porte avait la bonne forme, pas parce que
+j'avais choisi la bonne branche.**
+
+**Et le remède ne coûte pas un concept, il coûte un appel — la garde EST déjà le détecteur.**
+La clef est persistée sur le message (`...(ruf ? { clientRequestId: ruf } : {})`) et la garde
+rend `{ msg: schon, doppelt: true }`. Donc, sur échec apparent, **rappeler la porte avec la
+MÊME clef dit si le message est parti.** Deux faits mesurés qui complètent ça :
+
+* **l'écran jette la réponse** — `await kanal.senden(t, { … })` n'est même pas lié à une
+  variable (`SakraKanal.jsx`), donc `doppelt` est calculé et jamais lu ;
+* **relâcher la clef au changement de contenu détruit le seul moyen de demander** : c'est le
+  cas « phrase corrigée » qui perd l'information, pas le cas « même phrase ».
+
+**Ce qu'il faudrait, et que je ne pose pas** : avant de frapper une clef neuve, interroger la
+porte **une fois avec l'ancienne** ; si elle rend le message déjà posé, le dire à l'auteur
+(« ta première phrase est bien partie ») et poster la correction **en connaissance**. C'est un
+changement de ce que l'écran fait d'une erreur — **une décision, pas un nettoyage** — et aucun
+défaut de mon lot ne la demande.
+
+**Second résidu, et il n'est plus à moi** : un message posé dont `logEreignis` a levé est une
+**écriture muette**, ce que la doctrine n°158 interdit. L13 l'a confirmé indépendamment sur deux
+portes d'un module sans rapport avec le mien, même ordre et même relevée : **ce n'est donc pas
+une bizarrerie de `kanalRepository.js`, c'est l'ordre de la maison**, et il ne se retourne pas
+depuis un lot.
+
 ---
 
 ## ㉔ MON RAYON, CORRIGÉ UNE SECONDE FOIS — LES TROIS CRITÈRES S'ADDITIONNENT, ET MA BRANCHE SEULE PORTE DEUX ROUGES QUE LA FUSION EFFACE
