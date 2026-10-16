@@ -118,7 +118,24 @@ describe("S54 · l'argent entre par la porte qui COMPTE", () => {
 
   it("KETTE · quand une échéance tient le mois, l'écran encaisse par elle", () => {
     expect(CARTE).toContain("const faellig = faelligkeitFuerMonat(haus, zahlung.monat, zahlungen);");
-    expect(CARTE).toContain("if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id, { betrag: +zahlung.betrag }, akteur);");
+    // ============================================================
+    //  BUGS-947 — CE CAS EPINGLAIT LA LIGNE ENTIERE, ARGUMENTS COMPRIS.
+    //
+    //  Il attendait `erfassen(faellig.id, { betrag: +zahlung.betrag },
+    //  akteur);` au caractere pres, et il a rougi sur une CORRECTION
+    //  REUSSIE : le bouton porte desormais la clef du geste
+    //  (`clientRequestId`) pour qu'un double clic n'encaisse pas deux fois,
+    //  ce qui allonge la liste d'arguments et passe le geste a la ligne.
+    //  Aucun comportement n'avait change.
+    //
+    //  C'est la famille d'erreur nommee ce jour-la : un temoin qui ancre une
+    //  POSITION ou une ORTHOGRAPHE mesure l'adresse d'une preuve au lieu de
+    //  la preuve. On epingle donc la PROPRIETE — « la branche de l'echeance
+    //  passe par SA porte, avec le montant » — et elle survit a un
+    //  argument de plus comme a un retour a la ligne.
+    // ============================================================
+    expect(CARTE, "la branche de l'echeance encaisse par la porte de l'echeance, avec le montant")
+      .toMatch(/if \(faellig\) await unterkunftZahlungRepository\.erfassen\(faellig\.id,[\s\S]{0,200}betrag: \+zahlung\.betrag/);
     // La porte legacy reste — une maison sans plan doit pouvoir encaisser.
     expect(CARTE).toContain("else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,");
   });

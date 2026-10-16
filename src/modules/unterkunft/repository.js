@@ -278,7 +278,7 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "" }, akteur) {
+  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null }, akteur) {
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     // ============================================================
     //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
@@ -295,7 +295,44 @@ const _roh = {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
-    const b = { id: rid(), maId: maId || null, name: name || "", von, bis, bett: clean(bett) || "" };
+    // ============================================================
+    //  BUGS-947 · UN SECOND CLIC NE POSAIT PAS UN LIT, IL EN POSAIT DEUX.
+    //
+    //  Cette porte EMPILE : `belegungen: [...(u.belegungen || []), b]`, avec
+    //  un `rid()` frappe ICI, a l'ecriture. Rejoue, le geste n'atterrit donc
+    //  jamais au meme endroit : deux occupations pour un seul sejour, deux
+    //  loyers dans les couts, et une collision de lit que la maison compte
+    //  contre elle-meme. Le balayage le dit `ohne -> rot` sur DOUBLE CLICK,
+    //  et son banc, qui REJOUE le geste, le dit FAIL : les deux chemins.
+    //
+    //  L'IDIOME EST UNE PAIRE, ET VOICI SA MOITIE MAGASIN. La clef vient de
+    //  l'APPELANT (`clientRequestId`, comme `notationRepository`
+    //  l.280 et `kraftstoff` l.359) : une clef deja vue rend l'ecriture
+    //  deja faite, sans erreur et sans second effet. L'autre moitie vit a
+    //  l'ecran — une clef stable par geste, frappee AU NIVEAU MODULE, tenue
+    //  dans un `ref`, effacee AU SUCCES SEULEMENT — et c'est la moitie
+    //  difficile : `react-hooks/purity` interdit de la frapper dans le
+    //  corps du composant, et la frapper au rendu detruit la garde en
+    //  silence pendant que le lint passe au vert.
+    //
+    //  CE QUE LA GARDE REND. Le premier appel rend le sejour AVEC ses faits
+    //  de lecture (conflits de lit, double loyer). Le rejeu doit rendre la
+    //  MEME reponse : on recalcule donc ces faits en s'excluant soi-meme
+    //  (`ausser: schon.id`), puisque l'occupation est deja au magasin —
+    //  ce n'est pas un contournement, c'est la reconstitution exacte de ce
+    //  que le premier appel avait vu. Et rien n'est re-ecrit, rien n'est
+    //  re-sonne : la cloche du premier geste est deja partie.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf && (u.belegungen || []).find((x) => x && x.clientRequestId === ruf);
+    if (schon) {
+      const kSchon = bettKonflikte(u, schon, { ausser: schon.id });
+      const hSchon = hausKonflikte(alt, schon, { ausserHaus: id, ausser: schon.id });
+      return { ...schon, bettKonflikte: kSchon, bettWarnung: bettWarnungText(schon.bett, kSchon),
+        hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), doppelt: true };
+    }
+    const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "",
+      von, bis, bett: clean(bett) || "" };
     // ============================================================
     //  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID, ET LA RÈGLE 15.
     //  L'occupation se compte désormais PAR LIT ET PAR NUIT. Un lit déjà pris
@@ -530,7 +567,7 @@ const _roh = {
   },
 
   // ---------- Le suivi des paiements (Wortlaut 45) ----------
-  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "" }, akteur) {
+  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "", clientRequestId = null }, akteur) {
     if (!monat) throw new Error("Monat ist Pflicht.");
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _roh.liste();
@@ -541,7 +578,30 @@ const _roh = {
     // Encaisser dans un mois arrete pendant qu'on interdit d'y effacer ne
     // protege rien : la paie de ce mois a deja ete lue.
     await monatSperrePruefen(monat, "Zahlung erfassen");
-    const z = { id: rid(), monat, betrag: +betrag,
+    // ============================================================
+    //  BUGS-947 · UN SECOND CLIC ENCAISSAIT LE LOYER DEUX FOIS.
+    //
+    //  Meme forme que sa voisine `belegen` et meme gravite, en argent :
+    //  cette porte EMPILE (`zahlungen: [...(u.zahlungen || []), z]`) avec un
+    //  `rid()` frappe a l'ecriture. Rejoue, le geste pose un SECOND
+    //  paiement — le mois paraît paye deux fois, et la ligne de couts du
+    //  logement est fausse du montant entier. Le balayage : `ohne -> rot`
+    //  sur DOUBLE CLICK, et son banc, qui rejoue le geste, FAIL.
+    //
+    //  La clef vient de l'appelant, comme chez `belegen` : une clef deja vue
+    //  rend le paiement deja ecrit, sans erreur et sans second effet. La
+    //  moitie ecran est la moitie difficile, et c'est la meme (clef frappee
+    //  au niveau module, tenue en `ref`, effacee au succes seulement).
+    //
+    //  ET LA GARDE SE PLACE APRES `monatSperrePruefen`, VOLONTAIREMENT : un
+    //  rejeu dans un mois entre-temps CLOS doit refuser comme un premier
+    //  appel le ferait. Rendre le paiement deja ecrit serait dire « c'est
+    //  fait » d'un geste que la maison n'autorise plus.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf && (u.zahlungen || []).find((x) => x && x.clientRequestId === ruf);
+    if (schon) return schon;
+    const z = { id: rid(), clientRequestId: ruf, monat, betrag: +betrag,
       bezahltAm: bezahltAm || heuteIso(), notiz, akteur: akteur || "Verwaltung" };
     const neu = { ...u, zahlungen: [...(u.zahlungen || []), z] };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
@@ -1450,7 +1510,7 @@ const _zahlungenNeu = {
 
   /** Encaisser : les paiements S'AJOUTENT — un acompte fait un Teilbezahlt,
    *  le solde fait un Bezahlt. La différence reste lisible, jamais gommée. */
-  async erfassen(id, { betrag, bezahltAm = "", notiz = "" }, akteur) {
+  async erfassen(id, { betrag, bezahltAm = "", notiz = "", clientRequestId = null }, akteur) {
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _zahlungenNeu.liste();
     const z = alt.find((x) => x.id === id);
@@ -1459,8 +1519,35 @@ const _zahlungenNeu = {
     // (`z.monat`, que la ligne de Verlauf nomme plus bas) : ses deux voisines,
     // `korrigieren` et `loeschen`, refusent deja sur un mois clos.
     await monatSperrePruefen(z.monat, "Zahlung erfassen");
+    // ============================================================
+    //  BUGS-947 · LA MEME MAIN, L'AUTRE PORTE — ET C'EST LA ROUTE NORMALE.
+    //
+    //  POURQUOI CETTE PORTE-CI EST TOUCHEE ALORS QUE LE BALAYAGE NOMMAIT
+    //  `zahlungErfassen`. Les deux sont le MEME geste a l'ecran :
+    //  `UnterkunftHaeuser.jsx#zahlungSpeichern` choisit `erfassen` quand une
+    //  echeance tient le mois, et `zahlungErfassen` seulement SANS echeance
+    //  (« la porte legacy reste — une maison sans plan doit pouvoir
+    //  encaisser »). Une maison planifiee passe donc TOUJOURS par ici.
+    //  Garder le repli et laisser la route principale ouverte aurait rendu
+    //  le correctif trompeur : le bouton aurait paru garde en encaissant
+    //  toujours deux fois. L'unite a proteger est LE GESTE, pas la porte.
+    //
+    //  ET ELLE CUMULE, ce qui est pire qu'empiler : `betragIst` s'ADDITIONNE.
+    //  Un rejeu ne pose pas une ligne de trop qu'on verrait — il GONFLE un
+    //  montant deja juste, et rien a l'ecran ne distingue le resultat d'un
+    //  versement plus gros.
+    //
+    //  LA CLEF SE GARDE SUR LA LIGNE, en liste, parce que l'echeance recoit
+    //  legitimement PLUSIEURS versements (acompte, puis solde) : retenir
+    //  seulement la derniere clef laisserait repasser un rejeu arrive apres
+    //  un versement suivant. La liste reste courte par nature — un acompte
+    //  et un solde, pas un journal.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && (z.zahlRufe || []).includes(ruf)) return z;
     const nz = { ...z, betragIst: Math.round(((+z.betragIst || 0) + +betrag) * 100) / 100,
       bezahltAm: bezahltAm || heuteIso(),
+      zahlRufe: ruf ? [...(z.zahlRufe || []), ruf] : (z.zahlRufe || []),
       notiz: notiz || z.notiz };
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_erfasst", akteur, ref: id,

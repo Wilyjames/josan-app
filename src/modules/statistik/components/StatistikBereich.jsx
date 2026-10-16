@@ -992,6 +992,41 @@ export function RentabilitaetTab({ ctx, goto }) {
       + `(${tt("Schlüssel")}: ${schluesselText(res.pauschal)})`
     : null;
 
+  // ============================================================
+  //  BUGS-947 · n°437 — LES QUATRE EXPORTS DISAIENT LEUR ECHEC DE LA MEME
+  //  COULEUR QUE LEUR SUCCES.
+  //
+  //  Doctrine : « un refus se peint en rouge, jamais en neutre » — et la
+  //  forme du motif fait partie du motif. Les quatre exports ci-dessous
+  //  annoncaient leur reussite (« PDF exportiert », « ✓ DATEV-Buchungen
+  //  exportiert (n) ») puis, en cas d'echec, « Export fehlgeschlagen »
+  //  SANS le type : un seul argument, donc la couleur d'un succes. Vu de
+  //  l'ecran, l'export rate et l'export reussi se ressemblaient.
+  //
+  //  POURQUOI LE BANC NE LE VOYAIT PAS, et c'est la lecon : le temoin
+  //  negatif de n°437 cherche UN LITTERAL EXACT — l'appel nu qui peint le
+  //  message de l'exception sans son type. (Il n'est pas recopie ici : le
+  //  banc lit ce fichier COMME DU TEXTE, et un exemple cite dans un
+  //  commentaire serait compte comme le defaut lui-meme. C'est arrive, et
+  //  c'est la troisieme fois aujourd'hui qu'un motif lit une explication
+  //  pour la chose expliquee.)
+  //  Ces quatre-la peignent une phrase traduite, pas le message de
+  //  l'exception — meme defaut, autre orthographe, donc invisible. Un banc
+  //  qui interdit un litteral laisse passer l'orthographe la plus prudente
+  //  du meme defaut. La mesure qui les a trouves cherche la FORME : un
+  //  `toast` dont l'argument unique ne porte aucune virgule de profondeur
+  //  zero, dans le corps d'un `catch`. L09 l'a rejouee sur toute la maison :
+  //  onze points, trois fichiers, et ces quatre en sont.
+  //
+  //  CE QUI N'EST PAS FAIT ICI, VOLONTAIREMENT. Le second cas de n°437
+  //  compte la forme reparee « au moins dix fois » dans ce fichier et n'en
+  //  trouve que neuf depuis `804156e69`, ou un `try` autour de toute la
+  //  boucle (qui tuait le lot au premier echec) est devenu un `try` par
+  //  element qui collecte et peint quand meme en « err ». Le compte ne sera
+  //  PAS remonte a dix : ecrire un `catch` inutile pour satisfaire un
+  //  compteur est le vice symetrique de monter un plafond de banc. Le
+  //  temoin se recadre sur la propriete, et ce recadrage n'est pas a L13.
+  // ============================================================
   const pdf = async () => {
     try {
       const dok = neuesDokument({
@@ -1025,7 +1060,7 @@ export function RentabilitaetTab({ ctx, goto }) {
       });
       await erzeugePremiumPdf(dok);
       ctx.toast && ctx.toast(tt("PDF exportiert"));
-    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
   const excel = async () => {
@@ -1049,7 +1084,7 @@ export function RentabilitaetTab({ ctx, goto }) {
         }],
       });
       ctx.toast && ctx.toast(tt("Excel exportiert"));
-    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
   // ---- Export DATEV (493/633) : Lohn-Récap + Buchungsstapel (Steuerberater) ----
@@ -1083,7 +1118,7 @@ export function RentabilitaetTab({ ctx, goto }) {
       const g = periodeGrenzen();
       csvDownload(datevLohnCsv(rows, { von: g.von, bis: g.bis }), `DATEV_Lohn_${res.ankerKey}.csv`);
       ctx.toast && ctx.toast("✓ " + tt("DATEV-Lohn exportiert") + " (" + rows.length + ")");
-    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
   const datevBuchungen = () => {
     try {
@@ -1104,7 +1139,7 @@ export function RentabilitaetTab({ ctx, goto }) {
       if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; }
       csvDownload(datevBuchungenCsv(saetze, { bezeichnung: "Josan " + res.ankerKey }), `DATEV_Buchungen_${res.ankerKey}.csv`);
       ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + saetze.length + ")");
-    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
   const analyse = (r) => {

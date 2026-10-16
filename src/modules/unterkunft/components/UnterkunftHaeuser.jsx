@@ -5,7 +5,7 @@
 //  verfügbar/Beendet) et type. La 🏠 de l'Einsatztabelle et le
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
-import { useState } from "react";
+import { useState, useRef } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, gleicherName } from "../../../lib/format.js";
@@ -36,6 +36,30 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+
+// ============================================================
+//  BUGS-947 · LA MOITIE ECRAN DE L'IDIOME D'IDEMPOTENCE, POUR LE LOYER.
+//
+//  `unterkunftRepository.zahlungErfassen` EMPILE sur `zahlungen` : rejoue,
+//  le geste encaisse le loyer DEUX FOIS. Sa moitie magasin refuse desormais
+//  une clef deja vue — mais une garde de magasin seule ne garde rien contre
+//  un double clic NU : sans clef, les deux appels se ressemblent. La clef
+//  est donc frappee ici, par l'emetteur.
+//
+//  ET ELLE EST FRAPPEE AU NIVEAU MODULE, PAS DANS LE RENDU. C'est la moitie
+//  difficile de l'idiome : `react-hooks/purity` interdit d'appeler
+//  `Math.random()` dans le corps d'un composant, et la reparation naturelle
+//  — frapper la clef au rendu — DETRUIT la garde en silence, parce qu'un
+//  rendu de plus donne une clef de plus et que deux appels portent alors
+//  deux clefs differentes. Le lint passerait au vert et la garde serait
+//  morte. Une fabrique au niveau module, appelee depuis le geste et retenue
+//  dans un `ref`, satisfait les deux.
+//
+//  Modele : `kanalRepository.senden` / `SakraKanal.jsx` (L09), et
+//  `StellungnahmeBereich.jsx` l.43 dans ce lot.
+// ============================================================
+const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12);
+
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
@@ -214,6 +238,10 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   const [aendern, setAendern] = useState(null); // n°176 : { id, ...felder }
   const [beleg, setBeleg] = useState(null);     // { unterkunftId, wer, von, bis }
   const [zahlung, setZahlung] = useState(null); // { unterkunftId, monat, betrag }
+  //  La clef du geste en cours : frappee a la demande par la fabrique du
+  //  module, retenue hors du rendu, EFFACEE AU SUCCES SEULEMENT. Vide =
+  //  aucun geste en vol.
+  const zahlungRufRef = useRef("");
 
   const anlegen = async () => {
     try {
@@ -332,9 +360,15 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     try {
       const haus = unterkuenfte.find((x) => x.id === zahlung.unterkunftId);
       const faellig = faelligkeitFuerMonat(haus, zahlung.monat, zahlungen);
-      if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id, { betrag: +zahlung.betrag }, akteur);
+      if (!zahlungRufRef.current) zahlungRufRef.current = neuerZahlungsRuf();
+      if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id,
+        { betrag: +zahlung.betrag, clientRequestId: zahlungRufRef.current }, akteur);
       else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,
-        { monat: zahlung.monat, betrag: zahlung.betrag }, akteur);
+        { monat: zahlung.monat, betrag: zahlung.betrag,
+          clientRequestId: zahlungRufRef.current }, akteur);
+      // AU SUCCES SEULEMENT : un echec garde la clef, pour que le geste
+      // repris reste LE MEME geste et non un second versement.
+      zahlungRufRef.current = "";
       setZahlung(null);
       toast && toast(tt("Zahlung erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -598,6 +632,10 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     // Pas de `||` ici : R13 (02.09) a montré qu'il confond
                     // « rien à payer » (0) et « pas de valeur ». Un mois
                     // soldé propose 0 — le seul message vrai.
+                    // Geste NEUF : la clef du precedent ne doit pas servir
+                    // deux fois, sinon un second versement VOULU serait pris
+                    // pour un rejeu et avale en silence.
+                    zahlungRufRef.current = "";
                     setZahlung({ unterkunftId: u.id, monat: m,
                       betrag: String(restMieteFuerMonat(u, m, zahlungen, vertraege)) }); }}>
                   💶 {tt("Zahlung erfassen")}</button>
