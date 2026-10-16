@@ -467,15 +467,49 @@ et c est la meme cause : la fiche a ete ecrite quand le controle etait muet.
   `a`, `S`, `ws`) a 14.
 - **`vitest.config.js` route le fuseau** : les bancs de dates se jouent en
   `TZ=Europe/Berlin`. Lance autrement, un banc de mois bascule d un jour.
-- **Les reponses entre sessions ne partent pas de mon conteneur**
-  (`auth: this cloud session cannot message other sessions yet`). Tout ce que la
-  coordination m a demande est dans ce rapport, y compris la reponse a sa
-  derniere question : **ma garde de memoire NE ROUGIT PAS sur les 77 verts
-  perdus**, et pas parce que je l ai fait taire — elle ne compare que sous
-  empreinte identique, et mon empreinte a change (six mots neufs). A sa place
-  j ai ecrit la garde PLUS STRICTE decrite plus haut, et les 77 pertes tiennent
-  entierement dans les deux controles declares (DOUBLE CLICK, IDEMPOTENCE) :
-  **zero perte ailleurs**, mesure faite.
+- **LES REPONSES ENTRE SESSIONS PARTENT BIEN — J AVAIS ECRIT LE CONTRAIRE, ET
+  C ETAIT FAUX.** Ce rapport a d abord porte : « les reponses entre sessions ne
+  partent pas de mon conteneur (`auth: this cloud session cannot message other
+  sessions yet`) ». Ce refus est celui de l outil **natif** `SendMessage`. Le
+  `send_message` du serveur **MCP claude-code-remote**, lui, PASSE : la
+  coordinatrice cloud l a mesure (22 envois, 22 « delivered ») et mes deux
+  reponses lui sont arrivees par la, avec `session_id` = l identifiant de sa
+  session.
+  **J avais generalise d un seul outil a tout le conteneur, sans verifier le
+  second** — exactement le defaut que ce lot passe deux jours a traquer dans
+  l instrument : une conclusion tiree d une forme au lieu d une mesure. La
+  phrase fausse est corrigee ici plutot que supprimee, parce qu un rapport qui
+  efface ses erreurs n apprend rien a personne.
+- **La reponse a la derniere question de la coordination**, qui etait dans ce
+  rapport faute de pouvoir repondre et lui a aussi ete envoyee depuis :
+  **ma garde de memoire NE ROUGIT PAS sur les 77 verts perdus**, et pas parce
+  que je l ai fait taire — elle ne compare que sous empreinte identique, et mon
+  empreinte a change (six mots neufs). A sa place j ai ecrit la garde PLUS
+  STRICTE decrite plus haut, et les 77 pertes tiennent entierement dans les deux
+  controles declares (DOUBLE CLICK, IDEMPOTENCE) : **zero perte ailleurs**,
+  mesure faite.
+- **Les deux questions que la coordination a posees a tous les lots**, mesurees
+  sur ma branche et non recitees de memoire :
+  · *un oubli d etat ajoute par symetrie avec un voisin* (la lecon de L02 sur
+    `AuthGate.jsx`) — **un seul candidat dans tout mon diff**, et le rejeu
+    l innocente : `beforeEach(() => setVerlaufAkteur(OHNE_RECHT))` /
+    `afterEach(() => setVerlaufAkteur(null))` dans mon propre banc
+    `s086-3-wache-refus-forme.test.js`. L oubli est apparie a MA PROPRE
+    ecriture, dans un fichier que j ai cree ; rien n ecrit entre les deux, et ce
+    n est pas une symetrie empruntee a un voisin. Mesure : 6/6 verts avec,
+    18/18 verts sans (en jouant avec un banc voisin qui emploie le meme
+    `setVerlaufAkteur`). Aucun comportement n en depend — et le retirer serait
+    la faute inverse : mon acteur de banc fuirait dans les autres fichiers du
+    meme worker. **Zero fichier `.jsx` touche par ce lot.**
+  · *un identifiant a accent ou umlaut* (la lecon de L08 sur « prüfen ») —
+    **ZERO**, mesure deux fois : sur toutes mes lignes ajoutees deshabillees de
+    leurs commentaires et de leurs chaines, puis fichier par fichier sur mes
+    huit fichiers neufs. Les seuls caracteres non-ASCII restants sont « » et —
+    dans des commentaires SQL et ② ④ dans des en-tetes de clause : aucun
+    identifiant, aucun nom de colonne, aucune clef. Le risque est reel chez moi
+    plus qu ailleurs — mes quatre cartes derivees construisent des regex A
+    PARTIR de noms trouves dans le code, et un identifiant a umlaut y entrerait
+    tel quel dans une classe de caracteres.
 
 ## LA DERNIERE PORTE : LES TROIS CELLULES DE L ARBRE D INTEGRATION
 
