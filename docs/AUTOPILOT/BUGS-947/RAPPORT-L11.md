@@ -43,13 +43,28 @@ demandait un banc de regression que pour C-SUR, HIGH et MEDIUM.
 voir la derniere section.)
 
 **CORRIGE LE 16.10 AU SOIR : cette case disait 2070, et c'est 2072.** Les deux
-qui manquaient sont les deux gardes de cout ajoutees en reparant le quadratique
-(derniere section : « le banc passe de 20 a 22 mesures ») — j'avais mis a jour
-la section et pas l'en-tete. **Trouve en rejouant la commande au lieu de
-recopier le chiffre**, qui est la lecon de la journee : un chiffre qu'on
-recopie d'une mesure dont on n'a pas rejoue la commande peut avoir cesse d'etre
-vrai depuis, et rien ne le dira. Les deux colonnes sont rejouees separement
-(`TZ=Europe/Berlin` puis `TZ=UTC`), pas deduites l'une de l'autre.
+qui manquaient sont les deux gardes de cout ajoutees en reparant le
+quadratique — j'avais mis a jour la section et pas l'en-tete. Les deux colonnes
+sont rejouees separement (`TZ=Europe/Berlin` puis `TZ=UTC`), pas deduites l'une
+de l'autre.
+
+**ET LA PREMIERE VERSION DE CETTE CORRECTION CITAIT, POUR SE JUSTIFIER, UNE
+PHRASE ELLE-MEME FAUSSE.** Elle renvoyait a « le banc passe de 20 a 22
+mesures » (derniere section). Le banc passe de **18 a 20**, rejoue des deux
+cotes : `0338cd725~1` rend `1 failed | 17 passed (18)`, `0338cd725` rend
+`20 passed`. Le total de l'en-tete, lui, etait juste — il est mesure
+directement, deux fois. **C'est le chiffre de l'EXPLICATION qui etait faux, et
+je l'ai pris dans une phrase au lieu de rejouer sa commande, une heure apres
+avoir ecrit que c'etait la faute a ne plus commettre.**
+
+C'est la cinquieme de la journee et la plus instructive des cinq, parce qu'elle
+n'avait aucune des excuses des quatre autres : je savais ce que je cherchais,
+je venais de le nommer, et j'ai quand meme recopie. **La lecon n'est donc pas
+« rejouer la commande » — c'est que SAVOIR qu'il faut la rejouer ne suffit
+pas.** Ce qui a attrape celle-ci n'est pas une resolution, c'est un geste :
+avoir lance le banc une fois de plus sans raison, et vu 20 ou j'attendais 22.
+**Une regle ne se tient pas en y pensant ; elle se tient en passant la
+commande.**
 
 `npx eslint` sur les cinq modules du lot et sur `src/__tests__/bugs947` :
 **0 probleme**.
@@ -812,7 +827,10 @@ cas qui decide.
    loin dessous) et qui attrape quand meme le defaut par 3,7.
 
 Preuve : la forme fautive reinjectee fait rougir **les deux**, plus le balayage
-lui-meme (36 s). Le banc passe de 20 a 22 mesures.
+lui-meme (36 s). **Le banc passe de 18 a 20 mesures** — rejoue des deux cotes
+le 16.10 au soir : a `0338cd725~1`, `1 failed | 17 passed (18)` (le rouge etant
+precisement la garde de cout que ce commit pose) ; a `0338cd725`, `20 passed`.
+**Cette ligne a d'abord dit « de 20 a 22 », et c'etait faux des deux chiffres.**
 
 ### Ce que j'en retiens, et c'est la phrase de L09
 
