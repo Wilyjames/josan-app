@@ -58,7 +58,7 @@ cherche pas deux fois :
 ### Deux reserves qui valent pour toute la lecture
 
 1. **Fuseau.** Le conteneur tourne en `TZ=UTC`, le depot vise un navigateur a
-   Berlin. Les 15 tests de ce lot passent **a l'identique sous
+   Berlin. Les 38 tests de ce lot passent **a l'identique sous
    `TZ=Europe/Berlin` et sous `TZ=UTC`** : aucun verdict ci-dessous ne depend
    de l'horloge de la machine. La ou une reparation s'appuie sur le calendrier
    LOCAL de la machine au lieu de nommer `Europe/Berlin` (12, 20), la colonne
@@ -69,16 +69,26 @@ cherche pas deux fois :
 
 ## Preuves executables
 
-`src/__tests__/bugs947/l16/l16-vivants.test.js` — **15 tests, tous verts**
+`src/__tests__/bugs947/l16/l16-vivants.test.js` — **38 tests, tous verts**
 sur la base, dans les deux fuseaux :
 
 ```
 TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l16 --maxWorkers=1
 ```
 
-Treize prouvent qu'un defaut est VIVANT (ils **rougiront** quand son lot le
-reparera : c'est voulu, c'est leur role de garde). Deux prouvent une
-reparation (1 et A.2/`netMinutes`), pour qu'elle ne soit pas refaite.
+Trente-six prouvent qu'un defaut est VIVANT (ils **rougiront** quand son lot
+le reparera : c'est voulu, c'est leur role de garde). Deux prouvent une
+reparation (1 et A.2/LL238-240, `netMinutes`), pour qu'elle ne soit pas refaite.
+
+**Un defaut = un test, sans exception.** Seize tests APPELLENT la fonction
+accusee et constatent le resultat faux ; vingt citent la LIGNE accusee la ou
+rien ne se monte ici — treize dans un composant React de `legacy/App.jsx`
+(22 050 lignes, ni DOM ni Supabase), six dans la fonction Deno
+`admin-accounts`, une dans `AuthGate.jsx#signOut`. Aucun test ne couvre deux
+defauts : quinze lots travaillent en parallele, et un test partage aurait
+rougi au premier correctif en masquant l'etat des autres. Les 36 tests
+epinglent **35 des 65 VIVANT** (deux tests pour la ligne A.2/L536-540, qui
+porte deux defauts independants).
 
 ---
 
@@ -126,11 +136,11 @@ reparation (1 et A.2/`netMinutes`), pour qu'elle ne soit pas refaite.
 | 14 | Crash React — hooks apres un return (`LNView`) | **CORRIGE** | `legacy/App.jsx:14229-14230` : les deux `useState` sont **avant** le `return` anticipe de l.14242 (`if(!week&&seg==="woche")return <Empty>…`). Balayage de la fonction entiere (l.14228-14704) : aucun autre hook | — |
 | 15 | Crash React — hooks apres un return (`MaProfil`) | **CORRIGE** | `legacy/App.jsx:21534-21566` : tous les hooks precedent `if(!me)return` (l.21567). Le commentaire l.21545 le dit : « CES DEUX HOOKS ETAIENT SOUS LE `if(!me)` » | — |
 | 16 | Heure Ist 00:00 refusee | **VIVANT** | `legacy/App.jsx:20534` : `if(!parseHM(von)||!parseHM(bis))return toast(…)` ; `parseHM` (`lib/format.js`) rend `0` pour « 00:00 », donc `!0` est vrai. Test `A#16` : la garde actuelle refuse `("00:00","08:00")`, celle que le rapport demande (`==null`) l'accepte | `legacy/App.jsx:20533` (`MaPlan.saveIst`) → **L01** |
-| 17 | Heure Ist saisie remplacee par une valeur perimee | **VIVANT** | `legacy/App.jsx:21053-21060` : `let v/b2` sont locaux au rendu, les deux `<input>` sont **non controles** (`defaultValue={v} onChange={ev=>{v=ev.target.value;}}`), et le bouton lit ces fermetures. Tout re-rendu avant « speichern » (relecture temps reel, filet 15 s / 120 s) remonte l'ancienne heure. Structure identique a `0b556f1` l.4284-4288. Test `A#17/...` (texte cite) | `legacy/App.jsx:21053` (`MaPlan`) → **L01** |
+| 17 | Heure Ist saisie remplacee par une valeur perimee | **VIVANT** | `legacy/App.jsx:21053-21060` : `let v/b2` sont locaux au rendu, les deux `<input>` sont **non controles** (`defaultValue={v} onChange={ev=>{v=ev.target.value;}}`), et le bouton lit ces fermetures. Tout re-rendu avant « speichern » (relecture temps reel, filet 15 s / 120 s) remonte l'ancienne heure. Structure identique a `0b556f1` l.4284-4288. Test `A#17` (texte cite) | `legacy/App.jsx:21053` (`MaPlan`) → **L01** |
 | 18 | Majoration du dimanche appliquee au lundi (heure d'hiver) | **CORRIGE** | `lib/lohn.js:556-557` (`zuschlaegeFuer`) : `const d = base ? new Date(base.getFullYear(), base.getMonth(), base.getDate()+off) : null;` — plus de `+off*86400000`. Le commentaire cite la nuit du dim 25.10.2026 | — |
 | 19 | Mauvaise semaine ouverte (heure d'ete) | **CORRIGE** | `lib/woche.js:1003-1005` : `weekIndexForDate` compare des **jours calendaires de Berlin** (`berlinTag(date)` vs `berlinTag(monday)`..`berlinTagPlus(montag,6)`), et `berlinTag` nomme `Europe/Berlin` explicitement (`lib/dates.js:197`, `Intl.DateTimeFormat` + `timeZone: BERLIN_TZ`) — donc independant de l'horloge de la machine | — |
 | 20 | Grille de disponibilites : jour en double (heure d'hiver) | **CORRIGE** | `legacy/App.jsx:21799` : `const t0=today0(); const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i);` — plus de `+i*86400000`. Le commentaire l.21793-21798 reproduit la mesure du 25.10.2026. *Reserve : calendrier LOCAL de la machine, pas `berlinTag`* | — |
-| 21 | Course au changement de semaine dans le calcul des km | **VIVANT** | `legacy/App.jsx:12345-12357` : `calc` sort sur `if(busy.current)` sans compteur de generation, et l'effet de changement de semaine (`useEffect(…,[week.tag])`) vide `akm` puis rappelle `calc(false)` — qui repart immediatement. La boucle en vol continue et ecrit `setAkm(a=>({...a,[k]:km}))` sous les MEMES cles `i_nom` : les km de l'ancienne semaine atterrissent dans la nouvelle. Test `A#21/...` (texte cite) | `legacy/App.jsx:12320` (`FuelSec`) → **L01** |
+| 21 | Course au changement de semaine dans le calcul des km | **VIVANT** | `legacy/App.jsx:12345-12357` : `calc` sort sur `if(busy.current)` sans compteur de generation, et l'effet de changement de semaine (`useEffect(…,[week.tag])`) vide `akm` puis rappelle `calc(false)` — qui repart immediatement. La boucle en vol continue et ecrit `setAkm(a=>({...a,[k]:km}))` sous les MEMES cles `i_nom` : les km de l'ancienne semaine atterrissent dans la nouvelle. Test `A#21` (texte cite) | `legacy/App.jsx:12320` (`FuelSec`) → **L01** |
 | 22 | Liste des comptes limitee a 200 | **VIVANT** | `admin-accounts/index.ts:127` : `listUsers({ page: 1, perPage: 200 })` — aucune pagination ; au-dela, `confirmed:false`. (Meme limite l.253 dans `reinvite`.) Test `A#2/...` | `supabase/functions/admin-accounts/index.ts` (action `list`) → **L15** |
 | 23 | Suppression de compte toujours « ok » | **VIVANT** | `admin-accounts/index.ts:341-344` : `await admin.from("profiles").delete()…` puis `await admin.auth.admin.deleteUser(userId); return json({ ok: true });` — aucun `error` teste. Test `A#2/...` | idem (action `delete`) → **L15** |
 | 24 | `setRole` promeut un Mitarbeiter en Disposition | **VIVANT** | `admin-accounts/index.ts:283` : `.update({ role: "disposition", drole, droles: [drole] })` — le role ACTUEL n'est jamais lu ; la seule garde ajoutee est `userId === u.user.id`. Un `userId` de compte `mitarbeiter` devient donc Disposition, `master` compris. Test `A#2/...` | idem (action `setRole`) → **L15** |
@@ -138,9 +148,9 @@ reparation (1 et A.2/`netMinutes`), pour qu'elle ne soit pas refaite.
 | 38 | Le service worker met en cache les reponses d'erreur | **CORRIGE** | `public/sw.js:290-294` : `const abgelehnt = !res.ok || res.status === 206;` et `if (!abgelehnt) { … c.put(req, copy) … }`. Dans `0b556f1` le `put` etait inconditionnel | — |
 | 39 | Un admin peut se desactiver ou se supprimer lui-meme | **VIVANT** | `admin-accounts/index.ts` : `setRole` (l.281) et `setDroles` (l.300) ont la garde `userId === u.user.id` ; `setActive` (l.332-336) et `delete` (l.339-345) **ne l'ont pas**. Test `A#2/...` compare les trois tranches | idem (`setActive`, `delete`) → **L15** |
 | 40 | Demande avec `bis < von` acceptee | **VIVANT** | `legacy/App.jsx:21907` : la seule validation est `abwesenheitDatumFehler({typ,von,bis})` (`modules/abwesenheit/logic.js:651`), qui ne verifie que le FORMAT (`istTagesDatum`) champ par champ — jamais l'ordre. Aucun `min={von}` sur le champ Bis (l.21985) ; `grep` d'un garde `bis<von` sur `modules/abwesenheit`, `modules/antraege` et `legacy/App.jsx` : rien | `legacy/App.jsx:21895` (`AntragModal.ok`) → **L01** |
-| 41 | Champs Verbrauch / Preis impossibles a vider | **VIVANT** | Quatre sites, inchanges : `legacy/App.jsx:12377` et `:18895` (`verbrauch:+e.target.value||8`), `:12381` et `:18899` (`preis:+e.target.value||2`). Test `A#17/...` compte deux occurrences de chaque | `legacy/App.jsx` (`FuelSec`, `Stammdaten`) → **L01** |
+| 41 | Champs Verbrauch / Preis impossibles a vider | **VIVANT** | Quatre sites, inchanges : `legacy/App.jsx:12377` et `:18895` (`verbrauch:+e.target.value||8`), `:12381` et `:18899` (`preis:+e.target.value||2`). Test `A#41` compte deux occurrences de chaque | `legacy/App.jsx` (`FuelSec`, `Stammdaten`) → **L01** |
 | 42 | Libelle de periode « Dez–Jan 2026 » | **VIVANT** | `lib/dates.js` (`quartalLabel`) : la branche « deux mois » rend `` `${ml(f[0],f[1])}–${ml(l[0],l[1])} ${l[1]}` `` — **seule l'annee de FIN** est posee. Test `A#42` : une periode 21.12.2026 → 10.01.2027 rend un libelle qui contient `2027` et **pas** `2026` | `lib/dates.js` (`quartalLabel`) → **L04** |
-| 43 | Retour de `addWeek` peu fiable | **VIVANT** | `legacy/App.jsx:2619-2627` : `let created=false;` … `setData(d=>{ … created=true; … });` … `return created?"ok":"existiert";` — l'affectation est toujours **dans l'updater React**, qui ne tourne pas au moment du `return`. L'appelant (l.7757) affiche alors « Woche existiert schon » a tort. Test `A#43/...` (texte cite) | `legacy/App.jsx:2614` (`addWeek`) → **L01** |
+| 43 | Retour de `addWeek` peu fiable | **VIVANT** | `legacy/App.jsx:2619-2627` : `let created=false;` … `setData(d=>{ … created=true; … });` … `return created?"ok":"existiert";` — l'affectation est toujours **dans l'updater React**, qui ne tourne pas au moment du `return`. L'appelant (l.7757) affiche alors « Woche existiert schon » a tort. Test `A#43` (texte cite) | `legacy/App.jsx:2614` (`addWeek`) → **L01** |
 | 44 | Dates decalees d'un jour a l'ouest de l'UTC | **VIVANT** | `lib/dates.js:59` : `revDate` fait toujours `new Date(x)` — minuit UTC pour un `AAAA-MM-JJ`, alors que `zuDatum` (prive, meme fichier) sait parser en local. Memes sites : `buildAbsences` (`lib/woche.js:1142`, `new Date(a.von)`), anniversaires (`legacy/App.jsx:6350-6353`, `new Date(m.geburtstag)`), `addWeek` (`:2614`, `new Date(mondayStr)`), `excelDate` (`lib/dates.js`, epoch UTC). Test `A#44` : `revDate("2026-03-30").getTime() === Date.UTC(2026,2,30)`, donc la veille a l'ouest de l'UTC | `lib/dates.js:59` (`revDate`), `lib/woche.js:1140` → **L04** ; `legacy/App.jsx:2614`/`:6350` → **L01** |
 | 55 | Fenetre Krankmeldung bloquee sur « Wird gesendet … » | **CORRIGE** | `legacy/App.jsx:21945` : `await onSubmit(...)` puis, sur la ligne suivante, `sendetRef.current=false; setBusy(false);` — avec le commentaire « un verrou qui ne se rouvre jamais est une seconde panne ». *Residu, hors du defaut nomme : il n'y a pas de `try/finally`, donc un `onSubmit` qui REJETTE laisse encore `busy` a vrai* | — |
 | 56 | Corrections de km manuelles attachees a la mauvaise ligne | **VIVANT** | `legacy/App.jsx:12349` et `:12360` et `:12385` : la cle est toujours `i+"_"+e.name` — **index positionnel** + nom. Apres l'ajout ou la suppression d'un service, la correction passe sur un autre service du meme employe ou disparait. Le correctif demande (`tag_block_nom`) n'est pas fait | `legacy/App.jsx:12320` (`FuelSec`) → **L01** |
@@ -152,7 +162,7 @@ reparation (1 et A.2/`netMinutes`), pour qu'elle ne soit pas refaite.
 | 25 | Toast « Nr. auf n Kasten ubertragen » au compte faux | **CORRIGE** | `legacy/App.jsx:17067-17074` : `const ziele=kaestenFuerZeitraum(...)` est calcule **avant** `updateWeek`, et la fonction rend `ziele.length`. Le commentaire l.17062-17064 : « les cibles sont choisies AVANT la mutation … compter depuis l'interieur d'un updater React, c'est lire un etat qui n'est pas encore le sien » | — |
 | 26 | ~290 cles absentes en tr/pl/ro | **CORRIGE** | `src/i18n.auto.js` porte **13 105 cles pour chacune des cinq langues** (fr, en, tr, pl, ro — compte identique, verifie par import). Non traduites (valeur = cle) : fr 115, en 168, tr 71, pl 100, ro 129. Il n'y a plus de langue amputee | — |
 | 27 | « Tausch » non traduit en fr/en | **DISPARU** | Le libelle accuse n'existe plus a l'ecran : `grep -rn '"Tausch"' src/` ne rend que des commentaires, une chaine d'erreur de garde (l.5131) et un `detail` STOCKE (`` `Tausch: ${von}` ``, l.21939) — aucun libelle. Les libelles Tausch rendus sont `"Schicht-Tausch"` (→ « Échange de service » / « Shift swap ») et `"Tausch-Wunsch (mit wem / warum)"` (→ traduit fr/en), les deux presents au dictionnaire | — |
-| 45 | Bouton Reset reactive pendant la reinitialisation | **VIVANT** | `legacy/App.jsx:19306` : `disabled={busyK===m.email} onClick={()=>resetPw(a)}` — le bouton compare l'e-mail du **Mitarbeiter** (`m`, Stammdaten) alors que `resetPw` pose `setBusyK(acc.email)` = celui du **compte** (`a`). Le bouton Loschen voisin (l.19307) utilise bien `a.email`. Test `A#45/...` cite les deux lignes cote a cote | `legacy/App.jsx:19306` (`Stammdaten`, colonne Konto) → **L01** |
+| 45 | Bouton Reset reactive pendant la reinitialisation | **VIVANT** | `legacy/App.jsx:19306` : `disabled={busyK===m.email} onClick={()=>resetPw(a)}` — le bouton compare l'e-mail du **Mitarbeiter** (`m`, Stammdaten) alors que `resetPw` pose `setBusyK(acc.email)` = celui du **compte** (`a`). Le bouton Loschen voisin (l.19307) utilise bien `a.email`. Test `A#45` cite les deux lignes cote a cote | `legacy/App.jsx:19306` (`Stammdaten`, colonne Konto) → **L01** |
 | 46 | `tt` avec deux groupes de parentheses | **VIVANT** | `src/i18n.js:2838` : la regex est celle de `0b556f1` **au caractere pres** — `/^(.*?)(\s*[(（].+[)）])$/`, paresseuse. Seule la liste des separateurs a gagne `": "`. Test `A#46` : pour « Datei (optional) (2) », `m[1]` vaut `"Datei"` (et non `"Datei (optional)"`, qui EST au dictionnaire), d'ou un « fichier (optional) (2) » a moitie traduit. Le decoupage sur la DERNIERE parenthese n'existe pas | `src/i18n.js:2833` (`tt`) → **L02** |
 
 ---
@@ -326,7 +336,7 @@ sur leur ligne et redite ici :
   donc non compte comme VIVANT — signale pour que L01 le voie en passant.
 
 Aucun verdict de ce rapport ne s'appuie sur un banc rouge preexistant ni sur
-le lint : les 15 tests de `src/__tests__/bugs947/l16/` sont verts sur la base,
+le lint : les 38 tests de `src/__tests__/bugs947/l16/` sont verts sur la base,
 sous `TZ=Europe/Berlin` **et** sous `TZ=UTC`.
 
 ---
@@ -336,16 +346,16 @@ sous `TZ=Europe/Berlin` **et** sous `TZ=UTC`.
 ## E.1 Bancs rouges d'avant : aucun n'a servi ici
 
 Je n'ai joue **aucun banc existant** pour trancher : les 122 verdicts viennent
-du texte du code, cite ligne par ligne, et des 15 tests neufs de ce lot. Je
+du texte du code, cite ligne par ligne, et des 38 tests neufs de ce lot. Je
 n'ai donc **croise aucun rouge d'avant**, et je n'en nomme aucun — la liste
 complete vient de la suite de reference de la coordination. Les deux listes se
 croisent, elles ne se confondent pas : un rouge d'avant n'est pas une preuve
 qu'un defaut de la partie A a survecu, et aucune de mes preuves n'en depend.
 
-## E.2 Les 15 tests de ce lot rougiront — c'est leur role
+## E.2 Les 38 tests de ce lot rougiront — c'est leur role
 
 `src/__tests__/bugs947/l16/l16-vivants.test.js` **epingle l'etat actuel** :
-treize de ses tests passent **parce que** le defaut est encore la. Quand un lot
+trente-six de ses tests passent **parce que** le defaut est encore la. Quand un lot
 repare, le test correspondant **devient rouge**. Ce n'est pas une regression,
 c'est la preuve que la reparation a eu lieu. Le lot qui repare **retire ou
 retourne le test de ce fichier** en meme temps que sa correction — il est a
@@ -361,15 +371,46 @@ Correspondance test → lot, pour que personne ne cherche :
 | `A#50` | 50 | L03 |
 | `A#42` | 42 | L04 |
 | `A#44` | 44 | L04 (puis L01) |
-| `A#5-①` / `A#5-②` | 5, X5 | L01 / L04 |
+| `A#5-①` | 5 | L01 |
+| `A#5-②` | 5 / X5 | L04 |
 | `A#29` | 29 | L03 |
-| `A.2/ruheVerstoesse` | A.2 LL635-643 | L04 |
-| `A.2/nextShifts` | A.2 LL657-659 | L04 |
-| `A.2/normSd` | A.2 L192-193 | L03 |
+| `A.2/LL635-643` | A.2 LL635-643 | L04 |
+| `A.2/LL657-659` | A.2 LL657-659 | L04 |
+| `A.2/L192-193` | A.2 L192-193 | — (decision, pas correction) |
 | `A#46` | 46 | L02 |
-| `A#2/#22/#23/#24/#39` | 2, 22, 23, 24, 39, A.2/invite | L15 |
-| `A#17/#21/#33/#41/#43/#45/#53/#54` | 17, 21, 33, 41, 43, 45, 53, 54 | L01 (huit defauts, un seul test : il rougira au premier) |
-| `A#1`, `A.2/netMinutes` | 1, A.2 LL238-240 | — (gardes : doivent rester verts) |
+| `A#51` | 51 | L04 |
+| `A.2/L536-540-①` | A.2 L536-540 (montant allemand) | L04 |
+| `A.2/L536-540-②` | A.2 L536-540 (numero reutilise) | L04 |
+| `A.2/L249` | A.2 L249 (`normTel`) | L04 |
+| `A#37` | 37 | L02 |
+| `A#2` | 2 | L15 |
+| `A#22` | 22 | L15 |
+| `A#23` | 23 | L15 |
+| `A#24` | 24 | L15 |
+| `A#39` | 39 | L15 |
+| `A.2/invite` | A.2 invite | L15 |
+| `A#17` | 17 | L01 |
+| `A#21` | 21 | L01 |
+| `A#30` | 30 | L01 |
+| `A#33` | 33 | L01 |
+| `A#34` | 34 | L01 |
+| `A#35` | 35 | L01 |
+| `A#41` | 41 | L01 |
+| `A#43` | 43 | L01 |
+| `A#45` | 45 | L01 |
+| `A#47` | 47 | L01 |
+| `A#53` | 53 | L01 |
+| `A#54` | 54 | L01 |
+| `A#56` | 56 | L01 |
+| `X9` | X9 | L02 |
+| `A#1`, `A.2/LL238-240` | 1, A.2 LL238-240 | — (gardes : doivent rester verts) |
+
+Trente VIVANT de la partie D n'ont **pas** de test ici, et c'est dit sans
+detour : ce sont ceux dont la preuve est une matrice d'acces (X7/T2, T5, X8),
+une regle SQL (`app_state_lesbar`), un ecran entier (X11, X17, X18) ou une
+absence de code (T3, X6). Un test de texte sur une ligne qui doit DISPARAITRE
+accuserait le lot qui la retire sans rien prouver de plus que le rapport. Pour
+ceux-la, la citation du rapport est la preuve, et elle suffit a la correction.
 
 ## E.3 Surface de banc par VIVANT — et une ancre a surveiller
 
@@ -390,9 +431,12 @@ le lot mesure son risque avant de pousser :
 
 Deux consequences pratiques :
 
-- **Le defaut 47 n'a aucun banc.** Le lot L01 qui retire `loehne`, `pin`, `tel`
-  et `notfall*` du seed devra en ecrire un : sans lui, rien n'empechera une
-  cle sensible de revenir dans `window.__SEED__` au prochain champ ajoute.
+- **Le defaut 47 n'a aucun banc de comportement.** Mon test `A#47` est une
+  ancre de TEXTE : il constate qu'aucun filtre n'ecarte `loehne`, `pin`,
+  `tel` ni `notfall*` de `exportSeedApp`, et il rougira des que L01 en posera
+  un — il ne mesure pas le fichier produit. Le lot L01 devra donc ecrire le
+  banc qui manque : sans lui, rien n'empechera une cle sensible de revenir
+  dans `window.__SEED__` au prochain champ ajoute a `stammdaten`.
 - **`admin-accounts` porte 14 bancs.** Les cinq gardes de L15 sont courtes,
   mais elles touchent le fichier le plus bancé de ma liste : a jouer avant de
   pousser, pas apres.
