@@ -21,7 +21,7 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 | Routes par L16 (section de routage, lignes L01) | 38 — **31 faits, 7 NON FAIT avec leurs coordonnees** |
 | Routes par L10 (S125-7, S125-5) | 2 |
 | Demande de L06 (S178-2, cote appelant) | 1 |
-| Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) |
+| Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) — **corrige par derivation, `3cc9efb8b` ; vert 23/23, rouge 1/23 sur la base** |
 | Rouge prealable **trouve par moi**, hors perimetre | 1 (`agenten-bauD-glocke-brett-chat-fragen`, prouve rouge sur la base) |
 
 **Resultat.** 109 defauts nommes **CORRIGES**, annexe R1-25 **CORRIGEE**, les deux
@@ -407,11 +407,46 @@ trois** : le premier site est le callback d'un `useEffect` **synchrone**. Un eff
 React ne doit pas etre async — il rendrait une promesse la ou React attend une
 fonction de nettoyage. On ne peut donc pas y attendre quoi que ce soit sans
 restructurer le bloc, c'est-a-dire sans **inserer** des lignes. Les six nomment
-desormais leur echec ; le `await` du second site (`useDemo`, async) change le
-**sequencement** et attend une tranche. Cinq autres deviennent `async` quand les
-moities de L05 et L11 arrivent : ici elles sont synchrones, donc un `.catch`
-planterait (`undefined.catch`) — elles restent nues et le banc garde ce fait, pour
-que personne ne « complete » la liste trop tot.
+desormais leur echec. Cinq autres deviennent `async` quand les moities de L05 et
+L11 arrivent : ici elles sont synchrones, donc un `.catch` planterait
+(`undefined.catch`) — elles restent nues et le banc garde ce fait, pour que
+personne ne « complete » la liste trop tot.
+
+### Le `await` du second site est POSE, et ce qu'il reparait n'etait pas ce que je croyais
+
+Tranche par la fenetre, relaye par la coordination le 16.10 : « le `await` des six
+semis de `useDemo` : OUI, qu'il le pose avec son banc avant midi. » Pose aux
+**six** lignes du site `useDemo` (`App.jsx:3018`, `:3020`, `:3029`, `:3030`,
+`:3031`, `:3032`), par simple prefixe — **lignes constantes, aucun commentaire
+ajoute**.
+
+**En l'ecrivant j'ai vu ce que le `await` repare vraiment, et ce n'est pas seulement
+du confort de sequencement.** Les six resolvaient **apres** le
+`toast("Demo geladen — alle Rollen & Szenarien aktiv…")` : la maison annoncait «
+tous les roles & scenarios actifs » pendant que le chat, les fichiers,
+l'Unterkunft, la Fahrgemeinschaft, le Buero et la Klaerung LN etaient **encore en
+vol**. Et surtout ils resolvaient apres `await import("../lib/demoWeltRest.js")
+… seedeDemoRest(d)`, alors que le commentaire d'a cote dit lui-meme que le semis
+d'octobre vient **apres celui du reste parce qu'il « lit ce qu il a pose »**. Six
+semis non attendus enfreignaient ce meme contrat en silence. L'ordre est maintenant
+celui du texte.
+
+Le `.catch` est conserve sur chaque ligne, donc `await x.catch(…)` **ne jette
+jamais** : un semis qui echoue previent et la suite continue. C'est ce que le
+fichier promettait deja, et c'est joue dans le banc.
+
+**Le premier site reste non attendu, et c'est garde comme un fait** : le rappel de
+son `useEffect` est synchrone, et le rendre `async` lui ferait rendre une promesse
+la ou React attend une fonction de nettoyage — impossible sans inserer.
+
+**Et j'ai trouve une GARDE MORTE dans mon propre banc en y ajoutant ces cas.** Le cas
+« et aucun des six n'est laisse nu » construisait sa regex avec `"\\\\("`, soit un
+antislash **litteral** suivi d'une ouverture de groupe : elle ne pouvait matcher
+aucun appel JavaScript. Mesure avant correction : la forme cassee rend **0 sur la
+base aussi**, donc le cas passait avant la reparation comme apres — **il ne gardait
+rien**. La forme juste rend **2 sur la base** (les deux sites, nus) et **0** ici.
+C'est la quatrieme fois que je me trompe contre moi-meme sur ce lot, et la
+quatrieme fois que je l'ecris.
 
 ### LE BANC DE L16 ET MON LOT — mesure, PUIS CORRECTION DE MA MESURE (16.10)
 
@@ -461,7 +496,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 
 | Fichier | Ce qu'il faut y faire | Pourquoi |
 |---|---|---|
-| `src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js` | fenetre `{0,120}` → `{0,400}` ; `{0,80}` → `{0,400}` | rouge prealable ; les deux assertions du cas sont contradictoires (section 2) |
+| ~~`src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js`~~ | **PLUS RIEN A ROUTER — FAIT, et mieux que propose** | **16.10 : cette ligne etait PERIMEE et elle a fait relayer une tache deja faite.** J'avais ecrit ici un elargissement de fenetre (`{0,120}`→`{0,400}`) ; `3cc9efb8b` (06:06) a fait autre chose et de mieux : les DEUX distances du cas sont **derivees** — le dernier argument de `mutMat` est lu en comptant les parentheses, et les positions sont comparees au lieu d'etre bornees. Mesure : **rouge 1/23 sur `origin/bugs947/base`** (arbre de travail sur la base intacte), **vert 23/23 sur ma branche**. Mon propre banc `src/__tests__/bugs947/l01/rouge-prealable-delMat.test.js` (`2bd66e9eb`) garde le fait |
 | `src/__tests__/agenten-bauD-…:136` | epingle la ligne defectueuse de F02 | le banc garde le defaut, pas la regle |
 | `src/__tests__/d2-sakra-…:168` | epingle l'ancien `setMsgs` | **ce banc DECRIVAIT le defaut et nommait le remede** : il doit etre retourne |
 | `src/__tests__/n419-…:26` | epingle l'ancien memo `heute` | ancre de texte sur une ligne corrigee |

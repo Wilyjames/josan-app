@@ -176,10 +176,22 @@ describe("③ ROUTAGE DE L09 ET L11 — les semis de demo qui partaient sans fil
   // pas y attendre quoi que ce soit sans restructurer le bloc, c'est-a-dire
   // sans INSERER des lignes, ce que le §4 interdit a ce lot.
   //
-  // Ce qui est fait ici ne change AUCUN comportement : un semis qui echoue
-  // nommait son echec a personne (rejet non rattrape, invisible), il le
-  // nomme maintenant. Le `await` du second site (`useDemo`, qui est async)
-  // reste une question de sequencement : il attend une tranche.
+  // Le `.catch` ne change AUCUN comportement : un semis qui echoue nommait
+  // son echec a personne (rejet non rattrape, invisible), il le nomme
+  // maintenant.
+  //
+  // 16.10.2026 — LE `await` DU SECOND SITE EST POSE (tranche par la fenetre,
+  // relayee par la coordination). Il change le SEQUENCEMENT, et c'est pour
+  // cela qu'il attendait : les six semis du site `useDemo` resolvaient APRES
+  // le `toast("Demo geladen — alle Rollen & Szenarien aktiv…")`. La maison
+  // annoncait « toutes les roles & scenarios actifs » pendant que le chat,
+  // les fichiers, l'Unterkunft, la Fahrgemeinschaft, le Buero et la
+  // Klaerung LN etaient encore en vol — et surtout AVANT
+  // `seedeDemoRest(d)`, dont le commentaire d'a cote dit lui-meme que le
+  // semis d'octobre « lit ce qu il a pose ». Six semis non attendus
+  // enfreignaient ce meme contrat en silence.
+  // Le premier site (`useEffect`) ne peut PAS etre attendu, et le banc le
+  // garde ci-dessous : ce n'est pas un oubli.
   const SEMIS = ["Chat", "Dateien", "Unterkunft", "Fahrgemeinschaft", "Buero", "LN-Klaerung"];
   const FN = ["seedeDemoChat", "seedeDemoDateien", "seedeDemoUnterkunft",
     "seedeDemoFahrgemeinschaft", "seedeDemoBuero", "seedeDemoLnKlaerung"];
@@ -207,8 +219,15 @@ describe("③ ROUTAGE DE L09 ET L11 — les semis de demo qui partaient sans fil
   });
 
   it("et aucun des six n'est laisse nu", () => {
+    // 16.10.2026 — CE CAS ETAIT UNE GARDE MORTE, ET ELLE EST DE MOI. La regex
+    // etait construite avec `"\\\\("`, soit quatre caracteres `\\\\(` : en regex,
+    // un antislash LITTERAL suivi d'une ouverture de groupe. Elle ne pouvait
+    // donc matcher aucun appel JavaScript. Mesure faite sur la base avant de
+    // la corriger : la forme cassee rend 0 sur la base AUSSI, donc le cas
+    // passait avant la reparation comme apres — il ne gardait rien. La forme
+    // juste rend 2 sur la base (les deux sites, nus) et 0 ici.
     for (const f of FN) {
-      const nus = (APP.match(new RegExp(f + "\\\\([^)]*\\\\);", "g")) || []).length;
+      const nus = (APP.match(new RegExp(f + "\\([^)]*\\);", "g")) || []).length;
       expect(nus, `${f} a encore un appel sans filet`).toBe(0);
     }
   });
@@ -226,5 +245,111 @@ describe("③ ROUTAGE DE L09 ET L11 — les semis de demo qui partaient sans fil
         .not.toContain(f + "(d).catch(");
       expect(APP).not.toContain(f + "().catch(");
     }
+  });
+
+  // ----------------------------------------------------------------
+  //  16.10.2026 — LE `await`, TRANCHE PAR LA FENETRE.
+  //
+  //  Mesure PAR SITE, jamais sur le fichier entier : les deux sites portent
+  //  les six MEMES appels, au caractere pres. Une mesure globale ne saurait
+  //  pas lequel des deux elle regarde, et passerait au vert avec un seul des
+  //  deux corrige. Chaque tranche est bornee par la DECLARATION SUIVANTE,
+  //  pas par un nombre de caracteres.
+  // ----------------------------------------------------------------
+  const tranche = (debut, fin) => {
+    const i = APP.indexOf(debut), j = APP.indexOf(fin);
+    expect(i, `ancre de debut absente : ${debut}`).toBeGreaterThan(-1);
+    expect(j, `ancre de fin absente : ${fin}`).toBeGreaterThan(i);
+    return APP.slice(i, j);
+  };
+  const USE_DEMO = () => tranche("const useDemo=async()=>{",
+    "if(kundenSperre)return<div className=\"app-bg\">");
+  const EFFET = () => tranche("if(!(demoOn||(account&&account.__devDemo))||data)return;",
+    "const[demoGlobal,setDemoGlobalS]=useState(false);");
+
+  it("les deux tranches existent, et elles portent bien les six chacune", () => {
+    for (const t of [USE_DEMO(), EFFET()]) {
+      for (const f of FN) expect(t).toContain(f + "(");
+    }
+    // et elles ne se chevauchent pas :
+    expect(APP.indexOf("if(!(demoOn||(account&&account.__devDemo))||data)return;"))
+      .toBeLessThan(APP.indexOf("const useDemo=async()=>{"));
+  });
+
+  it("dans `useDemo`, les six sont ATTENDUS", () => {
+    const t = USE_DEMO();
+    for (let i = 0; i < FN.length; i++) {
+      expect(t, `${FN[i]} n'est pas attendu dans useDemo`)
+        .toContain('await ' + FN[i] + '(');
+    }
+    // et le compte est exact : six `await seedeDemo…` dans cette tranche-la.
+    expect((t.match(/await seedeDemo/g) || []).length).toBe(6);
+  });
+
+  it("dans le `useEffect`, AUCUN ne l'est — et ce n'est pas un oubli", () => {
+    // Le rappel d'un `useEffect` ne peut pas etre `async` : sa valeur de
+    // retour est la fonction de NETTOYAGE que React appelle, et une promesse
+    // n'en est pas une. Y attendre quoi que ce soit demanderait de
+    // restructurer le bloc, c'est-a-dire d'INSERER des lignes — ce que le §4
+    // interdit a ce lot. Le fait est donc garde comme un fait, pas efface.
+    const t = EFFET();
+    expect(t).not.toContain("await seedeDemo");
+    // la forme du rappel est bien synchrone, et c'est ce qui le rend impossible :
+    expect(APP).toContain("useEffect(()=>{\n    if(!(demoOn||(account&&account.__devDemo))||data)return;");
+    expect(APP).not.toContain("useEffect(async()=>{\n    if(!(demoOn");
+  });
+
+  it("et l'annonce « Demo geladen » vient APRES les six, pas avant", () => {
+    const t = USE_DEMO();
+    const annonce = t.indexOf('toast("Demo geladen — alle Rollen & Szenarien aktiv');
+    const reste = t.indexOf('await import("../lib/demoWeltRest.js")');
+    expect(annonce).toBeGreaterThan(-1);
+    expect(reste).toBeGreaterThan(-1);
+    for (const f of FN) {
+      const i = t.indexOf("await " + f + "(");
+      expect(i, `${f} n'est pas avant le semis du reste`).toBeLessThan(reste);
+      expect(i, `${f} n'est pas avant l'annonce`).toBeLessThan(annonce);
+    }
+  });
+
+  it("LE FAIT GARDE, joue : sans `await`, l'annonce precede la fin des semis", () => {
+    // Les positions ci-dessus ne prouvent que l'ordre du TEXTE. Ce qui etait
+    // faux, c'est l'ordre de RESOLUTION. On le joue sur les deux formes, avec
+    // le meme `.catch` que porte le fichier, pour que la difference mesuree
+    // soit le `await` et rien d'autre.
+    const semis = (journal, nom) => () =>
+      new Promise((r) => setTimeout(() => { journal.push(nom); r(); }, 1))
+        .catch((e) => journal.push("warn:" + nom + e));
+
+    const sansAwait = async () => {
+      const j = [];
+      semis(j, "Chat")(); semis(j, "Dateien")(); semis(j, "Buero")();
+      j.push("ANNONCE");
+      await new Promise((r) => setTimeout(r, 20));
+      return j;
+    };
+    const avecAwait = async () => {
+      const j = [];
+      await semis(j, "Chat")(); await semis(j, "Dateien")(); await semis(j, "Buero")();
+      j.push("ANNONCE");
+      await new Promise((r) => setTimeout(r, 20));
+      return j;
+    };
+
+    return Promise.all([sansAwait(), avecAwait()]).then(([avant, apres]) => {
+      // AVANT : l'annonce sort la premiere, les semis la suivent.
+      expect(avant[0]).toBe("ANNONCE");
+      expect(avant.indexOf("ANNONCE")).toBeLessThan(avant.indexOf("Chat"));
+      // APRES : les trois sont poses, puis l'annonce, et dans l'ordre du texte.
+      expect(apres).toEqual(["Chat", "Dateien", "Buero", "ANNONCE"]);
+      // un semis qui echoue n'interrompt toujours pas la suite, parce que le
+      // `.catch` resout : c'est ce que le fichier promet, et il le tient.
+      return Promise.resolve().then(async () => {
+        const j = [];
+        await Promise.reject(new Error("x")).catch((e) => j.push("warn:" + e.message));
+        j.push("suite");
+        expect(j).toEqual(["warn:x", "suite"]);
+      });
+    });
   });
 });
