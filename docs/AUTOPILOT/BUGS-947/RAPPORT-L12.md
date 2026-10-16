@@ -627,6 +627,24 @@ les connaitre.
    catalogue ne porte bitte ET Danke : ma clef est la premiere du genre, d'ou
    le detail sur la provenance de chaque moitie.
 
+**UN FAIT MESURE APRES COUP, QUI SERT A QUI POSERA LES QUINZE DE L02.** Les
+quatre clefs de sigle vivent **deja** dans `src/i18n.auto.js` a 5/5 (tete
+`0b584f34e`), et elles ne s'accordent pas entre elles :
+
+| clef | fr, dans le fichier genere |
+| --- | --- |
+| `LN fehlt` | « JP manquant » — sigle **invente** |
+| `LN vorhanden` | « JP présent » — sigle **invente** |
+| `LN-Quote` | « Taux de JP » — sigle **invente** |
+| `LN abgelehnt` | « **LN** refusé » — sigle **allemand garde** |
+
+**La quatrieme applique deja la regle que L09 a tranchee**, et elle est dans le
+meme fichier que les trois qui l'enfreignent. Donc la tranchee « `LN` reste »
+n'a pas a etre introduite : **elle a deja un precedent interne**, et `LN
+abgelehnt` n'aura rien a changer lors de la pose. C'est aussi la mesure qui dit
+que l'intrus est bien `JP`/`DW` et non mon `(LN)` : trois clefs inventent, une
+garde, zero entree explicite n'existe pour `JP` ou `DW` comme sigles.
+
 **DEUX RESERVES QUI APPARTIENNENT A L09**, et qui ne retardent rien : la
 question du sigle ci-dessus, et le tutoiement de `LN fehlt` si la maison veut un
 jour unifier le registre des cloches. Aucune des deux n'a ete aggravee
@@ -740,6 +758,28 @@ une reparation.
 
 **ROUGE SUR LE CODE DE L'AVANT**, avec les cinq lignes nommees : `981, 1008,
 1727, 1981, 2143`. Vert apres. Lint 0 sur les quatre dossiers.
+
+**ET LA MAISON AVAIT DEJA ECRIT CETTE DOCTRINE — je ne l'ai trouvee qu'APRES
+avoir argumente, et c'est l'ordre inverse du bon.**
+`src/modules/unterkunft/__tests__/agenten-konf2-S98-die-warnung-erreicht-den-mann-der-drueckt.test.js`,
+clause ⑤ « LE ROUGE repariert[1]+[2] : **un avertissement vit plus longtemps
+qu'un succes** » :
+
+```js
+expect(ok,   "le succes garde ses 2,6 s — il ne demande rien a personne").toBe(2600);
+expect(warn, "cinq nuits de conflit ne se lisent pas en 2,6 s").toBeGreaterThan(ok * 2);
+expect(err,  "un refus se lit ET se note").toBeGreaterThanOrEqual(warn);
+expect(APP,  "le minuteur lit la table, il ne code plus 2600 en dur")
+  .toContain("TOAST_MS[type]||TOAST_MS.ok");
+```
+
+**Un banc nomme de la maison mesure les trois durees et dit que la duree n'est
+plus la meme pour tous.** La maison avait donc deja decide que **c'est la duree
+qui porte le message**, et non une couleur qui n'existe pas. Mon argument n'est
+pas seulement plus solide que celui de l'enonce : **c'est celui que la maison a
+ecrit**, et aucune des trois sessions de la chaine (moi comprise) ne l'avait
+cherche. **La lecon est sur l'ordre des gestes, pas sur le resultat : la regle
+avait un temoin nomme, et il suffisait de le chercher avant d'argumenter.**
 
 ### 5.3 Une moitie de S164-7
 
