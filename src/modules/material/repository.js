@@ -2208,20 +2208,22 @@ const kv = {
     // autre. LA CORRECTION EST ECRITE ET PRETE : il manque sa phrase, et la
     // phrase manque ses cinq traductions dans `src/i18n*.js`, hors perimetre.
     //
-    // ET ELLE NE PEUT PAS PASSER PAR LA DETTE : le banc des six langues
-    // (`agenten-axe-r11-a8`) plafonne `DETTE_SANS_UEBERSETZUNG` a DEUX
-    // entrees, en dur (`toHaveLength(2)`). Y ajouter la phrase demanderait de
-    // monter ce plafond, ce qui est interdit — et ce plafond a raison : c'est
-    // lui qui empeche la dette de dormir. L'ordre est donc impose, et c'est
-    // le bon : les cinq traductions d'abord (elles sont au rapport, section
-    // 4 · D, pretes a poser), la ligne ensuite. Elle tient en une condition :
-    // un `altRueck` sans `transferId` et portant `mengeKorrigiertTs` jette la
-    // phrase allemande du rapport. La phrase n'est pas RECOPIEE ici, et c'est
-    // voulu : ce meme banc lit la SOURCE au motif `new Error("…")`, sans
-    // distinguer le code du commentaire — une phrase citee en exemple serait
-    // comptee comme une phrase emise, et le banc rougirait a juste titre.
+    // ET LE DERNIER CAS : une contre-ecriture dont la MENGE a deja ete
+    // corrigee par quelqu'un d'autre. Le stock est tenu par le plafond
+    // ci-dessous, mais la TRACE manquait — la porte reecrivait par-dessus la
+    // correction d'un tiers sans un mot, et un refus muet est la moitie du
+    // defaut qu'on corrige.
+    //
+    // LA PHRASE A ETE PAYEE AVANT QUE LA LIGNE N'ENTRE, et dans cet ordre-la
+    // parce que le banc des six langues l'impose : sa liste de dette est
+    // plafonnee a DEUX entrees en dur, et un plafond de banc ne se monte pas.
+    // Les cinq traductions vivent donc dans `src/i18n.auto.js` (posees par la
+    // coordination, commit 329694862), et la phrase n'a rien a faire dans la
+    // liste de dette puisqu'elle est traduite.
     if (altRueck && !altRueck.transferId && (altRueck.storniert || altRueck.fehlgeschlagen))
       throw new Error("Diese Buchung ist storniert oder fehlgeschlagen — erst aufheben, dann korrigieren");
+    if (altRueck && !altRueck.transferId && altRueck.mengeKorrigiertTs)
+      throw new Error("Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern");
     const gestrichen = new Set([altRueck && altRueck.id, altStrittig && altStrittig.id].filter(Boolean));
     const ohneAlt = gestrichen.size ? S.bewegungen.filter((b) => !gestrichen.has(b.id)) : S.bewegungen;
     // Le reliquat d'un TRANSFERT n'a jamais touche le comptoir : il ne pese
