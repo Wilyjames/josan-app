@@ -87,8 +87,46 @@ mesuree change, et le comportement garde est assure ailleurs (cite dans le banc)
 
 | Banc | Ce qu il exigeait | Ce qu il exige maintenant |
 |---|---|---|
+| `phasec/__tests__/f1-die-unterschrift-hat-ihre-draehte.test.js` (⑥) | Rien de faux dans ses ASSERTIONS : c est son DECOR qui etait mince. Le titre du Kasten ne vivait qu au jour 0, alors que le banc planifie une Schicht les jours 0 ET 1 et prepare sa Kontrolle sur le jour 1 : le nom de la Baustelle ne tombait juste que par le repli « n importe quel jour du Kasten » de `kontrolleVorbereiten`. Vert sur ma branche seule, ROUGE a la fusion avec L03. | Le decor porte le nom sur chacun des jours planifies, comme un Baustellenkasten reel. Aucune assertion retiree ; une AJOUTEE, qui nomme le champ lu, sa valeur et sa provenance (`kon.felder.baustelle`) — la liste vide disait « rien ne manque » sans dire ce qui avait ete trouve. |
 | `einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm.test.js` | Que la PRESENCE nomme l auteur d une valeur en conflit (« l auteur est NOMME quand la presence le donne ») — c est exactement le defaut S125-3 : une presence dit « cette session tient ce Kasten maintenant », jamais « cette session a ecrit CETTE valeur ». | Que le CONFLIT porte son auteur, et un cas neuf : une presence sur le meme Kasten ne devient PAS une signature. |
 | `einsatzsteuerung/__tests__/u7-4-barem-nie-still.test.js` F1 | Que le texte du cockpit contienne `2026-08-10` — la forme ISO, contre la promesse du commentaire de `baremAnzeige` (« seit 10.08.2026 »). | Que le texte contienne `10.08.2026`. Le fait mesure (« le cockpit dit DEPUIS QUAND ») est garde, et la forme ISO reste exigee la ou elle est une donnee (`a.seit`, deja dans le meme cas). |
+
+## Le rouge de la fusion sur `f1-die-unterschrift-hat-ihre-draehte` — ce que j ai conclu, et pourquoi
+
+Signale par la coordination : ce banc de mon perimetre tombe a la fusion (« la
+Kontrolle du banc n a aucune case obligatoire ouverte » : une case `baustelle`
+ouverte au lieu d aucune), alors qu il est vert sur ma branche seule. L hypothese
+transmise etait ma correction S183-4. CE N EST PAS ELLE, et je ne l ai pas cru :
+je l ai mesure deux fois.
+
+1. PAR LE CHEMIN DE CODE. `kontrollZeitraum` ne sert qu a remplacer les bornes de
+   `zeitraum` avant `dokumentAblage.nachfuehren` (PhaseCSchirme l.492-495). Il ne
+   touche ni `felder` ni `zuErgaenzen`, qui naissent dans
+   `kontrolleVorbereiten`. Et le decor du banc n appelle meme pas mon ecran pour
+   fabriquer sa Kontrolle : `kontrolleRangen()` appelle `K.kontrolleVorbereiten`
+   directement, sans aucun `zeitraum`.
+2. PAR L EXPERIENCE. J ai remis la version de BASE de `PhaseCSchirme.jsx` et
+   relance le banc : 7 cas verts, exactement comme avec ma version. Le banc est
+   insensible a ma correction.
+
+LA VRAIE CAUSE, reproduite ici. Le lot L03 retire a dessein le repli `...titel`
+de `kontrolleVorbereiten` (defauts S069-1/2/3 : « le nom de la Baustelle vient
+des jours choisis, et d aucun autre », pour que le MANQUE se signale au lieu
+d etre comble par le titre d un autre jour). J ai applique sa seule ligne chez
+moi, en local et sans la commiter : le banc rend alors MOT POUR MOT l erreur
+signalee. Son decor posait le titre au seul jour 0 (`b.titles[0]`) et preparait
+la Kontrolle sur le jour 1 — le nom ne tombait juste que par le repli que L03
+supprime.
+
+LA CORRECTION DE L03 EST JUSTE, ET JE NE L AI PAS TOUCHEE (`src/lib/kontrolle.js`
+n est pas a moi ; le fichier est rendu a son etat d origine). C est le decor de
+mon banc qui etait mince : un Baustellenkasten reel porte le nom de la Baustelle
+sur chacun de ses jours planifies. Le decor le porte donc aussi, et le banc
+reste vert dans les deux mondes — avec la ligne de L03 comme sans elle, verifie.
+Aucune assertion n a ete retiree ; une a ete AJOUTEE, parce qu une liste vide
+disait « rien ne manque » sans dire ce qui avait ete trouve : il faut nommer le
+champ, sa valeur et sa provenance, pour que la prochaine fois le banc dise de
+quoi il parle.
 
 ## Fuseau horaire
 
