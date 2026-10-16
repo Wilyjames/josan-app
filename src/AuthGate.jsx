@@ -900,7 +900,9 @@ export default function AuthGate() {
     //  ET POURQUOI CES DEUX LIGNES SONT *ICI*, AVANT L'ARMEMENT DU DRAPEAU,
     //  et non dans le `try` des `josan_drole*` plus bas — mesure du 16.10 :
     //  le cas ⑧ de `n338-die-abgelaufene-sitzung-schwieg.test.js` (lot L01)
-    //  exige que `abmeldungGewollt.current = true;` tombe dans les **700
+    //  exige que l'armement du drapeau (la ligne qui le met a vrai — non
+    //  recopiee ici : les bancs R23 COMPTENT ce litteral dans le fichier,
+    //  et une explication qui le recopie devient un troisieme depart) tombe dans les **700
     //  caracteres** qui precedent chaque sortie d'authentification. Sur la base
     //  cet ecart valait **683** — 17 caracteres de marge. Mon premier jet
     //  posait ces deux lignes et leur explication APRES l'armement : l'ecart

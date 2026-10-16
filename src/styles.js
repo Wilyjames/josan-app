@@ -1897,6 +1897,12 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-foot .lang-sel{display:block!important;grid-column:1/-1;width:100%;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-sm);font-weight:700;padding:6px 8px}
  .side-foot .side-out{display:flex!important;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.14);padding:0 10px;min-height:44px;border-radius:12px;font-size:var(--fs-md);color:#D8DFE9;margin:0;white-space:nowrap}
  .side-foot .side-out span{display:inline!important}
+ /* 16.10.2026, ordre de Wilfrid : « Abmelden et Profil wechseln doivent etre
+    sur la meme ligne horizontale ». Les colonnes 1/2 et 2/3 ci-dessous
+    existaient depuis le bureau (>=1021px, display:grid) mais le telephone
+    restait en colonne flex : une grille sans grille. La voici. */
+ .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
+ .side-foot .ui-tgl{grid-column:1/-1}
  .side-foot .side-wechsel{grid-column:1/2}
  .side-foot .side-out:not(.side-wechsel){grid-column:1/-1}
  .side-foot:has(.side-wechsel) .side-out:not(.side-wechsel){grid-column:2/3}
@@ -4220,6 +4226,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   .side-foot .ui-tgl .ui-ic{width:40px}
   .side-foot .lang-sel{grid-column:1/-1;width:100%;height:100%;min-height:34px}
   .side-foot .mode-pill{grid-column:1/-1;padding:3px 8px;font-size:var(--fs-3xs);opacity:.85}
+  /* 16.10.2026, ordre de Wilfrid : les deux boutons du pied sur UNE ligne —
+     meme grille que le bureau, ici aussi. */
+  .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
   .side-foot .side-wechsel{grid-column:1/2;justify-content:center;padding:9px 6px;font-size:var(--fs-sm);gap:6px}
   .side-foot .side-out:not(.side-wechsel){grid-column:1/-1;justify-content:center}
   .side-foot:has(.side-wechsel) .side-out:not(.side-wechsel){grid-column:2/3;padding:9px 6px;font-size:var(--fs-sm);gap:6px}
@@ -4874,6 +4883,17 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .side-foot>.fuss-warte,.side-foot>.fuss-halt,.side-foot>.fuss-korb,.side-foot>.fuss-fremd{
   grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:break-word;white-space:normal}
 .side-foot .fuss-warte-halt,.side-foot .fuss-grund{white-space:normal;overflow-wrap:break-word}
+/* 16.10.2026 · ORDRE DE WILFRID (« le CSS est falsch », capture du tiroir) —
+   L'AVIS DE LA FILE ETAIT ILLISIBLE DANS LE TIROIR. La classe .fuss-warte porte
+   l'ambre du THEME CLAIR (#8A5119) sur un fond qui, dans le tiroir, est
+   TOUJOURS sombre : « 1 Änderung wartet » devenait un murmure. Dans le
+   pied du tiroir, l'avis parle l'or clair de la maison (celui de
+   « Profil wechseln ») sur un fond qui le porte ; le rouge du refus suit
+   la meme regle. Le bandeau du haut de page, lui, ne change pas. */
+.side-foot>.fuss-warte{color:#E4C98D;background:rgba(194,154,75,.16);border:1px solid rgba(194,154,75,.35)}
+.side-foot .fuss-warte-halt{color:#F0C674}
+.side-foot>.fuss-halt{color:#F0A9A5;background:rgba(226,112,106,.14);border:1px solid rgba(226,112,106,.3)}
+.side-foot>.fuss-korb .fuss-korb-kopf{color:#E4C98D;opacity:1}
 .vw-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}
 .vw-archiv summary{cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:800}
 .vw-archiv .kf-liste{margin-top:9px}
