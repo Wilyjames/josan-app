@@ -13,7 +13,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
-import { zahlDe, nachtragKandidaten, PROJEKTE_KEY,
+import { zahlAusDe, nachtragKandidaten, PROJEKTE_KEY,
   NACHTRAG_KEY } from "../../../modules/projekte/logic.js";
 import { nachtragUebersicht } from "../../../modules/projekte/nachtrag.js";
 import { projekteRepository } from "../../../modules/projekte/repository.js";
@@ -27,18 +27,18 @@ beforeEach(() => {
 //  S185-2 — la quantite
 // ------------------------------------------------------------
 describe("S185-2 — zero est zero, et « 1,5 » vaut un et demi", () => {
-  it("zahlDe lit la virgule que l'import produit", () => {
+  it("zahlAusDe lit la virgule que l'import produit", () => {
     // dispoImport reconnait la quantite par /\d{1,4}(?:[.,]\d{1,2})?/
-    expect(zahlDe("1,5")).toBe(1.5);
-    expect(zahlDe("1.5")).toBe(1.5);
-    expect(zahlDe("130")).toBe(130);
-    expect(zahlDe("0")).toBe(0);
+    expect(zahlAusDe("1,5")).toBe(1.5);
+    expect(zahlAusDe("1.5")).toBe(1.5);
+    expect(zahlAusDe("130")).toBe(130);
+    expect(zahlAusDe("0")).toBe(0);
   });
 
   it("une quantite NON DITE rend null — l'appelant decide, pas l'analyseur", () => {
-    expect(zahlDe("")).toBe(null);
-    expect(zahlDe(null)).toBe(null);
-    expect(zahlDe(undefined)).toBe(null);
+    expect(zahlAusDe("")).toBe(null);
+    expect(zahlAusDe(null)).toBe(null);
+    expect(zahlAusDe(undefined)).toBe(null);
   });
 
   it("l'ancienne regle `+x || 1` confondait les trois cas", () => {
@@ -48,7 +48,7 @@ describe("S185-2 — zero est zero, et « 1,5 » vaut un et demi", () => {
     expect(alt("1,5")).toBe(1);      // la demi-unite s'evaporait
     expect(alt("")).toBe(1);         // non dit : comportement VOULU, garde
     // La nouvelle, cas par cas :
-    const neu = (m) => { const z = zahlDe(m); return z == null ? 1 : z; };
+    const neu = (m) => { const z = zahlAusDe(m); return z == null ? 1 : z; };
     expect(neu("0")).toBe(0);
     expect(neu("1,5")).toBe(1.5);
     expect(neu("")).toBe(1);

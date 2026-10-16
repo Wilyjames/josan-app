@@ -47,7 +47,7 @@ import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
-  ursacheArt, befundFehler, doppelVerdacht, zahlDe, nennerWert,
+  ursacheArt, befundFehler, doppelVerdacht, zahlAusDe, nennerWert,
 } from "../wirtschaft.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
@@ -692,19 +692,19 @@ function WirtschaftInhalt({ ctx }) {
                     {/* BUGS-947 · S189-4 — LE CHAMP PART ANALYSÉ, OU IL NE
                         PART PAS. Le texte brut filait à la porte, qui
                         lisait « 1.150,50 » comme 0 et enregistrait ce zéro
-                        comme la mesure d'après. `zahlDe` lit le clavier
+                        comme la mesure d'après. `zahlAusDe` lit le clavier
                         allemand ; ce qui n'est pas un nombre rend `null` et
                         le bouton reste fermé, avec sa raison dans le
                         titre — on ne convertit pas une absence en zéro. */}
                     <button type="button" className="btn-ghost wis-knopf"
-                      disabled={zahlDe(nachher[b.id]) == null}
+                      disabled={zahlAusDe(nachher[b.id]) == null}
                       title={!clean(nachher[b.id])
                         ? tt("Ohne Ergebnis nachher ist die Wirkung nicht messbar")
-                        : zahlDe(nachher[b.id]) == null
+                        : zahlAusDe(nachher[b.id]) == null
                           ? tt("Keine Zahl — bitte z. B. 1.150,50 eingeben")
                           : tt("Befund abschließen und Vorher/Nachher festhalten")}
                       onClick={() => ruf(() => befundRepository.befundAbschliessen({ id: b.id,
-                        nachherWert: zahlDe(nachher[b.id]),
+                        nachherWert: zahlAusDe(nachher[b.id]),
                         grund: tt("Korrektur nachgewiesen: ") + b.nachweis, akteur }),
                         "Befund abgeschlossen.")}
                       data-anker="wirtschaft.befund.abschliessen">{tt("Abschließen")}</button>

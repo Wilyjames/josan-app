@@ -61,7 +61,16 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
  *  trois lots de la campagne en ont besoin le même jour et `lib/format.js`
  *  est hors de ce périmètre. Son unification est signalée au rapport.)
  * ---------------------------------------------------------- */
-export function zahlDe(roh) {
+/** NOM : « la valeur AUS un texte allemand ». Mon premier jet l'appelait
+ *  `zahlDe` — or `src/modules/kraftstoff/verbrauchSchaetzung.js` porte deja
+ *  un `zahlDe` prive qui fait l'INVERSE (un nombre vers « 12,3 »). Deux
+ *  fonctions de sens oppose sous le meme nom sont un piege muet : celui qui
+ *  importe la mauvaise obtient une valeur du mauvais TYPE sans qu'aucun banc
+ *  ne crie. On cherche le nom dans tout le depot avant d'exporter.
+ *  (Pour la meme raison, le `monateZwischen` de `src/lib/lnw.js` — des Date
+ *  vers « MM/AAAA » — a laisse son nom : la mienne s'appelle `monatsSpanne`.)
+ */
+export function zahlAusDe(roh) {
   if (roh == null) return null;
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
   let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
@@ -237,7 +246,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         // saisi (il valait 1, donc le PDF client facturait une unité que
         // personne n'a sortie) et « 1,5 » (NaN, donc 1 : la demi-unité
         // évaporée). Chacune a maintenant sa réponse.
-        const q = zahlDe(m.menge);
+        const q = zahlAusDe(m.menge);
         material[k] = R2((material[k] || 0) + (q == null ? 1 : q));
       }
     }
@@ -351,7 +360,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     // exige un Soll VIDE — donc aucun Nachtrag ne sortait, en silence, pour
     // les heures au-delà du convenu. Un demi-point d'heure suffisait à
     // faire disparaître une créance.
-    const sn = zahlDe(s);
+    const sn = zahlAusDe(s);
     const preis = preisVon(projekt, katalogKunde, code);
     if (sn != null && h > sn) {
       mach("st:" + code, "stunden", `Funktion ${code}: ${R2(h)} h geleistet, ${sn} h vereinbart`,

@@ -10,30 +10,30 @@
 //  n'est pas un nombre rend `null`, jamais 0.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { abschlussBild, zahlDe } from "../../../modules/statistik/wirtschaft.js";
+import { abschlussBild, zahlAusDe } from "../../../modules/statistik/wirtschaft.js";
 
-describe("zahlDe — un nombre allemand se lit avec un analyseur", () => {
+describe("zahlAusDe — un nombre allemand se lit avec un analyseur", () => {
   it("lit les deux ecritures du meme montant", () => {
-    expect(zahlDe("1.150,50")).toBe(1150.5);
-    expect(zahlDe("1150,50")).toBe(1150.5);
-    expect(zahlDe("1 150,50")).toBe(1150.5);
+    expect(zahlAusDe("1.150,50")).toBe(1150.5);
+    expect(zahlAusDe("1150,50")).toBe(1150.5);
+    expect(zahlAusDe("1 150,50")).toBe(1150.5);
   });
 
   it("un point SEUL separateur decimal reste une decimale", () => {
-    expect(zahlDe("1.5")).toBe(1.5);
-    expect(zahlDe("1500.50")).toBe(1500.5);
+    expect(zahlAusDe("1.5")).toBe(1.5);
+    expect(zahlAusDe("1500.50")).toBe(1500.5);
   });
 
   it("des points en groupes de trois sont des milliers", () => {
-    expect(zahlDe("1.200")).toBe(1200);
-    expect(zahlDe("1.234.567")).toBe(1234567);
+    expect(zahlAusDe("1.200")).toBe(1200);
+    expect(zahlAusDe("1.234.567")).toBe(1234567);
   });
 
   it("ce qui n'est pas un nombre rend null, JAMAIS 0", () => {
     for (const x of ["", "   ", "abc", "12,34,56", null, undefined, "-", NaN])
-      expect(zahlDe(x)).toBe(null);
-    expect(zahlDe("0")).toBe(0);
-    expect(zahlDe("0,00")).toBe(0);
+      expect(zahlAusDe(x)).toBe(null);
+    expect(zahlAusDe("0")).toBe(0);
+    expect(zahlAusDe("0,00")).toBe(0);
   });
 });
 

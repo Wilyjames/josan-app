@@ -113,7 +113,7 @@ export function kostenAusFuhrpark(fp = {}) {
       //  dans un seul mois, la position reste UNE, avec son id d'avant —
       //  c'est le cas courant, et on ne le touche pas.
       // ============================================================
-      const monate = monateZwischen(v.von, v.bis);
+      const monate = monatsSpanne(v.von, v.bis);
       if (gesamt <= 0) return [];
       if (monate.length < 2)
         return [{ ...grund, id: `fuhrpark:versicherung:${v.id}`, betrag: gesamt,
@@ -137,7 +137,11 @@ export function kostenAusFuhrpark(fp = {}) {
 /** Les mois « AAAA-MM » que couvre une période, bornes comprises. Rend []
  *  dès qu'une borne manque ou ne se lit pas : sans période, rien à répartir
  *  (BUGS-947 · S191-5). Borne dure de 20 ans, comme `monateImBereich`. */
-export function monateZwischen(von, bis) {
+/** NOM : `src/lib/lnw.js` porte deja un `monateZwischen` prive qui prend
+ *  deux `Date` et rend « MM/AAAA » ; celle-ci prend deux jours ISO et rend
+ *  « AAAA-MM ». Meme nom, autre type d'entree ET autre format de sortie :
+ *  un piege muet si l'un des deux devient exporte. D'ou `monatsSpanne`. */
+export function monatsSpanne(von, bis) {
   const a = String(von || "").slice(0, 7);
   const b = String(bis || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(b) || b < a) return [];

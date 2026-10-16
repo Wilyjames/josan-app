@@ -25,7 +25,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   erloesStufenJeBaustelle,
   // BUGS-947 · S190-2 : l'analyseur de nombres allemands, partagé avec
   // l'écran Wirtschaft — un seul endroit décide ce que vaut « 1.150,50 ».
-  zahlDe } from "../wirtschaft.js";
+  zahlAusDe } from "../wirtschaft.js";
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -617,14 +617,14 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
   //  Le clavier de la maison écrit « 1.150,50 », mais un clavier numérique de
   //  téléphone, un copier-coller d'un tableur en locale anglaise ou une main
   //  pressée écrivent « 1500.50 ». La règle qui distingue les deux est celle
-  //  que `zahlDe` (statistik/wirtschaft.js) applique : la VIRGULE décide — si
+  //  que `zahlAusDe` (statistik/wirtschaft.js) applique : la VIRGULE décide — si
   //  elle est là, les points sont des milliers ; sinon, des points en groupes
   //  de trois sont des milliers et tout autre point est une décimale.
   //
-  //  `zahlDe` rend `null` sur ce qui n'est pas un nombre : un zéro inventé
+  //  `zahlAusDe` rend `null` sur ce qui n'est pas un nombre : un zéro inventé
   //  serait enregistré comme une mesure, et une absence n'est pas un zéro.
   // ============================================================
-  const zahlAus = (s) => zahlDe(s);
+  const zahlAus = (s) => zahlAusDe(s);
   /** 04.09.2026 (audit §6.6, « Wirkung mesurée — le chiffre ») — UNE MESURE
    *  FAUSSE SE RECTIFIE. La porte `wirkungErfassen` est ré-appelable depuis le
    *  premier jour (elle ne teste jamais le statut) ; c'est CET écran qui

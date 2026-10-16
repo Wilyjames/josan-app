@@ -72,7 +72,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { euro, clean } from "../../../lib/format.js";
 // BUGS-947 · S196-3 : l'analyseur de nombres allemands du module. Un prix
 // tapé « 1.200,50 » doit valoir 1200,50 €, ici comme partout ailleurs.
-import { zahlDe } from "../logic.js";
+import { zahlAusDe } from "../logic.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,
@@ -177,8 +177,8 @@ function zahlOderNull(v) {
   // mille deux cents millièmes et « 1.200,50 » devenait « 1.200.50 », donc
   // `null`. Tout prix tapé avec son séparateur de milliers sortait faux ou
   // disparaissait, et c'est ce prix-là qui devient le `kostenEuro` d'une
-  // décision. `zahlDe` est l'autorité du module pour cette lecture.
-  return zahlDe(v);
+  // décision. `zahlAusDe` est l'autorité du module pour cette lecture.
+  return zahlAusDe(v);
 }
 
 /** Le prix par nuit de l'offre : saisi tel quel, ou tiré du PRIX TOTAL

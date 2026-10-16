@@ -24,7 +24,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { zahlDe, sollKostenMonat, monatsEnde, vertragsZeitraum, vertragsEndeAm,
+import { zahlAusDe, sollKostenMonat, monatsEnde, vertragsZeitraum, vertragsEndeAm,
   doppelBelegungen } from "../../../modules/unterkunft/logic.js";
 import { entscheidungFuerMitarbeiter, naechteRechnen } from "../../../modules/unterkunft/entscheidung.js";
 import { istBilanz } from "../../../modules/unterkunft/erfahrung.js";
@@ -44,25 +44,25 @@ describe("S196-3 — l ecran de decision lit enfin un prix allemand", () => {
   });
 
   it("les deux ecritures de la maison donnent le MEME nombre", () => {
-    expect(zahlDe("1.150,50")).toBe(1150.5);
-    expect(zahlDe("1150,50")).toBe(1150.5);
-    expect(zahlDe("1150.50")).toBe(1150.5);
+    expect(zahlAusDe("1.150,50")).toBe(1150.5);
+    expect(zahlAusDe("1150,50")).toBe(1150.5);
+    expect(zahlAusDe("1150.50")).toBe(1150.5);
   });
 
   it("un non-nombre rend null, jamais zero : une absence n est pas un zero", () => {
     for (const x of ["", "  ", "k.A.", "abc", "—", null, undefined, NaN, Infinity])
-      expect(zahlDe(x), String(x)).toBeNull();
+      expect(zahlAusDe(x), String(x)).toBeNull();
   });
 
   it("le zero VOULU passe, et il vaut zero", () => {
-    expect(zahlDe("0")).toBe(0);
-    expect(zahlDe("0,00")).toBe(0);
-    expect(zahlDe(0)).toBe(0);
+    expect(zahlAusDe("0")).toBe(0);
+    expect(zahlAusDe("0,00")).toBe(0);
+    expect(zahlAusDe(0)).toBe(0);
   });
 
   it("l ecran delegue a cet analyseur, et ne refait pas sa propre lecture", () => {
     const src = lis("../../../modules/unterkunft/components/UnterkunftEntscheidung.jsx");
-    expect(src).toMatch(/zahlDe/);
+    expect(src).toMatch(/zahlAusDe/);
     expect(src).not.toMatch(/\+String\([a-zA-Z]+\)\.replace\(",", "\."\)/);
   });
 });

@@ -41,7 +41,16 @@ import { naehe } from "../../lib/geo.js";
  * ---------------------------------------------------------- */
 /** « 1.200,50 » · « 1200,50 » · « 1 200,50 » · « 1.200 » · « 1200.50 » → nombre.
  *  Tout le reste (vide, texte, deux virgules) → `null`. */
-export function zahlDe(roh) {
+/** NOM : « la valeur AUS un texte allemand ». Mon premier jet l'appelait
+ *  `zahlDe` — or `src/modules/kraftstoff/verbrauchSchaetzung.js` porte deja
+ *  un `zahlDe` prive qui fait l'INVERSE (un nombre vers « 12,3 »). Deux
+ *  fonctions de sens oppose sous le meme nom sont un piege muet : celui qui
+ *  importe la mauvaise obtient une valeur du mauvais TYPE sans qu'aucun banc
+ *  ne crie. On cherche le nom dans tout le depot avant d'exporter.
+ *  (Pour la meme raison, le `monateZwischen` de `src/lib/lnw.js` — des Date
+ *  vers « MM/AAAA » — a laisse son nom : la mienne s'appelle `monatsSpanne`.)
+ */
+export function zahlAusDe(roh) {
   if (roh == null) return null;
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
   let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
@@ -1600,7 +1609,7 @@ export const zahlungBetragFehler = (text) => {
   // supérieur à 0 » sur un montant parfaitement écrit. Aucun chiffre faux
   // n'était enregistré (le refus protégeait), mais l'encaissement ne pouvait
   // pas se saisir comme la maison l'écrit.
-  const n = zahlDe(text);
+  const n = zahlAusDe(text);
   return n != null && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
 };
 

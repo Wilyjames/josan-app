@@ -35,7 +35,16 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
  * ---------------------------------------------------------- */
 /** « 1.150,50 » · « 1150,50 » · « 1 150,50 » · « 1.150 » · « 1150.50 » → nombre.
  *  Tout le reste (vide, texte, deux virgules) → `null`. */
-export function zahlDe(roh) {
+/** NOM : « la valeur AUS un texte allemand ». Mon premier jet l'appelait
+ *  `zahlDe` — or `src/modules/kraftstoff/verbrauchSchaetzung.js` porte deja
+ *  un `zahlDe` prive qui fait l'INVERSE (un nombre vers « 12,3 »). Deux
+ *  fonctions de sens oppose sous le meme nom sont un piege muet : celui qui
+ *  importe la mauvaise obtient une valeur du mauvais TYPE sans qu'aucun banc
+ *  ne crie. On cherche le nom dans tout le depot avant d'exporter.
+ *  (Pour la meme raison, le `monateZwischen` de `src/lib/lnw.js` — des Date
+ *  vers « MM/AAAA » — a laisse son nom : la mienne s'appelle `monatsSpanne`.)
+ */
+export function zahlAusDe(roh) {
   if (roh == null) return null;
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
   let t = String(roh).replace(/[\s\u00a0€]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
@@ -1233,12 +1242,12 @@ export function abschlussBild({ vorher = null, nachher = null } = {}) {
   // `Math.round((+x||0)*100)/100` : « 1.150,50 » comme « 1150,50 » donnaient
   // `+x = NaN`, donc 0, donc `messbar: true` — et `befundAbschliessen`
   // enregistrait 0 € comme résultat d'après, sans un mot d'erreur. Un
-  // nombre allemand se lit avec `zahlDe`, et ce qui n'est PAS un nombre
+  // nombre allemand se lit avec `zahlAusDe`, et ce qui n'est PAS un nombre
   // reste `null` : la clôture est alors refusée (« nicht messbar »), au
   // lieu d'inventer une mesure.
   const mess = (x) => {
     if (x == null || x === "") return null;
-    const z = zahlDe(x);
+    const z = zahlAusDe(x);
     return z == null ? null : R2(z);
   };
   const v = mess(vorher);

@@ -1,0 +1,231 @@
+# BUGS-947 · RAPPORT DU LOT L13 — statistiques, hébergement, projets, notation
+
+**Branche** : `bugs947/l13-statistik-unterkunft`, sur `origin/bugs947/base`
+(= `76b259d1c` + les commits de documentation ; les numéros de ligne du
+classeur sont donc exacts, et chaque texte a été relu avant d'être touché).
+
+## Le compte
+
+| | |
+|---|---|
+| Défauts du lot | **65** (62 du tableau + R1-16, R1-17, R1-20 de l'annexe B) |
+| Défauts de la partie C reroutés à L13 | **5** (JOSAN-V2-L01, L09, L10, L16, L17) |
+| **Total traité** | **70** |
+| CORRIGÉ | **70** |
+| REJETÉ | 0 |
+| NON FAIT | 0 |
+
+**Bancs** : 13 fichiers neufs sous `src/__tests__/bugs947/l13/`, **190 cas**.
+Chaque correction HIGH et MEDIUM — et toutes les LOW sauf celles qui ne sont
+qu'un déplacement de rendu — est mesurée sur le code d'AVANT : les fichiers
+de banc ont été relancés contre les sources de `origin/bugs947/base`, et les
+cas visés rougissent (les comptes sont donnés défaut par défaut ci-dessous).
+
+**Suites des modules touchés, toutes vertes** (`TZ=Europe/Berlin`) :
+statistik 55 fichiers / 728 cas · unterkunft 78 / 1067 · projekte + notation
+40 / 571 · lot L13 13 / 190.
+
+**Lint** : `npx eslint src/modules/statistik src/modules/unterkunft
+src/modules/projekte src/modules/notation src/__tests__/bugs947/l13` → **0**.
+La base portait **2 erreurs** dans mon périmètre, les deux
+`react-hooks/purity` dans `notation/components/StellungnahmeBereich.jsx`
+(`neueObjRufKlef` construit au rendu) ; la coordination me les a attribuées,
+elles sont réparées dans `c1652930e`.
+
+**Aucun banc rouge sur la base** dans mes quatre modules : les quatre suites
+ont été relancées sur `origin/bugs947/base` avant de commencer, et elles
+étaient vertes. Rien à réparer de ce côté.
+
+## À ROUTER — ce qu'il faut toucher hors de mon périmètre
+
+1. **`src/lib/format.js` — unifier `zahlAusDe`.** Trois modules avaient besoin
+   d'un vrai analyseur de nombre allemand et `src/lib/format.js` est hors
+   périmètre : le même corps est donc écrit **trois fois**, dans
+   `statistik/wirtschaft.js`, `unterkunft/logic.js` et `projekte/logic.js`.
+   Chacun porte un commentaire qui le dit. La maison n'a qu'un seul endroit
+   pour cela : `format.js`, à côté de `euro` et `namensSchluessel`. Trois
+   copies d'une règle finissent par diverger — c'est le piège du n°319.
+   *Le lot qui tient `src/lib/**` devrait les remplacer par un export unique,
+   et garder ce nom-là : voir le point 4 ci-dessous.*
+
+2. **`src/modules/dokumentation/repository.js` L760-761 — un argument qui
+   tombe.** Second appelant de production d'`abgeleiteteKosten`. Il charge
+   `state:unterkunft_zuordnungen` et `state:unterkunft_vertraege`, mais **pas
+   `state:unterkunft_zahlungen`**, et ne passe donc pas `unterkunftZahlungen`.
+   Conséquence mesurée par lecture : les deux corrections de l'annexe B
+   n'atteignent PAS le rapport de rentabilité de la Dokumentation — le loyer
+   d'une maison supprimée (R1-16) et les positions « bezahlt » (R1-20) y
+   restent invisibles, alors qu'ils apparaissent maintenant partout ailleurs.
+   Le correctif tient en deux mots : ajouter
+   `sGet("state:unterkunft_zahlungen", {})` au `Promise.all` et
+   `unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen)` à l'appel.
+   *Trouvé grâce au piège n°1 remonté par L06 : quand une porte gagne un
+   argument, il faut le suivre sur TOUT son chemin.*
+
+3. **Deux libellés allemands sans clé i18n.** `projekte/components/
+   ProjekteBereich.jsx` (les deux toasts de `schonVorhanden`) et
+   `unterkunft/components/UnterkunftZuordnungen.jsx` (le refus du champ vide,
+   S197-4) passent par `tt()` avec un texte littéral, parce que **seul le lot
+   L02 touche `src/i18n.js`**. `tt()` rend le littéral : rien n'est cassé,
+   mais ces trois phrases ne sont pas traduisibles.
+   *À reprendre par L02 : « Dieser Nachtrag wurde gerade erfasst. », « Dieses
+   Projekt wurde gerade angelegt. », « Bitte eine Zahl eintragen — ein leeres
+   Feld ändert nichts. »*
+
+4. **Deux noms déjà pris, trouvés en cherchant dans tout le dépôt** (règle
+   remontée par la coordination après le lot L10 : un nom déjà pris est un
+   piège **muet**, pas une erreur de compilation). Les deux sont **réparés
+   chez moi**, il n'y a rien à router — c'est consigné pour que personne ne
+   réintroduise la collision :
+   * `zahlDe` était **déjà pris** par un `const zahlDe` privé de
+     `src/modules/kraftstoff/verbrauchSchaetzung.js` qui fait l'**inverse**
+     (un nombre vers « 12,3 »). Deux fonctions de sens opposé sous le même
+     nom : mon analyseur s'appelle donc **`zahlAusDe`** (« la valeur AUS un
+     texte allemand »), dans les trois copies.
+   * `monateZwischen` était **déjà pris** par un `function monateZwischen`
+     privé de `src/lib/lnw.js`, qui prend deux `Date` et rend « MM/AAAA »
+     là où la mienne prend deux jours ISO et rend « AAAA-MM ». Autre type
+     d'entrée **et** autre format de sortie : la mienne s'appelle
+     **`monatsSpanne`**.
+   * Vérifié aussi, sans collision : `monatsEnde`, `periodenUeberlappen`,
+     `notenMonateFrei`, `maSchluessel` (ce dernier existe en export dans
+     `src/lib/stammdatenZeilen.js` avec un autre sens, mais le mien est
+     privé à `unterkunft/logic.js` et ce fichier n'importe rien de là-bas).
+
+## Bancs existants modifiés, et pourquoi
+
+Quatre bancs de la maison mesuraient le comportement d'AVANT. Aucun n'a été
+affaibli ; chaque modification porte sa justification dans le fichier.
+
+| Banc | Ce qui a changé, et la preuve que rien n'est perdu |
+|---|---|
+| `unterkunft/__tests__/n319-ein-zusaetzliches-leerzeichen-loeschte-den-mann.test.js` cas ⑮ | Le cas affirmait, comme témoin de contraste, que « personne ne voit rien ». S198-5 a réparé l'aval : le double loyer est maintenant visible. Le cas réécrit **mesure explicitement** que l'ancien prédicat ne résout toujours rien (`resoudre(..., ANCIEN) === null`) — le différentiel du n°319 sur la *résolution* reste donc gardé ici, et il l'est aussi par ses frères ⑫ et ⑬. |
+| `unterkunft/__tests__/w269-das-bett-einer-anderen-baustelle.test.js` | Un motif de texte pinçait `bettFuerBaustelle(…, tage[0] || tag, …)` — la forme qui **était** le défaut S199-1. Le motif pince maintenant le premier, le deuxième et le **quatrième** argument (le seul fait que la mesure gardait : le lit se demande AVEC sa Baustelle) et laisse le jour libre. Le refus de l'appel nu (`not.toMatch(/maUnterkunftAm\(/)`) est intact, et le sondage de chaque jour est mesuré sur le comportement par `l13/S199-pruefung.test.js`. |
+| `statistik/__tests__/entscheidungen.test.js` | Deux cas chiffraient une Wirkung depuis « Vorgeschlagen », ce que S191-2 refuse désormais. Un `umgesetzt()` fait parcourir le vrai cycle avant de mesurer : **l'arithmétique mesurée est identique**, seul l'état de départ est devenu légitime. Des cas neufs mesurent le refus depuis chaque statut non mis en œuvre. |
+| `statistik/__tests__/agenten-bau-statistik-revidierbar.test.js` | Même cause, même remède, même preuve. |
+
+---
+
+## ① LES QUATRE CONSTATS PRIORITAIRES — les chiffres passés ne bougent plus
+
+Traités d'abord, parce qu'ils **effacent des chiffres déjà écrits**.
+
+| Id | Verdict | Commit | Ce qui se passait, et ce qui se passe |
+|---|---|---|---|
+| **R1-16** | CORRIGÉ | `72cc3ac43` | Supprimer une maison effaçait son loyer des coûts, alors que ses contrats et ses paiements restaient. `kostenAusUnterkunft` ne bouclait que sur les fiches EXISTANTES. Un passage « orphelins » construit maintenant une maison-témoin (`gelöscht · <partenaire>`) pour tout `unterkunftId` qui porte un contrat ou une échéance sans fiche : **le contrat fait le prix** (règle n°100), et les mois de vie se lisent du contrat, pas de la fiche disparue. *Un soft-delete aurait fait réapparaître la maison sur tous les écrans du parc — hors périmètre, et faux.* · banc `l13/R1-16.test.js`, 4 cas, tous rouges sur la base. |
+| **R1-17** | CORRIGÉ | `72cc3ac43` | La cascade de `loeschen` laissait des `unterkunft_entscheidungen` orphelines, qui nommaient une maison inexistante. Elles sont désormais **marquées, jamais effacées** (`unterkunftEntfernt`, `unterkunftEntferntAm`, et le nom de la maison recopié pour que la décision reste lisible) : une décision est une trace, on ne la réécrit pas. · banc `l13/R1-17.test.js`, 4 cas. |
+| **R1-20** | CORRIGÉ | `72cc3ac43` | Les statistiques ne lisaient jamais `unterkunft_zahlungen` : un loyer réellement payé n'existait pas dans les coûts si le Soll était muet. Le flux est branché (`hooks.js` → `abgeleiteteKosten` → `kostenAusUnterkunft`) et une position « bezahlt » est émise **seulement là où le Soll ne dit rien** — l'invariant tient : *« le suivi des paiements est un autre regard sur la même somme, jamais une deuxième position »*. · banc `l13/R1-20.test.js`, 7 cas. |
+| **JOSAN-V2-L09** | CORRIGÉ | `72cc3ac43` | `rechnungZeitraumSetzen` annonçait les deux sens dans son commentaire et ne gardait que la période NEUVE : re-dater une facture **hors** d'un mois clos passait la porte, et le CA du mois payé baissait après la paie. La garde se pose maintenant sur les deux bornes de l'ancienne période aussi — comme le fait déjà sa sœur `rechnungZeitraumZuruecksetzen`. **Vérifié que la garde PEUT jouer** : `vorher` est fourni par l'écran aux deux appels (`StatistikBereich.jsx` L774 et L796) et sert déjà au refus « il faut un motif ». · banc `l13/JOSAN-V2-L09.test.js`, 6 cas, le refus sur l'ancienne borne rouge sur la base. |
+
+## ② LES CINQ C-SUR DE LA PARTIE C, reroutés depuis L14
+
+Le classeur préfixait `src/` aveuglément ; la partie C cite ses chemins sans
+`src/modules/`, donc `statistik/logic.js` est devenu `src/statistik/logic.js`
+et n'a correspondu à aucun périmètre. Ils sont bien à L13.
+
+| Id | Prio | Verdict | Commit | Ce qui se passait |
+|---|---|---|---|---|
+| **JOSAN-V2-L01** | P1 | CORRIGÉ | `fbf25c2f4` | Un coût mensuel daté du 29, 30 ou 31 débordait : `new Date(y, m, 31)` ne refuse pas un jour inexistant, il le reporte. Février n'avait **rien**, mars était compté **deux fois**. Le jour se plafonne désormais au dernier du mois, puis revient. · 8 cas |
+| **JOSAN-V2-L09** | P1 | CORRIGÉ | `72cc3ac43` | *(voir ① ci-dessus)* |
+| **JOSAN-V2-L10** | P1 | CORRIGÉ | `fbf25c2f4` | Retirer le PREMIER jour d'un séjour OUVERT supprimait tout le séjour : `if (!b.bis || b.bis === datum)` tenait un séjour sans fin pour un séjour d'un jour. Le séjour repart maintenant au lendemain ; un séjour d'un seul jour disparaît toujours, et c'est juste. · 3 cas |
+| **JOSAN-V2-L16** | P3 | CORRIGÉ | `fbf25c2f4` | Les Nachträge en `pruefung` n'étaient pas comptés ouverts, alors que le circuit du §9.3 place `pruefung` AVANT `eingereicht`. · 3 cas |
+| **JOSAN-V2-L17** | P3 | CORRIGÉ | `fbf25c2f4` | La navigation mois par mois sautait février ou ne bougeait pas : `setMonth` déborde depuis un 31. `setDate(1)` est posé avant le pas de mois **et** avant le pas d'année (le 29 février a le même piège). · 4 cas |
+
+Banc commun : `l13/C-SUR-routes.test.js`, 18 cas.
+
+## ③ LES DEUX HIGH
+
+| Id | Verdict | Commit | Ce qui se passait |
+|---|---|---|---|
+| **S189-4** | CORRIGÉ | `72cc3ac43` | `abschlussBild` lisait un nombre allemand avec `+String(x).replace(",", ".")` : « 1.150,50 » **et** « 1150,50 » rendaient tous deux `NaN`, puis `0` par un `\|\| 0` — et ce zéro était **enregistré comme une mesure**. Un vrai analyseur (`zahlAusDe`) décide par la virgule, rend `null` sur un non-nombre, et **le NaN est refusé avant l'écriture** : le bouton reste désactivé tant que la valeur ne se lit pas. *Une absence et un zéro ne disent pas la même chose.* · banc `l13/S189-4.test.js`, 10 cas |
+| **S199-2** | CORRIGÉ | `72cc3ac43` | Une lecture PARTIELLE des prémisses (carnet d'adresses, Mitarbeiter ou matrice des distances manquants) faisait tomber chaque dossier sur `angaben_fehlen`, donc aucun cas n'était choisi, donc la boucle du retrait effaçait **tous** les candidats automatiques avec le motif « der Einsatz ist weg ». Le chantier était là ; c'est la lecture qui avait raté. Prémisses incomplètes : le tour peut encore inscrire, il ne retire plus rien. `tragfaehig` n'est pas touché (d'autres le lisent) — le silence porte sur le seul geste destructeur. · banc `l13/S199-2.test.js`, 6 cas |
+
+## ④ LES 31 MEDIUM
+
+| Id | Verdict | Commit | Ce qui se passait |
+|---|---|---|---|
+| S179-6 | CORRIGÉ | `c1652930e` | Trois portes de la notation réécrivaient une note dans un mois **clos** (retrait de bewertung, décision de faute, suppression d'une prise de position) : la paie était faite. Un `notenMonateFrei` relit les mois de tous les événements touchés et refuse. |
+| S184-1 | CORRIGÉ | `0f8a583ef` | « aucun document » et « pas encore lu » se disaient de la même façon ; `dokumentes === null` rend maintenant `null`, pas une liste vide. |
+| S185-2 | CORRIGÉ | `0f8a583ef` | Une quantité de matériel illisible comptait **1** par défaut ; elle se lit avec `zahlAusDe`, et seule une absence vaut 1. |
+| S185-3 | CORRIGÉ | `0f8a583ef` | Un Soll écrit « 8,5 » ne déclenchait aucune créance (comparaison sur une chaîne) ; il se lit avec `zahlAusDe`. |
+| S185-7 | CORRIGÉ | `0f8a583ef` | Un double-clic créait deux projets. Fenêtre de 10 s sur `angelegt`, et la seconde écriture rend `{…, schonVorhanden: true}`. |
+| S186-6 | CORRIGÉ | `0f8a583ef` | Même défaut sur `nachtragErfassen`, même remède, sur le `ts` de l'avenant. |
+| S186-7 | CORRIGÉ | `0f8a583ef` | Et la déduplication ne pouvait pas être « éternelle » : la fenêtre est bornée, un vrai second avenant du même montant passe. |
+| S188-7 | CORRIGÉ | `804156e69` | L'écran Wirtschaft regardait **deux chantiers à la fois** : le sélecteur et la ligne active divergeaient. Un seul `selEff` sert partout (doublon, série, befunde, formulaire). |
+| S188-8 | CORRIGÉ | `804156e69` | Même cause aux cinq autres points d'usage de la même ligne. |
+| S189-1 | CORRIGÉ | `804156e69` | Un dénominateur absent faisait un ratio `NaN` affiché ; il vaut 0, et la dépendance inutile du `useMemo` est partie avec. |
+| S189-2 | CORRIGÉ | `804156e69` | La série `erloes_fakturiert` lisait un seul champ ; elle lit `netto ?? betrag ?? offen`, et `erloes_eingegangen` s'ajoute depuis `eingNetto`. |
+| S189-3 | CORRIGÉ | `804156e69` | Le mois d'une mesure se prenait sur l'ancre du résultat, pas sur le jour de Berlin : `berlinTag(anker)` d'abord, l'ancre en repli. |
+| S189-5 | CORRIGÉ | `804156e69` | Le facteur de période était **arrondi** avant d'être appliqué ; `12/52` et `1/30` restent entiers de précision. |
+| S189-6 | CORRIGÉ | `804156e69` | Même cause, autre branche de la même expression. |
+| S190-2 | CORRIGÉ | `72cc3ac43` + `804156e69` | Trois saisies du cockpit lisaient un nombre allemand à la main ; elles passent par `zahlAusDe` (l'analyseur est né en `72cc3ac43`, les appels ont suivi). |
+| S190-3 | CORRIGÉ | `804156e69` | Idem, deuxième saisie. |
+| S190-4 | CORRIGÉ | `804156e69` | Idem, troisième saisie. |
+| S191-2 | CORRIGÉ | `804156e69` | Une Wirkung se chiffrait sur une décision **« Vorgeschlagen »** — une mesure d'effet avant que l'effet ait eu lieu. Elle n'est acceptée que depuis les quatre statuts où quelque chose s'est passé. |
+| S191-3 | CORRIGÉ | `804156e69` | Et les signes : un gain de coût et un gain de recette ne peuvent pas être de signe arbitraire ; ils sont vérifiés. |
+| S191-5 | CORRIGÉ | `804156e69` | Une prime d'assurance annuelle tombait **en un seul mois**. Elle se répartit sur les mois couverts, le dernier portant le reste en centimes ; un seul mois couvert garde l'ancien id, donc aucun historique ne bouge. |
+| S192-5 | CORRIGÉ | `804156e69` | `projektZeitraeume` **écrasait** une période quand deux projets partageaient une clé ; elles fusionnent (`Math.max` sur les jours, un compte de projets, `mehrdeutig: true`). |
+| S196-3 | CORRIGÉ | `a7354b8b1` | `zahlOderNull` de l'écran de décision avait la même lecture fautive que S189-4 ; elle délègue à `zahlAusDe`. |
+| S196-4 | CORRIGÉ | `a7354b8b1` | Le `preisJeNacht` du dossier chiffrait **sans** dire si la Schicht est de nuit, ni la veille, ni le lendemain : une nuit de trop ou de moins sur chaque prix. Les quatre faits sont passés à `naechteRechnen`. |
+| S197-6 | CORRIGÉ | `fbf25c2f4` | `fahrtenProWoche` partait tel quel comme **nombre de trajets du séjour** : cinq par semaine sur trois semaines ne faisaient que cinq. Les semaines entières comptent (`ceil(jours/7)`), plafonnées à un aller-retour par jour planifié. *La variante « × jours / 7 » du classeur rendait 4 sur une mission de 5 jours là où le banc ㉔ mesure 5 : écartée au profit de l'alternative, sans toucher au banc.* |
+| S197-8 | CORRIGÉ | `fbf25c2f4` + `0d2f17491` | `Number("")` vaut 0 et 0 est fini : un coût réel laissé **vide** devenait un logement gratuit, l'économie réelle gonflait du prix du séjour, et la ligne affirmait tenir ce chiffre du terrain. *Resserré ensuite : `Number("   ")` vaut 0 aussi — mon premier jet ne comparait qu'à la chaîne vide, et **mon propre banc l'a trouvé**. Les blancs se coupent avant de juger.* |
+| S198-1 | CORRIGÉ | `a7354b8b1` | Le Soll d'un mois se sondait au **seul 15**. Un bail qui commence le 20 ou finit le 10 n'est actif aucun 15 de ce mois : son loyer disparaissait, alors que les échéances du plan le réclamaient. Le mois se sonde au 15, puis au 1er, puis à son dernier jour (`monatsEnde`, calculé par le jour 0 du mois suivant, à midi). |
+| S198-4 | CORRIGÉ | `a7354b8b1` | Le repli du terme triait par `von` **décroissant** : une maison dont le bail A finissait en août et dont le bail B commence en novembre annonçait, le 15 septembre, « Vertrag endet 2026-12-31 », et « abgelaufen » ne se disait jamais. Le repli prend le dernier bail **commencé** ; un bail à venir ne sert que s'il n'y a rien derrière. |
+| S198-5 | CORRIGÉ | `a7354b8b1` | Le double loyer groupait par `maId` **sinon** le nom : la donnée mixte de production (l'import pose des comptes, l'écran des noms) tombait dans deux groupes et n'était pas vue. Le nom résout vers un compte connu du parc, sinon le nom normalisé groupe. *Le champ `ma` rendu reste ce qu'il a toujours été — la clé technique ne sort pas.* |
+| S199-1 | CORRIGÉ | `0d2f17491` | Le lit se sondait au **premier jour** et cette réponse valait pour tout le séjour, dans les deux sens : deux nuits payées en trop, ou « Unterkunft vorhanden » sur un homme qui dort dehors jeudi et vendredi. Chaque jour est sondé ; une couverture partielle laisse la question ouverte et **se dit** (`tageOhneBett`). |
+| S199-3 | CORRIGÉ | `0d2f17491` | La clé d'un candidat est nom\|chantier\|**premier jour** : le plan décale son premier jour, la clé change, et le candidat qu'une main avait écarté revenait — à chaque décalage. Un retrait **humain** dont la période chevauche la nouvelle vaut le même candidat. Les retraits de la machine gardent leur comportement d'avant : « le cas a disparu du plan » n'est pas « on n'en veut pas ». |
+| S199-4 | CORRIGÉ | `0d2f17491` | Un dossier tombé en `angaben_fehlen` n'entrait ni dans `gewaehlt` ni dans `durchRegel` : la boucle du retrait en tirait « plus au plan » et effaçait le candidat automatique, alors que l'Einsatz était toujours planifié. Puis les données revenaient et il était réinscrit — une ligne qui disparaît et revient sans qu'aucun fait ait bougé. |
+
+## ⑤ LES 29 LOW
+
+| Id | Verdict | Commit | Ce qui se passait |
+|---|---|---|---|
+| S179-1 | CORRIGÉ | `c1652930e` | Le champ se vidait **avant** la fin de l'enregistrement : une panne perdait le texte. Le handler rend `true`/`false`, et l'appelant attend. |
+| S179-3 | CORRIGÉ | `c1652930e` | Six autres points du même écran fermaient ou vidaient sans attendre. |
+| S179-8 | CORRIGÉ | `c1652930e` | `bewertungZuruecknehmen` ne pouvait pas viser un événement précis ; `ereignisId` est optionnel et ne change rien aux appels d'hier. |
+| S184-2 | CORRIGÉ | `0f8a583ef` | Une sonde d'audit était réutilisée d'un paquet au suivant ; elle est fraîche à chaque préparation. |
+| S184-5 | CORRIGÉ | `0f8a583ef` | Une couleur `"gruen"` n'existe pas dans la palette : `"green"`. |
+| S184-6 | CORRIGÉ | `0f8a583ef` | Un refus laissait le drapeau de suivi posé, donc le geste suivant était ignoré ; il est remis à zéro sur refus **et** dans le `.catch`. |
+| S184-7 | CORRIGÉ | `0f8a583ef` | Le choix d'étendue ne savait pas quel jour venait d'être basculé ; un `letzterTag` le porte. |
+| S184-8 | CORRIGÉ | `0f8a583ef` | `freigabeTat` n'avait pas de `catch` : une panne restait muette à l'écran. |
+| S185-5 | CORRIGÉ | `0f8a583ef` | Le jour se prenait sur l'horloge du navigateur ; il se prend sur **Europe/Berlin** (`berlinTag`, via `Intl` — jamais un décalage écrit à la main : l'heure d'été bouge). |
+| S188-6 | CORRIGÉ | `804156e69` | Une action de masse s'arrêtait au premier refus et le toast ne disait rien ; chaque élément a son `try/catch`, et le compte rendu nomme repris / bloqués / en panne. |
+| S189-8 | CORRIGÉ | `804156e69` | Les quatre seuils se sauvaient vides ou dans le mauvais ordre ; ils sont validés (et orange > vert refusé). |
+| S190-7 | CORRIGÉ | `804156e69` | Un domaine ou une confiance inconnus se perdaient ; ils retombent sur « sonstiges » / « mittel ». |
+| S190-8 | CORRIGÉ | `804156e69` | L'avis de correction n'allait qu'à un seul destinataire ; il va à l'ensemble des concernés. |
+| S191-1 | CORRIGÉ | `804156e69` | …avec un id **déterministe** par destinataire : rejouer le geste remplace l'avis au lieu d'en ajouter un (règle 19). |
+| S191-4 | CORRIGÉ | `804156e69` | Un `erreicht` chiffré sans motif passait ; le motif est exigé dès qu'un chiffre est posé. |
+| S191-6 | CORRIGÉ | `804156e69` | La part égale se divisait par **toutes** les lignes, inactives comprises : chacune recevait moins que sa part. Seules les lignes actives (des jours ou une quantité) comptent. |
+| S192-1 | CORRIGÉ | `804156e69` | Une ligne qui coûte sans aucune recette ne se signalait pas ; `erloesFehlt` le dit, et la somme le compte. |
+| S192-3 | CORRIGÉ | `804156e69` | `seedeDemoStatistik` écrivait **sans attendre** : la graine pouvait manquer à la lecture suivante. |
+| S192-4 | CORRIGÉ | `804156e69` | Un tri de mouvements comparait des dates par soustraction de chaînes ; il compare les horodatages. |
+| S197-1 | CORRIGÉ | `0d2f17491` | `+regeln.vertragWarnTage \|\| 60` rallumait la fenêtre la **plus large** sur le 0 que la chefin pose pour éteindre l'avertissement. Le défaut ne se prend plus que sur une absence ou un illisible. |
+| S197-3 | CORRIGÉ | `0d2f17491` | Les deux nombres et le ⏹ de la ligne des Zuordnungen s'offraient à **tous les rôles**, pendant que le « wieder öffnen » d'à côté était déjà derrière la porte : un chef de chantier posait un chiffre et ne lisait qu'un refus. Les nombres restent lisibles, ils ne sont plus modifiables. |
+| S197-4 | CORRIGÉ | `0d2f17491` | Un champ vidé donnait `+"" = 0` : le besoin d'une Baustelle s'éteignait sur une tabulation, avec un toast « angepasst ✓ » pour le confirmer. Le vide se refuse et **se dit** ; le zéro voulu passe. |
+| S198-2 | CORRIGÉ | `a7354b8b1` | Un nom de lit se comparait à la casse près ; la comparaison est insensible, comme partout ailleurs. |
+| S198-3 | CORRIGÉ | `a7354b8b1` | Le contrôle du montant d'une échéance lisait un nombre allemand à la main ; il passe par `zahlAusDe`. |
+| S198-7 | CORRIGÉ | `fbf25c2f4` | La disponibilité ne se lisait qu'à **une** date : un logement « Beendet » entre-temps restait disponible. Les trois dates qui comptent (aujourd'hui, le début, la fin) sont lues, et la première qui ferme ferme. |
+| S199-6 | CORRIGÉ | `0d2f17491` | `belegen` ne pesait que la présence de `von` : un séjour du 10 au 5 s'écrivait, comptait **zéro nuit** (donc zéro loyer, zéro Tankgeld), n'entrait dans aucune collision de lit, et restait à l'écran comme un séjour vrai. Les bornes égales restent permises — c'est un séjour d'un seul jour. |
+| S199-8 | CORRIGÉ | `0d2f17491` | Un Tank dit mais illisible (0, négatif, « k.A. ») sortait avec le motif « keine_tage » : l'écran annonçait « aucun jour planifié » alors que c'était le **prix** qui manquait, et l'homme cherchait au mauvais endroit. |
+| S200-1 | CORRIGÉ | `0d2f17491` | Sans plan chargé, « X Tage in Folge » comptait les jours **demandés**, trous compris : lundi-mercredi-vendredi devenait « 3 jours d'affilée », et sept jours épars « von Montag bis Sonntag ». Le repli prend le bloc contigu du jour jugé, comme la branche du plan juste au-dessus ; `tageBasis` garde la semaine entière par son `Math.max`, donc le signal ne faiblit pas. |
+| S200-2 | CORRIGÉ | `0d2f17491` | `verbundeBilden` groupait sur `clean(nom)` pendant que `verbundVon` cherchait avec `gleicherName` : « Hans Müller » et « hans müller » faisaient deux paquets d'un chantier chacun, donc aucun Verbund, donc le Tank du séjour entier restait invisible — ce que ce fichier existe précisément pour voir. Les deux moitiés disent enfin la même chose. |
+
+---
+
+## Ce qui n'a pas pu être vérifié
+
+* **La base Supabase de production n'a pas été touchée** (interdit, et aucun
+  besoin : tout se mesure sur le magasin mémoire `MEM` + `setDemo(true)`).
+  Les constats cités comme « mesurés à l'écran » dans les commentaires
+  d'origine du code sont repris tels quels, sans nouvelle sonde.
+* **La suite complète n'a pas été lancée** (consigne) : seuls le lot L13 et
+  les quatre modules du périmètre. Un effet de bord dans un module tiers qui
+  importe `statistik/sammler.js` ou `unterkunft/logic.js` ne serait donc pas
+  vu ici — exception faite du point ② de la section « À ROUTER », trouvé par
+  lecture des appelants.
+* **Les suites `unterkunft` et `statistik` ont dû être lancées par lots**
+  (`--maxWorkers=1`, `--max-old-space-size=3072`) : le conteneur a tué le
+  processus une fois sur la suite entière. Tous les fichiers ont été
+  couverts, en deux lots pour `unterkunft`.
+* **Aucun plafond, aucun seuil, aucun banc n'a été levé** pour faire passer
+  quoi que ce soit. *Les digues de la maison ne montent jamais.*

@@ -16,9 +16,9 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
-import { zahlDe, nennerWert, vergleichsReferenz, projektZeitraeume,
+import { zahlAusDe, nennerWert, vergleichsReferenz, projektZeitraeume,
   abschlussBild } from "../../../modules/statistik/wirtschaft.js";
-import { kostenAusFuhrpark, monateZwischen } from "../../../modules/statistik/hooks.js";
+import { kostenAusFuhrpark, monatsSpanne } from "../../../modules/statistik/hooks.js";
 import { kostenAusMaterial } from "../../../modules/statistik/sammler.js";
 import { mitLohnkosten } from "../../../modules/statistik/lohnkosten.js";
 import { entscheidungRepository,
@@ -89,13 +89,13 @@ describe("S190-2 — le point decimal n'est plus mange", () => {
     expect(alt("1500.50")).toBe(150050);
   });
   it("la nouvelle lit les deux ecritures, chacune pour ce qu'elle vaut", () => {
-    expect(zahlDe("1.5")).toBe(1.5);
-    expect(zahlDe("1500.50")).toBe(1500.5);
-    expect(zahlDe("1.150,50")).toBe(1150.5);
-    expect(zahlDe("1.150")).toBe(1150);
+    expect(zahlAusDe("1.5")).toBe(1.5);
+    expect(zahlAusDe("1500.50")).toBe(1500.5);
+    expect(zahlAusDe("1.150,50")).toBe(1150.5);
+    expect(zahlAusDe("1.150")).toBe(1150);
   });
   it("et ce qui n'est pas un nombre ne devient JAMAIS un zero mesure", () => {
-    expect(zahlDe("ungefähr")).toBe(null);
+    expect(zahlAusDe("ungefähr")).toBe(null);
     expect(abschlussBild({ vorher: 100, nachher: "ungefähr" }).messbar).toBe(false);
   });
 });
@@ -233,11 +233,11 @@ describe("S191-5 — une prime d'un an se repartit par mois", () => {
     expect(k[0].id).toBe("fuhrpark:versicherung:v-1");
   });
 
-  it("monateZwischen refuse ce qui n'est pas une periode", () => {
-    expect(monateZwischen("", "2026-03-01")).toEqual([]);
-    expect(monateZwischen("2026-03-01", "")).toEqual([]);
-    expect(monateZwischen("2026-05-01", "2026-03-01")).toEqual([]);
-    expect(monateZwischen("2026-02-10", "2026-04-02"))
+  it("monatsSpanne refuse ce qui n'est pas une periode", () => {
+    expect(monatsSpanne("", "2026-03-01")).toEqual([]);
+    expect(monatsSpanne("2026-03-01", "")).toEqual([]);
+    expect(monatsSpanne("2026-05-01", "2026-03-01")).toEqual([]);
+    expect(monatsSpanne("2026-02-10", "2026-04-02"))
       .toEqual(["2026-02", "2026-03", "2026-04"]);
   });
 });
