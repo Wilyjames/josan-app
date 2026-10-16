@@ -328,12 +328,17 @@ describe("S178-2 · inventarSpeichern lit le droit DANS l'objet de l'article", (
     await expect(materialRepository.inventarSpeichern({ ...ART }, DEPOT)).resolves.toBeTruthy();
   });
 
-  it("CE QUI RESTE : sans role du tout, la porte passe ENCORE — le dernier pas est nomme", async () => {
-    // Etat assume, pas oubli. Rendre `rolle` Pflicht refuserait 25 appels de
-    // bancs dans 11 fichiers hors du perimetre etendu de ce lot. Le jour ou
-    // ils recoivent un role, cette mesure-ci est l'endroit a retourner :
-    // `.resolves` devient `.rejects`, et la garde est Pflicht.
-    await expect(materialRepository.inventarSpeichern({ ...ART })).resolves.toBeTruthy();
+  it("LE ROLE EST Pflicht : sans role du tout, la porte REFUSE", async () => {
+    // Cette mesure disait l'inverse il y a une heure, et c'etait honnete :
+    // les 25 derniers appels sans role vivaient dans 11 fichiers hors du
+    // perimetre de ce lot. La coordination les a joints, ils portent leur
+    // role, et la mesure s'est retournee — ce qui est tout ce qu'on
+    // demandait a l'endroit ou elle etait posee.
+    await expect(materialRepository.inventarSpeichern({ ...ART }))
+      .rejects.toThrow(/Materialverwaltung/);
+    const u = await materialRepository.uebersicht();
+    expect(u.inventar.some((a) => a.name === ART.name),
+      "et rien n'a ete ecrit au passage").toBe(false);
   });
 });
 

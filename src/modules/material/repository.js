@@ -718,22 +718,27 @@ const kv = {
    *  garde et ne sont pas persistes — `felder`, juste en dessous, est une
    *  LISTE BLANCHE et il n'y a aucun `...artikel`.
    *
-   *  LA GARDE N'EST PAS ENCORE Pflicht, et il reste exactement une chose a
-   *  faire pour qu'elle le soit : 25 appels de bancs, dans 11 fichiers hors
-   *  du perimetre etendu de ce lot, n'envoient aucun role (ils sont nommes au
-   *  rapport). Les 99 appels du perimetre et du perimetre etendu en portent
-   *  un. Le chemin de PRODUCTION, lui, est deja garde : l'ecran envoie
-   *  `rolle: drole || ""`, et la chaine vide n'est pas `null` — elle entre
-   *  donc dans la garde, ou `darfSchreiben` la refuse. */
+   *  LE ROLE EST Pflicht. Il l'est depuis que les 124 appels du depot en
+   *  portent un : 99 dans le perimetre et le perimetre etendu, puis les 25
+   *  derniers, dans 11 fichiers que la coordination a joints au perimetre.
+   *  Un appelant qui n'envoie AUCUN role est donc refuse, et c'est le sens de
+   *  la garde : on n'ecrit pas le `bestand` et le `preis` d'un article sans
+   *  dire qui on est. L'absence de role n'est pas une dispense.
+   *
+   *  CE QUE CETTE PORTE DEMANDE DESORMAIS A L'ECRAN, et il faut le savoir en
+   *  lisant cette branche seule : `src/legacy/App.jsx` doit passer
+   *  `rolle: drole || ""`. C'est le lot L01 qui le pose (commit c9f21c733 sur
+   *  sa branche), et ce n'est PAS encore sur cette branche-ci, qui ne touche
+   *  pas App.jsx. Donc : cette branche fusionnee AVANT celle de L01
+   *  refuserait l'enregistrement d'un article en production. L'ordre de
+   *  fusion n'est pas indifferent, il est ecrit au rapport. */
   async inventarSpeichern(artikel, opt = {}) {
     const _a = artikel || {};
     const _o = opt || {};
     const rolle = _a.rolle !== undefined ? _a.rolle : _o.rolle;
     const schreibRechte = _a.schreibRechte !== undefined ? _a.schreibRechte : _o.schreibRechte;
-    if (rolle != null) {
-      const rechtFehler = materialRechtFehler(rolle, schreibRechte);
-      if (rechtFehler) throw new Error(rechtFehler);
-    }
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const fehler = inventarArtikelFehler(artikel);
     if (fehler) throw new Error(fehler);

@@ -59,7 +59,7 @@ function formGeprueft(e, { domaene, aktion }) {
 // ------------------------------------------------------------
 describe("n°158 · UNIT — un acte durable écrit son entrée", () => {
   it("① Material : l'article s'inscrit à sa création, à sa modification, à sa suppression", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Kegel", kategorie: "absperrung", bestand: 4 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "P-Bank-Kegel", kategorie: "absperrung", bestand: 4 });
     let log = await verlaufListe("material");
     formGeprueft(log.find((e) => e.aktion === "artikel_angelegt"), { domaene: "material", aktion: "artikel_angelegt" });
     expect(log.find((e) => e.aktion === "artikel_angelegt").nachher).toContain("P-Bank-Kegel");
@@ -91,7 +91,7 @@ describe("n°158 · UNIT — un acte durable écrit son entrée", () => {
   });
 
   it("③ aucune action n'est écrite DEUX fois (la seconde moitié de la clause)", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Doppel", kategorie: "sonstiges", bestand: 1 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "P-Bank-Doppel", kategorie: "sonstiges", bestand: 1 });
     await materialRepository.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt");
     const log = await verlaufListe("material");
     for (const aktion of ["artikel_angelegt", "artikel_geloescht"])
@@ -314,7 +314,7 @@ const BEKANNT = {
 
 describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () => {
   it("④ repository → journal → LECTEUR : l'acte est relu par verlaufListe, avec ses champs", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Kette", kategorie: "werkzeug", bestand: 2 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "P-Bank-Kette", kategorie: "werkzeug", bestand: 2 });
     // le lecteur RÉEL de l'écran Verlauf (pas une relecture du KV à la main)
     const alle = await verlaufListe();
     const e = alle.find((x) => x.ref === a.id);
@@ -327,7 +327,7 @@ describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () =
 
   it("⑤ appelant → module : l'acteur déclaré par l'app se retrouve dans la trace", async () => {
     setVerlaufAkteur({ name: "Anna", rolle: "Materialwirtschaft" });
-    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Akteur", kategorie: "sonstiges", bestand: 1 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "P-Bank-Akteur", kategorie: "sonstiges", bestand: 1 });
     const e = (await verlaufListe("material")).find((x) => x.ref === a.id);
     expect(e.akteur).toBe("Anna");
     expect(e.rolle).toBe("Materialwirtschaft");
