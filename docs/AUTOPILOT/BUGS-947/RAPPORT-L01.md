@@ -1056,10 +1056,51 @@ porte dans son perimetre.
 
 Donc, dit proprement : **le lot L01 rend `eslint` 0 sur tout ce qu'il touche, et
 il n'ajoute aucune erreur de lint ; il ne rend pas `npm run lint` vert, parce que
-`npm run lint` etait deja rouge avant lui, a l'identique.** Si la condition de fin
-de la campagne est « lint zero » au sens de `npm run lint`, alors elle n'est
-tenable par AUCUN lot sans un travail hors perimetre sur ces seize fichiers, et
-c'est a la coordination de dire si elle le veut et de qui.
+`npm run lint` etait deja rouge avant lui, a l'identique.**
+
+### ET LA PHRASE QUE J'AVAIS MISE ICI ETAIT FAUSSE — je la retire et je dis pourquoi
+
+J'avais ecrit, a cette place : « si la condition de fin de la campagne est "lint
+zero" au sens de `npm run lint`, alors elle n'est tenable par AUCUN lot sans un
+travail hors perimetre sur ces seize fichiers », et j'avais appele ces vingt
+erreurs « une dette de maison anterieure a la campagne ». **La premiere moitie est
+fausse, et la seconde est vraie de la dette mais fausse de son sort.** Mesure :
+
+```
+npm run lint   (= eslint .)
+  base e551f9635                                exit 1    20 erreurs + 3 avertissements
+  ma tete 007db762b                             exit 1    les memes, identiques
+  origin/bugs947/integration                    EXIT 0    zero, zero
+  fusion integration + ma tete (c5, r08 resolus) EXIT 0
+```
+
+**La condition est non seulement tenable : elle est DEJA TENUE sur la tete du
+train.** La campagne a paye cette dette. Et les huit
+`Cannot call impure function during render` que j'avais attribues a « quatre
+composants dans aucun perimetre de lot » sont **fermes, les quatre, le 16.10
+entre 01:51 et 05:06** :
+
+| Fichier | Commit | Heure |
+|---|---|---|
+| `src/modules/notation/components/StellungnahmeBereich.jsx` | `c1652930e` | 16.10 01:51 |
+| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | `929520ba5` | 16.10 01:56 |
+| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | `f2b360ee7` | 16.10 03:52 |
+| `src/modules/zeitbefund/components/Zeiterfassung.jsx` | `ef3a1796d` | 16.10 05:06 |
+
+**L'idiome, nomme pour que personne ne le re-derive** : la frappe de la clef
+d'idempotence **sort du corps du composant et monte au MODULE**. Mot pour mot dans
+`StellungnahmeBereich.jsx` : « Au MODULE : le corps d'un composant ne doit rien
+tirer d'impur (`react-hooks/purity`), et cette frappe n'a jamais eu lieu pendant
+un rendu de toute facon », puis
+`const neueObjRufKlef = () => "r-" + Math.random()… + Date.now()…`. Les huit
+erreurs etaient **le meme idiome a huit endroits**.
+
+**Comment je me suis trompe, parce que c'est la lecon et pas l'erreur** : j'ai
+joue `eslint .` sur la base et sur ma branche, les deux identiques, et j'ai
+generalise a toute la maison **sans jouer la tete du train**. C'est exactement la
+faute que je passe la journee a nommer ailleurs — **un chiffre vrai sous un
+perimetre que je n'ai pas dit.** Un `eslint .` de plus, sur un troisieme arbre,
+suffisait.
 
 ### Ce que je demande, et ce que je ne demande pas
 
@@ -1159,11 +1200,18 @@ et jouer l'union des trois. Chez moi, le troisieme terme vaut 93 fichiers et
 
 ### Et ce que ca change pour « cette tete est bonne a fondre »
 
-Une condition que je n'avais pas donnee ce matin, parce que je ne la connaissais
-pas : **ma tete fondue sur un arbre qui ne porte PAS le dictionnaire est rouge sur
-`i18n.coverage`.** Avec `f7d435573`, elle est verte, mesure faite. Donc : bonne a
-fondre **avec cette tete-la, ou avec une qui porte les six chaines**, et pas sur
-un arbre qui ne les a pas.
+Dit d'abord trop etroitement, puis mesure : **ma tete, SEULE, est rouge sur deux
+choses** — `i18n.coverage` (5 cas) et `eslint .` (20 erreurs) — **et les deux
+viennent de moities qui ne sont pas dans mon perimetre et que la tete du train
+porte deja.** Fondue, elle est verte sur les deux : `eslint .` **exit 0** et
+`i18n.coverage` **10/10**, mesures sur la fusion avec `f7d435573`, `c5` et `r08`
+resolus.
+
+Donc la formule juste n'est pas « verte sauf condition » : **elle est verte a sa
+place, et rouge isolee pour des raisons qui sont le decoupage en lots, pas des
+defauts.** Un lot dont la moitie dictionnaire et la moitie composants vivent
+ailleurs ne peut pas etre vert seul, et ce n'est pas une dette : c'est la forme du
+decoupage.
 
 ---
 
