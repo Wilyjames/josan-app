@@ -738,9 +738,33 @@ porte deux classes (specificite 0,2,0), `.toast` seul une (0,1,0), et **la
 specificite bat l'ordre**. Le rouge tient. En revanche c'est bien la l.1307 qui
 donne le fond du toast SANS type : entre le `.toast{…}` de la l.172 et celui de
 la l.1307, a specificite egale, **le dernier gagne** — d'ou
-`rgba(19,26,38,.92)` dans la table ci-dessus et non `C.shell` (#0C1826). Aucune
-autre regle du gabarit ne touche `.toast.err`, `.toast.warn` ou `.toast.ok` :
-la l.173 est la seule.
+`rgba(19,26,38,.92)` dans la table ci-dessus et non `C.shell` (#0C1826).
+
+**ET L'ENUMERATION COMPLETE, parce que deux `grep` differents ont donne deux
+reponses et qu'aucun des deux ne repondait a la question.** Le gabarit porte
+**QUATRE** blocs `.toast{` — l.172, l.1307, **l.5505** (dans la requete media
+mobile, indentee, donc invisible a un `grep '^\.toast{'`) et l.7276. Mais le
+nombre de blocs n'est pas la question : **la question est quelles lignes posent
+un fond sur un selecteur de toast**, et la reponse est anchor-independante et
+complete :
+
+```
+$ grep -n '\.toast' src/styles.js | grep background
+  172  .toast{background:${C.shell};…}
+  173  .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+ 1307  .toast{background:rgba(19,26,38,.92);…}
+```
+
+**TROIS lignes, et pas une de plus.** Les l.5505 (`width`, `text-align`) et
+l.7276 (`border-radius`, `box-shadow`) ne posent aucun fond, donc elles ne
+changent rien au resultat. **Mais c'est la bonne facon de le savoir** : compter
+les blocs depend de l'ancre et de l'indentation, chercher la propriete ne depend
+de rien. **Troisieme forme du meme defaut dans la meme heure, sur le meme
+sujet** : la premiere fois mon instrument ne pouvait pas trouver la regle
+(`--include=*.css`), la deuxieme il repondait a une question plus etroite qu'il
+n'y paraissait (`'^\.toast{'` manque la l.5505). **La parade n'est pas un
+meilleur motif, c'est de chercher la PROPRIETE qui decide plutot que les
+endroits ou elle pourrait etre.**
 
 **LA LECON EST SUR L'INSTRUMENT, et elle est de L13** : « un `grep` vide ne
 prouve rien tant qu'on n'a pas montre qu'il aurait trouve quelque chose s'il y
