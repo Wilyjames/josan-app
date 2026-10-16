@@ -19547,6 +19547,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    pieds d actions et les pastilles d etat se posent sur la surface ; ce
    qui demande un repere le recoit par un liseré, a gauche ou autour. */
 .maapp :is(.sm-s-zeit,.sm-kopfpunkte,.sm-abs,.sm-stumm,.aktionen-unten,.schirm-kopf,.ze-filter,.hint,.seg2,.ma-an-item.ungelesen,.okrow.warte,.mc-ln,.frei-strip,.autochip,.mc-sakra,.ma-mat-empty,.uk-fakten span,.ma-mat-meta span){background:none}
+/* 16.10.2026, Wilfrid : « Ici ca beugue » (photo) — une surface COLLANTE ne
+   peut pas etre transparente : .schirm-kopf (sticky z-20) et .ze-filter
+   (sticky z-4) avaient recu background:none ci-dessus, et le contenu
+   defilait DESSOUS en transparence (chips des filtres melees aux boutons de
+   l en-tete, cartes des Kasten sous les selecteurs). L intention « plus
+   d aplats beiges » reste : le fond est celui de la PAGE (--grund), plat,
+   mais opaque. */
+.maapp :is(.schirm-kopf,.ze-filter,.aktionen-unten){background:var(--grund)}
 .maapp :is(.hint,.sm-stumm,.sm-abs){border:0;border-left:2px solid var(--linie-stark);border-radius:0;padding-left:var(--sp-3)}
 .maapp :is(.ma-an-item.ungelesen,.mc-sakra){border-left:2px solid var(--akzent)}.maapp .mc-sakra.self{color:var(--tinte)} /* 14.10.2026 : « Du bist Sakra » stand weiss auf weiss */
 .maapp .okrow.warte{border:0;border-left:2px solid var(--st-warn);border-radius:0;padding-left:var(--sp-3)}
