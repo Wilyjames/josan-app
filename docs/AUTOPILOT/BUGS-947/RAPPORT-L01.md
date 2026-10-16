@@ -1,6 +1,6 @@
 # RAPPORT L01 — `src/legacy/App.jsx`
 
-Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
+Branche : `bugs947/l01-legacy-appjsx`. Base : **`e551f9635`** (le sha, pas la ref : `origin/bugs947/base` a bouge le 16.10 a 03:25, section dediee plus bas).
 
 > **CE RAPPORT SERT AUSSI DE BOITE AUX LETTRES.** Cette session de nuage ne peut
 > pas ecrire aux autres sessions (`SendMessage` rend : « this cloud session cannot
@@ -50,7 +50,10 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 320  320
+# ATTENTION : la ref origin/bugs947/base A BOUGE le 16.10 a 03:25 (section dediee
+# plus bas). La base de CE rapport est le sha e551f9635. Les deux donnent 320/320,
+# mesure, mais c'est le sha qu'il faut passer.
+git diff --numstat e551f9635..HEAD -- src/legacy/App.jsx             # 320  320
 wc -l src/legacy/App.jsx                                            # 22050
 
 # et la preuve qu'aucun commentaire n'a ete AJOUTE, plutot que ma parole :
@@ -917,7 +920,7 @@ precisement le danger du second point.
 
 ### 1. `c5-die-kette-der-integration.test.js` — le conflit, et la resolution OFFERTE
 
-`git merge-tree origin/bugs947/integration origin/bugs947/l01-legacy-appjsx` ne
+`git merge-tree <la tete d'integration> origin/bugs947/l01-legacy-appjsx` ne
 rapporte qu'un conflit, celui-la. Les deux cotes ont repare le meme cas
 (« le compteur de menu ne compte pas ZERO sur une lecture non faite ») au meme
 endroit, et **chaque commentaire porte la moitie du diagnostic** :
@@ -1031,7 +1034,7 @@ non supposition — le meme `eslint .` joue dans l'arbre de travail sur la base
 intacte `e551f9635` :
 
 ```
-npx eslint .      # sur origin/bugs947/base
+npx eslint .      # sur origin/bugs947/base = e551f9635
   ✖ 23 problems (20 errors, 3 warnings)
 diff <(lint sur la base) <(lint sur ma tete)
   → une seule ligne de difference, et c'est le CHEMIN dans la note de Babel
@@ -1071,12 +1074,19 @@ fausse, et la seconde est vraie de la dette mais fausse de son sort.** Mesure :
 npm run lint   (= eslint .)
   base e551f9635                                exit 1    20 erreurs + 3 avertissements
   ma tete 007db762b                             exit 1    les memes, identiques
-  origin/bugs947/integration                    EXIT 0    zero, zero
+  origin/bugs947/integration = f7d435573        EXIT 0    zero, zero
+  origin/bugs947/integration = 8d847a275        EXIT 0    zero, zero   (re-mesure)
   fusion integration + ma tete (c5, r08 resolus) EXIT 0
 ```
 
 **La condition est non seulement tenable : elle est DEJA TENUE sur la tete du
-train.** La campagne a paye cette dette. Et les huit
+train** — et sur **deux** points de sa lignee, pas un. J'ai re-joue `eslint .` sur
+la tete du moment `8d847a275` (f7d435573 en est un ancetre, verifie) : **exit 0**
+la aussi. Je l'ai refait parce que la tete d'integration a avance au moins trois
+fois pendant la journee et que **c'est moi la source du chiffre qui a retire
+quatre items du train 2** : une affirmation qui annule le travail de trois lots
+doit valoir sur la tete d'aujourd'hui, pas seulement sur celle d'il y a deux
+heures. La campagne a paye cette dette. Et les huit
 `Cannot call impure function during render` que j'avais attribues a « quatre
 composants dans aucun perimetre de lot » sont **fermes, les quatre, le 16.10
 entre 01:51 et 05:06** :
@@ -1153,7 +1163,7 @@ donc pas etre verte sur ce banc : la moitie qui le verdit n'est pas a moi.
 
 C'est la raison pour laquelle mon routage i18n etait la bonne reponse, et la
 mesure le confirme a posteriori : les six chaines sont **traduites dans les cinq
-langues** sur la tete d'integration (cinq par `183644205`, la sixieme par
+langues** sur la tete d'integration **`f7d435573`** (cinq par `183644205`, la sixieme par
 `f7d435573`), et la fusion rend 10/10.
 
 ### Le trou, nomme pour que les autres lots ne le reproduisent pas
@@ -1244,13 +1254,66 @@ joue. Trois mesures, et la troisieme est celle qui compte :
    (`9b33cf28c`, « clef par empreinte de contenu, collision FORCEE, 28 -> 28 »),
    **apres** la derniere ecriture du JSON (`c5dec37da`, 15.10 08:00). Personne ne
    l'a regenere depuis.
-3. **Et ce changement de lecteur ne bouge AUCUN verdict.** Compare cellule par
-   cellule entre la version commise et le rejeu : **767 lignes des deux cotes,
-   zero clef en plus ou en moins, et ZERO cellule dont le `stand` change**, au
-   banc comme a l'ecran. Les sommes sont identiques au chiffre :
+3. ~~**Et ce changement de lecteur ne bouge AUCUN verdict.**~~ **FAUX A LA
+   PROFONDEUR, ET JE LE RETIRE — voir la retractation juste en dessous.** Ce que
+   j'ai mesure est vrai : **767 lignes des deux cotes, zero clef en plus ou en
+   moins, et zero cellule de PREMIER RANG dont le `stand` change** (`result`,
+   `banc.stand`, `ecran.stand`), sommes identiques au chiffre —
    `banc {pass 250, fail 318, nichtGespielt 199}`, `ecran {pass 2, nichtGespielt 765}`,
-   `beideGruen 2`. Les 183 lignes qui changent sont du **detail de preuve**
-   (octets lus, empreinte, champs `beweis`), pas du jugement.
+   `beideGruen 2`. **Mais j'en ai conclu « pas du jugement », et ca, c'est faux.**
+
+### RETRACTATION — ma mesure s'arretait au PREMIER RANG, et le mouvement est en dessous
+
+L09 a compte son propre blob au lieu de reprendre mon inventaire, et il a trouve ce
+que ma mesure ne pouvait pas voir. **J'ai rejoue sa correction sur MES propres
+fichiers** — le JSON commis contre la regeneration sur la **base intacte**, donc
+sans aucun code de lot dans l'equation :
+
+```
+lignes communes                            767
+  result                 qui change          0
+  banc.stand             qui change          0     ← ce que j'avais mesure
+  ecran.stand            qui change          0     ← ce que j'avais mesure
+  banc.beweis            qui change         28     (le meme 28 que lui)
+  folgen.*.banc.stand    QUI CHANGE        243     ← CE QUE JE N'AVAIS PAS REGARDE
+  folgen.*.ecran.stand   qui change          0
+
+transitions des 243 :  nicht gespielt → PASS  103
+                       FAIL → PASS             90
+                       PASS → nicht gespielt   26
+                       nicht gespielt → FAIL   14
+                       FAIL → nicht gespielt    8
+                       PASS → FAIL              2
+```
+
+**Quatre-vingt-dix `FAIL → PASS` et deux `PASS → FAIL`, par la seule regeneration,
+sur une base ou aucun code de lot n'a bouge.** Donc ma phrase « les 183 lignes qui
+changent sont du detail de preuve, **pas du jugement** » etait **fausse** : 243
+d'entre elles sont des verdicts de CONSEQUENCE, et quatre-vingt-dix retournent un
+echec en reussite.
+
+**Ce que ma faute etait exactement** : j'ai compare les trois sommes que le fichier
+expose (`banc`, `ecran`, `beideGruen`) — qui sont toutes de premier rang — et j'ai
+rendu une conclusion sur « le jugement ». **Les sommes du fichier ne somment pas
+`folgen`.** J'ai pris la portee de l'INSTRUMENT DE RESUME pour la portee du
+fichier. C'est la meme famille que mes deux fautes precedentes de la journee — un
+chiffre vrai sous une population que je n'ai pas nommee — a ceci pres que cette
+fois **la population etait imposee par le resume que je lisais**, et qu'il fallait
+descendre dans l'arbre pour la voir.
+
+**Et ce que ca change au fond** : j'avais rendu ce negatif comme une porte fermee
+(« ce n'est pas la piste des 47 »). **La porte n'etait pas fermee, je ne l'avais
+ouverte qu'au rez-de-chaussee.** Un changement de lecteur posterieur a la derniere
+ecriture d'un registre **retourne 90 echecs en reussites au rang des consequences**,
+et c'est precisement la forme que la campagne cherche. Je ne dis pas que c'est la
+cause des 47 — **je dis que ma raison de l'ecarter ne tenait pas**, et qu'il faut
+la reprendre a cette profondeur par qui en a la charge.
+
+**Je borne celle-ci aussi, pour ne pas refaire la meme faute d'un etage** : j'ai
+compte les feuilles `stand` qui changent de valeur a l'interieur de `folgen`. **Je
+n'ai pas lu les 243**, je n'ai pas verifie si `folgen` contient d'autres verdicts
+sous un autre nom que `stand`, et je n'ai pas descendu plus bas que
+`folgen.<nom>.<canal>.stand`.
 
 ### Et ils sont TROIS, pas un — mesure complete apres les deux rayons
 
@@ -1388,11 +1451,42 @@ ma tete 48f8833be                                ROUGE  2 / 11
 fusion f7d435573 + ma tete (c5, r08 resolus)     VERT  11/11
 ```
 
-**Vert a la fusion**, et pour une raison mesuree et non esperee :
-`LIENS-LAUF-4.json` sur `origin/bugs947/integration` **ne cite plus
-`App.jsx:12707`** (`git show origin/bugs947/integration:<le registre> | grep -o
-"App.jsx:12707"` → rien). Le registre a deja ete regenere en amont apres une
-premiere fonte de mon code.
+**Vert a la fusion**, et la raison est bonne — **mais ma premiere preuve etait
+nulle, et je la remplace.**
+
+**Ce que j'avais donne (deux fois) :**
+`git show origin/bugs947/integration:<le registre> | grep -o "App.jsx:12707"` → rien.
+**Cette preuve ne vaut RIEN** : le meme grep sur la **base** rend aussi **rien**.
+Le registre ne stocke pas la chaine `"App.jsx:12707"` — il stocke `datei` et
+`zeile` dans des champs separes, et c'est le banc qui compose le message a
+l'execution. **Mon grep n'avait donc aucun pouvoir discriminant : il rendait 0 des
+deux cotes.** C'est exactement la regle de L13 retournee contre moi — *un `grep`
+vide ne prouve rien tant qu'on n'a pas montre qu'il aurait trouve quelque chose
+s'il y en avait*.
+
+**La preuve juste, par les champs** : l'entree
+`backup.dashboardsZuruecksetzen>kv:state:msgs` porte une liste `lecteurs`, et il
+suffit de la lire des deux cotes.
+
+```
+BASE                                        INTEGRATION
+  Cockpit          l.6249                     Cockpit          l.6249
+  WhatsAppExport   l.12707   ← LE LECTEUR     (absent)
+  Antraege         l.13083                     Antraege        l.13083
+  MsgsView         l.13574                     MsgsView        l.13574
+  LNView           l.14228                     LNView          l.14228
+  MatTeamMsg       l.15278                     MatTeamMsg      l.15278
+  MaterialView     l.15335                     MaterialView    l.15335
+  MaChat           l.21336                     MaChat          l.21336
+  → HUIT lecteurs                            → SEPT lecteurs
+```
+
+**Huit lecteurs sur la base, sept sur l'integration, et le seul retire est
+exactement `WhatsAppExport` a la ligne 12707** — les sept autres inchanges, memes
+lignes. Le registre a donc bien ete regenere en amont apres une premiere fonte de
+mon code, et il ne reclame plus cette lecture. **Conclusion identique, preuve
+remplacee** : la premiere etait un grep qui ne pouvait rien trouver, la seconde est
+une comparaison de champs qui montre la difference et son contenu.
 
 ### NON FAIT, avec ses coordonnees et son remede
 
@@ -1407,7 +1501,7 @@ qui a le droit :
 | la ligne qu'il cite | `src/legacy/App.jsx:12707` (signature de `WhatsAppExport`) |
 | ce qui a change | le prop `msgs` est ote, devenu inutilise par le passage de `setMsgs(...)` a `setMsgs(p=>...)` a la l.12777 |
 | le remede | `node scripts/v10/lauf4/liens.mjs`, qui reecrit `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` |
-| deja fait en amont ? | **oui**, le registre de `origin/bugs947/integration` ne cite plus cette ligne |
+| deja fait en amont ? | **oui**, le registre de `origin/bugs947/integration` **a `f7d435573`** ne cite plus cette ligne (preuve par champs, plus bas) |
 
 ### Et `gate-sweep.test.js`, puisqu'il m'a ete signe
 
@@ -1562,6 +1656,91 @@ type en route, le defaut y est peut-etre reel — ce n'est pas mon perimetre et 
 l'ai pas joue. Ce que je signe : **dans `App.jsx`, les 353 appels sont enumeres, et
 aucune annonce d'echec n'est sans type.** Le defaut, pour cette partie, est
 **REJETE avec son motif**, et le motif est un compte complet et non une lecture.
+
+---
+
+## LA REF DE BASE A BOUGE SOUS MA BRANCHE — ET UNE REF N'EST PAS UN TERME (16.10)
+
+Trouve en verifiant une regle qu'on venait de me passer (« le seul terme qui
+discrimine est la base de campagne »). **Je l'ai appliquee a ma propre branche et
+j'ai trouve autre chose : le terme que tout mon rapport cite n'est pas un commit,
+c'est un POINTEUR, et il a bouge.**
+
+```
+historique de la ref origin/bugs947/base :
+  c3462c6ea  16.10 03:25  Rectification : la base des lots est la VRAIE tete, …
+  e551f9635  16.10 03:12  Campagne BUGS-947 : le rapport d audit decoupe en seize lots
+  76b259d1c  15.10 22:32  Le J0 est tranche par Wilfrid, …
+
+j'ai branche sur e551f9635 ; la ref vaut aujourd'hui c3462c6ea
+→ origin/bugs947/base N'EST PAS ancetre de ma tete
+```
+
+**Ce que ca change a mes chiffres : RIEN, et je le mesure au lieu de le supposer.**
+`c3462c6ea` ne touche qu'un fichier, `docs/AUTOPILOT/BUGS-947/README.md`
+(+12 / −3) — aucun code, aucun banc, aucun `src/lib`. Les deux termes donnent le
+meme resultat :
+
+```
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 320  320
+git diff --numstat e551f9635..HEAD           -- src/legacy/App.jsx   # 320  320
+```
+
+**Ce que ca change a la LECTURE de ma branche : un piege, et il m'accuserait.**
+Diffee contre la ref telle qu'elle vaut aujourd'hui, ma branche rend :
+
+```
+3  12  docs/AUTOPILOT/BUGS-947/README.md
+```
+
+**Douze lignes otees : ma branche a l'air de DEFAIRE la rectification de Wilfrid.**
+Je n'ai jamais touche ce fichier — `git log origin/bugs947/base..HEAD --
+docs/AUTOPILOT/BUGS-947/README.md` rend **0 commit de moi**. Ma branche est
+seulement **anterieure** a la rectification. Et il n'y a pas de danger reel, je
+l'ai verifie : la tete d'integration **porte** la rectification, et
+`git merge-tree` ne signale **aucun conflit** sur ce fichier — git garde la
+rectification, puisque mon cote n'y change rien.
+
+**La lecon, et elle corrige la regle qu'on venait de m'apprendre d'un cran :
+« comparer a la base de campagne » ne suffit pas si on la nomme par sa REF. Une
+ref est un pointeur mobile ; un terme de comparaison doit etre un SHA.** Mon
+rapport dit « `origin/bugs947/base` » partout, et ce nom designe aujourd'hui autre
+chose qu'au moment ou j'ai mesure. Les chiffres tiennent par chance — la
+rectification est un doc — mais la formule ne tenait pas. **Donc : pour rejouer ce
+rapport, la base est `e551f9635`**, et c'est ce sha qu'il faut passer aux commandes
+de verification, pas le nom de la branche.
+
+C'est la troisieme fois aujourd'hui que ma branche porte une **copie perimee** d'un
+objet que la tete a deja corrige : le registre `liens` (mon rouge), le banc `r08`
+cote fenetre, et maintenant ce README. **Dans les trois cas le rouge ou l'ecart est
+reel, local, et se ferme a la fonte** — et dans les trois cas la seule chose a
+faire est de le DIRE, pas de le reparer chez moi.
+
+---
+
+## LA SEULE REGLE DE METHODE QUE CE LOT A PRODUITE, ECRITE ICI PARCE QUE C'EST LE SEUL ENDROIT DURABLE
+
+Tout le reste de ce rapport est une mesure ou une correction. Ceci est une regle,
+et elle est sortie d'un geste et non d'une idee : j'ai re-joue `eslint .` sur la
+tete du train alors que je l'avais deja mesuree deux heures plus tot, parce que
+**c'etait mon chiffre qui avait retire quatre items du train 2**.
+
+> **La fraicheur exigible d'une mesure est proportionnee a ce qu'elle retire aux
+> autres.**
+
+Une mesure qui ne sert qu'a mon propre rapport peut avoir l'age de mon rapport.
+Une mesure qui **annule le travail de trois autres lots** doit valoir sur la tete
+d'aujourd'hui, et c'est a moi de la refaire — pas a eux de decouvrir qu'on leur a
+retire un item sur un chiffre perime. Le cout est de huit minutes ; le cout de
+l'inverse est qu'un lot reprenne un travail deja fait, ou qu'il ne reprenne pas un
+travail qui restait a faire.
+
+Et la raison pour laquelle cette regle ne se deduit pas des autres : toutes mes
+autres fautes du jour se voyaient en descendant d'un rang, en changeant d'arbre ou
+en montrant qu'un `grep` discrimine. **Celle-la ne se voit nulle part** — une
+mesure perimee qui etait juste reste juste a son heure, et rien dans le resultat ne
+dit qu'elle a cesse de porter. Seul l'USAGE qu'on en fait dit a quelle fraicheur
+elle est tenue.
 
 ---
 
