@@ -653,23 +653,49 @@ branche que la fusion rend seulement visible.
 
 ### La derivation — TROISIEME VERSION, et les deux premieres sont dans l'histoire pour une raison
 
-**FORME DE REFERENCE, a poser telle quelle :**
+**FORME DE REFERENCE — QUATRIEME VERSION, et c'est la derniere parce qu'elle n'a plus
+de motif faux :**
 
     const MARQUE = "abmeldungGewollt.current = true;";
     const ohneKommentare = (t) => t
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/(^|[^:])\/\/.*$/gm, "$1");          // cf. b3-qualis:43
-    const CODE = ohneKommentare(GATE);                 // AVANT de compter — voir ci-dessous
+    const CODE = ohneKommentare(GATE);                 // AVANT de compter — voir (2)
     const sorties = [...CODE.matchAll(/supabase\.auth\.signOut\(/g)];
     expect(sorties.length, "un nouveau signOut() est apparu : l'armer aussi").toBe(2);
+    let depuis = 0;
     for (const m of sorties) {
-      const avant = CODE.slice(0, m.index);
-      const k = avant.lastIndexOf(MARQUE);
-      expect(k, "un signOut() part sans armer abmeldungGewollt").toBeGreaterThanOrEqual(0);
-      expect(avant.slice(k + MARQUE.length),
-        "un AUTRE depart s'est glisse entre l'armement et cette sortie")
-        .not.toMatch(/supabase\.auth\.signOut\(/);
+      // LE SEGMENT PROPRE A CETTE SORTIE : de la sortie precedente a celle-ci.
+      // C'est ce qui rend le motif VRAI — voir (4).
+      const segment = CODE.slice(depuis, m.index);
+      expect(segment.lastIndexOf(MARQUE),
+        "cette sortie n'a pas d'armement qui lui soit propre").toBeGreaterThanOrEqual(0);
+      depuis = m.index + m[0].length;
     }
+
+**(4) POURQUOI UNE QUATRIEME VERSION : L02 A TROUVE UN MOTIF FAUX DANS LA TROISIEME, ET
+IL A RAISON.** La troisieme cherchait l'armement par `lastIndexOf` sur **tout le prefixe**.
+Si on retire le **second** des deux armements, elle remonte jusqu'a l'armement de la sortie
+**precedente**, l'intervalle contient alors l'autre `signOut`, et c'est la clause « un AUTRE
+depart s'est glisse » qui tombe — **alors que la cause reelle est que cette sortie n'a plus
+d'armement a elle**. Mesure :
+
+| etat | forme 3 (prefixe entier) | forme 4 (segment propre) |
+|---|---|---|
+| intact | vert / vert | vert / vert |
+| **second armement ote** | R: **« autre depart » — MOTIF FAUX** | R: « pas d'armement propre » |
+| premier armement ote | R: « jamais arme » | R: « pas d'armement propre » |
+| aucun armement | R / R « jamais arme » | R / R « pas d'armement propre » |
+| commentaire citant l'appel | 2 sorties, vert / vert | 2 sorties, vert / vert |
+| troisieme sortie non armee | 3 sorties, R « autre depart » | 3 sorties, R « pas d'armement propre » |
+
+**C'est MA PROPRE RESERVE appliquee a ma propre forme par quelqu'un d'autre.** J'avais
+declare le defaut pour le cas de l'ordre des assertions ; je ne l'avais pas vu pour le cas
+du second armement. **Et le remede n'est pas un libelle : c'est le SEGMENT.** En bornant la
+recherche a l'intervalle entre la sortie precedente et celle-ci, le motif devient vrai par
+construction — et la clause « un autre depart » **disparait**, parce qu'aucune autre sortie
+ne peut se trouver dans un segment ainsi borne. **Une assertion de moins, et plus un seul
+motif qui mente.**
 
 **(1) LE TROU QUE L02 A TROUVE ETAIT DANS MON CROQUIS DE MESSAGE, PAS DANS LA FORME
 CONSIGNEE — et je laisse les deux ici parce que la difference est la lecon.** Mon premier
@@ -681,7 +707,7 @@ pour lequel il existe. Mesure des deux formes sur le cas « aucun armement nulle
 | forme | cas « aucun armement nulle part » |
 |---|---|
 | mon croquis du premier message | **VERT A TORT** |
-| la forme consignee ici (avec `k >= 0`) | **ROUGE « jamais arme »**, et avec le bon motif |
+| les formes consignees ici (3 et 4) | **ROUGE**, et avec le bon motif |
 
 **C'est pour cela qu'on joue une derivation avant de la laisser poser.** Le croquis aurait
 fait entrer un vert eternel **par le correctif**, pas par le defaut.
@@ -701,7 +727,8 @@ en glissant un commentaire qui cite `supabase.auth.signOut()` :
 aujourd'hui (zero `return` dans les deux intervalles, 683 et 505), mais c'est une
 contrainte de **forme** : un `return` legitimement place entre l'armement et la sortie la
 ferait tomber **sans qu'aucun depart cesse d'etre arme**. Un garde ne doit interdire que ce
-qui casse le fait.
+qui casse le fait. **En forme 4 la question ne se pose plus du tout** : il n'y a plus
+d'assertion sur le contenu de l'intervalle.
 
 **L'ordre compte et il n'est pas decoratif** : l'assertion de COMPTE doit rester AVANT la
 boucle. Sans elle, une troisieme sortie non armee rougirait avec le mauvais motif («
