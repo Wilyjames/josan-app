@@ -501,6 +501,15 @@ son filtre en silence. `arbzgMessung` et `arbzgMap` le comptent pour zero
 minute depuis JOSAN-V2-R06. C est exactement A.2/ruheVerstoesse, que le rapport
 de L16 route a L04.
 
+**CLOS le 16.10.2026, et ce n est pas ma mesure** — la coordinatrice cloud a lu
+les deux blobs git et me l a rapporte : sur `origin/bugs947/base`,
+`if(gap>=0&&gap<11&&…)` ; sur `origin/bugs947/integration`, `if(gap<11&&…)`
+avec `ueberschneidung: gap<0` ajoute au resultat et un commentaire neuf qui
+nomme le cas (« deux postes 06-14 et 10-18 le meme jour »). L16 et L04 le
+confirment separement comme repare. Les deux lois du repos ont donc converge :
+cette divergence-la n a plus rien a router. Je la laisse ecrite parce qu elle
+dit ce que la fusion doit retrouver, pas ce qu elle doit faire.
+
 ### ⑦ Deux copies de `zahlVon`, et trois noms d export pris deux fois
 
 Observation faite en appliquant le piege que L10 a signale (« avant d exporter un
@@ -524,6 +533,73 @@ la doctrine n°321 de la maison, « la clef se fabrique a un seul endroit ».
 Les reunir touche des lecteurs de plusieurs lots, donc je ne l ai pas fait :
 **a la coordination de trancher apres la fusion.** Les deux autres noms sont des
 pieges muets pour qui ecrira un `import` de memoire.
+
+### ⑧ `lohn.js` ligne 651 (544 sur la base) — la seconde moitie de S164-7, MESUREE et NON changee
+
+La tranche vient de **L12**, pas de moi, et elle est a Wilfrid : un `proz` VIDE
+sur une regle de Zuschlag **cochee active** doit-il valoir le STANDARD de la
+regle — ce que fait `setNachweisSatz` dans SON ecran (« leeres Feld =
+Standard ») — ou rester 0 EUR ? Sa mesure : **une nuit de dimanche sortait a
+0,00 EUR de Zuschlag avec une regle active en face.** Sa moitie a lui est
+posee ; la mienne est la ligne
+
+```js
+if(!r||!r.aktiv||!(+r.proz))continue;   // src/lib/lohn.js:651
+```
+
+Je n ai RIEN change : c est un chiffre de paie, et rien dans le depot n enonce
+ce qu une regle active au taux vide doit payer. J ai mesure, parce que c est ce
+qui manquait au dossier. Banc temporaire, joue puis **retire** — aucun banc ne
+fige une decision qui n est pas prise. Repere calcule a la main : nuit du
+dimanche 09.08.2026, 22:00-06:00, 480 min nettes, 18,00 EUR/h — NZ 25 % sur
+8 h = **36,00** ; SZ 50 % sur les 2 h de dimanche (22:00-24:00) = **18,00** ;
+total **54,00**. La mesure rend exactement cela.
+
+| `proz` de la regle active | aujourd hui | sans la garde |
+|---|---|---|
+| `50` | SZ 18,00 · total 54,00 | identique |
+| `""` (champ efface) | **regle sautee, ligne ABSENTE, total 36,00** | `+""` vaut 0 : **ligne a 0,00 EUR presente**, total 36,00 — PAS de NaN |
+| `0` pose expres | regle sautee, **ligne absente**, total 36,00 | ligne a 0,00 presente |
+| absent (`delete proz`) | regle sautee, total 36,00 | **total NaN** |
+| `"12,5"` (virgule allemande) | **regle sautee en silence**, total 36,00 | **total NaN** |
+| `"12.5"` / `"50"` (point, chaine) | 4,50 / 18,00 — passent | identique |
+
+**Trois faits pour la fenetre, qu aucune relecture ne donne :**
+
+1. **Ce que la garde protege n est PAS le champ vide.** `+""` vaut 0, donc le
+   cas de L12 ne produit aucun NaN : la garde n y gagne qu une ligne a 0,00 EUR
+   en moins. Ce qu elle protege vraiment, c est `proz` ABSENT ou **non
+   numerique** : sans elle, `eur` vaut NaN, **le total du mois devient NaN et
+   emporte avec lui le Nachtzuschlag SAIN de 36,00 EUR**. Mesure. C est la
+   meme famille que S073-8 (une entree `null` dans `regeln`, « config abimee,
+   import ancien ») : une regle illisible ne doit pas emporter les autres.
+   Une correction qui retire la garde doit donc garder un refus explicite du
+   non-numerique — l enonce de ce lot : **quand une mesure s elargit, nommer ce
+   qu elle doit continuer a refuser.**
+2. **Un troisieme cas, de l argent, que personne n a encore nomme :
+   `"12,5"` a l allemande rend NaN, donc la regle est sautee EN SILENCE** — une
+   regle active, au taux visiblement renseigne, qui paie 0,00 EUR. L ecran
+   (`LohnBereich.jsx:2056`, `type="number"` + `+e.target.value`) ne peut pas
+   l ecrire, mais un import ancien ou une config migree, si — c est par cette
+   porte exacte que S073-8 est entre. Et ma bibliotheque sait deja lire un
+   nombre allemand (`zahlVon`, S046-7/S071-3) : la regle existe, elle n est
+   simplement pas appliquee ici.
+3. **« vide = standard » n est PAS implementable ici pour toutes les regles.**
+   Le « standard » de `setNachweisSatz` est une table ECRITE EN DUR,
+   `{nz:25, sz:50, fz:125}` (`LohnBereich.jsx:1788`) — trois clefs. Dans
+   `lib/lohn.js`, au moment du calcul, le seul standard retrouvable est
+   `ZUSCHLAG_DEF.regeln` par `id` : `{z-nacht:25, z-so:50, z-fei:125, z-sa:20}`
+   — les QUATRE regles livrees, et **rien pour une regle que l utilisateur a
+   creee** (mesure : une `z-winter` a `proz:""` rend 0 et n a aucun standard a
+   retrouver). Le taux vit dans `r.proz` et nulle part ailleurs : une fois le
+   champ efface, l ancienne valeur est perdue. Aligner `lib/lohn.js` sur
+   l ecran couvrirait donc les regles livrees et laisserait les regles maison
+   exactement ou elles sont — ce qui est peut-etre acceptable, mais doit etre
+   DIT, pas decouvert apres coup sur un bulletin.
+
+Je n ai pas de mesure qui CONTREDISE L12 : son fait est juste, et son
+incoherence entre les deux ecrans est reelle. J ajoute ce que la garde protege,
+le cas de la virgule, et la limite du mot « standard ».
 
 ## Ce que je n ai PAS change, et pourquoi
 
