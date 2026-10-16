@@ -321,6 +321,40 @@ export function freigabeGemessen(gabarit, { plan = null, einsaetze = null, empfa
  *  personne ne pourra jamais la fermer, et le dossier attendrait pour
  *  l'éternité.
  */
+/**
+ *  BUGS-947/S058-2, S058-3 — OU LE PLAN PLACE-T-IL CETTE OBLIGATION ?
+ *
+ *  Le commentaire ci-dessous promettait que la vérification regarde « si le
+ *  plan du PDF existe ET PLACE LA CASE », et que « une obligation déclarée que
+ *  le gabarit ne situe NULLE PART n'a pas de chemin ». Le code ne regardait
+ *  que le libellé et le nombre de pages : un plan qui ne porte pas la case
+ *  passait au vert. Un plan périmé, ou mesuré sur un autre gabarit que celui
+ *  qui déclare les obligations, libérait donc un document dont une obligation
+ *  manuscrite n'avait aucune place pour être fermée.
+ *
+ *  Rend l'emplacement (`{ seite, art, … }`) ou `null`. Une obligation de
+ *  colonne se cherche dans la table qui la porte ; une obligation de zone, par
+ *  son id dans le bloc des signatures — ou par son libellé quand le gabarit
+ *  n'a pas nommé la zone (`papierPflichten` lui donne alors un id de secours).
+ */
+export function planOrt(plan, pflicht) {
+  const bloecke = plan && typeof plan === "object" && Array.isArray(plan.bloecke) ? plan.bloecke : null;
+  if (!bloecke || !pflicht || typeof pflicht !== "object") return null;
+  if (pflicht.quelle === "spalte") {
+    const tab = txt(pflicht.tabelle);
+    const sp = txt(pflicht.spalte);
+    const b = bloecke.find((x) => x && x.art === "tabelleKopf" && txt(x.tabelle) === tab
+      && (Array.isArray(x.spalten) ? x.spalten : []).some((c) => txt(c && c.feld) === sp));
+    return b ? { seite: b.seite, art: "tabelle", tabelle: tab, spalte: sp } : null;
+  }
+  const id = txt(pflicht.id);
+  const label = txt(pflicht.label);
+  const passt = (f) => (txt(f && f.id) && txt(f.id) === id) || (label && txt(f && f.label) === label);
+  const b = bloecke.find((x) => x && x.art === "unterschriften"
+    && (Array.isArray(x.felder) ? x.felder : []).some(passt));
+  return b ? { seite: b.seite, art: "unterschrift", id, label } : null;
+}
+
 export function freigabePapierPruefen(dokument, gabarit, plan) {
   const pflichten = papierPflichten(gabarit, dokument);
   if (pflichten === null) {
@@ -333,11 +367,29 @@ export function freigabePapierPruefen(dokument, gabarit, plan) {
       pflichten: pflichten.map((p) => p.label),
     });
   }
-  const ohneOrt = pflichten.filter((p) => !txt(p.label));
-  if (ohneOrt.length) {
+  //  BUGS-947/S058-2, S058-3 — DEUX FILTRES, PAS UN. Une obligation sans
+  //  libellé reste refusée comme avant ; et, ce que la promesse ci-dessus
+  //  exigeait sans que le code le fasse, une obligation que le plan ne SITUE
+  //  nulle part est refusée aussi : personne ne pourrait jamais la fermer.
+  const ohneLabel = pflichten.filter((p) => !txt(p.label));
+  if (ohneLabel.length) {
     return refus("freigabe_ohne_papierweg", {
-      pruefung: FREIGABE_PRUEFUNG.PAPIER, pflichten: ohneOrt.map((p) => p.id),
+      pruefung: FREIGABE_PRUEFUNG.PAPIER, pflichten: ohneLabel.map((p) => p.id),
     });
+  }
+  //  Le plan n'est interroge que s'il PORTE une mise en page (`bloecke`). Un
+  //  plan trop maigre pour qu'on y cherche quoi que ce soit ne prouve pas
+  //  qu'une case manque : refuser dessus serait tirer un verdict d'une
+  //  absence. Ce que la maison sait, elle le verifie ; ce qu'elle ne peut pas
+  //  lire, elle ne l'invente pas.
+  if (Array.isArray(plan.bloecke)) {
+    const ohneOrt = pflichten.filter((p) => !planOrt(plan, p));
+    if (ohneOrt.length) {
+      return refus("freigabe_ohne_papierweg", {
+        pruefung: FREIGABE_PRUEFUNG.PAPIER, pflichten: ohneOrt.map((p) => p.id),
+        grund: "kein_platz_im_plan",
+      });
+    }
   }
   return null;
 }
@@ -575,7 +627,13 @@ export function umlaufHinzufuegen(dokument, eintrag) {
   if (e.art === UMLAUF_ART.GEOEFFNET) {
     const schon = alt.find((x) => x.art === UMLAUF_ART.GEOEFFNET
       && x.version === e.version
-      && ((e.maId && x.maId === e.maId) || (!e.maId && gleicherName(x.von, e.von))));
+      //  BUGS-947/S058-6 — QUAND UN DES DEUX COTES N'A PAS D'IDENTIFIANT, LE
+      //  NOM DECIDE. Le nouveau fait portant un maId ne se comparait qu'aux
+      //  maId : une ouverture ancienne relevee au nom seul (maId null) ne
+      //  correspondait jamais, et la meme personne sur la meme version etait
+      //  rangee comme ayant ouvert deux fois.
+      && ((e.maId && x.maId === e.maId)
+        || ((!e.maId || !x.maId) && gleicherName(x.von, e.von))));
     if (schon) return { dokument: d, eintrag: schon, wiederholung: true };
   }
   return { dokument: { ...d, umlauf: [...alt, e] }, eintrag: e, wiederholung: false };
@@ -696,9 +754,17 @@ export function korrekturAnfrageAusEntscheidung(e) {
 export function korrekturAnfragen(dokument) {
   const d = normDokument(dokument);
   if (!d) return null;
+  //  BUGS-947/S058-7 — UNE DEMANDE SANS VERSION NE VAUT PLUS POUR TOUTES.
+  //  Le filtre gardait `a.version === null` sur CHAQUE version : une demande
+  //  faite sur la v1 restait ouverte sur la v2, la v3, et pour toujours — elle
+  //  bloquait des fassungen qui n'existaient pas quand elle a ete posee.
+  //  L'ecrivain (`ablage.korrekturAnfordern`) timbre toujours la version de la
+  //  piece ; seules des donnees anterieures a ce champ peuvent en manquer, et
+  //  une demande qui ne dit pas de quelle version elle parle ne peut pas etre
+  //  affirmee de celle-ci.
   return d.entscheidungen
     .map(korrekturAnfrageAusEntscheidung).filter(Boolean)
-    .filter((a) => a.version === null || a.version === d.version);
+    .filter((a) => a.version === d.version);
 }
 
 /** Celles qui demandent une DÉCISION du manager. Le choix du papier n'en est
@@ -961,7 +1027,16 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
     ? (verteilt
       // La marque de distribution est un fait rangé : même sans journal de
       // circulation, elle prouve que la pièce est partie.
-      ? dim("umlauf", verteilt.weg === VERTEIL_WEG.TEILEN ? "teilen_angefragt" : "app_gesendet",
+      //  BUGS-947/S058-8 — UN TELECHARGEMENT N'EST PAS UN ENVOI DANS L'APP.
+      //  Tout ce qui n'etait pas TEILEN devenait « app_gesendet »,
+      //  HERUNTERLADEN compris : l'ecran affichait « In der App versendet »
+      //  d'une piece que l'app n'avait jamais envoyee. Un telechargement tombe
+      //  donc sur « zu_senden » — « Noch nicht versendet », qui est vrai : rien
+      //  n'est parti par l'app. Le fait lui-meme reste dans la preuve (`weg`,
+      //  `am`, `von`), et `naechsteAktion` ne s'en sert pas : elle juge sur la
+      //  marque de distribution, pas sur cette situation.
+      ? dim("umlauf", verteilt.weg === VERTEIL_WEG.TEILEN ? "teilen_angefragt"
+        : verteilt.weg === VERTEIL_WEG.HERUNTERLADEN ? "zu_senden" : "app_gesendet",
         { am: verteilt.am, von: verteilt.von, weg: verteilt.weg, dateiId: verteilt.dateiId })
       : dim("umlauf", "nicht_gemessen", null))
     : umlauf.geoeffnet
@@ -971,7 +1046,11 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
         : umlauf.geteiltAngefragt
           ? dim("umlauf", "teilen_angefragt", { am: umlauf.geteiltAngefragt.am, von: umlauf.geteiltAngefragt.von, mal: umlauf.geteiltMal })
           : umlauf.heruntergeladen
-            ? dim("umlauf", "app_gesendet", { am: umlauf.heruntergeladen.am, von: umlauf.heruntergeladen.von, weg: VERTEIL_WEG.HERUNTERLADEN })
+            //  BUGS-947/S059-1 — `weg` n'etait jamais relu quand le libelle se
+            //  composait, donc un simple telechargement s'affichait « In der
+            //  App versendet ». Il tombe sur « zu_senden », et le fait reste
+            //  dans la preuve.
+            ? dim("umlauf", "zu_senden", { am: umlauf.heruntergeladen.am, von: umlauf.heruntergeladen.von, weg: VERTEIL_WEG.HERUNTERLADEN })
             : dim("umlauf", "zu_senden", null);
 
   // ---- RETOUR ---- « Le retour reste distinct de la complétude totale »
@@ -1115,6 +1194,12 @@ export function naechsteAktion(dimensionen) {
   if (!D) return NAECHSTE_AKTION.PRUEFEN;
   if (D.kontrolle.lage === "korrektur_angefordert") return NAECHSTE_AKTION.KORREKTUR_ENTSCHEIDEN;
   if (D.kontrolle.lage === "angenommen") return null;
+  //  BUGS-947/S057-8 — IL N'Y AVAIT AUCUNE BRANCHE POUR « abgelehnt ». Un
+  //  brouillon refuse tombait plus bas et ressortait en FREIGEBEN (« liberer
+  //  la version »), ou en SENDEN quand le contenu n'etait plus un brouillon :
+  //  l'ecran proposait de pousser plus loin une piece que la maison venait de
+  //  refuser. Un refus est une decision close, comme une acceptation.
+  if (D.kontrolle.lage === "abgelehnt") return null;
   if (D.inhalt.lage === "ersetzt") return null;
   if (D.inhalt.lage === "zu_ergaenzen") return NAECHSTE_AKTION.ERGAENZEN;
   // UNE OBLIGATION MANUSCRITE OUVERTE SUR UN DIGITAL COMPLET PASSE DEVANT TOUT

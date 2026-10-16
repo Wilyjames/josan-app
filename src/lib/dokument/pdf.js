@@ -323,7 +323,10 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
       const kopfZeilen = spalten.map((c, i) => umbruch(doc, txt(c.label), breiten[i] - 8, FS.feld, true));
       const kopfH = Math.max(...kopfZeilen.map((z) => z.length), 1) * ZEILE + 6;
       platz(kopfH);
-      bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, spalten, breiten, kopfZeilen });
+      //  BUGS-947/S058-2, S058-3 — LE BLOC NOMME SA TABLE. Sans elle,
+      //  `freigabePapierPruefen` ne pouvait pas verifier que le plan place
+      //  vraiment la colonne d'une obligation manuscrite.
+      bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, tabelle: txt(a.tabelle), spalten, breiten, kopfZeilen });
       y += kopfH;
       if (nieGefuellt || !zeilenRoh.length) {
         const h = ZEILE + 6;
@@ -408,7 +411,7 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         if (y + h > untenY) {
           neueSeite();
           platz(kopfH);
-          bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, spalten, breiten, kopfZeilen, wiederholt: true });
+          bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, tabelle: txt(a.tabelle), spalten, breiten, kopfZeilen, wiederholt: true });
           y += kopfH;
         }
         bloecke.push({ art: "tabelleZeile", seite, y, hoehe: h, breiten, zellen });
@@ -499,7 +502,10 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         }
       }
       unterschriften.push({
-        label, x: RAND + i * (zellW + gap), zellW,
+        //  BUGS-947/S058-2, S058-3 — la case porte son ID, pas seulement son
+        //  libelle : c'est par lui qu'une obligation manuscrite retrouve sa
+        //  place sur la feuille.
+        id: txt(u.id), label, x: RAND + i * (zellW + gap), zellW,
         unterschrift: s ? { name: s.name, zeit: s.zeit, geraet: s.geraet, bild: s.bild, zeile: unterschriftZeile(s) } : null,
         blockschrift: block,
       });
