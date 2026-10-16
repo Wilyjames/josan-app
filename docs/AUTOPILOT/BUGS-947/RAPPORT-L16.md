@@ -890,51 +890,78 @@ lots travaillent avec ces identifiants depuis ce matin, et les changer ferait
 plus de degats que la liste ci-dessus n'en repare — mais la liste est la, et
 c'est elle qu'il faut lire avant de clore une de ces lignes.
 
-## E.10 Un defaut qui n'est PAS dans mes 122 lignes, trouve par L04 — et pourquoi je refuse de l'annexer a mon X11
+## E.9 LE RETOURNEMENT, pose le 16.10.2026 sur `bugs947/l16-retournements`
 
-L04 a applique ma methode a ma taxonomie (E.8) : il a mesure au lieu de me
-citer. Elle tient sur les cinq lignes qu'il peut verifier, et il a trouve en
-chemin quelque chose qu'il me propose de compter comme la **septieme famille de
-X11 avec une seconde adresse**. **Je dis non, et voici pourquoi** — la precision
-du routage vaut plus que la taille de ma liste.
+La fenetre de bureau a retenu l'option 1 et pousse une branche qui porte
+l'integration. Le blocage mecanique decrit en E.6 est donc leve **sans
+contournement** : ni `push --force`, ni fusion forcee dans ma branche.
 
-**Ce qu'il a mesure, et que j'ai verifie sur sa branche** :
+**Mesure d'abord, ecriture ensuite.** La tete de cette branche est `f3d64267f`
+(et non `1c0908036` : la passe des generateurs a recale 1 146 citations
+depuis). J'ai rejoue mes 39 tests dessus avant de toucher une ligne :
+**32 rouges / 7 verts, exactement la meme liste qu'en E.6.** Le recalage des
+citations n'a donc deplace aucun de mes verdicts, et la table d'E.6 reste
+valable telle quelle.
 
-- `state:zeitbefunde` a un ecrivain et un lecteur (`ZEITBEFUND_KEY`,
-  `modules/zeitbefund/logic.js:50`) : ce n'est pas une clef morte ;
-- la maison la considere **deja** comme purgeable : `lib/dispo/kw41Loeschplan.js`
-  l.355-364 la purge « par `sid` ou `ort.weekTag` » pour une suppression de
-  SEMAINE, motif inscrit en clair. C'est un precedent, pas une supposition ;
-- **la cascade de suppression d'une Baustelle ne la nomme pas du tout** :
-  `grep -i zeitbefund src/lib/baustelleCascade.js` rend **zero** ;
-- elle pourrait l'atteindre : `baustellenLoeschplan(weeks,{weekTag,bi,…})` recoit
-  la semaine et les coordonnees, et un enregistrement issu du plan porte
-  `ort:{weekTag,bi,d,pi}` (`modules/zeitbefund/adapter.js:155`).
+**Ce que ce fichier est devenu.** Les 32 ont change de SIGNE, pas d'objet : un
+rouge dans les parties I et II ne veut plus dire qu'un defaut vit, mais
+**qu'une reparation a ete defaite**.
 
-**Pourquoi ce n'est pas mon X11.** X11 est le **RENOMMAGE** : un employe change
-de nom et ses rattachements par nom se detachent. Ceci est la **SUPPRESSION
-d'une Baustelle** qui laisse des Zeitbefunde orphelins. Meme magasin, mecanisme
-different, geste different, lot different. Et ce n'est dans **aucune** de mes
-122 lignes : ni T11 (clefs fragiles), ni une ligne de la partie A. **C'est donc
-une ligne NEUVE, et elle est a L04, pas a moi** — je l'ecris ici pour qu'elle ne
-se perde pas, pas pour l'ajouter a mon compte. Mes quatre comptes ne changent
-pas.
+- **Partie I — 12 reparations gardees en jouant le code.** `A#16` (minuit passe
+  par `istHM`, et l'ancienne garde a disparu), `A#50` (quatre casses de
+  « storniert » ne comptent plus), `A#42` (« Dez 2026–Jan 2027 »), `A#29`
+  (`<11h Ruhe` leve), `A.2/LL635-643` (le chevauchement est un constat),
+  `A.2/LL657-659` (plus de Schicht en 1970), `A.2/L192-193` (le 0 est respecte,
+  et les defauts de la maison restent quand aucune valeur n'est donnee), `A#46`
+  (`tt` prefere la clef complete — et le test APPELLE `tt`), `A#51` (une
+  facture `bezahlt` entre pour son net), `A.2/L536-540-①` (1 234,56 lu),
+  `A.2/L249` (le 0 interurbain retire, quatre formes), `A#37` (un AUTRE
+  `user.id` perd le profil, le MEME le garde).
+- **Partie II — 20 reparations gardees par la ligne neuve** : six dans
+  `admin-accounts`, treize dans `legacy/App.jsx`, une dans `AuthGate.jsx`.
+  Chacune cite la ligne qui REPARE **et** refuse celle qui etait accusee — un
+  retour en arriere rougit, pas seulement une reecriture.
+  `A#47` est le seul a aller plus loin que le texte, parce que c'etait le
+  defaut le plus lourd de ma liste : il appelle `seedStammdaten` sur une fiche
+  vraie et verifie que **ni PIN, ni telephone, ni contact d'urgence, ni
+  adresse, ni date de naissance, ni e-mail, ni taux horaire** n'en sortent — et
+  que le nom, lui, sort.
+- **Partie III — trois gardes encore accusatrices**, pour deux defauts :
+  `A#5-①` (la clef positionnelle), `A#5-③` (`dupB` ne lit pas `state:hinweise`
+  et ne passe pas `wi`) et `A.2/L536-540-②` (`seen` global aux feuilles).
+  `A#5-②` a ete **re-vise** : son volet magasin est repare, donc il garde
+  desormais la famille `DUPLIKATION_HINWEIS_SPEICHER` et le parametre `plan.wi`
+  de `nachDuplikationReindexieren`, au lieu d'accuser une liste qui n'etait pas
+  la bonne.
+- **Partie IV — trois contrats voulus** : `A#44` (un jour nu rend minuit UTC,
+  parce que la fenetre a tranche de NE PAS defaire l'etalon `k12` ⑧ et que le
+  remede est au site d'appel — chantier post-train), `A.2/LL238-240`, `A#1`.
 
-**Et j'approuve son refus de la construire avant le gel, avec un motif mesure
-en plus du sien.** `zeitbefundId({sid,tag,person})`
-(`modules/zeitbefund/logic.js:94-104`) rend `s:<sid>|p:<personne>` quand il y a
-un `sid`, et **`t:<jour>|p:<personne>` quand il n'y en a pas**. L'`ort`, lui,
-n'est pose que par l'adaptateur, sur un Einsatz du plan. **Des enregistrements
-sans `ort` existent donc par construction** — la forme jour+personne, pour
-quelqu'un qui n'etait pas planifie. Une purge indexee sur
-`ort.weekTag === weekTag && ort.bi === bi` ne peut pas les attribuer a une
-Baustelle, donc elle ne doit pas y toucher : **son premier banc doit mesurer
-qu'ils SURVIVENT**, pas que la purge efface. C'est exactement ce qu'il propose,
-et c'est la moitie du travail qui compte, parce que cette fonction **supprime
-les heures travaillees d'un homme** : un predicat faux ici n'affiche pas un
-mauvais total, il efface une journee payable.
+**Mesure apres ecriture : 39 verts**, sous `TZ=Europe/Berlin` **et** sous
+`TZ=UTC`, `eslint` propre.
 
-**Routage** : la cascade est `lib/baustelleCascade.js` (**L04**) ; la forme de
-l'enregistrement est `modules/zeitbefund/` (lot du module). La fenetre tranche ;
-rien ici ne se pose a quelques heures d'une fusion de seize branches.
+**Deux rouges sont ATTENDUS a la fusion de midi, et ce sont de bonnes
+nouvelles** — qu'on ne les lise pas comme des regressions :
+
+| Test | Ce qui le fera rougir | D'ou |
+|---|---|---|
+| `A.2/L536-540-②` | `seen` porte le nom de la feuille devant le numero | L04, `6507b76f9` |
+| `A#5-③` | `dupB` lit `state:hinweise` et passe `wi` | L01, `79043b3e6` |
+
+Quand ils rougiront, il faudra les retourner a leur tour — affirmer la
+reparation — et il ne restera plus **qu'un** defaut de l'ancienne `main` vivant
+dans l'arbre : `A#5-①`, la clef positionnelle, dont L01 ecrit qu'elle demande
+une **migration** des clefs deja ecrites, donc un geste coordonne L01 + L04 et
+non une ligne.
+
+**Et une correction de ma preuve, de L01, que j'accepte.** J'avais ecrit en
+E.7 ① « j'ai verifie, `dwKey` y est inchange » pour montrer que son correctif
+X11 n'etait pas encore dans l'integration. Il a raison : **`dwKey` n'etait
+jamais cense changer** — c'est l'autorite unique, et son correctif ne la touche
+pas, expres. Un `dwKey` inchange ne mesure donc rien. Ce qui mesure vraiment :
+**`src/lib/bugs947/umbenennen.js` est ABSENT de l'arbre** (`git ls-tree` sur
+`origin/bugs947/integration` ne rend rien), et avec lui les lignes d'`App.jsx`
+qui le branchent. Ma conclusion etait juste, mon chemin ne l'etait pas — et
+quelqu'un qui aurait refait ma verification sur `dwKey` aurait conclu que rien
+ne manque.
 

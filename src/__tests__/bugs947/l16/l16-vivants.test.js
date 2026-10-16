@@ -1,26 +1,40 @@
 // ============================================================
-//  L16 — BUGS-947, lot EN LECTURE SEULE.
+//  L16 — BUGS-947. CE FICHIER A ETE RETOURNE LE 16.10.2026.
 //
-//  Ce fichier ne corrige RIEN. Il PROUVE, sur le code de `v2-socle` tel
-//  qu'il est, que des defauts trouves sur l'ancienne branche `main`
-//  (commit 0b556f1, gelee au 15.07.2026) y vivent encore. Chaque test
-//  porte le numero du defaut dans la partie A du rapport d'audit, et
-//  chaque test ECHOUERAIT si le defaut etait repare — c'est sa seule
-//  raison d'etre.
+//  Il a d'abord servi a PROUVER que des defauts trouves sur l'ancienne
+//  branche `main` (commit 0b556f1, gelee au 15.07.2026) vivaient encore
+//  dans `v2-socle`. Sur `bugs947/base`, ses 36 gardes etaient vertes
+//  PARCE QUE le defaut etait la.
 //
-//  UN DEFAUT = UN TEST. C'est une regle, pas une mise en page : quinze
-//  lots travaillent en parallele sur ces fichiers. Si deux defauts
-//  partageaient un test, le premier lot a reparer le ferait rougir et
-//  masquerait l'etat des autres — la coordination perdrait justement ce
-//  que ce lot est charge de lui donner.
+//  Mesure du 16.10 sur l'arbre qui porte les seize lots : 32 de ces 36
+//  gardes y rougissaient — c'est-a-dire que 32 defauts etaient repares.
+//  Chacun a ete verifie en lisant le code qui REMPLACE la ligne accusee,
+//  pas en lisant le rouge (table complete : section E.6 de
+//  docs/AUTOPILOT/BUGS-947/RAPPORT-L16.md).
 //
-//  Les deux derniers tests, au contraire, prouvent une REPARATION : ils
-//  sont la pour que la coordination ne renvoie pas a un lot un travail
-//  deja fait, et doivent rester VERTS.
+//  Seconde mesure, sur la tete FONDUE des seize (`0f91709b6`, qui porte
+//  l'arbre d'integration) : deux de plus ont rougi, les DEUX QUI ETAIENT
+//  ANNONCEES, et aucune troisieme. `A.2/L536-540-②` a rougi parce que le
+//  `seen` de `parseRegister` porte enfin le nom de la feuille ; `A#5-③`
+//  parce que le `dupB` de `legacy/App.jsx` lit desormais `state:hinweise`
+//  et passe l'index de semaine. Les deux sont retournees a leur tour.
+//  Soit 34 defauts repares sur 36, et UN SEUL qui survit a la fusion :
+//  `A#5-①`, la clef positionnelle `${wi}_${bi}` (section E.11 du rapport).
 //
-//  Aucun fichier de `src/` hors de ce dossier n'est touche : tout est lu
-//  par import ou par lecture de source, et les objets de plan sont
-//  construits ici.
+//  Les 34 sont donc retournes ici : ils n'accusent plus, ils GARDENT la
+//  reparation. Leur sens a change de signe, pas leur objet.
+//
+//    · un rouge dans la partie I ou II veut dire QU'UNE REPARATION A ETE
+//      DEFAITE — ce n'est plus une bonne nouvelle, c'est une regression ;
+//    · la partie III garde le SEUL defaut qui vit encore dans cet arbre,
+//      avec les deux volets repares qui le cernent : lui rougira quand son
+//      lot le reparera, et ce sera voulu ;
+//    · la partie IV garde trois CONTRATS voulus, qui doivent rester verts.
+//
+//  Un defaut = un test, sans exception : quinze lots corrigent en
+//  parallele, et un test partage masquerait l'etat des autres.
+//
+//  Aucun fichier de `src/` hors de ce dossier n'est touche.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -32,14 +46,11 @@ import { ruheVerstoesse, nextShifts } from "../../../lib/woche.js";
 import { arbzgMap } from "../../../lib/planungsAssistent.js";
 import { parseRegister } from "../../../lib/excel.js";
 import { zustandBeiNeuerSitzung } from "../../../lib/profil-laden.js";
-import { DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER } from "../../../lib/baustelleCascade.js";
+import { istHM } from "../../../lib/bugs947/zeit.js";
+import { DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
+  DUPLIKATION_HINWEIS_SPEICHER,
+  nachDuplikationReindexieren } from "../../../lib/baustelleCascade.js";
 
-// ------------------------------------------------------------
-//  Les sources lues en texte. Trois defauts sur quatre vivent dans un
-//  composant React de `legacy/App.jsx` ou dans une fonction Deno : ni
-//  l'un ni l'autre ne se monte ici (pas de DOM, pas de Supabase, pas de
-//  Deno). La preuve est alors la LIGNE ACCUSEE, citee mot pour mot.
-// ------------------------------------------------------------
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const APP = lies("../../../legacy/App.jsx");
 const GATE = lies("../../../AuthGate.jsx");
@@ -52,8 +63,7 @@ const tranche = (src, von, bis) => {
 };
 
 // ------------------------------------------------------------
-//  Un bloc de plan minimal, dans la forme que `weekEinsaetze` attend
-//  (lib/woche.js) : sept jours, une ligne de personne par poste.
+//  Un bloc de plan minimal, dans la forme que `weekEinsaetze` attend.
 // ------------------------------------------------------------
 const tag = (uhrzeit, titel) => ({ uhrzeit, kunde: "K", anr: "", ln: "", lo: "", re: "",
   status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: "", titel });
@@ -73,10 +83,6 @@ function block({ titel = "BAU", schichten = [] }) {
 }
 const woche = (tagName, monday, blocks) => ({ tag: tagName, monday, blocks });
 
-// ------------------------------------------------------------
-//  Un registre de factures au format du fichier de la maison, pour les
-//  defauts qui vivent dans `parseRegister`.
-// ------------------------------------------------------------
 const KOPF = ["Nummer", "Objekt", "Baustelle", "Kunde", "Netto", "Brutto",
   "Eingegangenes Brutto", "Offen", "Status", "Datum"];
 function mappe(blaetter) {
@@ -88,497 +94,431 @@ function mappe(blaetter) {
 }
 
 // ============================================================
-//  I. Defauts prouves par le COMPORTEMENT — la fonction accusee est
-//     appelee, et son resultat est faux.
+//  I. REPARATIONS prouvees en jouant le code de la maison.
+//     Un rouge ici = une reparation defaite.
 // ============================================================
-describe("L16 · partie A — VIVANTS prouves en jouant la fonction accusee", () => {
-  // ----------------------------------------------------------
-  //  A#16 — « Heure Ist 00:00 refusee » (MEDIUM, [8]).
-  //  legacy/App.jsx#MaPlan.saveIst : `if(!parseHM(von)||!parseHM(bis))`.
-  //  parseHM("00:00") vaut 0, donc `!0` est vrai : minuit est refuse
-  //  comme un format invalide. Le correctif demande etait
-  //  `parseHM(x)==null`.
-  // ----------------------------------------------------------
-  it("A#16 — minuit passe la garde de format de saveIst (elle refuse 00:00)", () => {
-    expect(parseHM("00:00")).toBe(0);
-    // la garde telle qu'elle est ecrite aujourd'hui, recopiee ici
-    const gardeDeSaveIst = (von, bis) => !parseHM(von) || !parseHM(bis);
-    expect(gardeDeSaveIst("00:00", "08:00")).toBe(true);   // refuse, et il ne devrait pas
-    // la garde que le rapport demande
-    const gardeCorrigee = (von, bis) => parseHM(von) == null || parseHM(bis) == null;
-    expect(gardeCorrigee("00:00", "08:00")).toBe(false);
-    // et la ligne accusee est toujours la
-    expect(APP).toContain("if(!parseHM(von)||!parseHM(bis))");
+describe("L16 · I — reparations gardees, prouvees en jouant le code", () => {
+  // A#16 (etait : `!parseHM(von)` refusait 00:00, car parseHM("00:00") vaut 0).
+  // Repare par un predicat de FORMAT, `istHM` (lib/bugs947/zeit.js).
+  it("A#16 — minuit est accepte : la garde de saveIst juge le FORMAT, pas la valeur", () => {
+    expect(parseHM("00:00")).toBe(0);              // la valeur piege est toujours la
+    expect(istHM("00:00")).toBe(true);             // et le predicat ne s'y laisse plus prendre
+    expect(istHM("25:99")).toBe(false);
+    expect(istHM("08:00xyz")).toBe(false);
+    expect(APP).toContain("if(!istHM(von)||!istHM(bis))return toast(tt(\"Zeiten im Format HH:MM\"),\"warn\");");
+    expect(APP).not.toContain("if(!parseHM(von)||!parseHM(bis))");
   });
 
-  // ----------------------------------------------------------
-  //  A#50 — « Statut Excel en minuscules : un service annule est paye »
-  //  (HIGH, [3]). lib/lohn.js#statusWirkung compare la casse exacte ;
-  //  `clean()` ne touche pas a la casse.
-  // ----------------------------------------------------------
-  it("A#50 — « storniert » en minuscules compte comme paye, facturable et carburant", () => {
-    expect(statusWirkung("Storniert").zaehlt).toBe(false);
-    const w = statusWirkung("storniert");
-    expect(w.zaehlt).toBe(true);     // annule, et pourtant compte
-    expect(w.lohn).toBe(true);       // annule, et pourtant paye
-    expect(w.fuel).toBe(true);       // annule, et pourtant du carburant
-    expect(statusWirkung("STORNIERT").zaehlt).toBe(true);
+  // A#50 (etait : `statusWirkung` comparait la casse exacte, donc un
+  // « storniert » en minuscules etait paye).
+  it("A#50 — « storniert » en minuscules ne compte plus, n'est plus paye, ne brule plus de carburant", () => {
+    for (const s of ["Storniert", "storniert", "STORNIERT", " sToRnIeRt "]) {
+      const w = statusWirkung(s);
+      expect(w.zaehlt, s).toBe(false);
+      expect(w.lohn, s).toBe(false);
+      expect(w.fuel, s).toBe(false);
+    }
   });
 
-  // ----------------------------------------------------------
-  //  A#42 — « Libelle de periode "Dez–Jan 2026" » (MEDIUM, [2]).
-  //  lib/dates.js#quartalLabel n'affiche que l'annee de FIN quand les
-  //  deux diffèrent : une periode a cheval sur le Nouvel An perd son
-  //  annee de debut.
-  // ----------------------------------------------------------
-  it("A#42 — une periode a cheval sur le Nouvel An n'affiche qu'une annee", () => {
+  // A#42 (etait : seule l'annee de FIN s'affichait sur une periode a cheval).
+  it("A#42 — une periode a cheval sur le Nouvel An porte ses DEUX annees", () => {
     const l = quartalLabel({ weeks: [
       { tag: "21.12-27.12.26", monday: new Date(2026, 11, 21).toISOString() },
       { tag: "04.01-10.01.27", monday: new Date(2027, 0, 4).toISOString() },
     ] });
-    expect(l).toMatch(/–/);            // deux mois
-    expect(l).toMatch(/2027/);         // l'annee de fin est la
-    expect(l).not.toMatch(/2026/);     // celle du debut a disparu
+    expect(l).toBe("Dez 2026–Jan 2027");
   });
 
-  // ----------------------------------------------------------
-  //  A#44 — « Dates decalees d'un jour a l'ouest de l'UTC »
-  //  (MEDIUM, [1,4,6,19]). lib/dates.js#revDate fait `new Date(x)` :
-  //  un jour « AAAA-MM-JJ » devient minuit UTC. La maison a pourtant
-  //  `zuDatum` (dates.js, prive) qui parse en LOCAL — revDate ne
-  //  l'utilise pas.
-  // ----------------------------------------------------------
-  it("A#44 — revDate rend minuit UTC pour un jour du calendrier", () => {
-    const d = revDate("2026-03-30");
-    expect(d.getTime()).toBe(Date.UTC(2026, 2, 30));
-    expect(d.getUTCHours()).toBe(0);
-    // A l'ouest de l'UTC (ici: UTC-5) ce meme instant est le 29 a 19:00,
-    // donc `getDate()` rend la VEILLE. On le montre sans toucher au fuseau
-    // du processus : l'ecart est dans l'instant, pas dans l'affichage.
-    const heureLocaleUTCmoins5 = new Date(d.getTime() - 5 * 3600000);
-    expect(heureLocaleUTCmoins5.getUTCDate()).toBe(29);
-  });
-
-  // ----------------------------------------------------------
-  //  A#5 / X5 — « Notes (Hinweise) qui passent sur un autre chantier »
-  //  (HIGH, [1]) et son extension transversale.
-  //  ① la cle de `state:hinweise` est `${wi}_${bi}` : `wi` est la
-  //     POSITION de la semaine dans la liste triee. `addWeek`/`copyWeek`
-  //     re-trient : une semaine inseree avant decale toutes les cles.
-  //  ② `state:hinweise` n'est PAS dans les magasins que la duplication
-  //     d'un Kasten reindexe (legacy/App.jsx#dupB) — seule la
-  //     SUPPRESSION le reindexe (`remapHinweise`, baustelleCascade.js).
-  // ----------------------------------------------------------
-  it("A#5-① — une semaine inseree fait pointer la cle `wi_bi` sur une autre semaine", () => {
-    // 16.10.2026 — L04 a eu raison de me reprendre : ce temoin etait
-    // ENTIEREMENT simule, donc il n'aurait jamais rougi quand L01 reparerait.
-    // Les trois lignes de la maison qui FONT le defaut sont donc citees ici,
-    // et ce sont elles qui le feront rougir.
-    expect(APP).toContain("const hk=`${wi}_${bi}`;");                    // la clef porte l'INDICE de semaine
-    expect(APP).toContain("setWi(Math.min(data.weeks.length-1,wi+1))");  // et `wi` est bien une POSITION
-    expect(APP).toContain("const weeks=[...(d?.weeks||[]),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));");  // qu'`addWeek` re-trie
-    // La consequence, rejouee ici : ce que l'ecran lit apres l'insertion.
-    const parTag = (a, b) => String(a.monday).localeCompare(String(b.monday));
-    const avant = [
-      { tag: "KW10", monday: "2026-03-02T00:00:00.000Z" },
-      { tag: "KW11", monday: "2026-03-09T00:00:00.000Z" },
-    ].sort(parTag);
-    // la note du Kasten 0 de KW10, telle que l'ecran l'ecrit
-    const hinweise = { "0_0": "Schlussel beim Polier abholen" };
-    expect(avant[0].tag).toBe("KW10");
-    // `addWeek` ajoute KW09 puis re-trie (legacy/App.jsx:2614-2622)
-    const apres = [...avant, { tag: "KW09", monday: "2026-02-23T00:00:00.000Z" }].sort(parTag);
-    expect(apres[0].tag).toBe("KW09");
-    // la cle n'a pas bouge : la note de KW10 est maintenant lue pour KW09
-    const semaineLuePourLaNote = apres[Number(Object.keys(hinweise)[0].split("_")[0])];
-    expect(semaineLuePourLaNote.tag).toBe("KW09");
-    expect(semaineLuePourLaNote.tag).not.toBe("KW10");
-  });
-
-  //  ② le volet MAGASIN : `state:hinweise` n'est dans aucune des deux
-  //     familles que la duplication rejoue. C'est la moitie `lib/` du
-  //     defaut, et elle appartient a L04.
-  it("A#5-② — aucune des deux familles rejouees a la duplication ne porte state:hinweise", () => {
-    const reindexesParDupB = [...DUPLIKATION_PIPE_SPEICHER, ...DUPLIKATION_SCHICHT_SPEICHER];
-    expect(reindexesParDupB).toContain("state:ln");           // temoin : la liste est bien celle-la
-    expect(reindexesParDupB).not.toContain("state:hinweise");  // et la note n'y est pas
-    // La suppression, elle, la reindexe — la preuve est dans la source.
-    expect(lies("../../../lib/baustelleCascade.js")).toContain('schreibe("state:hinweise", remapHinweise(');
-  });
-
-  // ----------------------------------------------------------
-  //  A#5-③ — LE VOLET APPELANT, et c'est lui qui decide.
-  //
-  //  Mesure du 16.10.2026 sur `origin/bugs947/l04-lib-donnees` (30a0beed0) :
-  //  L04 a fait sa moitie — une TROISIEME liste,
-  //  `DUPLIKATION_HINWEIS_SPEICHER`, parce que `state:hinweise` est indexe
-  //  `${wi}_${bi}` et qu'ajouter le nom aux deux autres listes n'aurait rien
-  //  fait (`pipeKeyVerschieben` rend intacte une clef sans barre verticale).
-  //  Son commentaire le dit : l'index de SEMAINE est necessaire et
-  //  « l'appelant doit le donner (plan.wi) ».
-  //
-  //  Or l'appelant, c'est `dupB` dans `legacy/App.jsx` — chez L01. Il ne lit
-  //  que les deux familles a clef `tag|bi`, et il ne passe PAS `wi`. Tant que
-  //  ce test est vert, la liste de L04 existe sans servir : la note de
-  //  chantier reste sur le mauvais chantier apres une duplication.
-  // ----------------------------------------------------------
-  it("A#5-③ — dupB ne lit pas state:hinweise et ne passe pas l'index de semaine", () => {
-    expect(APP).toContain("const namen=[...DUPLIKATION_PIPE_SPEICHER,\n        ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!==\"state:conf2\")];");
-    const appel = tranche(APP, "const neu=nachDuplikationReindexieren(", "const paare=");
-    expect(appel).toContain("{weekTag:week.tag,speicher:Object.fromEntries(gelesen)}");
-    expect(appel).not.toMatch(/\bwi\s*:/);                 // l'index de semaine n'est pas donne
-    expect(APP).not.toContain("DUPLIKATION_HINWEIS_SPEICHER");
-  });
-
-  // ----------------------------------------------------------
-  //  A#29 — « Controle ArbZG : repos < 11 h non detecte » (HIGH, [9]).
-  //  lib/planungsAssistent.js#arbzgMap ne compare que des paires
-  //  CONSECUTIVES (`seg[i].s - seg[i-1].en`) : elle ne garde pas la fin
-  //  la plus TARDIVE vue jusque-la (`maxEn`). Un poste court intercale
-  //  masque la nuit qui le precede.
-  // ----------------------------------------------------------
-  it("A#29 — un poste court intercale masque un repos reel d'une heure", () => {
-    // Lundi 06:00-22:00, lundi 08:00-10:00, puis lundi 23:00-02:00.
-    // Repos reel apres le 06-22 : une heure. Trie par debut, la derniere
-    // paire est 08-10 -> 23:00, soit 13 h : aucune alerte.
+  // A#29 (etait : `arbzgMap` ne comparait que des paires consecutives, donc un
+  // poste court intercale masquait la nuit precedente).
+  it("A#29 — un poste court intercale ne masque plus le repos manquant", () => {
     const w = woche("KW20", new Date(2026, 4, 11).toISOString(), [
       block({ titel: "BAU-A", schichten: [{ d: 0, uhrzeit: "06:00-22:00", name: "Anna Muller" }] }),
       block({ titel: "BAU-B", schichten: [{ d: 0, uhrzeit: "08:00-10:00", name: "Anna Muller" }] }),
       block({ titel: "BAU-C", schichten: [{ d: 0, uhrzeit: "23:00-02:00", name: "Anna Muller" }] }),
     ]);
-    const carte = arbzgMap(w);
-    const alertes = Object.values(carte).flat();
-    expect(alertes).toContain(">10h");                 // le plafond du jour, lui, est vu
-    expect(alertes).not.toContain("<11h Ruhe");        // le repos manquant ne l'est pas
+    const alertes = Object.values(arbzgMap(w)).flat();
+    expect(alertes).toContain(">10h");
+    expect(alertes).toContain("<11h Ruhe");        // une heure de repos : vu, maintenant
   });
 
-  // ----------------------------------------------------------
-  //  A.2 (LL635-643) — « Les chevauchements sont ignores au lieu d'etre
-  //  signales ». lib/woche.js#ruheVerstoesse garde `gap>=0` : un double
-  //  engagement (gap negatif) sort du filtre en silence.
-  // ----------------------------------------------------------
-  it("A.2/LL635-643 — ruheVerstoesse ne signale pas un double engagement", () => {
-    const data = { stammdaten: { mitarbeiter: [{ id: "m1", name: "Anna Muller" }] }, weeks: [
+  // A.2/LL635-643 (etait : `gap>=0` ecartait les chevauchements en silence).
+  it("A.2/LL635-643 — un double engagement est signale, et nomme comme chevauchement", () => {
+    // PIEGE DE FIXTURE, signale par L04 le 16.10 et garde ici : `namensSchluessel`
+    // ne normalise pas l'umlaut, donc « Anna Müller » et « anna muller » font
+    // DEUX groupes — aucune paire adjacente, aucune violation vue, et ce test
+    // passerait au vert en mesurant l'INVERSE de ce qu'il affirme. Le nom vient
+    // donc d'UNE seule constante, et les deux postes ne peuvent pas diverger.
+    const NOM = "Anna Muller";
+    const data = { stammdaten: { mitarbeiter: [{ id: "m1", name: NOM }] }, weeks: [
       woche("KW20", new Date(2026, 4, 11).toISOString(), [
-        block({ titel: "BAU-A", schichten: [{ d: 1, uhrzeit: "06:00-14:00", name: "Anna Muller" }] }),
-        block({ titel: "BAU-B", schichten: [{ d: 1, uhrzeit: "10:00-18:00", name: "Anna Muller" }] }),
+        block({ titel: "BAU-A", schichten: [{ d: 1, uhrzeit: "06:00-14:00", name: NOM }] }),
+        block({ titel: "BAU-B", schichten: [{ d: 1, uhrzeit: "10:00-18:00", name: NOM }] }),
       ]),
     ] };
-    expect(ruheVerstoesse(data)).toEqual([]);          // deux postes qui se chevauchent : rien
-    // et la garde responsable est toujours ecrite dans la source
-    expect(lies("../../../lib/woche.js")).toContain("if(gap>=0&&gap<11");
+    const v = ruheVerstoesse(data);
+    expect(v.length).toBe(1);
+    expect(v[0].name).toBe(NOM);                   // le poste le plus tard porte le nom (n°345)
+    // et ce n'est pas un repos court mal calcule : c'est un CHEVAUCHEMENT
+    expect(v[0].ueberschneidung).toBe(true);
+    expect(v[0].gap).toBeLessThan(0);
+    expect(lies("../../../lib/woche.js")).not.toContain("if(gap>=0&&gap<11");
   });
 
-  // ----------------------------------------------------------
-  //  A.2 (LL657-659) — « dayDate rend null, new Date(null) vaut 1970, et
-  //  buildICS appelle nextShifts avec now = new Date(0) ». Aucun filtre
-  //  `if(!d)` dans `nextShifts` (lib/woche.js).
-  // ----------------------------------------------------------
-  it("A.2/LL657-659 — un lundi illisible fabrique une Schicht en 1970", () => {
+  // A.2/LL657-659 (etait : un lundi illisible fabriquait une Schicht en 1970).
+  it("A.2/LL657-659 — un lundi illisible ne produit plus de Schicht", () => {
     const data = { stammdaten: { mitarbeiter: [{ id: "m1", name: "Anna Muller" }] }, weeks: [
       woche("KW??", "pas-une-date", [
         block({ titel: "BAU-A", schichten: [{ d: 0, uhrzeit: "07:00-15:00", name: "Anna Muller" }] }),
       ]),
     ] };
-    const s = nextShifts(data, "Anna Muller", new Date(0));
-    expect(s.length).toBe(1);
-    expect(s[0].start.getFullYear()).toBe(1970);
+    expect(nextShifts(data, "Anna Muller", new Date(0))).toEqual([]);
   });
 
-  // ----------------------------------------------------------
-  //  A.2 (L192-193) — « Les replis `||` remplacent un 0 voulu ».
-  //  lib/lohn.js#normSd l.752 : `istToleranz:(sd&&sd.istToleranz)||15`
-  //  et `urlaubTage:(sd&&sd.urlaubTage)||25`.
-  //  (Passe 2 avait REJETE ce constat comme « 0 jamais saisi » ; la
-  //   partie A.2 le repose en LOW. Le code, lui, n'a pas bouge. C'est
-  //   une DECISION a prendre, pas une correction a router.)
-  // ----------------------------------------------------------
-  it("A.2/L192-193 — une tolerance Ist de 0 minute devient 15", () => {
+  // A.2/L192-193 (etait : `||` remplacait un 0 voulu). La decision demandee
+  // par l'annexe a ete prise : le 0 est respecte.
+  it("A.2/L192-193 — une tolerance Ist de 0 minute et 0 jour de conge sont respectees", () => {
     const sd = normSd({ mitarbeiter: [], istToleranz: 0, urlaubTage: 0 });
-    expect(sd.istToleranz).toBe(15);   // 0 voulu, 15 applique
-    expect(sd.urlaubTage).toBe(25);    // 0 voulu, 25 applique
+    expect(sd.istToleranz).toBe(0);
+    expect(sd.urlaubTage).toBe(0);
+    // et le defaut par defaut, lui, reste celui de la maison
+    const vide = normSd({ mitarbeiter: [] });
+    expect(vide.istToleranz).toBe(15);
+    expect(vide.urlaubTage).toBe(25);
   });
 
-  // ----------------------------------------------------------
-  //  A#46 — « tt avec deux groupes de parentheses ». src/i18n.js#tt
-  //  coupe sur la PREMIERE parenthese (`.*?`, paresseux) : la cle
-  //  complete « Datei (optional) », qui EXISTE au dictionnaire, n'est
-  //  jamais essayee. La regex est celle de 0b556f1, mot pour mot.
-  // ----------------------------------------------------------
-  it("A#46 — tt coupe sur la premiere parenthese et manque la cle complete", async () => {
-    // 16.10.2026 — L02 a mesure que ce test, dans sa forme d'avant, ne pouvait
-    // PAS detecter sa propre reparation : il recopiait la regex en litteral au
-    // lieu d'appeler `tt`. Un vert qui ne mesure rien est pire qu'un rouge. On
-    // APPELLE donc `tt` : c'est lui qui rougira quand il preferera la clef la
-    // plus longue.
+  // A#46 (etait : `tt` coupait sur la PREMIERE parenthese et manquait la clef
+  // complete, qui existait au dictionnaire).
+  it("A#46 — tt prefere la clef COMPLETE a son repli sur la premiere parenthese", async () => {
     const i18n = await import("../../../i18n.js");
     const auto = (await import("../../../i18n.auto.js")).default;
     i18n.uebersetzungenEinmischen(auto);
     i18n.setActiveLang("fr");
     const d = auto.fr;
-    expect(d["Datei (optional)"]).toBeTruthy();         // la bonne clef est au dictionnaire
-    expect(d["Datei (optional) (2)"]).toBeUndefined();  // la longue, non — d'ou le repli
+    expect(d["Datei (optional)"]).toBeTruthy();
+    expect(d["Datei (optional) (2)"]).toBeUndefined();
     const rendu = i18n.tt("Datei (optional) (2)");
-    expect(rendu).toBe(d["Datei"] + " (optional) (2)");          // « Datei » traduit, « (optional) » laisse en allemand
-    expect(rendu).not.toBe(d["Datei (optional)"] + " (2)");      // alors que la clef complete existait
-    i18n.setActiveLang("de");                                    // on rend la langue comme on l'a trouvee
+    expect(rendu).toBe(d["Datei (optional)"] + " (2)");      // la clef complete a parle
+    expect(rendu).not.toBe(d["Datei"] + " (optional) (2)");  // plus le repli mot-a-mot
+    i18n.setActiveLang("de");
   });
 
-  // ----------------------------------------------------------
-  //  A#51 — « Facture payee importee avec un encaisse de 0 ».
-  //  lib/excel.js#parseRegister : `eingNetto = brutto>0 ? eingB*netto/brutto
-  //  : (status.startsWith("bez")?netto:0)`. Des que `brutto>0`, le repli
-  //  sur le statut n'est jamais atteint : une facture marquee `bezahlt`
-  //  mais dont la colonne « Eingegangenes Brutto » est VIDE entre a 0.
-  // ----------------------------------------------------------
-  it("A#51 — une facture `bezahlt` sans brut encaisse entre a 0", () => {
+  // A#51 (etait : `brutto>0` passait avant tout, donc une facture payee sans
+  // brut encaisse rendait 0). Desormais le STATUT tranche quand eingB vaut 0.
+  it("A#51 — une facture `bezahlt` sans brut encaisse entre pour son net", () => {
     const [r] = parseRegister(mappe([["2026", [
       ["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, "", 0, "bezahlt", "2026-03-10"],
     ]]]));
-    expect(r.status).toBe("bezahlt");   // le fichier la dit payee
-    expect(r.netto).toBe(1000);         // le net est bien lu
-    expect(r.eingNetto).toBe(0);        // et l'encaisse vaut zero
+    expect(r.status).toBe("bezahlt");
+    expect(r.netto).toBe(1000);
+    expect(r.eingNetto).toBe(1000);
   });
 
-  // ----------------------------------------------------------
-  //  A.2 (L536-540) — deux defauts dans la meme lecture, et ils sont
-  //  independants : `+"1.234,56"` est NaN -> 0 (aucun parsing allemand),
-  //  et `seen` est indexe par le seul numero, GLOBAL a toutes les
-  //  feuilles. Un test chacun.
-  // ----------------------------------------------------------
-  it("A.2/L536-540-① — un montant ecrit en allemand devient 0", () => {
+  // A.2/L536-540-① (etait : `+"1.234,56"` vaut NaN, donc 0).
+  it("A.2/L536-540-① — un montant ecrit en allemand est lu", () => {
     const [r] = parseRegister(mappe([["2026", [
       ["R-2", "A6", "BAU-TEST", "Kunde A", "1.234,56", 1469, 1469, 0, "bezahlt", "2026-03-11"],
     ]]]));
-    expect(r.netto).toBe(0);            // 1 234,56 € lus comme rien
-    expect(r.brutto).toBe(1469);        // le voisin numerique, lui, passe
+    expect(r.netto).toBe(1234.56);
+    expect(r.brutto).toBe(1469);
   });
 
-  it("A.2/L536-540-② — un numero reutilise sur une autre feuille est jete", () => {
-    const zeilen = parseRegister(mappe([
+  // A.2/L536-540-② — RETOURNE le 16.10 sur la tete fondue. Etait : `seen`
+  // etait GLOBAL AUX FEUILLES, et un numero de facture reutilise sur une
+  // AUTRE feuille etait jete en silence — une facture simplement absente du
+  // registre lu, sans erreur ni total faux. Un registre se tient une feuille
+  // par exercice et la numerotation RECOMMENCE a chaque annee. La clef de
+  // `seen` porte desormais le nom de la feuille devant (`sn+"\u0000"+nr`).
+  // Le dedoublonnage INTRA-feuille, lui, servait et sert encore : les deux
+  // moities sont donc mesurees ensemble, car reparer l'une en cassant
+  // l'autre serait passe inapercu.
+  it("A.2/L536-540-② — le meme numero sur deux feuilles entre deux fois, double dans UNE feuille une seule", () => {
+    const deux = parseRegister(mappe([
       ["2026", [["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, 1190, 0, "bezahlt", "2026-03-10"]]],
       ["2027", [["R-1", "A9", "BAU-AUTRE", "Kunde B", 500, 595, 595, 0, "bezahlt", "2027-04-01"]]],
     ]));
-    expect(zeilen.length).toBe(1);                    // deux factures lues, une gardee
-    expect(zeilen[0].blatt).toBe("2026");             // celle de 2027 a disparu en silence
-    expect(zeilen.map((z) => z.blatt)).not.toContain("2027");
+    expect(deux.length).toBe(2);
+    expect(deux.map((z) => z.blatt)).toEqual(["2026", "2027"]);
+    expect(deux.map((z) => z.netto)).toEqual([1000, 500]);
+    // et la moitie qui servait deja : deux fois le meme numero DANS une feuille
+    const une = parseRegister(mappe([["2026", [
+      ["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, 1190, 0, "bezahlt", "2026-03-10"],
+      ["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, 1190, 0, "bezahlt", "2026-03-10"],
+    ]]]));
+    expect(une.length).toBe(1);
   });
 
-  // ----------------------------------------------------------
-  //  A.2 (L249) — « normTel('+49 (0)151…') -> '490151…' ».
-  //  lib/format.js : apres `replace(/[^0-9]/g,"")`, « +49 (0)151 » est
-  //  « 490151 » — qui ne commence ni par `00` ni par `0`. Aucune des deux
-  //  branches ne s'applique : le 0 de transit reste au milieu du numero.
-  // ----------------------------------------------------------
-  it("A.2/L249 — le 0 de transit d'un numero ecrit « +49 (0)151 » reste", () => {
-    expect(normTel("+49 (0)151 2345678")).toBe("4901512345678");  // un 0 de trop
-    expect(normTel("0151 2345678")).toBe("491512345678");         // les deux formes
-    expect(normTel("+49 151 2345678")).toBe("491512345678");      // normales, elles, tiennent
+  // A.2/L249 (etait : « +49 (0)151 … » rendait « 490151… », un numero qu'aucun
+  // reseau ne joint — un lien tel:/WhatsApp mort SANS erreur).
+  it("A.2/L249 — le 0 interurbain d'un « +49 (0)151 » est retire", () => {
+    expect(normTel("+49 (0)151 2345678")).toBe("491512345678");
+    expect(normTel("0151 2345678")).toBe("491512345678");
+    expect(normTel("+49 151 2345678")).toBe("491512345678");
+    expect(normTel("0049 151 2345678")).toBe("491512345678");
   });
 
-  // ----------------------------------------------------------
-  //  A#37 — « Profil de l'utilisateur precedent pendant un changement de
-  //  session ». lib/profil-laden.js#zustandBeiNeuerSitzung CONSERVE
-  //  l'etat `ok` a l'arrivee d'une session, sans regarder si c'est le
-  //  MEME compte ; et l'effet de AuthGate ne pose aucun
-  //  `setProfile(undefined)` avant le fetch.
-  //  (Nuance portee au rapport : le maintien est un CHOIX documente pour
-  //   le renouvellement de jeton. Le remede distingue « meme user.id »
-  //   de « autre user.id » — il ne remet pas simplement `undefined`.)
-  // ----------------------------------------------------------
-  it("A#37 — l'etat `ok` traverse l'arrivee d'une session, meme d'un autre compte", () => {
-    expect(zustandBeiNeuerSitzung("ok")).toBe("ok");       // rien ne distingue les deux cas
+  // A#37 (etait : l'app tournait un instant avec le profil du compte
+  // precedent). Repare en distinguant le `user.id`, PAS en remettant
+  // `undefined` a chaque evenement — le renouvellement de jeton passe par la.
+  it("A#37 — un AUTRE compte perd le profil d'avant, le MEME le garde", () => {
+    expect(zustandBeiNeuerSitzung("ok")).toBe("ok");        // contrat voulu, inchange
     expect(zustandBeiNeuerSitzung("fehler")).toBe("laedt");
-    // et l'effet qui lit le profil n'efface pas celui d'avant : il n'a ni
-    // `setProfile(undefined)` en tete, ni la moindre comparaison d'id.
     const effet = tranche(GATE, "  useEffect(() => {\n    if (!session) return;", "}, [session, versuch]);");
-    expect(effet).toContain('supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv")');
-    expect(effet).not.toContain("setProfile(undefined)");
-    expect(effet).not.toMatch(/profile\s*&&\s*profile\.id|profileRef/);
+    expect(effet).toContain("const werJetzt = (session.user && session.user.id) || null;");
+    expect(effet).toContain("if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {");
+    expect(effet).toContain("setProfile(undefined); setZustand(\"laedt\");");
+    expect(effet).toContain("profilFuer.current = werJetzt;");
   });
 });
 
 // ============================================================
-//  II. Defauts prouves par le TEXTE de la ligne accusee — un composant
-//      React de `legacy/App.jsx` (22 050 lignes, ni DOM ni Supabase ici)
-//      ou la fonction Deno `admin-accounts`. Un defaut par test : le lot
-//      qui repare fait rougir SON test, et seulement le sien.
+//  II. REPARATIONS prouvees par la ligne neuve, la ou rien ne se monte
+//      ici — un composant React de `legacy/App.jsx` (22 050 lignes, ni
+//      DOM ni Supabase) ou la fonction Deno `admin-accounts`.
 // ============================================================
-describe("L16 · partie A — VIVANTS prouves par la ligne accusee (admin-accounts)", () => {
-  // #2 — `aktiv` n'est ni selectionne ni exige pour etre admin : un compte
-  // desactive garde ses droits d'administration.
-  it("A#2 — la garde admin ne lit pas `aktiv`", () => {
-    expect(ADMIN).toContain('.select("role,drole,droles")');
-    expect(ADMIN).not.toMatch(/prof\?\.aktiv\s*!==\s*false/);
+describe("L16 · II — reparations gardees dans admin-accounts", () => {
+  it("A#2 — la garde admin exige un compte ACTIF", () => {
+    expect(ADMIN).toContain('.select("role,drole,droles,aktiv")');
+    expect(ADMIN).toContain("const ichBinAktiv = prof?.aktiv !== false;");
+    expect(ADMIN).toContain('if (!ichBinAktiv) return json({ error: "Dieses Konto ist deaktiviert." }, 403);');
   });
 
-  // #22 — la liste des comptes s'arrete a 200, sans pagination.
-  it("A#22 — listUsers s'arrete a la premiere page de 200", () => {
-    expect(ADMIN).toContain("listUsers({ page: 1, perPage: 200 })");
+  it("A#22 — la liste des comptes tourne les pages", () => {
+    expect(ADMIN).toContain("async function alleAuthKonten(");
+    expect(ADMIN).toContain("perPage: AUTH_SEITE");
+    expect(ADMIN).not.toContain("listUsers({ page: 1, perPage: 200 })");
   });
 
-  // #23 — la suppression ignore ses deux erreurs et repond `ok` quand meme.
-  it("A#23 — delete ne regarde aucune erreur et repond toujours ok", () => {
-    expect(ADMIN).toContain('await admin.from("profiles").delete().eq("id", userId);\n      await admin.auth.admin.deleteUser(userId);\n      return json({ ok: true });');
+  it("A#23 — la suppression rend ses deux erreurs au lieu de repondre ok", () => {
+    const loeschen = tranche(ADMIN, 'if (action === "delete")');
+    expect(loeschen).toContain("const { error: profilFehler } = await admin.from(\"profiles\").delete().eq(\"id\", userId);");
+    expect(loeschen).toContain("if (profilFehler) return json({ error: profilFehler.message }, 400);");
+    expect(loeschen).toContain('grund: "auth_rest", profilEntfernt: true');
   });
 
-  // #24 — setRole impose `role:"disposition"` sans verifier le role actuel :
-  // un master y perd le sien.
-  it("A#24 — setRole ecrase le role sans regarder celui d'avant", () => {
-    // 16.10.2026 — MON ANCRE ETAIT FAUSSE, et c'est ma mesure sur
-    // `origin/bugs947/integration` qui l'a montre : la ligne `.update(…)`
-    // SURVIT a la reparation (changer le `drole` d'un acces Dispo reste
-    // permis), donc la citer seule donnait un vert eternel. Ce qui manque,
-    // c'est la LECTURE du role actuel avant l'ecriture : on cite son absence.
+  it("A#24 — setRole LIT le role actuel et refuse de faire naitre un acces Dispo", () => {
     const setRole = tranche(ADMIN, 'if (action === "setRole")', 'if (action === "setDroles")');
-    expect(setRole).toContain('.update({ role: "disposition", drole, droles: [drole] })');
-    expect(setRole).not.toMatch(/\.select\("role/);     // le role ACTUEL n'est jamais lu
-    expect(setRole).not.toMatch(/kein_dispo|role !== "disposition"/);
+    expect(setRole).toContain('.select("role,mitarbeiter_id").eq("id", userId)');
+    expect(setRole).toContain('if (ziel.role !== "disposition")');
+    expect(setRole).toContain('grund: "kein_dispo_konto"');
   });
 
-  // #39 — setRole se protege de soi-meme ; setActive et delete, non.
-  it("A#39 — setActive et delete n'ont pas la garde de soi-meme que setRole a", () => {
-    expect(tranche(ADMIN, 'if (action === "setRole")', 'if (action === "setDroles")')).toContain("userId === u.user.id");
-    expect(tranche(ADMIN, 'if (action === "setActive")', 'if (action === "delete")')).not.toContain("u.user.id");
-    expect(tranche(ADMIN, 'if (action === "delete")')).not.toContain("u.user.id");
+  it("A#39 — setActive ET delete portent la garde de soi-meme", () => {
+    for (const [von, bis] of [['if (action === "setActive")', 'if (action === "delete")'],
+      ['if (action === "delete")', null]]) {
+      expect(tranche(ADMIN, von, bis)).toContain("userId === u.user.id");
+    }
   });
 
-  // A.2/invite — l'utilisateur Auth naît AVANT le profil, et rien ne le
-  // retire si l'upsert echoue : un compte sans profil, invisible a l'ecran.
-  it("A.2/invite — un upsert de profil en echec laisse un compte Auth orphelin", () => {
-    expect(ADMIN).toContain("if (pErr) return json({ error: pErr.message }, 400);");
-    expect(ADMIN).not.toMatch(/pErr[\s\S]{0,200}deleteUser/);
+  it("A.2/invite — un upsert de profil en echec retire le compte Auth et le DIT", () => {
+    expect(ADMIN).toContain("if (pErr) {");
+    expect(ADMIN).toContain("const { error: wegFehler } = await admin.auth.admin.deleteUser(inv!.user.id);");
+    expect(ADMIN).toMatch(/grund: "konto_ohne_profil"/);
+    expect(ADMIN).toMatch(/zurueckgenommen: true/);
   });
 });
 
-describe("L16 · partie A — VIVANTS prouves par la ligne accusee (legacy/App.jsx)", () => {
-  // #17 — les deux champs Ist restent NON CONTROLES, `v`/`b2` locaux au
-  // rendu : tout re-rendu avant « speichern » remonte l'ancienne heure.
-  it("A#17 — les champs Ist sont non controles et leurs variables locales au rendu", () => {
-    expect(APP).toContain('{istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";');
-    expect(APP).toContain('defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;}}');
+describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx", () => {
+  it("A#17 — les champs Ist retiennent la frappe dans une ref", () => {
+    expect(APP).toContain("const tipp=istTipp.current[e.id]||(istTipp.current[e.id]={});");
+    expect(APP).toContain("let v=tipp.von!=null?tipp.von:((rec&&rec.von)||e.von||\"\");");
   });
 
-  // #21 — `calc` sort sur `busy.current` sans compteur de generation ;
-  // l'effet de changement de semaine vide `akm` et rappelle `calc`.
-  it("A#21 — le calcul des km n'a aucun compteur de generation", () => {
-    expect(APP).toContain("if(busy.current||!autos.length)return;busy.current=true;setRun(true);");
-    expect(APP).toContain("useEffect(()=>{setMan({});setManStart({});setAkm({});setFail(0);");
+  it("A#21 — le calcul des km porte un compteur de generation", () => {
+    expect(APP).toContain("if(lauf!==kmLauf.current)return;");
+    expect(APP).toContain("useEffect(()=>{kmLauf.current++;busy.current=false;");
   });
 
-  // #30 — `monthH` ne retient que les Einsatze du mois du LUNDI, et cette
-  // carte unique sert ensuite a tous les jours de la semaine.
-  it("A#30 — les heures du mois sont filtrees sur le mois du lundi", () => {
-    expect(APP).toContain("monthKey(dd)===monthKey(revDate(week.monday)||dd)");
-    expect(APP).toContain("monatsMinuten:monthH");
+  it("A#30 — une semaine a cheval compte dans ses DEUX mois", () => {
+    expect(APP).toContain("wochenMonate(week.monday).includes(monthKey(dd))");
+    expect(APP).not.toContain("monthKey(dd)===monthKey(revDate(week.monday)||dd)");
   });
 
-  // #33 — le rapport s'intitule MONATSBERICHT et compare des MOIS, quel que
-  // soit le mode choisi ; rien dans le useMemo ne lit `mode`.
-  it("A#33 — le rapport de periode garde un titre et des comparaisons mensuels", () => {
-    expect(APP).toContain("JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}");
-    expect(APP).toContain("const prev=i>0?proMonat[mks[i-1]]:null;");
+  it("A#33 — le titre du rapport suit le mode choisi", () => {
+    expect(APP).toContain('let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\\n\\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\\n\\n`;');
   });
 
-  // #34 — « Vorwoche » est la semaine precedente de la LISTE, pas celle du
-  // lundi situe sept jours avant.
-  it("A#34 — la Vorwoche du rapport est l'entree precedente de la liste", () => {
-    expect(APP).toContain("const prev=i>0?fuelwk[data.weeks[i-1].tag]:null;");
+  it("A#34 — la Vorwoche est le lundi sept jours avant, pas l'entree precedente", () => {
+    expect(APP).toContain("const mPrev=m?new Date(m.getTime()):null;if(mPrev)mPrev.setDate(mPrev.getDate()-7);");
+    expect(APP).toContain("const prev=mPrev?(fuelwk[weekTagFor(mPrev)]||null):null;");
+    expect(APP).not.toContain("const prev=i>0?fuelwk[data.weeks[i-1].tag]:null;");
   });
 
-  // #35 — l'historique LN est trie TEXTUELLEMENT sur des tags
-  // « JJ.MM-JJ.MM.AA » : `23.02-01.03.26` passe avant `02.03-08.03.26`.
-  it("A#35 — l'historique LN est trie sur le texte du tag de semaine", () => {
-    expect(APP).toContain("verlauf.sort((a,b)=>b.tag.localeCompare(a.tag))");
-    // et le tri est bien faux : la demonstration, sur les tags de la maison
-    const tags = ["02.03-08.03.26", "23.02-01.03.26"];
-    expect([...tags].sort((a, b) => b.localeCompare(a))).toEqual(["23.02-01.03.26", "02.03-08.03.26"]);
+  it("A#35 — l'historique LN est trie par le lundi derriere le tag", () => {
+    expect(APP).toContain("verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)))");
+    expect(APP).not.toContain("verlauf.sort((a,b)=>b.tag.localeCompare(a.tag))");
   });
 
-  // #41 — Verbrauch / Preis ne peuvent pas se vider : quatre sites, deux
-  // occurrences de chaque forme.
-  it("A#41 — les champs Verbrauch et Preis remplacent toujours le vide par un defaut", () => {
-    expect(APP.match(/verbrauch:\+e\.target\.value\|\|8/g).length).toBe(2);
-    expect(APP.match(/preis:\+e\.target\.value\|\|2/g).length).toBe(2);
+  it("A#41 — les champs Verbrauch et Preis peuvent se vider", () => {
+    expect(APP.match(/verbrauch:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(2);
+    expect(APP.match(/preis:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(2);
+    expect(APP).not.toContain("verbrauch:+e.target.value||8");
+    expect(APP).not.toContain("preis:+e.target.value||2");
   });
 
-  // #43 — `created` est assigne DANS l'updater React, qui ne tourne pas au
-  // moment du `return` : l'appelant affiche « Woche existiert schon » a tort.
-  it("A#43 — addWeek lit un drapeau que l'updater React n'a pas encore pose", () => {
-    expect(APP).toContain("let created=false;\n    setData(d=>{if((d?.weeks||[]).some(x=>x.tag===w.tag))return d;\n      created=true;");
-    expect(APP).toContain('return created?"ok":"existiert";');
+  it("A#43 — addWeek decide HORS de l'updater React", () => {
+    expect(APP).toContain("const created=!((frisch.current.weeks||[]).some(x=>x&&x.tag===w.tag));");
+    expect(APP).not.toContain("let created=false;\n    setData(d=>{if((d?.weeks||[]).some(x=>x.tag===w.tag))return d;\n      created=true;");
   });
 
-  // #45 — le bouton Reset compare l'e-mail du MITARBEITER alors que
-  // `resetPw` pose celle du COMPTE ; le bouton Loschen voisin est juste.
-  it("A#45 — le bouton Reset se desactive sur la mauvaise e-mail", () => {
-    expect(APP).toContain("disabled={busyK===m.email} onClick={()=>resetPw(a)}");
+  it("A#45 — le bouton Reset se desactive sur l'e-mail du COMPTE", () => {
+    expect(APP).toContain("disabled={busyK===a.email} onClick={()=>resetPw(a)}");
     expect(APP).toContain("disabled={busyK===a.email} onClick={()=>deleteAcc(a)}");
+    expect(APP).not.toContain("disabled={busyK===m.email} onClick={()=>resetPw(a)}");
   });
 
-  // #47 — le fichier « app » destine aux employes emporte les salaires et
-  // les PIN : seul `dispoPin` est masque.
-  it("A#47 — le seed exporte pour les employes ne masque que dispoPin", () => {
-    // 16.10.2026 — meme correction d'ancre qu'au A#24, meme mesure : une
-    // reparation passe par une fonction de filtrage APPELEE ici
-    // (`seedStammdaten(…)` sur integration), et mes `not.toContain("loehne")`
-    // seraient restes verts puisque le filtre vit ailleurs dans le fichier.
-    // On cite donc ce qui doit DISPARAITRE : la fiche passee telle quelle.
+  it("A#47 — le seed « fur Mitarbeiter » passe par une liste BLANCHE", async () => {
     const seed = tranche(APP, "function exportSeedApp(data,hinweise,toast){", "// ---------- Icons ----------");
-    expect(seed).toContain("stammdaten:{...data.stammdaten,");   // la fiche entiere, brute
-    expect(seed).toContain('dispoPin:"x"+Math.random().toString(36).slice(2,10)');
-    expect(seed).toContain("window.__SEED__=");
-    // et aucun filtre n'est appele avant la serialisation
-    expect(seed).not.toMatch(/seedStammdaten|ohneGeheim|\bscrub|\bomit\b/i);
+    expect(seed).toContain("stammdaten:seedStammdaten(data.stammdaten,{dispoPin:");
+    expect(seed).not.toContain("stammdaten:{...data.stammdaten,");
+    // et la liste blanche ne laisse passer que l'identite du collegue
+    // la liste blanche et les deux listes d'interdits, lues dans le module
+    const { SEED_MITARBEITER_FELDER, SEED_VERBOTEN, SEED_VERBOTEN_MA,
+      seedStammdaten } = await import("../../../lib/bugs947/seedAusgabe.js");
+    expect(SEED_MITARBEITER_FELDER).toEqual(["id", "name", "sprache", "setupOk"]);
+    expect(SEED_VERBOTEN).toContain("loehne");
+    for (const geheim of ["pin", "tel", "notfallName", "notfallTel", "start", "geburtstag"]) {
+      expect(SEED_VERBOTEN_MA, geheim).toContain(geheim);
+      expect(SEED_MITARBEITER_FELDER, geheim).not.toContain(geheim);
+    }
+    // et la sortie, mesuree sur une fiche vraie : rien de tout cela n'en sort
+    const sortie = seedStammdaten({ loehne: { m1: { std: 18 } }, chefTel: "4915100000",
+      mitarbeiter: [{ id: "m1", name: "Anna Muller", sprache: "de", setupOk: true,
+        pin: "9173", tel: "4915112345", notfallName: "Max", notfallTel: "4915199999",
+        start: "Hauptstr. 1, Berlin", geburtstag: "1990-04-02", email: "anna@josan.de" }] },
+      { dispoPin: "xq7wz2ab", rollen: {} });
+    const texte = JSON.stringify(sortie);
+    for (const geheim of ["9173", "4915112345", "Max", "4915199999", "Hauptstr", "1990-04-02",
+      "anna@josan.de", "4915100000", '"std":18']) {
+      expect(texte, geheim).not.toContain(geheim);
+    }
+    expect(sortie.mitarbeiter[0].name).toBe("Anna Muller");   // l'identite, elle, part
   });
 
-  // #53 — la facture entiere entre dans chaque semaine qui porte son A-Nr,
-  // sans prorata aux heures.
-  it("A#53 — le bandeau Geld compte la facture entiere dans chaque semaine", () => {
-    expect(APP).toContain("const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);");
+  it("A#53 — le bandeau Geld passe par wochenEinnahmen, avec le lundi", () => {
+    expect(APP).toContain("const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});");
+    expect(APP).not.toContain("const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);");
   });
 
-  // #54 — le Soll du Stundenkonto ignore absences, maladie et date d'entree.
-  it("A#54 — le Soll du Stundenkonto est le nombre de semaines de la liste", () => {
-    expect(APP).toContain("const soll=data.weeks.length*ziel*60;const saldo=qNet-soll;");
+  it("A#54 — le Soll du Stundenkonto ne compte que les semaines servies", () => {
+    expect(APP).toContain("const soll=new Set(all.map(e=>e.weekTag).filter(Boolean)).size*ziel*60;const saldo=qNet-soll;");
+    expect(APP).not.toContain("const soll=data.weeks.length*ziel*60;");
   });
 
-  // #56 — la cle des corrections de km est `i+"_"+nom` : un index
-  // POSITIONNEL. Un service ajoute ou retire deplace la correction.
-  it("A#56 — les corrections de km sont indexees par la position du service", () => {
-    expect(APP).toContain('for(let i=0;i<autos.length;i++){const e=autos[i];const k=i+"_"+e.name;');
-    expect(APP).toContain('z.einsatz?effKm(i+"_"+z.einsatz.name):null');
+  it("A#56 — les corrections de km sont indexees par l'identifiant de l'Einsatz", () => {
+    expect(APP).toContain('for(let i=0;i<autos.length;i++){const e=autos[i];const k=e.id;');
+    expect(APP).toContain("z.einsatz?effKm(z.einsatz.id):null");
+    expect(APP).not.toContain('const k=i+"_"+e.name;');
   });
-});
 
-describe("L16 · partie B — un constat transversal prouve par la ligne accusee", () => {
-  // X9 — le flag demo survit a la deconnexion : `signOut` nettoie le profil,
-  // le monde, la mappe et TOUTES les cles `josan_drole*` — jamais
-  // `josan_demo`. Le MA suivant dans le meme onglet arrive donc en demo.
-  it("X9 — signOut nettoie josan_drole* mais jamais josan_demo", () => {
+  it("X9 — signOut efface aussi le drapeau de demo", () => {
     const sortie = tranche(GATE, "const signOut = async () => {", "const forgot = async () => {");
-    expect(sortie).toContain("profilVergessen();");
+    expect(sortie).toContain("sessionStorage.removeItem(DEMO_KEY);");
     expect(sortie).toContain('if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);');
-    expect(sortie).not.toContain("josan_demo");
-    expect(sortie).not.toContain("DEMO_KEY");
-    // et personne d'autre ne l'efface au depart : seul `setDemoMode` y touche
-    expect(APP).toContain('const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch{}location.reload();};');
+    expect(GATE).toContain('import { DEMO_KEY');
   });
 });
 
 // ============================================================
-//  III. Deux reparations, prouvees pour ne pas etre refaites. Ces deux
-//       tests doivent rester VERTS : s'ils rougissent, une correction
-//       deja faite a ete defaite.
+//  III. LE DEFAUT QUI VIT ENCORE DANS CET ARBRE, ET LES DEUX VOLETS
+//       REPARES QUI LE CERNENT. Le volet ① est vert PARCE QUE le defaut
+//       est la : il rougira quand L01 migrera les clefs deja ecrites, et
+//       ce sera la bonne nouvelle. Les volets ② et ③ sont retournes.
 // ============================================================
-describe("L16 · partie A — deux reparations, prouvees pour ne pas etre refaites", () => {
-  // A.2 (LL238-240) : von==bis rendait 24 h moins la pause.
-  it("A.2/LL238-240 — netMinutes : von == bis rend 0, plus un service de 24 h", () => {
-    expect(netMinutes("07:00", "07:00")).toBe(0);
-    expect(netMinutes("22:00", "06:00")).toBeGreaterThan(0);   // la nuit, elle, tient
+describe("L16 · III — le defaut qui vit encore ici, et les deux volets repares", () => {
+  // Defaut 5, volet ① — la clef de `state:hinweise` porte l'INDICE de la
+  // semaine, et `addWeek` re-trie la liste : une semaine inseree avant
+  // decale toutes les notes. Chez L01.
+  it("A#5-① — la clef des notes de chantier porte toujours la POSITION de la semaine", () => {
+    expect(APP).toContain("const hk=`${wi}_${bi}`;");
+    expect(APP).toContain("setWi(Math.min(data.weeks.length-1,wi+1))");
+    expect(APP).toContain("const weeks=[...(d?.weeks||[]),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));");
+    // la consequence, rejouee : ce que l'ecran lit apres l'insertion
+    const parTag = (a, b) => String(a.monday).localeCompare(String(b.monday));
+    const apres = [
+      { tag: "KW10", monday: "2026-03-02T00:00:00.000Z" },
+      { tag: "KW11", monday: "2026-03-09T00:00:00.000Z" },
+      { tag: "KW09", monday: "2026-02-23T00:00:00.000Z" },
+    ].sort(parTag);
+    expect(apres[0].tag).toBe("KW09");   // la note « 0_0 » de KW10 est lue pour KW09
   });
 
-  // A#1 : le re-import Excel ne reconstruit plus la fiche depuis le fichier.
+  // Defaut 5, volet ② — RETOURNE : le volet MAGASIN est repare (L04 a pose
+  // une TROISIEME famille, parce que `pipeKeyVerschieben` rend intacte une
+  // clef sans barre verticale). Ce test garde desormais cette reparation ;
+  // c'est le volet appelant, ci-dessous, qui reste accusateur.
+  it("A#5-② — la duplication SAIT reindexer state:hinweise (famille et parametre poses)", () => {
+    expect(DUPLIKATION_HINWEIS_SPEICHER).toEqual(["state:hinweise"]);
+    expect([...DUPLIKATION_PIPE_SPEICHER, ...DUPLIKATION_SCHICHT_SPEICHER]).not.toContain("state:hinweise");
+    const cascade = lies("../../../lib/baustelleCascade.js");
+    expect(cascade).toContain("const wiRoh = plan && plan.wi;");
+    expect(cascade).toContain("if (DUPLIKATION_HINWEIS_SPEICHER.includes(name))");
+    expect(cascade).toContain('schreibe("state:hinweise", remapHinweise(');   // la suppression, elle, le faisait deja
+  });
+
+  // Defaut 5, volet ③ — RETOURNE le 16.10 sur la tete fondue : l'APPELANT
+  // est branche. Etait : la famille et le parametre de L04 existaient sans
+  // servir — `dupB` ne lisait pas `state:hinweise` et ne passait pas l'index
+  // de semaine, si bien qu'apres un « Duplizieren » les notes de chantier des
+  // Kasten suivants restaient collees a leur ancien rang.
+  //
+  // Le bout de chaine se mesure en DEUX temps, parce qu'il traverse une
+  // frontiere que ce lot ne peut pas franchir d'un seul test : `dupB` vit
+  // dans `legacy/App.jsx` et ne se monte pas ici, donc son branchement se
+  // lit dans la source ; la reindexation, elle, se JOUE.
+  it("A#5-③ — dupB lit state:hinweise, passe l'index de semaine, et la reindexation suit", () => {
+    const bloc = tranche(APP, "une liste recopi", "const paare=");
+    // le magasin est dans la liste lue — par son nom ou par la famille
+    expect(bloc).toMatch(/"state:hinweise"|DUPLIKATION_HINWEIS_SPEICHER/);
+    // et l'index de semaine voyage : sans lui, la famille serait rendue intacte
+    expect(bloc).toContain("{weekTag:week.tag,wi,speicher:Object.fromEntries(gelesen)}");
+    // l'etat que l'ecran tient en memoire suit l'ecriture, sinon il lirait
+    // les anciens rangs jusqu'au prochain chargement
+    expect(APP).toContain("if(setHinweise&&neu[\"state:hinweise\"])setHinweise(neu[\"state:hinweise\"]);");
+    // la reindexation elle-meme, jouee : Kasten 0 duplique en semaine 3.
+    const neu = nachDuplikationReindexieren({
+      weekTag: "KW10", wi: 3,
+      speicher: { "state:hinweise": { "3_0": "sur le Kasten duplique", "3_1": "sur le suivant", "2_1": "autre semaine" } },
+    }, 0);
+    expect(neu["state:hinweise"]).toEqual({
+      "3_0": "sur le Kasten duplique",   // le rang du Kasten copie ne bouge pas
+      "3_2": "sur le suivant",           // le suivant a glisse d'un cran
+      "2_1": "autre semaine",            // une AUTRE semaine n'est pas touchee
+    });
+    // et sans `wi`, la famille est rendue intacte : c'est ce qui rendait le
+    // parametre indispensable, et non decoratif
+    const sans = nachDuplikationReindexieren({
+      weekTag: "KW10",
+      speicher: { "state:hinweise": { "3_1": "sur le suivant" } },
+    }, 0);
+    expect(sans["state:hinweise"]).toEqual({ "3_1": "sur le suivant" });
+  });
+});
+
+// ============================================================
+//  IV. TROIS CONTRATS VOULUS. Ils doivent rester VERTS : un rouge ici
+//      veut dire qu'une doctrine a ete changee sans decision.
+// ============================================================
+describe("L16 · IV — les contrats que ce lot garde", () => {
+  // A#44 — un jour nu rend minuit UTC. Ce n'est PAS un oubli : l'etalon
+  // `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin` ⑧ epingle la
+  // valeur litterale, et la fenetre de bureau a tranche le 16.10 de NE PAS
+  // defaire cet etalon (l'audit des 104 sites d'appel est un chantier
+  // post-train). Le remede est au site d'appel : `berlinTag`,
+  // `berlinTageDiff`, `isoJahr`, `isoWeek`.
+  it("A#44 — un jour nu reste l'instant stable que l'etalon exige", () => {
+    expect(revDate("2026-10-12").toISOString()).toBe("2026-10-12T00:00:00.000Z");
+    expect(revDate("2026-03-30").getTime()).toBe(Date.UTC(2026, 2, 30));
+    expect(revDate("pas un jour")).toBeNull();
+  });
+
+  // A.2/LL238-240 — `von == bis` rendait 24 h moins la pause.
+  it("A.2/LL238-240 — netMinutes : von == bis rend 0, et la nuit reste positive", () => {
+    expect(netMinutes("07:00", "07:00")).toBe(0);
+    expect(netMinutes("22:00", "06:00")).toBeGreaterThan(0);
+  });
+
+  // A#1 — le re-import Excel ne reconstruit plus la fiche depuis le fichier.
   it("A#1 — la fusion d'import garde la fiche de la maison et ses clefs", async () => {
     const { stammdatenZusammenfuehren } = await import("../../../lib/excel.js");
     const alt = { mitarbeiter: [{ id: "m1", name: "Anna Muller", pin: "1234",
@@ -587,12 +527,12 @@ describe("L16 · partie A — deux reparations, prouvees pour ne pas etre refait
     const neu = { mitarbeiter: [{ id: "m1", name: "Anna Muller", tel: "4915112345" }] };
     const r = stammdatenZusammenfuehren(alt, neu, { dateiName: "KW37.xlsx", wochen: 2 });
     const m = r.mitarbeiter.find((x) => x.id === "m1");
-    expect(m.email).toBe("anna@josan.de");   // l'ecran avait pose ceci, le fichier l'ignore
+    expect(m.email).toBe("anna@josan.de");
     expect(m.setupOk).toBe(true);
     expect(m.vertrag).toBe("Vollzeit");
     expect(m.pin).toBe("1234");
-    expect(m.tel).toBe("4915112345");        // et la cellule non vide du fichier entre
-    expect(r.istToleranz).toBe(5);           // les reglages de la maison restent
+    expect(m.tel).toBe("4915112345");
+    expect(r.istToleranz).toBe(5);
     expect(r.urlaubTage).toBe(24);
     expect(r.loehne).toEqual({ m1: { std: 18 } });
   });
