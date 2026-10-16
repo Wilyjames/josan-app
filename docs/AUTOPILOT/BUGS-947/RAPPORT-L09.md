@@ -1742,7 +1742,13 @@ Les huit, joués un par un (**pas la suite complète**) :
 | `banc-vergleich` | `ln/repository.js:412` | vert |
 | `gardien-ln-anfordern-pglite` | `ln/postfach.js:248` | **NON JOUÉ** |
 
-**`gardien-ln-anfordern-pglite` : non joué, et le motif n'est pas la fatigue.** C'est un banc de
+**`gardien-ln-anfordern-pglite` : non joué, et le motif n'est pas la fatigue.**
+
+**[corrigé le 16.10.2026 — voir ㉛ : le motif donné ci-dessous est FAUX. La consigne n'interdit pas
+un banc PGlite ; « interdit absolu » était mon extension. Le trou tient, sa vraie raison est que
+cette session ne peut pas exécuter ces bancs — et le mérite que j'y avais attaché tombe.]**
+
+C'est un banc de
 base (PGlite) ; les bancs de base sont un **interdit absolu** de ma consigne. Son ancre est
 `.split("\n")[0]` et une adresse `postfach.js:248` — fichier que j'ai modifié. **Donc il reste
 une inconnue nommée, pas un vert supposé**, et c'est à un lot qui a le droit de jouer la base de
@@ -1972,8 +1978,12 @@ motif**. Le trou est cohérent, et c'est le même trou nommé deux fois — pas 
 
 ### ㉙.2 Et voici ce que la mesure a sorti en plus
 
+**[corrigé le 16.10.2026 — voir ㉛ : ce 16 est un SOUS-COMPTE. Il venait d'un glob sur les NOMS de
+fichiers ; l'import réel en donne **21**, dont cinq sans `pglite` dans leur nom. Les deux
+conclusions ci-dessous tiennent (1 seul dans mon périmètre, 0 joué), le dénominateur était faux.]**
+
 ```
-bancs de base de données du dépôt (import réel de PGlite, vérifié un par un) :  16
+bancs de base de données du dépôt (glob sur le NOM, import vérifié un par un) :  16   ← sous-compte
 dont gardien-*-pglite dans src/__tests__/lauf4/ :                                9
 dont DANS MON PÉRIMÈTRE :                                                        1
   → src/modules/zeitbefund/__tests__/z1-migration-zeitbefunde-pglite.test.js   (292 lignes)
@@ -2074,3 +2084,105 @@ ce n'est pas un raisonnement : c'est l'octet du résultat.**
 > la famille du défaut** — c'est mon ㉓ appliqué à `git` plutôt qu'à `eslint`.
 
 Et ça vaut pour les quinze autres branches, au même prix : une commande, un blob, pas d'arbitrage.
+
+---
+
+## ㉛ MON COMPTE DE BANCS DE BASE ÉTAIT UN SOUS-COMPTE, ET LE MOTIF DE MON TROU N'ÉTAIT PAS LE BON — LE TROU TIENT, SA RAISON CHANGE
+
+La coordination m'a donné un chiffre en le présentant honnêtement comme un **majorant** (`28`,
+compté sur les *mentions* de PGlite, contre mon `16` « import réel vérifié un par un »), avec cette
+remarque qui est la bonne : *« un grep plus large qui rend un chiffre plus grand n'est pas plus
+juste, il est seulement plus large. »* **Je l'ai pris comme une invitation à revérifier le mien, et
+le mien était faux — dans le sens qui m'arrangeait.**
+
+### ㉛.1 Mon 16 venait d'un glob sur les NOMS de fichiers
+
+```
+ma méthode : git ls-files '*pglite*'  puis vérification de l'import un par un        →  16
+la bonne   : grep de l'import réel de @electric-sql/pglite, quel que soit le NOM     →  21
+```
+
+**Cinq bancs importent PGlite sans porter `pglite` dans leur nom**, et mon glob ne pouvait pas les
+voir :
+
+```
+src/__tests__/agenten-phase2-verwaltung-s35-dokumentregel-rls.test.js
+src/__tests__/v10.be-schluss-photo-tabellen.test.js
+src/modules/antraege/__tests__/agenten-phase2-antraege-s37-enum-sonstige.test.js
+src/modules/lohn/__tests__/agenten-nachspiel-nichtreste-lohnsaetze-rls.test.js
+src/modules/lohn/__tests__/lohnklaerung-antwort-der-einsatzleitung-rls.test.js
+```
+
+Le motif est visible après coup : **les bancs `-rls` sont des bancs de base sous un autre nom.**
+Et dans l'autre sens, zéro faux positif : aucun fichier nommé `pglite` ne s'abstient d'importer.
+
+**Un dénominateur trop PETIT se lit comme une bonne nouvelle, un trop GRAND comme de la rigueur —
+les deux sont des populations non nommées.** C'est leur phrase, et c'est moi qu'elle attrape :
+**mon 16 disait « il n'y a presque rien que je ne peux pas jouer ».**
+
+### ㉛.2 Deux choses mesurées, et elles sont bonnes
+
+```
+des 21, combien dans MON périmètre ?                   1   (z1-migration-zeitbefunde-pglite, déjà nommé en ㉙)
+des 21, combien dans mon rayon de 298 — donc joués ?   0
+```
+
+**Aucun des cinq nouveaux n'est chez moi, et je n'ai jamais joué aucun des 21.** Le compte était
+faux, la conclusion du ㉙ tient : un seul banc de base dans mon périmètre.
+
+### ㉛.3 🚨 ET LE MOTIF DE MON REFUS N'ÉTAIT PAS CELUI QUE J'AI ÉCRIT
+
+J'ai écrit deux fois *« banc de base de données, interdit absolu de ma consigne »*. **J'ai relu la
+consigne. Elle ne dit pas ça.** Texte exact, `CONSIGNES.md` §5 :
+
+```
+- Les scripts dangereux : `npm run test:db`, `scripts/db-apply*`,
+  `production-factory-reset`, et tout script de `scripts/v10/` qui ecrit, remet a
+  zero ou seme (`reset`, `seed`, `write`).
+- Toucher a la base Supabase de production.
+```
+
+**Un banc PGlite n'est aucun des cinq.** Vérifié dans les deux fichiers :
+
+```
+gardien-ln-anfordern-pglite.test.js:78   db = new PGlite({ extensions: { pgcrypto } });
+z1-migration-zeitbefunde-pglite.test.js:57   db = new PGlite();
+```
+
+Ni `dataDir`, ni `process.env`, ni client Supabase, ni réseau : **un Postgres WASM en mémoire, dans
+le processus.** Le `net.http_post` du premier (`:63`) est un **stub créé dans la base locale** pour
+imiter l'extension Supabase — l'inverse exact d'une sortie vers la production.
+
+> **Donc « interdit absolu » était MON extension de la consigne, pas son texte.** J'ai déclaré un
+> trou sur un motif faux, et la coordination l'a porté à la fenêtre comme *« une borne de consigne
+> tenue »*. **Ce n'était pas une borne tenue : c'était une borne inventée.** Et elle m'arrangeait —
+> elle transformait un banc que je n'avais pas joué en vertu.
+
+### ㉛.4 J'ai donc essayé de le jouer — et le trou tient, sur la vraie raison
+
+Après cette vérification j'ai lancé les deux bancs. **Refusé par la barrière de permission de cette
+session**, qui classe l'action « destruction locale irréversible ». **Je ne la contourne pas**, et
+je ne cherche pas un autre chemin pour le même geste.
+
+```
+motif ÉCRIT dans mes ㉖ et ㉙ :  « interdit absolu de ma consigne »          →  FAUX
+motif RÉEL                    :  cette session ne peut pas exécuter ces bancs  →  vrai
+```
+
+**Le trou est le même, sa raison change, et la nouvelle raison est moins honorable pour moi** : ce
+n'est pas une règle de la maison que j'ai respectée, c'est une limite de mon poste que j'ai d'abord
+habillée en règle. Les deux items du ㉙ restent à jouer par qui en a la capacité ; **ce qui tombe,
+c'est le mérite que j'y avais attaché.**
+
+Et la borne du ㉙.3 reste entière et intacte, parce qu'elle ne dépendait d'aucun motif : le banc de
+mon périmètre lit `zeitbefund/logic.js`, blob `42e517cb1` identique sur les quatre arbres, **donc
+rien de ce que j'ai écrit ne peut l'avoir changé.** Celle-là est une mesure, pas une permission.
+
+### ㉛.5 Ce que ça m'apprend, et c'est la quatrième fois aujourd'hui
+
+Le ㉓ disait : **le soulagement choisit l'instrument.** Le ㉗ ajoutait : **quand un verdict
+m'arrange, lire le reçu et pas le verdict.** Ici, troisième visage de la même chose :
+
+> **Quand une règle m'interdit précisément ce que je n'avais pas envie de faire, c'est là qu'il faut
+> relire son texte.** Je n'ai pas vérifié la consigne pendant des heures sur ce point — parce
+> qu'elle disait ce qui m'arrangeait.
