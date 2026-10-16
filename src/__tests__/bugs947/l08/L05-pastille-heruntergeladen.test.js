@@ -19,7 +19,7 @@
 //  sienne, par n'importe quel lot.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { DIMENSIONEN, DIMENSION_LAGEN, DIMENSION_SATZ, naechsteAktion, NAECHSTE_AKTION, NAECHSTE_AKTION_SATZ } from "../../../lib/dokument/vertrauen.js";
+import { DIMENSIONEN, DIMENSION_LAGEN, DIMENSION_SATZ, naechsteAktion, NAECHSTE_AKTION, NAECHSTE_AKTION_SATZ, dokumentDimensionen, UMLAUF_ART } from "../../../lib/dokument/vertrauen.js";
 import { DIM_FARBE } from "../../../modules/dateien/components/DokumentAnsicht.jsx";
 
 const KLASSEN = ["slate", "amber", "green", "blue", "red"];
@@ -157,5 +157,50 @@ describe("la reserve reste dite — par la ligne de la prochaine action", () => 
   it("une fois la piece vraiment distribuee, l'action change", () => {
     const d = dimensionen({ verteilt: { am: "2026-10-16T08:00:00.000Z", weg: "app" } });
     expect(naechsteAktion(d)).not.toBe(NAECHSTE_AKTION.SENDEN);
+  });
+});
+
+// ------------------------------------------------------------
+//  LE FAIT QUI A FAILLI SE PERDRE : UN TELECHARGEMENT N'EST PAS
+//  `zu_senden`, C'EST CE QU'IL QUITTE.
+//
+//  Le lot L05 a propose `amber` « par continuite avec `zu_senden`, qui portait
+//  l'etat avant ». La premisse est INVERSEE, et ce banc la MESURE sur le vrai
+//  moteur plutot que de la lire : dans la chaine de `dokumentDimensionen`, la
+//  branche du telechargement passe AVANT le repli `zu_senden`. Un
+//  telechargement faisait donc lire `app_gesendet` — donc `blue` — et
+//  `zu_senden` est precisement l'etat ou l'on est TANT QU'IL N'Y A PAS eu de
+//  telechargement. La continuite plaide donc pour blue, pas pour amber.
+//
+//  L'assertion est ecrite pour tenir des DEUX cotes de la livraison L05 :
+//  apres son renommage la situation s'appellera `heruntergeladen`, jamais
+//  `zu_senden`, et sa couleur restera celle de la classe blue.
+// ------------------------------------------------------------
+describe("un telechargement ne lit jamais « zu_senden »", () => {
+  const gabarit = { zonen: [], felder: [] };
+  const dok = (umlauf) => ({ id: "d1", wurzel: "d1", version: 1, art: "fwd", felder: {}, umlauf });
+  const lageVon = (umlauf) => {
+    const D = dokumentDimensionen(dok(umlauf), gabarit, []);
+    return D && D.umlauf && D.umlauf.lage;
+  };
+  const TELECHARGE = [{ art: UMLAUF_ART.HERUNTERGELADEN, am: "2026-10-16T08:00:00.000Z", von: "Tester", version: 1 }];
+
+  it("un telechargement seul ne rend pas `zu_senden`, et sa pastille est blue", () => {
+    const lage = lageVon(TELECHARGE);
+    expect(lage).not.toBe("zu_senden");
+    expect(lage).not.toBe("nicht_gemessen");
+    // Avant la livraison L05 : `app_gesendet`. Apres : `heruntergeladen`.
+    expect(["app_gesendet", "heruntergeladen"]).toContain(lage);
+    expect(DIM_FARBE[lage]).toBe("blue");
+  });
+
+  it("`zu_senden` est l'etat SANS telechargement — c'est lui qui est amber", () => {
+    expect(lageVon([])).toBe("zu_senden");
+    expect(DIM_FARBE.zu_senden).toBe("amber");
+  });
+
+  it("sans journal du tout, c'est `nicht_gemessen` — et la, slate est juste", () => {
+    expect(lageVon(null)).toBe("nicht_gemessen");
+    expect(DIM_FARBE.nicht_gemessen).toBe("slate");
   });
 });

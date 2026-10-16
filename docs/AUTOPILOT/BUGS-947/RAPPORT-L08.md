@@ -281,7 +281,7 @@ de code qui la rendent vivante suivent.
 **Verdict : elle reçoit `blue`.** Commit *« Die Pastille von heruntergeladen:
 blau, wie ihre drei Nachbarinnen »*, précisé par *« Die Klausel entscheidet,
 nicht die Analogie »* ; banc
-`src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (13 mesures).
+`src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js` (16 mesures).
 
 ### Une entrée était bel et bien nécessaire
 
@@ -340,8 +340,8 @@ chose, et la seconde fois de travers.
 
 | `vertrauen.js` | couleur | banc |
 |---|---|---|
-| branche d'aujourd'hui (catalogue encore sans la situation) | `blue` | **13/13 vert** |
-| **livraison L05 simulée** (les trois lignes : catalogue, phrase, `dim("umlauf", "heruntergeladen", …)`) | `blue` | **13/13 vert** |
+| branche d'aujourd'hui (catalogue encore sans la situation) | `blue` | **16/16 vert** |
+| **livraison L05 simulée** (les trois lignes : catalogue, phrase, `dim("umlauf", "heruntergeladen", …)`) | `blue` | **16/16 vert** |
 | idem, couleur **absente** | — | **rouge**, dont `[ 'umlauf.heruntergeladen' ] ≠ []` |
 | idem, couleur **`green`** | `green` | **rouge** — « aucune situation à réserve ne porte le vert de l'abouti » |
 | idem, couleur **`amber`** | `amber` | **rouge** — « les situations qui portent la réserve partagent UNE classe » |
@@ -368,6 +368,74 @@ Le banc tient l'**invariant**, pas la clef : il lit `DIMENSION_LAGEN` et
 `DIMENSION_SATZ` **à l'exécution**, donc il rougira à la prochaine situation
 ajoutée sans sa couleur, et à la prochaine phrase portant la réserve dans une
 autre classe — par n'importe quel lot.
+
+### La rectification de L05 — trois points de fait, et la couleur reste `blue`
+
+L05 est revenu en reclassant la pastille « bloquante » et en demandant
+`"heruntergeladen": "amber"`. **Nous sommes d'accord sur le fond** : ce n'est
+pas cosmétique, le défaut est une **affirmation fausse** (slate dirait « pas
+mesuré » d'un fait mesuré), et **jamais `green`**. Sur trois points de fait, en
+revanche, le message ne correspond pas à l'état de la branche ni à celui du
+moteur.
+
+**① « Il manque `"heruntergeladen"` ».** L'entrée est posée et poussée depuis
+deux commits : `DokumentAnsicht.jsx` l.212 sur
+`origin/bugs947/l08-dokumentation`. La pastille ne tombe donc plus sur le
+défaut. L05 a sans doute lu la base, ou la branche avant le `fetch`.
+
+**② « Aucun banc ne couple `DIMENSION_LAGEN` à `DIM_FARBE` ».** C'est
+exactement ce que fait
+`src/__tests__/bugs947/l08/L05-pastille-heruntergeladen.test.js`, poussé en même
+temps : il importe `DIMENSION_LAGEN` et `DIM_FARBE` et vérifie qu'aucune
+situation du vocabulaire fermé ne tombe dans le repli. La crainte — « un défaut
+qu'aucun banc ne surveille survit à une campagne entière » — est juste, et c'est
+pourquoi ce banc a été écrit avant la rectification.
+
+**③ « Avant la correction de L05 l'état tombait sur `zu_senden`, donc amber ».**
+**La prémisse est inversée**, et c'est le seul point qui portait l'argument pour
+amber. Mesuré sur le vrai moteur (`dokumentDimensionen`), et non lu :
+
+| journal de circulation | situation rendue | couleur |
+|---|---|---|
+| un téléchargement | `app_gesendet` | **blue** |
+| journal **vide** (pas de téléchargement) | `zu_senden` | amber |
+| aucun journal | `nicht_gemessen` | slate |
+
+Dans la chaîne de `vertrauen.js`, la branche du téléchargement passe **avant**
+le repli `zu_senden` (l.973-974 contre l.975). `zu_senden` est donc précisément
+l'état qu'un téléchargement **quitte**, pas celui où il tombait. **La continuité
+plaide pour `blue`.** Le banc le mesure maintenant, des deux côtés de la
+livraison L05 (après le renommage, la situation lira `heruntergeladen` et jamais
+`zu_senden`).
+
+À quoi s'ajoute la raison déjà écrite plus haut, qui est la principale : la
+clause « — eine Zustellung ist damit nicht belegt » est **déjà** portée par
+`umlauf.teilen_angefragt`, seule autre situation du vocabulaire à l'avoir, et
+elle est **blue**.
+
+**Et la charte n'impose pas amber.** `docs/DESIGN-PREMIUM.md`:176 énumère les
+cinq tons (`green`, `amber`, `red`, `blue`, `slate`) sans leur donner de
+sémantique ; aucun document du dépôt ne définit « amber = non prouvé ». Ce que
+la charte soutient, c'est ce sur quoi nous sommes d'accord — slate pour le non
+mesuré, et jamais le faux vert.
+
+### La question qui reste, et à qui elle appartient
+
+Si la règle voulue est bien « réserve de remise ⇒ amber », alors elle ne vaut
+pas pour une situation seulement : **`teilen_angefragt` devrait passer amber
+aussi**, puisqu'il porte la clause identique. Trois options, et une seule est
+incohérente :
+
+| | effet |
+|---|---|
+| **(a) `heruntergeladen` blue** — livré | les deux situations à réserve s'accordent ; `naechsteAktion` continue de dire « senden » |
+| **(b) les deux en amber** | cohérent également, mais **change la couleur d'un état existant** — décision de charte, hors de mes 77, et aucun banc de la maison n'y est attaché (vérifié) |
+| **(c) `heruntergeladen` amber seul** | les deux réserves identiques dans deux classes : **l'écran se contredit lui-même**, le défaut même que L05 veut éviter |
+
+J'ai livré **(a)**. **(b)** est défendable et reste la décision de L05 et de la
+charte, pas la mienne : c'est une ligne dans `DIM_FARBE`, que je pose sur
+demande. **(c)** est la seule que je n'écrirai pas sans qu'on me dise pourquoi
+deux phrases identiques méritent deux couleurs.
 
 ### Le piège d'alternance signalé par L05 — vérifié, il ne mord pas ici
 
