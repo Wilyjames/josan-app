@@ -664,9 +664,10 @@ memoire qui compare deux metres differents n est pas une garde.
 ### CE QUI RESTE DE CETTE FAMILLE
 
 Quatre fois en deux jours, le meme mal : un idiome qui quitte le corps de la
-porte par une factorisation legitime (le verrou du mois de L09, le predicat de
-droit de L05, le validateur de motif de L11) ou une preuve qui glisse (la
-citation de `HORS_BANC`). A chaque fois, **la garde etait intacte et seule la
+porte par une factorisation legitime (le verrou du mois signale par L09 — voir
+plus bas, il a retire son exemple et garde la classe —, le predicat de droit
+de L05, le validateur de motif de L11) ou une preuve qui glisse (la citation
+de `HORS_BANC`). A chaque fois, **la garde etait intacte et seule la
 surveillance etait tombee**, et a chaque fois le registre disait « ohne », qui se
 lit « rien a surveiller ici ».
 
@@ -685,7 +686,254 @@ fait :
    (`@rueckweg`, `@grund-am-schirm`, …) comptent encore des lignes brutes. Elles
    ne jugent rien a elles seules, donc je les ai laissees.
 
-## Les commits
+## LE CONSTAT DU LOT L09 : UN RANG DE DECLARATION DECIDAIT D UN VERDICT
+
+**L09 a RETIRE ses quatre portes comme demonstration, et il a raison de les
+retirer. Le defaut, lui, tient — et le temoin qui le prouve est ecrit dans mon
+banc, pas emprunte a son lot.** Les deux choses se disent dans cet ordre,
+parce que c est dans cet ordre que je les ai mesurees.
+
+### Ce que j ai mesure moi-meme, avant de corriger
+
+`korpusVon` assemble le corps reel d une porte : ses propres lignes, les
+methodes de l objet interne, puis **jusqu a six** fonctions d appui du meme
+fichier. Ces six-la etaient prises dans l ordre ou `hilfsFunktionen` les
+trouve, c est-a-dire **de haut en bas dans le fichier**. Le rang d admission
+etait donc le rang de declaration.
+
+Sur l arbre d integration (`1c0908036`), `lnManagementRepository.ablehnen`
+appelle six aides de son fichier. `lnIdFuer`, declaree ligne 130, prenait la
+sixieme place et `lnMonatVerriegelt` (ligne 202) tombait au septieme rang :
+son CORPS sortait du corpus. **Aucune ligne de la porte n avait bouge.**
+
+| | ma base | arbre des seize lots |
+|---|---|---|
+| aides admises | `tablesAktiv, schonSo, setRec, logEreignis, rpcPruefen, lnMonatVerriegelt` | `tablesAktiv, schonSo, setRec, logEreignis, lnIdFuer, rpcPruefen` |
+| ④ CLOSED MONTH | `gruen`, cite `:173` — le verrou | `gruen`, cite `:491` — **l appel, pas le verrou** |
+
+Le verdict ne tombait pas sur cette porte : la carte `monatsPrueferVon` que j
+avais posee la veille reconnait `lnMonatVerriegelt` par son CORPS, et le vert
+tenait. **Sur la porte voisine la carte ne suffisait pas** :
+`lnManagementRepository.akzeptieren` lisait `ohne` M2 sur l arbre d
+integration, **verrou intact, surveillance tombee**.
+
+### Ce que L09 a retire, et ce que cela change pour moi
+
+Sa parole, portee par la coordination : « ma mesure est perimee et il ne doit
+rien faire pour mon cas ». Verifie : avec l instrument repare, ses quatre
+portes sont vertes, et **leurs lignes de preuve nomment ses propres fonctions
+d appui** — `:491`, `:115` (`rechnungKeyVerriegelt`), `:202`
+(`abschlussWacheZeitraum`). J ai mesure exactement ces trois lignes avant mon
+correctif : **sa mesure corrigee est juste.** Il ajoute que l ancien
+instrument jugeait ces portes HORS SUJET pour une autre raison (« schreibt
+weder Datum noch Monat noch Betrag »), et donc que le plafond n etait pas ce
+qui les faisait tomber.
+
+**Ce qui tombe avec son retrait** : ses quatre criteres d acceptation par
+ligne exacte (`:205`, `:85`, `:152` ×2). Personne ne les demande plus, et je
+ne les ai pas poursuivis — voir « le relais » plus bas.
+
+**Ce qui tient, et qu il maintient lui-meme** : « le plafond vit toujours dans
+l instrument repare, a `:522` : la CLASSE de risque — un rang de DECLARATION
+qui decide d un verdict — tient, et le conseil que je lui ai donne (traiter la
+cause, pas le chiffre 6) reste mon avis. »
+
+**Et ce qui ne depend ni de son exemple ni de sa parole** : le temoin ecrit
+dans mon banc. La meme porte, le meme verrou, pour seule difference une
+fonction SANS RAPPORT declaree trois lignes plus haut — **l ancien instrument
+ne voit plus le verrou** (`verrou vu: false`), le nouveau le voit dans les
+deux positions. Un defaut reproduit sur un temoin a soi ne se retire pas avec
+l exemple qui l a fait trouver.
+
+### Ce que j ai corrige : la cause, pas le chiffre
+
+L09 **deconseille** de monter 6 a 10 — « cela deplace la falaise sans l
+enlever ». Je ne l ai pas monte.
+
+Le perimetre n est plus un nombre, c est le code : **toutes** les fonctions du
+meme fichier que la facade appelle vraiment. Mesure avant d elargir, sur les
+672 portes et 1344 corpus : **onze au plus**, mediane **une**, et le plus gros
+corpus reste a 562 lignes avec ou sans plafond. « On ne remonte pas la maison
+entiere » reste vrai — parce que le CODE ferme l ensemble, pas parce qu un
+chiffre le coupe.
+
+Il reste une borne de securite, `PLAFOND_HELFER = 24`. **Elle ne doit jamais
+trancher**, et c est verifie : le balayage publie son point le plus haut
+(`helferGipfel`) et une clause du banc echoue si une porte en approche. Le
+jour ou cela arrive, on le LIT au lieu de laisser une troncature decider — et
+la clause dit quoi faire alors : **relire le perimetre, pas monter la borne.**
+
+### Le relais : ECRIT, MESURE, RETIRE
+
+La preuve peut encore s arreter sur un relais : `rechnungRepository.ablehnen`
+cite `:115` (`rechnungKeyVerriegelt`, qui ne fait que transmettre) au lieu de
+`:85`, la ligne du verrou. J ai ecrit la traversee du relais, et je l ai
+**retiree apres mesure** :
+
+- **version large** (tout le second niveau des fonctions) : 70 cellules
+  bougeaient, dont **14 `ohne` → `rot`** sur des portes que l outil ne lisait
+  pas du tout avant (`ohne@L`, corpus vide). Ecartee : 14 rouges non relus
+  dans un registre, c est 14 accusations non instruites.
+- **version etroite** (ne traverser que ce qui ne fait QUE transmettre) :
+  elle rendait bien `:85` et `:205`, mais **elle ne retirait pas le faux vert
+  decrit ci-dessous** — il vient du plafond, pas d elle — et ne gagnait plus
+  qu une precision de citation que personne ne demande depuis le retrait de
+  L09. Retiree aussi.
+
+**Une preuve imprecise coute moins cher qu un faux vert.** Le relais est donc
+nomme, chiffre, et pas pose.
+
+### Le faux vert que mon correctif fabrique, et que je NOMME
+
+C est le seul cout mesure du correctif, et il est au banc, epingle.
+
+En retirant le rang, `korrekturKontext` entre dans le corpus de
+`durchfuehrungRepository.setzen`. Elle LIT un etat
+(`abschlussRepository.istGeschlossen`) et n ecrit rien : le controle ⑦ la prend
+donc pour un **lecteur local**, commence sa fenetre a son appel, et trouve
+juste dessous le refus du **MOIS CLOS** (`:248`) qu il compte pour une garde
+de SECOND CLIC. **Le verdict d avant, `ohne` D2, etait LE BON** : cette porte
+POSE une valeur et NOMME le second clic (`unveraendert`).
+
+Ce n est pas une classe neuve. La base porte **deja** le meme faux vert, sans
+rien de ce lot : `zeitbefundRepository.abrechnungSetzen` ⑦ cite `:686`, qui est
+`throw new Error(ABRECHNUNG_NACH_ABSCHLUSS)` — le refus du mois, lui aussi.
+C est exactement l avertissement que la maison avait laisse dans
+`kontrollenVon` le 01.10 : « essaye d emblee, le lecteur local avancait la
+fenetre dans seize portes deja vertes, qui citaient alors un verrou de mois ou
+un refus de droit au lieu de leur vrai refus ».
+
+**LE REMEDE EST ECRIT ET MESURE, ET JE NE L AI PAS POSE.** Ecarter du lecteur
+local les noms de la carte `monatsPrueferVon` (dressee sur les definitions) :
+
+- retire les **deux** faux verts ;
+- fait passer `zeitbefundRepository.abrechnungSetzen` ⑦ a **`rot` D1** — et j
+  ai relu la porte : le verdict est **JUSTE**. Elle empile
+  (`z.korrekturen = [...z.korrekturen, eintrag]`) avec `id: rid()` frappe a l
+  ecriture, et ne compare rien entre sa relecture (`sGet`, `:698`) et son
+  ecriture (`:710`). Deux clics, deux lignes de paie.
+
+Pourquoi je ne le pose pas : **il change la REGLE d un controle et publie un
+rouge sur le module d un autre lot.** Une perte de vert sur ⑦ serait alors
+excusee par le mot `zweiterKlickZustand` deja declare dans `REGEL_GEAENDERT`,
+**qui decrit autre chose** — et le banc dit lui-meme que sans cela « n importe
+qui s autoriserait n importe quelle perte en ecrivant une ligne de banc ». Ce
+remede demande son propre mot declare, et une relecture de la porte accusee
+par quelqu un d autre que moi. **C est un lot a soi.**
+
+En attendant, les deux cellules sont **EPINGLEES** au banc — et l epinglage a
+du etre refait, parce que **ma premiere version portait le defaut que j avais
+moi-meme diagnostique** :
+
+> `expect(c.zeile).toBe(248)`. Une citation qui epingle un NUMERO DE LIGNE ne
+> mesure pas ce qu elle croit mesurer, elle mesure la stabilite du fichier.
+
+Les deux portes vivent dans des fichiers que d autres lots touchent. **Mesure
+sur la tete d integration `85a20f042` : les memes lignes se lisent `:258` et
+`:770`.** Ma clause aurait donc rougi a la fusion **en accusant un code qui n
+avait pas bouge** — exactement le mal que la maison vient d eliminer sur 1146
+citations.
+
+Et **le TEXTE seul ne suffisait pas ici** : `throw new
+Error(ABRECHNUNG_NACH_ABSCHLUSS)` parait DEUX fois dans
+`zeitbefund/repository.js` (deux portes soeurs portent la meme garde), donc l
+unicite que j avais exigee pour `HORS_BANC` n est pas atteignable. **On epingle
+donc ce qui ne derive pas : le controle est VERT, et la ligne qu il cite pour
+preuve NOMME LA CLOTURE DU MOIS.** C est l enonce du faux vert lui-meme, et il
+tient quel que soit le numero. **Verifie : 33/33 vert sur ma base ET sur la
+tete d integration `85a20f042`, ou les deux lignes ont deja derive.**
+
+Meme geste que pour `bueroRepository.eintragen` : **on nomme, on ne tait pas.**
+
+### Mouvement des verdicts, les deux arbres
+
+| | ma base | arbre des seize lots |
+|---|---|---|
+| `gruen` → `rot` | 0 | 0 |
+| `gruen` → `ohne` | 0 | 0 |
+| `rot` → quoi que ce soit | 0 | 0 |
+| `ohne` → `gruen` | **2** | **3** |
+| preuve qui redescend sur le verrou | 1 | 2 |
+
+Les gardes retrouvees : `lehrenRepository.lehreSchreiben` ⑩ (`ohne` N0 →
+`gruen`), `durchfuehrungRepository.setzen` ⑦ (le faux vert ci-dessus, nomme),
+et sur l arbre des seize lots `lnManagementRepository.akzeptieren` ④ (`ohne`
+M2 → `gruen` 232) — **verrou intact, surveillance tombee**. Les preuves qui
+redescendent : `durchfuehrungRepository.setzen` ④ 247 → 157 et
+`lnManagementRepository.ablehnen` ④ 491 → 205, dans les deux cas de l APPEL
+vers le VERROU.
+
+**Aucun vert perdu, aucun rouge neuf, sur aucun des deux arbres.** Registre :
+672 portes inchangees, 4009 → **4011** verts, **61 → 61** rouges.
+
+### Le banc, et le fait que ses clauses puissent echouer
+
+`src/__tests__/gate-sweep.test.js` passe de **30 a 33** clauses, toutes
+vertes. Les trois neuves, verifiees dans les deux sens :
+
+1. **la borne n est jamais approchee** — echoue sur l ancien instrument, qui
+   ne publiait pas son point le plus haut ;
+2. **le corpus ne depend pas du rang** — le temoin decrit plus haut ;
+3. **les deux faux verts de ⑦ sont epingles** — par la NATURE de leur preuve
+   (le controle est vert et la ligne citee nomme la cloture du mois), jamais
+   par un numero de ligne : verifie vert sur les deux arbres, dont celui ou
+   ces lignes ont deja derive.
+
+Ma premiere version du temoin ② **passait sur l ancien instrument** : j avais
+ecrit les aides de remplissage sur une ligne (`function a1() { return 1; }`),
+forme que `hilfsFunktionen` ne voit pas, et la porte ne les appelait pas —
+rien ne poussait donc rien. **Un temoin qui ne peut pas echouer ne prouve
+rien** ; il est refait et verifie contre l ancien instrument.
+
+### Les bancs, avant et apres, sur le meme arbre
+
+Mesure sur un worktree de ma base intouchee (`01c311c7c`) puis sur mon arbre,
+meme jeu (`gate-sweep`, `gate-sweep.q-b1`, tout `lauf4/`) :
+
+- **base : 12 echecs / 1545 verts.** Les douze PREEXISTENT a ce correctif.
+- `liens.test.js` ⑧ a rougi sur mon elargissement et **il est vert, 11/11**,
+  apres regeneration **par son outil** (`node scripts/v10/lauf4/liens.mjs`,
+  puis `--plan`). Mesure : 1670 → **1672** liens, 19184 → **19174** lecteurs,
+  514 portes inchangees. Les deux liens neufs sont ceux de
+  `lehrenRepository.lehreSchreiben` dont ⑩ est devenu vert.
+- `kontrollen.test.js` ② bis a rougi d UNE entree
+  (`durchfuehrungRepository.setzen#DOUBLE CLICK`), **nommee avec sa raison :
+  ne PAS ecrire son bloc `doppel`, c est un faux vert**. ① et ③ echouent
+  exactement comme a la base, et pour la meme raison qui n est pas la mienne
+  (`anschlaegeRepository.erstellen#IDEMPOTENCE`, fiche FAKTEN perimee — la
+  mesure de L11).
+
+## CE QUE TROIS LOTS MESURENT ET QUI CONFIRME MA METHODE
+
+Porte par la coordination, et je l inscris parce que cela chiffre une chose
+que j avais corrigee a l aveugle sur une seule cellule.
+
+**Une citation qui epingle un NUMERO DE LIGNE ne mesure pas ce qu elle croit
+mesurer : elle mesure la stabilite du fichier.** J avais ferme ce trou sur
+`HORS_BANC` en faisant citer par le **TEXTE** et en exigeant l unicite. L
+ampleur est maintenant chiffree par deux lots independamment : **L11 compte 34
+citations perimees dans ses cinq modules**, toutes des deplacements purs ;
+**L04 compte 1213 citations devenues fausses dans 96 fichiers**. Le remede que
+L11 propose pour `kontrollen.test.js` ⑦ est le mien d une cellule plus loin :
+elargir la fenetre de ±3 lignes **au FICHIER**, en exigeant que la phrase y
+soit unique. **Corriger l instrument, pas le code.**
+
+Je ne l ai pas fait : `kontrollen.test.js` ⑦ n est pas tombe sur mon arbre, la
+question est chez la fenetre, et personne ne me l a demandee. Elle est ici
+pour que le prochain ne la redecouvre pas.
+
+**Et un fait que L04 me fait porter pour mes cartes derivees** : il a trouve
+un identifiant accentue de plus dans le depot — `schreiendeFelder(relevé)`,
+`src/lib/eingabePorten.js` — et rappelle que **mes quatre cartes construisent
+des regex A PARTIR de noms trouves dans le code**, ou un accent entrerait tel
+quel. Mesure de ma part : un accent dans un NOM de fonction rend la fonction
+invisible a `hilfsFunktionen` (`[A-Za-z_$][\w$]*`, et `\w` n est pas
+accentue) — donc la carte perd un nom au lieu de fabriquer une regex cassee.
+C est une cecite, pas une erreur de jugement, et elle se mesure en comptant
+les noms accentues : **trois lots en comptent dix au total** (L07 neuf, L04 un
+de plus), dont un seul en code de production.
+
+## Les commits## Les commits
 
 | | |
 |---|---|
@@ -698,6 +946,9 @@ fait :
 | `ab068ab8d` | Six clauses qui ne pouvaient pas echouer, et trois bancs qui se taisaient sur leur propre saut |
 | `fad5626a2` | Le balayage mesure l ecriture sans garde, et la matrice lui demande au lieu de refaire son travail |
 | `c54eca81b` | Le verrou du mois se lit dans la fonction d appui, et une surveillance qui tombe ne peut plus se taire |
+| `c052fffa3` | Les trois cellules de l arbre d integration : le code avait bouge, et quatre fenetres de l instrument comptaient les commentaires |
+| `01c311c7c` | Mon rapport disait faux sur un point, et je le corrige au lieu de l effacer |
+| `e4de1bf23` | Le corpus d une porte ne depend plus du rang auquel son fichier declare ses aides |
 
 ```
 git push -u origin bugs947/l15-gardes-droits
