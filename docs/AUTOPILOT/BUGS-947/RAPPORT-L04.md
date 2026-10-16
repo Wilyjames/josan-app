@@ -987,6 +987,100 @@ et non pas seulement ce que le conflit affiche.
       mon troisieme terme corrige le retrouve sur un arbre ou son correctif manque. **Deux lots,
       deux methodes, le meme defaut — et aucun des deux ne l'aurait vu seul au bon endroit.**
 
+25. **LE QUATRIEME TERME JOUE : DEUX ROUGES DE PLUS, AUCUN A MOI, ET LA LISTE DES ARTEFACTS
+    GENERES EN COMPTE AU MOINS SEPT — dont deux qui ne sont PAS de la meme espece que les cinq.**
+    Les 51 joues sur la tete d'integration « La loi des trois bandes » (`70ae1603e`), recette du
+    n°20, worktree detache, zero appel reseau, **15h31–15h41 heure de Berlin** (horloge verifiee
+    contre le serveur : `date -u` 13h34 UTC = 15h34 Berlin, ce conteneur est a `+0200`), depot
+    propre pendant tout le run.
+
+    ```
+    Test Files  2 failed | 49 passed (51)
+         Tests  2 failed | 818 passed | 2 skipped (822)
+    ```
+
+    **LES DEUX SONT VERTS SUR LA BASE — 24/24, meme commande, arbre detache.** Donc aucun des
+    deux n'est un rouge du socle. Et les deux sont **la meme panne** : un registre qui stocke des
+    NUMEROS DE LIGNE, perime par un deplacement de code qui ne touche a rien de ce qu'il mesure.
+
+    **① `liens.test.js` ⑦ — UN SEUL COMMIT, TROIS LIGNES, DEUX CENT DIX ENTREES PERIMEES.** J'ai
+    rejoue le predicat du banc (`zeileVon`, `SCHREIBT`, `liestAufZeile`, recopies de lui) sur tout
+    `LIENS-LAUF-4.json` et groupe les fautes par fichier cite :
+
+    ```
+      210  src/main.jsx        <- et RIEN d'autre
+    ```
+
+    `src/main.jsx` n'est touche que par **`0b584f34e`** (« La main qui travaille retient le
+    rechargement »), `+4 / -1` : net **+3**, et la ligne 194 devient la 197. Le registre stocke
+    `datei` + `zeile` pour chaque ecrivain, chaque ecriture et chaque lecteur — **trois lignes
+    inserees en haut d'un fichier periment 210 references d'un coup.** Et `0b584f34e`
+    **n'est sur aucune branche de lot** : il n'existe que sur l'integration. **C'est un commit de
+    la fenetre qui a perime le registre ; aucun lot ne pouvait le voir.**
+    **REMEDE MESURE : `node scripts/v10/lauf4/liens.mjs` dans l'arbre detache, puis le banc →
+    VERT.** 221 lignes du registre changent, rien d'autre.
+
+    **② `leser-anker-uebertragen.test.js` ⑦ — MEME MECANIQUE, ET LE REMEDE N'EST PAS LE MEME, ce
+    que j'ai failli ecrire a tort.** `ANKER-LECTEUR-KONTROLLE.json` stocke `preuveGebaut.ort` sous
+    la forme `src/...:NNN`, et le banc **relit la ligne a ce numero** pour verifier qu'elle porte
+    encore `data-anker={`. Sur 6 entrees `preuveGebaut`, **deux sont perimees** — le banc n'en
+    nomme qu'une, il s'arrete a la premiere :
+
+    | entree | stocke | **ou l'ancre vit reellement** | qui a deplace |
+    |---|---|---|---|
+    | `bericht-leser-status-in_bearbeitung` | `BerichtLeser.jsx:537` | **l.583** `data-anker={"bericht-leser-status-" + s}` | L11 (`400a39591`, `7d8fae281`, `85d4988c2`) |
+    | `plan-konflikt-0-nimm-meins` | `PlanKonflikte.jsx:161` | **l.182** `data-anker={`plan-konflikt-${i}-nimm-meins`}` | L10 (`2ca328f93`) |
+
+    **Les deux boutons sont INTACTS** — celui de `BerichtLeser` porte toujours son `disabled` et
+    son `title` : c'est le registre qui pointe a cote. **Et ce registre-la est SIGNE, pas genere** :
+    `leser-anker-poser.mjs` ecrit les TABLES de propositions (`ANKER-LECTEUR-<lot>-TABLE.json`),
+    la pose signe, `leser-anker-tragen.mjs` porte. **Mesure du remede : apres regeneration,
+    `liens` passe au VERT et celui-ci reste ROUGE** (`1 failed | 23 passed (24)`) — **aucune
+    regeneration ne le repare.** Il demande que les deux `ort` soient re-signes a 583 et 182, par
+    la chaine K7 et non par une commande. **J'ai failli router les deux sous « regenerer » : c'est
+    la meme forme de faute que mon n°18, deux objets voisins traites comme un seul.**
+
+    **CE QUE JE DEVAIS VERIFIER SUR MOI, ET QUI EST MESURE AVEC L'INSTRUMENT DU BANC :**
+
+    ```
+    LIENS-LAUF-4.json cite mes 37 fichiers              626 fois
+      fautes parmi ces 626, PREDICAT REEL DU BANC         0
+    ANKER-LECTEUR-KONTROLLE.json cite mes 37 fichiers     0 fois
+    ```
+
+    **J'ai d'abord verifie la MAUVAISE chose** — « la ligne existe-t-elle encore » — qui est plus
+    faible que ce que demande le banc (« la ligne porte-t-elle encore le geste »). J'ai donc
+    recopie ses trois predicats et rejoue les 626 avec eux. **C'est la regle tiree de L09 :
+    une cloture se verifie avec l'instrument qui voit la FAMILLE du defaut.**
+
+    **③ LA LISTE DES CINQ ARTEFACTS EST A SEPT, et les deux ajouts ne sont pas de la meme espece :**
+
+    ```
+    docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json             <- node scripts/v10/lauf4/liens.mjs
+    docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json  <- SIGNE (chaine K7), pas regenerable
+    ```
+
+    **Les cinq se periment quand leur CONTENU change ; ces deux-la se periment quand n'importe
+    quelle ligne bouge AU-DESSUS de ce qu'elles citent.** Un commit qui ne touche a rien de ce
+    qu'elles mesurent les casse. C'est la famille « citations devenues fausses » que j'avais
+    balayee ce matin sur mes propres fichiers — **et c'est pourquoi mes 626 sont saines : je
+    l'avais mesuree au bon moment. Personne ne l'a balayee pour `main.jsx`, parce que le commit
+    qui l'a deplacee n'appartient a aucun lot.**
+
+    **ET UN FAIT POUR LA PROCEDURE DE REGENERATION DE LA FENETRE, mesure en passant :
+    `kontrollen.mjs` n'ecrit pas le registre d'ancres — mais il salit DEUX des cinq autres**
+    (`docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`, 3 lignes ; `src/diagnose/flex-zeilen.json`,
+    1 ligne). **Un producteur touche plusieurs artefacts : la regeneration « une fois au point de
+    fusion » a donc besoin d'une LISTE DE COMMANDES et d'un ordre, pas d'une liste de fichiers.**
+
+    **LE COMPTE DE MES DEUX POPULATIONS, a la granularite exacte** : 92 bancs joues sur la tete
+    « trois bandes » (41 aveugles + 51 du quatrieme terme), **1315 cas**, six rouges — **trois
+    arbitres** (`m4`) et **trois reels** : `S38` (L07, n°24), `liens` (la fenetre), `leser-anker`
+    (L11 et L10). **Aucun des six n'est dans mon perimetre, et les 626 references du registre qui
+    citent mes fichiers sont saines sous le predicat du banc lui-meme.** Je ne signe toujours pas
+    « zero rouge sur mon perimetre » : je signe **quelles populations, quel arbre, quelle heure,
+    quelle forme d'enumeration, et ce que chacune a rendu.**
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
