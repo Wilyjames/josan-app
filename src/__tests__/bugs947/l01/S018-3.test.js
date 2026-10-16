@@ -35,9 +35,16 @@ describe("S018-3 · l'indice ne suffit plus a oter une position", () => {
   });
 
   it("la verification est faite DANS l'updateur, donc sur le plan du moment", () => {
-    // Le contrat de updateWeek : il clone l etat COURANT et passe `w` au mutateur.
-    expect(APP).toContain("const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();");
-    expect(APP).toContain("const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);");
+    // LE CONTRAT de updateWeek, mesure par son INTENTION et non par son
+    // texte : il part de l etat COURANT (`setData(d=>...`), il clone la
+    // semaine visee, il passe la copie au mutateur, et il la range. Ce
+    // banc disait le texte exact ; S022-3 a ajoute la resolution par tag
+    // juste a cote, et un banc qui cite ne survit pas a sa voisine.
+    const i0 = APP.indexOf("const updateWeek=useCallback(");
+    expect(i0).toBeGreaterThan(0);
+    const regle = APP.slice(i0, i0 + 500);
+    expect(regle).toContain("setData(d=>{const weeks=d.weeks.slice();");
+    expect(regle).toMatch(/const w=JSON\.parse\(JSON\.stringify\(weeks\[ix?\]\)\);mut\(w\);weeks\[ix?\]=w;saveWeekDebounced\(w\);/);
     // La garde lit donc `w`, pas la copie du rendu.
     const i = APP.indexOf("updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&");
     expect(APP.slice(i, i + 120)).toContain("w.blocks[v.bi].mat[v.mi]");
