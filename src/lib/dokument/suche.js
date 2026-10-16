@@ -105,7 +105,11 @@ export function sucheVerstehen(frage, { personen = [] } = {}) {
       out.push({ wort: w, art: SUCH_ART.BETRAG, wert: Number(euro) * 100 + Number(String(cent).padEnd(2, "0")) });
       continue;
     }
-    if (RE.belegNr.test(w)) { out.push({ wort: w, art: SUCH_ART.BELEGNR, wert: w.toUpperCase().replace(/[\s.:]/g, "").replace(/^(R|RE|NR|BELEG|LN)-?/, "$1-") }); continue; }
+    //  BUGS-947/S056-7 — L'ORDRE DE L'ALTERNANCE COMPTE. `(R|RE|…)` essaie
+    //  « R » d'abord : « RE-0112 » devenait « R-E-0112 », et le prefixe retire
+    //  plus bas laissait « E0112 » au lieu de « 0112 ». Le prefixe le plus
+    //  LONG passe donc devant.
+    if (RE.belegNr.test(w)) { out.push({ wort: w, art: SUCH_ART.BELEGNR, wert: w.toUpperCase().replace(/[\s.:]/g, "").replace(/^(BELEG|RE|NR|LN|R)-?/, "$1-") }); continue; }
     if (RE.anr.test(w)) { out.push({ wort: w, art: SUCH_ART.ANR, wert: w.toUpperCase() }); continue; }
     const fc = /^\d{3}$/.test(w) || /^[A-ZÄÖÜ]{2,6}$/.test(w) ? funktionsCode(w) : null;
     if (fc) { out.push({ wort: w, art: SUCH_ART.FUNKTION, wert: fc }); continue; }
@@ -115,7 +119,8 @@ export function sucheVerstehen(frage, { personen = [] } = {}) {
 }
 
 /** L'ANNEE D'UNE SEMAINE ISO : celle de son jeudi.
- *  BUGS-947/JOSAN-V2-F05, R13 — la KW 1 de 2026 commence le 29.12.2025 et la
+ *  BUGS-947/JOSAN-V2-F05 et JOSAN-V2-R13 — la KW 1 de 2026 commence le
+ *  29.12.2025 et la
  *  KW 53 de 2026 finit le 03.01.2027. Comparer l'annee du CALENDRIER faisait
  *  rater la piece du 29.12.2025 sur « KW 1/2026 », et en sortir une sur
  *  « KW 53/2027 », une semaine qui n'existe pas. */
@@ -185,7 +190,7 @@ function trifft(e, t, kontext) {
       //  par « 12 » : des pieces etrangeres sortaient. Le numero NU ne vaut
       //  que s'il porte au moins quatre chiffres ET qu'il est un morceau
       //  entier du numero d'origine, sur ses propres coupures.
-      const ziffern = roh.replace(/^(R|RE|NR|BELEG|LN)/, "");
+      const ziffern = roh.replace(/^(?:BELEG|RE|NR|LN|R)/, "");
       if (ziffern.length >= 4 && (flach === ziffern
         || nr.split(/[\s.:-]+/).filter(Boolean).includes(ziffern))) return "belegNr";
       if (textDerPiece && textDerPiece.toUpperCase().replace(/[\s.:-]/g, "").includes(roh)) return "text";

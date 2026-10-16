@@ -1,0 +1,326 @@
+# BUGS-947 — RAPPORT DU LOT L05
+## `src/lib/dokument`, `src/lib/assistent`, `src/lib/smart`, `src/modules/smart`, `src/modules/assistent`
+
+Branche : `bugs947/l05-dokument-assistent`
+Base : `origin/bugs947/base` (= `76b259d1c` = `origin/v2-socle`)
+
+---
+
+## 1. LE COMPTE
+
+| | C-SUR | HIGH | MEDIUM | LOW | total |
+|---|---|---|---|---|---|
+| au rapport d'audit | 8 | 1 | 30 | 63 | **102** |
+| CORRIGE | 8 | 1 | 30 | 62 | **101** |
+| REJETE avec motif | 0 | 0 | 0 | 1 | **1** |
+| NON FAIT | 0 | 0 | 0 | 0 | **0** |
+
+**58 bancs de non-regression** neufs dans `src/__tests__/bugs947/l05/` : les
+huit C-SUR, le HIGH, les trente MEDIUM, le defaut refuse (son banc EST sa
+preuve) et dix-huit LOW. Chacun a ete joue contre le fichier d'avant, tire de
+`origin/bugs947/base`, et chacun y est ROUGE.
+
+Verification, dans l'ordre de la consigne §6 :
+
+```
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l05 --maxWorkers=1
+    → 58 fichiers, 260 tests, verts
+TZ=Europe/Berlin npx vitest run src/lib/dokument/__tests__ src/modules/dateien/__tests__ \
+    src/lib/assistent/__tests__ src/modules/assistent/__tests__ \
+    src/lib/smart/__tests__ src/modules/smart/__tests__ --maxWorkers=1
+    → 170 fichiers, 1861 tests, verts (bancs de mon lot compris)
+npx eslint src/lib/dokument src/lib/assistent src/lib/smart src/modules/smart \
+    src/modules/assistent src/__tests__/bugs947
+    → zero probleme
+```
+
+Un balayage plus large a aussi ete joue, pour attraper les bancs d'i18n et de
+libelles qui vivent hors de mon perimetre et qui accusent mon code :
+`src/lib/__tests__`, `src/__tests__/_sonde.test.js` et
+`src/__tests__/i18n-tardif-*.test.js` — **260 fichiers, 3767 tests, verts**.
+
+### Le lint n'etait PAS a zero sur la base
+
+Contrairement a la consigne §6, `npm run lint` rend **23 problemes (20 erreurs,
+3 avertissements) sur `origin/bugs947/base`**, avant toute modification
+(verifie par `git stash`). Un seul est dans mon perimetre — un import
+`boxenBilanz` non utilise dans
+`src/lib/dokument/__tests__/wortlaut-516-ln-aus-echten-daten.test.js` — et il
+est **repare**. Les vingt-deux autres sont hors de mon perimetre : je ne les ai
+pas touches. C'est a router.
+
+### Un rouge pre-existant, et il n'est pas a moi
+
+`src/lib/dokument/__tests__` porte un banc (`k0/k1 nachweis paket`) qui rougit
+sur la base avec `expected '07.10.2026 01:30' to be '07.10.2026 03:30'`. Il
+rougit **sous `TZ=UTC` uniquement** : il suppose le fuseau de la maison. Prouve
+pre-existant par `git stash`. Tous les chiffres ci-dessus sont donc mesures avec
+`TZ=Europe/Berlin`, comme la coordination l'a demande.
+
+---
+
+## 2. CE QUI DOIT ETRE ROUTE — fichiers hors de mon perimetre
+
+Aucune de ces lignes n'a ete ecrite par moi : la consigne §3 l'interdit. Chacune
+est le reste d'une correction dont la moitie est livree.
+
+### 2.1 `src/i18n.auto.js` (lot L02) — cinq traductions par entree
+
+Trois phrases allemandes changent ou naissent dans mon perimetre. En attendant,
+`tt` rend l'allemand, qui est juste ; seuls les cinq autres ecrans de langue
+montrent l'allemand a la place de leur langue.
+
+| defaut | fichier | phrase |
+|---|---|---|
+| S033-1 | `src/lib/assistent/abend.js` | `Einige Aufträge tragen keine lesbare Zeit; sie lassen sich keinem Tag zuordnen.` (remplace la phrase qui pretendait a tort que ces lignes etaient hors de tout abschnitt) |
+| S033-6, S033-7 | `src/lib/assistent/dauerauftraege.js` | `DAUER_REFUS.zu_viele` : `Es gibt schon zu viele laufende Daueraufträge. Beende einen, dann geht der neue.` (phrase neuve) |
+| S050-8 | `src/lib/dokument/objekt.js` | la phrase TAILLEE du refus `rueckweg_fehlgeschlagen` — « Die Unterschrift ist gespeichert, aber der Rückweg … ist fehlgeschlagen. » J'ai pose a la place le libelle generique DEJA traduit (`Aktion fehlgeschlagen`) pour ne pas rougir le banc d'i18n ; le code du refus, lui, est bien distinct, et c'est lui que l'ecran lit. |
+| S058-8, S059-1 | `src/lib/dokument/vertrauen.js` | un etat `umlauf.heruntergeladen` a lui, avec sa phrase et sa pastille. J'ai fait tomber le telechargement sur `zu_senden`, qui est deja traduit et qui ne MENT pas (« reste a envoyer ») ; l'etat dedie dirait mieux (« telecharge »). |
+
+### 2.2 `src/modules/dateien/components/DokumentAnsicht.jsx` (lot L08)
+
+| defaut | quoi |
+|---|---|
+| S058-8, S059-1 | ligne ~156 : la couleur de pastille d'un etat `heruntergeladen`, si L02 le cree. Sans elle, l'ecran tomberait sur la pastille par defaut. |
+
+### 2.3 `src/lib/__tests__/wortlaut-263-das-vertrauensdossier.test.js` (hors perimetre)
+
+| defaut | quoi |
+|---|---|
+| S058-2, S058-3 | ligne 521 : le banc exige `freigabePapierPruefen(dok, gabarit, { seiten: 1 })` → `null`, c'est-a-dire qu'un plan qui ne porte QUE son nombre de pages libere le papier. Ma correction cherche chaque obligation a sa place dans le plan ; je l'ai donc **restreinte aux plans qui portent `bloecke`**, pour ne pas rougir ce banc. Reste a faire quand ce banc pourra bouger : refuser aussi un plan trop maigre (`{ seiten: 1 }` sans bloc) au lieu de le laisser passer. |
+
+### 2.4 `src/lib/dates.js` (lots L03 / L04)
+
+| defaut | quoi |
+|---|---|
+| S082-2 | `isoWeek` (l.6) lit le jour **LOCAL** de la Date qu'on lui donne : sous un fuseau a +13 ou -12, midi UTC change de date. J'ai contourne en lui passant MIDI DU JOUR VOULU (l'idiome que `dokument/suche.js` emploie deja). La corriger a la source vaudrait mieux. |
+| S187-7, S188-3 | `src/lib/dates.js` gagnerait a exporter un `berlinInstant` (une heure MURALE de Berlin → un instant). **Trois** modules fabriquent aujourd'hui chacun le leur : `src/modules/material/logic.js` (l'original, etalon n°252), `src/lib/smart/dossierBestand.js` (le mien) et `src/lib/dokument/leser.js` (qui emprunte `berlinTagEnde` a material). Trois lectures d'une meme regle finissent par diverger. |
+
+### 2.5 `src/lib/arbzg.js` (lots L03 / L04)
+
+| defaut | quoi |
+|---|---|
+| S084-6 | `ruheLuecken` ne porte que `{ tag, minuten }`, soit le jour de la vacation qui SUIT le creux. On ne peut donc pas designer un creux par ses DEUX bords : le repos qui suit une Schicht parait sous la vacation suivante, qu'il precede. Chaque creux est nomme une fois, ce qui est juste ; porter les deux bords permettrait de le montrer des deux cotes. |
+
+---
+
+## 3. INSERTIONS SIGNALEES
+
+`src/legacy/App.jsx` : **jamais ouvert en ecriture** (consigne §4). Aucune
+insertion a recaler.
+
+Deux fonctions neuves sont exportees dans mon perimetre, et j'ai cherche leur
+nom dans TOUT le depot avant de les poser :
+
+| nouvel export | fichier | verification |
+|---|---|---|
+| `planPlatzFuer` | `src/lib/dokument/vertrauen.js` | nom libre. **Elle s'est d'abord appelee `planOrt`, et c'etait un piege** : `planOrt` est deja, dans la maison, l'ADRESSE du chantier passee aux ecrans du Kasten (`App.jsx:12213` → `SchichtDetail`, `NachweisPanel`, `KastenAuftrag`). Deux sens sous un seul nom ne font aucune erreur de compilation : ils font un piege muet. Renommee avant livraison. |
+| `dossierAufschubBis`, `dossierMorgen` | `src/lib/smart/dossierBestand.js` | noms libres dans tout le depot. |
+| `wochenImJahr`, `kwGibtEs` | `src/lib/assistent/faktenraum.js` | noms libres. |
+| `tagDeutsch` | `src/lib/assistent/handbuch.js` | nom libre. |
+
+---
+
+## 4. BANCS EXISTANTS DEPLACES — quatre, et chacun prouve autrement
+
+La consigne est : jamais faire taire un banc. Quatre bancs de mon perimetre
+encodaient le defaut lui-meme. Dans chaque cas, ce que le banc GARDAIT est
+desormais prouve, et plus largement qu'avant.
+
+| banc | defaut | ce qu'il affirmait | ce qui le remplace |
+|---|---|---|---|
+| `src/modules/assistent/__tests__/smart-c-verstanden.test.js` | S036-5 | `text: "kandel"` — le morceau de la phrase, en minuscules | `text: "Kandel"`, le nom de la maison. Le banc neuf `S036-5.test.js` tient LES DEUX cotes : le nom reconnu rend le nom de la maison, et un nom inconnu ne rend rien. |
+| `src/lib/assistent/__tests__/lot-l-handbuch-wie-mache-ich.test.js` | S037-2 | la date du manuel attendue en ISO (`\(Stand \d{4}-\d{2}-\d{2}\)`) | la meme assertion en forme allemande. Ce qu'elle garde — la citation PORTE sa date, et l'age du manuel est dit — est intact. |
+| le meme fichier | S039-1 | `wortNormal("Geschäftsführung")` → `"geschaftsfuhrung"` | → `"geschaeftsfuehrung"`, et **deux assertions de plus** : `wortNormal("Geschaeftsfuehrung")` rend la meme chose, et `wortNormal("Straße") === wortNormal("Strasse")`. Ce que le banc garde (un seul repli pour les deux orthographes) est desormais vrai DANS LES DEUX SENS. |
+| `src/lib/smart/__tests__/smart-b-die-lage.test.js` ② | S083-7, S083-8, S084-1, S083-6 | la semaine a `+7`, le mois a `+31`, et une tache DATEE au-dela du mois rangee sous « Ohne Datum » | les bornes nommees UNE PAR UNE : `+6` est encore la semaine, `+7` deja le mois, `+29` encore le mois, `+30` deja « Später » ; une tache sans date lisible tombe toujours dans « ohne » ; et une `frist` lisible derriere un `tag` qui ne l'est pas se lit. Quatre assertions de plus. |
+
+---
+
+## 5. CE QUE JE N'AI PAS PU VERIFIER
+
+1. **S187-8 (la `key` de `<Gesten>`) ne se prouve pas par le comportement dans
+   ce depot.** Les bancs de la maison rendent les composants par
+   `renderToStaticMarkup` (`react-dom/server`), qui ne garde AUCUN etat entre
+   deux rendus : par construction, il ne peut ni montrer la fuite d'etat ni la
+   refuter. Ni `jsdom`, ni `happy-dom`, ni `react-test-renderer` ne sont
+   installes, et les installer n'est pas de mon ressort. Le banc
+   `S187-8.test.js` prouve donc ce qui est prouvable ici — l'element porte une
+   identite, et cette identite est celle du dossier — et il monte les deux
+   ecrans pour tomber si la page casse. La fuite d'etat elle-meme reste a
+   verifier a la main, ou par un banc de rendu avec reconciliation si la
+   coordination en ajoute un.
+
+2. **Je n'ai pas joue la suite complete** (`npm test`, 445 fichiers) : la
+   consigne §6 l'interdit. Les bancs des six repertoires que j'ai touches, plus
+   `src/lib/__tests__` et les bancs d'i18n, sont verts.
+
+3. **S092-7 et S092-8 (la voix) ne se jouent pas au banc** : `speechSynthesis`
+   n'existe pas sous Node et aucun banc de la maison ne le simule. Les deux
+   correctifs sont lus sur le contrat de l'API (`SpeechSynthesisErrorEvent.error`
+   vaut `interrupted` ou `canceled` apres un `cancel()`; `onend` se declenche a
+   la fin naturelle), pas mesures.
+
+4. **Aucune verification a l'ecran**, pour aucun defaut : pas de deploiement, pas
+   de base de production, conformement a la consigne §5.
+
+---
+
+## 6. LE DEFAUT REFUSE, AVEC SON MOTIF
+
+### S057-3 — `src/lib/dokument/teilen.js` L143-145 · LOW · **REJETE**
+
+Le rapport d'audit dit : « la cle du dedoublonnage est le nom en minuscules,
+mais la recherche de la fiche passe par le flou `gleicherName` ; deux
+orthographes qui resolvent au meme `ma` donnent deux lignes avec le meme
+`maId` ». La correction proposee est de prendre `ma?.id` comme cle.
+
+**C'est faux dans ce fichier, et voici pourquoi.** Dans `teilen.js`, `txt` EST
+`clean` : la cle `txt(name).toLowerCase()` est donc bit pour bit ce que
+`namensSchluessel(name)` rend — la meme fonction de repli que `gleicherName`
+emploie pour comparer. Les deux cotes du rapprochement passent par le MEME
+repli ; il n'y a pas de cote flou et de cote strict.
+
+**Mesure.** Sur le fichier intact tire de `origin/bugs947/base`, cinq
+orthographes du meme homme (espaces doubles, casse melangee, accents) donnent
+**une seule ligne et un seul `maId`**. Le banc
+`src/__tests__/bugs947/l05/S057-3.test.js` tient cette mesure : il est vert sur
+le code d'avant comme sur le code d'apres, et c'est exactement ce qu'il doit
+faire — il garde desormais une propriete vraie, au lieu de reparer un defaut
+qui n'existe pas.
+
+La modification que j'avais ecrite a ete **annulee** : prendre `ma.id` comme cle
+aurait change le comportement pour les noms que la maison ne retrouve PAS dans
+les Stammdaten (`ma` vaut alors `null`), sans rien reparer.
+Le motif est aussi ecrit dans le code, a l'endroit meme, pour qui reprendra le
+sujet (commit `f135d1b32`).
+
+---
+
+## 7. LES LIVRAISONS
+
+Treize paquets, pousses au fur et a mesure sur `bugs947/l05-dokument-assistent`.
+
+| commit | ce qu'il repare |
+|---|---|
+| `37353f065` | Un jour de la semaine est un mot, la KW porte son annee ISO, et la derniere decision decide |
+| `dd371c6bb` | Ce qui n'a pas ete ecrit ne se dit pas ecrit, et la grille d'en-tete compte ses lignes |
+| `8f4204177` | Une salutation n'est pas une date, et une racine de trois lettres n'est pas un verbe |
+| `1b4a0d28b` | Le dossier de confiance ne dit plus qu'une piece est partie quand elle a seulement ete telechargee |
+| `5b3134cec` | Le registre fait avancer sa version courante, et la couverture d'une date passee cesse de s'accuser |
+| `f135d1b32` | Une A-Nummer se lit par ses bords, une plage porte tous ses jours, une Schicht annulee ne designe personne |
+| `3e807170e` | Un jour nu veut dire la fin de ce jour a Berlin, et un champ efface bloque toujours la sortie |
+| `547f2ef02` | Une Fassung distribuee n'a qu'une suite, un rangement a son auteur, et l'empreinte d'une feuille partie ne se reecrit pas |
+| `98f05609b` | Un bloc plus haut qu'une page se dit, un titre reserve la hauteur reelle, et une impression bloquee n'est pas un oui |
+| `946115f94` | Le moteur SMART repond sur le mois demande, la semaine de Berlin, le fait exact et le repos de cette Schicht |
+| `fee433b15` | L'assistant ne devine plus un jour, un mois ni un verbe, et le papier ne perd plus une ligne en silence |
+| `d4b503eda` | Un horizon pour ce qui vient plus tard, le meme bord sur les deux ecrans, et une voix qui dit quand elle a fini |
+| (ce commit) | Les deux derniers bancs MEDIUM (S056-7, S057-1), l'ordre de l'alternance des prefixes de numero, et ce rapport |
+
+---
+
+## 8. UNE LIGNE PAR DEFAUT
+
+| Id | Gravite | Etat | commit ou motif | banc ajoute |
+|---|---|---|---|---|
+| JOSAN-V2-F03 | C-SUR | CORRIGE | `37353f065` — un jour de la semaine se lit en mot entier, plus en sous-chaine | oui |
+| JOSAN-V2-F04 | C-SUR | CORRIGE | `dd371c6bb` — la hauteur reelle de chaque ligne du tableau, cumulee | oui |
+| JOSAN-V2-F05 | C-SUR | CORRIGE | `37353f065` — l annee d une semaine ISO est celle de son jeudi | oui |
+| JOSAN-V2-F06 | C-SUR | CORRIGE | `37353f065` — les demandes de correction comptees APRES la derniere acceptation | oui |
+| JOSAN-V2-L14 | C-SUR | CORRIGE | `dd371c6bb` — l empreinte de l exigence prend gilt, autoritaet, kategorie et quelle | oui |
+| JOSAN-V2-R07 | C-SUR | CORRIGE | `dd371c6bb` — ce qui n a pas ete ecrit dans la cellule ne se dit pas ecrit | oui |
+| JOSAN-V2-R08 | C-SUR | CORRIGE | `dd371c6bb` — ce qui n a pas ete repris ne se dit pas repris | oui |
+| JOSAN-V2-R13 | C-SUR | CORRIGE | `37353f065` — KW 1 / KW 53 a cheval sur deux annees de calendrier | oui |
+| S033-1 | LOW | CORRIGE | `fee433b15` — la phrase ne pretend plus que ces lignes sont hors de tout abschnitt | — |
+| S033-2 | LOW | CORRIGE | `fee433b15` — une valeur illisible est une valeur NON LUE, pas un point sans liste | — |
+| S033-3 | LOW | CORRIGE | `fee433b15` — le champ qui manque se nomme, au lieu de « je ne comprends pas » | — |
+| S033-5 | LOW | CORRIGE | `fee433b15` — un ordre ZEIGEN qui echoue ne reste pas « erledigt » | — |
+| S033-6 | LOW | CORRIGE | `fee433b15` — le plafond compte les ordres qui COURENT, et se dit par un refus nomme | — |
+| S033-7 | LOW | CORRIGE | `fee433b15` — meme correctif que S033-6, meme garde | — |
+| S034-2 | LOW | CORRIGE | `fee433b15` — les echeances manquees s arrondissent au plus proche (nuits de 23 h / 25 h) | — |
+| S034-4 | LOW | CORRIGE | `fee433b15` — les motifs de la journee passent devant ceux de la qualite | — |
+| S034-5 | LOW | CORRIGE | `fee433b15` — une KW 53 que l annee ne porte pas se REDEMANDE | — |
+| S035-1 | LOW | CORRIGE | `fee433b15` — ueberKw compare l annee de la semaine ET son numero | — |
+| S035-2 | LOW | CORRIGE | `fee433b15` — meme correctif que S035-1 ; une borne illisible ne pose plus de marque | — |
+| S035-5 | LOW | CORRIGE | `fee433b15` — la date de saisie est un jour de Berlin (n°252) | — |
+| S035-6 | LOW | CORRIGE | `fee433b15` — la phrase au pluriel ne sert plus que pour deux personnes libres ou plus | — |
+| S036-5 | LOW | CORRIGE | `8f4204177` — un nom reconnu rend le nom de la maison, pas le morceau de la phrase | oui |
+| S036-6 | LOW | CORRIGE | `8f4204177` — une racine de moins de quatre lettres ne fait pas un verbe | oui |
+| S036-7 | LOW | CORRIGE | `8f4204177` — zuFrage(null) ne jette plus : bedingungen est lu comme une liste | oui |
+| S037-2 | LOW | CORRIGE | `fee433b15` — la date du manuel s ecrit en allemand dans une phrase allemande | — |
+| S037-3 | LOW | CORRIGE | `fee433b15` — un rythme sans jour ne devient plus « Montag » (heute.js ET dauerauftraege.js) | — |
+| S037-5 | LOW | CORRIGE | `8f4204177` — un sigle seul est remplace lui aussi, en une passe, le plus long d abord | oui |
+| S037-6 | HIGH | CORRIGE | `8f4204177` — « Guten Morgen » n est pas demain ; heute passe avant morgen | oui |
+| S037-7 | LOW | CORRIGE | `8f4204177` — les mois se nomment en mots ENTIERS, dans les six langues | oui |
+| S037-8 | MEDIUM | CORRIGE | `8f4204177` — « 6.10 Uhr » est une heure, pas le 6 octobre | oui |
+| S038-1 | MEDIUM | CORRIGE | `8f4204177` — jetzt accepte une chaine ISO, et le jour est celui de Berlin | oui |
+| S038-5 | LOW | CORRIGE | `fee433b15` — sans annee, le jour a venir passe devant le jour deja passe ; annee de Berlin | — |
+| S038-6 | LOW | CORRIGE | `fee433b15` — un jugement ne remplace que celui du MEME profil ; la lecture suit | — |
+| S038-8 | LOW | CORRIGE | `fee433b15` — un posten illisible ne devient pas « rien a reprendre » | — |
+| S039-1 | LOW | CORRIGE | `fee433b15` — le repli translittere a l allemande AVANT de retirer les accents | — |
+| S050-5 | LOW | CORRIGE | `547f2ef02` — sans `von`, zuordnen refuse au lieu d ecrire sans trace de decision | oui |
+| S050-6 | LOW | CORRIGE | `547f2ef02` — une Fassung deja partie garde son ausgabe ; le journal le dit | oui |
+| S050-8 | LOW | CORRIGE | `547f2ef02` — la signature gardee et le rueckweg manque se disent par leur propre code | oui |
+| S051-2 | MEDIUM | CORRIGE | `547f2ef02` — une Fassung distribuee n a qu une suite (garde schon_nachfolger) | oui |
+| S051-6 | LOW | CORRIGE | `fee433b15` — le refus nomme la DERNIERE signature posee dans une zone client | — |
+| S051-7 | MEDIUM | CORRIGE | `3e807170e` — un jour nu veut dire la FIN de ce jour a Berlin | oui |
+| S051-8 | LOW | CORRIGE | `3e807170e` — tageZwischen(null, bis) rend [bis] au lieu de [] | oui |
+| S052-1 | LOW | CORRIGE | `fee433b15` — la mediane d un nombre pair de tailles est la moyenne des deux du milieu | — |
+| S052-4 | LOW | CORRIGE | `fee433b15` — un jour nu reste un jour ; l heure est celle de Berlin | — |
+| S052-7 | LOW | CORRIGE | `3e807170e` — zeile null ou vide ne devient plus la ligne 0 | oui |
+| S053-1 | MEDIUM | CORRIGE | `3e807170e` — un champ obligatoire EFFACE bloque toujours la sortie | oui |
+| S053-4 | LOW | CORRIGE | `fee433b15` — une ligne libre « Weiteres » avant l annexe | — |
+| S053-5 | LOW | CORRIGE | `fee433b15` — les lignes au-dela du nombre imprime entrent dans protokoll.gekuerzt | — |
+| S053-7 | LOW | CORRIGE | `fee433b15` — une entree nulle dans einsatzdetails ne fait plus tomber le PDF | — |
+| S054-7 | LOW | CORRIGE | `98f05609b` — le titre de section reserve la hauteur REELLE de son premier element | oui |
+| S054-8 | MEDIUM | CORRIGE | `98f05609b` — un bloc plus haut qu une page entre dans `ueberlaeufe`, avec son coupable | oui |
+| S055-3 | LOW | CORRIGE | `98f05609b` — l impression rend l etat REEL de la fenetre, et relache l URL du blob | oui |
+| S055-5 | LOW | CORRIGE | `fee433b15` — l en-tete porte le nom du client des Stammdaten | — |
+| S055-7 | LOW | CORRIGE | `5b3134cec` — geloescht leve, kategorie/typ/name/verantwortlich remplis : geaendert | oui |
+| S055-8 | MEDIUM | CORRIGE | `5b3134cec` — la version COURANTE devient la plus haute du fusionne | oui |
+| S056-1 | MEDIUM | CORRIGE | `5b3134cec` — meme correctif que S055-8, meme pointeur | oui |
+| S056-2 | MEDIUM | CORRIGE | `5b3134cec` — un Zeiger ferme APRES le Stichtag comptait encore a cette date | oui |
+| S056-3 | MEDIUM | CORRIGE | `5b3134cec` — zero couvert avec des resultats mixtes : TEILWEISE, puis PRUEFUNG, puis FEHLT | oui |
+| S056-4 | LOW | CORRIGE | `5b3134cec` — un Zeiger sans gesetztAm va dans le groupe « inconnu » (NICHT_BEWERTET) | oui |
+| S056-6 | LOW | CORRIGE | `37353f065` — une A-Nummer se lit par ses bords, plus par inclusion | — |
+| S056-7 | MEDIUM | CORRIGE | `37353f065` — une belegNr veut au moins quatre chiffres et un segment entier | oui |
+| S056-8 | LOW | CORRIGE | `37353f065` — les montants a point de milliers se lisent comme des montants | — |
+| S057-1 | MEDIUM | CORRIGE | `37353f065` — meme correctif que S056-8, meme motif | oui |
+| S057-2 | MEDIUM | CORRIGE | `f135d1b32` — une Schicht annulee (Storniert) ne designe plus de destinataire | oui |
+| S057-3 | LOW | REJETE | REFUSE : la cle du dedoublonnage EST deja namensSchluessel, bit pour bit (preuve : f135d1b32) | oui |
+| S057-5 | LOW | CORRIGE | `fee433b15` — une zone de LIGNE se signe encore dans l app sur un document signe | — |
+| S057-7 | LOW | CORRIGE | `fee433b15` — un `zeiger` qui n est pas un tableau ne fait plus tomber la veille entiere | — |
+| S057-8 | LOW | CORRIGE | `1b4a0d28b` — un brouillon REFUSE ne propose plus « freigeben » ni « senden » | oui |
+| S058-2 | MEDIUM | CORRIGE | `1b4a0d28b` — chaque obligation se cherche a sa PLACE dans le plan (planPlatzFuer) | oui |
+| S058-3 | MEDIUM | CORRIGE | `1b4a0d28b` — meme correctif que S058-2, meme lecture | oui |
+| S058-6 | LOW | CORRIGE | `1b4a0d28b` — une ouverture ancienne au nom seul se rapproche de la meme personne | oui |
+| S058-7 | LOW | CORRIGE | `1b4a0d28b` — une demande faite sur v1 ne reste pas ouverte sur v2 | oui |
+| S058-8 | MEDIUM | CORRIGE | `1b4a0d28b` — un telechargement ne se dit plus « In der App versendet » | oui |
+| S059-1 | MEDIUM | CORRIGE | `1b4a0d28b` — meme correctif que S058-8, meme etat | oui |
+| S059-2 | MEDIUM | CORRIGE | `f135d1b32` — une A-Nummer courte ne se trouve plus DANS une longue | oui |
+| S059-4 | LOW | CORRIGE | `f135d1b32` — un zeiger sans `ziel` ne fait plus tomber la passe entiere | oui |
+| S059-5 | MEDIUM | CORRIGE | `f135d1b32` — une plage porte TOUS ses jours (borne a 180) | oui |
+| S081-5 | MEDIUM | CORRIGE | `946115f94` — une absence de lecture n est pas une liste vide : rien n est ecrase | oui |
+| S081-8 | MEDIUM | CORRIGE | `946115f94` — l identifiant tranche entre deux homonymes ; le nom en secours | oui |
+| S082-1 | MEDIUM | CORRIGE | `946115f94` — « aujourd hui » est un jour de Berlin (n°252) | oui |
+| S082-2 | MEDIUM | CORRIGE | `946115f94` — la semaine et les bords de la periode se lisent du meme cote : a Berlin | oui |
+| S082-3 | MEDIUM | CORRIGE | `946115f94` — « ln_fehlt:31 » n est pas « ln_fehlt:3 » | oui |
+| S082-4 | LOW | CORRIGE | `946115f94` — l identifiant d une ligne de chronique se compte sur la VERSION | — |
+| S082-7 | LOW | CORRIGE | `d4b503eda` — un nombre absent porte son motif | — |
+| S083-4 | LOW | CORRIGE | `d4b503eda` — la Kette nomme sa propre source dans la fenetre de provenance | — |
+| S083-5 | LOW | CORRIGE | `d4b503eda` — un compte est un NOMBRE ('' , true, false ne comptent pas) | — |
+| S083-6 | LOW | CORRIGE | `d4b503eda` — un tag illisible ne cache plus une frist lisible | — |
+| S083-7 | LOW | CORRIGE | `d4b503eda` — la semaine ferme a +6, comme LAGE_HORIZONTE | — |
+| S083-8 | LOW | CORRIGE | `d4b503eda` — le mois ferme a +29, comme LAGE_HORIZONTE et la Vorschau | — |
+| S084-1 | LOW | CORRIGE | `d4b503eda` — un horizon « Später » pour ce qui est DATE au-dela du mois | — |
+| S084-2 | MEDIUM | CORRIGE | `946115f94` — le plan non lu n efface plus les pieces LUES | oui |
+| S084-3 | LOW | CORRIGE | `d4b503eda` — une gueltigBis non ISO n est pas comparable : elle reste a verifier | — |
+| S084-4 | MEDIUM | CORRIGE | `946115f94` — les groupes du mois exigent que lohnRes nomme CE mois | oui |
+| S084-5 | LOW | CORRIGE | `d4b503eda` — « Schichten an diesem Tag » porte son jour ; tri numerique | — |
+| S084-6 | MEDIUM | CORRIGE | `946115f94` — le repos de CETTE Schicht, nomme une seule fois | oui |
+| S092-7 | LOW | CORRIGE | `d4b503eda` — une interruption demandee (interrupted / canceled) n est pas une erreur | — |
+| S092-8 | LOW | CORRIGE | `d4b503eda` — la fin naturelle de la lecture eteint l indicateur (onEnde) | — |
+| S187-7 | MEDIUM | CORRIGE | `946115f94` — « demain » est le lendemain du jour de BERLIN | oui |
+| S187-8 | MEDIUM | CORRIGE | `946115f94` — <Gesten> porte l identite de son dossier (key) | oui |
+| S188-1 | LOW | CORRIGE | `d4b503eda` — trois dates brutes passent par berlinZeit / berlinDatum | — |
+| S188-2 | LOW | CORRIGE | `d4b503eda` — le pli suit `leer` : il devient la cle de la section | — |
+| S188-3 | MEDIUM | CORRIGE | `946115f94` — « six heures du matin » est une heure de Berlin, par Intl | oui |

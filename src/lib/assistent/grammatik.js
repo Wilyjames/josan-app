@@ -274,7 +274,8 @@ const WOCHENTAGE = [
   ["sonntag", "dimanche", "sunday", "pazar", "niedziela", "duminica"],
 ];
 
-/** La longueur minimale d'une racine de jour pour qu'un PREFIXE compte.
+/** BUGS-947/JOSAN-V2-F03 — la longueur minimale d'une racine de jour pour
+ *  qu'un PREFIXE compte.
  *  Au-dessous, seul le mot entier decide : « cuma » (vendredi turc) est un
  *  prefixe de « cumartesi » (samedi), « marti » dort dans « Martin », « joi »
  *  dans « joint », « sali » dans « Salih ». Six lettres laissent passer les
@@ -432,7 +433,8 @@ export function zeitAus(text, jetzt = null) {
   const relativ = relativesDatum(text, jetzt);
   const kw = kwAus(text);
   const uhr = uhrzeitAus(text, d ? d.roh : "");
-  //  UN JOUR DE LA SEMAINE EST UN MOT, PAS UNE SOUS-CHAINE. `n.includes(w)`
+  //  BUGS-947/JOSAN-V2-F03 — UN JOUR DE LA SEMAINE EST UN MOT, PAS UNE
+  //  SOUS-CHAINE. `n.includes(w)`
   //  lisait « marti » dans « Martin », « joi » dans « joint », « sali » dans
   //  « Salih », et « cuma » (vendredi) dans « cumartesi » (samedi) : la phrase
   //  gagnait un `wochentag` que personne n'avait dit, donc `hatTag`, donc une
