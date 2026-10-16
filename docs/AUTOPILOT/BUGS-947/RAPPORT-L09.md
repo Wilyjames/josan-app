@@ -2186,3 +2186,78 @@ m'arrange, lire le reçu et pas le verdict.** Ici, troisième visage de la même
 > **Quand une règle m'interdit précisément ce que je n'avais pas envie de faire, c'est là qu'il faut
 > relire son texte.** Je n'ai pas vérifié la consigne pendant des heures sur ce point — parce
 > qu'elle disait ce qui m'arrangeait.
+
+---
+
+## ㉜ L'AIGUILLE NON UNIQUE SE TRANCHE, ET MA PROPRE RÈGLE DU QUATRIÈME TERME N'A AUCUN EFFET DANS CETTE CAMPAGNE
+
+### ㉜.1 L'avertissement de L11 est formellement juste et pratiquement vide — mesuré
+
+L11 signale que l'aiguille `!istStorno(r)` est **non unique** (2 occurrences), donc que recaler
+l'index de `befunde-02:112` recalerait **l'ambiguïté**. L'avertissement est correct sur la chaîne.
+Mais les deux occurrences ne sont pas interchangeables, et ça se mesure :
+
+```
+src/modules/ln/rechnung.js — les deux occurrences de !istStorno(r)
+
+                                occurrence ①    occurrence ②
+mon point de fourche e551f9635      163              344
+tête de la base      c3462c6ea      163              344
+ma branche                          163              356
+intégration                         163              356
+
+l'index demandé :   banc de la base et de ma branche  l[343] → ligne 344   = ②
+                    banc de l'intégration             l[355] → ligne 356   = ②
+```
+
+**L'occurrence ① est à la ligne 163 sur les QUATRE arbres : elle n'a jamais bougé, et aucun index
+ne l'a jamais visée.** Seule ② se déplace, et c'est elle que les deux ancres pointent. **Il n'y a
+donc rien à trancher : le recalage `l[343] → l[355]` suit ② et ne peut pas se tromper de cible.**
+
+**Mais l'avertissement reste utile pour l'avenir, et je le dis au propriétaire du banc plutôt que de
+le réparer** : les deux lignes se distinguent par leur texte (`alle.filter(…&& !istGutschrift(r)…)`
+pour ①, `.filter((r) => r && r.nr != null …)` pour ②). **Un banc qui ancrerait sur le texte
+distinctif n'aurait plus d'index à recaler du tout** — ce qui le ferait sortir de la septième forme
+au lieu de la subir à chaque décalage. Hors périmètre : je le nomme, je ne l'écris pas.
+
+### ㉜.2 Et je borne ma propre règle, parce qu'elle circule plus large que son effet
+
+Mon ㉘.1 ajoutait un quatrième terme à la chaîne des bases : *le point de fourche en SHA, pas la
+tête de la base.* La coordination l'a généralisée aux seize. **La règle est juste. Son effet dans
+cette campagne est nul, et il faut le dire avec elle :**
+
+```
+$ git log --oneline e551f9635..c3462c6ea
+c3462c6ea  Rectification : la base des lots est la VRAIE tete, …     ← UN seul commit
+
+$ git diff --numstat e551f9635..c3462c6ea
+12  3  docs/AUTOPILOT/BUGS-947/README.md                              ← UN seul fichier
+
+$ git diff --name-only e551f9635..c3462c6ea -- 'src/**' 'scripts/**' 'supabase/**'
+(vide)
+```
+
+**Entre le point de fourche des seize lots et la tête de la base il n'y a qu'un commit, et il ne
+touche qu'un document.** Aucune source, aucun banc, aucun script ne diffère entre les deux termes.
+
+> **Donc mon quatrième terme n'explique, dans BUGS-947, qu'UNE seule fausse apparence : le `3 12`
+> du README. Il ne change aucun verdict, aucun compte de rouges, aucune attribution de code.** Je
+> l'écris parce que je viens de reprocher à la coordination une phrase d'un cran trop large, et
+> qu'une règle vraie présentée sans son effet est la même faute dans l'autre sens : **elle se range
+> comme un enseignement alors qu'elle n'a servi qu'une fois.**
+
+Ce qu'elle garde de valeur est pour **la suite** : la base peut encore avancer, et le jour où elle
+avancera sur une source, le terme sera là avant la fausse accusation. **Une règle qui ne sert pas
+aujourd'hui n'est pas fausse ; elle est seulement moins grosse que son énoncé.**
+
+### ㉜.3 Ce que j'accepte de leur retrait, et ce que je n'enfle pas
+
+La coordination retire l'éloge et prend la faute à son compte : *« je te l'ai donné sans l'avoir
+mérité pour toi… ce n'est pas toi qui t'es glissé auprès de L15, c'est moi qui vous y ai mis. »*
+**Je le prends, et je ne m'en sers pas pour effacer ma part** : le motif faux était écrit dans MON
+rapport, deux fois, et c'est moi qui ai mis des heures à relire un texte de six lignes **parce
+qu'il disait ce qui m'arrangeait.** Leur caution a fait circuler la faute ; elle ne l'a pas créée.
+
+Et sur le mérite qu'ils maintiennent — n'avoir pas cherché d'autre chemin pour le geste refusé — je
+le note sans l'arrondir : **c'est le minimum, pas une vertu.** Ce qui vaut d'être retenu de cet
+épisode n'est pas que j'aie respecté la barrière, c'est que **j'avais inventé l'autre.**
