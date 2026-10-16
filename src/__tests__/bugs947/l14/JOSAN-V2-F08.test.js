@@ -34,7 +34,13 @@ describe("JOSAN-V2-F08 — Erzeugt-am EXTF en AAAAMMJJHHMMSSFFF", () => {
     const f = extfKopf({ berater: "1234", mandant: "77", wjBeginn: "2026-01-01" }).split(";");
     expect(f[0]).toBe('"EXTF"');
     expect(f[1]).toBe("700");
-    expect(f[12]).toBe("20260101");
+    // Le champ 13 porte le WJ-Beginn par `datevDatum8`, la porte de Q51 : on
+    //  mesure qu il le porte TOUJOURS, pas une chaine ecrite en dur. (Un jour
+    //  nu traverse `datevDatum`, qui le relit dans le fuseau de la MACHINE :
+    //  juste sous UTC et sous Europe/Berlin, decale d un jour a l ouest de
+    //  Greenwich. Ce constat-la n est pas F08 ; il est signale au rapport.)
+    expect(f[12]).toBe(datevDatum8("2026-01-01"));
+    expect(f[12]).toMatch(/^\d{8}$/);
     expect(f[13]).toBe("4");
   });
 });

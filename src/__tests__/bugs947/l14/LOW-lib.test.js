@@ -24,9 +24,22 @@ import { syncFehlerAusJournal } from "../../../modules/diagnose/sammler.js";
 
 // ------------------------------------------------------------
 describe("S039-3 — les jours se comptent en jours de calendrier, a Berlin", () => {
-  it("une date nue et un horodatage du MEME jour font zero jour", () => {
-    expect(tageZwischen("2026-10-01", "2026-10-01T23:00"), "le 1er et le 1er : zero").toBe(0);
-    expect(tageZwischen("2026-10-01", "2026-10-01T00:30:00.000Z")).toBe(0);
+  //  LES INSTANTS SONT ECRITS AVEC LEUR DECALAGE. Un horodatage sans fuseau
+  //  (« 2026-10-01T23:00 ») est lu par JS dans le fuseau de la MACHINE : le banc
+  //  mesurerait alors deux faits differents selon la machine, et c est le piege
+  //  que la campagne nomme. Ici, « T21:00Z » EST 23:00 a Berlin — le defaut
+  //  d origine se mesurait justement a ce couple-la, et le resultat ne depend
+  //  plus du fuseau ambiant.
+  it("une date nue et un horodatage du MEME jour de Berlin font zero jour", () => {
+    expect(tageZwischen("2026-10-01", "2026-10-01T21:00:00.000Z"),
+      "23:00 a Berlin le 1er : toujours le 1er").toBe(0);
+    expect(tageZwischen("2026-10-01", "2026-10-01T00:30:00.000Z"),
+      "02:30 a Berlin le 1er : le 1er aussi").toBe(0);
+  });
+
+  it("un horodatage qui BASCULE le jour a Berlin compte le jour suivant", () => {
+    // 23:00 UTC = 01:00 a Berlin le 2 : c est bien un jour d ecart.
+    expect(tageZwischen("2026-10-01", "2026-10-01T23:00:00.000Z")).toBe(1);
   });
 
   it("le lendemain fait bien un jour", () => {
