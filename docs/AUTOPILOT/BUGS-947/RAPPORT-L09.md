@@ -18,7 +18,8 @@ et ce fichier. **Aucun fichier hors de ce périmètre n'a été modifié.**
 | REJETÉS **avec preuve mesurée** | **2** (S157-3, S157-4) |
 | NON FAIT | **0** |
 | En plus : défauts de la partie C reroutés par la coordination | **4** (JOSAN-V2-L05, L06, L11, L13) |
-| Total traité | **78** |
+| En plus : constat HORS LISTE trouvé au Gate Sweep ⑧, corrigé dans mon périmètre (§㉓) | **1** (`kanalRepository.senden`) |
+| Total traité | **79** |
 
 Répartition du lot : C-SÛR 2 · HIGH 1 · MEDIUM 41 · LOW 27 · annexe partie B 3.
 
@@ -258,6 +259,12 @@ périmètre, pour que le défaut ne soit pas laissé ouvert.
    Aucun défaut de mon lot n'a exigé d'y toucher. Les ~17 erreurs de lint restantes de
    la base vivent hors de mes trois dossiers et appartiennent aux lots de leurs
    fichiers.
+
+5. **`scripts/v10/gardes/gate-sweep.mjs` (lot L15) et trois portes de trois autres lots —
+   `anschlaege`, `einsatzsteuerung`, `lohn` : le contrôle ⑧ lit `rot I2` sur quatre portes
+   qui portent EXACTEMENT le remède de la maison.** Mesure exhaustive (les 7392 cellules,
+   avant/après), les quatre portes lues une par une, le mot proposé, et la limite de ce mot :
+   **§㉓.4**. Rien n'a été touché : l'instrument est à L15, les trois portes sont à leurs lots.
 
 ---
 
@@ -618,6 +625,11 @@ ou de remise à zéro (`scripts/db-apply*`, `production-factory-reset`, `scripts
 aucune touche à la base Supabase de production. Aucun plafond ni seuil de banc relevé —
 les digues de la maison n'ont pas monté d'un centimètre. Aucune réécriture d'histoire,
 aucun `push --force`, aucune fusion dans `v2-socle`, aucune pull request.
+
+**Une précision que j'ajoute moi-même, parce que la liste ci-dessus pourrait se lire plus large
+qu'elle n'est** : aucun *script* d'écriture n'a tourné, mais un *banc* en a écrit un — 
+`src/__tests__/seiten-abdeckung.test.js` régénère `src/diagnose/seiten-abdeckung.json` quand on le
+joue, et mon `git add -A` l'a commité. Rendu à son contenu de base, mesuré et nommé en **㉕**.
 
 ---
 
@@ -1187,3 +1199,423 @@ Lint zéro.
 trois dossiers. Je l'écris sur l'autorisation explicite de la fenêtre relayée par la
 coordination (« le témoin se retourne chez lui »), et le fichier ne contient qu'un témoin —
 aucune ligne de production d'un autre lot n'est touchée.
+
+---
+
+## ㉑ TEXTE SIGNALÉ, NON PRIS — `"LN fehlt"` PORTE CINQ SIGLES QUI N'EXISTENT NULLE PART
+
+Trouvé par **L12** en vérifiant ma tranchée du sigle, et confirmé ici par mesure — avec un
+périmètre plus large que celui qu'il décrivait : ce n'est pas une anomalie polonaise, c'est
+**les cinq langues**.
+
+```
+src/i18n.auto.js:5978    "LN fehlt": "JP manquant"     (fr)
+src/i18n.auto.js:19625   "LN fehlt": "PoW missing"     (en)
+src/i18n.auto.js:33263   "LN fehlt": "HB eksik"        (tr)
+src/i18n.auto.js:46902   "LN fehlt": "Brak DW"         (pl)
+src/i18n.auto.js:60549   "LN fehlt": "DP lipsă"        (ro)
+```
+Et aucun de ces cinq sigles n'a **d'entrée explicite ailleurs** : `DW`, `JP`, `PoW`, `HB`,
+`DP` → **0 occurrence** dans `i18n.auto.js` comme dans `i18n.js`.
+
+**Pourquoi c'est un défaut et pas un goût** : partout ailleurs la maison nomme ce document
+`LN`, et elle l'a écrit à la main cinq fois (`"LN": "LN"` dans les cinq langues, comme
+`RE` et `ANR` ; seul `KW`, abréviation de calendrier, est localisé — `Sem. / Week / Hafta /
+Tydz. / Săpt.`). **Cette seule chaîne invente donc cinq noms pour la chose que tout le reste
+de l'écran appelle `LN`** : l'ouvrier qui lit « Brak DW » ou « JP manquant » n'a aucun autre
+endroit dans l'application où ce sigle apparaît. La correction serait, à chaque ligne, le
+sigle de la maison : `"LN manquant"`, `"LN missing"`, `"LN eksik"`, `"Brak LN"`,
+`"LN lipsă"`.
+
+**JE NE LE PRENDS PAS, et pour une raison mesurée, pas par étiquette de périmètre :**
+`src/i18n.auto.js` porte en première ligne « **Généré par `scripts/complete-i18n.cjs`** », et
+plusieurs scripts y écrivent (`scripts/smart/i18n-einfuegen.mjs`,
+`i18n-dedoublonner.py`, `katalog-sprachen.mjs`). Une retouche à la main, **pendant un train
+dont la passe des générateurs fait partie**, serait soit écrasée, soit transformée en diff de
+génération que personne n'a demandé. Et c'est une **chaîne existante vue par un ouvrier**,
+pas une dette à poser : elle se décide, elle ne se glisse pas.
+
+Donc : **signalé à la coordination avec la mesure et le remplacement exact**, pour le
+dictionnaire et son générateur (territoire de L02), après le train. Rien n'est rouge, rien
+ne bloque, et personne ne m'a attribué cet item.
+
+**Et la méthode de L12 est meilleure que la mienne, je la retiens** : il a mesuré l'entrée
+**explicite** (`hasOwnProperty`) au lieu de se fier au rendu, parce que `ttFor` **rend la clé
+elle-même quand elle est inconnue** — lire une preuve de sigle au travers du rendu
+« confirmerait » donc `DW` et `JP`, qui n'existent nulle part. Ma propre preuve portait bien
+sur les lignes littérales du fichier et non sur `ttFor`, mais sa garde est la bonne et c'est
+celle qu'il faut écrire : **le repli d'identité est le troisième membre de la famille**
+nommée au ⑭ et au ⑱ — `Number("")` qui vaut 0, `slice(-1)` qui rend un caractère, et
+`ttFor` qui rend sa clé. Les trois **répondent quelque chose de vrai quand la donnée
+manque** ; le dernier est le plus perfide, parce qu'il ne ressemble pas à un garde qui passe,
+il ressemble à une **confirmation**.
+
+---
+
+## ㉒ MON VRAI RAYON DE CONSÉQUENCES — 166 BANCS, ET MON PREMIER CHIFFRE ÉTAIT FAUX
+
+La règle énoncée au ⑳ — « un périmètre dit où j'ÉCRIS, il ne dit pas jusqu'où mes écritures
+se font SENTIR » — je l'avais appliquée à moitié. **L07 l'a appliquée entièrement à son
+propre lot dans l'heure** (son rapport annonçait 68 fichiers, la vérité était 128 ; il a joué
+les 60 jamais passés sous ses mains : 1417 verts, un rouge déjà de la base), et c'est son
+résultat qui m'a fait recompter le mien.
+
+**Ce que j'avais annoncé** : mon rayon = `dateien` + `kraftstoff`, 96 fichiers, 1141 verts.
+**Ce que la mesure dit** : les bancs **hors de mes trois dossiers qui importent mes modules**
+(`modules/ln/`, `modules/zeitbefund/`, `modules/bestaetigung/`) sont **166 fichiers** sur la
+tête fondue.
+
+```
+22  src/__tests__/lauf4        (à la coordination — non touchés)
+19  src/__tests__/bugs947      (les bancs de lots, les miens compris)
+16  src/lib/__tests__
+ 6  src/__tests__/vt10f
+ 4  src/lib/dokument
+ 1  chacun : abschluss · anschlaege · antraege · dateien · einsatzsteuerung · erfahrung ·
+    gemeinsam · koordination · kraftstoff · material · phasec · lib/smart · lib/pflichten ·
+    lib/ketten · lib/erfahrung · lib/demo …
+```
+
+**Mon premier chiffre était faux dans les DEUX sens** : trop étroit (166 bancs me mesurent,
+pas 96) **et** trop large (un seul fichier de `dateien` et un seul de `kraftstoff` importent
+mes modules, alors que j'avais joué les deux dossiers entiers). La cause est nommable :
+j'avais choisi mon rayon **par intuition de voisinage** — « les modules dont mes portes
+touchent les clés » — au lieu de le **dériver des imports**. C'est une symétrie apparente de
+plus, dans le raisonnement cette fois et non dans le code.
+
+**MESURE, sur la tête FONDUE `bb0d0ef3e` — l'arbre qui déploie, pas ma branche :**
+**166 fichiers, 3574 tests, 166/166 et 3574/3574 verts. Zéro rouge dans tout mon rayon.**
+Aucun des rouges qui resteront après le recomptage des 28 commits n'est donc à moi, et ce
+n'est pas une déduction : c'est joué.
+
+---
+
+## ㉓ UNE PORTE DE MON PÉRIMÈTRE DANS LES CINQ QUI BOUGENT — ET L'INSTRUMENT NE RECONNAÎT PAS LE REMÈDE DE LA MAISON
+
+**Constat HORS LISTE** : il n'est dans aucun de mes 74, personne ne me l'a attribué, et aucun
+garde ne l'aurait annoncé — L15 a vérifié par le code que le filtre du sweep ne voit **que les
+départs du vert**, donc un `ohne → rot` passe muet.
+
+### 1. La mesure, refaite chez moi avant d'y toucher
+
+Worktree détaché sur la tête fondue `bb0d0ef3e`, `gate-sweep.mjs` de L15 (`1eb4bb1a5`) posé
+par-dessus, les onze contrôles des 672 portes relevés deux fois. **Dans tout mon périmètre son
+correctif déplace EXACTEMENT UNE cellule** :
+
+```
+kanalRepository.senden   ⑧ IDEMPOTENCE   ohne I0  ->  rot I2      src/modules/ln/kanalRepository.js
+```
+
+Rien d'autre ne bouge chez moi — et ma propre garde de rejeu (`abrechnungSetzen`, §⑱) reste
+**verte**, mais pas pour la raison qu'on croirait : son vert vient de l'**adresse**
+(`sSet(ZEITBEFUND_KEY, { ...S, [id]: neu })`), pas du `clientRequestId`. J'y reviens en 4.
+
+### 2. Le défaut était RÉEL, et c'est mon propre correctif qui avait élargi le chemin
+
+`senden` empile (`[...((store && store.messages) || []), msg]`) une pièce dont l'identité est
+**frappée à l'écriture** (`baueNachricht` : `id: "k-" + Date.now() + …`). Le seul garde était
+le mien (S158-5) : **le DERNIER message du fil, et quatre secondes.** Deux chemins réels le
+traversent, et le premier est le plus coûteux :
+
+- **L'ENVOI LENT.** Depuis S157-6 — **mon correctif, juste en lui-même** — le champ garde la
+  phrase jusqu'à la réponse de la porte, et le bouton reste cliquable (`disabled` ne regarde
+  que le texte vide, `SakraKanal.jsx:189`). Depuis un chantier, la porte répond au bout de cinq
+  ou dix secondes : l'auteur ne voit rien bouger, sa phrase est toujours là, il appuie encore.
+  **Les quatre secondes sont passées : deux messages.** Avant S157-6 le champ se vidait tout de
+  suite ; ma correction est juste **et** elle a élargi ce chemin. C'est à noter tel quel.
+- **LE FIL QUI VIT.** Le canal est un groupe en temps réel (broadcast §16). Qu'un autre membre
+  poste entre les deux coups, et le jumeau n'est plus `slice(-1)[0]` : la garde ne le voit pas,
+  **même dans les quatre secondes.**
+
+### 3. Le remède : l'idiome de la maison, au mot — et l'écran qui frappe la clef
+
+`src/modules/ln/kanalRepository.js` (périmètre L09) — la clef du geste, portée dans la charge,
+cherchée dans tout le fil borné, **sans horloge et sans regarder le rang** ; le garde du doigt
+qui glisse reste **entier** en dessous :
+
+```js
+const ruf = String(clientRequestId || "").trim() || null;
+if (ruf) {
+  const schon = ((store && store.messages) || []).find((m) => m && m.clientRequestId === ruf);
+  if (schon) return { store, msg: schon, doppelt: true };
+}
+```
+
+`src/modules/ln/components/SakraKanal.jsx` (périmètre L09) — **l'émetteur frappe la clef, une
+par phrase composée.** Elle est gardée dans un `ref`, **contrairement à `Zeiterfassung.jsx`**
+qui documente le contraire : là-bas un geste neuf passe par une **boîte neuve**, ici c'est la
+**même** phrase dans le **même** champ qui n'est pas encore partie. Elle **survit à l'échec**
+(réappuyer sur Senden est le même geste) et **se remet à zéro au succès ET dès que la phrase ou
+l'adresse change** — sans quoi une phrase corrigée après un échec se ferait avaler par le
+« déjà posté » de la première. Ce dernier point n'est pas une précaution de style : c'est le
+seul chemin par lequel une clef gardée pourrait **perdre** une parole.
+
+**Banc** : `src/__tests__/bugs947/l09/kanal-senden-rejeu.test.js` — **5 rouges sur le code
+d'avant, 10/10 après.** Il tient les deux sens : l'envoi lent (fil vieilli de dix secondes),
+le message intercalé, **deux clefs = deux paroles**, **aucune clef = le comportement d'hier à
+l'identique** (le doigt qui glisse attrape toujours, le renvoi au-delà de quatre secondes passe
+toujours — un appelant sans clef n'est ni puni ni servi), l'envoi vide toujours refusé, et
+trois clauses sur l'écran (la clef frappée, sa survie au `catch`, sa remise à zéro).
+**Voisinage joué** : `kanal.test.js`, `n94`, mes dix bancs L09, les quatre scénarios 27b, les
+deux bancs de démo, `szenario.05` — **29 fichiers, 618 verts.** ESLint muet sur les trois
+fichiers.
+
+### 4. ⚠ ROUTAGE À L15 — APRÈS LE REMÈDE, LA CELLULE RESTE `rot I2`. QUATRE PORTES EXEMPLAIRES SONT LUES DÉFECTUEUSES
+
+Mesuré, pas déduit : avec mon correctif dans l'arbre, `kanalRepository.senden` ⑧ **reste
+`rot I2`**. `kennungStabil` est lu **avant** tout le reste, et il ne connaît que l'**adresse**
+(`[id]:`, `findIndex(`, `.id ===`, `upsert`) ; `kennungFrisch`, lui, **compte le mot
+`clientRequestId` comme une identité FABRIQUÉE**. Or la maison prescrit exactement l'inverse de
+ce que l'instrument en déduit : la clef n'est pas fabriquée par la porte, **elle est reçue de
+l'appelant** — c'est la distinction de POLARITÉ que le commentaire de `kennungStabil` fait
+déjà pour les gardes (« ce qui sépare une garde de second clic d'une garde d'existence est sa
+polarité »).
+
+**Mesure exhaustive, les 7392 cellules comparées deux à deux** — un seul mot ajouté à
+`kennungStabil` (`\bclientRequestId\s*===`, lu avant `kennungFrisch`, donc `kennungFrisch`
+n'a pas à bouger) :
+
+```
+anschlaegeRepository.erstellen   ⑧  rot I2 -> gruen    src/modules/anschlaege/repository.js:72
+baremRepository.wechseln         ⑧  rot I2 -> gruen    src/modules/einsatzsteuerung/repository.js:75
+bueroRepository.eintragen        ⑧  rot I2 -> gruen    src/modules/lohn/buero.js:208
+kanalRepository.senden           ⑧  rot I2 -> gruen    src/modules/ln/kanalRepository.js (corrigé)
+verts 4043 -> 4047 · rouges 64 -> 60 · `ohne` 3285, inchangé · RIEN D'AUTRE NE BOUGE
+```
+
+**J'ai lu les quatre, une par une. Les quatre portent la MÊME forme, au mot :**
+
+```js
+const ruf = …clientRequestId… || null;
+const schon = ruf && liste.find((e) => e && e.clientRequestId === ruf);
+if (schon) return <l'écrit déjà fait>;
+```
+
+Donc : **`anschlaegeRepository.erstellen` — l'une des deux portes que son correctif fait
+rougir — porte cette garde depuis le 15.10 (LAUF 4, D-IDEM, tranché par Wilfrid), avec son
+relevé : deux annonces identiques réclamaient chacune sa Lesebestätigung à toute la maison et
+poussaient la rétention `.slice(-MAX)`.** Son rouge y est **faux**. Les deux autres sont des
+rouges **préexistants** (ils empilaient déjà sans parenthèses), faux de la même façon.
+**Son rouge sur MA porte, lui, était VRAI** — elle n'avait aucune clef portée. Le constat est
+bon, le verdict ne distingue pas le remède du défaut.
+
+**La limite du mot proposé, nommée avec lui** : une porte qui **frapperait elle-même** la clef
+(`clientRequestId || uid()`) puis la chercherait passerait verte avec une recherche inutile.
+**Le trou est vide aujourd'hui** — les deux seules frappes de ce genre vivent dans
+`kraftstoff/repository.js:2222` et `:2370`, et aucune cellule de leurs portes ne bouge sous la
+variante (la mesure ci-dessus est exhaustive). Une clause de banc le tiendrait fermé : *une
+porte dont la clef est frappée dans son propre corps n'obtient pas ce vert.*
+
+**Je ne touche à rien de tout cela** : `scripts/v10/gardes/gate-sweep.mjs` est l'instrument de
+L15, `anschlaege` / `einsatzsteuerung` / `lohn` sont trois lots qui ne sont pas le mien.
+**La coordination route ; moi, je mesure et je nomme.**
+
+### 5. LE RÉSIDU DE MA PROPRE PAIRE, MESURÉ ET NON CORRIGÉ
+
+Une garde de rejeu ne supprime pas le cas de **l'écriture réussie dont la réponse est perdue** ;
+elle en choisit la forme. Mesuré dans mon fichier :
+
+```
+l.91  await sSet(SAKRA_KANAL_KEY, neu);     ← le message EST posé
+l.92  await logEreignis({ … });             ← et CECI peut lever
+      logEreignis (lib/verlauf.js:310) → sSeriell(EVENTLOG_KEY) → mitWiederholung,
+      qui RELÈVE après ses essais (lib/storage.js:1519)
+```
+
+Donc : message posé, journal en échec, la porte rejette, l'écran annonce « échec » et garde la
+phrase **et** la clef. Ensuite — **même phrase recliquée** : même clef, la porte rend le message
+déjà posé, l'écran dit « gesendet » et vide. **Juste.** **Phrase corrigée** : `neueGeste()`
+relâche la clef, la correction part, **et l'originale reste dans le fil** (le canal n'a pas de
+suppression : `senden` · `pinnen` · `alsGelesen`, rien d'autre).
+
+**Je garde ce choix, et pas pour la raison que j'ai d'abord donnée.** J'avais écrit qu'un
+doublon visible est auto-correcteur ; L13 a mesuré que **la visibilité n'est pas une propriété
+du résidu mais de la FORME DE L'ÉCRITURE EN DESSOUS** — sa porte qui *cumule* affiche
+« Bezahlt » sur un trop-payé, la mienne qui *empile* montre les deux paroles à l'endroit même
+du geste. **Mon argument marchait parce que ma porte avait la bonne forme, pas parce que
+j'avais choisi la bonne branche.**
+
+**Et le remède ne coûte pas un concept, il coûte un appel — la garde EST déjà le détecteur.**
+La clef est persistée sur le message (`...(ruf ? { clientRequestId: ruf } : {})`) et la garde
+rend `{ msg: schon, doppelt: true }`. Donc, sur échec apparent, **rappeler la porte avec la
+MÊME clef dit si le message est parti.** Deux faits mesurés qui complètent ça :
+
+* **l'écran jette la réponse** — `await kanal.senden(t, { … })` n'est même pas lié à une
+  variable (`SakraKanal.jsx`), donc `doppelt` est calculé et jamais lu ;
+* **relâcher la clef au changement de contenu détruit le seul moyen de demander** : c'est le
+  cas « phrase corrigée » qui perd l'information, pas le cas « même phrase ».
+
+**Ce qu'il faudrait, et que je ne pose pas** : avant de frapper une clef neuve, interroger la
+porte **une fois avec l'ancienne** ; si elle rend le message déjà posé, le dire à l'auteur
+(« ta première phrase est bien partie ») et poster la correction **en connaissance**. C'est un
+changement de ce que l'écran fait d'une erreur — **une décision, pas un nettoyage** — et aucun
+défaut de mon lot ne la demande.
+
+**Second résidu, et il n'est plus à moi** : un message posé dont `logEreignis` a levé est une
+**écriture muette**, ce que la doctrine n°158 interdit. L13 l'a confirmé indépendamment sur deux
+portes d'un module sans rapport avec le mien, même ordre et même relevée : **ce n'est donc pas
+une bizarrerie de `kanalRepository.js`, c'est l'ordre de la maison**, et il ne se retourne pas
+depuis un lot.
+
+---
+
+## ㉔ MON RAYON, CORRIGÉ UNE SECONDE FOIS — LES TROIS CRITÈRES S'ADDITIONNENT, ET MA BRANCHE SEULE PORTE DEUX ROUGES QUE LA FUSION EFFACE
+
+L07 a ajouté à ma méthode ce qu'elle ne donnait pas, avec sa preuve : **« l'import attrape le
+banc qui EXERCE le code sans le nommer ; le symbole attrape le banc qui ANCRE le texte source
+sans l'importer »** — ses deux témoins retournés lisent par `readFileSync` et n'importent rien.
+**J'ai appliqué sa correction à mon propre chiffre** (§㉒ : 166 bancs), par trois critères
+dérivés du graphe d'imports, pas d'une intuition :
+
+```
+bancs du dépôt, au total                                      2326
+(1) import DIRECT de mes trois modules                         153
+(2) import TRANSITIF (≥2 sauts, par un pont)                   999
+(3) bancs qui MARCHENT l'arbre des sources                     108   (98 ne me nomment JAMAIS)
+```
+
+**Ce que mon 166 était** : les bancs qui écrivent le chemin de mes modules — donc les 153 de
+(1) **plus** les 13 qui me nomment en lisant ma source. **Ce qu'il manquait** : les **98
+marcheurs muets** (doctrine, design, `i18n.coverage`, surface des repositories, « aucune source
+ne porte un octet de commande »…), qui mesurent mon texte **sans jamais l'écrire** — exactement
+le critère de L07 —, et les **999 transitifs**. Ces derniers ne font pas un rayon utile : ils
+passent par des **ponts** (`modules/lohn/logic.js` 112 bancs, `verwaltung/repository.js` 106,
+`einsatzsteuerung/logic.js` 100, `abschluss/repository.js` 89…) et la clôture transitive de ce
+dépôt est presque la maison entière. **Je les nomme sans les revendiquer : un rayon honnête dit
+aussi ce que son chiffre ne prouve pas.**
+
+**MESURE des 98 marcheurs muets** — 8 écartés (`gardien-*-pglite`, le banc base de données :
+interdit absolu de ce lot), **90 joués** : `88 verts · 1 sauté · 1 ROUGE`.
+
+### Le rouge, et il n'est pas d'aujourd'hui
+
+`src/__tests__/lauf4/kontrollen.test.js`, 2 mesures :
+
+```
+ma branche AVANT le correctif du canal (83abd6d6b)   2 rouges
+ma branche APRÈS (7f294370a)                         2 rouges   → ce n'est pas le commit du jour
+base de campagne (origin/bugs947/base)               8/8 VERTS
+tête fondue bb0d0ef3e                                 9/9 VERTS
+```
+
+**La cause, lue et non supposée** : le banc vérifie que chaque motif cité par le registre
+**se lit à sa ligne de source**. Le registre de ma branche (`src/diagnose/gate-sweep.json`,
+que je n'ai jamais touché) cite `rechnungRepository.ablehnen` **ligne 192** et y attend
+« Grund ist Pflicht » ; dans mon fichier corrigé la phrase vit aux lignes **234** et **298**.
+**Mes propres corrections ont décalé les lignes d'un fichier que le registre ancre par leur
+numéro.** Sur la tête fondue le registre a été **régénéré par l'outil de L15** (la porte y est
+citée ligne 323) et le banc redevient vert ; la seconde mesure tombe pareil, sur un fichier de
+preuve du Drehbuch (`BEWEIS-BANC-2026-11-26.jsonl`) qui n'existe que sur la tête fondue.
+
+**Donc : rien à faire de mon côté, et rien à cacher non plus.** `src/diagnose/` n'est pas mon
+périmètre et la régénération est l'outil de L15 ; **[corrigé le 16.10.2026 — voir ㉕ : cette
+phrase est juste pour `gate-sweep.json` et FAUSSE pour le dossier. Un AUTRE fichier de
+`src/diagnose/` était commité sur ma branche pendant que j'écrivais ça.]** mon §㉒ reste exact là où il a été mesuré
+(**la tête qui déploie, 166/166 et 3574/3574 verts**). Mais le fait se généralise et vaut pour
+les quinze autres lots, donc il est écrit ici : **tout lot dont les corrections décalent les
+lignes d'un fichier cité par le registre porte ce rouge SUR SA BRANCHE, et la fusion l'effacera
+sans que personne ne l'ait corrigé.** À ne pas attribuer à un lot au recomptage.
+
+---
+
+## ㉕ UN FICHIER GÉNÉRÉ COMMITÉ SUR MA BRANCHE — MA VÉRIFICATION ÉTAIT JUSTE ET PORTAIT SUR LA MAUVAISE DATE
+
+**Trouvé par la coordination, pas par moi**, et c'est le point. `src/diagnose/seiten-abdeckung.json`
+était **commité sur ma branche** depuis `72cc2c1f7`. Leur phrase est exacte au mot :
+« ton arbre est propre MAINTENANT — la saleté est passée dans un commit. **Ta vérification était
+juste et elle portait sur la mauvaise date.** » J'ai répété « arbre propre » plusieurs fois, chaque
+fois mesuré après le commit qui l'avait sali.
+
+### ㉕.1 La cause, lue et non supposée
+
+Je n'ai pas édité ce fichier. Le banc `src/__tests__/seiten-abdeckung.test.js` **le régénère
+lui-même** :
+
+```
+src/__tests__/seiten-abdeckung.test.js:72    const ZIEL = join(RACINE, "src", "diagnose", "seiten-abdeckung.json")
+src/__tests__/seiten-abdeckung.test.js:764   writeFileSync(ZIEL, alsJson(neu, ["zeilen"]), "utf8")
+```
+
+Il a tourné dans la fournée de mes **90 arpenteurs muets** (§㉔), il a réécrit le registre, et mon
+`git add -A` l'a ramassé avec les bancs du lot. **Un `git add -A` ne distingue pas ce que j'ai écrit
+de ce qu'un banc a écrit pendant que je mesurais.**
+
+### ㉕.2 Ce que mon blob portait vraiment — mesuré avant de rendre
+
+Un zéro mal borné est pire qu'un chiffre faux, donc je l'ai compté au lieu de reprendre l'inventaire
+de quelqu'un d'autre. **Trois lecteurs différents**, ce qui veut dire trois régénérations distinctes :
+
+```
+                        blob         herkunft.leserEmpreinte   gelesen.banc.bytes
+base de fusion /
+v2-socle / bugs947/base 8470d8305    c987a29d                  12 158 426
+MA branche (72cc2c1f7)  f1a229da4    a51f7011                  15 095 425
+intégration             2d97e6f5a    fa2b6171                  15 095 425
+```
+
+Le lecteur est `scripts/v10/lauf4/register-spalten.mjs`. Ma branche **n'a jamais touché
+`scripts/`** (`git log … -- scripts/` est vide) : les trois empreintes disent que la base a été
+générée par un lecteur plus vieux et que l'intégration en a patché un troisième. L'intégration
+porte en plus une clé de premier rang que personne d'autre n'a, `herkunftKampagne`.
+
+Mon blob contre la base — **767 lignes des deux côtés, aucune ajoutée, aucune perdue** :
+
+| ce qui bouge | compte |
+|---|---|
+| `result` qui change de valeur | **0** |
+| `banc.stand` (premier rang) qui change de valeur | **0** |
+| `banc.beweis` qui cite une autre preuve | **28** |
+| **`folgen.*.banc.stand` qui changent de valeur** | **243** |
+| `folgen.*.banc.fehlt` | 159 |
+| `folgen.*.banc.beweis.*` (tor, kontrolle, geste, datei, zeile, statut, grund) | 114 à 174 selon la feuille |
+
+**Donc ce n'était pas inerte.** L'inventaire de L01 (« zéro clé et zéro `stand` ») est une mesure
+juste dont **la portée était plus courte que la conclusion** : elle bornait le `stand` de premier
+rang et `result`, pas `folgen`. Sous `folgen`, mon blob portait **243 verdicts de conséquence**
+qu'aucune commande n'a demandés, produits par un lecteur qui n'est ni celui de la base ni celui de
+l'intégration. Je nomme la limite de la mienne aussi : je n'ai pas lu les 243, j'ai compté les
+feuilles qui changent de valeur.
+
+### ㉕.3 Pourquoi je restaure le blob de base, et pas un `git rm --cached`
+
+La coordination proposait « un `git rm --cached` suivi d'un commit qui le retire de ta branche ».
+**Je ne l'ai pas fait, et le motif est mécanique, pas une préférence** : désuivre le fichier fait de
+ma branche un côté qui **SUPPRIME** le registre, et la fusion proposerait alors sa suppression à
+une maison où quinze autres lots le lisent. Rendre le **contenu de base** fait exactement l'inverse :
+ma branche ne dit plus rien de ce fichier, et la fusion garde celui de l'intégration.
+
+```
+git checkout <base-de-fusion> -- src/diagnose/seiten-abdeckung.json
+→ blob 8470d8305, identique à la base          commit a357b5765
+```
+
+Vérifié après, et c'est la vérification qui compte cette fois parce qu'elle porte sur **la bonne
+date** — l'état de la BRANCHE, pas celui de l'arbre de travail :
+
+```
+git diff --name-only <base-de-fusion>..HEAD      → 56 fichiers, zéro dans src/diagnose/
+git merge-tree --write-tree HEAD origin/bugs947/integration  → code 0, zéro CONFLICT
+```
+
+La fusion était annoncée en conflit sur ce fichier ; elle ne l'est plus, et **plus sur aucun
+fichier** à cette tête d'intégration.
+
+### ㉕.4 Ce que ça change pour les quinze autres lots
+
+Le registre `seiten-abdeckung.json` n'est pas le seul à se réécrire sous le banc qui le lit : c'est
+le même mécanisme que le ㉔ décrivait pour `gate-sweep.json`, mais pris par l'autre bout. Là-bas le
+registre figé rendait un banc rouge sur ma branche ; ici le registre **réécrit par le banc** passait
+dans un commit. **Tout lot qui joue `seiten-abdeckung.test.js` (ou tout banc qui écrit dans
+`src/diagnose/`) puis fait `git add -A` emporte le registre dans sa branche sans l'avoir décidé.**
+À vérifier sur les quinze : `git diff --name-only <base>..HEAD -- src/diagnose/` doit être vide.
+
+### ㉕.5 La leçon, nommée
+
+Ce n'est pas la même faute que l'instrument de relâche (§㉓), c'en est la jumelle : **là j'avais
+choisi un instrument qui ne voyait pas la famille du défaut ; ici j'avais choisi la bonne commande
+et la mauvaise DATE.** `git status` répond sur l'arbre de travail ; la question était l'état de la
+branche. Une branche se vérifie contre **sa base de fusion**, jamais contre son propre arbre —
+et un `git add -A` se relit fichier par fichier quand un banc vient de tourner.
+
+**Hors périmètre et assumé** : un fichier généré que je remets là où je l'ai pris, et aucune
+autre ligne.

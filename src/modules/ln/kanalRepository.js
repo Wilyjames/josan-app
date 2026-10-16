@@ -46,12 +46,29 @@ const _kanalRepositoryRoh = {
    *  destinataire(s) — `an` accepte une personne OU une liste —, pièces
    *  (`dateien`, plusieurs), rattachement Schicht (`schichtRef`) ou Baustelle
    *  (`baustelleRef`) — tout est archivé et tracé, avec date+heure. */
-  async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null, baustelleRef = null }) {
+  async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null,
+    baustelleRef = null, clientRequestId = null }) {
     const t = String(text || "").trim();
     if (!t && !(dateien || []).length)
       return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }), leer: true };
     const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
-    const msg = baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef, baustelleRef });
+    // 16.10.2026 (BUGS-947 · Gate Sweep ⑧, constat hors liste) — LE MÊME ENVOI
+    // REJOUÉ N'EST PAS UNE SECONDE PAROLE. Le garde du doigt qui glisse, juste
+    // dessous, ne regarde que le DERNIER message et quatre secondes : un envoi
+    // lent (la porte répond au bout de dix secondes, le champ garde la phrase
+    // depuis S157-6 et le bouton reste cliquable) ou un autre membre qui poste
+    // entre les deux coups le font passer. La clef du geste, frappée par
+    // l'écran et portée dans la charge — l'idiome de la maison, celui de
+    // `lnManagementRepository.lnHochladen` — tranche SANS horloge et sans
+    // regarder le rang du message. Un appelant qui n'en envoie pas garde
+    // exactement le comportement d'hier.
+    const ruf = String(clientRequestId || "").trim() || null;
+    if (ruf) {
+      const schon = ((store && store.messages) || []).find((m) => m && m.clientRequestId === ruf);
+      if (schon) return { store, msg: schon, doppelt: true };
+    }
+    const msg = { ...baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef, baustelleRef }),
+      ...(ruf ? { clientRequestId: ruf } : {}) };
     // 17.09.2026 (Gate Sweep ⑦) — LE DOUBLE CLIC NE POSTE PAS DEUX FOIS. Le
     // même auteur, le même texte, à quelques secondes : c'est un doigt qui a
     // glissé, pas une seconde parole. On rend le message déjà posté.
