@@ -1170,9 +1170,82 @@ chercher, ni a verifier, ni a recaler.
 cellule, et la question a se poser est celle de la premiere colonne, jamais la
 commodite de la seconde.**
 
-**Et le geste a faire tout de suite, independamment du banc : corriger
-`scripts/v10/lauf4/ecran/p5.mjs` l.74 et l.83, `5542` → `5605`.** C'est le
-chiffre que la maison MONTRE a un lecteur humain dans une phrase en clair ; il
-est faux de 63 lignes, et aucune cellule ne le dira plus jamais.
+### RETRAIT, LE 16.10 AU SOIR : MON « GESTE A FAIRE TOUT DE SUITE » ETAIT
+### FAUX, ET LA MAISON AVAIT DEJA TRANCHE LE CONTRAIRE PAR ECRIT
+
+J'avais ecrit ici : **« le geste a faire tout de suite, independamment du banc :
+corriger `p5.mjs` l.74 et l.83, `5542` → `5605` »**, au motif que c'est un
+chiffre montre en clair a un lecteur humain. **Je le retire.** Le motif reste
+juste ; le geste est le mauvais, et la mesure dit pourquoi.
+
+La branche `origin/corr-citations-cloche` (tete `c1866c35f`, fourche
+`71d487f2e`, **ancetre de rien** : ni de la base, ni de l'integration, ni d'un
+lot) porte un commit du 15.10 intitule « App.jsx rend ses 15 lignes de
+commentaire, et la citation de la cloche se DERIVE du texte : elle mentait de
+63 lignes en restant verte ». **Le 63 y est, dans le titre, la veille.** Et la
+decision y est : **le remede n'est pas un meilleur numero, c'est de ne plus en
+ecrire.**
+
+### LA MECANIQUE EXACTE, MESUREE — ET ELLE REFUTE MON HYPOTHESE
+
+J'avais suppose que « banc et producteur se sont accordes un temps sur un meme
+mauvais numero, puis le producteur est passe a 5542 sans le banc ». **Ce n'etait
+pas une hypothese a supposer : c'est mesurable, et la verite est pire.**
+
+| arbre | la cloche dans `App.jsx` | le litteral dans `p5.mjs` | l'ecart |
+|---|---|---|---|
+| `8e878fdbc` | **5599** | **5536** | **63** |
+| `71d487f2e` | **5605** | **5542** | **63** |
+| `origin/corr-citations-cloche` | 5605 | **aucun** | — |
+
+**`App.jsx` s'est deplace de +6, et le litteral a ete recale de +6.** Le
+recalage etait donc **JUSTE COMME DEPLACEMENT** — c'est exactement le vrai
+deplacement — **et le chiffre restait faux de 63 avant comme apres.**
+
+### QUATORZIEME FORME : RECALER JUSTE UN CHIFFRE FAUX
+
+**Un recalage correct preserve l'erreur a l'identique et ne detruit que
+l'accord qui la couvrait.** Ce n'est pas une negligence : le geste est correct,
+et c'est ce qui le rend dangereux. Il transforme un mensonge silencieux en
+rouge, puis quelqu'un voit un rouge **neuf** la ou il y a un mensonge
+**vieux**, et repare le rouge — c'est le `\d+`. **Le rouge neuf etait la seule
+verite que cette cellule ait jamais dite.**
+
+**Et mon `5542` → `5605` aurait ete le meme geste une fois de plus** : un
+meilleur numero est encore un numero. Je l'aurais pose, la cellule aurait
+reverdi, et le prochain deplacement d'`App.jsx` aurait tout recommence. **La
+seule difference entre mon geste et celui que je venais de critiquer, c'est que
+le mien serait parti d'un chiffre juste — ce qui ne change rien a la forme.**
+
+### LE REMEDE CABLE, ET LA QUATRIEME LIGNE DE MA TABLE
+
+Sur sa branche, `p5.mjs` n'ecrit plus de numero : il **cherche le texte** et
+derive la ligne (`CLOCHE_TEXT = '<NotificationBell who={glockeWer}'`,
+`clocheZeile()` exportee l.103), et quand le texte a disparu la citation dit
+son motif au lieu d'inventer une ligne (l.120). **Zero litteral `App.jsx:<n>`
+subsiste — mesure : 0 sur sa branche, 2 sur les quatre autres arbres.**
+
+Ma table de la section 15 avait trois lignes. Il lui en manquait une, et c'est
+la meilleure des quatre :
+
+| la question posee | le remede | ce qui le casse |
+|---|---|---|
+| ce numero publie est-il juste ? | **ne plus publier de numero : le deriver du texte a la lecture** | **rien — il n'y a plus de numero a avoir tort** |
+
+**La case vide EST l'information**, et c'est pour ca que la colonne valait
+d'etre construite. Sa phrase, qui dit en un mot ce que mes quinze sections
+tournent autour :
+
+> **« une reference qui n'est pas derivee du contenu ne CASSE pas quand la
+> chose bouge, elle MENT. »**
+
+### CE QUI EST A ROUTER, DONC, ET CE QUI NE L'EST PLUS
+
+**Plus rien a corriger dans `p5.mjs` : le correctif existe, il est meilleur que
+le mien, et il attend sur une branche que rien ne rejoue.** Ce qui est a router
+est son **transport**, et son seul conflit : fondue dans l'integration, sa
+branche conflicte sur **un seul fichier**, `src/__tests__/lauf4/ecran-p5.test.js`
+— son remede contre le `\d+` qui y a ete pose entre-temps (verifie par
+`git merge-tree` : un conflit, celui-la, et `App.jsx` se fond seul).
 
 Ni ce banc ni ce script ne sont de mon perimetre : je mesure et je route.

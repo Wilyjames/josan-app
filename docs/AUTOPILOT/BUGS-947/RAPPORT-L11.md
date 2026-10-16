@@ -619,7 +619,8 @@ fait passer pour neuf le premier rouge qu'on y ajoute. **Elle n'est a personne**
 (aucune des dix-huit branches ne touche son fichier) et elle est **deja reparee
 sur l'integration, avec le bon geste et pour une raison fausse** : la fusion
 n'a rien deplace la : le banc disait `App.jsx:5536`, son producteur
-`ecran/p5.mjs` dit `5542`, et la ligne reelle de la cloche est `5605` dans les
+`ecran/p5.mjs` dit `5542` (voir le retrait ci-dessous : ce chiffre ne doit pas
+etre corrige, il doit DISPARAITRE), et la ligne reelle de la cloche est `5605` dans les
 cinq arbres mesures. Les deux epingles etaient fausses des l'origine, et le
 `\d+` qui les remplace fait de la cellule un **faux vert permanent**. Detail et
 geste propose : section 15 de `ROUTAGE-DEPUIS-L11.md`.
@@ -889,3 +890,58 @@ normalement un rouge, bruyant et reparable, et que cette variante rend un
 
 Detail complet, tables de blobs et le geste a une ligne qui reste a L09 :
 section 14 de `ROUTAGE-DEPUIS-L11.md`.
+
+
+---
+
+## 16.10.2026, soir — DEUX DETTES NOMMEES, ET UN ACTE QUE JE RETIRE
+
+### LA DETTE : 22 FENETRES A LARGEUR FIXE, NON CONVERTIES, ET POURQUOI
+
+**Je croyais cette dette ecrite ici ; elle ne l'etait pas** — elle n'avait vecu
+que dans mes messages a la coordination. C'est, a la lettre, la faute que ce
+rapport passe sa derniere section a decrire : **quelque chose de decide, pose
+la ou rien ne le rejoue.** Je l'ecris donc, et c'est la sixieme chose fausse de
+ma journee : non pas un chiffre cette fois, mais une affirmation sur le contenu
+de mon propre document.
+
+**Le fait.** 22 bancs de mon perimetre mesurent une distance en CARACTERES
+entre deux reperes (une fenetre de largeur fixe). Mesure faite : ils sont
+**immunises aux commentaires** (le stripper les retire avant de compter) et
+**fragiles au CODE INTERCALE** — une ligne de code ajoutee entre les deux
+reperes porte la distance au-dela du plafond et rougit un banc que personne n'a
+casse. C'est la sixieme forme de la taxinomie de la campagne.
+
+**La decision : non converties, et c'est deliberé.** Les convertir en
+`indexOf`→`indexOf` serait toucher 22 bancs **verts** pour un risque qui ne
+s'est **pas realise** dans mon perimetre, a la veille d'une fusion de seize
+branches ou un banc qui rougit a seize auteurs possibles. **On paierait un
+risque reel contre un risque hypothetique.** La fenetre « avant la fusion, pas
+pendant » est passee ; si quelqu'un les ouvre, ce sera sur un arbre fusionne et
+stable, ou un rouge a un seul auteur possible.
+
+**ET LA MAISON A UN PRECEDENT ECRIT, QUI VA DANS CE SENS ET DONNE LE BON
+GESTE.** Le commit `2da42ab5f` (15.10) rencontre exactement cette forme : une
+garde qui mesure en caracteres la distance entre `}))return;` et `mutMat(` dans
+`delMat`, **fenetre de 120**, portee a **~222** par deux lignes de commentaire
+ajoutees. Sa decision, dans ses mots :
+
+> **« Je n'ai pas elargi la garde, j'ai ote la cause. »**
+
+**C'est la jurisprudence, et elle est plus forte que ma dette** : on n'elargit
+pas l'instrument — ni le plafond, ni la fenetre. Et quand les 22 s'ouvriront,
+la bonne sortie ne sera pas de les elargir, ni meme de les convertir en
+`indexOf` : ce sera de les DERIVER, comme la ligne de la cloche.
+
+### L'ACTE QUE JE RETIRE : `5542` → `5605`
+
+J'avais propose de corriger le numero de `scripts/v10/lauf4/ecran/p5.mjs`.
+**Retire.** Mesure : le vrai deplacement d'`App.jsx` est de **+6** (la cloche
+passe de 5599 a 5605), le litteral a ete recale de **+6** (5536 → 5542) — donc
+**le recalage etait juste comme deplacement, et le chiffre restait faux de 63
+avant comme apres.** Mon `5605` aurait ete le meme geste une fois de plus : **un
+meilleur numero est encore un numero.** La maison a deja tranche le contraire
+par ecrit — le remede n'est pas un meilleur numero, c'est de ne plus en ecrire
+— et le correctif existe, cable, sur `origin/corr-citations-cloche`, qui n'est
+l'ancetre de rien. Detail, mecanique et la quatorzieme forme (**recaler juste
+un chiffre faux**) : section 15 de `ROUTAGE-DEPUIS-L11.md`.
