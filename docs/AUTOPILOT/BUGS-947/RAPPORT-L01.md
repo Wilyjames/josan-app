@@ -489,6 +489,96 @@ retournements sont les siens.
 
 ---
 
+## LE VERDICT DU TRAIN 1 — MES HUIT ITEMS, ET DEUX QUI NE SONT PAS A MOI (16.10)
+
+Verdict sur `0531d6c8f` : **67 rouges / 35 701 verts**. Huit items m'ont ete
+nommes. **Mesure : six sont a moi, deux ne le sont pas.** Un seul des six est une
+regression ; les cinq autres sont des temoins dont la forme a bouge sous ma main, et
+pour chacun je nomme CE QUE LA NOUVELLE FORME GARDE — jamais une mise a vide.
+
+| item | verdict MESURE | ce qui le prouve |
+|---|---|---|
+| ① `n338` ⑧ | **PAS A MOI** | le cas lit `src/AuthGate.jsx`, que ma branche **ne touche pas**. Vert sur la base, vert sur ma branche, **rouge seulement sur l'arbre fondu**. Le fichier est modifie par `78d058aad`, porte par **`origin/bugs947/l02-coque`**. `sitzungOertlichSchliessen` n'est pas de moi non plus (`128623bdf`, maison) |
+| ② `n3-lupe` | **TEMOIN RETOURNE — et l'ancienne ancre etait un FAUX VERT POUR SON PROPRE TITRE** | voir ci-dessous |
+| ③ `n461` ⑫ | **TEMOIN RETOURNE** | `setConf` accepte une mise a jour fonctionnelle : la valeur est resolue par `frischerWert` AVANT le miroir, et la base est la valeur fraiche. Les deux noms ont change, le fait est plus fort |
+| ④ `n462` ⑪ | **TEMOIN RETOURNE** | l'ecriture suit une attente ; elle est passee en mise a jour fonctionnelle. Chaque homme recoit toujours SA date d'envoi sous `wKey`, et plus rien n'est efface au passage |
+| ⑤ `v10.be-recettes-310` | **TEMOIN RETOURNE** | l'instruction a grandi : une mesure DEJA DECIDEE garde sa decision, et si la valeur change elle retourne a « offen » au lieu de se re-confirmer seule. La branche de tolerance — le fait de ce cas — est intacte, la plus interne |
+| ⑥ `v10.be-semoire` | **PAS A MOI** | le cas lit `src/modules/kraftstoff/components/KraftstoffAnfrage.jsx`, que ma branche **ne touche pas**. Vert sur la base, vert sur ma branche, **rouge seulement sur l'arbre fondu**. Modifie par **`24043c70c` — « BUGS-947 L07 »**, porte par `origin/bugs947/l07-fahrzeuge` |
+| ⑦ `agenten-szenario-s58` ⑤ | **TEMOIN REECRIT, avec un changement de fait DECLARE** | voir ci-dessous |
+| ⑧ `audit-knopf-ohne-grund` | **REGRESSION, LA MIENNE** | voir ci-dessous |
+
+### ⑧ La regression : j'ai ecrit DEUX refus muets, apres avoir passe la matinee a citer la clause
+
+`src/legacy/App.jsx:6462` — `disabled={!(r.von&&r.bis)}` sur « Ist-Zeiten
+bestaetigen », et `src/legacy/App.jsx:16780` — `disabled={!!(lohnAb[mk]||{}).zu}`
+sur « LO setzen ». **Aucune des deux conditions n'existe sur la base : les deux
+`disabled` sont de moi.** Et le commentaire de la maison pose juste au-dessus du
+premier dit « **le refus part avec sa raison** » : j'ai casse la promesse ecrite trois
+lignes plus haut.
+
+C'est la **cinquieme** fois que je me trompe contre moi-meme sur ce lot, et la pire,
+parce que la phrase que la campagne a retenue de moi ce matin est exactement celle-la :
+« une garde neuve doit etre jugee deux fois : est-elle juste ? et qu'est-ce qu'elle
+DIT a celui qu'elle arrete ? » J'ai pose la garde et oublie la seconde question.
+
+Pose : `title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu
+bestätigen."):""}` et `title={(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine
+Änderung möglich"):""}` — la seconde **reutilise une chaine deja presente** dans le
+fichier, donc une seule chaine neuve a router vers L02. Deux lignes **remplacees**.
+
+### ② `n3-lupe` : l'ancienne ancre passait sur un code qui violait le titre du cas
+
+Le cas s'appelle « **la chose trouvee s'ouvre, APRES que `go` a ouvert l'ecran** », et
+son ancre etait `if(!go(v))return;`. **Sur la base, cette ligne etait au milieu du
+gestionnaire** : `setWi(idx)` et `setMatDeepId/setMatDeepUnit` tournaient **AVANT**
+elle. Une navigation que `go` REFUSE deplacait donc quand meme l'index de semaine et
+ouvrait un lien profond de materiel. **L'ancre etait verte sur ce code-la.**
+
+J'ai remonte la garde dans l'en-tete (`onNavigate={(v,z)=>{if(!v||!go(v))return;`), ce
+qui fait que plus rien ne se produit avant que l'ecran soit reellement ouvert. **Ce
+que la nouvelle forme garde** : le refus juge `go`, et les deux ouvertures sont
+mesurees APRES lui **par position**, pas par le texte d'une ligne. Mesure : la
+derivation est **rouge sur la base**, ce que l'ancienne ancre ne savait pas faire.
+
+### ⑦ `s58` ⑤ : la frappe est plus libre qu'avant, et il y a UNE porte neuve que je declare
+
+Le commentaire du cas prevoyait ce moment mot pour mot (« le jour ou Wilfrid
+tranchera pour le refus, ce banc devra etre REECRIT »). Deux choses ont change, **et
+une seule est un refus** :
+
+1. **La forme.** Le champ est passe au `GeduldigesFeld` de la maison, parce que la
+   **clause 249** interdit qu'une saisie refuse lettre par lettre : `onChange` est
+   devenu `onCommit`. Ce n'est pas un refus, c'est le contraire.
+2. **Le fait.** Un `pruefen` refuse une valeur **COMPLETE** quand un jour planifie du
+   Kasten tombe dans un mois **CLOS**, et il le refuse **en disant pourquoi**
+   (`monatUrteil`). C'est la porte du mois clos de mon lot, **pas** une porte sur le
+   numero.
+
+**Ce que la nouvelle forme garde** : aucune question, aucun toast d'erreur greffe sur
+le champ, la frappe jamais interrompue, et le **storno** toujours seule porte qui
+refuse un NUMERO pour ce qu'il est. **A TRANCHER PAR WILFRID**, puisque le cas la
+nomme : si elle refuse cette porte, c'est une ligne ici et une ligne dans `App.jsx`.
+
+### Et les teeth des cinq derivations, mesurees plutot qu'affirmees
+
+Jouees **sur la base** : **quatre rougissent** (② ③ ④ ⑦) — elles attraperaient un
+retour en arriere. **Une passe (⑤), et c'est voulu** : elle garde un invariant qui
+precede ma correction (la tolerance decide d'une mesure neuve), donc elle doit etre
+vraie des deux cotes. Je le dis parce que la lecon du matin tient ici aussi : une
+derivation qui passe partout peut etre une garde morte, et il faut l'avoir verifie
+pour avoir le droit de l'ecrire.
+
+### Ce que je n'ai pas touche, et pourquoi
+
+`A#5-①` (`` const hk=`${wi}_${bi}` ``) : la coordination dit que son remede est une
+**migration des clefs deja ecrites**, coordonnee avec L04, apres le train. **Je ne
+l'ai pas attaque.** Et les `src/__tests__/lauf4/*`, `bugs947/l01/relecture` (le chemin
+Windows a double `C:\`), `wache1`, `praefixliste`, `l11/QUESTIONS`,
+`l15/josan-v2-001`, `agenten-migrationen`, `agenten-rollen` sont a la coordination :
+je n'y ai pas mis la main.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de

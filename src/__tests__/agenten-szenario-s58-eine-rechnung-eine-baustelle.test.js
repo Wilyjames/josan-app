@@ -141,8 +141,33 @@ describe("S58 · une facture, deux chantiers — la maison le NOMME là où on l
     // exactement son métier.
     expect(bandeQuelle, "pas de frage() sur la saisie du numéro").not.toContain("frage(");
     expect(bandeQuelle, "pas de refus toast sur la saisie du numéro").not.toContain('"err"');
-    expect(bandeQuelle, "le champ écrit toujours directement")
-      .toContain("w.blocks[bi].rechnr=e.target.value");
+    // 16.10.2026 (BUGS-947 L01) — CE CAS EST REECRIT, et son propre commentaire
+    // ci-dessus le prevoyait mot pour mot. Deux choses ont change, et UNE SEULE
+    // est un refus :
+    //
+    //  (1) LA FORME. Le champ est passe au `GeduldigesFeld` de la maison, parce
+    //      que la clause 249 interdit qu'une saisie refuse LETTRE PAR LETTRE :
+    //      l'ecriture directe de `onChange` est devenue un `onCommit`. Ce n'est
+    //      pas un refus — c'est le contraire : la frappe est plus libre qu'avant.
+    //  (2) LE FAIT. Un `pruefen` refuse maintenant une valeur COMPLETE quand un
+    //      jour planifie du Kasten tombe dans un mois CLOS, et il le refuse EN
+    //      DISANT POURQUOI (`monatUrteil`). C'est la porte du mois clos, pas une
+    //      porte sur le NUMERO. Elle appartient a BUGS-947 L01 et elle est
+    //      declaree dans RAPPORT-L01.md : si Wilfrid la refuse, c'est une ligne
+    //      ici et une ligne dans App.jsx.
+    //
+    // CE QUE LA NOUVELLE FORME GARDE, et c'est pourquoi ce cas vit encore :
+    // aucune question, aucun toast d'erreur greffe sur le champ, la frappe jamais
+    // interrompue, et le storno toujours seule porte qui refuse un NUMERO pour ce
+    // qu'il est.
+    expect(bandeQuelle, "le champ doit juger une valeur COMPLETE, pas une frappe")
+      .toMatch(/<GeduldigesFeld[^>]*k2-rechnr\b/);
+    expect(bandeQuelle, "et il écrit ce que l'homme a validé")
+      .toContain("onCommit={(v)=>mut(w=>{w.blocks[bi].rechnr=v;})}");
+    expect(bandeQuelle, "plus aucune écriture à chaque touche")
+      .not.toContain("rechnr=e.target.value");
+    expect(bandeQuelle, "le seul refus est celui du mois clos, et il dit pourquoi")
+      .toContain("monatUrteil(dd0)");
     // La seule porte qui refuse un numéro reste celle du storno.
     const setKasten = APP.slice(APP.indexOf("const setKasten=(r,nr)=>{"));
     expect(setKasten.slice(0, 400), "seul le storno refuse une Rechnungs-Nr.")
