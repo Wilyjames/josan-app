@@ -12,9 +12,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:169",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "",
@@ -81,9 +81,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:169",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -143,7 +143,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -151,7 +151,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:173",
+     "zeile": "src/lib/erfahrung/repository.js:189",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -166,27 +166,27 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:173",
+     "zeile": "src/lib/erfahrung/repository.js:199",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une leçon déjà close, la porte refuse schon_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/lib/erfahrung/repository.js:174"
+     "quelle": "src/lib/erfahrung/repository.js:193"
     },
     {
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:181",
+     "zeile": "src/lib/erfahrung/repository.js:200",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lehre_geschlossen",
-     "quelle": "src/lib/erfahrung/repository.js:181"
+     "quelle": "src/lib/erfahrung/repository.js:200"
     },
     {
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:184",
+     "zeile": "src/lib/erfahrung/repository.js:203",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -232,9 +232,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:169",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -270,7 +270,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -320,9 +320,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:169",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : second onglet, même clôture",
@@ -341,7 +341,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/erfahrung/repository.js:180"
+      "clefQuelle": "src/lib/erfahrung/repository.js:199"
      },
      {
       "was": "état final",
@@ -371,16 +371,16 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:180",
+     "zeile": "src/lib/erfahrung/repository.js:199",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lehre ist schon geschlossen.",
      "quelle": "src/lib/erfahrung/lehren.js:101",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:180"
+      "clefQuelle": "src/lib/erfahrung/repository.js:199"
      },
      "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
     }
@@ -491,7 +491,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -499,7 +499,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:143",
+     "zeile": "src/lib/erfahrung/repository.js:149",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -509,21 +509,21 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:155",
+     "zeile": "src/lib/erfahrung/repository.js:48",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'identifiant d'une leçon est déterministe (écran, portée, texte) : rejouer « Lehre festhalten » rend la même leçon (neu false, unveraendert true), sans seconde ligne au magasin ni au Verlauf",
-     "quelle": "src/lib/erfahrung/repository.js:143"
+     "quelle": "src/lib/erfahrung/repository.js:156"
     },
     {
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:155",
+     "zeile": "src/lib/erfahrung/repository.js:168",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lehre_festgehalten",
-     "quelle": "src/lib/erfahrung/repository.js:155"
+     "quelle": "src/lib/erfahrung/repository.js:168"
     },
     {
      "porte": "lehrenRepository.lehreSchreiben",
@@ -627,7 +627,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -705,7 +705,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/erfahrung/repository.js:154"
+      "clefQuelle": "src/lib/erfahrung/repository.js:167"
      },
      {
       "was": "état final",
@@ -735,14 +735,14 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:154",
+     "zeile": "src/lib/erfahrung/repository.js:167",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:154"
+      "clefQuelle": "src/lib/erfahrung/repository.js:167"
      },
      "endzustand": "state:lehren porte les deux leçons, celle du premier onglet et celle du second : la porte relit la liste fraîche à la reprise et y ajoute sa leçon, rien n'est perdu"
     }
@@ -781,9 +781,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
-   "torOrt": "src/modules/todo/repository.js:97",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
@@ -803,6 +803,10 @@
     "werte": [
      {
       "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
       "wert": 1
      }
     ]
@@ -824,17 +828,17 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "MISSING REASON",
-    "IDEMPOTENCE"
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
      "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:97",
+     "zeile": "src/modules/todo/repository.js:131",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -842,7 +846,7 @@
      "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:115",
+     "zeile": "src/modules/todo/repository.js:164",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -850,19 +854,28 @@
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:165",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "attenduFehlt": "idempotenz"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:118",
+     "zeile": "src/modules/todo/repository.js:167",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_erinnert",
-     "quelle": "src/modules/todo/repository.js:118"
+     "quelle": "src/modules/todo/repository.js:167"
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:112",
+     "zeile": "src/modules/todo/repository.js:161",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -877,24 +890,15 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : la relance ne défait rien et n'a aucun champ grund ; l'appel sans motif passe"
-    },
-    {
-     "porte": "todoRepository.aufgabeErinnerungenSenden",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "ohne",
-     "grund": "I0",
-     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
-     "ergebnis": "ok",
-     "erwartung": "I0 : répéter la relance le même jour : le registre garde une seule entrée par tâche (le jour est remplacé, rien ne s'accumule), la cloche à id stable est rendue à l'identique et aucune seconde ligne aufgabe_erinnert n'est écrite"
     }
    ],
    "deckt": [
     "kontrolle:todoRepository.aufgabeErinnerungenSenden|GOOD ACTOR",
     "kontrolle:todoRepository.aufgabeErinnerungenSenden|DOUBLE CLICK",
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden|IDEMPOTENCE",
     "kontrolle:todoRepository.aufgabeErinnerungenSenden|AUDIT",
     "kontrolle:todoRepository.aufgabeErinnerungenSenden|NOTIFICATION",
     "kontrolle:todoRepository.aufgabeErinnerungenSenden|MISSING REASON",
-    "kontrolle:todoRepository.aufgabeErinnerungenSenden|IDEMPOTENCE",
     "tor:todoRepository.aufgabeErinnerungenSenden"
    ],
    "banc": {
@@ -918,9 +922,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
-   "torOrt": "src/modules/todo/repository.js:97",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "drole": "mitarbeiter",
     "akteur": "Marco Lenz",
@@ -949,7 +953,7 @@
      "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:99",
+     "zeile": "src/modules/todo/repository.js:133",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -995,9 +999,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
-   "torOrt": "src/modules/todo/repository.js:97",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
@@ -1016,7 +1020,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:aufgabenerinnerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/todo/repository.js:117"
+      "clefQuelle": "src/modules/todo/repository.js:166"
      },
      {
       "was": "état final",
@@ -1033,16 +1037,16 @@
      "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:117",
+     "zeile": "src/modules/todo/repository.js:166",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:aufgabenerinnerung",
      "quelle": "src/supabase.js:314",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:aufgabenerinnerung",
-      "clefQuelle": "src/modules/todo/repository.js:117"
+      "clefQuelle": "src/modules/todo/repository.js:166"
      },
      "endzustand": "le registre porte l'écriture de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
     }
@@ -1106,7 +1110,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
    "text": "Le Master retire le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau pendant que son écran est ouvert",
    "rezept": {
@@ -1126,9 +1130,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:169",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -1164,7 +1168,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1182,7 +1186,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchliessen : refus",
    "rezept": {
@@ -1260,7 +1264,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1278,7 +1282,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchreiben : refus",
    "rezept": {
@@ -1309,9 +1313,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:193",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -1347,7 +1351,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1365,7 +1369,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreWiederoeffnen : refus",
    "rezept": {
@@ -1427,7 +1431,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
    "text": "Le Master rend le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau",
    "rezept": {
@@ -1502,9 +1506,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1782)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1930)",
    "tor": "koordinationRepository.berichtAnlageEntfernen",
-   "torOrt": "src/modules/koordination/repository.js:1782",
+   "torOrt": "src/modules/koordination/repository.js:1930",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-02",
     "anlageId": "file-vt2609-lage-b05",
@@ -1540,7 +1544,7 @@
      "porte": "koordinationRepository.berichtAnlageEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1565,7 +1569,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -1589,9 +1593,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1771)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1919)",
    "tor": "koordinationRepository.berichtArchivieren",
-   "torOrt": "src/modules/koordination/repository.js:1771",
+   "torOrt": "src/modules/koordination/repository.js:1919",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "rolle": "einsatzleiter",
@@ -1625,7 +1629,7 @@
      "porte": "koordinationRepository.berichtArchivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1674,9 +1678,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1776)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1924)",
    "tor": "koordinationRepository.berichtGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1776",
+   "torOrt": "src/modules/koordination/repository.js:1924",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marek Wolf",
@@ -1711,7 +1715,7 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1361",
+     "zeile": "src/modules/koordination/repository.js:1486",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1736,7 +1740,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -1760,9 +1764,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1798)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1946)",
    "tor": "koordinationRepository.berichtLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1798",
+   "torOrt": "src/modules/koordination/repository.js:1946",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
     "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
@@ -1796,7 +1800,7 @@
      "porte": "koordinationRepository.berichtLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1844,9 +1848,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1769)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1917)",
    "tor": "koordinationRepository.berichtSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1769",
+   "torOrt": "src/modules/koordination/repository.js:1917",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 26.11. Einsatzleitung",
@@ -1888,7 +1892,7 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -1913,7 +1917,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -1937,9 +1941,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1775)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1923)",
    "tor": "koordinationRepository.berichtStatusSetzen",
-   "torOrt": "src/modules/koordination/repository.js:1775",
+   "torOrt": "src/modules/koordination/repository.js:1923",
    "eingabe": {
     "id": "vt2609-bericht-lohn-01",
     "status": "in_bearbeitung",
@@ -1975,7 +1979,7 @@
      "porte": "koordinationRepository.berichtStatusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2024,9 +2028,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1772)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1920)",
    "tor": "koordinationRepository.berichtWiederherstellen",
-   "torOrt": "src/modules/koordination/repository.js:1772",
+   "torOrt": "src/modules/koordination/repository.js:1920",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "grund": "Bericht ist noch in Bearbeitung",
@@ -2061,7 +2065,7 @@
      "porte": "koordinationRepository.berichtWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2110,9 +2114,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1796)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1944)",
    "tor": "koordinationRepository.entscheidungAblehnen",
-   "torOrt": "src/modules/koordination/repository.js:1796",
+   "torOrt": "src/modules/koordination/repository.js:1944",
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
@@ -2145,7 +2149,7 @@
      "porte": "koordinationRepository.entscheidungAblehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2184,9 +2188,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1797)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1945)",
    "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
-   "torOrt": "src/modules/koordination/repository.js:1797",
+   "torOrt": "src/modules/koordination/repository.js:1945",
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
@@ -2221,7 +2225,7 @@
      "porte": "koordinationRepository.entscheidungAufschubZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2266,9 +2270,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1787)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1935)",
    "tor": "koordinationRepository.entscheidungSchliessen",
-   "torOrt": "src/modules/koordination/repository.js:1787",
+   "torOrt": "src/modules/koordination/repository.js:1935",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "regel": "beleg_fehlt",
@@ -2309,7 +2313,7 @@
      "porte": "koordinationRepository.entscheidungSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2354,9 +2358,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1794)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1942)",
    "tor": "koordinationRepository.entscheidungVertagen",
-   "torOrt": "src/modules/koordination/repository.js:1794",
+   "torOrt": "src/modules/koordination/repository.js:1942",
    "eingabe": {
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-01",
@@ -2398,7 +2402,7 @@
      "porte": "koordinationRepository.entscheidungVertagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2443,9 +2447,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1788)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1936)",
    "tor": "koordinationRepository.entscheidungZuruecknehmen",
-   "torOrt": "src/modules/koordination/repository.js:1788",
+   "torOrt": "src/modules/koordination/repository.js:1936",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
@@ -2480,7 +2484,7 @@
      "porte": "koordinationRepository.entscheidungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2525,9 +2529,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1763)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1911)",
    "tor": "koordinationRepository.todoLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1763",
+   "torOrt": "src/modules/koordination/repository.js:1911",
    "eingabe": {
     "id": "vt2609-aufg-lohn-01",
     "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
@@ -2561,7 +2565,7 @@
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2609,9 +2613,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1762)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1909)",
    "tor": "koordinationRepository.todoNachricht",
-   "torOrt": "src/modules/koordination/repository.js:1762",
+   "torOrt": "src/modules/koordination/repository.js:1909",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "von": "teamleiter",
@@ -2646,7 +2650,7 @@
      "porte": "koordinationRepository.todoNachricht",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2694,9 +2698,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1757)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1904)",
    "tor": "koordinationRepository.todoOrganisation",
-   "torOrt": "src/modules/koordination/repository.js:1757",
+   "torOrt": "src/modules/koordination/repository.js:1904",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
@@ -2730,7 +2734,7 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2778,9 +2782,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1758)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1905)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-   "torOrt": "src/modules/koordination/repository.js:1758",
+   "torOrt": "src/modules/koordination/repository.js:1905",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "basis": {
@@ -2813,7 +2817,7 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2861,9 +2865,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1760)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1907)",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
-   "torOrt": "src/modules/koordination/repository.js:1760",
+   "torOrt": "src/modules/koordination/repository.js:1907",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "wer": "chefin",
@@ -2898,7 +2902,7 @@
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -2947,9 +2951,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1761)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1908)",
    "tor": "koordinationRepository.todoPruefungAufheben",
-   "torOrt": "src/modules/koordination/repository.js:1761",
+   "torOrt": "src/modules/koordination/repository.js:1908",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
     "titel": "Bestätigung von M04 ausstehend",
@@ -2985,7 +2989,7 @@
      "porte": "koordinationRepository.todoPruefungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3010,7 +3014,7 @@
     "anker": [
      "koordination.koordination.todo-pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:821 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:870 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
@@ -3034,9 +3038,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1755)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1902)",
    "tor": "koordinationRepository.todoSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1755",
+   "torOrt": "src/modules/koordination/repository.js:1902",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
     "besitzerRolle": "einsatzleiter",
@@ -3079,7 +3083,7 @@
      "porte": "koordinationRepository.todoSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3128,9 +3132,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1756)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1903)",
    "tor": "koordinationRepository.todoStatus",
-   "torOrt": "src/modules/koordination/repository.js:1756",
+   "torOrt": "src/modules/koordination/repository.js:1903",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "status": "erledigt",
@@ -3165,7 +3169,7 @@
      "porte": "koordinationRepository.todoStatus",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3216,9 +3220,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1766)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1914)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1766",
+   "torOrt": "src/modules/koordination/repository.js:1914",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
@@ -3253,7 +3257,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3278,7 +3282,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
@@ -3301,9 +3305,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1767)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1915)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1767",
+   "torOrt": "src/modules/koordination/repository.js:1915",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
@@ -3339,7 +3343,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1809",
+     "zeile": "src/modules/koordination/repository.js:1957",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3389,9 +3393,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
-   "torOrt": "src/modules/todo/repository.js:97",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
@@ -3420,7 +3424,7 @@
      "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:99",
+     "zeile": "src/modules/todo/repository.js:133",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3462,9 +3466,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "torOrt": "src/modules/todo/repository.js:131",
+   "torOrt": "src/modules/todo/repository.js:180",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -3494,7 +3498,7 @@
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:133",
+     "zeile": "src/modules/todo/repository.js:182",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
@@ -3612,9 +3616,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
    "tor": "lehrenRepository.lehreSchliessen",
-   "torOrt": "src/lib/erfahrung/repository.js:169",
+   "torOrt": "src/lib/erfahrung/repository.js:182",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai M2 : Clôture le 04.12",
@@ -3759,9 +3763,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
-   "torOrt": "src/modules/todo/repository.js:97",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
@@ -3814,9 +3818,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:193",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai M2 : Réouverture le 04.12",
@@ -3880,9 +3884,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "torOrt": "src/modules/todo/repository.js:131",
+   "torOrt": "src/modules/todo/repository.js:180",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -3941,9 +3945,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:193",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "",
@@ -4010,9 +4014,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:193",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -4073,7 +4077,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4081,7 +4085,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:197",
+     "zeile": "src/lib/erfahrung/repository.js:219",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4096,27 +4100,27 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:197",
+     "zeile": "src/lib/erfahrung/repository.js:229",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une leçon déjà rouverte, la porte refuse nicht_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/lib/erfahrung/repository.js:198"
+     "quelle": "src/lib/erfahrung/repository.js:223"
     },
     {
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:205",
+     "zeile": "src/lib/erfahrung/repository.js:230",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lehre_wiedergeoeffnet",
-     "quelle": "src/lib/erfahrung/repository.js:205"
+     "quelle": "src/lib/erfahrung/repository.js:230"
     },
     {
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:208",
+     "zeile": "src/lib/erfahrung/repository.js:233",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -4173,9 +4177,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:193",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -4211,7 +4215,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:221",
+     "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -4261,9 +4265,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:193",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : second onglet, même réouverture",
@@ -4282,7 +4286,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/erfahrung/repository.js:204"
+      "clefQuelle": "src/lib/erfahrung/repository.js:229"
      },
      {
       "was": "état final",
@@ -4312,16 +4316,16 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:204",
+     "zeile": "src/lib/erfahrung/repository.js:229",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
      "quelle": "src/lib/erfahrung/lehren.js:102",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:204"
+      "clefQuelle": "src/lib/erfahrung/repository.js:229"
      },
      "endzustand": "la leçon porte un seul événement wiedergeoeffnet, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà active et refuse"
     }
@@ -4360,9 +4364,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "torOrt": "src/modules/todo/repository.js:131",
+   "torOrt": "src/modules/todo/repository.js:180",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "",
@@ -4381,7 +4385,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?",
-    "quelle": "src/modules/todo/repository.js:137"
+    "quelle": "src/modules/todo/repository.js:186"
    },
    "lesen": [],
    "kontrollen": [
@@ -4392,11 +4396,11 @@
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:137",
+     "zeile": "src/modules/todo/repository.js:186",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?",
-     "quelle": "src/modules/todo/repository.js:137"
+     "quelle": "src/modules/todo/repository.js:186"
     }
    ],
    "deckt": [
@@ -4424,9 +4428,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "torOrt": "src/modules/todo/repository.js:131",
+   "torOrt": "src/modules/todo/repository.js:180",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -4482,7 +4486,7 @@
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:131",
+     "zeile": "src/modules/todo/repository.js:180",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4490,14 +4494,14 @@
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:145",
+     "zeile": "src/modules/todo/repository.js:194",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diese Aufgabe steht keine Erinnerung offen",
-      "quelle": "src/modules/todo/repository.js:145"
+      "quelle": "src/modules/todo/repository.js:194"
      },
      "gelesen": "un seul retrait : une seule ligne aufgabe_erinnerung_zurueckgenommen et une seule suppression du registre ; le second appel ne retrouve plus l'aufgabeId au registre et lève"
     },
@@ -4505,21 +4509,21 @@
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:145",
+     "zeile": "src/modules/todo/repository.js:194",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même tâche, le registre ne porte plus l'aufgabeId : la porte lève au lieu d'annoncer un succès, rien n'est écrit ni retiré de plus",
-     "quelle": "src/modules/todo/repository.js:145"
+     "quelle": "src/modules/todo/repository.js:194"
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:150",
+     "zeile": "src/modules/todo/repository.js:207",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_erinnerung_zurueckgenommen",
-     "quelle": "src/modules/todo/repository.js:150"
+     "quelle": "src/modules/todo/repository.js:207"
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
@@ -4579,9 +4583,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "torOrt": "src/modules/todo/repository.js:131",
+   "torOrt": "src/modules/todo/repository.js:180",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -4611,7 +4615,7 @@
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:133",
+     "zeile": "src/modules/todo/repository.js:182",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -4657,9 +4661,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "torOrt": "src/modules/todo/repository.js:131",
+   "torOrt": "src/modules/todo/repository.js:180",
    "eingabe": {
     "aufgabeId": "{id d'une seconde Aufgabe échue}",
     "grund": "Second onglet : autre tâche, même raison",
@@ -4672,14 +4676,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Kollision: state:aufgabenerinnerung",
+    "motif": "Kollision: {key}",
     "quelle": "src/supabase.js:314",
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:aufgabenerinnerung",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/todo/repository.js:147"
+      "lacune": "la porte écrit 2 magasins (state:aufgabenerinnerung, state:aufgabenerinnerung-zurueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -4696,16 +4700,16 @@
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/todo/repository.js:147",
+     "zeile": "src/modules/todo/repository.js:199",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
-     "motif": "Kollision: state:aufgabenerinnerung",
+     "motif": "Kollision: {key}",
      "quelle": "src/supabase.js:314",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
-      "motif": "Kollision: state:aufgabenerinnerung",
-      "clefQuelle": "src/modules/todo/repository.js:147"
+      "reprise": "src/lib/storage.js:1538",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:aufgabenerinnerung, state:aufgabenerinnerung-zurueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "le registre porte le seul retrait de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
     }
@@ -4730,7 +4734,7 @@
    ]
   },
   {
-   "id": "2026-12-08|teamleiter|ohne-r2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "id": "2026-12-08|teamleiter|ohne-r3|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:54",
    "akteur": {
@@ -4738,9 +4742,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "torOrt": "src/modules/todo/repository.js:97",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "LAUF 4, essai Rückweg : Frist verlängert, Erinnerung falsch geworden",
@@ -4760,8 +4764,8 @@
      "porte": "todoRepository.aufgabeErinnerungenSenden",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "grund": "R3",
+     "bedeutung": "Das Tor folgt einem Ereignis (Abgleich, Erinnerung, Migration, Prüfung) oder stellt einen Fakt fest, der das Haus verlassen hat (@feststellung: geöffnet, heruntergeladen, geteilt, exportiert, versendet): es schafft nichts, was zurückzunehmen wäre",
      "ergebnis": "ok",
      "erwartung": "la source donne le chemin de retour du rappel à la porte sœur aufgabeErinnerungenZuruecknehmen (clause 232) : poser le rappel, le retirer avec son motif (registre et cloche retirés) ; l'écran relit la tâche sans relance",
      "ueber": "todoRepository.aufgabeErinnerungenZuruecknehmen"
@@ -4777,7 +4781,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "RÜCKWEG (R2) de todoRepository.aufgabeErinnerungenSenden : la source donne le chemin de retour du rappel à la porte sœur aufgabeErinnerungenZuruecknehmen (clause 232) : poser le rappel, le retirer avec son motif (registre et cloche retirés) ; l'écran relit la tâche sans relance",
+   "text": "RÜCKWEG (R3) de todoRepository.aufgabeErinnerungenSenden : la source donne le chemin de retour du rappel à la porte sœur aufgabeErinnerungenZuruecknehmen (clause 232) : poser le rappel, le retirer avec son motif (registre et cloche retirés) ; l'écran relit la tâche sans relance",
    "rezept": {
     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
@@ -4807,9 +4811,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
-   "torOrt": "src/lib/erfahrung/repository.js:193",
+   "torOrt": "src/lib/erfahrung/repository.js:212",
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",

@@ -50,7 +50,7 @@ const WURZEL = {
 
 function messen(wurzelAusdruck) {
   // Dans la page. Rend un objet de nombres et quelques exemples nommes.
-  const root = eval(wurzelAusdruck); // eslint-disable-line no-eval
+  const root = eval(wurzelAusdruck);  
   if (!root) return { fehlt: true };
   // Une aide derriere un depliant FERME n est pas permanente : on la note
   // avant d ouvrir tout ce qui se replie (etalon §4, douzieme faute).
@@ -215,7 +215,7 @@ function messen(wurzelAusdruck) {
 
 function fegen(wurzelAusdruck, von, bis) {
   // Le balayage du conteneur au pixel : debordements et mots coupes seulement.
-  const root = eval(wurzelAusdruck); // eslint-disable-line no-eval
+  const root = eval(wurzelAusdruck);  
   if (!root) return { fehlt: true };
   root.querySelectorAll("details").forEach((d) => { d.open = true; });
   const alt = root.style.cssText;

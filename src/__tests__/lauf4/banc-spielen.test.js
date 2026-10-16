@@ -2256,6 +2256,8 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
     expect(beschreibungVon(phrase)).toBeTruthy();
     expect(/\bM(\d\d)\b/i.test(phrase)).toBe(true);
     // Et le témoin de la cause : l'octet 0x08 n'y mord pas, lui.
+    // Le contrôle no-control-regex a raison en général ; ici l'octet EST le sujet mesuré.
+    // eslint-disable-next-line no-control-regex
     expect(new RegExp("\u0008M(\\d\\d)\u0008", "i").test(phrase)).toBe(false);
   });
 
@@ -2845,10 +2847,9 @@ describe("les portes d'avis · l'enveloppe n'est pas la cloche", () => {
   });
 
   it("aucun geste de sende/sendeAlle ne dépose plus un objet sans destinataire", async () => {
-    const { verwaltungRepository: _ } = await import("../../modules/verwaltung/repository.js");
+    await import("../../modules/verwaltung/repository.js"); // chargé pour ses portes, le banc résout par torAufloesen
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
-    const { liesDrehbuch: _l } = await import("../../../scripts/v10/lauf4/geste-schema.mjs");
     const { readdirSync } = await import("node:fs");
     const gs = [];
     for (const f of readdirSync(DREHBUCH_DIR).filter((x) => x.endsWith(".json"))) {

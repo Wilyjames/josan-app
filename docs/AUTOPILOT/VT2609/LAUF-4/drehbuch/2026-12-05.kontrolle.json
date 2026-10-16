@@ -12,9 +12,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:957",
+   "torOrt": "src/modules/chat/repository.js:1189",
    "eingabe": {
     "drole": "lohn",
     "michId": "d:vt2609.lohn@josan.de",
@@ -74,7 +74,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -82,7 +82,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:982",
+     "zeile": "src/modules/chat/repository.js:1224",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -92,7 +92,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1006",
+     "zeile": "src/modules/chat/repository.js:1246",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, le fil est déjà à l'index : chatIndexEintragen rend { ok, schon } sans écrire, aucune seconde ligne de Verlauf, la liste rendue est identique",
@@ -102,11 +102,11 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1016",
+     "zeile": "src/modules/chat/repository.js:1256",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "chatindex_repariert",
-     "quelle": "src/modules/chat/repository.js:903"
+     "quelle": "src/modules/chat/repository.js:1135"
     },
     {
      "porte": "chatRepository.abteilungPosteingang",
@@ -167,9 +167,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:957",
+   "torOrt": "src/modules/chat/repository.js:1189",
    "eingabe": {
     "drole": "statistiker",
     "michId": "d:vt2609.lohn@josan.de",
@@ -203,7 +203,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
@@ -247,9 +247,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:957",
+   "torOrt": "src/modules/chat/repository.js:1189",
    "eingabe": {
     "drole": "chefin",
     "michId": "d:vt2609.gf@josan.de",
@@ -294,12 +294,12 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:130",
+     "zeile": "src/modules/chat/repository.js:243",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/chat/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -334,9 +334,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:1161",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -392,9 +392,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:1161",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -450,7 +450,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -458,7 +458,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:932",
+     "zeile": "src/modules/chat/repository.js:1164",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -468,7 +468,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:935",
+     "zeile": "src/modules/chat/repository.js:1167",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faden_archiviert",
@@ -525,9 +525,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:1161",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -563,7 +563,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -609,9 +609,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:1161",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Bettina Rau",
@@ -658,12 +658,12 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:934",
+     "zeile": "src/modules/chat/repository.js:1166",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -698,9 +698,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -776,7 +776,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -784,14 +784,14 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:862",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:953",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
-      "quelle": "src/lib/audit/nichtkonformitaeten.js:106"
+      "quelle": "src/lib/audit/nichtkonformitaeten.js:107"
      },
      "gelesen": "une seule déclaration de correction par mesure (gemeldetAm posé une fois), une seule cloche nk-korrektur, une seule ligne nichtkonformitaet_korrektur_gemeldet"
     },
@@ -799,27 +799,27 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:635",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:698",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer korrekturMelden sur une mesure déjà gemeldet est refusé (schon_gemeldet) avant toute écriture : aucune seconde marque, aucune seconde ligne",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:638"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:701"
     },
     {
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:883",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:970",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_korrektur_gemeldet",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:646"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:709"
     },
     {
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:884",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:971",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -859,7 +859,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -871,9 +871,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -912,7 +912,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -937,7 +937,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
@@ -959,9 +959,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -976,7 +976,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:106",
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:107",
     "werte": [
      {
       "was": "collision du magasin",
@@ -1012,14 +1012,14 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:106",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:107",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -1042,7 +1042,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
@@ -1107,9 +1107,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:957",
+   "torOrt": "src/modules/chat/repository.js:1189",
    "eingabe": {
     "drole": "lohn",
     "michId": "d:vt2609.lohn@josan.de",
@@ -1143,7 +1143,7 @@
      "porte": "chatRepository.abteilungPosteingang",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1185,9 +1185,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:884)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1107)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:884",
+   "torOrt": "src/modules/chat/repository.js:1107",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -1221,7 +1221,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1269,9 +1269,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:1161",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -1307,7 +1307,7 @@
      "porte": "chatRepository.archivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1349,9 +1349,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1339)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1081",
+   "torOrt": "src/modules/chat/repository.js:1339",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8,
@@ -1362,7 +1362,7 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1106"
+     "quelle": "src/modules/chat/repository.js:1364"
     }
    },
    "erwartet": {
@@ -1386,7 +1386,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1434,9 +1434,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:903)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1135)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:903",
+   "torOrt": "src/modules/chat/repository.js:1135",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -1470,7 +1470,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1518,9 +1518,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:895)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1127)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:895",
+   "torOrt": "src/modules/chat/repository.js:1127",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -1556,7 +1556,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1604,9 +1604,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:899)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1131)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:899",
+   "torOrt": "src/modules/chat/repository.js:1131",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -1642,7 +1642,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1690,9 +1690,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1175)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:943",
+   "torOrt": "src/modules/chat/repository.js:1175",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -1727,7 +1727,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1769,9 +1769,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:705)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:928)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:705",
+   "torOrt": "src/modules/chat/repository.js:928",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -1814,7 +1814,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
@@ -1923,9 +1923,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:1189)",
    "tor": "chatRepository.abteilungPosteingang",
-   "torOrt": "src/modules/chat/repository.js:957",
+   "torOrt": "src/modules/chat/repository.js:1189",
    "eingabe": {
     "drole": "lohn",
     "michId": "d:vt2609.lohn@josan.de",
@@ -1991,9 +1991,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
    "tor": "chatRepository.archivieren",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:1161",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2061,9 +2061,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -2122,7 +2122,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
@@ -2137,9 +2137,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1175)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:943",
+   "torOrt": "src/modules/chat/repository.js:1175",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2203,9 +2203,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2264,7 +2264,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2276,9 +2276,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1175)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:943",
+   "torOrt": "src/modules/chat/repository.js:1175",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2335,7 +2335,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2343,7 +2343,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:946",
+     "zeile": "src/modules/chat/repository.js:1178",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2353,7 +2353,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:950",
+     "zeile": "src/modules/chat/repository.js:1182",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faden_wieder_geoeffnet",
@@ -2435,9 +2435,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1175)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:943",
+   "torOrt": "src/modules/chat/repository.js:1175",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2472,7 +2472,7 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1146",
+     "zeile": "src/modules/chat/repository.js:1404",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -2518,9 +2518,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:1175)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:943",
+   "torOrt": "src/modules/chat/repository.js:1175",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Jonas Weber",
@@ -2566,12 +2566,12 @@
      "porte": "chatRepository.reaktivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:949",
+     "zeile": "src/modules/chat/repository.js:1181",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -2606,9 +2606,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2629,7 +2629,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Grund: warum wird die Maßnahme zurückgezogen?",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:98"
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:99"
    },
    "lesen": [
     {
@@ -2647,11 +2647,11 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:607",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:663",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund: warum wird die Maßnahme zurückgezogen?",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:98"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:99"
     }
    ],
    "deckt": [
@@ -2670,7 +2670,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2682,9 +2682,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2723,7 +2723,7 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -2748,7 +2748,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
@@ -2770,9 +2770,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2788,7 +2788,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Maßnahme ist bereits zurückgezogen.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:98",
     "werte": [
      {
       "was": "collision du magasin",
@@ -2824,14 +2824,14 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Maßnahme ist bereits zurückgezogen.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:98",
      "kollision": {
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515",
+      "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -2854,7 +2854,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
@@ -2869,9 +2869,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
    "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:1161",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2941,9 +2941,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -2964,7 +2964,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:106"
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:107"
    },
    "lesen": [
     {
@@ -2986,7 +2986,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:106",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:107",
      "erwartung": "R2 : poser la déclaration ; la reposer par la même porte est en fait refusé une fois gemeldetAm posé (schon_gemeldet), le seul « retour » réel passe par massnahmeZurueckziehen, qui retire la MESURE entière"
     }
    ],
@@ -3006,7 +3006,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"

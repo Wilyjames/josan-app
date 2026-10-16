@@ -38,7 +38,7 @@ import { tagSpielen, schnappschussLesen, ordnen } from "../../../scripts/v10/lau
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const LAUF4 = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4");
-const SORTIE = process.env.M4_AVIS_SORTIE || null;
+const SORTIE = globalThis.process?.env?.M4_AVIS_SORTIE || null;
 
 /*  15.10.2026, TRAIN 98 — QUATRE DES SIX ONT SONNÉ, ET L'AUTEUR AVAIT ÉCRIT
  *  QUOI FAIRE CE JOUR-LÀ : « le jour où l'une de ces portes se met à sonner,

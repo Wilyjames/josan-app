@@ -1334,7 +1334,7 @@ function zaehleStand(tore, seite, kontrolle) {
  * côté.
  *
  * LES DEUX LIGNES QUI LE PROUVENT, lues et non rapportées :
- *   · `src/lib/storage.js:682` — la garde de collision exige `!DEMO` :
+ *   · `src/lib/storage.js:689` — la garde de collision exige `!DEMO` :
  *     `if(!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key))`
  *   · `scripts/v10/lauf4/banc/sandkasten.mjs:69` — le bac à sable du banc
  *     pose `setDemo(true)` dans `zustandSetzen`.
@@ -1357,14 +1357,14 @@ export const HORS_BANC = Object.freeze([Object.freeze({
   kontrolle: "STALE VERSION/CAS",
   grund: "le bac à sable du banc pose setDemo(true), et la garde de collision exige !DEMO : la version périmée ne rencontre aucune garde à éprouver",
   quellen: Object.freeze([
-    "src/lib/storage.js:682",
+    "src/lib/storage.js:689",
     "scripts/v10/lauf4/banc/sandkasten.mjs:69",
   ]),
   // ============================================================
   //  16.10.2026 · BUGS-947 · L15 — UNE CITATION PAR NUMERO DE LIGNE POURRIT A
   //  CHAQUE FUSION. `quellen` ci-dessus nomme deux lignes par leur NUMERO.
   //  Mesure sur l'arbre d'integration des seize lots : un autre lot a insere
-  //  sept lignes au-dessus, `src/lib/storage.js:682` est devenue vide, la
+  //  sept lignes au-dessus, `src/lib/storage.js:689` est devenue vide, la
   //  garde de collision vit a :689, et le banc a rougi — alors que RIEN de ce
   //  que cette declaration affirme n'avait change.
   //
