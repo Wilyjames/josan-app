@@ -17,6 +17,14 @@ Aucun autre fichier touche. `src/legacy/App.jsx` ouvert en LECTURE seule.
 
 ---
 
+> **Etat du 16.10.** Le lot a ete clos par la coordination a 21 sur 21. Ce qui
+> a ete ajoute depuis n'est **pas** le travail d'un autre lot : ce sont les
+> douze textes allemands que L01 m'a routes (je suis le seul lot a toucher
+> `src/i18n.js`), les deux motifs de recherche que L06 et L08 ont fait
+> circuler, joues sur mon propre perimetre — l'un des deux a trouve un trou
+> dans ma correction `#37` —, et la mesure de L10 passee sur mes 21
+> corrections. Tout est en section **A ROUTER §7/§8** et **RELECTURE D/E/F**.
+
 ## Comptes
 
 | | |
@@ -39,8 +47,8 @@ changements. Chaque ligne porte son renvoi.
 
 | | |
 |---|---|
-| Bancs neufs | 13 fichiers, `src/__tests__/bugs947/l02/` |
-| Mesures vertes sur ma branche | **208 / 208** |
+| Bancs neufs | **14 fichiers**, `src/__tests__/bugs947/l02/` |
+| Mesures vertes sur ma branche | **236 / 236** |
 | Les 11 premiers, joues sur la base | **11 fichiers rouges**, 57 echecs sur 120 jouees (41 n'ont pas pu charger : les modules de regle n'existent pas encore) |
 | Le 12e (les trois de L16), joue sur la base | **9 echecs sur 28** — #46 : 4, #37 : 3, X9 : 2 |
 | `npx eslint` sur tout mon perimetre | **0** (et deja **0** sur la base : aucun des 23 problemes anciens n'est chez moi) |
@@ -48,6 +56,9 @@ changements. Chaque ligne porte son renvoi.
 | Bancs de L16 (`l16-vivants.test.js`) joues contre ma branche | **15 / 15 verts** — voir §6 : aucun ne rougit, et c'est un fait sur `A#46` |
 | Le 13e (S032-1), joue sur la base | **3 echecs sur 13** |
 | Bancs existants du lecteur (`wortlaut-475`, `-507`, `-510`, `-513`) | **92 / 92 verts** apres S032-1 |
+| Le 14e (les 12 textes de L01), joue sur ma tete d'avant | **16 echecs sur 22** |
+| Mesure de L10 — chaque region remise a l'etat de la base | **39 regions : 37 ROUGE, 1 tenue avec sa soeur, 1 tenue par le lint** — zero intention sans preuve (voir RELECTURE · F) |
+| `src/__tests__/i18n.coverage.test.js` sur ma branche | **5 rouges, les memes qu'avant** : la seule clef nommee est celle de S007-2. Les douze clefs de L01 n'en ajoutent **aucun** ici — leur `tt()` vit dans le `App.jsx` de L01, pas sur ma branche |
 
 Commande utilisee, fuseau compris (le conteneur tourne en UTC, le depot
 suppose Europe/Berlin) :
@@ -96,6 +107,19 @@ Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätige
 
 Ses cinq valeurs sont dans `src/i18n.js`, bloc `BUGS-947 · L02 · S007-2`, juste
 avant `Object.assign(I18N.fr,{"KW":"Sem."});`.
+
+**VERIFIE PAR MOI, le 16.10 — c'etait mon dernier point d'avant-fusion ouvert**
+(« a verifier a la fusion : je n'ai pas vu cette branche moi-meme »). Je l'ai
+vue. `origin/bugs947/coordination` **et** `origin/bugs947/integration` portent
+la clef, cinq fois chacune, et j'ai compare **valeur par valeur** celles de
+l'integration a celles que `ttFor` rend chez moi :
+
+```
+IDENTIQUE fr · IDENTIQUE en · IDENTIQUE tr · IDENTIQUE pl · IDENTIQUE ro
+=> les cinq valeurs de l'integration sont exactement les miennes
+```
+
+Ce point est donc **clos, avec sa mesure**, et non plus seulement annonce.
 
 ### 2. `src/components/__tests__/band-nennt-was-wartet-n404-suite.test.js` — rouge AVANT moi
 
@@ -161,6 +185,154 @@ savoir avant de lire son vert comme une preuve. Le garde, lui, est chez moi :
 
 Les deux autres defauts (#37, X9) n'ont **aucun** cas dans le banc de L16 : la
 table « test vers lot » ne cite que `A#46` pour L02. Rien a retourner non plus.
+
+### 7. `src/i18n.auto.js` — DOUZE clefs, pour les textes neufs du lot L01
+
+Le lot L01 fait naitre des libelles **neufs** dans `src/legacy/App.jsx`, qui
+n'est pas a moi. Ils arrivent chez moi parce que **seul L02 touche a
+`src/i18n.js`** (consignes §5). Les traductions sont posees, les cinq langues
+sortent justes, et il reste la meme mecanique qu'au S007-2 : les clefs doivent
+rejoindre `src/i18n.auto.js`, **hors de mon perimetre**.
+
+**ON M'EN AVAIT ROUTE HUIT. IL Y EN A DOUZE, ET C'EST MESURE.** Je n'ai pas
+cru la liste : j'ai extrait les litteraux `tt("…")` que la branche L01 **AJOUTE**
+a son `App.jsx`, puis interroge le dictionnaire `src/i18n.auto.js` clef par
+clef et langue par langue. Douze manquent aux cinq langues. Les quatre que
+personne n'avait nommees :
+
+| Clef allemande | Ou elle vit chez L01 |
+|---|---|
+| `Bis-Datum liegt vor Von-Datum.` | formulaire d'absence, a cote du bouton |
+| `Kein Stammdatensatz — Lohn nicht freigebbar` | refus de liberation du Lohn |
+| `Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht` | effet d'un Urlaub accorde |
+| `Verdienst = Netto-Stunden × … + Zuschläge. …` | bas du tableau Stunden & Verdienst |
+
+Les douze valent **`base=0` et `l01=1`** : aucune n'existe sur la base, donc
+aucune n'est une dette d'avant la campagne — elles naissent toutes de ce lot-la.
+
+**DEUX PIEGES QUE LA MESURE A ATTRAPES**, et qui auraient donne un texte faux :
+
+1. `Name geändert — Planung und Einträge wurden mitgeführt` est suivi d'un
+   `` (${nombre}) `` dans un gabarit, chez L01. Ses traductions ne portent donc
+   **pas de point final**, sinon la ponctuation tombe avant son complement
+   (« Nom modifie… reportees. (7) »). L'allemand n'en porte pas : c'etait le
+   signe a lire.
+2. `Verdienst = …` a une **jumelle deja traduite** au dictionnaire :
+   `… (Stammdaten). Brutto-Schätzung ohne Zuschläge/Abzüge.` L01 a change
+   l'allemand parce que le calcul **ajoute** desormais les majorations, ce qui
+   laisse l'ancienne clef orpheline. Mes cinq traductions reprennent celles de
+   la jumelle et **ne deplacent que les majorations** : l'ecart entre les deux
+   textes est celui de l'allemand, et rien de plus. Deux textes presque
+   identiques dont un seul est juste, c'est exactement la qu'une traduction
+   recopiee se trompe.
+
+**CE QUI N'EST PAS CASSE EN ATTENDANT, et il faut le dire :** sur **ma**
+branche, `src/legacy/App.jsx` est celui de la base et ne contient aucun de ces
+douze `tt(…)`. Le banc `i18n.coverage` **ne rougit donc pas chez moi** a cause
+d'eux — les douze rouges apparaissent sur la branche de L01, et a la fusion.
+`GATE_SCHULD_KEYS` vaut zero et **je ne l'ai pas monte**.
+
+**A POSER DANS `src/i18n.auto.js`** — valeurs lisibles par programme, comme la
+coordination l'a fait pour S007-2 (elle avait lu mes valeurs par regex puis
+`JSON.parse`, jamais recopiees a la main : c'etait tout le risque) :
+
+```json
+{
+ "fr": {
+  "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.": "Demandes, messages, heures réelles, salaire, tableau d’affichage, registre des factures et finances seront écrasés par les données de démo.",
+  "Bis-Datum liegt vor Von-Datum.": "La date « Au » est antérieure à la date « Du ».",
+  "Demo laden — bestehende Planung ersetzen?": "Charger la démo — remplacer la planification existante ?",
+  "Der Plan hat sich geändert — bitte erneut versuchen.": "La planification a changé — veuillez réessayer.",
+  "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "La démo remplace TOUTES les semaines et les données de base de ce client.",
+  "Kein Stammdatensatz — Lohn nicht freigebbar": "Aucune fiche dans les données de base — salaire non libérable",
+  "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Employé absent des données de base — congé non comptabilisé",
+  "Name geändert — Planung und Einträge wurden mitgeführt": "Nom modifié — la planification et les entrées ont été reportées",
+  "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Nom modifié. Les confirmations et le relevé d’heures ne suivent PAS : ce nom est porté par plusieurs personnes — merci de passer par la coordination.",
+  "OK, Demo laden": "OK, charger la démo",
+  "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.": "Gains = heures nettes × salaire horaire par fonction (données de base) + majorations. Estimation brute sans déductions.",
+  "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.": "Plus de 30 minutes — ce message ne peut plus être modifié. Ton texte reste en place."
+ },
+ "en": {
+  "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.": "Requests, messages, actual hours, wages, notice board, invoice register and finances will be overwritten with demo data.",
+  "Bis-Datum liegt vor Von-Datum.": "The “To” date is before the “From” date.",
+  "Demo laden — bestehende Planung ersetzen?": "Load demo — replace existing planning?",
+  "Der Plan hat sich geändert — bitte erneut versuchen.": "The plan has changed — please try again.",
+  "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "The demo replaces ALL weeks and master data of this client.",
+  "Kein Stammdatensatz — Lohn nicht freigebbar": "No master data record — wages cannot be released",
+  "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Employee not in master data — leave not booked",
+  "Name geändert — Planung und Einträge wurden mitgeführt": "Name changed — planning and entries were carried over",
+  "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Name changed. Confirmations and the time record do NOT follow: this name is borne by several people — please contact coordination.",
+  "OK, Demo laden": "OK, load demo",
+  "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.": "Earnings = net hours × hourly wages per function (master data) + surcharges. Gross estimate without deductions.",
+  "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.": "Older than 30 minutes — this message can no longer be edited. Your text stays."
+ },
+ "tr": {
+  "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.": "Talepler, mesajlar, gerçekleşen saatler, ücret, duyuru panosu, fatura kaydı ve finans demo verileriyle üzerine yazılır.",
+  "Bis-Datum liegt vor Von-Datum.": "Bitiş tarihi, başlangıç tarihinden önce.",
+  "Demo laden — bestehende Planung ersetzen?": "Demoyu yükle — mevcut planlama değiştirilsin mi?",
+  "Der Plan hat sich geändert — bitte erneut versuchen.": "Plan değişti — lütfen tekrar deneyin.",
+  "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "Demo, bu müşterinin TÜM haftalarını ve ana verilerini değiştirir.",
+  "Kein Stammdatensatz — Lohn nicht freigebbar": "Ana veri kaydı yok — ücret serbest bırakılamaz",
+  "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Çalışan ana verilerde yok — izin kaydedilmedi",
+  "Name geändert — Planung und Einträge wurden mitgeführt": "Ad değiştirildi — planlama ve kayıtlar birlikte taşındı",
+  "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Ad değiştirildi. Onaylar ve zaman kaydı birlikte TAŞINMAZ: bu adı birden fazla kişi taşıyor — lütfen koordinasyona başvurun.",
+  "OK, Demo laden": "Tamam, demoyu yükle",
+  "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.": "Kazanç = net saat × fonksiyon başına saatlik ücret (ana veriler) + ek ücretler. Kesintiler hariç brüt tahmin.",
+  "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.": "30 dakikadan eski — bu mesaj artık değiştirilemez. Metnin olduğu gibi kalır."
+ },
+ "pl": {
+  "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.": "Wnioski, wiadomości, godziny rzeczywiste, płaca, tablica ogłoszeń, rejestr faktur i finanse zostaną nadpisane danymi demo.",
+  "Bis-Datum liegt vor Von-Datum.": "Data „Do” jest wcześniejsza niż data „Od”.",
+  "Demo laden — bestehende Planung ersetzen?": "Wczytaj demo — zastąpić istniejące planowanie?",
+  "Der Plan hat sich geändert — bitte erneut versuchen.": "Plan się zmienił — spróbuj ponownie.",
+  "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "Demo zastępuje WSZYSTKIE tygodnie i dane podstawowe tego klienta.",
+  "Kein Stammdatensatz — Lohn nicht freigebbar": "Brak wpisu w danych podstawowych — płacy nie można zwolnić",
+  "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Pracownik nieobecny w danych podstawowych — urlop nie został zaksięgowany",
+  "Name geändert — Planung und Einträge wurden mitgeführt": "Imię i nazwisko zmienione — planowanie i wpisy zostały przeniesione",
+  "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Imię i nazwisko zmienione. Potwierdzenia i ewidencja czasu NIE są przenoszone: to nazwisko nosi kilka osób — skontaktuj się z koordynacją.",
+  "OK, Demo laden": "OK, wczytaj demo",
+  "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.": "Zarobki = godziny netto × stawka godzinowa na funkcję (dane podstawowe) + dodatki. Wycena brutto bez potrąceń.",
+  "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.": "Starsza niż 30 minut — tej wiadomości nie można już zmienić. Twój tekst pozostaje."
+ },
+ "ro": {
+  "Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.": "Cererile, mesajele, orele efective, salariul, avizierul, registrul de facturi și finanțele vor fi suprascrise cu date demo.",
+  "Bis-Datum liegt vor Von-Datum.": "Data „Până la” este anterioară datei „De la”.",
+  "Demo laden — bestehende Planung ersetzen?": "Încarcă demo — înlocuiți planificarea existentă?",
+  "Der Plan hat sich geändert — bitte erneut versuchen.": "Planul s-a schimbat — încercați din nou.",
+  "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.": "Demo înlocuiește TOATE săptămânile și datele de bază ale acestui client.",
+  "Kein Stammdatensatz — Lohn nicht freigebbar": "Nicio fișă în datele de bază — salariul nu poate fi eliberat",
+  "Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht": "Angajatul nu există în datele de bază — concediul nu a fost înregistrat",
+  "Name geändert — Planung und Einträge wurden mitgeführt": "Nume modificat — planificarea și înregistrările au fost preluate",
+  "Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination.": "Nume modificat. Confirmările și fișa de timp NU sunt preluate: acest nume este purtat de mai multe persoane — contactați coordonarea.",
+  "OK, Demo laden": "OK, încarcă demo",
+  "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.": "Câștiguri = ore nete × salariu pe oră pe funcție (date de bază) + sporuri. Estimare brută fără deduceri.",
+  "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.": "Mai vechi de 30 de minute — acest mesaj nu mai poate fi modificat. Textul tău rămâne."
+ }
+}
+```
+
+Source de verite si ce bloc et le code divergent : `src/i18n.js`, bloc
+`BUGS-947 · L02 · DOUZE TEXTES ALLEMANDS NEUFS ROUTES PAR LE LOT L01`.
+
+**ET UNE TENSION QUE JE NOMME PLUTOT QUE DE LA TAIRE :** la note `n°273` de
+`src/i18n.js` pose la regle inverse — « toute chaine d'interface vit dans
+`i18n.auto.js`, PAS ici » — et elle a raison. Mon bloc n'est donc pas une
+maison, c'est un **abri** : il tient les six langues pendant la campagne, ou le
+dictionnaire genere appartient a un autre perimetre que le mien. **A la fusion,
+les douze clefs rejoignent `i18n.auto.js` et le bloc se retire.** C'est la
+seule fin propre.
+
+### 8. `src/lib/` — la regle d'identite de #37 voudrait y vivre
+
+La maison loge les regles pures de `AuthGate` dans `src/lib/`, a cote de
+`sessionMeldungen.js`, `profil-laden.js` et `sitzung-tot.js`, et elle dit
+pourquoi : « une regle qu'un test ne peut pas lire est une regle que personne
+ne relit » (en-tete de `sessionMeldungen.js`). La garde d'identite de `#37` —
+et la correction du 16.10 qui la complete (voir RELECTURE · D) — est de cette
+famille. `src/lib/` est **hors de mon perimetre** : la correction est donc
+posee **en ligne** dans `AuthGate.jsx`, et le deplacement se route. En
+attendant, sa mesure lit la **source** du fichier livre, comme le tick du 02.09
+avait du le faire pour exactement la meme raison.
 
 ### 5. Ce que je n'ai pas pu verifier
 
@@ -314,6 +486,140 @@ nom `gemessen` — alors que le meme objet de retour porte aussi un **booleen**
 nomme `gemessen`. Le prochain lecteur aurait pu ecrire `if (gemessen)` en
 croyant lire le drapeau. Renomme `frisch`.
 
+### D. Une session sans `user.id` effacait le souvenir de qui etait la (corrige)
+
+Trouve en passant sur **mon propre `#37`** la forme que le lot L08 a fait
+circuler : « une garde de changement d'identite dont la valeur **VIDE** du
+discriminant passe pour une nouvelle identite ». Chez lui elle levait deux
+oublis au lieu de zero. **Chez moi elle en perdait un** — le meme piege, pris
+par l'autre bout.
+
+L'ecriture de la memoire etait **inconditionnelle** :
+
+```js
+const werJetzt = (session.user && session.user.id) || null;
+if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) { … }
+profilFuer.current = werJetzt;          //  <- ici
+```
+
+`werJetzt` vaut `null` des que `session.user.id` manque — **ce code s'en
+defend deja, donc il tient le cas pour possible.** Une telle session effacait
+le souvenir de A ; la personne suivante arrivait avec un `current` vide ; la
+garde exige un `current` **connu**, donc son `setProfile(undefined)` ne partait
+plus. B tournait alors avec le profil, les droits et le monde de A : **c'est la
+fuite de droits que `#37` existe pour fermer, par une porte de cote.**
+
+Correction, un mot, sur l'**ecriture** et pas sur la garde :
+
+```js
+if (werJetzt) profilFuer.current = werJetzt;
+```
+
+**LATENT, PAS VIVANT, et je ne le gonfle pas :** le `if (!session) return;` de
+cet effet passe avant, donc une deconnexion ordinaire ne traverse jamais ce
+code. Mais la regle est posee dans **cet ecran** pour ne pas dependre de ce que
+ses appelants garantissent — c'est mot pour mot l'argument de L08 sur son
+propre cas, et il vaut ici.
+
+**CE QUE L16 A MESURE NE BOUGE PAS D'UN CARACTERE.** Sa ligne demandait de
+distinguer *meme `user.id`* de *autre `user.id`* et de **ne pas** remettre
+`undefined` par symetrie avec les chemins d'erreur ; il a verifie sur
+l'integration que je ne l'avais pas fait. La remise a `undefined` reste
+reservee a un **autre** `user.id`. Je ne defais rien : je garde l'ecriture de
+retomber a vide.
+
+**LE POINT AVEUGLE DE MON PROPRE BANC, nomme :** il mesurait deja « une session
+sans identifiant lisible n'efface rien par surprise » — c'est-a-dire que la
+garde **ne part pas**. C'est juste, et ca ne disait rien de ce que devenait la
+**memoire**. Sept mesures neuves, dont un **temoin** qui rejoue la sequence
+A / session sans `user` / B avec l'ecriture d'avant et montre B gardant le
+profil de A. La mesure du fichier livre est **rouge** sur ma tete d'avant
+(`18b355c75`), **verte** apres. Commit `78d058aad`.
+
+### E. Les deux motifs que les lots voisins m'ont routes, joues sur mon perimetre
+
+**L06 — « chercher `.current = null` et `set*(null)` DANS un `catch` ou un
+`finally` ».** Joue sur tout mon perimetre. Premiere passe : cinq occurrences.
+**Trois etaient fausses** — mon balayeur attrapait le mot `catch` ecrit dans un
+**commentaire** et lisait ensuite le bloc suivant. Corrige (commentaires et
+chaines blanchis en gardant les positions), il reste **deux** sites reels, et
+les deux sont **sains** :
+
+| Site | Verdict |
+|---|---|
+| `AuthGate.jsx:517` · `try { await signOut(); } finally { weltGrundRef.current = null; }` | **sain, et il FAUT le `finally`.** Le motif du refus est lu **en premiere instruction** de `signOut`, avant tout `await`, et recopie aussitot dans l'etat (`setErr`) : l'effacer ensuite ne perd rien. Et sans le `finally`, un `signOut` qui jette laisserait le verrou pose **pour toujours** — c'est exactement la forme du defaut `S010-5` que j'ai corrige dans `i18n.js`. |
+| `AuthGate.jsx:666` · `setProfile(null)` dans le `.catch` de la lecture de profil | **sain.** Garde par `cancel` (l'effet se rejoue et marque l'ancienne fermeture) et par `durchDenNotausgang`. Et c'est bien `null`, pas `undefined` : la nuance que L16 demandait. |
+
+**L08 — « une garde de changement d'identite dont le `return null` arrive APRES
+elle ».** C'est ce motif qui a donne la section **D** ci-dessus. Verifie aussi
+dans l'autre sens sur `#37` : `if (!session) return;` arrive **avant** ma
+garde, donc le chemin ordinaire d'un appareil partage (A part, B entre) n'est
+pas concerne — c'est ce qui rend le trou latent, et c'est mesure.
+
+### F. LA MESURE DE L10, JOUEE SUR MES 21 CORRECTIONS : zero intention sans preuve
+
+Le lot L10 a fait circuler ceci, apres s'etre trouve **deux defauts de mesure**
+plutot que de code : « **prendre chaque ligne qu'on a ajoutee, la RETIRER,
+relancer son module — si tout reste vert, on a livre une intention sans sa
+preuve.** » Je l'ai jouee sur tout mon lot, en machine, dans un worktree
+detache (rien n'a ete touche sur ma branche).
+
+**COMMENT, et pourquoi pas ligne a ligne.** Une premiere version retirait les
+lignes **une par une** : sur `gruppen.js`, les trois lignes de code ajoutees
+ont rendu `SYNTAXE`, `SYNTAXE`, `SYNTAXE` — retirer une ligne d'un `try`/`catch`
+ne mesure rien, ca casse la grammaire. L'unite honnete est donc la **region**
+(le hunk) : on la remet a l'etat de la base et on relance les bancs de ce
+fichier. Reconstruction directe par les numeros de ligne du diff, sans
+`git apply`, qui refusait certains hunks seuls.
+
+**ET LA MESURE S'EST TROMPEE D'ABORD, comme celle de L10 et celle de L11.**
+Mon premier verdict lisait le texte de sortie et cherchait « SyntaxError » pour
+dire « casse ». Or le banc `S187-2` **affiche** `SyntaxError` dans son attendu
+— c'est le JSON abime qu'il mesure. `gruppen.js` etait donc lu `CASSE` alors
+qu'il etait `ROUGE` (6 mesures sur 20). Corrige : le verdict ne lit plus que la
+**ligne de resume** de vitest. Une mesure qui se trompe sur son propre verdict
+ne mesure rien.
+
+**RESULTAT SUR 39 REGIONS :**
+
+| Verdict | Nombre | Ce que ca veut dire |
+|---|---|---|
+| **ROUGE** | **37** | un banc attrape le retour en arriere : la correction est tenue |
+| INDETERMINE | 1 | `src/i18n.js` region 4 — **pas reversible seule** |
+| VERT | 1 | `src/components/DokumentLeser.jsx` region 1 — **la ligne d'import** |
+
+**LES DEUX RESTANTES, TRANCHEES, pas laissees en l'etat :**
+
+1. **`src/i18n.js` region 4** (le corps unique `ausWoerterbuch` de S010-6 et la
+   boucle de `#46`). La remettre seule laisse `ttFor` declare **deux fois** —
+   la region 5 porte l'autre moitie de la meme correction : `SyntaxError:
+   Identifier 'ttFor' has already been declared`, et vitest repond `Tests no
+   tests`, d'ou l'indecision. Rejoue avec sa soeur, **les deux regions
+   ensemble** : `Tests 15 failed | 39 passed (54)`. La correction est donc
+   tenue, et largement ; c'etait un artefact de la sonde, pas une intention
+   sans preuve.
+2. **`src/components/DokumentLeser.jsx` region 1** : c'est **l'import** de
+   `leserSeiteSicher`, rien d'autre. Aucun banc ne rougit, et c'est normal —
+   mes bancs du lecteur lisent la regle pure ou le **texte** du fichier, aucun
+   ne **monte** le composant (il n'y a pas de jsdom ici). La ligne n'est pas
+   pour autant non tenue : elle est tenue par **une autre digue**, mesuree —
+
+   ```
+   npx eslint src/components/DokumentLeser.jsx
+     122:21  error  'leserSeiteSicher' is not defined  no-undef
+     221:63  error  'leserSeiteSicher' is not defined  no-undef
+     222:64  error  'leserSeiteSicher' is not defined  no-undef
+   ```
+
+   Un import n'est pas une affirmation de comportement ; que ce soit le lint
+   qui le tienne, et non un banc, est la bonne reponse. Le lint de mon
+   perimetre vaut **zero** et doit y rester : la digue est donc armee.
+
+**CONCLUSION : aucune des 21 corrections n'est une intention sans sa preuve.**
+Chaque region est tenue par un banc (37), par un banc avec sa region soeur (1),
+ou par le lint (1). C'est la mesure la moins chere de tout mon lot, et elle ne
+vient pas de moi : elle vient de L10.
+
 ### Ce que la relecture n'a PAS trouve
 
 - `FrageHost` copie l'entree (`{ ...eintrag, __nr }`). Verifie : les treize
@@ -337,7 +643,7 @@ croyant lire le drapeau. Renomme `frisch`.
 | Fichier | Defauts |
 |---|---|
 | `src/AuthGate.jsx` | S007-1, S007-2, **L16 #37**, **L16 X9** |
-| `src/i18n.js` | S010-5, S010-6, **L16 #46**, + les cinq traductions de S007-2 |
+| `src/i18n.js` | S010-5, S010-6, **L16 #46**, + les cinq traductions de S007-2, + **les douze textes allemands routes par L01** (60 traductions ; §7) |
 | `src/components/FrageHost.jsx` | JOSAN-V2-F22, S007-3, S008-4 |
 | `src/components/frageHostWarteschlange.js` | **neuf** — la regle de F22 |
 | `src/components/DokumentLeser.jsx` | JOSAN-V2-F23, S008-2 |
@@ -360,5 +666,26 @@ reparait chez son appelant, comme le rapport le prescrivait.
 Aucun deploiement, aucun `wrangler`, aucun `npm run test:db`, aucun script qui
 ecrit ou remet a zero. Aucune fusion dans `v2-socle`, aucun `push --force`,
 aucune PR. **Aucun plafond ni seuil de banc monte** — c'est explicite pour
-`GATE_SCHULD_KEYS`, que S007-2 invitait a desarmer. La suite complete des 445
-fichiers n'a pas ete jouee : elle appartient a la coordination.
+`GATE_SCHULD_KEYS`, que S007-2 invitait a desarmer. La suite complete n'a pas
+ete jouee : elle appartient a la coordination.
+
+> **Et le « 445 » de la consigne ne designe pas les fichiers de bancs.** Le lot
+> L06 s'est corrige lui-meme sur ce point ; je l'ai **remesure plutot que de le
+> recopier**, avec le collecteur de vitest lui-meme :
+>
+> ```
+> npx vitest list --filesOnly   ->  2331 fichiers
+>                                   2321 sous src/ , 10 sous scripts/
+> ```
+>
+> Soit **plus de cinq fois** le chiffre de la consigne (`CONSIGNES.md:95` :
+> « complete (`npm test`) : 445 fichiers »). Le compte de **cas** est de L06,
+> pas de moi : **32 524** — je ne l'ai pas rejoue, collecter 2331 fichiers d'un
+> coup dans ce conteneur est precisement ce qui tue le processus. **A verifier
+> avant que quelqu'un n'annonce un verdict sur un denominateur qui n'existe
+> pas.**
+
+> **Note d'exploitation, confirmee par deux lots.** Jouer 42 fichiers de bancs
+> dans **un seul** appel de vitest fait tuer le worker par l'OOM (`exit 137`)
+> dans ce conteneur ; par paquets de **huit**, tout passe. L13 a eu son
+> processus tue de la meme facon sur la suite entiere.
