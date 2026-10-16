@@ -88,6 +88,15 @@ export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschafte
     // aussi l'autorité de la carte. Même semantique, à la lettre : la Baustelle
     // doit correspondre, et un homme organisé ailleurs n'est pas sans place.
     const ohnePlatz = fgNichtDabei(fg, { eintraege, fahrgemeinschaften });
+    // BUGS-947 S133-3 — UN CAS SANS PERSONNE N EST PAS UN CAS. `fgAktualitaet`
+    // emet le MEME `passagier_offen` pour un depassement de capacite
+    // (regle 8) que pour un passager qui n est plus planifie. Le motif est
+    // dans `FG_PLAN_MOTIFS`, donc un depassement ouvrait un cas « Fahrt nach
+    // Planänderung » alors que TOUT LE MONDE est encore planifie : `weg` vide,
+    // `ohnePlatz` vide, et une phrase « Nicht mehr eingeplant: » qui ne nomme
+    // personne. La capacite se juge ailleurs ; ici, sans nom, il n y a rien a
+    // dire a l homme.
+    if (!weg.length && !ohnePlatz.length) continue;
     const baustelle = clean(fg.baustelle);
     faelle.push({
       id: `fahrt_nach_planaenderung_${clean(fg.id) || `${norm(baustelle)}|${fg.datum}`}`,

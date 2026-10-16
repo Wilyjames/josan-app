@@ -174,7 +174,11 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     if (!bearbeiten || bearbeiten.id !== f.id) return;
     const patch = {
       fahrerId: bearbeiten.fahrerId || "",
-      fahrerName: maName(bearbeiten.fahrerId) || f.fahrerName || "",
+      // BUGS-947 S131-4 : `maName("")` rend "" — une valeur FAUSSE. Le
+      // `|| f.fahrerName` reprenait donc l ancien nom alors que `fahrerId`
+      // partait a vide : la Fahrt gardait un conducteur nomme sans id. On
+      // vide les deux ensemble, ou aucun.
+      fahrerName: bearbeiten.fahrerId ? (maName(bearbeiten.fahrerId) || f.fahrerName || "") : "",
       fahrzeugId: bearbeiten.fahrzeugId || "",
       privatAuto: bearbeiten.fahrzeugId === "privat",
       abfahrtZeit: bearbeiten.abfahrtZeit || "",
@@ -298,8 +302,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           erkannt={erkannt} konflikte={konflikte} onFahrtAusVorschlag={fahrtAusVorschlag} />}
 
       {seg === "probleme" &&
+        /* BUGS-947 S131-5 : le parent juge avec `darfSchreiben(..., drole,
+           schreibRechte)`, FgProbleme ne recevait que `drole` — les deux
+           pouvaient donc se contredire des qu une surcharge de droits etait
+           reglee dans les Stammdaten. La surcharge voyage avec le role. */
         <FgProbleme probleme={probleme} fahrgemeinschaften={fahrgemeinschaften}
-          toast={toast} akteur={akteur} drole={drole} />}
+          toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "statistik" &&
         <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege}

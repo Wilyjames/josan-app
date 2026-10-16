@@ -159,7 +159,14 @@ const _roh = {
     if (!f) throw new Error("Fahrt nicht gefunden.");
     const neu = { ...f, ...patch, id: f.id, mitfahrer: f.mitfahrer };
     // 17.09.2026 (Gate Sweep ④) — on ne retouche pas une Fahrt d'un mois payé.
+    // BUGS-947 : L ANCIENNE ET LA NOUVELLE DATE. La garde ne lisait que
+    // `f.datum` : un patch portant `datum` faisait donc ENTRER une Fahrt dans
+    // un mois deja ferme — le mois clos n etait protege que contre les
+    // retouches de ce qu il contenait deja, pas contre ce qu on y poussait.
+    // Une garde de mois cloture se pose sur les deux bouts du deplacement.
     await monatSperrePruefen(f.datum, "Fahrt ändern");
+    if (patch && patch.datum && patch.datum !== f.datum)
+      await monatSperrePruefen(patch.datum, "Fahrt in diesen Monat verschieben");
     // Le rôle/droit est un PARAMÈTRE du contrôle, pas une donnée de la Fahrt —
     // exactement comme `fahrzeuge`/`fuehrerscheine` juste en dessous.
     delete neu.rolle;
@@ -738,16 +745,25 @@ const _fahrgemeinschaften = {
         throw new Error("Nicht mehr aktuell: " + offen.map((x) => x.text).join(" · "));
     }
     const alt = await _fahrgemeinschaften.liste();
-    // Règles 9/10 : personne dans deux FG confirmées de la même journée.
-    pruefeKollision(alt, fg, null);
     // 17.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC NE CONFIRME PAS DEUX FOIS.
     // `bestaetigen` fabrique une NOUVELLE pièce à chaque appel (`id: rid()`) :
     // deux clics sur « bestätigen » faisaient deux Fahrgemeinschaften pour le
     // même Vorschlag, deux lignes de Verlauf et deux volées de cloches.
+    //
+    // BUGS-947 : ET ELLE PASSE DEVANT LA COLLISION. L idempotence vivait
+    // APRES `pruefeKollision` — or la piece posee par le PREMIER clic est
+    // precisement une FG confirmee du meme jour avec le meme equipage : le
+    // second clic levait donc « Schon in einer bestätigten Fahrgemeinschaft »
+    // au lieu de rendre la confirmation deja posee. Un geste idempotent rend
+    // son acte, il ne crie pas. Meme ordre que `kraftstoff#einreichen`, ou la
+    // garde est arrivee APRES l idempotence a dessein : un rejeu n a rien de
+    // neuf a juger.
     const schonBestaetigt = fg.id
       ? alt.find((x) => x && x.quelleVorschlagId === fg.id && x.status === "Bestätigt")
       : null;
     if (schonBestaetigt) return schonBestaetigt;
+    // Règles 9/10 : personne dans deux FG confirmées de la même journée.
+    pruefeKollision(alt, fg, null);
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft bestätigen");
     // §12 : le dossier VALIDÉ ne transporte AUCUNE adresse privée — le
     // Treffpunkt suffit à tous. Seule la source du départ (wohnort/
@@ -810,6 +826,11 @@ const _fahrgemeinschaften = {
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft ändern");
+    // BUGS-947 S133-7 : la garde ne lisait que `fg.datum`. Un `patch.datum`
+    // deplacait donc la Fahrgemeinschaft DANS un mois ferme, avec son economie
+    // et ses cloches. Les deux bouts du deplacement se jugent.
+    if (patch && patch.datum && patch.datum !== fg.datum)
+      await monatSperrePruefen(patch.datum, "Fahrgemeinschaft in diesen Monat verschieben");
     const neu = { ...fg, ...patch, id: fg.id };
     delete neu.fahrzeuge;
     const fehler = fgFehler(neu);
@@ -1128,6 +1149,13 @@ const _fahrgemeinschaften = {
     // d'économie réelle — l'écran fournit le statut de la Schicht.
     if (ja && schichtStatus != null && !fgWirksam({ ...fg, status: "Bestätigt" }, schichtStatus))
       throw new Error(`Schicht ist „${schichtStatus}" — ohne gefahrene Fahrt keine reale Ersparnis (§15).`);
+    // BUGS-947 : LE MOIS CLOS, ICI AUSSI. Ce geste fait passer une economie
+    // ESTIMEE en economie REELLE dans la Statistik ; c est un chiffre du mois,
+    // comme les autres. Toutes ses voisines portaient la garde
+    // (`statusSetzen`, `empfangBestaetigen`, `aendern`), celle-ci non : on
+    // pouvait donc encore ecrire — ou reprendre — l economie d un mois deja
+    // arrete, et le mois arrete ne disait plus la meme chose qu avant.
+    await monatSperrePruefen(fg.datum, ja ? "Als durchgeführt markieren" : "Durchführung zurücknehmen");
     const neu = { ...fg, durchgefuehrt: !!ja };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft",
@@ -1257,7 +1285,16 @@ const _fahrgemeinschaften = {
    *  l'annulation elle-même. */
   async stornoKaskade({ datum, baustelle, eintraege = [] }, akteur) {
     const alt = await _fahrgemeinschaften.liste();
-    const betroffen = stornoBetroffeneFgs({ fahrgemeinschaften: alt, datum, baustelle, eintraege });
+    const roh = stornoBetroffeneFgs({ fahrgemeinschaften: alt, datum, baustelle, eintraege });
+    // BUGS-947 S133-6 : la cascade ne consultait AUCUNE garde de mois — elle
+    // reecrivait donc le statut de Fahrgemeinschaften d un mois arrete. Elle
+    // est best-effort et jamais bloquante : on ne LEVE pas, on ECARTE le mois
+    // ferme. Ce qu il contient reste tel qu il a ete arrete.
+    const betroffen = [];
+    for (const b of roh) {
+      if (await monatGeschlossen(b.fg && b.fg.datum)) continue;
+      betroffen.push(b);
+    }
     if (!betroffen.length) return [];
     const wirkungVon = new Map(betroffen.map((b) => [b.fg.id, b]));
     const neu = alt.map((fg) => {

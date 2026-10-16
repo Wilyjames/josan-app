@@ -236,7 +236,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         <div className="sec-b">
           <div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
 
-          <FgSzenarien eingabeBauen={szenarienEingabe} regeln={regeln} gewaehlt={gewaehlt} />
+          {/* BUGS-947 S132-1 : FgSzenarien garde son resultat dans un
+              useState et etait monte SANS clef. Les scenarios du chantier A
+              restaient donc a l ecran apres un changement de chantier ou de
+              jour — lus comme ceux du chantier B. La clef remonte le
+              composant, donc remet son etat a zero. */}
+          <FgSzenarien key={(gewaehlt || "") + "|" + (datum || "")}
+            eingabeBauen={szenarienEingabe} regeln={regeln} gewaehlt={gewaehlt} />
 
           {tagesVorschlaege.map((v) => (
             <div key={v.id} className="uk-karte" data-anker="fg.vorschlag">
@@ -496,6 +502,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           okLabel: tt("Weiter") });
                         if (!n || !n.ok || !String(n.text).trim()) return;
                         const ma = mitarbeiter.find((x) => gleicherName(x.name, n.text));
+                        // BUGS-947 S132-3 : sans correspondance, `fahrerId` partait
+                        // a null — et `fuehrerscheinPruefen` rend null sans
+                        // `fahrerId`. Le controle du permis etait donc SAUTE et un
+                        // nom inconnu enregistre comme conducteur. La regle 7 du
+                        // module ne connait pas d exception : on refuse ici.
+                        if (!ma) { toast && toast(tt("Unbekannter Fahrer — Name aus der Stammliste wählen"), "err"); return; }
                         await mitGrund("Warum wechselt der Fahrer? (Pflicht)", "Fahrer wechseln",
                           async (grund) => {
                             await fahrgemeinschaftenRepository.fahrerWechseln(f.id,
@@ -528,8 +540,17 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <button className="btn-ghost sm" data-geste="durchgefuehrt" onClick={async () => {
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
-                        const e = tagEintraege.find((x) => String(x.baustelle || "").trim().toLowerCase()
-                          === String(f.baustelle || "").trim().toLowerCase() && x.status);
+                        // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du
+                        // chantier avec un statut, qui que ce soit — et
+                        // `durchgefuehrtSetzen` accepte ou refuse l economie sur ce
+                        // statut-la. L economie d un covoiturage se juge sur la
+                        // Schicht de SON conducteur.
+                        const bsGleich = (x) => String(x.baustelle || "").trim().toLowerCase()
+                          === String(f.baustelle || "").trim().toLowerCase();
+                        const fahrerName = (f.fahrer && f.fahrer.name) || "";
+                        const e = tagEintraege.find((x) => bsGleich(x) && x.status
+                            && fahrerName && gleicherName(x.name, fahrerName))
+                          || tagEintraege.find((x) => bsGleich(x) && x.status && !fahrerName);
                         await fahrgemeinschaftenRepository.durchgefuehrtSetzen(f.id, true, akteur,
                           { schichtStatus: e ? e.status : null });
                         toast && toast(tt("Als durchgeführt markiert — Ersparnis zählt real"));
