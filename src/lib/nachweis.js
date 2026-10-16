@@ -576,6 +576,31 @@ export function gemeldetSetzen(z, artikel, menge) {
   //
   // On cherche donc par l identifiant du catalogue, et on ne remplace que ce
   // qu on vient de poser.
+  //
+  // BUGS-947 / S124-7 — DEFAUT REFUSE (route par le lot L10), MOTIF ICI.
+  // Le lot L10 demande une cle de LIGNE au lieu d une cle d ARTICLE, pour
+  // qu un article planifie deux fois le meme jour puisse etre declare deux
+  // fois. Trois mesures le refusent (banc src/__tests__/bugs947/l03/S124-7) :
+  //  ① LE FORMULAIRE N A QU UNE CASE PAR ARTICLE ET PAR JOUR. La colonne se
+  //    choisit sur `art.spalte[gabarit]` — l ARTICLE, jamais la ligne de plan
+  //    (`spaltenAmTag`). Une SECONDE ligne du meme article le meme jour part
+  //    deja dans la remarque, motif « spalte_belegt ». Une Meldung par ligne
+  //    n aurait nulle part a s imprimer.
+  //  ② UNE LIGNE DE MATERIEL N A PAS D IDENTITE STABLE.
+  //    `materialZeileNormalisieren` ne pose aucun id ; `materialSetzen` et
+  //    `materialEntfernen` travaillent par INDEX, et `splice` decale les
+  //    suivants. Ranger `lnw.gemeldet` sous l index rattacherait en silence
+  //    une declaration a un AUTRE article des la premiere suppression — la
+  //    faute exacte de la famille que ce lot repare.
+  //  ③ LA PERTE N EN EST PLUS UNE AU DOCUMENT. `gemeldetTabelle` ADDITIONNE
+  //    desormais les lignes du meme article (S071-6, corrige dans ce lot), et
+  //    c est cette somme que la colonne ET la remarque lisent. Une cle de
+  //    ligne ne changerait pas un chiffre du document imprime.
+  // CE QU IL FAUDRAIT, le jour ou la maison voudra une declaration par ligne :
+  // un `id` STABLE sur la ligne de materiel, pose a la creation et migre pour
+  // les Nachweise deja stockes, puis le panneau qui le passe et le relit
+  // (`modules/einsatzsteuerung/components/NachweisPanel.jsx:561,571`, seul
+  // appelant et seul lecteur en production — hors du perimetre L03).
   const id = (artikelVon(a) || {}).id || a;
   return lnwSetzen(z, (l) => {
     const g = liste(l.gemeldet).slice();
