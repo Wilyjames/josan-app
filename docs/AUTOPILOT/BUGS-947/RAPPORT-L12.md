@@ -104,6 +104,8 @@ partages, qui ne sont pas a moi.
 | `414613cc1` | S161-8, S161-5, S161-7, S166-7, S167-6, S167-1, S167-3, S167-8, S168-3, S168-2, R1-4, R1-5, JOSAN-V2-L15 (routed) |
 | `3a171e388` | S091-4, S091-5, S091-6, S091-7, S091-8, S092-1, S092-2, S092-4, S091-1, S091-2 |
 | `d31eba51c` | S162-3, S162-8, S163-2, S163-4, S163-5, S163-7, S164-1, S164-2, S164-4, S164-5, S164-6, S164-7, S165-1, S165-4, S165-6, S166-1 |
+| `3f6916fa2` | k1676 (route) — le libelle de `urlaub_nicht_angerechnet` |
+| `501762a72` | **suite complete** : les 5 rouges reparees de §5.1 (c), dont ma regression `wortlaut-249` ; 2 dettes i18n evitees par reutilisation (`Kondition nicht gespeichert`, `Regel fehlt`) ; `Fall verworfen` dans `klaerung.js` |
 
 ---
 
