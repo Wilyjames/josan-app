@@ -101,8 +101,23 @@ describe("C6 · le matériel d'un mois clos", () => {
     // Ce que ce banc protège n'a pas changé d'un pouce — c'est que le geste
     // donne bien à `mutMat` le `tag` de la ligne, seule garde du mois clos.
     expect(APP).toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,700}mutMat\([\s\S]{0,80}\},matTagVon\(bi,mi\)\);\};/);
-    expect(APP, "la question précède l'écriture, jamais l'inverse")
-      .toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,600}\}\)\)return;[\s\S]{0,120}mutMat\(/);
+    // 16.10.2026 · BUGS-947 (coordination) — CETTE MESURE PESAIT UNE DISTANCE,
+    // PAS UN ORDRE, ET C'EST LA DISTANCE QUI A DERIVE. Le 15.10 a pose entre la
+    // question et l'ecriture un commentaire et une ligne reelle (la Loeschung
+    // proposee aux autres jours) : 224 caracteres la ou la fenetre en tolerait
+    // 120. Le FAIT garde — la question precede l'ecriture — n'avait pas bouge
+    // d'un pouce ; seule sa facon d'etre lue etait devenue fausse. Mesure par
+    // le lot L01, verifiee par la coordination : les cinq autres assertions de
+    // ce cas passaient, celle-ci seule tombait.
+    // On DERIVE donc l'ordre des positions, au lieu de l'approcher par une
+    // fenetre : une ligne de plus entre les deux ne pourra plus faire mentir
+    // ce banc, et l'exigence reste entiere.
+    const delBloc = APP.slice(APP.indexOf("const delMat=async(bi,mi)=>{"), APP.indexOf("const delMat=async(bi,mi)=>{") + 1000);
+    const iFrage = delBloc.indexOf("}))return;");
+    const iSchreiben = delBloc.indexOf("mutMat(");
+    expect(iFrage, "delMat ne pose plus de question avant d'effacer").toBeGreaterThan(-1);
+    expect(iSchreiben, "delMat n'ecrit plus par mutMat").toBeGreaterThan(-1);
+    expect(iFrage, "la question précède l'écriture, jamais l'inverse").toBeLessThan(iSchreiben);
     expect(APP, "setMat pouvait faire sonner une cloche pour une écriture refusée")
       .toMatch(/const setMat=\(bi,mi,f,v\)=>\{[\s\S]{0,400}if\(matSperrt\(matTagVon\(bi,mi\)\)\)return;/);
   });
