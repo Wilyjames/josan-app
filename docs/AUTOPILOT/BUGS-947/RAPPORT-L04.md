@@ -685,6 +685,20 @@ et non pas seulement ce que le conflit affiche.
 
     **Ma part de la faute est nette : j'ai ecrit « a picorer » en sachant mon fichier incomplet, sans ecrire « la commit, pas le fichier ».** Pour quelqu'un qui passe la journee a repeter qu'il faut noter a cote de chaque nombre ce qu'il compte, j'ai livre un correctif sans noter a cote de quoi il s'applique.
 
+    **CLOS LE 16.10.2026 — LE PICORAGE EST DANS L'ARBRE, ET LES DEUX MOITIES DU CRITERE SONT MESUREES, AUCUNE DEDUITE.** La consigne « ne pas picorer » a ete defaite par la coordination apres qu'elle a refait ma mesure elle-meme, et la fenetre a picore `0f69d3691`. Verification faite par moi sur la ref **POUSSEE** `origin/bugs947/integration` = **`0531d6c8f`** (« Lot final : le rapport de L16, ref relue ») — fetchee avant de mesurer, parce que la tete qu'on m'avait donnee, `bcd79e3a1`, avait deja bouge :
+
+    | | sur la ref poussee |
+    |---|---|
+    | `ziffern.length >= 4` (garde de L05) | **1** ✓ |
+    | `endsWith(roh.replace` (mon repli large) | **0** ✓ |
+    | `const anrGrenze` · milliers · retrait du point | 1 · 2 · 1 ✓ |
+    | `isoJahr` (ma substitution) | 3 ✓ |
+    | **`S056-7.test.js` + `S057-1.test.js` de L05** | **11 / 11 VERTS** |
+
+    **Les bancs sont la moitie que personne n'avait jouee contre une tete poussee** : la coordination avait verifie les marqueurs et DIT honnetement qu'elle deduisait l'autre moitie de ma mesure sur « fondu+patch ». Je l'ai remplacee par une mesure — bancs pris sur cette meme ref, joues contre son `suche.js`. C'etait la derniere inference de la journee sur cet objet, et elle etait juste ; mais une inference juste reste une inference, et c'est exactement ce que cette page reproche a tout le monde depuis le matin.
+
+    **Et la tete m'a ete donnee perimee pour la cinquieme fois de la journee — dans les deux sens, a dix minutes d'intervalle** (j'avais cite `9889895da` quand elle etait deja depassee ; on m'a donne `bcd79e3a1` quand elle l'etait aussi). **Ce n'est la faute de personne : l'arbre bouge plus vite que les messages.** La seule parade est celle que nous avons trouvee des deux cotes — **relire la ref au moment de s'en servir, et se donner un CRITERE plutot qu'un SHA.** Un critere survit au mouvement de l'arbre ; un SHA non.
+
     **LA LECON EST CONTRE MOI, ET ELLE COMPLETE CELLE DU MATIN.** J'ai passe la matinee a dire « mesurez ce que l'integration a ajoute depuis la base avant de dire *prends ma version* ». Sur ce bloc precis j'avais trouve un vrai defaut **DU SOCLE** — et je n'ai pas verifie qu'un autre lot l'avait deja mieux repare. **Trouver un defaut reel ne suffit pas : il faut encore mesurer que son correctif est le MEILLEUR DES DEUX.** Ma regle etait incomplete, et c'est ce bloc qui l'a montre.
 
 19. **CE QUI EST BON DANS L'ARBRE FONDU, verifie pour que personne ne le recontrole.** `excel.js` porte mon `sn+"\u0000"+nr` a l'identique (`6507b76f9` est bien arrivee) ; `dates.js` porte `isoWeek` via `berlinTag`, `isoJahr`, `berlinTeile` et `berlinInstant` ; `geo.js` et `eingabePorten.js` sont bons. **Et les QUATRE zones de `leser.js` sont resolues exactement comme demande** — import en union avec `berlinTagEnde`, `tagIso` en `berlinTag(d)`, `tageZwischen` avec la ligne `S051-8` portee, `fuerObjekt` avec `nurTag`/`berlinTagEnde`. **Rien a reprendre sur `leser.js`.** Des cinq de `suche.js`, **quatre ont survecu** (point des milliers dans `RE.betrag` et dans la coupure en mots, retrait du point avant `Number`, `anrGrenze`) : seul le repli `BELEGNR` est tombe, c'est le n°18.
