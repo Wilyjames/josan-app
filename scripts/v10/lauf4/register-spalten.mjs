@@ -1360,6 +1360,27 @@ export const HORS_BANC = Object.freeze([Object.freeze({
     "src/lib/storage.js:682",
     "scripts/v10/lauf4/banc/sandkasten.mjs:69",
   ]),
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · L15 — UNE CITATION PAR NUMERO DE LIGNE POURRIT A
+  //  CHAQUE FUSION. `quellen` ci-dessus nomme deux lignes par leur NUMERO.
+  //  Mesure sur l'arbre d'integration des seize lots : un autre lot a insere
+  //  sept lignes au-dessus, `src/lib/storage.js:682` est devenue vide, la
+  //  garde de collision vit a :689, et le banc a rougi — alors que RIEN de ce
+  //  que cette declaration affirme n'avait change.
+  //
+  //  C'est la consigne de la campagne appliquee a l'instrument lui-meme :
+  //  « Localise toujours par le TEXTE, jamais par le numero. » Le TEXTE est
+  //  desormais la preuve ; le numero reste a cote, pour le lecteur et pour
+  //  l'ecran, et il ne fait plus rougir personne quand il a seulement glisse.
+  //  Ce que le banc exige, lui, ne faiblit pas : le texte doit etre la, dans
+  //  ce fichier-la, et une seule fois.
+  // ============================================================
+  texte: Object.freeze([
+    Object.freeze({ datei: "src/lib/storage.js",
+      text: "if(!DEMO&&istTeamModus()&&nachKollision.has(key)" }),
+    Object.freeze({ datei: "scripts/v10/lauf4/banc/sandkasten.mjs",
+      text: "setDemo(true)" }),
+  ]),
   gemeldetVon: "M4 (classe D-STALE-VERSION-HORS-BANC, 189 lignes), fondement vérifié par A2 et par K12",
   richter: "l'écran",
 })]);

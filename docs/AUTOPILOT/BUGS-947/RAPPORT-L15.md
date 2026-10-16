@@ -10,10 +10,10 @@ Branche `bugs947/l15-gardes-droits`, base `origin/bugs947/base` (= `76b259d1c`).
 | CORRIGE | 24 |
 | REJETE | 0 |
 | NON FAIT | 3 (JOSAN-V2-012 en partie, R3-54, R2-60 hors quart) |
-| En plus du lot | 4 (JOSAN-V2-004, T2 lecture app_state, escalades admin-accounts, le trou de la garde de memoire du Gate Sweep) |
+| En plus du lot | 8 (JOSAN-V2-004, T2 lecture app_state, escalades admin-accounts, le trou de la garde de memoire du Gate Sweep, et les quatre de la derniere porte : fenetre de 40 lignes, carte qui jugeait au nom, citation par numero de ligne, fenetres qui comptaient les commentaires) |
 | Migrations ecrites, NON APPLIQUEES | 2 (`20261016090000`, 755 lignes ; `20261016091000`, 168 lignes) |
 | Bancs neufs | 6 fichiers dans `src/__tests__/bugs947/l15/` |
-| Mes bancs | verts |
+| Mes bancs | verts, sur ma branche ET sur l arbre des seize lots (`gate-sweep.test.js` 30/30 des deux cotes) |
 | Lint de mes fichiers | 0 probleme |
 | Lint du depot | 22 problemes, contre **23 sur la base intouchee** (j en ai retire un, aucun n est dans mes fichiers) |
 | Seuils ou plafonds deplaces | **AUCUN**, nulle part. Un seul aurait du bouger : il est nomme plus bas et laisse intact. |
@@ -467,15 +467,223 @@ et c est la meme cause : la fiche a ete ecrite quand le controle etait muet.
   `a`, `S`, `ws`) a 14.
 - **`vitest.config.js` route le fuseau** : les bancs de dates se jouent en
   `TZ=Europe/Berlin`. Lance autrement, un banc de mois bascule d un jour.
-- **Les reponses entre sessions ne partent pas de mon conteneur**
-  (`auth: this cloud session cannot message other sessions yet`). Tout ce que la
-  coordination m a demande est dans ce rapport, y compris la reponse a sa
-  derniere question : **ma garde de memoire NE ROUGIT PAS sur les 77 verts
-  perdus**, et pas parce que je l ai fait taire — elle ne compare que sous
-  empreinte identique, et mon empreinte a change (six mots neufs). A sa place
-  j ai ecrit la garde PLUS STRICTE decrite plus haut, et les 77 pertes tiennent
-  entierement dans les deux controles declares (DOUBLE CLICK, IDEMPOTENCE) :
-  **zero perte ailleurs**, mesure faite.
+- **LES REPONSES ENTRE SESSIONS PARTENT BIEN — J AVAIS ECRIT LE CONTRAIRE, ET
+  C ETAIT FAUX.** Ce rapport a d abord porte : « les reponses entre sessions ne
+  partent pas de mon conteneur (`auth: this cloud session cannot message other
+  sessions yet`) ». Ce refus est celui de l outil **natif** `SendMessage`. Le
+  `send_message` du serveur **MCP claude-code-remote**, lui, PASSE : la
+  coordinatrice cloud l a mesure (22 envois, 22 « delivered ») et mes deux
+  reponses lui sont arrivees par la, avec `session_id` = l identifiant de sa
+  session.
+  **J avais generalise d un seul outil a tout le conteneur, sans verifier le
+  second** — exactement le defaut que ce lot passe deux jours a traquer dans
+  l instrument : une conclusion tiree d une forme au lieu d une mesure. La
+  phrase fausse est corrigee ici plutot que supprimee, parce qu un rapport qui
+  efface ses erreurs n apprend rien a personne.
+- **La reponse a la derniere question de la coordination**, qui etait dans ce
+  rapport faute de pouvoir repondre et lui a aussi ete envoyee depuis :
+  **ma garde de memoire NE ROUGIT PAS sur les 77 verts perdus**, et pas parce
+  que je l ai fait taire — elle ne compare que sous empreinte identique, et mon
+  empreinte a change (six mots neufs). A sa place j ai ecrit la garde PLUS
+  STRICTE decrite plus haut, et les 77 pertes tiennent entierement dans les deux
+  controles declares (DOUBLE CLICK, IDEMPOTENCE) : **zero perte ailleurs**,
+  mesure faite.
+- **Les deux questions que la coordination a posees a tous les lots**, mesurees
+  sur ma branche et non recitees de memoire :
+  · *un oubli d etat ajoute par symetrie avec un voisin* (la lecon de L02 sur
+    `AuthGate.jsx`) — **un seul candidat dans tout mon diff**, et le rejeu
+    l innocente : `beforeEach(() => setVerlaufAkteur(OHNE_RECHT))` /
+    `afterEach(() => setVerlaufAkteur(null))` dans mon propre banc
+    `s086-3-wache-refus-forme.test.js`. L oubli est apparie a MA PROPRE
+    ecriture, dans un fichier que j ai cree ; rien n ecrit entre les deux, et ce
+    n est pas une symetrie empruntee a un voisin. Mesure : 6/6 verts avec,
+    18/18 verts sans (en jouant avec un banc voisin qui emploie le meme
+    `setVerlaufAkteur`). Aucun comportement n en depend — et le retirer serait
+    la faute inverse : mon acteur de banc fuirait dans les autres fichiers du
+    meme worker. **Zero fichier `.jsx` touche par ce lot.**
+  · *un identifiant a accent ou umlaut* (la lecon de L08 sur « prüfen ») —
+    **ZERO**, mesure deux fois : sur toutes mes lignes ajoutees deshabillees de
+    leurs commentaires et de leurs chaines, puis fichier par fichier sur mes
+    huit fichiers neufs. Les seuls caracteres non-ASCII restants sont « » et —
+    dans des commentaires SQL et ② ④ dans des en-tetes de clause : aucun
+    identifiant, aucun nom de colonne, aucune clef. Le risque est reel chez moi
+    plus qu ailleurs — mes quatre cartes derivees construisent des regex A
+    PARTIR de noms trouves dans le code, et un identifiant a umlaut y entrerait
+    tel quel dans une classe de caracteres.
+
+## LA DERNIERE PORTE : LES TROIS CELLULES DE L ARBRE D INTEGRATION
+
+Apres la fusion des seize lots, la coordination a mesure trois cellules passees
+du vert au rouge sur l arbre final, et son banc refusait d ecrire le registre —
+avec raison : sa clause d ecriture commence par `expect(RUECK).toEqual([])`, et
+« une memoire qui s aligne sur la faute ne garde plus rien ».
+
+**Elle m a demande de ne pas conclure sans separer les deux causes possibles** :
+mon outil elargi, ou le code deplace par les autres lots. J ai donc rejoue
+L OUTIL DE LA BASE (`76b259d1c`, depose a cote, a la bonne profondeur pour que
+sa `RACINE` tombe juste) **sur l arbre final**, puis le mien. Verdict :
+
+| Cellule | Outil ANCIEN sur l arbre final | Outil NEUF sur l arbre final |
+|---|---|---|
+| `chatRepository.nachrichtZuruecknehmen · MISSING REASON` | rot (G2) | rot (G2) |
+| `dokumentAblage.unterschreiben · WRONG ACTOR` | rot (W1) | rot (W1) |
+| `dokumentAblage.unterschreiben · LIVE RIGHT REMOVED` | ohne (V1) | ohne (V1) |
+
+**Les deux outils rendent le MEME verdict. Aucune des trois ne vient de mes
+nouveaux criteres.** C est le code qui a bouge — et, dans les trois cas, la
+garde est intacte : c est la LECTURE qui l a perdue. Reproduction : arbre
+reconstruit en fusionnant les seize branches de lot sur `bugs947/coordination`
+(14 sans heurt, `gate-sweep.json` resolu en laissant le banc l ecrire, deux
+fichiers de banc de L01 resolus), verifie contre les deux reperes que la
+coordination citait — `zuruecknehmenEntscheid` a la ligne 146 et la preuve de
+`unterschreiben` a la ligne 1893.
+
+### Cause 1 — UNE FENETRE DE 40 LIGNES, ENFONCEE PAR UN COMMENTAIRE
+
+`rechtePrueferVon` lisait le corps d un predicat de droit sur une fenetre de
+**40 lignes brutes**. Mesure :
+
+| | base | arbre final |
+|---|---|---|
+| `darfZoneUnterschreiben` (`src/lib/dokument/unterschrift.js:304`) | 60 lignes | 71 lignes |
+| son marqueur de droit (`drole`/`rolle`/`schreibRechte`…) | **+39 lignes** | **+50 lignes** |
+| dans la fenetre de 40 ? | OUI, a UNE ligne pres | NON |
+
+Le lot L05 a corrige S057-5 en inserant **onze lignes de commentaire** et une
+ligne de code au milieu de la fonction. Le marqueur est sorti de la fenetre, le
+nom est sorti de la carte (`fremdRecht` : `torWache|unterschreibenAufObjekt` sur
+la base, `torWache` seul sur l arbre), et les deux cellules de `unterschreiben`
+sont tombees. **La fonction n a jamais ete tronquee par sa taille, seulement par
+un chiffre.** Le corps de la porte, lui, est byte-pour-byte identique entre les
+deux arbres : je l ai diffe.
+
+Corrige : le corps se borne **aussi** par le compte de ses accolades
+(`koerperVonDefinition`). **Union des deux lectures, et c est voulu** : la
+fenetre d autrefois pouvait aussi DEBORDER sur la fonction voisine (son seul
+arret est une accolade en colonne 0), et six predicats du depot n entrent QUE
+par ce debordement — `darfSehen`, `darfEingeplant`, `darfSchicht`,
+`darfUrteilen`, `darfAbrechnen`, `darfNachtrag`. Les retirer serait **une autre
+reparation, a faire sur une mesure a elle** : je repare ici un faux ROUGE, et je
+ne vais pas ouvrir un faux vert a la fin d une campagne. **Le debordement est
+donc nomme ici, non corrige.** Mesure de l union : 65 noms -> 65 sur ma base
+(rien perdu, rien gagne), +1 sur l arbre final.
+
+### Cause 2 — UNE CARTE QUI JUGEAIT AU NOM
+
+`gruendePrueferVon` n acceptait que les noms finissant par `Fehler`, `Wache` ou
+`Pruefung`. Le lot L11 a sorti la decision du retrait d un message dans
+`zuruecknehmenEntscheid` (`src/modules/chat/repository.js:146`), une fonction
+**pure et exportee** dont le corps porte exactement le mot exige :
+`if (!clean(grund)) return { verboten: "grund" };` (`:154`). Elle ne finit par
+aucun des trois suffixes. Factoriser la decision etait **le bon geste**, et
+l instrument l a punie.
+
+Corrige par un **second chemin qui s ajoute au premier sans rien lui oter** : une
+fonction **exportee**, de **premier niveau**, nommee en **minuscule**, dont le
+manque de motif est refuse **sur-le-champ** par un objet de refus
+(`{ verboten | refus | fehler | error | ok: false }`) ou une levee.
+
+**TROIS VERSIONS REJETEES SUR MESURE AVANT CELLE-LA**, parce qu un corps nu ne
+suffit pas :
+
+| Regle essayee | Ce qu elle donnait |
+|---|---|
+| corps + `return`, sans autre exigence | 19 noms -> **58**, dont `_roh` et les 26 magasins `_…Roh`, `tables`, `todoRepository` |
+| + en-tete de fonction | 19 -> **49**, dont `BoxCard`, `PapierkorbKarte`, `ZeiterfassungZeile`, `Zeile` — des **composants d ecran** dont le JSX contient un `!clean(grund)` |
+| + minuscule initiale | 19 -> **30**, dont `zurueck`, `korrigieren`, `tuAblehnen` — des **gestionnaires d ecran** indentes dans un composant, qui POSENT un motif sans l exiger |
+| + exportee, top-niveau, refus **de forme** | 19 -> **20** |
+
+Un appel a `Zeile(...)` ou a `_roh(...)` aurait valu une garde de motif : **le
+vert qui se tient sur une forme, le mal meme que ce lot repare.** J ai aussi
+essaye de « reparer » le premier chemin en lisant les lignes deshabillees et en
+bornant par les accolades : il perdait sept validateurs reels
+(`notizMitPruefung`, `rechtFehler`, `zFehler`, `formFehler`, `rFehler`,
+`aFehler`, `nFehler`) pour en gagner onze autres. **De la barate, pas une
+reparation** : le premier chemin est donc recopie MOT POUR MOT, fenetre de 60
+lignes brutes comprise.
+
+Le vingtieme nom est `korrekturEintrag` (`src/lib/konsequenzen.js:64`) :
+`if (!clean(grund)) return { fehler: "Grund ist Pflicht — eine Korrektur ohne
+Grund erklaert nichts" };`. **Un validateur de motif parfait que l ancienne
+regle cachait pour son nom seul** — le trouver est la preuve que la regle vise
+juste.
+
+### Cause 3 — UNE CITATION PAR NUMERO DE LIGNE, TROUVEE EN CHEMIN
+
+En rejouant mon banc sur l arbre final, une **quatrieme** chose rougissait, que
+la coordination n avait pas vue : `HORS_BANC` (`register-spalten.mjs:1355`) cite
+ses deux preuves par leur NUMERO. Un autre lot a insere sept lignes dans
+`src/lib/storage.js` : la ligne 682 citee est devenue vide, la garde de collision
+vit a **:689**, et le banc a rougi alors que rien de ce que cette declaration
+affirme n avait change.
+
+C est la consigne de la campagne appliquee a l instrument lui-meme — **« Localise
+toujours par le TEXTE, jamais par le numero »**. La declaration porte desormais
+un champ `texte` (fichier + fragment exact) ; le banc exige que le texte soit la,
+**une seule fois**, et que tout numero cite soit accompagne de son texte. Le
+numero reste a cote, pour le lecteur et pour l ecran, et il ne fait plus rougir
+personne quand il a seulement glisse. **La clause est plus forte qu avant** :
+elle verifiait que la ligne 682 **n est pas vide** — presque rien, et pourtant
+fragile.
+
+### LA CLASSE ENTIERE : UNE FENETRE QUI COMPTE LES COMMENTAIRES
+
+`nacktAlle` **blanchit** les commentaires : une ligne de commentaire devient `""`
+et consomme pourtant une place dans une fenetre de N lignes. **Toutes** les
+fenetres de l outil comptaient donc des lignes vides comme du code, et onze
+lignes d explication suffisaient a pousser une preuve dehors. Trois fenetres de
+jugement sont concernees, en plus de celle deja corrigee :
+
+- `fremdRechtVon` : 3 lignes entre le predicat importe et son refus ;
+- `rechtMitRefus` : 16 lignes entre l appel qui juge et son refus ;
+- DOUBLE CLICK : 4 lignes entre un `if` et son `return`.
+
+Les trois comptent desormais **les lignes qui disent quelque chose**
+(`codeZeilen`). La fenetre ne s elargit pas, elle cesse d etre mangee, et
+**expliquer son code redevient gratuit**. Mesure : **ZERO bascule**, sur ma
+branche comme sur l arbre final. C est de la prophylaxie pure — aucun verdict ne
+bouge aujourd hui, et la classe entiere est fermee pour demain.
+
+### RESULTAT MESURE
+
+| | ma branche | arbre des seize lots |
+|---|---|---|
+| Bascules dues a mes corrections | **0** | **3**, exactement les trois signalees |
+| Registre | 672 portes, 4009 gruen, 61 rot, 3322 ohne | 672 portes, **4040 gruen, 59 rot, 3293 ohne** |
+| `gate-sweep.test.js` | 30/30 | **30/30** |
+
+**Et le banc ecrit le registre tout seul sur l arbre final** : verifie, le
+fichier est reecrit avec 4040/59/3293 et l empreinte neuve. C est ce
+registre-la qui est juste — il porte mon outil elargi ET les lignes deplacees
+par les quinze autres lots. Ni ma version ni celle de L04 ne l etait.
+
+Mon empreinte de criteres gagne deux mots, `appuiOhneFenster` et
+`reinerEntscheid`, parce que **la regle de lecture a change** et qu une garde de
+memoire qui compare deux metres differents n est pas une garde.
+
+### CE QUI RESTE DE CETTE FAMILLE
+
+Quatre fois en deux jours, le meme mal : un idiome qui quitte le corps de la
+porte par une factorisation legitime (le verrou du mois de L09, le predicat de
+droit de L05, le validateur de motif de L11) ou une preuve qui glisse (la
+citation de `HORS_BANC`). A chaque fois, **la garde etait intacte et seule la
+surveillance etait tombee**, et a chaque fois le registre disait « ohne », qui se
+lit « rien a surveiller ici ».
+
+Quatre cartes derivees existent maintenant — validateurs de motif, predicats de
+droit, verrous du mois, droits importes — et toutes se dressent **sur les
+definitions, jamais sur les noms**. Ce qui reste a faire, et que je n ai pas
+fait :
+
+1. **Le debordement de fenetre de `rechtePrueferVon`** : six predicats n entrent
+   que parce que l ancienne fenetre depassait la fin de leur fonction. A
+   reprendre sur une mesure a soi — c est un faux vert, pas un faux rouge.
+2. **`exportKoerper` s arrete a une accolade en colonne 0** et plafonne a 400
+   lignes : un fichier indente autrement, ou une fonction plus longue, la
+   tromperait.
+3. **Les fenetres de 5 et 6 lignes** qui lisent les marques au-dessus d une porte
+   (`@rueckweg`, `@grund-am-schirm`, …) comptent encore des lignes brutes. Elles
+   ne jugent rien a elles seules, donc je les ai laissees.
 
 ## Les commits
 
