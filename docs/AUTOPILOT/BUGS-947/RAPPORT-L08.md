@@ -507,6 +507,50 @@ clos et poussé, et élargir le diff dans la fenêtre de fusion de la
 coordinatrice pour un piège inatteignable serait mal payé. La ligne à changer
 est `regeln.js`:42.
 
+**④ La garde d'oubli de S101-1 oubliait aussi en PARTANT.**
+Trouvée en rejouant la question du lot L02 — *« as-tu ajouté un oubli d'état
+parce qu'un endroit VOISIN le faisait ? »* — et la réponse honnête est **non**
+pour les quinze lignes de remise à zéro de ce lot, mais la relecture qu'elle
+imposait a sorti un vrai défaut, de sa famille exactement.
+
+*Le recensement d'abord.* Quinze lignes d'oubli, en trois endroits, toutes de
+mon diff : les onze de S101-1 (`DokumentAnsicht.jsx`), les trois
+`setPaket(null)` de S102-3 (`DatencenterNachweisPaket.jsx`), le `setFokus("")`
+de S115-6 (`DokumentationBereich.jsx`). Aucune posée par symétrie : chacune a
+un défaut mesuré derrière elle, nommé dans ce rapport.
+
+*L'écrivain voisin, vérifié.* Le seul état des quinze qu'un voisin écrive est
+`ansicht` : l'effet de `DokumentAnsicht.jsx` (deps `[original, dokId,
+dokStand]`) le pose pour le NOUVEAU document. Il ne perd rien : un effet passe
+**après** le rendu, donc après l'oubli, et il porte une garde de vivacité
+(`let lebt = true` / `return () => { lebt = false; }`) qui annule une écriture
+tardive si la pièce a changé entre-temps. Mesuré sur le texte, pas de mémoire.
+
+*Le défaut, lui.* La condition était nue — `if (stueckId !== gesehenId)`. Or
+`stueckId` vaut `""` sans document, et le `if (!dokument || !G) return null;`
+du composant arrive **après** le bloc d'oubli. Donc A → null → A levait
+**deux** oublis au lieu de zéro, et ce que quelqu'un était en train de taper
+(`refusText`, `meinRefus`, `bauueRefus`, une signature en cours) partait avec.
+Les trois hôtes actuels gardent tous contre le document nul
+(`PhaseCSchirme.jsx` `if (!dokument) return leer(`, `MaDokument.jsx`:271
+`if (!dokument) return (`, `KontrolleVorbereiten.jsx`:472 `{aktuellesDokument &&`),
+donc **rien ne le déclenchait aujourd'hui** : latent, pas vivant. Mais la règle
+est posée dans l'ÉCRAN précisément pour ne pas dépendre de ses appelants, et un
+quatrième hôte l'aurait trouvé. Durci en
+`if (stueckId && stueckId !== gesehenId)`, avec le commentaire qui nomme les
+trois gardes comme la mesure.
+
+*Les bancs.* Trois tests neufs (« l'oubli ne frappe qu'à l'arrivée sur une
+pièce ») dans `MEDIUM-dateien-datencenter.test.js` : la garde exige un
+identifiant non vide, la forme nue n'existe plus, les trois hôtes gardent, et
+l'écrivain voisin garde sa vivacité. Deux de mes propres tests du même fichier
+épinglaient le littéral nu : **ré-ancrés** sur la forme durcie — le
+comportement qu'ils gardent (l'état suit le document, les onze états sont remis
+à zéro) est inchangé et reste asserté, donc c'est un ré-ancrage, pas un
+affaiblissement. 27 tests dans le fichier, tous verts ; `dateien` + lot
+578 verts ; `dokumentation`, `datencenter`, `phasec`, `projekte` 911 verts ;
+`npx eslint` propre sur mes dossiers.
+
 ## Notes de méthode
 
 * **Le texte a été vérifié avant chaque modification.** Quand la ligne citée ne
