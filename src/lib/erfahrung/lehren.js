@@ -100,6 +100,9 @@ export const LEHRE_REFUS = Object.freeze({
   unbekannte_lehre: "Diese Lehre gibt es nicht.",
   schon_geschlossen: "Diese Lehre ist schon geschlossen.",
   nicht_geschlossen: "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
+  // S061-5 (BUGS-947) : une lecture TOMBEE n est pas un magasin vide. Sans ce
+  //  refus, les trois portes d ecriture travaillaient sur une liste vide.
+  speicher_stumm: "Der Speicher hat nicht geantwortet: solange die Lehren nicht gelesen sind, wird keine geschrieben.",
 });
 
 /** Un refus NOMMÉ, dans la forme de la maison. */

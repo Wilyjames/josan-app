@@ -167,7 +167,26 @@ export function namenZuordnen(week, mitarbeiter) {
   }
   const bericht = new Map();
   const melden = (roh, art, ma, kandidaten) => {
-    const k = `${art}|${roh}`;
+    // ------------------------------------------------------------
+    //  S049-5 (BUGS-947) — LE RAPPORT SE CLASSAIT PAR LE NOM BRUT, LA SUITE
+    //  PAR LE NOM NORMALISE.
+    //
+    //  Deux ecritures du MEME nom inconnu (« Max Muster » et « max  muster »)
+    //  faisaient deux lignes « unbekannt ». `alleNamenAufloesen` cree une fiche
+    //  par ligne, puis range les deux sous `ziel.set(norm(roh))` : la seconde
+    //  ecrase la premiere, et la fiche creee pour la premiere reste au depot
+    //  SANS qu aucune cellule ne la nomme — un salarie fantome dans les
+    //  Stammdaten, et deux lignes a trancher pour un seul nom.
+    //  Le rapport se classe donc par la MEME clef que la suite : le nom
+    //  normalise. Les deux ecritures redeviennent une ligne, et ses `zellen`
+    //  comptent les deux cellules.
+    //  L identifiant reste dans la clef pour les cellules DEJA tranchees : la
+    //  meme orthographe peut y porter deux fiches differentes, et les fondre
+    //  en perdrait une.
+    // ------------------------------------------------------------
+    const k = art === "schon-entschieden"
+      ? `${art}|${norm(roh)}|${ma && ma.id ? ma.id : ""}`
+      : `${art}|${norm(roh)}`;
     const e = bericht.get(k) || { roh, art, nach: ma ? t(ma.name) : roh, maId: ma ? ma.id : "", zellen: 0, kandidaten: kandidaten || [] };
     e.zellen += 1; bericht.set(k, e);
   };
