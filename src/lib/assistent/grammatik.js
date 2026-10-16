@@ -364,7 +364,13 @@ function nameAus(text, liste) {
       if (re.test(n)) return { wert: k, text: k };
       continue;
     }
-    if (wort.includes(teile[0])) return { wert: k, text: teile[0] };
+    //  BUGS-947/S036-5 — UNE LECTURE EXACTE REND LE NOM DE LA MAISON, pas le
+    //  jeton coupe. `sicher` tombe quand le texte et le nom diffèrent, parce
+    //  que c'est la trace d'un nom reconnu a une lettre pres. Or « Groß »
+    //  donnait le jeton « gross » (le « ß » est ramene a « ss » avant la
+    //  coupure) et « Hanau- » donnait « hanau » : une lecture exacte se
+    //  declarait incertaine. La branche a plusieurs mots rendait deja `k`.
+    if (wort.includes(teile[0])) return { wert: k, text: k };
     const nah = wort.find((m) => fastGleich(m, teile[0]));
     if (nah) return { wert: k, text: nah };
   }
@@ -390,7 +396,15 @@ function alleAusTabelle(tabelle, n, sprache) {
       //  une question « wer ». Un verbe se reconnaît donc par son début, et la
       //  faute n'est pardonnée qu'à partir de six lettres, où la collision
       //  entre deux langues n'existe plus.
-      const treffer = w.find((m) => m === stamm || m.startsWith(stamm)
+      //  BUGS-947/S036-6 — ET LE PREFIXE NE VAUT PAS NON PLUS POUR LES
+      //  RACINES COURTES. « wer » (qui) dort au debut de « werden » : « Was
+      //  werden wir Montag machen » enregistrait un verbe que personne
+      //  n'avait employe, avec `sicher` vrai. Le meme travers vise toutes les
+      //  racines de moins de quatre lettres des six langues : « wo » dans
+      //  « Wochenende », « ev » (maison, turc) dans « evet », « pat » (lit,
+      //  roumain) dans « patron ». Sous quatre lettres, le mot ENTIER decide.
+      const treffer = w.find((m) => m === stamm
+        || (stamm.length >= 4 && m.startsWith(stamm))
         || (stamm.length >= 6 && fastGleich(m, stamm)));
       if (treffer) { out.push({ id, text: treffer, laenge: stamm.length }); break; }
     }
@@ -545,9 +559,16 @@ export function zuFrage(lesart) {
   const l = lesart || {};
   const zeit = l.zeit || null;
   const hatTag = Boolean(zeit && (zeit.datum || zeit.iso || zeit.wochentag != null));
+  //  BUGS-947/S036-7 — LE GARDE NE GARDAIT RIEN. `lesart || {}` protege d'une
+  //  lecture absente, puis la premiere branche lisait `includes` sur une liste
+  //  de conditions inexistante et mourait aussitot. `lesen` pose toujours
+  //  `bedingungen`, donc seul un appel direct le rencontrait — mais un garde
+  //  qui ne garde pas est pire que pas de garde : la fonction doit DIRE
+  //  qu'elle n'a pas de famille, pas lever un TypeError.
+  const bedingungen = Array.isArray(l.bedingungen) ? l.bedingungen : [];
 
   //  ① LA QUALITÉ. Un écart, une mesure, ou le mot « ouvert » avec un lieu.
-  if (l.objekt === "abweichung" || (l.bedingungen.includes("offen") && l.ort)) {
+  if (l.objekt === "abweichung" || (bedingungen.includes("offen") && l.ort)) {
     return { familie: FAMILIE.ABWEICHUNGEN, parameter: { ort: l.ort || null }, fehlt: [] };
   }
 
@@ -563,7 +584,7 @@ export function zuFrage(lesart) {
   }
 
   //  ③ CE QUI MANQUE À UNE PERSONNE OU À UNE SCHICHT.
-  if (l.verb === "was_fehlt" || (l.bedingungen.includes("unvollstaendig") && l.objekt === "schicht")) {
+  if (l.verb === "was_fehlt" || (bedingungen.includes("unvollstaendig") && l.objekt === "schicht")) {
     return { familie: FAMILIE.WAS_FEHLT, parameter: { person: l.person || null }, fehlt: [] };
   }
 

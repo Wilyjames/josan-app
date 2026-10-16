@@ -29,7 +29,14 @@ describe("UNITÉ · le Faktenraum dit ce qu'il a compris", () => {
     expect(felder).toContain("verb");
     expect(felder).toContain("zeit");
     expect(felder).toContain("ort");
-    expect(e.verstanden.find((x) => x.feld === "ort")).toMatchObject({ wert: "Kandel", text: "kandel" });
+    //  BUGS-947/S036-5 — le morceau rendu etait le jeton COUPE (« kandel »,
+    //  minuscule et sans « ß »). C'etait justement le defaut : `sicher` tombe
+    //  quand le texte et le nom diffèrent, et « Groß » rendait « gross », donc
+    //  une lecture EXACTE se declarait incertaine. Sur un nom reconnu
+    //  exactement, le texte rendu est desormais le nom de la maison ; sur une
+    //  faute de frappe, c'est toujours le mot tape — ce que le banc
+    //  src/__tests__/bugs947/l05/S036-5.test.js tient des deux cotes.
+    expect(e.verstanden.find((x) => x.feld === "ort")).toMatchObject({ wert: "Kandel", text: "Kandel" });
   });
 
   it("une question que personne ne lit ne fabrique aucune case fausse", () => {
