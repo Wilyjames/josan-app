@@ -18,7 +18,7 @@ Branche : `bugs947/l01-legacy-appjsx`. Base : `origin/bugs947/base`.
 |---|---|
 | Defauts nommes dans `L01-legacy-appjsx.md` | 109 |
 | Annexe R1-25 | 1 |
-| Routes par L16 (section de routage, lignes L01) | 38 — **30 faits, 8 NON FAIT avec leurs coordonnees** |
+| Routes par L16 (section de routage, lignes L01) | 38 — **31 faits, 7 NON FAIT avec leurs coordonnees** |
 | Routes par L10 (S125-7, S125-5) | 2 |
 | Demande de L06 (S178-2, cote appelant) | 1 |
 | Rouge prealable attribue | 1 (`agenten-bauB-app-material-monatsschloss-und-rollen`) |
@@ -34,9 +34,9 @@ qu'il faudrait y mettre, plus bas.
 | | |
 |---|---|
 | Commits sur la branche | 26 |
-| `App.jsx` lignes remplacees | **298 ajoutees / 298 otees**, 22050 lignes avant comme apres |
-| Fichiers neufs de `src/lib/bugs947/` | 13 |
-| Bancs neufs de `src/__tests__/bugs947/l01/` | 47 fichiers, **367 cas verts** (`TZ=Europe/Berlin`) |
+| `App.jsx` lignes remplacees | **318 ajoutees / 318 otees**, 22050 lignes avant comme apres |
+| Fichiers neufs de `src/lib/bugs947/` | 14 |
+| Bancs neufs de `src/__tests__/bugs947/l01/` | 48 fichiers, **390 cas verts** (`TZ=Europe/Berlin`) |
 | Bancs hors perimetre reancres (geste autorise par la coordination) | 18 |
 | Commentaires ajoutes dans `App.jsx` | **0** |
 
@@ -48,7 +48,7 @@ qu'une ligne d'appel qui en remplace une.
 Verification mecanique, a rejouer :
 
 ```
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 298  298
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx   # 318  318
 wc -l src/legacy/App.jsx                                            # 22050
 ```
 
@@ -328,6 +328,114 @@ mon perimetre et je ne l'ai pas touche.
 
 ---
 
+## DEUX TACHES TRANCHEES PAR LA FENETRE, ET CE QU'ELLES ONT FAIT SORTIR
+
+### Tache 1 — `A#5-②` : `dupB` donne enfin l'index de SEMAINE (`79043b3e6`)
+
+Fait. `dupB` lit et reecrit `state:hinweise` dans la meme cascade, passe `wi` dans
+le plan, et l'etat que **cet ecran** tient en memoire suit l'ecriture — comme les
+deux lignes voisines le font deja pour `state:ln` et `state:durchfuehrung`. Sans ce
+dernier point la table des notes lirait les anciens index jusqu'au prochain
+chargement.
+
+**L'ordre des deux moities, mesure.** `DUPLIKATION_HINWEIS_SPEICHER` **n'est pas
+encore sur cette branche** (il est sur `origin/bugs947/integration`). L'importer
+avant qu'il existe casserait mon build. La fonction de L04 rend **intact** tout
+magasin qu'elle ne connait pas : sur cette branche l'ecriture est donc un
+aller-retour sans effet — **jamais une ecriture fausse** — et elle devient juste le
+jour ou sa moitie arrive. Mon banc joue **les deux etats** et passe dans les deux.
+
+> **DETTE DECLAREE.** Le nom `"state:hinweise"` est ecrit en **litteral** dans
+> `App.jsx`. Quand la liste de L04 sera sur la base, cette ligne doit devenir
+> `...DUPLIKATION_HINWEIS_SPEICHER` : une liste recopiee divergerait au premier
+> magasin ajoute, et le commentaire voisin le dit deja. C'etait le seul choix qui
+> laissait le build passer **avant** et **apres** la fusion.
+
+### Tache 2 — `S206-5` : le site nomme ne peut pas le faire, et voici ce qui etait vraiment faux (`79043b3e6`)
+
+La decision demande que `App.jsx ~2050` pose la provenance. **Mesure : ce n'est pas
+faisable a ce site**, et mon banc garde la mesure. Le repli « bleibt beim alten
+Schreiber » est atteint **exactement** quand `istAuftrag` rend `fehlt`, et il ne le
+rend que dans deux cas — aucune clef, ou **aucune Schicht pour cette clef dans les
+semaines chargees**. Dans les deux cas il n'existe aucune Schicht a laquelle
+accrocher une provenance : elle vit sur une entree du sidecar clefee par l'identite
+de la Schicht. Le repli ne peut donc pas en poser une, et l'inventer dans `App.jsx`
+recopierait la forme du sidecar, qui n'est pas de mon perimetre.
+
+**Ce qui etait vraiment faux, trouve en mesurant ce site.** Les deux portes du
+Zeitbefund prennent un `kanal` et le posent dans la provenance
+(`quellen.ist.kanal`, `quellen.praesenz.kanal`) ; leur defaut est
+`"einsatzleiter"` — et **aucun appelant de `App.jsx` ne le passait**. Toute heure
+reelle etait donc enregistree comme venant de l'**Einsatzleitung** : celle qu'un
+Mitarbeiter saisit sur son propre ecran comme celle que le Lohn-Manager pose dans
+son decompte. La provenance existait, et elle nommait la mauvaise plume. Ce n'est
+pas un ornement : c'est elle que la reprise « nach Plan » interroge pour savoir si
+elle a le droit d'effacer une case, et c'est elle que les ecrans montrent pour dire
+a qui demander.
+
+La regle est **derivee** de deux vocabulaires existants (`KANAELE` et la session de
+`App.jsx`), pas inventee, et elle vit dans `src/lib/bugs947/zeitKanal.js` :
+Mitarbeiter → `"sakra"` ; Disposition dont le `drole` **est** un canal connu
+(`lohn`, `lnb`, `einsatzleiter`) → celui-la ; tout le reste garde
+`"einsatzleiter"`, c'est-a-dire exactement le defaut d'aujourd'hui. **`nach_plan` et
+`import` ne sont jamais rendus** : ce sont les canaux des ecritures en masse, et
+aucune session humaine ne doit pouvoir s'en reclamer — sinon une saisie a la main se
+deguiserait en remplissage automatique et la reprise l'effacerait. C'est S206-5 vu
+par l'autre bout. Une Disposition ne peut pas non plus se reclamer de `"sakra"`.
+
+### Le blocage de L09 sur les setters est leve, et sa mesure etait a moitie juste (`c9acd386b`)
+
+Sa parole : « `setConf` et `setMsgs` ne sont pas des setters React… L01 doit
+d'abord rendre ces deux setters capables de la recevoir. » **Exact pour `setConf`,
+deja faux pour `setMsgs`** : `setMsgs` passe par `frischerWert` depuis mon lot
+MEDIUM, et `frischerWert` **resout** une fonction avant d'ecrire
+(`lib/bugs947/frischerWert.js:42`). `setConf`, lui, passait `v` tel quel a
+`confAnwenden` : une fonction aurait ete rangee **comme valeur** dans l'etat React,
+dans la porte des Bestaetigungen et dans le miroir. C'est fait ; le `vorher` du
+miroir devient la valeur **fraiche** sur laquelle la projection a ete batie.
+
+### Six semis de demo partaient sans filet, pas trois (`bc955d569`)
+
+L11 nommait « trois `await` manquants ». Mesure : **six** de ces fonctions sont deja
+`async` sur cette branche et **aucune** n'etait ni attendue ni rattrapee, **aux deux
+sites**. Un semis qui echouait nommait son echec a personne.
+
+**Pourquoi ce n'est pas un `await`, et c'est probablement d'ou vient le compte de
+trois** : le premier site est le callback d'un `useEffect` **synchrone**. Un effet
+React ne doit pas etre async — il rendrait une promesse la ou React attend une
+fonction de nettoyage. On ne peut donc pas y attendre quoi que ce soit sans
+restructurer le bloc, c'est-a-dire sans **inserer** des lignes. Les six nomment
+desormais leur echec ; le `await` du second site (`useDemo`, async) change le
+**sequencement** et attend une tranche. Cinq autres deviennent `async` quand les
+moities de L05 et L11 arrivent : ici elles sont synchrones, donc un `.catch`
+planterait (`undefined.catch`) — elles restent nues et le banc garde ce fait, pour
+que personne ne « complete » la liste trop tot.
+
+### TROIS FAUX VERTS DU BANC DE L16 TOUCHENT MON LOT — mesure sur l'arbre reel
+
+L02 a prevenu que `A#46` ne peut pas detecter sa propre reparation et qu'il fallait
+chercher d'autres cas de la meme forme. **Mesure faite** : j'ai joue
+`src/__tests__/bugs947/l16/l16-vivants.test.js` (pris sur `origin/bugs947/integration`,
+joue dans mon arbre puis retire, non commis) contre mon `App.jsx` repare. Resultat :
+**14 verts, 1 rouge.**
+
+| Cas | Verdict reel | Pourquoi |
+|---|---|---|
+| `A#17/#21/#33/#41/#43/#45/#53/#54` | **ROUGE — juste** | ancres de texte : il voit mes huit reparations |
+| `A#16` | **FAUX VERT, structurellement permanent** | il **recopie** la garde dans une lambda locale (`gardeDeSaveIst`) et ne lit jamais `App.jsx`. J'ai remplace `parseHM` par `istHM` dans `saveIst` ; ce cas restera vert quoi qu'on fasse |
+| `A#5-②` | **FAUX VERT, structurellement permanent** | il n'interroge que `[...DUPLIKATION_PIPE_SPEICHER, ...DUPLIKATION_SCHICHT_SPEICHER]`. L04 a ajoute une **troisieme** liste, donc l'assertion reste vraie pour toujours — et il ne voit pas du tout mon volet appelant. L16 l'a reconnu lui-meme |
+| `A#5-①` | **FAUX VERT** | entierement simule, il ne lit pas `App.jsx` (L04 l'avait dit) |
+| `A#44` | vert — **et c'est juste** | `revDate` est toujours casse dans `lib/dates.js`, qui n'est pas de mon perimetre |
+
+**Consequence a router :** le defaut 16 et les deux volets du defaut 5 **n'ont aucun
+detecteur** — ils ne sont pas dans le cas groupe, et leurs trois cas ne peuvent pas
+rougir. Un lot qui attend leur rouge attendra toujours. Mes propres bancs les
+couvrent (`istHM` dans `src/lib/bugs947/zeit.js` et son banc ; le volet `dupB` dans
+`l09-s206-5-provenance-et-canal.test.js`), mais le fichier de L16 est a lui : c'est
+a lui de les retourner.
+
+---
+
 ## FICHIERS A ROUTER (hors de mon perimetre)
 
 Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
@@ -358,7 +466,7 @@ Je n'ai modifie **aucun** de ces fichiers. Chacun cite mot pour mot une ligne de
 
 ## INSERTIONS QUE JE N'AI PAS FAITES — le recalage appartient a la coordination
 
-**Aucune, et le compte le prouve : 298 lignes ajoutees pour 298 otees, 22050 lignes
+**Aucune, et le compte le prouve : 318 lignes ajoutees pour 318 otees, 22050 lignes
 avant comme apres, zero commentaire ajoute.** Les 109 defauts nommes, l'annexe et
 les defauts routes que j'ai pris se sont tous corriges **par remplacement**, parce
 que les regles qui demandaient plusieurs lignes sont parties dans
@@ -685,11 +793,11 @@ ils partagent un site ou une racine.
 
 ```
 git fetch origin && git checkout bugs947/l01-legacy-appjsx && npm ci
-TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 47 fichiers, 367 verts
+TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l01 --maxWorkers=1   # 48 fichiers, 390 verts
 npx eslint src/legacy/App.jsx src/lib/bugs947 src/__tests__/bugs947/l01    # zero
 npx vite build                                                            # passe
 wc -l src/legacy/App.jsx                                                  # 22050
-git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 298  298
+git diff --numstat origin/bugs947/base..HEAD -- src/legacy/App.jsx         # 318  318
 ```
 
 Je n'ai **pas** lance la suite complete (consigne). J'ai en revanche joue, a chaque
