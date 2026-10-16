@@ -1270,6 +1270,10 @@ et fait re-deriver une fenetre dans le mauvais sens.
 
 ## Les commits
 
+Les commits de FOND. Une correction qui ne fait que rectifier un numero dans
+ce tableau n y figure pas : un tableau qui court apres son propre numero de
+commit ne peut jamais se fermer.
+
 | | |
 |---|---|
 | `b9888d905` | Les droits d ecriture de app_state sont juges par la base, plus seulement par l ecran |
@@ -1295,7 +1299,7 @@ et fait re-deriver une fenetre dans le mauvais sens.
 | `6a282ff59` | La verification de `state:lohnkosten` entre dans le rapport que Wilfrid lit avant de jouer les migrations |
 | `cb9ef74a6` | Un correctif d idempotence pose, puis **retire** : voir les deux lignes suivantes |
 | `199e01bc5` | Je retire mon correctif : deux bancs qui FONT TOURNER la porte mesurent le contraire de mon critere |
-| `0b8569740` | Un empilement ecrit `[...(x || [])]` n est plus invisible : deux portes cessent de se declarer remplacantes |
+| `1eb4bb1a5` | Un empilement ecrit `[...(x || [])]` n est plus invisible : deux portes cessent de se declarer remplacantes |
 
 ```
 git push -u origin bugs947/l15-gardes-droits
