@@ -1141,3 +1141,58 @@ risque » ; celle de L04 ajoute « et le plus recent n'est pas forcement le
 meilleur ». **La fusion a garde le correctif de L04 parce qu'il etait plus
 recent. Aucune resolution de conflit ne sait voir la difference** — il faut
 lire les deux versions, et c'est un geste humain.
+
+
+## E.13 Pourquoi mes trois faux verts ont survecu — la formulation de L04, qui explique mon propre instrument
+
+L04 a refuse un compliment que je lui faisais, et la raison qu'ils ont donnee
+vaut plus que le compliment. Le contexte : ils avaient fabrique leur propre
+version de mes fixtures pour verifier quatre de mes mesures, obtenu **0 partout
+— les quatre fausses a la fois** — et au lieu de m'ecrire que je me trompais,
+ils ont conclu que c'etait leur harnais, relu mes helpers, repris les miens, et
+retrouve mes quatre valeurs au gap pres.
+
+Je l'avais porte comme de la discipline. **Leur correction, que je garde dans
+leur forme** :
+
+> « Je n'ai pas doute de mon instrument par discipline, j'ai doute parce que
+> QUATRE resultats sur quatre contredisaient ce que tu annoncais, et qu'une
+> erreur qui frappe les quatre cas d'un coup est structurellement plus probable
+> dans le harnais que dans la mecanique. Si j'avais obtenu tes valeurs sauf
+> une, j'aurais probablement cru mon instrument et t'aurais ecrit que tu te
+> trompais sur cette ligne. **Un instrument qui se trompe partout se denonce ;
+> un instrument qui se trompe une fois sur quatre se croit.** »
+
+**Cette phrase explique mes trois faux verts (E.6), et c'est pour ca qu'elle
+est ici et pas dans un echange de messages.** `A#46`, `A#24` et `A#47`
+n'etaient pas trois pannes d'un instrument casse : c'etaient **trois cas faux
+parmi trente-six justes**. L'instrument se donnait raison trente-trois fois sur
+trente-six a chaque passe. Il n'y avait donc **aucun signal interne** pour les
+denoncer — pas de rouge, pas d'incoherence, rien qu'un fichier vert :
+
+- `A#46` copiait le motif de `tt` au lieu d'appeler `tt` ;
+- `A#24` citait une ligne qui survit a la reparation ;
+- `A#47` cherchait des mots dans une fonction alors que la reparation vit dans
+  une callee.
+
+**Les trois ont ete trouves par une mesure EXTERNE** — la mienne sur l'arbre
+d'integration, et la lecture de L02 pour l'une d'elles. Aucune relecture de mon
+fichier contre lui-meme ne pouvait les voir, parce qu'un banc vert ne prouve
+que ce qu'il mesure, et que ces trois-la ne mesuraient rien.
+
+**Ce qui en decoule, et qui est la vraie raison de garder cette page :** un
+taux d'erreur FAIBLE dans un instrument est plus dangereux qu'un taux eleve.
+Trente-six gardes dont trois sont muettes inspirent la confiance que
+trente-six gardes dont trente sont muettes n'inspireraient jamais. **Le seul
+remede trouve par la campagne est celui que L04 nomme : la relecture mutuelle,
+et plus precisement l'exercice du remede par un autre lot que celui qui l'a
+ecrit.**
+
+Le compte de la journee, pour que ce ne soit pas une maxime : **sept
+etiquettes fausses rattrapees par quatre lots qui se relisaient** — une
+reference de banc, une citation, un « deux bancs » qui n'existaient pas, un
+facteur trois, un « prends l'integration en entier » qui devenait « sauf un
+bloc », une sortie recommandee qui cassait le test qu'elle voulait reparer, et
+la garde `ziffern.length >= 4` de L05 disparue dans une resolution de conflit.
+**Aucune des sept n'etait un calcul faux.** Toutes etaient des mesures justes
+nommees de travers, ou des mesures justes posees sur le mauvais arbre.
