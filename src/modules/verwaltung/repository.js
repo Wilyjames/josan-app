@@ -187,6 +187,9 @@ import {
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
   psaArtikelFehler, psaBestellungFehler, urlaubstage,
   neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan, jahreVonTagen,
+  // BUGS-947 (L16 · défaut 9) — la nature de l'absence : seule « Urlaub »
+  // se prend sur le solde payé. La règle et ses raisons vivent chez elle.
+  istUrlaubAnrechenbar,
   // Q22 (03.09.2026) — la poche `genommenJahre` est enfin LUE : le passage
   // d'année la replie dans `genommen`. Voir logic.js `jahresUebergang`.
   // 03.09.2026 — le déclencheur d'échéance vit désormais au magasin, plus dans
@@ -2083,16 +2086,50 @@ const kv = {
    *  déjà ne s'ajoute pas une seconde fois (deux Anträge qui se chevauchent).
    *  L'Antrag est tout de même inscrit au registre, avec les seuls jours
    *  qu'il compte réellement, pour que son storno rende juste. */
-  async urlaubVerbuchen({ maId, antragId, von, bis, akteur }) {
+  // BUGS-947 (L16 · défaut 9, en partage avec L01) — `art` : LA NATURE DE
+  // L'ABSENCE, ET ELLE TRANCHE. Le formulaire offre « Urlaub »,
+  // « Unbezahlt frei », « Fortbildung » et « Sonstiges » ; une seule se prend
+  // sur le solde de congés PAYÉS. Cette porte n'avait aucun paramètre pour
+  // l'entendre : trois jours de formation retiraient trois jours de vacances.
+  //
+  // LE PARAMÈTRE EST FACULTATIF, et son absence vaut le comportement d'hier
+  // (voir `istUrlaubAnrechenbar`, logic.js, qui porte la règle et ses raisons).
+  // Quand la nature N'EST PAS anrechenbar : le compte ne bouge pas d'un jour,
+  // et l'Antrag est tout de même inscrit au registre avec `tage: 0`, sa nature
+  // et sa période — comme le fait déjà le cas « jours déjà couverts ». Sans
+  // cette inscription, son storno ne saurait pas qu'il n'a rien à rendre, et
+  // la liste des absences perdrait la trace de la décision. `tageListe` reste
+  // VIDE : ce registre est celui des jours PAYÉS, et une Fortbildung n'en
+  // consomme aucun — un vrai congé posé sur les mêmes jours doit donc encore
+  // pouvoir les compter.
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null }) {
     if (!maId) throw new Error("Mitarbeiter fehlt");
     if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     if (antragId && gebucht[antragId]) return { tage: 0, konto, schonGebucht: true };
+    if (!istUrlaubAnrechenbar(art)) {
+      const ohne = { ...konto, gebuchteAntraege: antragId
+        ? { ...gebucht, [antragId]: { tage: 0, tageListe: [], art: clean(String(art)),
+          am: new Date().toISOString(), von, bis, nichtAngerechnet: true } }
+        : gebucht, ...herkunftFelder(akteur) };
+      if (antragId) {
+        await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: ohne } });
+        await spure({ aktion: "urlaub_nicht_angerechnet", akteur: akteur || null,
+          ref: { mitarbeiterId: maId, antragId, von, bis },
+          vorher: String(+konto.genommen || 0), nachher: String(+konto.genommen || 0),
+          details: { mitarbeiterId: maId, antragId, von, bis, art: clean(String(art)),
+            tage: 0 } });
+        try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+      }
+      return { tage: 0, konto: antragId ? ohne : konto, nichtAngerechnet: true,
+        art: clean(String(art)) };
+    }
     const tageListe = neueUrlaubstage(gebucht, von, bis);
     const tage = tageListe.length;
-    if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis };
+    if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis,
+      ...(clean(String(art == null ? "" : art)) ? { art: clean(String(art)) } : {}) };
     // Q13, 02.09.2026, agents (R04) — « un congé à cheval sur le 31.12 se
     // décompte entièrement sur l'année en cours ». RÈGLE TRANCHÉE PAR
     // WILFRID : on COUPE AU 31.12 — les jours de janvier vont sur le droit de
