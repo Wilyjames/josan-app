@@ -23,16 +23,17 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 
 | Mesure | Resultat |
 |---|---|
-| `TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l07` | **200 clauses, 0 rouge** |
-| `TZ=UTC` (meme chemin) | **200 clauses, 0 rouge** |
-| `TZ=America/Los_Angeles` (meme chemin) | **200 clauses, 0 rouge** |
-| `TZ=Europe/Berlin` sur les trois dossiers `__tests__` du lot + mes clauses | **1911 clauses, 0 rouge** |
-| `TZ=UTC` (idem) | **1911 clauses, 0 rouge** |
-| `TZ=America/Los_Angeles` (idem) | **1911 clauses, 0 rouge** |
+| `TZ=Europe/Berlin npx vitest run src/__tests__/bugs947/l07` | **215 clauses, 0 rouge** |
+| `TZ=UTC` (meme chemin) | **215 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (meme chemin) | **215 clauses, 0 rouge** |
+| `TZ=Europe/Berlin` sur les trois dossiers `__tests__` du lot + mes clauses | **1926 clauses, 0 rouge** (1711 + mes 215) |
+| `TZ=UTC` (idem) | **1926 clauses, 0 rouge** |
+| `TZ=America/Los_Angeles` (idem) | **1926 clauses, 0 rouge** — et une mesure a verifier : la passe de Los Angeles a rendu **une clause de plus** que les deux autres (1912 contre 1911) au tour precedent. Un compte de clauses qui depend du fuseau ambiant veut dire qu une clause du depot est engendree sous condition. **Je rejoue les trois passes en comparant les TITRES** pour nommer laquelle ; ce n est pas un rouge, mais ca ne doit pas rester sans nom. |
+| Les 68 fichiers de bancs du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen` | **1585 clauses, 3 rouges** — les trois routes ci-dessous, aucun autre |
 | `npx eslint` sur mes trois modules et mes clauses | **0 probleme** |
 | `npm run build` (construction de production) | **passe** — `vite build` + les deux scripts d apres-coup ; les trois avertissements `INEFFECTIVE_DYNAMIC_IMPORT` pre-existent et ne touchent aucun de mes fichiers |
 
-Le dossier de clauses compte **quinze fichiers**, **200 clauses en tout**. Chacun a ete verifie ROUGE sur le code d avant (`git stash
+Le dossier de clauses compte **seize fichiers**, **215 clauses en tout**. Chacun a ete verifie ROUGE sur le code d avant (`git stash
 -- src/modules`, puis rejeu ; le nombre entre parentheses est le nombre de
 clauses rouges avant le correctif) :
 
@@ -47,12 +48,13 @@ clauses rouges avant le correctif) :
 | `S136-S138-fuhrpark.test.js` | 22 | 13 |
 | `S136-1-S137-waechter.test.js` | 13 | — (durcie au paquet `0f6f5dafb`) |
 | `S134-S136-fuhrpark-low.test.js` | 9 | 8 (la 9e est la preuve du rejet de S134-7, verte des deux cotes a dessein) |
-| `S151-S153-kraftstoff.test.js` | 21 | 16 (la clause S152-8 a ete RESSERREE au troisieme tour ; deux de ses clauses neuves sont vertes des deux cotes a dessein, elles portent une PROPRIETE que la base tenait deja) |
+| `S151-S153-kraftstoff.test.js` | 22 | 16 (la clause S152-8 a ete RESSERREE au troisieme tour ; deux de ses clauses neuves sont vertes des deux cotes a dessein, elles portent une PROPRIETE que la base tenait deja) |
 | `S146-S150-ecrans-kraftstoff.test.js` | 19 | 15 (la clause S146-6 a ete RESSERREE au troisieme tour — voir plus bas) |
 | `S151-S153-kraftstoff-low.test.js` | 19 | 13 |
 | `S145-S150-ecrans-kraftstoff-low.test.js` | 32 | 26 |
 | `L07-RELAIS-du-droit.test.js` | 6 | 4 (elle nomme les quatre portes) |
 | `L07-VERROUS-second-tour.test.js` | 9 | **9** (voir « second tour » plus bas) |
+| `L07-FICHES-monat.test.js` | 14 | — : ce banc n a pas de « avant ». Il EXERCE les fiches `monat` que je rends a la fenetre, et il a trouve quatre choses en les jouant (voir sa section). |
 
 **Je n ai pas joue la suite complete** (consigne 7), ni `npm run lint` en
 entier : la base porte 23 problemes de lint qui ne sont pas de moi (releve de
@@ -757,30 +759,50 @@ Aucun seuil baisse, aucun banc affaibli. Et la lecon est la meme qu au second
 tour des verrous : **une clause qui cite la FORME d un correctif peut geler son
 defaut ; il faut lui demander la PROPRIETE.**
 
-## LES FICHES `monat` DEMANDEES PAR LA FENETRE DE BUREAU
+## LES FICHES `monat` DEMANDEES PAR LA FENETRE DE BUREAU — EXERCEES, PAS ECRITES
 
-Trois portes m etaient demandees. **Je n en fournis que deux, et la troisieme
-est une question** — parce qu elle ne rend AUCUN motif, et une fiche qui en
-inventerait un ferait rougir le banc ⑦.
+Le lot L09 a mis la barre, et elle est juste : **« une fiche que personne n a
+exercee ne vaut rien. »** J ai donc ecrit mes fiches **dans un banc qui les
+joue** —
+`src/__tests__/bugs947/l07/L07-FICHES-monat.test.js`, **14 clauses, vertes** —
+plutot que de les recopier de memoire. Le bloc ci-dessous **est** la constante
+`FICHES` de ce banc : si la fiche et la porte divergent, le banc rougit. Les
+motifs se comparent **caractere pour caractere** (`toBe`, et non
+`toThrow(chaine)` qui ne teste qu une sous-chaine et laisserait passer un motif
+tronque — la remarque est de L09).
 
-Les motifs sont releves **a la ligne ou la phrase vit**, pas de memoire. Deux
-precisions qui decident de la reussite de la fiche :
+**L exercice a trouve quatre choses, dont une que personne ne m avait signalee.**
 
-· **`durchgefuehrtSetzen`** — la phrase est composee : le gabarit vit dans le
-  garde partage (`repository.js:65`,
-  `Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den
-  Monatsabschluss öffnen.`) et le `${was}` est fourni a l appel
-  (`repository.js:1186`) : `"Als durchgeführt markieren"` quand on marque,
-  `"Durchführung zurücknehmen"` quand on reprend. **Le mois lu est celui de
-  `fg.datum`** — la Fahrgemeinschaft elle-meme doit donc etre datee du 27.11,
-  l entree ne porte pas de date. Et `schichtStatus` doit rester absent, sinon
-  le controle §15 refuse AVANT le mois.
-· **`tankbelegDirektLoeschen`** — la phrase vit dans `monatsTor`
-  (`kraftstoff/repository.js:367`) et l appel (`:950`) ne passe **pas**
-  d `ausweg` : la phrase s arrete donc apres « öffnen », sans « oder … ».
-  **`grund` est OBLIGATOIRE et controle AVANT le mois** : sans lui le motif
-  rendu serait `Grund ist Pflicht`. Et le mois lu est celui du Beleg STOCKE
-  (`von`, sinon `datum`, sinon `createdAt`), pas celui de l entree.
+| | Ce que l exercice a appris |
+|---|---|
+| ① **l horloge** (releve par L13, chemins par L10 et L09) | `abschlussRepository.schliessen` refuse avec « Ein Monat in der Zukunft wird nicht geschlossen », et au 16.10.2026 **novembre EST futur**. Mon banc **seme** donc l etat (`state:monatsabschluss`, `{ "2026-11": { status: "geschlossen" } }`) : `istGeschlossen` ne fait que LIRE, donc `zukunftFehler` n est jamais atteint. **Une clause prouve les deux moities** : le mois est bien clos par semis, ET la porte refuse bien quand on l appelle. |
+| ② **les marques** (corrigees par L06) | le gabarit qu on m avait transmis portait `{monat}` ; **la marque est le NOM DE LA VARIABLE interpolee par la fonction qui leve.** Pour `monatSperrePruefen` ce sont donc **`{m}` ET `{was}`** ; pour `monatsTor`, `{monat}` (sa variable s appelle vraiment ainsi). Une clause lit les deux `throw` dans la source pour le prouver, et une autre **rejoue la regle du controle ⑦** telle que L06 l a mesuree : `motif.split(/\{[^}]*\}/)`, chaque fragment de 3 caracteres ou plus doit se lire dans la fenetre `n-3..n+3` de la `quelle`. |
+| ③ **une autre garde qui leve d abord** (L09, L06, L10) | mes deux portes en ont, et **l exercice les nomme au lieu de les supposer** : `durchgefuehrtSetzen` veut une FG qui existe (« Fahrgemeinschaft nicht gefunden. ») et un `schichtStatus` **absent** (sinon §15 leve d abord) ; `tankbelegDirektLoeschen` veut un `grund` non vide (« Grund ist Pflicht ») et un Beleg direct non supprime (« Tankbeleg nicht gefunden ») — **les deux controles passent AVANT le verrou**. Le banc le prouve dans les deux sens : avec l entree de la fiche on obtient le motif du MOIS, sans le `grund` on obtient l autre. |
+| ④ **LE MONDE DOIT NAITRE AVANT LA CLOTURE** — trouve en jouant, par personne d autre | mes deux fiches decrivent une piece **du 27.11**. Or les portes qui la CREENT portent la meme garde de mois : un harnais qui seme la cloture d abord ne peut plus rien creer (`bestaetigen` rend « Monat 2026-11 ist geschlossen — Fahrgemeinschaft bestätigen nicht mehr möglich… », `tankbelegDirektAnlegen` le sien). C est l ordre naturel du Drehbuch — les pieces de novembre existent, puis le 03.12 on arrete novembre — **mais une fiche qui ne le dit pas le laisse deviner.** Les chevrons de mes deux `eingabe` le disent desormais en clair. **Je ne l avais pas vu en ecrivant les fiches ; je l ai vu en les jouant.** |
+
+Deux precisions de plus, parce qu elles decident de la reussite des fiches :
+
+· **`rolle` n est pas un parametre de mes deux portes.** `durchgefuehrtSetzen(id,
+  ja, akteur, { schichtStatus })` et `tankbelegDirektLoeschen({ belegId, grund,
+  akteur })` ne le prennent pas, et `monatSperrePruefen` / `monatsTor` ne jugent
+  aucun droit. Je l ai donc **retire** de mes deux `eingabe` — le gabarit Büro le
+  portait, mes portes non. (C est la remarque de harnais de L09, vue de l autre
+  cote : chez lui le droit passe par `torWache` et la session ; chez moi il n y
+  en a simplement pas a cet endroit.)
+· **`tankbelegDirektLoeschen` ne passe pas d `ausweg` a `monatsTor`**, donc la
+  phrase s arrete apres « öffnen », sans « oder … ». Et le mois lu est celui du
+  Beleg **stocke** (`von`, sinon `datum`, sinon `createdAt`), pas celui de
+  l entree.
+
+**ET LA `quelle` ETAIT DEJA PERIMEE — L06 avait raison a la ligne.** Il avertit
+que ses neuf blocs pointent le meme `throw` a `:167` sur la base et `:246` chez
+lui. Le mien a bouge **dans ma propre branche, pendant cette session** : le
+`throw` de `monatsTor` etait a `:367` quand je l ai releve ce matin, il est a
+**`:351`** depuis que j ai retire un lecteur devenu inutile au troisieme tour.
+**Mon banc l a attrape** — la clause ⑦ a rougi sur le vieux numero. Les deux
+`quelle` ci-dessous valent donc **sur `bugs947/l07-fahrzeuge` a `755cf6081`**,
+et il faudra les recaler apres la fusion ; l outil que L12 offre
+(`recalage.mjs`) est fait pour exactement cela.
 
 <<<BUGS947-MONAT-L07-DEBUT>>>
 ```json
@@ -788,35 +810,38 @@ precisions qui decident de la reussite de la fiche :
   "fahrgemeinschaftenRepository.durchgefuehrtSetzen": {
     "monat": {
       "eingabe": {
-        "id": "<id d'une Fahrgemeinschaft datee du 27.11, statut Bestaetigt>",
+        "id": "<id d'une Fahrgemeinschaft du 27.11 CREEE AVANT la cloture, statut Bestaetigt>",
         "ja": true,
-        "akteur": "Sabine Krug",
-        "rolle": "lohn"
+        "akteur": "Sabine Krug"
       },
-      "motif": "Monat {monat} ist geschlossen — Als durchgeführt markieren nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
       "quelle": "src/modules/fahrgemeinschaft/repository.js:65"
     }
   },
   "kraftstoffRepository.tankbelegDirektLoeschen": {
     "monat": {
       "eingabe": {
-        "belegId": "<id d'un Tankbeleg DIRECT, non supprime, von = 27.11>",
+        "belegId": "<id d'un Tankbeleg DIRECT du 27.11 CREE AVANT la cloture, non supprime>",
         "grund": "LAUF 4, essai : retrait tente apres la cloture de novembre",
         "akteur": "Sabine Krug"
       },
       "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-      "quelle": "src/modules/kraftstoff/repository.js:367"
+      "quelle": "src/modules/kraftstoff/repository.js:351"
     }
   }
 }
 ```
 <<<BUGS947-MONAT-L07-FIN>>>
 
+`{was}` vaut **`Als durchgeführt markieren`** quand on marque et
+**`Durchführung zurücknehmen`** quand on reprend : **une clause joue les deux**,
+pour que la marque ne soit pas decorative.
+
 ### La troisieme porte ne rend pas de motif — et c est voulu
 
 `fahrgemeinschaftenRepository.stornoKaskade` **ne LEVE pas sur un mois clos :
 elle ECARTE l entree et continue.** C est ma decision au S133-6, ecrite en
-clair a `src/modules/fahrgemeinschaft/repository.js:1331-1337` :
+clair dans le fichier :
 
 ```js
 // ... Elle est best-effort et jamais bloquante : on ne LEVE pas, on ECARTE le
@@ -831,19 +856,19 @@ for (const b of roh) {
 storno d une Schicht, qui touche plusieurs Fahrgemeinschaften a la fois. Si elle
 levait sur la premiere qui tombe dans un mois clos, elle abandonnerait **toutes
 les autres en plein milieu** — et le storno de la Schicht, lui, est deja ecrit.
-Un refus laisserait donc l etat a moitie fait, ce qui est pire que l ecart.
+Un refus laisserait l etat a moitie fait, ce qui est pire que l ecart.
 
-Donc une fiche `monat` au gabarit a trois champs ne convient pas ici : il n y a
-pas de phrase a lire. **Ce qu il faudrait assurer a la place**, si la fenetre
-veut couvrir cette porte, c est le FAIT et non le motif : une Fahrgemeinschaft
-d un mois clos **garde son statut** apres la cascade, tandis que ses voisines
-d un mois ouvert passent a `Beendet` ou `Problem`. Ma clause
-`src/__tests__/bugs947/l07/S133-7-mois-cloture.test.js` le mesure deja ainsi ;
-le banc ⑦ peut la citer plutot que d attendre un motif qui n existe pas.
-**C est la seule chose de tout mon lot qui demande une tranche de la fenetre :
-accepte-t-elle une fiche sans `motif` pour cette porte, ou prefere-t-elle que la
-cascade se mette a lever ?** Je ne la fais pas lever de mon cote : ce serait
-changer un comportement voulu sur la base d une forme de fiche.
+Donc une fiche au gabarit a trois champs ne convient pas : **il n y a pas de
+phrase a lire.** Ce qu il faut assurer a la place, c est **le FAIT** — et mon
+banc le fait, dans la meme forme que les autres clauses : la cascade ne leve
+pas, et la Fahrgemeinschaft du mois clos **garde son statut**.
+
+**LA QUESTION, ET C EST LA SEULE DE TOUT MON LOT :** la fenetre accepte-t-elle
+une fiche **sans `motif`** pour cette porte — le banc ⑦ citant alors ma clause
+plutot qu une phrase qui n existe pas — ou prefere-t-elle que la cascade se
+mette a lever ? **Je ne la fais pas lever de mon cote** : ce serait changer un
+comportement voulu, sur de l argent deja ecrit, pour satisfaire la forme d une
+fiche.
 
 ## LES DEFAUTS MAL ROUTES PAR L14 — RECUS, FAITS, NOMMES
 
