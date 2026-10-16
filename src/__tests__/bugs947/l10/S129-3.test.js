@@ -11,13 +11,17 @@
 //  ET LE PIEGE : `!gegenstandslos` n'est PAS « la Schicht est la ». Sans la
 //  liste des Schichten actives, la fonction ne sait RIEN, et une ignorance
 //  ne rouvre pas un classement (c'est ce que le banc u3-2 F7 garde). D'ou
-//  `schichtLage`, qui a trois reponses au lieu de deux.
+//  `schichtLageDesFalls`, qui a trois reponses au lieu de deux. (Le nom porte
+//  son module : `src/data/schichtTor.js` exporte deja un `schichtLage(ref)`
+//  asynchrone, d'un tout autre sens — deux noms identiques auraient fait
+//  recevoir une Promise a qui importerait le mauvais, toujours vraie et jamais
+//  `=== "da"`.)
 //
 //  Fixtures inventees, aucune donnee personnelle.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {
-  faelleAbgleichen, gegenstandslos, schichtLage, FALL_STATUS, FALL_GRUND, fallFakt, FAKT,
+  faelleAbgleichen, gegenstandslos, schichtLageDesFalls, FALL_STATUS, FALL_GRUND, fallFakt, FAKT,
 } from "../../../modules/einsatzsteuerung/logic.js";
 
 // Un cas d'une famille que ce module ne sait pas juger : son fait est UNKLAR.
@@ -36,7 +40,7 @@ describe("S129-3 · hinfaellig n'est pas un etat final", () => {
   it("la Schicht revient dans la liste des actives : le cas rouvre, avec son motif", () => {
     const ktx = { aktiveSchichten: new Set(["b0:5"]) };
     expect(gegenstandslos(CAS, ktx)).toBe(false);
-    expect(schichtLage(CAS, ktx)).toBe("da");
+    expect(schichtLageDesFalls(CAS, ktx)).toBe("da");
     const { faelle, aenderungen } = faelleAbgleichen([CAS], ktx);
     expect(faelle[0].status).toBe(FALL_STATUS.OFFEN);
     expect(aenderungen).toEqual([{ schluessel: CAS.schluessel,
@@ -45,14 +49,14 @@ describe("S129-3 · hinfaellig n'est pas un etat final", () => {
 
   it("la Schicht manque toujours : le cas reste classe", () => {
     const ktx = { aktiveSchichten: new Set(["b0:9"]) };
-    expect(schichtLage(CAS, ktx)).toBe("weg");
+    expect(schichtLageDesFalls(CAS, ktx)).toBe("weg");
     const { faelle } = faelleAbgleichen([CAS], ktx);
     expect(faelle[0].status).toBe(FALL_STATUS.HINFAELLIG);
   });
 
   it("SANS la liste, on ne sait rien — et une ignorance ne rouvre rien", () => {
     for (const ktx of [{}, null, { aktiveSchichten: null }, { aktiveSchichten: "b0:5" }]) {
-      expect(schichtLage(CAS, ktx || {})).toBe("unbekannt");
+      expect(schichtLageDesFalls(CAS, ktx || {})).toBe("unbekannt");
       const { faelle, aenderungen } = faelleAbgleichen([CAS], ktx);
       expect(faelle[0].status).toBe(FALL_STATUS.HINFAELLIG);
       expect(aenderungen).toHaveLength(0);
@@ -61,7 +65,7 @@ describe("S129-3 · hinfaellig n'est pas un etat final", () => {
 
   it("un cas sans reference de Schicht n'est jugeable d'aucun cote", () => {
     const sans = { ...CAS, ref: {} };
-    expect(schichtLage(sans, { aktiveSchichten: new Set(["b0:5"]) })).toBe("unbekannt");
+    expect(schichtLageDesFalls(sans, { aktiveSchichten: new Set(["b0:5"]) })).toBe("unbekannt");
     const { faelle } = faelleAbgleichen([sans], { aktiveSchichten: new Set(["b0:5"]) });
     expect(faelle[0].status).toBe(FALL_STATUS.HINFAELLIG);
   });

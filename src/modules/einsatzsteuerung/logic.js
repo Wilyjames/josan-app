@@ -2200,7 +2200,13 @@ export function fallFakt(fall, kontext = {}) {
  *  Les confondre, c'est rouvrir un classement sur une ignorance.
  *
  *  Rend `"weg"`, `"da"` ou `"unbekannt"` — la même grammaire que `FAKT`. */
-export function schichtLage(fall, kontext = {}) {
+// 16.10.2026 · BUGS-947 — LE NOM PORTE SON MODULE. `src/data/schichtTor.js`
+// exporte DEJA un `schichtLage(ref)`, asynchrone et d'un tout autre sens.
+// Deux noms identiques pour deux choses differentes sont un piege : qui
+// importerait le mauvais recevrait une Promise, toujours vraie et jamais
+// `=== "da"`, et la reouverture ci-dessous ne partirait plus jamais — en
+// silence. Celui-ci juge un FAIT, pas une reference de Schicht.
+export function schichtLageDesFalls(fall, kontext = {}) {
   const aktiv = (kontext || {}).aktiveSchichten;
   const key = fall && fall.ref && fall.ref.schichtKey;
   if (!key) return "unbekannt";                    // sans reference, on ne juge pas
@@ -2213,7 +2219,7 @@ export function schichtLage(fall, kontext = {}) {
  *  juge pas : une liste manquante ne doit pas faire passer tous les cas
  *  pour caducs d'un coup. */
 export function gegenstandslos(fall, kontext = {}) {
-  return schichtLage(fall, kontext) === "weg";
+  return schichtLageDesFalls(fall, kontext) === "weg";
 }
 
 /** Les motifs sont des CODES, pas des phrases. La convention du depot
@@ -2272,7 +2278,7 @@ export function faelleAbgleichen(faelle = [], kontext = {}) {
         // parce que le probleme est REVENU.
         nach = von === FALL_STATUS.UEBERNOMMEN ? von : FALL_STATUS.OFFEN;
         if (nach !== von) grund = FALL_GRUND.WIEDER_DA;
-      } else if (von === FALL_STATUS.HINFAELLIG && schichtLage(f, ktx) === "da") {
+      } else if (von === FALL_STATUS.HINFAELLIG && schichtLageDesFalls(f, ktx) === "da") {
         // 16.10.2026 · BUGS-947 S129-3 — HINFAELLIG N'EST PAS UN ETAT FINAL.
         // `hinfaellig` ne se pose QUE par `gegenstandslos` : la Schicht avait
         // disparu, donc la question ne se posait plus. Quand la Schicht
@@ -2283,7 +2289,7 @@ export function faelleAbgleichen(faelle = [], kontext = {}) {
         // le probleme tient n'est pas une raison de tenir pour disparue une
         // Schicht qu'on voit dans la liste des actives.
         //
-        // La condition est `schichtLage === "da"`, jamais `!gegenstandslos` :
+        // La condition est `schichtLageDesFalls === "da"`, jamais `!gegenstandslos` :
         // sans la liste des Schichten actives on ne sait RIEN, et une
         // ignorance ne rouvre pas un classement (banc u3-2, F7).
         nach = FALL_STATUS.OFFEN;

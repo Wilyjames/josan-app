@@ -49,6 +49,36 @@ pas traduits, ce que fait tout texte neuf de ce depot.
 | `Kein Bedarf für diesen Zeitraum gefunden.` | `components/AssistentPanel.jsx` | S121-7 : l etat vide du BESOIN parlait des propositions. |
 | `plant gerade` et `Weitere Sitzungen planen gerade` | `components/PlanPraesenz.jsx` | S125-4 : sans filtre sur un Kasten, la pastille ne peut pas dire « diesen Kasten ». |
 
+<!-- BUGS-947-L10-I18N-DEBUT — bloc lisible par programme : une phrase allemande
+     par entree, puis ses cinq traductions. Ne rien ajouter d autre dans ce bloc. -->
+
+### Bloc i18n L10 — quatre phrases, cinq traductions chacune
+
+Chaque phrase est la chaine EXACTE passee a `tt(...)` dans le code pousse ici.
+Les rendus suivent les voisines deja posees dans `src/i18n.auto.js` : « Wer plant
+gerade » / « Andere Sitzung » / « Weitere Sitzungen bearbeiten diesen Kasten »
+pour les deux phrases de la pastille de presence, « Bestätigter Bedarf » et
+« Nichts in diesem Zeitraum. » pour celle de l Assistent, et « Fremdfirma » /
+« Maßnahme » pour celle du Kasten.
+
+| de | fr | en | tr | pl | ro |
+|---|---|---|---|---|---|
+| `Eine Fremdfirma passt nicht zu einer Josan-Maßnahme` | Une entreprise extérieure ne convient pas à une mesure Josan | An external company does not fit a Josan measure | Yabancı bir firma bir Josan önlemine uymaz | Firma zewnętrzna nie pasuje do działania Josan | O firmă externă nu se potrivește cu o măsură Josan |
+| `Kein Bedarf für diesen Zeitraum gefunden.` | Aucun besoin trouvé sur cette période. | No demand found for this period. | Bu dönem için ihtiyaç bulunamadı. | Nie znaleziono potrzeby w tym okresie. | Niciun necesar găsit în această perioadă. |
+| `plant gerade` | planifie en ce moment | is planning right now | şu anda planlıyor | teraz planuje | planifică acum |
+| `Weitere Sitzungen planen gerade` | D'autres sessions planifient en ce moment | More sessions are planning right now | Başka oturumlar da şu anda planlıyor | Kolejne sesje teraz planują | Alte sesiuni planifică acum |
+
+Ou chacune est posee :
+
+| Phrase | Fichier | Defaut |
+|---|---|---|
+| `Eine Fremdfirma passt nicht zu einer Josan-Maßnahme` | `src/modules/einsatzsteuerung/zusatz.js` (`eigentumSetzen`) | S130-8 |
+| `Kein Bedarf für diesen Zeitraum gefunden.` | `src/modules/einsatzsteuerung/components/AssistentPanel.jsx` (`vorschau.bedarf.leer`) | S121-7 |
+| `plant gerade` | `src/modules/einsatzsteuerung/components/PlanPraesenz.jsx` (bulle d une pastille, sans filtre sur un Kasten) | S125-4 |
+| `Weitere Sitzungen planen gerade` | `src/modules/einsatzsteuerung/components/PlanPraesenz.jsx` (bulle du compteur « +n ») | S125-4 |
+
+<!-- BUGS-947-L10-I18N-FIN -->
+
 ## Bancs existants qui gardaient le defaut
 
 Aucun banc n a ete desarme ni verdi : dans les deux cas la mesure est conservee, seule la forme
