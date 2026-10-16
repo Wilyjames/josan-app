@@ -12,13 +12,23 @@
 //  pas en lisant le rouge (table complete : section E.6 de
 //  docs/AUTOPILOT/BUGS-947/RAPPORT-L16.md).
 //
-//  Les 32 sont donc retournes ici : ils n'accusent plus, ils GARDENT la
+//  Seconde mesure, sur la tete FONDUE des seize (`0f91709b6`, qui porte
+//  l'arbre d'integration) : deux de plus ont rougi, les DEUX QUI ETAIENT
+//  ANNONCEES, et aucune troisieme. `A.2/L536-540-②` a rougi parce que le
+//  `seen` de `parseRegister` porte enfin le nom de la feuille ; `A#5-③`
+//  parce que le `dupB` de `legacy/App.jsx` lit desormais `state:hinweise`
+//  et passe l'index de semaine. Les deux sont retournees a leur tour.
+//  Soit 34 defauts repares sur 36, et UN SEUL qui survit a la fusion :
+//  `A#5-①`, la clef positionnelle `${wi}_${bi}` (section E.11 du rapport).
+//
+//  Les 34 sont donc retournes ici : ils n'accusent plus, ils GARDENT la
 //  reparation. Leur sens a change de signe, pas leur objet.
 //
 //    · un rouge dans la partie I ou II veut dire QU'UNE REPARATION A ETE
 //      DEFAITE — ce n'est plus une bonne nouvelle, c'est une regression ;
-//    · la partie III garde les deux defauts qui VIVENT encore dans cet
-//      arbre : eux rougiront quand leur lot les reparera, et c'est voulu ;
+//    · la partie III garde le SEUL defaut qui vit encore dans cet arbre,
+//      avec les deux volets repares qui le cernent : lui rougira quand son
+//      lot le reparera, et ce sera voulu ;
 //    · la partie IV garde trois CONTRATS voulus, qui doivent rester verts.
 //
 //  Un defaut = un test, sans exception : quinze lots corrigent en
@@ -38,7 +48,8 @@ import { parseRegister } from "../../../lib/excel.js";
 import { zustandBeiNeuerSitzung } from "../../../lib/profil-laden.js";
 import { istHM } from "../../../lib/bugs947/zeit.js";
 import { DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
-  DUPLIKATION_HINWEIS_SPEICHER } from "../../../lib/baustelleCascade.js";
+  DUPLIKATION_HINWEIS_SPEICHER,
+  nachDuplikationReindexieren } from "../../../lib/baustelleCascade.js";
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const APP = lies("../../../legacy/App.jsx");
@@ -210,6 +221,31 @@ describe("L16 · I — reparations gardees, prouvees en jouant le code", () => {
     ]]]));
     expect(r.netto).toBe(1234.56);
     expect(r.brutto).toBe(1469);
+  });
+
+  // A.2/L536-540-② — RETOURNE le 16.10 sur la tete fondue. Etait : `seen`
+  // etait GLOBAL AUX FEUILLES, et un numero de facture reutilise sur une
+  // AUTRE feuille etait jete en silence — une facture simplement absente du
+  // registre lu, sans erreur ni total faux. Un registre se tient une feuille
+  // par exercice et la numerotation RECOMMENCE a chaque annee. La clef de
+  // `seen` porte desormais le nom de la feuille devant (`sn+"\u0000"+nr`).
+  // Le dedoublonnage INTRA-feuille, lui, servait et sert encore : les deux
+  // moities sont donc mesurees ensemble, car reparer l'une en cassant
+  // l'autre serait passe inapercu.
+  it("A.2/L536-540-② — le meme numero sur deux feuilles entre deux fois, double dans UNE feuille une seule", () => {
+    const deux = parseRegister(mappe([
+      ["2026", [["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, 1190, 0, "bezahlt", "2026-03-10"]]],
+      ["2027", [["R-1", "A9", "BAU-AUTRE", "Kunde B", 500, 595, 595, 0, "bezahlt", "2027-04-01"]]],
+    ]));
+    expect(deux.length).toBe(2);
+    expect(deux.map((z) => z.blatt)).toEqual(["2026", "2027"]);
+    expect(deux.map((z) => z.netto)).toEqual([1000, 500]);
+    // et la moitie qui servait deja : deux fois le meme numero DANS une feuille
+    const une = parseRegister(mappe([["2026", [
+      ["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, 1190, 0, "bezahlt", "2026-03-10"],
+      ["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, 1190, 0, "bezahlt", "2026-03-10"],
+    ]]]));
+    expect(une.length).toBe(1);
   });
 
   // A.2/L249 (etait : « +49 (0)151 … » rendait « 490151… », un numero qu'aucun
@@ -384,11 +420,12 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
 });
 
 // ============================================================
-//  III. CE QUI VIT ENCORE DANS CET ARBRE. Ces gardes sont vertes PARCE
-//       QUE le defaut est la : elles rougiront quand leur lot entrera,
-//       et c'est la bonne nouvelle. Deux defauts, trois gardes.
+//  III. LE DEFAUT QUI VIT ENCORE DANS CET ARBRE, ET LES DEUX VOLETS
+//       REPARES QUI LE CERNENT. Le volet ① est vert PARCE QUE le defaut
+//       est la : il rougira quand L01 migrera les clefs deja ecrites, et
+//       ce sera la bonne nouvelle. Les volets ② et ③ sont retournes.
 // ============================================================
-describe("L16 · III — les defauts de l'ancienne main qui vivent encore ici", () => {
+describe("L16 · III — le defaut qui vit encore ici, et les deux volets repares", () => {
   // Defaut 5, volet ① — la clef de `state:hinweise` porte l'INDICE de la
   // semaine, et `addWeek` re-trie la liste : une semaine inseree avant
   // decale toutes les notes. Chez L01.
@@ -419,29 +456,42 @@ describe("L16 · III — les defauts de l'ancienne main qui vivent encore ici", 
     expect(cascade).toContain('schreibe("state:hinweise", remapHinweise(');   // la suppression, elle, le faisait deja
   });
 
-  // Defaut 5, volet ③ — l'APPELANT. Tant que ce test est vert, la famille et
-  // le parametre de L04 existent sans servir : `dupB` ne lit pas la famille
-  // et ne passe pas l'index de semaine. Chez L01 (correctif pose sur sa
-  // branche, pas encore dans cet arbre).
-  it("A#5-③ — dupB ne lit pas state:hinweise et ne passe pas l'index de semaine", () => {
-    expect(APP).toContain("const namen=[...DUPLIKATION_PIPE_SPEICHER,\n        ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!==\"state:conf2\")];");
-    const appel = tranche(APP, "const neu=nachDuplikationReindexieren(", "const paare=");
-    expect(appel).toContain("{weekTag:week.tag,speicher:Object.fromEntries(gelesen)}");
-    expect(appel).not.toMatch(/\bwi\s*[,:]/);
-    expect(APP).not.toContain("DUPLIKATION_HINWEIS_SPEICHER");
-  });
-
-  // A.2/L536-540-② — `seen` est global aux feuilles : un numero de facture
-  // reutilise sur une AUTRE feuille est jete en silence. Chez L04 (correctif
-  // pose sur sa branche en `6507b76f9`, pas encore dans cet arbre) : ce test
-  // rougira a son entree, et ce sera la bonne nouvelle.
-  it("A.2/L536-540-② — un numero reutilise sur une autre feuille est encore jete", () => {
-    const zeilen = parseRegister(mappe([
-      ["2026", [["R-1", "A5", "BAU-TEST", "Kunde A", 1000, 1190, 1190, 0, "bezahlt", "2026-03-10"]]],
-      ["2027", [["R-1", "A9", "BAU-AUTRE", "Kunde B", 500, 595, 595, 0, "bezahlt", "2027-04-01"]]],
-    ]));
-    expect(zeilen.length).toBe(1);
-    expect(zeilen[0].blatt).toBe("2026");
+  // Defaut 5, volet ③ — RETOURNE le 16.10 sur la tete fondue : l'APPELANT
+  // est branche. Etait : la famille et le parametre de L04 existaient sans
+  // servir — `dupB` ne lisait pas `state:hinweise` et ne passait pas l'index
+  // de semaine, si bien qu'apres un « Duplizieren » les notes de chantier des
+  // Kasten suivants restaient collees a leur ancien rang.
+  //
+  // Le bout de chaine se mesure en DEUX temps, parce qu'il traverse une
+  // frontiere que ce lot ne peut pas franchir d'un seul test : `dupB` vit
+  // dans `legacy/App.jsx` et ne se monte pas ici, donc son branchement se
+  // lit dans la source ; la reindexation, elle, se JOUE.
+  it("A#5-③ — dupB lit state:hinweise, passe l'index de semaine, et la reindexation suit", () => {
+    const bloc = tranche(APP, "une liste recopi", "const paare=");
+    // le magasin est dans la liste lue — par son nom ou par la famille
+    expect(bloc).toMatch(/"state:hinweise"|DUPLIKATION_HINWEIS_SPEICHER/);
+    // et l'index de semaine voyage : sans lui, la famille serait rendue intacte
+    expect(bloc).toContain("{weekTag:week.tag,wi,speicher:Object.fromEntries(gelesen)}");
+    // l'etat que l'ecran tient en memoire suit l'ecriture, sinon il lirait
+    // les anciens rangs jusqu'au prochain chargement
+    expect(APP).toContain("if(setHinweise&&neu[\"state:hinweise\"])setHinweise(neu[\"state:hinweise\"]);");
+    // la reindexation elle-meme, jouee : Kasten 0 duplique en semaine 3.
+    const neu = nachDuplikationReindexieren({
+      weekTag: "KW10", wi: 3,
+      speicher: { "state:hinweise": { "3_0": "sur le Kasten duplique", "3_1": "sur le suivant", "2_1": "autre semaine" } },
+    }, 0);
+    expect(neu["state:hinweise"]).toEqual({
+      "3_0": "sur le Kasten duplique",   // le rang du Kasten copie ne bouge pas
+      "3_2": "sur le suivant",           // le suivant a glisse d'un cran
+      "2_1": "autre semaine",            // une AUTRE semaine n'est pas touchee
+    });
+    // et sans `wi`, la famille est rendue intacte : c'est ce qui rendait le
+    // parametre indispensable, et non decoratif
+    const sans = nachDuplikationReindexieren({
+      weekTag: "KW10",
+      speicher: { "state:hinweise": { "3_1": "sur le suivant" } },
+    }, 0);
+    expect(sans["state:hinweise"]).toEqual({ "3_1": "sur le suivant" });
   });
 });
 
