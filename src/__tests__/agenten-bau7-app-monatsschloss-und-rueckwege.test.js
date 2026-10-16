@@ -99,13 +99,24 @@ describe("① PlanEdit — le mois clôturé refuse la cellule, le statut et la 
   });
 
   it("les SIX portes d'écriture du jour posent la question — cellule, statut, suppression, ligne neuve", () => {
+    // 16.10.2026 · BUGS-947 · L01 — CE BANC EXIGEAIT `return;` NU, DONC IL
+    // INTERDISAIT A LA GARDE DE RENDRE SON VERDICT. S012-1 / S125-5 ont fait
+    // rendre a `setP` un booleen franc (`return false;` sur chacun de ses
+    // refus, `return true;` au bout) parce que son appelant annoncait
+    // « 3/3 uebernommen » pour des actions que `setP` venait de refuser.
+    // Le FAIT garde — les six portes consultent `monatSperrt(d)` et SORTENT —
+    // n'a pas bouge ; c'est la forme de la sortie qui a gagne une valeur.
+    // On DERIVE donc : la garde est suivie d'un `return`, avec ou sans
+    // verdict. Une porte qui se contenterait de tester sans sortir echoue
+    // toujours, et c'est tout ce que ce cas protege.
+    const sortie = "if\\(monatSperrt\\(d\\)\\)return[^;]*;";
     const tueren = [
-      [/const setP=\(bi,pi,d,f,v\)=>\{\s*(?:\/\/[^\n]*\n\s*)*if\(monatSperrt\(d\)\)return;/, "setP (le nom sur un jour)"],
-      [/const delP=\(bi,pi,d\)=>\{\s*(?:\/\/[^\n]*\n\s*)*if\(monatSperrt\(d\)\)return;/, "delP (vider la cellule)"],
-      [/const setDay=async\(bi,d,f,v\)=>\{[\s\S]{0,700}?if\(monatSperrt\(d\)\)return;/, "setDay (statut + heure)"],
-      [/const delSchicht=\(bi,d\)=>\{[\s\S]{0,700}?if\(monatSperrt\(d\)\)return;/, "delSchicht"],
-      [/const delSchichtAusfuehren=\(bi,d\)=>\{[\s\S]{0,500}?if\(monatSperrt\(d\)\)return;/, "delSchichtAusfuehren (rappelé par la boîte)"],
-      [/const addForDay=\(d\)=>\{if\(monatSperrt\(d\)\)return;/, "addForDay"],
+      [new RegExp("const setP=\\(bi,pi,d,f,v\\)=>\\{\\s*(?://[^\\n]*\\n\\s*)*" + sortie), "setP (le nom sur un jour)"],
+      [new RegExp("const delP=\\(bi,pi,d\\)=>\\{\\s*(?://[^\\n]*\\n\\s*)*" + sortie), "delP (vider la cellule)"],
+      [new RegExp("const setDay=async\\(bi,d,f,v\\)=>\\{[\\s\\S]{0,700}?" + sortie), "setDay (statut + heure)"],
+      [new RegExp("const delSchicht=\\(bi,d\\)=>\\{[\\s\\S]{0,700}?" + sortie), "delSchicht"],
+      [new RegExp("const delSchichtAusfuehren=\\(bi,d\\)=>\\{[\\s\\S]{0,500}?" + sortie), "delSchichtAusfuehren (rappelé par la boîte)"],
+      [new RegExp("const addForDay=\\(d\\)=>\\{" + sortie), "addForDay"],
     ];
     for (const [re, nom] of tueren)
       expect(re.test(APP), `${nom} n'a pas la garde du mois clos`).toBe(true);
@@ -142,8 +153,23 @@ describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne mo
     expect(bloc, "le motif doit être obligatoire").toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
     expect(bloc).toMatch(/await lohnKlaerungRepository\.anlegen\(\{name,monat:mon,schicht:e\.id/);
     // …et l'écriture ordinaire n'a lieu QUE si le mois est ouvert (return avant).
-    expect(bloc.indexOf("return;\n    }"), "le chemin fermé doit sortir avant setIst")
-      .toBeLessThan(bloc.indexOf("setIst({...ist,[e.id]"));
+    // 16.10.2026 · BUGS-947 · L01 — CETTE MESURE CITAIT DEUX FORMES, ET LES
+    // DEUX ONT DERIVE : la sortie du chemin ferme etait cherchee comme
+    // `"return;\n    }"` (une indentation exacte !), et l'ecriture ordinaire
+    // comme `setIst({...ist,[e.id]`. Or S013-4 et sa famille ont rendu cette
+    // ecriture FONCTIONNELLE — `setIst(p=>({...(p||{}),[e.id]:…}))` — parce
+    // qu'elle suit une question posee a l'homme et ecrasait ce qui arrivait
+    // pendant. Le FAIT garde est intact : le chemin du mois clos sort AVANT
+    // l'ecriture ordinaire. On le derive des deux reperes qui le portent
+    // vraiment — l'ouverture du cas de Klaerung, et l'ecriture de l'Ist —
+    // sans rien dire de leur orthographe.
+    const iKlaerung = bloc.indexOf("lohnKlaerungRepository.anlegen(");
+    const iSortie = bloc.indexOf("return;", iKlaerung);
+    const iSchreiben = bloc.search(/setIst\(/);
+    expect(iKlaerung, "le mois clos n'ouvre plus de cas de Klärung").toBeGreaterThan(-1);
+    expect(iSortie, "le chemin fermé ne sort plus").toBeGreaterThan(iKlaerung);
+    expect(iSchreiben, "saveIst n'écrit plus l'Ist").toBeGreaterThan(-1);
+    expect(iSortie, "le chemin fermé doit sortir avant setIst").toBeLessThan(iSchreiben);
     expect(bloc).toMatch(/import|an:"dispo:lohn"/);
   });
 

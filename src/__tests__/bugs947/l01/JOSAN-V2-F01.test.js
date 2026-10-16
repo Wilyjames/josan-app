@@ -1,0 +1,59 @@
+// ============================================================
+//  BUGS-947 · L01 · JOSAN-V2-F01 — REPRENDRE LA SEMAINE D'UN HOMME
+//  N'AVAIT NI DROIT D'ECRITURE, NI MOIS CLOS, NI TRY/CATCH.
+//
+//  `WhatsAppExport.rueckName` effaçait la confirmation de la SEMAINE
+//  entière. Trois manques, tous mesurés sur le texte du fichier :
+//    1. le bouton se gardait sur `darfConf`, une liste de rôles écrite en
+//       dur dans l'écran, qui ignore la surcharge de la maison
+//       (`stammdaten.schreibrechte`) — alors que le MEME écran calcule
+//       déjà `darfBest=darfSchreiben("bestaetigung",…)` pour le retrait
+//       d'UN SEUL jour, vingt lignes plus bas ;
+//    2. aucune lecture du mois clos, alors que `tagRuecknahme`, le geste
+//       d'un jour, la fait ;
+//    3. aucun try/catch : une écriture refusée laissait le toast dire
+//       « zurückgenommen » et la pastille repartir au vert.
+//
+//  POURQUOI CE BANC LIT DU TEXTE. App.jsx ne s'importe pas dans un banc
+//  (src/supabase.js touche `window` dès le chargement) et `rueckName` vit
+//  DANS un composant React. C'est la convention de la maison pour ce
+//  fichier. La règle neuve, elle, est pure et se rejoue vraiment : elle
+//  vit dans lib/bugs947/monatsgarde.js et a son propre banc.
+// ============================================================
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+
+describe("JOSAN-V2-F01 · la reprise d'une semaine passe les trois portes", () => {
+  it("le bouton se garde sur darfBest, plus sur la liste de roles en dur", () => {
+    // L'ancienne ligne n'existe plus…
+    expect(APP).not.toContain('{darfConf&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>');
+    // … et la nouvelle lit le droit de la maison, surcharge comprise.
+    expect(APP).toContain('{darfBest&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>');
+  });
+
+  it("rueckName refuse sans droit d'ecriture, avec le mot de la maison", () => {
+    const i = APP.indexOf("const rueckName=async(name)=>{");
+    expect(i, "rueckName doit exister").toBeGreaterThan(-1);
+    const ligne = APP.slice(i, APP.indexOf("\n", i));
+    expect(ligne).toContain("if(!darfBest){");
+    expect(ligne).toContain('Für diesen Bereich hast du kein Schreibrecht.');
+    expect(ligne).toContain('"warn");return;}');
+  });
+
+  it("rueckName demande LES DEUX mois d'une semaine a cheval", () => {
+    const i = APP.indexOf("const rueckName=async(name)=>{");
+    const ligne = APP.slice(i, APP.indexOf("\n", i));
+    // La semaine entière, pas le seul lundi : la règle est dans son module.
+    expect(ligne).toContain("await gesperrterWochenMonat(week.monday,mk=>abschlussRepository.istGeschlossen(mk))");
+    expect(ligne).toContain('Monat abgeschlossen: keine Änderung mehr möglich.');
+    expect(ligne).toContain('"err");return;}');
+  });
+
+  it("l'ecriture est sous try/catch : un refus se DIT au lieu de se taire", () => {
+    expect(APP).not.toContain("    await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim());");
+    expect(APP).toContain("    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim());");
+    expect(APP).toContain('toast(`Bestätigung von ${name} zurückgenommen`);}catch(e){toast(schreibFehlerText(e),"err");}};');
+  });
+});

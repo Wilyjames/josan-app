@@ -100,7 +100,34 @@ describe("C6 · le matériel d'un mois clos", () => {
     // `frage()` et devient donc `async`, avec la question AVANT `mutMat`.
     // Ce que ce banc protège n'a pas changé d'un pouce — c'est que le geste
     // donne bien à `mutMat` le `tag` de la ligne, seule garde du mois clos.
-    expect(APP).toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,700}mutMat\([\s\S]{0,80}\},matTagVon\(bi,mi\)\);\};/);
+    // 16.10.2026 · BUGS-947 · L01 — LA MEME MALADIE QUE CELLE DU DESSOUS, UNE
+    // LIGNE PLUS HAUT. Cette mesure-ci pesait DEUX distances : 700 caracteres
+    // entre l'entete de `delMat` et son `mutMat(`, puis 80 entre ce `mutMat(`
+    // et son dernier argument. La seconde a derive : S018-3 a pose DANS
+    // l'updateur la garde de concurrence (la ligne a-t-elle encore le meme nom
+    // au moment d'ecrire ?), qui fait a elle seule plus de 80 caracteres.
+    // Le FAIT garde n'a pas bouge : `delMat` donne a `mutMat` le `tag` de la
+    // ligne, seule garde du mois clos. On le DERIVE donc — on lit le dernier
+    // argument de l'appel en comptant les parentheses, au lieu de parier sur
+    // la longueur du premier.
+    const delI = APP.indexOf("const delMat=async(bi,mi)=>{");
+    expect(delI, "`delMat` n'existe plus sous ce nom").toBeGreaterThan(-1);
+    const mutI = APP.indexOf("mutMat(", delI);
+    expect(mutI, "`delMat` n'ecrit plus par `mutMat`").toBeGreaterThan(delI);
+    // Les arguments de premier niveau de cet appel :
+    const args = (() => {
+      let prof = 0, debut = mutI + "mutMat(".length, out = [];
+      for (let i = debut; i < APP.length; i += 1) {
+        const c = APP[i];
+        if ("({[".includes(c)) prof += 1;
+        else if (")}]".includes(c)) { if (prof === 0) { out.push(APP.slice(debut, i)); break; } prof -= 1; }
+        else if (c === "," && prof === 0) { out.push(APP.slice(debut, i)); debut = i + 1; }
+      }
+      return out;
+    })();
+    expect(args.length, "`mutMat` doit recevoir DEUX arguments : l'updateur et le tag").toBe(2);
+    expect(args[1].trim(), "le tag donne a `mutMat` n'est plus celui de la ligne")
+      .toBe("matTagVon(bi,mi)");
     // 16.10.2026 · BUGS-947 (coordination) — CETTE MESURE PESAIT UNE DISTANCE,
     // PAS UN ORDRE, ET C'EST LA DISTANCE QUI A DERIVE. Le 15.10 a pose entre la
     // question et l'ecriture un commentaire et une ligne reelle (la Loeschung
