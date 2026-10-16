@@ -191,24 +191,34 @@ describe("C5 · CHAÎNE — un inconnu n'est jamais montré comme un fait", () =
     // Un `|| []` ici aurait peint un menu calme sur une lecture qui n'a pas
     // eu lieu — et personne n'aurait su qu'il manquait quelque chose.
     //
-    // 16.10.2026 (BUGS-947 L01) — CETTE ANCRE EPINGLAIT `dokBadgeQ.data===undefined?0`,
-    // ET CE `0` EST EXACTEMENT CE QUE LE TITRE DE CE CAS INTERDIT. Le `|| []`
-    // dont parle le commentaire ci-dessus peint un menu calme ; un `0` aussi, et
-    // par le meme chemin. L'ancre gardait donc la faute qu'elle nommait, et elle
-    // etait verte dessus.
+    // ── LA MOITIE DE LA FENETRE (posee dans le commit de fusion, prescrite par
+    //    L10), gardee mot pour mot parce qu'elle porte la moitie du diagnostic
+    //    que la mienne ne porte pas :
+    // BUGS-947 S027-6 (L01) : la propriete, et plus le litteral `?0` qui la
+    // contredisait. Le canal « pas mesure » de `menueZaehler` est la clef a
+    // `null` ; rendre `undefined` seul ne suffisait pas. (Remplacement prescrit
+    // par L10, pose par la fenetre la ou les deux moities existent.)
     //
-    // La lecture non faite rend desormais `undefined`, et le compteur du
-    // `postfach` est mis a `null` tant que la liste n'est pas lue : l'ecran
-    // n'affiche RIEN au lieu d'un zero rassurant. Le FAIT est mesure ici, plus
-    // la forme : la branche « non lue » ne doit pas rendre un nombre, et la
-    // chaine jusqu'au menu doit porter l'inconnu.
+    // ── LA MOITIE DE L01 (16.10.2026), qui dit POURQUOI l'ancre d'avant ne
+    //    pouvait pas attraper ca : elle epinglait `dokBadgeQ.data===undefined?0`,
+    //    ET CE `0` EST EXACTEMENT CE QUE LE TITRE DE CE CAS INTERDIT. Le `|| []`
+    //    que le commentaire du haut proscrit et le `?0` que l'ancre exigeait
+    //    peignent la meme chose, par le meme chemin. L'ancre gardait donc la
+    //    faute qu'elle nommait, et elle etait VERTE dessus sur la base, depuis
+    //    toujours.
+    //
+    // ── ET POURQUOI LA FORME EST UNE CAPTURE ET NON DEUX LITTERAUX : un garde
+    //    ancre sur un texte exact rougit quand le code qu'il protege devient
+    //    meilleur (L10, 16.10). `?void 0` ou toute autre ecriture du meme fait
+    //    feraient tomber un litteral et laissent passer celle-ci. Dents
+    //    mesurees : cette forme est ROUGE SUR LA BASE, avec le bon motif —
+    //    « une lecture non faite est rendue comme un NOMBRE ».
     const t = APP.match(/const dokOffen=dokBadgeQ\.data===undefined\?(\w+)/);
     expect(t, "le compteur de documents ne distingue plus la lecture non faite").not.toBeNull();
     expect(t[1], "une lecture non faite est rendue comme un NOMBRE").not.toMatch(/^\d+$/);
-    expect(t[1]).toBe("undefined");
-    // et l'inconnu voyage jusqu'au menu, au lieu de s'arreter a cette ligne :
+    // la seconde moitie, et c'est elle qui fait que l'ecran n'affiche RIEN :
     expect(APP, "le menu ne sait pas que la lecture n'a pas eu lieu")
-      .toMatch(/if\(dokBadgeQ\.data===undefined&&!\("postfach" in f\)\)f\.postfach=null;/);
+      .toContain('if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;');
   });
 });
 
