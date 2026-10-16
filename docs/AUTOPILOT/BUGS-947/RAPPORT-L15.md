@@ -933,7 +933,100 @@ C est une cecite, pas une erreur de jugement, et elle se mesure en comptant
 les noms accentues : **trois lots en comptent dix au total** (L07 neuf, L04 un
 de plus), dont un seul en code de production.
 
-## Les commits## Les commits
+## LA MESURE SUR LA VRAIE TETE, ET LA FOIS OU J AI FAIT LA MEME FAUTE QUE JE DIAGNOSTIQUE
+
+Pour repondre a une question de L16 j ai fabrique en local un essai de fusion
+(`merge-tree` puis `commit-tree`, **jamais pousse**) et je l ai mesure. Deux
+resultats, et le second est contre moi.
+
+**Ce qui etait juste.** Le registre reengendre sur l arbre fusionne rend
+**`672 / 4043 / 59 / 3290`** — et c est **exactement** ce que porte la tete d
+integration `9889895da`, verifie apres coup. **Aucun des trois candidats n
+etait le bon** (base `4086 / 11`, integration `4040 / 59`, moi `4011 / 61`), et
+mes deux rouges en trop portaient sur `projekteRepository.*`, dont le fichier a
+bouge : **arbitrer a la main aurait re-accuse du code deja repare.** Sur cette
+tete, `korpusOhneRang` est dans l empreinte, `akzeptieren` ④ est `gruen @232`
+et `ablehnen` ④ est `gruen @205` — **la preuve est sur le verrou.**
+
+**Et un blocage que personne n avait vu** : « reengendrer par son producteur »
+**ne peut pas tourner** sur l arbre tout juste fusionne. Le JSON fusionne porte
+des marqueurs de conflit, donc ce n est pas du JSON valide — et
+`gate-sweep.test.js`, **le producteur lui-meme**, l importe statiquement, comme
+**deux ecrans de production** (`DiagnoseView.jsx:97`, `GateSweepTafel.jsx:59`,
+fait de L16). Le banc ne rougit pas : il rend **« Tests no tests »**. La sortie :
+poser d abord **n importe quelle version valide** (le contenu sera ecrase), puis
+jouer le banc.
+
+**Ce qui etait faux, et c est ma propre maladie.** J avais fabrique cet essai
+contre `b326c6b93` — **122 commits derriere** la tete. Sur cette base, mon
+correctif faisait rougir ② bis sur une entree, et je l ai declaree
+(`70acda652`). Mesure sur la **vraie** tete : la fiche de cette porte **a recu
+son bloc `monat`** entre-temps, le generateur ne la nomme plus, et **ma ligne
+documentait un trou bouche**. Retiree (`c95187d81`).
+
+**C est exactement ce que je reproche aux citations par numero de ligne —
+mesurer contre un arbre qui n existera plus — applique a moi.** Et c est la
+seconde fois dans ce lot : la premiere, c etait mon epinglage par `zeile`.
+
+Trois autres lignes de la meme liste sont dans ce cas et **je les nomme au lieu
+de les taire** : les deux CLOSED MONTH de `durchfuehrungRepository` et de
+`kontrolleRepository`, et l unique entree d `OHNE_GARDE_BEKANNT`
+(`schreibtOhneGarde` rend `[]` sur cette tete). Elles ne font rien rougir — la
+clause ne refuse qu une entree NEUVE, et c est voulu — mais **une ligne que
+personne ne nomme plus se lit comme un travail qui reste a faire.** Le nettoyage
+appartient a la passe des generateurs, pas a une branche dont la base de fusion
+est deja fondue.
+
+**Et une alerte a moi, rabaissee — puis rectifiee une seconde fois, sur la
+METHODE.** J avais signale que le plancher `gruen >= 4040` de `kontrollen` ③
+avait une **marge zero**. Joue sur la population de la clause elle-meme
+(`PRUEF`, dressee depuis les fichiers du Drehbuch), sur la tete `9889895da` :
+
+```
+PRUEF total 5654  ·  gruen 4043  ·  ohne 1552  ·  rot 59
+plancher ③  gruen >= 4040  ->  4043   PASSE (marge 3)
+plancher ③  ohne  >= 1546  ->  1552   PASSE (marge 6)
+```
+
+**Il passe, et aucune descente de plancher n est necessaire** ; ③ echoue pour le
+drehbuch perime, pas pour le plancher.
+
+**LE PIEGE, parce qu il m a eu et qu il aura le suivant — et il a DEUX
+etages.**
+
+**① Deux populations, et le meme `gruen` par coincidence.** J avais annonce
+« marge 3 » en lisant le `gruen` du **REGISTRE** (672 portes × 11 controles =
+**7392** cases), alors que la clause compte `PRUEF` (**5654**). Elles donnent le
+meme `gruen` — 4043 des deux cotes — mais leurs `ohne` valent **3290** et
+**1552**. Donc quiconque verifie mon chiffre sur `ohne` croira qu une des deux
+mesures est cassee. **Deux nombres egaux ne sont pas le meme nombre**, et un
+plancher se joue sur la population de SA clause.
+
+**② Et la population se deplace sous le chiffre.** `PRUEF` grandit avec l arbre,
+donc `gruen` aussi :
+
+```
+arbre simule (ma branche + b326c6b93)   PRUEF 5653 · gruen 4042 · ohne 1552 · rot 59
+tete reelle  9889895da                  PRUEF 5654 · gruen 4043 · ohne 1552 · rot 59
+```
+
+**Un geste de plus, un vert de plus.** Mon 4042 n etait donc **pas** un chiffre
+faux : il etait juste **pour son arbre**, et les deux marges passent (2 et 3).
+L enonce exact de ma faute n est donc pas « j ai remplace un chiffre juste par un
+chiffre juste pris au mauvais endroit », c est : **j avais deux chiffres justes
+pour deux arbres differents, et je les ai traites comme deux candidats pour le
+meme nombre** — en allant chercher l arbitre dans une troisieme population.
+**Un `PRUEF.gruen` sans son arbre ne vaut pas plus qu un nombre sans son
+critere.**
+
+(Les deux etages ont ete trouves par L16, qui avait fait la meme substitution de
+son cote avant de la rectifier ; les mesures ci-dessus sont rejouees a la
+source.)
+
+**Un lot qui crie au loup sans rectifier coute plus qu il ne rapporte** — et un
+chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
+
+## Les commits
 
 | | |
 |---|---|
@@ -949,6 +1042,10 @@ de plus), dont un seul en code de production.
 | `c052fffa3` | Les trois cellules de l arbre d integration : le code avait bouge, et quatre fenetres de l instrument comptaient les commentaires |
 | `01c311c7c` | Mon rapport disait faux sur un point, et je le corrige au lieu de l effacer |
 | `e4de1bf23` | Le corpus d une porte ne depend plus du rang auquel son fichier declare ses aides |
+| `d7f5c6fd9` | Le tableau des commits du rapport nomme les trois derniers |
+| `4a6823d39` | Mon epinglage citait un numero de ligne, le defaut meme que j avais diagnostique |
+| `70acda652` | La garde que mon correctif retrouve est declaree avant la fusion, mesuree sur l arbre fusionne |
+| `c95187d81` | Je retire une ligne que j avais mesuree sur un arbre qui n existe plus, et je nomme les trois autres |
 
 ```
 git push -u origin bugs947/l15-gardes-droits

@@ -646,6 +646,64 @@ et non pas seulement ce que le conflit affiche.
 
     **Et le balayage donne une regle de depense, que L16 a precisee.** La verification `git diff base integration -- <fichier>` est **OBLIGATOIRE sur un fichier de bibliotheque partage** et **REDONDANTE sur un fichier a proprietaire unique** : un dossier qu'un seul lot touche ne peut pas recevoir le correctif d'un autre. C'est ce qui a rendu sa consigne juste a lui (`src/__tests__/bugs947/l16/`) et la mienne fausse a moi (`src/lib/dokument/suche.js`, ou L05 avait toute raison de passer). Quand il y a seize conflits et pas le temps de tout mesurer, c'est la que se depense la minute — et les dossiers a proprietaire unique ont paye aujourd'hui leur cout d'organisation.
 
+18. **APRES FUSION (16.10.2026, tete fondue `0f91709b6`) — UNE REGRESSION, ET C'EST MON CORRECTIF QUI A CHASSE CELUI DE L05. Reprise en `0f69d3691`, a picorer.** Mon verdict d'avant-gel disait « `suche.js` se prend EN ENTIER chez l'integration ». **La fusion a pris MA version sur le bloc `BELEGNR`**, et la garde `S056-7` de L05 (introduite par `37353f065`) a disparu de l'arbre.
+
+    Ou vit la regle `ziffern.length >= 4` : `base` 0 · `l05-dokument-assistent` **1** · `b326c6b93` (la tete que j'avais lue) **1** · `integration` courante 0 · **`0f91709b6` 0** · `l16-retournements` 0.
+
+    **La consequence, mesuree et non raisonnee.** Piece rangee sous `belegNr` « RE20260112 » :
+
+    | `belegNr` range | recherche | arbre fondu (ma regle) | `0f69d3691` (regle de L05) |
+    |---|---|---|---|
+    | `RE20260112` | « R-12 » | **1 — ELLE SORT** | **0 — refusee** |
+    | `RE20260112` | « RE-0112 » | **1 — ELLE SORT** | **0 — refusee** |
+    | `RE20260112` | « RE20260112 » | 1 | 1 |
+    | `RE20260112` | « R-4711 » | 0 | 0 |
+    | `0112` | « RE-0112 » | 1 | 1 |
+    | `0112` | « 0112 » | 1 | 1 |
+
+    **DEUX faux positifs, pas un — la seconde ligne est de L16, et mon premier rapport etait trop modeste.** Je n'avais nomme que « R-12 ». Mais « RE-0112 » ressort aussi `RE20260112`, **un numero de facture entierement different** : mon repli `endsWith` ne retire que les lettres de tete du mot CHERCHE, donc toute piece dont le numero FINIT par `0112` sort. La regle de L05 retire donc deux faux positifs au lieu d'un, et ne perd rien — les quatre dernieres lignes sont identiques des deux cotes. Table rejouee ici en appelant `dokumenteSuchen`, pas en lisant la regle.
+
+    Un mot de recherche a deux chiffres ressort une facture qui n'a rien a voir : mon repli `endsWith` retire le prefixe puis accepte n'importe quelle FIN de numero, la ou la regle de L05 exige QUATRE chiffres et un morceau ENTIER du numero d'origine.
+
+    **Et le plus desagreable : sa version reparait DEJA le defaut que j'avais trouve.** La troisieme ligne du tableau le montre — le numero NU se trouve par la recherche prefixee chez elle AUSSI, et son alternance est ordonnee du plus long au plus court comme la mienne. **Les deux correctifs n'etaient donc pas en concurrence : le mien etait seulement moins bon, et il n'apportait rien qu'elle n'avait pas.** Il n'y a aucun arbitrage a faire ici, et reprendre le sien ne coute rien a personne. Je l'ai repris a l'identique sur ma branche, avec un banc qui mesure les deux moities ensemble (piece etrangere refusee, piece trouvable par son propre numero, numero nu toujours trouve) et sa preuve rouge contre le `suche.js` de l'arbre fondu.
+
+    **~~AUCUN BANC NE L'A VU~~ — CETTE PHRASE ETAIT FAUSSE, et c'est L05 qui l'a montre.** J'ai ecrit que rien ne voyait la regression parce que `k3-retrouver-mit-den-woertern-des-hauses` passe 14/14 sur l'arbre fondu. **Mais `src/__tests__/bugs947/l05/S056-7.test.js` TOMBE sur l'arbre fondu — trois echecs, verifies par moi** : « × « R-12 » ne ramene plus « RE-2026-0112 » », « × et les deux ensemble ne rendent que la bonne », « × un segment ENTIER de quatre chiffres compte, un fragment non ». **La regression etait tenue par un banc du depot depuis le debut. J'avais lance le banc VOISIN et pas le banc DU DEFAUT**, et L16 a confirme ma mesure sans la rejouer sur le bon fichier non plus. Le motif de L05 pour le dire est le bon et je le garde tel quel : pas pour rouvrir la decision, **« pour qu'elle ne serve pas de precedent »**. Ce qui reste vrai de ma phrase du matin — un conflit se voit, une resolution de conflit non — n'avait pas besoin de celle-la pour tenir.
+
+    **ET MON « A PICORER » ETAIT UNE ETIQUETTE INCOMPLETE, LA CINQUIEME DE LA JOURNEE ET LA PLUS CHERE, PARCE QU'ELLE A PRODUIT UNE CONSIGNE.** La coordination a mesure ma colonne et conclu qu'il ne fallait PAS picorer `0f69d3691`, puisque mon `suche.js` n'a ni `anrGrenze`, ni les milliers, ni le retrait du point — **et sur le FICHIER elle a entierement raison** : greffe sur l'integration, mon fichier fait tomber `S057-1` (4 echecs, « 1.234,50 € est reconnu », « sans le signe la virgule suffit », « plusieurs groupes de milliers aussi », « et la piece se retrouve par sa somme »). **Mais picorer une COMMIT n'est pas greffer un FICHIER**, et sur ce fichier les deux disent le contraire :
+
+    | | arbre fondu | mon FICHIER | **FONDU + PATCH `0f69d3691`** |
+    |---|---|---|---|
+    | `const anrGrenze` | 1 | 0 | **1** |
+    | `(?:\.\d{3})+` (milliers) | 2 | 0 | **2** |
+    | `.replace(/\./g, "")` | 1 | 0 | **1** |
+    | `ziffern.length >= 4` | 0 | 1 | **1** |
+    | `isoJahr` | 3 | 3 | **3** |
+    | `endsWith(roh.replace` (le mien) | 1 | 0 | **0** |
+    | **`S056-7` + `S057-1` de L05** | **3 echecs / 8** | **4 echecs / 7** | **11 VERTS / 11** |
+
+    `0f69d3691` ne touche QU'UN hunk (`@@ -165,11 +165,27 @@`, 21 insertions / 5 suppressions, tout entier dans le bloc `BELEGNR`), et `git apply --check` de ce diff sur le `suche.js` de l'arbre fondu passe proprement. **Le remede que la coordination a porte — « integration + les trois lignes » — EST le resultat du picorage, pas une alternative a lui.** Marqueurs mesures en recherche LITTERALE, apres m'etre fait mentir deux fois dans la journee par mes propres regex de grep.
+
+    **Ma part de la faute est nette : j'ai ecrit « a picorer » en sachant mon fichier incomplet, sans ecrire « la commit, pas le fichier ».** Pour quelqu'un qui passe la journee a repeter qu'il faut noter a cote de chaque nombre ce qu'il compte, j'ai livre un correctif sans noter a cote de quoi il s'applique.
+
+    **LA LECON EST CONTRE MOI, ET ELLE COMPLETE CELLE DU MATIN.** J'ai passe la matinee a dire « mesurez ce que l'integration a ajoute depuis la base avant de dire *prends ma version* ». Sur ce bloc precis j'avais trouve un vrai defaut **DU SOCLE** — et je n'ai pas verifie qu'un autre lot l'avait deja mieux repare. **Trouver un defaut reel ne suffit pas : il faut encore mesurer que son correctif est le MEILLEUR DES DEUX.** Ma regle etait incomplete, et c'est ce bloc qui l'a montre.
+
+19. **CE QUI EST BON DANS L'ARBRE FONDU, verifie pour que personne ne le recontrole.** `excel.js` porte mon `sn+"\u0000"+nr` a l'identique (`6507b76f9` est bien arrivee) ; `dates.js` porte `isoWeek` via `berlinTag`, `isoJahr`, `berlinTeile` et `berlinInstant` ; `geo.js` et `eingabePorten.js` sont bons. **Et les QUATRE zones de `leser.js` sont resolues exactement comme demande** — import en union avec `berlinTagEnde`, `tagIso` en `berlinTag(d)`, `tageZwischen` avec la ligne `S051-8` portee, `fuerObjekt` avec `nurTag`/`berlinTagEnde`. **Rien a reprendre sur `leser.js`.** Des cinq de `suche.js`, **quatre ont survecu** (point des milliers dans `RE.betrag` et dans la coupure en mots, retrait du point avant `Number`, `anrGrenze`) : seul le repli `BELEGNR` est tombe, c'est le n°18.
+
+    **Et les six gardes de L16 sont lues une par une dans son fichier** (`2c7a11cb1`, `l16-vivants.test.js`, 39 `it()`) : les six sont fideles. `A#42` porte un vrai demi-cadratin **U+2013** — verifie au codepoint, pas a l'allure. `A.2/LL635-643` fait venir le nom d'**une seule constante**, donc le piege de fixture que j'avais signale ne peut plus se rouvrir. `A.2/L536-540-②` asserte `blatt` ET `netto`, donc une erreur d'ordre ne peut pas se cacher derriere un bon compte. **Une seule remarque rendue** : dans `LL635-643`, `expect(v[0].name).toBe(NOM)` portait le commentaire « le poste le plus tard porte le nom (n°345) », mais les deux postes portaient `NOM` — l'assertion ne pouvait pas distinguer le plus tard du plus tot. Le banc n'etait pas faux, c'etait le commentaire qui affirmait une mesure que le code ne faisait pas.
+
+    **CORRECTION DU 16.10.2026, 11h05 — LA SORTIE QUE J'AVAIS RECOMMANDEE ETAIT FAUSSE, ET C'EST MESURE.** J'avais propose « deux noms differents mais tous deux en ASCII ». **Ca casse le test.** `ruheVerstoesse` regroupe PAR PERSONNE (`byName[namensSchluessel(e.name)]`, `woche.js:1106`), donc deux noms differents font deux groupes, aucune paire adjacente, **aucune violation vue**. Mesure, jouee avec les helpers reels de L16 et sur un `woche.js` identique au mien :
+
+    | fixture | `ruheVerstoesse` |
+    |---|---|
+    | ses deux orthographes (`"anna muller"` + `"Anna Muller"`) | **1** — `name="Anna Muller"`, `ueberschneidung=true`, `gap=-4` |
+    | les memes, ECHANGEES | **1** — `name="anna muller"` |
+    | **ma suggestion : deux NOMS** (`"Anna Muller"` + `"Bruno Keller"`) | **0 — le test rougirait** |
+    | le piege d'origine (`"Anna Müller"` + `"anna muller"`) | **0** — toujours reel |
+
+    **Sa solution est meilleure que ma remarque ET que sa version d'origine : deux ORTHOGRAPHES DU MEME HOMME**, differant par la seule chose que la clef normalise (la casse), toutes deux en ASCII. Le piege reste donc garde par construction — si les deux orthographes formaient deux groupes, `v.length` tomberait a 0 — et la difference achete deux mesures que ni sa version ni ma suggestion ne pouvaient faire : le nom qui sort est **l'ORIGINAL et non la clef abaissee**, et il suit **la CHRONOLOGIE et non l'ordre de declaration** (prouve par la scene aux orthographes echangees, ou le nom suit l'autre poste).
+
+    **ET J'AVAIS AUSSI MAL LU LE DEFAUT n°345, comme lui.** Je portais « le poste le plus tard » depuis ma propre note. Le commentaire de `woche.js:1109` dit autre chose : « la clef est INTERNE — ce qui sort porte le nom d'ORIGINE de l'Einsatz, jamais la clef abaissee ». C'est **l'original contre la clef**, et la chronologie n'en est que le second volet. Sa formulation finale (`c46e5472c`) mesure les deux. **Ma remarque etait juste sur le fond — le commentaire affirmait plus que le code — et fausse sur le remede.**
+
 ## Les pieges du lot, et ce qu'ils ont donne
 
 **« Changer une forme de magasin oblige a trouver TOUS ses lecteurs. »** Les trois formes que j'ai touchees l'ont ete avec leurs lecteurs : `storage.js` (S085-4 / S085-5) a ete joue contre les 258 fichiers de `src/lib/__tests__` et contre le banc de la file hors perimetre, qui lit le TEXTE de `ausstandSenden` — la capture de la valeur envoyee a donc ete ecrite SANS toucher a la phrase qu'il epingle. `verlauf.js` et `format.js` n'ont change aucune forme ecrite. `backup.js` ajoute `tabellenFehler` et `quittiert`, chacun avec son lecteur dans le meme fichier (`quittierterAbbruch`, l'audit du reset).
