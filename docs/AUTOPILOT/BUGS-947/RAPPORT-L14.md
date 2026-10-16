@@ -1,6 +1,8 @@
 # RAPPORT L14 — audit, diagnose, demo, tutorial, ketten, pflichten, erfahrung, export
 
-**Branche :** `bugs947/l14-audit-diagnose` — base `origin/bugs947/base` (= `76b259d1c` + le commit de documentation de la campagne, qui ne touche aucune source : les numeros de ligne du rapport etaient donc justes).
+**Branche :** `bugs947/l14-audit-diagnose` — base mesuree (`git merge-base`) : **`e551f9635`**, « Campagne BUGS-947 : le rapport d'audit decoupe en seize lots sans recouvrement », qui est `76b259d1c` + les seize fichiers de lot et `CONSIGNES.md`. **Aucune source touchee** (`git show --stat` : uniquement `docs/AUTOPILOT/BUGS-947/*.md`), donc les numeros de ligne du rapport d'audit etaient justes, et ils l'ont ete a la verification de chaque defaut.
+
+**Precision mesuree apres coup, utile a la fusion.** `origin/bugs947/base` a depuis avance d'un commit, `c3462c6ea` (« Rectification : la base des lots est la VRAIE tete »), qui touche **uniquement** `docs/AUTOPILOT/BUGS-947/README.md` (12 lignes ajoutees, 3 retirees) — aucune source. **Les SEIZE branches de lot ET l'arbre d'integration forkent avant lui** (`git merge-base --is-ancestor` : seul `base` le porte). Consequence : rien de latent, mais ce README est d'une revision en retard partout, et un `git diff base..<branche>` **en deux points** le fait apparaitre comme modifie par les seize lots, ce qui est un artefact de mesure et non une collision. Mes propres mesures de collision sont en **trois points** (`base...<branche>`, depuis la base de fusion) et ne portent donc pas cet artefact : verifie, `grep -ci readme` rend 0 en trois points et 1 en deux points sur chaque branche testee.
 
 ## Les comptes
 
@@ -40,9 +42,9 @@ Mon perimetre, tel que mon brief le fixe, plus `src/lib/planung/**` que la coord
 
 | Id | Fichier hors perimetre | Ce qu'il faut y faire | Qui le tient |
 |---|---|---|---|
-| JOSAN-V2-L06 | `src/modules/ln/dossierRepository.js` `monatGeschlossen` L82 | Deduire l'annee du mois du lundi : une semaine a cheval sur deux annees (29.12–04.01) controle 2027-12 au lieu de 2026-12, et on ecrit dans un mois cloture | reroute par la coordination |
-| JOSAN-V2-L15 | `src/modules/lohn/components/LohnabzuegeTab.jsx` L390 | `euro(teil ?? a.betrag)` : le toast affiche le total de l'avance au lieu du montant partiel retenu | reroute par la coordination |
-| JOSAN-V2-L16 | `src/modules/projekte/components/ProjekteBereich.jsx` L501 | Ajouter `"pruefung"` : les Nachtraege en examen ne sont pas comptes comme ouverts | reroute par la coordination |
+| JOSAN-V2-L06 | `src/modules/ln/dossierRepository.js` `monatGeschlossen` L82 | Deduire l'annee du mois du lundi : une semaine a cheval sur deux annees (29.12–04.01) controle 2027-12 au lieu de 2026-12, et on ecrit dans un mois cloture | **L09** (perimetre `src/modules/ln/**`) |
+| JOSAN-V2-L15 | `src/modules/lohn/components/LohnabzuegeTab.jsx` L390 | `euro(teil ?? a.betrag)` : le toast affiche le total de l'avance au lieu du montant partiel retenu | **L12** (perimetre `src/modules/lohn/**`) |
+| JOSAN-V2-L16 | `src/modules/projekte/components/ProjekteBereich.jsx` L501 | Ajouter `"pruefung"` : les Nachtraege en examen ne sont pas comptes comme ouverts | **L13** (perimetre `src/modules/projekte/**`) |
 | S032-1 | `src/components/leserGeometrie.js` L64-68 | `max: Math.max(LESER_MAX_SKALA, breite, leserSkala(LESER_ZOOM.HOEHE, …))` : le zoom d'ouverture depasse le plafond et la premiere pince le rabat | **L02** |
 | JOSAN-V2-L01 | `src/modules/statistik/logic.js` `expandRecurring` L1545 | Plafonner le jour au dernier jour du mois | L13 |
 | JOSAN-V2-L09 | `src/modules/statistik/repository.js` `rechnungZeitraumSetzen` L452 | Controler aussi `vorher.von/bis` | L13 |
@@ -55,6 +57,19 @@ Mon perimetre, tel que mon brief le fixe, plus `src/lib/planung/**` que la coord
 | JOSAN-V2-L07 | `src/modules/fahrgemeinschaft/repository.js` `durchgefuehrtSetzen` L1123 | `monatSperrePruefen(fg.datum)` | L07 |
 | JOSAN-V2-L08 | `src/modules/fahrgemeinschaft/repository.js` `aendern` L162 | Controler aussi `neu.datum` | L07 |
 | JOSAN-V2-L12 | `src/modules/fahrgemeinschaft/repository.js` `bestaetigen` L742 | Chercher la FG deja confirmee avant `pruefeKollision` | L07 |
+
+**PAR LOT, pour une verification lot par lot** (la coordination me l'a demandee ; les trois lots que son message ne nommait pas sont determines par les declarations de perimetre des fichiers de lot, pas devines) :
+
+| Lot | Combien | Les ids |
+|---|---|---|
+| **L13** | 5 (5 C-SUR) | JOSAN-V2-L01, L09, L10, L17, **L16** |
+| **L09** | 4 (4 C-SUR) | JOSAN-V2-L05, L11, L13, **L06** |
+| **L07** | 3 (3 C-SUR) | JOSAN-V2-L07, L08, L12 |
+| **L11** | 1 (1 C-SUR) | JOSAN-V2-L04 |
+| **L12** | 1 (1 C-SUR) | **JOSAN-V2-L15** |
+| **L02** | 1 (1 LOW) | S032-1 |
+
+Les trois ids en gras sont ceux que j'avais signales comme orphelins : aucun fichier de lot ne les porte dans sa liste de defauts, mais le PERIMETRE de leurs fichiers est bien declare par un lot. C'est la que le classeur de la coordination a derape, et c'est verifiable en une ligne par fichier.
 
 **Quatorze des dix-neuf C-SUR de mon lot sont dans cette liste**, et aucun n'est dans un fichier que j'aie le droit d'ouvrir. Je n'ai pas pu le dire a la coordination par message — cette session cloud n'a pas le droit d'ecrire a une autre session (`auth: this cloud session cannot message other sessions yet`) — donc ce rapport est le seul canal, et c'est par lui que la correction de routage est arrivee.
 
