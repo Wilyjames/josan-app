@@ -94,4 +94,28 @@ describe("suche.js · la semaine a cheval, et le prefixe le plus long", () => {
     expect(ids(dokumenteSuchen([AN_CHEVAL], "RE-0112"))).toEqual(["e1"]);
     expect(ids(dokumenteSuchen([AN_CHEVAL], "RE0112"))).toEqual(["e1"]);
   });
+  it("S056-7 reprise de L05 — une piece ETRANGERE ne sort pas, et le numero NU sort toujours", () => {
+    // Ce banc mesure les DEUX moities ensemble, parce que c'est la seule
+    // facon de voir que les deux correctifs ne sont pas en concurrence.
+    // ① La garde de L05 : le numero nu ne vaut que s'il a au moins quatre
+    //    chiffres ET qu'il est un morceau entier. Sans elle, mon `endsWith`
+    //    large faisait sortir une piece etrangere.
+    const etrangere = {
+      wurzel: "wX", id: "eX", anzeige: { belegNr: "RE20260112" },
+      leistung: { von: "2026-01-12", bis: "2026-01-12", tage: ["2026-01-12"], sids: [] },
+      zeiger: [], dateien: [],
+    };
+    expect(dokumenteSuchen([etrangere], "R-12").treffer.length).toBe(0);
+    // ... et elle reste trouvable par sa propre recherche.
+    expect(dokumenteSuchen([etrangere], "RE-20260112").treffer.length).toBe(1);
+    // ② Et le defaut que j'avais trouve reste repare : une piece rangee sous
+    //    le numero NU se trouve par la recherche prefixee. La version de L05
+    //    le faisait DEJA, donc la reprendre ne coute rien.
+    const nue = {
+      wurzel: "wY", id: "eY", anzeige: { belegNr: "0112" },
+      leistung: { von: "2026-05-11", bis: "2026-05-11", tage: ["2026-05-11"], sids: [] },
+      zeiger: [], dateien: [],
+    };
+    expect(dokumenteSuchen([nue], "RE-0112").treffer.length).toBe(1);
+  });
 });
