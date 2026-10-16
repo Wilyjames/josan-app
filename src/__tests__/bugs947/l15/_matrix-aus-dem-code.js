@@ -117,7 +117,10 @@ function aufrufKorpus(t, ab) {
  *   - `paare` : les couples [cle, domaine] de la matrice, tries ;
  *   - `offen` : Map cle -> Set(fichiers) des cles qu'un chemin SANS porte
  *     ecrit encore, donc exclues ;
- *   - `befreit` : Map cle -> Set(fichiers) des ecrivains exemptes.
+ *   - `befreit` : Map cle -> Set(fichiers) des ecrivains exemptes ;
+ *   - `ausnahmen` : Map cle -> Set("fichier · methode") des methodes exclues
+ *     de leur porte (nurLesen, ohneWache) qui ecrivent quand meme, donc des
+ *     cles exclues de la matrice.
  */
 export function matrixAusDemCode(root) {
   const dateien = quellDateien(root);
@@ -156,6 +159,9 @@ export function matrixAusDemCode(root) {
   const perKey = new Map();
   const offen = new Map();
   const befreit = new Map();
+  // Les methodes EXCLUES de leur porte qui ecrivent : leur cle n'entre pas
+  // dans la matrice (voir le bloc en bas de ce fichier).
+  const ausnahmen = new Map();
 
   for (const f of dateien) {
     const t2 = quelle.get(f);
@@ -194,6 +200,13 @@ export function matrixAusDemCode(root) {
       const k = aufloesen(m[1]);
       if (k) keys.add(k);
     }
+    for (const [zielKey, methoden] of ausnahmenDieSchreiben(t2, konst)) {
+      for (const k of zielKey === "*" ? keys : [zielKey]) {
+        if (!k) continue;
+        if (!ausnahmen.has(k)) ausnahmen.set(k, new Set());
+        for (const m of methoden) ausnahmen.get(k).add(`${f} · ${m}`);
+      }
+    }
 
     for (const k of keys) {
       if (EXEMPT.test(f)) {
@@ -214,8 +227,112 @@ export function matrixAusDemCode(root) {
   const paare = [];
   for (const [k, bs] of perKey) {
     if (offen.has(k)) continue;        // un chemin sans porte l'ecrit encore
+    if (ausnahmen.has(k)) continue;    // une methode exclue de la porte ecrit
     for (const b of bs) paare.push([k, b]);
   }
   paare.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
-  return { paare, offen, befreit };
+  return { paare, offen, befreit, ausnahmen };
+}
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · L15, CORRECTION DE MA PROPRE MATRICE — UNE
+//  METHODE EXCLUE DE LA PORTE EST UN CHEMIN SANS PORTE, MEME QUAND LE
+//  FICHIER EN A UNE.
+//
+//  CE QUE J'AVAIS MANQUE, et c'est le defaut que cette migration etait censee
+//  eviter : la regle de construction demandait que TOUS les ecrivains d'une
+//  cle passent par une porte declaree, et je l'avais implementee comme « le
+//  FICHIER porte une porte ». Or `seriellesRepository` et `mitWache`
+//  acceptent deux listes d'EXCLUSION, et une methode qui y figure n'est PAS
+//  gardee :
+//   - `nurLesen` : la methode sort de la file d'ecriture ET de la garde —
+//     declarée lecture pure ;
+//   - `ohneWache` : la methode reste dans la file mais la garde ne la juge
+//     pas (une cascade, un geste systeme, un acte du lecteur).
+//
+//  MESURE DU 16.10 : VINGT-TROIS methodes exclues de leur porte ECRIVENT,
+//  sur ONZE cles. Le cas le plus grave n'est pas une cascade :
+//  `materialRepository.uebersicht` est declaree `nurLesen` et appelle
+//  `sSet(MATERIAL_KEY, …)` (elle complete l'inventaire depuis les
+//  Stammdaten). Elle s'execute donc a la simple OUVERTURE de l'ecran, pour
+//  n'importe qui — et le `qm` ouvre « material » sans etre dans la liste
+//  d'ecriture du domaine. Matrice armee, le serveur lui aurait refuse une
+//  ecriture que l'ecran ne lui demandait meme pas : un ecran casse en
+//  production, par la garde censee le proteger.
+//
+//  LES CASCADES SONT DU MEME BOIS. `mitarbeiterEntfernt` (material, fuhrpark,
+//  unterkunft, fahrgemeinschaft, fahrgemeinschaften) est l'Austritt conduit
+//  par la Verwaltung ; `baustelleArchivieren` la fermeture d'un chantier ;
+//  `statusSetzen` est appelee depuis le Datencenter, les Aushaenge et un
+//  composant (`FgVorschlaege.jsx`) ; les quatre portes de `notation` depuis
+//  la Durchfuehrung, les Antraege et un hook. Leurs appelants ne portent pas
+//  tous une porte, et `src/legacy/App.jsx` en appelle trois sans aucune.
+//
+//  DONC : une cle dont UNE methode exclue ecrit sort de la matrice, comme une
+//  cle qu'un chemin sans porte ecrit encore. Onze cles sortent. Le serveur
+//  continue de ne jamais refuser plus que l'ecran — c'est la seule promesse
+//  qui rend cette migration applicable sans la jouer.
+//
+//  CE QU'IL FAUT POUR LES RECUPERER (hors de ce lot) : que la methode cesse
+//  d'ecrire (cas `uebersicht` : le complement depuis les Stammdaten appartient
+//  a une porte gardee), ou qu'elle porte la porte de son appelant.
+// ============================================================
+const AUSNAHME_LISTE = /\b(?:nurLesen|ohneWache)\s*:\s*\[([^\]]*)\]/g;
+const SCHREIB_RUMPF = /\b(?:sSet|setzeRoh|schreibe)\s*\(/;
+
+/** Le corps de chaque methode nommee EXACTEMENT `name` dans `t`. */
+function methodenRumpf(t, name) {
+  const re = new RegExp("(?:^|[^A-Za-z0-9_$.])(?:async\\s+)?" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\(", "g");
+  const aus = [];
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    const ab = m.index + m[0].length;
+    const { ende } = aufrufKorpus(t, ab);
+    const k = t.slice(ende, ende + 12).match(/^\s*\{/);
+    if (!k) continue;
+    let d = 1, j = ende + k[0].length;
+    while (j < t.length && d > 0) { const c = t[j]; if (c === "{") d++; else if (c === "}") d--; j++; }
+    aus.push(t.slice(ende + k[0].length, j - 1));
+  }
+  return aus;
+}
+
+/** Rend Map cle -> [ "methode (nurLesen|ohneWache)" ] pour un fichier : les
+ *  methodes exclues de la porte qui ecrivent quand meme. `t` est le texte
+ *  SANS commentaire, `konst` la table des constantes du fichier. */
+export function ausnahmenDieSchreiben(t, konst) {
+  const aus = new Map();
+  const schreibt = (name) => {
+    const rumpf = methodenRumpf(t, name);
+    if (rumpf.some((r) => SCHREIB_RUMPF.test(r))) return "directement";
+    for (const r of rumpf)
+      for (const d of r.matchAll(/\b([A-Za-z0-9_$]+)\.([A-Za-z0-9_$]+)\s*\(/g)) {
+        if (d[2] === name || ["Math", "JSON", "Object", "Array", "String", "Number"].includes(d[1])) continue;
+        if (methodenRumpf(t, d[2]).some((x) => SCHREIB_RUMPF.test(x))) return `via ${d[1]}.${d[2]}`;
+      }
+    return null;
+  };
+  for (const auf of ["seriellesRepository(", "mitWache("]) {
+    let i = 0;
+    while ((i = t.indexOf(auf, i)) !== -1) {
+      const { body, ende } = aufrufKorpus(t, i + auf.length);
+      i = ende;
+      // la cle : premier argument de seriellesRepository ; pour mitWache elle
+      // n'est pas dans l'appel, et vaut alors pour toutes les cles du fichier.
+      let key = null;
+      if (auf === "seriellesRepository(") {
+        const km = body.match(/^\s*("(?:demo:)?(?:state|app):[A-Za-z0-9_]+"|[A-Z][A-Z0-9_]*)\s*,/);
+        key = km ? (km[1].startsWith('"') ? km[1].slice(1, -1).replace(/^demo:/, "") : konst.get(km[1])) : null;
+      }
+      for (const liste of body.matchAll(AUSNAHME_LISTE))
+        for (const n of liste[1].matchAll(/"([^"]+)"/g)) {
+          const wie = schreibt(n[1]);
+          if (!wie) continue;
+          const ziel = key || "*";
+          if (!aus.has(ziel)) aus.set(ziel, []);
+          aus.get(ziel).push(`${n[1]} ${wie}`);
+        }
+    }
+  }
+  return aus;
 }

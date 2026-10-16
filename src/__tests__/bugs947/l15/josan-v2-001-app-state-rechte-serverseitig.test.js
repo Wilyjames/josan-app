@@ -36,7 +36,7 @@ const ROOT = process.cwd();
 const NEU = "20261016090000_bugs947_001_app_state_rechte_serverseitig.sql";
 
 const KRAFTSTOFF = "00000000-0000-4000-8000-000009470001";
-const MATERIAL    = "00000000-0000-4000-8000-000009470002";
+const PM    = "00000000-0000-4000-8000-000009470002";
 const MA          = "00000000-0000-4000-8000-000009470003";
 
 let db;
@@ -80,24 +80,24 @@ beforeAll(async () => {
 
   await db.exec(`
     insert into auth.users (id, email) values
-      ('${KRAFTSTOFF}', 'kraftstoff947@test'), ('${MATERIAL}', 'material947@test'), ('${MA}', 'ma947@test');
+      ('${KRAFTSTOFF}', 'kraftstoff947@test'), ('${PM}', 'pm947@test'), ('${MA}', 'ma947@test');
     insert into public.profiles (id, email, role, drole) values
       ('${KRAFTSTOFF}', 'kraftstoff947@test', 'dispo', 'kraftstoff'),
-      ('${MATERIAL}',   'material947@test',   'dispo', 'material'),
+      ('${PM}',   'pm947@test',   'dispo', 'projektmanager'),
       ('${MA}',         'ma947@test',         'mitarbeiter', null);
     insert into public.app_state (key, value) values
-      ('state:material', '{"artikel":[]}'),
-      ('state:unterkunft', '{"haeuser":[]}'),
+      ('state:projekte', '{"projekte":[]}'),
+      ('state:unterkunft_zuordnungen', '{"zuordnungen":[]}'),
       ('state:anwesen', '{}'),
       ('app:stammdaten', '{"funktionen":[]}')
     on conflict (key) do nothing;
   `);
 
   // ---- LE ROUGE D'AVANT, mesure sur le code d'avant la migration ----
-  vorher.kraftstoffSchreibtMaterial =
-    geschrieben(await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["vorher"]}'));
-  vorher.kraftstoffSchreibtUnterkunft =
-    geschrieben(await schreibenAls("kraftstoff", KRAFTSTOFF, "state:unterkunft", '{"haeuser":["vorher"]}'));
+  vorher.kraftstoffSchreibtProjekte =
+    geschrieben(await schreibenAls("kraftstoff", KRAFTSTOFF, "state:projekte", '{"projekte":["vorher"]}'));
+  vorher.kraftstoffSchreibtZuordnungen =
+    geschrieben(await schreibenAls("kraftstoff", KRAFTSTOFF, "state:unterkunft_zuordnungen", '{"zuordnungen":["vorher"]}'));
 
   await spielen(db, NEU);
 });
@@ -106,27 +106,27 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
   it("AVANT la migration, un profil kraftstoff ecrivait le materiel et les logements", () => {
     // Le defaut lui-meme : la RLS ne nommait pas ces cles, donc
     // app_state_schreibbar retombait sur app_state_lesbar -> « else true ».
-    expect(vorher.kraftstoffSchreibtMaterial).toBe(true);
-    expect(vorher.kraftstoffSchreibtUnterkunft).toBe(true);
+    expect(vorher.kraftstoffSchreibtProjekte).toBe(true);
+    expect(vorher.kraftstoffSchreibtZuordnungen).toBe(true);
   });
 
   it("① APRES, la BASE refuse l'ecriture sans droit — par UPDATE comme par INSERT", async () => {
-    const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["nachher"]}');
+    const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:projekte", '{"projekte":["nachher"]}');
     expect(geschrieben(u), "l'UPDATE ne touche plus aucune ligne").toBe(false);
 
-    const i = await fehler(einfuegenAls("kraftstoff", KRAFTSTOFF, "state:notation", '{}'));
+    const i = await fehler(einfuegenAls("kraftstoff", KRAFTSTOFF, "state:qm_freigaben", '{}'));
     expect(i, "l'INSERT est leve par la policy, pas par l'ecran").toMatch(/row-level security|violates/i);
 
     // et la valeur n'a pas bouge
-    const [{ value }] = await q("select value from public.app_state where key = 'state:material'");
-    expect(JSON.parse(value).artikel).not.toContain("nachher");
+    const [{ value }] = await q("select value from public.app_state where key = 'state:projekte'");
+    expect(JSON.parse(value).projekte).not.toContain("nachher");
   });
 
   it("② le profil du domaine ecrit encore : aucun droit legitime n'est retire", async () => {
-    const u = await schreibenAls("materialwirtschaft", MATERIAL, "state:material", '{"artikel":["material"]}');
+    const u = await schreibenAls("projektmanager", PM, "state:projekte", '{"projekte":["projektmanager"]}');
     expect(geschrieben(u)).toBe(true);
-    const [{ value }] = await q("select value from public.app_state where key = 'state:material'");
-    expect(JSON.parse(value).artikel).toContain("material");
+    const [{ value }] = await q("select value from public.app_state where key = 'state:projekte'");
+    expect(JSON.parse(value).projekte).toContain("projektmanager");
   });
 
   it("③ devant un mot qui n'est pas un profil Dispo, la matrice se tait (torwache.js:71-77)", async () => {
@@ -135,7 +135,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     const d = await als("mitarbeiter", MA, () => q("select public.app_state_drole() as d"));
     expect(d[0].d).toBe(null);
     const urteil = await als("mitarbeiter", MA, () =>
-      q("select public.app_state_matrix_urteil('state:material') as u"));
+      q("select public.app_state_matrix_urteil('state:projekte') as u"));
     expect(urteil[0].u, "la matrice ne se prononce pas").toBe(null);
   });
 
@@ -144,21 +144,21 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     // standard, master toujours dedans. Le serveur doit suivre, sinon il
     // refuserait un role que l'ecran autorise.
     await db.query("update public.app_state set value = $1 where key = 'app:stammdaten'",
-      ['{"funktionen":[],"schreibrechte":{"material":["kraftstoff"]}}']);
-    const roh = await q("select droles from public.app_state_bereich_override where bereich = 'material'");
+      ['{"funktionen":[],"schreibrechte":{"projekte":["kraftstoff"]}}']);
+    const roh = await q("select droles from public.app_state_bereich_override where bereich = 'projekte'");
     expect(roh[0].droles.sort()).toEqual(["kraftstoff"]);
-    const liste = await q("select public.app_state_bereich_droles('material') as l");
+    const liste = await q("select public.app_state_bereich_droles('projekte') as l");
     expect(liste[0].l.sort(), "master est toujours ajoute").toEqual(["kraftstoff", "master"]);
 
-    const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["surcharge"]}');
+    const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:projekte", '{"projekte":["surcharge"]}');
     expect(geschrieben(u), "la surcharge ouvre la porte cote serveur aussi").toBe(true);
 
     // une surcharge inexploitable retombe sur le standard — jamais sur personne
     await db.query("update public.app_state set value = $1 where key = 'app:stammdaten'",
-      ['{"funktionen":[],"schreibrechte":{"material":[]}}']);
-    const zurueck = await q("select public.app_state_bereich_droles('material') as l");
-    expect(zurueck[0].l.sort()).toEqual([...SCHREIB_BEREICHE.material.standard].sort());
-    const n = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["wieder-nein"]}');
+      ['{"funktionen":[],"schreibrechte":{"projekte":[]}}']);
+    const zurueck = await q("select public.app_state_bereich_droles('projekte') as l");
+    expect(zurueck[0].l.sort()).toEqual([...SCHREIB_BEREICHE.projekte.standard].sort());
+    const n = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:projekte", '{"projekte":["wieder-nein"]}');
     expect(geschrieben(n)).toBe(false);
   });
 
@@ -173,10 +173,10 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
 
   it("le levier desarme rend EXACTEMENT le comportement d'avant", async () => {
     await db.exec("update public.app_state_matrix_schalter set scharf = false");
-    const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["desarme"]}');
+    const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:projekte", '{"projekte":["desarme"]}');
     expect(geschrieben(u)).toBe(true);
     await db.exec("update public.app_state_matrix_schalter set scharf = true");
-    const v = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["rearme"]}');
+    const v = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:projekte", '{"projekte":["rearme"]}');
     expect(geschrieben(v)).toBe(false);
   });
 
@@ -234,5 +234,42 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     const gardee = new Set(aus.paare.map(([k]) => k));
     const verletzt = [...aus.offen.entries()].filter(([k]) => gardee.has(k));
     expect(verletzt.map(([k, f]) => `${k} <- ${[...f].join(" ")}`)).toEqual([]);
+  });
+
+  // ============================================================
+  //  16.10.2026 — LA MEME REGLE, POUR LE CHEMIN QUE J'AVAIS MANQUE : UNE
+  //  METHODE EXCLUE DE SA PORTE.
+  //
+  //  Ce banc etait VERT avec `state:material` dans la matrice, et il avait
+  //  tort. `seriellesRepository` accepte deux listes d'exclusion (`nurLesen`,
+  //  `ohneWache`) ; une methode qui y figure n'est pas gardee. Vingt-trois
+  //  methodes exclues ECRIVENT, sur onze cles — et la pire n'est pas une
+  //  cascade : `materialRepository.uebersicht`, declaree LECTURE PURE, appelle
+  //  `sSet(MATERIAL_KEY, …)` pour completer l'inventaire depuis les
+  //  Stammdaten. Elle tourne a la simple ouverture de l'ecran. Or le profil
+  //  `qm` OUVRE « material » (DISPO_ALLOW) sans etre dans sa liste
+  //  d'ecriture : matrice armee, la base lui aurait refuse une ecriture que
+  //  l'ecran ne lui demandait pas — un ecran casse par la garde.
+  //
+  //  Les onze cles sortent donc de la matrice, et ce banc le PROUVE sur la
+  //  base : le profil sans droit ecrit encore `state:material`, exactement
+  //  comme avant. C'est un trou qui reste ouvert, nomme, et dont la
+  //  fermeture demande d'abord que `uebersicht` cesse d'ecrire.
+  // ============================================================
+  it("une cle dont une methode HORS PORTE ecrit reste hors matrice, et la base le montre", async () => {
+    const aus = matrixAusDemCode(ROOT);
+    const gardee = new Set(aus.paare.map(([k]) => k));
+    const verletzt = [...aus.ausnahmen.keys()].filter((k) => gardee.has(k));
+    expect(verletzt, `cles gardees malgre une methode hors porte : ${verletzt.join(", ")}`).toEqual([]);
+
+    // Le temoin, nomme et mesure : `state:material` est hors matrice, et un
+    // profil sans le domaine `material` l'ecrit donc encore.
+    expect([...aus.ausnahmen.get("state:material") || []].join(" "))
+      .toMatch(/uebersicht/);
+    const dans = await q("select 1 from public.app_state_schreibmatrix where grundschluessel = 'state:material'");
+    expect(dans.length, "state:material doit rester hors matrice tant que uebersicht ecrit").toBe(0);
+    await db.exec("insert into public.app_state (key, value) values ('state:material', '{}') on conflict (key) do nothing");
+    const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["trou-ouvert"]}');
+    expect(geschrieben(u), "le trou de state:material reste ouvert, et il est nomme dans le rapport").toBe(true);
   });
 });
