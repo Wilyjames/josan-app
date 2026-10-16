@@ -16,7 +16,7 @@ claude-code-remote PASSE**, la coordinatrice cloud l'a mesure et quatre lots (L0
 L15) ont parle dans le vide une nuit entiere faute de le savoir. Je reponds donc par celui-la.
 Tout ce qui suit reste ICI aussi, parce qu'un rapport se relit et qu'un message se perd.
 
-Six points ne peuvent pas attendre la lecture du tableau :
+Sept points ne peuvent pas attendre la lecture du tableau :
 
 1. **La famille des fuseaux s'est separee en deux : `isoWeek` etait reparable, `isoDay` ne
    l'est pas.** `isoWeek` (route par L05) est CORRIGEE — elle ne formate rien, elle repond a
@@ -69,6 +69,15 @@ Six points ne peuvent pas attendre la lecture du tableau :
    **Un des six etait dans une fonction que j'ai reecrite moi-meme — je l'ai donc PORTE sur ma
    branche** (`S051-8`, une ligne, banc et preuve rouge), pour qu'aucune resolution de
    `tageZwischen` ne puisse l'effacer.
+7. **UN ROUGE NEUF SUR LA TETE D'INTEGRATION, QUI N'EST PAS A MOI ET QUI N'ETAIT PAS ARBITRE :
+   `audit-knopf-ohne-grund.test.js` (S38), cinq boutons de
+   `src/modules/kraftstoff/components/LeitstandBelege.jsx`.** VERT sur la base, VERT sur
+   `l07-fahrzeuge`, ROUGE sur l'integration, **avec un banc dont le blob est IDENTIQUE des deux
+   cotes** (`c6fa806b9`) : ce n'est donc ni le socle ni un banc qui a bouge, c'est l'etat de
+   fusion. L'integration porte les deux commits de L07 qui posent les verrous de droit sans
+   porter `3844d9b8c`, qui leur donne leur motif. **Remede mesure : fondre `l07-fahrzeuge` —
+   aucun conflit, arbre `dd0314ff`, banc 3/3 vert.** Tout le diagnostic en « A ROUTER » n°24.
+   **A fondre avant le train, et ce n'est pas mon perimetre.**
 
 ## Le compte
 
@@ -902,6 +911,81 @@ et non pas seulement ce que le conflit affiche.
     de banc a tous les lots.** Les deux fautes se repondent et la lecon est une seule : **un
     denominateur n'est juste que si son critere nomme CE QUI EST MESURE — ni le fichier qui se
     nomme, ni le module qui arpente ailleurs.**
+
+24. **CE QUE LA CORRECTION DU DENOMINATEUR A RENDU : UN ROUGE REEL SUR LA TETE D'INTEGRATION,
+    QUI N'EST PAS A MOI, QUI N'ETAIT PAS ARBITRE, ET QUE PERSONNE NE TENAIT.** Les 41 aveugles
+    — la population corrigee, 39 ∪ les 14 d'origine — joues sur la tete d'integration dont le
+    sujet est « La loi des trois bandes » (`70ae1603e`, refetchee apres la mesure : c'est encore
+    elle, et `3844d9b8c` n'en est PAS ancetre). Recette du n°20, worktree detache, rien de
+    pousse. Les 41 existent tous dans cet arbre (`git cat-file -e`, 0 absent) : aucun fichier
+    introuvable ne vient se deguiser en vert.
+
+    ```
+    Test Files  2 failed | 39 passed (41)
+         Tests  4 failed | 489 passed (493)
+    ```
+
+    Le `m4` attendu — ses trois cas sont ceux de l'arbitrage en cours, et son ecart nomme
+    `demo:state:eventlog_tag_2026-11-25`, donc bien la clef de la clause 480 (n°484) et non la
+    mienne. **Et UN DE PLUS, que mes 14 ne voyaient pas :**
+
+    ```
+    FAIL  src/__tests__/audit-knopf-ohne-grund.test.js
+      > Audit — un bouton qui refuse doit dire pourquoi (S38)
+      5 bouton(s) refusent sans motif — ajouter title={cond ? tt("…") : ""} :
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:173  disabled={busy || !darf}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:177  disabled={busy || !darf}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:181  disabled={busy || !darf}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:186  disabled={busy || !darf || !String(korrektur).trim()}
+        src/modules/kraftstoff/components/LeitstandBelege.jsx:583  disabled={!darfRevidieren || lohnLaeuft(s.maId)}
+    ```
+
+    **LE DIAGNOSTIC, chaque ligne mesuree et non deduite :**
+
+    | | |
+    |---|---|
+    | le banc a-t-il bouge ? | **non** — blob **identique** sur la base et sur l'integration (`c6fa806b9`) |
+    | sur la **base** | **VERT 3/3** |
+    | sur **`l07-fahrzeuge`** | **VERT 3/3** |
+    | sur l'**integration** | **ROUGE**, les 5 boutons ci-dessus |
+    | le `.jsx` | base `3b486eba6` → integration `9aec535b0` → l07 `69baf39b2` |
+
+    **Ni un rouge du socle, ni un banc qui a bouge : c'est l'ETAT DE FUSION.** L'integration porte
+    les deux commits de L07 qui POSENT les verrous de droit (`34ab96261` « les portes demandent le
+    droit », `b61851b0c` « deux de MES verrous ») **sans porter celui qui leur donne leur motif** :
+    `3844d9b8c`, le seul commit de L07 sur ce fichier absent de l'integration, qui ajoute
+    `title={!darf ? tt("Keine Berechtigung") : ""}` aux quatre premiers et
+    `title={!darfRevidieren ? …}` au cinquieme.
+
+    **ET LE TITRE DE CE COMMIT DIT TOUT : « deux regressions reelles a moi, et le troisieme critere
+    du rayon que ma methode ne pouvait pas voir. » L07 a trouve ce defaut LUI-MEME, par le
+    troisieme terme, et l'a corrige sur sa branche. L'integration a ete faite avant. Le correctif
+    existe ; il n'est simplement pas la.**
+
+    **LE REMEDE, MESURE** — `git merge-tree --write-tree 70ae1603e origin/bugs947/l07-fahrzeuge`
+    rend l'arbre `dd0314ffdfee946b2c63718d262036f3abd01912` **sans aucune ligne de conflit**, et le
+    banc S38 sur cet arbre rend **3/3 VERT**. **Fondre `l07-fahrzeuge` suffit.** Pas un picorage de
+    `3844d9b8c` seul : sa branche a avance par ailleurs et la fusion passe proprement — c'est la
+    lecon du n°21, **le remede est la BRANCHE**. Rien n'est a moi dans ce rouge et je n'y touche
+    pas : `src/modules/kraftstoff/` n'est pas mon perimetre. **Il est a fondre avant le train.**
+
+    **CE QUE CE ROUGE DIT DE LA METHODE, et c'est la vraie valeur de l'item :**
+
+    - **Mes 14 ne le voyaient pas ; les 41 oui.** `audit-knopf-ohne-grund.test.js` balaye `src` en
+      entier **sans jamais ecrire « lib »** — exactement la famille que mon critere fautif jetait.
+      **La correction de mon denominateur, faite une heure plus tot, rend un rouge reel que
+      personne d'autre ne tenait.** Un denominateur trop petit ne rend pas une erreur : il rend un
+      vert qui ne mesure rien, **et ce vert-la aurait voyage jusqu'au train.** C'est la preuve par
+      l'usage de la lecon du n°22, et elle est arrivee en une heure.
+    - **C'est le n°21 une TROISIEME fois, et toujours la meme forme : l'integration est DERRIERE
+      une branche.** Pour `coordination` c'etait la dix-huitieme ref ; ici c'est la branche d'un
+      lot qui a continue a travailler APRES sa fusion. **La procedure de cloture doit donc porter
+      sur les seize branches de lot et pas seulement sur les refs jamais fondues : lister celles
+      qui ne sont PAS ancetres de la tete finale, et lire leur diff.** `3844d9b8c` serait sorti en
+      trois secondes.
+    - **Et L07 est doublement confirme** : son troisieme terme lui a fait trouver un vrai defaut, et
+      mon troisieme terme corrige le retrouve sur un arbre ou son correctif manque. **Deux lots,
+      deux methodes, le meme defaut — et aucun des deux ne l'aurait vu seul au bon endroit.**
 
 ## Les pieges du lot, et ce qu'ils ont donne
 
