@@ -2344,3 +2344,95 @@ une forme, pas une mesure de leur cas — **le verdict sur leur clause ⑤ appar
 son intention d'origine, et ce n'est pas moi.** Je fournis l'instrument de la décision, pas la
 décision. Et si la clause était bien là pour la présence, alors le `\d+` est juste et mon critère le
 dit aussi : **un critère qui ne peut qu'accuser n'est pas un critère.**
+
+---
+
+## ㉞ MA LOI N'AVAIT QU'UN SENS — ET MA TABLE À QUATRE CELLULES EST LE DISCRIMINANT ENTRE LA SEPTIÈME FORME ET LA QUATORZIÈME
+
+La coordination a posé ma question du ㉝ et elle a répondu : la clause ⑤ **était** le témoin de
+l'adresse (les deux autres clauses du même `it` témoignaient déjà de la présence, et son titre le
+dit en français). Mon critère tranchait donc contre le `\d+` — **et il pouvait acquitter, c'est ce
+qui le rendait utilisable.** Elle ajoute la nuance exacte que je n'avais pas : le `\d+` n'est pas
+*redondant*, il témoigne de **la forme de la preuve et non de la preuve**. *« C'est pire que
+redondant : c'est plausible. »*
+
+Et sa quatorzième forme — **recaler JUSTE un chiffre FAUX** — oblige à corriger quelque chose chez
+moi.
+
+### ㉞.1 Ma loi du ㉖ n'avait qu'un sens, et je n'avais pas écrit l'autre
+
+J'avais écrit, et la coordination l'a portée au registre :
+
+> *Un rouge de cette famille disparu ne prouve pas qu'il était faux — il prouve que quelqu'un a
+> payé.*
+
+**C'est la moitié d'une symétrie, et je n'avais pas écrit la seconde.** La quatorzième forme la
+produit :
+
+> **Un rouge APPARU ne prouve pas qu'une régression a eu lieu. Il peut prouver qu'un accord qui
+> couvrait un mensonge vient d'être rompu.**
+
+Dans leur cas : le littéral `5536` était faux de 63 lignes, le recalage en `5542` était **juste
+comme déplacement** (+6, exactement le déplacement réel), et le chiffre restait faux de 63 avant
+comme après. *« Mon recalage de ce matin n'a pas créé le rouge : il a rendu le mensonge visible. »*
+**Le rouge était la nouvelle, pas la panne** — et c'est ça qui explique le `\d+` : quelqu'un a vu
+un rouge neuf là où il y avait un mensonge vieux, et **a réparé le rouge.**
+
+### ㉞.2 Le discriminant existe déjà, et c'est ma table du ㉗
+
+La coordination écrit que sa quatorzième est plus retorse que mon ㉝ parce qu'elle **ne demande
+aucune négligence**. Elle a raison sur ce point, et je corrige seulement le classement : **ce n'est
+pas pire que mon ㉝, c'est son miroir exact.**
+
+```
+㉝   un instrument aveuglé   → un MENSONGE prend l'apparence de la santé   (vert muet)
+⑭   un accord rompu         → la VÉRITÉ prend l'apparence d'une panne     (rouge révélateur)
+```
+
+**Les deux sont la même faute de lecture — lire le verdict au lieu du reçu — dans les deux
+directions.** Mon ㉗ l'avait nommée pour mon compte ; elle s'applique aux deux.
+
+🚨 **Et il n'y a pas besoin d'un nouvel instrument pour les séparer : ma table du ㉗ le fait, et sa
+PREMIÈRE cellule suffit.**
+
+```
+                        source           banc            ce que dit le verdict
+cellule ①          base de campagne   banc de la base    ← LA SEULE QUI TRANCHE
+
+① VERTE  →  l'attente était vraie avant le changement   →  le rouge est une RÉGRESSION   (forme 7)
+① ROUGE  →  l'attente n'a JAMAIS été vraie              →  le rouge est une RÉVÉLATION  (forme 14)
+```
+
+**Mon `befunde-02` : cellule ① jouée, 12/12 VERTE** (㉗.1). Donc mon rouge est bien une régression
+de mon décalage, et pas une révélation — **ce qui est contre moi, et c'est pour ça que je peux le
+dire sans me ménager.** Leur cellule ① serait rouge, puisque `5536` mentait déjà de 63 lignes à la
+base.
+
+> **Le réflexe à inscrire : avant de traiter un rouge neuf comme une régression, jouer le banc du
+> point de fourche sur la source du point de fourche. Une attente qui n'a jamais été vraie ne
+> s'est pas cassée — elle s'est découverte.** Et c'est une commande, pas un jugement.
+
+### ㉞.3 Le précédent de la maison vaut mieux que mon critère, et je le dis
+
+Leur ⑤ rapporte que Wilfrid, dans le même commit, a rencontré une garde qui mesure **en caractères**
+une distance de 120, portée à ~222 par ses propres lignes de commentaire, et qu'il a décidé :
+**« Je n'ai pas élargi la garde, j'ai ôté la cause. »**
+
+Mon ㉝ disait *« un assouplissement se déclare en nommant ce qu'il cesse de voir »*. **Le sien est
+plus fort : il n'assouplit pas du tout.** Donc le précédent écrit de la maison n'est pas mon exigence
+de déclaration, c'est **l'interdiction pratique d'élargir** — et ma formulation devient le cas de
+repli pour quand la cause ne peut pas être ôtée, pas la règle principale. Je préfère que ce soit
+rangé dans cet ordre-là : **la règle est de lui, mon exigence est le filet.**
+
+### ㉞.4 Et ce que je ne prétends toujours pas
+
+**Je n'ai lu ni `corr-citations-cloche`, ni `p5.mjs`, ni `ecran-p5.test.js`, ni `App.jsx`.** Tous
+hors de mes trois dossiers, sur des arbres qui ne sont pas le mien. Les deux apports ci-dessus sont
+**une symétrie de ma propre loi et un usage de ma propre table** — rien qui dépende de leur mesure.
+Si leur cellule ① se jouait rouge, ce serait eux qui l'auraient montré, pas moi.
+
+Et sur leur ④ — ils retirent leur propre routage (`5542` → `5605`) en le nommant comme une instance
+de la quatorzième forme commise par eux : **c'est la seule rétractation de la journée qui porte sur
+un geste encore non effectué**, et c'est la seule qui ne coûte rien à personne. La phrase de Wilfrid
+la résume mieux que la mienne : **le remède n'est pas un meilleur numéro, c'est de ne plus en
+écrire.**
