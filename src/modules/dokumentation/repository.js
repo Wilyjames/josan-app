@@ -29,6 +29,7 @@ import { DROLE_LABEL } from "../../lib/roles.js";
 import {
   abteilungVon, dokuFehler, periodeSpanne, dokuDateiname,
   imZeitraum, datumVon, einsatzZeilen, empfaengerVon, archivName, postfachVerzeichnis,
+  tagVon,
 } from "./logic.js";
 // 12.09.2026 — LE LIVRE DE BORD (Wortlaut 195, décisions 197 ① à ⑮).
 import { buchZuDokument, neuesBuch, objekt, tabelle as buchTabelle } from "./buch.js";
@@ -102,6 +103,25 @@ function schichtenFlach(store, zusatz = () => ({})) {
 //  passer pour un domaine calme.
 // ------------------------------------------------------------
 const inZeit = (spanne) => (o) => imZeitraum(datumVon(o), spanne);
+
+/** 16.10.2026 · BUGS-947 JOSAN-V2-F14 — UN FAIT QUI DURE N'A PAS DEUX DATES
+ *  DANS LA PERIODE. Les Belegungen et les Verträge etaient retenus par
+ *  `imZeitraum(von) || imZeitraum(bis)` : une occupation qui ENJAMBE toute la
+ *  periode (commencee avant, finie apres — ou pas finie du tout, le cas
+ *  ordinaire d'un homme loge depuis trois mois) n'a NI son `von` NI son `bis`
+ *  dedans, et disparaissait donc du livre pendant qu'elle courait.
+ *  Un intervalle recouvre la periode des lors qu'il ne se termine pas avant
+ *  elle et ne commence pas apres elle. Une borne absente est OUVERTE : pas de
+ *  `bis` = encore en cours, pas de `von` = debut inconnu — on ne tire pas
+ *  d'une date manquante la conclusion que le fait n'existait pas. */
+const ueberlappt = (spanne) => (o) => {
+  const v = tagVon(o && o.von);
+  const b = tagVon(o && o.bis);
+  if (!v && !b) return false;            // aucune date : rien a situer
+  if (v && v > spanne.bis) return false; // commence apres la periode
+  if (b && b < spanne.von) return false; // finit avant la periode
+  return true;
+};
 
 const SAMMLER = {
   // ----- Einsatzleitung : les Schichten, « abgerechnet als » SEULEMENT -----
@@ -291,7 +311,7 @@ const SAMMLER = {
       { titel: "Belegungen",
         spalten: [["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Haus", "haus"],
           ["Bett", "bett"], ["Mitarbeiter", "name"], ["Erfasst von", "akteur"], ["Grund", "grund"]],
-        objekte: belegungen.filter((b) => imZeitraum(b.von, spanne) || imZeitraum(b.bis, spanne)) },
+        objekte: belegungen.filter(ueberlappt(spanne)) },
       { titel: "Zahlungen je Haus",
         spalten: [["Datum", "bezahltAm", "datum"], ["Haus", "haus"], ["Monat", "monat"],
           ["Betrag", "betrag", "euro"], ["Notiz", "notiz"]],
@@ -303,7 +323,7 @@ const SAMMLER = {
       { titel: "Verträge",
         spalten: [["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Unterkunft", "unterkunftId"],
           ["Vermieter", "vermieter"], ["Miete", "miete", "euro"], ["Status", "status"]],
-        objekte: vertraege.filter((v) => imZeitraum(v.von, spanne) || imZeitraum(v.bis, spanne)) },
+        objekte: vertraege.filter(ueberlappt(spanne)) },
     ];
   },
 

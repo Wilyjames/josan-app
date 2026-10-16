@@ -118,10 +118,19 @@ export function qualitaetsbuch(welt = {}, { spanne, fokus = "", aktionName = (c)
         ? (n.wirksamkeit.selbstgeprueft ? "ja" : "nein") : "—"],
     ])];
     if (fehlt.length) {
+      // 16.10.2026 · BUGS-947 JOSAN-V2-F12 — LA TABLE DES ETAPES MANQUANTES
+      // SORTAIT VIDE. Les colonnes etaient donnees en OBJETS
+      // (`{ kopf, wert }`), or `tabelleAus` (logic.js l.385) ne retient que
+      // les colonnes en TABLEAU : `spalten.filter((s) => Array.isArray(s) &&
+      // s.length >= 2)`. La table partait donc sans aucune colonne, et ses
+      // lignes sans aucune cellule — les etapes qui manquent n'apparaissaient
+      // JAMAIS au dossier, contre la promesse ecrite en tete de ce fichier.
+      // Meme forme que les trente autres tables de ce livre : une colonne en
+      // tableau, et des objets qui portent le champ qu'elle nomme.
       bloecke.push(tabelle(buch, {
         titel: "Noch fehlende Schritte",
-        spalten: [{ kopf: "Schritt", wert: (x) => x }],
-        objekte: fehlt,
+        spalten: [["Schritt", "schritt"]],
+        objekte: fehlt.map((s) => ({ schritt: s })),
       }));
     }
     buch.objekte.push(objekt({
