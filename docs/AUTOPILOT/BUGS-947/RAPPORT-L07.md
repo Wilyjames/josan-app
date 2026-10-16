@@ -17,7 +17,7 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 | **Reste** | **0** |
 | En plus du fichier de lot | 3 defauts de la partie C reroutes par la coordination (deja faits — ce sont aussi les 3 que L14 me rend, voir sa section), 1 releve du lot L06 (`periodenKey`), 3 defauts trouves en chemin, 1 lecteur d octet trouve en chemin (S134-2 etendu), **34 rouges de la base sous un autre fuseau**, **4 serrures posees mais non nourries** (voir « le relais du droit ») |
 | **Mes propres defauts, trouves en me relisant** | **4**, tous reels, tous mesures, tous repares : 2 verrous (S147-8, S147-3 — la regle du lot L02) et 2 correctifs TROP LARGES que le lot L13 a mesures a la fusion (S152-8, S146-6). **Quatre de mes clauses du premier tour gelaient la forme fautive** ; les quatre sont resserrees, aucune affaiblie. |
-| **Rouges que je laisse, et pourquoi** | **2**, tous deux hors perimetre, tous deux a moi, tous deux routes **avec leur patch exact** : `v10.be-semoire.test.js` ⑩ gele la forme litterale de mon code d avant le S145-8, et `lauf500.familie06.test.js` l.249 a recopie « a1 » en dur alors que mon S152-8 fait poser l id par la maison. Les deux patches sont d une ligne. **Rayon mesure** : j ai joue les **68 fichiers de bancs** du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen` — **1585 clauses, ces 2 rouges, rien d autre.** |
+| **Rouges que je laisse, et pourquoi** | **3**, tous hors de mon perimetre, tous a moi, tous routes **avec leur correctif verifie** — et aucun n est paye par un affaiblissement : `v10.be-semoire.test.js` ⑩ gele la forme litterale de mon code d avant le S145-8 ; `lauf500.familie06.test.js` l.249 a recopie « a1 » en dur alors que `S152-8` fait poser l id par la maison ; et `k345` tient au **semis de demonstration**, qui recule le `createdAt` d une demande — c est-a-dire au geste meme que `S152-8` ferme. Les deux premiers patches sont d une ligne ; le troisieme est la recette du lot L13, que **j ai mesuree moi-meme** (12/13 → 13/13). **Rayon mesure** : j ai joue les **68 fichiers de bancs** du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen`. |
 
 ## Les preuves, en un bloc
 
@@ -353,6 +353,7 @@ chiffre ne voudrait rien dire.
 | **`src/lib/assistent/handbuch.js` l.243** | `const stände = new Set();` — un identifiant declare avec un umlaut, **en code de production** | hors perimetre. Il ne casse rien aujourd hui (JavaScript accepte ce nom, il n est pas exporte), mais le lot L08 a signale ce genre de nom comme « le seul du depot » : il y en a **neuf**, listes dans la section « identifiants accentues » ci-dessous, dont celui-ci est le seul hors des bancs. |
 | **`src/__tests__/v10.be-semoire.test.js` l.1203-1204** (clause ⑩) | remplacer une assertion qui gele la FORME de mon code par la meme assertion sur sa PROPRIETE — patch exact ci-dessous | hors perimetre (`src/__tests__/` hors `bugs947/l07/`). **C est une regression A MOI** : verte sur la base (81/81), rouge sur ma branche (80/81). La clause exige litteralement `for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }`, or mon S145-8 a remplace ce `uid()` neuf-a-chaque-tentative par des ids DERIVES de la clef du brouillon. **Son intention est intacte** — les pieces s enregistrent toujours avant `einreichen` — c est sa forme litterale qui est perimee. Je ne corrige pas un banc hors de mon perimetre sans y etre autorise ; le patch est pret. |
 | **`src/__tests__/lauf500.familie06.test.js` l.249** (clause S144) | une seule ligne, un seul mot : `S.anfragen.find((a) => a.id === "a1")` devient `S.anfragen.find((a) => a.id === r.anfrage.id)` | hors perimetre. **C est ma regression aussi** : verte sur la base (35/35), rouge chez moi (34/35) — et c est un PLANTAGE, pas un texte : `Cannot read properties of undefined (reading 'belegVerlust')`. Son montage appelle `einreichen({ id: "a1", … })` et mon S152-8 fait desormais poser l id par la maison. **Tout le reste du fichier est deja agnostique** : il lit `a.id` ou `r.anfrage.id` partout ailleurs — cette ligne est la seule a avoir recopie « a1 » en dur. J ai mesure le rayon : dans TOUT le depot, `lauf500.familie06.test.js` est **le seul** fichier qui choisisse l id d une demande (deux appels, dont un qui attend un refus). Le durcissement ne casse donc qu une ligne, et elle est a reparer, pas a contourner. |
+| **`src/lib/demo/unterkunftPruefung.demodata.js`** (le semis de demonstration) | donner a la demande un vrai `schichtId` + `schichtInfo.datum`, et supprimer son `createdAt` — recette complete et VERIFIEE dans la section « ① k345 » | **hors de mon perimetre ET de celui de L13** : hors de tout perimetre, donc il faut une tranche de la fenetre. Il depose avec `schichtId: null` et un `createdAt` recule, c est-a-dire qu il vivait de ce que `S152-8` ferme. **Banc `k345` : 12/13 chez moi avec le semis intact, 13/13 avec la recette** (appliquee dans mon arbre pour mesurer, puis rendue — elle n est dans aucun commit). Je n ai pas rouvert la cloture pour verdir un banc. |
 
 **LE PATCH EXACT POUR `v10.be-semoire.test.js` ⑩**, pour que la coordination
 l applique en un geste. A la place des deux lignes 1203-1204 :
@@ -632,23 +633,93 @@ travers : un correctif juste dans son intention, mais TROP LARGE.
 
 ### ① `k345-der-demo-samen-doppelt-nichts` — « une demande au-dessus du budget doit se voir »
 
-| | |
-|---|---|
-| **Reproduit** | oui, a l identique, sur un arbre de travail detache sur `origin/bugs947/integration` : `expected +0 to be 1`, cette seule clause rouge sur 13. |
-| **D ou ca vient** | **mon S152-8.** La base ecrivait `{ id, status, createdAt, ...anfrage }` — l appelant gagnait. J ai mis `...anfrage` en premier pour que la maison pose l identite, et j y ai range `createdAt` « parce qu il designe le mois ». |
-| **Pourquoi c etait faux** | le verrou du mois clos, **une ligne plus haut**, juge `monatDerAnfrage(anfrage)` — c est-a-dire le `createdAt` **DE L APPELANT**. Reecrire ensuite ce champ avec l heure courante fait que **LA PORTE JUGE UN MOIS ET LA PIECE TOMBE DANS UN AUTRE.** Le verrou ne protege plus le mois ou la demande atterrit. |
-| **Ce que ca coutait** | une demande semee au jour de sa mission naissait datee d aujourd hui, sortait de la fenetre `[von, bis]` de la decision, et `missionTank` cessait de la compter. La demande existait, avec son montant et son statut — **mais le depassement de budget ne se voyait plus.** Un defaut muet, sur de l argent. |
-| **Correctif** | `createdAt: createdAtAus(anfrage && anfrage.createdAt) \|\| new Date().toISOString()`, avec un lecteur qui n accepte qu un ISO lisible — une valeur illisible ne fabrique pas une date. `id` et `status` restent poses par la maison : c etait le vrai abus du S152-8. |
-| **Mesure apres correctif** | le banc est **13/13 vert sur l arbre d integration**, avec mon seul fichier copie dedans. |
+**Cette section a ete REECRITE : ma premiere reponse etait fausse, et c est le
+lot L13 qui l a arretee a temps en RETIRANT son propre conseil.** Je laisse les
+trois temps, parce que le chemin vaut plus que la conclusion.
 
-L13 proposait aussi une alternative — corriger le SEMIS
-(`src/lib/demo/unterkunftPruefung.demodata.js`, hors de nos deux perimetres) en
-lui donnant une vraie `schichtId`. **Je tranche pour le depot, et voici
-pourquoi :** le semis n est qu un appelant parmi d autres, et le desaccord
-entre le verrou et la piece existe pour TOUS les appelants, pas seulement pour
-lui. Reparer le semis aurait verdi le banc en laissant le defaut. Cela dit, le
-semis gagnerait quand meme a porter une `schichtId` comme les donnees reelles —
-c est **a router**, et ce n est plus bloquant.
+**Temps 1 — ce que L13 avait route.** Deux correctifs probables sur
+`einreichen` : remettre l etalement `...anfrage` en dernier, ou
+`createdAt: clean(anfrage.createdAt) || new Date().toISOString()`.
+
+**Temps 2 — ce que j ai fait, et pourquoi c etait faux.** J ai reproduit le
+rouge (sur un arbre detache sur `origin/bugs947/integration`, `1c0908036` :
+`expected +0 to be 1`, cette seule clause sur 13), j ai trouve le desaccord
+reel — **le verrou du mois clos, une ligne plus haut, juge
+`monatDerAnfrage(anfrage)`, c est-a-dire le `createdAt` DE L APPELANT, pendant
+que la maison en ecrivait un autre : la porte jugeait un mois et la piece
+tombait dans un second** — et j ai choisi de les reconcilier **en gardant le
+`createdAt` de l appelant** (avec un lecteur qui n acceptait qu un ISO lisible).
+Le banc passait au vert.
+
+**C etait rendre a l appelant exactement le pouvoir que le releve S152-8 voulait
+lui retirer** : choisir le mois dont la cloture protege sa demande. Mon lecteur
+refusait bien un mois DEJA clos — ma clause le mesurait — mais il laissait
+reculer la demande dans n importe quel mois encore OUVERT, et ce mois finira par
+etre arrete. **Le releve nommait ce geste en clair** (« un `createdAt` recule »).
+L13 a retire son conseil de lui-meme, en une phrase que je reprends : « un rouge
+de banc ne se paie pas avec la reouverture d une cloture ». Il avait raison, et
+j avais tort de le suivre.
+
+**Temps 3 — la vraie reparation, par l AUTRE bout.** Le desaccord ne se repare
+pas en rendant la main a l appelant, mais en faisant **lire au VERROU le mois que
+la maison va ECRIRE** :
+
+```js
+const jetzt = new Date().toISOString();
+await monatsTor(monatDerAnfrage({ ...anfrage, createdAt: jetzt }));
+...
+const neu = { ...anfrage, id: uid(), status: "eingereicht", createdAt: jetzt, … };
+```
+
+Les deux parlent alors du meme mois, **toujours**, et pas un gramme de pouvoir ne
+passe a l appelant. `S152-8` reste entier. Le mois de la **Schicht** garde la
+priorite quand il y en a une — c est la fiche d Abbildung de `annehmen`, mot pour
+mot.
+
+**ET CELA FERME UN TROU QUE PERSONNE N AVAIT NOMME, ni l audit, ni L13, ni moi au
+premier tour.** Une **Besonderheit** — demande sans Schicht, le cas meme que
+`monatDerAnfrage` est ecrit pour servir — n annonce aucune date. Le verrou
+recevait donc `monatAus(undefined)`, c est-a-dire la chaine vide, et
+`monatsTor("")` **ressort aussitot** (« date inconnue : pas un interdit »). **Il
+ne regardait RIEN.** On pouvait deposer une Besonderheit dans un mois deja arrete
+— le geste meme que ce verrou existe pour refuser. Il lit maintenant l horloge de
+la maison, qui n est jamais inconnue. **Une clause le mesure, et elle est rouge
+sur la base.**
+
+**Et le banc `k345` ? Il reste ROUGE chez moi, et je le laisse — avec sa mesure
+et son correctif.** Parce que **le code a raison, c est le DECOR qui a tort** :
+le semis `src/lib/demo/unterkunftPruefung.demodata.js` depose avec
+`schichtId: null` **et** un `createdAt` recule sur le jour voulu — il vivait
+exactement de ce que `S152-8` ferme. Le fichier est **hors de mon perimetre ET de
+celui de L13**, donc hors de tout perimetre : il faut une tranche de la fenetre.
+
+**J AI VERIFIE SA RECETTE PLUTOT QUE DE LA RELAYER.** Je l ai appliquee dans mon
+arbre de travail, joue le banc, puis **rendu le fichier** (`git status` sur
+`src/lib/demo/` est vide, elle n est dans aucun commit) :
+
+| Mesure | Resultat |
+|---|---|
+| `k345` sur ma branche, semis intact | **12/13** — une rouge, « expected +0 to be 1 » |
+| `k345` sur ma branche, **recette de L13 appliquee au semis** | **13/13** |
+
+La recette, confirmee : garder les trois indices dans `einsaetzeVon` et poser
+un vrai `schichtId` de la forme `<tag de semaine>_<bi>_<jour 0-6>_<pi>` (celle que
+`schichtKoordinaten` lit — elle coupe sur `_` et prend les trois derniers
+segments), la faire remonter par `erstesPaar`, puis dans `demande()` passer
+`schichtId: paar.schichtId` et `schichtInfo: { datum: paar.von, baustelle:
+paar.baustelle }` **et supprimer le `createdAt`**. `tankTagIso` lit alors le jour
+de la Schicht (`schichtKoordinaten` + `weeks`) au lieu du depot, et
+`monatDerAnfrage` lit le mois de `schichtInfo.datum`. **Le fait redevient visible
+sans rendre un gramme de pouvoir sur la date de depot.**
+
+Deux remarques a moi, en plus de sa recette :
+· `tankTagIso` finit par `isoDay(d)` — **encore la racine du fuseau**
+  (`src/lib/dates.js:15`). Le jour de la Schicht se lit donc a l horloge du
+  poste. Une raison de plus pour ce seul mot.
+· et une fois le semis corrige, **plus aucun appelant du depot ne choisit le
+  `createdAt` d une demande** : je l ai verifie, le seul autre site qui choisit
+  quelque chose a `einreichen` est un banc (`lauf500.familie06`, l id — voir la
+  table de routage).
 
 ### ② `w269-tankgeld-oder-unterkunft` ⑰ — l ancre `kraftstoff.anfrage.unterkunft-pruefung`
 
@@ -678,7 +749,7 @@ ronde :
 
 | Clause | Ce qu elle exigeait | Ce qu elle exige maintenant |
 |---|---|---|
-| `S151-S153-kraftstoff.test.js` · S152-8 | que `createdAt` **ne soit PAS** celui de l appelant | que le **verrou et la piece parlent du MEME mois** : un mois clos REFUSE (ce que l ancienne ne mesurait pas du tout), un mois ouvert GARDE l instant annonce, un `createdAt` illisible retombe sur l horloge |
+| `S151-S153-kraftstoff.test.js` · S152-8 | **premier tour** : que `createdAt` ne soit pas celui de l appelant — juste, mais muet sur le desaccord verrou/piece. **Second tour (FAUX, retire)** : qu il SOIT celui de l appelant quand il est lisible — cela rouvrait la cloture. | **troisieme tour** : l INVARIANT — le mois que le verrou juge est toujours celui ou la piece tombe. Quatre clauses : l instant annonce est ignore, le mois de la Schicht garde la priorite et refuse s il est clos, une date reculee ne fait plus tomber la piece dans le mois clos, **et une Besonderheit ne se depose plus dans un mois courant CLOS** — un trou que personne n avait nomme. |
 | `S146-S150-ecrans-kraftstoff.test.js` · S146-6 | litteralement le `return null` en bloc | que le seuil **SURVIVE** a une source non lue, que seule la raison de repos se taise, et — mesure chez la source, dans `tankgeld.js` — que le reproche ne puisse pas naitre d une liste non lue |
 
 Les deux versions neuves demandent **strictement plus** que les anciennes.
