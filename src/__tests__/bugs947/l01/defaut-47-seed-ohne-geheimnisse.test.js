@@ -180,3 +180,26 @@ describe("defaut 47 · un code absent n'est jamais un code universel", () => {
     expect(APP).toContain("if(!m||!m.pin)return false;");
   });
 });
+
+describe("ET LES CHAMPS QUE L16 NOMME, UN PAR UN", () => {
+  it("`email` ne sort pas — nomme par L16, et la liste blanche le prouve", () => {
+    // L16 nomme cinq champs : pin, tel, notfallName, notfallTel, email.
+    // Les quatre premiers sont aussi dans SEED_VERBOTEN_MA ; `email` ne l'est
+    // pas, et il n'a pas a l'etre : la sortie est une liste BLANCHE, pas une
+    // liste noire. Un champ absent de SEED_MITARBEITER_FELDER ne sort pas,
+    // qu'on ait pense a l'interdire ou non. C'est la difference qui compte,
+    // et c'est pour cela que la forme du correctif a ete choisie ainsi.
+    expect(SEED_MITARBEITER_FELDER).not.toContain("email");
+    const sd = { mitarbeiter: [{ id: "m1", name: "Kowalski", email: "k@josan.de",
+      pin: "4711", tel: "+4915112345", notfallName: "Eva", notfallTel: "+49151999",
+      sprache: "de", setupOk: true, geheimNeu: "un champ que personne n'a prevu" }] };
+    const out = seedStammdaten(sd, {});
+    const ma = out.mitarbeiter[0];
+    expect(Object.keys(ma).sort()).toEqual(["id", "name", "setupOk", "sprache"]);
+    for (const f of ["email", "pin", "tel", "notfallName", "notfallTel", "geheimNeu"])
+      expect(ma[f], `${f} est sorti`).toBeUndefined();
+    // et la preuve par le TEXTE rendu : l'adresse n'y est nulle part.
+    expect(JSON.stringify(out)).not.toContain("k@josan.de");
+    expect(JSON.stringify(out)).not.toContain("4711");
+  });
+});

@@ -1972,11 +1972,11 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const confAnwenden=(v)=>{setConfS(v);
     setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
     queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // P2 : tri-état à jour (Wochenboard/MA)
-  const setConf=(v)=>{confAnwenden(v);
+  const setConf=(v)=>{const alt=frisch.current.conf||conf;const n=frischerWert(frisch,"conf",v);confAnwenden(n);
     // `conf` est la valeur sur laquelle cette projection-ci a été bâtie : sans
     // elle, la réparation ne saurait pas distinguer ce que NOUS avons changé
     // de ce qui traînait déjà (module `lib/projektionen.js`).
-    spiegelSchreiben("state:conf",v,{vorher:conf,anwenden:confAnwenden});};
+    spiegelSchreiben("state:conf",n,{vorher:alt,anwenden:confAnwenden});};
   const setWaState=(v)=>{const n=frischerWert(frisch,"waState",v);setWaStateS(n);spiegelSchreiben("state:wa",n);};
   const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);spiegelSchreiben("state:msgs",n);};
   const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);spiegelSchreiben("state:lohn",n);};
