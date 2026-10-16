@@ -71,7 +71,7 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | `0f6f5dafb` | les 34 rouges de la base sous un autre fuseau |
 | `ea70ccdd6` | le rapport |
 | `8363986b6` | le relais du droit : quatre serrures posees mais non nourries |
-| (ce paquet) | second tour : deux de MES verrous, repares avec la regle du lot L02 |
+| `b61851b0c` | second tour : deux de MES verrous, repares avec la regle du lot L02 |
 
 ## Un defaut par ligne
 
@@ -144,10 +144,10 @@ la coordination). `npx eslint` sur mon perimetre est a zero.
 | LOW | S146-7 | CORRIGE | `34ab96261` | le mois et le jour de la prevision sont ceux de Berlin (`berlinTag`), et la longueur du mois est la vraie. |
 | LOW | S146-8 | CORRIGE | `24043c70c` | la clef de la carte porte le statut et le montant libere : le formulaire de revision s ouvre sur la decision, plus sur le premier montage. |
 | LOW | S147-2 | CORRIGE | `34ab96261` | `darfVerlust` suit `darfRevidieren` : une seule autorite pour la perte de justificatif. |
-| LOW | S147-3 | CORRIGE | `34ab96261` + `SECOND-TOUR` | les deux commandes d argent des soldes sont derriere `darfRevidieren` et une serrure **par ligne de solde** (`lohnLaeuft`). Mon premier correctif n avait qu UN etat compare par `maId` : la seconde ligne ecrasait la premiere. **Second tour** — voir la section dediee. |
+| LOW | S147-3 | CORRIGE | `34ab96261` + `b61851b0c` | les deux commandes d argent des soldes sont derriere `darfRevidieren` et une serrure **par ligne de solde** (`lohnLaeuft`). Mon premier correctif n avait qu UN etat compare par `maId` : la seconde ligne ecrasait la premiere. **Second tour** — voir la section dediee. |
 | LOW | S147-5 | CORRIGE | `24043c70c` | un seul predicat (`darfFehlendesGeldBuchen`) pour l ecran et la porte : la surcharge SCHREIBRECHTE est lue, et sans elle le Wortlaut 34 tient mot pour mot. |
 | LOW | S147-7 | CORRIGE | `24043c70c` | la trace porte l homme COURANT : `r.bearbeiter` n existe pas sur une Rueckzahlung (le champ est `wer`). |
-| LOW | S147-8 | CORRIGE | `24043c70c` + `SECOND-TOUR` | un `busy` desarme **les trois** portes pendant l envoi et retombe dans un `finally` qui ne rend que SA serrure. Mon premier correctif laissait `alsFehlend` sans garde d entree et prenait le verrou apres la boite de dialogue. **Second tour** — voir la section dediee. |
+| LOW | S147-8 | CORRIGE | `24043c70c` + `b61851b0c` | un `busy` desarme **les trois** portes pendant l envoi et retombe dans un `finally` qui ne rend que SA serrure. Mon premier correctif laissait `alsFehlend` sans garde d entree et prenait le verrou apres la boite de dialogue. **Second tour** — voir la section dediee. |
 | LOW | S148-5 | CORRIGE | `24043c70c` | les ids des tickets sont gardes tant que l envoi n a pas abouti (« nachreichen »). |
 | LOW | S148-6 | CORRIGE | `24043c70c` | le `onClick` async est garde : une piece qui ne s ouvre pas le DIT. |
 | LOW | S149-1 | CORRIGE | `24043c70c` | les ids des tickets sont gardes tant que l envoi n a pas abouti (« einreichen »). |
