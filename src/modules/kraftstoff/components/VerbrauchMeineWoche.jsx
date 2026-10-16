@@ -85,7 +85,7 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
             avait un REFUS. Ce qui n a pas pu etre lu se dit, et se dit en
             premier : l homme sait alors qu il doit reessayer, pas qu il n a
             rien roule cette semaine. */}
-        {(weeksQ.isError || fehler) && <div className="kfv-leer">{tt("Daten konnten nicht geladen werden.")}</div>}
+        {(weeksQ.isError || fehler) && <div className="kfv-leer">{tt("Dieser Bereich konnte nicht geladen werden.")}</div>}
         {!weeksQ.isError && !fehler && !weeksQ.data && <div className="kfv-leer">{tt("Keine Woche im Plan.")}</div>}
         {!weeksQ.isError && !fehler && weeksQ.data && laedt && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
         {w && !z && <div className="kfv-leer">{tt("Diese Woche keine Fahrt mit Auto im Plan.")}</div>}

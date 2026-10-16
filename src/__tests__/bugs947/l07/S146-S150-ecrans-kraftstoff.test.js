@@ -82,7 +82,10 @@ describe("S146-5 — zero Baustelle cochee n est pas une liberation", () => {
     const davor = LT_ANFRAGEN.slice(Math.max(0, i - 900), i);
     expect(davor).toMatch(/nurFuer\.size === 0/);
     expect(davor, "et il SORT").toMatch(/return;/);
-    expect(davor, "en nommant ce qui manque").toMatch(/Mindestens eine Baustelle/);
+    // 16.10, troisieme tour : meme correction que ci-dessus — la chaine que
+    // je gelais n existait dans aucun catalogue.
+    expect(davor, "en nommant ce qui manque, par une clef traduite")
+      .toMatch(/tt\("Aufteilung: mindestens eine Baustelle wählen"\)/);
   });
 });
 

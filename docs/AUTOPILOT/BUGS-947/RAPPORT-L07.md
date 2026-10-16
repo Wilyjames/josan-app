@@ -17,7 +17,7 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 | **Reste** | **0** |
 | En plus du fichier de lot | 3 defauts de la partie C reroutes par la coordination (deja faits — ce sont aussi les 3 que L14 me rend, voir sa section), 1 releve du lot L06 (`periodenKey`), 3 defauts trouves en chemin, 1 lecteur d octet trouve en chemin (S134-2 etendu), **34 rouges de la base sous un autre fuseau**, **4 serrures posees mais non nourries** (voir « le relais du droit ») |
 | **Mes propres defauts, trouves en me relisant** | **4**, tous reels, tous mesures, tous repares : 2 verrous (S147-8, S147-3 — la regle du lot L02) et 2 correctifs TROP LARGES que le lot L13 a mesures a la fusion (S152-8, S146-6). **Quatre de mes clauses du premier tour gelaient la forme fautive** ; les quatre sont resserrees, aucune affaiblie. |
-| **Rouges que je laisse, et pourquoi** | **0**. Il y en a eu **3**, tous hors de mon perimetre, tous a moi, tous routes **avec leur correctif verifie** ; les trois sont fermes et aucun n est paye par un affaiblissement. `v10.be-semoire` ⑩ et `lauf500.familie06` l.249 sont **retournes de ma main**, sous la levee ciblee de la coordination, dans le commit `3d3a169a6` — voir la section « LES DEUX TEMOINS RETOURNES » pour ce que chaque nouvelle forme GARDE. `k345` est **repare a la source par le lot L13**, dans son semis de demonstration ; la recette est la sienne, je ne l ai que mesuree (12/13 → 13/13) et la coordination m a dit de ne rien poster pour lui. Un quatrieme rouge, `n436 dateien`, s est revele n etre pas le mien : il tient au `throw` neuf du lot L09, et il est parti chez lui avec son patch de temoin. **Rayon mesure** : j ai joue les **68 fichiers de bancs** du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen`. |
+| **Rouges que je laisse, et pourquoi** | **0**. Il y en a eu **3**, tous hors de mon perimetre, tous a moi, tous routes **avec leur correctif verifie** ; les trois sont fermes et aucun n est paye par un affaiblissement. `v10.be-semoire` ⑩ et `lauf500.familie06` l.249 sont **retournes de ma main**, sous la levee ciblee de la coordination, dans le commit `3d3a169a6` — voir la section « LES DEUX TEMOINS RETOURNES » pour ce que chaque nouvelle forme GARDE. `k345` est **repare a la source par le lot L13**, dans son semis de demonstration ; la recette est la sienne, je ne l ai que mesuree (12/13 → 13/13) et la coordination m a dit de ne rien poster pour lui. Un quatrieme rouge, `n436 dateien`, s est revele n etre pas le mien : il tient au `throw` neuf du lot L09, et il est parti chez lui avec son patch de temoin. **Rayon mesure** : j ai joue les **128 fichiers de bancs** du depot qui touchent l un de mes trois modules — 68 autour de `kraftstoffRepository` / `LeitstandAnfragen`, et **60 de plus autour de `fuhrpark` / `fahrgemeinschaft` que ce premier rayon ne voyait pas** (1417 clauses, 1 rouge, et il n est pas a moi). |
 
 ## Les preuves, en un bloc
 
@@ -30,6 +30,7 @@ modifie** — verifiable : `git diff --name-only origin/bugs947/base..HEAD`.
 | `TZ=UTC` (idem) | **1926 clauses, 0 rouge** |
 | `TZ=America/Los_Angeles` (idem) | **1926 clauses, 0 rouge** — et une mesure a verifier : la passe de Los Angeles a rendu **une clause de plus** que les deux autres (1912 contre 1911) au tour precedent. Un compte de clauses qui depend du fuseau ambiant veut dire qu une clause du depot est engendree sous condition. **Je rejoue les trois passes en comparant les TITRES** pour nommer laquelle ; ce n est pas un rouge, mais ca ne doit pas rester sans nom. |
 | Les 68 fichiers de bancs du depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen` | **1585 clauses, 3 rouges** — les trois routes ci-dessous, aucun autre |
+| Les **60 fichiers de plus** qui touchent `fuhrpark` ou `fahrgemeinschaft` et que ce rayon-la ne voyait pas | **1417 clauses, 1 rouge, et il n est pas a moi** — voir « LE RAYON QUE JE N AVAIS PAS FERME ». Le rayon reel de L07 est donc de **128 fichiers**, pas 68. |
 | `npx eslint` sur mes trois modules et mes clauses | **0 probleme** |
 | `npm run build` (construction de production) | **passe** — `vite build` + les deux scripts d apres-coup ; les trois avertissements `INEFFECTIVE_DYNAMIC_IMPORT` pre-existent et ne touchent aucun de mes fichiers |
 
@@ -1032,3 +1033,917 @@ Pour memoire, la base a bouge de `76b259d1c` a `c3462c6ea` : la difference est
 **entierement documentaire** (`git diff --name-only 76b259d1c..origin/bugs947/base`
 filtre de `^docs/` ne rend aucune ligne), donc toutes les mesures de la journee
 bornees sur l une ou l autre restent valides.
+
+## LE RAYON QUE JE N AVAIS PAS FERME
+
+Ce rapport se vantait, plus haut, d avoir mesure « les 68 fichiers de bancs du
+depot qui touchent `kraftstoffRepository` ou `LeitstandAnfragen` ». C etait vrai
+et c etait une demi-mesure, et c est le lot L09 qui m a donne la phrase qui la
+nomme, sans savoir qu elle me visait :
+
+> **Un perimetre dit ou j ECRIS, il ne dit pas jusqu ou mes ecritures se font
+> SENTIR.**
+
+Il l a trouvee en decouvrant que son `n436` etait rouge **sur sa branche aussi**,
+et pas seulement dans l arbre fondu : il ne l avait jamais joue parce que le
+banc vit dans `src/modules/dateien/**`, hors de ses dossiers. J ecris dans
+**trois** modules — `kraftstoff`, `fuhrpark`, `fahrgemeinschaft` — et mon rayon
+n en couvrait qu un.
+
+**Le rayon complet, ferme.** Les bancs hors de mes dossiers qui lisent
+`fuhrparkRepository`, `fahrgemeinschaftenRepository`, `modules/fuhrpark`,
+`modules/fahrgemeinschaft`, `FuhrparkBereich`, `panneMelden` ou
+`durchgefuehrtSetzen` sont **80** ; moins les 68 deja joues, **60 fichiers que je
+n avais jamais passes sous mes mains**. Joues sur ma tete, `TZ=Europe/Berlin` :
+
+```
+60 fichiers · 1417 clauses vertes · 1 rouge
+```
+
+**Le rayon reel de L07 est donc de 128 fichiers de bancs, pas 68.**
+
+**L unique rouge, et pourquoi il n est pas a moi** —
+`src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js`,
+clause C6 (« le materiel d un mois clos `mutMat` porte desormais la garde, et
+les trois gestes lui donnent le `tag` ») :
+
+| Etat | Resultat |
+|---|---|
+| base `c3462c6ea` | **22 / 23 ROUGE** — rouge AVANT moi |
+| ma tete `3cb1c79fe` | **22 / 23 ROUGE** — le meme, inchange |
+| `integration` `0531d6c8f` | **23 / 23 vert** — deja ferme dans l arbre fondu |
+
+Trois choses en decoulent. C est un rouge **de base**, donc pas une regression
+de la campagne. Il lit `delMat` a `src/legacy/App.jsx:9808` et `mutMat` a
+`:8092` — **le fichier exclusif du lot L01** — et il porte sur le **materiel**,
+le domaine du lot L06 : a aucun moment il n est a moi, et je n y touche pas. Et
+il est deja **vert** sur `integration`, donc L01 ou L06 l a ferme : il n y a
+rien a router. Il est consigne ici pour que la mesure soit complete, et pour que
+personne n ait a se demander, s il ressort d un balayage, s il vient de L07.
+
+**Resultat net : zero rouge imputable a L07 dans la moitie du rayon que je
+n avais pas mesuree.** Et la lecon, qui vaut au-dela de ce lot : le rayon de
+consequences ne se deduit pas du perimetre d ecriture, il se CALCULE — on part
+des symboles qu on a touches, pas des dossiers qu on s est vu attribuer.
+
+## LA REPRISE A EU LIEU — LES DEUX ROUGES SONT FERMES DANS L ARBRE FONDU
+
+La section precedente demandait une troisieme reprise de `bugs947/l07-fahrzeuge`.
+**Elle a eu lieu.** `origin/bugs947/integration` est passee de `0531d6c8f` a
+**`bb0d0ef3e`**, et cette fois elle porte mes deux retournements :
+
+```
+d4c6383e0  DANS      3d3a169a6  DANS      3cb1c79fe  DANS
+```
+
+Les blobs le confirment sans passer par l historique : `761ca11a7` et
+`f78d2b239` dans `integration` sont **exactement** ceux de ma tete. Et les deux
+bancs, joues sur `bb0d0ef3e` dans un worktree detache, `TZ=Europe/Berlin` :
+
+```
+lauf500.familie06.test.js  35 / 35  vert     (34 / 35 sur 0531d6c8f)
+v10.be-semoire.test.js     81 / 81  vert     (80 / 81 sur 0531d6c8f)
+```
+
+**Les deux rouges que j avais fermes sur ma branche sont donc fermes dans
+l arbre fondu, mesure et non deduit.** Il reste hors de `integration` le seul
+commit `f76d23b5b`, qui est **ce rapport** et rien d autre — aucun fichier de
+`src`.
+
+**UNE PRECISION DE LECTURE QUI COMPTE, PARCE QU ELLE A FAILLI NOUS DIVISER.**
+La coordination mesure en UTC, ce rapport mesure en heure locale, et nos deux
+chiffres pour la coupure — son « 09:23 » et mon « 11h23 » — **sont le meme
+instant**. Verifie a la source : l horodatage brut de `0531d6c8f` est
+`1792142626 +0200`, et dans ce conteneur `TZ` vaut `Europe/Berlin`, donc
+`git log --date=format-local` y rend **Berlin**, pas UTC.
+
+| Lecture | Tete `0531d6c8f` |
+|---|---|
+| brut | `1792142626 +0200` |
+| `TZ=UTC` | 09:23 |
+| `TZ=Europe/Berlin` | 11:23 |
+| `format-local` sans `TZ`, dans ce conteneur | **11:23** |
+
+**Toutes les heures de ce rapport sont donc des heures de Berlin, et il ne faut
+pas les decaler de deux heures pour les comparer a une mesure UTC.** C est la
+meme discipline que l etalon n°252, appliquee a nos propres instruments : une
+heure sans son fuseau n est pas une mesure, exactement comme un numero de ligne
+non rejoue n en est pas une.
+
+## SIX PORTES A MOI QUE LA NOUVELLE REGLE DU DOUBLE CLIC ACCUSE — DEUX ONT RAISON, QUATRE NON
+
+Trouve en verifiant si le correctif `1eb4bb1a5` du lot L15 — celui qui rend
+visible a `haeuftAn` un `...` ecrit entre PARENTHESES — toucherait mes portes.
+**Il ne les touche pas** : sur mes **97** portes de la passe Gate Sweep, **zero**
+change, alors que l instrument est demontrablement sensible (il fait basculer
+**cinq** portes ailleurs : `anschlaegeRepository.erstellen`,
+`kanalRepository.senden`, `entscheidungRepository.statusSetzen`,
+`unterkunftRepository.belegen`, `unterkunftRepository.zahlungErfassen`).
+
+Mais la mesure en a sorti autre chose. Sur `integration`, **six de mes portes**
+sont `rot/D1` a la colonne DOUBLE CLICK, alors que la **base n en avait aucune**.
+
+**CE N EST PAS UNE REGRESSION, ET LA PASSE LE DIT ELLE-MEME.** Le fichier
+genere porte une clef `regelGeaendert` que la base n a pas :
+
+> **DOUBLE CLICK** — « une garde d EXISTENCE (`if (!alt) throw`) ne compte plus
+> comme garde de second clic : la condition doit interroger ce que le premier
+> clic a CHANGE. »
+
+J ai failli crier a six regressions en comparant deux etats de la passe. **Ce
+sont deux instruments differents**, et la comparaison ne valait rien — la meme
+faute que trois autres de la journee. Preuve que le code n a pas bouge : les six
+corps de fonction, extraits PAR NOM (et non par fenetre de lignes, qui bougent)
+et compares a `76b259d1c`, sont **identiques caractere pour caractere**. Je n ai
+jamais touche ces six portes.
+
+**LE VERDICT DE LA NOUVELLE REGLE EST PARTAGE, ET LE DISCRIMINANT EST NET.**
+Rejoue, pas lu — un second clic reellement envoye, dans un magasin seme :
+
+| Porte | Second clic, MESURE | Verdict |
+|---|---|---|
+| `fuhrparkRepository.versicherungLoeschen` | rend `{ id, schon: true }` | **regle en tort** |
+| `fuhrparkRepository.fahrzeugDokumentLoeschen` | meme forme : `if (!alt) return { id, schon: true }` | **regle en tort** |
+| `fuhrparkRepository.loeschen` | meme forme : `if (!fz) return { id, geloescht: false }` | **regle en tort** |
+| `fahrgemeinschaftRepository.loeschen` | suppression dure + corbeille | **regle en tort** |
+| `fahrgemeinschaftenRepository.mitfahrtAbsagen` | **ACCEPTE** — `grund` ECRASE, `ts` refait, seconde cloche | **regle en droit** — voir la condition (c) plus bas ; mon premier verdict ici etait FAUX |
+| `fahrgemeinschaftRepository.geklaert` | **ACCEPTE** — `geklaertAm` re-tamponne | **regle en droit** |
+| `fuhrparkRepository.fahrzeugAnfrageErledigen` | **ACCEPTE** — `antwort` ECRASEE, `erledigtAm` re-tamponne, seconde trace, seconde cloche | **regle en droit** |
+
+**Pourquoi la regle se trompe quatre fois.** Sur une suppression DURE, l absence
+EST ce que le premier clic a change : la garde d existence n est pas un
+substitut affaibli de la garde d etat, **elle EST la garde d etat**. Et trois
+des quatre rendent deja leur acte — `{ schon: true }`, `{ geloescht: false }` —
+ce qui est exactement la doctrine de ce lot : **un geste idempotent rend son
+acte, il ne crie pas.** La regle les accuse de n avoir pas fait ce qu elles font.
+
+**Pourquoi la regle a raison deux fois.** Sur une transition de STATUT, l objet
+SURVIT au premier clic, donc `if (!alt) throw` ne voit rien et le second clic
+passe. Mesure sur `fahrzeugAnfrageErledigen` : premier clic `antwort: "Ja"`,
+second clic `antwort: "NON, finalement"` — **ecrase**, horodatage refait, et une
+seconde cloche part. **Une reponse deja donnee a un salarie, et deja annoncee,
+peut etre retournee en silence par un second clic.** Aucune lecture de
+`alt.status`. C est la meme famille que ma trappe n°2 (`panneMelden`, deux
+cloches pour une panne), et elle n etait pas dans mes 93.
+
+**LE DISCRIMINANT, POUR LE LOT QUI TIENT LA REGLE** : ce n est pas « garde
+d existence contre garde d etat », c est **suppression dure contre transition de
+statut**. Sur la premiere, l existence est l etat. La regle devrait donc exempter
+une porte qui RETIRE son objet du magasin, et ne frapper que celles qui le
+laissent en place avec un statut neuf.
+
+**CE QUE JE N AI PAS FAIT, ET POURQUOI.** Je ne pousse pas le correctif des deux
+vraies. Les six ne sont pas dans mes 93, elles sont apparues par une regle
+arrivee aujourd hui, et la tete de train est partie : changer la semantique de
+deux portes de completion apres le depart, sans que la fenetre le sache, serait
+exactement l elargissement unilateral que ce lot a refuse toute la journee. **Le
+correctif est pret et tient en une ligne par porte** — lire l etat que le
+premier clic a pose, et rendre son acte plutot que de le refaire :
+
+```js
+// fahrzeugAnfrageErledigen
+if (alt.status === "erledigt") return alt;        // apres le if (!alt)
+// geklaert
+if (p.status === "geklaert") return p;            // apres le if (!p)
+```
+
+C est a la coordination de router, et la decision lui appartient. **Mesure et
+correctif sont ici pour qu elle decide sur des faits.**
+
+## LE RAYON, TROISIEME ET DERNIERE MESURE — 160 FICHIERS, ET LES DEUX CRITERES SONT COMPLEMENTAIRES
+
+Ce rapport a annonce **68**, puis **128**. La vraie reponse est **160**, et c est
+le lot L09 qui a donne l instrument manquant apres avoir trouve que son propre
+recompte lui donnait tort **dans les deux sens** :
+
+> **Un lot qui croit connaitre son rayon le sous-estime probablement, et le
+> sur-estime au mauvais endroit.**
+
+Son outil ne part pas des symboles qu on a touches mais des **imports** :
+
+```
+grep -rln "modules/<le-mien>/" --include="*.test.js" --include="*.test.jsx" src/ \
+  | grep -v "^src/modules/<le-mien>/"
+```
+
+**Passe sur mes trois modules, il me donne tort dans les deux sens aussi :**
+
+| Critere | Fichiers |
+|---|---|
+| par SYMBOLES — celui que j avais employe | 128 |
+| par IMPORTS — celui de L09 | 134 |
+| recouvrement | 102 |
+| imports seuls — **ce que j avais manque** | **32** |
+| symboles seuls — ce que j avais joue en trop | 26 |
+| **UNION : le rayon reel** | **160** |
+
+Sur les 32 manques, **16 sont mes propres bancs `bugs947/l07/`** (deja verts,
+215 clauses) ; restaient donc **16 fichiers de maison jamais joues**. Joues,
+`TZ=Europe/Berlin` :
+
+```
+16 fichiers · 226 clauses vertes · 0 rouge
+```
+
+Parmi eux `audit.storno-kaskade`, `audit.storno-kraftstoff`,
+`szenario.31-storno-ueberall`, `n482-fuenf-kopien-eines-arrondis`,
+`optimierung.scores` et cinq bancs de `src/lib/` — c est-a-dire exactement le
+genre de banc transversal qu une liste de symboles ne voit pas, parce qu il
+n ecrit pas le nom de mon depot : il IMPORTE mon module et l exerce.
+
+**LES DEUX CRITERES NE SE REMPLACENT PAS, ILS S ADDITIONNENT.** L import attrape
+le banc qui EXERCE mon code sans le nommer. Le symbole attrape le banc qui ANCRE
+mon texte source sans l importer — et dans cette maison, ou les defauts d ecran
+se mesurent par assertion sur le texte, ces 26-la ne sont pas du gaspillage :
+ce sont precisement les bancs qu une rupture de forme fait rougir, comme mes
+deux temoins retournes l ont prouve. **Un rayon derive des seuls imports aurait
+manque `v10.be-semoire` et `lauf500.familie06`.**
+
+**Le rayon de L07 est donc clos a 160 fichiers, tous joues, zero rouge
+imputable** — un seul rouge rencontre en chemin, `agenten-bauB` C6, mesure
+rouge sur la base et deja vert dans l arbre fondu, qui lit le fichier exclusif
+du lot L01 sur un sujet du lot L06.
+
+## MON DISCRIMINANT ETAIT INCOMPLET — ET LE TROU DE L INSTRUMENT N EST PAS CELUI QU ON M A RELAYE
+
+**① MON DISCRIMINANT EXEMPTAIT TROIS PORTES DE TROP.** Le lot L15 l a
+IMPLEMENTE plutot que lu, et c est ainsi qu il a trouve la faute : pose tel quel
+— « suppression dure contre transition de statut » — il attrape **neuf** portes
+tree-wide, dont trois qui ne doivent pas etre exemptees
+(`zeitbefundRepository.istSetzen`, `qualifizieren`,
+`qualifizierungZuruecknehmen`). Leur garde est `if (!id) throw`, qui valide un
+**parametre d entree** et ne dit rien du premier clic ; et leur « retrait » est
+un `if (wert == null) delete neu[cle]; else neu[cle] = …` — un effacement
+**conditionnel** dans un setter, pas une suppression. Les deux conditions qui
+manquaient a ma formule sont les siennes :
+
+> **(a)** la garde doit interroger **la piece liee par le `find`** (`alt`, `fz`,
+> `f`, `p`), **jamais un parametre d entree** ; **(b)** le retrait doit etre
+> **inconditionnel dans ce chemin** — pas un `delete` sous condition.
+
+Avec (a)+(b) l exemption tombe a six, **et mes deux vrais y survivent**, ce qui
+est le seul test qui compte : perdre les faux sans perdre les vrais. Verifie de
+mon cote sur les deux : `fahrzeugAnfrageErledigen` lie `alt` par un `find` — (a)
+tient — mais son ecriture fait `.map((a) => a.id === id ? neu : a)`, elle ne
+retire rien, donc (b) tombe et la porte reste rouge. `geklaert` : meme forme.
+
+**Et mon « quatre faux sur six » etait le taux de MON module, pas celui de la
+regle.** Mesure tree-wide de L15 : sur les 672 portes, **32** rouges a garde
+d absence seule, dont **9** candidats a l exemption et **23** qui restent
+rouges. Sa regle est donc juste **26 fois sur 32**. Je l avais dite « au taux de
+faux non marginal » sur un echantillon de six portes toutes a moi, dont quatre
+sont des suppressions parce que `fuhrpark` est un module qui supprime beaucoup.
+**Un taux mesure sur son propre rayon n est pas un taux.**
+
+**② LE TROU DE L INSTRUMENT, MESURE — ET CE N EST PAS UNE REGRESSION QUI PASSE
+MUETTE.** On m a relaye que le filtre `verlusteVon` laissait passer muet un
+`ohne → rot`, et que mes cinq cellules en etaient cinq instances. **J ai lu la
+fonction avant de le reprendre, et la formulation est a corriger** —
+`src/__tests__/gate-sweep.test.js:108` dans l arbre fondu :
+
+```js
+if (avant !== "gruen" || apres === "gruen") continue;
+```
+
+Elle attrape `gruen → rot` et `gruen → ohne`. Elle ne voit pas `ohne → rot`.
+**Mais son nom, son commentaire et sa clause disent qu elle mesure les PERTES
+depuis le vert, et elle le fait correctement.** Appeler mes cinq cellules des
+regressions serait faux : ce ne sont pas des pertes, ce sont des **empilements
+pre-existants que l instrument vient de voir**. Le durcissement n a rien casse,
+il a commence a juger.
+
+**Le vrai manque est l absence d un PENDANT.** Mesure : dans
+`gate-sweep.test.js` de `bb0d0ef3e`, `VERLUSTE` est la seule liste de ce genre
+(l.131), la seule clause qui la consomme exige `toEqual([])` (l.563) et la seule
+clef publiee est `verlusteDieserMessung` (l.576). **Aucune liste, aucune clause,
+aucune clef ne rapporte un `ohne → rot`.** Donc un durcissement ajoute des
+rouges que personne ne lit : je n ai trouve mes cinq et mes six qu en diffant
+deux passes a la main.
+
+**Et le remede n est pas d elargir `verlusteVon`** — cela etiquetterait des
+decouvertes en pertes, et la clause `toEqual([])` ferait alors ECHOUER un
+durcissement juste. C est une seconde liste qu il faut, « nouveaux verdicts »,
+**rapportee et non fatale** : un `ohne → rot` est une TROUVAILLE, pas une
+regression, et il ne doit jamais bloquer le resserrement qui l a produite.
+C est la difference entre « l instrument a cesse de juger » et « l instrument a
+commence a juger » — les deux sont des nouvelles, une seule est une mauvaise.
+
+## J AI MESURE LES 48 DE L12, ET MA PROPRE RECOMMANDATION ETAIT A COTE DE L ESSENTIEL
+
+Le lot L12 a releve que `rot` valait **11** sur la base et **59** sur la tete
+fondue, et s est refuse a classer les 48 sans l arbre sous les yeux. **J avais
+les deux arbres et les deux registres.** Mesure, `c3462c6ea` contre
+`bb0d0ef3e`, 672 portes de part et d autre, aucune porte neuve, aucune
+disparue :
+
+| Les 48 cellules devenues rouges | Nombre |
+|---|---|
+| `gruen → rot` | **47** |
+| `ohne → rot` | **1** |
+
+**Ma recommandation visait le mauvais phenomene.** J avais dit : le manque est
+un pendant pour les `ohne → rot`, les decouvertes que rien ne rapporte. C est
+vrai, et **ca fait UNE cellule.** Les 47 autres sont des pertes depuis le vert
+— exactement ce que `verlusteVon` surveille. Mon cadrage etait juste sur mes
+cinq cellules (qui viennent du correctif de L15, hors de cet arbre) et faux sur
+les 48.
+
+**LE VRAI TROU EST BIEN PLUS GRAND, ET IL EST DANS LA DIRECTION SURVEILLEE.**
+Pertes depuis le vert entre la base et la tete fondue :
+
+| Colonne | Pertes | dont `→ rot` | dont `→ ohne` | Sort |
+|---|---|---|---|---|
+| IDEMPOTENCE | 41 | 20 | 21 | **pardonnee** |
+| DOUBLE CLICK | 39 | 27 | 12 | **pardonnee** |
+| **Total** | **80** | 47 | **33** | **0 ferait rougir le banc** |
+
+La cause est `src/__tests__/gate-sweep.test.js:186` :
+
+```js
+function unerklaerteVerluste(verluste, erklaert, gleicheRegel) {
+  if (gleicheRegel) return verluste;
+  return verluste.filter((v) => !erklaert[v.kontrolle]);
+}
+```
+
+**Une declaration de deux lignes dans `regelGeaendert` pardonne TOUTES les
+pertes de sa colonne, sans les compter et sans borne.** Ici : deux colonnes
+declarees, **80 pertes effacees, zero rougissement.** Le banc passe
+legitimement — il fait ce qui est ecrit — mais personne ne lit les 80.
+
+**ET 33 DE CES PERTES SONT DU MAUVAIS GENRE.** `gruen → rot` dit que
+l instrument juge encore et refuse : c est une trouvaille. **`gruen → ohne` dit
+qu il a CESSE DE JUGER** — une couverture perdue, pas un defaut trouve. Il y en
+a **33**, et c est precisement la nouvelle que `verlusteVon` a ete ecrit pour
+attraper. Un resserrement peut legitimement en produire (la regle demande une
+autre preuve, la porte n en a plus a montrer), mais cela se **compte**, cela ne
+se **balaye** pas.
+
+**LA RECOMMANDATION CORRIGEE, PAR ORDRE D IMPORTANCE.**
+
+1. **`regelGeaendert` doit etre un BUDGET, pas un pardon general** : la
+   declaration porte le nombre — ou la liste — de cellules qu elle s attend a
+   deplacer, et tout ce qui depasse rougit. Une regle qui bouge 80 cellules
+   n est pas la meme nouvelle qu une regle qui en bouge 2, et aujourd hui les
+   deux s ecrivent pareil.
+2. **Un `gruen → ohne` ne devrait pas etre pardonnable par un changement de
+   regle sur sa colonne** — ou alors separement, et toujours compte : perdre
+   un juge n est pas la meme chose que gagner un verdict.
+3. **Et la seconde liste pour les `ohne → rot`**, rapportee et non fatale.
+   Elle reste utile, mais c est la troisieme priorite, pas la premiere — une
+   cellule ici, cinq dans le correctif de L15 encore dehors.
+
+**Ce que cela dit de ma propre methode** : j ai raisonne sur un echantillon de
+cinq cellules issues d un patch, et generalise a une population que je n avais
+pas comptee. C est la deuxieme fois de la journee — apres « quatre faux sur
+six » — et c est le meme geste. **Un chiffre pris sur ce qu on a sous la main
+n est pas un chiffre sur la population.**
+
+## MES 80 PERTES ETAIENT UN CHIFFRE JUSTE ET UNE CAUSE FAUSSE — LA CAMPAGNE A REND 36 CELLULES AU VERT
+
+Le lot L13 a trace la lignee que ni le lot L12 ni moi n avions cherchee, et elle
+retourne le sens de ma mesure precedente. **Verifie commit par commit de mon
+cote, sur l artefact que son auteur a commite** (donc sur la source juste — la
+quatrieme question) :
+
+**`b0e50dd73`, « Le Gate Sweep ne rend plus vert ce qu il n a pas mesure »,
+16.10 a 04h14.** Il touche `scripts/v10/gardes/gate-sweep.mjs`,
+`scripts/v10/gardes/g8-bildschirm-je-tuer.mjs` et le registre genere — **et
+AUCUN fichier de code d application.** Il n est pas dans ma base `c3462c6ea`
+et il est dans `bb0d0ef3e`. Le registre qu il porte, avant et apres :
+
+| | portes | gruen | rot | ohne |
+|---|---|---|---|---|
+| avant `b0e50dd73` | 672 | 4086 | 11 | 3295 |
+| apres `b0e50dd73` | 672 | 4007 | 61 | 3324 |
+
+```
+gruen -> rot    50       gruen -> ohne   37       ohne -> gruen   8
+```
+
+**Le registre d avant est identique a ma mesure de la base** (`4086 / 11 /
+3295`), ce qui valide ma passe au chiffre. Donc **87 des mouvements que j avais
+comptes comme « pertes depuis le vert » ont ete produits par un changement
+d INSTRUMENT, pas par du code.** Ce ne sont ni des regressions ni des
+decouvertes : ce sont **des faux verts retires** — la troisieme categorie, et
+c est L13 qui l a nommee. Un vert que l instrument posait sans avoir mesure
+n etait pas une couverture ; le retirer n est pas une perte.
+
+**ET CE QUE LA CAMPAGNE A FAIT, ELLE, EST L INVERSE DE MON ALARME.** De
+`b0e50dd73` a la tete fondue `bb0d0ef3e` :
+
+| Transition | Cellules |
+|---|---|
+| `ohne → gruen` | **33** |
+| `rot → gruen` | **3** |
+| `ohne → rot` | **1** |
+| **total deplace** | **37** |
+
+**Trente-six cellules rendues au vert, et UNE SEULE nouvelle rouge.** Voila le
+bilan de la fonte des seize sur ce registre. Mon « 80 pertes » etait
+arithmetiquement exact et **causalement faux** : j avais attribue a la fusion
+ce qu un durcissement de 04h14 avait fait, et j avais tu ce que la fusion avait
+rendu.
+
+**LA BORNE, PARCE QU ELLE COMPTE.** `kriterien` vaut 5367 caracteres sur la
+base, **6238** apres `b0e50dd73`, **6305** sur la tete fondue : **les trois
+mesures sont prises avec trois instruments differents**, et le dernier pas
+porte donc a la fois le code des seize lots ET un troisieme changement de
+critere. **Je ne peux donc pas attribuer les 36 verts au seul code des lots.**
+Ce qui ne depend pas de cette borne, c est le sens — le mouvement net va vers
+le vert — et le **1**, qui est un compte de cellule et non une difference de
+sommes.
+
+**ET CE QUE CELA M APPREND, QUI EST LA TROISIEME FOIS AUJOURD HUI.** J ai
+compare deux etats et nomme une cause sans verifier ce qui s etait passe
+ENTRE eux. C est le meme geste que mes six fausses regressions — deux
+instruments pris pour un — mais en pire, parce que cette fois j avais DEJA lu
+`regelGeaendert` et je savais que la regle avait bouge : **je le savais et je
+ne suis pas remonte au commit qui l avait bougee.** Les cinq questions
+deviennent six, et la sixieme est celle-la :
+
+> **L ARBRE · LA DATE · L INSTRUMENT · LA SOURCE · LA POPULATION · ET LE CHEMIN
+> ENTRE LES DEUX ETATS.** Savoir que l instrument a bouge ne suffit pas ; il
+> faut nommer le commit qui l a bougee, sinon on impute son effet au voisin.
+
+## DEUX VRAIES REGRESSIONS A MOI, TROUVEES PAR UN TROISIEME CRITERE QUE MA METHODE NE POUVAIT PAS VOIR
+
+Ce rapport a annonce un rayon clos a **160 fichiers, zero rouge imputable**.
+**C etait faux, et la raison est structurelle.** Le lot L09 a signale que
+`kraftstoff/components/LeitstandBelege.jsx` figurait dans ses rouges restants,
+sans me le router — « je ne nomme pas un coupable avec un seul arbre ». **Je
+l ai joue moi-meme, aux deux bouts.**
+
+### LE TROISIEME CRITERE : LES BANCS QUI SE DONNENT LEUR POPULATION
+
+`src/__tests__/audit-knopf-ohne-grund.test.js` ne nomme aucun de mes modules,
+n en importe aucun, n ecrit aucun de mes symboles. **Il parcourt
+`src/**/*.jsx` par `readdirSync`.** Ni le grep par imports ni le grep par
+symboles ne pouvait le trouver : **mon union de deux criteres etait structurellement
+aveugle a cette famille.**
+
+```
+bancs du depot qui parcourent l arbre (readdirSync / glob)  : 120
+  dont mon rayon de 160 en voyait                           :  12
+  dont il n en voyait PAS                                   : 108
+```
+
+Joues (hors `src/__tests__/lauf4/**` que la fenetre se reserve, hors `pglite`,
+hors les trois fichiers nommes par la coordination) : **80 fichiers, 1022
+clauses, et deux reds reels — les deux a moi.**
+
+### ① CINQ BOUTONS QUI REFUSENT SANS DIRE POURQUOI — `audit-knopf-ohne-grund`
+
+| Etat | Resultat |
+|---|---|
+| base `c3462c6ea` | **3 / 3 vert** |
+| ma tete `2a6075661` | **2 / 3 ROUGE** — « 5 bouton(s) refusent sans motif » |
+
+**Ma regression, et les cinq.** Sur la base ces boutons portaient
+`disabled={busy}` — un etat **passager**, que l etalon S38 tolere sans
+infobulle : une ecriture en vol se voit. Mon correctif du relais du droit y a
+ajoute `|| !darf`, qui est une **regle**. La grammaire du banc est explicite —
+avec `||`, **chaque** terme doit etre passager — donc un droit dans la chaine
+exige un motif. **Le bouton refusait parce que l homme n a pas le droit
+d ecrire, et ne le lui disait pas.**
+
+Remede : `title={!darf ? tt("Keine Berechtigung") : ""}` sur quatre boutons de
+`LeitstandBelege.jsx` et `title={!darfRevidieren ? …}` sur la commande
+Lohnabzug — **l idiome que mon propre module portait deja** a
+`VerbrauchWoche.jsx:98`, avec une clef qui vit dans les cinq langues.
+
+### ② CINQ CLEFS QUI SE LISAIENT EN ALLEMAND DANS LES CINQ LANGUES — `i18n.coverage`
+
+| Etat | Resultat |
+|---|---|
+| base `c3462c6ea` | **10 / 10 vert** |
+| ma tete, avant ce tour | **5 / 10 ROUGE** |
+
+**Plus grave que la premiere.** Cinq clefs que j avais ecrites n existaient
+dans **aucun** des deux catalogues — donc un ouvrier polonais, turc, roumain,
+anglais ou francais lisait ces cinq phrases **en allemand**. C est exactement
+le defaut que cette campagne repare ailleurs, et je l avais introduit.
+
+`src/i18n.auto.js` est **genere** par `scripts/complete-i18n.cjs`, qui
+**reecrit les sources JSX de tout le depot** pour y envelopper les litteraux :
+le lancer n est pas de mon ressort. `src/i18n.js` n appartient qu au lot L02.
+**J ai donc echange mes cinq inventions contre des clefs qui existent dans les
+cinq langues :**
+
+| Ce que j avais ecrit | Ce que je mets | Ce que ca coute |
+|---|---|---|
+| `Diese Schicht ist nicht mehr im Plan — bitte neu wählen.` | `Diese Schicht steht nicht mehr im Plan.` | l instruction |
+| `Schicht nicht mehr im Plan` | la meme clef | rien |
+| `Mindestens eine Baustelle wählen` | `Aufteilung: mindestens eine Baustelle wählen` | rien |
+| `Daten konnten nicht geladen werden.` | `Dieser Bereich konnte nicht geladen werden.` | rien |
+| `Unbekannter Fahrer — Name aus der Stammliste wählen` | `Kein Mitarbeiter gefunden` | l instruction |
+
+**Echange assume : cinq phrases justes dans cinq langues valent mieux que cinq
+phrases completes dans une seule.** Les deux clefs idéales sont routees au lot
+qui tient les catalogues, pour le train 2 — ce n est pas un bloqueur, c est une
+amelioration de libelle.
+
+### ET QUATRE DE MES PROPRES CLAUSES GELAIENT CES CHAINES
+
+`S145-5`, `S132-2`, `S146-5` et la clause du toast exigeaient **litteralement**
+les chaines que je viens de remplacer. **Quatrieme, cinquieme et sixieme fois
+de la journee** qu une de mes clauses gele une FORME au lieu d une PROPRIETE.
+Les trois sont reecrites a la propriete : l ecran DIT la chose, **et il la dit
+par une clef traduite** — sans quoi le remede d une langue serait le defaut des
+quatre autres. Aucune n est affaiblie ; chacune exige maintenant **plus**.
+
+### ET MON PROPRE SCANNER AVAIT SOUS-COMPTE
+
+Mon premier balayage des clefs orphelines en rendait **quatre**. Il testait
+`catalogue.includes(clef)` — une **sous-chaine** — donc une clef trouvee a
+l INTERIEUR d une clef plus longue passait pour traduite. Avec une comparaison
+**exacte** sur les 13 356 clefs des catalogues : **cinq**. La clause que je
+laisse derriere moi est de **population et exacte**, pas de chaine, pour que la
+prochaine clef sans traduction se nomme elle-meme.
+
+### LE RAYON, QUATRIEME ET DERNIER CHIFFRE
+
+```
+par SYMBOLES  128   par IMPORTS  134   union  160
++ les BALAYEURS d arbre, 120 bancs dont 108 hors de l union
+```
+
+**Le rayon de consequences a donc TROIS criteres, pas deux** — et le troisieme
+est le seul qui n ait aucun lien textuel avec le code qu il juge :
+
+> **Les deux greps trouvent les bancs qui PARLENT de mon code. Le troisieme
+> critere trouve ceux qui ne parlent de personne et jugent tout le monde : ils
+> se donnent leur population en PARCOURANT L ARBRE. On ne les trouve pas en
+> partant de soi — on les trouve en cherchant `readdirSync`.**
+
+**Et la lecon generale de la journee, qui vaut au-dela de ce lot :** mes trois
+criteres successifs — symboles, imports, balayeurs — ont chacun ete trouves par
+un AUTRE lot ou par un defaut qui m a echappe. Un lot ne peut pas valider son
+propre rayon, parce que l angle mort d une methode est invisible depuis cette
+methode.
+
+## LA CONDITION (c) DU LOT L15 — MESUREE, JUSTE, ET ELLE ME CORRIGE
+
+Mon discriminant avait deja recu deux conditions de L15 — (a) la garde
+interroge la piece liee par le `find`, (b) le retrait est inconditionnel. **Il
+en a trouve une troisieme en POSANT la regle, et elle tue deux faux verts que
+ma forme directe fabriquait :**
+
+> **(c) le retrait doit porter sur LA PIECE QUE LA GARDE A CHERCHEE.**
+
+Sa raison : `mitfahrtAbsagen` et `empfangZurueckziehen` cherchent la
+**Fahrgemeinschaft** et retirent la confirmation d un **MEMBRE** — deux pieces
+differentes. Avec (a)+(b) seuls, les deux passaient au vert sur
+`if (!fg) throw`, qui ne dit rien du premier clic.
+
+**J ai rejoue les deux, parce que c est la seule porte de cette famille que je
+n avais pas exercee** — et c est precisement la ou je m etais trompe :
+
+```
+mitfahrtAbsagen        1er clic : {"m2":{"ts":"…43.418Z","grund":"malade"}}
+                       2e  clic : ACCEPTE
+                       apres    : {"m2":{"ts":"…43.432Z","grund":"deuxieme fois"}}
+empfangZurueckziehen   2e  clic : REFUSE — « Für diese Person liegt keine Zusage vor. »
+```
+
+**(c) est juste des deux cotes.** `mitfahrtAbsagen` doit rester accuse : le
+second clic **ecrase le motif de l absence**, refait l horodatage, et
+`meldeTeilnehmer` **previent l equipage une seconde fois**.
+`empfangZurueckziehen` reste verte — mais, comme L15 l a vu, **sur une autre
+garde** : `if (!bisher) throw`, dont le retrait est bien `delete empfangen[wer]`,
+la meme clef.
+
+**ET CECI CORRIGE MON PROPRE RAPPORT.** J avais ecrit plus haut que ces deux
+portes etaient correctement `D4` parce qu elles ecrivent dans une **table clef
+par `wer`**, donc qu un second clic ecrase la meme clef. **La forme du magasin
+etait bien idempotente ; l ACTE ne l etait pas.** J avais lu la FORME DU
+MAGASIN et conclu sur l ACTE, sans rejouer — la faute exacte que je reprochais
+a d autres toute la journee, commise sur la seule porte de la famille que je
+n avais pas exercee.
+
+**D OU LA RAISON POUR LAQUELLE (c) MARCHE, ET QUI VAUT MIEUX QUE (c) SEULE :**
+
+> **Un magasin peut etre idempotent pendant que l acte ne l est pas.** Ecraser
+> une clef ressemble a un remplacement DANS LA DONNEE et constitue une
+> RE-DECISION DANS LE MONDE : le motif change, et la cloche sonne une seconde
+> fois. La question n est donc pas « le magasin empile-t-il ? » mais **« le
+> second clic re-decide-t-il quelque chose qu un acteur ou un lecteur verra ? »**
+> (c) est la forme mecanique de cette question : si le retrait ne porte pas sur
+> la piece que la garde a cherchee, c est qu une autre piece a bouge — et
+> quelqu un la lit.
+
+**Trois conditions, pas deux, et le constat reste mesure par execution** — six
+portes exercees pour la premiere liste, deux de plus ici. **Les huit cellules
+que l exemption rend au vert sont donc justes, et cinq sont dans mon
+perimetre.**
+
+## LE TEMOIN DE LA MAISON, CHERCHE APRES COUP — ET IL DONNE DEUX FORMES, PAS UNE
+
+La coordination a tire de trois fautes du jour une consigne juste :
+**chercher le temoin de la maison AVANT d argumenter.** J avais pose mon
+`title=` avant de l entendre ; je suis donc alle le chercher **apres**, ce qui
+est moins bien, et voici ce qu il dit.
+
+**Le temoin le plus proche est dans mon propre module** —
+`fuhrpark/__tests__/agenten-szenario-s11-die-tuer-die-nichts-sagte.test.js`,
+« les deux portes du Fuhrpark qui ne disaient rien ». Il porte la **doctrine
+n°83** :
+
+> **Ce qui refuse une saisie parait a l endroit meme ou on l a saisie.**
+
+Elle vise un refus de **saisie** — un formulaire qui rejette et dont le mot
+s efface dans un toast. Mes cinq boutons ne refusent pas une saisie : ils sont
+**desactives** faute de droit, et le seul endroit ou un controle desactive peut
+parler est son infobulle. C est aussi exactement le remede que le banc qui les
+juge nomme lui-meme (`title={cond ? tt("…") : ""}`), et sa fonction
+`motifIstLeer` precise qu un `title` vide ou nu ne compte pas.
+
+**ET LA MAISON A DEUX FORMES CONFORMES, QU IL FAUT NOMMER POUR CHOISIR :**
+
+| Forme | Ou | Ce qu elle fait |
+|---|---|---|
+| **cacher** | `kraftstoff/components/RevisionKnopf.jsx:28` — `if (!darf) return null;` | le controle n existe pas ; il ne peut pas refuser muettement |
+| **montrer et dire** | `kraftstoff/components/VerbrauchWoche.jsx:98` — `title={!darf ? tt("Keine Berechtigung") : …}` | le controle reste visible et nomme son refus |
+
+**Les deux passent le banc** — un controle absent ne refuse rien. J ai choisi la
+seconde, et la raison tient en une phrase : **cacher convient a un geste de
+revision** (`RevisionKnopf` sert a defaire, et un homme sans droit de revision
+n a pas besoin de savoir que le bouton existe) ; **montrer et dire convient a un
+geste PRIMAIRE** — « Eingabe behalten », « OCR übernehmen », « Korrigieren »,
+« Lohnabzug vorschlagen » sont le travail meme de l ecran. Les cacher
+laisserait l homme chercher une commande que ses collegues ont et qu il ne voit
+pas ; les montrer muettes le laisserait cliquer dans le vide. **La troisieme
+forme — montrer ET dire — est la seule qui ne lui mente pas.**
+
+C est aussi le precedent de mon propre module pour un geste primaire
+(`VerbrauchWoche.jsx:98`), ce qui fait de mon correctif une **application** de
+l idiome et non une invention.
+
+**Et la correction que la coordination a faite sur elle-meme vaut d etre
+gardee**, parce qu elle double mon argument au lieu de l affaiblir : elle
+m avait ecrit que « la couleur des toasts n existe pas », apres un `grep` dans
+`src/*.css` — or cette maison n a **que quatre `.css`**, dont aucun ne touche
+l application : **sa feuille de style est un gabarit JavaScript,
+`src/styles.js`**, ou `.toast.err` vaut `#A2332F` (l.173). Elle l a retire
+elle-meme. **La doctrine du refus est donc ecrite DEUX fois et dans deux
+matieres** — la couleur et la duree pour les toasts (`TOAST_MS` err 9000 contre
+ok 2600, mesure par `unterkunft/…S98:151`), le `title=` pour les boutons. **Un
+refus doit etre RECONNAISSABLE COMME UN REFUS**, et mes cinq boutons le sont
+maintenant.
+
+## LE RAYON, CLOS SUR QUATRE CRITERES — ET LES DEUX DERNIERS VIENNENT D AUTRES LOTS
+
+Deux signalements de la coordination touchaient ma methode, et je les ai
+mesures chez moi plutot que de les noter.
+
+**① MA LISTE D OUTILS ETAIT COURTE, COMME CELLE DU LOT L09.** Il avait trouve
+ses 108 arpenteurs le matin mais lui manquait `glob(` nu et
+`import.meta.glob`. **Ma liste avait le meme defaut.** Re-mesure avec la liste
+longue (`readdirSync|globSync|fast-glob|import.meta.glob|glob(|readdir(|fg(|walkSync|klaw`) :
+
+```
+liste longue  121      liste courte  120      ecart : audit-schirm-rendu.test.js
+```
+
+**Un seul de plus — et il etait DEJA dans mon rayon de 160 par un autre
+critere**, donc deja joue et vert. C est la troisieme fois de la journee que je
+prends la meme faute (la population prise sur ce qu on a sous la main), et la
+premiere fois qu elle ne coute rien : **l union de plusieurs criteres rattrape
+la liste incomplete de l un d eux.** C est l argument le plus fort pour l union
+qu on puisse donner.
+
+**② LE QUATRIEME TERME DU LOT L01 : UN BANC VOIT MES FICHIERS SI QUELQUE CHOSE
+QU IL IMPORTE LES VOIT.** Les arpenteurs ne sont pas tous des bancs — il y a
+des **modules** qui parcourent l arbre, et les bancs qui les importent jugent
+mes fichiers sans le savoir.
+
+```
+modules NON-TEST qui arpentent      :  9
+bancs qui en importent un           : 15
+dont hors du rayon ET hors des balayeurs directs : 12
+joues (hors `lauf4/`, reserve a la fenetre) : 10 fichiers · 66 clauses · 0 ROUGE
+```
+
+**Le quatrieme terme est reel chez moi — douze bancs qu aucun de mes trois
+premiers criteres ne voyait — et il est vide.** Un de ces douze nomme pourtant
+« der kraftstoff » dans son titre
+(`agenten-reparatur-app-worte-des-journals-und-der-kraftstoff`) : il juge mes
+mots **a travers** un module d arpentage, sans jamais importer mon code.
+
+### LE RAYON DE L07, FINAL
+
+| Critere | Fichiers | Resultat |
+|---|---|---|
+| ① les SYMBOLES que j ai touches | 128 | 1585 + 1417 clauses |
+| ② les IMPORTS de mes modules (L09) | 134 | union des deux : **160**, tous joues |
+| ③ les ARPENTEURS directs (`readdirSync` & co.) | 121, dont 108 hors de l union | 80 joues · 1022 clauses · **2 rouges reels, les deux a moi** |
+| ④ les arpenteurs INDIRECTS (L01) | 12 hors de tout le reste | 10 joues · 66 clauses · 0 rouge |
+
+**Et le fait qui compte plus que les chiffres : aucun des quatre criteres n a
+ete trouve par le lot qu il concernait.** Le second est de L09, le quatrieme de
+L01, et le troisieme — le seul qui ait sorti de vrais rouges chez moi — je ne
+l ai trouve qu en jouant un banc que L09 m avait signale **sans me le router**.
+Trois lots, trois trous, aucun trouve en reflechissant a sa propre methode.
+
+### ET UN TROISIEME ARTEFACT GENERE QUI SE SALIT
+
+Aux deux deja nommes dans ce rapport s ajoute
+`docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json`, ecrit
+par `datencenter/__tests__/k3-die-messung-auf-einem-benannten-korpus.test.js`.
+**Trois artefacts generes que jouer des bancs reecrit** —
+`src/diagnose/gate-sweep.json`, `src/diagnose/seiten-abdeckung.json` et
+celui-la. Les trois sont a reverter, jamais a commiter : un lot qui pousse un
+registre genere par SA passe l impose a la fusion comme s il etait une mesure
+de la maison.
+
+---
+
+## UN DE MES CINQ ECHANGES A ACHETE L ALLEMAND-POUR-TOUS AVEC DU FAUX FRANCAIS
+
+Le lot L02 — c est son catalogue — m a releve que la clef que j avais choisie
+pour `KraftstoffAnfrage.jsx` porte une mauvaise traduction francaise. Il a
+raison. Voici la mesure, puis la decision, puis ce que je route.
+
+### LA MESURE : UNE SEULE CELLULE, ET C EST LE FRANCAIS
+
+J ai lu les cinq langues des **six** clefs que mes echanges de ce matin ont
+posees. Une seule cellule est fausse, sur une seule clef :
+
+| `"Diese Schicht steht nicht mehr im Plan."` | rendu | verdict |
+|---|---|---|
+| fr | `"Ce changement n'est plus prévu."` | **FAUX DEUX FOIS** |
+| en | `"This shift is no longer on the schedule."` | juste |
+| tr | `"Bu vardiya artık programda yer almıyor."` | juste |
+| pl | `"Tej zmiany nie ma już w harmonogramie."` | juste |
+| ro | `"Această tură nu mai este în program."` | juste |
+
+Faux deux fois, et non pas approximatif : `Schicht` rendu par
+« changement » — une vacation n est pas un changement, et la maison, elle,
+dit « vacation » (`"Schichten angelegt"` → « Vacations créées »,
+`"Geprüfte Schichten"` → « Vacations examinées », et une quarantaine d autres).
+Et `Plan` rendu par « prévu » : le plan, qui est un objet de la maison,
+disparait de la phrase.
+
+Les cinq autres clefs que j ai posees sont justes dans les cinq langues,
+verifiees ligne par ligne : `"Aufteilung: mindestens eine Baustelle wählen"`,
+`"Dieser Bereich konnte nicht geladen werden."`,
+`"Kein Mitarbeiter gefunden"`, `"Keine Berechtigung"`,
+`"Benachrichtigung nicht zugestellt"`.
+
+### LE FAIT QUI CHANGE LA NATURE DU DEFAUT : LA CELLULE ETAIT DEJA LUE
+
+J ai cherche qui lisait cette clef **avant** mon echange. Reponse mesuree :
+
+```
+a la base (origin/bugs947/base) :
+  src/legacy/App.jsx:19803   toast(tt("Diese Schicht steht nicht mehr im Plan."),"err")
+a ma tete :
+  src/legacy/App.jsx:19803                                     (inchange, ce n est pas mon fichier)
+  src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:412  setFehler(...)
+  src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:413  toast(..., "warn")
+```
+
+La cellule fausse est **anterieure a moi et deja en production** : les lecteurs
+francais voient « Ce changement n'est plus prévu. » a cette porte de
+`src/legacy/App.jsx` depuis avant la campagne. Mon echange n a pas cree
+l exposition ; il a ajoute **un second lieu qui lit la meme cellule deja
+fausse**. Et `src/legacy/App.jsx` n est pas a moi non plus — c est le fichier
+reserve au lot L01. Le defaut d origine n a jamais ete dans mon perimetre.
+
+### CE QUE J AI COMPARE AVANT DE DECIDER : LE RECENSEMENT DES QUINZE
+
+Le catalogue contient **quinze** clefs qui portent `Schicht` et `Plan`
+ensemble. Trois d entre elles disent exactement la phrase que je veux, avec un
+francais juste — et chaque fois avec le mauvais sujet :
+
+| clef | francais | pourquoi je ne la prends pas |
+|---|---|---|
+| `"Diese Woche steht nicht mehr im Plan."` | « Cette semaine n'est plus dans le plan. » | le sujet est la **semaine**, pas la Schicht |
+| `"Der Einsatz steht nicht mehr im Plan"` | « L'intervention n'est plus au plan » | le sujet est l **Einsatz** |
+| `"Für heute steht keine Schicht in deinem Plan."` | « Aucune vacation n'est prévue aujourd'hui dans ton plan. » | portee **du jour**, pas de LA Schicht que l utilisateur vient de confirmer |
+| `"Schicht nicht mehr im Plan — die bestätigte Erwartung entfällt"` | « Vacation absente du plan — l'attente confirmée tombe » | sujet juste, francais juste, mais la queue **affirme une consequence de paie** qui n a pas lieu ici : elle dirait du faux dans les CINQ langues |
+
+**La seule clef dont le sujet allemand est juste est celle dont le francais est
+faux.** Ce n est pas une coincidence que j aurais pu deviner : il n y avait que
+la lecture pour le voir.
+
+Au passage, et c est pour L02 : le catalogue rend `Schicht` en francais de
+**quatre** manieres differentes dans le meme fichier — « vacation » (la forme
+de la maison), `Schicht` laisse en allemand, « changement » (faux), et
+« quart de travail » a la ligne `10223`, dans une cellule qui lit comme une
+sortie de machine (« Vous n'êtes actuellement pas programmé pour un quart de
+travail - dès que vous êtes programmé... »). Le defaut d uniformite est plus
+large que ma cellule.
+
+### LA DECISION, ET POURQUOI ELLE N EST PAS UN COMPROMIS
+
+Je **garde** la clef. Non pas faute de mieux : parce que la seule autre option
+dans mon perimetre est pire, et mesurablement.
+
+Inventer un litteral juste donnerait **une** cellule francaise correcte et
+**cinq cellules allemandes** a ma porte — une clef neuve n a aucune traduction
+jusqu a ce que `scripts/complete-i18n.cjs` tourne et que quelqu un ecrive les
+cinq cellules. C est exactement la regression que j ai trouvee et reparee ce
+matin : cinq clefs inventees que cinq groupes de langues lisaient en allemand.
+Je ne vais pas la refaire pour reparer une cellule.
+
+Le solde est donc : ma porte dit juste en allemand, en anglais, en turc, en
+polonais et en roumain, et elle repete en francais une faute que la maison
+porte deja ailleurs. **La reparation est d une cellule, dans un fichier qui
+n est pas le mien.**
+
+### CE QUE JE ROUTE A L02, QUI EN EST LE PROPRIETAIRE
+
+`src/i18n.auto.js` est **genere** par `scripts/complete-i18n.cjs`, et
+`src/i18n.js` est hors de mon perimetre par les CONSIGNES. Une correction de ma
+main y serait soit hors perimetre, soit effacee a la prochaine generation. Je
+route donc, avec le numero de ligne et la forme proposee :
+
+1. `src/i18n.auto.js:9878` (bloc `fr`) —
+   `"Diese Schicht steht nicht mehr im Plan."` : remplacer
+   « Ce changement n'est plus prévu. » par
+   **« Cette vacation n'est plus au plan. »** — « vacation » est le mot de la
+   maison pour `Schicht`, et « au plan » est la forme qu elle emploie deja aux
+   trois clefs freres ci-dessus. Deux lecteurs en beneficient d un coup :
+   `src/legacy/App.jsx:19803` (L01) et mes deux lignes.
+2. `src/i18n.auto.js:10223` (bloc `fr`) — la cellule « quart de travail », a
+   reecrire avec le mot de la maison ; elle lit comme une sortie de machine.
+3. Le defaut d uniformite : `Schicht` a quatre rendus francais dans le meme
+   catalogue. Ce n est pas a moi de trancher lequel gagne, mais il faut qu un
+   seul gagne.
+
+Et les **deux clefs ideales** que j avais signalees hier restent du meme
+ressort : une amelioration de libelle pour L02 au train 2, pas un bloquant.
+
+### CE QUE CA M APPREND, ET QUI N EST PAS UNE REGLE QUE J AVAIS
+
+J ai verifie, ce matin, que mes clefs **existaient** au catalogue — c est la
+mesure qui a repare la regression des cinq clefs muettes. Je n ai pas verifie
+qu elles **disaient juste**. Exister et dire juste sont deux proprietes
+differentes d une clef, et mon instrument ne mesurait que la premiere.
+
+> **Une clef presente au catalogue n est pas une clef juste. L appartenance se
+> mesure par un ensemble ; la justesse ne se mesure qu en lisant les cinq
+> cellules.**
+
+Et le corollaire, qui est la raison pour laquelle ce defaut m est revenu par
+L02 et non par moi : **le frere le plus ressemblant peut etre le mauvais, et il
+n y a que la lecture pour le voir.** Mon echange avait la bonne forme
+allemande ; c est precisement ce qui le rendait credible.
+
+Enfin, le fait de methode, qui rejoint les quatre criteres de la section
+precedente : ce defaut-la n a pas ete trouve par le lot qui l avait introduit.
+Il a ete trouve par le lot dont c etait le fichier. **Cinquieme occurrence
+aujourd hui du meme fait : l angle mort d une methode est invisible depuis
+cette methode.**
+
+### ET MA CLAUSE DE POPULATION PASSE DE UN ENSEMBLE A CINQ
+
+La meme lecture m a montre un trou dans **mon propre instrument**. La clause
+`S147-3 ter` versait les cinq langues dans **un seul** ensemble : une clef
+presente dans le seul bloc `fr` y passait donc pour traduite cinq fois.
+
+Ce n etait pas une inquietude theorique. Les cinq blocs n ont pas la meme
+population :
+
+| bloc | clefs |
+|---|---|
+| fr | 13350 |
+| en | 13350 |
+| tr | 13216 |
+| pl | 13215 |
+| ro | 13377 |
+
+**294 clefs du catalogue n existent que dans certaines langues** — 158 dans le
+seul `ro`, 131 dans les seuls `fr`+`en`, 5 ailleurs. Un seul ensemble pouvait
+donc cacher exactement le trou que la clause cherche.
+
+La clause lit maintenant **chaque bloc separement** et exige la clef dans les
+cinq. Elle a aussi perdu son ancrage `^` en debut de ligne : `src/i18n.js` met
+plusieurs clefs sur une meme ligne (`"Adressen":"Adresses","BAUSTELLEN-ADRESSEN":…`)
+et l ancrage en cachait toutes sauf la premiere. **Mesure : 1295 appels `tt()`
+dans mes trois modules, zero manque dans aucune des cinq langues.**
+
+Et la preuve que la nouvelle forme est **strictement** plus forte, parce qu une
+clause renforcee qui n attrape rien de plus n est pas renforcee :
+
+```
+clefs acceptees par UN ensemble et refusees par CINQ : 160
+  "A-Nummer/Baustelle & Betrag angeben"       ancienne : presente — nouvelle : manque tr,pl,ro
+  "ABGELEGTE ABRECHNUNGEN"                    ancienne : presente — nouvelle : manque tr,pl,ro
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"   ancienne : presente — nouvelle : manque tr,pl,ro
+```
+
+Si l une de mes 1295 clefs avait ete l une de ces 160, l ancienne clause
+l aurait declaree verte. Une seconde clause nomme d ailleurs l asymetrie
+elle-meme (`> 100` clefs partielles), pour que la forme a cinq ensembles porte
+sa propre raison d etre : si le catalogue etait uniforme, un seul ensemble
+aurait dit la meme chose.
+
+Les 294 clefs partielles sont **hors de mon perimetre** et routees a L02 avec
+le reste. Aucune n est a moi — c est precisement ce que la premiere clause
+prouve.
+
+**Mesures apres ce renforcement** : `S145-S150-ecrans-kraftstoff-low.test.js`
+passe de 36 a **37 clauses**, toutes vertes ; **220 clauses l07** vertes sous
+`TZ=Europe/Berlin` ; `npx eslint` a **0** sur mon perimetre.

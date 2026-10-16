@@ -142,7 +142,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     // qui ne se rattache a rien et que la rentabilite ne retrouve nulle part.
     // Ne pas restreindre se dit en cochant tout, jamais en ne cochant rien.
     if ((a.baustellen?.length || 0) > 1 && nurFuer.size === 0) {
-      toast && toast(tt("Mindestens eine Baustelle wählen"), "warn");
+      toast && toast(tt("Aufteilung: mindestens eine Baustelle wählen"), "warn");
       return;
     }
     setBusy(true);

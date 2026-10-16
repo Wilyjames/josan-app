@@ -158,7 +158,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         vorschlaege: r.vorschlaege }, akteur);
       setLetzteAnalyse(r);
       toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`
-        + (stumm ? ` · ⚠ ${stumm}× ${tt("Hinweis nicht zugestellt")}` : ""),
+        + (stumm ? ` · ⚠ ${stumm}× ${tt("Benachrichtigung nicht zugestellt")}` : ""),
         stumm ? "warn" : undefined);
     } catch (e) { toast && toast(e.message, "err"); }
     setLaeuft(false);
@@ -520,7 +520,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         // `fahrerId`. Le controle du permis etait donc SAUTE et un
                         // nom inconnu enregistre comme conducteur. La regle 7 du
                         // module ne connait pas d exception : on refuse ici.
-                        if (!ma) { toast && toast(tt("Unbekannter Fahrer — Name aus der Stammliste wählen"), "err"); return; }
+                        if (!ma) { toast && toast(tt("Kein Mitarbeiter gefunden"), "err"); return; }
                         await mitGrund("Warum wechselt der Fahrer? (Pflicht)", "Fahrer wechseln",
                           async (grund) => {
                             await fahrgemeinschaftenRepository.fahrerWechseln(f.id,
