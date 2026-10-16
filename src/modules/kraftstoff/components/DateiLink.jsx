@@ -26,6 +26,17 @@ export default function DateiLink({ dateiId, name, onOpened }) {
       onOpened && onOpened(f);
       if (String(f.type || "").startsWith("image/") || String(f.type || "").includes("pdf")) setBild(f);
       else downloadDataUrl(f.name || name || "datei", f.data);
+    } catch (e) {
+      // BUGS-947 S145-1 — IL Y AVAIT UN `finally`, PAS DE `catch`. Le magasin
+      // qui refuse (hors ligne, droit retire) rejetait dans le vide : aucun
+      // mot a l ecran, et — bien pire — la decision restait GELEE derriere
+      // « Beleg zuerst oeffnen », exactement le blocage que la note de
+      // l audit 23.07 juste au-dessus existe pour empecher. Un refus de
+      // lecture vaut donc ce que vaut un fichier introuvable : on debloque
+      // la decision, et on dit pourquoi.
+      console.warn("[kraftstoff] Datei nicht lesbar: " + dateiId, e);
+      onOpened && onOpened(null);
+      setBild({ fehlt: true, name: name || "Datei" });
     } finally { setLaedt(false); }
   };
 

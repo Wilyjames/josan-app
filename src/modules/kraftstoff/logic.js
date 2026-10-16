@@ -10,12 +10,13 @@
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
+import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
 // son âge. Voir le pavé devant `tankbelegMahnungen`.
-import { berlinDatum } from "../../lib/dates.js";
+import { berlinDatum, berlinTag } from "../../lib/dates.js";
 import { tagEnde } from "../../lib/ladeplan.js";
 
 // 03.09 (17 h 30) : les refus de l'entrée 76 portaient leur ADRESSE D'EXEMPLE
@@ -30,6 +31,35 @@ import { activeLocale, tt } from "../../i18n.js";
 // ({ ziele:[{baustelleKey,baustelle}…] }, écrite par le LN-Management —
 // Zeitraum/A-Nr) ou legacy mono ({ baustelleKey }). Toujours normaliser,
 // sinon un Beleg multi restait « pauschal » (coûts comptés DEUX fois).
+// ------------------------------------------------------------
+//  BUGS-947 S147-5 — QUI BOUCHE « FEHLENDES GELD », ET QUI LE DECIDE.
+//
+//  Le bouton de l ecran portait sa propre liste de roles en dur
+//  (`drole === "kraftstoff" || drole === "master"`), et la porte du depot
+//  aussi : la surcharge SCHREIBRECHTE des Stammdaten — la decision de la
+//  maison, lue partout ailleurs par `darfSchreiben` — n etait regardee ni
+//  d un cote ni de l autre. Un role a qui l entreprise avait nommement
+//  donne le domaine `kraftstoff` voyait la porte lui rester fermee, sans
+//  qu aucun ecran puisse le dire.
+//
+//  CE QUI NE BOUGE PAS : le Wortlaut 34 (« seul le Tank-Manager tranche »).
+//  Sans surcharge, la liste reste kraftstoff + master — la liste STANDARD du
+//  domaine ajoute `chefin`, et ce n est pas a un releve d audit LOW
+//  d ouvrir cette porte-la. La surcharge, elle, est la decision ECRITE de
+//  l entreprise : quand elle nomme des roles pour `kraftstoff`, elle est
+//  suivie. Une surcharge vide ou sans profil valable n est pas une decision
+//  (`schreibRollen` la jette) : on reste alors sur le Tank-Manager.
+//
+//  Un seul predicat pour les DEUX cotes : l ecran ne montre jamais un
+//  bouton que la porte refusera, et ne cache jamais une porte ouverte.
+// ------------------------------------------------------------
+export function darfFehlendesGeldBuchen(rolle, schreibRechte = null) {
+  if (rolle === "kraftstoff" || rolle === "master") return true;
+  const roh = schreibRechte && schreibRechte.kraftstoff;
+  if (!Array.isArray(roh) || !roh.filter(istProfil).length) return false;
+  return darfSchreiben("kraftstoff", rolle, schreibRechte);
+}
+
 export function zuordnungZiele(z) {
   if (!z) return [];
   if (Array.isArray(z.ziele)) return z.ziele.filter((x) => x && x.baustelleKey);
@@ -888,31 +918,55 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
 //  CENTIME (sommes en centimes entiers, jamais de flottant cumulé).
 export const PERIODEN = ["tag", "woche", "monat", "jahr"];
 
-function kwJahr(d) {
-  // Année ISO de la semaine = année du jeudi de cette semaine.
-  const t = new Date(d);
-  t.setHours(0, 0, 0, 0);
-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-  return t.getFullYear();
-}
-
 const p2 = (x) => String(x).padStart(2, "0");
 
-/** Clé de regroupement triable pour une période donnée. */
+// ------------------------------------------------------------
+//  BUGS-947 · periodenKey (releve du lot L06, 16.10.2026) — LE BERICHT
+//  CHANGEAIT DE CHIFFRES SELON LE FUSEAU DU POSTE.
+//
+//  CE QUI ETAIT MESURE. Toute cette fonction lisait l horloge de la MACHINE :
+//  `new Date(iso)` puis `getFullYear`, `getMonth`, `getDate`, `getDay`,
+//  `setHours`. Sous TZ=America/Los_Angeles, quatre clauses de `logic.test.js`
+//  tombent — et pas parce que les bancs seraient fragiles : le resultat est
+//  FAUX. Deux exemples mesures :
+//    · `periodenKey("2026-07-01", "monat")` rend « 2026-06 ». Le 1er juillet
+//      a minuit UTC est encore le 30 JUIN a Los Angeles, et le Bericht du
+//      mois de juillet ne trouve plus une seule Fahrt de juillet.
+//    · `periodenKey("2026-07-13", "woche")` rend « 2026-W28 ». Le lundi
+//      devient le dimanche d avant, donc la semaine PRECEDENTE : tout le
+//      volet « besondere Fahrten » de la semaine se vide.
+//  Sous Berlin et sous UTC les memes appels sont justes. Un chiffre
+//  d entreprise qui n est juste que si le poste est a Berlin n est pas juste :
+//  c est l etalon n°252 — l entreprise decide, pas le navigateur.
+//
+//  CE QUI EST FAIT. Le jour de Berlin est nomme une fois (`berlinTag`, qui
+//  passe par `Intl` avec `timeZone: "Europe/Berlin"`), et les quatre periodes
+//  en decoulent. La semaine ISO se calcule ensuite en UTC, ou aucun jour ne
+//  dure 23 ni 25 heures : seule la DATE est en jeu, et aucun accesseur local
+//  ne subsiste. `kwJahr` a disparu avec eux — l annee ISO est celle du jeudi,
+//  et ce jeudi est maintenant calcule en UTC, donc il la porte lui-meme.
+//
+//  Les bancs qui accusaient cette fonction n ont PAS ete touches : effacer la
+//  mesure n aurait pas repare le defaut. Ils sont verts sous les trois
+//  fuseaux depuis la correction.
+// ------------------------------------------------------------
+/** Clé de regroupement triable pour une période donnée — jour de BERLIN. */
 export function periodenKey(iso, periode) {
-  const d = new Date(iso);
-  if (!iso || isNaN(d)) return null;
-  if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  const tag = berlinTag(iso);
+  if (!iso || !tag) return null;
+  if (periode === "tag") return tag;
+  if (periode === "monat") return tag.slice(0, 7);
   if (periode === "woche") {
-    const t = new Date(d);
-    t.setHours(0, 0, 0, 0);
-    t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-    const w1 = new Date(t.getFullYear(), 0, 4);
-    const kw = 1 + Math.round(((t - w1) / 86400000 - 3 + ((w1.getDay() + 6) % 7)) / 7);
-    return `${kwJahr(d)}-W${p2(kw)}`;
+    const [y, m, t0] = tag.split("-").map(Number);
+    // Le jeudi de la semaine ISO, en UTC : il porte l annee ISO.
+    const t = new Date(Date.UTC(y, m - 1, t0));
+    t.setUTCDate(t.getUTCDate() + 3 - ((t.getUTCDay() + 6) % 7));
+    const jahr = t.getUTCFullYear();
+    const w1 = new Date(Date.UTC(jahr, 0, 4));
+    const kw = 1 + Math.round(((t - w1) / 86400000 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7);
+    return `${jahr}-W${p2(kw)}`;
   }
-  if (periode === "monat") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
-  return String(d.getFullYear());
+  return tag.slice(0, 4);
 }
 
 /** Libellé humain d'une clé de période. */

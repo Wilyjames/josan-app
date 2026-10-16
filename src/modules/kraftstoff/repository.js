@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen } from "./logic.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -1393,8 +1393,14 @@ const kv = {
    *  annulée ». Le Tank-Manager tranche (Wortlaut 34) : la somme devient
    *  une dette au compte du MA — même canal que la Tankbeleg-Differenz,
    *  donc même remontée vers la coupure de salaire (Wortlaut 24). */
-  async vorschussFehlend({ transaktionId, grund }, akteur, rolle) {
-    if (rolle !== "kraftstoff" && rolle !== "master")
+  async vorschussFehlend({ transaktionId, grund, schreibRechte = null }, akteur, rolle) {
+    // BUGS-947 S147-5 : la liste etait recopiee en dur ici, et la surcharge
+    // SCHREIBRECHTE des Stammdaten — la decision ECRITE de la maison — n etait
+    // pas regardee. `darfFehlendesGeldBuchen` est le MEME predicat que celui
+    // de l ecran : sans surcharge, le Wortlaut 34 tient mot pour mot (seul le
+    // Tank-Manager, et le master) ; avec une surcharge qui nomme un role, elle
+    // est suivie. Le refus garde sa phrase.
+    if (!darfFehlendesGeldBuchen(rolle, schreibRechte))
       throw new Error("Fehlendes Geld bucht NUR der Kraftstoff-Manager");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
     const S = norm(await sGet(FUELREQ_KEY, null));

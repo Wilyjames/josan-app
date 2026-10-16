@@ -673,8 +673,16 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         {!lt.laedt && !sortiert.length && <div className="empty">
           <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
         <div className="kf-liste">
+          {/* BUGS-947 S146-8 — LA CARTE NE SE REMONTAIT JAMAIS. Sa clef etait
+              `a.id` seul : `betrag`, `revBetrag`, `notiz` et `ukErgebnis` sont
+              des etats initialises DEPUIS la demande, et ils gardaient la
+              valeur du premier montage ou de la derniere frappe. Apres une
+              decision, le formulaire de revision s ouvrait sur l ancien
+              montant PROPOSE au lieu du montant LIBERE. La clef porte donc ce
+              qui change ces valeurs : le statut et le montant libere. */}
           {sortiert.map((a) => (
-            <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
+            <AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
+              a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
               entfaellt={entfallen.get(a.id) || null}
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
