@@ -1067,6 +1067,207 @@ source.)
 **Un lot qui crie au loup sans rectifier coute plus qu il ne rapporte** — et un
 chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
 
+## LE CONSTAT DE L11 : CE QUI ETAIT VRAI, CE QUE J AI CONFIRME A TORT, ET LE DEFAUT QUI SE CACHAIT DESSOUS
+
+Arrive de L11 par la coordination le 16.10, apres la fusion des seize lots. Sur
+l arbre fondu, `anschlaegeRepository.erstellen` IDEMPOTENCE tombait a `ohne` /
+`I0`, alors que la porte porte la garde de Wilfrid du 15.10 (forme (a),
+`clientRequestId` frappee par l appelant). L alternative posee par la fenetre :
+« soit le critere ne voit plus une clef REELLE, soit la composition a casse le
+corps ».
+
+**Aucune des deux branches n etait la reponse, et j ai confirme la mauvaise.**
+
+### ① LA PARTIE MECANIQUE DU CONSTAT EST JUSTE
+
+Verifiee avec le motif **importe** du fichier, pas recopie :
+
+    la garde (l.90, trouvee par son TEXTE) ...... AUCUN MATCH
+    les quatre lignes ensemble .................. AUCUN MATCH
+    ".id ===" .................................... MATCH
+
+`kennungStabil` n accepte l adresse que sous la forme `\.id\s*===` : le point
+doit toucher `id`. La garde ecrit `x.clientRequestId === ruf`. Et la boucle est
+bien fermee — j ai verifie la seule chose qui pouvait encore rendre ce verdict
+legitime : la clef est **posee sur la piece** (l.105, `clientRequestId: ruf`),
+donc elle sera bien retrouvee au rejeu suivant.
+
+### ② CE QUE J AI CONFIRME A TORT, ET CE QUI M A ARRETE
+
+**J ai repondu a la coordination « verdict confirme : faux `ohne`, la fenetre
+peut remettre IDEMPOTENCE sur le geste ».** Puis j ai pose le correctif —
+`rufKlefWo`, un comportement en cinq conditions et non une regex plus large —
+mesure QUATRE cellules de mouvement, 35 clauses de banc au vert, les 7392
+cellules comparees une a une par un worktree.
+
+**Et ensuite j ai fait tourner `src/__tests__/lauf4`. Deux clauses rougissaient,
+toutes deux datees du 16.10.2026, BUGS-947, ecrites pendant cette campagne :**
+
+    banc-doublon.test.js:94        expect(k.IDEMPOTENCE.stand).toBe("rot")
+    didem-13-buerotag....test.js:69  expect(r.idempotence).toBe("rot")
+
+Les deux portent sur `bueroRepository.eintragen` et disent la meme chose en
+clair : « **l ecart s est ferme du cote de l INSTRUMENT, pas de la porte — elle
+pose toujours deux lignes, et ③ le mesure encore** ». Et le meme banc existe
+pour la porte de L11 :
+
+    didem-19-anschlag-deux-annonces.test.js:45
+      expect(a.length, `${PORTE} : sans clef, ${a.length} annonce(s) pour un clic`).toBe(2)
+
+**SANS CLEF, DEUX ANNONCES POUR UN CLIC.** Mesure, pas lecture.
+
+**La faute exacte de mon verdict.** La garde de Wilfrid est **CONDITIONNELLE A
+LA COOPERATION DE L APPELANT** : `clientRequestId = null` par defaut, et
+`const gleicherRuf = ruf && ...find(...)`. Pas de clef, pas de garde. Or le
+danger que ⑧ surveille est le DOUBLE CLIC — precisement le cas ou personne ne
+frappe de clef. Mon critere repondait « **il existe** un chemin idempotent » ;
+la question de ⑧ est « **un rejeu empile-t-il** ». Les deux bancs du 16.10
+tranchent cette doctrine, et ils tranchent contre moi.
+
+**J ai donc REVERTE le correctif** (`cb9ef74a6` annule). Un vert qui fait
+rougir deux bancs qui mesurent le contraire est un faux vert : **c est la
+mesure qui tranche, jamais le motif.**
+
+### ③ CE QUE JE GARDE DU CORRECTIF REVERTE : SON ARITHMETIQUE
+
+Elle reste vraie et elle servira a qui reprendra la question. La correction
+« evidente » etait d accepter `\.\w*Id\s*===`. **Mesure faite AVANT d elargir :
+22 portes non-vertes comparent un champ `.<x>Id ===`, et DIX-NEUF sont des
+FILTRES** — `x.maId === maId` veut dire « trouve la ligne de cet homme », puis
+la porte la MODIFIE et l ecrit. Dix-neuf faux verts pour en recuperer un :
+**un nom de champ ne dit pas si un rejeu empile.** Ce calcul a servi deux fois
+dans la journee, et la seconde fois il m a fait rejeter mon propre elargissement
+(voir ⑥).
+
+### ④ LE DEFAUT REEL, TROUVE EN CHERCHANT POURQUOI — ET IL VA DANS L AUTRE SENS
+
+`ohne I0` ne veut pas dire « pas mesure ». Sa legende dit, mot pour mot :
+
+> `I0: "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze
+> Karte): eine Wiederholung ersetzt, sie häuft nichts an"`
+
+**UNE REPETITION REMPLACE, ELLE N EMPILE RIEN.** Le registre DECLARAIT donc
+remplacante une porte que le banc de la maison mesure empilante. La cause est
+mesuree :
+
+    la ligne :  const alle = [...((store && store.items) || []), a];
+    le motif :  anhaengen: /\[\s*\.\.\.[A-Za-z_$]|\.push\s*\(|\.concat\s*\(|.../
+    verdict  :  AUCUN MATCH — le `...` est suivi d une PARENTHESE, pas d une lettre
+
+**L idiome defensif `[...(x || []), neuf]` rend l empilement INVISIBLE**, et
+quand `haeuftAn` est faux, ⑧ ne peut plus rendre que `ohne I0` : la porte sort
+du controle **en se declarant remplacante**. C est un faux `ohne` qui **CACHE**
+un defaut, l inverse d un faux rouge qui en invente un — et c est le plus
+couteux des deux, parce que personne ne vient le chercher.
+
+Mesure sur les 672 portes : **39 portes ecrivent leur empilement entre
+parentheses.** Trente-sept sont deja vertes en ⑧ (leur vert vient d ailleurs,
+et `haeuftAn` ne sert que dans la branche non-verte). **DEUX etaient `ohne`
+I0 :** `anschlaegeRepository.erstellen` et `kanalRepository.senden` — toutes
+deux empilantes, toutes deux declarees remplacantes.
+
+### ⑤ LE CORRECTIF POSE, ET SA MESURE
+
+`IDIOM.anhaengenGeklammert` (`/\[\s*\.\.\.\s*\(/`), lu **par ⑧ seul**. Six
+cellules bougent, **toutes de `ohne` vers `rot`** :
+
+| cellule | avant | apres |
+|---|---|---|
+| `anschlaegeRepository.erstellen` ⑧ | `ohne` I0 | **`rot` I2** |
+| `kanalRepository.senden` ⑧ | `ohne` I0 | **`rot` I2** |
+| `entscheidungRepository.statusSetzen` ⑦ | `ohne` D4 | **`rot` D1** |
+| `entscheidungRepository.wirkungErfassen` ⑦ | `ohne` D4 | **`rot` D1** |
+| `unterkunftRepository.belegen` ⑦ | `ohne` D4 | **`rot` D1** |
+| `unterkunftRepository.zahlungErfassen` ⑦ | `ohne` D4 | **`rot` D1** |
+
+Verts **INCHANGES a 4011**, rouges **61 -> 67**, `ohne` **3320 -> 3314**. Aucun
+vert perdu, aucun gagne : le diff des 7392 cellules le montre au lieu de le
+croire.
+
+**Les quatre rouges de ⑦ sont lus a la main avant d etre gardes**, parce qu un
+rouge accuse un fichier qui n est pas le mien. D4 dit « la porte remplace la cle
+ENTIERE par la valeur recue », donc un second clic ne change rien. Or
+`statusSetzen` fait `verlauf: [...(e.verlauf || []), {...}]` et `belegen` fait
+`belegungen: [...(u.belegungen || []), b]` : elles **fusionnent avec l etat
+d avant** et n ont aucune garde de second clic. **D4 etait faux, D1 est vrai.**
+
+### ⑥ ET POURQUOI ⑪ NE LIT PAS LA MEME CHOSE — LE MEME CALCUL QUE PLUS HAUT
+
+La premiere version portait la lecture dans `haeuftAnGanz`, donc dans ⑪ aussi.
+**Mesure : 25 cellules, dont DIX-SEPT qui passent de `ohne` R2 a VERT.** Et ces
+verts sont faux, parce que l appariement de ⑪ (racine du nom + un champ ecrit en
+commun) rend alors des soeurs qui ne defont rien :
+
+    anschlaegeRepository.erstellen        <- lesungZuruecknehmen
+      (qui defait une QUITTANCE DE LECTURE, pas l annonce ; la vraie soeur est `loeschen`)
+    fuhrparkRepository.fahrzeugAnfrageStellen  <- fahrzeugDokumentLoeschen
+    unterkunftRepository.belegen          <- loeschen
+      (supprimer la maison n est pas defaire un sejour)
+
+**Dix-sept faux verts pour deux faux `ohne` : c est exactement le calcul qui
+m avait fait rejeter l elargissement aux noms en `...Id`.** La meme regle doit
+rendre le meme verdict quand c est MA correction qui est en cause.
+
+Le fichier tient **deja** les deux lectures separees a dessein — `haeuftAn` pour
+⑧ (filtre par segment d ecriture) et `haeuftAnGanz` pour ⑪, avec le commentaire
+qui dit pourquoi. Le correctif suit ce partage au lieu de l abolir.
+**L APPARIEMENT DE ⑪ EST DONC UN DEFAUT NOMME ET NON CORRIGE** : il apparie sur
+la racine de six lettres du premier mot plus un champ ecrit en commun, et cela
+suffit a apparier `erstellen` avec `lesungZuruecknehmen`. Le corriger demande sa
+propre mesure, et il faut le faire AVANT d elargir la lecture de l empilement a
+⑪ — sinon le registre gagne dix-sept verts qui ne prouvent rien.
+
+### ⑦ LE FAUX ROUGE SYMETRIQUE, FERME DU MEME COUP
+
+Un ensemble **LU** defensivement — `[...(x || [])][0]` — aurait mordu sur le
+nouveau motif et serait devenu un empilement imaginaire. `ohneLesung` l ote donc
+aussi, comme il otait deja `[...liste][0]`. Verifie : la mesure reste a SIX
+cellules, pas une de plus. Et le banc en porte le temoin.
+
+### ⑧ LE BANC : 33 -> 35 CLAUSES
+
+ · **Le constat lui-meme est epingle** : `IDIOM.anhaengen.test(EMPILE)` doit
+   rendre `false`. Le jour ou cette affirmation tombe, c est que la lecture
+   d avant a ete elargie — et la lecture separee de ⑧ n a plus de raison
+   d etre, ce que le message de la clause dit.
+ · **Deux temoins ecrits dans le banc**, passes a `kontrollenVon` : une porte
+   qui empile entre parentheses avec une identite frappee a l ecriture doit
+   rendre `rot` **I2** (et surtout pas `ohne` I0) ; une porte qui LIT entre
+   parentheses et remet la carte entiere doit garder son `ohne` **I0**.
+ · **Les deux portes reelles sont epinglees par la NATURE**, jamais par un
+   numero de ligne, avec dans le message ce qu il faut mesurer si leur corps
+   change — une garde **INCONDITIONNELLE** serait une autre histoire.
+ · **Et le banc de la maison qui fonde ce rouge est cite par son TEXTE** : la
+   clause lit `didem-19-anschlag-deux-annonces.test.js` et exige que la phrase
+   « sans clef … annonce(s) pour un clic » y soit encore. **C est ce banc qui
+   tranche, pas mon motif** — s il disparait, mon rouge perd son fondement et
+   la clause le dit.
+
+### ⑨ CE QUE LA FENETRE DOIT SAVOIR
+
+1. **Ne pas remettre IDEMPOTENCE sur `aushang-veroeffentlichen|brett` sur la foi
+   de mon verdict d avant.** Si sa revendication v3 decrit un rejeu **AVEC la
+   clef**, elle est fondee, et le geste doit NOMMER la clef ; si elle decrit un
+   double clic nu, `didem-19:45` mesure deux annonces et la revendication ne
+   tient pas. **C est la revendication qui doit dire laquelle des deux elle
+   decrit.**
+2. La cellule du registre ne passe pas de `ohne` a `gruen` : elle passe de
+   `ohne` a **`rot`**. Son `m4-rejeu` rouge n est peut-etre pas un rouge a faire
+   tomber, mais un rouge a nommer.
+
+### ⑩ LA LECON DE METHODE, QUI EST A MOI
+
+**J ai repondu a un pair avant de faire tourner les bancs qui FONT TOURNER le
+code.** J avais mon banc au vert et 7392 cellules mesurees — et la reponse
+etait quand meme fausse, parce que les deux bancs qui m auraient arrete sont
+dans `src/__tests__/lauf4`, que je n avais pas joues. **Un instrument qui lit la
+source ne bat pas un banc qui execute la porte.** L ordre est : mesurer, jouer
+les bancs qui executent, puis repondre. Pas l inverse.
+
+Et une faute de cette forme-la est plus couteuse que celle de ce matin : crier
+au loup fait perdre du temps, **confirmer un faux vert laisse un defaut vivant**
+et fait re-deriver une fenetre dans le mauvais sens.
+
 ## Les commits
 
 | | |
@@ -1091,7 +1292,10 @@ chiffre juste pose sur la mauvaise population reste un chiffre a refaire.
 | `b4d5a3747` | Mon plancher etait juste par coincidence : deux populations differentes donnaient le meme nombre |
 | `2639e06be` | Mon 4042 n etait pas faux : la population bouge avec l arbre, et mon rapport enregistrait une faute qui n a pas eu lieu |
 | `51bf918e3` | Les deux bancs epinglaient le NOM DU FICHIER de la derniere definition : ils nomment maintenant ce qu elle garde |
-| _ce commit-ci_ | La verification de `state:lohnkosten` entre dans le rapport que Wilfrid lit avant de jouer les migrations |
+| `6a282ff59` | La verification de `state:lohnkosten` entre dans le rapport que Wilfrid lit avant de jouer les migrations |
+| `cb9ef74a6` | Un correctif d idempotence pose, puis **retire** : voir les deux lignes suivantes |
+| `199e01bc5` | Je retire mon correctif : deux bancs qui FONT TOURNER la porte mesurent le contraire de mon critere |
+| `0b8569740` | Un empilement ecrit `[...(x || [])]` n est plus invisible : deux portes cessent de se declarer remplacantes |
 
 ```
 git push -u origin bugs947/l15-gardes-droits

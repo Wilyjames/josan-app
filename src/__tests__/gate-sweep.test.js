@@ -65,7 +65,7 @@ import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import {
-  SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
+  SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, IDIOM, balayen, zaehle,
   hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon, ruferVon,
   PLAFOND_HELFER, helferGipfel,
 } from "../../scripts/v10/gardes/gate-sweep.mjs";
@@ -488,6 +488,109 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     ).toBeTruthy();
     // Et la preuve cite la ligne du VERROU, pas celle de l'appel.
     expect(avec.code).toMatch(/istGeschlossen/);
+  });
+
+  // ------------------------------------------------------------
+  //  UN EMPILEMENT ECRIT DEFENSIVEMENT N'EST PAS UN REMPLACEMENT (16.10).
+  //
+  //  `anhaengen` exigeait une LETTRE apres les trois points, donc
+  //  `[...((store && store.items) || []), a]` ne mordait pas. Et quand
+  //  `haeuftAn` est faux, ⑧ ne peut plus rendre que `ohne` I0, dont la legende
+  //  dit : « eine Wiederholung ersetzt, sie häuft nichts an ». Le registre
+  //  DECLARAIT donc remplacantes deux portes que le banc de la maison mesure
+  //  empilantes — `didem-19-anschlag-deux-annonces` : « sans clef, 2
+  //  annonce(s) pour un clic ». Un faux `ohne` qui CACHE un defaut, l'inverse
+  //  d'un faux rouge qui en invente un.
+  //
+  //  LES DEUX TEMOINS SONT ECRITS ICI, et le second est le faux rouge
+  //  symetrique : un ensemble LU defensivement (`[...(x || [])][0]`) ne doit
+  //  pas devenir un empilement.
+  // ------------------------------------------------------------
+  it("GARDE — `[...(x || []), neuf]` empile, et ⑧ ne le declare plus remplacant", () => {
+    const EMPILE = "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });";
+    const LISE = "    const erste = [...((s && s.items) || [])][0] || null;";
+    // LE CONSTAT LUI-MEME, EPINGLE : la lecture d'avant est AVEUGLE a cette
+    // ligne. Si cette affirmation tombe un jour, c'est que `anhaengen` a ete
+    // elargi — et alors `anhaengenGeklammert` n'a plus de raison d'etre.
+    expect(IDIOM.anhaengen.test(EMPILE),
+      "`anhaengen` voit maintenant l'empilement entre parentheses : la lecture separee de ⑧ "
+      + "n'a plus de raison d'etre, la retirer au lieu de la laisser dormir",
+    ).toBe(false);
+    expect(IDIOM.anhaengenGeklammert.test(EMPILE), "l'empilement defensif n'est pas vu").toBe(true);
+
+    const TEMOIN = [
+      'import { sGet, sSet } from "../../lib/storage.js";',
+      "const KEY = \"state:demo\";",
+      "const kv = {",
+      "  async empilen({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      EMPILE,
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async lesenUndSetzen({ karte, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      LISE,
+      "    await sSet(KEY, karte);",
+      "    await logEreignis({ domaene: \"demo\", akteur, vorher: erste });",
+      "    return karte;",
+      "  },",
+      "};",
+      "export const demoRepository = seriellesRepository(KEY, kv);",
+      "",
+    ].join("\n");
+    const zeilen = TEMOIN.split("\n");
+    const nz = nacktAlle(zeilen);
+    const objekte = hilfsObjekte(zeilen, nz);
+    const repo = repositoriesVon(TEMOIN, "src/modules/demo/repository.js")[0];
+    expect(repo, "le temoin n'expose aucun repository").toBeTruthy();
+    const lis = (nom) => {
+      const m = repo.methoden.find((x) => x.name === nom);
+      const korpus = korpusVon(m, zeilen, nz, objekte, hilfsFunktionen(zeilen, nz));
+      return kontrollenVon({
+        korpus, signatur: signaturVon(korpus), schreibend: true, name: nom,
+        geschwister: new Set(repo.methoden.map((x) => x.name)),
+      });
+    };
+    // ① LA PORTE QUI EMPILE, avec une identite frappee a l'ecriture : I2, et
+    //    surtout PAS `ohne` I0 (« une repetition remplace »).
+    const empile = lis("empilen")["IDEMPOTENCE"];
+    expect(empile.stand, "une porte qui empile derriere une parenthese se declare encore remplacante")
+      .toBe("rot");
+    expect(empile.grund, "l'identite est frappee a l'ecriture : le motif doit le dire").toBe("I2");
+    // ② LE FAUX ROUGE SYMETRIQUE : une LECTURE defensive n'empile rien, et la
+    //    porte qui remet la carte ENTIERE garde son `ohne` I0.
+    const lu = lis("lesenUndSetzen")["IDEMPOTENCE"];
+    expect(lu.stand, "un ensemble LU entre parentheses est pris pour un empilement : "
+      + "c'est le faux rouge symetrique du faux `ohne` que cette regle corrige").toBe("ohne");
+    expect(lu.grund, "et son motif reste celui du remplacement de la cle entiere").toBe("I0");
+  });
+
+  it("GARDE — les deux portes que le banc mesure empilantes ne sont plus declarees remplacantes", () => {
+    // EPINGLE PAR LA NATURE, jamais par un numero de ligne.
+    for (const [porte, pourquoi] of [
+      ["anschlaegeRepository.erstellen", "didem-19 mesure 2 annonces pour un clic sans clef"],
+      ["kanalRepository.senden", "meme forme : [...((store && store.messages) || []), msg]"],
+    ]) {
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, `la porte ${porte} a disparu`).toBeTruthy();
+      const c = t.kontrollen["IDEMPOTENCE"];
+      expect(
+        c.stand,
+        `${porte} ⑧ (${pourquoi}) : le registre la declare a nouveau remplacante (ohne I0) alors `
+        + "qu'elle empile. Si c'est le CORPS qui a change — une garde INCONDITIONNELLE, pas une "
+        + "clef que l'appelant peut omettre — alors mesurer, et seulement alors toucher a ceci "
+        + "(RAPPORT-L15)",
+      ).toBe("rot");
+      expect(c.grund, "un rouge sans motif ne dit rien").toBeTruthy();
+    }
+    // ET LE BANC DE LA MAISON QUI LE MESURE EXISTE TOUJOURS, cite par son TEXTE :
+    // c'est lui qui tranche, pas mon motif.
+    const didem = readFileSync(join(RACINE_PROJEKT,
+      "src/__tests__/lauf4/didem-19-anschlag-deux-annonces.test.js"), "utf8");
+    expect(didem, "le banc qui mesure deux annonces pour un clic SANS CLEF a disparu ou change "
+      + "de mot : c'est lui qui fonde le rouge ci-dessus").toMatch(/sans clef[^\n]*annonce\(s\) pour un clic/);
   });
 });
 

@@ -243,6 +243,9 @@ export const IDIOM = {
   // rejouer le même geste repose la même valeur au même endroit. Lui demander
   // un identifiant, c'est lui demander de nommer ce qui n'a qu'un exemplaire.
   anhaengen: /\[\s*\.\.\.[A-Za-z_$]|\.push\s*\(|\.concat\s*\(|\.\.\.[A-Za-z_$][\w$]*\s*,\s*[A-Za-z_$][\w$]*\s*\]|\{\s*\.\.\.[A-Za-z_$][\w$]*\s*,\s*\[/,
+  // L'EMPILEMENT ECRIT DEFENSIVEMENT : `[...(x || [])]`. Lu par ⑧ seul, voir
+  // `haeuftAn` — l'elargir a ⑪ fabriquerait dix-sept faux verts (mesure).
+  anhaengenGeklammert: /\[\s*\.\.\.\s*\(/,
   // La trace au journal universel.
   spur: /\b(logEreignis\s*\(|spure\s*\(|[A-Za-z]+Spur\s*\()/,
   // La cloche.
@@ -1247,14 +1250,44 @@ export function kontrollenVon(tor) {
   // n'ajoute rien a une liste : on l'ote de la ligne avant de chercher la pile.
   const ohneLesung = (c) => c
     .replace(/\[\s*\.\.\.new\s+Set\b[^\]]*\]/g, "")
-    .replace(/\[\s*\.\.\.[A-Za-z_$][\w$]*\s*\]\s*(?=[\[.])/g, "");
+    .replace(/\[\s*\.\.\.[A-Za-z_$][\w$]*\s*\]\s*(?=[\[.])/g, "")
+    // …et le meme ensemble LU quand il est ecrit defensivement :
+    // `[...(x || [])][0]`. Sans cette ligne, `anhaengenGeklammert` (ci-dessous)
+    // prendrait une LECTURE pour un empilement — le faux rouge symetrique du
+    // faux `ohne` qu'il vient corriger.
+    // (les parenthesees s imbriquent — `[...((s && s.items) || [])][0]` —
+    //  donc on compte les parentheses au lieu d interdire les crochets.)
+    .replace(/\[\s*\.\.\.\s*\((?:[^()]|\([^()]*\))*\)\s*\]\s*(?=[\[.])/g, "");
   // …et elle se cherche dans CE QUI ECRIT LE MAGASIN : la facade (segment 0,
   // ou la porte fabrique ce qu'elle remet) et les segments qui appellent
   // `sSet`. Un helper qui ne tient que son journal d'erreurs local
   // (`localStorage`, borne) n'y entre pas. Sans aucun `sSet`, tout compte.
   const schreibSegmente = new Set(korpus.filter((z) => IDIOM.sSet.test(z.code)).map((z) => z.seg || 0));
   const zaehltFuerStapel = (z) => !schreibSegmente.size || (z.seg || 0) === 0 || schreibSegmente.has(z.seg || 0);
-  const haeuftAn = korpus.some((z) => zaehltFuerStapel(z) && IDIOM.anhaengen.test(ohneLesung(z.code)));
+  // UN EMPILEMENT CACHE DERRIERE UNE PARENTHESE (16.10, en cherchant le
+  // constat de L11). `anhaengen` demande une LETTRE apres les trois points :
+  // `[...((store && store.items) || []), a]` ne mord donc pas, et l'idiome
+  // defensif `[...(x || [])]` rend l'empilement INVISIBLE. Quand `haeuftAn`
+  // est faux, ⑧ ne peut plus rendre que `ohne` I0 — « eine Wiederholung
+  // ersetzt, sie häuft nichts an » — et le registre DECLARE remplacante une
+  // porte que le banc de la maison mesure empilante
+  // (`didem-19-anschlag-deux-annonces:45` : « sans clef, 2 annonce(s) pour un
+  // clic »). Deux cellules etaient dans ce cas : `anschlaegeRepository.erstellen`
+  // et `kanalRepository.senden`, toutes deux `ohne` I0, toutes deux empilantes.
+  //
+  // POURQUOI SEUL ⑧ LE VOIT, ET PAS ⑪. Mesure faite avant d'elargir : porter
+  // la meme lecture dans `haeuftAnGanz` fait bouger 25 cellules, dont DIX-SEPT
+  // qui passent de `ohne` R2 a VERT — et ces verts sont faux, parce que
+  // l'appariement de ⑪ (racine du nom + un champ ecrit en commun) rend alors
+  // des soeurs qui ne defont rien : `erstellen` appariee a
+  // `lesungZuruecknehmen` (qui defait une QUITTANCE DE LECTURE, pas l'annonce),
+  // `fahrzeugAnfrageStellen` appariee a `fahrzeugDokumentLoeschen`. Dix-sept
+  // faux verts pour deux faux `ohne` : c'est le meme calcul qui a fait rejeter
+  // l'elargissement du motif d'idempotence aux noms en `...Id`. Le fichier
+  // tient DEJA les deux lectures separees a dessein (voir `haeuftAnGanz`
+  // ci-dessous) ; l'appariement de ⑪ est nomme dans le rapport, pas touche.
+  const haeuftAn = korpus.some((z) => zaehltFuerStapel(z)
+    && (IDIOM.anhaengen.test(ohneLesung(z.code)) || IDIOM.anhaengenGeklammert.test(ohneLesung(z.code))));
   // ⑪ garde sa lecture d'avant, sur TOUT le corps : sa question (« ce qui est
   // AJOUTE doit pouvoir se reprendre ») n'est pas celle de l'idempotence, et
   // la precision de ⑧ ne doit pas y changer un verdict.
@@ -2413,10 +2446,19 @@ export const KRITERIEN = JSON.stringify({
     //  · `korpusOhneRang` (L09) — le corpus d'une porte ne depend plus du
     //    RANG DE DECLARATION de ses fonctions d'appui, et la preuve ne
     //    s'arrete plus sur un relais. Voir le commentaire de `korpusVon`.
+    //  · `anhaengenGeklammert` (16.10, en cherchant le constat de L11) — un
+    //    empilement ecrit defensivement, `[...(x || []), neuf]`, n'est plus
+    //    invisible a ⑧ : le motif d'avant exigeait une LETTRE apres les trois
+    //    points. Deux portes se declaraient remplacantes (`ohne` I0) alors que
+    //    le banc de la maison les mesure empilantes. Lu par ⑧ seul, et le
+    //    commentaire de `haeuftAn` dit pourquoi (⑪ fabriquerait dix-sept faux
+    //    verts). Mesure : SIX cellules, toutes de `ohne` vers `rot` — ⑧ deux
+    //    (I0 -> I2), ⑦ quatre (D4 -> D1) ; rouges 61 -> 67, `ohne`
+    //    3320 -> 3314, verts INCHANGES a 4011, aucun vert perdu ni gagne.
     // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
     "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
-    "korpusOhneRang"],
+    "korpusOhneRang", "anhaengenGeklammert"],
 });
 
 // ------------------------------------------------------------
