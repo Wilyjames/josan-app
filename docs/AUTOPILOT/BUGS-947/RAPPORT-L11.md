@@ -48,10 +48,15 @@ chiffre :
   l.48, `'process' is not defined` (la configuration plate ne declare que
   `globals.browser`). **Repare**, par l'idiome de la maison
   (`new URL(..., import.meta.url)`).
-* `npx eslint src` sur l'arbre ACTUEL : **19 problemes**, tous hors de mon
-  perimetre (`datencenter`, `zeitbefund` et voisins ; pour l'essentiel
+* `npx eslint src` sur l'arbre ACTUEL : **19 erreurs, 0 avertissement**, toutes
+  hors de mon perimetre. Rangees par lot qui les porte, avec leurs deux
+  remedes, dans **`ROUTAGE-DEPUIS-L11.md`** : 5 a L09 (`bestaetigung`,
+  `zeitbefund`, `ln`), 3 a L12 (`verwaltung`, `lohn`), 2 a L13 (`notation`),
+  1 a L05 (`lib/dokument`), et 8 dans `src/__tests__/lauf4/`, qu'aucun des
+  seize perimetres ne couvre — a la coordination. Dix d'entre elles sont
   `react-hooks/purity` sur `Math.random` et `Date.now` appeles pendant le
-  rendu). **A router.**
+  rendu (l'idiome `clientRequestId`), les neuf autres sont des `process` non
+  declare et des variables mortes.
 
 La coordination annoncait 23 problemes sur la base. Je n'ai pas cherche a
 reconcilier l'ecart : il n'est pas dans mon perimetre, et les deux chiffres
@@ -95,6 +100,14 @@ ensemble.
 
 Sept endroits du depot, plus une dette de donnees. Aucun n'a ete touche.
 
+> **Le mot est passe** : ces huit points sont repris, adresses au lot qui les
+> porte et avec le correctif a appliquer, dans
+> **`docs/AUTOPILOT/BUGS-947/ROUTAGE-DEPUIS-L11.md`** — un fichier que L11
+> ecrit seul, pour qu'il se fonde sans conflit quand les seize branches seront
+> reunies. Le plus important est le point 1 : **un seul mot a ajouter dans
+> `src/modules/bestaetigung/repository.js` (lot L09)**, sans lequel la seconde
+> moitie de S180-6 reste ouverte.
+
 1. **`src/legacy/App.jsx` l.1479 et l.3019** — n'attendent pas
    `seedeDemoAnschlaege`, devenue asynchrone (L04). Elles ne sont pas plus mal
    qu'avant ; un `await` leur donnerait la garantie. **Lot L01.**
@@ -115,9 +128,8 @@ Sept endroits du depot, plus une dette de donnees. Aucun n'a ete touche.
 6. **`src/lib/demo/altSchirme.demodata.js`** — porte des ids de fils
    d'Abteilung batis sur le nom. Il faudrait le suivre si la moitie non
    reparee de S099-5 etait reprise (voir plus bas).
-7. **Les 19 problemes eslint de la base hors perimetre** — `datencenter`,
-   `zeitbefund` et voisins (`react-hooks/purity` sur `Math.random` et
-   `Date.now` appeles pendant le rendu, pour l'essentiel).
+7. **Les 19 erreurs eslint de la base hors perimetre** — fichier par fichier,
+   rangees par lot, avec leurs deux remedes : voir `ROUTAGE-DEPUIS-L11.md`.
 
 Et une dette de donnees, qui n'est pas un fichier :
 
