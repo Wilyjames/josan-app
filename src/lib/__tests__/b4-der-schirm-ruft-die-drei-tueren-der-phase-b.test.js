@@ -37,6 +37,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 // Le chargement se paie avant la montre : l'arbre des modules est importé au
 // niveau du fichier, jamais dans un `it`.
 import * as XLSX from "xlsx";
@@ -338,7 +339,7 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
   it("⑬ l'écriture du Zusatz passe par la porte du plan, avec sa garde et sa trace", () => {
     const i = APP.indexOf("const setZusatz=(bi,d,zNeu)=>{");
     expect(i).toBeGreaterThan(0);
-    const corps = APP.slice(i, i + 1800);
+    const corps = koerperAb(APP, i);
     // La garde du mois clos vient AVANT l'écriture, et la lecture seule aussi.
     expect(corps.indexOf("if(monatSperrt(d))return;")).toBeLessThan(corps.indexOf("mut(w=>"));
     expect(corps).toContain("if(nurLesen)return;");
@@ -432,10 +433,10 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
   it("⑰ MaterialView a reçu le champ Box et la porte unique", () => {
     const i = APP.indexOf("const setPlanMaterial=(bi,mi,f,v)=>");
     expect(i).toBeGreaterThan(0);
-    const corps = APP.slice(i, i + 1400);
+    const corps = koerperAb(APP, i);
     expect(corps).toContain("w.blocks[bi].mat[mi]=matNormalisieren(m);");
     // Le champ n'EXISTE que pour un ATWS — pas un « 0 » grisé ailleurs.
-    const tabelle = APP.slice(i, i + 9000);
+    const tabelle = APP.slice(i, APP.indexOf("</table>", i) + 9);
     expect(tabelle).toContain('onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}');
     expect(tabelle).toContain("{istAtws(m)?<StabilesFeld");
     expect(tabelle).toContain('<th>{tt("Box")}</th><th>{tt("Status")}</th>');

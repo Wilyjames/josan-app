@@ -75,6 +75,7 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { ttFor } from "../../i18n.js";
 import { maAnsichtAustritt } from "../roles.js";
 
@@ -170,7 +171,7 @@ describe("n297 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
   it("⑪ le montage réel du Mitarbeiter, lui, déconnecte pour de bon — et NE passe PAS le drapeau", () => {
     const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
     expect(i).toBeGreaterThan(0);
-    const montage = APP.slice(i, i + 220);
+    const montage = bisElementende(APP, i);
     expect(montage).toMatch(/onHome=\{\(\)=>\{if\(onSignOut\)onSignOut\(\);else\{setScreen\("landing"\);setSession\(null\);\}\}\}/);
     expect(montage).not.toMatch(/\bviewAs\b/);
   });

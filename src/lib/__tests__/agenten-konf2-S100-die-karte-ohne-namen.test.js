@@ -55,6 +55,7 @@
 //  les chaines de ce depot (avertissement du banc S37).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { parse as parseJsx } from "@babel/parser";
 import { LIRE_SICHERUNG, CLE_TECHNIQUE, SICHERUNG_ANKER } from "../../../scripts/v10/schirm/proben/_s100-datensicherung-repere.mjs";
@@ -103,13 +104,13 @@ describe("KONF2 S100 — la carte Datensicherung avait une marge, pas un nom", (
   it("② la carte porte son nom, une seule fois, sur l'element qui porte la ligne durable", () => {
     expect(compte(VUE, /data-testid="dg-sicherung"/g)).toBe(1);
     const i = VUE.indexOf('data-testid="dg-sicherung"');
-    expect(VUE.slice(i, i + 400)).toContain("Letztes Vollbackup heruntergeladen");
+    expect(bisElementende(VUE, i)).toContain("Letztes Vollbackup heruntergeladen");
   });
 
   it("② bis l'homonyme du haut porte le sien : la collision ne peut plus se rejouer en silence", () => {
     expect(compte(VUE, /data-testid="dg-plan-text"/g)).toBe(1);
     const i = VUE.indexOf('data-testid="dg-plan-text"');
-    expect(VUE.slice(i, i + 200)).toContain("plan.text");
+    expect(bisElementende(VUE, i)).toContain("plan.text");
   });
 
   it("③ LE FAUX VERT, reproduit : le selecteur nu rend le resume du plan, jamais la carte", () => {

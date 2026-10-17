@@ -49,6 +49,7 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { statusFuer } from "../../modules/bestaetigung/logic.js";
 import { meinMaterial } from "../../modules/material/logic.js";
 import {
@@ -71,7 +72,7 @@ const LN = readFileSync(
  *  pas ici : les props portent des flèches (`()=>`), donc des `>`. */
 function montage(quelle, nom) {
   const i = quelle.indexOf(`<${nom} `);
-  return i < 0 ? "" : quelle.slice(i, i + 900);
+  return i < 0 ? "" : bisElementende(quelle, i);
 }
 
 // ============================================================
@@ -302,7 +303,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
     const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
     expect(k).toBeGreaterThan(0);
-    expect(APP.slice(k, k + 220)).not.toMatch(/\bviewAs\b/);
+    expect(bisElementende(APP, k)).not.toMatch(/\bviewAs\b/);
   });
 });
 

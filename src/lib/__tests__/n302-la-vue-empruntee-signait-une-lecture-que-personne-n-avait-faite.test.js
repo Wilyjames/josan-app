@@ -79,6 +79,7 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { zaehleUngelesen } from "../../modules/notifications/logic.js";
 import { maAnsichtLesequittung } from "../roles.js";
 
@@ -208,7 +209,7 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
     const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
     expect(i).toBeGreaterThan(0);
-    expect(APP.slice(i, i + 220)).not.toMatch(/\bviewAs\b/);
+    expect(bisElementende(APP, i)).not.toMatch(/\bviewAs\b/);
   });
 
   it("⑬ BALAYAGE — la cloche de la Disposition n'est pas touchée : elle garde son défaut", () => {
@@ -216,7 +217,7 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // ({art:"dispo",drole,kontoId}) pour que les avis konto:<id> aient un lecteur.
     const j = APP.indexOf('<NotificationBell who={glockeWer}');
     expect(j).toBeGreaterThan(0);
-    expect(APP.slice(j, j + 400)).not.toMatch(/quittiert/);
+    expect(bisElementende(APP, j)).not.toMatch(/quittiert/);
     // deux montages de cloche en tout : un seul reçoit la décision.
     expect((APP.match(/<NotificationBell /g) || []).length).toBe(2);
     expect((APP.match(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/g) || []).length).toBe(1);

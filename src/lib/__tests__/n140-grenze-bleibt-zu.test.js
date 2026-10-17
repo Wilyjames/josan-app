@@ -30,6 +30,7 @@
 //  qu'on tend soi-même à l'utilisateur. Les deux sont corrigés ici.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 const GEO = readFileSync(new URL("../geo.js", import.meta.url), "utf8");
@@ -58,7 +59,9 @@ describe("n°140 · le repli de geocode ne franchit plus la frontière", () => {
     // `simplifyAddr` retire « Bahnhof », « Gleis 3 »… puis re-géocode : ce
     // troisième chemin doit porter la même frontière que le premier.
     const i = GEO.indexOf("const simp=simplifyAddr(q)");
-    expect(GEO.slice(i, i + 400)).toMatch(/countrycodes=de/);
+    // Le repli vit dans le bloc `if` qui suit la simplification : sa fenêtre
+    // est ce bloc, pas la ligne de la variable.
+    expect(koerperAb(GEO, i)).toMatch(/countrycodes=de/);
   });
 });
 

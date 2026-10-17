@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 
 const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
 const i0 = APP.indexOf("const delPersonenZeile=async(bi,pi)=>");
@@ -49,7 +50,7 @@ describe("Wortlaut 435 bis · effacer une ligne de personne", () => {
     expect(k).toBeGreaterThan(APP.indexOf('anker="k2-gemeldet"'));
     const avant = APP.slice(k - 120, k);
     expect(avant).toContain("{!nurLesen&&<button");
-    const apres = APP.slice(k, k + 200);
+    const apres = bisElementende(APP, k);
     expect(apres).toContain('title={tt("Diese Personenzeile löschen")}');
     expect(apres).toContain("delPersonenZeile(bi,pi)");
   });

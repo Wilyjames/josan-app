@@ -170,6 +170,6 @@ describe("S34 ④ — les deux écrans du Lohn-Monat portent le marqueur", () =>
   it("le départ laisse son JOUR au Verlauf — la même date que l'écran (n°158)", () => {
     const anker = APP.indexOf("aktion:\"mitarbeiter_entfernt\"");
     expect(anker, "la trace du retrait doit exister").toBeGreaterThan(-1);
-    expect(APP.slice(anker, anker + 900)).toMatch(/austritt:heuteIso\(\)/);
+    expect(APP.slice(anker, APP.indexOf("});", anker) + 3)).toMatch(/austritt:heuteIso\(\)/);
   });
 });

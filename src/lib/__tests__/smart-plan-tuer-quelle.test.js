@@ -8,6 +8,7 @@
 //  écriture directe : `updateWeek` seul, après le jugement et le oui).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisElementende, koerperAb } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -17,7 +18,7 @@ const TUER = lire("lib/assistent/planTuer.js");
 const hostBloc = () => {
   const i = APP.indexOf("<AssistentFrage gross");
   expect(i).toBeGreaterThan(0);
-  return APP.slice(i, i + 5600);
+  return bisElementende(APP, i);
 };
 
 describe("SOURCE · l'hôte donne la porte à l'assistant", () => {
@@ -42,7 +43,7 @@ describe("SOURCE · l'hôte donne la porte à l'assistant", () => {
   it("la porte de qualification est celle du Wochenplan, et vaut null tant qu'une source n'est pas lue", () => {
     const i = APP.indexOf("const planTuerDarf=useMemo");
     expect(i).toBeGreaterThan(0);
-    const corps = APP.slice(i, i + 2400);
+    const corps = koerperAb(APP, i);
     expect(corps).toMatch(/planungsKontext\(/);
     expect(corps).toMatch(/darfEingeplantWerden\(/);
     expect(corps).toMatch(/if\(!gelesen\)return null/);
