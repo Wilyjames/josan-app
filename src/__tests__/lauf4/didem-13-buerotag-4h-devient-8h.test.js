@@ -75,7 +75,11 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
     // identité frappée à l'écriture n'est plus une idempotence. La porte, elle,
     // double toujours — ce que les clauses suivantes mesurent, inchangées.
     const r = registreDitVert(PORTE);
-    expect(r.idempotence, "IDEMPOTENCE au registre").toBe("rot");
+    // 17.10.2026 (train 4) — RETOURNÉE : l'instrument reconnaît désormais la
+    // garde de contenu que ② et ⑦ mesurent depuis le 16.10 (gleicherInhalt =
+    // ….find() puis retour de la pièce déjà écrite). La porte était déjà
+    // idempotente sans clef ; le registre le dit enfin.
+    expect(r.idempotence, "IDEMPOTENCE au registre").toBe("gruen");
     // DOUBLE CLICK reste vert, et ce vert est FAUX : il cite le verrou de la
     // Freigabe de la paie (buero.js:222), qui rend la même chose aux deux
     // clics. On le NOMME au lieu de le taire — les trois règles essayées pour

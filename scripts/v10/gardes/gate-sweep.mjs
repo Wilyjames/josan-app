@@ -1627,10 +1627,29 @@ export function kontrollenVon(tor) {
     }
     return null;
   })();
+  // ============================================================
+  //  17.10.2026 · TRAIN 4 — LA GARDE DE CONTENU MESUREE (didem-13 ② et ⑦).
+  //
+  //  La forme que la maison a posee sur buero le 14-16.10 et que les bancs
+  //  D-IDEM mesurent VERTE : avant d ajouter, la porte RELIT le magasin et
+  //  cherche l ecrit au CONTENU ENTIER (`const gleicherInhalt = … .find(`),
+  //  puis REND la piece deja ecrite (`if (gleicherInhalt) return …`). Le
+  //  rejeu sans clef retombe donc sur la meme piece : c est une adresse par
+  //  le contenu, inconditionnelle — exactement ce que didem-19 exigeait
+  //  (« une clef que l appelant peut omettre ne garde rien »).
+  //
+  //  Le MOT seul ne prouve rien : il faut LA RECHERCHE (gleicherInhalt =
+  //  … .find() sur la meme ligne) ET LE RETOUR conditionnel — le temoin
+  //  du banc porte le piege (gleicherInhalt pose sans find reste rouge).
+  // ============================================================
+  const inhaltSucheWo = suche(korpus, /\bgleicherInhalt\s*=[^;]*\.find\s*\(/);
+  const inhaltRueckWo = suche(korpus, /\bif\s*\(\s*gleicherInhalt\s*\)\s*return\b/);
+  const inhaltsGardeWo = inhaltSucheWo && inhaltRueckWo ? inhaltRueckWo : null;
   k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend)
     : (kennStabilWo ? gruen("", kennStabilWo)
       : (idStabilWo ? gruen("", idStabilWo)
-        : (haeuftAn ? (frischWo ? rot("I2") : rot("I1")) : ohne("I0"))));
+        : (inhaltsGardeWo ? gruen("", inhaltsGardeWo)
+          : (haeuftAn ? (frischWo ? rot("I2") : rot("I1")) : ohne("I0")))));
 
   // ⑨ AUDIT — une entrée de Verlauf.
   const spurWo = suche(korpus, IDIOM.spur);

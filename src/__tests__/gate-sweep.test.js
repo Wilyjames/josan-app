@@ -176,7 +176,11 @@ const REGEL_GEAENDERT = {
   "IDEMPOTENCE": {
     wort: "kennungStabil",
     motif: "l'idempotence ne se lit plus dans la PRESENCE du mot id: mais dans une ADRESSE stable : "
-      + "une identite fabriquee a l'ecriture sur une porte qui empile ne reprend rien",
+      + "une identite fabriquee a l'ecriture sur une porte qui empile ne reprend rien. "
+      + "17.10 (train 4) : la GARDE DE CONTENU mesuree par les bancs D-IDEM compte comme adresse — "
+      + "la porte relit le magasin, cherche l'ecrit au contenu entier (gleicherInhalt = ….find() "
+      + "et if (gleicherInhalt) return) et rend la piece deja ecrite ; le rejeu sans clef retombe "
+      + "sur la meme piece. Le mot seul ne prouve rien : il faut la recherche ET le retour",
   },
   // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
   // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
@@ -564,6 +568,24 @@ describe("GATE SWEEP · le balayage lui-même", () => {
       "    await logEreignis({ domaene: \"demo\", akteur, vorher: erste });",
       "    return karte;",
       "  },",
+      "  async inhaltGeschuetzt({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const gleicherInhalt = s.items.find((e) => e && e.text === text && e.von === (akteur || null));",
+      "    if (gleicherInhalt) return gleicherInhalt;",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async inhaltNurWort({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const gleicherInhalt = false; // le MOT sans la recherche",
+      "    if (gleicherInhalt) return neu;",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
       "};",
       "export const demoRepository = seriellesRepository(KEY, kv);",
       "",
@@ -593,6 +615,17 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     expect(lu.stand, "un ensemble LU entre parentheses est pris pour un empilement : "
       + "c'est le faux rouge symetrique du faux `ohne` que cette regle corrige").toBe("ohne");
     expect(lu.grund, "et son motif reste celui du remplacement de la cle entiere").toBe("I0");
+    // ③ 17.10 (train 4) — LA GARDE DE CONTENU MESUREE (didem-13 ② et ⑦) :
+    //    la recherche au contenu entier PUIS le retour de la piece deja
+    //    ecrite valent adresse — le rejeu sans clef retombe au meme endroit.
+    const inhalt = lis("inhaltGeschuetzt")["IDEMPOTENCE"];
+    expect(inhalt.stand, "la garde de contenu (gleicherInhalt = ….find() + if return) doit valoir adresse")
+      .toBe("gruen");
+    // ④ ET LE PIEGE : le MOT sans la RECHERCHE ne prouve rien — une porte qui
+    //    pose `gleicherInhalt` sans relire le magasin empile toujours.
+    const wort = lis("inhaltNurWort")["IDEMPOTENCE"];
+    expect(wort.stand, "le mot gleicherInhalt sans .find() ne doit PAS verdir la porte").toBe("rot");
+    expect(wort.grund).toBe("I2");
   });
 
   // ------------------------------------------------------------
