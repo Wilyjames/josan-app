@@ -20,6 +20,7 @@
 //  l'intention gardée et pourquoi un littéral figé la trahissait.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisElementende } from "../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -392,7 +393,7 @@ describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
     const src = quelle("src/modules/koordination/components/BerichtLeser.jsx");
     const i = src.indexOf('data-anker="bericht-leser-anlage-entfernen"');
     expect(i).toBeGreaterThan(0);
-    const bloc = src.slice(i, i + 260);
+    const bloc = bisElementende(src, i);
     expect(bloc).toContain("disabled={!darfEntfernen}");
     expect(bloc).toContain("title={entfernenRefus ? tt(entfernenRefus)");
     // Et le geste ne dépend plus du droit pour EXISTER.
@@ -411,7 +412,7 @@ describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
     for (const anker of ["bericht-leser-aufgabe-neu", "bericht-leser-aufgabe-verweis"]) {
       const i = src.indexOf(`data-anker="${anker}"`);
       expect(i).toBeGreaterThan(0);
-      const bloc = src.slice(i, i + 320);
+      const bloc = bisElementende(src, i);
       expect(/disabled=/.test(bloc)).toBe(true);
       expect(/title=/.test(bloc)).toBe(true);
     }
@@ -441,7 +442,7 @@ describe("bl-r3 · l'écran accroche une tâche, il n'ouvre pas un lien mort", (
 
   it("bericht-leser-aufgabe-verweis est « Verknüpfen »", () => {
     const i = src.indexOf('data-anker="bericht-leser-aufgabe-verweis"');
-    expect(src.slice(i, i + 360)).toContain('tt("Verknüpfen")');
+    expect(bisElementende(src, i)).toContain('tt("Verknüpfen")');
   });
 
   it("l'écran ne connaît que « pas lues » — aucune notion de référence morte", () => {

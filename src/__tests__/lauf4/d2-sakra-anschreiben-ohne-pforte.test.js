@@ -40,6 +40,7 @@
 //  fixe donc l'état exact, et la demande de jeton nomme la ligne.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 const S = await import("../../lib/storage.js");
@@ -145,7 +146,7 @@ describe("③ Deux écritures en vol, et où se trouve leur seuil", () => {
   it("le fichier nomme ce piège, et le geste unitaire n'en est pas sorti", () => {
     expect(HOOKS_ROH).toContain("react writes: two synchronous writes collapse");
     const i = HOOKS.indexOf("const sendMitteilung = (e, text, topic = \"ln\") => {");
-    expect(HOOKS.slice(i, i + 320)).toContain("setM([...(M || []), ...add])");
+    expect(koerperAb(HOOKS, i)).toContain("setM([...(M || []), ...add])");
   });
 
   it("SECONDE FORME, deux onglets : deux états distincts, un seul miroir — le dernier gagne", async () => {

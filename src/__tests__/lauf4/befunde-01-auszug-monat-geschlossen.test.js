@@ -111,7 +111,7 @@ describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
     expect(corps).not.toMatch(/monatSperrePruefen/);
     // Et la porte voisine, elle, l'appelle — la différence n'est pas un hasard
     // de lecture : le même fichier sait le faire vingt lignes plus bas.
-    const voisine = REPO_SRC.slice(fin, fin + 4000);
+    const voisine = REPO_SRC.slice(fin);
     expect(voisine).toMatch(/await monatSperrePruefen\(String\(b\.bis\)\.slice\(0, 7\), "Auszug zurücknehmen"\)/);
   });
 });

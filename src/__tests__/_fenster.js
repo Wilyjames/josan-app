@@ -44,6 +44,17 @@ export function bisNaechsteFunktion(text, i) {
   return Number.isFinite(fin) ? text.slice(i, fin) : text.slice(i);
 }
 
+/** L'ELEMENT JSX depuis une ancre dans sa balise ouvrante : jusqu'au premier
+ *  `/>` (auto-ferme) ou `</` (premiere borne d'enfant ou fermeture), selon ce
+ *  qui vient d'abord — jamais `>` seul, qu'une fleche `=>` dans une prop
+ *  couperait trop tot. */
+export function bisElementende(text, i) {
+  if (typeof text !== "string" || !(i >= 0)) return "";
+  const kandidaten = [text.indexOf("/>", i), text.indexOf("</", i)].filter((x) => x > 0);
+  if (!kandidaten.length) return text.slice(i);
+  return text.slice(i, Math.min(...kandidaten));
+}
+
 /** LE CORPS ACCOLADE : de `i` (une tete dont l'accolade ouvre plus loin sur
  *  la meme construction) a l'accolade fermante APPARIEE, incluse. Le compteur
  *  saute les chaines (', ", `), leurs echappements et les commentaires — la
