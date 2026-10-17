@@ -106,6 +106,30 @@ describe("Wortlaut 526 ③ · les LN au pied de leur Kasten", () => {
     const l = fuerKasten(lies([dok({ baustelle: null, zeitraum: null })]), { kastenKey: KASTEN.key, ...fenster });
     expect(l).toEqual([]);
   });
+
+  //  17.10.2026, Wilfrid : « le LN a 2 possibilités — signé sur papier, ou
+  //  vorbereitet sur l'app et signé digitalement … am Ende ce qui compte
+  //  c'est le LN qui a été zugeordnet par le LN-Manager. »
+  it("⑤ la DEUXIÈME forme aussi : un LN papier zugeordnet par le manager (state:ln) est au pied de son Kasten", () => {
+    const lesung = postfachLesen({ dokumente: [],
+      klassisch: { "05.10-11.10.26|2|0": { st: "hochgeladen", fileId: "f-papier", fname: "LN-papier.pdf" } },
+      kaesten: [KASTEN] });
+    const l = fuerKasten(lesung.dossiers, { kastenKey: KASTEN.key, ...fenster, kaesten: [KASTEN] });
+    expect(l).toHaveLength(1);
+    expect(l[0].herkunft).toBe("klassisch");
+    expect(nachweisDatei(l[0])).toMatchObject({ fileId: "f-papier" });
+  });
+
+  it("⑥ la Zuordnung fait foi : même A-Nr dans la même semaine, le LN ne double pas au pied du voisin", () => {
+    const nachbar = { ...KASTEN, key: "05.10-11.10.26|7", bi: 7, titel: "Baustelle Nachbar" };
+    const beide = [KASTEN, nachbar];
+    const doss = postfachLesen({ dokumente: [dok()], klassisch: {}, kaesten: beide }).dossiers;
+    expect(fuerKasten(doss, { kastenKey: KASTEN.key, ...fenster, kaesten: beide }), "chez lui").toHaveLength(1);
+    expect(fuerKasten(doss, { kastenKey: nachbar.key, ...fenster, kaesten: beide }), "pas chez le voisin").toEqual([]);
+    //  … et la clé MORTE garde son repêchage : le Kasten assigné sorti du
+    //  plan (semaine refaite, clause 527), l'A-Nr retrouve le chantier.
+    expect(fuerKasten(doss, { kastenKey: nachbar.key, ...fenster, kaesten: [nachbar] }), "clé morte repêchée").toHaveLength(1);
+  });
 });
 
 describe("Wortlaut 526 · la pièce montrée et son nom", () => {

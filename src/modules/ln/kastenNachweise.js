@@ -58,16 +58,31 @@ export function nachweisDateiName(dossier) {
  *     disparaître du pied de son chantier pour autant.
  *  Seuls les dossiers ZUGEORDNET comptent (« lorsque le LN est déjà
  *  zugeordnet ») : un LN sans chantier ni période confirmée reste au Postfach.
+ *
+ *  17.10.2026, Wilfrid : « am Ende ce qui compte c'est le Leistungsnachweis
+ *  qui a été zugeordnet par le LN-Manager ». Le repêchage par A-Nr servait la
+ *  clé MORTE (semaine renumérotée) ; sur une clé VIVANTE il DOUBLAIT le LN au
+ *  pied de chaque Kasten de la même A-Nr. Quand l'appelant donne les Kästen
+ *  du plan (`kaesten`), la Zuordnung fait foi : un dossier dont la clé résout
+ *  encore — un Kasten du plan la porte, avec la même A-Nr — vit à SON pied et
+ *  seulement là ; le repêchage ne joue que pour une Zuordnung qui ne retrouve
+ *  plus son chantier. Sans `kaesten`, l'ancien repêchage reste entier.
  */
-export function fuerKasten(dossiers, { kastenKey = "", anrs = [], von = "", bis = "" } = {}) {
+export function fuerKasten(dossiers, { kastenKey = "", anrs = [], von = "", bis = "", kaesten = null } = {}) {
   if (!Array.isArray(dossiers)) return null;
   const k = txt(kastenKey);
   const nummern = new Set((Array.isArray(anrs) ? anrs : []).map((a) => txt(a).toLowerCase()).filter(Boolean));
+  const lebend = Array.isArray(kaesten)
+    ? new Map(kaesten.filter((x) => x && txt(x.key)).map((x) => [txt(x.key), txt(x.anr).toLowerCase()]))
+    : null;
   return dossiers.filter((d) => {
     if (!d || !d.zugeordnet) return false;
-    if (k && txt(d.baustelleKey) === k) return true;
+    const heim = txt(d.baustelleKey);
+    if (k && heim === k) return true;
     const anr = txt(d.anr).toLowerCase();
-    return !!anr && nummern.has(anr) && ueberlappt(d.zeitraum, von, bis);
+    if (!anr || !nummern.has(anr) || !ueberlappt(d.zeitraum, von, bis)) return false;
+    if (lebend && heim && lebend.get(heim) === anr) return false;
+    return true;
   });
 }
 

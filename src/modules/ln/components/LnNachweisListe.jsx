@@ -34,8 +34,11 @@ import { useLnDossiers } from "../useLnDossiers.js";
  *  même dans un plan en lecture seule, un LN se voit et se télécharge.
  */
 export function KastenLeistungsnachweise({ weeks, kastenKey, anrs, von, bis }) {
-  const { lesung, fehler } = useLnDossiers(weeks);
-  const liste = lesung ? fuerKasten(lesung.dossiers, { kastenKey, anrs, von, bis }) : null;
+  //  17.10.2026 : la lecture porte les DEUX formes (papier zugeordnet par le
+  //  manager dans state:ln, document vorbereitet/signé digitalement), et les
+  //  Kästen du plan laissent la Zuordnung faire foi (voir fuerKasten).
+  const { lesung, fehler, kaesten } = useLnDossiers(weeks);
+  const liste = lesung ? fuerKasten(lesung.dossiers, { kastenKey, anrs, von, bis, kaesten }) : null;
   return (
     <div className="k2-fuel" data-anker="kasten.leistungsnachweise">
       <div className="k2-subh">📄 <span>{tt("Leistungsnachweise dieser Baustelle")}</span>
