@@ -300,7 +300,14 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .cock-sub{color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;margin-top:3px}
 .ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
 .ring-label{font-size:var(--fs-xxs);font-weight:800;color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
-.cock-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
+.cock-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px;align-items:start}
+/* 17.10.2026, Wilfrid : « c est trop long, ca doit avoir une taille normale et
+   on doit scroller ». Les deux cartes du cockpit (HEUTE IM EINSATZ, WARNUNGEN
+   & KONFLIKTE) rendaient leurs listes entieres et faisaient la page. La borne
+   est derivee de l ecran (part de la hauteur visible), jamais un pixel fige,
+   et le defilement vit DANS la carte. Pas d overscroll-behavior ici : pose
+   sur un corps qui ne deborde pas, il tuerait le doigt sur telephone. */
+.cock-cols .sec-b{max-height:clamp(260px,48vh,560px);overflow-y:auto}
 .time-pill{background:${C.primPale};color:var(--tx-gold);font-weight:900;font-size:var(--fs-sm);padding:4px 9px;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .warnrow{border-left:4px solid;background:${C.lineSoft};border-radius:9px;padding:10px 12px;font-size:var(--fs-md);font-weight:600;margin-bottom:8px}
 .okrow{display:flex;gap:9px;align-items:center;color:${C.green};font-weight:700;font-size:var(--fs-md);padding:8px 2px}
@@ -19594,6 +19601,16 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    poids, pour que ce soit elle qui parle dans la carte. */
 .maapp [data-anker="ma-sakra-zeit"] :is(.schirm-kopf,.ze-filter,.aktionen-unten,.ze-historie){position:static;z-index:auto;background:none}
 .maapp [data-anker="ma-sakra-zeit"] .aktionen-unten{padding-bottom:0}
+/* 17.10.2026, Wilfrid : « le zeiterfassung dans l app des sakra c est assez
+   sauvage et pas optimise... ca cache le plan de la semaine ». L ecran
+   encastre, meme borne au jour et a l equipe (clause 226), rendait toute sa
+   hauteur en tete de la page Mitarbeiter et poussait le plan hors de vue.
+   Meme medecine que les cartes du cockpit : la carte garde une taille
+   normale, derivee de l ecran, et on defile DEDANS — ses pieces collantes
+   sont deja redevenues ordinaires deux regles plus haut, le defilement
+   interne est donc propre. Pas d overscroll-behavior : sur un corps qui ne
+   deborde pas, il tuerait le doigt sur telephone. */
+.maapp [data-anker="ma-sakra-zeit"]{max-height:clamp(240px,44vh,480px);overflow-y:auto}
 .maapp :is(.hint,.sm-stumm,.sm-abs){border:0;border-left:2px solid var(--linie-stark);border-radius:0;padding-left:var(--sp-3)}
 .maapp :is(.ma-an-item.ungelesen,.mc-sakra){border-left:2px solid var(--akzent)}.maapp .mc-sakra.self{color:var(--tinte)} /* 14.10.2026 : « Du bist Sakra » stand weiss auf weiss */
 .maapp .okrow.warte{border:0;border-left:2px solid var(--st-warn);border-radius:0;padding-left:var(--sp-3)}
