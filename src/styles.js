@@ -21017,6 +21017,49 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  /* 9 · LE BOUTON FLOTTANT DE JOSAN se range au-dessus de la barre, plus
     petit, pour ne plus recouvrir la derniere ligne d une carte. */
  .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))}
+
+ /* 10 · 17.10.2026, Wilfrid : « la fenetre heute version mobile est trop
+    touffu et doit etre premium, rafiner, beau soft ». Les composants de
+    l onglet Heute arrives APRES 495 (Deine Lage du lot B, la liste des
+    Abweichungen) empilaient chacun ses boites bordees : mesure a 375,
+    Deine Lage faisait 594 px, la liste des signalements 533. Ici, meme
+    langage que 495 : les trois horizons deviennent les rangees d UNE
+    liste encastree a filets (titre a gauche, nombres a droite, le rail
+    d accent reste pour l etat), la grande tete de section devient une
+    etiquette, les puces d etat se rangent en deux colonnes douces sans
+    liseré. Jetons seulement, aucune couleur en dur. */
+ .maapp .lma-t{font-size:var(--t-klein);font-weight:var(--fw-stark);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
+ .maapp .lma-horizonte{display:flex;flex-direction:column;gap:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);overflow:hidden}
+ .maapp .lma-h{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:var(--sp-3);row-gap:2px;
+  padding:var(--sp-3) var(--sp-4);border:0;border-left:3px solid transparent;border-radius:0;background:none}
+ .maapp .lma-h+.lma-h{border-top:1px solid var(--linie)}
+ .maapp .lma-h-offen{border-left-color:var(--akzent)}
+ .maapp .lma-h-t{font-size:var(--t-text)}
+ .maapp .lma-h :is(.lma-zahlen,.lma-leer){justify-self:end;text-align:right}
+ .maapp .lma-h :is(.lma-punkte,.lma-grund){grid-column:1/-1}
+ .maapp .lma-dimensionen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+ /* La puce ne COUPE pas son mot (« nicht gemes… » perdait le sens) : elle
+    passe en deux lignes serrees, le nom au-dessus, l etat dessous. */
+ .maapp .lma-d{min-width:0;flex-wrap:wrap;row-gap:0;align-content:center;line-height:var(--lh-eng);
+  padding:var(--sp-2) var(--sp-3);border-color:transparent;background:var(--flaeche-tief);border-radius:var(--r-s)}
+ .maapp .lma-d :is(.lma-d-n,.lma-d-stumm){flex:0 1 auto;min-width:0}
+
+ /* 11 · LES SIGNALEMENTS (Abweichung melden) : la meme liste encastree.
+    La tete de section descend d un cran, le sous-texte reste a 13, et
+    chaque dossier devient une rangee a filet : le titre sur sa ligne, le
+    lieu a gauche et l etat a droite dessous — plus aucun pave beige. */
+ .maapp .mam-t{font-size:var(--t-text)}
+ .maapp .mam-liste{gap:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);overflow:hidden}
+ .maapp .mam-fall{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:var(--sp-3);row-gap:2px;
+  padding:var(--sp-3) var(--sp-4);border-left:0;border-radius:0;background:none}
+ .maapp .mam-fall-t{grid-column:1/-1}
+ .maapp .mam-fall+.mam-fall{border-top:1px solid var(--linie)}
+ .maapp .mam-liste .mam-leer{padding:var(--sp-3) var(--sp-4)}
+
+ /* 12 · LA MAPPE DU JOUR : la date respire a cote du nom, et la carte
+    « pas de Schicht » parle doucement — un filet, pas une boite. */
+ .maapp .sm-kopf{row-gap:2px}
+ .maapp .sm-frei{border:0;border-left:2px solid var(--linie-stark);border-radius:0;background:none;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);color:var(--tx-muted)}
 }
 /* ---- fin WORTLAUT 495 ---- */
 
