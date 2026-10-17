@@ -5596,7 +5596,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -5786,7 +5786,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:923 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -14423,9 +14423,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1297)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1312)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1297",
+   "torOrt": "src/lib/backup.js:1312",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Nach dem Monatsabschluss November: Protokolle leeren"
@@ -14486,9 +14486,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1607)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1625)",
    "tor": "backup.backupWiederherstellen",
-   "torOrt": "src/lib/backup.js:1607",
+   "torOrt": "src/lib/backup.js:1625",
    "eingabe": {
     "obj": "une photo du 2026-11-30 (novembre encore ouvert), clé backup:admin_reset:latest ou un fichier téléchargé le 30.11",
     "optionen": {
@@ -14552,9 +14552,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1031)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1045)",
    "tor": "backup.dashboardsZuruecksetzen",
-   "torOrt": "src/lib/backup.js:1031",
+   "torOrt": "src/lib/backup.js:1045",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Nach dem Monatsabschluss November: operative Tabellen leeren"
@@ -16860,7 +16860,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -16931,7 +16931,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17004,7 +17004,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17077,7 +17077,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:755 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -17225,7 +17225,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -17293,7 +17293,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:612 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -17369,7 +17369,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:919 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",

@@ -12560,15 +12560,14 @@
     "MISSING REASON",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "NOTIFICATION",
-    "WRONG ACTOR"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:827",
+     "zeile": "src/modules/ln/hooks.js:823",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12576,7 +12575,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:827",
+     "zeile": "src/modules/ln/hooks.js:833",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "sakra_angeschrieben",
@@ -12617,15 +12616,6 @@
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
      "erwartung": "N0 : AUCUNE cloche ne part. Le canal de cette porte est la Mitteilung (magasin state:msgs), pas la cloche : le Sakra la lit dans son écran Mitteilungen, et les profils dispo (lnb, einsatzleiter) ne reçoivent rien. Une équipe sans aucun Sakra reçoit le message à TOUTE l'équipe (sakraZiele, ln/management.js:304), et un nom sans fiche Stammdaten est sauté EN SILENCE (maByName rend null, hooks.js:235) : sans destinataire trouvé, la porte rend 0, dit « Kein Mitarbeiter gefunden » et n'écrit RIEN, pas même une ligne de Verlauf (hooks.js:772)."
-    },
-    {
-     "porte": "ln.sakraAnschreiben",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "rot",
-     "grund": "W1",
-     "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
-     "ergebnis": "ok",
-     "erwartung": "W? : INJOUABLE À LA PORTE. Aucun rôle n'y est lu, donc aucun profil ne peut y être refusé : le refus n'existe qu'à l'écran, où le bouton n'est pas rendu hors de l'écran ln. L'essai qui a un sens est donc celui de l'ÉCRAN (un mitarbeiter n'atteint pas Leistungsnachweise), et il ne prouve rien sur la porte."
     }
    ],
    "deckt": [
@@ -12635,7 +12625,6 @@
     "kontrolle:ln.sakraAnschreiben|DOUBLE CLICK",
     "kontrolle:ln.sakraAnschreiben|IDEMPOTENCE",
     "kontrolle:ln.sakraAnschreiben|NOTIFICATION",
-    "kontrolle:ln.sakraAnschreiben|WRONG ACTOR",
     "tor:ln.sakraAnschreiben"
    ],
    "banc": {
@@ -12650,11 +12639,94 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:612 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
    ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|ln.sakraAnschreiben#kontrolle",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T18:58",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:823)",
+   "tor": "ln.sakraAnschreiben",
+   "torOrt": "src/modules/ln/hooks.js:823",
+   "eingabe": {
+    "key": "23.11-29.11.26|5",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "mitarbeiter": "M07",
+    "schicht": "06:00-18:00",
+    "akteur": "Qualitätsmanagement",
+    "text": "Bitte den Leistungsnachweis für Nürnberg vom 29.11 heute noch hochladen."
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "ln",
+     "anker": "lnb-sakra-anschreiben",
+     "ort": "Leistungsnachweise › ohne LN/RE › Sakra anschreiben"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "ln.sakraAnschreiben",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/hooks.js:828",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "ln"
+    }
+   ],
+   "deckt": [
+    "kontrolle:ln.sakraAnschreiben|WRONG ACTOR",
+    "tor:ln.sakraAnschreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente ln.sakraAnschreiben : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "lnb-sakra-anschreiben"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+   },
+   "funktion": [
+    "BE|lnb|lnb-sakra-anschreiben"
+   ],
+   "nach": [
+    "2026-11-29|lnb|passage|ln.sakraAnschreiben#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-s3|ln.sakraAnschreiben#kontrolle",
@@ -12718,7 +12790,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:612 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -12730,7 +12802,7 @@
   {
    "id": "2026-11-29|lnb|passage|lnAnfrageRepository.anfordern#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T18:58",
+   "uhr": "2026-11-29T18:59",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -12887,7 +12959,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:919 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -12977,7 +13049,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:919 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -12997,7 +13069,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lnAnfrageRepository.anfordern#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T18:59",
+   "uhr": "2026-11-29T19:00",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -13099,7 +13171,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:919 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -13171,7 +13243,7 @@
   {
    "id": "2026-11-29|lnb|passage|lnAnfrageRepository.erledigen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:00",
+   "uhr": "2026-11-29T19:01",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -13388,7 +13460,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lnAnfrageRepository.erledigen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:01",
+   "uhr": "2026-11-29T19:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -13622,7 +13694,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:618 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13631,7 +13703,7 @@
   {
    "id": "2026-11-29|qm|falscher-akteur|lnManagementRepository.alsErhalten#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:02",
+   "uhr": "2026-11-29T19:03",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -13701,7 +13773,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:618 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13804,7 +13876,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:618 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13816,7 +13888,7 @@
   {
    "id": "2026-11-29|lnb|passage|lnManagementRepository.boxManuellZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:03",
+   "uhr": "2026-11-29T19:04",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -13965,7 +14037,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14050,7 +14122,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14070,7 +14142,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lnManagementRepository.boxManuellZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:04",
+   "uhr": "2026-11-29T19:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -14164,7 +14236,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14339,7 +14411,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:604 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14348,7 +14420,7 @@
   {
    "id": "2026-11-29|qm|falscher-akteur|lnManagementRepository.boxNeuZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:05",
+   "uhr": "2026-11-29T19:06",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -14436,7 +14508,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:604 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14557,7 +14629,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:604 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14569,7 +14641,7 @@
   {
    "id": "2026-11-29|lnb|passage|lnManagementRepository.lnHochladen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:06",
+   "uhr": "2026-11-29T19:07",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -14721,7 +14793,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:923 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -14809,7 +14881,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:923 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -14829,7 +14901,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lnManagementRepository.lnHochladen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:07",
+   "uhr": "2026-11-29T19:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -14921,7 +14993,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:923 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -15099,7 +15171,7 @@
   {
    "id": "2026-11-29|qm|falscher-akteur|lnManagementRepository.tankbelegMehrfachZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:08",
+   "uhr": "2026-11-29T19:09",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -15308,7 +15380,7 @@
   {
    "id": "2026-11-29|lnb|passage|lnManagementRepository.tankbelegZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:09",
+   "uhr": "2026-11-29T19:10",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -15554,7 +15626,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lnManagementRepository.tankbelegZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:10",
+   "uhr": "2026-11-29T19:11",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -15804,7 +15876,7 @@
   {
    "id": "2026-11-29|qm|falscher-akteur|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:11",
+   "uhr": "2026-11-29T19:12",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -15983,7 +16055,7 @@
   {
    "id": "2026-11-29|lnb|passage|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:12",
+   "uhr": "2026-11-29T19:13",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -16175,7 +16247,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:936 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:938 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16302,7 +16374,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:936 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:938 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16321,7 +16393,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:13",
+   "uhr": "2026-11-29T19:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16432,7 +16504,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:936 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:938 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16607,7 +16679,7 @@
   {
    "id": "2026-11-29|statistiker|falscher-akteur|lnRepository.einreichen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:14",
+   "uhr": "2026-11-29T19:15",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -16812,7 +16884,7 @@
   {
    "id": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:15",
+   "uhr": "2026-11-29T19:16",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -17029,7 +17101,7 @@
   {
    "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.anlegen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:16",
+   "uhr": "2026-11-29T19:17",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -17216,7 +17288,7 @@
   {
    "id": "2026-11-29|einsatzleiter|passage|lohnKlaerungRepository.antworten#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:17",
+   "uhr": "2026-11-29T19:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17461,7 +17533,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.antworten#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:18",
+   "uhr": "2026-11-29T19:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -17715,7 +17787,7 @@
   {
    "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.fragen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:19",
+   "uhr": "2026-11-29T19:20",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -17898,7 +17970,7 @@
   {
    "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.freigeben#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:20",
+   "uhr": "2026-11-29T19:21",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -18142,7 +18214,7 @@
   {
    "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigeben#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:21",
+   "uhr": "2026-11-29T19:22",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18390,7 +18462,7 @@
   {
    "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.geklaert#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:22",
+   "uhr": "2026-11-29T19:23",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18571,7 +18643,7 @@
   {
    "id": "2026-11-29|statistiker|passage|statistikRepository.kostenmodellSetzen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:23",
+   "uhr": "2026-11-29T19:24",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -18797,7 +18869,7 @@
   {
    "id": "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:24",
+   "uhr": "2026-11-29T19:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18962,7 +19034,7 @@
   {
    "id": "2026-11-29|statistiker|ohne-g0|statistikRepository.rechnungZeitraumSetzen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:25",
+   "uhr": "2026-11-29T19:26",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -19167,7 +19239,7 @@
   {
    "id": "2026-11-29|projektmanager|falscher-akteur|statistikRepository.rechnungZeitraumSetzen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:26",
+   "uhr": "2026-11-29T19:27",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -19321,7 +19393,7 @@
   {
    "id": "2026-11-29|einsatzleiter|ohne-g0|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:27",
+   "uhr": "2026-11-29T19:28",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -19539,7 +19611,7 @@
   {
    "id": "2026-11-29|fahrgemeinschaft|falscher-akteur|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:28",
+   "uhr": "2026-11-29T19:29",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -19728,7 +19800,7 @@
   {
    "id": "2026-11-29|verwaltung|passage|verwaltungRepository.medizinischOeffnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:29",
+   "uhr": "2026-11-29T19:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19980,7 +20052,7 @@
   {
    "id": "2026-11-29|gf|veraltet|verwaltungRepository.medizinischOeffnen#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:30",
+   "uhr": "2026-11-29T19:31",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -20144,82 +20216,6 @@
    "nach": [
     "2026-11-29|einsatzleiter|passage|dokumentAblage.heruntergeladen#kontrolle"
    ]
-  },
-  {
-   "id": "2026-11-29|lnb|ohne-v1|ln.sakraAnschreiben#kontrolle",
-   "tag": "2026-11-29",
-   "uhr": "2026-11-29T19:31",
-   "akteur": {
-    "profil": "lnb",
-    "konto": "p-rolle-lnb"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:823)",
-   "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:823",
-   "eingabe": {
-    "key": "23.11-29.11.26|5",
-    "baustelle": "VT2609-B06 Nürnberg",
-    "anr": "A9001006",
-    "mitarbeiter": "M07",
-    "schicht": "06:00-18:00",
-    "akteur": "Carla Ihde",
-    "text": "Bitte den Leistungsnachweis für Nürnberg vom 29.11 heute noch hochladen."
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "ln",
-     "anker": "lnb-sakra-anschreiben",
-     "ort": "Leistungsnachweise › ohne LN/RE › Sakra anschreiben"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "ln.sakraAnschreiben",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "ohne",
-     "grund": "V1",
-     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
-     "ergebnis": "ok",
-     "erwartung": "V? : INJOUABLE pour la même raison. Retirer « ln » à la Disposition dans la Rechte-Matrix pendant que l'écran est ouvert ferme la VUE au prochain rendu, mais la fonction du hook, elle, continuerait d'écrire si elle était appelée : elle ne relit aucun droit."
-    }
-   ],
-   "deckt": [
-    "kontrolle:ln.sakraAnschreiben|LIVE RIGHT REMOVED",
-    "tor:ln.sakraAnschreiben"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "LIVE RIGHT REMOVED (V1) de ln.sakraAnschreiben : V? : INJOUABLE pour la même raison. Retirer « ln » à la Disposition dans la Rechte-Matrix pendant que l'écran est ouvert ferme la VUE au prochain rendu, mais la fonction du hook, elle, continuerait d'écrire si elle était appelée : elle ne relit aucun droit.",
-   "rezept": {
-    "schirm": "ln",
-    "anker": [
-     "lnb-sakra-anschreiben"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:612 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
-   },
-   "funktion": [
-    "BE|lnb|lnb-sakra-anschreiben"
-   ],
-   "nach": [
-    "2026-11-29|lnb|passage|ln.sakraAnschreiben#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "ln"
-    }
-   }
   },
   {
    "id": "2026-11-29|master|rechte-entzug|berichte_lesen|qm#kontrolle",
@@ -23509,7 +23505,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:919 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -30702,7 +30698,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1071 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -30863,7 +30859,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1071 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -30949,7 +30945,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1071 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -31059,7 +31055,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1071 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -38035,7 +38031,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:612 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -38226,7 +38222,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:604 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -38590,7 +38586,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:936 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:938 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -39512,7 +39508,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1069 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1071 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -40265,7 +40261,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:919 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -40346,7 +40342,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:618 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"

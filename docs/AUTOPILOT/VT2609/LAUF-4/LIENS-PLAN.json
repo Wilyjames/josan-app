@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-17T20:51:53.950Z",
+ "erzeugtAm": "2026-10-17T21:18:28.645Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7286
+   "gestes": 7291
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 1677,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7286,
-  "gestesPorteurs": 5385,
+  "gestes": 7291,
+  "gestesPorteurs": 5390,
   "liensOuverts": 1677,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 514,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13324,
+  "lectures": 13329,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -10355,94 +10355,6 @@
      ]
     },
     {
-     "id": "2026-11-27|master|ohne-v1|backup.adminProtokolleLoeschen#kontrolle",
-     "tor": "backup.adminProtokolleLoeschen",
-     "akteur": "master",
-     "deckt": [
-      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
-      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
-      "lien:backup.adminProtokolleLoeschen>kv:state:material",
-      "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
-      "lien:backup.adminProtokolleLoeschen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|master|ohne-v1|backup.backupWiederherstellen#kontrolle",
-     "tor": "backup.backupWiederherstellen",
-     "akteur": "master",
-     "deckt": [
-      "lien:backup.backupWiederherstellen>kv:state:eventlog",
-      "lien:backup.backupWiederherstellen>kv:state:notifv2",
-      "lien:backup.backupWiederherstellen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|master|ohne-v1|backup.dashboardsZuruecksetzen#kontrolle",
-     "tor": "backup.dashboardsZuruecksetzen",
-     "akteur": "master",
-     "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:abschluss",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:anschlaege",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:anschlag_lesungen",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:anwesen",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:auditmappen",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:baustelle_delete_audit",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:baustellenfotos",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:brett",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:brettack",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:chatindex",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:conf",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:conf2",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:finanzen",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:fuelreq",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:fuelwk",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:fuhrpark",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:hinweise",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:ist",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:ketten",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:koordination",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:lehren",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:ln",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:lohn",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnabschluss",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkonfig",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkosten",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:material",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:msgs",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:nichtkonformitaeten",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:notation",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:notifstatus",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:notifv2",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:personalakte",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:planungsfaelle",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:qualis",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:tankbelegzuordnung",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:unterkunft_entscheidungen",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:verf",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:verwaltung",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:warueck",
-      "lien:backup.dashboardsZuruecksetzen>kv:state:woerterbuch",
-      "lien:backup.dashboardsZuruecksetzen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-27|master|passage|backup.adminProtokolleLoeschen#kontrolle",
      "tor": "backup.adminProtokolleLoeschen",
      "akteur": "master",
@@ -10602,6 +10514,94 @@
      "deckt": [
       "lien:woerterbuchRepository.vorschlagen>kv:state:eventlog",
       "lien:woerterbuchRepository.vorschlagen>kv:state:woerterbuch"
+     ]
+    },
+    {
+     "id": "2026-11-27|master|recht-entzogen|backup.adminProtokolleLoeschen#kontrolle",
+     "tor": "backup.adminProtokolleLoeschen",
+     "akteur": "master",
+     "deckt": [
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:material",
+      "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
+      "lien:backup.adminProtokolleLoeschen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|master|recht-entzogen|backup.backupWiederherstellen#kontrolle",
+     "tor": "backup.backupWiederherstellen",
+     "akteur": "master",
+     "deckt": [
+      "lien:backup.backupWiederherstellen>kv:state:eventlog",
+      "lien:backup.backupWiederherstellen>kv:state:notifv2",
+      "lien:backup.backupWiederherstellen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|master|recht-entzogen|backup.dashboardsZuruecksetzen#kontrolle",
+     "tor": "backup.dashboardsZuruecksetzen",
+     "akteur": "master",
+     "deckt": [
+      "lien:backup.dashboardsZuruecksetzen>kv:state:abschluss",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:anschlaege",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:anschlag_lesungen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:anwesen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:auditmappen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:baustelle_delete_audit",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:baustellenfotos",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:brett",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:brettack",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:chatindex",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:conf",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:conf2",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:finanzen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuelreq",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuelwk",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuhrpark",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:hinweise",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:ist",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:ketten",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:koordination",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lehren",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:ln",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohn",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnabschluss",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkonfig",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkosten",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:material",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:msgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nichtkonformitaeten",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:notation",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:notifstatus",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:notifv2",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:personalakte",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:planungsfaelle",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:qualis",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:tankbelegzuordnung",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:unterkunft_entscheidungen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:verf",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:verwaltung",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:warueck",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:woerterbuch",
+      "lien:backup.dashboardsZuruecksetzen>tabelle:notifications"
      ]
     },
     {
@@ -10836,6 +10836,94 @@
      ]
     },
     {
+     "id": "2026-11-27|mitarbeiter|falscher-akteur|backup.adminProtokolleLoeschen#kontrolle",
+     "tor": "backup.adminProtokolleLoeschen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:material",
+      "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
+      "lien:backup.adminProtokolleLoeschen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|mitarbeiter|falscher-akteur|backup.backupWiederherstellen#kontrolle",
+     "tor": "backup.backupWiederherstellen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:backup.backupWiederherstellen>kv:state:eventlog",
+      "lien:backup.backupWiederherstellen>kv:state:notifv2",
+      "lien:backup.backupWiederherstellen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|mitarbeiter|falscher-akteur|backup.dashboardsZuruecksetzen#kontrolle",
+     "tor": "backup.dashboardsZuruecksetzen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:backup.dashboardsZuruecksetzen>kv:state:abschluss",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:anschlaege",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:anschlag_lesungen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:anwesen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:auditmappen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:baustelle_delete_audit",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:baustellenfotos",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:brett",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:brettack",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:chatindex",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:conf",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:conf2",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_archiv",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dateien_status",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispomsgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dispoprofiles",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:finanzen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuelreq",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuelwk",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuhrpark",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:hinweise",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:ist",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:ketten",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:koordination",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lehren",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:ln",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohn",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnabschluss",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkonfig",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkosten",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:material",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:msgs",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nichtkonformitaeten",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:notation",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:notifstatus",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:notifv2",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:personalakte",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:planungsfaelle",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:qualis",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:rechnreg",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:sakrakanal",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:statistik_befunde",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:tankbelegzuordnung",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:unterkunft_entscheidungen",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:verf",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:verwaltung",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:warueck",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:woerterbuch",
+      "lien:backup.dashboardsZuruecksetzen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-27|mitarbeiter|ohne-g0|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
      "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "akteur": "mitarbeiter",
@@ -10932,16 +11020,6 @@
     },
     {
      "id": "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle",
-     "tor": "unterkunft.problemMelden",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:unterkunft.problemMelden>kv:state:eventlog",
-      "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|mitarbeiter|ohne-v1|unterkunft.problemMelden#kontrolle",
      "tor": "unterkunft.problemMelden",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -11644,6 +11722,16 @@
       "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:notifv2",
       "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
       "lien:sonstigeAntraegeRepository.tauschZurueckziehen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|statistiker|falscher-akteur|unterkunft.problemMelden#kontrolle",
+     "tor": "unterkunft.problemMelden",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:unterkunft.problemMelden>kv:state:eventlog",
+      "lien:unterkunft.problemMelden>kv:state:notifv2",
+      "lien:unterkunft.problemMelden>tabelle:notifications"
      ]
     },
     {
@@ -24193,14 +24281,6 @@
      ]
     },
     {
-     "id": "2026-11-29|lnb|ohne-v1|ln.sakraAnschreiben#kontrolle",
-     "tor": "ln.sakraAnschreiben",
-     "akteur": "lnb",
-     "deckt": [
-      "lien:ln.sakraAnschreiben>kv:state:eventlog"
-     ]
-    },
-    {
      "id": "2026-11-29|lnb|passage|dokumentAblage.freigeben#kontrolle",
      "tor": "dokumentAblage.freigeben",
      "akteur": "lnb",
@@ -25129,6 +25209,14 @@
       "lien:kraftstoffRepository.rueckzahlungWiederOeffnen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungWiederOeffnen>kv:state:notifv2",
       "lien:kraftstoffRepository.rueckzahlungWiederOeffnen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-29|qm|falscher-akteur|ln.sakraAnschreiben#kontrolle",
+     "tor": "ln.sakraAnschreiben",
+     "akteur": "qm",
+     "deckt": [
+      "lien:ln.sakraAnschreiben>kv:state:eventlog"
      ]
     },
     {
@@ -30460,6 +30548,14 @@
      ]
     },
     {
+     "id": "2026-11-30|lnb|recht-entzogen|ln.sakraAnschreiben#kontrolle",
+     "tor": "ln.sakraAnschreiben",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:ln.sakraAnschreiben>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-11-30|lnb|recht-entzogen|lnDossierRepository.phaseSetzen#kontrolle",
      "tor": "lnDossierRepository.phaseSetzen",
      "akteur": "lnb",
@@ -34909,6 +35005,7 @@
     "lehrenRepository.lehreSchliessen>kv:state:lehren",
     "lehrenRepository.lehreSchliessen>kv:state:notifv2",
     "lehrenRepository.lehreSchliessen>tabelle:notifications",
+    "ln.sakraAnschreiben>kv:state:eventlog",
     "lnAnfrageRepository.anfordern>kv:state:lnanfragen",
     "lnAnfrageRepository.anfordern>kv:state:notifv2",
     "lnAnfrageRepository.anfordern>tabelle:notifications",
@@ -54731,6 +54828,16 @@
      ]
     },
     {
+     "id": "2026-12-07|unterkunft|recht-entzogen|unterkunft.problemMelden#kontrolle",
+     "tor": "unterkunft.problemMelden",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunft.problemMelden>kv:state:eventlog",
+      "lien:unterkunft.problemMelden>kv:state:notifv2",
+      "lien:unterkunft.problemMelden>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
      "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "akteur": "unterkunft",
@@ -56478,6 +56585,9 @@
     "statistikRepository.kostenmodellZuruecksetzen>kv:state:statistik",
     "statistikRepository.zuordnungSetzen>kv:state:eventlog",
     "statistikRepository.zuordnungSetzen>kv:state:statistik",
+    "unterkunft.problemMelden>kv:state:eventlog",
+    "unterkunft.problemMelden>kv:state:notifv2",
+    "unterkunft.problemMelden>tabelle:notifications",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:unterkunft_entscheidung_regeln",
     "unterkunftEntscheidungRepository.entscheidungFesthalten>kv:state:eventlog",
@@ -68923,11 +69033,11 @@
   ],
   "master-backup-mois-reouvert": [
    "2026-11-26|master|funktion|master-mois-reouvrir#v3",
-   "2026-11-27|master|funktion|master-backup-mois-reouvert#v3",
-   "2026-11-27|master|ohne-v1|backup.backupWiederherstellen#kontrolle",
    "2026-11-27|master|passage|backup.backupWiederherstellen#kontrolle",
+   "2026-11-27|master|recht-entzogen|backup.backupWiederherstellen#kontrolle",
    "2026-11-27|master|veraltet|backup.backupWiederherstellen#kontrolle",
-   "2026-11-27|master|veraltet|backup.backupWiederherstellen#kontrolle"
+   "2026-11-27|master|veraltet|backup.backupWiederherstellen#kontrolle",
+   "2026-11-27|mitarbeiter|falscher-akteur|backup.backupWiederherstellen#kontrolle"
   ],
   "master-backup-restaurer": [
    "2026-11-27|master|funktion|master-lupe-datei#v3"
@@ -68945,12 +69055,12 @@
    "2026-11-27|master|veraltet|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
   ],
   "master-dashboards-zuruecksetzen": [
-   "2026-11-27|master|funktion|master-dashboards-zuruecksetzen#v3",
    "2026-11-27|master|ohne-grund|backup.dashboardsZuruecksetzen#kontrolle",
-   "2026-11-27|master|ohne-v1|backup.dashboardsZuruecksetzen#kontrolle",
    "2026-11-27|master|passage|backup.dashboardsZuruecksetzen#kontrolle",
+   "2026-11-27|master|recht-entzogen|backup.dashboardsZuruecksetzen#kontrolle",
    "2026-11-27|master|veraltet|backup.dashboardsZuruecksetzen#kontrolle",
-   "2026-11-27|master|veraltet|backup.dashboardsZuruecksetzen#kontrolle"
+   "2026-11-27|master|veraltet|backup.dashboardsZuruecksetzen#kontrolle",
+   "2026-11-27|mitarbeiter|falscher-akteur|backup.dashboardsZuruecksetzen#kontrolle"
   ],
   "master-demo-globale-off": [
    "2026-11-26|gf|falscher-akteur|global.globalDemoDeaktivieren#kontrolle",
@@ -69011,12 +69121,12 @@
    "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle"
   ],
   "master-protokolle-leeren": [
-   "2026-11-27|master|funktion|master-protokolle-leeren#v3",
    "2026-11-27|master|ohne-grund|backup.adminProtokolleLoeschen#kontrolle",
-   "2026-11-27|master|ohne-v1|backup.adminProtokolleLoeschen#kontrolle",
    "2026-11-27|master|passage|backup.adminProtokolleLoeschen#kontrolle",
+   "2026-11-27|master|recht-entzogen|backup.adminProtokolleLoeschen#kontrolle",
    "2026-11-27|master|veraltet|backup.adminProtokolleLoeschen#kontrolle",
-   "2026-11-27|master|veraltet|backup.adminProtokolleLoeschen#kontrolle"
+   "2026-11-27|master|veraltet|backup.adminProtokolleLoeschen#kontrolle",
+   "2026-11-27|mitarbeiter|falscher-akteur|backup.adminProtokolleLoeschen#kontrolle"
   ],
   "master-schreibrecht-case": [
    "2026-11-26|master|konten-pruefen|30#v3",
@@ -69371,8 +69481,8 @@
    "2026-11-27|mitarbeiter|ohne-g0|unterkunft.problemMelden#kontrolle",
    "2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle",
    "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|mitarbeiter|ohne-v1|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle"
+   "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle",
+   "2026-11-27|statistiker|falscher-akteur|unterkunft.problemMelden#kontrolle"
   ],
   "mitarbeiter-urlaub": [
    "2026-11-26|mitarbeiter|antrag-urlaub|M02#v3",
