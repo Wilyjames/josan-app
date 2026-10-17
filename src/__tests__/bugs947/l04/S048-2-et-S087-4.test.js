@@ -138,7 +138,11 @@ describe("BUGS-947 L04 · S087-4 · REFUS — le controle de version existe deja
     // L autre navigateur ecrit SON entree juste avant notre envoi : notre
     // version devient perimee, le serveur refuse, `mitWiederholung` relit et
     // rejoue — et les deux entrees survivent.
-    const fremd = { id: "fremd", ts: "2026-10-16T09:00:00.000Z", aktion: "vom_anderen_gerat" };
+    // Le ts est DÉRIVÉ, jamais écrit en dur : une date d'hier serait rangée
+    // par la rotation du jour (n°484) dans la tranche de SON jour — l'entrée
+    // survivrait, mais hors de la fenêtre vive que ce banc lit, et le banc
+    // accuserait un écrasement qui n'a pas eu lieu (rouge du 17.10 au matin).
+    const fremd = { id: "fremd", ts: new Date().toISOString(), aktion: "vom_anderen_gerat" };
     let einmal = false;
     const echterSet = globalThis.window.storage.set;
     globalThis.window.storage.set = async (key, value, erwartung) => {
