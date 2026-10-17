@@ -18103,7 +18103,11 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    comptes en pastilles qui passent a la ligne ; cibles de 44 px.
    ============================================================ */
 .lma{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
-.lma-t{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte)}
+/* 17.10.2026, Wilfrid (« mm version computer desktop regarde ») : la tete
+   de la Lage devient une etiquette — la mise en forme des horizons et des
+   puces vit chez .maapp (la doctrine « plus de cadres dans des cadres »
+   la recouvre ici de toute facon, un remede pose sous elle mentirait). */
+.lma-t{margin:0;font-size:var(--t-klein);font-weight:var(--fw-stark);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
 .lma-horizonte{list-style:none;margin:0;padding:0;display:grid;
  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--sp-2);min-width:0}
 .lma-h{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd);
@@ -21062,6 +21066,27 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .maapp .sm-frei{border:0;border-left:2px solid var(--linie-stark);border-radius:0;background:none;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);color:var(--tx-muted)}
 }
 /* ---- fin WORTLAUT 495 ---- */
+
+/* ============================================================
+   17.10.2026, suite de la passe Heute : « mm version computer desktop
+   regarde ». Au bureau, sous la doctrine 444 (« plus de cadres dans des
+   cadres »), les trois horizons de la Lage restaient des colonnes au
+   filet haut flottant, leurs titres au meme poids que les chiffres, et
+   les puces d etat un semis de mots nus. Au-dessus de 620 px seulement :
+   le filet haut tombe (l air separe les colonnes, le rail d accent reste
+   seul a parler pour l etat), le titre d horizon devient une
+   mini-etiquette, les chiffres montent d un cran, et les puces
+   reprennent la pilule douce de la passe du telephone — un fond, jamais
+   un lisere. Jetons seuls, aucune couleur en dur. */
+@media (min-width:621px){
+ .maapp .lma-h{border-top:0;padding:var(--sp-1) 0}
+ .maapp .lma-h-t{font-size:var(--fs-xs);font-weight:var(--fw-stark);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+ .maapp .lma-zahlen{font-size:var(--t-text)}
+ .maapp .lma-dimensionen{gap:var(--sp-2)}
+ .maapp .lma-d{background:var(--flaeche-tief);border-radius:999px;padding:var(--sp-1) var(--sp-3);min-height:0}
+ .maapp .lma-d-knopf{margin:0 calc(var(--sp-3) * -1);padding:var(--sp-1) var(--sp-3);border-radius:999px}
+}
+/* ---- fin passe Heute bureau ---- */
 
 /* ============================================================
    WORTLAUT 507, 08.10.2026 : AU TELEPHONE, LE DEFILEMENT BUGUE, SURTOUT A
