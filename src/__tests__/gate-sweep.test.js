@@ -171,7 +171,13 @@ const REGEL_GEAENDERT = {
   "DOUBLE CLICK": {
     wort: "zweiterKlickZustand",
     motif: "une garde d'EXISTENCE (if (!alt) throw) ne compte plus comme garde de second clic : "
-      + "la condition doit interroger ce que le premier clic a CHANGE",
+      + "la condition doit interroger ce que le premier clic a CHANGE. "
+      + "EXCEPTION DU RETRAIT DUR (L07, 16.10 ; nommee en toutes lettres le 17.10 sur demande de la "
+      + "coordination) : quand le geste SUPPRIME, l'absence EST l'etat — if (!x) throw compte comme "
+      + "garde de second clic A LA CONDITION que la recherche et la suppression se nomment par la "
+      + "meme liste et la meme clef (harteLoeschung, conditions a/b/c). Sans cette phrase, une "
+      + "cellule juste se lirait comme une entorse et servirait de precedent aux gardes d'existence "
+      + "tolerees qu'elle n'est pas",
   },
   "IDEMPOTENCE": {
     wort: "kennungStabil",
@@ -661,6 +667,14 @@ describe("GATE SWEEP · le balayage lui-même", () => {
       "    await logEreignis({ domaene: \"demo\", akteur: wer });",
       "    return { anzahl: s.items.length };",
       "  },",
+      "  async altesBereinigen({ akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const tote = s.items.filter((e) => e && e.verwaist);",
+      "    const protokoll = s.protokoll || [];",
+      "    await sSet(KEY, { items: s.items.filter((e) => e && !e.verwaist), protokoll: [...protokoll, { id: uid(), anzahl: tote.length }] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return tote.length;",
+      "  },",
       "  async exportiert({ stuecke, akteur }) {",
       "    const zeilen = [];",
       "    for (const s of stuecke || []) zeilen.push({ datei: s.name || \"—\" });",
@@ -767,6 +781,14 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     //    d audit a chaque rejeu.
     const ohneWache = lis("geleertOhneWache")["IDEMPOTENCE"];
     expect(ohneWache.stand, "une remise a zero sans garde de vacuite doit rester accusee").toBe("rot");
+    // ⑭ 17.10 (R1) — UNE BEREINIGUNG SUIT UN EVENEMENT : elle nettoie ce
+    //    qu'une suppression a laisse (orphelins), elle ne cree rien qu'il
+    //    faudrait reprendre. Le mot « bereinig » entre dans la famille
+    //    nachlaufend de ⑪ et vaut R3, meme quand la porte empile son
+    //    protokoll.
+    const bereinigt = lis("altesBereinigen")["RÜCKWEG"];
+    expect(bereinigt.stand, "une Bereinigung ne doit pas devoir de porte de retour").toBe("ohne");
+    expect(bereinigt.grund).toBe("R3");
   });
 
   // ------------------------------------------------------------

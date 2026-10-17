@@ -1737,6 +1737,17 @@ const kv = {
     await logEreignis({ domaene: "material", aktion: "ausgabe_storniert", akteur: clean(wer) || "Material",
       grund: clean(grund), vorher: "auf Baustelle", nachher: "storniert",
       ref: id, details: { artikel: artikel && artikel.name, menge: m, baustelle: alt.baustelle } });
+    // 17.10.2026 (BUGS-947 · train 4, N1) — LA DECISION PREVIENT CELUI
+    // QU'ELLE TOUCHE : l'homme qui portait la sortie apprend que son materiel
+    // est recompte au Lager, et pourquoi. Id deterministe : un rejeu remplace
+    // l'avis, il ne l'empile pas. Une sortie sans porteur nomme (pas
+    // d'empfaengerId) n'a personne a prevenir au-dela des acteurs du geste.
+    if (clean(storniert.empfaengerId))
+      await materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),
+        typ: "material_storno", prioritaet: "normal",
+        titel: "Ausgabe storniert",
+        text: `${(artikel && artikel.name) || ""} · ${alt.baustelle || ""} — ${clean(grund)}`,
+        ziel: { tab: "material" } });
     return { storniert, rueck };
   },
 

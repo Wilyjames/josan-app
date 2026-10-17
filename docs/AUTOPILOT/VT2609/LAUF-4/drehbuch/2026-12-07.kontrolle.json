@@ -7645,9 +7645,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2757)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2768)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2757",
+   "torOrt": "src/modules/material/repository.js:2768",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -7660,7 +7660,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2645"
+     "quelle": "src/modules/material/repository.js:2656"
     }
    },
    "erwartet": {
@@ -8083,9 +8083,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2757)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2768)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2757",
+   "torOrt": "src/modules/material/repository.js:2768",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8702,9 +8702,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2757)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2768)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2757",
+   "torOrt": "src/modules/material/repository.js:2768",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8761,9 +8761,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2757)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2768)",
    "tor": "materialRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2757",
+   "torOrt": "src/modules/material/repository.js:2768",
    "eingabe": {
     "mitarbeiterId": "m05",
     "akteur": "Bettina Rau",
@@ -8779,7 +8779,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/material/repository.js:2645"
+      "clefQuelle": "src/modules/material/repository.js:2656"
      },
      {
       "was": "état final",
@@ -8796,14 +8796,14 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2645",
+     "zeile": "src/modules/material/repository.js:2656",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2645"
+      "clefQuelle": "src/modules/material/repository.js:2656"
      },
      "endzustand": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier"
     }
@@ -8842,9 +8842,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2757)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2768)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2757",
+   "torOrt": "src/modules/material/repository.js:2768",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Marek Wolf",
@@ -8857,7 +8857,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2645"
+     "quelle": "src/modules/material/repository.js:2656"
     }
    },
    "erwartet": {

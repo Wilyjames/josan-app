@@ -2398,9 +2398,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:377)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:377",
    "eingabe": {
     "alt": "Im Hauptbahnhof, 60329 Frankfurt",
     "neu": "Hauptbahnhof Süd, 60329 Frankfurt",
@@ -2456,7 +2456,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:418",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2464,7 +2464,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:345",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:380",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2474,11 +2474,11 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:347",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:382",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "distanzen_veraltet",
-     "quelle": "src/modules/einsatzsteuerung/repository.js:347"
+     "quelle": "src/modules/einsatzsteuerung/repository.js:382"
     },
     {
      "porte": "distanzRepository.adresseGeaendert",
@@ -2544,9 +2544,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:377)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:377",
    "eingabe": {
     "alt": "Im Hauptbahnhof, 60329 Frankfurt",
     "neu": "Hauptbahnhof Süd, 60329 Frankfurt",
@@ -2581,7 +2581,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:418",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -2631,9 +2631,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:377)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:377",
    "eingabe": {
     "alt": "Willy-Brandt-Platz 17, 68161 Mannheim",
     "neu": "Willy-Brandt-Platz 15, 68161 Mannheim",
@@ -2649,7 +2649,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:distanzmatrix",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:346"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:381"
      },
      {
       "was": "état final",
@@ -2679,14 +2679,14 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:346",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:381",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:distanzmatrix",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:346"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:381"
      },
      "endzustand": "la matrice ne porte plus aucune case des deux anciennes adresses : le second changement, rejoué sur l'état frais, retire ses cases sans rendre celles du premier"
     }
@@ -12721,9 +12721,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2743)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2732",
+   "torOrt": "src/modules/material/repository.js:2743",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -12789,7 +12789,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2768",
+     "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12797,7 +12797,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1780",
+     "zeile": "src/modules/material/repository.js:1791",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12812,7 +12812,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1776",
+     "zeile": "src/modules/material/repository.js:1787",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "les Rückgaben en Prüfung réservent leur quantité : rejouer le retour de toute la charge est refusé, jamais deux demandes pour la même charge ; un retour partiel répété reste possible tant qu'il reste de la charge",
@@ -12822,17 +12822,17 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1813",
+     "zeile": "src/modules/material/repository.js:1824",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rueckgabe_eingereicht",
-     "quelle": "src/modules/material/repository.js:1780"
+     "quelle": "src/modules/material/repository.js:1791"
     },
     {
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1819",
+     "zeile": "src/modules/material/repository.js:1830",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12886,9 +12886,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2743)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2732",
+   "torOrt": "src/modules/material/repository.js:2743",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -12929,7 +12929,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2768",
+     "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -12980,9 +12980,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2743)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2732",
+   "torOrt": "src/modules/material/repository.js:2743",
    "eingabe": {
     "artikelId": "vt2609-art-signal",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -13004,7 +13004,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/material/repository.js:1805"
+      "clefQuelle": "src/modules/material/repository.js:1816"
      },
      {
       "was": "état final",
@@ -13034,14 +13034,14 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1805",
+     "zeile": "src/modules/material/repository.js:1816",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1805"
+      "clefQuelle": "src/modules/material/repository.js:1816"
      },
      "endzustand": "les deux Rückgaben sont en Prüfung (un article chacune) ; la seconde écriture, rejouée sur l'état frais, ajoute la sienne à la liste du premier appel"
     }
@@ -13081,9 +13081,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2716",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a20 : 2 × VT2609 Funkgerät → VT2609-B02 Mannheim, M09, 28.11}",
     "maName": "Mehmet Yıldız",
@@ -13152,9 +13152,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2716",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -13214,7 +13214,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2768",
+     "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13299,9 +13299,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2716",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -13337,7 +13337,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2768",
+     "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -13388,9 +13388,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2716",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "id": "{id de l'Ausgabe a19}",
     "maName": "Camille Perrin",
@@ -19073,9 +19073,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:258)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:258",
+   "torOrt": "src/modules/smart/dossierRepository.js:273",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -19133,7 +19133,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:258",
+     "zeile": "src/modules/smart/dossierRepository.js:273",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19141,7 +19141,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:263",
+     "zeile": "src/modules/smart/dossierRepository.js:278",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -19151,11 +19151,11 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:265",
+     "zeile": "src/modules/smart/dossierRepository.js:280",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_kette_geoeffnet",
-     "quelle": "src/modules/smart/dossierRepository.js:265"
+     "quelle": "src/modules/smart/dossierRepository.js:280"
     },
     {
      "porte": "dossierRepository.ketteVermerken",
@@ -19218,9 +19218,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:258)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:258",
+   "torOrt": "src/modules/smart/dossierRepository.js:273",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -19257,7 +19257,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:259",
+     "zeile": "src/modules/smart/dossierRepository.js:274",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -19305,9 +19305,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:258)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:258",
+   "torOrt": "src/modules/smart/dossierRepository.js:273",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Bettina Rau",
@@ -19325,7 +19325,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:264"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:279"
      },
      {
       "was": "état final",
@@ -19355,14 +19355,14 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:264",
+     "zeile": "src/modules/smart/dossierRepository.js:279",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:264"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:279"
      },
      "endzustand": "la porte relit la liste après la collision et ajoute la seconde chaîne : le dossier porte les deux chaînes, rien de perdu"
     }
@@ -19798,9 +19798,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:237",
+   "torOrt": "src/modules/smart/dossierRepository.js:252",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -19864,9 +19864,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:237",
+   "torOrt": "src/modules/smart/dossierRepository.js:252",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -19930,7 +19930,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:237",
+     "zeile": "src/modules/smart/dossierRepository.js:252",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19938,7 +19938,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:242",
+     "zeile": "src/modules/smart/dossierRepository.js:257",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -19953,7 +19953,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:243",
+     "zeile": "src/modules/smart/dossierRepository.js:258",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué avec la version lue avant le premier appel, le relais est refusé (version périmée) : aucune seconde cloche, le destinataire n'est noté qu'une fois",
@@ -19963,17 +19963,17 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:252",
+     "zeile": "src/modules/smart/dossierRepository.js:267",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_weitergegeben",
-     "quelle": "src/modules/smart/dossierRepository.js:252"
+     "quelle": "src/modules/smart/dossierRepository.js:267"
     },
     {
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:245",
+     "zeile": "src/modules/smart/dossierRepository.js:260",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -20016,9 +20016,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:237",
+   "torOrt": "src/modules/smart/dossierRepository.js:252",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -20058,7 +20058,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:238",
+     "zeile": "src/modules/smart/dossierRepository.js:253",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -20106,9 +20106,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:237",
+   "torOrt": "src/modules/smart/dossierRepository.js:252",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Bettina Rau",
@@ -20131,7 +20131,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:251"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:266"
      },
      {
       "was": "état final",
@@ -20161,7 +20161,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:251",
+     "zeile": "src/modules/smart/dossierRepository.js:266",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
@@ -20170,7 +20170,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:251"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:266"
      },
      "endzustand": "le dossier garde le relais du premier onglet (version 2) ; le second, rejoué sur l'état frais, est refusé avant d'envoyer la cloche, un seul destinataire averti"
     }
@@ -24259,9 +24259,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:258)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:258",
+   "torOrt": "src/modules/smart/dossierRepository.js:273",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -24298,7 +24298,7 @@
      "porte": "dossierRepository.ketteVermerken",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:259",
+     "zeile": "src/modules/smart/dossierRepository.js:274",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -24422,9 +24422,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:237",
+   "torOrt": "src/modules/smart/dossierRepository.js:252",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -24464,7 +24464,7 @@
      "porte": "dossierRepository.weitergeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:238",
+     "zeile": "src/modules/smart/dossierRepository.js:253",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Ohne Profil wird in keinem Dossier geschrieben.",
@@ -24523,7 +24523,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:230"
+     "quelle": "src/modules/smart/dossierRepository.js:245"
     }
    },
    "erwartet": {
@@ -26206,9 +26206,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:377)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:377",
    "eingabe": {
     "alt": "Im Hauptbahnhof, 60329 Frankfurt",
     "neu": "Hauptbahnhof Süd, 60329 Frankfurt",
@@ -26243,7 +26243,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:418",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26291,9 +26291,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:362)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:397)",
    "tor": "distanzRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:362",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:397",
    "eingabe": {
     "pruefer": "fonction : la clé contient une adresse du semis (saatAdressen)",
     "akteur": "saat-panel",
@@ -26328,7 +26328,7 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:418",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26370,9 +26370,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:265)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:300)",
    "tor": "distanzRepository.setzen",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:265",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:300",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -26417,7 +26417,7 @@
      "porte": "distanzRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:418",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26459,9 +26459,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:298)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:333)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:298",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:333",
    "eingabe": {
     "paare": [
      {
@@ -26522,7 +26522,7 @@
      "porte": "distanzRepository.setzenViele",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:418",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26611,7 +26611,7 @@
      "porte": "faelleRepository.antworten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:241",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:276",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26645,6 +26645,89 @@
    }
   },
   {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antwortZuruecknehmen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T20:07",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.antwortZuruecknehmen (src/modules/einsatzsteuerung/repository.js:221)",
+   "tor": "faelleRepository.antwortZuruecknehmen",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:221",
+   "eingabe": {
+    "schluessel": "fall:unterkunft:vt2609-b04:2026-11-26",
+    "wer": "einsatzleiter",
+    "text": "LAUF 4, essai : Unterkunft Saarbrücken demandée, en attente de Rita Falk",
+    "am": "2026-11-26",
+    "bereich": "unterkunft",
+    "grund": "LAUF 4, essai : Réponse au mauvais cas, retirée",
+    "akteur": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:steuerfaelle"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan",
+     "ort": "Wochenplan › Fälle (Planungs-Fälle) › Antworten"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "faelleRepository.antwortZuruecknehmen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:276",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "plan"
+    }
+   ],
+   "deckt": [
+    "kontrolle:faelleRepository.antwortZuruecknehmen|LIVE RIGHT REMOVED",
+    "tor:faelleRepository.antwortZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente faelleRepository.antwortZuruecknehmen : refus",
+   "rezept": {
+    "schirm": "plan",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche faelleRepository.antwortZuruecknehmen : ansicht « plan », chemin « Wochenplan › Fälle (Planungs-Fälle) › Antworten »"
+   },
+   "nach": [
+    "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "plan"
+    }
+   }
+  },
+  {
    "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.entfernenWo#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T20:07",
@@ -26653,9 +26736,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:220)",
+   "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:255)",
    "tor": "faelleRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:220",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:255",
    "eingabe": {
     "pruefer": "fonction : la clé du fil contient l'identifiant du semis (P-)",
     "akteur": "saat-panel",
@@ -26690,7 +26773,7 @@
      "porte": "faelleRepository.entfernenWo",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:241",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:276",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26726,7 +26809,7 @@
   {
    "id": "2026-11-28|master|rechte-rueckgabe|plan|einsatzleiter#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:07",
+   "uhr": "2026-11-28T20:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26786,6 +26869,7 @@
     "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzen#kontrolle",
     "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzenViele#kontrolle",
     "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antworten#kontrolle",
+    "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antwortZuruecknehmen#kontrolle",
     "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.entfernenWo#kontrolle"
    ]
   },
@@ -26842,7 +26926,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:08",
+   "uhr": "2026-11-28T20:09",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -27014,7 +27098,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:09",
+   "uhr": "2026-11-28T20:10",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -27201,7 +27285,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:10",
+   "uhr": "2026-11-28T20:11",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -27375,7 +27459,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:11",
+   "uhr": "2026-11-28T20:12",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -27566,7 +27650,7 @@
   {
    "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:12",
+   "uhr": "2026-11-28T20:13",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -27775,7 +27859,7 @@
   {
    "id": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:13",
+   "uhr": "2026-11-28T20:14",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27895,7 +27979,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zeileEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:14",
+   "uhr": "2026-11-28T20:15",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28053,7 +28137,7 @@
   {
    "id": "2026-11-28|gf|veraltet|bestaetigungRepository.zeileEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:15",
+   "uhr": "2026-11-28T20:16",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -28220,7 +28304,7 @@
   {
    "id": "2026-11-28|teamleiter|falscher-akteur|bestaetigungRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:16",
+   "uhr": "2026-11-28T20:17",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -28401,7 +28485,7 @@
   {
    "id": "2026-11-28|master|ohne-grund|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:17",
+   "uhr": "2026-11-28T20:18",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -28612,7 +28696,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:18",
+   "uhr": "2026-11-28T20:19",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -28763,7 +28847,7 @@
   {
    "id": "2026-11-28|master|ohne-i0|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:19",
+   "uhr": "2026-11-28T20:20",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -28898,7 +28982,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:20",
+   "uhr": "2026-11-28T20:21",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -29154,7 +29238,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:21",
+   "uhr": "2026-11-28T20:22",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -29322,7 +29406,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:22",
+   "uhr": "2026-11-28T20:23",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -29576,7 +29660,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:23",
+   "uhr": "2026-11-28T20:24",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -29746,7 +29830,7 @@
   {
    "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:24",
+   "uhr": "2026-11-28T20:25",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -29992,7 +30076,7 @@
   {
    "id": "2026-11-28|gf|veraltet|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:25",
+   "uhr": "2026-11-28T20:26",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -30165,7 +30249,7 @@
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:26",
+   "uhr": "2026-11-28T20:27",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -30350,7 +30434,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:27",
+   "uhr": "2026-11-28T20:28",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -30512,7 +30596,7 @@
   {
    "id": "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:28",
+   "uhr": "2026-11-28T20:29",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -30673,7 +30757,7 @@
   {
    "id": "2026-11-28|gf|passage|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:29",
+   "uhr": "2026-11-28T20:30",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -30922,7 +31006,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:30",
+   "uhr": "2026-11-28T20:31",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31081,7 +31165,7 @@
   {
    "id": "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:31",
+   "uhr": "2026-11-28T20:32",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31294,7 +31378,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:32",
+   "uhr": "2026-11-28T20:33",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31443,7 +31527,7 @@
   {
    "id": "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:33",
+   "uhr": "2026-11-28T20:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -31697,7 +31781,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:34",
+   "uhr": "2026-11-28T20:35",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -31860,7 +31944,7 @@
   {
    "id": "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:35",
+   "uhr": "2026-11-28T20:36",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -32120,7 +32204,7 @@
   {
    "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:36",
+   "uhr": "2026-11-28T20:37",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32291,7 +32375,7 @@
   {
    "id": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:37",
+   "uhr": "2026-11-28T20:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32478,7 +32562,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:38",
+   "uhr": "2026-11-28T20:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32723,7 +32807,7 @@
   {
    "id": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:39",
+   "uhr": "2026-11-28T20:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32911,7 +32995,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:40",
+   "uhr": "2026-11-28T20:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -33077,7 +33161,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:41",
+   "uhr": "2026-11-28T20:42",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33254,7 +33338,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:42",
+   "uhr": "2026-11-28T20:43",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -33507,7 +33591,7 @@
   {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:43",
+   "uhr": "2026-11-28T20:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33762,7 +33846,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-g0|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:44",
+   "uhr": "2026-11-28T20:45",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -33978,7 +34062,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:45",
+   "uhr": "2026-11-28T20:46",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -34159,7 +34243,7 @@
   {
    "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:46",
+   "uhr": "2026-11-28T20:47",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -34396,7 +34480,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:47",
+   "uhr": "2026-11-28T20:48",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -34661,7 +34745,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:48",
+   "uhr": "2026-11-28T20:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -34859,7 +34943,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:49",
+   "uhr": "2026-11-28T20:50",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -35135,7 +35219,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:50",
+   "uhr": "2026-11-28T20:51",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35327,7 +35411,7 @@
   {
    "id": "2026-11-28|lnb|passage|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:51",
+   "uhr": "2026-11-28T20:52",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -35593,7 +35677,7 @@
   {
    "id": "2026-11-28|gf|veraltet|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:52",
+   "uhr": "2026-11-28T20:53",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35840,7 +35924,7 @@
   {
    "id": "2026-11-28|lnb|ohne-grund|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:53",
+   "uhr": "2026-11-28T20:54",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -36078,7 +36162,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:54",
+   "uhr": "2026-11-28T20:55",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36261,7 +36345,7 @@
   {
    "id": "2026-11-28|lnb|ohne-grund|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:55",
+   "uhr": "2026-11-28T20:56",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -36545,7 +36629,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:56",
+   "uhr": "2026-11-28T20:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36734,7 +36818,7 @@
   {
    "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:57",
+   "uhr": "2026-11-28T20:58",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -37000,7 +37084,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:58",
+   "uhr": "2026-11-28T20:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -37179,7 +37263,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T20:59",
+   "uhr": "2026-11-28T21:00",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37421,7 +37505,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.bewertungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:00",
+   "uhr": "2026-11-28T21:01",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -37608,7 +37692,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:01",
+   "uhr": "2026-11-28T21:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37823,7 +37907,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:02",
+   "uhr": "2026-11-28T21:03",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -37988,7 +38072,7 @@
   {
    "id": "2026-11-28|gf|ohne-grund|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:03",
+   "uhr": "2026-11-28T21:04",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38218,7 +38302,7 @@
   {
    "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:04",
+   "uhr": "2026-11-28T21:05",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -38385,7 +38469,7 @@
   {
    "id": "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:05",
+   "uhr": "2026-11-28T21:06",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -38643,7 +38727,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:06",
+   "uhr": "2026-11-28T21:07",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38836,7 +38920,7 @@
   {
    "id": "2026-11-28|master|ohne-g0|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:07",
+   "uhr": "2026-11-28T21:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -38946,6 +39030,18 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "dossier_wieder_geoeffnet"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "entscheidung_geoeffnet (reprise d'une décision, par la Koordination)"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "entscheidung_aufschub_zurueckgenommen (reprise d'un report, par la Koordination)"
     }
    ],
    "kontrollen": [
@@ -38953,8 +39049,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "RÜCKWEG",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -38994,11 +39090,23 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:231",
+     "zeile": "src/modules/smart/dossierRepository.js:246",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dossier_wieder_geoeffnet",
-     "quelle": "src/modules/smart/dossierRepository.js:231"
+     "quelle": "src/modules/smart/dossierRepository.js:246"
+    },
+    {
+     "porte": "dossierRepository.wiederOeffnen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/smart/dossierRepository.js:238",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:kraftstoff",
+      "dispo:kraftstoff"
+     ]
     },
     {
      "porte": "dossierRepository.wiederOeffnen",
@@ -39008,15 +39116,6 @@
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait la fermeture posée par entscheiden (ou le report posé par aufschieben) ; l'écran du dossier relit « offen » et la chronique garde la décision d'avant"
-    },
-    {
-     "porte": "dossierRepository.wiederOeffnen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "rot",
-     "grund": "N1",
-     "bedeutung": "Das Tor entscheidet und benachrichtigt niemanden",
-     "ergebnis": "ok",
-     "erwartung": "rot N1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -39024,8 +39123,8 @@
     "kontrolle:dossierRepository.wiederOeffnen|DOUBLE CLICK",
     "kontrolle:dossierRepository.wiederOeffnen|IDEMPOTENCE",
     "kontrolle:dossierRepository.wiederOeffnen|AUDIT",
-    "kontrolle:dossierRepository.wiederOeffnen|RÜCKWEG",
     "kontrolle:dossierRepository.wiederOeffnen|NOTIFICATION",
+    "kontrolle:dossierRepository.wiederOeffnen|RÜCKWEG",
     "tor:dossierRepository.wiederOeffnen"
    ],
    "banc": {
@@ -39055,7 +39154,7 @@
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:08",
+   "uhr": "2026-11-28T21:09",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -39078,7 +39177,7 @@
      "filter": {
       "key": "eq.state:dossiers"
      },
-     "quelle": "src/modules/smart/dossierRepository.js:230"
+     "quelle": "src/modules/smart/dossierRepository.js:245"
     }
    },
    "erwartet": {
@@ -39173,7 +39272,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dossiers",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:230"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:245"
      },
      {
       "was": "état final",
@@ -39203,7 +39302,7 @@
      "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:230",
+     "zeile": "src/modules/smart/dossierRepository.js:245",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen.",
@@ -39212,7 +39311,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dossiers",
-      "clefQuelle": "src/modules/smart/dossierRepository.js:230"
+      "clefQuelle": "src/modules/smart/dossierRepository.js:245"
      },
      "endzustand": "le dossier est rouvert une seule fois, avec le motif du premier onglet (version 3) ; le second, rejoué sur l'état frais, est refusé avant toute reprise à la Koordination"
     }
@@ -39242,7 +39341,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:09",
+   "uhr": "2026-11-28T21:10",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -39478,7 +39577,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:10",
+   "uhr": "2026-11-28T21:11",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -39663,7 +39762,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:11",
+   "uhr": "2026-11-28T21:12",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -39897,7 +39996,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:12",
+   "uhr": "2026-11-28T21:13",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -40074,7 +40173,7 @@
   {
    "id": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:13",
+   "uhr": "2026-11-28T21:14",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -40395,7 +40494,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:14",
+   "uhr": "2026-11-28T21:15",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -40635,7 +40734,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:15",
+   "uhr": "2026-11-28T21:16",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -40818,7 +40917,7 @@
   {
    "id": "2026-11-28|gf|veraltet|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:16",
+   "uhr": "2026-11-28T21:17",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -40952,7 +41051,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-grund|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:17",
+   "uhr": "2026-11-28T21:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -41124,7 +41223,7 @@
   {
    "id": "2026-11-28|gf|veraltet|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:18",
+   "uhr": "2026-11-28T21:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41310,7 +41409,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:19",
+   "uhr": "2026-11-28T21:20",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -41454,7 +41553,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:20",
+   "uhr": "2026-11-28T21:21",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -41524,9 +41623,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:377)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:377",
    "eingabe": {
     "alt": "Hauptbahnhof Süd, 60329 Frankfurt",
     "neu": "Im Hauptbahnhof, 60329 Frankfurt",
@@ -41596,7 +41695,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:21",
+   "uhr": "2026-11-28T21:22",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -41751,7 +41850,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:22",
+   "uhr": "2026-11-28T21:23",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -41905,7 +42004,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:23",
+   "uhr": "2026-11-28T21:24",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -42064,7 +42163,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:24",
+   "uhr": "2026-11-28T21:25",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -42219,7 +42318,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:25",
+   "uhr": "2026-11-28T21:26",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -42376,7 +42475,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:26",
+   "uhr": "2026-11-28T21:27",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -42541,7 +42640,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r2|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:27",
+   "uhr": "2026-11-28T21:28",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -42719,7 +42818,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:28",
+   "uhr": "2026-11-28T21:29",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -42869,7 +42968,7 @@
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:29",
+   "uhr": "2026-11-28T21:30",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43016,7 +43115,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r2|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:30",
+   "uhr": "2026-11-28T21:31",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -43180,7 +43279,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:31",
+   "uhr": "2026-11-28T21:32",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -43355,7 +43454,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:32",
+   "uhr": "2026-11-28T21:33",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -43517,15 +43616,15 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:33",
+   "uhr": "2026-11-28T21:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:258)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:273)",
    "tor": "dossierRepository.ketteVermerken",
-   "torOrt": "src/modules/smart/dossierRepository.js:258",
+   "torOrt": "src/modules/smart/dossierRepository.js:273",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -43676,15 +43775,15 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:34",
+   "uhr": "2026-11-28T21:35",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:252)",
    "tor": "dossierRepository.weitergeben",
-   "torOrt": "src/modules/smart/dossierRepository.js:237",
+   "torOrt": "src/modules/smart/dossierRepository.js:252",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -43835,7 +43934,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:35",
+   "uhr": "2026-11-28T21:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44002,7 +44101,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:36",
+   "uhr": "2026-11-28T21:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44165,7 +44264,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:37",
+   "uhr": "2026-11-28T21:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44322,7 +44421,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:38",
+   "uhr": "2026-11-28T21:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -44462,7 +44561,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:39",
+   "uhr": "2026-11-28T21:40",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -44623,7 +44722,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:40",
+   "uhr": "2026-11-28T21:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -44778,7 +44877,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:41",
+   "uhr": "2026-11-28T21:42",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -44965,7 +45064,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:42",
+   "uhr": "2026-11-28T21:43",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -45140,7 +45239,7 @@
   {
    "id": "2026-11-28|master|rueckweg|dokumentregisterRepository.ablegenViele#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:43",
+   "uhr": "2026-11-28T21:44",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -45259,7 +45358,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|dokumentAblage.papierLnAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:44",
+   "uhr": "2026-11-28T21:45",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -45402,7 +45501,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:45",
+   "uhr": "2026-11-28T21:46",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -45481,9 +45580,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2743)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2732",
+   "torOrt": "src/modules/material/repository.js:2743",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung}",
     "status": "abgelehnt",
@@ -45545,15 +45644,15 @@
   {
    "id": "2026-11-28|mitarbeiter|rueckweg|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:46",
+   "uhr": "2026-11-28T21:47",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2716",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "bewegungId": "{id de l'Ausgabe a19}",
     "annahme": "abgelehnt",
@@ -45679,7 +45778,7 @@
   {
    "id": "2026-11-28|einsatzleiter|rueckweg|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:47",
+   "uhr": "2026-11-28T21:48",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45809,7 +45908,7 @@
   {
    "id": "2026-11-28|gf|rueckweg|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:48",
+   "uhr": "2026-11-28T21:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"

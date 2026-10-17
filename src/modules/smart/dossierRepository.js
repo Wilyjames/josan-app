@@ -227,6 +227,21 @@ const roh = {
           lfd: `${d.faktId}|vertagt|${d.aufschub.bis}`, grund: clean(grund), wer });
       }
     } catch (e) { if (!nichtGefunden(e)) return tuerRefus(e); }
+    // 17.10.2026 (BUGS-947 · train 4, N1) — ROUVRIR PREVIENT CELUI QUI AVAIT
+    // CLOS : sa decision ne tient plus, et il ne doit pas l'apprendre par
+    // hasard. Meme regle que `weitergeben` juste dessous : la cloche part
+    // d'abord, id deterministe (un rejeu remplace l'avis) ; on ne se sonne
+    // pas soi-meme (precedent qmFreigabe).
+    const klosRolle = clean(d.abschluss && d.abschluss.rolle) || "master";
+    if (klosRolle !== clean(rolle)) {
+      try {
+        await notificationsRepository.sende({ id: `dossier-wieder:${id}:v${probe.dossier.version}`,
+          an: `dispo:${klosRolle}`, typ: DOSSIER_MELDUNG_TYP, prioritaet: "wichtig",
+          titel: "Dossier wieder geöffnet",
+          text: [clean(d.fakt && d.fakt.text), clean(grund)].filter(Boolean).join(": "),
+          von: rolle || null, ziel: { view: "lage", dossierId: id } });
+      } catch (e) { return tuerRefus(e); }
+    }
     await sSet(DOSSIER_KEY, probe.liste);
     await spure({ aktion: "dossier_wieder_geoeffnet", akteur: wer, rolle, ref: id, grund: clean(grund),
       vorher: d.stand, nachher: DOSSIER_STAND.OFFEN, details: { faktId: d.faktId } });

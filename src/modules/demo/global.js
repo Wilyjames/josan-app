@@ -64,7 +64,13 @@ export async function globalDemoStatus() {
 }
 
 /** BRANCHER la démo globale : photographie du réel → espace demo:, drapeau
- *  levé. Tout le monde bascule (boot + temps réel). Master seul. */
+ *  levé. Tout le monde bascule (boot + temps réel). Master seul.
+ *  17.10.2026 (train 4, R1) — le chemin de retour EXISTE depuis toujours :
+ *  `globalDemoDeaktivieren`, trois portes plus bas, qui baisse le drapeau et
+ *  rend le monde reel. Les deux noms ne partagent pas leur racine (la regle
+ *  des six lettres apparie « aktivi » a « deakti » et les manque) : la paire
+ *  se declare, et l'instrument la VERIFIE contre le code.
+ *  @rueckweg globalDemoDeaktivieren */
 export async function globalDemoAktivieren(akteur, rolle) {
   nurMaster(rolle);
   // ============================================================

@@ -482,17 +482,23 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // ============================================================
   const nimmZurueck = async (r) => {
     if (busy) return;
-    if (!await frage({
+    // 17.10.2026 (BUGS-947 · train 4, G2) — LE RETOUR PORTE SON MOTIF : des
+    // Schichten retrouvent leur etat d'avant, et le Verlauf doit dire
+    // pourquoi. La porte l'exige (« Grund ist Pflicht ») ; l'ecran pose la
+    // meme question, champ obligatoire.
+    const a = await frage({
       titel: tt("Rückgängig") + "?", gefahr: false,
       text: `${r.name} · ${r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} · `
         + (r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")),
       details: tt("Eine festgehaltene Entscheidung lässt sich zurücknehmen; sie verschwindet nicht einfach."),
+      eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Ja, rückgängig machen"),
-    })) return;
+    });
+    if (!a.ok) return;
     setBusy(true);
     try {
       const { ergebnis: res, auswirkungen } = await rueckmeldungZuruecknehmen({
-        week, drole, schreibRechte, id: r.id, entschiedenVon: wer });
+        week, drole, schreibRechte, id: r.id, entschiedenVon: wer, grund: a.text });
       if (res) {
         await projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;

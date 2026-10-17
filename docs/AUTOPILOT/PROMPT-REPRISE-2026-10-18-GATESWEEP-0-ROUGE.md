@@ -21,7 +21,11 @@ Parcours du jour : **44 → 6 rouges**, en quatre vagues poussées + une vague s
 
 **Au moment de la coupure, la suite `src/__tests__/lauf4` tournait en série** (`--no-file-parallelism`) pour valider la vague 5. Si elle n'a pas rendu son verdict : la rejouer, corriger ce qui rougit (probablement des refs de lignes ou des compteurs épinglés à retourner par la mesure), puis **commit + push vague 5**.
 
-## LES 6 DERNIERS ROUGES, DÉJÀ ANALYSÉS
+## ✅ 18.10, ~01h30 : **ROT 0 ATTEINT** (vague 6, commitée avec ce fichier)
+
+Le registre dit : **673 portes · 4114 gruen · 0 rot · pertes []**. Les six dernières sont tombées comme prévu ci-dessous (la sœur `antwortZuruecknehmen` est NÉE : porte + fiche de faits dans kontrollen.mjs + bloc `rueckweg` sur les fiches d'antworten et de globalDemoAktivieren — règle apprise : TOUTE porte nouvelle du registre exige sa fiche, sinon le générateur rend « 0 gestes sur 0 jours »). Suite lauf4 133/133. RESTE pour clore la campagne : le sceau complet (en cours ou à relancer), les fixtures BLOCKED du banc (familles A/B/C/G de la coordinatrice), la Seitenabdeckung (course de nuit), le rapport de clôture, et le déploiement SEULEMENT quand Wilfrid lève le gel.
+
+## LES 6 DERNIERS ROUGES, DÉJÀ ANALYSÉS (fermés le 18.10 — gardé pour mémoire)
 
 1. **global.globalDemoAktivieren · RÜCKWEG R1** — la sœur EXISTE (`globalDemoDeaktivieren`, même fichier). Poser `// @rueckweg globalDemoDeaktivieren` dans les lignes au-dessus de la porte (`src/modules/demo/global.js:~68`) ; la marque est VÉRIFIÉE par l'instrument (sœur existante).
 2. **baustelleCascade.verwaisteBaustellendatenBereinigen · RÜCKWEG R1** — une Bereinigung SUIT un événement (R3, nachlaufend). Étendre l'idiome `nachlaufend` de gate-sweep.mjs (`scripts/v10/gardes/gate-sweep.mjs:286`) avec `bereinig` — UNE seule porte du registre matche /bereinig/, vérifié. Témoin + piège au banc épinglé + mot dans REGEL_GEAENDERT (le banc exige un mot déclaré par règle changée).

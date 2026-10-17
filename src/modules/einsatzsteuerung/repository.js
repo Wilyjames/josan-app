@@ -210,6 +210,41 @@ const _faelle = {
     return { ...r, fall: { ...r.fall, antwort: zusammen } };
   },
 
+  /** 17.10.2026 (BUGS-947 · train 4, R1) — LE CHEMIN DE RETOUR D'UNE REPONSE.
+   *  Une reponse posee au mauvais cas, ou par erreur, se RETIRE avec son
+   *  motif ; elle ne s'efface pas (« une reponse est un fait humain ») : la
+   *  ligne reste au fil, marquee `zurueckgezogen`, et les lecteurs cessent de
+   *  la compter comme parole vivante. L'identite d'une reponse est celle du
+   *  garde du doublon d'`antworten` : la main, le texte, le jour, le domaine.
+   *  @rueckweg antworten — ce qu'une reponse retirait de silence, une
+   *  nouvelle reponse le redit. */
+  async antwortZuruecknehmen({ schluessel, wer, text, am, bereich = "", grund }, akteur) {
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
+    const alle = await _faelle.lesen();
+    const faden = alle[schluessel] && Array.isArray(alle[schluessel].antwort)
+      ? alle[schluessel].antwort : [];
+    const i = faden.findIndex((x) => x && x.wer === wer && x.text === text
+      && x.am === am && (x.bereich || "") === (bereich || "") && !x.zurueckgezogen);
+    // Le second clic se dit par l'ETAT que le premier a pose : la reponse
+    // porte deja sa marque de retrait — le fil se rend tel quel, sans rien
+    // ecrire ni retracer. Une reponse jamais posee rend le meme silence.
+    const schonZurueck = faden.find((x) => x && x.wer === wer && x.text === text
+      && x.am === am && (x.bereich || "") === (bereich || "") && x.zurueckgezogen);
+    if (i < 0 && schonZurueck) return { schon: true, fall: { schluessel, antwort: faden } };
+    if (i < 0) return { schon: true, fall: { schluessel, antwort: faden } };
+    const ts = new Date().toISOString();
+    const antwort = faden.map((x, j) => (j === i
+      ? { ...x, zurueckgezogen: { von: String(akteur || "").trim() || null, am: ts, grund: String(grund).trim() } }
+      : x));
+    await sSet(FAELLE_KEY, { faeden: { ...alle, [schluessel]: { antwort } } });
+    await logEreignis({ domaene: "einsatzsteuerung", aktion: "fall_antwort_zurueckgenommen",
+      akteur, ref: schluessel, grund: String(grund).trim(),
+      vorher: `${wer}: ${text}`, nachher: "zurückgezogen",
+      details: { wer, am, bereich: bereich || null, text } });
+    invalidiere();
+    return { fall: { schluessel, antwort } };
+  },
+
   /** Retire les fils dont la clé satisfait le prédicat — pour la purge. */
   // 23.09.2026 (Gate Sweep ⑤) — CE QUI PART DIT POURQUOI. Un fil de réponse
   // est ce que des humains ont dit (« une réponse est un fait humain ») ; le

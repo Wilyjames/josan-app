@@ -1,0 +1,2 @@
+ FAIL  src/__tests__/lauf4/leser-anker-poser.test.js > LAUF 4 · l'extraction par fichier, les trois lots > ⑬ l'artefact sur disque est au niveau de son générateur
+ Test Files  1 failed | 2723 passed | 1 skipped (2725)

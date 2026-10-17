@@ -701,7 +701,12 @@ const _rueckRepositoryRoh = {
    *  répondu depuis (`nimmRueckZurueck`). Le retour reste au registre, marqué
    *  « zurueckgenommen », et le Verlauf le dit.
    *  @rueckweg validieren — une décision reprise se redécide par le même geste. */
-  async zuruecknehmen({ id, week, entschiedenVon }) {
+  async zuruecknehmen({ id, week, entschiedenVon, grund }) {
+    // 17.10.2026 (BUGS-947 · train 4, G2) — REPRENDRE UNE DECISION VALIDEE
+    // EXIGE SON MOTIF (n°228 : tout chemin de retour porte le sien) : des
+    // Schichten retrouvent leur etat d'avant, et le Verlauf doit pouvoir
+    // dire POURQUOI. Le refus precede toute lecture.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const all = await sGet(RUECK_KEY, []);
     const rueck = (all || []).find((r) => r.id === id && r.st === "validiert");
     if (!rueck || !week || !rueck.vorher) return null;
@@ -714,10 +719,11 @@ const _rueckRepositoryRoh = {
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
       ? { ...r, st: "zurueckgenommen", zurueckgenommen_von: entschiedenVon || "",
-          zurueckgenommen_am: ts, wiederhergestellt, nicht_zurueck: uebersprungen }
+          zurueckgenommen_am: ts, zurueckgenommen_grund: clean(grund),
+          wiederhergestellt, nicht_zurueck: uebersprungen }
       : r));
     await spure({ aktion: "whatsapp_rueckmeldung_zurueckgenommen", akteur: entschiedenVon || null,
-      vorher: "validiert", nachher: "zurueckgenommen",
+      vorher: "validiert", nachher: "zurueckgenommen", grund: clean(grund),
       ref: { tag: rueck.tag, name: rueck.name, rueckId: id },
       details: { antwort: rueck.antwort, wiederhergestellt: wiederhergestellt.length,
         uebersprungen: uebersprungen.length } });

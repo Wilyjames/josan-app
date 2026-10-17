@@ -326,8 +326,8 @@ export const rueckmeldungZuruecknehmen = befehlDefinieren("rueckmeldungZurueckne
   rechte: ({ drole, schreibRechte = null }, rechte) => rechte.fehler("bestaetigung", drole, schreibRechte),
   pruefen: ({ week, id }) => (!week || !id ? tt("Woche oder Rückmeldung fehlt") : null),
 
-  schreiben: ({ week, id, entschiedenVon }) =>
-    rueckRepository.zuruecknehmen({ id, week, entschiedenVon }),
+  schreiben: ({ week, id, entschiedenVon, grund }) =>
+    rueckRepository.zuruecknehmen({ id, week, entschiedenVon, grund }),
 
   // ④ ce que le retour a VRAIMENT remis, ce qu'il a laissé (une réponse plus
   // récente existe), et la semaine après coup — le vert se recalcule ici.

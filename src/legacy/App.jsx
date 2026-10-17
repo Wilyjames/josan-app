@@ -11708,7 +11708,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return(<span key={v.vorschlagKey}
             className={"wchip"+(beantwortetAberOffen(f)?" amber":(v.ueberfaellig?" red":""))}
             title={[`${(v.betroffene||[]).map(nom).join(", ")} — ${tt("Frist")}: ${v.frist}`,
-              ...((f.antwort||[]).map(a=>`${a.am} ${a.wer}${a.bereich?` (${a.bereich})`:""}: ${a.text}`))]
+              ...((f.antwort||[]).map(a=>`${a.am} ${a.wer}${a.bereich?` (${a.bereich})`:""}: ${a.text}${a.zurueckgezogen?` — ${tt("zurückgezogen")}: ${a.zurueckgezogen.grund||""}`:""}`))]
               .join(String.fromCharCode(10))}>
             {`${f.baustelle||""} · ${f.datum||""} (${(v.betroffene||[]).length})`}
             {/* U3.4 · REPONDRE N EST PAS FERMER. `fallBeantworten` laisse le
@@ -11716,7 +11716,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 couleur ambre quand quelqu'un a repondu ET que le probleme est
                 toujours la — le cas qui, sans ca, aurait l'air traite. */}
             {la?<em style={{fontStyle:"normal",marginLeft:4}}
-              title={`${la.am} ${la.wer}: ${la.text}`}>💬{(f.antwort||[]).length}</em>:null}
+              title={`${la.am} ${la.wer}: ${la.text}`}>💬{(f.antwort||[]).filter(x=>x&&!x.zurueckgezogen).length}</em>:null}
             {!nurLesen&&<button className="linkbtn" style={{marginLeft:4}}
               onClick={async()=>{
                 const a=await frage({titel:tt("Antwort zum Fall"),gefahr:false,

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-17T22:07:33.514Z",
+ "erzeugtAm": "2026-10-17T22:38:31.880Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7291
+   "gestes": 7299
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 1677,
+  "liens": 1681,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7291,
-  "gestesPorteurs": 5390,
-  "liensOuverts": 1677,
+  "gestes": 7299,
+  "gestesPorteurs": 5398,
+  "liensOuverts": 1681,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 514,
+  "portesEcriture": 515,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13329,
+  "lectures": 13343,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -305,6 +305,15 @@
      ]
     },
     {
+     "id": "2026-11-26|einsatzleiter|ohne-grund|faelleRepository.antwortZuruecknehmen#kontrolle",
+     "tor": "faelleRepository.antwortZuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle"
+     ]
+    },
+    {
      "id": "2026-11-26|einsatzleiter|ohne-grund|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
      "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "akteur": "einsatzleiter",
@@ -532,6 +541,15 @@
      "deckt": [
       "lien:bestaetigungRepository.zuruecknehmen>kv:state:conf2",
       "lien:bestaetigungRepository.zuruecknehmen>kv:state:eventlog"
+     ]
+    },
+    {
+     "id": "2026-11-26|einsatzleiter|passage|faelleRepository.antwortZuruecknehmen#kontrolle",
+     "tor": "faelleRepository.antwortZuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle"
      ]
     },
     {
@@ -1404,6 +1422,15 @@
       "lien:entscheidungRepository.vorschlagen>kv:state:notifv2",
       "lien:entscheidungRepository.vorschlagen>kv:state:statistik_entscheidungen",
       "lien:entscheidungRepository.vorschlagen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|faelleRepository.antwortZuruecknehmen#kontrolle",
+     "tor": "faelleRepository.antwortZuruecknehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle"
      ]
     },
     {
@@ -3304,6 +3331,14 @@
      ]
     },
     {
+     "id": "2026-11-26|master|rueckweg|global.globalDemoAktivieren#kontrolle",
+     "tor": "global.globalDemoDeaktivieren",
+     "akteur": "master",
+     "deckt": [
+      "lien:global.globalDemoDeaktivieren>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-11-26|master|veraltet|bilanzRepository.wochenbildVormerken#kontrolle",
      "tor": "bilanzRepository.wochenbildVormerken",
      "akteur": "master",
@@ -3426,7 +3461,9 @@
      "akteur": "material",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -5000,6 +5037,15 @@
       "lien:bestaetigungRepository.wocheBestaetigen>kv:state:notifv2",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:notifications",
       "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+     ]
+    },
+    {
+     "id": "2026-11-26|statistiker|falscher-akteur|faelleRepository.antwortZuruecknehmen#kontrolle",
+     "tor": "faelleRepository.antwortZuruecknehmen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle"
      ]
     },
     {
@@ -8801,6 +8847,8 @@
     "entscheidungRepository.vorschlagen>kv:state:notifv2",
     "entscheidungRepository.vorschlagen>kv:state:statistik_entscheidungen",
     "entscheidungRepository.vorschlagen>tabelle:notifications",
+    "faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+    "faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle",
     "faelleRepository.antworten>kv:state:eventlog",
     "faelleRepository.antworten>kv:state:steuerfaelle",
     "faelleRepository.entfernenWo>kv:state:eventlog",
@@ -9007,6 +9055,8 @@
     "lohnRepository.freigeben>tabelle:notifications",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>kv:state:eventlog",
     "materialRepository.bewegungBuchen>kv:state:material",
     "materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -15094,6 +15144,15 @@
      ]
     },
     {
+     "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antwortZuruecknehmen#kontrolle",
+     "tor": "faelleRepository.antwortZuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle"
+     ]
+    },
+    {
      "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antworten#kontrolle",
      "tor": "faelleRepository.antworten",
      "akteur": "einsatzleiter",
@@ -20272,7 +20331,9 @@
      "akteur": "gf",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -21617,6 +21678,8 @@
     "entscheidungRepository.korrigieren>tabelle:notifications",
     "entscheidungRepository.statusSetzen>kv:state:eventlog",
     "entscheidungRepository.statusSetzen>kv:state:statistik_entscheidungen",
+    "faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+    "faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle",
     "faelleRepository.antworten>kv:state:eventlog",
     "faelleRepository.antworten>kv:state:steuerfaelle",
     "faelleRepository.entfernenWo>kv:state:eventlog",
@@ -21858,6 +21921,8 @@
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>kv:state:eventlog",
     "materialRepository.bewegungBuchen>kv:state:material",
     "materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -22250,7 +22315,9 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -22373,6 +22440,16 @@
      "deckt": [
       "lien:dateienRepository.fotoLoeschen>kv:state:baustellenfotos",
       "lien:dateienRepository.fotoLoeschen>kv:state:eventlog"
+     ]
+    },
+    {
+     "id": "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
+     "tor": "rueckRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
+      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:rueckRepository.zuruecknehmen>kv:state:warueck"
      ]
     },
     {
@@ -28565,6 +28642,8 @@
     "lohnKlaerungRepository.verwerfenZuruecknehmen>kv:state:lohnklaerung",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>kv:state:eventlog",
     "materialRepository.bewegungBuchen>kv:state:material",
     "materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -30149,7 +30228,9 @@
      "akteur": "gf",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -30992,7 +31073,9 @@
      "akteur": "material",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -31118,7 +31201,9 @@
      "akteur": "material",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -31898,7 +31983,9 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -34001,7 +34088,9 @@
      "akteur": "material",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -35104,6 +35193,8 @@
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>kv:state:eventlog",
     "materialRepository.bewegungBuchen>kv:state:material",
     "materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -35508,7 +35599,9 @@
      "akteur": "qm",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -37026,6 +37119,8 @@
     "lohnRepository.konditionenSetzen>tabelle:notifications",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>kv:state:eventlog",
     "materialRepository.bewegungBuchen>kv:state:material",
     "materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -38283,7 +38378,9 @@
      "glied": 6,
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -38862,6 +38959,8 @@
     "lohnKlaerungRepository.anlegen>kv:state:lohnklaerung",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.inventarFeld>kv:state:eventlog",
     "materialRepository.inventarFeld>kv:state:material",
     "materialRepository.inventarFeld>kv:state:notifv2",
@@ -39096,7 +39195,9 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -40931,7 +41032,9 @@
      "akteur": "material",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -43714,6 +43817,8 @@
     "lohnRepository.vmaRegelSetzen>tabelle:notifications",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>kv:state:eventlog",
     "materialRepository.bewegungBuchen>kv:state:material",
     "materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -44412,6 +44517,15 @@
      "deckt": [
       "lien:dokumentAblage.zustand>kv:state:dokumente",
       "lien:dokumentAblage.zustand>kv:state:eventlog"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|faelleRepository.antwortZuruecknehmen#kontrolle",
+     "tor": "faelleRepository.antwortZuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+      "lien:faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle"
      ]
     },
     {
@@ -49394,6 +49508,8 @@
     "entscheidungRepository.vorschlagen>tabelle:notifications",
     "entscheidungRepository.wirkungErfassen>kv:state:eventlog",
     "entscheidungRepository.wirkungErfassen>kv:state:statistik_entscheidungen",
+    "faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
+    "faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle",
     "faelleRepository.antworten>kv:state:eventlog",
     "faelleRepository.antworten>kv:state:steuerfaelle",
     "faelleRepository.entfernenWo>kv:state:eventlog",
@@ -54422,7 +54538,9 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -56538,6 +56656,8 @@
     "lohnRepository.freigeben>tabelle:notifications",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "materialRepository.mitarbeiterEntfernt>kv:state:material",
     "materialRepository.mitarbeiterEntfernt>kv:state:notifv2",
@@ -58840,7 +58960,9 @@
      "akteur": "projektmanager",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -60341,6 +60463,8 @@
     "lnManagementRepository.neuZuordnen>kv:state:ln",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.rueckgabeEinreichen>kv:state:eventlog",
     "materialRepository.rueckgabeEinreichen>kv:state:material",
     "materialRepository.rueckgabeEinreichen>kv:state:notifv2",
@@ -62743,7 +62867,9 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -63007,6 +63133,8 @@
     "lohnKlaerungRepository.anlegen>kv:state:lohnklaerung",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "nichtkonformitaetenRepository.erfassen>kv:state:eventlog",
     "nichtkonformitaetenRepository.erfassen>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.erfassen>kv:state:notifv2",
@@ -63088,7 +63216,9 @@
      "akteur": "lnb",
      "deckt": [
       "lien:materialRepository.ausgabeStornieren>kv:state:eventlog",
-      "lien:materialRepository.ausgabeStornieren>kv:state:material"
+      "lien:materialRepository.ausgabeStornieren>kv:state:material",
+      "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
+      "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
      ]
     },
     {
@@ -63519,6 +63649,8 @@
     "lohnRepository.freigeben>tabelle:notifications",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.nichtErhaltenMelden>kv:state:eventlog",
     "materialRepository.nichtErhaltenMelden>kv:state:material",
     "materialRepository.nichtErhaltenMelden>kv:state:notifv2",
@@ -65837,6 +65969,8 @@
    "liens": [
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:notifv2",
+    "materialRepository.ausgabeStornieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>kv:state:eventlog",
     "materialRepository.bewegungBuchen>kv:state:material",
     "materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -69069,9 +69203,9 @@
   ],
   "master-demo-globale-on": [
    "2026-11-26|gf|falscher-akteur|global.globalDemoAktivieren#kontrolle",
-   "2026-11-26|master|funktion|master-demo-globale-off#v3",
    "2026-11-26|master|passage|global.globalDemoAktivieren#kontrolle",
    "2026-11-26|master|recht-entzogen|global.globalDemoAktivieren#kontrolle",
+   "2026-11-26|master|rueckweg|global.globalDemoAktivieren#kontrolle",
    "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle",
    "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle"
   ],
@@ -70124,11 +70258,11 @@
   ],
   "unbest": [
    "2026-11-27|k10-lohn-unbest#deckung",
+   "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
    "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
    "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
    "2026-11-29|k10-einsatzleiter-unbest#deckung",
-   "2026-11-29|k10-gf-unbest#deckung",
-   "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle"
+   "2026-11-29|k10-gf-unbest#deckung"
   ],
   "unterkunft-aendern": [
    "2026-11-28|gf|veraltet|unterkunftRepository.aendern#kontrolle",

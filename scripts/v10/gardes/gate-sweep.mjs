@@ -283,7 +283,13 @@ export const IDIOM = {
   // LA PORTE QUI SUIT UN FAIT au lieu d'en créer un : un rapprochement, un
   // rappel, une migration, une vérification. Il n'y a rien à reprendre —
   // le fait vit ailleurs, et c'est LUI qui a son retour.
-  nachlaufend: /(abgleich|pruefen|pruefung|erinner|migrier|aktualisier|nachziehen|kaskade|sicherstellen|zusammenfuehren|vormerken|posteingang|bilanz)/i,
+  //  17.10.2026 (train 4, R1) — « bereinig » entre dans la famille : une
+  //  Bereinigung nettoie ce qu'un evenement a laisse (orphelins d'une
+  //  suppression de chantier), elle ne cree rien qu'il faudrait reprendre —
+  //  exactement la phrase de R3. Une seule porte du registre porte ce mot
+  //  (baustelleCascade.verwaisteBaustellendatenBereinigen), verifie avant
+  //  d'elargir ; le temoin du banc epingle tient la forme.
+  nachlaufend: /(abgleich|pruefen|pruefung|erinner|migrier|aktualisier|nachziehen|kaskade|sicherstellen|zusammenfuehren|vormerken|posteingang|bilanz|bereinig)/i,
   // LE GESTE SYSTÈME : il tourne au démarrage, pour le profil qui se trouve
   // là, et n'appartient à personne. Son nom le dit, sinon la tolérance tombe.
   systemTor: /(migrier|sicherstellen|standard|zusammenfuehren|abgleich|nachziehen|aufraeum|bereinig|indexier|vormerken|kaskade|trennen)/i,

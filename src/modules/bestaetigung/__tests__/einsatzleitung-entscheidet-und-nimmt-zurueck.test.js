@@ -85,7 +85,7 @@ describe("le chemin retour d'une décision", () => {
     const rueck = (await sGet(RUECK_KEY, [])).find((r) => r.id === id);
     expect(zuruecknehmbar(rueck)).toBe(true);
 
-    const res = await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth" });
+    const res = await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth", grund: "TRAIN 4, essai : Entscheidung zu frueh festgehalten" });
     expect(res.wiederhergestellt).toEqual([sKey(e)]);
     const st = (await karte(w)).get(e.id);
     expect(st).toMatchObject({ st: "abgelehnt", grund: "krank" });
@@ -99,7 +99,7 @@ describe("le chemin retour d'une décision", () => {
   it("reprendre une décision sans réponse d'avant remet la Schicht à « offen »", async () => {
     const w = woche();
     const id = await entscheide(w, "Timon Neuber", "abgelehnt");
-    await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth" });
+    await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth", grund: "TRAIN 4, essai : Entscheidung zu frueh festgehalten" });
     expect((await karte(w)).get(einsatzVon(w, "Timon Neuber").id).st).toBe("offen");
     expect(await namen(w)).toContain("Timon Neuber");
   });
@@ -123,14 +123,14 @@ describe("le chemin retour d'une décision", () => {
     // ce que l'écran fait après une validation (`projiziere`, écrivain v1)
     MEM[CONF_KEY] = { [wKey(w.tag, "Milan Alder")]: new Date(Date.now() + 1000).toISOString() + "|whatsapp" };
     const { auswirkungen } = await rueckmeldungZuruecknehmen({ week: w, drole: "einsatzleiter",
-      id, entschiedenVon: "Nadine Roth" });
+      id, entschiedenVon: "Nadine Roth", grund: "TRAIN 4, essai : Marke v1 muss fallen" });
     expect(projektionAus(auswirkungen), "l'écran doit retirer la marque v1").toBe(false);
   });
 
   it("le retour laisse sa ligne au Verlauf", async () => {
     const w = woche();
     const id = await entscheide(w, "Timon Neuber", "bestaetigt");
-    await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth" });
+    await rueckRepository.zuruecknehmen({ id, week: w, entschiedenVon: "Nadine Roth", grund: "TRAIN 4, essai : Entscheidung zu frueh festgehalten" });
     const spur = JSON.stringify(MEM);
     expect(spur).toContain("whatsapp_rueckmeldung_zurueckgenommen");
   });
