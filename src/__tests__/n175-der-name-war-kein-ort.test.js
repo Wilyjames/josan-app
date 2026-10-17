@@ -39,6 +39,7 @@
 //  filtre pays) et rejoue la vraie chaîne de l'écran.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { bedarfJeBaustelle, maBedarfStufe } from "../modules/unterkunft/logic.js";
@@ -103,7 +104,7 @@ describe("n°175 · UNIT — le repli ne revient nulle part", () => {
       import.meta.url), "utf8");
     const i = src.indexOf("const kmBerechnen");
     expect(i, "la fonction mesurée doit exister").toBeGreaterThan(0);
-    const corps = src.slice(i, i + 900);
+    const corps = koerperAb(src, i);
     const refus = corps.indexOf("keine Adresse hinterlegt");
     const appel = corps.indexOf("await distanceKm(");
     expect(refus, "le refus motivé doit exister").toBeGreaterThan(0);

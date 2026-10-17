@@ -12,6 +12,7 @@
 //  tenus par v10.be-semoirs-onglets-310.test.js (agent BE-SEMOIRS).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -78,7 +79,7 @@ describe("point 3 · master-2 : rueckwegFrisch ne se fie plus a une minute affic
       const schreiben = c.indexOf(`standSchreiben({ letzte_wiederherstellung: { anker: "${a}", phase: "vor_klick"`);
       expect(lesen, a).toBeGreaterThan(0);
       expect(schreiben, a).toBeGreaterThan(lesen);
-      expect(c.slice(schreiben, schreiben + 500), a).toContain("lauf: LAUF");
+      expect(bisMarke(c, schreiben, "})"), a).toContain("lauf: LAUF");
       expect(c, a).toMatch(/rueckwegFrisch\([^;]*\{ vorige \}\)/);
       expect(c, a).toMatch(/if \(!frisch\.frisch\) return \{ statut: rueckwegStatut\(frisch\)/);
       expect(c, a).not.toMatch(/if \(!frisch\.frisch\) return \{ statut: "FAIL"/);

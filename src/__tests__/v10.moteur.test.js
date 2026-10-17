@@ -835,7 +835,7 @@ describe("v10 · l'ecluse ne dort jamais tenue (28.08)", () => {
     // voie du changement en DORMANT, et un constat de la ronde restait
     // dans sa boite — la garde des migrations l'a paye ce matin.
     const idx = s.indexOf("TICK fini: classe");
-    const bloc = s.slice(idx, idx + 900);
+    const bloc = s.slice(idx, s.indexOf("switch ($nom)", idx) + 13);
     expect(bloc, "le gib suit immediatement le classement").toContain('MoteurCli "schleuse-gib" @("D", "serie")');
     expect(bloc.indexOf("schleuse-gib"), "avant le switch des attentes").toBeLessThan(bloc.indexOf("switch ($nom)"));
   });

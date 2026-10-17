@@ -346,7 +346,7 @@ describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte"
     //  d'une fonction (`e=>`) en porte un. On lit donc une tranche depuis le
     //  début de la balise, et on vérifie qu'aucun AUTRE menu n'y entre.
     const debut = APP.lastIndexOf("<select", iSel);
-    const balise = APP.slice(debut, debut + 700);
+    const balise = APP.slice(debut, APP.indexOf("</select>", debut) + 9);
     expect(balise.indexOf("<select", 1), "la tranche lue couvre un second menu").toBe(-1);
     expect(balise).toContain("value={funktionAnzeige(pd.funktion,pd.zweitfunktion)}");
     expect(balise).toContain('onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}');

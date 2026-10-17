@@ -33,6 +33,7 @@
 //  est en cause est la FORME du code, pas une valeur calculée.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke, bisNaechsteMethode } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -62,7 +63,7 @@ describe("n°466 · la reprise d'année a une poignée, et sa panne se dit", () 
     expect(SCHIRM).toContain("Jahreswechsel nicht übernommen");
     // La phrase dit l'année du compte, pas seulement « une erreur ».
     const i = SCHIRM.indexOf("Jahreswechsel nicht übernommen");
-    expect(SCHIRM.slice(i, i + 220)).toContain("{k.jahr}");
+    expect(bisMarke(SCHIRM, i, "\n")).toContain("{k.jahr}");
     expect(SCHIRM).toContain("uebernehmen(m.id, { nochmal: true })");
   });
 
@@ -74,7 +75,7 @@ describe("n°466 · la reprise d'année a une poignée, et sa panne se dit", () 
   it("⑤ la porte, elle, n'a pas changé : elle reste idempotente et elle trace", () => {
     const i = PORTE.indexOf("async urlaubJahrUebernehmen(maId, jahr, akteur)");
     expect(i, "la porte existe toujours").toBeGreaterThan(0);
-    const corps = PORTE.slice(i, i + 900);
+    const corps = bisNaechsteMethode(PORTE, i);
     expect(corps).toContain("urlaub_jahreswechsel");            // la trace
     expect(corps).toMatch(/if \(!ueb\.uebernommen\) return \{ uebernommen: 0/); // rien à reporter, rien d'écrit
   });

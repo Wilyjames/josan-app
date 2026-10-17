@@ -589,7 +589,7 @@ describe("KETTE · les selecteurs corriges matchent l arborescence VRAIMENT rend
     // Le boitier, puis ses trois enfants dans l ordre : bouton, valeur, bouton.
     const i = app.indexOf('<div className="fs-grp"');
     expect(i, "le boitier .fs-grp n existe plus dans App.jsx").toBeGreaterThan(-1);
-    const bloc = app.slice(i, i + 1400);
+    const bloc = app.slice(i, app.indexOf("</div>", i) + 6);
     expect(bloc).toMatch(/<button className="fs-btn"/);
     expect(bloc).toMatch(/<span className="fs-wert"/);
     // .fs-grp vit sous .ui-tgl, qui vit sous .side-foot : sans cette chaine,

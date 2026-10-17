@@ -47,6 +47,7 @@
 //  chaine de la bibliotheque. Le PASS de l ancre vient du tour, pas d ici.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -150,7 +151,7 @@ describe("③ le moyeu relit le Kunde a l ecran, et pm ne clique que sa vignette
   it("pm-baustellen-uebernehmen ne rattache que la vignette du Kasten du contrat", () => {
     const i = PM1.indexOf('"pm-baustellen-uebernehmen": async');
     expect(i).toBeGreaterThan(0);
-    const corps = PM1.slice(i, i + 12000);
+    const corps = bisMarke(PM1, i, '\n  "pm-');
     expect(corps).toContain("vorher.vorschlaege.find((v) => v.includes(EL2_MARKE))");
     expect(PM1).toContain('const EL2_MARKE = "BE-EL2";');
   });

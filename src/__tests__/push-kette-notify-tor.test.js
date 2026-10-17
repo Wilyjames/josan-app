@@ -36,6 +36,7 @@
 //    depot et rejoue le code qu elles contiennent.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 /** Chemins RELATIFS A CE FICHIER (n°313 : `process.cwd()` dependrait du
@@ -109,7 +110,9 @@ describe("① la garde de diffusion ne casse pas le banc qui JOUE le routage", (
     const routage = TS.indexOf('let q = admin.from("profiles")');
     expect(garde, "la garde de diffusion a disparu").toBeGreaterThan(-1);
     expect(garde).toBeLessThan(routage);
-    expect(TS.slice(garde, garde + 200)).toMatch(/403/);
+    // La garde est SANS accolades (un seul return) : sa fenêtre est
+    // l'instruction entière, jusqu'à son point-virgule.
+    expect(TS.slice(garde, TS.indexOf(";", garde) + 1)).toMatch(/403/);
   });
 
   it("elle dit la meme chose que ce qu elle remplace : diffusion = Disposition", () => {

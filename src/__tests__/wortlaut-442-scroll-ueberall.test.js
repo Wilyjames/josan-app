@@ -84,7 +84,7 @@ describe("Wortlaut 457 · Material : une ligne par materiel, le detail au depli"
   it("chaque manque est un depliant dont la ligne dit le nom et ce qui manque", () => {
     const app = lies("src/legacy/App.jsx");
     const i = app.indexOf('className="mat-engpass-grid"');
-    const stueck = app.slice(i, i + 1200);
+    const stueck = app.slice(i, app.indexOf("</details>", i) + 10);
     expect(stueck).toMatch(/<details key=\{i\} className="mat-engpass-card"/);
     expect(stueck).toMatch(/<summary className="mat-engpass-zeile"><b>\{e\.name\}<\/b><span className="mat-engpass-kurz">/);
   });
