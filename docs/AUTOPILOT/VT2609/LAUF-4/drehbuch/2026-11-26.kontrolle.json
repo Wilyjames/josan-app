@@ -19101,6 +19101,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -19127,10 +19131,10 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
     "MISSING REASON",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -19150,6 +19154,16 @@
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "gelesen": "deux envois distincts portent deux clefs d'envoi, donc deux lignes et deux buero_erfasst au Verlauf (didem-13 ⑥ : deux clefs valent deux gestes) ; sans clef, un contenu entièrement identique dans la minute rend la ligne déjà écrite"
+    },
+    {
+     "porte": "bueroRepository.eintragen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/buero.js:310",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée avec la même clef d'envoi, ou, sans clef, avec un contenu entièrement identique dans la fenêtre d'une minute, la porte REND la ligne déjà écrite : aucune seconde ligne, aucune seconde trace (garde D-IDEM du 14.10, buero.js:310 pour le contenu)",
+     "quelle": "src/modules/lohn/buero.js:262"
     },
     {
      "porte": "bueroRepository.eintragen",
@@ -19178,24 +19192,15 @@
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches de m01 Jonas Weber (ma:m01), de Lohn (dispo:lohn) et de la GF (dispo:chefin) restent sans avis de ce geste ; seule la validation (pruefen) sonne chez le Mitarbeiter"
-    },
-    {
-     "porte": "bueroRepository.eintragen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I2",
-     "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:bueroRepository.eintragen|GOOD ACTOR",
     "kontrolle:bueroRepository.eintragen|DOUBLE CLICK",
+    "kontrolle:bueroRepository.eintragen|IDEMPOTENCE",
     "kontrolle:bueroRepository.eintragen|AUDIT",
     "kontrolle:bueroRepository.eintragen|MISSING REASON",
     "kontrolle:bueroRepository.eintragen|NOTIFICATION",
-    "kontrolle:bueroRepository.eintragen|IDEMPOTENCE",
     "tor:bueroRepository.eintragen"
    ],
    "banc": {
