@@ -79,7 +79,7 @@ describe("la liste Eskalationen & Radar porte son nom", () => {
   it("le bloc ESKALATIONEN & RADAR monte bien cette liste sous ce nom", () => {
     const i = JSX.indexOf('tt("ESKALATIONEN & RADAR")');
     expect(i, "le bloc ESKALATIONEN & RADAR a disparu").toBeGreaterThan(0);
-    const bloc = JSX.slice(i, i + 1600);
+    const bloc = JSX.slice(i, JSX.indexOf("/>", JSX.indexOf("<EntscheidungsSicht", i)) + 2);
     expect(bloc, "le radar ne monte plus la file unique").toContain("<EntscheidungsSicht");
     expect(bloc, "la liste des alarmes ne porte pas esk-liste")
       .toMatch(/listenKlasse="kf-liste esk-liste"/);

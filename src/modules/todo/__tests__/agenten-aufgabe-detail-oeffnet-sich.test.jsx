@@ -19,6 +19,7 @@
 //  dans la SOURCE, comme les bancs KETTE de la maison lisent leurs portes.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisElementende } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -74,7 +75,7 @@ describe("① l'en-tête de la carte est le bouton qui déplie", () => {
   it("le clic ET le clavier ouvrent — Entrée comme Espace (source)", () => {
     const i = QUELLE.indexOf('className="kf-item-h td-karte-h"');
     expect(i, "l'en-tête dépliant a disparu").toBeGreaterThan(0);
-    const bloc = QUELLE.slice(i, i + 700);
+    const bloc = bisElementende(QUELLE, i);
     expect(bloc).toMatch(/onClick=\{\(\) => setDetailOffen\(\(o\) => !o\)\}/);
     expect(bloc, "Entrée n'ouvre pas").toMatch(/e\.key === "Enter"/);
     expect(bloc, "Espace n'ouvre pas").toMatch(/e\.key === " "/);

@@ -43,6 +43,7 @@
 //  de l'implémentation jugée.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisElementende } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import { MA_ANSICHT_SPERRWORT, maAnsichtSchreibrecht } from "../../../lib/roles.js";
 
@@ -199,7 +200,7 @@ describe("n°310 · FAMILLE — aucun contrôle de la vue empruntée n'est muet"
     for (const cls of ['className="bst-ok"', 'className="bst-nein solid"']) {
       const i = s.indexOf(cls);
       expect(i, `${cls} a disparu`).toBeGreaterThan(0);
-      expect(s.slice(i, i + 220)).toMatch(/MA_ANSICHT_SPERRWORT/);
+      expect(bisElementende(s, i)).toMatch(/MA_ANSICHT_SPERRWORT/);
     }
   });
 

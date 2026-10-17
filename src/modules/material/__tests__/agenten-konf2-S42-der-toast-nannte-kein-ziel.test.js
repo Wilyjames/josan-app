@@ -41,6 +41,7 @@
 //  phrase annonce et ce que la porte écrit portent LE MÊME NOM).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { materialRepository, MATERIAL_KEY } from "../repository.js";
@@ -134,7 +135,7 @@ describe("S42-K2b SOURCE · les trois phrases que le mesureur a lues anciennes",
   it("④ la phrase composée dit les DEUX choses que le mesureur attendait : le trajet et l'état", () => {
     const i = DISPO.indexOf("const wohinStrittig");
     expect(i).toBeGreaterThan(-1);
-    const bloc = DISPO.slice(i, i + 400);
+    const bloc = koerperAb(DISPO, i);
     expect(bloc, "⚠ Transfer: A → B").toMatch(/tt\("Transfer"\)[\s\S]{0,60}→/);
     expect(bloc, "Ausgabe in Prüfung · Quelle: A").toMatch(/tt\("Ausgabe in Prüfung"\)[\s\S]{0,40}tt\("Quelle"\)/);
     expect(bloc, "et elle se tait pour une sortie DU LAGER").toMatch(/if \(!von\) return ""/);
