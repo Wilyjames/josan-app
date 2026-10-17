@@ -44,7 +44,12 @@ describe("n°479 · un fil qui ne s'ouvre pas le dit à l'homme, pas à la conso
       // mesure rien.
       const i = SRC.indexOf(`await chatRepository.${geste}(`);
       expect(i, geste).toBeGreaterThan(0);
-      const bloc = SRC.slice(i, i + 700);
+      // TRAIN 3 wagon 4 (17.10.2026) : la fenêtre de 700 caractères était
+      // une largeur figée — une ligne de code intercalée l'aurait rougie
+      // sans que personne ne casse la règle. La borne se DÉRIVE du contenu :
+      // la règle dit que console et motif vivent dans le MÊME rappel que
+      // l'appel, donc la fenêtre court jusqu'à sa fermeture (`}, [`).
+      const bloc = SRC.slice(i, SRC.indexOf("}, [", i));
       expect(bloc, `${geste} : la console garde sa ligne`).toContain(`console.warn("[chat] ${geste}"`);
       expect(bloc, `${geste} : et l'écran apprend le motif`).toContain("setOeffnenFehler(");
     }
@@ -57,7 +62,10 @@ describe("n°479 · un fil qui ne s'ouvre pas le dit à l'homme, pas à la conso
       "const oeffneDirekt = useCallback(async (s, partnerName) => {"]) {
       const i = SRC.indexOf(geste);
       expect(i, geste).toBeGreaterThan(0);
-      const debut = SRC.slice(i, i + 260);
+      // TRAIN 3 wagon 4 (17.10.2026) : « 260 caractères » voulait dire « au
+      // DÉBUT du rappel ». La vraie loi se dérive : le motif s'efface AVANT
+      // que la cause ne rejoue — donc avant le premier `await` du corps.
+      const debut = SRC.slice(i, SRC.indexOf("await", i));
       expect(debut, `${geste} n'efface pas l'ancien motif`).toContain('setOeffnenFehler("")');
     }
   });

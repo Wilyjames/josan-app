@@ -47,7 +47,10 @@ describe("n°413 — les coûts Fuhrpark remontent au Kostenmodell", () => {
     // i18n est du texte allemand) ; l'ancien mot ne survit que dans un commentaire, qui n'est pas la section.
     const i = JSX.indexOf('tt("KOSTEN AUS DEN ABTEILUNGEN")');
     expect(i).toBeGreaterThan(0);
-    const section = JSX.slice(i, i + 1600);
+    // TRAIN 3 wagon 4 (17.10.2026) : la fenêtre de 1600 caractères était une
+    // largeur figée. La borne se dérive : la règle parle de CETTE section,
+    // qui court de son titre à sa fermeture (`</section>`).
+    const section = JSX.slice(i, JSX.indexOf("</section>", i));
     expect(section, "le compte les inclut").toContain("st.verwaltungKosten.length + (st.fuhrparkKosten || []).length");
     expect(section, "la liste les inclut").toContain("[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map(");
   });

@@ -74,8 +74,27 @@ BUGS-947 qui CITENT le mensonge comme mesure ne sont pas touchés. Détail :
 Douze commentaires/proses citaient des lignes qui ont bougé (inventaire L11) —
 un correctif périme des PHRASES, pas seulement des numéros.
 
-## 4 · Les fenêtres figées
+## 4 · Les fenêtres figées — JOUÉE le 17.10
 
+**Sortie du registre le 17.10 (train 3).** Ni la liste des « 22 » de L11 ni
+celle « en octets » de L13 n'ont jamais été écrites (L11 l'avoue : elles ne
+vivaient que dans ses messages) — la dette s'est donc rejouée AU CRITÈRE,
+jamais au chiffre : toute fenêtre numérique figée posée sur un TEXTE SOURCE
+dans les bancs des périmètres L11 (koordination, todo, chat, notifications,
+anschlaege) et L13 (statistik, unterkunft) — `slice(i, i+N)` et distances
+d'index `toBeLessThan(N)`. Relevé : 11 fenêtres dans 7 bancs, toutes
+DÉRIVÉES de leur contenu : le corps d'un rappel jusqu'à `}, [`, le corps
+d'une méthode de façade jusqu'à la tête `async ` suivante (helper
+`methodeKoerper`), une section JSX jusqu'à `</section>`, un reset avant le
+premier `await` (n479 ×2, r17-quer ×2, r17-aufraeumen ×3, push-kette-tieflink
+×2, alarm-oeffnen ×1, n413 ×1). Hors critère, nommés : k1677 ⑧ (proximité
+dans le HTML RENDU, pas une fenêtre source — insensible au code intercalé),
+les durées en ms (r13, r19), les comptes et montants (r20, bords-argent,
+e1-wirtschaft). Les fenêtres figées HORS de ces deux périmètres (lohn, ln,
+verwaltung, material, notation, phasec, projekte, …) restent de la dette
+nommée au balayage du 17.10 : même remède quand leur lot s'ouvre.
+
+Détail d'origine :
 - Les 22 fenêtres à largeur fixe de l'inventaire L11 (deux de
   `p1.schirme-premium` déjà dérivées le 16.10 : la borne suit `</table>`).
 - La liste des fenêtres en octets de L13. Loi : une borne se dérive du

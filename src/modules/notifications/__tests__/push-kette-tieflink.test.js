@@ -108,17 +108,22 @@ describe("③ la cloche s'en sert vraiment, et sans toucher l'historique", () =>
   });
 
   it("l'adresse est reposée par replaceState — jamais pushState", () => {
-    const corps = BELL.slice(BELL.indexOf("useEffect(() => {\n    if (typeof window"));
-    expect(corps.slice(0, 500)).toMatch(/replaceState\(/);
+    //  TRAIN 3 wagon 4 (17.10.2026) : la fenêtre de 500 caractères était une
+    //  largeur figée. La borne se dérive : l'effet court jusqu'à ses
+    //  dépendances (`}, [`), et replaceState doit vivre DANS cet effet.
+    const i = BELL.indexOf("useEffect(() => {\n    if (typeof window");
+    const corps = BELL.slice(i, BELL.indexOf("}, [", i));
+    expect(corps).toMatch(/replaceState\(/);
     expect(BELL).not.toMatch(/history\.pushState\(/);
   });
 
   it("un historique refusé ne referme pas la cloche (le nettoyage est sous try/catch)", () => {
     //  L'initialiseur d'état et l'effet appellent tous deux `tieflinkLesen` :
-    //  c'est le SECOND (l'effet, celui qui nettoie) qu'on lit ici.
+    //  c'est le SECOND (l'effet, celui qui nettoie) qu'on lit ici — jusqu'à la
+    //  fin de SON effet (`}, [`), jamais une largeur figée (train 3, wagon 4).
     const i = BELL.lastIndexOf("tieflinkLesen(window.location.href)");
     expect(i).toBeGreaterThan(BELL.indexOf("tieflinkLesen(window.location.href)"));
-    const corps = BELL.slice(i, i + 500);
+    const corps = BELL.slice(i, BELL.indexOf("}, [", i));
     expect(corps).toMatch(/try\s*\{[\s\S]*replaceState[\s\S]*\}\s*\n?\s*catch/);
   });
 });
