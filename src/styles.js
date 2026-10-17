@@ -3450,7 +3450,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    recours invisible. Le groupe défile déjà (max-height + overflow-y, plus
    bas) : sa hauteur neuve ne déborde pas la page.
    Preuve avant/après : src/__tests__/lauf4/harmonie-coque-menu.test.js */
-.side-nav .mvs-grp .side-grp-items button:not(.side-grp-h)>span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word;line-height:1.25}
+.side-nav .mvs-grp .side-grp-items button:not(.side-grp-h)>span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word;line-height:1.25;
+ /* 17.10.2026, Wilfrid (capture Mitarbeiter-Ansicht) : un nom passe en deux
+    lignes restait CENTRE dans le reste du bouton — un <button> centre son
+    texte par defaut, et la regle ci-dessus n avait ouvert que le renvoi.
+    Le nom prend la place restante et s aligne a gauche, contre sa pastille,
+    comme les noms d une ligne. */
+ flex:1 1 auto;min-width:0;text-align:left}
 .side-nav button:not(.side-grp-h)>svg{flex:0 0 auto}
 .side-grp-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;font-size:var(--fs-xxs);letter-spacing:.8px;color:#8A97A6;font-weight:800;padding:12px 16px;text-transform:uppercase;font-family:inherit;text-align:left;border-radius:10px;transition:background .15s,color .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-out{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.10);color:#AEB9C6;padding:11px 13px;border-radius:12px;font-size:var(--fs-sm);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:background .15s,border-color .15s,color .15s}
