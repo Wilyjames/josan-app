@@ -129,7 +129,7 @@ describe("n°458 ④ et ⑤ — la restauration rend les tables, ou dit qu'elle 
   it("④ une photo qui porte l'identifiant des tables les fait rendre, sans marque", async () => {
     const foto = await sammleBackup();
     foto.tabellenSicherungId = "sich-n458-0001";
-    const r = await backupWiederherstellen(foto, { schnappschuss: false, wer: "Banc n458" });
+    const r = await backupWiederherstellen(foto, { rolle: "master",  schnappschuss: false, wer: "Banc n458" });
     const w = appel("wiederherstellung_tabellen");
     expect(w, "la restauration s'est arrêtée au magasin").toBeTruthy();
     expect(w.args.p_sicherung_id).toBe("sich-n458-0001");
@@ -140,7 +140,7 @@ describe("n°458 ④ et ⑤ — la restauration rend les tables, ou dit qu'elle 
   it("⑤ une photo d'AVANT les tables ne se dit pas complète : elle pose la marque", async () => {
     const foto = await sammleBackup();
     delete foto.tabellenSicherungId;
-    const r = await backupWiederherstellen(foto, { schnappschuss: false, wer: "Banc n458" });
+    const r = await backupWiederherstellen(foto, { rolle: "master",  schnappschuss: false, wer: "Banc n458" });
     expect(noms()).not.toContain("wiederherstellung_tabellen");
     const m = appel("divergenz_setzen");
     expect(m, "une restauration partielle qui se tait est le défaut même du 12.09").toBeTruthy();

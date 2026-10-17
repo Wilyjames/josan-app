@@ -350,7 +350,7 @@ describe("SPEICHER · SAIN — ce que le banc a verifie et trouve juste", () => 
     U.zustand.offline = true;
     // La photo automatique va dans `backup:` — exclue de la file et du
     // miroir : elle ne peut pas attendre, donc elle jette (l.295).
-    await expect(B.dashboardsZuruecksetzen({ wer: "Admin", grund: "Jahreswechsel" }))
+    await expect(B.dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "Jahreswechsel" }))
       .rejects.toThrow();
     U.zustand.offline = false;
     expect(U.lies("state:antraege"), "rien n'a ete detruit").toEqual([{ id: "A1" }]);

@@ -39,7 +39,7 @@ import { kanalBilanz, sakraKanalMitglieder, istKanalRolle, gepinnteNachrichten,
   nachrichtenFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
-import { DROLE_LABEL } from "../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js";
 
 export function useSakraLn(data, name, { onSync } = {}) {
   const q = useQuery({
@@ -820,7 +820,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(on ? tt("RE gesetzt ✓") : tt("RE entfernt"));
     };
 
-    const sakraAnschreiben = async (e, text) => {
+    const sakraAnschreiben = async (e, text, rolle = null, schreibRechte = null) => {
+      // 17.10.2026 (BUGS-947, train 4, W1) — LE DROIT VIENT DE L'ECRAN, LA
+      // PORTE L'EXIGE, ELLE NE LE DEVINE PAS (meme regle que akzeptanzZurueck
+      // ci-dessus) : ecrire aux Sakras est une ecriture du domaine ln, et
+      // elle se refuse a qui la matrice ne la donne pas.
+      if (!darfSchreiben("ln", rolle, schreibRechte))
+        throw new Error(tt("Diese Rolle darf hier nichts senden"));
       const { ziele, sakras, anTeam } = sakraZiele(e);
       const n = sendMitteilung(e, text);
       if (!n) { toast && toast(tt("Kein Mitarbeiter gefunden"), "warn"); return 0; }

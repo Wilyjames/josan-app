@@ -187,23 +187,23 @@ describe("C · Backup vérifié & remise à zéro réversible", () => {
     await mitDaten();
     const backup = await sammleBackup();
     for (const k of Object.keys(MEM)) delete MEM[k];
-    await backupWiederherstellen(backup);
+    await backupWiederherstellen(backup, { rolle: "master" });
     expect((await lnRepository.list())[`${TAG}|0|0`].fileId).toBe("f-ln");
   });
   it("C7 · la remise à zéro prend une sauvegarde AVANT d'effacer", async () => {
     await mitDaten();
-    await dashboardsZuruecksetzen({ wer: ADMIN, grund: "Jahreswechsel" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: ADMIN, grund: "Jahreswechsel" });
     expect(await letztesResetBackup()).toBeTruthy();
   });
   it("C8 · …et elle est RÉVERSIBLE", async () => {
     await mitDaten();
-    await dashboardsZuruecksetzen({ wer: ADMIN, grund: "Jahreswechsel" });
-    await letztesResetBackupWiederherstellen();
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: ADMIN, grund: "Jahreswechsel" });
+    await letztesResetBackupWiederherstellen({ rolle: "master" });
     expect((await lnRepository.list())[`${TAG}|0|0`]).toBeTruthy();
   });
   it("C9 · l'audit dit QUI a remis à zéro, quand et POURQUOI", async () => {
     await mitDaten();
-    await dashboardsZuruecksetzen({ wer: ADMIN, grund: "Jahreswechsel" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: ADMIN, grund: "Jahreswechsel" });
     const audit = await dashboardResetAudit();
     const letzter = audit[audit.length - 1];
     expect(letzter.wer || letzter.akteur).toBeTruthy();
@@ -211,8 +211,8 @@ describe("C · Backup vérifié & remise à zéro réversible", () => {
   });
   it("C10 · chaque remise à zéro ajoute SA trace — rien ne s'écrase", async () => {
     await mitDaten();
-    await dashboardsZuruecksetzen({ wer: ADMIN, grund: "Test 1" });
-    await dashboardsZuruecksetzen({ wer: ADMIN, grund: "Test 2" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: ADMIN, grund: "Test 1" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: ADMIN, grund: "Test 2" });
     expect((await dashboardResetAudit()).length).toBeGreaterThanOrEqual(2);
   });
 });

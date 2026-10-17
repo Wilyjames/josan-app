@@ -77,7 +77,7 @@ describe("S94 · la restauration SONNE et se relit — cellules Notifications + 
     await sSet("state:fileindex", ["f1", "f2", "f3", "f4"]);
 
     const vorher = (await notificationsRepository.list({ art: "dispo", drole: "chefin" })).length;
-    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
     expect(r.geschrieben, "la restauration a écrit").toBeGreaterThan(0);
 
     // La cellule « Dateien/Postfach » de la doctrine, à l'échelle du magasin :
@@ -189,7 +189,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     for (const k of Object.keys(MEM)) delete MEM[k];
 
     VERWEIGERT = "state:fileindex";
-    const err = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" }).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" }).then(() => null, (e) => e);
     expect(err, "la restauration s'est bien interrompue").toBeTruthy();
     expect(err.fehlgeschlagen).toBe("state:fileindex");
 
@@ -220,7 +220,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     // reprend, achève, et la coupure n'a plus rien à dire (idempotence).
     VERWEIGERT = null;
     await sGet("state:fileindex", null);      // lecture qui lève la garde de collision
-    const r2 = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const r2 = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
     expect(r2.geschrieben, "la reprise réécrit tout le plan").toBeGreaterThan(err.geschrieben);
     expect(await sGet("state:fileindex", []), "les 3 pièces sont revenues").toEqual(["f1", "f2", "f3"]);
     expect(await abgebrocheneWiederherstellung(), "et le bandeau s'efface de lui-même").toBe(null);
@@ -237,7 +237,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     LAGER = new Map();
     for (const k of Object.keys(MEM)) delete MEM[k];
     VERWEIGERT = "state:fileindex";
-    await backupWiederherstellen(photo).catch(() => {});
+    await backupWiederherstellen(photo, { rolle: "master" }).catch(() => {});
     expect(await abgebrocheneWiederherstellung()).toBeTruthy();
 
     VERWEIGERT = null;
@@ -271,7 +271,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     // Le magasin refuse LA CLÉ DU FILET, et rien d'autre : la restauration
     // elle-même aboutit. C'est le cas mesuré, et le plus traître.
     VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
-    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
 
     expect(r.geschrieben, "la restauration, elle, a bien abouti").toBeGreaterThan(0);
     expect(await vorWiederherstellungBackup(), "et le filet n'est pas là").toBe(null);
@@ -298,7 +298,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     //    idempotence que le bandeau de coupure : une mémoire, pas une cicatrice.
     VERWEIGERT = null;
     await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);   // la lecture lève la garde de collision
-    const r2 = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const r2 = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
     expect(r2.rueckwegVerloren, "le second geste a son filet").toBe(null);
     expect(await vorWiederherstellungBackup(), "et la photo d'avant est là").toBeTruthy();
     expect(await verlorenerRueckweg(), "la perte n'a plus rien à dire").toBe(null);
@@ -384,11 +384,11 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     const photo = await sammleBackup();
 
     // l etalon : la meme photo, sans aucun refus
-    const sans = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const sans = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
     expect(sans.geschrieben, "l etalon ecrit quelque chose").toBeGreaterThan(0);
 
     REFUS = "state:statistik"; REFUS_RESTE = 1;
-    const avec = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const avec = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
 
     expect(REFUS_RESTE, "le refus a bien ete consomme : la collision a eu lieu").toBe(0);
     expect(avec.geschrieben, "autant de cles qu un passage sans collision").toBe(sans.geschrieben);
@@ -401,7 +401,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     const photo = await sammleBackup();
     REFUS = "state:statistik"; REFUS_RESTE = 99;
 
-    const err = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" }).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" }).then(() => null, (e) => e);
     expect(err, "une cle refusee deux fois coupe").toBeTruthy();
     expect(err.fehlgeschlagen).toBe("state:statistik");
     const merker = await abgebrocheneWiederherstellung();
@@ -416,7 +416,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
   // ------------------------------------------------------------
   it("le filet s ecrit EN MORCEAUX : l index nomme les cles et ne porte pas la maison", async () => {
     const photo = await sammleBackup();
-    await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
 
     const index = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
     expect(index, "l index existe").toBeTruthy();
@@ -439,7 +439,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     // quand meme et nommerait une cle qui n existe pas — une reference morte.
     REFUS = "backup:vor_wiederherstellung:t:state:statistik"; REFUS_RESTE = 99;
 
-    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
     expect(r.rueckwegVerloren, "la perte est nommee").toBeTruthy();
     expect(await vorWiederherstellungBackup(), "aucun index : le filet se lit ABSENT").toBe(null);
     expect(await vorWiederherstellungVoll(), "et le tout ne rend rien non plus").toBe(null);
@@ -459,7 +459,7 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
 
   it("aucun refus : rien ne change, la restauration passe comme avant", async () => {
     const photo = await sammleBackup();
-    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    const r = await backupWiederherstellen(photo, { rolle: "master",  wer: "Wilfrid Nya" });
     expect(r.geschrieben, "le plan est ecrit").toBeGreaterThan(0);
     expect(await abgebrocheneWiederherstellung()).toBe(null);
     expect((await sGet("state:statistik", null)).eigeneKosten[0].betrag).toBe(12);

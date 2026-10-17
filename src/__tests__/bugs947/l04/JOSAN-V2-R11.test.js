@@ -69,12 +69,12 @@ beforeEach(async () => {
 
 describe("JOSAN-V2-R11 · le refus parle AVANT le premier effacement", () => {
   it("① l'archive tronquee : le geste est refuse", async () => {
-    await expect(adminProtokolleLoeschen({ wer: "Anna Weber", grund: "Test" }))
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Anna Weber", grund: "Test" }))
       .rejects.toThrow(/journal archivé/);
   });
 
   it("② et le journal est INTACT — ni la fenetre vive ni l'archive n'ont bouge", async () => {
-    await adminProtokolleLoeschen({ wer: "Anna Weber", grund: "Test" }).catch(() => {});
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Anna Weber", grund: "Test" }).catch(() => {});
     expect(await S.sGet("state:eventlog", null)).toEqual(LIVE);
     expect(await S.sGet("state:eventlog_archiv", null)).toEqual(ARCHIV);
   });
@@ -83,7 +83,7 @@ describe("JOSAN-V2-R11 · le refus parle AVANT le premier effacement", () => {
     // L'archive repond sainement deux fois (photo + garde), la fenetre vive
     // une seule : le second appel de `liveScheiben` est celui de la garde.
     appels = { archiv: -1, live: 0 };   // l'archive ne passera jamais au-dessus de SAINES
-    await expect(adminProtokolleLoeschen({ wer: "Anna Weber", grund: "Test" }))
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Anna Weber", grund: "Test" }))
       .rejects.toThrow(/fenêtre vive/);
     expect(await S.sGet("state:eventlog", null)).toEqual(LIVE);
     expect(await S.sGet("state:eventlog_archiv", null)).toEqual(ARCHIV);
@@ -91,7 +91,7 @@ describe("JOSAN-V2-R11 · le refus parle AVANT le premier effacement", () => {
 
   it("④ CE QUI NE CHANGE PAS : lectures saines, le journal part et l'audit reste", async () => {
     SAINES = 99;
-    const r = await adminProtokolleLoeschen({ wer: "Anna Weber", grund: "Jahresende" });
+    const r = await adminProtokolleLoeschen({ rolle: "master",  wer: "Anna Weber", grund: "Jahresende" });
     expect(r.geloescht).toBe(true);
     expect(await S.sGet("state:eventlog_archiv", null)).toEqual([]);
     const audit = await S.sGet(ADMIN_RESET_AUDIT_KEY, []);
@@ -103,7 +103,7 @@ describe("JOSAN-V2-R11 · le refus parle AVANT le premier effacement", () => {
 
   it("⑤ le motif reste obligatoire", async () => {
     SAINES = 99;
-    await expect(adminProtokolleLoeschen({ wer: "Anna Weber", grund: "  " }))
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Anna Weber", grund: "  " }))
       .rejects.toThrow(/Grund/);
   });
 });

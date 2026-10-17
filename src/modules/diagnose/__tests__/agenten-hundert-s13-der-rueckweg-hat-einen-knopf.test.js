@@ -87,7 +87,7 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
   it("et le retour DIT ce qu'il a écrit — jamais un rechargement muet", () => {
     const i = VUE.indexOf("const monatBackupLaden = async () => {");
     const bloc = koerperAb(VUE, i);
-    expect(bloc).toContain("backupWiederherstellen(vorMonat, { wer: adminName() })");
+    expect(bloc).toContain("backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole })");
     expect(bloc).toContain('Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …');
     expect(bloc).toContain('r.geschrieben');
   });

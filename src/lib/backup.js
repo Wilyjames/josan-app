@@ -1028,7 +1028,22 @@ export async function sicherungAblegen(key, neu) {
  * Le matériel conserve son inventaire et ses réglages QR, mais son activité est
  * vidée. Chaque opération est écrite dans un audit séparé qui n'est jamais
  * effacé par cette fonction. */
-export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
+// ============================================================
+//  17.10.2026 (BUGS-947 · train 4, W1) — LE DROIT SE DEMANDE A LA PORTE.
+//  Les trois pouvoirs d'admin de ce fichier (remise a zero des tableaux,
+//  effacement des protocoles, restauration d'une photo qui ecrase tout)
+//  n'etaient gardes que par l'ECRAN : App.jsx n'ouvre DiagnoseView qu'au
+//  master (l.5967). « Le bouton peut se cacher, le magasin doit refuser » —
+//  la porte demande desormais le role a CHAQUE appel, comme `nurMaster` du
+//  monde demo (demo/global.js). L'acteur (`wer`) reste la PERSONNE pour la
+//  trace (n°159) ; `rolle` est le DROIT, et les deux ne se confondent pas.
+// ============================================================
+const nurMaster = (rolle) => {
+  if (rolle !== "master") throw new Error("Nur der Administrator (Master) darf das.");
+};
+
+export async function dashboardsZuruecksetzen({ wer, grund, rolle = null } = {}) {
+  nurMaster(rolle);
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
   // La photo automatique permet à l'admin de revenir exactement à l'état
@@ -1257,7 +1272,7 @@ export async function vorMonatOeffnenBackup() {
  *  Elle re-photographie avant de remonter (`schnappschuss` reste vrai) : le
  *  geste est donc une BASCULE — on peut revenir sur son annulation. Ce qui ne
  *  se perd jamais, c'est l'un des deux états. */
-export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
+export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = null } = {}) {
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
   // Le RETOUR prend le filet ENTIER (index plus morceaux), là où la carte se
@@ -1269,7 +1284,7 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
   // (`RUECKWEG_VERLOREN_KEY`) et pour les marques de divergence ; appele sans
   // lui, ces trois traces portaient `null` ou le repli « Wiederherstellung »,
   // alors que l appelant connait la personne.
-  const r = await backupWiederherstellen(backup, { wer });
+  const r = await backupWiederherstellen(backup, { wer, rolle });
   try {
     await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_rueckgaengig",
       akteur: String(wer || "").trim() || null, grund: g,
@@ -1279,10 +1294,10 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
   return r;
 }
 
-export async function letztesResetBackupWiederherstellen() {
+export async function letztesResetBackupWiederherstellen({ rolle = null } = {}) {
   const backup = await letztesResetBackup();
   if (!backup) throw new Error("Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset.");
-  return backupWiederherstellen(backup);
+  return backupWiederherstellen(backup, { rolle });
 }
 
 /** Pouvoir admin explicite : efface les journaux/protocoles sans toucher aux
@@ -1294,7 +1309,10 @@ export async function letztesResetBackupWiederherstellen() {
  * une entrée d'audit, la seule qui reste après le vidage.
  * R26 ⒬ (03.09) : …et l'acte d'effacement OUVRE le journal neuf, comme le
  * Werksreset ouvre le sien (modules/demo/global.js, « l'acte fondateur »). */
-export async function adminProtokolleLoeschen({ wer, grund } = {}) {
+export async function adminProtokolleLoeschen({ wer, grund, rolle = null } = {}) {
+  // 17.10.2026 (train 4, W1) — le droit AVANT le motif : un appelant sans
+  // droit n'apprend pas ce que la porte exige (meme garde que ses voisines).
+  nurMaster(rolle);
   // 03.09.2026 — WILFRID TRANCHE (Q3) : LE MOTIF EST OBLIGATOIRE, BLANCS
   // COMPRIS, comme chez le voisin `dashboardsZuruecksetzen` (l.288-289).
   // Ce qui est remplacé : `grund: String(grund || "").trim() || null` — le
@@ -1604,7 +1622,10 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
 const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
 
-export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null } = {}) {
+export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null } = {}) {
+  // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
+  // droit a chaque appel, avant meme de juger la photo.
+  nurMaster(rolle);
   const fehler = backupPruefen(obj);
   if (fehler) throw new Error(fehler);
   // 04.09.2026, agents (audit ENTSCHEIDUNGEN — « seul recours = backup global,

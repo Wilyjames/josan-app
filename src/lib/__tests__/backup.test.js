@@ -35,7 +35,7 @@ describe("backup KV", () => {
     await sSet("state:notation", { bewertungEreignisse: [1] });
     const bk = await sammleBackup();
     for (const k of Object.keys(MEM)) delete MEM[k]; // vide tout
-    const r = await backupWiederherstellen(bk);
+    const r = await backupWiederherstellen(bk, { rolle: "master" });
     expect(r.wochen).toBe(1);
     expect(await sGet("plan:index", null)).toEqual(["kw07"]);
     expect(await sGet("plan:week:kw07", null)).toEqual({ tag: "kw07" });
@@ -53,7 +53,7 @@ describe("backup KV", () => {
     await sSet("state:fuhrpark",{fahrzeuge:[{id:"f"}],einstellungen:{km:1},zuordnungen:[{id:"z"}],ereignisse:[{id:"e"}]});
     await sSet("state:verwaltung",{dokumentTypen:[{id:"d"}],maFunktionen:{m:["SIPO"]},psaArtikel:[{id:"p"}],kostenPositionen:[{id:"k"}]});
     await sSet("state:material",{inventar:[{id:"g",name:"GMSR"}],bewegungen:[{id:"b"}],qrEinzelKategorien:{signalmittel:true}});
-    await dashboardsZuruecksetzen({wer:"Romuald Nya",grund:"Nouvel exercice"});
+    await dashboardsZuruecksetzen({ rolle: "master", wer:"Romuald Nya",grund:"Nouvel exercice"});
     expect(await sGet("plan:index",null)).toEqual(["kw01"]);
     expect(await sGet("app:stammdaten",null)).toEqual({mitarbeiter:[{id:"m"}]});
     expect(await sGet("state:dispoprofiles",null)).toEqual({admin:{name:"Romuald"}});
@@ -72,7 +72,7 @@ describe("backup KV", () => {
     expect(audit[0].wer, "avec son auteur").toBeTruthy();
     expect(audit[0].grund, "et son motif").toBeTruthy();
     expect((await letztesResetBackup()).keys["state:antraege"]).toEqual([{id:"a"}]);
-    await letztesResetBackupWiederherstellen();
+    await letztesResetBackupWiederherstellen({ rolle: "master" });
     expect(await sGet("state:antraege",null)).toEqual([{id:"a"}]);
   });
 

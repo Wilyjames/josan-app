@@ -43,9 +43,9 @@ describe("① une restauration s'annule — l'état d'avant est photographié", 
     const fotoB = await sammleBackup();
 
     // On revient en A, puis on restaure B : c'est le geste réel de l'écran.
-    await backupWiederherstellen(fotoA);
+    await backupWiederherstellen(fotoA, { rolle: "master" });
     expect((await sGet("state:statistik", null)).eigeneKosten).toHaveLength(1);
-    await backupWiederherstellen(fotoB);
+    await backupWiederherstellen(fotoB, { rolle: "master" });
     expect((await sGet("state:statistik", null)).eigeneKosten).toHaveLength(0);
 
     // La photo d'avant existe — c'est elle qui manquait.
@@ -53,7 +53,7 @@ describe("① une restauration s'annule — l'état d'avant est photographié", 
     expect(vor, "aucun état photographié avant la restauration").toBeTruthy();
 
     // ↩ le retour, avec son motif.
-    await letzteWiederherstellungRueckgaengig({ wer: "Wilfrid", grund: "falsche Datei geladen" });
+    await letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid", grund: "falsche Datei geladen" });
     const zurueck = await sGet("state:statistik", null);
     expect(zurueck.eigeneKosten).toHaveLength(1);
     expect(zurueck.eigeneKosten[0].betrag).toBe(999);
@@ -62,16 +62,16 @@ describe("① une restauration s'annule — l'état d'avant est photographié", 
 
   it("sans motif : refus. Sans photo : refus nommé, pas un silence.", async () => {
     await sSet("state:statistik", { eigeneKosten: [] });
-    await backupWiederherstellen(await sammleBackup());
-    await expect(letzteWiederherstellungRueckgaengig({ wer: "Wilfrid" }))
+    await backupWiederherstellen(await sammleBackup(), { rolle: "master" });
+    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid" }))
       .rejects.toThrow(/Grund/);
-    await expect(letzteWiederherstellungRueckgaengig({ wer: "Wilfrid", grund: "   " }))
+    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid", grund: "   " }))
       .rejects.toThrow(/Grund/);
 
     // magasin vidé de sa photo : l'écran ne doit pas croire que ça a marché
     await sSet(VOR_WIEDERHERSTELLUNG_KEY, null);
     expect(await vorWiederherstellungBackup()).toBe(null);
-    await expect(letzteWiederherstellungRueckgaengig({ wer: "Wilfrid", grund: "x" }))
+    await expect(letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Wilfrid", grund: "x" }))
       .rejects.toThrow(/rückgängig|Stand vor/);
   });
 
@@ -79,8 +79,8 @@ describe("① une restauration s'annule — l'état d'avant est photographié", 
     await sSet("state:statistik", { eigeneKosten: [{ id: "x", betrag: 12, kategorie: "frei" }] });
     const foto = await sammleBackup();
     await sSet("state:statistik", { eigeneKosten: [] });
-    await backupWiederherstellen(foto);
-    await letzteWiederherstellungRueckgaengig({ wer: "Vera Klein", grund: "Stand vom Vortag war richtig" });
+    await backupWiederherstellen(foto, { rolle: "master" });
+    await letzteWiederherstellungRueckgaengig({ rolle: "master",  wer: "Vera Klein", grund: "Stand vom Vortag war richtig" });
 
     const log = await verlaufListe("system");
     const e = log.find((x) => x.aktion === "backup_wiederherstellung_rueckgaengig");
@@ -96,7 +96,7 @@ describe("① une restauration s'annule — l'état d'avant est photographié", 
   it("`schnappschuss:false` ne photographie pas — la porte reste utilisable sans filet", async () => {
     await sSet("state:statistik", { eigeneKosten: [] });
     const foto = await sammleBackup();
-    await backupWiederherstellen(foto, { schnappschuss: false });
+    await backupWiederherstellen(foto, { rolle: "master",  schnappschuss: false });
     expect(await vorWiederherstellungBackup()).toBe(null);
   });
 });
@@ -121,7 +121,7 @@ describe("② une photo FABRIQUÉE est refusée AVANT la première écriture", (
     const bk = await echt();
     const vorher = await sGet("state:statistik", null);
     const gefaelscht = { ...bk, version: BACKUP_VERSION + 1 };
-    await expect(backupWiederherstellen(gefaelscht)).rejects.toThrow(/Version/);
+    await expect(backupWiederherstellen(gefaelscht, { rolle: "master" })).rejects.toThrow(/Version/);
     // le magasin n'a pas bougé…
     expect(await sGet("state:statistik", null)).toEqual(vorher);
     // …et le contrôle passe AVANT le cliché : une photo prise pour une

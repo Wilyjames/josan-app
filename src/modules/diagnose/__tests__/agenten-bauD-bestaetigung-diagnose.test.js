@@ -128,7 +128,7 @@ describe("④ A2-40 · un « restaurer » écrase — et le dit sans surpromettr
   const c = korps(DV, "const resetBackupLaden = async");
 
   it("la question tombe avant la restauration", () => {
-    expect(frageVorTat(c, "await letztesResetBackupWiederherstellen()")).toBe(true);
+    expect(frageVorTat(c, "await letztesResetBackupWiederherstellen(")).toBe(true);
   });
 
   it("la boîte nomme la photo qu'elle remet et ce qu'elle écrase", () => {
@@ -140,7 +140,7 @@ describe("④ A2-40 · un « restaurer » écrase — et le dit sans surpromettr
   });
 
   it("elle ne jure PAS l'irréversible : l'état d'aujourd'hui est photographié", () => {
-    // `backupWiederherstellen(obj, { schnappschuss = true })` (lib/backup.js)
+    // `backupWiederherstellen(obj, { rolle: "master",  schnappschuss = true })` (lib/backup.js)
     // et le bouton ↩ « Letzte Wiederherstellung rückgängig machen » : le
     // chemin de retour existe, donc la phrase serait un mensonge.
     expect(c).toMatch(/der Weg zurück bleibt also offen/);

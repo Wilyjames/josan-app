@@ -728,7 +728,7 @@ export default function DiagnoseView(props) {
       try {
         // S94 : le geste NOMME celui qui l'a fait — meme source que le bouton
         // voisin (`adminName`), pour la ligne de Verlauf et pour la cloche.
-        const r = await backupWiederherstellen(obj, { wer: adminName() });
+        const r = await backupWiederherstellen(obj, { wer: adminName(), rolle: props.drole });
         setWhAbbruch(null);
         try { setVrWeg(await verlorenerRueckweg()); } catch { /* noop */ }
         toast && toast("✓ " + tt("Wiederhergestellt") + " (" + r.geschrieben + " " + tt("Einträge") + ", " + r.wochen + " " + tt("Wochen") + ") — " + tt("App wird neu geladen …"));
@@ -769,7 +769,7 @@ export default function DiagnoseView(props) {
       // Q3 (03.09) : même source de nom que les deux autres boutons — la
       // repli « Administrator » de CE bouton-ci n'est pas tranchée, elle reste.
       const wer = adminName() || "Administrator";
-      await dashboardsZuruecksetzen({ wer, grund });
+      await dashboardsZuruecksetzen({ wer, grund, rolle: props.drole });
       setResetAudit([]);
       setResetBackup(await letztesResetBackup());
       toast && toast(tt("Alle operativen Inhalte wurden zurückgesetzt. Das automatische Backup ist zur Wiederherstellung gespeichert."));
@@ -793,7 +793,7 @@ export default function DiagnoseView(props) {
     if (!a || !a.ok) return;
     setBkBusy(true);
     try {
-      const r = await letzteWiederherstellungRueckgaengig({ wer: adminName(), grund: a.text });
+      const r = await letzteWiederherstellungRueckgaengig({ wer: adminName(), grund: a.text, rolle: props.drole });
       setVorWh(await vorWiederherstellungBackup());
       toast && toast("✓ " + tt("Wiederherstellung rückgängig gemacht") + " (" + r.geschrieben + " " + tt("Einträge") + ") — " + tt("App wird neu geladen …"));
       setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
@@ -820,7 +820,7 @@ export default function DiagnoseView(props) {
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
-      await letztesResetBackupWiederherstellen();
+      await letztesResetBackupWiederherstellen({ rolle: props.drole });
       toast && toast("✓ " + tt("Stand vor der Zurücksetzung wiederhergestellt — App wird neu geladen …"));
       setTimeout(()=>window.location.reload(),1200);
     } catch(e) { toast && toast(tt(e.message),"err"); }
@@ -848,7 +848,7 @@ export default function DiagnoseView(props) {
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
-      const r = await backupWiederherstellen(vorMonat, { wer: adminName() });
+      const r = await backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole });
       toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
         + " (" + r.geschrieben + " " + tt("Einträge") + ")");
       setTimeout(()=>window.location.reload(),1200);
@@ -884,7 +884,7 @@ export default function DiagnoseView(props) {
     try {
       // …et le nom RÉEL de la personne fait le voyage, comme pour la remise à
       // zéro globale (l.395-396) : sans lui, `backup.js` écrirait « System ».
-      await adminProtokolleLoeschen({ wer: adminName(), grund: a.text });
+      await adminProtokolleLoeschen({ wer: adminName(), grund: a.text, rolle: props.drole });
     } catch (e) { toast && toast(tt(e.message), "err"); return; }
     finally { setBkBusy(false); }
     // CHOIX SECONDAIRE, le plus prudent (Q3, non tranché) : l'écran ne VIDE

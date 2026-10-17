@@ -124,7 +124,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
 
     // La coupure : le magasin refuse EXACTEMENT la clef d'index.
     VERWEIGERT = "state:fileindex";
-    const err = await backupWiederherstellen(photo).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master" }).then(() => null, (e) => e);
 
     expect(err, "la restauration s'est bien interrompue").toBeTruthy();
     expect(err.fehlgeschlagen, "et elle dit sur quelle clef").toBe("state:fileindex");
@@ -152,7 +152,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     for (const k of Object.keys(MEM)) delete MEM[k];
 
     VERWEIGERT = "state:chatindex";
-    const err = await backupWiederherstellen(photo).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master" }).then(() => null, (e) => e);
     expect(err.fehlgeschlagen).toBe("state:chatindex");
     expect(imLager("state:chatindex")).toBe(null);
     expect(imLager("chat:konv:k1"), "la conversation est deja au magasin").toBeTruthy();
@@ -166,7 +166,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     for (const k of Object.keys(MEM)) delete MEM[k];
 
     VERWEIGERT = "plan:index";
-    const err = await backupWiederherstellen(photo).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master" }).then(() => null, (e) => e);
     expect(err.fehlgeschlagen).toBe("plan:index");
     for (const id of imLager("state:fileindex") || [])
       expect(imLager("file:" + id), `l'index nomme ${id} : son blob est la`).toBeTruthy();
@@ -178,7 +178,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     const photo = await sammleBackup();
     LAGER = new Map();
     for (const k of Object.keys(MEM)) delete MEM[k];
-    const r = await backupWiederherstellen(photo);
+    const r = await backupWiederherstellen(photo, { rolle: "master" });
     expect(r.geschrieben).toBeGreaterThan(0);
     expect(imLager("state:fileindex")).toEqual(["f1"]);
     expect(imLager("file:f1")).toBeTruthy();
@@ -192,7 +192,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     for (const k of Object.keys(MEM)) delete MEM[k];
     const ordre = [];
     setzeSchreibBeobachter((k) => ordre.push(k));
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     setzeSchreibBeobachter(null);
 
     expect(ordre.indexOf("file:f1")).toBeGreaterThanOrEqual(0);

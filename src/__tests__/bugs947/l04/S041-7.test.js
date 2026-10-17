@@ -39,7 +39,7 @@ describe("BUGS-947 L04 · S041-7 · la restauration rend aussi les visages d ava
     await sSet("foto:m2", { data: "NEUVE" });
     await sSet("foto:m1", { data: "AUTRE" });
 
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("foto:m1", null), "le visage d alors est rendu").toEqual({ data: "ANCIENNE" });
     expect(await sGet("foto:m2", null), "et celui qui n existait pas s en va").toBe(null);
   });
@@ -50,7 +50,7 @@ describe("BUGS-947 L04 · S041-7 · la restauration rend aussi les visages d ava
     const { dpAvatarId } = await import("../../../lib/roles.js");
     await sSet("foto:" + dpAvatarId("chef@josan.de"), { data: "NEUVE" });
 
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("foto:" + dpAvatarId("chef@josan.de"), null)).toBe(null);
   });
 
@@ -62,7 +62,7 @@ describe("BUGS-947 L04 · S041-7 · la restauration rend aussi les visages d ava
     delete sansStammdaten.keys["state:dispoprofiles"];
     await sSet("foto:m2", { data: "NEUVE" });
 
-    await backupWiederherstellen(sansStammdaten);
+    await backupWiederherstellen(sansStammdaten, { rolle: "master" });
     expect(await sGet("foto:m2", null), "photo partielle : on n efface pas a l aveugle").toEqual({ data: "NEUVE" });
   });
 });

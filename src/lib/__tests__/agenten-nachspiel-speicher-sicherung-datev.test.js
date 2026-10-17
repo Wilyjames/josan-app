@@ -139,7 +139,7 @@ describe("REJEU · R26 — l ordre reel des ecritures d une restauration", () =>
           "plan:index": ["KW36"],
           "plan:week:KW36": { tag: "KW36", monday: "2026-08-31T00:00:00.000Z", blocks: [] },
         },
-      });
+      }, { rolle: "master" });
     } finally { ab(); }
     const i = (k) => gesehen.indexOf(k);
     expect(i("file:f1"), "le blob doit avoir ete ecrit").toBeGreaterThan(-1);

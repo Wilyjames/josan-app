@@ -20185,7 +20185,7 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
     const text=a.text;
     setSendet(true);
     try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
-      text:`${name}: ${text}`},name);
+      text:`${name}: ${text}`,viewAs:nurLesen},name);
       // n°53 (suite) : la liste des destinataires a changé — le message doit
       // dire QUI a réellement été prévenu, sinon il ment au Mitarbeiter sur ce
       // qui vient de se passer. Il se lit désormais DANS la liste, pas à côté :

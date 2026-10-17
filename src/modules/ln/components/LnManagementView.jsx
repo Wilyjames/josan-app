@@ -456,7 +456,8 @@ export default function LnManagementView(props) {
   const schreibenSenden = async (e) => {
     // BUGS-947 S155-1 : idem — et ici le texte écrit se perdait avec le
     // panneau refermé sur une erreur.
-    try { await mgmt.sakraAnschreiben(e, schreibTxt.trim() || undefined); }
+    try { await mgmt.sakraAnschreiben(e, schreibTxt.trim() || undefined, drole || null,
+      (data && data.stammdaten && data.stammdaten.schreibrechte) || null); }
     catch (err) { return toast && toast(err.message, "err"); }
     setSchreibZiel(null); setSchreibTxt("");
   };
@@ -907,7 +908,8 @@ export default function LnManagementView(props) {
             <div className="rowbtns no-print">
               <button className="btn-mini" disabled={bNiemand}
                 title={bNiemand ? tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.") : bEmpf}
-                onClick={() => mgmt.sakraAnschreiben(box)}>
+                onClick={() => mgmt.sakraAnschreiben(box, undefined, drole || null,
+                  (data && data.stammdaten && data.stammdaten.schreibrechte) || null).catch((err) => toast && toast(err.message, "err"))}>
                 {bz.anTeam ? `📨 ${tt("Team anschreiben")}` : `⭐ ${tt("Sakra anschreiben")}`}</button>
               {/* La réclamation formelle vivait dans la SEULE branche « un LN a
                   déjà été déposé » — elle manquait donc exactement là où elle

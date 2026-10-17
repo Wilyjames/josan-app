@@ -37,12 +37,12 @@ describe("BUGS-947 L04 · S041-8 · l index du filet part AVANT ses morceaux", (
   it("① l ancien index est invalide des la premiere ecriture, et le nouveau arrive en dernier", async () => {
     const photo = await sammleBackup();
     // Un filet d avant existe deja : c est lui qui mentirait.
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await vorWiederherstellungVoll(), "le premier filet est bien la").toBeTruthy();
 
     const ordre = [];
     setzeSchreibBeobachter((k) => { if (String(k).startsWith(FAMILLE)) ordre.push(String(k)); });
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     setzeSchreibBeobachter(null);
 
     const morceaux = ordre.filter((k) => k !== VOR_WIEDERHERSTELLUNG_KEY);
@@ -55,14 +55,14 @@ describe("BUGS-947 L04 · S041-8 · l index du filet part AVANT ses morceaux", (
 
   it("② entre les deux, l index ne nomme rien : un filet coupe se lit comme ABSENT", async () => {
     const photo = await sammleBackup();
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
 
     let gesehen;   // ce que vaudrait l index au moment ou le premier morceau s ecrit
     setzeSchreibBeobachter((k) => {
       if (gesehen === undefined && String(k).startsWith(FAMILLE + ":t:"))
         gesehen = MEM[VOR_WIEDERHERSTELLUNG_KEY];
     });
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     setzeSchreibBeobachter(null);
 
     expect(gesehen, "aucun index ne nomme les morceaux pendant qu ils s ecrivent").toBe(null);

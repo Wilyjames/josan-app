@@ -130,7 +130,7 @@ describe("KETTE — les voisins : sauvegarde, ecran, hook, Verlauf, langues", ()
     await vorlageLegen();
     expect((await verwaltungRepository.uebersicht()).urlaubVorlage.fname).toBe(FNAME);
     expect(backupPruefen(photo)).toBe(null);
-    await backupWiederherstellen(photo, { schnappschuss: false });
+    await backupWiederherstellen(photo, { rolle: "master",  schnappschuss: false });
     expect(((await sGet(VERWALTUNG_KEY, {})) || {}).urlaubVorlage ?? null, "la restauration rend « noch keine »").toBe(null);
     expect(await sGet("file:" + FILE_ID, null), "le binaire ne apres la photo part avec elle (S94)").toBe(null);
   });

@@ -90,7 +90,7 @@ describe("⒜ DOCTRINE DE LA SORTIE D'USINE — une clôture est une SAISIE, ell
     const photo = await sammleBackup();
     await werksReset("Wilfrid", "master");
     expect(await sGet(ABSCHLUSS_KEY, null)).toEqual({});
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet(ABSCHLUSS_KEY, null), "…et la rend au mois près").toEqual(VERROU);
     expect(await sGet(BUERO_ABSCHLUSS_KEY, null)).toEqual(VERROU_BUERO);
   });
@@ -98,7 +98,7 @@ describe("⒜ DOCTRINE DE LA SORTIE D'USINE — une clôture est une SAISIE, ell
 
 describe("⒝ DOCTRINE DU BOUTON « TABLEAUX » — il ne touche à aucun mois, il le garde", () => {
   it("un mois clos survit au vidage des tableaux, intact, octet pour octet", async () => {
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "recette du 03.09" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette du 03.09" });
     expect(await sGet(ABSCHLUSS_KEY, null), "le verrou du chantier survit").toEqual(VERROU);
     expect(await sGet(BUERO_ABSCHLUSS_KEY, null), "celui du bureau aussi").toEqual(VERROU_BUERO);
   });
@@ -109,7 +109,7 @@ describe("⒝ DOCTRINE DU BOUTON « TABLEAUX » — il ne touche à aucun mois, 
   });
 
   it("la RAISON, mesurée : le vidage des tableaux ne rouvre jamais un mois clos en douce", async () => {
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "recette du 03.09" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette du 03.09" });
     const v = await sGet(ABSCHLUSS_KEY, null);
     expect(v["2026-07"].gesperrt, "le mois est encore fermé après le geste").toBe(true);
     expect(v["2026-07"].wer, "et il porte toujours le nom de qui l'a fermé").toBe("Wilfrid");

@@ -35,7 +35,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // 05.09.2026 · S98 — la relance 168 h a sa garde À LA PORTE. Six profils
 // ouvrent l'écran Unterkunft (DISPO_ALLOW), cinq seulement écrivent le
 // domaine (SCHREIB_BEREICHE) : la matrice, jamais une liste en dur.
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 // 04.09.2026, constructeur R6 — le verrou du mois clos. L'audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
@@ -2179,7 +2179,15 @@ export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
 // est posé pour trois se retire pour trois, y compris par cascade.
 export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
 
-export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
+export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = false }, akteur) {
+  // 17.10.2026 (BUGS-947 · train 4, W1) — L'ECRAN CACHAIT, LA PORTE NE
+  // REFUSAIT PAS. Le panneau MA desarme le bouton quand la vue est EMPRUNTEE
+  // (nurLesen, MA_ANSICHT_SPERRWORT) ; la porte, elle, acceptait tout appel :
+  // des yeux etrangers pouvaient signaler un probleme AU NOM d'un homme. La
+  // garde est celle de la maison (n°300, roles.js) : une vue empruntee
+  // n'ecrit rien au nom de la personne regardee.
+  const recht = maAnsichtSchreibrecht(viewAs);
+  if (!recht.darfSchreiben) throw new Error(MA_ANSICHT_SPERRWORT);
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
   const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
