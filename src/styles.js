@@ -12778,6 +12778,27 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* 07.10.2026 : ce que la ligne attend de la personne (sa zone attend des
    indications, ou le document lui vient pour information), sur sa ligne. */
 .sm-zu-hinweis{display:block;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
+/* 17.10.2026, Wilfrid (capture Zur Unterschrift, bureau) : « ca egalement
+   doit etre corriger... css usw ». Les lignes coulaient en vrac — titre,
+   dates, compteurs et consigne sur un seul fil, les boutons dores en
+   zigzag au bout de chaque ligne, les Oeffnen retombes n importe ou. La
+   rangee devient une grille : la colonne du texte (titre, dates, consigne,
+   chacun sur sa ligne), le geste a droite, centre sur la rangee, des
+   filets fins entre les dossiers. Jetons seuls, le sombre herite. */
+.sm-zu .sm-liste{gap:0;border:1px solid var(--linie);border-radius:var(--r-m);overflow:hidden;background:var(--flaeche)}
+.sm-zu .sm-liste>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ column-gap:var(--sp-4);row-gap:2px;padding:var(--sp-3) var(--sp-4)}
+.sm-zu .sm-liste>li+li{border-top:1px solid var(--linie)}
+.sm-zu .sm-liste>li>:is(.sm-zu-kopf,.sm-sub,.sm-zu-hinweis){grid-column:1}
+/* L en-tete coule en texte : en inline-flex, un chantier renvoye a la ligne
+   se centrait sous le titre (« Gbf » seul au milieu). */
+.sm-zu .sm-liste>li>.sm-zu-kopf{display:block}
+.sm-zu .sm-liste>li>button{grid-column:2;grid-row:1/span 3;align-self:center;justify-self:end;white-space:nowrap}
+@media (max-width:620px){
+ /* Au telephone, le geste descend sous son dossier, pleine rangee du pouce. */
+ .sm-zu .sm-liste>li{grid-template-columns:minmax(0,1fr)}
+ .sm-zu .sm-liste>li>button{grid-column:1;grid-row:auto;justify-self:stretch;margin-top:var(--sp-2)}
+}
 
 /* -- LE TELEPHONE : un numero se compose au pouce, pas a la loupe. -- */
 .sm-tel{min-height:var(--tap);display:inline-flex;align-items:center;
