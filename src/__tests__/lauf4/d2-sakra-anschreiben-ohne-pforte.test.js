@@ -107,17 +107,26 @@ describe("① L'audit de `sakra_angeschrieben` et son domaine", () => {
 //  ② LE POINT ① : LE GESTE NE PASSE PAR AUCUNE PORTE GARDÉE
 // ------------------------------------------------------------
 describe("② La garde du geste, cherchée dans le code d'aujourd'hui", () => {
-  it("`sakraAnschreiben` écrit par le seuil d'écran, sans repository", () => {
-    const i = HOOKS.indexOf("const sakraAnschreiben = async (e, text) => {");
+  it("`sakraAnschreiben` écrit par le seuil d'écran — et porte désormais SA garde de droit", () => {
+    // 17.10.2026 (BUGS-947 · train 4, W1) — RETOURNÉE POUR LE POINT ① : la
+    // porte exige rolle et schreibRechte de l'écran et refuse par
+    // `darfSchreiben("ln", …)` (même règle que `akzeptanzZurueck`). Les
+    // points ② et ③ restent tels que ce banc les joue : l'écriture passe
+    // toujours par le seuil d'écran (`sendMitteilung`), pas par un repository.
+    const i = HOOKS.indexOf("const sakraAnschreiben = async (e, text, rolle = null, schreibRechte = null) => {");
     expect(i).toBeGreaterThan(0);
     const corps = HOOKS.slice(i, HOOKS.indexOf("\n    };", i));
     expect(corps).toContain("sendMitteilung(e, text)");
-    expect(corps).not.toMatch(/torWache|darfSchreiben|Repository\./);
+    expect(corps).toMatch(/darfSchreiben\(\s*"ln"/);
+    expect(corps).not.toMatch(/torWache|Repository\./);
   });
 
-  it("le fichier n'appelle AUCUNE garde, nulle part — les deux mentions sont des commentaires", () => {
+  it("la garde du fichier est `darfSchreiben`, jamais `torWache` — qui reste un commentaire", () => {
+    // 17.10.2026 (train 4) — avant ce jour, AUCUNE garde ne vivait ici et
+    // cette clause le mesurait. Le point ① est fermé par `darfSchreiben`
+    // importé de roles.js ; `torWache` reste aux repositories.
     expect(HOOKS).not.toMatch(/torWache\(/);
-    expect(HOOKS).not.toMatch(/darfSchreiben\(/);
+    expect(HOOKS).toMatch(/darfSchreiben\(/);
     expect(HOOKS_ROH).toMatch(/\/\/.*torWache/);
   });
 

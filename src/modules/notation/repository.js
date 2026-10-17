@@ -822,6 +822,11 @@ const kv = {
     const S = norm(await sGet(NOTATION_KEY, null));
     const s = S.stellungnahmen.find((x) => x.id === id);
     if (!s) throw new Error("Stellungnahme nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME STATUT REPOSE N'EST PAS
+    // UNE DECISION : le dossier porte deja ce mot, le second clic le rend tel
+    // quel — pas de ligne « erledigt -> erledigt » au Verlauf, pas de nouvel
+    // updatedAt.
+    if ((s.status || null) === (status || null)) return s;
     const neu = { ...s, status, updatedAt: jetzt(),
       erledigtAm: status === "erledigt" ? jetzt() : null };
     await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) });

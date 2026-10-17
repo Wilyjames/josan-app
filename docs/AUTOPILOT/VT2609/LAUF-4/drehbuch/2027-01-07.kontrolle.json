@@ -325,9 +325,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1059)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1064)",
    "tor": "notationRepository.regelnZuruecksetzen",
-   "torOrt": "src/modules/notation/repository.js:1059",
+   "torOrt": "src/modules/notation/repository.js:1064",
    "eingabe": {
     "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
     "basis": {
@@ -510,9 +510,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1584)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1590)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1584",
+   "torOrt": "src/modules/fuhrpark/repository.js:1590",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer"
@@ -726,9 +726,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3430)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3430",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -829,6 +829,10 @@
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
      {
       "was": "écritures après la répétition du geste",
       "wert": 1

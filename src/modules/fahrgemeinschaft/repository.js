@@ -1550,6 +1550,12 @@ const _probleme = {
     const alt = await _probleme.liste();
     const p = alt.find((x) => x.id === id);
     if (!p) throw new Error("Problem nicht gefunden.");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — UN CAS DEJA CLARIFIE NE SE
+    // CLARIFIE PAS DEUX FOIS : meme regle que `wiederOeffnen` juste dessous
+    // (« idempotent — pas de trace pour un non-geste »). Le second clic ne
+    // repousse pas `geklaertAm`, ne retrace pas, ne retire pas des cloches
+    // deja parties.
+    if (p.status === "geklaert") return true;
     await sSet(FAHRG_PROBLEM_KEY, { probleme: alt.map((x) => (x.id === id ? { ...x, status: "geklaert", geklaertAm: new Date().toISOString() } : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "problem_geklaert", akteur,
       grund: grund || null, ref: p.fgId, details: { typ: p.typ } });

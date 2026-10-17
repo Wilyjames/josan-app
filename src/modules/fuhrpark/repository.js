@@ -1167,6 +1167,12 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fahrzeugAnfragen || []).find((a) => a.id === id);
     if (!alt) throw new Error("Anfrage nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LA MEME REPONSE REPOSEE N'EST PAS
+    // UNE SECONDE DECISION : la demande est deja close avec ce mot-la, le
+    // second clic la rend telle quelle (pas de nouveau erledigtAm, pas de
+    // seconde ligne, pas de seconde cloche chez l'homme). Une AUTRE reponse
+    // sur une demande close reste une vraie correction et passe.
+    if (alt.status === "erledigt" && (alt.antwort || null) === (clean(antwort) || null)) return alt;
     const neu = { ...alt, status: "erledigt", antwort: clean(antwort) || null, erledigtAm: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: S.fahrzeugAnfragen.map((a) => (a.id === id ? neu : a)) });
     // 03.09.2026 — dette des écritures muettes (n°158) : clore la demande d'un

@@ -2050,6 +2050,11 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     const dreh = liesDrehbuch(DREHBUCH_DIR);
     const miens = dreh.gesten.filter((g) => PORTES.includes(g.tor)
       && !(g.banc && g.banc.spielbar === false) && !Array.isArray((g.eingabe || {}).aufruf));
+    // 17.10.2026 (train 4, W1) : problemMelden a recu sa garde de vue
+    // (maAnsichtSchreibrecht, le droit suit le FAIT viewAs). Le Drehbuch
+    // porte son essai falscher-akteur (fait bascule, jouable au banc) et
+    // declare son recht-entzogen INJOUABLE (la garde ne lit pas la
+    // matrice, rien a retirer) : le compte des jouables reste 28.
     expect(miens).toHaveLength(28);
     const compte = { adaptateur: 0, objet: 0, injouable: [], monde: [] };
     for (const g of miens) {

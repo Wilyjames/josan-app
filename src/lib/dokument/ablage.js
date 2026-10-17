@@ -1593,8 +1593,18 @@ const _ablageRoh = {
     const schonUnterwegs = istVerteilt(dok)
       || [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT].includes(dok.zustand);
     const neu = schonUnterwegs ? dok : { ...dok, ausgabe: tirage.ausgabe };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
-    invalidateDokumente();
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LA FICHE D'UNE PIECE PARTIE NE SE
+    // REECRIT PAS : S050-6 gardait deja l'ausgabe, mais la porte reposait la
+    // fiche INCHANGEE au magasin (une ecriture pour rien, a chaque export
+    // d'une piece distribuee). L'export reste un geste reel et JOURNALISE a
+    // chaque tirage (@feststellung, D5 : une seconde remise est une seconde
+    // remise) ; seul le magasin ne bouge plus quand rien n'y change.
+    if (schonUnterwegs) {
+      // rien a ranger : la feuille partie garde sa fiche telle quelle
+    } else {
+      await sSet(DOKUMENTE_KEY, setze(liste, neu));
+      invalidateDokumente();
+    }
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten,
       empreinte: tirage.empreinte || null,

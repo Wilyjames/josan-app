@@ -293,7 +293,8 @@ const _dateienRepositoryRoh = {
     const jetzt = clean(am) || new Date().toISOString();
     const A = await sGet(DATEIEN_ARCHIV_KEY, {});
     const archiv = { ...A };
-    const status = { ...(await sGet(DATEIEN_STATUS_KEY, {})) };
+    const statusVorher = await sGet(DATEIEN_STATUS_KEY, {});
+    const status = { ...statusVorher };
     const neue = [];
     for (const s of liste) {
       const id = clean(s.id);
@@ -322,6 +323,15 @@ const _dateienRepositoryRoh = {
       status[dokId] = { status: "archiviert", ts: jetzt, bearbeiter: clean(wer),
         ...(status[dokId] && status[dokId].notiz ? { notiz: status[dokId].notiz } : {}) };
     }
+    // 17.10.2026 (BUGS-947 · train 4, D1) — UN REJEU QUI N'ARCHIVE RIEN DE
+    // NEUF NE REECRIT RIEN NON PLUS : chaque piece a deja sa fiche d'archive
+    // et son statut « archiviert » (le ts du statut ne se rafraichit pas pour
+    // un non-geste, Q20). La ligne de journal etait deja gardee ; le magasin
+    // suit la meme regle.
+    if (!neue.length && liste.every((s) => {
+      const fiche = A[clean(s.id)] || null;
+      return fiche && statusVorher[fiche.dokId] && statusVorher[fiche.dokId].status === "archiviert";
+    })) return archiv;
     await sSet(DATEIEN_ARCHIV_KEY, archiv);
     await sSet(DATEIEN_STATUS_KEY, status);
     invalidateArchiv();

@@ -755,6 +755,15 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME MOT REPOSE N'EST PAS UNE
+    // SECONDE PAROLE (la forme du Sakra-Kanal) : le meme texte du meme auteur
+    // dans les quatre secondes est un doigt qui a glisse, pas un rappel. On
+    // rend le fil tel quel ; au-dela de quatre secondes, reposer le meme mot
+    // est une relance voulue et passe.
+    const zwilling = (t.nachrichten || []).find((n) => n && n.text === nachricht
+      && (n.von || null) === (von || null)
+      && Math.abs(Date.now() - Date.parse(n.ts || 0)) < 4000);
+    if (zwilling) return t;
     const eintrag = { id: uid(), von: von || null, text: nachricht, ts: jetzt() };
     const neu = { ...t, nachrichten: [...(t.nachrichten || []), eintrag], updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
@@ -1372,6 +1381,11 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const b = S.berichte.find((x) => x.id === id);
     if (!b) throw new Error("Bericht nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — UN RAPPORT DEJA ACTIF NE SE
+    // RESTAURE PAS : le premier clic l'a sorti de l'archive ; le second le
+    // rend tel quel, sans ligne « archiviert -> aktiv » qui mentirait sur
+    // l'etat d'avant.
+    if (!b.archiviert) return b;
     const neu = { ...b, archiviert: false, archiviertAm: null, archiviertVon: null,
       wiederhergestelltAm: jetzt(), wiederhergestelltGrund: g };
     await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });

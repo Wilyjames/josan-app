@@ -252,6 +252,11 @@ const _lnPostfachRepositoryRoh = {
     // Une semaine qui n'est PAS close ne se rouvre pas, et un second clic sur
     // la réouverture ne trouve plus rien à rouvrir : le refus le dit.
     const offen = liste.find((a) => a && a.kw === k && !a.wiedereroeffnetAm);
+    // 17.10.2026 (BUGS-947 · train 4, D1) — le second clic se dit par l'ETAT
+    // que le premier a pose : la semaine est deja rouverte, et le refus le
+    // nomme au lieu de confondre « jamais close » et « deja rouverte ».
+    const schonOffen = liste.find((a) => a && a.kw === k && a.wiedereroeffnetAm);
+    if (!offen && schonOffen) return { refus: refus("woche_nicht_abgeschlossen", { kw: k }), schon: true };
     if (!offen) return { refus: refus("woche_nicht_abgeschlossen", { kw: k }) };
     const jetzt = new Date().toISOString();
     const neu = liste.map((a) => (a === offen
@@ -410,6 +415,11 @@ const _lnPostfachRepositoryRoh = {
     const roh = rohAus(gelesen);
     const liste = ausnahmenAus(gelesen);
     const offen = liste.find((a) => a && a.sid === s && !a.zurueckgenommenAm);
+    // 17.10.2026 (BUGS-947 · train 4, D1) — meme regle que kwOeffnen : le
+    // second clic trouve l'exception deja retiree, et le refus nomme cet
+    // etat-la au lieu de confondre « jamais posee » et « deja retiree ».
+    const schonZurueck = liste.find((a) => a && a.sid === s && a.zurueckgenommenAm);
+    if (!offen && schonZurueck) return { refus: refus("ausnahme_nicht_gesetzt", { sid: s }), schon: true };
     if (!offen) return { refus: refus("ausnahme_nicht_gesetzt", { sid: s }) };
     const jetzt = new Date().toISOString();
     const neu = liste.map((a) => (a === offen

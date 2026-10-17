@@ -1816,9 +1816,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1606)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5
@@ -1869,7 +1869,7 @@
      "porte": "fuhrparkRepository.einstellungenSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1877,7 +1877,7 @@
      "porte": "fuhrparkRepository.einstellungenSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1602",
+     "zeile": "src/modules/fuhrpark/repository.js:1608",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1887,7 +1887,7 @@
      "porte": "fuhrparkRepository.einstellungenSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1553",
+     "zeile": "src/modules/fuhrpark/repository.js:1559",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer les mêmes valeurs réécrit les deux mêmes nombres : aucune entrée supplémentaire, une ligne de Verlauf de plus",
@@ -1958,9 +1958,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1606)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5,
@@ -1995,7 +1995,7 @@
      "porte": "fuhrparkRepository.einstellungenSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2045,9 +2045,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1606)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "verbrauchAuto": 8,
     "verbrauchBus": 10.5,
@@ -2138,9 +2138,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1597)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1603)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1597",
+   "torOrt": "src/modules/fuhrpark/repository.js:1603",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-02",
@@ -2199,7 +2199,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2288,9 +2288,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1597)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1603)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1597",
+   "torOrt": "src/modules/fuhrpark/repository.js:1603",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-02",
@@ -2324,7 +2324,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2374,9 +2374,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1597)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1603)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1597",
+   "torOrt": "src/modules/fuhrpark/repository.js:1603",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "von": "2026-12-01",
@@ -2467,9 +2467,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1596)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1602)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1596",
+   "torOrt": "src/modules/fuhrpark/repository.js:1602",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
@@ -2532,7 +2532,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2621,9 +2621,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1596)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1602)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1596",
+   "torOrt": "src/modules/fuhrpark/repository.js:1602",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
@@ -2661,7 +2661,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2711,9 +2711,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1596)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1602)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1596",
+   "torOrt": "src/modules/fuhrpark/repository.js:1602",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m04",
@@ -12397,9 +12397,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3445)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3477)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3445",
+   "torOrt": "src/modules/verwaltung/repository.js:3477",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -12461,7 +12461,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12469,7 +12469,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2111",
+     "zeile": "src/modules/verwaltung/repository.js:2139",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12479,21 +12479,21 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2114",
+     "zeile": "src/modules/verwaltung/repository.js:2142",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "idempotent par antragId : approuver ou rejouer deux fois ne décompte jamais deux fois, la porte rend tage:0 et schonGebucht:true sans écriture ni ligne de Verlauf",
-     "quelle": "src/modules/verwaltung/repository.js:2066"
+     "quelle": "src/modules/verwaltung/repository.js:2094"
     },
     {
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2119",
+     "zeile": "src/modules/verwaltung/repository.js:2147",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_verbucht",
-     "quelle": "src/modules/verwaltung/repository.js:2111"
+     "quelle": "src/modules/verwaltung/repository.js:2139"
     },
     {
      "porte": "verwaltungRepository.urlaubVerbuchen",
@@ -12550,9 +12550,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3445)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3477)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3445",
+   "torOrt": "src/modules/verwaltung/repository.js:3477",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -12589,7 +12589,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -12639,9 +12639,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3445)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3477)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3445",
+   "torOrt": "src/modules/verwaltung/repository.js:3477",
    "eingabe": {
     "maId": "m01",
     "antragId": "vt2609-urlaub-m01-2026-12-07",
@@ -12659,7 +12659,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2154"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2182"
      },
      {
       "was": "état final",
@@ -12689,14 +12689,14 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2118",
+     "zeile": "src/modules/verwaltung/repository.js:2146",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2154"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2182"
      },
      "endzustand": "les deux comptes sont décomptés (m15 de 6 à 7, m01 de 6 à 7) : la reprise relit le magasin frais et ajoute son compte sans toucher à celui du premier onglet, rien n'est perdu ; deux lignes urlaub_verbucht au Verlauf"
     }
@@ -15871,7 +15871,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1596",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1602",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -15958,7 +15958,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1596",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1602",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16007,9 +16007,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1572)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1578)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1572",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1578",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
@@ -16044,7 +16044,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1596",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1602",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16501,9 +16501,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1606)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5,
@@ -16538,7 +16538,7 @@
      "porte": "fuhrparkRepository.einstellungenSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -16586,9 +16586,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1613)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisLoeschen (src/modules/fuhrpark/repository.js:1619)",
    "tor": "fuhrparkRepository.ereignisLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1613",
+   "torOrt": "src/modules/fuhrpark/repository.js:1619",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "grund": "LAUF 4, essai : Ereignis saisi par erreur",
@@ -16622,7 +16622,7 @@
      "porte": "fuhrparkRepository.ereignisLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -16670,9 +16670,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1612)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.ereignisSpeichern (src/modules/fuhrpark/repository.js:1618)",
    "tor": "fuhrparkRepository.ereignisSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1612",
+   "torOrt": "src/modules/fuhrpark/repository.js:1618",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
     "fahrzeugId": "vt2609-fz-02",
@@ -16710,7 +16710,7 @@
      "porte": "fuhrparkRepository.ereignisSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -16758,9 +16758,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1623)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1629)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1623",
+   "torOrt": "src/modules/fuhrpark/repository.js:1629",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "Ersatzfahrzeug vt2609-fz-02 ab Montag",
@@ -16794,7 +16794,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -16843,9 +16843,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1622)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1628)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1622",
+   "torOrt": "src/modules/fuhrpark/repository.js:1628",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -16881,7 +16881,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -16930,9 +16930,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1621)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1627)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1621",
+   "torOrt": "src/modules/fuhrpark/repository.js:1627",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "fahrzeugschein",
@@ -16970,7 +16970,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17020,9 +17020,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1624)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1630)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1624",
+   "torOrt": "src/modules/fuhrpark/repository.js:1630",
    "eingabe": {
     "id": "<id de la pièce rendue par fahrzeugDokumentAnlegen>",
     "grund": "LAUF 4, essai : mauvais document déposé",
@@ -17056,7 +17056,7 @@
      "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17105,9 +17105,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1620)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1626)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1620",
+   "torOrt": "src/modules/fuhrpark/repository.js:1626",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -17145,7 +17145,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17193,9 +17193,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1615)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1621)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1615",
+   "torOrt": "src/modules/fuhrpark/repository.js:1621",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "LAUF 4, essai : Position saisie par erreur",
@@ -17229,7 +17229,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17277,9 +17277,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1614)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1620)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1614",
+   "torOrt": "src/modules/fuhrpark/repository.js:1620",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "art": "reparatur",
@@ -17317,7 +17317,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17365,9 +17365,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1580)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1586)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1580",
+   "torOrt": "src/modules/fuhrpark/repository.js:1586",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -17402,7 +17402,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17450,9 +17450,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1629)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1635)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1629",
+   "torOrt": "src/modules/fuhrpark/repository.js:1635",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -17489,7 +17489,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17538,9 +17538,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1630)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneStatusSetzen (src/modules/fuhrpark/repository.js:1636)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1630",
+   "torOrt": "src/modules/fuhrpark/repository.js:1636",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "an_leitung",
@@ -17575,7 +17575,7 @@
      "porte": "fuhrparkRepository.panneStatusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17626,9 +17626,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1631)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1625",
+   "torOrt": "src/modules/fuhrpark/repository.js:1631",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-01",
     "maId": "m04",
@@ -17675,7 +17675,7 @@
      "porte": "fuhrparkRepository.protokollAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17724,9 +17724,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1627)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollWiderrufen (src/modules/fuhrpark/repository.js:1633)",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1627",
+   "torOrt": "src/modules/fuhrpark/repository.js:1633",
    "eingabe": {
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
@@ -17762,7 +17762,7 @@
      "porte": "fuhrparkRepository.protokollWiderrufen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17811,9 +17811,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1566)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1572)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1566",
+   "torOrt": "src/modules/fuhrpark/repository.js:1572",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -17854,7 +17854,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17903,9 +17903,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1617)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1623)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1617",
+   "torOrt": "src/modules/fuhrpark/repository.js:1623",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "LAUF 4, essai : Police saisie par erreur",
@@ -17939,7 +17939,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -17987,9 +17987,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1616)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1622)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1616",
+   "torOrt": "src/modules/fuhrpark/repository.js:1622",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "fahrzeugId": "vt2609-fz-03",
@@ -18030,7 +18030,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -18078,9 +18078,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1586)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1592)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1586",
+   "torOrt": "src/modules/fuhrpark/repository.js:1592",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m10",
@@ -18117,7 +18117,7 @@
      "porte": "fuhrparkRepository.zuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -18165,9 +18165,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1597)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1603)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1597",
+   "torOrt": "src/modules/fuhrpark/repository.js:1603",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-02",
@@ -18201,7 +18201,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -18249,9 +18249,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1598)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1604)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1598",
+   "torOrt": "src/modules/fuhrpark/repository.js:1604",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai : période saisie par erreur",
@@ -18285,7 +18285,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -18333,9 +18333,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1596)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1602)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1596",
+   "torOrt": "src/modules/fuhrpark/repository.js:1602",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
@@ -18373,7 +18373,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -25840,9 +25840,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3455)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3487)",
    "tor": "verwaltungRepository.dokumentAblaufMelden",
-   "torOrt": "src/modules/verwaltung/repository.js:3455",
+   "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
     "now": "2026-11-26T08:00:00+01:00"
@@ -25867,7 +25867,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -27209,9 +27209,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1580)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1586)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1580",
+   "torOrt": "src/modules/fuhrpark/repository.js:1586",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -27284,9 +27284,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1580)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1586)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1580",
+   "torOrt": "src/modules/fuhrpark/repository.js:1586",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Qualitätsmanagement",
@@ -27321,7 +27321,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -27371,9 +27371,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1580)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1586)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1580",
+   "torOrt": "src/modules/fuhrpark/repository.js:1586",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Bettina Rau",
@@ -27465,9 +27465,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1598)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1604)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1598",
+   "torOrt": "src/modules/fuhrpark/repository.js:1604",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "",
@@ -27539,9 +27539,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1598)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1604)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1598",
+   "torOrt": "src/modules/fuhrpark/repository.js:1604",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai : période saisie par erreur",
@@ -27600,7 +27600,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27697,9 +27697,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1598)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1604)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1598",
+   "torOrt": "src/modules/fuhrpark/repository.js:1604",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai : période saisie par erreur",
@@ -27733,7 +27733,7 @@
      "porte": "fuhrparkRepository.zuordnungPeriodeLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1641",
+     "zeile": "src/modules/fuhrpark/repository.js:1647",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -27783,9 +27783,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1598)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1604)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1598",
+   "torOrt": "src/modules/fuhrpark/repository.js:1604",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai : second onglet, même suppression",
@@ -33256,9 +33256,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3446)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3478)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3446",
+   "torOrt": "src/modules/verwaltung/repository.js:3478",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -33276,7 +33276,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:2640"
+    "quelle": "src/modules/verwaltung/repository.js:2672"
    },
    "lesen": [
     {
@@ -33294,11 +33294,11 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2640",
+     "zeile": "src/modules/verwaltung/repository.js:2672",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:2640"
+     "quelle": "src/modules/verwaltung/repository.js:2672"
     }
    ],
    "deckt": [
@@ -33332,9 +33332,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3446)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3478)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3446",
+   "torOrt": "src/modules/verwaltung/repository.js:3478",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -33397,7 +33397,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33405,7 +33405,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2649",
+     "zeile": "src/modules/verwaltung/repository.js:2681",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33415,27 +33415,27 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2648",
+     "zeile": "src/modules/verwaltung/repository.js:2680",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même storno deux fois ne rend pas les jours deux fois : sans entrée au registre et sans demande de libération offen, la porte rend tage:0 et schon:true",
-     "quelle": "src/modules/verwaltung/repository.js:2621"
+     "quelle": "src/modules/verwaltung/repository.js:2653"
     },
     {
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2696",
+     "zeile": "src/modules/verwaltung/repository.js:2728",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_storniert",
-     "quelle": "src/modules/verwaltung/repository.js:2728"
+     "quelle": "src/modules/verwaltung/repository.js:2760"
     },
     {
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2691",
+     "zeile": "src/modules/verwaltung/repository.js:2723",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -33491,9 +33491,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3446)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3478)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3446",
+   "torOrt": "src/modules/verwaltung/repository.js:3478",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -33529,7 +33529,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -33579,9 +33579,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3446)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3478)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3446",
+   "torOrt": "src/modules/verwaltung/repository.js:3478",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -33598,7 +33598,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2751"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2783"
      },
      {
       "was": "état final",
@@ -33628,14 +33628,14 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2685",
+     "zeile": "src/modules/verwaltung/repository.js:2717",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2751"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2783"
      },
      "endzustand": "le jour est rendu une seule fois (genommen de m15 revient à 6) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus l'entrée et rend schon:true sans écrire"
     }
@@ -35043,9 +35043,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1606)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "verbrauchAuto": null,
     "verbrauchBus": null
@@ -35118,9 +35118,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1597)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1603)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1597",
+   "torOrt": "src/modules/fuhrpark/repository.js:1603",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": ""
@@ -35193,9 +35193,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1596)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1602)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1596",
+   "torOrt": "src/modules/fuhrpark/repository.js:1602",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m11",
@@ -36625,9 +36625,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3446)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3478)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3446",
+   "torOrt": "src/modules/verwaltung/repository.js:3478",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",

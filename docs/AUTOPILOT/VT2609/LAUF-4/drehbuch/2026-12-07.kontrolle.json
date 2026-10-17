@@ -406,9 +406,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3430)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3430",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -474,9 +474,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3430)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3430",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -525,7 +525,7 @@
      "porte": "verwaltungRepository.mitarbeiterEntfernt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -622,9 +622,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3430)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3430",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Marco Lenz",
@@ -661,7 +661,7 @@
      "porte": "verwaltungRepository.mitarbeiterEntfernt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -711,9 +711,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3430)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3430",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Bettina Rau",
@@ -1126,87 +1126,9 @@
    }
   },
   {
-   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunft.problemMelden#kontrolle",
-   "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:13",
-   "akteur": {
-    "profil": "unterkunft",
-    "konto": "p-rolle-unterkunft"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2182)",
-   "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2182",
-   "eingabe": {
-    "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
-    "mitarbeiter": "M03",
-    "monat": "2026-11"
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "unterkunft",
-     "schirm": "Profil › Meine Unterkunft › Problem melden",
-     "anker": "mitarbeiter-unterkunft"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "unterkunft.problemMelden",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2189",
-     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "halter": "unterkunft",
-     "bereich": "unterkunft"
-    }
-   ],
-   "deckt": [
-    "kontrolle:unterkunft.problemMelden|LIVE RIGHT REMOVED",
-    "tor:unterkunft.problemMelden"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Profil › Meine Unterkunft › Problem melden"
-   },
-   "text": "Rita Falk, droit retiré dans la même session, tente unterkunft.problemMelden : refus",
-   "rezept": {
-    "ankerVorschlag": [
-     "mitarbeiter-unterkunft"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-unterkunft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "funktion": [
-    "BE|mitarbeiter|mitarbeiter-unterkunft"
-   ],
-   "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "unterkunft"
-    }
-   }
-  },
-  {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:14",
+   "uhr": "2026-12-07T18:13",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1291,7 +1213,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:15",
+   "uhr": "2026-12-07T18:14",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1391,7 +1313,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:16",
+   "uhr": "2026-12-07T18:15",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1477,7 +1399,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:17",
+   "uhr": "2026-12-07T18:16",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1557,7 +1479,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:18",
+   "uhr": "2026-12-07T18:17",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1646,7 +1568,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:19",
+   "uhr": "2026-12-07T18:18",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1731,7 +1653,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:20",
+   "uhr": "2026-12-07T18:19",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1815,7 +1737,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRegelnRepository.setzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:21",
+   "uhr": "2026-12-07T18:20",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1901,7 +1823,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:22",
+   "uhr": "2026-12-07T18:21",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1991,7 +1913,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.anlegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:23",
+   "uhr": "2026-12-07T18:22",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2088,7 +2010,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:24",
+   "uhr": "2026-12-07T18:23",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2182,7 +2104,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:25",
+   "uhr": "2026-12-07T18:24",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2271,7 +2193,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:26",
+   "uhr": "2026-12-07T18:25",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2358,7 +2280,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:27",
+   "uhr": "2026-12-07T18:26",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2444,7 +2366,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:28",
+   "uhr": "2026-12-07T18:27",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2523,7 +2445,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.nachfassBestaetigen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:29",
+   "uhr": "2026-12-07T18:28",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2609,7 +2531,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.tagSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:30",
+   "uhr": "2026-12-07T18:29",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2690,7 +2612,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:31",
+   "uhr": "2026-12-07T18:30",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2782,7 +2704,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:32",
+   "uhr": "2026-12-07T18:31",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2869,7 +2791,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:33",
+   "uhr": "2026-12-07T18:32",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2944,7 +2866,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:34",
+   "uhr": "2026-12-07T18:33",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3038,7 +2960,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:35",
+   "uhr": "2026-12-07T18:34",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3125,7 +3047,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:36",
+   "uhr": "2026-12-07T18:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3211,7 +3133,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:37",
+   "uhr": "2026-12-07T18:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3302,7 +3224,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:38",
+   "uhr": "2026-12-07T18:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3385,7 +3307,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:39",
+   "uhr": "2026-12-07T18:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3473,7 +3395,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:40",
+   "uhr": "2026-12-07T18:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3558,7 +3480,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:41",
+   "uhr": "2026-12-07T18:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3646,7 +3568,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planErzeugen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:42",
+   "uhr": "2026-12-07T18:41",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3729,7 +3651,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:43",
+   "uhr": "2026-12-07T18:42",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3810,7 +3732,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:44",
+   "uhr": "2026-12-07T18:43",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3901,7 +3823,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:45",
+   "uhr": "2026-12-07T18:44",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3987,7 +3909,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:46",
+   "uhr": "2026-12-07T18:45",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -4073,7 +3995,7 @@
   {
    "id": "2026-12-07|master|rechte-rueckgabe|unterkunft|unterkunft#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:47",
+   "uhr": "2026-12-07T18:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4120,7 +4042,6 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-12-07|unterkunft|recht-entzogen|unterkunft.problemMelden#kontrolle",
     "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
     "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
     "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
@@ -4159,7 +4080,7 @@
   {
    "id": "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:48",
+   "uhr": "2026-12-07T18:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4209,7 +4130,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenBestaetigen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:49",
+   "uhr": "2026-12-07T18:48",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4300,7 +4221,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenZuruecknehmen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:50",
+   "uhr": "2026-12-07T18:49",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4386,15 +4307,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:51",
+   "uhr": "2026-12-07T18:50",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3658)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3690)",
    "tor": "verwaltung.dokumentRegelSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3658",
+   "torOrt": "src/modules/verwaltung/repository.js:3690",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "verwaltung",
@@ -4424,7 +4345,7 @@
      "porte": "verwaltung.dokumentRegelSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3663",
+     "zeile": "src/modules/verwaltung/repository.js:3695",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -4466,15 +4387,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:52",
+   "uhr": "2026-12-07T18:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3423)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3455)",
    "tor": "verwaltungRepository.dokumentAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3423",
+   "torOrt": "src/modules/verwaltung/repository.js:3455",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
@@ -4503,7 +4424,7 @@
      "porte": "verwaltungRepository.dokumentAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -4542,15 +4463,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:53",
+   "uhr": "2026-12-07T18:52",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3415)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3447)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3415",
+   "torOrt": "src/modules/verwaltung/repository.js:3447",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -4581,7 +4502,7 @@
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -4623,15 +4544,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:54",
+   "uhr": "2026-12-07T18:53",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3413)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3445)",
    "tor": "verwaltungRepository.dokumentLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3413",
+   "torOrt": "src/modules/verwaltung/repository.js:3445",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -4666,7 +4587,7 @@
      "porte": "verwaltungRepository.dokumentLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -4709,15 +4630,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentPruefen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:55",
+   "uhr": "2026-12-07T18:54",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3419)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3451)",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3419",
+   "torOrt": "src/modules/verwaltung/repository.js:3451",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -4745,7 +4666,7 @@
      "porte": "verwaltungRepository.dokumentPruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -4787,15 +4708,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:56",
+   "uhr": "2026-12-07T18:55",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3403)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3435)",
    "tor": "verwaltungRepository.dokumentSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3403",
+   "torOrt": "src/modules/verwaltung/repository.js:3435",
    "eingabe": {
     "mitarbeiterId": "m15",
     "typId": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
@@ -4829,7 +4750,7 @@
      "porte": "verwaltungRepository.dokumentSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -4872,15 +4793,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:57",
+   "uhr": "2026-12-07T18:56",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3376)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3408)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3376",
+   "torOrt": "src/modules/verwaltung/repository.js:3408",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -4917,7 +4838,7 @@
      "porte": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -4959,15 +4880,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:58",
+   "uhr": "2026-12-07T18:57",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3366)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3398)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3366",
+   "torOrt": "src/modules/verwaltung/repository.js:3398",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "name": "LAUF 4 Essai-Typ A",
@@ -5003,7 +4924,7 @@
      "porte": "verwaltungRepository.dokumentTypLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5045,15 +4966,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:59",
+   "uhr": "2026-12-07T18:58",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3382)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3414)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
-   "torOrt": "src/modules/verwaltung/repository.js:3382",
+   "torOrt": "src/modules/verwaltung/repository.js:3414",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -5087,7 +5008,7 @@
      "porte": "verwaltungRepository.dokumentTypPflichtUmschalten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5129,15 +5050,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:00",
+   "uhr": "2026-12-07T18:59",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3350)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3382)",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3350",
+   "torOrt": "src/modules/verwaltung/repository.js:3382",
    "eingabe": {
     "name": "LAUF 4 Essai-Typ A",
     "kategorie": "sonstiges",
@@ -5174,7 +5095,7 @@
      "porte": "verwaltungRepository.dokumentTypSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5217,15 +5138,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:01",
+   "uhr": "2026-12-07T19:00",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3371)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3403)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3371",
+   "torOrt": "src/modules/verwaltung/repository.js:3403",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -5262,7 +5183,7 @@
      "porte": "verwaltungRepository.dokumentTypWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5304,15 +5225,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:02",
+   "uhr": "2026-12-07T19:01",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3417)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3449)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3417",
+   "torOrt": "src/modules/verwaltung/repository.js:3449",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -5351,7 +5272,7 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5393,15 +5314,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.funktionenSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:03",
+   "uhr": "2026-12-07T19:02",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3477)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3509)",
    "tor": "verwaltungRepository.funktionenSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3477",
+   "torOrt": "src/modules/verwaltung/repository.js:3509",
    "eingabe": {
     "maId": "m03",
     "funktionen": [
@@ -5442,7 +5363,7 @@
      "porte": "verwaltungRepository.funktionenSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5484,15 +5405,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:04",
+   "uhr": "2026-12-07T19:03",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3473)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3505)",
    "tor": "verwaltungRepository.kostenLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3473",
+   "torOrt": "src/modules/verwaltung/repository.js:3505",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
@@ -5519,7 +5440,7 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5561,15 +5482,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:05",
+   "uhr": "2026-12-07T19:04",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3463)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3495)",
    "tor": "verwaltungRepository.kostenSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3463",
+   "torOrt": "src/modules/verwaltung/repository.js:3495",
    "eingabe": {
     "kategorie": "verpflegung",
     "kategorieFrei": "",
@@ -5610,7 +5531,7 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5653,15 +5574,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:06",
+   "uhr": "2026-12-07T19:05",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3475)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3507)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3475",
+   "torOrt": "src/modules/verwaltung/repository.js:3507",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
@@ -5690,7 +5611,7 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5732,15 +5653,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.medizinischOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:07",
+   "uhr": "2026-12-07T19:06",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3426)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3458)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3426",
+   "torOrt": "src/modules/verwaltung/repository.js:3458",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Petra Sommer",
@@ -5774,7 +5695,7 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5816,15 +5737,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:08",
+   "uhr": "2026-12-07T19:07",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3430)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3430",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -5861,7 +5782,7 @@
      "porte": "verwaltungRepository.mitarbeiterEntfernt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5903,15 +5824,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:09",
+   "uhr": "2026-12-07T19:08",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3481)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3513)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3481",
+   "torOrt": "src/modules/verwaltung/repository.js:3513",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
@@ -5946,7 +5867,7 @@
      "porte": "verwaltungRepository.psaArtikelLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -5988,15 +5909,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:10",
+   "uhr": "2026-12-07T19:09",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3480)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3512)",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3480",
+   "torOrt": "src/modules/verwaltung/repository.js:3512",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "name": "VT2609 Warnweste",
@@ -6034,7 +5955,7 @@
      "porte": "verwaltungRepository.psaArtikelSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6076,15 +5997,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:11",
+   "uhr": "2026-12-07T19:10",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3482)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3514)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3482",
+   "torOrt": "src/modules/verwaltung/repository.js:3514",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -6120,7 +6041,7 @@
      "porte": "verwaltungRepository.psaArtikelWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6162,15 +6083,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLiefern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:12",
+   "uhr": "2026-12-07T19:11",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3484)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3516)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
-   "torOrt": "src/modules/verwaltung/repository.js:3484",
+   "torOrt": "src/modules/verwaltung/repository.js:3516",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "basis": {
@@ -6203,7 +6124,7 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6245,15 +6166,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:13",
+   "uhr": "2026-12-07T19:12",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3495)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3527)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3495",
+   "torOrt": "src/modules/verwaltung/repository.js:3527",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
@@ -6288,7 +6209,7 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6330,15 +6251,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:14",
+   "uhr": "2026-12-07T19:13",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3483)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3515)",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3483",
+   "torOrt": "src/modules/verwaltung/repository.js:3515",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "artikelId": "vt2609-psa-art-weste",
@@ -6377,7 +6298,7 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6419,15 +6340,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:15",
+   "uhr": "2026-12-07T19:14",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3496)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3528)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3496",
+   "torOrt": "src/modules/verwaltung/repository.js:3528",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",
@@ -6463,7 +6384,7 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6505,15 +6426,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:16",
+   "uhr": "2026-12-07T19:15",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3498)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3530)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3498",
+   "torOrt": "src/modules/verwaltung/repository.js:3530",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
@@ -6549,7 +6470,7 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6591,15 +6512,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:17",
+   "uhr": "2026-12-07T19:16",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3436)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3468)",
    "tor": "verwaltungRepository.schulungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3436",
+   "torOrt": "src/modules/verwaltung/repository.js:3468",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
@@ -6634,7 +6555,7 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6676,15 +6597,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:18",
+   "uhr": "2026-12-07T19:17",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3428)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3460)",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3428",
+   "torOrt": "src/modules/verwaltung/repository.js:3460",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "mitarbeiterId": "m02",
@@ -6722,7 +6643,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6765,15 +6686,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:19",
+   "uhr": "2026-12-07T19:18",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3438)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3470)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3438",
+   "torOrt": "src/modules/verwaltung/repository.js:3470",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
@@ -6809,7 +6730,7 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6851,15 +6772,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:20",
+   "uhr": "2026-12-07T19:19",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3461)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3493)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
-   "torOrt": "src/modules/verwaltung/repository.js:3461",
+   "torOrt": "src/modules/verwaltung/repository.js:3493",
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
@@ -6895,7 +6816,7 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -6937,15 +6858,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:21",
+   "uhr": "2026-12-07T19:20",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3459)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltungRepository.uebertragVerfallBuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3459",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
@@ -6996,7 +6917,7 @@
      "porte": "verwaltungRepository.uebertragVerfallBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -7032,15 +6953,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:22",
+   "uhr": "2026-12-07T19:21",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3443)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3475)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-   "torOrt": "src/modules/verwaltung/repository.js:3443",
+   "torOrt": "src/modules/verwaltung/repository.js:3475",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -7075,7 +6996,7 @@
      "porte": "verwaltungRepository.urlaubJahrUebernehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -7111,15 +7032,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:23",
+   "uhr": "2026-12-07T19:22",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3440)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3472)",
    "tor": "verwaltungRepository.urlaubSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3440",
+   "torOrt": "src/modules/verwaltung/repository.js:3472",
    "eingabe": {
     "maId": "m15",
     "konto": {
@@ -7164,7 +7085,7 @@
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -7206,15 +7127,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:24",
+   "uhr": "2026-12-07T19:23",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3446)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3478)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3446",
+   "torOrt": "src/modules/verwaltung/repository.js:3478",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -7250,7 +7171,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -7292,15 +7213,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVerbuchen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:25",
+   "uhr": "2026-12-07T19:24",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3445)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3477)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3445",
+   "torOrt": "src/modules/verwaltung/repository.js:3477",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -7337,7 +7258,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -7379,15 +7300,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:26",
+   "uhr": "2026-12-07T19:25",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3458)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3490)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-   "torOrt": "src/modules/verwaltung/repository.js:3458",
+   "torOrt": "src/modules/verwaltung/repository.js:3490",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
@@ -7399,7 +7320,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:2406"
+     "quelle": "src/modules/verwaltung/repository.js:2438"
     }
    },
    "erwartet": {
@@ -7423,7 +7344,7 @@
      "porte": "verwaltungRepository.urlaubVorlageEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -7465,15 +7386,15 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:27",
+   "uhr": "2026-12-07T19:26",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3456)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3488)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3456",
+   "torOrt": "src/modules/verwaltung/repository.js:3488",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
@@ -7508,7 +7429,7 @@
      "porte": "verwaltungRepository.urlaubVorlageSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3518",
+     "zeile": "src/modules/verwaltung/repository.js:3550",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -7550,7 +7471,7 @@
   {
    "id": "2026-12-07|master|rechte-rueckgabe|verwaltung|verwaltung#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:28",
+   "uhr": "2026-12-07T19:27",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -7641,15 +7562,15 @@
   {
    "id": "2026-12-07|fuhrpark|ohne-v1|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:29",
+   "uhr": "2026-12-07T19:28",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1584)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1590)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1584",
+   "torOrt": "src/modules/fuhrpark/repository.js:1590",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Dennis Baum",
@@ -7718,7 +7639,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:30",
+   "uhr": "2026-12-07T19:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7795,7 +7716,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:31",
+   "uhr": "2026-12-07T19:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7880,7 +7801,7 @@
   {
    "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:32",
+   "uhr": "2026-12-07T19:31",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -7950,15 +7871,15 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:33",
+   "uhr": "2026-12-07T19:32",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3430)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3430",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8018,15 +7939,15 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:34",
+   "uhr": "2026-12-07T19:33",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1584)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1590)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1584",
+   "torOrt": "src/modules/fuhrpark/repository.js:1590",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8084,7 +8005,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:35",
+   "uhr": "2026-12-07T19:34",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -8156,7 +8077,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:36",
+   "uhr": "2026-12-07T19:35",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8215,7 +8136,7 @@
   {
    "id": "2026-12-07|verwaltung|monat-zu|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:37",
+   "uhr": "2026-12-07T19:36",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8283,15 +8204,15 @@
   {
    "id": "2026-12-07|verwaltung|ohne-g3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:38",
+   "uhr": "2026-12-07T19:37",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1584)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1590)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1584",
+   "torOrt": "src/modules/fuhrpark/repository.js:1590",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8349,15 +8270,15 @@
   {
    "id": "2026-12-07|gf|veraltet|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:39",
+   "uhr": "2026-12-07T19:38",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1584)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1590)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1584",
+   "torOrt": "src/modules/fuhrpark/repository.js:1590",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Bettina Rau",
@@ -8442,15 +8363,15 @@
   {
    "id": "2026-12-07|fuhrpark|ohne-w0|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:40",
+   "uhr": "2026-12-07T19:39",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1584)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1590)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1584",
+   "torOrt": "src/modules/fuhrpark/repository.js:1590",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Dennis Baum",
@@ -8524,7 +8445,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-g0|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:41",
+   "uhr": "2026-12-07T19:40",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -8591,7 +8512,7 @@
   {
    "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:42",
+   "uhr": "2026-12-07T19:41",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -8678,7 +8599,7 @@
   {
    "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:43",
+   "uhr": "2026-12-07T19:42",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8775,7 +8696,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-g3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:44",
+   "uhr": "2026-12-07T19:43",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8834,7 +8755,7 @@
   {
    "id": "2026-12-07|gf|veraltet|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:45",
+   "uhr": "2026-12-07T19:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8915,7 +8836,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:46",
+   "uhr": "2026-12-07T19:45",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -8990,7 +8911,7 @@
   {
    "id": "2026-12-07|gf|veraltet|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:47",
+   "uhr": "2026-12-07T19:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9085,7 +9006,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:48",
+   "uhr": "2026-12-07T19:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -9168,7 +9089,7 @@
   {
    "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:49",
+   "uhr": "2026-12-07T19:48",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

@@ -485,7 +485,13 @@ const _durchfuehrungRepositoryRoh = {
       }
     }
     invalidate();
-    return schichten[schichtKey] || null;
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE NO-OP SE NOMME AUSSI A
+    // L'APPELANT (K1690) : le drapeau `unveraendert`, deja calcule pour
+    // taire le journal, voyage avec la piece rendue — transitoire, jamais
+    // range au magasin. Le wrapper zeitbefund s'en sert pour ne pas
+    // retracer un second clic qui n'a rien change.
+    const fertig = schichten[schichtKey] || null;
+    return fertig ? { ...fertig, unveraendert } : null;
   },
 
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-17T21:18:28.645Z",
+ "erzeugtAm": "2026-10-17T22:07:33.514Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10924,6 +10924,16 @@
      ]
     },
     {
+     "id": "2026-11-27|mitarbeiter|falscher-akteur|unterkunft.problemMelden#kontrolle",
+     "tor": "unterkunft.problemMelden",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:unterkunft.problemMelden>kv:state:eventlog",
+      "lien:unterkunft.problemMelden>kv:state:notifv2",
+      "lien:unterkunft.problemMelden>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-27|mitarbeiter|ohne-g0|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
      "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "akteur": "mitarbeiter",
@@ -11160,6 +11170,16 @@
       "lien:dokumentAblage.unterschreiben>kv:state:fileindex",
       "lien:dokumentAblage.unterschreiben>kv:state:notifv2",
       "lien:dokumentAblage.unterschreiben>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|mitarbeiter|recht-entzogen|unterkunft.problemMelden#kontrolle",
+     "tor": "unterkunft.problemMelden",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:unterkunft.problemMelden>kv:state:eventlog",
+      "lien:unterkunft.problemMelden>kv:state:notifv2",
+      "lien:unterkunft.problemMelden>tabelle:notifications"
      ]
     },
     {
@@ -11722,16 +11742,6 @@
       "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:notifv2",
       "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
       "lien:sonstigeAntraegeRepository.tauschZurueckziehen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|unterkunft.problemMelden#kontrolle",
-     "tor": "unterkunft.problemMelden",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:unterkunft.problemMelden>kv:state:eventlog",
-      "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>tabelle:notifications"
      ]
     },
     {
@@ -54828,16 +54838,6 @@
      ]
     },
     {
-     "id": "2026-12-07|unterkunft|recht-entzogen|unterkunft.problemMelden#kontrolle",
-     "tor": "unterkunft.problemMelden",
-     "akteur": "unterkunft",
-     "deckt": [
-      "lien:unterkunft.problemMelden>kv:state:eventlog",
-      "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
      "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "akteur": "unterkunft",
@@ -56585,9 +56585,6 @@
     "statistikRepository.kostenmodellZuruecksetzen>kv:state:statistik",
     "statistikRepository.zuordnungSetzen>kv:state:eventlog",
     "statistikRepository.zuordnungSetzen>kv:state:statistik",
-    "unterkunft.problemMelden>kv:state:eventlog",
-    "unterkunft.problemMelden>kv:state:notifv2",
-    "unterkunft.problemMelden>tabelle:notifications",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:unterkunft_entscheidung_regeln",
     "unterkunftEntscheidungRepository.entscheidungFesthalten>kv:state:eventlog",
@@ -69478,11 +69475,11 @@
   ],
   "mitarbeiter-unterkunft": [
    "2026-11-26|unterkunft|funktion|uh-r4#v3",
+   "2026-11-27|mitarbeiter|falscher-akteur|unterkunft.problemMelden#kontrolle",
    "2026-11-27|mitarbeiter|ohne-g0|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle",
    "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle",
    "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle",
-   "2026-11-27|statistiker|falscher-akteur|unterkunft.problemMelden#kontrolle"
+   "2026-11-27|mitarbeiter|recht-entzogen|unterkunft.problemMelden#kontrolle"
   ],
   "mitarbeiter-urlaub": [
    "2026-11-26|mitarbeiter|antrag-urlaub|M02#v3",

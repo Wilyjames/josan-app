@@ -258,14 +258,23 @@ const _projekteRepositoryRoh = {
   // objet simple reste admis pour un champ entier qui ne dépend de rien.
   async aendern(id, patch, akteur) {
     let teil = null;
+    let unveraendert = false;
     await sSeriell(PROJEKTE_KEY, async () => {
       const alle = await sGet(PROJEKTE_KEY, []);
       const i = alle.findIndex((p) => p.id === id);
       if (i < 0) throw new Error("Projekt nicht gefunden");
       teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {});
+      // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME PATCH REPOSE NE CHANGE
+      // RIEN : chaque champ envoye porte deja sa valeur au magasin. Le second
+      // clic ne repousse pas `geaendert` et n'ecrit pas une seconde ligne qui
+      // raconterait un changement qui n'a pas eu lieu (K1690).
+      unveraendert = Object.keys(teil).length > 0
+        && Object.keys(teil).every((f) => JSON.stringify(alle[i][f]) === JSON.stringify(teil[f]));
+      if (unveraendert) return;
       alle[i] = { ...alle[i], ...teil, geaendert: new Date().toISOString() };
       await sSet(PROJEKTE_KEY, alle);
     });
+    if (unveraendert) return;
     await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,
       ref: { projektId: id, felder: Object.keys(teil || {}) } });
     invalidiere();

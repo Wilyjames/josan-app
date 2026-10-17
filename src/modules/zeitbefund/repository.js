@@ -417,6 +417,14 @@ const _roh = {
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
       vorher = A[k] || null;
+      // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME VERDICT REPOSE N'EST
+      // PAS UNE DECISION : la case porte deja ce statut et ce motif, le
+      // second clic la rend telle quelle — pas de nouveau ts, pas de seconde
+      // ligne au Verlauf. Un statut ou un motif DIFFERENT reste une vraie
+      // decision et passe.
+      const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
+      const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
+      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true };
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
@@ -469,6 +477,16 @@ const _roh = {
       ts, ...(planNetto == null ? {} : { plan: planNetto }),
       ...(pause == null ? {} : { pause }),
     };
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LA MEME HEURE REPOSEE N'EST PAS
+    // UNE DECISION (la regle de checkinKorrigieren) : la case porte deja ces
+    // heures, cet abgleich, cette pause — le second clic la rend telle
+    // quelle, sans nouveau ts, sans seconde quelle, sans seconde ligne au
+    // Verlauf. Effacer une case deja vide ne s'ecrit pas non plus.
+    const feldGleich = (x, y) => (x == null ? null : x) === (y == null ? null : y);
+    if ((!wert && !vorher) || (wert && vorher && vorher.von === wert.von && vorher.bis === wert.bis
+      && feldGleich(vorher.st, wert.st) && feldGleich(vorher.plan, wert.plan)
+      && feldGleich(vorher.pause, wert.pause)))
+      return { id, ist: vorher, quelle, schon: true };
     await spiegelEintrag("state:ist", k, wert);
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
@@ -595,6 +613,12 @@ const _roh = {
       schichtDatum: schichtDatum || tag,
     });
     const quelle = quelleVon({ wer: akteur, wann: jetztIso(), kanal });
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE SECOND CLIC QUI N'A RIEN
+    // CHANGE NE SE RETRACE PAS : la porte appelee nomme son no-op
+    // (`unveraendert`, K1690) ; quand le statut, le motif et la notiz sont
+    // deja ceux du magasin, ni la quelle ni la ligne zeitbefund ne doublent.
+    if (ergebnis && ergebnis.unveraendert)
+      return { id, eintrag: ergebnis, quelle, schon: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.quellen = { ...z.quellen, durchfuehrung: quelle };
@@ -689,6 +713,16 @@ const _roh = {
     if (rFehler) throw new Error(rFehler);
     if (!id || !korrekturId) throw new Error(KORREKTUR_UNBEKANNT);
     const r = clean(rolle).toLowerCase();
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME REGARD REPOSE N'EST PAS
+    // UN SECOND REGARD : ce role a deja vise cette correction, avec le meme
+    // commentaire — le second clic rend la marque telle quelle (pas de
+    // nouveau ts, pas de seconde ligne au Verlauf). Un commentaire DIFFERENT
+    // reste une vraie parole et passe. La porte est serialisee : la lecture
+    // d'ici est celle que l'ecriture d'en dessous relira.
+    const Z0 = (await sGet(ZEITBEFUND_KEY, {})) || {};
+    const kAlt = (((Z0[id] || {}).korrekturen) || []).find((x) => x && x.id === korrekturId) || null;
+    if (kAlt && kAlt.gesehenVon && kAlt.gesehenVon[r]
+      && (kAlt.gesehenVon[r].kommentar || null) === (clean(kommentar) || null)) return kAlt;
     let getroffen = null;
     await zusatzSchreiben(id, (alt) => {
       if (!alt) return null;
@@ -1137,6 +1171,13 @@ const _roh = {
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
       vorher = A[k] || null;
+      // 17.10.2026 (BUGS-947 · train 4, D1) — REPRENDRE UNE CASE DEJA OUVERTE
+      // NE S'ECRIT PAS : le premier clic a vide la case et retire la source ;
+      // le second trouve le monde deja dans l'etat vise et le rend tel quel —
+      // pas de ligne « offen -> offen » au Verlauf.
+      const Z0 = (await sGet(ZEITBEFUND_KEY, {})) || {};
+      if (!vorher && !(Z0[id] && Z0[id].quellen && Z0[id].quellen.praesenz))
+        return { id, status: "offen", vorher: null, schon: true };
       await spiegelEintrag("state:anwesen", k, null);
     }
     await zusatzSchreiben(id, (alt) => {
@@ -1162,16 +1203,20 @@ const _roh = {
   async abwesenheitZuruecknehmen({ antragId, akteur, rolle, grund } = {}) {
     if (!clean(grund)) throw new Error(RUECKNAHME_OHNE_GRUND);
     if (!antragId) throw new Error(ANTRAG_UNBEKANNT);
+    // 17.10.2026 (BUGS-947 · train 4, D1) — retrait DUR : la garde d'absence
+    // EST la garde d'etat (le premier clic a retire la piece, le second ne la
+    // trouve plus). La recherche et le retrait se nomment par la MEME liste
+    // et la MEME clef, la forme que la garde du retrait dur sait lire.
     const listeVorher = await sGet("state:antraege", []);
-    const weg = (Array.isArray(listeVorher) ? listeVorher : [])
-      .find((a) => a && a.id === antragId && a.quelle === "buero") || null;
+    const alle = Array.isArray(listeVorher) ? listeVorher : [];
+    const weg = alle.find((a) => a && a.id === antragId && a.quelle === "buero") || null;
     if (!weg) throw new Error(ANTRAG_UNBEKANNT);
     // S206-8 : idem pour la reprise — elle efface sur toute la période.
     await abschlussWacheZeitraum({ von: weg.von, bis: weg.bis || weg.von, rolle, grund });
     await sSeriell("state:antraege", async () => {
       const frisch = await sGet("state:antraege", []);
-      const liste = Array.isArray(frisch) ? frisch : [];
-      await sSet("state:antraege", liste.filter((a) => !(a && a.id === antragId)));
+      const alle = Array.isArray(frisch) ? frisch : [];
+      await sSet("state:antraege", alle.filter((a) => !(a && a.id === antragId)));
       return weg;
     });
     for (const t of tageZwischen(weg.von, weg.bis || weg.von)) {

@@ -2921,7 +2921,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:206",
+     "zeile": "src/modules/projekte/qmFreigabe.js:211",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3048,7 +3048,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:206",
+     "zeile": "src/modules/projekte/qmFreigabe.js:211",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -4850,7 +4850,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:206",
+     "zeile": "src/modules/projekte/qmFreigabe.js:211",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -4933,7 +4933,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:206",
+     "zeile": "src/modules/projekte/qmFreigabe.js:211",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -6077,6 +6077,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -6110,46 +6114,56 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "RÜCKWEG",
-    "DOUBLE CLICK"
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:206",
+     "zeile": "src/modules/projekte/qmFreigabe.js:211",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
     {
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/projekte/qmFreigabe.js:186",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule ligne qm_freigabe_zurueckgezogen et un seul jeu de cloches : le second appui trouve qu'il n'y a plus rien à retirer et rend { art: « unveraendert » } sans écrire"
+    },
+    {
+     "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:183",
+     "zeile": "src/modules/projekte/qmFreigabe.js:72",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le retrait rejoué n'écrit rien : sans libération en place la porte rend « unveraendert » (freigabe: null), ni seconde ligne ni seconde cloche",
-     "quelle": "src/modules/projekte/qmFreigabe.js:181"
+     "quelle": "src/modules/projekte/qmFreigabe.js:186"
     },
     {
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:185",
+     "zeile": "src/modules/projekte/qmFreigabe.js:190",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "qm_freigabe_zurueckgezogen",
-     "quelle": "src/modules/projekte/qmFreigabe.js:186"
+     "quelle": "src/modules/projekte/qmFreigabe.js:191"
     },
     {
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:193",
+     "zeile": "src/modules/projekte/qmFreigabe.js:198",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -6167,15 +6181,6 @@
      "erwartung": "R0 : la porte défait la libération posée par freigabeErteilen ; l'écran Kontrolle vorbereiten relit le modèle « nicht freigegeben » et le Verlauf garde qm_freigabe_zurueckgezogen avec son motif"
     },
     {
-     "porte": "qmFreigabeRepository.freigabeZurueckziehen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "rot",
-     "grund": "D1",
-     "bedeutung": "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
-     "ergebnis": "ok",
-     "erwartung": "rot D1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
-    },
-    {
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "RÜCKWEG",
      "stand": "gruen",
@@ -6186,11 +6191,11 @@
    ],
    "deckt": [
     "kontrolle:qmFreigabeRepository.freigabeZurueckziehen|GOOD ACTOR",
+    "kontrolle:qmFreigabeRepository.freigabeZurueckziehen|DOUBLE CLICK",
     "kontrolle:qmFreigabeRepository.freigabeZurueckziehen|IDEMPOTENCE",
     "kontrolle:qmFreigabeRepository.freigabeZurueckziehen|AUDIT",
     "kontrolle:qmFreigabeRepository.freigabeZurueckziehen|NOTIFICATION",
     "kontrolle:qmFreigabeRepository.freigabeZurueckziehen|RÜCKWEG",
-    "kontrolle:qmFreigabeRepository.freigabeZurueckziehen|DOUBLE CLICK",
     "kontrolle:qmFreigabeRepository.freigabeErteilen|RÜCKWEG",
     "tor:qmFreigabeRepository.freigabeZurueckziehen",
     "tor:qmFreigabeRepository.freigabeErteilen"
@@ -6266,7 +6271,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:206",
+     "zeile": "src/modules/projekte/qmFreigabe.js:211",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -6332,7 +6337,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:184"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
      },
      {
       "was": "état final",
@@ -6362,14 +6367,14 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:184",
+     "zeile": "src/modules/projekte/qmFreigabe.js:189",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:qm_freigaben",
-      "clefQuelle": "src/modules/projekte/qmFreigabe.js:184"
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
      },
      "endzustand": "la porte relit les libérations après la collision, n'y trouve plus rien et rend « unveraendert » : la libération est retirée une seule fois, avec le motif du premier onglet"
     }

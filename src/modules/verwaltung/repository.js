@@ -1247,6 +1247,15 @@ const kv = {
     // n°403 : le motif du contrôle est une note — il suit le fichier, dans la Personalakte.
     const pruefungNotiz = clean(notiz) || null;
     const A = (await akteLesen()) || LEERE_AKTE();
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME VERDICT RE-SIGNE N'EST
+    // PAS UNE DECISION (la regle de checkinKorrigieren) : meme statut, meme
+    // note, et le second clic rend le verdict deja pose — pas de nouvelle
+    // heure de controle, pas de seconde ligne au Verlauf, pas de seconde
+    // cloche chez le porteur. Un statut DIFFERENT ou une note changee reste
+    // une vraie decision et passe.
+    if (alt.pruefung && alt.pruefung.status === status
+      && ((A.dokumente[id] || {}).pruefungNotiz || null) === pruefungNotiz)
+      return alt.pruefung;
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente, [id]: { ...(A.dokumente[id] || {}), pruefungNotiz } } });
     await sSet(VERWALTUNG_KEY, { ...S,
       maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...ohneSensibles(d), pruefung } : d)) });
@@ -2018,6 +2027,25 @@ const kv = {
       if (b == null) return saisie;
       return Math.max(0, (+frisch || 0) + (saisie - b));
     };
+    // ------------------------------------------------------------
+    //  17.10.2026 (BUGS-947 · train 4, D1) — LA SAISIE DEJA APPLIQUEE NE
+    //  S'APPLIQUE PAS DEUX FOIS. L'intention de l'ecran est « mener le compte
+    //  de basis vers saisie » ; or la difference se re-appliquait a chaque
+    //  depart du MEME formulaire — mesure du banc : deux clics en vol
+    //  faisaient anspruch 30 -> 32 (+2 jours de conge que personne n'a
+    //  accordes). Quand le compte frais PORTE deja la saisie, champ par
+    //  champ, le geste est fait : on rend le compte tel quel, sans reecrire
+    //  et sans seconde ligne au Verlauf. Une repetition DELIBEREE du meme
+    //  chiffre ne change rien non plus : il y est deja.
+    // ------------------------------------------------------------
+    const zielErreicht = (name, frisch) => {
+      const saisie = zahlOderNull(konto[name]);
+      return (saisie == null ? 0 : saisie) === (+frisch || 0);
+    };
+    if (bisher.jahr === zielJahr && !ueb.uebernommen
+      && zielErreicht("anspruch", bisher.anspruch)
+      && zielErreicht("genommen", bisher.genommen)
+      && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
       ...(ueb.uebernommen ? { genommenJahre: ueb.konto.genommenJahre } : {}),
@@ -2402,7 +2430,11 @@ const kv = {
     const g = rueckwegGrundWache(grund);
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.urlaubVorlage || null;
-    if (!alt) return { schon: true };
+    // 17.10.2026 (BUGS-947 · train 4, D1) — le retrait d'un singleton se
+    // garde par CE QUE le premier clic a change : le champ lui-meme. La
+    // condition interroge le magasin relu, pas un nom local — meme garde,
+    // dite par son objet (le second clic trouve le champ deja vide et sort).
+    if (!S.urlaubVorlage) return { schon: true };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubVorlage: null });
     const datei = alt.fileId ? await dateiEntfernen(alt.fileId) : null;
     await spure({ aktion: "urlaubvorlage_entfernt", akteur: akteur || null,
