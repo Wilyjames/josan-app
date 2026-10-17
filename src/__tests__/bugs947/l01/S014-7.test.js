@@ -15,6 +15,7 @@
 //  rappel de la fermeture périmée.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -31,7 +32,7 @@ describe("S014-7 · un tour saute se rattrape", () => {
 
   it("le drapeau se BAISSE avant la relance : pas de tour en boucle", () => {
     const i = APP.indexOf("if(planFolgerWartet.current){");
-    const bout = APP.slice(i, i + 120);
+    const bout = koerperAb(APP, i);
     expect(bout.indexOf("planFolgerWartet.current=false")).toBeLessThan(bout.indexOf("setPlanFolgerAnstoss"));
   });
 

@@ -36,7 +36,7 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 const delMat = () => {
   const i = APP.indexOf("const delMat=async(bi,mi)=>{");
   expect(i, "delMat doit exister").toBeGreaterThan(-1);
-  return APP.slice(i, i + 1200);
+  return APP.slice(i, APP.indexOf("},matTagVon(bi,mi));};", i) + 22);
 };
 
 describe("rouge prealable · delMat : la question precede l'ecriture", () => {

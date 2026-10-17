@@ -8,6 +8,7 @@
 //  sans aucune erreur.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -20,7 +21,7 @@ describe("S026-7 · addWeek ne recalait pas sur le lundi", () => {
 
   it("une date illisible n est pas recalee, elle est refusee comme avant", () => {
     const i=APP.indexOf("const addWeek=(mondayStr)=>{");
-    const corps=APP.slice(i,i+200);
+    const corps=koerperAb(APP,i);
     expect(corps).toContain("if(!isNaN(m))m.setDate(");
     expect(corps).toContain('if(isNaN(m))return "ungueltig";');
   });

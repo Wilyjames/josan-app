@@ -25,6 +25,7 @@ describe("JOSAN-V2-F02 · le motif du storno voyage jusqu'a la porte", () => {
   it("le motif reste exige par la boite qui le recueille", () => {
     const i = APP.indexOf('okLabel:tt("Ja, stornieren")');
     expect(i).toBeGreaterThan(-1);
-    expect(APP.slice(i, i + 200)).toContain("pflicht:true");
+    // TRAIN 3 : la borne se derive — jusqu a la fermeture de l appel frage.
+    expect(APP.slice(i, APP.indexOf("}});", i) + 4)).toContain("pflicht:true");
   });
 });

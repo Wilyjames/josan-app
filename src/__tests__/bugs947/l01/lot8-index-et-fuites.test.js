@@ -11,6 +11,7 @@
 //  `tag` d'une semaine, lui, la designe pour de bon.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 
 const APP = fs.readFileSync(
@@ -33,7 +34,7 @@ describe("S022-3 — l'ecriture se designe par le TAG, pas par un indice perime"
 
   it("l'appelant d'apres le dialogue passe le tag", () => {
     const i = APP.indexOf("for(const e of planFolgen.entfernen){");
-    const bloc = APP.slice(i, i + 900);
+    const bloc = koerperAb(APP, i);
     expect(bloc).toContain("const tag2=e.weekTag||\"\";");
     expect(bloc).toContain("if(!tag2)continue;");
     expect(bloc).toContain("updateWeek(tag2,w=>{austrittZelleLeeren(w,e);});");
@@ -88,7 +89,7 @@ describe("S024-1 — une vieille notification sans weekTag ne vise plus au hasar
     // Le site du rapport, designe par son voisinage propre.
     const i = APP.indexOf("if(z.block==null||z.tag==null)return true;");
     expect(i).toBeGreaterThan(0);
-    const bloc = APP.slice(i, i + 700);
+    const bloc = APP.slice(i, APP.indexOf("return false;}", i) + 14);
     expect(bloc).toContain("const w=idx>=0?data.weeks[idx]:null;");
     expect(bloc).toContain("Diese Schicht steht nicht mehr im Plan.");
   });
@@ -205,7 +206,7 @@ describe("S028-2 — une file vide n'est plus confondue avec une file non lue", 
 
   it("donc un dossier supprime recoit enfin son mot", () => {
     const i = APP.indexOf("if(!Array.isArray(gespeichert)||!menueWelt)return;");
-    const bloc = APP.slice(i, i + 300);
+    const bloc = APP.slice(i, APP.indexOf("};", i) + 2);
     expect(bloc).toContain("Nicht mehr vorhanden");
   });
 

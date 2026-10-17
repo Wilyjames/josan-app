@@ -28,7 +28,7 @@ describe("S022-4 · un journal en panne annulait une action d administration dej
   it("resetPw montre toujours le mot de passe, et le journal ne l en empeche plus", () => {
     const i=APP.indexOf('action:"resetPassword"');
     expect(i).toBeGreaterThan(-1);
-    const corps=APP.slice(i,i+900);
+    const corps=APP.slice(i,APP.indexOf("wert:temp}",i)+10);
     expect(corps).toContain('geheimnis:{label:"Neues Passwort — jetzt notieren oder kopieren",wert:temp}');
     expect(corps).toContain('logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt"');
     expect(corps).not.toContain("await logEreignis(");
@@ -36,7 +36,7 @@ describe("S022-4 · un journal en panne annulait une action d administration dej
 
   it("le secret n entre toujours pas au journal", () => {
     const i=APP.indexOf('aktion:"passwort_zurueckgesetzt"');
-    const l=APP.slice(i,i+220);
+    const l=APP.slice(i,APP.indexOf("}).catch",i));
     expect(l).not.toContain("temp");
   });
 });

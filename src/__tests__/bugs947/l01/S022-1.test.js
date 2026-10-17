@@ -8,6 +8,7 @@
 //  inscrivait au journal une modification que personne n'a enregistree.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -24,12 +25,12 @@ describe("S022-1 · une ecriture refusee ne laisse plus de traces d un changemen
     // Le meme patron survit a un AUTRE site (l ajout d un Mitarbeiter,
     // l. 18493) : la mesure se borne donc au corps de `upd`.
     const i=APP.indexOf("const upd=async(id,f,v)=>{");
-    expect(APP.slice(i,i+900)).not.toContain(".catch(e=>toast(tt(schreibFehlerText(e)),\"err\"));");
+    expect(koerperAb(APP,i)).not.toContain(".catch(e=>toast(tt(schreibFehlerText(e)),\"err\"));");
   });
 
   it("les distances et le journal viennent APRES la garde", () => {
     const i=APP.indexOf("const upd=async(id,f,v)=>{");
-    const corps=APP.slice(i,i+2600);
+    const corps=koerperAb(APP,i);
     const garde=corps.indexOf("return;}");
     expect(garde).toBeGreaterThan(-1);
     const dist=corps.indexOf("adresseAktualisieren");

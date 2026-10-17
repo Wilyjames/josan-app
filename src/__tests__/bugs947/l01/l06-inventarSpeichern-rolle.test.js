@@ -23,6 +23,7 @@
 //  relais les transmettent sans les perdre.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisNaechsteMethode } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 
 const APP = fs.readFileSync(
@@ -86,7 +87,7 @@ describe("les deux relais ne perdent pas l objet", () => {
     // garde et ne sont PAS ecrits dans l article.
     const i = REPO.search(/async inventarSpeichern\(artikel[^)]*\)/);
     expect(i).toBeGreaterThan(-1);
-    const corps = REPO.slice(i, i + 1200);
+    const corps = bisNaechsteMethode(REPO, i);
     expect(corps).toMatch(/const felder = \{/);
     expect(corps).not.toMatch(/\.\.\.artikel/);
   });

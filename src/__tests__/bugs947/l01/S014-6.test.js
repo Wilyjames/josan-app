@@ -19,6 +19,7 @@
 //       libellé qui existe déjà (« Kein Mitarbeiter gefunden »).
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 import { sichtbareWahl, wahlIstSichtbar, passtZurSuche } from "../../../lib/bugs947/sichtbareWahl.js";
 
@@ -68,7 +69,7 @@ describe("S014-6 · les deux verrous sont bien poses dans l'ecran", () => {
   it("up() redemande que sa cible soit visible, et le DIT", () => {
     const i = APP.indexOf("const up=async()=>{const f=fRef.current?.files?.[0];");
     expect(i, "LohnView.up doit exister").toBeGreaterThan(-1);
-    const corps = APP.slice(i, i + 900);
+    const corps = koerperAb(APP, i);
     expect(corps).toContain('if(!sel||!wahlIstSichtbar(mas,q,sel))return toast(tt("Kein Mitarbeiter gefunden"),"warn");');
     // La cible n'est lue qu'APRES la garde.
     expect(corps.indexOf("wahlIstSichtbar")).toBeLessThan(corps.indexOf("maId:sel"));

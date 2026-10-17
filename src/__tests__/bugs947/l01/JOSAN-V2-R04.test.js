@@ -20,6 +20,7 @@
 //  épingle leur présence pour qu'ils ne repartent pas.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -27,7 +28,7 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 const corps = () => {
   const i = APP.indexOf("const delPersonenZeile=async(bi,pi)=>{");
   expect(i, "delPersonenZeile doit exister").toBeGreaterThan(-1);
-  return APP.slice(i, i + 2600);
+  return koerperAb(APP, i);
 };
 
 describe("JOSAN-V2-R04 · la rangee d'un mois clos ne part plus", () => {
@@ -48,7 +49,7 @@ describe("JOSAN-V2-R04 · la rangee d'un mois clos ne part plus", () => {
   it("monatSperrt est bien la porte qui TOASTE et rend true", () => {
     expect(APP).toContain("const monatSperrt=(d)=>{");
     const i = APP.indexOf("const monatSperrt=(d)=>{");
-    const def = APP.slice(i, i + 260);
+    const def = APP.slice(i, APP.indexOf("};", i) + 2);
     expect(def).toContain("if(!tagGesperrt(d))return false;");
     expect(def).toContain("Monat abgeschlossen: keine Änderung mehr möglich.");
     expect(def).toContain("return true;};");

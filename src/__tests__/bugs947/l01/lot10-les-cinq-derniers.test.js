@@ -3,6 +3,7 @@
 //  S027-2, S027-8, S030-1, S030-5, S030-8.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 import { vorMonatSchluessel } from "../../../lib/bugs947/periode.js";
 import { wochenEinnahmen } from "../../../lib/bugs947/wochenGeld.js";
@@ -65,7 +66,7 @@ describe("S027-8 — les regles d'heure du menu ne restent plus figees", () => {
   it("le memo qui lit l'instant a une dependance qui avance toute seule", () => {
     const i = APP.indexOf("const menueWelt=useMemo(()=>weltFuerKoordination({");
     expect(i).toBeGreaterThan(0);
-    expect(APP.slice(i, i + 120)).toContain("jetzt:new Date().toISOString(),");
+    expect(koerperAb(APP, i)).toContain("jetzt:new Date().toISOString(),");
     const deps = APP.slice(APP.indexOf("koSchale.gelesen,koSchale.entscheidungen", i));
     expect(deps.slice(0, 80)).toContain("minuteTick");
   });

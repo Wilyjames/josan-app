@@ -17,6 +17,7 @@
 //  possibles, et c'est mesure dans frischerWert.test.js.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 import { frischerWert } from "../../../lib/bugs947/frischerWert.js";
 
@@ -25,7 +26,7 @@ const APP = fs.readFileSync(
 
 describe("S013-4 — l'envoi a tous n'ecrase plus ce qui est arrive pendant la question", () => {
   const i = APP.indexOf("const sendAll=async()=>{");
-  const corps = APP.slice(i, i + 3000);
+  const corps = koerperAb(APP, i);
 
   it("la boite et les horloges d'envoi se posent sur la valeur fraiche", () => {
     expect(corps).toContain("setMsgs(p=>[...(p||[]),...add]);");
@@ -63,7 +64,7 @@ describe("S024-6 — le televersement d'un LN n'ecrase plus les jours voisins", 
 
 describe("S025-3 — un fichier orphelin ne passe plus pour un retrait reussi", () => {
   const i = APP.indexOf("Leistungsnachweis entfernen?");
-  const corps = APP.slice(i, i + 1800);
+  const corps = APP.slice(i, APP.indexOf("toast(tt(\"LN entfernt\"))", i) + 24);
 
   it("l'effacement du fichier est ATTENDU", () => {
     const appel = "sSet(\"file:\"+rec.fileId,null)";
@@ -156,7 +157,7 @@ describe("S026-2 — retirer sa photo peut echouer, et alors on le dit", () => {
 
 describe("S027-1 — « Woche anlegen » ne peut plus echouer en silence", () => {
   const i = APP.indexOf("const leerStarten=async()=>{");
-  const corps = APP.slice(i, i + 900);
+  const corps = koerperAb(APP, i);
 
   it("tout le corps est entoure, lecture et ecriture comprises", () => {
     expect(corps).toContain("try{const sdRoh=await stammdatenLesen();");

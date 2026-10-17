@@ -24,7 +24,7 @@ describe("S028-5 · le plan changeait de main avant que la confirmation soit ecr
   it("l ordre reel dans le texte : antwort d abord, updateWeek ensuite", () => {
     const i=APP.indexOf("const tauschErfasstVon=akteurPerson(verlaufAkteur())");
     expect(i).toBeGreaterThan(-1);
-    const corps=APP.slice(i,i+800);
+    const corps=APP.slice(i,APP.indexOf("tauschImPlan(w,r,ma.name);})",i)+28);
     const ecrit=corps.indexOf("await bestaetigungRepository.antwort({");
     const plan=corps.indexOf("props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);})");
     expect(ecrit).toBeGreaterThan(-1);

@@ -10,6 +10,7 @@
 //  change ; une evaluation dit qu'elle a raison.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 
 const APP = fs.readFileSync(
@@ -124,7 +125,7 @@ describe("S027-6 — une lecture non faite ne compte plus zero (postfach)", () =
 
 describe("S028-6 — une navigation refusee ne change plus la semaine", () => {
   const i = APP.indexOf("onNavigate={(v,z)=>{");
-  const bloc = APP.slice(i, i + 900);
+  const bloc = koerperAb(APP, i);
 
   it("la porte est franchie AVANT toute ecriture d'etat", () => {
     expect(bloc).toContain("onNavigate={(v,z)=>{if(!v||!go(v))return;");
@@ -215,7 +216,7 @@ describe("S012-1 / S125-5 — setP rend un booleen franc, et l'ecran ne ment plu
   it("le rapport de reprise est bati sur ce qui est REELLEMENT passe", () => {
     const j = APP.indexOf("const eintraege=plan.anwendbar||[];");
     expect(j).toBeGreaterThan(0);
-    const bloc = APP.slice(j, j + 4200);
+    const bloc = APP.slice(j, APP.indexOf('?"ok":"warn");', j) + 14);
     expect(bloc).toContain("const getan=[],verweigert=[];");
     expect(bloc).toContain("(setP(a.bi,a.pi,a.tag,f,a.art===AKTION_ART.ENTFERNEN?\"\":a.wert)!==false?getan:verweigert).push(ev);});");
     // Le rapport n'est plus bati AVANT l'application :
@@ -225,7 +226,7 @@ describe("S012-1 / S125-5 — setP rend un booleen franc, et l'ecran ne ment plu
 
   it("et le message groupe ne previent que des actions appliquees", () => {
     const j = APP.indexOf("const eintraege=plan.anwendbar||[];");
-    const bloc = APP.slice(j, j + 4200);
+    const bloc = APP.slice(j, APP.indexOf('?"ok":"warn");', j) + 14);
     expect(bloc).toContain("buendel=benachrichtigungenBuendeln({...plan,anwendbar:getan});");
     expect(bloc).not.toContain("const buendel=benachrichtigungenBuendeln(plan);");
   });

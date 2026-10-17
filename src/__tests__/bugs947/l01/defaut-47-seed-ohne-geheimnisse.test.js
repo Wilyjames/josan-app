@@ -21,6 +21,7 @@
 //  inadvertance serait prise sur le fait.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 import { seedStammdaten, SEED_VERBOTEN, SEED_VERBOTEN_MA, SEED_MITARBEITER_FELDER } from "../../../lib/bugs947/seedAusgabe.js";
 import { ROLLEN_DEF } from "../../../lib/roles.js";
@@ -156,7 +157,7 @@ describe("defaut 47 · l'ecran passe bien par la liste blanche", () => {
   it("le fichier reste bien celui qu'on remet aux employes", () => {
     const i = APP.indexOf("function exportSeedApp(data,hinweise,toast){");
     expect(i).toBeGreaterThan(-1);
-    expect(APP.slice(i, i + 1500)).toContain("App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben");
+    expect(koerperAb(APP, i)).toContain("App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben");
   });
 });
 

@@ -34,13 +34,13 @@ describe("S017-3 / S017-4 · l'horloge du radar bat", () => {
 
   it("le minuteur est RELACHE au demontage : pas de fuite", () => {
     const i = APP.indexOf("const[uhrTick,setUhrTick]=useState(0);");
-    const bout = APP.slice(i, i + 220);
+    const bout = APP.slice(i, APP.indexOf("},[]);", i) + 6);
     expect(bout).toContain("return()=>clearInterval(t);");
   });
 
   it("le radar et les goulots lisent bien ce `heute`", () => {
     const i = APP.indexOf("const[uhrTick,setUhrTick]=useState(0);");
-    const apres = APP.slice(i, i + 900);
+    const apres = APP.slice(i, APP.indexOf("\n  //", i));
     expect(apres).toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig)");
     // et `heute` est dans LEURS dependances, donc ils se rejouent au battement
     expect(apres).toContain("[mat.inventar,mat.bewegungen,data.weeks,heute]");
@@ -48,7 +48,7 @@ describe("S017-3 / S017-4 · l'horloge du radar bat", () => {
 
   it("le `new Date()` par rendu reste exclu — le cache des memos survit", () => {
     const i = APP.indexOf("const[uhrTick,setUhrTick]=useState(0);");
-    const bout = APP.slice(i, i + 300);
+    const bout = APP.slice(i, APP.indexOf("uhrTick]);", i) + 10);
     // `heute` reste un useMemo : il ne change qu'au battement, pas a chaque rendu.
     expect(bout).toContain("const heute=useMemo(()=>new Date(),[");
   });

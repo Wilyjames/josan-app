@@ -40,6 +40,7 @@
 //     allemandes, ce qui est la norme de la maison. Ce banc garde le fait.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -126,7 +127,7 @@ describe("① les quatre oublis d'etat neufs sont un MECANISME, pas une symetrie
     // la correction elle-meme. Et elle precede l'acquisition dans le MEME
     // bloc synchrone : rien ne peut s'intercaler.
     const i = APP.indexOf("useEffect(()=>{kmLauf.current++;");
-    const bloc = APP.slice(i, i + 220);
+    const bloc = koerperAb(APP, i);
     expect(bloc).toContain("kmLauf.current++;busy.current=false;");
     expect(bloc.indexOf("busy.current=false"))
       .toBeLessThan(bloc.indexOf("calc(true)"));
@@ -151,7 +152,7 @@ describe("① les quatre oublis d'etat neufs sont un MECANISME, pas une symetrie
 
   it("`setSrc(null)` empeche la photo du PRECEDENT de rester sur un avatar sans identite", () => {
     const i = APP.indexOf("function Avatar({id,name,size=44}){");
-    const corps = APP.slice(i, i + 420);
+    const corps = koerperAb(APP, APP.indexOf("){", i) + 1);
     expect(corps).toContain("if(!id){setSrc(null);return;}");
     // il vient APRES la lecture du cache : une photo connue gagne toujours.
     expect(corps.indexOf("if(FOTO[id]!==undefined){setSrc(FOTO[id]);return;}"))

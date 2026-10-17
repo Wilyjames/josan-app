@@ -11,6 +11,7 @@
 //  etalement de la valeur du RENDU, apres une question posee a l'homme.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 
 const APP = fs.readFileSync(
@@ -36,7 +37,7 @@ describe("S012-7 — la clef de la ligne de km est stable", () => {
     // qui remet les km a zero — et non par son premier caractere.
     const i = APP.search(/useEffect\(\(\)=>\{[^\n]*setAkm\(\{\}\);setFail\(0\);/);
     expect(i, "l'effet qui remet les km a zero a disparu").toBeGreaterThan(0);
-    const bloc = APP.slice(i, i + 460);
+    const bloc = APP.slice(i, APP.indexOf("},[autos]);", i) + 11);
     // Deux effets, et c'est VOULU : le changement de semaine remet tout a
     // zero et recalcule tout ; un changement du plan ne remet RIEN a zero
     // (sinon une saisie manuelle de km serait effacee par une retouche du
@@ -48,7 +49,7 @@ describe("S012-7 — la clef de la ligne de km est stable", () => {
   it("et le calcul non force ne recalcule que ce qui manque", () => {
     const i = APP.indexOf("const calc=async(force,schon)=>{");
     expect(i).toBeGreaterThan(0);
-    const corps = APP.slice(i, i + 700);
+    const corps = koerperAb(APP, i);
     expect(corps).toContain("const vorhanden=force?{}:(schon||{});");
     expect(corps).toContain("if(vorhanden[k]!=null)continue;");
     // la borne est bien « deja mesure », y compris une mesure a zero :
@@ -72,7 +73,7 @@ describe("S012-7 — la clef de la ligne de km est stable", () => {
 
 describe("S028-8 / S031-4 — la cloture d'une semaine n'ecrase plus les autres", () => {
   const i = APP.indexOf("setAbschluss(p=>({...(p||{}),[week.tag]:");
-  const bloc = APP.slice(i, i + 420);
+  const bloc = APP.slice(i, APP.indexOf("}}));", i) + 5);
 
   it("l'ecriture part de la valeur fraiche, pas de celle du rendu", () => {
     expect(i).toBeGreaterThan(0);
