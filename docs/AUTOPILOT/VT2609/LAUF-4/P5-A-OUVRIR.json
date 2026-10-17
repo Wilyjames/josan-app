@@ -5255,9 +5255,9 @@
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
     "tranche": {
      "quoi": "un EMPLACEMENT de la Lage derriere lage.bilanz-tor, pas une vue autonome",
-     "ou_je_l_ai_verifie": "src/legacy/App.jsx:5653 — bilanz={bilanzSichtbar ? <div data-anker=\"lage.bilanz-tor\"><BilanzWoche …",
-     "deux_ancres_a_ne_pas_confondre": "« lage.bilanz-tor » est l EMPLACEMENT dans la Lage (App.jsx:5653) ; « bilanz.tor » est la section du panneau lui-meme (src/modules/smart/components/BilanzWoche.jsx:38). Le registre donnait la seconde comme ancre de porte : elle est DANS ce qui apparait, donc elle ne peut pas etre le geste qui ouvre.",
-     "forme_attendue": "OUVERTE_A_L_ARRIVEE : bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) (App.jsx:4552) — aucun pas a jouer, le panneau est monte des l arrivee sur la Lage.",
+     "ou_je_l_ai_verifie": "src/legacy/App.jsx, la ligne unique bilanz={bilanzSichtbar ? <div data-anker=\"lage.bilanz-tor\"><BilanzWoche …",
+     "deux_ancres_a_ne_pas_confondre": "« lage.bilanz-tor » est l EMPLACEMENT dans la Lage (le div data-anker=\"lage.bilanz-tor\", unique dans App.jsx) ; « bilanz.tor » est la section du panneau lui-meme (src/modules/smart/components/BilanzWoche.jsx:38). Le registre donnait la seconde comme ancre de porte : elle est DANS ce qui apparait, donc elle ne peut pas etre le geste qui ouvre.",
+     "forme_attendue": "OUVERTE_A_L_ARRIVEE : bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) (const bilanzSichtbar=aufLage, unique dans App.jsx) — aucun pas a jouer, le panneau est monte des l arrivee sur la Lage.",
      "profil_exige": "BILANZ_PROFILE = master, chefin, teamleiter, qm (src/modules/smart/bilanzRepository.js:29). Sous einsatzleiter il ne se montera PAS, et l echec serait du au profil, pas a l ancre.",
      "a_verifier_a_l_ecran": "le registre nomme BilanzSchirm.jsx et ses ancres (bilanz, bilanz-liste, bilanz-zahl …) alors que la Lage monte BilanzWoche : si aucune de ces ancres n apparait, c est ce desaccord du registre qu il faudra dire, pas une porte cassee.",
      "decide_par": "coordination, decision de protocole du 13.10",
@@ -5355,7 +5355,7 @@
      "le": "2026-10-13",
      "de": "master",
      "vers": "master",
-     "motif": "garde : BILANZ_PROFILE, src/modules/smart/bilanzRepository.js:29 — bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole), App.jsx:4552"
+     "motif": "garde : BILANZ_PROFILE, src/modules/smart/bilanzRepository.js:29 — bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) — const bilanzSichtbar=aufLage, unique dans App.jsx"
     }
    },
    "mon_hypothese_12_10": {

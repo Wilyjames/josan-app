@@ -19149,7 +19149,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "deux lignes identiques de 4 h pour m01 le 26.11 (aucune clé d'unicité, id rid() à chaque appel) et deux lignes buero_erfasst au Verlauf"
+     "gelesen": "deux envois distincts portent deux clefs d'envoi, donc deux lignes et deux buero_erfasst au Verlauf (didem-13 ⑥ : deux clefs valent deux gestes) ; sans clef, un contenu entièrement identique dans la minute rend la ligne déjà écrite"
     },
     {
      "porte": "bueroRepository.eintragen",
@@ -39538,7 +39538,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une rangée déjà effacée, la porte relit conf2, ne change rien (geaendert vide) et rend les compteurs à zéro sans écrire ni tracer",
-     "quelle": "src/modules/bestaetigung/repository.js:518"
+     "quelle": "src/modules/bestaetigung/repository.js:543"
     },
     {
      "porte": "bestaetigungRepository.zeileEntfernt",
@@ -45992,7 +45992,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la ligne déjà à la corbeille, la porte rend false avant tout contrôle : aucune seconde ligne de Verlauf, le motif du premier appel reste",
-     "quelle": "src/modules/lohn/buero.js:279"
+     "quelle": "src/modules/lohn/buero.js:327"
     },
     {
      "porte": "bueroRepository.loeschen",

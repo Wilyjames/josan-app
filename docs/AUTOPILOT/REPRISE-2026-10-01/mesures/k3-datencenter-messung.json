@@ -20,54 +20,54 @@
  },
  "gemessen": {
   "erste_seite": {
-   "kaltMs": 0.88,
-   "warmMs": 0.2
+   "kaltMs": 0.94,
+   "warmMs": 0.25
   },
   "dossier_oeffnen": {
-   "kaltMs": 1.25,
-   "warmMs": 0.64
+   "kaltMs": 1.18,
+   "warmMs": 0.32
   },
   "suche_exakt": {
    "vorher": {
-    "kaltMs": 4.76,
-    "warmMs": 2.37
+    "kaltMs": 3.75,
+    "warmMs": 2.01
    },
    "nachher": {
-    "kaltMs": 13.92,
-    "warmMs": 5.73
+    "kaltMs": 11.71,
+    "warmMs": 6.79
    },
-   "verhaeltnisWarm": 2.42,
+   "verhaeltnisWarm": 3.38,
    "trefferVorher": 21,
    "trefferNachher": 21
   },
   "index_aufbau": {
-   "ms": 2.54
+   "ms": 3.41
   },
   "index_speicher": {
-   "heapDeltaKB": 1158,
+   "heapDeltaKB": 1151,
    "dateien": 2000
   },
   "suche_text": {
    "nachher": {
-    "kaltMs": 10.21,
-    "warmMs": 7.3
+    "kaltMs": 11.79,
+    "warmMs": 6.33
    },
    "vorher": {
-    "kaltMs": 1.88,
-    "warmMs": 1.98
+    "kaltMs": 1.95,
+    "warmMs": 2.15
    }
   },
   "deckung_neu_berechnen": {
-   "kaltMs": 52.51,
-   "warmMs": 42.83
+   "kaltMs": 63.6,
+   "warmMs": 44.4
   },
   "veille": {
-   "kaltMs": 10.97,
-   "warmMs": 4.25
+   "kaltMs": 8.6,
+   "warmMs": 5.37
   },
   "vorschlaege": {
-   "kaltMs": 90.33,
-   "warmMs": 78.18
+   "kaltMs": 94.93,
+   "warmMs": 77.09
   }
  },
  "nichtGemessen": {

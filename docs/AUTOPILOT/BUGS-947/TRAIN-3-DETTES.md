@@ -38,7 +38,19 @@ PLUS une garde inatteignable dans la cinquième.** Pas urgent — aucune
   garde).
 - Périmètre : fenêtre du bureau (App.jsx ×3) et L01 ; LnManagementView ×1.
 
-## 2 · Les citations d'adresse restées ambiguës après la passe du 16.10
+## 2 · Les citations d'adresse restées ambiguës après la passe du 16.10 — JOUÉE le 17.10
+
+**Sortie du registre le 17.10 (train 3, ordre de Wilfrid « le 3 ») :** les onze
+tranchées en lisant leur contexte. Les 4 `veraltet` d'`auditMappe.js:130` et
+les 5 comportements de `befunde.js` (:122, :201, :240, :269, :298) étaient
+JUSTES — la phrase vit aussi ailleurs, mais la ligne citée la porte. Deux
+recalées sur leur vraie ligne : `bestaetigung/repository.js` 518→543 (×2, la
+clause `if (!r.geaendert.length)`), `lohn/buero.js` 279→327 (×3, la clause
+`if (weg.geloescht) return false`). Et un mensonge de CONTENU trouvé en
+tranchant : l'essai de `bueroRepository.eintragen` décrivait la porte d'avant
+le 14.10 (« aucune clé d'unicité, la répétition s'empile ») alors que D-IDEM
+lui a donné ses deux gardes (clef d'envoi l.262, contenu identique dans la
+minute l.310) — les deux essais réécrits à la vérité du jour. Détail d'origine :
 
 La passe générale a recalé ~70 citations de `kontrollen.mjs` ; le RESTE
 nommé par l'outil (`citations-recaler.py`, phrase ambiguë même à 40
@@ -46,9 +58,20 @@ caractères) : `auditMappe.js` 'veraltet' ×4 · `befunde.js` 'Monat' ×6 ·
 `bestaetigung` 518 'ohne_grund' · `buero.js` 238 'Büro-Monat'. Chacune se
 tranche en lisant son contexte, pas par l'outil.
 
-## 3 · Les douze mensonges d'adresse en prose
+## 3 · Les douze mensonges d'adresse en prose — JOUÉE le 17.10
 
-Douze commentaires/proses citent des lignes qui ont bougé (inventaire L11) —
+**Sortie du registre le 17.10 (train 3) :** les douze sont les 6 occurrences
+d'`App.jsx:5653` et les 6 d'`App.jsx:4552` (ROUTAGE-DEPUIS-L11 §17), jamais
+justes (faux de 55 puis 61). Remède écrit appliqué, jamais un recalage :
+les deux instruments DÉRIVENT (`p5-juger-les-mesures.mjs` calcule la ligne du
+texte `const bilanzSichtbar=aufLage` au moment d'imprimer son conseil, et dit
+la disparition du texte s'il ne le trouve plus ; `p5-ancres-vivantes.mjs:89`
+désigne par l'ancre), et les six proses de campagne (P5-A-OUVRIR.json ×4,
+PORTE-3-PREPARATION-M3, M3-PORTE-3, K12, BRIEF-PORTE-3-CLOUD) désignent par
+ce que la chose EST — le texte unique, aucun numéro stocké. Les rapports
+BUGS-947 qui CITENT le mensonge comme mesure ne sont pas touchés. Détail :
+
+Douze commentaires/proses citaient des lignes qui ont bougé (inventaire L11) —
 un correctif périme des PHRASES, pas seulement des numéros.
 
 ## 4 · Les fenêtres figées
