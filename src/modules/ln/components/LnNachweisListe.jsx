@@ -46,7 +46,7 @@ export function KastenLeistungsnachweise({ weeks, kastenKey, anrs, von, bis }) {
       {fehler
         ? <div className="k2-empty" data-anker="kasten.leistungsnachweise.refus"><span>{fehler}</span></div>
         : <LnNachweisListe dossiers={liste} anker="kasten.leistungsnachweise.liste"
-          leer={tt("Dieser Baustelle ist in dieser Woche kein Leistungsnachweis zugeordnet.")} />}
+          leer={tt("Dieser Baustelle ist in dieser Woche kein vollständiger Leistungsnachweis zugeordnet.")} />}
     </div>);
 }
 

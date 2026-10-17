@@ -50,6 +50,27 @@ export function nachweisDateiName(dossier) {
 }
 
 /**
+ *  17.10.2026, Wilfrid : « n'a le droit de figurer en bas du Baustellenkasten
+ *  que le Leistungsnachweis VOLLSTÄNDIG qui a été zugeordnet par le
+ *  LN-Manager. » Vollständig au sens du concept §4 (la complétude suit le
+ *  contrat du modèle, obligations papier comprises) : la preuve est là —
+ *   · la feuille signée est REVENUE au manager (`rueckmeldung`), ou
+ *   · le papier signé est reçu (`nachweise.papier` : scan, retour, flux
+ *     classique téléversé), ou
+ *   · le modèle est entièrement signé DANS L'APP et ne porte aucune
+ *     obligation papier (`vollstaendigImApp`, `papierZonen` vide).
+ *  Un brouillon, un envoyé sans retour, une zone ouverte : pas au pied.
+ */
+export function istVollstaendig(d) {
+  if (!d) return false;
+  if (d.rueckmeldung) return true;
+  if (d.nachweise && d.nachweise.papier) return true;
+  const v = d.nachweise && d.nachweise.vollstaendigkeit;
+  return !!(d.nachweise && d.nachweise.digital && v && v.gemessen
+    && v.vollstaendigImApp && !(v.papierZonen || []).length);
+}
+
+/**
  *  LES LN D'UN KASTEN. Un dossier appartient au Kasten
  *   · quand sa Zuordnung NOMME ce Kasten (`<wtag>|<bi>`), ou
  *   · quand il porte une A-Nr de ce Kasten ET que sa période touche la
@@ -77,6 +98,8 @@ export function fuerKasten(dossiers, { kastenKey = "", anrs = [], von = "", bis 
     : null;
   return dossiers.filter((d) => {
     if (!d || !d.zugeordnet) return false;
+    //  La loi du 17.10 : seul le VOLLSTÄNDIG figure au pied.
+    if (!istVollstaendig(d)) return false;
     const heim = txt(d.baustelleKey);
     if (k && heim === k) return true;
     const anr = txt(d.anr).toLowerCase();
