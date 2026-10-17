@@ -16,6 +16,7 @@
 //  dans la source, comme les bancs de la maison le font.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb, bisMarke } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { qualitaet } from "../../../modules/dateien/qualitaet.js";
 import { betragAus } from "../../../modules/dateien/components/BaustellenPostfach.jsx";
@@ -251,14 +252,14 @@ describe("S102-x — ce que les ecrans du centre disent", () => {
 
   it("le refus garde la boite d'edition ouverte (S102-6)", () => {
     const i = DC_VIEW.indexOf("const bearbeitenSpeichern");
-    const corps = DC_VIEW.slice(i, i + 420);
+    const corps = koerperAb(DC_VIEW, i);
     expect(corps.indexOf("await schichtSetzen(")).toBeLessThan(corps.indexOf("setBearbeiten(null)"));
   });
 
   it("la corbeille ne change plus le Stand d'une piece retiree (S102-7)", () => {
     const i = DC_VIEW.indexOf('data-anker={"datencenter.stand." + d.id}');
     expect(i).toBeGreaterThan(0);
-    expect(DC_VIEW.slice(i, i + 220)).toContain("disabled={!!dz.papierkorb}");
+    expect(bisMarke(DC_VIEW, i, "/>")).toContain("disabled={!!dz.papierkorb}");
   });
 
   it("la boite de Pruefung lit la liste du DROIT, pas celle de la recherche (S102-8)", () => {

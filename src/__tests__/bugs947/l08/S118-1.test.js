@@ -20,6 +20,7 @@
 //  S115-6 : le Fokus survivait au changement d'Abteilung.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { dokumentationRepository } from "../../../modules/dokumentation/repository.js";
 import { periodeSpanne } from "../../../modules/dokumentation/logic.js";
@@ -140,7 +141,7 @@ describe("S115-5 / S115-6 — l'ecran suit ce qu'il vient de faire", () => {
   it("changer d'Abteilung oublie le Fokus de la precedente (S115-6)", () => {
     const i = SCHIRM.indexOf("value={abteilungId}");
     expect(i).toBeGreaterThan(0);
-    const wahl = SCHIRM.slice(i, i + 220);
+    const wahl = koerperAb(SCHIRM, SCHIRM.indexOf("onChange", i));
     expect(wahl).toContain('setFokus("")');
   });
 });

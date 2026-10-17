@@ -23,6 +23,7 @@
 //  S096-5 / S096-6 · « Als entschieden markieren » sans `busy` ni `catch`.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke, koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -129,7 +130,7 @@ describe("S096-4 · la relance d'une ligne dit son échec", () => {
   it("DÉFAUT · le .catch suit le .then(ub.refresh)", () => {
     const i = SRC.indexOf('rueckRepository.erinnern(week.tag, [z.name])');
     expect(i).toBeGreaterThan(-1);
-    const bout = SRC.slice(i, i + 400);
+    const bout = bisMarke(SRC, i, ";\n");
     expect(bout.indexOf(".catch((e) => toast(e.message, \"err\"))"))
       .toBeGreaterThan(bout.indexOf(".then(ub.refresh)"));
   });
@@ -139,7 +140,7 @@ describe("S096-5 / S096-6 · « Als entschieden markieren » tient son verrou", 
   it("DÉFAUT · le handler pose busy, et il le relâche", () => {
     const i = SRC.indexOf('data-anker="bestaetigung.fall-erledigt"');
     expect(i).toBeGreaterThan(-1);
-    const bout = SRC.slice(i, i + 900);
+    const bout = koerperAb(SRC, SRC.indexOf("onClick", i));
     expect(bout).toContain("if (busy) return;");
     expect(bout).toContain("setBusy(true);");
     expect(bout).toMatch(/catch \(e\) \{ toast\(e\.message, "err"\); \} finally \{ setBusy\(false\); \}/);

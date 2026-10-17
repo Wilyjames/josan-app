@@ -25,6 +25,7 @@
 //  MEME expression, a la lettre.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb, bisNaechsteFunktion, bisMarke } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -43,7 +44,7 @@ describe("S146-1 — un verdict d adresse ne change pas d adresse", () => {
     expect(ANFRAGE, "la fonction de decalage existe").toMatch(/function umwegStatusOhne\(status, weg\)/);
     const i = ANFRAGE.indexOf('onClick={() => {\n                patch({ umwege: entwurf.umwege.filter');
     expect(i, "le bouton « entfernen » l appelle").toBeGreaterThan(0);
-    expect(ANFRAGE.slice(i, i + 400)).toMatch(/umwegStatusOhne\(s, i\)/);
+    expect(koerperAb(ANFRAGE, i)).toMatch(/umwegStatusOhne\(s, i\)/);
   });
 
   it("et le decalage est juste (la MEME expression, rejouee)", () => {
@@ -108,7 +109,7 @@ describe("S146-6 — « pas encore lu » n est pas « rien », mais ce n est pas
   const i = LT_ANFRAGEN.indexOf("const pruefungVon = (a) => {");
   const corps = () => {
     expect(i, "la fonction existe").toBeGreaterThan(0);
-    return LT_ANFRAGEN.slice(i, i + 4200);
+    return koerperAb(LT_ANFRAGEN, i);
   };
 
   it("plus aucune extinction en bloc de la Prüfung", () => {
@@ -244,13 +245,13 @@ describe("S149-2 — le recap suit la semaine choisie", () => {
 describe("S150-5 — un echec de lecture se dit, il ne tourne pas sans fin", () => {
   it("`useFahrzeuge` expose son echec", () => {
     const i = HOOKS.indexOf("export function useFahrzeuge()");
-    const corps = HOOKS.slice(i, i + 900);
+    const corps = bisNaechsteFunktion(HOOKS, i);
     expect(corps).toMatch(/fehler: q\.isError/);
   });
 
   it("et la semaine estimee le compte dans son `fehler`", () => {
     const i = HOOKS.indexOf("fehler: distQ.isError");
     expect(i).toBeGreaterThan(0);
-    expect(HOOKS.slice(i, i + 140)).toMatch(/fz\.fehler/);
+    expect(bisMarke(HOOKS, i, "\n")).toMatch(/fz\.fehler/);
   });
 });

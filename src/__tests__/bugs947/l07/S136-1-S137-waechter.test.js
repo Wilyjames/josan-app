@@ -25,6 +25,7 @@
 //  purs : ils se jouent pour de vrai.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisNaechsteFunktion } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -133,7 +134,7 @@ describe("S137-7 — une date nue est un JOUR, et ce jour est celui de Berlin", 
     for (const fn of ["tuevInfo", "tuevWartungInfo", "ereignisZeitlage", "tuevMeldungStufen", "fuehrerscheinStatus"]) {
       const i = LOGIC.indexOf(`export function ${fn}(`);
       expect(i, fn).toBeGreaterThan(0);
-      const corps = LOGIC.slice(i, i + 700);
+      const corps = bisNaechsteFunktion(LOGIC, i);
       expect(corps, `${fn} lit le jour par tageBisBerlin`).toMatch(/tageBisBerlin\(/);
       expect(corps, `${fn} ne refait plus un Date brut + setHours`).not.toMatch(/setHours\(0, 0, 0, 0\)/);
       // (le NOM de l ancienne forme subsiste dans le motif ecrit sur place ;

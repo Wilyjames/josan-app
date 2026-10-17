@@ -23,6 +23,7 @@
 //  S136-7  un point MILLIER n est pas un point DECIMAL.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../../modules/notifications/repository.js";
@@ -250,7 +251,7 @@ describe("S136-7 — un point millier n est pas un point decimal", () => {
   it("la source ne fabrique plus « 1.234.56 »", () => {
     const i = SRC.indexOf("const zahl = ");
     expect(i).toBeGreaterThan(0);
-    const corps = SRC.slice(i, i + 400);
+    const corps = koerperAb(SRC, i);
     expect(corps, "les points milliers tombent avant l echange de la virgule")
       .toMatch(/replace\(\/\\\.\/g, ""\)/);
   });

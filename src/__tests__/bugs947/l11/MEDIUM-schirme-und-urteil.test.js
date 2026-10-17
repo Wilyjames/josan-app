@@ -22,6 +22,7 @@
 //      S099-2, S099-3, S099-6, S193-1.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisNaechsteFunktion, bisMarke } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import process from "node:process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -106,7 +107,7 @@ describe("BUGS-947 L11 · S139-5 — les horodatages du lecteur de rapports sont
 
   it("l'ecran lit bien cette horloge-la, et ne decoupe plus la chaine ISO", () => {
     const a = BERICHT_LESER.indexOf("function zeitText");
-    const corps = BERICHT_LESER.slice(a, a + 900);
+    const corps = bisNaechsteFunktion(BERICHT_LESER, a);
     expect(a, "`zeitText` a disparu").toBeGreaterThan(-1);
     expect(corps, "l'horloge de Berlin n'est pas appelee").toContain("berlinZeit(");
     expect(BERICHT_LESER, "l'horloge de Berlin n'est pas importee")
@@ -118,7 +119,7 @@ describe("BUGS-947 L11 · S139-5 — les horodatages du lecteur de rapports sont
     // `erstelltAm` un instant). Inventer 00:00 a un jour nu afficherait une
     // heure que personne n'a saisie.
     const a = BERICHT_LESER.indexOf("function zeitText");
-    expect(BERICHT_LESER.slice(a, a + 900)).toMatch(/length\s*<\s*16|slice\(/);
+    expect(bisNaechsteFunktion(BERICHT_LESER, a)).toMatch(/length\s*<\s*16|slice\(/);
   });
 });
 
@@ -204,7 +205,7 @@ describe("BUGS-947 L11 · S099-2 — le droit d'ecrire sur un fil d'Abteilung es
 describe("BUGS-947 L11 · S099-3 — un fil sans semaine ne fait plus tomber l'ecran", () => {
   it("`wochentage` et `team` sont lus avec un repli", () => {
     const a = DISPO_FAEDEN.indexOf("function FadenMeta");
-    const corps = DISPO_FAEDEN.slice(a, a + 1400);
+    const corps = bisNaechsteFunktion(DISPO_FAEDEN, a);
     expect(a, "`FadenMeta` a disparu").toBeGreaterThan(-1);
     expect(corps, "`faden.wochentage.length` jette encore sur un fil du Posteingang")
       .not.toMatch(/faden\.wochentage\.length/);
@@ -215,7 +216,7 @@ describe("BUGS-947 L11 · S099-3 — un fil sans semaine ne fait plus tomber l'e
     const posteingang = ohneKommentar(lies("modules", "chat", "components", "DispoPosteingang.jsx"));
     const a = posteingang.indexOf("<DispoFaden");
     expect(a, "l'appelant du constat a disparu").toBeGreaterThan(-1);
-    expect(posteingang.slice(a, a + 600), "le fil porte bien `abteilungId`")
+    expect(bisMarke(posteingang, a, "/>"), "le fil porte bien `abteilungId`")
       .toContain("abteilungId:");
   });
 });
@@ -268,7 +269,7 @@ describe("BUGS-947 L11 · S139-7 / S142-4 / S193-5 — une liste se batit sur l'
   it("S139-7 — BerichtLeser : les pieces DEJA passees sortent du brouillon en cas d'echec", () => {
     const a = BERICHT_LESER.indexOf("const fertig = []");
     expect(a, "aucune liste des pieces reellement passees").toBeGreaterThan(-1);
-    const corps = BERICHT_LESER.slice(a, a + 1800);
+    const corps = bisNaechsteFunktion(BERICHT_LESER, a);
     expect(corps, "le brouillon garde encore les pieces deja attachees")
       .toMatch(/setEntwurf\(\s*\(?\s*\w+\s*\)?\s*=>[\s\S]{0,160}fertig/);
   });
@@ -293,7 +294,7 @@ describe("BUGS-947 L11 · S140-6 — un zero qui n'a pas ete mesure n'est pas un
       .toContain("geldFehler");
     const a = GF_COCKPIT.indexOf("geldFehler = false");
     expect(a, "le drapeau n'est jamais arme").toBeGreaterThan(-1);
-    expect(GF_COCKPIT.slice(a, a + 1200), "le drapeau n'est pas leve dans le catch")
+    expect(bisNaechsteFunktion(GF_COCKPIT, a), "le drapeau n'est pas leve dans le catch")
       .toMatch(/catch[\s\S]{0,200}geldFehler = true/);
   });
 

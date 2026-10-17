@@ -40,6 +40,7 @@
 //  ici, pas dans une phrase du rapport.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisNaechsteMethode } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
@@ -213,7 +214,7 @@ describe("S161-3 / S161-4 — le mois d'un Nachweis, et la pièce que le serveur
     const SRC = lies("../../../modules/ln/repository.js");
     const i = SRC.indexOf("const lnId = args.lnId || await lnIdFinden(args.key);");
     expect(i).toBeGreaterThan(-1);
-    const bloc = SRC.slice(i, i + 900);
+    const bloc = bisNaechsteMethode(SRC, i);
     expect(bloc).toMatch(/args\.dateien/);
     expect(bloc).toMatch(/dateiId: args\.fileId \|\| \(erste && erste\.fileId\) \|\| null/);
     expect(bloc, "c'était exactement le relevé S161-3")

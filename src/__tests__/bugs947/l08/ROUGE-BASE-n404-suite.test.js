@@ -66,7 +66,8 @@ describe("Rouge de base · la regle de n°410-suite tient toujours aux deux emet
         "l'instantane appartient bien a ce geste").toBeLessThan(12);
 
       // ② La comparaison suit l'ecriture, et ③ elle precede le mot de succes.
-      const suite = VERW.slice(i, i + 400);
+      const fin = VERW.indexOf('toast && toast("\u2713 "', i);
+      const suite = VERW.slice(i, VERW.indexOf("\n", fin));
       const check = suite.indexOf("const wort = zurueckgehalten(vorher);");
       const ok = suite.indexOf('toast && toast("✓ "');
       expect(check, "la comparaison suit l'ecriture").toBeGreaterThan(0);

@@ -19,6 +19,7 @@
 //  assertion, ce qu'elles doivent devenir.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -42,7 +43,7 @@ describe("routage L16 — admin-accounts, les six gardes", () => {
     // `isAdmin` en depend vraiment, et pas seulement en commentaire.
     const i = SRC.indexOf("const isAdmin =");
     expect(i).toBeGreaterThan(-1);
-    expect(SRC.slice(i, i + 200)).toContain("ichBinAktiv");
+    expect(bisMarke(SRC, i, ";\n")).toContain("ichBinAktiv");
     // …et la porte etroite de la Verwaltung juge la meme chose.
     expect(SRC).toMatch(/if \(!ichBinAktiv\) return json\(/);
   });

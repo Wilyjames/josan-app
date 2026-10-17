@@ -35,6 +35,7 @@
 //  deux chemins voisins — et c'est exactement ce que le défaut a cassé.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -182,7 +183,7 @@ describe("S010-4 — les deux gestes du panier disent leur panne", () => {
     for (const m of BAND.matchAll(/^ {2}const (\w+) = (?:async |useCallback\(async )/gm)) {
       const nom = m[1];
       const debut = m.index;
-      const suite = BAND.slice(debut, debut + 1600);
+      const suite = koerperAb(BAND, debut);
       if (!/\bsync\.\w+\(/.test(suite)) continue;
       if (!/\} catch \(e\) \{/.test(suite)) sansFilet.push(nom);
     }

@@ -16,6 +16,7 @@
 //  sans file.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { periodeSpanne, postfachVerzeichnis, berlinZeit, berlinTagVon } from "../../../modules/dokumentation/logic.js";
 import { schwellen, SCHWELLEN_STANDARD } from "../../../modules/dokumentation/regeln.js";
@@ -391,7 +392,7 @@ describe("S117-8 / S118-2 / S118-4 / S117-5", () => {
   it("le reglage des seuils lit et ecrit DANS la file (S118-4)", () => {
     expect(REPO).toContain("await sSeriell(DOKU_REGELN_KEY, async () => {");
     const i = REPO.indexOf("await sSeriell(DOKU_REGELN_KEY");
-    const bloc = REPO.slice(i, i + 700);
+    const bloc = koerperAb(REPO, i);
     expect(bloc).toContain("await sGet(DOKU_REGELN_KEY, null)");
     expect(bloc).toContain("await sSet(DOKU_REGELN_KEY");
   });

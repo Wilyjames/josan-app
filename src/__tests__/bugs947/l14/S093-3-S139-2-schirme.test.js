@@ -26,6 +26,7 @@
 //  RAPPORT-L14.md.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { kettenRepository as K, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT } from "../../../lib/ketten/abwesenheit.js";
@@ -193,7 +194,7 @@ describe("S139-2 · l'hote ne montre plus le dossier d'un autre contexte", () =>
     expect(i, "la portee du dossier n'est pas calculee").toBeGreaterThan(0);
     // Elle vient de `ketteId` lui-meme, `abwesender` neutralise : impossible
     // qu'elle derive de la vraie clef des dossiers.
-    expect(SRC.slice(i, i + 160)).toMatch(/ketteId\(ketteCode,\s*\{\s*\.\.\.\(kontext \|\| \{\}\),\s*abwesender:\s*""\s*\}\)/);
+    expect(bisMarke(SRC, i, ";\n")).toMatch(/ketteId\(ketteCode,\s*\{\s*\.\.\.\(kontext \|\| \{\}\),\s*abwesender:\s*""\s*\}\)/);
     const bloc = codeSeul(SRC.slice(SRC.indexOf("const [lageGesehen"), SRC.indexOf("useEffect", i)));
     expect(bloc).toMatch(/dossierBereich !== lageGesehen/);
     expect(bloc, "l'oubli regarde encore le contexte entier").not.toMatch(/kontextSchluessel/);

@@ -428,7 +428,7 @@ describe("X9 — `josan_demo` ne survit plus a la deconnexion", () => {
 
   it("l'effacement est dans le `try` du nettoyage : un stockage refuse ne leve pas", () => {
     const i = GATE.indexOf("sessionStorage.removeItem(DEMO_KEY);");
-    const suite = GATE.slice(i, i + 400);
+    const suite = GATE.slice(i, GATE.indexOf("}", GATE.indexOf("catch", i) + 1) + 1);
     expect(suite).toContain("} catch { /* sessionStorage indisponible : rien à nettoyer */ }");
   });
 

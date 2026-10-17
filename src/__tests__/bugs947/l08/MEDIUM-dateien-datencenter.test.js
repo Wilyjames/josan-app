@@ -19,6 +19,7 @@
 //  Fixtures inventees, aucune donnee personnelle reelle.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb, bisMarke, bisDeps } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { zielBefund } from "../../../modules/dateien/logic.js";
@@ -39,7 +40,7 @@ describe("S100-5 · la porte d'abord, la marque du plan ensuite", () => {
   it("`zeitraumZuordnen` precede la boucle qui pose rechnr et la croix RE", () => {
     const i = POSTFACH.indexOf("const addRechnung = async () => {");
     expect(i).toBeGreaterThan(0);
-    const bloc = POSTFACH.slice(i, i + 2600);
+    const bloc = koerperAb(POSTFACH, i);
     const porte = bloc.indexOf("await rechnungRepository.zeitraumZuordnen({");
     const marque = bloc.indexOf("b.rechnr = n;");
     expect(porte, "la porte est appelee").toBeGreaterThan(0);
@@ -49,7 +50,7 @@ describe("S100-5 · la porte d'abord, la marque du plan ensuite", () => {
 
   it("le `catch` ne revient sur rien — c'est pourquoi l'ordre est la seule garde", () => {
     const i = POSTFACH.indexOf("const addRechnung = async () => {");
-    const bloc = POSTFACH.slice(i, i + 2600);
+    const bloc = koerperAb(POSTFACH, i);
     expect(bloc).toContain('toast && toast(tt("Zuordnung fehlgeschlagen"), "err");');
     expect(bloc, "aucun retour arriere n'est tente, et il n'en faut plus")
       .not.toMatch(/b\.rechnr = ""/);
@@ -83,7 +84,7 @@ describe("S101-1 · l'ecran d'un document oublie le document d'avant", () => {
       const t = src(hote);
       const i = t.indexOf("<DokumentAnsicht");
       expect(i, `${hote} monte bien cet ecran`).toBeGreaterThan(0);
-      expect(t.slice(i, i + 200), `${hote} ne passe toujours pas de key`).not.toContain("key=");
+      expect(bisMarke(t, i, "/>"), `${hote} ne passe toujours pas de key`).not.toContain("key=");
     }
   });
 });
@@ -308,7 +309,7 @@ describe("S101-1 — l'oubli ne frappe qu'a l'arrivee sur une piece", () => {
     // le document a change entre-temps.
     const i = SRC.indexOf("typeof onAnsehen !== \"function\"");
     expect(i).toBeGreaterThan(0);
-    const effet = SRC.slice(i, i + 520);
+    const effet = bisDeps(SRC, i);
     expect(effet).toContain("let lebt = true;");
     expect(effet).toContain("if (lebt && r && !r.refus");
     expect(effet).toContain("return () => { lebt = false; };");

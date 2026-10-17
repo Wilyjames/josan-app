@@ -34,6 +34,7 @@
 //  saisie à la main, mêmes bornes et même quantité, se repliaient en une.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb, bisMarke } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../../lib/woche.js";
 import { kwSpanneVonTag, kwVonIso } from "../../../modules/ln/postfach.js";
@@ -88,7 +89,7 @@ describe("S155-1 — le refus de la porte se DIT, sur chacun de ces envois", () 
     for (const [dekl] of faelle) {
       const k = ohneKommentare(korpus(VUE, dekl));
       const iCatch = k.indexOf("catch");
-      expect(k.slice(iCatch, iCatch + 120), dekl).toMatch(/return toast/);
+      expect(koerperAb(k, iCatch), dekl).toMatch(/return toast/);
     }
     // `ablehnenSenden` et `schreibenSenden` vident leur champ APRÈS le try.
     const ab = ohneKommentare(korpus(VUE, "const ablehnenSenden = async (e) => {"));
@@ -116,7 +117,7 @@ describe("S154-7 — les pièces d'une question ne suivent plus d'une Schicht à
   it("ouvrir OU fermer le panneau vide la liste des pièces", () => {
     const i = VUE.indexOf('data-anker="lnb-klaerung-fragen"');
     expect(i).toBeGreaterThan(-1);
-    const ouverture = ohneKommentare(VUE.slice(i, i + 900));
+    const ouverture = ohneKommentare(koerperAb(VUE, VUE.indexOf("onClick", i)));
     expect(ouverture, "c'était exactement le relevé S154-7").toContain("setKlaerDateien([])");
   });
 
@@ -263,7 +264,7 @@ describe("S155-7 / S155-8 — une période à moitié remplie ne part plus à nu
 
   it("et la saisie reste à l'écran : on sort, on ne vide rien", () => {
     const iRefus = k.indexOf("if ((v && !b) || (!v && b))");
-    expect(k.slice(iRefus, iRefus + 200)).toMatch(/return;/);
+    expect(koerperAb(k, iRefus)).toMatch(/return;/);
   });
 });
 
@@ -272,7 +273,7 @@ describe("S155-2 — l'infobulle ne promet plus la clôture pendant une écritur
   it("`laeuft` entre dans la chaîne de titres, avant les autres motifs", () => {
     const i = POSTFACH_VUE.indexOf('data-anker="ln-postfach.kw-schliessen"');
     expect(i).toBeGreaterThan(-1);
-    const bloc = ohneKommentare(POSTFACH_VUE.slice(i, i + 1600));
+    const bloc = ohneKommentare(bisMarke(POSTFACH_VUE, i, "</button>"));
     expect(bloc, "le bouton est bien grisé par `laeuft`").toMatch(/disabled=\{[^}]*laeuft/);
     const iLaeuft = bloc.indexOf(': laeuft ? tt("Wird gespeichert …")');
     expect(iLaeuft, "c'était exactement le relevé S155-2").toBeGreaterThan(-1);

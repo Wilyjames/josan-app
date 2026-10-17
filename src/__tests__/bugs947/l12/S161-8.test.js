@@ -31,6 +31,7 @@
 //  dans le fuseau DU POSTE.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisMarke } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { bueroRepository } from "../../../modules/lohn/buero.js";
@@ -135,7 +136,7 @@ describe("S161-5 · le mois courant est celui de Berlin", () => {
     const i = src.indexOf("const laufenderMonat =");
     expect(i).toBeGreaterThan(-1);
     expect(src).toContain('timeZone: "Europe/Berlin"');
-    expect(src.slice(i, i + 300), "plus de getFullYear()/getMonth() nus")
+    expect(bisMarke(src, i, ";\n"), "plus de getFullYear()/getMonth() nus")
       .not.toMatch(/getFullYear\(\)/);
   });
 });

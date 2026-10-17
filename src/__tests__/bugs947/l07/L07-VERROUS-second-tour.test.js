@@ -135,7 +135,7 @@ describe("S147-3 — deux lignes de solde sont deux serrures", () => {
     for (const i of bouts) {
       expect(i, "la commande existe").toBeGreaterThan(0);
       const avant = BELEGE.slice(Math.max(0, i - 400), i);
-      const apres = BELEGE.slice(i, i + 600);
+      const apres = BELEGE.slice(i, BELEGE.indexOf("}", BELEGE.indexOf("finally", i)) + 1);
       expect(avant, "la garde d entree precede l appel").toMatch(/if \(lohnLaeuft\(s\.maId\)\) return;/);
       expect(avant, "la prise de serrure precede l appel").toMatch(/lohnNimm\(s\.maId\);/);
       expect(apres, "la serrure se rend dans un finally").toMatch(/finally \{ lohnGib\(s\.maId\); \}/);

@@ -16,6 +16,7 @@
 //  S133-5  `mitfahrtAbsagen` n avait aucun controle d appartenance.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisMarke, koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -36,7 +37,7 @@ describe("S131-6 — le titre compte ce que la liste montre", () => {
   it("`erkannt` entre dans le compte, comme dans l etat vide", () => {
     const i = NICHT_OPT.indexOf('tt("NICHT OPTIMIERTE FAHRTEN")');
     expect(i).toBeGreaterThan(0);
-    const zeile = NICHT_OPT.slice(i, i + 180);
+    const zeile = bisMarke(NICHT_OPT, i, "</");
     for (const l of ["zusammen", "leer", "doppel", "erkannt", "konflikte"])
       expect(zeile, l + " doit etre compte").toMatch(new RegExp(l + "\\.length"));
   });
@@ -46,7 +47,7 @@ describe("S132-2 — un echec invisible n est pas un best-effort", () => {
   it("les deux envois sont ATTENDUS, et un rejet se dit dans le toast", () => {
     expect(VORSCHLAEGE).toMatch(/await Promise\.allSettled\(\[/);
     const i = VORSCHLAEGE.indexOf("await Promise.allSettled([");
-    const apres = VORSCHLAEGE.slice(i, i + 1800);
+    const apres = VORSCHLAEGE.slice(i, VORSCHLAEGE.indexOf(";\n", VORSCHLAEGE.indexOf("toast && ", i)) + 1);
     expect(apres).toMatch(/\.filter\(\(x\) => x\.status === "rejected"\)\.length/);
     // 16.10, troisieme tour : cette clause gelait une chaine qui n etait dans
     // AUCUN catalogue, donc le toast se lisait en allemand dans les cinq
@@ -59,7 +60,7 @@ describe("S132-2 — un echec invisible n est pas un best-effort", () => {
 
   it("plus un seul rejet avale sur ces deux chemins", () => {
     const i = VORSCHLAEGE.indexOf("await Promise.allSettled([");
-    const bloc = VORSCHLAEGE.slice(i, i + 1200);
+    const bloc = VORSCHLAEGE.slice(i, VORSCHLAEGE.indexOf(";\n", VORSCHLAEGE.indexOf("toast && ", i)) + 1);
     expect(bloc).not.toMatch(/\.catch\(\(\) => \{\}\)/);
   });
 });
@@ -68,7 +69,7 @@ describe("S132-5 — on n annonce pas ce qui n est pas acquis", () => {
   it("`statusSetzen` passe DEVANT `melden`", () => {
     const i = VORSCHLAEGE.indexOf('data-geste="problem-melden"');
     expect(i).toBeGreaterThan(0);
-    const bloc = VORSCHLAEGE.slice(i, i + 1600);
+    const bloc = koerperAb(VORSCHLAEGE, VORSCHLAEGE.indexOf("onClick", i));
     const iStatus = bloc.indexOf("statusSetzen(f.id, \"Problem\"");
     const iMelden = bloc.indexOf("fgProblemRepository.melden({ fgId: f.id");
     expect(iStatus).toBeGreaterThan(0);

@@ -47,6 +47,7 @@
 // en memoire. Ce qui disparait, c'est la PERTE, et elle est mesuree des deux
 // cotes : avant, ci-dessus ; apres, au cas ④.
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { MEM, setDemo, setGlobalDemo, aufSchreiben } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { materialRepository, MATERIAL_KEY } from "../../../modules/material/repository.js";
@@ -209,7 +210,7 @@ describe("JOSAN-V2-015 · LE COMPTE DES PIECES — l'ecriture n'est plus perdue"
     const REPO = lire("../../../modules/material/repository.js");
     const i = REPO.indexOf("const mitStammdaten = (S) => {");
     expect(i).toBeGreaterThan(-1);
-    expect(REPO.slice(i, i + 600)).toMatch(/createdAt: new Date\(\)\.toISOString\(\)/);
+    expect(koerperAb(REPO, i)).toMatch(/createdAt: new Date\(\)\.toISOString\(\)/);
 
     const avant = new Date().toISOString();
     const u = await materialRepository.uebersicht();
