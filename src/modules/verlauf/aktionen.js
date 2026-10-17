@@ -508,6 +508,7 @@ export const AKTION_LABEL = {
   fahrzeug_geloescht: "Fahrzeug gelöscht",
   fahrzeug_uebernommen: "Fahrzeug übernommen",
   fahrzeug_zurueckgegeben: "Fahrzeug zurückgegeben",
+  fall_antwort_zurueckgenommen: "Fallantwort zurückgenommen",
   fall_beantwortet: "Fall beantwortet",
   "feiertag entfernt": "Feiertag entfernt",
   "feiertag hinzugefuegt": "Feiertag hinzugefügt",

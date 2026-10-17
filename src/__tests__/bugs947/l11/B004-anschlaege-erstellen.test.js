@@ -11,6 +11,8 @@
 //    ② deux departs CONCURRENTS avec la meme clef (la vraie course : les deux
 //      lisent le magasin avant que l'un ecrive) ;
 //    ③ deux publications DELIBEREES, qui doivent rester deux annonces ;
+//    ③ bis/ter un rejeu SANS CLEF, reconnu a son contenu dans la minute, et
+//      la borne de cette minute, au-dela de laquelle la republication tient ;
 //    ④ un rejeu dont la clef a ete EVINCEE par la retention `.slice(-MAX)`.
 //
 //  Pourquoi ça compte au-dela du bruit : chaque annonce reclame sa
@@ -74,12 +76,33 @@ describe("BUGS-947 L11 · B-004 — une creation idempotente ne fait pas de doub
     expect(await items(), "l'idempotence ne doit pas manger une annonce voulue").toHaveLength(2);
   });
 
-  it("③ bis — sans clef, la porte ne peut pas deviner : deux annonces", async () => {
-    // Declare, pas cache : une porte sans clef n'a RIEN pour reconnaitre un
-    // rejeu. C'est l'emetteur qui frappe la clef (SchwarzesBrett#neuRuf), et
-    // ce banc dit ce qu'il en coute quand personne ne la frappe.
+  it("③ bis — sans clef, un rejeu DANS LA MINUTE se reconnait au contenu", async () => {
+    // 18.10.2026 · train 4, vague 3 — CE BANC EST RETOURNE PAR LA MESURE.
+    // Il disait d'abord « sans clef, la porte ne peut pas deviner : deux
+    // annonces », et c'etait vrai du code d'alors : l'emetteur seul frappait
+    // la clef (SchwarzesBrett#neuRuf), et qui ne la frappait pas payait un
+    // doublon. La porte a depuis appris a reconnaitre un rejeu sans clef, et
+    // c'est voulu : la forme tranchee par Wilfrid pour buero (14-16.10) est
+    // posee ici — egalite de contenu ENTIERE dans la minute, en sautant les
+    // pieces qui portent une clef. Un F5 pendant l'envoi ne coute donc plus
+    // une annonce vraie a l'autre bout de la retention.
     await publier();
+    const b = await publier();
+    expect(b.wiederholung, "le rejeu sans clef se reconnait a son contenu").toBe(true);
+    expect(await items()).toHaveLength(1);
+  });
+
+  it("③ ter — et la minute est une BORNE : au-dela, deux annonces", async () => {
+    // La contre-mesure de ③ bis, sans laquelle il ne prouverait que la moitie
+    // de la regle : la garde ne doit pas manger une republication VOULUE du
+    // meme texte. On recule l'horodatage de la piece posee — ce que le temps
+    // ferait — et on mesure.
     await publier();
+    const store = MEM[ANSCHLAEGE_KEY];
+    MEM[ANSCHLAEGE_KEY] = { ...store, items: (store.items || []).map((x) => ({
+      ...x, ts: new Date(Date.parse(x.ts) - 120000).toISOString() })) };
+    const b = await publier();
+    expect(b.wiederholung, "deux minutes plus tard, ce n'est plus un rejeu").toBeFalsy();
     expect(await items()).toHaveLength(2);
   });
 

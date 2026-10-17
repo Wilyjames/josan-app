@@ -205,8 +205,17 @@ describe("Q-B1 ⑦ — dokumentAblage, porte par porte", () => {
     //  `ausgangsdokument_exportiert` au journal (:1570). Le rouge est donc une
     //  MESURE, pas une régression, et on le NOMME au lieu de relever le
     //  plancher : la liste est écrite, elle ne grandit pas d'elle-même.
+    //
+    //  18.10.2026 · BUGS-947 · train 4, vague 5 — LA LISTE TOMBE À VIDE, ET
+    //  C'EST LA MESURE QUI LA VIDE. `dokumentAblage.exportieren` a reçu sa
+    //  passe « schon » : un second export du même document ne réécrit plus
+    //  `ausgabe`, ne pose plus de second PDF et n'écrit plus de seconde ligne
+    //  au journal — il rend la sortie DÉJÀ POSÉE, en la nommant. Le rouge
+    //  nommé ci-dessus n'a donc plus d'objet. La clause garde sa forme
+    //  d'origine, une LISTE : elle ne grandit toujours pas d'elle-même, et le
+    //  jour où un rouge revient ici, il faudra l'écrire pour qu'elle passe.
     // ============================================================
-    expect(rot).toEqual(["dokumentAblage.exportieren · DOUBLE CLICK"]);
+    expect(rot).toEqual([]);
   });
   it("les vingt-trois rouges d'avant ont chacun le verdict que le rapport B1b nomme", () => {
     const S = "Symmetrisches Tor: ";
