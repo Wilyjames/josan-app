@@ -44,7 +44,7 @@ import { berlinTag } from "../../lib/dates.js";
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js";
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
@@ -301,13 +301,30 @@ const kv = {
     // Le semis entre donc dans la file, et il RELIT DEDANS : la file ne sert à
     // rien si l'on y porte l'instantané d'avant (storage.js:1506).
     let S = norm(await sGet(MATERIAL_KEY, null));
-    if (mitStammdaten(S) !== S)
-      S = await sSeriell(MATERIAL_KEY, async () => {
-        const frisch = norm(await sGet(MATERIAL_KEY, null));
-        const gesaet = mitStammdaten(frisch);
-        if (gesaet !== frisch) await sSet(MATERIAL_KEY, gesaet);
-        return gesaet;
-      });
+    if (mitStammdaten(S) !== S) {
+      // TRAIN 2 (17.10.2026, Wilfrid : « une porte qui écrit demande un
+      // droit ») — LE SEMIS EST UNE ÉCRITURE, ET ELLE DEMANDE LE DROIT DU
+      // DOMAINE. L'acteur vient de la session (`verlaufAkteur`, le seul
+      // endroit qu'une porte de lecture peut lire sans changer tous ses
+      // appelants), et le droit se lit À CHAQUE APPEL sur la matrice du
+      // jour (`schreibRechteAktuell`, surcharges comprises) — jamais une
+      // liste recopiée. La mesure du 15.10 reste la loi : `qm` VOIT
+      // `material` sans l'écrire, donc un lecteur SANS droit
+      // reçoit la MÊME vue, DÉRIVÉE en mémoire, sans persister — son écran
+      // reste plein, et le magasin n'est écrit que par un ayant droit. Le
+      // semis persisté garde la file (`sSeriell`) et relit dedans.
+      const akteur = verlaufAkteur();
+      if (darfSchreiben("material", clean(akteur && akteur.drole), schreibRechteAktuell())) {
+        S = await sSeriell(MATERIAL_KEY, async () => {
+          const frisch = norm(await sGet(MATERIAL_KEY, null));
+          const gesaet = mitStammdaten(frisch);
+          if (gesaet !== frisch) await sSet(MATERIAL_KEY, gesaet);
+          return gesaet;
+        });
+      } else {
+        S = mitStammdaten(S);
+      }
+    }
     const neu = S;
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les

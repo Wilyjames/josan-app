@@ -80,6 +80,25 @@ describe("n°442 ① — la boîte du bureau ne dépend plus d'un index tenu au 
     expect(idx, "le fil doit être entré à l'index, sinon le backup le perd").toContain(konvId);
   });
 
+  it("②bis TRAIN 2 : la réparation est une écriture, et elle demande le droit du fil", async () => {
+    // LE CHEMIN QUI FAIT ROUGIR LA GARDE (17.10.2026, Wilfrid : « une porte
+    // qui écrit demande un droit ») : l'appel par `abteilungIds` explicites
+    // ouvre la LECTURE d'une Abteilung sans que `drole` y soit admis — c'est
+    // le seul chemin de production où le lecteur n'est pas un ayant droit du
+    // fil. Il LIT la boîte, et il ne répare PAS l'index : l'écriture attend
+    // un ayant droit (« vice versa », 12.09 — qui reçoit le courrier peut
+    // écrire, et personne d'autre).
+    const konvId = await fadenOhneIndex("kraftstoff", "M02 Emre Kaya", "Die Tankkarte wurde gesperrt.");
+    const boite = await chatRepository.abteilungPosteingang({ drole: null, abteilungIds: ["kraftstoff"] });
+    expect(boite.map((f) => f.konvId), "la lecture reste ouverte").toContain(konvId);
+    expect(await sGet("state:chatindex", null),
+      "mais l'index n'a pas été écrit par un lecteur sans droit").toBeNull();
+
+    // L'ayant droit du fil passe ensuite : la réparation s'écrit (cas ②).
+    await chatRepository.abteilungPosteingang({ drole: "kraftstoff" });
+    expect(await sGet("state:chatindex", [])).toContain(konvId);
+  });
+
   it("un fil SANS message n'entre ni dans la boîte ni à l'index", async () => {
     const konvId = abteilungKonvId("lohn", "M01 Jonas Weber");
     await sSet(CHAT_KONV_KEY(konvId), { messages: [] });

@@ -341,9 +341,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1339)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1345)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1339",
+   "torOrt": "src/modules/chat/repository.js:1345",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8
@@ -390,7 +390,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1404",
+     "zeile": "src/modules/chat/repository.js:1410",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -398,7 +398,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1342",
+     "zeile": "src/modules/chat/repository.js:1348",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -408,7 +408,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1374",
+     "zeile": "src/modules/chat/repository.js:1380",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faeden_verschoben",
@@ -478,9 +478,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1339)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1345)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1339",
+   "torOrt": "src/modules/chat/repository.js:1345",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8,
@@ -491,7 +491,7 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1364"
+     "quelle": "src/modules/chat/repository.js:1370"
     }
    },
    "erwartet": {
@@ -515,7 +515,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1404",
+     "zeile": "src/modules/chat/repository.js:1410",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -567,9 +567,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1339)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1345)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1339",
+   "torOrt": "src/modules/chat/repository.js:1345",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 4,
@@ -584,7 +584,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:chatindex",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/chat/repository.js:1364"
+      "clefQuelle": "src/modules/chat/repository.js:1370"
      },
      {
       "was": "état final",
@@ -614,14 +614,14 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1361",
+     "zeile": "src/modules/chat/repository.js:1367",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:chatindex",
-      "clefQuelle": "src/modules/chat/repository.js:1364"
+      "clefQuelle": "src/modules/chat/repository.js:1370"
      },
      "endzustand": "le rejeu de la file relit l'index frais et applique le second décalage après le premier : les fils de block 8 et plus sont décalés de +2, ceux de block 4 à 7 de +1 ; state:chatindex reste cohérent avec les clés ; deux lignes faeden_verschoben ; aucun message écrit entre-temps n'est perdu"
     }
@@ -12691,9 +12691,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2715)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2715",
+   "torOrt": "src/modules/material/repository.js:2732",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -12759,7 +12759,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2751",
+     "zeile": "src/modules/material/repository.js:2768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12767,7 +12767,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1763",
+     "zeile": "src/modules/material/repository.js:1780",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12782,7 +12782,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1759",
+     "zeile": "src/modules/material/repository.js:1776",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "les Rückgaben en Prüfung réservent leur quantité : rejouer le retour de toute la charge est refusé, jamais deux demandes pour la même charge ; un retour partiel répété reste possible tant qu'il reste de la charge",
@@ -12792,7 +12792,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1796",
+     "zeile": "src/modules/material/repository.js:1813",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rueckgabe_eingereicht",
@@ -12802,7 +12802,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1802",
+     "zeile": "src/modules/material/repository.js:1819",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12856,9 +12856,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2715)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2715",
+   "torOrt": "src/modules/material/repository.js:2732",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -12899,7 +12899,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2751",
+     "zeile": "src/modules/material/repository.js:2768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -12950,9 +12950,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2715)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2715",
+   "torOrt": "src/modules/material/repository.js:2732",
    "eingabe": {
     "artikelId": "vt2609-art-signal",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -12974,7 +12974,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/material/repository.js:1788"
+      "clefQuelle": "src/modules/material/repository.js:1805"
      },
      {
       "was": "état final",
@@ -13004,14 +13004,14 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1788",
+     "zeile": "src/modules/material/repository.js:1805",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1788"
+      "clefQuelle": "src/modules/material/repository.js:1805"
      },
      "endzustand": "les deux Rückgaben sont en Prüfung (un article chacune) ; la seconde écriture, rejouée sur l'état frais, ajoute la sienne à la liste du premier appel"
     }
@@ -13051,9 +13051,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2716",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a20 : 2 × VT2609 Funkgerät → VT2609-B02 Mannheim, M09, 28.11}",
     "maName": "Mehmet Yıldız",
@@ -13064,7 +13064,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ablehnung: der Grund ist Pflicht",
-    "quelle": "src/modules/material/repository.js:1227"
+    "quelle": "src/modules/material/repository.js:1244"
    },
    "lesen": [
     {
@@ -13086,7 +13086,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Ablehnung: der Grund ist Pflicht",
-     "quelle": "src/modules/material/repository.js:1227",
+     "quelle": "src/modules/material/repository.js:1244",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour un refus : sans motif, refus"
     }
    ],
@@ -13122,9 +13122,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2716",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -13184,7 +13184,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2751",
+     "zeile": "src/modules/material/repository.js:2768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13192,7 +13192,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1206",
+     "zeile": "src/modules/material/repository.js:1223",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13202,7 +13202,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1205",
+     "zeile": "src/modules/material/repository.js:1222",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une Übergabe déjà répondue (empfangBestaetigt ou annahme), la porte la rend telle quelle : pas de seconde contre-écriture, pas de seconde ligne",
@@ -13212,7 +13212,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1337",
+     "zeile": "src/modules/material/repository.js:1354",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "annahme_voll",
@@ -13222,7 +13222,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1333",
+     "zeile": "src/modules/material/repository.js:1350",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -13269,9 +13269,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2716",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -13307,7 +13307,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2751",
+     "zeile": "src/modules/material/repository.js:2768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -13358,9 +13358,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2716",
    "eingabe": {
     "id": "{id de l'Ausgabe a19}",
     "maName": "Camille Perrin",
@@ -13378,7 +13378,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/material/repository.js:1326"
+      "clefQuelle": "src/modules/material/repository.js:1343"
      },
      {
       "was": "état final",
@@ -13408,14 +13408,14 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1326",
+     "zeile": "src/modules/material/repository.js:1343",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1326"
+      "clefQuelle": "src/modules/material/repository.js:1343"
      },
      "endzustand": "la première réponse gagne (voll, aucun reliquat) ; la seconde écriture, rejouée sur l'état frais, voit l'Übergabe déjà répondue et la rend sans rien écrire ; la correction passe par annahmeKorrigieren"
     }
@@ -41246,9 +41246,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1339)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1345)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1339",
+   "torOrt": "src/modules/chat/repository.js:1345",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8
@@ -45411,9 +45411,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2715)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2732)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2715",
+   "torOrt": "src/modules/material/repository.js:2732",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung}",
     "status": "abgelehnt",
@@ -45481,9 +45481,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2716)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2716",
    "eingabe": {
     "bewegungId": "{id de l'Ausgabe a19}",
     "annahme": "abgelehnt",

@@ -65,7 +65,11 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); setGlobalDemo(false);
   _resetDemo();
-  setVerlaufAkteur({ name: LAGER, rolle: "Material" });
+  // TRAIN 2 (17.10.2026, Wilfrid : « une porte qui écrit demande un droit ») :
+  // le semis d'`uebersicht` demande désormais le droit du domaine `material`,
+  // lu sur l'acteur de SESSION — les cas de persistance jouent donc avec un
+  // `drole` ayant droit (MATERIAL_SCHREIBT), et le cas ⑧ joue l'autre côté.
+  setVerlaufAkteur({ name: LAGER, rolle: "Material", drole: "material" });
 });
 
 describe("JOSAN-V2-015 · ce que `nurLesen` desactive, lu dans la source", () => {
@@ -99,6 +103,13 @@ describe("JOSAN-V2-015 · ce que `nurLesen` desactive, lu dans la source", () =>
       .toBeGreaterThan(-1);
     expect(dansLaFile.indexOf("await sGet(MATERIAL_KEY"))
       .toBeLessThan(dansLaFile.indexOf("await sSet(MATERIAL_KEY"));
+    // TRAIN 2 (17.10.2026) : l'entrée de la file est GARDÉE — le droit du
+    // domaine se demande AVANT, sur l'acteur de session, et il se relit à
+    // chaque appel (jamais une liste recopiée).
+    expect(corps.indexOf('darfSchreiben("material"'), "le semis demande le droit")
+      .toBeGreaterThan(-1);
+    expect(corps.indexOf('darfSchreiben("material"'))
+      .toBeLessThan(corps.indexOf("sSeriell(MATERIAL_KEY"));
   });
 });
 
@@ -163,6 +174,31 @@ describe("JOSAN-V2-015 · LE COMPTE DES PIECES — l'ecriture n'est plus perdue"
     const apres = MEM[MATERIAL_KEY].inventar || [];
     expect(apres.some((a) => a.id === artikel.id)).toBe(true);
     expect(apres.length, "une ligne de plus, pas une de moins").toBe(avant + 1);
+  });
+
+  it("⑧ TRAIN 2 : la garde du semis rougit pour qm et verdit pour l'ayant droit", async () => {
+    // LE CHEMIN DE PRODUCTION QUI FAIT ROUGIR LA GARDE (le cadre de L09 :
+    // une garde qui ne PEUT PAS rougir n'en est pas une) : `qm` est le seul
+    // profil qui VOIT `material` sans l'écrire (cas ⑤). Sous son profil, la
+    // porte rend l'écran PLEIN — la vue dérivée en mémoire — et n'écrit RIEN
+    // au magasin : l'écran du Lager ne se vide pas, le magasin reste à ceux
+    // qui ont le droit.
+    setVerlaufAkteur({ name: "P-QM", rolle: "QM", drole: "qm" });
+    const vue = await materialRepository.uebersicht();
+    expect(vue.inventar.length, "l'écran de qm est plein (vue dérivée)").toBeGreaterThan(0);
+    expect(MEM[MATERIAL_KEY], "et le magasin n'a pas été écrit").toBeUndefined();
+
+    // Et sans session du tout (aucun acteur), même silence du magasin.
+    setVerlaufAkteur(null);
+    const vue2 = await materialRepository.uebersicht();
+    expect(vue2.inventar.length).toBeGreaterThan(0);
+    expect(MEM[MATERIAL_KEY], "hors session, pas d'écriture non plus").toBeUndefined();
+
+    // L'AYANT DROIT, lui, sème et persiste : la garde verdit.
+    setVerlaufAkteur({ name: LAGER, rolle: "Material", drole: "material" });
+    const vue3 = await materialRepository.uebersicht();
+    expect((MEM[MATERIAL_KEY].inventar || []).length, "l'ayant droit a persisté le semis")
+      .toBe(vue3.inventar.length);
   });
 
   it("⑦ ce que la tranche ne corrige pas : le semis date l'article de la LECTURE", async () => {

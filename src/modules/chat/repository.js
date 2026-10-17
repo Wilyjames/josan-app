@@ -28,7 +28,7 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   dispoChatRollen, istBaustellenFaden,
   // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
   // chantier, là où dorment les messages écrits avant la fusion.
-  baustelleFragmentIds } from "./logic.js";
+  baustelleFragmentIds , abteilungChatRolleFehler } from "./logic.js";
 import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js";
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
@@ -1243,7 +1243,13 @@ const _chatRepositoryRoh = {
       // On le répare maintenant, pour que la SAUVEGARDE le retrouve elle aussi
       // — c'est le second dommage que l'entrée manquante causait, et le plus
       // durable, puisque l'index est le seul chemin du backup vers les blobs.
-      if (!imIndex.has(konvId)) {
+      // TRAIN 2 (17.10.2026, Wilfrid) — LA RÉPARATION EST UNE ÉCRITURE, ET
+      // UNE PORTE QUI ÉCRIT DEMANDE UN DROIT. Le droit est celui du fil même
+      // (« vice versa », 12.09) : qui reçoit le courrier de cette Abteilung
+      // peut écrire son index — personne d'autre. Un appel par `abteilungIds`
+      // explicites sans profil admis LIT le fil mais ne répare pas : l'index
+      // attend un ayant droit, et le courrier se lit quand même.
+      if (!imIndex.has(konvId) && !abteilungChatRolleFehler(drole, t.abteilungId)) {
         imIndex.add(konvId);
         const repariert = await chatIndexEintragen(konvId);
         // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit

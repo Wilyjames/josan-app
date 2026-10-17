@@ -234,7 +234,12 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // l'arbre d'integration est 4040. Un plancher ne descend qu'avec sa cause
     // ecrite, et il remonte a la mesure apres chaque fusion.
     expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4040);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
+    // 17.10.2026 (TRAIN 2) — 1546 → 1545, cause nommée : le LRR de
+    // materialRepository.uebersicht est passé de « ohne V1 » (aucun droit,
+    // rien à garder vivant) à MESURABLE ET VERT — le semis demande désormais
+    // darfSchreiben(material) sur la matrice du jour. Un « ohne » qui devient
+    // un vert est le sens de la marche, pas une perte.
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1545);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
@@ -262,12 +267,12 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
     // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern).
-    // 16.10.2026 — 490, cause nommée : materialRepository.uebersicht est sorti
-    // du compte quand L06 a mesuré que qm VOIT material sans l'écrire — une
-    // garde posée sur la LECTURE viderait son écran Lager ; le refus mesuré ne
-    // vaut que pour l'écriture du semis. Le Gate Sweep dit depuis WRONG ACTOR
-    // rot (garde absente à dessein), et un rot ne compte pas dans les verts.
-    expect(wa.length).toBeGreaterThanOrEqual(490);
+    // 16.10.2026 soir — 492, cause nommée : le TRAIN 2 a posé la garde d'ÉCRITURE
+    // sur materialRepository.uebersicht (la lecture reste libre, L06 : qm VOIT
+    // material sans l'écrire ; seul le semis demande le droit). Ses deux
+    // contrôles WRONG ACTOR du Drehbuch sont redevenus verts (+2 sur le 490
+    // du matin, qui les avait sortis quand la porte était sans garde).
+    expect(wa.length).toBeGreaterThanOrEqual(492);
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -279,10 +284,10 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
     // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern).
-    // 16.10.2026 — 490, même porte et même cause que WRONG ACTOR ci-dessus :
-    // sans garde de lecture (L06), il n'y a pas de droit vivant à retirer sur
-    // materialRepository.uebersicht — son LRR est « ohne V1 », plus gruen.
-    expect(lrr.length).toBeGreaterThanOrEqual(490);
+    // 16.10.2026 soir — 492, même porte et même cause que WRONG ACTOR ci-dessus :
+    // la garde d'écriture du TRAIN 2 rend à materialRepository.uebersicht un
+    // droit vivant à retirer — ses deux LRR du Drehbuch sont redevenus verts.
+    expect(lrr.length).toBeGreaterThanOrEqual(492);
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;

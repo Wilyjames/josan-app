@@ -663,6 +663,15 @@ export function darfAbteilungChat(drole, abteilungId) {
   return chatAbteilungenFuer(drole).some((a) => a.id === clean(abteilungId));
 }
 
+/** TRAIN 2 (17.10.2026) — le même droit, rendu comme un JUGE : la réparation
+ *  d'index du Posteingang est une ÉCRITURE, et une porte qui écrit demande un
+ *  droit. Le refus porte son motif, comme tout `*Fehler` de la maison. */
+export const CHAT_FREMDE_ABTEILUNG =
+  "Kein Zugriff — diese Abteilung gehört nicht zu deinem Profil";
+export function abteilungChatRolleFehler(drole, abteilungId) {
+  return darfAbteilungChat(drole, abteilungId) ? "" : CHAT_FREMDE_ABTEILUNG;
+}
+
 /** Les rôles à qui sonne un message posé sur ce fil — moins l'émetteur. */
 export function abteilungEmpfaenger(konvId, vonRolle = null) {
   const t = abteilungAusKonvId(konvId);
