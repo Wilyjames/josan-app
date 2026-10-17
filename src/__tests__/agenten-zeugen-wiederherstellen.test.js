@@ -8,6 +8,7 @@
 //  la plus ancienne, et la serrure d'écriture.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -133,7 +134,7 @@ describe("zeugen-wiederherstellen · les sauvegardes et la serrure", () => {
     // chaque porte interroge la serrure en première ligne
     for (const p of ["schluesselSchreiben", "schluesselAnlegen"]) {
       const i = QUELLE.indexOf(`async function ${p}(`);
-      expect(QUELLE.slice(i, i + 200)).toMatch(/schreibSperrePruefen\(\);/);
+      expect(koerperAb(QUELLE, i)).toMatch(/schreibSperrePruefen\(\);/);
     }
     // aucun verbe d'écriture SQL hors des deux portes
     const corps = QUELLE.replace(/async function schluessel(Schreiben|Anlegen)\([\s\S]*?\n\}/g, "");

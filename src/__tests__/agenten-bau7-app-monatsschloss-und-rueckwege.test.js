@@ -42,6 +42,7 @@
 //  composant qui tient debout seul (`OfflineLeiste`) est RENDU.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -295,7 +296,7 @@ describe("④ setDay — un jour passé « Storniert » éteint les demandes ouv
   it("l'appel est posé dans le bloc `wirdStorniert`, best-effort et jamais bloquant", () => {
     const i = APP.indexOf("if(wirdStorniert){");
     expect(i, "le bloc du storno a disparu").toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 1800);
+    const bloc = koerperAb(APP, i);
     expect(bloc).toMatch(/sonstigeAntraegeRepository\.schichtStorniert\(\{tag:week\.tag,\s*\n?\s*schichtRef:\{weekTag:week\.tag,block:bi,tag:d\}/);
     expect(bloc, "un effet de bord ne doit jamais manger la saisie")
       .toMatch(/\.catch\(err=>console\.warn\("\[plan\] Antrag-Kaskade",err\)\)/);
@@ -414,7 +415,8 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
   it("la cloche part aux DEUX, jamais au seul auteur, et son id est déterministe", () => {
     const i = APP.indexOf('aktion:"schreibrechte_geaendert"');
     expect(i).toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 2200);
+    const fin = APP.indexOf("});", APP.indexOf(".forEach(ziel=>{", i));
+    const bloc = APP.slice(i, fin + 3);
     expect(bloc).toMatch(/\["master","chefin"\]\.forEach\(ziel=>\{/);
     expect(bloc).toMatch(/an:"dispo:"\+ziel,typ:"recht_geaendert"/);
     expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}`/);
@@ -424,7 +426,7 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
 
   it("le journal ne dit toujours pas le rien : `vorher===nachher` sort avant tout", () => {
     const i = APP.indexOf("const rechteSpur=(bereich,vorher,nachher)=>{");
-    const bloc = APP.slice(i, i + 260);
+    const bloc = koerperAb(APP, i);
     expect(bloc).toMatch(/if\(vorher===nachher\)return;/);
     expect(bloc.indexOf("if(vorher===nachher)return;"))
       .toBeLessThan(bloc.indexOf("logEreignis("));
@@ -438,7 +440,7 @@ describe("⑨ MaPlan — l'homme voit que la valeur qui le concerne est démenti
   it("la marque est montée sur la carte de jour du Mitarbeiter, au bon repère", () => {
     const i = APP.indexOf("<SchichtBestaetigung e={e} status={bst}");
     expect(i, "la carte du MA a changé de forme").toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 1400);
+    const bloc = bisMarke(APP, i, "</");
     expect(bloc).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi:e\.block,tag:d\}\}\/>/);
   });
 

@@ -54,6 +54,7 @@
 //      lohn, verwaltung) : NOMME dans le banc, jamais arrondi.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -193,7 +194,7 @@ describe("SPUR · A10 — une suppression sans proces verbal", () => {
     // longueur d'une liste d'arguments.
     const start = [...SRC.matchAll(/^ {2}async loeschen\(id, akteur[^\n]*\) \{/gm)]
       .map((m) => m.index)
-      .find((i) => !/return kv\.loeschen/.test(SRC.slice(i, i + 200)));
+      .find((i) => !/return kv\.loeschen/.test(koerperAb(SRC, i)));
     expect(start, "l'implementation kv de fuhrpark.loeschen est introuvable").toBeGreaterThan(-1);
     expect(start, "…et ce n'est pas la façade qu'on lit").not.toBeUndefined();
     const corps = SRC.slice(start);

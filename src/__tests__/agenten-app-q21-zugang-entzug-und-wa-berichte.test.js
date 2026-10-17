@@ -21,6 +21,7 @@
 //  qu'il est livre et on le joue avec de vraies dependances.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
@@ -228,7 +229,7 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
   const bloc = () => {
     const i = APP.indexOf("const kontoRoh=(vwMa.urlaubKonto||{})");
     expect(i, "le bloc Urlaub du salarie doit exister").toBeGreaterThan(-1);
-    return APP.slice(i, i + 1600);
+    return bisMarke(APP, i, "/>");
   };
 
   it("le compte ENTIER du magasin est passé, `genommenJahre` compris", () => {

@@ -26,6 +26,7 @@
 //  pas monter dans un test. Le composant borné, lui, est RENDU.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
@@ -98,7 +99,7 @@ describe("① S03 — la confirmation d'UN JOUR se retire, et elle laisse sa lig
     // L'écran la pose — et il la pose AVANT la boîte de dialogue et l'écriture.
     const i = APP.indexOf("const tagRuecknahme=async(z)=>{");
     expect(i).toBeGreaterThan(0);
-    const bloc = APP.slice(i, i + 1800);
+    const bloc = koerperAb(APP, i);
     const droit = bloc.indexOf("if(!darfBest)");
     const monat = bloc.indexOf("abschlussRepository.istGeschlossen(mon)");
     const boite = bloc.indexOf("await frage({");
@@ -112,7 +113,7 @@ describe("① S03 — la confirmation d'UN JOUR se retire, et elle laisse sa lig
 
   it("la cloche part au Mitarbeiter — c'est LUI qui doit re-confirmer", () => {
     const i = APP.indexOf("const tagRuecknahme=async(z)=>{");
-    const bloc = APP.slice(i, i + 1800);
+    const bloc = koerperAb(APP, i);
     expect(bloc).toContain('typ:"bestaetigung_zurueckgenommen"');
     expect(bloc).toContain('an:"ma:"+m.id');
     expect(AKTION_LABEL.bestaetigung_zurueckgenommen).toBe("Bestätigung zurückgenommen");
@@ -142,7 +143,7 @@ describe("② S86 — la file hors ligne se DIT, et « Abmelden » ne part plus 
     expect(i, "le pied de menu a disparu").toBeGreaterThan(-1);
     // Le corps a grandi (S97 : verwerfen / wiederherstellen / Papierkorb) —
     // la fenêtre de lecture suit, l'exigence ne change pas.
-    const bloc = APP.slice(i, i + 5200);
+    const bloc = koerperAb(APP, APP.indexOf("){", i) + 1);
     expect(bloc).toContain("const l=ausstehendeSchreibungen();");
     expect(bloc).toContain("l.filter(x=>x.wartetAufBestaetigung).length");
     expect(bloc).toContain("setFremd(ausstehendeFremdeKonten());");

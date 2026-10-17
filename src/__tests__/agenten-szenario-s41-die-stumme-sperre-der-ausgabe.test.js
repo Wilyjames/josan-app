@@ -85,6 +85,7 @@
 //            laisse passer, et le Bestand tombe de 8 à 4.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../lib/storage.js";
 import { materialRepository } from "../modules/material/repository.js";
@@ -208,7 +209,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
     for (const nom of ["const automatischSenden = async () => {", "const bestaetigen = async () => {"]) {
       const i = LEISTE.indexOf(nom);
       expect(i, nom).toBeGreaterThan(0);
-      const bloc = LEISTE.slice(i, i + 900);
+      const bloc = koerperAb(LEISTE, i);
       expect(bloc, "geste muet sur son propre échec : " + nom)
         .toContain("setNichtGesendet(sitzungTotBeimGeste(r))");
     }
@@ -239,7 +240,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
   it("⑪ le mot ne survit pas au fait qu'il raconte", () => {
     const i = LEISTE.indexOf("const zaehlen = () => {");
     expect(i).toBeGreaterThan(0);
-    expect(LEISTE.slice(i, i + 900))
+    expect(koerperAb(LEISTE, i))
       .toContain("if (!ausstehendeSchreibungen().length) setNichtGesendet(false)");
   });
 });

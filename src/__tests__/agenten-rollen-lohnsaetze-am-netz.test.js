@@ -102,6 +102,7 @@
 //     un autre chez le voisin.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync, readdirSync } from "node:fs";
 import { DISPO_ALLOW } from "../lib/roles.js";
 import { setDemo, MEM, sSet, sGet } from "../lib/storage.js";
@@ -478,7 +479,7 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     // ce serait faux depuis Q23, qui l'a donné à ce profil-là.
     const i = BUERO.indexOf("const N392_HINWEIS");
     expect(i).toBeGreaterThan(-1);
-    expect(BUERO.slice(i, i + 220)).not.toMatch(/lohn\.select/);
+    expect(bisMarke(BUERO, i, ";\n")).not.toMatch(/lohn\.select/);
     expect(mitLohnSelect(Q23)).toContain("einsatzleiter");
   });
 });

@@ -57,6 +57,7 @@
 //  `MEM` seuls. Le dump n'est pas modifié.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
+import { bisNaechsteFunktion } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -168,7 +169,7 @@ function propNamen(src) {
   let sig = src.slice(o + 1, j);
   if (sig.indexOf("{") < 0) {
     // `function X(props)` — la destructuration est dans le corps.
-    const m = /const\s*\{([\s\S]*?)\}\s*=\s*props/.exec(src.slice(j, j + 2500));
+    const m = /const\s*\{([\s\S]*?)\}\s*=\s*props/.exec(bisNaechsteFunktion(src, j));
     if (!m) return [];
     sig = "{" + m[1] + "}";
   }
