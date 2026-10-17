@@ -12,9 +12,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1731)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1731",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -81,9 +81,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1731)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1731",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -150,7 +150,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwort",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -236,9 +236,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1731)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1731",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -274,7 +274,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwort",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -324,9 +324,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1731)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1731",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -419,9 +419,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:249)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:265)",
    "tor": "distanzRepository.setzen",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:249",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:265",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -486,9 +486,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:249)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:265)",
    "tor": "distanzRepository.setzen",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:249",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:265",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -553,7 +553,7 @@
      "porte": "distanzRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -561,7 +561,7 @@
      "porte": "distanzRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:263",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:279",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -571,11 +571,11 @@
      "porte": "distanzRepository.setzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:265",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:281",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "distanz_gesetzt",
-     "quelle": "src/modules/einsatzsteuerung/repository.js:265"
+     "quelle": "src/modules/einsatzsteuerung/repository.js:281"
     },
     {
      "porte": "distanzRepository.setzen",
@@ -628,9 +628,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:249)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:265)",
    "tor": "distanzRepository.setzen",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:249",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:265",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -675,7 +675,7 @@
      "porte": "distanzRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -719,9 +719,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:249)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:265)",
    "tor": "distanzRepository.setzen",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:249",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:265",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -747,7 +747,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:distanzmatrix",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:264"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:280"
      },
      {
       "was": "état final",
@@ -777,14 +777,14 @@
      "porte": "distanzRepository.setzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:264",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:280",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:distanzmatrix",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:264"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:280"
      },
      "endzustand": "la matrice porte les deux cases (Darmstadt vers Frankfurt et Darmstadt vers Darmstadt Hbf) : la seconde, rejouée sur l'état frais, s'ajoute à la première"
     }
@@ -817,9 +817,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:282)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:298)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:282",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:298",
    "eingabe": {
     "paare": [
      {
@@ -901,7 +901,7 @@
      "porte": "distanzRepository.setzenViele",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -909,7 +909,7 @@
      "porte": "distanzRepository.setzenViele",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:307",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:323",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -919,11 +919,11 @@
      "porte": "distanzRepository.setzenViele",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:309",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:325",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "distanzen_gesetzt",
-     "quelle": "src/modules/einsatzsteuerung/repository.js:309"
+     "quelle": "src/modules/einsatzsteuerung/repository.js:325"
     },
     {
      "porte": "distanzRepository.setzenViele",
@@ -983,9 +983,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:282)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:298)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:282",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:298",
    "eingabe": {
     "paare": [
      {
@@ -1046,7 +1046,7 @@
      "porte": "distanzRepository.setzenViele",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -1090,9 +1090,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:282)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:298)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:282",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:298",
    "eingabe": {
     "paare": [
      {
@@ -1121,7 +1121,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:distanzmatrix",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:308"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:324"
      },
      {
       "was": "état final",
@@ -1151,14 +1151,14 @@
      "porte": "distanzRepository.setzenViele",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:308",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:324",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:distanzmatrix",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:308"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:324"
      },
      "endzustand": "la matrice porte les trois cases (deux du premier paquet, une du second) : le second paquet, rejoué sur l'état frais, s'ajoute au premier"
     }
@@ -13989,9 +13989,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1706)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1706",
+   "torOrt": "src/modules/antraege/repository.js:1712",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "",
@@ -14059,9 +14059,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1706)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1706",
+   "torOrt": "src/modules/antraege/repository.js:1712",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : le collègue reprend sa réponse",
@@ -14130,7 +14130,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -14230,9 +14230,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1706)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1706",
+   "torOrt": "src/modules/antraege/repository.js:1712",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : le collègue reprend sa réponse",
@@ -14268,7 +14268,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -14312,9 +14312,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1706)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1706",
+   "torOrt": "src/modules/antraege/repository.js:1712",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : second onglet, même reprise",
@@ -14405,9 +14405,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1714)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1714",
+   "torOrt": "src/modules/antraege/repository.js:1720",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
@@ -14475,9 +14475,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1714)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1714",
+   "torOrt": "src/modules/antraege/repository.js:1720",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
@@ -14513,7 +14513,7 @@
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -14557,9 +14557,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1714)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1714",
+   "torOrt": "src/modules/antraege/repository.js:1720",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "m09",
@@ -14645,9 +14645,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:362)",
    "tor": "distanzRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:346",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:362",
    "eingabe": {
     "pruefer": "fonction : la clé contient une adresse du semis (saatAdressen)",
     "akteur": "saat-panel",
@@ -14664,7 +14664,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/einsatzsteuerung/repository.js:348"
+    "quelle": "src/modules/einsatzsteuerung/repository.js:364"
    },
    "lesen": [
     {
@@ -14682,11 +14682,11 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:348",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:364",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/einsatzsteuerung/repository.js:348"
+     "quelle": "src/modules/einsatzsteuerung/repository.js:364"
     }
    ],
    "deckt": [
@@ -14714,9 +14714,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:362)",
    "tor": "distanzRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:346",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:362",
    "eingabe": {
     "pruefer": "fonction : la clé contient une adresse du semis (saatAdressen)",
     "akteur": "saat-panel",
@@ -14776,7 +14776,7 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -14784,7 +14784,7 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:352",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:368",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -14794,21 +14794,21 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:353",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:369",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée après la purge, la porte ne trouve plus de case, rend 0 et n'écrit ni matrice ni ligne de Verlauf",
-     "quelle": "src/modules/einsatzsteuerung/repository.js:328"
+     "quelle": "src/modules/einsatzsteuerung/repository.js:344"
     },
     {
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:357",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:373",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "distanzen_entfernt",
-     "quelle": "src/modules/einsatzsteuerung/repository.js:357"
+     "quelle": "src/modules/einsatzsteuerung/repository.js:373"
     },
     {
      "porte": "distanzRepository.entfernenWo",
@@ -14867,9 +14867,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:362)",
    "tor": "distanzRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:346",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:362",
    "eingabe": {
     "pruefer": "fonction : la clé contient une adresse du semis (saatAdressen)",
     "akteur": "saat-panel",
@@ -14904,7 +14904,7 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -14948,9 +14948,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:362)",
    "tor": "distanzRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:346",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:362",
    "eingabe": {
     "pruefer": "fonction : la clé contient une autre adresse du semis (Bahnhofstr. 1, Kaiserslautern)",
     "akteur": "saat-panel",
@@ -14996,7 +14996,7 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:356",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:372",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -21350,9 +21350,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1731)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1731",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -21434,9 +21434,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:249)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:265)",
    "tor": "distanzRepository.setzen",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:249",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:265",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -21525,9 +21525,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:282)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:298)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:282",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:298",
    "eingabe": {
     "paare": [
      {

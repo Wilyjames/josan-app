@@ -115,8 +115,15 @@ describe("LAUF 4 · constat ① · deux saisies du même Bürotag font deux jour
     //  montrer et « rouge » vaudrait « inconnu ».
     // ============================================================
     const k = torZeile("bueroRepository.eintragen").kontrollen;
-    expect(k.IDEMPOTENCE.stand, "le registre redéclare vert ce que ② et ③ mesurent faux").toBe("rot");
-    expect(k.IDEMPOTENCE.grund, "un rouge sans motif ne dit rien").toBeTruthy();
+    // 17.10.2026 (train 4) — RETOURNÉE UNE SECONDE FOIS, et c'est le jour que
+    // l'en-tête de ce banc annonçait (« il tombe le jour où la maison le
+    // ferme — c'est alors qu'il faudra le relire »). ② et ③ ne mesurent plus
+    // le doublon depuis le 16.10 (la garde de contenu de buero, L12) ; le
+    // registre dit désormais la même chose qu'eux : l'instrument reconnaît
+    // la garde `gleicherInhalt` (recherche au contenu entier puis retour de
+    // la pièce écrite) comme adresse de rejeu. didem-13 ① porte la même
+    // bascule, datée du même jour.
+    expect(k.IDEMPOTENCE.stand, "le registre doit dire ce que ② et ③ mesurent : la porte est fermée").toBe("gruen");
     // ET LE VERT QUI RESTE EST NOMMÉ, parce qu'il est FAUX et qu'on sait le
     // dire : DOUBLE CLICK cite `if (sperre) throw new Error(sperre)`
     // (buero.js:222), c'est-à-dire le verrou de la FREIGABE de la paie — qui

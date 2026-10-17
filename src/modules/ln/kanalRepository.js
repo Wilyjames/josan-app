@@ -80,12 +80,20 @@ const _kanalRepositoryRoh = {
     // puis a une autre, dans les quatre secondes, se perdait de la meme
     // facon. On compare donc les trois choses qui font la parole : ce qui est
     // dit, ce qui est joint, et a qui on parle.
-    const letzte = ((store && store.messages) || []).slice(-1)[0];
-    const zwilling = letzte && letzte.text === t && (letzte.vonId || null) === (vonId || null)
-      && Date.now() - Date.parse(letzte.ts || 0) < 4000
-      && dateienSchluessel(letzte) === dateienSchluessel(msg)
-      && zielSchluessel(letzte) === zielSchluessel(msg);
-    if (zwilling) return { store, msg: letzte, doppelt: true };
+    // 17.10.2026 (BUGS-947 · train 4) — ET LE JUMEAU NE SE CHERCHE PLUS AU
+    // DERNIER RANG. Un membre qui poste entre les deux coups du meme doigt
+    // cachait le jumeau : la parole d'a cote changeait le RANG, pas la parole.
+    // La fenetre reste celle que la maison a choisie (quatre secondes) ; on
+    // cherche desormais dans TOUT le fil, au contenu — ce qui est dit, ce qui
+    // est joint, a qui on parle, par qui —, en sautant les envois a clef : la
+    // clef tranche deja plus haut, et deux clefs sont deux paroles voulues.
+    const jetztMs = Date.now();
+    const zwilling = ((store && store.messages) || []).find((m) => m && !m.clientRequestId
+      && m.text === t && (m.vonId || null) === (vonId || null)
+      && jetztMs - Date.parse(m.ts || 0) < 4000
+      && dateienSchluessel(m) === dateienSchluessel(msg)
+      && zielSchluessel(m) === zielSchluessel(msg));
+    if (zwilling) return { store, msg: zwilling, doppelt: true };
     const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);

@@ -103,6 +103,28 @@ const _anschlaegeRepositoryRoh = {
     // `baueAnschlag` garde sa forme : il sert aussi la migration du legacy.
     const a = { ...baueAnschlag({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle }),
       clientRequestId: ruf };
+    // 17.10.2026 (BUGS-947 · train 4) — ET L'ENVOI SANS CLEF NE DOUBLE PLUS
+    // NON PLUS. La clef reste le chemin fort (deux clefs = deux publications
+    // voulues) ; mais un emetteur qui n'en frappe pas — rejeu hors ligne,
+    // F5 pendant l'envoi — posait encore deux annonces identiques, et
+    // didem-19 le mesurait. La forme est celle que Wilfrid a tranchee pour
+    // buero (14-16.10) : l'egalite de contenu ENTIERE dans la minute, en
+    // sautant les pieces a clef. Deux publications deliberees du meme texte
+    // a plus d'une minute d'ecart restent deux annonces.
+    const jetztMs = Date.parse(a.ts);
+    const zielWort = JSON.stringify(a.zielgruppe);
+    const gleicherInhalt = Number.isFinite(jetztMs) && !ruf
+      && ((store && store.items) || []).find((x) => {
+        if (!x || x.clientRequestId) return false;
+        const dann = Date.parse(x.ts);
+        if (!Number.isFinite(dann) || Math.abs(jetztMs - dann) > 60000) return false;
+        return x.titel === a.titel && x.text === a.text
+          && (x.dateiName || null) === a.dateiName && (x.dateiId || null) === a.dateiId
+          && JSON.stringify(x.zielgruppe) === zielWort
+          && (x.gueltigBis || null) === a.gueltigBis
+          && x.von === a.von && (x.vonRolle || null) === a.vonRolle;
+      });
+    if (gleicherInhalt) return { store, anschlag: gleicherInhalt, wiederholung: true };
     const alle = [...((store && store.items) || []), a];
     const items = alle.slice(-MAX);
     const neu = { ...store, items };

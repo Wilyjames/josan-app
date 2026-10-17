@@ -382,8 +382,8 @@
     "DOUBLE CLICK",
     "AUDIT",
     "MISSING REASON",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "IDEMPOTENCE",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -425,21 +425,21 @@
     },
     {
      "porte": "chatRepository.bloeckeVerschieben",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "ohne I0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    },
+    {
+     "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
      "erwartung": "N0 : renommer des fils n'envoie aucun avis ; les cloches de master, gf, teamleiter, einsatzleiter et material posées par les messages de ces fils restent telles quelles"
-    },
-    {
-     "porte": "chatRepository.bloeckeVerschieben",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -447,8 +447,8 @@
     "kontrolle:chatRepository.bloeckeVerschieben|DOUBLE CLICK",
     "kontrolle:chatRepository.bloeckeVerschieben|AUDIT",
     "kontrolle:chatRepository.bloeckeVerschieben|MISSING REASON",
-    "kontrolle:chatRepository.bloeckeVerschieben|NOTIFICATION",
     "kontrolle:chatRepository.bloeckeVerschieben|IDEMPOTENCE",
+    "kontrolle:chatRepository.bloeckeVerschieben|NOTIFICATION",
     "tor:chatRepository.bloeckeVerschieben"
    ],
    "banc": {
@@ -2393,9 +2393,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:326)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:326",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
    "eingabe": {
     "alt": "Im Hauptbahnhof, 60329 Frankfurt",
     "neu": "Hauptbahnhof Süd, 60329 Frankfurt",
@@ -2451,7 +2451,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2459,7 +2459,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:329",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:345",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2469,11 +2469,11 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:331",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:347",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "distanzen_veraltet",
-     "quelle": "src/modules/einsatzsteuerung/repository.js:331"
+     "quelle": "src/modules/einsatzsteuerung/repository.js:347"
     },
     {
      "porte": "distanzRepository.adresseGeaendert",
@@ -2539,9 +2539,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:326)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:326",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
    "eingabe": {
     "alt": "Im Hauptbahnhof, 60329 Frankfurt",
     "neu": "Hauptbahnhof Süd, 60329 Frankfurt",
@@ -2576,7 +2576,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -2626,9 +2626,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:326)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:326",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
    "eingabe": {
     "alt": "Willy-Brandt-Platz 17, 68161 Mannheim",
     "neu": "Willy-Brandt-Platz 15, 68161 Mannheim",
@@ -2644,7 +2644,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:distanzmatrix",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:330"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:346"
      },
      {
       "was": "état final",
@@ -2674,14 +2674,14 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:330",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:346",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:distanzmatrix",
-      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:330"
+      "clefQuelle": "src/modules/einsatzsteuerung/repository.js:346"
      },
      "endzustand": "la matrice ne porte plus aucune case des deux anciennes adresses : le second changement, rejoué sur l'état frais, retire ses cases sans rendre celles du premier"
     }
@@ -26144,7 +26144,7 @@
      "porte": "baremRepository.wechseln",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:111",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:127",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26186,9 +26186,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:326)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
    "tor": "distanzRepository.adresseGeaendert",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:326",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
    "eingabe": {
     "alt": "Im Hauptbahnhof, 60329 Frankfurt",
     "neu": "Hauptbahnhof Süd, 60329 Frankfurt",
@@ -26223,7 +26223,7 @@
      "porte": "distanzRepository.adresseGeaendert",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26271,9 +26271,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:362)",
    "tor": "distanzRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:346",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:362",
    "eingabe": {
     "pruefer": "fonction : la clé contient une adresse du semis (saatAdressen)",
     "akteur": "saat-panel",
@@ -26308,7 +26308,7 @@
      "porte": "distanzRepository.entfernenWo",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26350,9 +26350,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:249)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:265)",
    "tor": "distanzRepository.setzen",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:249",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:265",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -26397,7 +26397,7 @@
      "porte": "distanzRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26439,9 +26439,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:282)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:298)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:282",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:298",
    "eingabe": {
     "paare": [
      {
@@ -26502,7 +26502,7 @@
      "porte": "distanzRepository.setzenViele",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:367",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:383",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26544,9 +26544,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.antworten (src/modules/einsatzsteuerung/repository.js:149)",
+   "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.antworten (src/modules/einsatzsteuerung/repository.js:165)",
    "tor": "faelleRepository.antworten",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:149",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:165",
    "eingabe": {
     "fall": {
      "schluessel": "fall:unterkunft:vt2609-b04:2026-11-26",
@@ -26591,7 +26591,7 @@
      "porte": "faelleRepository.antworten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:225",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:241",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -26633,9 +26633,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:204)",
+   "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:220)",
    "tor": "faelleRepository.entfernenWo",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:204",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:220",
    "eingabe": {
     "pruefer": "fonction : la clé du fil contient l'identifiant du semis (P-)",
     "akteur": "saat-panel",
@@ -26670,7 +26670,7 @@
      "porte": "faelleRepository.entfernenWo",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/einsatzsteuerung/repository.js:225",
+     "zeile": "src/modules/einsatzsteuerung/repository.js:241",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -40078,8 +40078,8 @@
     "AUDIT",
     "NOTIFICATION",
     "MISSING REASON",
-    "RÜCKWEG",
-    "IDEMPOTENCE"
+    "IDEMPOTENCE",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -40132,21 +40132,21 @@
     },
     {
      "porte": "unterkunftRepository.mitarbeiterEntfernt",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "ohne I0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    },
+    {
+     "porte": "unterkunftRepository.mitarbeiterEntfernt",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait l'état ouvert posé par belegen (le séjour de m15 reçoit son bis au 2026-12-07) ; l'écran Unterkünfte relit la Belegung close avec beendetGrund « Mitarbeiter entfernt »"
-    },
-    {
-     "porte": "unterkunftRepository.mitarbeiterEntfernt",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -40155,8 +40155,8 @@
     "kontrolle:unterkunftRepository.mitarbeiterEntfernt|AUDIT",
     "kontrolle:unterkunftRepository.mitarbeiterEntfernt|NOTIFICATION",
     "kontrolle:unterkunftRepository.mitarbeiterEntfernt|MISSING REASON",
-    "kontrolle:unterkunftRepository.mitarbeiterEntfernt|RÜCKWEG",
     "kontrolle:unterkunftRepository.mitarbeiterEntfernt|IDEMPOTENCE",
+    "kontrolle:unterkunftRepository.mitarbeiterEntfernt|RÜCKWEG",
     "tor:unterkunftRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -41479,9 +41479,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:326)",
+   "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:342)",
    "tor": "distanzRepository.setzenViele",
-   "torOrt": "src/modules/einsatzsteuerung/repository.js:326",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:342",
    "eingabe": {
     "alt": "Hauptbahnhof Süd, 60329 Frankfurt",
     "neu": "Im Hauptbahnhof, 60329 Frankfurt",

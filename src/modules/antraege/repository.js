@@ -1528,8 +1528,14 @@ const kv = {
     // de S050, déjà écrite quinze lignes plus haut pour un autre geste : « le
     // bouton peut se cacher, le magasin doit refuser ». Le rejeu rend le
     // pointage déjà écrit — on ne pointe pas deux fois la même Schicht.
-    if (zuweisungRef && schonEingecheckt(S.checkins, zuweisungRef))
-      return S.checkins.find((c) => c.zuweisungRef === zuweisungRef);
+    // 17.10.2026 (train 4) — la MEME garde, dans la forme canonique de la
+    // maison : UNE lecture qui nomme la piece (avant : `schonEingecheckt`,
+    // un `.some` sur le meme predicat, puis un second `.find` pour la rendre).
+    // L'ecran garde `schonEingecheckt` pour cacher le bouton ; le magasin,
+    // lui, cherche et rend la piece en un geste.
+    const schon = zuweisungRef
+      ? S.checkins.find((c) => c.zuweisungRef === zuweisungRef) : null;
+    if (schon) return schon;
     const am = jetzt();                                    // horodaté serveur-like
     const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "puenktlich" };
     const neu = {

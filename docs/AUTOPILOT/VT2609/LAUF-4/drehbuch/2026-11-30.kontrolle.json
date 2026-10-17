@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1752)",
    "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
-   "torOrt": "src/modules/antraege/repository.js:1746",
+   "torOrt": "src/modules/antraege/repository.js:1752",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "einsatzleiter",
@@ -82,7 +82,7 @@
      "porte": "sonstigeAntraegeRepository.tauschUmsetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -173,9 +173,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1752)",
    "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
-   "torOrt": "src/modules/antraege/repository.js:1746",
+   "torOrt": "src/modules/antraege/repository.js:1752",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "einsatzleiter",
@@ -210,7 +210,7 @@
      "porte": "sonstigeAntraegeRepository.tauschUmsetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -254,9 +254,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1752)",
    "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
-   "torOrt": "src/modules/antraege/repository.js:1746",
+   "torOrt": "src/modules/antraege/repository.js:1752",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "teamleiter",
@@ -346,9 +346,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1727)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1733)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1727",
+   "torOrt": "src/modules/antraege/repository.js:1733",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Lohnbuchhaltung",
@@ -413,7 +413,7 @@
      "porte": "sonstigeAntraegeRepository.vorschussAbziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -509,9 +509,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1727)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1733)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1727",
+   "torOrt": "src/modules/antraege/repository.js:1733",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Lohnbuchhaltung",
@@ -550,7 +550,7 @@
      "porte": "sonstigeAntraegeRepository.vorschussAbziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -600,9 +600,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1727)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1733)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1727",
+   "torOrt": "src/modules/antraege/repository.js:1733",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Bettina Rau",
@@ -3537,7 +3537,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:975",
+     "zeile": "src/modules/lohn/repository.js:980",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3668,7 +3668,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:975",
+     "zeile": "src/modules/lohn/repository.js:980",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -3817,9 +3817,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:936)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:936",
+   "torOrt": "src/modules/lohn/repository.js:941",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -3865,7 +3865,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:975",
+     "zeile": "src/modules/lohn/repository.js:980",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3873,11 +3873,11 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:945",
+     "zeile": "src/modules/lohn/repository.js:950",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachweis_erzeugt",
-     "quelle": "src/modules/lohn/repository.js:945"
+     "quelle": "src/modules/lohn/repository.js:950"
     },
     {
      "porte": "lohnRepository.nachweisErzeugt",
@@ -3955,9 +3955,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:936)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:936",
+   "torOrt": "src/modules/lohn/repository.js:941",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -3987,7 +3987,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:975",
+     "zeile": "src/modules/lohn/repository.js:980",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4038,9 +4038,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:936)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/lohn/repository.js:936",
+   "torOrt": "src/modules/lohn/repository.js:941",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4179,7 +4179,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:975",
+     "zeile": "src/modules/lohn/repository.js:980",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4306,7 +4306,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:975",
+     "zeile": "src/modules/lohn/repository.js:980",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -12785,9 +12785,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1715)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1721)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1715",
+   "torOrt": "src/modules/antraege/repository.js:1721",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -12825,7 +12825,7 @@
      "porte": "sonstigeAntraegeRepository.abzugStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -12873,9 +12873,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1701)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1707)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-   "torOrt": "src/modules/antraege/repository.js:1701",
+   "torOrt": "src/modules/antraege/repository.js:1707",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "status": "genehmigt",
@@ -12911,7 +12911,7 @@
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -12960,9 +12960,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1702)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1708)",
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
-   "torOrt": "src/modules/antraege/repository.js:1702",
+   "torOrt": "src/modules/antraege/repository.js:1708",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : le dépôt de 300 € est retiré, l'Antrag va à la corbeille",
@@ -12996,7 +12996,7 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13038,9 +13038,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1700)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1706)",
    "tor": "sonstigeAntraegeRepository.antragStellen",
-   "torOrt": "src/modules/antraege/repository.js:1700",
+   "torOrt": "src/modules/antraege/repository.js:1706",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "typ": "vorschuss",
@@ -13082,7 +13082,7 @@
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13131,9 +13131,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1704)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1710)",
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
-   "torOrt": "src/modules/antraege/repository.js:1704",
+   "torOrt": "src/modules/antraege/repository.js:1710",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'Antrag supprimé revient de la corbeille",
@@ -13169,7 +13169,7 @@
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13211,9 +13211,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1716)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1722)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
-   "torOrt": "src/modules/antraege/repository.js:1716",
+   "torOrt": "src/modules/antraege/repository.js:1722",
    "eingabe": {
     "zuweisungRef": "23.11-29.11.26:0:3:m01",
     "mitarbeiterId": "m01",
@@ -13226,7 +13226,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1540"
+     "quelle": "src/modules/antraege/repository.js:1546"
     }
    },
    "erwartet": {
@@ -13250,7 +13250,7 @@
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13298,9 +13298,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1720)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1726)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1720",
+   "torOrt": "src/modules/antraege/repository.js:1726",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -13315,7 +13315,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1643"
+     "quelle": "src/modules/antraege/repository.js:1649"
     }
    },
    "erwartet": {
@@ -13339,7 +13339,7 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13382,9 +13382,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1716)",
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1710",
+   "torOrt": "src/modules/antraege/repository.js:1716",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'accord de 300 € est repris, l'Antrag repasse en Prüfung",
@@ -13420,7 +13420,7 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13462,9 +13462,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1731)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1731",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -13500,7 +13500,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwort",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13548,9 +13548,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1706)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1706",
+   "torOrt": "src/modules/antraege/repository.js:1712",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : le collègue reprend sa réponse",
@@ -13586,7 +13586,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13628,9 +13628,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1752)",
    "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
-   "torOrt": "src/modules/antraege/repository.js:1746",
+   "torOrt": "src/modules/antraege/repository.js:1752",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "einsatzleiter",
@@ -13665,7 +13665,7 @@
      "porte": "sonstigeAntraegeRepository.tauschUmsetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13707,9 +13707,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1714)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1714",
+   "torOrt": "src/modules/antraege/repository.js:1720",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
@@ -13745,7 +13745,7 @@
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -13787,9 +13787,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1727)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1733)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1727",
+   "torOrt": "src/modules/antraege/repository.js:1733",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Lohnbuchhaltung",
@@ -13828,7 +13828,7 @@
      "porte": "sonstigeAntraegeRepository.vorschussAbziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -26087,9 +26087,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1715)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1721)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1715",
+   "torOrt": "src/modules/antraege/repository.js:1721",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -26165,9 +26165,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1715)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1721)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1715",
+   "torOrt": "src/modules/antraege/repository.js:1721",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -26237,7 +26237,7 @@
      "porte": "sonstigeAntraegeRepository.abzugStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26352,9 +26352,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1715)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1721)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1715",
+   "torOrt": "src/modules/antraege/repository.js:1721",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -26392,7 +26392,7 @@
      "porte": "sonstigeAntraegeRepository.abzugStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1757",
+     "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -26442,9 +26442,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1715)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1721)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1715",
+   "torOrt": "src/modules/antraege/repository.js:1721",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -30890,8 +30890,8 @@
     "DOUBLE CLICK",
     "AUDIT",
     "NOTIFICATION",
-    "RÜCKWEG",
-    "IDEMPOTENCE"
+    "IDEMPOTENCE",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -30935,21 +30935,21 @@
     },
     {
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "ohne I0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    },
+    {
+     "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : zuordnungenZuruecksetzen défait, en masse, la décision posée par zuordnungenEntscheiden (ou zuordnungSetzen) ; le Kosten-Zuordnung relit chaque position en « Vorschlag offen »"
-    },
-    {
-     "porte": "statistikRepository.zuordnungenZuruecksetzen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I2",
-     "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     },
     {
      "porte": "statistikRepository.zuordnungenEntscheiden",
@@ -30965,8 +30965,8 @@
     "kontrolle:statistikRepository.zuordnungenZuruecksetzen|DOUBLE CLICK",
     "kontrolle:statistikRepository.zuordnungenZuruecksetzen|AUDIT",
     "kontrolle:statistikRepository.zuordnungenZuruecksetzen|NOTIFICATION",
-    "kontrolle:statistikRepository.zuordnungenZuruecksetzen|RÜCKWEG",
     "kontrolle:statistikRepository.zuordnungenZuruecksetzen|IDEMPOTENCE",
+    "kontrolle:statistikRepository.zuordnungenZuruecksetzen|RÜCKWEG",
     "kontrolle:statistikRepository.zuordnungenEntscheiden|RÜCKWEG",
     "tor:statistikRepository.zuordnungenZuruecksetzen",
     "tor:statistikRepository.zuordnungenEntscheiden"
@@ -34723,9 +34723,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1746)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1752)",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/modules/antraege/repository.js:1746",
+   "torOrt": "src/modules/antraege/repository.js:1752",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "einsatzleiter",
@@ -35358,9 +35358,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:936)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:936",
+   "torOrt": "src/modules/lohn/repository.js:941",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",

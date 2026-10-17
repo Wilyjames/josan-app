@@ -1009,6 +1009,7 @@ export const GRUENDE = {
   I1: "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
   I2: "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
   I0: "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+  I3: "Das Tor hält den Speicher nicht selbst: was es anhäuft, ist eine örtliche Liste (ZIP-Inventar, Bericht), die mit dem Aufruf stirbt. Was geschrieben wird, schreibt eine andere Tür mit ihrer eigenen Wache — gemessen an ihrer eigenen Zeile (dieselbe Lehre wie S3)",
   P1: "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
   P5: "Speicher-Primitiv der Datenschicht: jede Datei, die es ruft, schreibt ihren Akt selbst ins Verlauf (dieselbe Domäne — beim Plan: schicht_zugewiesen, schicht_entfernt, schicht_geaendert, woche_angelegt …). Eine Zeile pro Speichern (alle 400 ms beim Tippen) verdoppelte jede Geste und füllte das Journal mit Nicht-Ereignissen",
   P0: "Die Hausordnung nimmt dieses Tor ausdrücklich aus: es steht in der BEKANNT-Liste der Bank Nr. 158 (dort steht auch, warum — meist eine Lesequittung, die kein Akt ist)",
@@ -1286,7 +1287,55 @@ export function kontrollenVon(tor) {
   // l'elargissement du motif d'idempotence aux noms en `...Id`. Le fichier
   // tient DEJA les deux lectures separees a dessein (voir `haeuftAnGanz`
   // ci-dessous) ; l'appariement de ⑪ est nomme dans le rapport, pas touche.
-  const haeuftAn = korpus.some((z) => zaehltFuerStapel(z)
+  // ============================================================
+  //  17.10.2026 · TRAIN 4 — LE TABLEAU-RAPPORT LOCAL NE COMPTE PAS POUR LA
+  //  PILE. Quatre portes (demo.globalDemoAktivieren : `kopien` ; chat.
+  //  bloeckeVerschieben : `moves` ; statistik.zuordnungenZuruecksetzen :
+  //  `zurueck`/`gesperrt`/`offen` ; unterkunft.mitarbeiterEntfernt : `offen`)
+  //  poussent dans un tableau ne PLUS declare `const x = []` qui meurt avec
+  //  l appel : il nourrit le retour et la ligne de journal, jamais le
+  //  magasin. Un nom qui apparait dans une ECRITURE de magasin (l instruction
+  //  jointe jusqu a son point-virgule, huit lignes au plus) reste une pile :
+  //  devant le doute, une garde accuse — une liste fraiche POSEE au magasin
+  //  garde son rouge, le temoin du banc le tient.
+  // ============================================================
+  //  `dualSchreiben()` n y figure PAS : malgre son nom, c est un PREDICAT
+  //  (storage.js:1610 — il lit le drapeau v2:write_to et ne touche rien).
+  //  Le laisser ici prenait la garde de mode de statistik pour une ecriture.
+  const eigenesSchreiben = /\bsSet\s*\(|\.setItem\s*\(|\.rpc\s*\(|\.from\s*\([^)]*\)\s*\.\s*(?:insert|update|upsert|delete)|\bschreibungVormerken\s*\(|\bschreiben\s*\(/;
+  const lokaleBerichte = (() => {
+    const namen = new Set();
+    for (const z of korpus)
+      for (const m of (z.code || "").matchAll(/\bconst\s+([A-Za-z_$][\w$]*)\s*=\s*\[\s*\]/g))
+        namen.add(m[1]);
+    if (!namen.size) return namen;
+    for (let i = 0; i < korpus.length && namen.size; i++) {
+      const c = korpus[i].code || "";
+      if (!eigenesSchreiben.test(c)) continue;
+      let satz = c; let j = i;
+      while (!/;/.test(satz) && j - i < 8 && j + 1 < korpus.length) { j++; satz += "\n" + (korpus[j].code || ""); }
+      // seule la CHARGE de l ecriture disqualifie — pas sa garde d a cote :
+      // `if (zurueck.length) await sSet(KEY, { ...S, zuordnungen });` cite le
+      // rapport pour DECIDER d ecrire, il ne l ecrit pas (statistik).
+      const ladung = satz.slice(satz.search(eigenesSchreiben));
+      for (const n of [...namen])
+        if (new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\b").test(ladung)) namen.delete(n);
+    }
+    return namen;
+  })();
+  const ohneBericht = (c) => {
+    let r = c;
+    for (const n of lokaleBerichte)
+      r = r.replace(new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\s*\\.\\s*(?:push|concat)\\s*\\(", "g"), "__bericht(");
+    return r;
+  };
+  const stapelZeile = (z) => zaehltFuerStapel(z)
+    && (IDIOM.anhaengen.test(ohneLesung(ohneBericht(z.code)))
+      || IDIOM.anhaengenGeklammert.test(ohneLesung(ohneBericht(z.code))));
+  const haeuftAn = korpus.some(stapelZeile);
+  // …et la pile BRUTE, sans le decompte des rapports : elle sert au seul
+  // verdict I3 (une porte sans ecriture propre dont les pousses sont locales).
+  const haeuftAnRoh = korpus.some((z) => zaehltFuerStapel(z)
     && (IDIOM.anhaengen.test(ohneLesung(z.code)) || IDIOM.anhaengenGeklammert.test(ohneLesung(z.code))));
   // ⑪ garde sa lecture d'avant, sur TOUT le corps : sa question (« ce qui est
   // AJOUTE doit pouvoir se reprendre ») n'est pas celle de l'idempotence, et
@@ -1666,20 +1715,25 @@ export function kontrollenVon(tor) {
     //  LA RECHERCHE PEUT S ETALER (material.nichtErhaltenMelden : `const
     //  schon = liste` puis `.map(...)` puis `.find(...)`) : on lit donc
     //  l INSTRUCTION entiere, jointe jusqu a son point-virgule (six lignes
-    //  au plus), pas la ligne seule. L exclusion clientRequestId porte sur
-    //  l instruction jointe : une recherche par clef d envoi reste exclue,
-    //  qu elle tienne sur une ligne ou trois.
-    const suchAnfang = /\b(?:schon|zuletzt|zwilling|doppelt)\w*\s*=\s*/;
+    //  au plus), pas la ligne seule. L exclusion de la clef d envoi porte
+    //  sur l instruction jointe, et elle vise la RECHERCHE PAR la clef
+    //  (`.clientRequestId ===`), jamais le SAUT des pieces a clef
+    //  (`!m.clientRequestId`) : sauter les envois a clef est le propre d une
+    //  garde de contenu (la clef tranche plus haut, deux clefs sont deux
+    //  gestes voulus), chercher PAR la clef reste une clef omissible
+    //  (didem-19). `gleicherInhalt` entre dans le groupe de mots : c est la
+    //  meme garde quand la recherche s etale (anschlaege.erstellen).
+    const suchAnfang = /\b(?:schon|zuletzt|zwilling|doppelt|gleicherInhalt)\w*\s*=\s*/;
     const suchKern = /\.(?:find|findLast|some)\s*\(|\bletzte\w*\s*\(/;
-    const exitPraesenz = /\bif\s*\(\s*(?:schon|zuletzt|zwilling|doppelt)\w*\s*(?:\)|&&|\.|\?)/;
-    const exitZustand = /\bif\s*\(\s*!\s*(?:schon|zuletzt|zwilling|doppelt)\w*\s*\|\|[^)]*[!=]==/;
+    const exitPraesenz = /\bif\s*\(\s*(?:schon|zuletzt|zwilling|doppelt|gleicherInhalt)\w*\s*(?:\)|&&|\.|\?)/;
+    const exitZustand = /\bif\s*\(\s*!\s*(?:schon|zuletzt|zwilling|doppelt|gleicherInhalt)\w*\s*\|\|[^)]*[!=]==/;
     let suchIdx = -1;
     for (let i = 0; i < korpus.length; i++) {
       const c = korpus[i].code || "";
       if (suchIdx < 0 && suchAnfang.test(c)) {
         let satz = c; let j = i;
         while (!/;/.test(satz) && j - i < 6 && j + 1 < korpus.length) { j++; satz += "\n" + (korpus[j].code || ""); }
-        if (suchKern.test(satz) && !/clientRequestId/.test(satz)) { suchIdx = j; i = j; continue; }
+        if (suchKern.test(satz) && !/\.clientRequestId\s*===|===\s*clientRequestId\b/.test(satz)) { suchIdx = j; i = j; continue; }
       }
       if (suchIdx < 0) continue;
       if (exitPraesenz.test(c) || exitZustand.test(c)) {
@@ -1690,12 +1744,63 @@ export function kontrollenVon(tor) {
     }
     return null;
   })();
+  // ============================================================
+  //  17.10.2026 · TRAIN 4 — LA GARDE DE VACUITE DEVANT UNE REMISE A ZERO
+  //  (material.bewegungenLeeren). La porte VIDE des collections entieres
+  //  (son ecriture pose `: []` ou `: {}`) et SORT quand ce qu elle viderait
+  //  est deja vide — « un tableau deja vide ne se vide pas deux fois »
+  //  (17.09, Gate Sweep ⑦). Le rejeu ne reecrit rien et n empile rien, pas
+  //  meme sa ligne d audit. Elle ne vaut que si la sortie PRECEDE la pile :
+  //  une ligne d audit ajoutee AVANT la garde doublerait quand meme, et le
+  //  temoin du banc tient ce piege. La vacuite testee est celle d un champ
+  //  LU (`!S.bewegungen.length`), jamais d un parametre nu (`!ids.length`).
+  // ============================================================
+  const leerungsGardeWo = (() => {
+    let leert = false;
+    for (let i = 0; i < korpus.length && !leert; i++) {
+      const c = korpus[i].code || "";
+      if (!eigenesSchreiben.test(c)) continue;
+      let satz = c; let j = i;
+      while (!/;/.test(satz) && j - i < 8 && j + 1 < korpus.length) { j++; satz += "\n" + (korpus[j].code || ""); }
+      if (/:\s*\[\s*\]|:\s*\{\s*\}/.test(satz)) leert = true;
+    }
+    if (!leert) return null;
+    const ersteStapel = korpus.findIndex(stapelZeile);
+    for (let i = 0; i < korpus.length; i++) {
+      if (ersteStapel >= 0 && i >= ersteStapel) return null;
+      const c = korpus[i].code || "";
+      if (!/\bif\s*\(\s*!\s*[A-Za-z_$][\w$]*\s*\.\s*[\w$.\s()|&![\]]*length\b|\bif\s*\(\s*!\s*Object\s*\.\s*keys\s*\(/.test(c)) continue;
+      const sortie = [c, (korpus[i + 1] || {}).code || "", (korpus[i + 2] || {}).code || "", (korpus[i + 3] || {}).code || ""]
+        .some((x) => /\breturn\b/.test(x));
+      if (sortie) return { nr: korpus[i].nr, beleg: (korpus[i].txt || "").trim().slice(0, 90) };
+    }
+    return null;
+  })();
   k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend)
     : (kennStabilWo ? gruen("", kennStabilWo)
       : (idStabilWo ? gruen("", idStabilWo)
         : (inhaltsGardeWo ? gruen("", inhaltsGardeWo)
           : (schonGardeWo ? gruen("", schonGardeWo)
-            : (haeuftAn ? (frischWo ? rot("I2") : rot("I1")) : ohne("I0"))))));
+            : (leerungsGardeWo ? gruen("", leerungsGardeWo)
+              //  17.10.2026 · TRAIN 4 — L EMPILEMENT LOCAL D UNE PORTE QUI NE
+              //  TIENT PAS LE MAGASIN. Trois portes de la dokumentation
+              //  (archivMitBelegen, postfachArchiv : l inventaire d un ZIP a
+              //  telecharger ; monatArchivieren : le rapport de cloture)
+              //  poussent dans des TABLEAUX LOCAUX qui meurent avec l appel.
+              //  Rien n y persiste par leur main : AUCUNE ecriture de magasin
+              //  dans leur corps (ni sSet, ni setItem, ni table, ni
+              //  schreibungVormerken) — ce qui s ecrit passe par une AUTRE
+              //  porte (this.archivieren, empreinte, verte a sa propre ligne)
+              //  ou n est que la trace au Verlauf, qui NOMME chaque geste a
+              //  dessein (K1690). C est la lehre de S3, portee a ⑧ : la
+              //  mesure vit chez la porte qui ecrit vraiment. On lit la pile
+              //  BRUTE expres : dire d une porte qui n ecrit rien qu elle
+              //  « remplace la clef entiere » (I0) serait une fausse phrase.
+              //  LE PIEGE tient au banc : une porte qui empile PUIS pose la
+              //  liste par sSet garde son rouge — elle a une ecriture propre.
+              : (!suche(korpus, eigenesSchreiben) && haeuftAnRoh ? ohne("I3")
+                : (haeuftAn ? (frischWo ? rot("I2") : rot("I1"))
+                  : ohne("I0"))))))));
 
   // ⑨ AUDIT — une entrée de Verlauf.
   const spurWo = suche(korpus, IDIOM.spur);

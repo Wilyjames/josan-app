@@ -91,7 +91,23 @@ const _bareme = {
     const von = historie.length ? historie[historie.length - 1] : null;
     const r = baremWechsel({ von, nach, wer, abIso });
     if (!r.ok) return r;
-    if (ruf) r.eintrag = { ...r.eintrag, clientRequestId: ruf };
+    // 17.10.2026 (BUGS-947 · train 4) — ET L'ENVOI SANS CLEF NE S'EMPILE PLUS
+    // DANS LA MINUTE. La regle ecrite ci-dessus tient : un second choix
+    // DELIBERE du meme bareme EST un geste, et il se garde — a distance
+    // humaine. Mais le meme contenu entier (bareme, auteur, date d'effet,
+    // strategie), sans clef, dans la minute, c'est le meme doigt — double
+    // clic, F5, rejeu hors ligne. La forme est celle que Wilfrid a tranchee
+    // pour buero (14-16.10) ; l'horodatage qu'elle exige est pose sur
+    // l'eintrag juste dessous, et les lignes d'avant (sans ts) ne sont
+    // jamais prises pour un doublon.
+    const jetztMs = Date.now();
+    const gleicherInhalt = !ruf && historie.find((e) => e && !e.clientRequestId && e.ts
+      && Number.isFinite(Date.parse(e.ts)) && Math.abs(jetztMs - Date.parse(e.ts)) <= 60000
+      && e.baremId === r.eintrag.baremId && e.wer === r.eintrag.wer
+      && e.abIso === r.eintrag.abIso && e.strategie === r.eintrag.strategie);
+    if (gleicherInhalt) return { ok: true, grund: "", eintrag: gleicherInhalt, schon: true };
+    r.eintrag = { ...r.eintrag, ts: new Date().toISOString(),
+      ...(ruf ? { clientRequestId: ruf } : {}) };
     // UN CHANGEMENT SANS EFFET S'ENREGISTRE QUAND MÊME, marqué comme tel.
     // Quelqu'un a bien fait le geste ; le taire donnerait à croire que
     // personne n'a essayé, et c'est le genre de trou qu'on ne comble jamais

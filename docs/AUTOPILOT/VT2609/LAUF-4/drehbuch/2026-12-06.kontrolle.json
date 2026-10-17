@@ -414,9 +414,9 @@
     "AUDIT",
     "MISSING REASON",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "NOTIFICATION",
-    "RÜCKWEG",
-    "IDEMPOTENCE"
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -457,6 +457,15 @@
     },
     {
      "porte": "dokumentationRepository.archivMitBelegen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I3",
+     "bedeutung": "Das Tor hält den Speicher nicht selbst: was es anhäuft, ist eine örtliche Liste (ZIP-Inventar, Bericht), die mit dem Aufruf stirbt. Was geschrieben wird, schreibt eine andere Tür mit ihrer eigenen Wache — gemessen an ihrer eigenen Zeile (dieselbe Lehre wie S3)",
+     "ergebnis": "ok",
+     "erwartung": "ohne I3 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    },
+    {
+     "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
@@ -472,15 +481,6 @@
      "bedeutung": "Ein Archiv gibt nichts zurück (Doktrin Nr. 430: man archiviert, man zerstört nicht) — die abgelegte Kopie datiert einen Zustand, sie entscheidet nichts",
      "ergebnis": "ok",
      "erwartung": "R4 : rien ne se défait, l'archive ZIP téléchargée reste un fait daté (la ligne dokumentation_mit_belegen), elle ne se reprend ni ne s'annule"
-    },
-    {
-     "porte": "dokumentationRepository.archivMitBelegen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -488,9 +488,9 @@
     "kontrolle:dokumentationRepository.archivMitBelegen|AUDIT",
     "kontrolle:dokumentationRepository.archivMitBelegen|MISSING REASON",
     "kontrolle:dokumentationRepository.archivMitBelegen|DOUBLE CLICK",
+    "kontrolle:dokumentationRepository.archivMitBelegen|IDEMPOTENCE",
     "kontrolle:dokumentationRepository.archivMitBelegen|NOTIFICATION",
     "kontrolle:dokumentationRepository.archivMitBelegen|RÜCKWEG",
-    "kontrolle:dokumentationRepository.archivMitBelegen|IDEMPOTENCE",
     "tor:dokumentationRepository.archivMitBelegen"
    ],
    "banc": {
@@ -983,9 +983,9 @@
     "AUDIT",
     "MISSING REASON",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "NOTIFICATION",
-    "RÜCKWEG",
-    "IDEMPOTENCE"
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -1026,6 +1026,15 @@
     },
     {
      "porte": "dokumentationRepository.monatArchivieren",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I3",
+     "bedeutung": "Das Tor hält den Speicher nicht selbst: was es anhäuft, ist eine örtliche Liste (ZIP-Inventar, Bericht), die mit dem Aufruf stirbt. Was geschrieben wird, schreibt eine andere Tür mit ihrer eigenen Wache — gemessen an ihrer eigenen Zeile (dieselbe Lehre wie S3)",
+     "ergebnis": "ok",
+     "erwartung": "ohne I3 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    },
+    {
+     "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
@@ -1041,15 +1050,6 @@
      "bedeutung": "Ein Archiv gibt nichts zurück (Doktrin Nr. 430: man archiviert, man zerstört nicht) — die abgelegte Kopie datiert einen Zustand, sie entscheidet nichts",
      "ergebnis": "ok",
      "erwartung": "R4 : rien ne se défait, chaque livre mensuel archivé reste un fait daté, jamais détruit ni repris"
-    },
-    {
-     "porte": "dokumentationRepository.monatArchivieren",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -1057,9 +1057,9 @@
     "kontrolle:dokumentationRepository.monatArchivieren|AUDIT",
     "kontrolle:dokumentationRepository.monatArchivieren|MISSING REASON",
     "kontrolle:dokumentationRepository.monatArchivieren|DOUBLE CLICK",
+    "kontrolle:dokumentationRepository.monatArchivieren|IDEMPOTENCE",
     "kontrolle:dokumentationRepository.monatArchivieren|NOTIFICATION",
     "kontrolle:dokumentationRepository.monatArchivieren|RÜCKWEG",
-    "kontrolle:dokumentationRepository.monatArchivieren|IDEMPOTENCE",
     "tor:dokumentationRepository.monatArchivieren"
    ],
    "banc": {
@@ -1268,9 +1268,9 @@
     "AUDIT",
     "MISSING REASON",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "NOTIFICATION",
-    "RÜCKWEG",
-    "IDEMPOTENCE"
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -1311,6 +1311,15 @@
     },
     {
      "porte": "dokumentationRepository.postfachArchiv",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I3",
+     "bedeutung": "Das Tor hält den Speicher nicht selbst: was es anhäuft, ist eine örtliche Liste (ZIP-Inventar, Bericht), die mit dem Aufruf stirbt. Was geschrieben wird, schreibt eine andere Tür mit ihrer eigenen Wache — gemessen an ihrer eigenen Zeile (dieselbe Lehre wie S3)",
+     "ergebnis": "ok",
+     "erwartung": "ohne I3 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    },
+    {
+     "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
@@ -1326,15 +1335,6 @@
      "bedeutung": "Ein Archiv gibt nichts zurück (Doktrin Nr. 430: man archiviert, man zerstört nicht) — die abgelegte Kopie datiert einen Zustand, sie entscheidet nichts",
      "ergebnis": "ok",
      "erwartung": "R4 : rien ne se défait, l'archive ZIP téléchargée reste un fait daté, jamais détruite ni reprise"
-    },
-    {
-     "porte": "dokumentationRepository.postfachArchiv",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -1342,9 +1342,9 @@
     "kontrolle:dokumentationRepository.postfachArchiv|AUDIT",
     "kontrolle:dokumentationRepository.postfachArchiv|MISSING REASON",
     "kontrolle:dokumentationRepository.postfachArchiv|DOUBLE CLICK",
+    "kontrolle:dokumentationRepository.postfachArchiv|IDEMPOTENCE",
     "kontrolle:dokumentationRepository.postfachArchiv|NOTIFICATION",
     "kontrolle:dokumentationRepository.postfachArchiv|RÜCKWEG",
-    "kontrolle:dokumentationRepository.postfachArchiv|IDEMPOTENCE",
     "tor:dokumentationRepository.postfachArchiv"
    ],
    "banc": {

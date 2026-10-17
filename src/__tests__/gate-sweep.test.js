@@ -183,7 +183,18 @@ const REGEL_GEAENDERT = {
       + "sur la meme piece. Le mot seul ne prouve rien : il faut la recherche ET le retour. "
       + "Meme jour, seconde forme : la garde schon (Q-B1) — la relecture cherche LA PIECE puis sort "
       + "sur sa presence ou sur l etat de la derniere decision avant d ajouter ; une clef d envoi "
-      + "omissible (clientRequestId) ne compte toujours pas",
+      + "omissible (clientRequestId) ne compte toujours pas. "
+      + "Meme jour, troisieme lecture : l empilement LOCAL d une porte qui ne tient pas le magasin "
+      + "(aucune ecriture propre dans le corps : ni sSet, ni setItem, ni table, ni schreibungVormerken) "
+      + "rend ohne I3, pas rouge — l inventaire d un ZIP ou le rapport d une cloture meurt avec l appel, "
+      + "et ce qui s ecrit passe par une autre porte, mesuree a sa propre ligne (la lehre de S3). "
+      + "Le piege tient : empiler PUIS poser la liste par sSet reste rouge. "
+      + "Meme jour, quatrieme et cinquieme lectures : le TABLEAU-RAPPORT local (const x = [] qui ne "
+      + "parait dans aucune ecriture de magasin) ne compte pas pour la pile — il nourrit le retour et "
+      + "le journal et meurt avec l appel ; et la GARDE DE VACUITE devant une remise a zero (sortie "
+      + "sur !store.champ.length AVANT la pile, ecriture qui pose : [] ou : {}) vaut garde de rejeu — "
+      + "un tableau deja vide ne se vide pas deux fois. Les pieges tiennent : une liste fraiche posee "
+      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse",
   },
   // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
   // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
@@ -620,6 +631,42 @@ describe("GATE SWEEP · le balayage lui-même", () => {
       "    await logEreignis({ domaene: \"demo\", akteur });",
       "    return neu;",
       "  },",
+      "  async berichtet({ karte, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const getan = [];",
+      "    for (const e of s.items || []) if (e && e.offen) getan.push(e.id);",
+      "    await sSet(KEY, karte);",
+      "    await logEreignis({ domaene: \"demo\", akteur, details: { getan: getan.length } });",
+      "    return { getan };",
+      "  },",
+      "  async berichtGebaut({ text, akteur }) {",
+      "    const liste = [];",
+      "    liste.push({ id: uid(), text });",
+      "    await sSet(KEY, liste);",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return liste;",
+      "  },",
+      "  async geleert({ wer, grund }) {",
+      "    const s = await sGet(KEY, { items: [], audit: [] });",
+      "    if (!s.items.length) return { anzahl: 0 };",
+      "    const audit = [...s.audit, { id: uid(), wer, grund }];",
+      "    await sSet(KEY, { items: [], audit });",
+      "    await logEreignis({ domaene: \"demo\", akteur: wer });",
+      "    return { anzahl: s.items.length };",
+      "  },",
+      "  async geleertOhneWache({ wer, grund }) {",
+      "    const s = await sGet(KEY, { items: [], audit: [] });",
+      "    const audit = [...s.audit, { id: uid(), wer, grund }];",
+      "    await sSet(KEY, { items: [], audit });",
+      "    await logEreignis({ domaene: \"demo\", akteur: wer });",
+      "    return { anzahl: s.items.length };",
+      "  },",
+      "  async exportiert({ stuecke, akteur }) {",
+      "    const zeilen = [];",
+      "    for (const s of stuecke || []) zeilen.push({ datei: s.name || \"—\" });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return { zeilen };",
+      "  },",
       "  async inhaltNurWort({ text, akteur }) {",
       "    const s = await sGet(KEY, { items: [] });",
       "    const neu = { id: uid(), text, von: akteur || null };",
@@ -691,6 +738,35 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     const mehrzeiligRuf = lis("schonMehrzeiligRuf")["IDEMPOTENCE"];
     expect(mehrzeiligRuf.stand, "une recherche etalee par clientRequestId ne doit PAS verdir la porte")
       .toBe("rot");
+    // ⑨ 17.10 — L EMPILEMENT LOCAL : une porte qui pousse dans un tableau
+    //    qui meurt avec l appel (inventaire de ZIP, rapport) et n ecrit
+    //    AUCUN magasin de sa main rend ohne I3 — la lehre de S3 portee a ⑧.
+    //    Le piege est le temoin ① : empiler PUIS poser par sSet reste rouge.
+    const exportiert = lis("exportiert")["IDEMPOTENCE"];
+    expect(exportiert.stand, "un push local sans aucune ecriture de magasin propre ne doit pas accuser")
+      .toBe("ohne");
+    expect(exportiert.grund).toBe("I3");
+    // ⑩ 17.10 — LE TABLEAU-RAPPORT LOCAL : `const getan = []` nourrit le
+    //    retour et le journal, jamais le magasin (l ecriture pose la carte
+    //    entiere). Ses push ne sont pas une pile.
+    const berichtet = lis("berichtet")["IDEMPOTENCE"];
+    expect(berichtet.stand, "un tableau-rapport local ne doit pas accuser la porte d empiler")
+      .toBe("ohne");
+    expect(berichtet.grund).toBe("I0");
+    // ⑪ ET SON PIEGE : une liste fraiche POSEE au magasin n est pas un
+    //    rapport — devant le doute, la garde accuse.
+    const gebaut = lis("berichtGebaut")["IDEMPOTENCE"];
+    expect(gebaut.stand, "une liste fraiche ecrite par sSet garde son rouge").toBe("rot");
+    // ⑫ 17.10 — LA GARDE DE VACUITE devant une remise a zero : « un tableau
+    //    deja vide ne se vide pas deux fois ». Le rejeu n ecrit rien, pas
+    //    meme sa ligne d audit.
+    const geleert = lis("geleert")["IDEMPOTENCE"];
+    expect(geleert.stand, "la sortie sur vacuite avant la remise a zero vaut garde de rejeu")
+      .toBe("gruen");
+    // ⑬ ET SON PIEGE : la meme remise a zero SANS la sortie double sa ligne
+    //    d audit a chaque rejeu.
+    const ohneWache = lis("geleertOhneWache")["IDEMPOTENCE"];
+    expect(ohneWache.stand, "une remise a zero sans garde de vacuite doit rester accusee").toBe("rot");
   });
 
   // ------------------------------------------------------------
@@ -787,30 +863,36 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     ).not.toBe("gruen");
   });
 
-  it("GARDE — les deux portes que le banc mesure empilantes ne sont plus declarees remplacantes", () => {
+  it("GARDE — les deux portes que le banc mesurait empilantes portent desormais leur garde sans clef", () => {
     // EPINGLE PAR LA NATURE, jamais par un numero de ligne.
+    // 17.10.2026 (train 4) — RETOURNEE par le chemin que cette clause
+    // elle-meme avait trace : « si c'est le CORPS qui a change — une garde
+    // INCONDITIONNELLE, pas une clef que l'appelant peut omettre — alors
+    // mesurer, et seulement alors toucher a ceci ». Le corps a change :
+    // anschlaege.erstellen porte la garde de contenu de la maison (forme
+    // buero : egalite ENTIERE dans la minute, pieces a clef sautees), et
+    // kanal.senden cherche son jumeau dans TOUT le fil (quatre secondes, au
+    // contenu), plus seulement au dernier rang. didem-19 ① mesure le retour.
     for (const [porte, pourquoi] of [
-      ["anschlaegeRepository.erstellen", "didem-19 mesure 2 annonces pour un clic sans clef"],
-      ["kanalRepository.senden", "meme forme : [...((store && store.messages) || []), msg]"],
+      ["anschlaegeRepository.erstellen", "didem-19 ① mesure 1 annonce pour un clic sans clef"],
+      ["kanalRepository.senden", "le jumeau se cherche au contenu dans tout le fil"],
     ]) {
       const t = TORE.find((x) => x.porte === porte);
       expect(t, `la porte ${porte} a disparu`).toBeTruthy();
       const c = t.kontrollen["IDEMPOTENCE"];
       expect(
         c.stand,
-        `${porte} ⑧ (${pourquoi}) : le registre la declare a nouveau remplacante (ohne I0) alors `
-        + "qu'elle empile. Si c'est le CORPS qui a change — une garde INCONDITIONNELLE, pas une "
-        + "clef que l'appelant peut omettre — alors mesurer, et seulement alors toucher a ceci "
-        + "(RAPPORT-L15)",
-      ).toBe("rot");
-      expect(c.grund, "un rouge sans motif ne dit rien").toBeTruthy();
+        `${porte} ⑧ (${pourquoi}) : la garde sans clef posee le 17.10 n'est plus reconnue. `
+        + "Si le CORPS a reperdu sa garde inconditionnelle, c'est la porte qu'il faut reparer, "
+        + "pas cette clause (RAPPORT-L15)",
+      ).toBe("gruen");
     }
     // ET LE BANC DE LA MAISON QUI LE MESURE EXISTE TOUJOURS, cite par son TEXTE :
     // c'est lui qui tranche, pas mon motif.
     const didem = readFileSync(join(RACINE_PROJEKT,
       "src/__tests__/lauf4/didem-19-anschlag-deux-annonces.test.js"), "utf8");
-    expect(didem, "le banc qui mesure deux annonces pour un clic SANS CLEF a disparu ou change "
-      + "de mot : c'est lui qui fonde le rouge ci-dessus").toMatch(/sans clef[^\n]*annonce\(s\) pour un clic/);
+    expect(didem, "le banc qui mesure l'envoi SANS CLEF a disparu ou change "
+      + "de mot : c'est lui qui fonde le vert ci-dessus").toMatch(/sans clef[^\n]*annonce\(s\) pour un clic/);
   });
 
   // ------------------------------------------------------------

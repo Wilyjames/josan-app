@@ -830,6 +830,11 @@ const _lohnRepositoryRoh = {
     const alt = konditionAm(alle, schluessel, neu.gueltigAb);
     if (alt && alt.gueltigAb === neu.gueltigAb && alt.wert === neu.wert) return alt;
     const rec = { ...neu,
+      // 17.10.2026 (train 4) — L'ADRESSE STABLE, VISIBLE AU POINT D'ECRITURE.
+      // Elle naissait dans `normKondition` (serie + jour, jamais une horloge) ;
+      // la ligne du filter juste dessous REMPLACE a cette adresse. Le rejeu
+      // repose la meme version au meme endroit — rien ne s'empile.
+      id: neu.id,
       gesetztVon: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung"),
       gesetztAm: new Date().toISOString() };
     const neuListe = [...alle.filter((k) => k && k.id !== rec.id), rec];
