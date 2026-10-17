@@ -76,7 +76,7 @@ describe("n220 · KETTE — la boîte verrouille, le demandeur apprend", () => {
     const src = ohneKommentare("src/modules/antraege/components/MaSonstigeAntraege.jsx");
     const i = src.indexOf("Warum geht es nicht?");
     expect(i, "la boîte existe").toBeGreaterThan(0);
-    const bloc = src.slice(i, i + 400);
+    const bloc = src.slice(i, src.indexOf("})", i) + 2);
     expect(bloc, "le motif est Pflicht — leçon n°19").toMatch(/pflicht:\s*true/);
     expect(bloc, "et l étiquette dit ce qu elle est").toMatch(/label:\s*"Grund"/);
   });
@@ -84,7 +84,7 @@ describe("n220 · KETTE — la boîte verrouille, le demandeur apprend", () => {
   it("l erreur du magasin, si elle passe, se DIT — jamais avalée", () => {
     const src = ohneKommentare("src/modules/antraege/components/MaSonstigeAntraege.jsx");
     const i = src.indexOf("tauschKollegeAntwort({ id: a.id");
-    const bloc = src.slice(i, i + 500);
+    const bloc = src.slice(i, src.indexOf('"err")', i) + 6);
     expect(bloc).toMatch(/catch \(e\) \{ toast && toast\(tt\(e\.message\), "err"\)/);
   });
 

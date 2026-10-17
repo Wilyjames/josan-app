@@ -233,7 +233,7 @@ describe("S34 · ④ CE QUE LA CORRECTION NE FAIT PAS — aucun euro n'entre", (
   it("la seconde table n'affiche AUCUN montant : trois tirets à la place", () => {
     const i = bloc().indexOf('<td className="r">{s.anzahl}</td>');
     expect(i).toBeGreaterThan(-1);
-    const ligne = bloc().slice(i, i + 220);
+    const ligne = bloc().slice(i, bloc().indexOf("</tr>", i));
     expect(ligne).toContain('<td className="r">–</td><td className="r">–</td><td className="r">–</td>');
     expect(ligne, "aucun euro ne se calcule ici").not.toMatch(/euro\(|lohnVoll|rateFor|satzHerkunft/);
   });
@@ -298,7 +298,7 @@ describe("S34 · ⑤ la boîte du retrait dit son compte SANS CONDITION", () => 
     expect(APP).toMatch(/if\(offeneZusagen\.length\)\s*\n\s*toast\(/);
     const i = APP.indexOf('aktion:"mitarbeiter_entfernt"');
     expect(i).toBeGreaterThan(-1);
-    const trace = APP.slice(i, i + 1400);
+    const trace = APP.slice(i, APP.indexOf("});", i) + 3);
     expect(trace).toContain("austritt:heuteIso()");
     expect(trace).toContain("unbestaetigt:offeneZusagen.length");
   });

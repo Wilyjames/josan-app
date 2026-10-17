@@ -30,6 +30,7 @@
 //      `lohnsatz.select` — la faute que Q23 avait rendue fausse.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { schnappschuss } from "../../abschluss/logic.js";
 import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
@@ -183,7 +184,7 @@ describe("④ le commentaire des l.99-102 ne ment plus sur la permission", () =>
   it("`darfLohnsaetze` coïncide avec lohnsatz.select, pas avec lohn.select", () => {
     const i = VUE.indexOf("LE DRAPEAU SE LIT AU RÔLE");
     expect(i, "le bloc du n°392 est toujours là").toBeGreaterThan(-1);
-    const bloc = VUE.slice(i, i + 1400);
+    const bloc = bisMarke(VUE, i, "\n\n");
     expect(bloc).toContain("lohnsatz.select");
     // L'ancienne phrase ne s'efface pas : elle est CITÉE et démentie, pour que
     // personne ne la réécrive de bonne foi dans six mois.

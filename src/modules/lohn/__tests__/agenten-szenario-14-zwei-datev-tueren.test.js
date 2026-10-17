@@ -112,7 +112,7 @@ describe("S14 ③ — deux portes, deux noms, deux témoins", () => {
     const src = readFileSync("src/modules/lohn/components/BueroTab.jsx", "utf8");
     const debut = src.indexOf('lohnDateiname("DATEV", "buero", monat)');
     expect(debut).toBeGreaterThan(0);
-    const bloc = src.slice(debut, debut + 900);
+    const bloc = src.slice(debut, src.indexOf("});", debut + 1) + 3);
     expect(bloc).toContain("logEreignis");
     expect(bloc).toContain('domaene: "lohn"');
     expect(bloc).toContain('aktion: "export_datev"');

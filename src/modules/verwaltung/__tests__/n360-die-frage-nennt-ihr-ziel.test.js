@@ -50,7 +50,7 @@ describe("n°360 · chaque boîte destructive dit sur quoi elle porte", () => {
     it(`« ${titel} » nomme sa cible (${cible.split(",")[0]}…)`, () => {
       const i = SRC.indexOf(`titel: tt("${titel}")`);
       expect(i, "la boîte existe").toBeGreaterThan(0);
-      const bloc = SRC.slice(i, i + 400);
+      const bloc = SRC.slice(i, SRC.indexOf("})", i) + 2);
       expect(bloc, "un text: construit sur la cible suit le titre").toContain("text:");
       expect(bloc).toContain(cible.split(",")[0].trim());
     });

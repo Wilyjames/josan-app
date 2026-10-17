@@ -19,6 +19,7 @@
 //     fichier. Recopie, pas conception.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisNaechsteFunktion } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -112,7 +113,7 @@ describe("C-3 · RÈGLE (2) — la carte d'un LN déposé s'ouvre", () => {
   it("`klickbar` donne bien role=button, tabIndex et Enter/Espace", () => {
     const LOGIC = lies("koordination/logic.js");
     const i = LOGIC.indexOf("export function klickbar(");
-    const bloc = LOGIC.slice(i, i + 400);
+    const bloc = bisNaechsteFunktion(LOGIC, i);
     expect(bloc).toContain('role: "button"');
     expect(bloc).toContain("tabIndex: 0");
     expect(bloc).toContain('e.key === "Enter"');

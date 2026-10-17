@@ -32,6 +32,7 @@
 //  bande du composant (comme S58/S77) ; ② se joue sur la VRAIE porte.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -171,7 +172,7 @@ describe("S11 · ② le retrait d'un PV signe atteint enfin sa porte", () => {
     // le point d'appel, et l'ancre y tomberait la premiere).
     const i = HOOKS.indexOf("protokollWiderrufen:");
     expect(i, "le geste a disparu du hook").toBeGreaterThan(-1);
-    const bande = HOOKS.slice(i, i + 320);
+    const bande = koerperAb(HOOKS, i);
     expect(bande, "`aktion` ne porte QU'UN argument — il ne doit plus toucher ce geste")
       .not.toMatch(/protokollWiderrufen:\s*aktion\(/);
     expect(bande, "les quatre arguments doivent voyager ensemble")

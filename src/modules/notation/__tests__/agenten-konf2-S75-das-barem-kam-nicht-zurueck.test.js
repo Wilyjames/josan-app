@@ -173,14 +173,14 @@ describe("S75/KONF2 ② — le ↺ Standard a désormais un chemin d'échec, et 
     // 23.09.2026 (Gate Sweep ⑤) — l'appel porte désormais le motif de la boîte.
     const i = bloc.indexOf("await onReset(a.text.trim())");
     expect(i, "le geste existe").toBeGreaterThan(-1);
-    expect(bloc.slice(i, i + 300), "et il se termine par la fermeture du panneau").toContain("setOffen(false)");
+    expect(bloc.slice(i, bloc.indexOf(";", bloc.indexOf("setOffen(false)", i)) + 1), "et il se termine par la fermeture du panneau").toContain("setOffen(false)");
   });
 
   it("le geste est encadré : try / catch / toast d'échec, comme son voisin Speichern", () => {
     const code = codeSeul(ECRAN);
     const i = code.indexOf('okLabel: tt("Ja, auf Standard zurücksetzen")');
     expect(i, "le bloc du bouton ↺ Standard").toBeGreaterThan(-1);
-    const bloc = code.slice(i, i + 700);
+    const bloc = code.slice(i, code.indexOf("}", code.indexOf("catch", i)) + 1);
     expect(bloc, "l'appel est encadré").toMatch(/try \{[\s\S]*const neu = await onReset\(a\.text\.trim\(\)\)/);
     expect(bloc, "et l'échec se dit — clef déjà traduite dans les six langues")
       .toMatch(/catch \(e\)[\s\S]*tt\("Nicht gespeichert"\)[\s\S]*"err"/);

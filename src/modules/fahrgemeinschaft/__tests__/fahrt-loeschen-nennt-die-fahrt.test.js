@@ -16,7 +16,7 @@ const BEREICH = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..",
 const boite = (() => {
   const i = BEREICH.indexOf('titel: tt("Fahrt wirklich löschen?")');
   expect(i).toBeGreaterThan(0);
-  return BEREICH.slice(i, i + 900);
+  return BEREICH.slice(i, BEREICH.indexOf("});", i) + 3);
 })();
 
 describe("la boîte de suppression d'une Fahrt", () => {

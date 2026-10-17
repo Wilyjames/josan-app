@@ -40,7 +40,7 @@ describe("n°478 · la carte dit qu'elle envoie, et son statut cesse de mentir",
   it("① le jeton de l'instant est à côté du statut qu'il explique", () => {
     const i = SRC.indexOf('<span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>');
     expect(i, "le statut est encore là").toBeGreaterThan(0);
-    const apres = SRC.slice(i, i + 1400);
+    const apres = SRC.slice(i, SRC.indexOf("</div>", i) + 6);
     expect(apres).toContain('{busy && <span className="kf-chip blau" data-anker="kraftstoff.anfrage-in-arbeit">');
     expect(apres).toContain('⏳ {tt("Wird gesendet …")}');
   });

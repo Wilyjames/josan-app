@@ -23,6 +23,7 @@
 //  problème, il n'y a rien à aller chercher.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisNaechsteFunktion } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -135,7 +136,7 @@ describe("C-5 · clavier et stopPropagation — lus dans le code", () => {
   it("`klickbar()` donne Enter ET Espace, avec preventDefault", () => {
     const LOGIC = lies("koordination/logic.js");
     const i = LOGIC.indexOf("export function klickbar(");
-    const bloc = LOGIC.slice(i, i + 400);
+    const bloc = bisNaechsteFunktion(LOGIC, i);
     expect(bloc).toContain('role: "button"');
     expect(bloc).toContain("tabIndex: 0");
     expect(bloc).toContain('e.key === "Enter"');

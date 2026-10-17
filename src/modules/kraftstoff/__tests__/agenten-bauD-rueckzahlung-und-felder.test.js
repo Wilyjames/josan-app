@@ -64,7 +64,7 @@ describe("A1-6 · « Als fehlendes Geld » — on demande, et on écrit le vrai 
 
   it("le motif SAISI voyage jusqu'à la porte — la phrase en dur n'est plus qu'un repli", () => {
     const i = RUECK.indexOf("lt.vorschussFehlend({");
-    const bloc = RUECK.slice(i, i + 260);
+    const bloc = RUECK.slice(i, RUECK.indexOf("})", i) + 2);
     expect(bloc, "sans cela, on aurait demandé un motif pour le jeter")
       .toContain("(q.text || \"\").trim()");
   });

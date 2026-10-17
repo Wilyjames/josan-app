@@ -10,6 +10,7 @@
 //  obligatoire, le motif est transmis, et la porte le lit.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -20,7 +21,7 @@ const REPO = readFileSync(join(HIER, "..", "repository.js"), "utf8");
 
 describe("FuhrparkBereich#periodeEntfernen — la boite demande un motif et le passe a la porte", () => {
   const debut = SRC.indexOf("const periodeEntfernen = async");
-  const bloc = SRC.slice(debut, debut + 2500);
+  const bloc = koerperAb(SRC, debut);
   it("la fonction existe", () => { expect(debut).toBeGreaterThan(0); });
   it("la question porte un champ obligatoire « Grund (Pflicht) »", () => {
     expect(bloc).toMatch(/eingabe:\s*\{\s*label:\s*tt\("Grund \(Pflicht\)"\),\s*pflicht:\s*true\s*\}/);
@@ -31,6 +32,6 @@ describe("FuhrparkBereich#periodeEntfernen — la boite demande un motif et le p
   it("la porte du depot recoit le motif dans sa signature", () => {
     const i = REPO.indexOf("async zuordnungPeriodeLoeschen(");
     expect(i).toBeGreaterThan(0);
-    expect(REPO.slice(i, i + 200)).toMatch(/grund/);
+    expect(REPO.slice(i, REPO.indexOf(")", i) + 1)).toMatch(/grund/);
   });
 });

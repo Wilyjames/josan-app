@@ -19,6 +19,7 @@
 //  est ensuite jouee par une porte reelle du module.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { emptyBlock } from "../../../lib/woche.js";
@@ -54,7 +55,7 @@ describe("A15 · les clauses du Wortlaut, lues a la source puis jouees", () => {
   it("(31) le texte EXISTE a la source, avec ses trois exigences et son « sans geste supplementaire »", () => {
     const i = WORTLAUT.indexOf("(31) UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE");
     expect(i, "la clause 31 se lit VERBATIM, jamais de memoire").toBeGreaterThan(0);
-    const clause = WORTLAUT.slice(i, i + 700);
+    const clause = bisMarke(WORTLAUT, i, "(32)");
     expect(clause).toContain("l'EINSATZZEITRAUM, le NOM DU CHANTIER et");
     expect(clause).toContain("l'A-NUMMER");
     expect(clause).toContain("le Tankbeleg par le KRAFTSTOFF, le LN\n   par le LN-MANAGER");
@@ -81,7 +82,7 @@ describe("A15 · les clauses du Wortlaut, lues a la source puis jouees", () => {
   it("(36) le texte EXISTE a la source, avec la STRUCTURE et l'OSMOSE", () => {
     const i = WORTLAUT.indexOf("(36) LE BAUSTELLEN-POSTFACH, RESTRUCTURÉ ET EN OSMOSE.");
     expect(i, "la clause 36 se lit VERBATIM").toBeGreaterThan(0);
-    const clause = WORTLAUT.slice(i, i + 600);
+    const clause = bisMarke(WORTLAUT, i, "(37)");
     expect(clause).toContain("LN, Rechnungen, Tankbelege, documents,");
     expect(clause).toContain("par période et par type");
     expect(clause).toContain("sans double saisie");
@@ -108,7 +109,7 @@ describe("A15 · les clauses du Wortlaut, lues a la source puis jouees", () => {
   it("TEST 88 du ledger : ses quatre epreuves sont nommees a la source", () => {
     const i = LEDGER.indexOf("# TEST 88 — BAUSTELLEN-POSTFACH");
     expect(i).toBeGreaterThan(0);
-    const t = LEDGER.slice(i, i + 300);
+    const t = bisMarke(LEDGER, i, "\n# ");
     expect(t).toContain("dépôt d'un document sur un chantier");
     expect(t).toContain("affectation");
     expect(t).toContain("retrait avec\nconfirmation");

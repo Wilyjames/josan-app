@@ -73,6 +73,7 @@
 //  illisible ne se remplace pas par du vide en silence).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 const VUE = readFileSync(new URL("../components/NachweisTab.jsx", import.meta.url), "utf8");
@@ -158,7 +159,7 @@ describe("R02 · la correction AZK, geste ou frappe", () => {
     expect(VUE).toContain("onBlur={vormonatUebernehmen}");
     expect(VUE).toContain("const vormonatUebernehmen = async () => {");
     const von = VUE.indexOf("const vormonatUebernehmen = async () => {");
-    const geste = VUE.slice(von, von + 420);
+    const geste = koerperAb(VUE, von);
     expect(geste, "le geste pose la valeur, il ne fait pas que la retirer")
       .toMatch(/await setVormonat\(v\)/);
     expect(geste, "un champ jamais touché n'est pas un geste")

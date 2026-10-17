@@ -153,7 +153,7 @@ describe("S21 — la langue de l'homme se regle la ou l'homme est cree", () => {
   it("⑧ les six langues de la maison, pas une liste ecrite a la main", () => {
     const i = APP.indexOf('<td data-lbl={tt("Sprache / Language")}>');
     expect(i).toBeGreaterThan(-1);
-    const cellule = APP.slice(i, i + 400);
+    const cellule = APP.slice(i, APP.indexOf("</td>", i) + 5);
     expect(cellule, "la liste vient de LANGS (i18n.js) — six langues, une seule source")
       .toMatch(/\{LANGS\.map\(\(\[k\]\)=><option key=\{k\} value=\{k\}>/);
     expect(APP, "LANGS est deja importee dans App.jsx").toMatch(/import \{[^}]*LANGS[^}]*\} from "\.\.\/i18n\.js"/);

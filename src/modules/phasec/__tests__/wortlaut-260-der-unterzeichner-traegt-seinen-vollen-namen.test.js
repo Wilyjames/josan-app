@@ -54,7 +54,7 @@ describe("Wortlaut 260 · le nom complet du profil Dispo", () => {
     expect(src).toContain("unterzeichner: unterzeichnerVonOben = null");
     const i = src.indexOf("const unterzeichner = unterzeichnerVonOben && clean(unterzeichnerVonOben.name)");
     expect(i).toBeGreaterThan(0);
-    const bloc = src.slice(i, i + 400);
+    const bloc = src.slice(i, src.indexOf("});", i) + 3);
     expect(bloc).toContain("name: clean(unterzeichnerVonOben.name)");
     expect(bloc).toContain("maId: unterzeichnerVonOben.maId || null");
     expect(bloc).toContain(": { name: akteurPerson(verlaufAkteur()) || \"\", maId: null, drole }");

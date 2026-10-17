@@ -50,6 +50,7 @@
 //  couper — et la matrice de S19 (le droit retiré puis rendu).
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { bisNaechsteMethode } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { SCHREIB_BEREICHE, darfSchreiben } from "../../../lib/roles.js";
@@ -125,7 +126,7 @@ describe("S19 ⑦ · la porte du Vorschuss-Abzug juge le domaine `lohn_abzuege`"
     const src = lies("../repository.js");
     const i = src.indexOf("async vorschussAbziehen(");
     expect(i).toBeGreaterThan(-1);
-    const bloc = src.slice(i, i + 900);
+    const bloc = bisNaechsteMethode(src, i);
     expect(bloc).toMatch(/darfLohn\("lohn_abzuege", rolle, schreibRechte\)/);
     expect(bloc).not.toMatch(/darfSchreiben\("abschluss", rolle\)/);
   });
@@ -226,7 +227,7 @@ describe("S19 ② · le journal des droits se lit sans dictionnaire", () => {
   it("`ref` porte la clé ET le libellé — c'est ce que `refText` sait écrire", () => {
     const i = APP.indexOf('aktion:"schreibrechte_geaendert"');
     expect(i).toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 400);
+    const bloc = APP.slice(i, APP.indexOf("});", i) + 3);
     expect(bloc).toMatch(/ref:\{bereich,feld:tt\(\(SCHREIB_BEREICHE\[bereich\]\|\|\{\}\)\.label\|\|bereich\)\}/);
   });
 

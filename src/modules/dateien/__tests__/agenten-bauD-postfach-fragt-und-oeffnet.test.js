@@ -27,6 +27,7 @@
 //  fichiers) qu'un rendu serveur ne peut pas honorer pour ces branches.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisElementende } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 
 const src = fs.readFileSync(new URL("../components/BaustellenPostfach.jsx", import.meta.url), "utf8");
@@ -177,7 +178,7 @@ describe("audit des champs et des cadres", () => {
     // reste tronquée à l'écran, et son texte entier reste au survol.
     const i = src.indexOf("{note && <span className=\"fns pf-foto-n\"");
     expect(i, "la note de photo est toujours rendue").toBeGreaterThan(0);
-    expect(src.slice(i, i + 120)).toContain("title={note}");
+    expect(bisElementende(src, i)).toContain("title={note}");
     expect(src, "plus une seule largeur de vignette en px dans le JSX")
       .not.toMatch(/style=\{\{ maxWidth: 120/);
   });

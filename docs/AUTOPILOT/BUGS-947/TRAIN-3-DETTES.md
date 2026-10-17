@@ -94,6 +94,17 @@ e1-wirtschaft). Les fenêtres figées HORS de ces deux périmètres (lohn, ln,
 verwaltung, material, notation, phasec, projekte, …) restent de la dette
 nommée au balayage du 17.10 : même remède quand leur lot s'ouvre.
 
+**17.10, suite et FIN : les fenêtres hors périmètres sont jouées aussi.**
+Sur l'ordre de Wilfrid (« 3 », puis « continue »), le même critère a couvert
+TOUT le dépôt : bugs947 l01 (35) et l02-l15 (39), lauf4 (14), la racine des
+bancs (21+34), lib (23) et les modules hors L11/L13 (66) — 232 fenêtres
+dérivées en tout, l'outil commun `src/__tests__/_fenster.js` portant la loi
+(bisMarke, bisDeps, bisNaechsteMethode, bisNaechsteFunktion, bisElementende,
+koerperAb). Une douzaine de bornes ont rougi à la première mesure et ont été
+relues (le banc disait juste à chaque fois) ; les fenêtres sur HTML RENDU
+(k1677 ⑧, S99, 06-09, 266 rendu, les seg2 de s11) restent hors critère,
+nommées : une proximité d'interface n'est pas fragile au code intercalé.
+
 Détail d'origine :
 - Les 22 fenêtres à largeur fixe de l'inventaire L11 (deux de
   `p1.schirme-premium` déjà dérivées le 16.10 : la borne suit `</table>`).

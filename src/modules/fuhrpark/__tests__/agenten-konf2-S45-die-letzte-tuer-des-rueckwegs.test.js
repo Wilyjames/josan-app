@@ -53,6 +53,7 @@
 //  vidé à chaque test) ; les seuls objets nommés portent P-KETTE.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
@@ -243,7 +244,7 @@ describe("S45 · LE FAUX ROUGE DE LA DÉCISION 26c — la vérité de SOURCE que
   it("⑦ l'écran compose la phrase de Wilfrid depuis la source unique, et la forme à parenthèses a quitté le code", () => {
     const i = BEREICH.indexOf("const fsMelden");
     expect(i, "le composeur du toast existe").toBeGreaterThan(-1);
-    const bloc = BEREICH.slice(i, i + 600);
+    const bloc = koerperAb(BEREICH, i);
     expect(bloc, "il ne recompose plus sa phrase à la main")
       .toContain("fuehrerscheinSperrTeile(sp, akte)");
     expect(bloc, "il traduit le MOT (A8) et jamais la date").toContain("tt(wort)");
