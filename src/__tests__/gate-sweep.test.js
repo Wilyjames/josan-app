@@ -180,7 +180,10 @@ const REGEL_GEAENDERT = {
       + "17.10 (train 4) : la GARDE DE CONTENU mesuree par les bancs D-IDEM compte comme adresse — "
       + "la porte relit le magasin, cherche l'ecrit au contenu entier (gleicherInhalt = ….find() "
       + "et if (gleicherInhalt) return) et rend la piece deja ecrite ; le rejeu sans clef retombe "
-      + "sur la meme piece. Le mot seul ne prouve rien : il faut la recherche ET le retour",
+      + "sur la meme piece. Le mot seul ne prouve rien : il faut la recherche ET le retour. "
+      + "Meme jour, seconde forme : la garde schon (Q-B1) — la relecture cherche LA PIECE puis sort "
+      + "sur sa presence ou sur l etat de la derniere decision avant d ajouter ; une clef d envoi "
+      + "omissible (clientRequestId) ne compte toujours pas",
   },
   // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
   // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
@@ -577,6 +580,46 @@ describe("GATE SWEEP · le balayage lui-même", () => {
       "    await logEreignis({ domaene: \"demo\", akteur });",
       "    return neu;",
       "  },",
+      "  async schonGeschuetzt({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = s.items.find((e) => e && e.text === text);",
+      "    if (schon) return { eintrag: schon, wiederholung: true };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async schonOhneSuche({ text, akteur, schonDa }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = schonDa; // le MOT sans la relecture du magasin",
+      "    if (schon) return { eintrag: schon };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async schonMehrzeilig({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = s.items",
+      "      .filter(Boolean)",
+      "      .find((e) => e.text === text && e.von === (akteur || null));",
+      "    if (schon) return { eintrag: schon, wiederholung: true };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async schonMehrzeiligRuf({ text, akteur, clientRequestId = null }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = s.items",
+      "      .filter(Boolean)",
+      "      .find((e) => e.clientRequestId === clientRequestId);",
+      "    if (schon) return { eintrag: schon, wiederholung: true };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
       "  async inhaltNurWort({ text, akteur }) {",
       "    const s = await sGet(KEY, { items: [] });",
       "    const neu = { id: uid(), text, von: akteur || null };",
@@ -626,6 +669,28 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     const wort = lis("inhaltNurWort")["IDEMPOTENCE"];
     expect(wort.stand, "le mot gleicherInhalt sans .find() ne doit PAS verdir la porte").toBe("rot");
     expect(wort.grund).toBe("I2");
+    // ⑤ 17.10 (train 4, seconde forme) — LA GARDE « SCHON » (Q-B1) : la
+    //    relecture cherche LA PIECE puis sort sur sa presence avant l ajout.
+    const schon = lis("schonGeschuetzt")["IDEMPOTENCE"];
+    expect(schon.stand, "if (schon) return apres la relecture du magasin vaut adresse de rejeu")
+      .toBe("gruen");
+    // ⑥ ET SON PIEGE : le mot `schon` sans la RECHERCHE dans le magasin ne
+    //    prouve rien — la porte empile toujours.
+    const schonFaux = lis("schonOhneSuche")["IDEMPOTENCE"];
+    expect(schonFaux.stand, "schon sans .find() sur le magasin ne doit PAS verdir la porte").toBe("rot");
+    // ⑦ 17.10 — LA RECHERCHE PEUT S ETALER : `const schon = liste` puis
+    //    `.filter(...)` puis `.find(...)` est la MEME instruction (c est la
+    //    forme de material.nichtErhaltenMelden). L instrument la joint
+    //    jusqu au point-virgule au lieu de lire la ligne seule.
+    const mehrzeilig = lis("schonMehrzeilig")["IDEMPOTENCE"];
+    expect(mehrzeilig.stand, "la garde schon etalee sur trois lignes vaut autant que sur une")
+      .toBe("gruen");
+    // ⑧ ET L EXCLUSION TIENT SUR L INSTRUCTION JOINTE : une recherche par
+    //    clef d ENVOI (clientRequestId) reste une clef que l appelant peut
+    //    omettre (didem-19), qu elle tienne sur une ligne ou trois.
+    const mehrzeiligRuf = lis("schonMehrzeiligRuf")["IDEMPOTENCE"];
+    expect(mehrzeiligRuf.stand, "une recherche etalee par clientRequestId ne doit PAS verdir la porte")
+      .toBe("rot");
   });
 
   // ------------------------------------------------------------

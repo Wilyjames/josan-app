@@ -109,6 +109,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -135,9 +139,9 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -165,6 +169,16 @@
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1770",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée, la porte refuse « Dieser Kandidat ist bereits eingetragen. » : aucun second candidat, aucune seconde ligne de Verlauf",
+     "quelle": "src/modules/unterkunft/repository.js:1683"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
      "zeile": "src/modules/unterkunft/repository.js:1796",
@@ -181,23 +195,14 @@
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; après l'inscription, les cloches des profils unterkunft, verwaltung et einsatzleiter restent sans avis de ce geste"
-    },
-    {
-     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I2",
-     "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|GOOD ACTOR",
     "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|DOUBLE CLICK",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|IDEMPOTENCE",
     "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|AUDIT",
     "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|NOTIFICATION",
-    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|IDEMPOTENCE",
     "tor:unterkunftEntscheidungRepository.kandidatHinzufuegen"
    ],
    "banc": {

@@ -1645,11 +1645,57 @@ export function kontrollenVon(tor) {
   const inhaltSucheWo = suche(korpus, /\bgleicherInhalt\s*=[^;]*\.find\s*\(/);
   const inhaltRueckWo = suche(korpus, /\bif\s*\(\s*gleicherInhalt\s*\)\s*return\b/);
   const inhaltsGardeWo = inhaltSucheWo && inhaltRueckWo ? inhaltRueckWo : null;
+  // ============================================================
+  //  17.10.2026 · TRAIN 4, seconde forme — LA GARDE « SCHON » (Q-B1).
+  //
+  //  « if (schon) return { dokument: schon, wiederholung: true } » : la porte
+  //  RELIT le magasin, cherche LA PIECE qu elle s apprete a ecrire, et sort
+  //  sur sa PRESENCE (ou sur l etat de la derniere decision) avant d ajouter.
+  //  Le rejeu retombe sur la piece ou sur le refus motive : rien n empile.
+  //  C est la forme des quatre portes du LN-Postfach, de unterkunft.anlegen,
+  //  lohnKlaerung.anlegen, barem.wechseln — mesurees par leurs bancs.
+  //
+  //  TROIS PIEGES, tenus par le temoin du banc :
+  //   · le MOT sans la RECHERCHE (schon pose sans .find) ne prouve rien ;
+  //   · une recherche par clef d ENVOI (clientRequestId) reste une clef que
+  //     l appelant peut omettre (didem-19) : elle ne compte pas ici ;
+  //   · la sortie doit etre de PRESENCE ou d ETAT (if (schon)…, if (zuletzt
+  //     && zuletzt.art === …)), jamais d absence pure.
+  // ============================================================
+  const schonGardeWo = (() => {
+    //  LA RECHERCHE PEUT S ETALER (material.nichtErhaltenMelden : `const
+    //  schon = liste` puis `.map(...)` puis `.find(...)`) : on lit donc
+    //  l INSTRUCTION entiere, jointe jusqu a son point-virgule (six lignes
+    //  au plus), pas la ligne seule. L exclusion clientRequestId porte sur
+    //  l instruction jointe : une recherche par clef d envoi reste exclue,
+    //  qu elle tienne sur une ligne ou trois.
+    const suchAnfang = /\b(?:schon|zuletzt|zwilling|doppelt)\w*\s*=\s*/;
+    const suchKern = /\.(?:find|findLast|some)\s*\(|\bletzte\w*\s*\(/;
+    const exitPraesenz = /\bif\s*\(\s*(?:schon|zuletzt|zwilling|doppelt)\w*\s*(?:\)|&&|\.|\?)/;
+    const exitZustand = /\bif\s*\(\s*!\s*(?:schon|zuletzt|zwilling|doppelt)\w*\s*\|\|[^)]*[!=]==/;
+    let suchIdx = -1;
+    for (let i = 0; i < korpus.length; i++) {
+      const c = korpus[i].code || "";
+      if (suchIdx < 0 && suchAnfang.test(c)) {
+        let satz = c; let j = i;
+        while (!/;/.test(satz) && j - i < 6 && j + 1 < korpus.length) { j++; satz += "\n" + (korpus[j].code || ""); }
+        if (suchKern.test(satz) && !/clientRequestId/.test(satz)) { suchIdx = j; i = j; continue; }
+      }
+      if (suchIdx < 0) continue;
+      if (exitPraesenz.test(c) || exitZustand.test(c)) {
+        const sortie = [c, (korpus[i + 1] || {}).code || "", (korpus[i + 2] || {}).code || ""]
+          .some((x) => /\breturn\b|\bthrow\b/.test(x));
+        if (sortie) return { nr: korpus[i].nr, beleg: (korpus[i].txt || "").trim().slice(0, 90) };
+      }
+    }
+    return null;
+  })();
   k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend)
     : (kennStabilWo ? gruen("", kennStabilWo)
       : (idStabilWo ? gruen("", idStabilWo)
         : (inhaltsGardeWo ? gruen("", inhaltsGardeWo)
-          : (haeuftAn ? (frischWo ? rot("I2") : rot("I1")) : ohne("I0")))));
+          : (schonGardeWo ? gruen("", schonGardeWo)
+            : (haeuftAn ? (frischWo ? rot("I2") : rot("I1")) : ohne("I0"))))));
 
   // ⑨ AUDIT — une entrée de Verlauf.
   const spurWo = suche(korpus, IDIOM.spur);

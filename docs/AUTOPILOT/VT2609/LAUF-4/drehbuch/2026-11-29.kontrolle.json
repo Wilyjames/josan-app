@@ -16914,6 +16914,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -16940,9 +16944,9 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -16965,6 +16969,16 @@
     },
     {
      "porte": "lohnKlaerungRepository.anlegen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/klaerung.js:495",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée avec les mêmes name, monat, schicht et grund, la porte reconnaît le cas encore ouvert et le rend : ni nouveau numéro, ni seconde ligne de Verlauf",
+     "quelle": "src/modules/lohn/klaerung.js:495"
+    },
+    {
+     "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
      "zeile": "src/modules/lohn/klaerung.js:510",
@@ -16981,23 +16995,14 @@
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
      "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
-    },
-    {
-     "porte": "lohnKlaerungRepository.anlegen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I2",
-     "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:lohnKlaerungRepository.anlegen|GOOD ACTOR",
     "kontrolle:lohnKlaerungRepository.anlegen|DOUBLE CLICK",
+    "kontrolle:lohnKlaerungRepository.anlegen|IDEMPOTENCE",
     "kontrolle:lohnKlaerungRepository.anlegen|AUDIT",
     "kontrolle:lohnKlaerungRepository.anlegen|NOTIFICATION",
-    "kontrolle:lohnKlaerungRepository.anlegen|IDEMPOTENCE",
     "tor:lohnKlaerungRepository.anlegen"
    ],
    "banc": {

@@ -11133,6 +11133,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -11159,9 +11163,9 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -11189,6 +11193,16 @@
     },
     {
      "porte": "lnPostfachRepository.ausnahmeSetzen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/postfachRepository.js:387",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "la même Schicht n'en porte qu'une à la fois : rejouée, la porte rend { refus: ausnahme_schon_gesetzt } et ne réécrit rien",
+     "quelle": "src/modules/ln/postfachRepository.js:386"
+    },
+    {
+     "porte": "lnPostfachRepository.ausnahmeSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
      "zeile": "src/modules/ln/postfachRepository.js:395",
@@ -11205,23 +11219,14 @@
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches des profils qui voient le Postfach (master Wilfrid Nya, GF Bettina Rau, Teamleiter Marco Lenz, LN-Management Carla Ihde, QM) restent sans avis de cette exception, seule la ligne de Verlauf ln_ausnahme_gesetzt la porte"
-    },
-    {
-     "porte": "lnPostfachRepository.ausnahmeSetzen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:lnPostfachRepository.ausnahmeSetzen|GOOD ACTOR",
     "kontrolle:lnPostfachRepository.ausnahmeSetzen|DOUBLE CLICK",
+    "kontrolle:lnPostfachRepository.ausnahmeSetzen|IDEMPOTENCE",
     "kontrolle:lnPostfachRepository.ausnahmeSetzen|AUDIT",
     "kontrolle:lnPostfachRepository.ausnahmeSetzen|NOTIFICATION",
-    "kontrolle:lnPostfachRepository.ausnahmeSetzen|IDEMPOTENCE",
     "tor:lnPostfachRepository.ausnahmeSetzen"
    ],
    "banc": {
@@ -11524,6 +11529,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -11574,9 +11583,9 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -11604,6 +11613,16 @@
     },
     {
      "porte": "lnPostfachRepository.erwartungBestaetigen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/postfachRepository.js:299",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur la même Schicht, la porte voit que la dernière décision est déjà bestaetigt et rend { refus: erwartung_schon_bestaetigt } avec la date et l'auteur : rien n'est réécrit",
+     "quelle": "src/modules/ln/postfachRepository.js:299"
+    },
+    {
+     "porte": "lnPostfachRepository.erwartungBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
      "zeile": "src/modules/ln/postfachRepository.js:310",
@@ -11626,23 +11645,14 @@
       "dispo:lnb",
       "dispo:qm"
      ]
-    },
-    {
-     "porte": "lnPostfachRepository.erwartungBestaetigen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:lnPostfachRepository.erwartungBestaetigen|GOOD ACTOR",
     "kontrolle:lnPostfachRepository.erwartungBestaetigen|DOUBLE CLICK",
+    "kontrolle:lnPostfachRepository.erwartungBestaetigen|IDEMPOTENCE",
     "kontrolle:lnPostfachRepository.erwartungBestaetigen|AUDIT",
     "kontrolle:lnPostfachRepository.erwartungBestaetigen|NOTIFICATION",
-    "kontrolle:lnPostfachRepository.erwartungBestaetigen|IDEMPOTENCE",
     "tor:lnPostfachRepository.erwartungBestaetigen"
    ],
    "banc": {
@@ -11950,6 +11960,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -12000,9 +12014,9 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -12030,6 +12044,16 @@
     },
     {
      "porte": "lnPostfachRepository.kwSchliessen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/postfachRepository.js:201",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur la semaine déjà close, la porte relit le magasin et rend { refus: woche_schon_abgeschlossen } avec la date et l'auteur de la clôture : rien n'est réécrit, aucune seconde ligne de journal, aucune seconde cloche",
+     "quelle": "src/modules/ln/postfachRepository.js:200"
+    },
+    {
+     "porte": "lnPostfachRepository.kwSchliessen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
      "zeile": "src/modules/ln/postfachRepository.js:218",
@@ -12052,23 +12076,14 @@
       "dispo:lnb",
       "dispo:qm"
      ]
-    },
-    {
-     "porte": "lnPostfachRepository.kwSchliessen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:lnPostfachRepository.kwSchliessen|GOOD ACTOR",
     "kontrolle:lnPostfachRepository.kwSchliessen|DOUBLE CLICK",
+    "kontrolle:lnPostfachRepository.kwSchliessen|IDEMPOTENCE",
     "kontrolle:lnPostfachRepository.kwSchliessen|AUDIT",
     "kontrolle:lnPostfachRepository.kwSchliessen|NOTIFICATION",
-    "kontrolle:lnPostfachRepository.kwSchliessen|IDEMPOTENCE",
     "tor:lnPostfachRepository.kwSchliessen"
    ],
    "banc": {
@@ -20874,6 +20889,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -20900,10 +20919,10 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
     "MISSING REASON",
-    "NOTIFICATION",
-    "IDEMPOTENCE"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -20923,6 +20942,16 @@
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "gelesen": "une seule fiche VT2609-U05 Kaiserslautern et une seule ligne angelegt au Verlauf : le second appel retrouve la maison de même nom et même adresse et la rend sans écrire (zwilling)"
+    },
+    {
+     "porte": "unterkunftRepository.anlegen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:121",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée avec le même nom et la même adresse, la porte rend la fiche existante sans rien écrire ni tracer : aucune seconde maison",
+     "quelle": "src/modules/unterkunft/repository.js:121"
     },
     {
      "porte": "unterkunftRepository.anlegen",
@@ -20951,24 +20980,15 @@
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; après le geste, les cloches des profils unterkunft, einsatzleiter et verwaltung restent sans avis de ce geste"
-    },
-    {
-     "porte": "unterkunftRepository.anlegen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I2",
-     "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:unterkunftRepository.anlegen|GOOD ACTOR",
     "kontrolle:unterkunftRepository.anlegen|DOUBLE CLICK",
+    "kontrolle:unterkunftRepository.anlegen|IDEMPOTENCE",
     "kontrolle:unterkunftRepository.anlegen|AUDIT",
     "kontrolle:unterkunftRepository.anlegen|MISSING REASON",
     "kontrolle:unterkunftRepository.anlegen|NOTIFICATION",
-    "kontrolle:unterkunftRepository.anlegen|IDEMPOTENCE",
     "tor:unterkunftRepository.anlegen"
    ],
    "banc": {
@@ -36313,6 +36333,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -36363,10 +36387,10 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "RÜCKWEG",
-    "IDEMPOTENCE"
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -36391,6 +36415,16 @@
       "quelle": "src/modules/ln/postfachRepository.js:344"
      },
      "gelesen": "un seul retrait art zurueckgenommen pour cette Schicht dans le journal erwartungen, une seule ligne ln_erwartung_zurueckgenommen, une seule cloche par profil ; le second appel voit que la dernière décision n'est plus bestaetigt et rend { refus }"
+    },
+    {
+     "porte": "lnPostfachRepository.erwartungZuruecknehmen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/postfachRepository.js:343",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur la même Schicht, la dernière décision étant zurueckgenommen, la porte rend { refus: erwartung_nicht_bestaetigt } : le journal n'est pas réécrit",
+     "quelle": "src/modules/ln/postfachRepository.js:344"
     },
     {
      "porte": "lnPostfachRepository.erwartungZuruecknehmen",
@@ -36427,15 +36461,6 @@
      "erwartung": "R0 : la porte défait la confirmation posée par erwartungBestaetigen ; l'écran Postfach relit la Schicht « Zu bestätigen » et la confirmation reste lisible derrière le retrait"
     },
     {
-     "porte": "lnPostfachRepository.erwartungZuruecknehmen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I1",
-     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
-    },
-    {
      "porte": "lnPostfachRepository.erwartungBestaetigen",
      "kontrolle": "RÜCKWEG",
      "stand": "gruen",
@@ -36447,10 +36472,10 @@
    "deckt": [
     "kontrolle:lnPostfachRepository.erwartungZuruecknehmen|GOOD ACTOR",
     "kontrolle:lnPostfachRepository.erwartungZuruecknehmen|DOUBLE CLICK",
+    "kontrolle:lnPostfachRepository.erwartungZuruecknehmen|IDEMPOTENCE",
     "kontrolle:lnPostfachRepository.erwartungZuruecknehmen|AUDIT",
     "kontrolle:lnPostfachRepository.erwartungZuruecknehmen|NOTIFICATION",
     "kontrolle:lnPostfachRepository.erwartungZuruecknehmen|RÜCKWEG",
-    "kontrolle:lnPostfachRepository.erwartungZuruecknehmen|IDEMPOTENCE",
     "kontrolle:lnPostfachRepository.erwartungBestaetigen|RÜCKWEG",
     "tor:lnPostfachRepository.erwartungZuruecknehmen",
     "tor:lnPostfachRepository.erwartungBestaetigen"

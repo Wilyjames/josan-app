@@ -21942,6 +21942,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -21968,10 +21972,10 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "MISSING REASON",
-    "IDEMPOTENCE"
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
@@ -21991,6 +21995,16 @@
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "gelesen": "une seule tâche chez la Materialverwaltung (une seule entrée nichtErhalten, une seule cloche mat-nicht-erhalten:<clé>) : le second clic rend la Meldung ouverte marquée wiederholt"
+    },
+    {
+     "porte": "materialRepository.nichtErhaltenMelden",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/material/repository.js:561",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "la clé du signalement est la Schicht et l'équipement : rejouée, la porte rend le signalement ouvert marqué `wiederholt` au lieu d'en poser un second (la file rejoue, un refus la bloquerait)",
+     "quelle": "src/modules/material/repository.js:528"
     },
     {
      "porte": "materialRepository.nichtErhaltenMelden",
@@ -22021,24 +22035,15 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : signaler ne défait rien et n'exige aucun motif ; le signalement sans motif passe et la tâche apparaît chez la Materialverwaltung"
-    },
-    {
-     "porte": "materialRepository.nichtErhaltenMelden",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I2",
-     "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:materialRepository.nichtErhaltenMelden|GOOD ACTOR",
     "kontrolle:materialRepository.nichtErhaltenMelden|DOUBLE CLICK",
+    "kontrolle:materialRepository.nichtErhaltenMelden|IDEMPOTENCE",
     "kontrolle:materialRepository.nichtErhaltenMelden|AUDIT",
     "kontrolle:materialRepository.nichtErhaltenMelden|NOTIFICATION",
     "kontrolle:materialRepository.nichtErhaltenMelden|MISSING REASON",
-    "kontrolle:materialRepository.nichtErhaltenMelden|IDEMPOTENCE",
     "tor:materialRepository.nichtErhaltenMelden"
    ],
    "banc": {
@@ -27028,6 +27033,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -27054,10 +27063,10 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
+    "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "MISSING REASON",
-    "IDEMPOTENCE"
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
@@ -27077,6 +27086,16 @@
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "gelesen": "une seule carte Vorgeschlagen pour ce problème, cette mesure, cette Baustelle et ce responsable (le second appel rend la première), une seule ligne entscheidung_vorgeschlagen, une seule cloche"
+    },
+    {
+     "porte": "entscheidungRepository.vorschlagen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/statistik/entscheidungen.js:93",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "une proposition encore Vorgeschlagen qui dit déjà la même chose est rendue au lieu d'en poser une seconde",
+     "quelle": "src/modules/statistik/entscheidungen.js:90"
     },
     {
      "porte": "entscheidungRepository.vorschlagen",
@@ -27107,24 +27126,15 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : proposer ne défait rien, aucun motif n'est dû ; le formulaire demande problème, mesure, responsable et potentiel"
-    },
-    {
-     "porte": "entscheidungRepository.vorschlagen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "rot",
-     "grund": "I2",
-     "bedeutung": "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
-     "ergebnis": "ok",
-     "erwartung": "rot I2 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
     "kontrolle:entscheidungRepository.vorschlagen|GOOD ACTOR",
     "kontrolle:entscheidungRepository.vorschlagen|DOUBLE CLICK",
+    "kontrolle:entscheidungRepository.vorschlagen|IDEMPOTENCE",
     "kontrolle:entscheidungRepository.vorschlagen|AUDIT",
     "kontrolle:entscheidungRepository.vorschlagen|NOTIFICATION",
     "kontrolle:entscheidungRepository.vorschlagen|MISSING REASON",
-    "kontrolle:entscheidungRepository.vorschlagen|IDEMPOTENCE",
     "tor:entscheidungRepository.vorschlagen"
    ],
    "banc": {
