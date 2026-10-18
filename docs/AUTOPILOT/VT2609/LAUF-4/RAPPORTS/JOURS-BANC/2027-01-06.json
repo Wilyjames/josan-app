@@ -21,9 +21,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 117,
-    "gesten_ms": 4747,
-    "gesamt_ms": 4865
+    "aufbau_ms": 113,
+    "gesten_ms": 4708,
+    "gesamt_ms": 4821
   },
   "klassen": {
     "FAIL": 2,
@@ -42,7 +42,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1hoqlev : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1laxv04 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-29gzxaq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-07wi8c1 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-0k8wkeg : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-0q25avw : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2027-01-06|lohn|datev-dezember|export#regression",

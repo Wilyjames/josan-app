@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
-    "kopfKurz": "2b08d9381",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "cb176afcbdcba0a2448a30f35b70115332df441b",
+    "kopfKurz": "cb176afcb",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-11-30T22:59:00.000Z"
@@ -29,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 258,
+    "A": 259,
     "B": 0,
     "C": 0,
     "K": 22,
     "I": 2,
     "M": 22,
-    "OFFEN": 423
+    "OFFEN": 422
   },
-  "offen": 304,
+  "offen": 305,
   "ohneGeste": [],
   "gesten": [
     {
@@ -3140,20 +3138,19 @@
     },
     {
       "id": "2026-11-30|k10-lohn-refus-abweichungen-nichtkonformitaetenrepository-massnahmeh#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-11-30|k10-teamleiter-fahrgemeinschaft#deckung",
@@ -7562,7 +7559,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (93c1bc07-b1f4-4dd7-90da-df2b849e36b6)\" → \"Aufgabe verknüpft (0d388db9-1a29-4289-9996-ab4299685c96)\")"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (542db4be-61f8-43ad-9cf1-bb2653eaa5df)\" → \"Aufgabe verknüpft (07f6ba00-3ada-4d87-86df-3a36fc1aef39)\")"
       },
       "ecran": null,
       "orakel": {

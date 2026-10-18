@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
-    "kopfKurz": "2b08d9381",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "cb176afcbdcba0a2448a30f35b70115332df441b",
+    "kopfKurz": "cb176afcb",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-15T22:59:00.000Z"
@@ -632,11 +630,11 @@
       "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 496 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht) ; 496 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "496 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht) ; 496 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -2042,11 +2040,11 @@
       "id": "2026-12-15|einsatzleiter|sofortmassnahme|B03#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Nichtkonformität steht nicht im Register. · unbekannt)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
       },
       "ecran": null,
       "orakel": {
@@ -2114,11 +2112,11 @@
       "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « gesendet » (états vus : offen)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; wa (15 ligne(s) au fils de chat, aucune ne porte « lesbar » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « gesendet » (états vus : offen)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; wa (15 ligne(s) au fils de chat, aucune ne porte « lesbar » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {

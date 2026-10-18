@@ -30,9 +30,9 @@
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 25,
-    "gesten_ms": 31952,
-    "gesamt_ms": 31977
+    "aufbau_ms": 16,
+    "gesten_ms": 32072,
+    "gesamt_ms": 32088
   },
   "klassen": {
     "NICHT_SPIELBAR": 163,
@@ -2065,35 +2065,35 @@
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+      "id": "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle",
       "tor": "rechte.schreibrechtSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+      "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
       "tor": "kanalRepository.alsGelesen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
+      "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.pinnen#kontrolle",
       "tor": "kanalRepository.pinnen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.senden#kontrolle",
+      "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.senden#kontrolle",
       "tor": "kanalRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-11-26|master|rechte-rueckgabe|sakra|einsatzleiter#kontrolle",
+      "id": "2026-11-26|master|rechte-rueckgabe|sakra|lnb#kontrolle",
       "tor": "rechte.schreibrechtSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,

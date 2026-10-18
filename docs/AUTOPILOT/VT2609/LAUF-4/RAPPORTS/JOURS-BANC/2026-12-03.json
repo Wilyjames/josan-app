@@ -29,9 +29,9 @@
     "FEHLER": 3
   },
   "dauer": {
-    "aufbau_ms": 85,
-    "gesten_ms": 154054,
-    "gesamt_ms": 154139
+    "aufbau_ms": 83,
+    "gesten_ms": 155587,
+    "gesamt_ms": 155669
   },
   "klassen": {
     "FAIL": 167,
@@ -486,7 +486,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0o1uwl6 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1ht4bkd : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-68v9h8f : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-6f6uit4 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-78zh7yt : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-7ii5u5t : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-03|einsatzleiter|schicht-planen|M14#v3",

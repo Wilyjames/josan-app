@@ -20,18 +20,18 @@
   },
   "gespielt": 206,
   "summe": {
-    "FAIL": 78,
-    "PASS": 97,
+    "FAIL": 80,
+    "PASS": 95,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 214,
-    "gesten_ms": 70053,
-    "gesamt_ms": 70267
+    "aufbau_ms": 266,
+    "gesten_ms": 70364,
+    "gesamt_ms": 70630
   },
   "klassen": {
-    "FAIL": 78,
+    "FAIL": 80,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
@@ -569,6 +569,13 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
     },
     {
+      "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+      "tor": "nichtkonformitaetenRepository.korrekturMelden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+    },
+    {
       "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
       "tor": "nichtkonformitaetenRepository.korrekturMelden",
       "verdict": "FAIL",
@@ -779,6 +786,13 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
+      "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+    },
+    {
       "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
       "verdict": "FAIL",
@@ -822,12 +836,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 58,
+    "A": 60,
     "B": 0,
     "C": 0,
     "K": 20,
     "I": 0,
     "M": 16,
-    "OFFEN": 115
+    "OFFEN": 113
   }
 }

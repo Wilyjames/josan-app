@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
-    "kopfKurz": "2b08d9381",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "cb176afcbdcba0a2448a30f35b70115332df441b",
+    "kopfKurz": "cb176afcb",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-16T22:59:00.000Z"
@@ -29,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 27,
+    "A": 26,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 2,
     "I": 1,
     "M": 62,
     "OFFEN": 42
@@ -601,11 +599,11 @@
       "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 479 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)",
+      "motif": "le monde ne porte pas l'objet du geste : 476 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "479 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
+        "motif": "476 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
       },
       "ecran": null,
       "orakel": {
@@ -835,11 +833,11 @@
       "id": "2026-12-16|teamleiter|verlauf-lesen|recht-kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 479 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)",
+      "motif": "le monde ne porte pas l'objet du geste : 476 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "479 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
+        "motif": "476 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
       },
       "ecran": null,
       "orakel": {
@@ -1019,11 +1017,11 @@
       "id": "2026-12-16|lohn|closed-month|2026-11#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (479 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
+        "motif": "relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (479 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
       },
       "ecran": null,
       "orakel": {
@@ -1105,11 +1103,11 @@
       "id": "2026-12-16|master|monat-oeffnen|2026-10-befund#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (479 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
+        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (479 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
       },
       "ecran": null,
       "orakel": {
@@ -1143,11 +1141,11 @@
       "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (483 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (480 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (483 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen))"
+        "motif": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (480 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen))"
       },
       "ecran": null,
       "orakel": {
@@ -1329,11 +1327,11 @@
       "id": "2026-12-16|master|monat-schliessen|2026-10-befund#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (453 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (450 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (453 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
+        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (450 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -2490,11 +2488,11 @@
       "id": "2026-12-16|master|diagnose-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 463 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 460 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 463 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
+        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 460 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
@@ -2691,13 +2689,13 @@
     },
     {
       "id": "2026-12-16|lnb|sakra-kanal|B08-M09#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Kanal))"
       },
       "ecran": null,
       "orakel": {
@@ -2711,7 +2709,10 @@
             "soll": "au Sakra-Kanal, rattaché à B08, Verlauf sakra_nachricht"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-16|k10-einsatzleiter-refus-audit-mappe#deckung",
@@ -2851,11 +2852,11 @@
       "id": "2026-12-16|master|verlauf|tag#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 466 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 466 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 466 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)",
+      "motif": "le monde ne porte pas l'objet du geste : 463 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben) ; 463 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben) ; 463 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "466 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 466 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 466 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)"
+        "motif": "463 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben) ; 463 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben) ; 463 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben)"
       },
       "ecran": null,
       "orakel": {

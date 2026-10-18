@@ -23,18 +23,18 @@
   },
   "gespielt": 491,
   "summe": {
-    "FAIL": 130,
-    "PASS": 255,
+    "FAIL": 131,
+    "PASS": 254,
     "NICHT_SPIELBAR": 76,
     "MONDE": 30
   },
   "dauer": {
-    "aufbau_ms": 27,
-    "gesten_ms": 25900,
-    "gesamt_ms": 25927
+    "aufbau_ms": 28,
+    "gesten_ms": 26015,
+    "gesamt_ms": 26043
   },
   "klassen": {
-    "FAIL": 130,
+    "FAIL": 131,
     "NICHT_SPIELBAR": 76,
     "MONDE": 30
   },
@@ -278,11 +278,11 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-11-27|unterkunft|entfernung-berechnen|U01-B02#v3",
+      "id": "2026-11-27|einsatzleiter|entfernung-berechnen|U01-B02#v3",
       "tor": "distanzRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unvollständige Strecke: art, von und nach sind Pflicht."
     },
     {
       "id": "2026-11-27|lnb|lnw-bearbeiten|B01-M04#v3",
@@ -598,6 +598,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« stammdaten.mitarbeiterEntfernen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-11-27|k10-material-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
+      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
     },
     {
       "id": "2026-11-27|lohn|buero-eintragen|M02#v3",
@@ -1724,12 +1731,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 105,
+    "A": 106,
     "B": 0,
     "C": 0,
     "K": 25,
     "I": 0,
     "M": 30,
-    "OFFEN": 383
+    "OFFEN": 382
   }
 }

@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
-    "kopfKurz": "2b08d9381",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "cb176afcbdcba0a2448a30f35b70115332df441b",
+    "kopfKurz": "cb176afcb",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-14T22:59:00.000Z"
@@ -29,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 17,
+    "A": 16,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 1,
     "I": 0,
     "M": 48,
     "OFFEN": 47
@@ -1549,11 +1547,11 @@
       "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (481 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (479 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (481 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))"
+        "motif": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (479 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))"
       },
       "ecran": null,
       "orakel": {
@@ -1843,11 +1841,11 @@
       "id": "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 482 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 480 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 482 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 480 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
       },
       "ecran": null,
       "orakel": {
@@ -1904,11 +1902,11 @@
       "id": "2026-12-14|master|verlauf-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 482 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 480 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "482 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+        "motif": "480 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
       },
       "ecran": null,
       "orakel": {
@@ -1974,13 +1972,13 @@
     },
     {
       "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Kanal))"
       },
       "ecran": null,
       "orakel": {
@@ -2001,7 +1999,10 @@
             "soll": "la garde torWache(« sakra ») (kanalRepository.js:116, roles.js:1558) ne nomme pas lnb alors que kanal.js:25 en fait un membre ; un refus « Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben » est le défaut rapporté"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-14|lohn|lohnmonat-dezember|absenzen#woche3",

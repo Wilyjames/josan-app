@@ -20,19 +20,19 @@
   },
   "gespielt": 554,
   "summe": {
-    "FAIL": 198,
-    "PASS": 295,
+    "FAIL": 200,
+    "PASS": 293,
     "MONDE": 21,
     "NICHT_SPIELBAR": 39,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 116,
-    "gesten_ms": 318599,
-    "gesamt_ms": 318715
+    "aufbau_ms": 117,
+    "gesten_ms": 323992,
+    "gesamt_ms": 324109
   },
   "klassen": {
-    "FAIL": 198,
+    "FAIL": 200,
     "MONDE": 21,
     "NICHT_SPIELBAR": 39,
     "FEHLER": 1
@@ -284,11 +284,11 @@
       "zitat": "relecture en échec : lohnmonat › Lohn-Monat (détail) (statut lu « null », attendu « 🔒 »)"
     },
     {
-      "id": "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3",
+      "id": "2026-12-04|einsatzleiter|ln-klaerung-antworten|KW49#v3",
       "tor": "klaerungRepository.antworten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Durchführung“ nicht schreiben"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Antwort ist Pflicht"
     },
     {
       "id": "2026-12-04|lnb|sakra-anfordern|KW49#v3",
@@ -368,6 +368,13 @@
       "zitat": "refus attendu pour « Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »"
     },
     {
+      "id": "2026-12-04|k10-fuhrpark-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
+      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+    },
+    {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M15#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
@@ -421,7 +428,7 @@
       "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (48 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (593 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (460 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (48 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (593 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
@@ -429,6 +436,13 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-04|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
     },
     {
       "id": "2026-12-04|gf|ohne-grund|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -1864,12 +1878,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 188,
+    "A": 190,
     "B": 0,
     "C": 0,
     "K": 10,
     "I": 1,
     "M": 21,
-    "OFFEN": 335
+    "OFFEN": 333
   }
 }

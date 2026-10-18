@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
-    "kopfKurz": "2b08d9381",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "src/diagnose/gate-sweep.json"
-    ],
+    "kopf": "cb176afcbdcba0a2448a30f35b70115332df441b",
+    "kopfKurz": "cb176afcb",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-11-26T22:59:00.000Z"
@@ -15992,7 +15990,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+      "id": "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc ne sait pas jouer ce geste : « rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran",
@@ -16025,7 +16023,7 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+      "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -16041,7 +16039,7 @@
       }
     },
     {
-      "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
+      "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.pinnen#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -16074,7 +16072,7 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.senden#kontrolle",
+      "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.senden#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -16090,7 +16088,7 @@
       }
     },
     {
-      "id": "2026-11-26|master|rechte-rueckgabe|sakra|einsatzleiter#kontrolle",
+      "id": "2026-11-26|master|rechte-rueckgabe|sakra|lnb#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "le banc ne sait pas jouer ce geste : « rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran",

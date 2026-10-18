@@ -20,18 +20,18 @@
   },
   "gespielt": 194,
   "summe": {
-    "FAIL": 81,
-    "PASS": 69,
+    "FAIL": 82,
+    "PASS": 68,
     "NICHT_SPIELBAR": 28,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 82,
-    "gesten_ms": 21185,
-    "gesamt_ms": 21267
+    "aufbau_ms": 98,
+    "gesten_ms": 21151,
+    "gesamt_ms": 21249
   },
   "klassen": {
-    "FAIL": 81,
+    "FAIL": 82,
     "NICHT_SPIELBAR": 28,
     "MONDE": 16
   },
@@ -765,6 +765,13 @@
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
+      "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+    },
+    {
       "id": "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle",
       "tor": "rechte.schreibrechtSetzen",
       "verdict": "NICHT_SPIELBAR",
@@ -909,7 +916,7 @@
       "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme steht nicht in diesem Dossier. · massnahme_unbekannt"
     }
   ],
   "injouables": {
@@ -944,12 +951,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 72,
+    "A": 73,
     "B": 0,
     "C": 0,
     "K": 9,
     "I": 0,
     "M": 16,
-    "OFFEN": 109
+    "OFFEN": 108
   }
 }

@@ -26,9 +26,9 @@
     "NICHT_SPIELBAR": 16
   },
   "dauer": {
-    "aufbau_ms": 344,
-    "gesten_ms": 72370,
-    "gesamt_ms": 72715
+    "aufbau_ms": 381,
+    "gesten_ms": 73420,
+    "gesamt_ms": 73801
   },
   "klassen": {
     "FAIL": 98,
@@ -314,7 +314,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "453 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "452 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",

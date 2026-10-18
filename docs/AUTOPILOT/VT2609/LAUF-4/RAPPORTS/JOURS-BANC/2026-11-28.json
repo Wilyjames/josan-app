@@ -28,9 +28,9 @@
     "MONDE": 27
   },
   "dauer": {
-    "aufbau_ms": 36,
-    "gesten_ms": 49959,
-    "gesamt_ms": 49995
+    "aufbau_ms": 35,
+    "gesten_ms": 49685,
+    "gesamt_ms": 49720
   },
   "klassen": {
     "FAIL": 216,
@@ -1149,7 +1149,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-hwpt8g4 : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-ivue324 : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-o08xlns\" → \"dok-6y39fbv\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-r9uz5sm : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; file:dokr-vl4nzfo : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; state:dokumente[3].wurzel : \"dok-qmr32sy\" → \"dok-t6nn49y\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
