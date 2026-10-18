@@ -1,10 +1,13 @@
 {
   "herkunft": {
-    "kopf": "cd4c3f077eaa4250531a96d8b9119f5df7130f08",
-    "kopfKurz": "cd4c3f077",
+    "kopf": "6a9968d05a36b097812a930d14960a2cf459519b",
+    "kopfKurz": "6a9968d05",
     "quellenSauber": false,
     "quellenUnrein": [
-      "docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/K2.md"
+      "scripts/v10/lauf4/banc/pruefer.mjs",
+      "src/diagnose/gate-sweep.json",
+      "scripts/v10/lauf4/course.mjs",
+      "src/__tests__/lauf4/train4-ecriture-passe-sans-ecriture.test.js"
     ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
@@ -13,10 +16,10 @@
   "tag": "2026-12-01",
   "erzeugt": "2026-12-01T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-01.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-01.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -893,7 +896,7 @@
       "id": "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -908,7 +911,7 @@
       "schirmBeleg": {
         "schirm": "unterkunft-entscheidung",
         "anker": "ue-r1",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -1433,7 +1436,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu)"
       },
       "ecran": null,
       "orakel": {
@@ -1472,11 +1475,11 @@
       "id": "2026-12-01|verwaltung|dokument-anfordern|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » ((mitarbeiter || []).map is not a function)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : (mitarbeiter || []).map is not a function"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)"
       },
       "ecran": null,
       "orakel": {
@@ -2316,7 +2319,7 @@
       "id": "2026-12-01|unterkunft|vertrag-lesen|U01-dezember#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2331,7 +2334,7 @@
       "schirmBeleg": {
         "schirm": "unterkunft-uebersicht",
         "anker": "uu-r1",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3160,7 +3163,7 @@
       "id": "2026-12-01|master|funktion|nk-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « nk-register » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3175,7 +3178,7 @@
       "schirmBeleg": {
         "schirm": "nk-register",
         "anker": "nk-r1",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3183,7 +3186,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3198,7 +3201,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r1",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3246,7 +3249,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3261,7 +3264,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r2",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3269,7 +3272,7 @@
       "id": "2026-12-01|master|funktion|nk-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « nk-register » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3284,7 +3287,7 @@
       "schirmBeleg": {
         "schirm": "nk-register",
         "anker": "nk-r3",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3292,7 +3295,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3307,7 +3310,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r3",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3331,7 +3334,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3346,7 +3349,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r4",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3354,11 +3357,11 @@
       "id": "2026-12-01|master|funktion|nk-r5#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist. · ohne_wesentlich)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Wirksamkeit nicht geprüft · ohne_wirksam)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist. · ohne_wesentlich"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Wirksamkeit nicht geprüft · ohne_wirksam"
       },
       "ecran": null,
       "orakel": {
@@ -3370,7 +3373,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3385,7 +3388,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r5",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3393,7 +3396,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3408,7 +3411,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r6",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3880,11 +3883,11 @@
       "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (21 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (22 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (21 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : glocke (22 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -4595,7 +4598,7 @@
       "id": "2026-12-01|qm|abweichung-empfangen|M08#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4610,7 +4613,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r6",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -4685,7 +4688,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4700,7 +4703,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r1",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4724,7 +4727,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4739,7 +4742,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r3",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4747,7 +4750,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4762,7 +4765,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r4",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4770,7 +4773,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4785,7 +4788,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r5",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4793,7 +4796,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4808,7 +4811,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r6",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },

@@ -2,7 +2,7 @@
   "tag": "2026-12-01",
   "kopf": null,
   "gemessenAm": "2026-12-01T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json (veille nommée : le calendrier n'en a pas)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json",
   "banc": {
     "gesamt": 217,
     "spielbar": 212,
@@ -29,9 +29,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 44,
-    "gesten_ms": 34681,
-    "gesamt_ms": 34725
+    "aufbau_ms": 72,
+    "gesten_ms": 21386,
+    "gesamt_ms": 21458
   },
   "klassen": {
     "FAIL": 80,
@@ -374,7 +374,7 @@
       "tor": "fuhrparkRepository.ereignisSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"clientRequestId\":nu)"
     },
     {
       "id": "2026-12-01|teamleiter|aufgabe-blockiert|material-rueckgaben#v3",
@@ -752,7 +752,7 @@
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist. · ohne_wesentlich"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Wirksamkeit nicht geprüft · ohne_wirksam"
     },
     {
       "id": "2026-12-01|mitarbeiter|baustellen-problem|M10#v3",
@@ -801,7 +801,7 @@
       "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (21 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (22 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",

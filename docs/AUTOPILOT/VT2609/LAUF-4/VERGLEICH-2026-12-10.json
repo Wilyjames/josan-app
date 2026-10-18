@@ -1,9 +1,14 @@
 {
   "herkunft": {
-    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
-    "kopfKurz": "74fdce5d3",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "6a9968d05a36b097812a930d14960a2cf459519b",
+    "kopfKurz": "6a9968d05",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/banc/pruefer.mjs",
+      "src/diagnose/gate-sweep.json",
+      "scripts/v10/lauf4/course.mjs",
+      "src/__tests__/lauf4/train4-ecriture-passe-sans-ecriture.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-10T22:59:00.000Z"
@@ -11,10 +16,10 @@
   "tag": "2026-12-10",
   "erzeugt": "2026-12-10T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-10.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-10.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,10 +32,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 34,
+    "A": 35,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 4,
     "I": 0,
     "M": 24,
     "OFFEN": 54
@@ -148,11 +153,11 @@
       "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-1012-M10#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "motif": "le banc juge le geste FAIL : relecture en échec : plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M10 » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "ergebnis": "refus",
+        "motif": "relecture en échec : plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M10 » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -170,13 +175,13 @@
     },
     {
       "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (ohne_grund)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : ohne_grund"
       },
       "ecran": null,
       "orakel": {
@@ -197,10 +202,7 @@
             "soll": "partie avec la ligne, motif au Verlauf"
           }
         ]
-      },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      }
     },
     {
       "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-1012#stoerung",
@@ -335,11 +337,11 @@
       "id": "2026-12-10|fuhrpark|tuev-radar|dezember#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 10 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)",
+      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 9 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "10 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 10 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
+        "motif": "9 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 9 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
       },
       "ecran": null,
       "orakel": {
@@ -588,11 +590,11 @@
       "id": "2026-12-10|lnb|ln-postfach-lesen|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
+        "motif": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -1541,11 +1543,11 @@
       "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (476 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (476 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
       },
       "ecran": null,
       "orakel": {
@@ -3236,10 +3238,10 @@
         "werte": [
           {
             "was": "compte",
-            "wert": "aucun pour vt2609.m16@josan-test.invalid",
+            "wert": "aucun pour p-vt2609-m16@josan-test.invalid",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "aucun pour vt2609.m16@josan-test.invalid"
+            "soll": "aucun pour p-vt2609-m16@josan-test.invalid"
           },
           {
             "was": "fiche Stammdaten",

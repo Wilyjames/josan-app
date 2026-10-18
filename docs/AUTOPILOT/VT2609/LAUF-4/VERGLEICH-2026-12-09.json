@@ -1,9 +1,14 @@
 {
   "herkunft": {
-    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
-    "kopfKurz": "74fdce5d3",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "6a9968d05a36b097812a930d14960a2cf459519b",
+    "kopfKurz": "6a9968d05",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/banc/pruefer.mjs",
+      "src/diagnose/gate-sweep.json",
+      "scripts/v10/lauf4/course.mjs",
+      "src/__tests__/lauf4/train4-ecriture-passe-sans-ecriture.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-09T22:59:00.000Z"
@@ -11,10 +16,10 @@
   "tag": "2026-12-09",
   "erzeugt": "2026-12-09T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-09.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-09.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -2006,11 +2011,11 @@
       "id": "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+        "motif": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
       },
       "ecran": null,
       "orakel": {
@@ -6059,11 +6064,11 @@
       "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, RÜCKWEG",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal)"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal) ; RÜCKWEG (auditMappeRepository.anlegen refuse : Die Audit-Mappe braucht einen Titel. · ohne_titel)"
       },
       "ecran": null,
       "orakel": {
@@ -6086,7 +6091,8 @@
         ]
       },
       "kontrollen": [
-        "AUDIT"
+        "AUDIT",
+        "RÜCKWEG"
       ]
     },
     {

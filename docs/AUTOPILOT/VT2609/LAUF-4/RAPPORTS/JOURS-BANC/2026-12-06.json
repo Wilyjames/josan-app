@@ -22,18 +22,18 @@
   },
   "gespielt": 249,
   "summe": {
-    "FAIL": 114,
+    "FAIL": 115,
     "NICHT_SPIELBAR": 12,
     "MONDE": 8,
-    "PASS": 115
+    "PASS": 114
   },
   "dauer": {
-    "aufbau_ms": 317,
-    "gesten_ms": 418236,
-    "gesamt_ms": 418553
+    "aufbau_ms": 192,
+    "gesten_ms": 124200,
+    "gesamt_ms": 124392
   },
   "klassen": {
-    "FAIL": 114,
+    "FAIL": 115,
     "NICHT_SPIELBAR": 12,
     "MONDE": 8
   },
@@ -162,7 +162,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au parc des véhicules, aucune ne porte « Fahrzeug DA-VT 2605 » (états vus : verfuegbar)"
+      "zitat": "9 ligne(s) au parc des véhicules, aucune ne porte « Fahrzeug DA-VT 2605 » (états vus : verfuegbar)"
     },
     {
       "id": "2026-12-06|einsatzleiter|schicht-planen|M15#v3",
@@ -470,7 +470,7 @@
       "tor": "notationRepository.bewertungHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:notation.bewertungEreignisse : [{\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\",\"notiz\":\"LN verspätet  → [{\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\",\"notiz\":\"LN verspätet ) ; IDEMPOTENCE (le geste rejoué change le monde : state:notation.bewertungEreignisse : [{\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\",\"notiz\":\"LN verspätet  → [{\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\",\"notiz\":\"LN verspätet )"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:notation.bewertungEreignisse : [{\"clientRequestId\":null,\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\" → [{\"clientRequestId\":null,\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\") ; IDEMPOTENCE (le geste rejoué change le monde : state:notation.bewertungEreignisse : [{\"clientRequestId\":null,\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\" → [{\"clientRequestId\":null,\"delta\":-3,\"erstelltVon\":\"chefin\",\"mitarbeiterId\":\"m05\")"
     },
     {
       "id": "2026-12-06|lohn|t8-8-freigeben|M01#v3",
@@ -484,7 +484,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0kbvx07 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2pvkfkc : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-30igmq6 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-15ohei2 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1td61v0 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2x8jc80 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-06|lohn|t8-10-datev-november|2026-11#v3",
@@ -519,7 +519,7 @@
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist. · ohne_wesentlich"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Wirksamkeit nicht geprüft · ohne_wirksam"
     },
     {
       "id": "2026-12-06|qm|t7-7-qm-freigabe|nk#v3",
@@ -561,7 +561,7 @@
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-29fiynz : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-94ypxhm : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-y9gbo96 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-37pkp82 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-vfwqwt3 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-x6tza97 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -575,7 +575,7 @@
       "tor": "dokumentationRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1o3wzsc : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-5pyr2b2 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-81y7811 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-3hwi42q : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-7a89bgd : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-81c0eq6 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -603,14 +603,14 @@
       "tor": "dokumentationRepository.postfachArchiv",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (54 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (55 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle",
       "tor": "dokumentationRepository.regelnSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (79 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (78 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M01#v3",
@@ -645,7 +645,7 @@
       "tor": "dokumentationRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-3yoadn5 : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent ; file:doku-dz83zb2 : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-uodf9pd : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-7igojmy : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent ; file:doku-iv2mbvy : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-viqs75l : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr)"
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M05#v3",
@@ -963,6 +963,13 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
     },
     {
+      "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+      "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (qmFreigabeRepository.freigabeErteilen refuse : Die Freigabe gilt einer anderen Vorlagenversion)"
+    },
+    {
       "id": "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
@@ -1012,9 +1019,9 @@
     "A": 88,
     "B": 0,
     "C": 0,
-    "K": 26,
+    "K": 27,
     "I": 0,
     "M": 8,
-    "OFFEN": 144
+    "OFFEN": 143
   }
 }

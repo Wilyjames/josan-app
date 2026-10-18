@@ -2,38 +2,38 @@
   "tag": "2026-11-28",
   "kopf": null,
   "gemessenAm": "2026-11-28T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-27.json (veille nommée : le calendrier n'en a pas)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-27.json",
   "banc": {
-    "gesamt": 816,
-    "spielbar": 727,
+    "gesamt": 817,
+    "spielbar": 728,
     "ausgeschlossen": 89,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 301,
+    "spielbar": 335,
     "ausgeschlossen": 216,
-    "fehlerhaft": 299,
+    "fehlerhaft": 266,
     "ursachen": {
-      "aucune recette": 184,
-      "essai interdit sans ancre": 112,
+      "aucune recette": 178,
+      "essai interdit sans ancre": 85,
       "basis fautif": 5,
       "WRONG ACTOR sans basis": 5
     }
   },
-  "gespielt": 727,
+  "gespielt": 728,
   "summe": {
-    "FAIL": 222,
-    "PASS": 370,
+    "FAIL": 232,
+    "PASS": 361,
     "NICHT_SPIELBAR": 109,
     "MONDE": 26
   },
   "dauer": {
-    "aufbau_ms": 27,
-    "gesten_ms": 68175,
-    "gesamt_ms": 68201
+    "aufbau_ms": 34,
+    "gesten_ms": 49132,
+    "gesamt_ms": 49166
   },
   "klassen": {
-    "FAIL": 222,
+    "FAIL": 232,
     "NICHT_SPIELBAR": 109,
     "MONDE": 26
   },
@@ -820,14 +820,14 @@
       "tor": "chatRepository.bloeckeVerschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (137 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : bestaetigungen_verschoben, durchfuehrung_durchgefuehrt, zugriff_verweigert, ausgabe_offen_nach_austritt, mitfahrer_entfallen, fahrzeug_zuordnungen_beendet)) ; glocke (115 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (197 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : bestaetigungen_verschoben, durchfuehrung_durchgefuehrt, zugriff_verweigert, ausgabe_offen_nach_austritt, mitfahrer_entfallen, fahrzeug_zuordnungen_beendet)) ; glocke (116 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
       "tor": "dateienRepository.baustelleArchivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "relecture en échec : glocke (116 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|statistiker|falscher-akteur|dateienRepository.baustelleArchivieren#kontrolle",
@@ -841,14 +841,14 @@
       "tor": "datencenterRepository.einstellungenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (141 ligne(s) au journal, aucune ne porte « dokument_geaendert » (états vus : dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, ausgabe_offen_nach_austritt)) ; glocke (298 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (201 ligne(s) au journal, aucune ne porte « dokument_geaendert » (états vus : dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, ausgabe_offen_nach_austritt)) ; glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
       "tor": "dokumentregisterRepository.ablegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (298 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3",
@@ -862,14 +862,14 @@
       "tor": "dokumentregisterRepository.ablegenViele",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (146 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, durchfuehrung_durchgefuehrt, dokument_zugeordnet, dokument_archiviert, bestaetigungen_verschoben)) ; glocke (298 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (206 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, durchfuehrung_durchgefuehrt, dokument_zugeordnet, dokument_archiviert, bestaetigungen_verschoben)) ; glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
       "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (298 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
@@ -883,7 +883,7 @@
       "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (40 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|veraltet|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
@@ -904,14 +904,14 @@
       "tor": "fgProblemRepository.geklaert",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (40 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (215 ligne(s) au journal, aucune ne porte « problem_geklaert » (états vus : zugriff_verweigert, durchgefuehrt, durchfuehrung_durchgefuehrt, distanzen_veraltet, dokumentregister_saat, dokumentregister_angelegt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
       "tor": "fuhrparkRepository.ereignisSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
@@ -932,7 +932,7 @@
       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Fuhrpark · Dennis Baum » (vus : Fuhrpark-Manager)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.dokumente : [{\"art\":\"fahrzeugschein\",\"dateiId\":\"<id>\",\"dateiName\":\"fahrzeugschein-AB-VT-2608 → [{\"art\":\"fahrzeugschein\",\"dateiId\":\"<id>\",\"dateiName\":\"fahrzeugschein-AB-VT-2608) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.dokumente : [{\"art\":\"fahrzeugschein\",\"dateiId\":\"<id>\",\"dateiName\":\"fahrzeugschein-AB-VT-2608 → [{\"art\":\"fahrzeugschein\",\"dateiId\":\"<id>\",\"dateiName\":\"fahrzeugschein-AB-VT-2608)"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Fuhrpark · Dennis Baum » (vus : Fuhrpark-Manager)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.dokumente : [{\"art\":\"fahrzeugschein\",\"clientRequestId\":null,\"dateiId\":\"<id>\",\"dateiName\":\"fa → [{\"art\":\"fahrzeugschein\",\"clientRequestId\":null,\"dateiId\":\"<id>\",\"dateiName\":\"fa) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.dokumente : [{\"art\":\"fahrzeugschein\",\"clientRequestId\":null,\"dateiId\":\"<id>\",\"dateiName\":\"fa → [{\"art\":\"fahrzeugschein\",\"clientRequestId\":null,\"dateiId\":\"<id>\",\"dateiName\":\"fa)"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
@@ -1149,7 +1149,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-szs8vnp : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-wttobf6 : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-4ag7pqa\" → \"dok-eud16rr\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-mepc4xs : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-xsdr4xe : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-03x4i28\" → \"dok-b5y6ppp\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
@@ -1163,21 +1163,21 @@
       "tor": "lnManagementRepository.akzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
       "tor": "lnManagementRepository.boxAkzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
       "tor": "lnManagementRepository.neuZuordnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.ausnahmeSetzen#kontrolle",
@@ -1191,7 +1191,7 @@
       "tor": "lnPostfachRepository.ausnahmeSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.erwartungBestaetigen#kontrolle",
@@ -1219,7 +1219,7 @@
       "tor": "lnPostfachRepository.prioritaetSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|mitarbeiter|passage|materialRepository.rueckgabeEinreichen#kontrolle",
@@ -1345,14 +1345,14 @@
       "tor": "aktenRepository.konsolidieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
       "tor": "aktenRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (6 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|aktenRepository.setzen#kontrolle",
@@ -1373,7 +1373,7 @@
       "tor": "projekteRepository.varianteSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (6 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
@@ -1408,14 +1408,14 @@
       "tor": "dossierRepository.abgleichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (232 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : machbarkeit_variante_gespeichert, zugriff_verweigert, akten_register_gesetzt, stellungnahme_status_geaendert, stellungnahme_erstellt, bewertungsregeln_geaendert)) ; glocke (304 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (289 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : machbarkeit_variante_gespeichert, zugriff_verweigert, akten_register_gesetzt, stellungnahme_status_geaendert, stellungnahme_erstellt, bewertungsregeln_geaendert)) ; glocke (301 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
       "tor": "dossierRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (304 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (301 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|ohne-g0|dossierRepository.aufschieben#kontrolle",
@@ -1513,7 +1513,7 @@
       "tor": "lohnkostenRepository.hinterlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (305 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (302 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|veraltet|lohnkostenRepository.hinterlegen#kontrolle",
@@ -1527,21 +1527,21 @@
       "tor": "unterkunftRepository.aendern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
       "tor": "unterkunftRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
       "tor": "unterkunftRepository.belegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 524 → 526 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 524 → 526 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 523 → 525 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 523 → 525 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
@@ -1576,7 +1576,7 @@
       "tor": "unterkunftRepository.zahlungErfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\") ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\":n → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\":n → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\":n)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
@@ -1604,7 +1604,7 @@
       "tor": "unterkunftZuordnungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 527 → 529 avis ; state:unterkunft_zuordnungen.zuordnungen : [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\": → [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\":) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 527 → 529 avis ; state:unterkunft_zuordnungen.zuordnungen : [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\": → [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\":)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 526 → 528 avis ; state:unterkunft_zuordnungen.zuordnungen : [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\": → [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\":) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 526 → 528 avis ; state:unterkunft_zuordnungen.zuordnungen : [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\": → [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\":)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
@@ -1817,6 +1817,13 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
+      "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antwortZuruecknehmen#kontrolle",
+      "tor": "faelleRepository.antwortZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
       "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.entfernenWo#kontrolle",
       "tor": "faelleRepository.entfernenWo",
       "verdict": "FAIL",
@@ -1936,18 +1943,25 @@
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht.)"
     },
     {
+      "id": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
+      "tor": "fgProblemRepository.wiederOeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (fgProblemRepository.geklaert ne remet pas ce que l'écran relit : verlauf null avant, \"problem_wieder_geoeffnet\" après)"
+    },
+    {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
       "tor": "fuhrparkRepository.ereignisLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Ereignis saisi par erreur » n'est pas au journal)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Ereignis saisi par erreur » n'est pas au journal) ; RÜCKWEG (fuhrparkRepository.ereignisSpeichern refuse : Fahrzeug wählen)"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (296 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, projekt_geloescht)) ; glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : RÜCKWEG (fuhrparkRepository.fahrzeugDokumentAnlegen refuse : Fahrzeug wählen)"
     },
     {
       "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -1992,11 +2006,25 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bericht nicht gefunden"
     },
     {
+      "id": "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
+      "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (koordinationRepository.entscheidungVertagen refuse : Entscheidung nicht gefunden)"
+    },
+    {
       "id": "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3",
       "tor": "stammdaten.erstloginAbschliessen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« stammdaten.erstloginAbschliessen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+      "tor": "koordinationRepository.entscheidungZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (koordinationRepository.entscheidungSchliessen ne remet pas ce que l'écran relit : entscheidungen \"entscheidung\" avant, \"entscheidung\" après ; verlauf null avant, \"entscheidung_wieder_geoeffnet\" après)"
     },
     {
       "id": "2026-11-28|gf|ohne-grund|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
@@ -2157,21 +2185,21 @@
       "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (317 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (375 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
       "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Nachweis liegt inzwischen vor : Ausnahme entfällt » n'est pas au journal)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Nachweis liegt inzwischen vor : Ausnahme entfällt » n'est pas au journal) ; RÜCKWEG (lnPostfachRepository.ausnahmeSetzen ne remet pas ce que l'écran relit : verlauf null avant, \"ln_ausnahme_zurueckgenommen\" après)"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
       "tor": "lnPostfachRepository.erwartungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen » n'est pas au journal)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen » n'est pas au journal) ; RÜCKWEG (lnPostfachRepository.erwartungBestaetigen ne remet pas ce que l'écran relit : verlauf null avant, \"ln_erwartung_zurueckgenommen\" après)"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle",
@@ -2179,6 +2207,13 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne genannten Mangel wird keine Korrektur angefordert. · ohne_genannten_mangel)"
+    },
+    {
+      "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
+      "tor": "lnPostfachRepository.kwOeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (lnPostfachRepository.kwSchliessen refuse : Die Deckung dieser Woche ist nicht gemessen — ohne Messung wird nichts abgeschlossen. · deckung_nicht_gemessen)"
     },
     {
       "id": "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle",
@@ -2206,7 +2241,7 @@
       "tor": "notationRepository.stellungnahmeLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (44 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : RÜCKWEG (notationRepository.stellungnahmeSpeichern refuse : Baustelle ist Pflicht)"
     },
     {
       "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
@@ -2248,28 +2283,28 @@
       "tor": "unterkunftRepository.belegungWiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; RÜCKWEG (unterkunftRepository.freigeben ne remet pas ce que l'écran relit : verlauf null avant, \"belegung_wieder_geoeffnet\" après)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
       "tor": "unterkunftRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte : [{\"adresse\":\"Durlacher Allee 8, 76131 Karlsruhe\",\"baustelle\":\"VT2609-B03 Karlsru → [{\"adresse\":\"Durlacher Allee 8, 76131 Karlsruhe\",\"baustelle\":\"VT2609-B03 Karlsru)"
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte : [{\"adresse\":\"Durlacher Allee 8, 76131 Karlsruhe\",\"baustelle\":\"VT2609-B03 Karlsru → [{\"adresse\":\"Durlacher Allee 8, 76131 Karlsruhe\",\"baustelle\":\"VT2609-B03 Karlsru) ; RÜCKWEG (unterkunftRepository.anlegen refuse : Name ist Pflicht)"
     },
     {
       "id": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
       "tor": "unterkunftRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (334 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, belegung_wieder_geoeffnet, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen)) ; glocke (14 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : RÜCKWEG (unterkunftRepository.belegen refuse : args is not iterable (cannot read property undefined))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
       "tor": "unterkunftRepository.zahlungLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (14 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : RÜCKWEG (unterkunftRepository.zahlungErfassen refuse : args is not iterable (cannot read property undefined))"
     },
     {
       "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
@@ -2277,6 +2312,20 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.)"
+    },
+    {
+      "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+      "tor": "unterkunftZuordnungRepository.wiederOeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (unterkunftZuordnungRepository.beenden ne remet pas ce que l'écran relit : verlauf null avant, \"zuordnung_wieder_geoeffnet\" après)"
+    },
+    {
+      "id": "2026-11-28|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+      "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (dokumentregisterZeigerRepository.zeigerSchliessen refuse : Dieser Zeiger ist geschlossen: er wird nicht noch einmal geschlossen. · zeiger_geschlossen)"
     },
     {
       "id": "2026-11-28|einsatzleiter|ohne-r2|distanzRepository.adresseGeaendert#kontrolle",
@@ -2349,11 +2398,25 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {rueckzahlungId}"
     },
     {
+      "id": "2026-11-28|lnb|ohne-r2|lnManagementRepository.neuZuordnen#kontrolle",
+      "tor": "lnManagementRepository.neuZuordnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (lnManagementRepository.neuZuordnen ne remet pas ce que l'écran relit : ln \"offen\" avant, \"offen\" après)"
+    },
+    {
       "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.ausnahmeSetzen#kontrolle",
       "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Schicht ist keine Ausnahme genannt — es gibt nichts zurückzunehmen. · ausnahme_nicht_gesetzt"
+    },
+    {
+      "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.prioritaetSetzen#kontrolle",
+      "tor": "lnPostfachRepository.prioritaetSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (lnPostfachRepository.prioritaetSetzen refuse : Diese Priorität ist bereits gesetzt — es wird nichts geschrieben. · prioritaet_unveraendert)"
     },
     {
       "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeAntworten#kontrolle",
@@ -2452,6 +2515,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {rueckzahlungId}"
+    },
+    {
+      "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
+      "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (kraftstoffRepository.belegPruefen refuse : args is not iterable (cannot read property undefined))"
     },
     {
       "id": "2026-11-28|master|rueckweg|dokumentregisterRepository.ablegenViele#kontrolle",
@@ -2570,12 +2640,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 171,
+    "A": 169,
     "B": 0,
     "C": 0,
-    "K": 51,
+    "K": 63,
     "I": 0,
     "M": 26,
-    "OFFEN": 568
+    "OFFEN": 559
   }
 }

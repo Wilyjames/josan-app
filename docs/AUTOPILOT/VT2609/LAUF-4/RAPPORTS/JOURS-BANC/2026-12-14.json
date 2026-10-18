@@ -17,20 +17,20 @@
   },
   "gespielt": 112,
   "summe": {
-    "FAIL": 18,
+    "FAIL": 17,
     "MONDE": 48,
     "PASS": 41,
-    "NICHT_SPIELBAR": 5
+    "NICHT_SPIELBAR": 6
   },
   "dauer": {
-    "aufbau_ms": 604,
-    "gesten_ms": 78400,
-    "gesamt_ms": 79003
+    "aufbau_ms": 486,
+    "gesten_ms": 21310,
+    "gesamt_ms": 21796
   },
   "klassen": {
-    "FAIL": 18,
+    "FAIL": 17,
     "MONDE": 48,
-    "NICHT_SPIELBAR": 5
+    "NICHT_SPIELBAR": 6
   },
   "ecarts": [
     {
@@ -73,7 +73,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "798 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
+      "zitat": "814 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-14|material|woche-lesen|B08#woche3",
@@ -164,7 +164,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun Mitarbeiter désigné par le geste"
+      "zitat": "3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun Mitarbeiter désigné par le geste"
     },
     {
       "id": "2026-12-14|k10-mitarbeiter-refus-heute-materialrepository-nichterhaltenmelden#deckung",
@@ -241,7 +241,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Monat 2026-11 ist geschlossen » (états vus : offen)"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Monat 2026-11 ist geschlossen » (états vus : offen)"
     },
     {
       "id": "2026-12-14|statistiker|erloes-lesen|B03#stoerung",
@@ -262,7 +262,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « zwei Rechnungen, keine dritte » (états vus : offen)"
+      "zitat": "3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « zwei Rechnungen, keine dritte » (états vus : offen)"
     },
     {
       "id": "2026-12-14|projektmanager|machbarkeit-lesen|B08#woche3",
@@ -304,14 +304,14 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (479 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen))"
+      "zitat": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (470 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen))"
     },
     {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
       "tor": "lohnsaetze.stammdatenSchreiben",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung », obtenu « Cannot destructure property 'schreiben' of 'undefined' as it is undefined. »"
+      "zitat": "le geste décrit une saisie à l'écran (« ziel », « weg_1 », « weg_2 ») au lieu de porter le bloc « sd » que la porte écrit : bâtir ce bloc reviendrait à refaire l'écran dans le banc. Ce geste demande une recette d'écran, pas un appel de porte."
     },
     {
       "id": "2026-12-14|projektmanager|rentabilitaet|B03#woche3",
@@ -339,7 +339,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 480 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 471 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
     },
     {
       "id": "2026-12-14|k10-lohn-refus-assistent-planungrepository-writeweek#deckung",
@@ -353,7 +353,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "480 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
+      "zitat": "471 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
     },
     {
       "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
@@ -444,7 +444,7 @@
       "tor": "anschlaegeRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ)"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu » (états vus : gesendet)) ; ma:profil › sakra-mappe (aucun Mitarbeiter désigné par le geste) ; ma:profil › sakra-mappe (aucun Mitarbeiter désigné par le geste) ; ma:profil › sakra-mappe (aucun Mitarbeiter désigné par le geste) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « 0 gelesen » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « lisible » (états vus : gesendet))"
     },
     {
       "id": "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3",
@@ -540,9 +540,9 @@
     "A": 17,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 48,
-    "OFFEN": 46
+    "OFFEN": 47
   }
 }

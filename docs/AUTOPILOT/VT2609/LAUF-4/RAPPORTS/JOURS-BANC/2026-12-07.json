@@ -2,7 +2,7 @@
   "tag": "2026-12-07",
   "kopf": null,
   "gemessenAm": "2026-12-07T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json (veille nommée : le calendrier n'en a pas)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json",
   "banc": {
     "gesamt": 236,
     "spielbar": 221,
@@ -10,28 +10,28 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 175,
+    "spielbar": 182,
     "ausgeschlossen": 12,
-    "fehlerhaft": 49,
+    "fehlerhaft": 42,
     "ursachen": {
       "aucune recette": 10,
-      "essai interdit sans ancre": 39
+      "essai interdit sans ancre": 32
     }
   },
   "gespielt": 221,
   "summe": {
-    "PASS": 84,
-    "FAIL": 101,
+    "PASS": 85,
+    "FAIL": 100,
     "MONDE": 21,
     "NICHT_SPIELBAR": 15
   },
   "dauer": {
-    "aufbau_ms": 83,
-    "gesten_ms": 140020,
-    "gesamt_ms": 140103
+    "aufbau_ms": 393,
+    "gesten_ms": 80738,
+    "gesamt_ms": 81131
   },
   "klassen": {
-    "FAIL": 101,
+    "FAIL": 100,
     "MONDE": 21,
     "NICHT_SPIELBAR": 15
   },
@@ -188,7 +188,7 @@
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId)"
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
@@ -268,13 +268,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Datei ist Pflicht"
     },
     {
-      "id": "2026-12-07|lohn|buero-erfassen|M03#v3",
-      "tor": "bueroRepository.eintragen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\" → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\" → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\")"
-    },
-    {
       "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
       "tor": "entscheidungRepository.vorschlagen",
       "verdict": "FAIL",
@@ -328,7 +321,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "458 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "452 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
@@ -349,28 +342,28 @@
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
     },
     {
       "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
     },
     {
       "id": "2026-12-07|qm|falscher-akteur|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
     },
     {
       "id": "2026-12-07|gf|veraltet|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>"
     },
     {
       "id": "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -853,7 +846,7 @@
       "tor": "verwaltungRepository.psaBestellungWiederherstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Bestellung nicht im Papierkorb »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Monat 2026-11 ist abgeschlossen — erst den Monat wieder öffnen »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
@@ -1031,9 +1024,9 @@
     "A": 95,
     "B": 0,
     "C": 0,
-    "K": 6,
+    "K": 5,
     "I": 0,
     "M": 21,
-    "OFFEN": 114
+    "OFFEN": 115
   }
 }

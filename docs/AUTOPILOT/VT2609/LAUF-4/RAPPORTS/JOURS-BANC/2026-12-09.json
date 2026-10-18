@@ -15,7 +15,7 @@
     "fehlerhaft": 18,
     "ursachen": {
       "basis fautif": 16,
-      "valeur de gabarit absente du geste": 4
+      "valeur de gabarit absente du geste": 2
     }
   },
   "gespielt": 220,
@@ -26,9 +26,9 @@
     "MONDE": 9
   },
   "dauer": {
-    "aufbau_ms": 579,
-    "gesten_ms": 521992,
-    "gesamt_ms": 522571
+    "aufbau_ms": 565,
+    "gesten_ms": 110603,
+    "gesamt_ms": 111168
   },
   "klassen": {
     "FAIL": 68,
@@ -314,7 +314,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
     },
     {
       "id": "2026-12-09|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschkollege#deckung",
@@ -573,7 +573,7 @@
       "tor": "auditMappeRepository.zurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal) ; RÜCKWEG (auditMappeRepository.anlegen refuse : Die Audit-Mappe braucht einen Titel. · ohne_titel)"
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",

@@ -439,7 +439,38 @@ export const PRUEFER = {
         ? r("CLOSED MONTH", NS, s.text, `refus d'ABSENCE (${h.motif}) : la porte aurait refusé sans la clôture, M2 n'est ni confirmé ni démenti`, mesure)
         : r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais la porte juge l'écriture et la refuse après la clôture : ${h.motif}`, mesure);
     }
-    if (h.ergebnis !== "refus") return r("CLOSED MONTH", FAIL, s.text, `${monat} clos, l'écriture datée de ${monat} passe`, mesure);
+    // ------------------------------------------------------------
+    //  18.10.2026 · train 4, colonne PRÜFSTAND — « L'ÉCRITURE PASSE » SE DISAIT
+    //  D'UN APPEL QUI N'ÉCRIVAIT RIEN.
+    //
+    //  LA RÈGLE EXISTAIT DÉJÀ, ET CETTE BRANCHE SEULE NE L'AVAIT PAS. Trois
+    //  branches voisines la portent — W3 (l.336), M2 (l.418) et G0 de
+    //  MISSING REASON — sous le même mot : « un vert qui affirme que
+    //  l'écriture passe doit avoir vu une écriture ». La branche principale du
+    //  verrou du mois, elle, accusait sur le seul `ergebnis === "ok"`.
+    //
+    //  CE QUE ÇA FABRIQUAIT, mesuré sur `rechnungRepository.bestaetigen` le
+    //  03.12 : l'essai rejoue le geste du jour À L'IDENTIQUE. La porte
+    //  reconnaît l'attribution déjà écrite, rend l'acte déjà posé et N'ÉCRIT
+    //  RIEN (`geschrieben: []`, retour `{zuordnung, rec}`) — ce que la
+    //  décision n°465 du 12.10 a voulu explicitement, et qui est écrit dans
+    //  son corps : le verrou protège une ÉCRITURE, il n'a rien à protéger
+    //  quand il n'y en a aucune. Le banc lisait pourtant « le mois est clos et
+    //  l'écriture passe », et accusait une porte qui n'avait pas écrit.
+    //
+    //  CE QUE LE VERDICT DEVIENT, ET CE QU'IL NE DEVIENT PAS. Non statué, pas
+    //  vert : le verrou n'a pas été violé, mais il n'a pas été ÉPROUVÉ non
+    //  plus, et un essai qu'on n'a pas pu jouer ne se compte pas comme une
+    //  garde tenue. Pour que ces cellules deviennent vertes, il faudra que
+    //  l'essai offre à la porte quelque chose à écrire — une entrée qui ne
+    //  soit pas le rejeu du geste du jour.
+    // ------------------------------------------------------------
+    if (h.ergebnis !== "refus") {
+      const leer = passageOhneSchrift(ab.keys);
+      return leer
+        ? r("CLOSED MONTH", NS, s.text, `${monat} clos, et ${leer}`, mesure)
+        : r("CLOSED MONTH", FAIL, s.text, `${monat} clos, l'écriture datée de ${monat} passe`, mesure);
+    }
     // Le verrou n'est éprouvé que si le refus parle du mois. Un « Antrag nicht
     // gefunden » ne dit pas si le verrou tient : 61 échecs étaient ce cas.
     if (!MONAT_WORT.test(h.motif || "")) return r("CLOSED MONTH", NS, s.text, `refus qui ne parle pas du mois clos (${h.motif}) : le verrou de ${monat} n'a pas pu être éprouvé`, mesure);

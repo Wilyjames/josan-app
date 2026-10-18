@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 560,
-    "gesten_ms": 116223,
-    "gesamt_ms": 116784
+    "aufbau_ms": 502,
+    "gesten_ms": 30511,
+    "gesamt_ms": 31014
   },
   "klassen": {
     "FAIL": 39,
@@ -59,14 +59,14 @@
       "tor": "bestaetigungRepository.zeileEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "relecture en échec : plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M10 » (états vus : offen))"
     },
     {
       "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung",
       "tor": "bestaetigungRepository.zeileEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ohne_grund"
     },
     {
       "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-1012#stoerung",
@@ -94,7 +94,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 10 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
+      "zitat": "9 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 9 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
     },
     {
       "id": "2026-12-10|gf|ziele-dezember|2026-12#woche3",
@@ -136,7 +136,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
+      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
     },
     {
       "id": "2026-12-10|verwaltung|radar-dokumente|dezember#woche3",
@@ -290,7 +290,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (476 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -522,10 +522,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 34,
+    "A": 35,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 4,
     "I": 0,
     "M": 24,
     "OFFEN": 54
