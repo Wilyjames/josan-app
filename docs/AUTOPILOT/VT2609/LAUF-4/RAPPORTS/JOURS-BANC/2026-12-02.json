@@ -26,9 +26,9 @@
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 144,
-    "gesten_ms": 23615,
-    "gesamt_ms": 23759
+    "aufbau_ms": 82,
+    "gesten_ms": 20764,
+    "gesamt_ms": 20846
   },
   "klassen": {
     "FAIL": 81,
@@ -230,14 +230,14 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 28 · adresse invalide → refus » n'est pas au journal)"
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
       "tor": "materialRepository.nichtErhaltenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : material (31 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
+      "zitat": "relecture en échec : material (33 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
@@ -944,10 +944,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 73,
+    "A": 72,
     "B": 0,
     "C": 0,
-    "K": 8,
+    "K": 9,
     "I": 0,
     "M": 16,
     "OFFEN": 109

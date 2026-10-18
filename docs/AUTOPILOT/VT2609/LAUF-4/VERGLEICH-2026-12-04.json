@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
-    "kopfKurz": "783d1d17f",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "scripts/v10/lauf4/kontrollen.mjs"
-    ],
+    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
+    "kopfKurz": "7b364a29d",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-04T22:59:00.000Z"
@@ -29,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 185,
+    "A": 186,
     "B": 0,
     "C": 0,
-    "K": 16,
+    "K": 13,
     "I": 1,
     "M": 21,
-    "OFFEN": 333
+    "OFFEN": 335
   },
-  "offen": 223,
+  "offen": 221,
   "ohneGeste": [],
   "gesten": [
     {
@@ -3391,11 +3389,11 @@
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (595 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (596 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (595 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (596 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3651,22 +3649,20 @@
     },
     {
       "id": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ein Nachtrag braucht einen Grund — warum wird nach dem Monatsabschluss korrigiert?)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -3676,7 +3672,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1028 → 1031 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1028 → 1031 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1029 → 1032 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1029 → 1032 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate)"
       },
       "ecran": null,
       "orakel": {
@@ -8367,7 +8363,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
@@ -10138,13 +10134,13 @@
     },
     {
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (633 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent)"
+        "motif": "relecture en échec : glocke (633 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -10165,10 +10161,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "NOTIFICATION"
-      ]
+      }
     },
     {
       "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
@@ -10225,22 +10218,20 @@
     },
     {
       "id": "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Das Schließen eines Zeigers braucht seinen Grund. · ohne_grund)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",

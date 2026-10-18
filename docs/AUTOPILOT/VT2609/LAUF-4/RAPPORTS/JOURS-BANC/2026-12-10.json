@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 445,
-    "gesten_ms": 29115,
-    "gesamt_ms": 29560
+    "aufbau_ms": 386,
+    "gesten_ms": 27312,
+    "gesamt_ms": 27698
   },
   "klassen": {
     "FAIL": 39,
@@ -157,28 +157,28 @@
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (2 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-lohn#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (3 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
@@ -290,7 +290,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (476 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -522,10 +522,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 35,
+    "A": 39,
     "B": 0,
     "C": 0,
-    "K": 4,
+    "K": 0,
     "I": 0,
     "M": 24,
     "OFFEN": 54

@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
-    "kopfKurz": "783d1d17f",
+    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
+    "kopfKurz": "7b364a29d",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 108,
+    "A": 104,
     "B": 0,
     "C": 0,
-    "K": 27,
+    "K": 28,
     "I": 0,
     "M": 30,
-    "OFFEN": 380
+    "OFFEN": 383
   },
-  "offen": 165,
+  "offen": 162,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1141,13 +1141,13 @@
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr4#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 4 · Beleg multiple » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -1161,17 +1161,20 @@
             "soll": "300,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr6#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 6 · Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -1185,17 +1188,20 @@
             "soll": "400,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr14#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B04 · Anfrage 14 · Beleg perdu puis nachgereicht, inférieur → Lohnabzug » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -1209,17 +1215,20 @@
             "soll": "350,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr25#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 25 · Beleg inférieur → Lohnabzug » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -1233,7 +1242,10 @@
             "soll": "225,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-11-27|mitarbeiter|vorschuss-antrag|M04#v3",
@@ -5366,22 +5378,20 @@
     },
     {
       "id": "2026-11-27|mitarbeiter|ohne-g0|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M05-B07-0600#v3",
@@ -11279,22 +11289,20 @@
     },
     {
       "id": "2026-11-27|verwaltung|ohne-g0|verwaltungRepository.kostenWiederherstellen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.kostenWiederherstellen#kontrolle",
@@ -11377,22 +11385,20 @@
     },
     {
       "id": "2026-11-27|verwaltung|ohne-g0|verwaltungRepository.schulungWiederherstellen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungWiederherstellen#kontrolle",

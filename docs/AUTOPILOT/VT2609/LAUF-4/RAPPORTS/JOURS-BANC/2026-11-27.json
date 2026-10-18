@@ -24,18 +24,18 @@
   },
   "gespielt": 493,
   "summe": {
-    "FAIL": 135,
-    "PASS": 252,
+    "FAIL": 132,
+    "PASS": 255,
     "NICHT_SPIELBAR": 76,
     "MONDE": 30
   },
   "dauer": {
-    "aufbau_ms": 31,
-    "gesten_ms": 28321,
-    "gesamt_ms": 28352
+    "aufbau_ms": 36,
+    "gesten_ms": 30331,
+    "gesamt_ms": 30367
   },
   "klassen": {
-    "FAIL": 135,
+    "FAIL": 132,
     "NICHT_SPIELBAR": 76,
     "MONDE": 30
   },
@@ -185,28 +185,28 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 4 · Beleg multiple » n'est pas au journal)"
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr6#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 6 · Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug » n'est pas au journal)"
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr14#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B04 · Anfrage 14 · Beleg perdu puis nachgereicht, inférieur → Lohnabzug » n'est pas au journal)"
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr25#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 25 · Beleg inférieur → Lohnabzug » n'est pas au journal)"
     },
     {
       "id": "2026-11-27|mitarbeiter|tausch-beantragen|M07-M14#v3",
@@ -830,13 +830,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-27|mitarbeiter|ohne-g0|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
-      "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
     },
     {
       "id": "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
@@ -1574,13 +1567,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte"
     },
     {
-      "id": "2026-11-27|verwaltung|ohne-g0|verwaltungRepository.kostenWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.kostenWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?)"
-    },
-    {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.kostenWiederherstellen#kontrolle",
       "tor": "verwaltungRepository.kostenWiederherstellen",
       "verdict": "FAIL",
@@ -1593,13 +1579,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kostenposition nicht im Papierkorb"
-    },
-    {
-      "id": "2026-11-27|verwaltung|ohne-g0|verwaltungRepository.schulungWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.schulungWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?)"
     },
     {
       "id": "2026-11-27|mitarbeiter|ohne-r2|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
@@ -1760,12 +1739,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 108,
+    "A": 104,
     "B": 0,
     "C": 0,
-    "K": 27,
+    "K": 28,
     "I": 0,
     "M": 30,
-    "OFFEN": 380
+    "OFFEN": 383
   }
 }

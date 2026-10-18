@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
-    "kopfKurz": "783d1d17f",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "scripts/v10/lauf4/kontrollen.mjs"
-    ],
+    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
+    "kopfKurz": "7b364a29d",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-07T22:59:00.000Z"
@@ -32,12 +30,12 @@
     "A": 95,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 3,
     "I": 0,
     "M": 21,
-    "OFFEN": 115
+    "OFFEN": 117
   },
-  "offen": 121,
+  "offen": 119,
   "ohneGeste": [],
   "gesten": [
     {
@@ -3043,13 +3041,13 @@
     },
     {
       "id": "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (56 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (le motif « Austritt » n'est pas au journal)"
+        "motif": "relecture en échec : glocke (56 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3063,10 +3061,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-12-07|teamleiter|falscher-akteur|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -3413,11 +3408,11 @@
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.freigeben#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Ende liegt vor dem Beginn. »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen. »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Ende liegt vor dem Beginn. »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
       },
       "ecran": null,
       "orakel": {
@@ -4587,19 +4582,19 @@
     },
     {
       "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Diese Entscheidung wurde zurückgenommen. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung au schritt beendet dont le von tombe en novembre, posée par entscheidungFesthalten>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Diese Entscheidung wurde zurückgenommen. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung au schritt beendet dont le von tombe en novembre, posée par entscheidungFesthalten>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -4756,22 +4751,20 @@
     },
     {
       "id": "2026-12-07|teamleiter|ohne-g0|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund: warum wird das Dossier wieder geöffnet? · ohne_grund)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",

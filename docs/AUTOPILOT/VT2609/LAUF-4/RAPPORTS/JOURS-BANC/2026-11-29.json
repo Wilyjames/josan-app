@@ -22,19 +22,19 @@
   },
   "gespielt": 702,
   "summe": {
-    "FAIL": 188,
-    "PASS": 353,
+    "FAIL": 182,
+    "PASS": 359,
     "NICHT_SPIELBAR": 137,
     "MONDE": 18,
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 58,
-    "gesten_ms": 59510,
-    "gesamt_ms": 59569
+    "aufbau_ms": 47,
+    "gesten_ms": 56208,
+    "gesamt_ms": 56255
   },
   "klassen": {
-    "FAIL": 188,
+    "FAIL": 182,
     "NICHT_SPIELBAR": 137,
     "MONDE": 18,
     "FEHLER": 6
@@ -615,13 +615,6 @@
       "zitat": "« stammdaten.listeSchreiben » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-11-29|verwaltung|funktion|material-mitarbeiter-entfernt#v3",
-      "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « VT2609 · Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel » n'est pas au journal)"
-    },
-    {
       "id": "2026-11-29|lnb|funktion|lnb-sakra-anschreiben#v3",
       "tor": "ln.sakraAnschreiben",
       "verdict": "FEHLER",
@@ -857,7 +850,7 @@
       "tor": "rueckRepository.fallErledigt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitfahrer_entfallen, fahrzeug_zuordnungen_beendet)) ; glocke (145 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitarbeiter_entfernt, mitfahrer_entfallen)) ; glocke (145 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|rueckRepository.validieren#kontrolle",
@@ -865,13 +858,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : glocke (145 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-    },
-    {
-      "id": "2026-11-29|einsatzleiter|ohne-g0|dateienRepository.fotoVerschieben#kontrolle",
-      "tor": "dateienRepository.fotoVerschieben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht — warum wechselt das Foto den Kasten?)"
     },
     {
       "id": "2026-11-29|gf|veraltet|dateienRepository.fotoVerschieben#kontrolle",
@@ -1084,18 +1070,11 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}"
     },
     {
-      "id": "2026-11-29|master|ohne-g0|dokumentAblage.archivieren#kontrolle",
-      "tor": "dokumentAblage.archivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund wird kein Leistungsnachweis archiviert. · archiv_ohne_grund)"
-    },
-    {
       "id": "2026-11-29|master|passage|dokumentAblage.archivieren#kontrolle",
       "tor": "dokumentAblage.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (355 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Fassung durch eine neuere ersetzt » n'est pas au journal)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.exportieren#kontrolle",
@@ -1151,7 +1130,7 @@
       "tor": "dokumentAblage.korrekturAnfordern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (148 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : die Stunden der Zeile M03 stimmen nicht » n'est pas au journal)"
     },
     {
       "id": "2026-11-29|statistiker|falscher-akteur|dokumentAblage.korrekturAnfordern#kontrolle",
@@ -1165,7 +1144,7 @@
       "tor": "dokumentAblage.rueckgabe",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-jhu15ff : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-ub8vx14 : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-9iahdis : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; file:dokr-ic5kpxg : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versenden#kontrolle",
@@ -1315,18 +1294,11 @@
       "zitat": "relecture en échec : glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
-      "id": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
-      "tor": "lohnKlaerungRepository.anlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Der Grund ist Pflicht)"
-    },
-    {
       "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle",
       "tor": "lohnKlaerungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (23 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Schicht ohne Bestätigung, bezahlen oder nicht? » n'est pas au journal)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|lohnKlaerungRepository.antworten#kontrolle",
@@ -1411,13 +1383,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Schreibrechte für Kosten: gf"
-    },
-    {
-      "id": "2026-11-29|statistiker|ohne-g0|statistikRepository.rechnungZeitraumSetzen#kontrolle",
-      "tor": "statistikRepository.rechnungZeitraumSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.)"
     },
     {
       "id": "2026-11-29|statistiker|passage|statistikRepository.rechnungZeitraumSetzen#kontrolle",
@@ -1837,7 +1802,7 @@
       "tor": "rueckRepository.verwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
@@ -1872,7 +1837,7 @@
       "tor": "dateienRepository.fotoLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (473 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|verwaltung|passage|dateienRepository.statusEntfernen#kontrolle",
@@ -1963,21 +1928,21 @@
       "tor": "fuhrparkRepository.kfzKostenLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Position saisie par erreur » n'est pas au journal)"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|fuhrpark|passage|fuhrparkRepository.loeschen#kontrolle",
       "tor": "fuhrparkRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : véhicule d'essai retiré du parc » n'est pas au journal) ; NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « fz_anfrage » (états vus : ungelesen))"
     },
     {
       "id": "2026-11-29|fuhrpark|passage|fuhrparkRepository.versicherungLoeschen#kontrolle",
       "tor": "fuhrparkRepository.versicherungLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Police saisie par erreur » n'est pas au journal)"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|koordinationRepository.berichtAnlageEntfernen#kontrolle",
@@ -2096,7 +2061,7 @@
       "tor": "lnManagementRepository.tankbelegAufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (18 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (18 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3",
@@ -2117,7 +2082,7 @@
       "tor": "lnRepository.entfernen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (492 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (14 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
+      "zitat": "relecture en échec : verlauf (494 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (14 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
     },
     {
       "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.fallVerwerfen#kontrolle",
@@ -2272,13 +2237,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « Noch nicht entschieden — nichts zurückzunehmen », obtenu « Freigabe nicht gefunden »"
-    },
-    {
-      "id": "2026-11-29|einsatzleiter|ohne-g0|dateienRepository.fotoWiederherstellen#kontrolle",
-      "tor": "dateienRepository.fotoWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht — warum kommt das Foto zurück?)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoWiederherstellen#kontrolle",
@@ -2519,9 +2477,9 @@
     "A": 149,
     "B": 0,
     "C": 0,
-    "K": 39,
+    "K": 33,
     "I": 6,
     "M": 18,
-    "OFFEN": 607
+    "OFFEN": 613
   }
 }

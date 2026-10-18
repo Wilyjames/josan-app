@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
-    "kopfKurz": "783d1d17f",
+    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
+    "kopfKurz": "7b364a29d",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 73,
+    "A": 72,
     "B": 0,
     "C": 0,
-    "K": 8,
+    "K": 9,
     "I": 0,
     "M": 16,
     "OFFEN": 109
@@ -868,13 +868,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|kraftstoff-anfrage|nr28#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 28 · adresse invalide → refus » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -888,17 +888,20 @@
             "soll": "100,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : material (31 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : material (33 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : material (31 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
+        "motif": "relecture en échec : material (33 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
       },
       "ecran": null,
       "orakel": {

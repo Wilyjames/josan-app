@@ -21,18 +21,18 @@
   },
   "gespielt": 206,
   "summe": {
-    "FAIL": 78,
-    "PASS": 98,
+    "FAIL": 76,
+    "PASS": 100,
     "NICHT_SPIELBAR": 10,
     "MONDE": 20
   },
   "dauer": {
-    "aufbau_ms": 417,
-    "gesten_ms": 86432,
-    "gesamt_ms": 86850
+    "aufbau_ms": 349,
+    "gesten_ms": 81415,
+    "gesamt_ms": 81764
   },
   "klassen": {
-    "FAIL": 78,
+    "FAIL": 76,
     "NICHT_SPIELBAR": 10,
     "MONDE": 20
   },
@@ -479,13 +479,6 @@
       "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (0 en tout)"
     },
     {
-      "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
-      "tor": "lehrenRepository.lehreSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht. · ohne_grund)"
-    },
-    {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
       "tor": "lehrenRepository.lehreSchliessen",
       "verdict": "FAIL",
@@ -511,7 +504,7 @@
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (478 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -745,13 +738,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
     },
     {
-      "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
-      "tor": "lehrenRepository.lehreWiederoeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht. · ohne_grund)"
-    },
-    {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "tor": "lehrenRepository.lehreWiederoeffnen",
       "verdict": "FAIL",
@@ -829,9 +815,9 @@
     "A": 62,
     "B": 0,
     "C": 0,
-    "K": 16,
+    "K": 14,
     "I": 0,
     "M": 20,
-    "OFFEN": 123
+    "OFFEN": 125
   }
 }

@@ -22,18 +22,18 @@
   },
   "gespielt": 728,
   "summe": {
-    "FAIL": 227,
-    "PASS": 366,
+    "FAIL": 216,
+    "PASS": 377,
     "NICHT_SPIELBAR": 109,
     "MONDE": 26
   },
   "dauer": {
-    "aufbau_ms": 38,
-    "gesten_ms": 54959,
-    "gesamt_ms": 54997
+    "aufbau_ms": 56,
+    "gesten_ms": 61752,
+    "gesamt_ms": 61808
   },
   "klassen": {
-    "FAIL": 227,
+    "FAIL": 216,
     "NICHT_SPIELBAR": 109,
     "MONDE": 26
   },
@@ -372,7 +372,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 2 · exact » n'est pas au journal)"
     },
     {
       "id": "2026-11-28|gf|notation-lesen|M01#stoerung",
@@ -386,14 +386,14 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B03 · Anfrage 10 · Beleg inférieur → Lohnabzug (Klärung M11) » n'est pas au journal)"
     },
     {
       "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr21#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B06 · Anfrage 21 · refus puis reopen » n'est pas au journal)"
     },
     {
       "id": "2026-11-28|lohn|lohnmonat-lesen|M01-2811#stoerung",
@@ -662,13 +662,6 @@
       "zitat": "« stammdaten.neuerMitarbeiterMitSpur » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-11-28|verwaltung|funktion|verwaltung-stamm-mitarbeiter-entfernen#v3",
-      "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « VT2609 · Stammdaten › « × » — un départ (Austritt) » n'est pas au journal)"
-    },
-    {
       "id": "2026-11-28|einsatzleiter|funktion|einsatzleiter-wa-rueckmeldung#v3",
       "tor": "dispoNachricht.senden",
       "verdict": "NICHT_SPIELBAR",
@@ -820,7 +813,7 @@
       "tor": "chatRepository.bloeckeVerschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (197 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : bestaetigungen_verschoben, durchfuehrung_durchgefuehrt, zugriff_verweigert, ausgabe_offen_nach_austritt, mitfahrer_entfallen, fahrzeug_zuordnungen_beendet)) ; glocke (116 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (198 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : bestaetigungen_verschoben, durchfuehrung_durchgefuehrt, zugriff_verweigert, mitarbeiter_entfernt, ausgabe_offen_nach_austritt, mitfahrer_entfallen)) ; glocke (116 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
@@ -841,7 +834,7 @@
       "tor": "datencenterRepository.einstellungenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (201 ligne(s) au journal, aucune ne porte « dokument_geaendert » (états vus : dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, ausgabe_offen_nach_austritt)) ; glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (202 ligne(s) au journal, aucune ne porte « dokument_geaendert » (états vus : dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, mitarbeiter_entfernt)) ; glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
@@ -862,7 +855,7 @@
       "tor": "dokumentregisterRepository.ablegenViele",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (206 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, durchfuehrung_durchgefuehrt, dokument_zugeordnet, dokument_archiviert, bestaetigungen_verschoben)) ; glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (207 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, durchfuehrung_durchgefuehrt, dokument_zugeordnet, dokument_archiviert, bestaetigungen_verschoben)) ; glocke (295 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
@@ -904,7 +897,7 @@
       "tor": "fgProblemRepository.geklaert",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (215 ligne(s) au journal, aucune ne porte « problem_geklaert » (états vus : zugriff_verweigert, durchgefuehrt, durchfuehrung_durchgefuehrt, distanzen_veraltet, dokumentregister_saat, dokumentregister_angelegt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (216 ligne(s) au journal, aucune ne porte « problem_geklaert » (états vus : zugriff_verweigert, durchgefuehrt, durchfuehrung_durchgefuehrt, distanzen_veraltet, dokumentregister_saat, dokumentregister_angelegt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
@@ -961,20 +954,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bericht nicht gefunden"
-    },
-    {
-      "id": "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungSchliessen#kontrolle",
-      "tor": "koordinationRepository.entscheidungSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund wird nichts geschlossen)"
-    },
-    {
-      "id": "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungVertagen#kontrolle",
-      "tor": "koordinationRepository.entscheidungVertagen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund wird nichts vertagt)"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
@@ -1149,7 +1128,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-byfcyxg : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; file:dokr-vsafpct : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; state:dokumente[3].rueckgabe.dateiId : \"dokr-byfcyxg\" → \"dokr-vsafpct\" ; state:dokumente[3].wurzel : \"dok-ueqz2zl\" → \"dok-oud1qq7\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-d9xiufu : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-izbse5b : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-xwot6m1\" → \"dok-vsq2ajo\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
@@ -1408,7 +1387,7 @@
       "tor": "dossierRepository.abgleichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (288 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : machbarkeit_variante_gespeichert, zugriff_verweigert, akten_register_gesetzt, stellungnahme_status_geaendert, stellungnahme_erstellt, bewertungsregeln_geaendert)) ; glocke (301 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (289 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : machbarkeit_variante_gespeichert, zugriff_verweigert, akten_register_gesetzt, stellungnahme_status_geaendert, stellungnahme_erstellt, bewertungsregeln_geaendert)) ; glocke (301 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
@@ -1418,18 +1397,11 @@
       "zitat": "relecture en échec : glocke (301 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
-      "id": "2026-11-28|master|ohne-g0|dossierRepository.aufschieben#kontrolle",
-      "tor": "dossierRepository.aufschieben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Dieser Schritt braucht einen Grund. · grund_fehlt)"
-    },
-    {
       "id": "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle",
       "tor": "dossierRepository.aufschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent)"
+      "zitat": "relecture en échec : glocke (302 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
@@ -1929,25 +1901,18 @@
       "zitat": "refus attendu pour « ohne_wurzel », obtenu « Auf dieses Dokument zeigt mindestens ein Zeiger: ein benutzter Registereintrag wird nicht zurückgenommen. · fiche_in_gebrauch »"
     },
     {
-      "id": "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.wiederOeffnen#kontrolle",
-      "tor": "fgProblemRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht.)"
-    },
-    {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
       "tor": "fuhrparkRepository.ereignisLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Ereignis saisi par erreur » n'est pas au journal)"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (353 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, nachtrag_erfasst)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (354 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, nachtrag_erfasst)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -1969,13 +1934,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-11-28|gf|ohne-g0|koordinationRepository.berichtWiederherstellen#kontrolle",
-      "tor": "koordinationRepository.berichtWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
     },
     {
       "id": "2026-11-28|gf|passage|koordinationRepository.berichtWiederherstellen#kontrolle",
@@ -2153,32 +2111,18 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-11-28|lnb|ohne-g0|lnManagementRepository.entkoppeln#kontrolle",
-      "tor": "lnManagementRepository.entkoppeln",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
-    },
-    {
       "id": "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
       "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (374 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (375 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
       "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Nachweis liegt inzwischen vor : Ausnahme entfällt » n'est pas au journal)"
-    },
-    {
-      "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-      "tor": "lnPostfachRepository.erwartungZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen » n'est pas au journal)"
+      "zitat": "relecture en échec : glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle",
@@ -2223,25 +2167,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Variante nicht gefunden"
     },
     {
-      "id": "2026-11-28|master|ohne-g0|dossierRepository.wiederOeffnen#kontrolle",
-      "tor": "dossierRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Dieser Schritt braucht einen Grund. · grund_fehlt)"
-    },
-    {
       "id": "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle",
       "tor": "dossierRepository.wiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version"
-    },
-    {
-      "id": "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle",
-      "tor": "unterkunftRepository.belegungWiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht.)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
@@ -2262,7 +2192,7 @@
       "tor": "unterkunftRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (391 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, belegung_wieder_geoeffnet, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (392 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, belegung_wieder_geoeffnet, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -2270,13 +2200,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-    },
-    {
-      "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
-      "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.)"
     },
     {
       "id": "2026-11-28|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
@@ -2608,9 +2531,9 @@
     "A": 176,
     "B": 0,
     "C": 0,
-    "K": 51,
+    "K": 40,
     "I": 0,
     "M": 26,
-    "OFFEN": 564
+    "OFFEN": 575
   }
 }

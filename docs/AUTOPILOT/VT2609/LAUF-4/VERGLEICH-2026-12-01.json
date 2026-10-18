@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
-    "kopfKurz": "783d1d17f",
+    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
+    "kopfKurz": "7b364a29d",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 59,
+    "A": 56,
     "B": 0,
     "C": 0,
-    "K": 22,
+    "K": 25,
     "I": 1,
     "M": 12,
     "OFFEN": 123
@@ -912,13 +912,13 @@
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr7#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 7 · OCR erroné, montant saisi prioritaire » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -932,17 +932,20 @@
             "soll": "350,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr11#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B03 · Anfrage 11 · Beleg supérieur puis Betrag corrigé » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -956,17 +959,20 @@
             "soll": "400,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr26#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 26 · exact » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -980,7 +986,10 @@
             "soll": "300,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-01|material|ausgabe-qr|signal-M04#v3",

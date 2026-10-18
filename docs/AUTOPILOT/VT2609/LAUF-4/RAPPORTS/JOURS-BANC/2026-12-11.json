@@ -24,9 +24,9 @@
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 373,
-    "gesten_ms": 24962,
-    "gesamt_ms": 25335
+    "aufbau_ms": 429,
+    "gesten_ms": 25995,
+    "gesamt_ms": 26424
   },
   "klassen": {
     "MONDE": 43,
@@ -425,7 +425,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
     },
     {
       "id": "2026-12-11|qm|praesenz-kontrolle-refus|B03-2026-12-10#woche3",
@@ -446,7 +446,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé »"
+      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé »"
     },
     {
       "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3",
@@ -558,7 +558,7 @@
       "tor": "koordinationRepository.berichtSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1391 → 1394 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1391 → 1394 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1389 → 1392 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1389 → 1392 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
@@ -649,7 +649,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "467 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 467 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 467 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)"
+      "zitat": "476 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 476 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 476 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",

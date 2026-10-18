@@ -20,19 +20,19 @@
   },
   "gespielt": 555,
   "summe": {
-    "FAIL": 201,
-    "PASS": 292,
+    "FAIL": 199,
+    "PASS": 294,
     "MONDE": 21,
     "NICHT_SPIELBAR": 40,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 119,
-    "gesten_ms": 340898,
-    "gesamt_ms": 341017
+    "aufbau_ms": 110,
+    "gesten_ms": 311992,
+    "gesamt_ms": 312102
   },
   "klassen": {
-    "FAIL": 201,
+    "FAIL": 199,
     "MONDE": 21,
     "NICHT_SPIELBAR": 40,
     "FEHLER": 1
@@ -428,7 +428,7 @@
       "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (595 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (596 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
@@ -438,18 +438,11 @@
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:nichtkonformitaeten[0].massnahmen : [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\" → [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\") ; IDEMPOTENCE (le geste rejoué change le monde : state:nichtkonformitaeten[0].massnahmen : [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\" → [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\")"
     },
     {
-      "id": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
-      "tor": "zeitbefundRepository.abrechnungNachtragen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ein Nachtrag braucht einen Grund — warum wird nach dem Monatsabschluss korrigiert?)"
-    },
-    {
       "id": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1028 → 1031 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1028 → 1031 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1029 → 1032 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1029 → 1032 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate)"
     },
     {
       "id": "2026-12-04|einsatzleiter|veraltet|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -1807,14 +1800,7 @@
       "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent)"
-    },
-    {
-      "id": "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-      "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Das Schließen eines Zeigers braucht seinen Grund. · ohne_grund)"
+      "zitat": "relecture en échec : glocke (633 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
@@ -1892,12 +1878,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 185,
+    "A": 186,
     "B": 0,
     "C": 0,
-    "K": 16,
+    "K": 13,
     "I": 1,
     "M": 21,
-    "OFFEN": 333
+    "OFFEN": 335
   }
 }

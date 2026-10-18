@@ -1,12 +1,9 @@
 {
   "herkunft": {
-    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
-    "kopfKurz": "783d1d17f",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "scripts/v10/lauf4/kontrollen.mjs",
-      "src/__tests__/lauf4/train4-verrous-du-mois-unterkunft-notation.test.js"
-    ],
+    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
+    "kopfKurz": "7b364a29d",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2027-01-04T22:59:00.000Z"

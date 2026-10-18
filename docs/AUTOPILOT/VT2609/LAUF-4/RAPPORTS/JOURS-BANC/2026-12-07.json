@@ -20,20 +20,20 @@
   },
   "gespielt": 221,
   "summe": {
-    "PASS": 85,
-    "FAIL": 100,
+    "PASS": 86,
+    "FAIL": 98,
     "MONDE": 21,
-    "NICHT_SPIELBAR": 15
+    "NICHT_SPIELBAR": 16
   },
   "dauer": {
-    "aufbau_ms": 409,
-    "gesten_ms": 77398,
-    "gesamt_ms": 77807
+    "aufbau_ms": 375,
+    "gesten_ms": 68833,
+    "gesamt_ms": 69208
   },
   "klassen": {
-    "FAIL": 100,
+    "FAIL": 98,
     "MONDE": 21,
-    "NICHT_SPIELBAR": 15
+    "NICHT_SPIELBAR": 16
   },
   "ecarts": [
     {
@@ -370,7 +370,7 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « Austritt » n'est pas au journal)"
+      "zitat": "relecture en échec : glocke (56 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle",
@@ -503,7 +503,7 @@
       "tor": "unterkunftRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Ende liegt vor dem Beginn. »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.loeschen#kontrolle",
@@ -956,9 +956,9 @@
     {
       "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Diese Entscheidung wurde zurückgenommen. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung au schritt beendet dont le von tombe en novembre, posée par entscheidungFesthalten>"
     },
     {
       "id": "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
@@ -973,13 +973,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-07|teamleiter|ohne-g0|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund: warum wird das Dossier wieder geöffnet? · ohne_grund)"
     },
     {
       "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -1024,9 +1017,9 @@
     "A": 95,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 3,
     "I": 0,
     "M": 21,
-    "OFFEN": 115
+    "OFFEN": 117
   }
 }

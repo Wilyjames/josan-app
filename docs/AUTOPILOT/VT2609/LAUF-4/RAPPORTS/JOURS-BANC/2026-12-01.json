@@ -29,9 +29,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 92,
-    "gesten_ms": 26261,
-    "gesamt_ms": 26353
+    "aufbau_ms": 93,
+    "gesten_ms": 23457,
+    "gesamt_ms": 23550
   },
   "klassen": {
     "FAIL": 81,
@@ -241,21 +241,21 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 7 · OCR erroné, montant saisi prioritaire » n'est pas au journal)"
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr11#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B03 · Anfrage 11 · Beleg supérieur puis Betrag corrigé » n'est pas au journal)"
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr26#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 26 · exact » n'est pas au journal)"
     },
     {
       "id": "2026-12-01|mitarbeiter|krank-und-checkin|M05#v3",
@@ -1004,10 +1004,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 59,
+    "A": 56,
     "B": 0,
     "C": 0,
-    "K": 22,
+    "K": 25,
     "I": 1,
     "M": 12,
     "OFFEN": 123
