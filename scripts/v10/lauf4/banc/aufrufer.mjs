@@ -941,7 +941,9 @@ export function parameterNamen(fn) {
 //  champs-là ; aucune donnée métier n'est inventée, et un geste qui écrit son
 //  acteur garde le sien.
 // ------------------------------------------------------------
-const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRechte"]);
+// 18.10.2026 : la clef du formulaire (clientRequestId) entre dans la liste —
+// frappée par geste, comme chaque formulaire de l'app la frappe à l'ouverture.
+const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRechte", "clientRequestId"]);
 
 // ------------------------------------------------------------
 //  L'IDENTITÉ, SOUS LES DEUX NOMS QUE LA MAISON EMPLOIE (12.10.2026)
@@ -973,7 +975,13 @@ function mitSitzung(x, ctx) {
   const out = { ...x };
   for (const k of SITZUNG_IM_OBJEKT) {
     if (Object.prototype.hasOwnProperty.call(out, k)) continue;
-    out[k] = k === "akteur" ? ctx.akteur.name : k === "schreibRechte" ? null : ctx.akteur.drole;
+    // 18.10.2026 — les droits VIVANTS (pas null : l'écran passe sa prop, qui
+    // porte la surcharge des Stammdaten), et la clef du formulaire par geste
+    // (même raison qu'au SITZUNGSFELD des signatures, voir là-bas).
+    out[k] = k === "akteur" ? ctx.akteur.name
+      : k === "schreibRechte" ? schreibRechteAktuell()
+        : k === "clientRequestId" ? (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null)
+          : ctx.akteur.drole;
   }
   for (const regel of IDENTITAET) {
     const quelle = regel.quellen.find((q) => out[q] != null && out[q] !== "");
