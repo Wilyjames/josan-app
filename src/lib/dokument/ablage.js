@@ -1096,6 +1096,11 @@ const _ablageRoh = {
       art: UMLAUF_ART.HERUNTERGELADEN, am: jetzt, von: person, version: dok.version, dateiId,
     });
     if (r.refus) return r;
+    // 18.10.2026 · train 4 — le double clic reconnu (même personne, même
+    // version, moins d'une minute : la borne d'umlaufHinzufuegen) ne réécrit
+    // ni ne retrace : le fait est déjà écrit, la pièce se rend telle quelle.
+    if (r.wiederholung)
+      return { dokument: r.dokument, eintrag: r.eintrag, verteilt: !!r.dokument.verteilt, wiederholung: true };
     // Décision n°22 : AUCUNE marque de distribution ici. La version reste
     // corrigeable en place tant que rien n'est parti par `versenden` ou
     // `teilen`, et le fait du téléchargement est déjà écrit par la ligne

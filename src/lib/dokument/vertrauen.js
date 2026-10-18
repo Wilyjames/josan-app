@@ -641,6 +641,22 @@ export function umlaufHinzufuegen(dokument, eintrag) {
         || ((!e.maId || !x.maId) && gleicherName(x.von, e.von))));
     if (schon) return { dokument: d, eintrag: schon, wiederholung: true };
   }
+  // 18.10.2026 · train 4 — UN TÉLÉCHARGEMENT DOUBLÉ EN VOL EST UN FAIT, PAS
+  // DEUX. Même personne, même version, à moins d'une minute : c'est le double
+  // clic de l'écran (mesuré par la course : deux appels en vol posaient deux
+  // entrées d'umlauf). Un VRAI second téléchargement, plus tard, reste
+  // compté — heruntergeladenMal est un compte voulu. Même partage que
+  // GEOEFFNET ci-dessus et que anschlaege.erstellen (la borne de la minute,
+  // vague 6 du train) ; vaut aussi pour la demande de partage.
+  if (e.art === UMLAUF_ART.HERUNTERGELADEN || e.art === UMLAUF_ART.GETEILT_ANGEFRAGT) {
+    const schon = alt.find((x) => x.art === e.art
+      && x.version === e.version
+      && ((e.maId && x.maId === e.maId)
+        || ((!e.maId || !x.maId) && gleicherName(x.von, e.von)))
+      && Number.isFinite(Date.parse(x.am)) && Number.isFinite(Date.parse(e.am))
+      && Math.abs(Date.parse(e.am) - Date.parse(x.am)) < 60 * 1000);
+    if (schon) return { dokument: d, eintrag: schon, wiederholung: true };
+  }
   return { dokument: { ...d, umlauf: [...alt, e] }, eintrag: e, wiederholung: false };
 }
 

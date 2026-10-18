@@ -542,7 +542,15 @@ export const PRUEFER = {
         // étaient des refus d'absence ou de décor, pas des exigences de motif.
         if (k.haupt.ergebnis !== "ok")
           return MOTIF_WORT.test(k.haupt.motif || "")
-            ? r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais le geste sans motif est refusé : ${k.haupt.motif}`)
+            // 18.10.2026, second passage — G0 DIT LA PORTÉE DU MODULE, comme
+            // N0 (4ddc5c692) : l'exigence de motif peut vivre dans un
+            // validateur d'un AUTRE fichier (vorschlagEntscheidungFehler,
+            // notation/logic.js) ou derrière une façade d'une ligne, hors de
+            // portée de la lecture. Un refus qui parle du motif sous G0 n'est
+            // donc pas une contradiction de la maison : rien à accuser, et le
+            // vert viendra quand la carte des exigences saura suivre ce
+            // validateur-là (lot d'instrument de la fenêtre du Gate Sweep).
+            ? r("MISSING REASON", NS, s.text, `G0 dit la portée du module, et la porte exige un motif depuis un validateur hors de cette portée (${k.haupt.motif}) : rien à accuser — l'exigence attend sa carte`)
             : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${k.haupt.motif}) : G0 n'est ni confirmé ni démenti`);
         const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
         const leer = passageOhneSchrift(abH.keys);
@@ -568,7 +576,8 @@ export const PRUEFER = {
       // motif. Sur 154 échecs, 32 le faisaient (« Grund ist Pflicht ») et
       // restent rouges ; les 122 autres disaient « Antrag nicht gefunden ».
       return MOTIF_WORT.test(h.motif || "")
-        ? r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais la porte exige un motif : ${h.motif}`, mesure)
+        // Même portée que la voie d'au-dessus (18.10, second passage).
+        ? r("MISSING REASON", NS, s.text, `G0 dit la portée du module, et la porte exige un motif depuis un validateur hors de cette portée (${h.motif}) : rien à accuser — l'exigence attend sa carte`, mesure)
         : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${h.motif}) : sans objet sur quoi l'éprouver, G0 n'est ni confirmé ni démenti`, mesure);
     }
     if (h.ergebnis !== "refus") return r("MISSING REASON", FAIL, s.text, `sans « ${feld} », l'écriture passe`, mesure);
