@@ -1009,6 +1009,22 @@ export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
         // domaine de ceux qui signalent (tous), et le prédicat
         // `darfErklaerungAbgeben` dans la porte ne laisse passer qu'ELLE.
         erklaerungAbgeben: "nichtkonformitaet_melden",
+        // 18.10.2026 · train 4 — LA GARDE IGNORAIT ENCORE LE TROISIÈME
+        // DOMAINE. QM2 (01.10) a appris à cette garde `_melden` et
+        // `_abschluss` ; `nichtkonformitaet_massnahme` (« Maßnahmen …
+        // erfassen & melden », master/chefin/teamleiter/qm/einsatzleiter)
+        // restait ignoré : la mesure immédiate d'un Einsatzleiter sur son
+        // chantier — le cas même pour lequel la liste le nomme — était
+        // refusée au domaine « évaluer », réservé au QM (mesuré par la course
+        // 5, geste B03 du 15.12). Les quatre portes de MESURE s'y rangent :
+        // la saisie, son retrait (le Rückweg vit sous le droit de son aller)
+        // et le signalement de la correction faite. AUCUN droit neuf : la
+        // liste existe depuis QM2, la garde cesse de l'ignorer — le même
+        // geste exactement.
+        sofortmassnahme: "nichtkonformitaet_massnahme",
+        massnahmeHinzufuegen: "nichtkonformitaet_massnahme",
+        massnahmeZurueckziehen: "nichtkonformitaet_massnahme",
+        korrekturMelden: "nichtkonformitaet_massnahme",
         schliessen: "nichtkonformitaet_abschluss",
         wiedereroeffnen: "nichtkonformitaet_abschluss",
       },
