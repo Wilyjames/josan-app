@@ -51,6 +51,7 @@
 //  c'est un Mitarbeiter.
 // ============================================================
 import { readFileSync } from "node:fs";
+import { schreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
@@ -861,7 +862,15 @@ const SITZUNGSFELD = {
   name: (ctx) => ctx.akteur.name,
   rolle: (ctx) => ctx.akteur.drole,
   drole: (ctx) => ctx.akteur.drole,
-  schreibRechte: () => null,
+  // 18.10.2026 · train 4 — L'ÉCRAN PASSE SES DROITS VIVANTS, PAS NULL. Les
+  // crochets de l'app passent leur prop `schreibRechte`, qui porte la
+  // surcharge des Stammdaten quand elle existe (App.jsx la pose aussi dans
+  // roles.js pour les portes sans prop). Le banc passait `null` EXPLICITE :
+  // une porte qui replie « absent = l'ambiant » (l'idiome de
+  // varianteAnnehmen) recevait donc « pas de surcharge » pendant que le
+  // contrôle LIVE RIGHT REMOVED venait d'en poser une — et l'essai accusait
+  // la porte de l'ignorer. Mesuré sur aktenRepository.konsolidieren, course 3.
+  schreibRechte: () => schreibRechteAktuell(),
 };
 
 /** Les noms des paramètres d'une fonction, ou null si l'un n'est pas un nom

@@ -508,7 +508,9 @@ const _roh = {
       von: akteur || "Lohn", createdAt: new Date().toISOString() };
     await sSet(LOHN_KLAERUNG_KEY, [...alt, f]);
     await klaerungSpur("lohnklaerung_angelegt", f,
-      { akteur: f.von, details: { grund: f.grund, frist: f.frist || null } });
+      // 18.10.2026 · train 4 — le motif exigé (l.480) voyage au premier étage
+      // de la ligne (l'enveloppe le porte déjà, l.363) ; details le garde.
+      { akteur: f.von, grund: f.grund, details: { grund: f.grund, frist: f.frist || null } });
     invalidiere();
     return f;
   },

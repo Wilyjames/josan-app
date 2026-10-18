@@ -850,7 +850,10 @@ const _roh = {
     };
     await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
     await logEreignis({ domaene: "lohn", aktion: "buero_monat_geoeffnet",
-      akteur: rec.wiedergeoeffnetVon, ref: monat, details: { grund: rec.wiedergeoeffnetGrund } });
+      // 18.10.2026 · train 4 — le motif exigé (l.842) voyage au premier étage
+      // de la ligne, là où la colonne Grund du Verlauf le relit.
+      akteur: rec.wiedergeoeffnetVon, ref: monat, grund: rec.wiedergeoeffnetGrund,
+      details: { grund: rec.wiedergeoeffnetGrund } });
     // 23.09.2026 (Gate Sweep ⑩) — LA CLÔTURE SONNAIT, LA RÉOUVERTURE SE
     // TAISAIT. La Geschäftsführung et la Lohnbuchhaltung ont reçu « Büromonat
     // geschlossen » (décision 29) : sans seconde cloche, elles tenaient pour

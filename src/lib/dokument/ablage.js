@@ -194,6 +194,11 @@ const dokumentSpur = (aktion, dok, extra, wer = null) => {
     logEreignis({
       aktion, domaene: "dateien",
       ref: dok ? { typ: "dokument", id: dok.id, version: dok.version, vorlage: dok.vorlage } : null,
+      // 18.10.2026 · train 4 — le motif d'un geste (archivieren l'exige,
+      // korrekturAnfordern aussi) voyage au premier étage de la ligne, là où
+      // la colonne Grund du Verlauf le relit ; il reste dans details pour les
+      // lecteurs d'hier. L'enveloppe le hisse pour TOUS ses appelants.
+      ...(extra && extra.grund ? { grund: extra.grund } : {}),
       details: extra || null,
       // L5, §3.5 et §6.2 — `wer` : le client qui signe sur l'appareil du Sakra
       // est l'acteur, sous le rôle « Kunde » ; le Sakra est nommé dans les détails.
