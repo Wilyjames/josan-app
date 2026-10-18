@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-18T04:49:58.614Z",
+ "erzeugtAm": "2026-10-18T06:40:19.742Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -36,7 +36,7 @@
   "portesEcriture": 515,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13331,
+  "lectures": 13330,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -844,32 +844,6 @@
       "lien:zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:eventlog",
       "lien:zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:ist",
       "lien:zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:zeitbefunde"
-     ]
-    },
-    {
-     "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
-     "tor": "kanalRepository.alsGelesen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:kanalRepository.alsGelesen>kv:state:sakrakanal"
-     ]
-    },
-    {
-     "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
-     "tor": "kanalRepository.pinnen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:kanalRepository.pinnen>kv:state:eventlog",
-      "lien:kanalRepository.pinnen>kv:state:sakrakanal"
-     ]
-    },
-    {
-     "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.senden#kontrolle",
-     "tor": "kanalRepository.senden",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:kanalRepository.senden>kv:state:eventlog",
-      "lien:kanalRepository.senden>kv:state:sakrakanal"
      ]
     },
     {
@@ -2757,6 +2731,32 @@
       "lien:rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
       "lien:rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
       "lien:rechnungRepository.zeitraumZuordnen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+     "tor": "kanalRepository.alsGelesen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:kanalRepository.alsGelesen>kv:state:sakrakanal"
+     ]
+    },
+    {
+     "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.pinnen#kontrolle",
+     "tor": "kanalRepository.pinnen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:kanalRepository.pinnen>kv:state:eventlog",
+      "lien:kanalRepository.pinnen>kv:state:sakrakanal"
+     ]
+    },
+    {
+     "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.senden#kontrolle",
+     "tor": "kanalRepository.senden",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:kanalRepository.senden>kv:state:eventlog",
+      "lien:kanalRepository.senden>kv:state:sakrakanal"
      ]
     },
     {
@@ -12533,6 +12533,17 @@
      ]
     },
     {
+     "id": "2026-11-27|einsatzleiter|entfernung-berechnen|U01-B02#v3",
+     "tor": "distanzRepository.setzen",
+     "akteur": "einsatzleiter",
+     "kette": "T9",
+     "glied": 2,
+     "deckt": [
+      "lien:distanzRepository.setzen>kv:state:distanzmatrix",
+      "lien:distanzRepository.setzen>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-11-27|einsatzleiter|kasten-material-aendern|B03-atws#v3",
      "tor": "planungRepository.writeWeekZusammengefuehrt",
      "akteur": "einsatzleiter",
@@ -14177,17 +14188,6 @@
       "lien:koordinationRepository.zielStatus>kv:state:koordination",
       "lien:koordinationRepository.zielStatus>kv:state:notifv2",
       "lien:koordinationRepository.zielStatus>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|unterkunft|entfernung-berechnen|U01-B02#v3",
-     "tor": "distanzRepository.setzen",
-     "akteur": "unterkunft",
-     "kette": "T9",
-     "glied": 2,
-     "deckt": [
-      "lien:distanzRepository.setzen>kv:state:distanzmatrix",
-      "lien:distanzRepository.setzen>kv:state:eventlog"
      ]
     },
     {
@@ -48492,6 +48492,17 @@
      ]
     },
     {
+     "id": "2026-12-04|einsatzleiter|ln-klaerung-antworten|KW49#v3",
+     "tor": "klaerungRepository.antworten",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:klaerungRepository.antworten>kv:state:eventlog",
+      "lien:klaerungRepository.antworten>kv:state:lnklaerung",
+      "lien:klaerungRepository.antworten>kv:state:notifv2",
+      "lien:klaerungRepository.antworten>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-04|einsatzleiter|schicht-planen|M02#v3",
      "tor": "planungRepository.writeWeekZusammengefuehrt",
      "akteur": "einsatzleiter",
@@ -48639,17 +48650,6 @@
       "lien:kraftstoffRepository.tankbelegWiederherstellen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegWiederherstellen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.tankbelegWiederherstellen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3",
-     "tor": "klaerungRepository.antworten",
-     "akteur": "lnb",
-     "deckt": [
-      "lien:klaerungRepository.antworten>kv:state:eventlog",
-      "lien:klaerungRepository.antworten>kv:state:lnklaerung",
-      "lien:klaerungRepository.antworten>kv:state:notifv2",
-      "lien:klaerungRepository.antworten>tabelle:notifications"
      ]
     },
     {
@@ -54099,19 +54099,6 @@
      ]
     },
     {
-     "id": "2026-12-06|qm|t7-7-qm-freigabe|nk#v3",
-     "tor": "nichtkonformitaetenRepository.schliessen",
-     "akteur": "qm",
-     "kette": "T7",
-     "glied": 7,
-     "deckt": [
-      "lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
-      "lien:nichtkonformitaetenRepository.schliessen>kv:state:nichtkonformitaeten",
-      "lien:nichtkonformitaetenRepository.schliessen>kv:state:notifv2",
-      "lien:nichtkonformitaetenRepository.schliessen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-06|statistiker|korrektur-kosten-november|lohn#v3",
      "tor": "statistikRepository.eigeneKostenSpeichern",
      "akteur": "statistiker",
@@ -54128,6 +54115,19 @@
       "lien:statistikRepository.rechnungZeitraumSetzen>kv:state:eventlog",
       "lien:statistikRepository.rechnungZeitraumSetzen>kv:state:notifv2",
       "lien:statistikRepository.rechnungZeitraumSetzen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-06|teamleiter|t7-7-qm-freigabe|nk#v3",
+     "tor": "nichtkonformitaetenRepository.schliessen",
+     "akteur": "teamleiter",
+     "kette": "T7",
+     "glied": 7,
+     "deckt": [
+      "lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
+      "lien:nichtkonformitaetenRepository.schliessen>kv:state:nichtkonformitaeten",
+      "lien:nichtkonformitaetenRepository.schliessen>kv:state:notifv2",
+      "lien:nichtkonformitaetenRepository.schliessen>tabelle:notifications"
      ]
     },
     {
@@ -66978,7 +66978,7 @@
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
     "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
     "2026-11-26|master|rechte-entzug|lohn_export|lohn#kontrolle",
-    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+    "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|abwesenheit|fahrgemeinschaft#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle"
    ],
@@ -70135,7 +70135,7 @@
   "uh-r1": [
    "2026-11-26|unterkunft|funktion|uh-r1#v3",
    "2026-11-26|unterkunft|funktion|uh-r5#v3",
-   "2026-11-27|unterkunft|entfernung-berechnen|U01-B02#v3",
+   "2026-11-27|einsatzleiter|entfernung-berechnen|U01-B02#v3",
    "2026-11-27|unterkunft|funktion|uu-r1#v3",
    "2026-11-27|unterkunft|funktion|uu-r4#v3",
    "2026-11-27|unterkunft|uebersicht-lesen|4-haeuser#v3"

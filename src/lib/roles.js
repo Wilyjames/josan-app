@@ -1555,7 +1555,13 @@ export const SCHREIB_BEREICHE = {
   //  tranchera le fil de chantier.
   nachrichten: { label: "Nachrichten & Abteilungs-Postfach", standard: ALLE_PROFILE },
   //  vue « wa » — le canal Sakra, tenu par la coordination.
-  sakra: { label: "Sakra-Kanal", standard: ["master", "chefin", "teamleiter", "einsatzleiter"] },
+  //  18.10.2026 — LE LN-MANAGEMENT ENTRE, par décision de Wilfrid (« AJOUTE
+  //  lnb au domaine sakra (le canal Sakra est son métier écrit) ») : la porte
+  //  kanalRepository.senden nomme le LN-Manager comme auteur depuis le
+  //  cahier §5 + Bloc 8 (« Poster un message (LN-Manager, rôle Dispo ou
+  //  Sakra) »), et la matrice l'excluait — mesuré par la course 5 du LAUF 4
+  //  (geste B08-M09 : lnb refusé au canal).
+  sakra: { label: "Sakra-Kanal", standard: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb"] },
   //  vue « todos » — une tâche se pose et se reprend dans toute la maison ;
   //  les OBJECTIFS, eux, ont leur propre domaine juste en dessous.
   koordination: { label: "Aufgaben & Berichte", standard: ALLE_PROFILE },

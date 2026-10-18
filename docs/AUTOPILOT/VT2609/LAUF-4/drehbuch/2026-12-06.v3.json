@@ -8588,17 +8588,17 @@
    }
   },
   {
-   "id": "2026-12-06|qm|t7-7-qm-freigabe|nk#v3",
+   "id": "2026-12-06|teamleiter|t7-7-qm-freigabe|nk#v3",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T13:20",
    "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-06/qm/1",
    "prosa": "T7 ⑦ La Kontrolle jouée reçoit la QM-FREIGABE ; sans elle, rien ne se clôt",
-   "text": "La Kontrolle jouée reçoit la QM-Freigabe ; sans elle, rien ne se clôt",
+   "text": "La Kontrolle jouée reçoit la QM-Freigabe ; la direction clôt (18.10 : le QM ne clôt pas — cloisonnement QM2 confirmé par Wilfrid)",
    "tor": "nichtkonformitaetenRepository.schliessen",
    "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {

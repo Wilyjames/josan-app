@@ -5585,12 +5585,12 @@
    "text": "Le Büro-Kalender est prérempli par la règle du contrat ; on ne coche que les exceptions"
   },
   {
-   "id": "2026-11-27|unterkunft|entfernung-berechnen|U01-B02#v3",
+   "id": "2026-11-27|einsatzleiter|entfernung-berechnen|U01-B02#v3",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T08:15",
    "akteur": {
-    "profil": "unterkunft",
-    "konto": "p-rolle-unterkunft"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/unterkunft/1",

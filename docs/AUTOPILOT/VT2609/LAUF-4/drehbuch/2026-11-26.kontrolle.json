@@ -37570,7 +37570,7 @@
    ]
   },
   {
-   "id": "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+   "id": "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:54",
    "akteur": {
@@ -37583,9 +37583,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "sakra",
-    "rolle": "einsatzleiter",
+    "rolle": "lnb",
     "an": false,
-    "zelle": "schreibrecht.sakra.einsatzleiter",
+    "zelle": "schreibrecht.sakra.lnb",
     "vorher": "checked"
    },
    "erwartet": {
@@ -37593,7 +37593,7 @@
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -37610,7 +37610,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Sakra-Kanal » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Sakra-Kanal » à Carla Ihde pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -37620,12 +37620,12 @@
    }
   },
   {
-   "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+   "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:55",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.alsGelesen (src/modules/ln/kanalRepository.js:142)",
@@ -37644,12 +37644,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "lnb",
      "schirm": "ln",
      "anker": "teamleiter-sakra-kanal",
      "ort": "Leistungsnachweise › Sakra-Kanal (ouverture du fil)"
@@ -37666,9 +37666,9 @@
      "zeile": "src/modules/ln/kanalRepository.js:167",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "lnb",
      "bereich": "sakra"
     }
    ],
@@ -37682,7 +37682,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kanalRepository.alsGelesen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente kanalRepository.alsGelesen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -37694,7 +37694,7 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle"
+    "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -37703,12 +37703,12 @@
    }
   },
   {
-   "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
+   "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:55",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.pinnen (src/modules/ln/kanalRepository.js:114)",
@@ -37728,12 +37728,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "lnb",
      "schirm": "ln",
      "anker": "lnb-sakra-kanal",
      "ort": "Leistungsnachweise › Sakra-Kanal › 📌 épingler"
@@ -37750,9 +37750,9 @@
      "zeile": "src/modules/ln/kanalRepository.js:167",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "lnb",
      "bereich": "sakra"
     }
    ],
@@ -37766,7 +37766,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kanalRepository.pinnen : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente kanalRepository.pinnen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -37779,7 +37779,7 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+    "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle",
     "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
    ],
    "kontrollParameter": {
@@ -37789,12 +37789,12 @@
    }
   },
   {
-   "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.senden#kontrolle",
+   "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.senden#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:56",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.senden (src/modules/ln/kanalRepository.js:49)",
@@ -37802,8 +37802,8 @@
    "torOrt": "src/modules/ln/kanalRepository.js:49",
    "eingabe": {
     "text": "Bitte alle Leistungsnachweise der Woche bis Freitag 12:00 Uhr hochladen (VT2609-B01 bis B07).",
-    "vonName": "Marek Wolf",
-    "vonRolle": "einsatzleiter",
+    "vonName": "Carla Ihde",
+    "vonRolle": "lnb",
     "vonId": "drole:teamleiter",
     "an": null,
     "dateien": [],
@@ -37820,12 +37820,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "lnb",
      "schirm": "ln",
      "anker": "teamleiter-sakra-kanal",
      "ort": "Leistungsnachweise › Sakra-Kanal"
@@ -37842,9 +37842,9 @@
      "zeile": "src/modules/ln/kanalRepository.js:167",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "lnb",
      "bereich": "sakra"
     }
    ],
@@ -37858,7 +37858,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente kanalRepository.senden : refus",
+   "text": "Carla Ihde, droit retiré dans la même session, tente kanalRepository.senden : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -37871,7 +37871,7 @@
     "BE|lnb|lnb-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle"
+    "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -37880,7 +37880,7 @@
    }
   },
   {
-   "id": "2026-11-26|master|rechte-rueckgabe|sakra|einsatzleiter#kontrolle",
+   "id": "2026-11-26|master|rechte-rueckgabe|sakra|lnb#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:56",
    "akteur": {
@@ -37893,9 +37893,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "sakra",
-    "rolle": "einsatzleiter",
+    "rolle": "lnb",
     "an": true,
-    "zelle": "schreibrecht.sakra.einsatzleiter",
+    "zelle": "schreibrecht.sakra.lnb",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -37903,7 +37903,7 @@
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -37920,7 +37920,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Sakra-Kanal » à Marek Wolf",
+   "text": "Le Master rend le droit « Sakra-Kanal » à Carla Ihde",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -37929,9 +37929,9 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
-    "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
-    "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.senden#kontrolle"
+    "2026-11-26|lnb|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+    "2026-11-26|lnb|recht-entzogen|kanalRepository.pinnen#kontrolle",
+    "2026-11-26|lnb|recht-entzogen|kanalRepository.senden#kontrolle"
    ]
   },
   {
