@@ -129,6 +129,11 @@ const _rechnungRepositoryRoh = {
    *  (Wortlaut §116 : Rechnung + Baustelle + Leistungszeitraum choisis ensemble) ;
    *  tracés dans l'audit + le Verlauf quand présents. Ne pas confondre avec `von`
    *  (= akteur, champ historique du sidecar). */
+  /** @rueckweg ablehnen — refuser le Vorschlag défait la Zuordnung confirmée :
+   *  la clé repasse `bestaetigt: false, abgelehnt: true` et plus rien n'est
+   *  attribué au Kasten. La paire était déjà écrite dans la fiche d'ablehnen
+   *  (« hin: rechnungRepository.bestaetigen ») ; elle se dit ici, à l'endroit
+   *  où l'instrument la lit et la vérifie. Posée le 18.10.2026. */
   async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false, zrVon = null, zrBis = null }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — la même facture, sur le même Kasten, pour le

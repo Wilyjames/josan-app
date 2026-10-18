@@ -1875,6 +1875,36 @@ export function kontrollenVon(tor) {
   // de retour. Lu avant la forme de l'écriture : la marque dit ce que la porte
   // EST, et seule une porte qui la porte (vérifiée) passe par ici.
   else if (feststellt) k["RÜCKWEG"] = ohne("R3");
+  // ------------------------------------------------------------
+  //  18.10.2026 · train 4 — UNE DÉCLARATION ÉCRITE À LA MAIN PASSE DEVANT UNE
+  //  DEVINETTE DE FORME.
+  //
+  //  Le commentaire de cette chaîne promet depuis toujours que la paire peut
+  //  être « déclarée à la main par `@rueckweg <soeur>` au-dessus de la porte,
+  //  et alors VÉRIFIÉE ». Elle ne l'était pas : la marque n'était consultée
+  //  que dans le DERNIER `else`, après R2, R3 et R4. Une porte qui REMPLACE
+  //  une valeur au lieu d'empiler tombait donc sur R2 (`!haeuftAnGanz`) et sa
+  //  déclaration n'était jamais lue.
+  //
+  //  MESURÉ AVANT D'ÉCRIRE : 89 portes de la maison déclarent `@rueckweg`, et
+  //  39 de ces déclarations étaient écrasées. La plupart le sont à juste titre
+  //  par R0 — une porte qui EST elle-même un retour garde R0, et sa marque ne
+  //  fait que nommer son aller. Ce sont les autres que cette branche répare.
+  //
+  //  CE QUI L'A FAIT VOIR : en retirant un helper de rechnungRepository, deux
+  //  verts sont tombés. Le helper contenait un `push`, qui faisait lire la
+  //  porte comme « empile », ce qui la faisait TOMBER DANS LE DERNIER ELSE, là
+  //  où la déclaration est lue. Le vert ne venait donc pas d'une mesure mais
+  //  d'un accident de forme. La déclaration, elle, était écrite depuis
+  //  toujours et personne ne la lisait.
+  //
+  //  LA MARQUE RESTE VÉRIFIÉE : la sœur nommée doit exister dans le
+  //  repository. Une déclaration qui nomme une sœur absente ne vaut rien, et
+  //  la chaîne continue sans elle — un mot ne fabrique pas un vert.
+  // ------------------------------------------------------------
+  else if (tor.rueckwegErklaert && tor.rueckwegErklaert !== name
+    && [...(tor.geschwister || [])].includes(tor.rueckwegErklaert))
+    k["RÜCKWEG"] = gruen(RUECKWEG_WORT + tor.rueckwegErklaert);
   // R2 SE LIT AUSSI DANS LA FORME DE L'ÉCRITURE, pas seulement dans le nom.
   // Une porte qui REMPLACE un champ d'une pièce existante (`map`, une clé
   // réécrite) se défait par le même geste : marquer « reçu », trancher une
