@@ -275,18 +275,25 @@ const _durchfuehrungRepositoryRoh = {
     // Verlauf disait la première main, le magasin la seconde, deux récits du
     // même fait (le défaut fermé sur dateien.statusSetzen le 23.09, resté
     // ouvert ici) — et la course du LAUF 4 accusait AUDIT et NOTIFICATION
-    // d'une écriture sans trace qui n'aurait pas dû exister. La répétition se
-    // reconnaît AVANT le verrou du mois (décision n°465 : un rejeu identique
-    // rend l'existant sans erreur, même sur un mois clos) et rend la pièce
-    // telle qu'elle est, avec la main qui a décidé.
+    // d'une écriture sans trace qui n'aurait pas dû exister.
+    //
+    // ET LE VERROU DU MOIS PARLE AVANT CETTE RECONNAISSANCE (18.10, suite
+    // complète) : la première version du n°465 rendait le no-op AVANT la
+    // règle de correction, et l'oracle de la famille des verrous
+    // (vt2609-welt, « aucune ligne acceptée sans rien écrire ») a compté une
+    // porte d'argent qui ACCEPTE dans un mois clos sans écrire — la base de
+    // la décision de phase F changée par une clause à moi. La famille entière
+    // appartient à Wilfrid : dans un mois clos, la porte refuse ou passe par
+    // la porte de service motivée, même pour une répétition ; le no-op ne
+    // vaut que là où écrire serait permis.
+    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
+    if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
+
     const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
     const unveraendert = vorherSt === status && (status === "offen"
       || ((vorherEintrag.grundId || "") === (status === "nicht_durchgefuehrt" ? grund : "")
         && (vorherEintrag.notiz || "") === (clean(notiz) || "")));
     if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null;
-
-    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
-    if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »

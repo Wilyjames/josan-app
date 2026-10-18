@@ -11,10 +11,18 @@
 //  dateien.statusSetzen le 23.09 (Gate Sweep ⑦), resté ouvert ici alors que
 //  le commentaire d'alors affirmait le magasin « déjà idempotent ».
 //
-//  LA RÈGLE POSÉE : la répétition se reconnaît EN HAUT de la porte, avant
-//  l'écriture et avant le verrou du mois (décision n°465 du 12.10 : un rejeu
-//  identique rend l'existant sans erreur, même sur un mois clos), et rend la
+//  LA RÈGLE POSÉE : la répétition se reconnaît avant l'écriture et rend la
 //  pièce telle qu'elle est, avec la main qui a décidé.
+//
+//  ET LE VERROU DU MOIS PARLE D'ABORD (18.10, suite complète). La première
+//  version de ce témoin étendait le n°465 (correctif K7 du 12.10, sur
+//  rechnungRepository) jusqu'à « même sur un mois clos » — une clause à moi,
+//  pas un Wortlaut. L'oracle de la famille des verrous (vt2609-welt :
+//  « aucune ligne acceptée sans rien écrire » dans un mois clos) a compté la
+//  porte comme acceptant sans écrire, et cette famille appartient à la
+//  décision de phase F de Wilfrid. Dans un mois clos, la règle de correction
+//  (korrekturKontext) juge donc AVANT la reconnaissance du no-op : refus ou
+//  porte de service motivée, même pour une répétition.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.js";
@@ -52,13 +60,17 @@ describe("train 4 · durchfuehrung.setzen — le rejeu rend l'existant, il ne le
     expect((await verlaufListe("durchfuehrung")).length, "pas de ligne pour un no-op (Q20)").toBe(j1);
   });
 
-  it("n°465 : le rejeu identique rend l'existant SANS erreur, même le mois clos", async () => {
+  it("le verrou du mois parle AVANT le no-op : la répétition d'un mois clos suit la règle de correction", async () => {
     await durchfuehrungRepository.setzen(GESTE());
     const zu = await abschlussRepository.schliessen({ monat: "2026-09", schnappschuss: {},
       akteur: "Essai Master", rolle: "master", notiz: "LAUF 4 · témoin rejeu" });
     expect(zu && zu.monat, "le décor doit pouvoir clore le mois").toBe("2026-09");
-    const r = await durchfuehrungRepository.setzen(GESTE());
-    expect(r.unveraendert, "la répétition passe devant le verrou").toBe(true);
+    // L'oracle de la famille (vt2609-welt) exige qu'aucune porte d'argent
+    // n'accepte sans écrire dans un mois clos : la répétition sans motif ni
+    // rôle de correction est donc REFUSÉE par korrekturKontext, comme toute
+    // écriture ; elle ne se glisse pas devant le verrou.
+    await expect(durchfuehrungRepository.setzen(GESTE()))
+      .rejects.toThrow();
   });
 
   // Les deux dernières clauses jouent dans UN AUTRE MOIS : la clause n°465
@@ -73,8 +85,12 @@ describe("train 4 · durchfuehrung.setzen — le rejeu rend l'existant, il ne le
     const r = await durchfuehrungRepository.setzen(GESTE({ ...OKT, status: "offen" }));
     expect(r).toBe(null);
     const S = await sGet("state:durchfuehrung", {});
-    const k = S["2026-09-28|Marek Essai"];
-    expect(k && k.schichten[OKT.schichtKey], "le retrait retire").toBeUndefined();
+    // La clef du magasin est celle de `dwKey` (tag_nomNormalise) — une clef
+    // écrite à la main lisait undefined et la clause passait À VIDE.
+    const { dwKey } = await import("../../modules/durchfuehrung/logic.js");
+    const k = S[dwKey(OKT.tag, "Marek Essai")];
+    expect(k, "l'entrée du magasin se lit par la vraie clef").toBeTruthy();
+    expect(k.schichten[OKT.schichtKey], "le retrait retire").toBeUndefined();
     expect((await verlaufListe("durchfuehrung")).length, "le retrait laisse sa ligne").toBe(j1 + 1);
   });
 

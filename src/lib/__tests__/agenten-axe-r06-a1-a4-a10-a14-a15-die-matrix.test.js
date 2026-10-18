@@ -196,7 +196,13 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // qui lui arrive (messages, Aushaenge) — les quatorze l ont, donc la
       // garde reste mecanique quelle que soit la liste qu on donnera demain.
       nachrichten: ["msgs"], meldungen: ["msgs"], lesequittung: ["msgs"],
-      sakra: ["wa"],
+      // 18.10.2026 (train 4, decision de Wilfrid : « AJOUTE lnb au domaine
+      // sakra — le canal Sakra est son metier ecrit ») : le Sakra-Kanal a un
+      // second ecran, mesure au code — le segment « Sakra-Kanal » du
+      // LN-Management (LnManagementView.jsx:1200, ancre lnb-sakra-kanal pour
+      // lnb, teamleiter-sakra-kanal pour le Teamleiter). lnb ne voit pas
+      // « wa » ; il ecrit le canal depuis « ln », et la garde n155 reste vraie.
+      sakra: ["wa", "ln"],
       koordination: ["todos"], ziele: ["ziele"],
       notation: ["notation"], projekte: ["projekte"], verlauf: ["verlauf"],
       verwaltung: ["dokumente"],

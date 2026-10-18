@@ -530,11 +530,15 @@ const kv = {
     // être photographié — sans rien demander. Même gabarit que
     // schuldEntscheiden (l.887) : les deux côtés comptent, le point qui part
     // (son propre mois) et celui qui entre (le mois d'aujourd'hui).
+    // Le mot du refus est celui de la CASCADE (bewertungZuruecknehmen) : le
+    // point déjà posé se REPREND. « Entscheidung » serait une paraphrase, et
+    // le banc des fiches (l13, banc ⑦) la refuse : un motif se lit chez la
+    // porte qui agit, pas chez celle qui transmet.
     await notenMonateFrei([
       ...((v.status === "angenommen" && v.ereignisId)
         ? (S.bewertungEreignisse || []).filter((e) => e && e.id === v.ereignisId) : []),
       ...(entscheidung === "angenommen" ? [{ createdAt: jetzt() }] : []),
-    ], "Entscheidung über den Notenvorschlag");
+    ], "Rücknahme");
     // Un point déjà posé par une acceptation précédente tombe d'abord : sans
     // cela, accepter puis refuser laisserait le malus debout sans décision.
     // S179-8 : par l'id de L'ÉVÉNEMENT que cette acceptation avait posé, pas

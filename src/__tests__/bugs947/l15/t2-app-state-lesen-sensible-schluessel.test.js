@@ -57,7 +57,10 @@ beforeAll(async () => {
   await db.exec(DECOR);
   const dateien = migrationsListe();
   expect(dateien.includes(NEU), "la migration neuve est dans le dossier").toBe(true);
-  for (const f of dateien.filter((x) => x !== NEU)) await spielen(db, f);
+  // 18.10.2026 (train 4) — seules les ANTERIEURES jouent avant la mesure ;
+  // les posterieures (semis sakra/lnb du 18.10) jouent apres NEU, comme en
+  // production : jouees d'abord, elles touchaient des tables pas encore nees.
+  for (const f of dateien.filter((x) => x < NEU)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
 
@@ -81,6 +84,7 @@ beforeAll(async () => {
   vorher.maLiestFinanzen   = (await liestAls("mitarbeiter", MA, "state:finanzen")).length;
 
   await spielen(db, NEU);
+  for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
 });
 
 describe("T2 — la lecture des cles sensibles de app_state", () => {

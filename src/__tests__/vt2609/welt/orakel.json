@@ -1,6 +1,6 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-10-13",
+  "erzeugt": "2026-10-18",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
@@ -6073,7 +6073,9 @@
           "ergebnis": "accepté",
           "motif": null,
           "geschrieben": [
-            "state:durchfuehrung"
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
           ],
           "beweis": "le geste a écrit"
         },

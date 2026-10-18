@@ -71,7 +71,11 @@ beforeAll(async () => {
   await db.exec(DECOR);
   const dateien = migrationsListe();
   expect(dateien.includes(NEU), "la migration neuve est dans le dossier").toBe(true);
-  for (const f of dateien.filter((x) => x !== NEU)) await spielen(db, f);
+  // 18.10.2026 (train 4) — SEULES LES MIGRATIONS ANTERIEURES jouent avant la
+  // mesure du « rouge d'avant » : une migration POSTERIEURE a NEU (le semis
+  // sakra/lnb du 18.10) touche les tables que NEU cree, et la jouer d'abord
+  // cassait le decor. Les posterieures jouent apres NEU, comme en production.
+  for (const f of dateien.filter((x) => x < NEU)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   // Les droits de table que Supabase pose par defaut : la porte REST est
   // grande ouverte, seule la policy juge. Les reproduire rend la mesure
@@ -100,6 +104,7 @@ beforeAll(async () => {
     geschrieben(await schreibenAls("kraftstoff", KRAFTSTOFF, "state:unterkunft_zuordnungen", '{"zuordnungen":["vorher"]}'));
 
   await spielen(db, NEU);
+  for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
 });
 
 describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () => {
