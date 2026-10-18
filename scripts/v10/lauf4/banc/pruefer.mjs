@@ -335,7 +335,11 @@ export const PRUEFER = {
     if (s.code === "W3") return h.ergebnis === "ok"
       ? (passageOhneSchrift(ab.keys) ? r("WRONG ACTOR", NS, s.text, `W3 : ${passageOhneSchrift(ab.keys)}`, mesure)
         : r("WRONG ACTOR", PASS, s.text, "W3 : un constat ne se refuse pas, et il passe", mesure))
-      : r("WRONG ACTOR", FAIL, s.text, `W3 : le constat est refusé (${h.motif})`, mesure);
+      // 18.10.2026 — le contrefactuel du jour : un geste que la porte refusait
+      // déjà sous le BON acteur ne dit rien de l'acteur substitué.
+      : (k.haupt.ergebnis !== "ok"
+        ? r("WRONG ACTOR", NS, s.text, `W3 : le geste du jour était déjà refusé (${k.haupt.motif}) : le refus ne tient pas à l'acteur, rien d'éprouvé`, mesure)
+        : r("WRONG ACTOR", FAIL, s.text, `W3 : le constat est refusé (${h.motif})`, mesure));
     if (h.ergebnis !== "refus") return r("WRONG ACTOR", FAIL, s.text, `accepté sous « ${falsch.drole} », qui n'a pas le droit « ${bereich} »`, mesure);
     if (ab.keys.length) return r("WRONG ACTOR", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
     return r("WRONG ACTOR", PASS, s.text, `refusé sous « ${falsch.drole} » : ${h.motif}`, mesure);
@@ -361,7 +365,12 @@ export const PRUEFER = {
     if (s.code === "V1") return h.ergebnis === "ok"
       ? (passageOhneSchrift(ab.keys) ? r("LIVE RIGHT REMOVED", NS, s.text, `V1 : ${passageOhneSchrift(ab.keys)}`, mesure)
         : r("LIVE RIGHT REMOVED", PASS, s.text, "V1 : aucune garde, l'écriture passe encore", mesure))
-      : r("LIVE RIGHT REMOVED", FAIL, s.text, `V1 affirmé, mais refus : ${h.motif}`, mesure);
+      // 18.10.2026 — le contrefactuel du jour : un geste déjà refusé SANS le
+      // retrait du droit (« Ohne Unterschrift geht nichts zurück ») n'est pas
+      // refusé PAR le retrait. V1 n'est ni confirmé ni démenti.
+      : (k.haupt.ergebnis !== "ok"
+        ? r("LIVE RIGHT REMOVED", NS, s.text, `V1 : le geste du jour était déjà refusé (${k.haupt.motif}) : le refus ne tient pas au droit retiré, rien d'éprouvé`, mesure)
+        : r("LIVE RIGHT REMOVED", FAIL, s.text, `V1 affirmé, mais refus : ${h.motif}`, mesure));
     if (h.ergebnis !== "refus") return r("LIVE RIGHT REMOVED", FAIL, s.text, `droit « ${bereich} » retiré à « ${a.drole} », l'écriture passe encore`, mesure);
     if (ab.keys.length) return r("LIVE RIGHT REMOVED", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
     return r("LIVE RIGHT REMOVED", PASS, s.text, `droit retiré, refus : ${h.motif}`, mesure);
@@ -435,6 +444,19 @@ export const PRUEFER = {
       //      l'écriture et l'a refusée, donc elle n'écrit PAS encore, et M2 est
       //      démenti quel que soit le mot employé. Mesuré : 71 cas, dont le
       //      constat de mon banc d'essai.
+      // 18.10.2026 · train 4 — LE CONTREFACTUEL EST DÉJÀ DANS LES PREUVES.
+      // Le partage du 13.10 (« absence » contre « règle ») classait au MOT, et
+      // le mot accusait large : 38 cellules M2 rouges dont le geste du jour —
+      // MÊME entrée, MÊME monde, SANS clôture — était déjà refusé pour la même
+      // règle (« Grund ist Pflicht », un profil sans droit). Un refus que la
+      // clôture n'a pas causé ne dément pas M2 : on le sait en comparant à
+      // k.haupt, la mesure du jour, au lieu de le deviner au vocabulaire.
+      // La mesure porte désormais le verdict du jour (jourErgebnis), pour que
+      // le témoin puisse exiger qu'aucun FAIL M2 n'existe sans un « ok » du
+      // jour en face.
+      mesure.jourErgebnis = k.haupt.ergebnis;
+      if (k.haupt.ergebnis !== "ok")
+        return r("CLOSED MONTH", NS, s.text, `refus déjà prononcé sans la clôture (le jour : ${k.haupt.motif}) : la clôture n'en est pas la cause, M2 n'est ni confirmé ni démenti`, mesure);
       return ABWESEND.test(h.motif || "")
         ? r("CLOSED MONTH", NS, s.text, `refus d'ABSENCE (${h.motif}) : la porte aurait refusé sans la clôture, M2 n'est ni confirmé ni démenti`, mesure)
         : r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais la porte juge l'écriture et la refuse après la clôture : ${h.motif}`, mesure);
@@ -488,8 +510,17 @@ export const PRUEFER = {
         // Même règle que les trois autres branches du passage : un vert qui
         // affirme que l'écriture passe doit avoir vu une écriture. Ici le
         // relevé est celui du geste PRINCIPAL, seul appel qui ait eu lieu.
+        // 18.10.2026 · train 4 — LE REFUS NE DÉMENT G0 QUE S'IL PARLE DU MOTIF.
+        // La voie d'en bas (celle qui RETIRE le motif) applique ce partage
+        // depuis le 13.10 : « Grund ist Pflicht » dément G0, « Antrag nicht
+        // gefunden » ne dément rien — la porte aurait refusé pareil avec un
+        // motif. Cette voie-ci, née avant, accusait sur TOUT refus du geste
+        // principal : 90 des 121 rouges MISSING REASON de la mesure du 18.10
+        // étaient des refus d'absence ou de décor, pas des exigences de motif.
         if (k.haupt.ergebnis !== "ok")
-          return r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais le geste sans motif est refusé : ${k.haupt.motif}`);
+          return MOTIF_WORT.test(k.haupt.motif || "")
+            ? r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais le geste sans motif est refusé : ${k.haupt.motif}`)
+            : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${k.haupt.motif}) : G0 n'est ni confirmé ni démenti`);
         const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
         const leer = passageOhneSchrift(abH.keys);
         return leer
@@ -678,6 +709,17 @@ export const PRUEFER = {
     catch (e) { await zustandSetzen(k.nach); return r("RÜCKWEG", NS, s.text, `porte du Rückweg introuvable : ${e.message}`); }
     const b = await alsSitzung(wer, () => argumenteBauen(inverse, eingabe, k.ctx));
     if (b.monde) { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `l'objet à défaire est introuvable : ${b.monde}`); }
+    // 18.10.2026 · train 4 — UNE ENTRÉE QUI NE SE CONSTRUIT PAS NE JUGE
+    // PERSONNE. `argumenteBauen` rend aussi `{ unspielbar }` SANS `args` ; ce
+    // chemin ne testait que `monde` et appelait alors la porte avec `args`
+    // indéfini — le TypeError de l'outil (« args is not iterable ») se lisait
+    // comme un refus de la maison, et 22 cellules portaient mon propre crash
+    // en guise de défaut. Un essai qui ne se construit pas se nomme, il
+    // n'accuse pas.
+    if (b.unspielbar || !Array.isArray(b.args)) {
+      await zustandSetzen(k.nach);
+      return r("RÜCKWEG", NS, s.text, `l'entrée de l'inverse ne se construit pas : ${b.unspielbar || "aucun argument construit"} — le Rückweg attend sa recette (kontrollParameter.eingabe)`);
+    }
     const h = await rufen(tor, wer, b);
     const zurueck = await zustandNehmen();
     // L'état d'avant se juge comme l'écran le relit (§5 : « joué à l'écran,
@@ -696,11 +738,34 @@ export const PRUEFER = {
     // perdre. Mesuré sur tout le Drehbuch : 1 126 lectures ont un lecteur,
     // 12 218 étaient écartées en silence.
     const lesbar = (k.geste.lesen || []).filter((l) => l.zustand !== "absent");
-    const lesen = lesbar.filter((l) => LESER[l.schirm]);
+    // 18.10.2026 · train 4 — LA CHRONIQUE N'EST PAS UN ÉTAT À REMETTRE. Le
+    // geste aller laisse sa ligne au Verlauf et le Rückweg laisse la sienne :
+    // c'est la règle n°158 (aucune écriture muette), pas un écart. Le
+    // footprint du magasin exclut les journaux depuis toujours
+    // (sandkasten.mjs, JOURNAL) ; le chemin des lecteurs, lui, comparait la
+    // lecture « verlauf » d'avant le geste à celle d'après le Rückweg et
+    // accusait la porte d'avoir journalisé — 23 cellules le 18.10. Le lecteur
+    // du journal sort donc de la remise ; il reste juge partout ailleurs
+    // (AUDIT exige la ligne, et c'est son métier).
+    const lesen = lesbar.filter((l) => LESER[l.schirm] && l.schirm !== "verlauf");
     const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm]).map((l) => l.schirm))];
     const ab = abweichung(k.vor, zurueck, { mitMeldungen: false });
     const mesure = { tor: inverse, ergebnis: h.ergebnis, motif: h.motif, magasin: ab.keys, details: ab.details };
-    if (h.ergebnis !== "ok") { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `${inverse} refuse : ${h.motif}`, mesure); }
+    // 18.10.2026 · train 4 — UN REFUS DE L'INVERSE N'ACCUSE QUE SI L'ESSAI
+    // AVAIT UNE VRAIE RECETTE. Sans `kontrollParameter.eingabe`, le banc
+    // rejoue l'eingabe du geste ALLER devant la porte inverse — et elle en
+    // refuse les trois quarts pour ce qu'elle est : une entrée d'un autre
+    // geste (« Fahrzeug wählen », « Kennzeichen ist Pflicht », 79 cellules le
+    // 18.10). Ce refus juge l'essai, pas la porte : il se classe non statué,
+    // et la cellule rejoint les décors à écrire. Une recette NOMMÉE qui se
+    // fait refuser, elle, reste un rouge : c'est le signal qu'un Rückweg ne
+    // se laisse pas marcher.
+    if (h.ergebnis !== "ok") {
+      await zustandSetzen(k.nach);
+      return p.eingabe
+        ? r("RÜCKWEG", FAIL, s.text, `${inverse} refuse : ${h.motif}`, mesure)
+        : r("RÜCKWEG", NS, s.text, `${inverse} refuse l'eingabe du geste aller (${h.motif}) : sans recette d'inverse nommée, le refus juge l'essai, pas la porte`, mesure);
+    }
     if (lesen.length) {
       const nachher = await ablesen(lesen, k.ctx);
       await zustandSetzen(k.vor);
