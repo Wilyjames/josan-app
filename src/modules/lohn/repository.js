@@ -715,6 +715,13 @@ const _lohnRepositoryRoh = {
     if (!darfLohnsaetze(drole)) throw new Error(vmaRechtText());
     const ls = (await sGet(LOHNSAETZE_KEY, null)) || {};
     const neu = normVmaRegel({ ...(ls.vma || {}), ...(regel || {}) });
+    // 18.10.2026 · train 4 (famille Q20, reconnue avant le verrou — n°465) —
+    // LA MÊME RÈGLE REPOSÉE N'EST PAS UNE DÉCISION : le rejeu réécrivait le
+    // même régime, journalisait « X → X » et re-sonnait chefin et lohn avec un
+    // contraste qui ment (l'ancien affiché était déjà le nouveau). La pièce
+    // se rend telle qu'elle est.
+    if (ls.vma && JSON.stringify(normVmaRegel(ls.vma)) === JSON.stringify(neu))
+      return { ...neu, unveraendert: true };
     // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
     const zu = await monatZu(String(neu.gueltigAb || "").slice(0, 7));
     if (zu) throw new Error(zu);
