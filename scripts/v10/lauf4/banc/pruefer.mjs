@@ -55,6 +55,10 @@ import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
 import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
+// 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
+// AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
+// table) ne s'exige pas d'un essai qui n'a pas joué la condition.
+import { FAKTEN } from "../kontrollen.mjs";
 
 /** Ce que les lecteurs du geste relisent dans l'état courant (pour le Rückweg). */
 async function ablesen(lesen, ctx) {
@@ -655,12 +659,39 @@ export const PRUEFER = {
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
     const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel, ...(n.wieder ? { wieder: true } : {}) })) };
-    if (s.code === "N0") return neu.length ? r("NOTIFICATION", FAIL, s.text, `N0 affirmé, mais ${neu.length} avis partent`, mesure)
+    // 18.10.2026 · train 4 — N0 DIT LA PORTÉE DU MODULE, PAS LE MONDE.
+    // L'instrument pose N0 quand le CORPS de la porte ne montre aucun appel
+    // d'avis (gate-sweep.mjs) ; il ne voit pas une cascade d'un autre module
+    // — par construction, pas par négligence (mesure de la fenêtre voisine :
+    // checkinBuchen → Notation, aufschieben → ereignisse.js). Un avis qui
+    // part sous N0 n'est donc pas une contradiction de la maison : rien à
+    // accuser, et rien à peindre en vert tant que la fiche ne déclare pas la
+    // cascade (« et pour lui seul » ne se juge pas sans déclaration).
+    if (s.code === "N0") return neu.length
+      ? r("NOTIFICATION", NS, s.text, `N0 dit la portée du module, et ${neu.length} avis parte(nt) d'une cascade que le corps ne montre pas : rien à accuser — la cascade attend sa déclaration en fiche`, mesure)
       : r("NOTIFICATION", PASS, s.text, "N0 : aucun avis ne part", mesure);
     if (s.code) return r("NOTIFICATION", NS, s.text, `code ${s.code} : essai propre au code à écrire`, mesure);
-    if (k.erwartet === "refus") return neu.length ? r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure)
+    // Un avis parti pendant un geste REFUSÉ n'accuse la porte que si c'est
+    // ELLE qui l'a émis : quand le geste porte un VORLAUF (l'appel qui
+    // prépare — créer l'Anfrage avant de l'einreichen), l'avis mesuré peut
+    // être le sien, légitime. Mesuré sur kraftstoff.einreichen : « un refus a
+    // fait partir un avis » = « Neue Kraftstoff-Anfrage », l'avis du vorlauf.
+    if (k.erwartet === "refus") return neu.length
+      ? ((k.built && Array.isArray(k.built.vorlauf) && k.built.vorlauf.length)
+        ? r("NOTIFICATION", NS, s.text, "un avis part, mais le geste porte un vorlauf : l'émetteur ne se distingue pas du préparateur, rien d'éprouvé", mesure)
+        : r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure))
       : r("NOTIFICATION", PASS, s.text, "refus : aucun avis", mesure);
-    if (!neu.length) return r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti", mesure);
+    if (!neu.length) {
+      // La fiche déclare parfois l'avis AVEC sa condition (« delta ≠ 0 »,
+      // « une Anfrage ouverte nomme le véhicule ») : un essai qui n'a pas
+      // joué la condition n'a rien éprouvé. Une glocke déclarée SANS
+      // condition qui ne part pas reste un rouge.
+      const glocken = [].concat((FAKTEN[k.torName] || {}).glocke || []);
+      if (glocken.length && glocken.every((g) => g && (g.bedingung || g.wenn)))
+        return r("NOTIFICATION", NS, s.text,
+          `les avis déclarés de cette porte sont tous conditionnels (${glocken.map((g) => `${g.typ || "?"} : ${g.bedingung || g.wenn}`).join(" ; ")}) : la condition n'est pas jouée par l'essai, rien d'éprouvé`, mesure);
+      return r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti", mesure);
+    }
     // Le geste nomme son destinataire, ou ses destinataires quand un même
     // geste en sert plusieurs (`an: ["dispo:lohn", "ma:m01"]`).
     const annonce = [].concat(k.param("NOTIFICATION").an || (k.geste.erwartet && k.geste.erwartet.an) || []);

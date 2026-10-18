@@ -2806,6 +2806,23 @@ function satzWaehlen(liste, phrase, feld = "id") {
     return true;
   };
   const candidats = paires.filter(passt);
+  // 18.10.2026 · train 4 — UNE PHRASE À CONTRAINTES QUE L'EXTRACTEUR N'A PAS
+  // SU TRADUIRE NE CHOISIT PAS « N'IMPORTE QUEL ENREGISTREMENT ». Mesuré sur
+  // le 03.12 : « {id d'un article PORTANT au moins un mouvement ou une
+  // Rückgabe de novembre…} » ne rend aucun indice (`hinweise` ne parle ni
+  // chantier ni nom), le repli prenait donc LE DERNIER de la liste
+  // (std-buero-schrank, zéro mouvement) — et la porte, correctement gardée
+  // (R1-14), passait : le banc accusait materialRepository.inventarLoeschen
+  // d'un trou de verrou qu'il n'a pas. Même doctrine que le pavé ci-dessus :
+  // un choix qu'on ne sait pas faire ne se fait pas — l'essai devient
+  // injouable, avec sa phrase, et l'injouable honnête vaut mieux qu'un
+  // verdict joué sur le mauvais objet.
+  // Les marqueurs retenus sont ceux d'une SUBORDONNÉE de contrainte (portant,
+  // dont, au moins, jamais) — pas les prépositions courantes (« avec », « déjà »,
+  // « en statut ») qui vivent aussi dans des phrases que le repli résolvait
+  // bien ; élargir se fera au prochain cas mesuré, pas d'avance.
+  const CONTRAINTE = /\b(portant|dont|au moins|jamais)\b/i;
+  if (!Object.keys(h).length && CONTRAINTE.test(String(phrase || ""))) return null;
   const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : paires);
   if (!pool.length) return null;
   const choisi = pool[pool.length - 1];

@@ -335,6 +335,21 @@ export function neueJournalEintraege(vor, nach) {
 /** Les avis apparus OU réémis entre deux états. Un avis réémis sous un id
  *  déjà présent porte `wieder: true` : la cloche a sonné, et le relevé dit
  *  laquelle des deux façons. */
+// 18.10.2026 · train 4 — LA MARQUE DU LECTEUR N'EST PAS UNE ÉMISSION. Mesuré
+// sur notificationsRepository.markAlleGelesen : « N0 affirmé, mais 66 avis
+// partent », tous `wieder: true` — c'étaient les 66 `gelesen_am` que `list()`
+// fond dans l'objet, posés par celui qui LIT, pas par une porte qui sonne.
+// `meldungUnveraendert` sert `sende` (garder ou remplacer une réémission) et
+// n'a jamais eu à trancher cette question-là ; ici on la tranche : les champs
+// du lecteur (gelesen_am, bestaetigt_am, erinnerung_am) sortent de la
+// comparaison. La `deadline`, elle, RESTE comparée : un rappel différé qui
+// ré-émerge non lu est une vraie réémission, et il continue de compter.
+const LESERMARKEN = ["gelesen_am", "bestaetigt_am", "erinnerung_am"];
+const ohneLesermarken = (n) => {
+  const o = { ...n };
+  for (const k of LESERMARKEN) delete o[k];
+  return o;
+};
 export function neueMeldungen(vor, nach) {
   const alt = new Map((vor.meldungen || []).filter(Boolean).map((n) => [n.id, n]));
   const raus = [];
@@ -342,7 +357,7 @@ export function neueMeldungen(vor, nach) {
     if (!n) continue;
     const avant = alt.get(n.id);
     if (avant === undefined) { raus.push(n); continue; }
-    if (!meldungUnveraendert(avant, n)) raus.push({ ...n, wieder: true });
+    if (!meldungUnveraendert(ohneLesermarken(avant), ohneLesermarken(n))) raus.push({ ...n, wieder: true });
   }
   return raus;
 }
