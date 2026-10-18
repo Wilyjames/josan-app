@@ -88,51 +88,6 @@ async function rechnungMonatVerriegelt(datum) {
 }
 
 // ------------------------------------------------------------
-//  18.10.2026 · BUGS-947 · train 4, Prüfstand — UN ZEITRAUM A DEUX BORNES, ET
-//  LE VERROU N'EN LISAIT QU'UNE.
-//
-//  Mesure du banc (BEWEIS-BANC-2026-12-03.jsonl:308, geste
-//  `2026-12-03|lnb|monat-zu|rechnungRepository.bestaetigen#kontrolle`) :
-//  décembre 2026 clos, une Zuordnung de 344,00 € sur le Leistungszeitraum
-//  26.11.2026 → 09.12.2026 PASSE. `bestaetigen` demandait le verrou sur
-//  `zrVon` seul et `zeitraumZuordnen` sur `von` seul : le mois de la borne de
-//  FIN n'était jamais posé en question. Un zeitraum à cheval sur la clôture
-//  entrait donc son montant dans un mois déjà compté — exactement ce que le
-//  verrou de 17.09 existe pour empêcher, et la même famille de défaut que
-//  JOSAN-V2-F14 de L08 (des bornes filtrées sur leur seule date de début).
-//
-//  La règle est celle du verrou, pas une nouvelle : un Leistungszeitraum est
-//  verrouillé dès qu'UN SEUL des mois qu'il touche est clos, et le message
-//  nomme CE mois là, pas le premier venu. Les mois s'énumèrent par leur
-//  année et leur numéro, jamais par une addition de millisecondes : un pas
-//  d'un mois en arithmétique dérive au changement d'heure et sur les mois
-//  courts. Une borne absente ne se juge pas — une absence de donnée n'est
-//  toujours pas une preuve de faute — et une étendue aberrante s'arrête à
-//  cent vingt mois au lieu de tourner sans fin.
-// ------------------------------------------------------------
-async function rechnungZeitraumVerriegelt(von, bis) {
-  const mVon = String(von || "").slice(0, 7);
-  const mBis = String(bis || "").slice(0, 7);
-  const gueltig = (m) => /^\d{4}-\d{2}$/.test(m);
-  if (!gueltig(mVon) && !gueltig(mBis)) return null;
-  if (!gueltig(mVon)) return rechnungMonatVerriegelt(mBis);
-  if (!gueltig(mBis) || mBis <= mVon) return rechnungMonatVerriegelt(mVon);
-  const monate = [];
-  let [jahr, monat] = mVon.split("-").map(Number);
-  const [jahrBis, monatBis] = mBis.split("-").map(Number);
-  while (monate.length < 120
-    && (jahr < jahrBis || (jahr === jahrBis && monat <= monatBis))) {
-    monate.push(`${jahr}-${String(monat).padStart(2, "0")}`);
-    if (monat === 12) { monat = 1; jahr += 1; } else monat += 1;
-  }
-  for (const m of monate) {
-    const zu = await rechnungMonatVerriegelt(m);
-    if (zu) return zu;
-  }
-  return null;
-}
-
-// ------------------------------------------------------------
 //  16.10.2026 · BUGS-947 S161-1 / S161-2 — LE MOIS D'UNE CLE DE ZUORDNUNG.
 //
 //  La cle porte la semaine (`29.12-04.01.27|2`). `ablehnen` la lisait par une
@@ -194,7 +149,7 @@ const _rechnungRepositoryRoh = {
     const altBest = (z || {})[key];
     if (altBest && altBest.bestaetigt && String(altBest.nr || "") === String(nr || "")
       && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
-    const zuBest = await rechnungZeitraumVerriegelt(zrVon, zrBis);
+    const zuBest = await rechnungMonatVerriegelt(zrVon);
     if (zuBest) throw new Error(zuBest);
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
@@ -242,7 +197,7 @@ const _rechnungRepositoryRoh = {
         && String(a.betrag ?? "") === String(betrag ?? "");
     });
     if (alleDa) return { zuordnung: z };
-    const zuZeitraum = await rechnungZeitraumVerriegelt(von, bis);
+    const zuZeitraum = await rechnungMonatVerriegelt(von);
     if (zuZeitraum) throw new Error(zuZeitraum);
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();

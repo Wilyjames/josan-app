@@ -7917,7 +7917,7 @@
      "filter": {
       "key": "eq.state:durchfuehrung"
      },
-     "quelle": "src/modules/durchfuehrung/repository.js:290"
+     "quelle": "src/modules/durchfuehrung/repository.js:308"
     }
    },
    "erwartet": {
@@ -8017,7 +8017,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:durchfuehrung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/durchfuehrung/repository.js:290"
+      "clefQuelle": "src/modules/durchfuehrung/repository.js:308"
      },
      {
       "was": "état final",
@@ -8054,7 +8054,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:durchfuehrung",
-      "clefQuelle": "src/modules/durchfuehrung/repository.js:290"
+      "clefQuelle": "src/modules/durchfuehrung/repository.js:308"
      },
      "endzustand": "state:durchfuehrung porte les deux constats (Camille Perrin nicht_durchgefuehrt, Lukas Brandt durchgefuehrt) : la seconde écriture, rejouée sur l'état frais, relit le magasin avant d'ajouter la sienne"
     }
@@ -18027,7 +18027,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même facture sur le même Kasten pour le même montant ne se réécrit pas : la porte rend la Zuordnung existante, sans seconde ligne de Verlauf ni seconde cloche ; un autre numéro ou montant remplace l'entrée de la clé",
-     "quelle": "src/modules/ln/rechnungRepository.js:185"
+     "quelle": "src/modules/ln/rechnungRepository.js:140"
     },
     {
      "porte": "rechnungRepository.bestaetigen",
@@ -18037,7 +18037,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zugeordnet",
-     "quelle": "src/modules/ln/rechnungRepository.js:196"
+     "quelle": "src/modules/ln/rechnungRepository.js:151"
     },
     {
      "porte": "rechnungRepository.bestaetigen",
@@ -18214,7 +18214,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:206"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:161"
      },
      {
       "was": "état final",
@@ -18251,7 +18251,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:206"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:161"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux Zuordnungen (B01 avec RE-VT2609-9001 et B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -18392,7 +18392,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le lot déjà posé à l'identique (toutes les clés bestaetigt avec le même numéro) ne se réécrit pas : aucune seconde ligne de Verlauf ni seconde cloche",
-     "quelle": "src/modules/ln/rechnungRepository.js:223"
+     "quelle": "src/modules/ln/rechnungRepository.js:178"
     },
     {
      "porte": "rechnungRepository.zeitraumZuordnen",
@@ -18402,7 +18402,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zeitraum_zugeordnet",
-     "quelle": "src/modules/ln/rechnungRepository.js:239"
+     "quelle": "src/modules/ln/rechnungRepository.js:194"
     },
     {
      "porte": "rechnungRepository.zeitraumZuordnen",
@@ -18589,7 +18589,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:255"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:210"
      },
      {
       "was": "état final",
@@ -18626,7 +18626,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:255"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:210"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux lots (B01 avec RE-VT2609-9001, B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter ses clés"
     }
@@ -45027,7 +45027,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:279"
+    "quelle": "src/modules/ln/rechnungRepository.js:234"
    },
    "lesen": [
     {
@@ -45049,7 +45049,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:279"
+     "quelle": "src/modules/ln/rechnungRepository.js:234"
     }
    ],
    "deckt": [
@@ -45170,7 +45170,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un Vorschlag déjà refusé ne se refuse pas deux fois : la porte rend la trace existante (abgelehnt_am d'origine), sans seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/rechnungRepository.js:274"
+     "quelle": "src/modules/ln/rechnungRepository.js:229"
     },
     {
      "porte": "rechnungRepository.ablehnen",
@@ -45180,7 +45180,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_vorschlag_abgelehnt",
-     "quelle": "src/modules/ln/rechnungRepository.js:284"
+     "quelle": "src/modules/ln/rechnungRepository.js:239"
     },
     {
      "porte": "rechnungRepository.ablehnen",
@@ -45366,7 +45366,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:302"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:257"
      },
      {
       "was": "état final",
@@ -45403,7 +45403,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:302"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:257"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux refus (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -45462,7 +45462,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:343"
+    "quelle": "src/modules/ln/rechnungRepository.js:298"
    },
    "lesen": [
     {
@@ -45484,7 +45484,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:343"
+     "quelle": "src/modules/ln/rechnungRepository.js:298"
     }
    ],
    "deckt": [
@@ -45603,7 +45603,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rien à détacher deux fois : la clé déjà retirée rend l'état tel quel, sans seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/rechnungRepository.js:284"
+     "quelle": "src/modules/ln/rechnungRepository.js:239"
     },
     {
      "porte": "rechnungRepository.aufheben",
@@ -45613,7 +45613,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zuordnung_aufgehoben",
-     "quelle": "src/modules/ln/rechnungRepository.js:331"
+     "quelle": "src/modules/ln/rechnungRepository.js:286"
     },
     {
      "porte": "rechnungRepository.aufheben",
@@ -45785,7 +45785,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:354"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:309"
      },
      {
       "was": "état final",
@@ -45822,7 +45822,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:354"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:309"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux clés (B01 et B02) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
@@ -57098,7 +57098,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rien à rétablir deux fois : la clé déjà retirée rend l'état tel quel, sans seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/rechnungRepository.js:264"
+     "quelle": "src/modules/ln/rechnungRepository.js:219"
     },
     {
      "porte": "rechnungRepository.vorschlagWiederherstellen",
@@ -57108,7 +57108,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_vorschlag_wiederhergestellt",
-     "quelle": "src/modules/ln/rechnungRepository.js:305"
+     "quelle": "src/modules/ln/rechnungRepository.js:260"
     },
     {
      "porte": "rechnungRepository.vorschlagWiederherstellen",
@@ -57288,7 +57288,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:329"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:284"
      },
      {
       "was": "état final",
@@ -57325,7 +57325,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:329"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:284"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux traces abgelehnt (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
