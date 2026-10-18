@@ -150,7 +150,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -207,6 +208,15 @@
       "ma:{mitarbeiterId}",
       "dispo:einsatzleiter"
      ]
+    },
+    {
+     "porte": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "ohne R2 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -215,6 +225,7 @@
     "kontrolle:sonstigeAntraegeRepository.tauschKollegeAntwort|IDEMPOTENCE",
     "kontrolle:sonstigeAntraegeRepository.tauschKollegeAntwort|AUDIT",
     "kontrolle:sonstigeAntraegeRepository.tauschKollegeAntwort|NOTIFICATION",
+    "kontrolle:sonstigeAntraegeRepository.tauschKollegeAntwort|RÜCKWEG",
     "tor:sonstigeAntraegeRepository.tauschKollegeAntwort"
    ],
    "banc": {
@@ -9263,7 +9274,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:348",
+     "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9384,7 +9395,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:348",
+     "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -9531,9 +9542,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:276)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:269",
+   "torOrt": "src/modules/statistik/entscheidungen.js:276",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
@@ -9598,7 +9609,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:348",
+     "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9606,7 +9617,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:298",
+     "zeile": "src/modules/statistik/entscheidungen.js:305",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9616,7 +9627,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:274",
+     "zeile": "src/modules/statistik/entscheidungen.js:281",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "mesurer deux fois la même valeur laisse le même état (erreicht, wirkung, statut) ; l'historique grossit d'un pas",
@@ -9626,7 +9637,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:329",
+     "zeile": "src/modules/statistik/entscheidungen.js:336",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "entscheidung_wirkung",
@@ -9684,9 +9695,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:276)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:269",
+   "torOrt": "src/modules/statistik/entscheidungen.js:276",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
@@ -9726,7 +9737,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:348",
+     "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -9771,9 +9782,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:276)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:269",
+   "torOrt": "src/modules/statistik/entscheidungen.js:276",
    "eingabe": {
     "id": "{id d'une seconde proposition}",
     "erreicht": 120,
@@ -9794,7 +9805,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:324"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:331"
      },
      {
       "was": "état final",
@@ -9824,14 +9835,14 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:324",
+     "zeile": "src/modules/statistik/entscheidungen.js:331",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik_entscheidungen",
-      "clefQuelle": "src/modules/statistik/entscheidungen.js:324"
+      "clefQuelle": "src/modules/statistik/entscheidungen.js:331"
      },
      "endzustand": "les deux décisions portent leur mesure et leur jugement ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -13932,7 +13943,7 @@
      "porte": "entscheidungRepository.statusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:348",
+     "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -13982,9 +13993,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:276)",
    "tor": "entscheidungRepository.wirkungErfassen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:269",
+   "torOrt": "src/modules/statistik/entscheidungen.js:276",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
@@ -14024,7 +14035,7 @@
      "porte": "entscheidungRepository.wirkungErfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:348",
+     "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
@@ -18541,7 +18552,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:2887"
+    "quelle": "src/modules/verwaltung/repository.js:2898"
    },
    "lesen": [
     {
@@ -18563,7 +18574,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:2887"
+     "quelle": "src/modules/verwaltung/repository.js:2898"
     }
    ],
    "deckt": [
@@ -18950,7 +18961,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:1902"
+    "quelle": "src/modules/verwaltung/repository.js:1913"
    },
    "lesen": [
     {
@@ -18972,7 +18983,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:1902"
+     "quelle": "src/modules/verwaltung/repository.js:1913"
     }
    ],
    "deckt": [
@@ -23912,6 +23923,146 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|dokumentAblage.unterschreiben#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-27|teamleiter|rueckweg|entscheidungRepository.wirkungErfassen#kontrolle",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T21:56",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:276)",
+   "tor": "entscheidungRepository.wirkungErfassen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:276",
+   "eingabe": {
+    "id": "{id de la proposition posée par vorschlagen}",
+    "erreicht": 350,
+    "akteur": "Marco Lenz",
+    "notiz": "LAUF 4, essai R2 : ancienne mesure reposée",
+    "optionen": {
+     "erreichtKosten": 300,
+     "erreichtErloes": 50
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "rentab",
+     "anker": "rentab",
+     "ort": "Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "entscheidungRepository.wirkungErfassen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/statistik/entscheidungen.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "entscheidungRepository.wirkungErfassen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:entscheidungRepository.wirkungErfassen|RÜCKWEG",
+    "tor:entscheidungRepository.wirkungErfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz défait entscheidungRepository.wirkungErfassen par entscheidungRepository.wirkungErfassen : l'état d'avant revient",
+   "rezept": {
+    "schirm": "rentab",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
+   },
+   "nach": [
+    "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-27|verwaltung|rueckweg|funktionenRepository.funktionenBestaetigen#kontrolle",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T21:57",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#funktionenRepository.funktionenBestaetigen (src/modules/verwaltung/funktionenRepository.js:103)",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "torOrt": "src/modules/verwaltung/funktionenRepository.js:103",
+   "eingabe": {
+    "maId": "m03",
+    "codes": [
+     "150 SA",
+     "200 ARB",
+     "275 MO LF",
+     "325 BÜP",
+     "400 ATWS BED"
+    ],
+    "von": "Petra Sommer",
+    "grund": "LAUF 4, essai R2 : ancienne liste reposée"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "stamm",
+     "anker": "stammdaten.funktionen",
+     "ort": "Stammdaten › Mitarbeiter nach Funktion einordnen",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "funktionenRepository.funktionenBestaetigen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/funktionenRepository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "funktionenRepository.funktionenBestaetigen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:funktionenRepository.funktionenBestaetigen|RÜCKWEG",
+    "tor:funktionenRepository.funktionenBestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer défait funktionenRepository.funktionenBestaetigen par funktionenRepository.funktionenBestaetigen : l'état d'avant revient",
+   "rezept": {
+    "schirm": "stamm",
+    "anker": [
+     "stammdaten.funktionen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+   },
+   "nach": [
+    "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
    ]
   }
  ]

@@ -239,7 +239,15 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // rien à garder vivant) à MESURABLE ET VERT — le semis demande désormais
     // darfSchreiben(material) sur la matrice du jour. Un « ohne » qui devient
     // un vert est le sens de la marche, pas une perte.
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1545);
+    // 18.10.2026 (TRAIN 4) — 1545 → 1460, cause nommée et MESURÉE sur les
+    // deux arbres : les gains des trains (fiches recalées, déclarations
+    // @rueckweg honorées, no-ops reconnus, 20 recettes de retour hissées des
+    // blocs « ohne » en gestes joués) ont fait passer la lecture de 4040 à
+    // 4205 verts — chaque « ohne » converti est un vert au registre, même
+    // marche que la ligne au-dessus. HEAD portait déjà 1454 ; la chaîne
+    // régénérée du 18.10 en rend 1460 (+7 RÜCKWEG « ohne » honnêtes, les
+    // verts hérités retirés sous `rueckwegGrenze`, −1 DOUBLE CLICK).
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1460);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {

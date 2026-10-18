@@ -146,13 +146,25 @@ describe("M4 · le rendu du rejeu", () => {
     expect(new Set(ATTENDU.map((x) => x.id)).size).toBe(ENTETE.gestes);
     expect(new Set(ATTENDU.map((x) => x.tor)).size).toBe(ENTETE.portes);
     // Le vocabulaire est fermé, et l'en-tête compte ce que la file porte.
-    expect(ATTENDU.filter((x) => !["CONFIRMÉ", "INFIRMÉ"].includes(x.etat))).toEqual([]);
+    // 18.10.2026 (train 4) : « RÉPARÉ » est le troisième état — la cause était
+    // CONFIRMÉE au 15.10 et la maison a fermé la porte depuis ; le rejeu
+    // mesure PASS. La cause se classe, elle ne se supprime pas (son histoire
+    // reste dans `origine`), et elle dit sa réparation comme une infirmée dit
+    // son motif.
+    expect(ATTENDU.filter((x) => !["CONFIRMÉ", "INFIRMÉ", "RÉPARÉ"].includes(x.etat))).toEqual([]);
     expect(ATTENDU.filter((x) => x.etat === "CONFIRMÉ")).toHaveLength(ENTETE.confirmees);
     expect(ATTENDU.filter((x) => x.etat === "INFIRMÉ")).toHaveLength(ENTETE.infirmees);
+    expect(ATTENDU.filter((x) => x.etat === "RÉPARÉ")).toHaveLength(ENTETE.reparees || 0);
     // Une infirmée dit POURQUOI et depuis quand, sinon c'est un défaut effacé.
     for (const x of ATTENDU.filter((y) => y.etat === "INFIRMÉ")) {
       expect(x.rejeu, `${x.famille} sur ${x.id}`).toBe("PASS");
       expect(String((x.infirmee || {}).motif || "").length, `motif de ${x.id}`).toBeGreaterThan(60);
+    }
+    // Et une réparée pareil : rejouée PASS, sans écart, la réparation nommée.
+    for (const x of ATTENDU.filter((y) => y.etat === "RÉPARÉ")) {
+      expect(x.rejeu, `${x.famille} sur ${x.id}`).toBe("PASS");
+      expect(x.ecart, `écart de ${x.id}`).toEqual([]);
+      expect(String(x.repariert || "").length, `réparation de ${x.id}`).toBeGreaterThan(60);
     }
     // chaque cause attendue appartient à un cas rejoué, et chaque cas porte au
     // moins une cause : sans cela, le banc affirmerait moins qu'il ne prétend.

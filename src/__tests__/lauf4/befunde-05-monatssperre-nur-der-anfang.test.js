@@ -87,14 +87,18 @@ beforeEach(() => {
 //  ① LES LIGNES D'AUJOURD'HUI (clause 546)
 // ------------------------------------------------------------
 describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'hui", () => {
-  it("l.122 juge `zrVon`, l.163 juge `von`, l.80 réduit au mois par slice(0, 7)", () => {
+  it("le garde juge `zrVon` et `von`, et réduit au mois par slice(0, 7) — les trois lignes se dérivent du contenu", () => {
     const l = SRC.split("\n");
-    // BEFUNDE cite l.104 et l.140 ; le correctif n°465 du lot K7 les a
-    // déplacées de dix-huit et vingt-trois lignes. Le code d'aujourd'hui fait
-    // foi, et le banc dit où elles sont.
-    expect(l[151]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);"); // 16.10 : deplacee
-    expect(l[199]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);"); // 16.10 : deplacee
-    expect(l[81]).toContain('const m = String(datum || "").slice(0, 7);'); // 16.10 : deplacee
+    // BEFUNDE cite l.104 et l.140 ; les correctifs des 16 et 18.10 les ont
+    // déplacées DEUX fois. 18.10 : un numéro de ligne cité appartient à une
+    // branche — le banc dérive désormais les positions du contenu, et
+    // n'affirme que l'EXISTENCE et l'ORDRE, qui sont le constat.
+    const zBest = l.findIndex((z) => z.includes("const zuBest = await rechnungMonatVerriegelt(zrVon);"));
+    const zZeit = l.findIndex((z) => z.includes("const zuZeitraum = await rechnungMonatVerriegelt(von);"));
+    const zMon = l.findIndex((z) => z.includes('const m = String(datum || "").slice(0, 7);'));
+    expect(zMon, "la réduction au mois a disparu").toBeGreaterThanOrEqual(0);
+    expect(zBest, "le garde de bestaetigen a disparu").toBeGreaterThan(zMon);
+    expect(zZeit, "le garde de zeitraumZuordnen a disparu").toBeGreaterThan(zBest);
   });
 
   it("le correctif n°465 est bien là : la RÉPÉTITION passe devant le verrou", () => {

@@ -279,7 +279,13 @@ export const IDIOM = {
   // boucle de `fahrerAusgefallen` — mais il n'efface rien et ne doit aucun
   // motif. `loeschen`, `stornieren`, `verwerfen`, si.
   machtRueckgaengig: /(loesch|entfern|storn|zuruecknehm|zurueckzieh|aufheb|verwerf|widerruf|rueckgaengig|zuruecksetz|abbrech|absag|leeren|trennen|ablehn|abweis)/i,
-  selbstUmkehr: /(setzen|umschalten|wechseln|aendern|bearbeiten|korrigieren|feld|regeln|einstellungen|verschieben|write|sortier|markier|pinn|hinterleg|status)/i,
+  // 18.10.2026 (train 4) — « neuEntscheiden » entre dans la famille : une
+  // porte qui RE-DÉCIDE (akzeptiert ↔ abgelehnt par le même geste, la
+  // première décision gardée dans ersteEntscheidung) se défait d'elle-même,
+  // comme la Schuldfrage. Son vert d'avant venait d'une déclaration
+  // @rueckweg du VOISIN, héritée par la lecture non bornée — mesuré sur
+  // materialRepository.rueckgabeNeuEntscheiden, seule porte de cette forme.
+  selbstUmkehr: /(setzen|umschalten|wechseln|aendern|bearbeiten|korrigieren|feld|regeln|einstellungen|verschieben|write|sortier|markier|pinn|hinterleg|status|neuentscheid)/i,
   // LA PORTE QUI SUIT UN FAIT au lieu d'en créer un : un rapprochement, un
   // rappel, une migration, une vérification. Il n'y a rien à reprendre —
   // le fait vit ailleurs, et c'est LUI qui a son retour.
@@ -665,13 +671,29 @@ export function wachenVon(text, zeilen) {
   return raus;
 }
 
-/** `@rueckweg <soeur>` écrit dans les douze lignes au-dessus d'une porte :
- *  la paire que le NOM ne dit pas (`antwort` ↔ `zuruecknehmen`). Elle est
- *  VÉRIFIÉE par le contrôle ⑪ — la sœur doit exister dans le repository. */
+/** `@rueckweg <soeur>` écrit au-dessus d'une porte : la paire que le NOM ne
+ *  dit pas (`antwort` ↔ `zuruecknehmen`). Elle est VÉRIFIÉE par le contrôle
+ *  ⑪ — la sœur doit exister dans le repository.
+ *
+ *  18.10.2026 · train 4 — LA MARQUE NE DÉBORDE PLUS SUR LA PORTE VOISINE.
+ *  La lecture balayait douze lignes SANS BORNE : une pile de transferts d'une
+ *  ligne (`async x(a) { return kv.x(a); },`) héritait de la déclaration du
+ *  voisin du dessus. Mesuré : `@rueckweg bewertungZuruecknehmen`, écrit pour
+ *  `ereignisEntscheiden` (notation/repository.js), peignait AUSSI
+ *  `stellungnahmeAntworten` (2 lignes dessous) et `stellungnahmeStatus` ; et
+ *  la marque de `markAlleGelesen` (notifications) peignait `bestaetigen`,
+ *  `ablehnen` et `erinnern`. La règle, la même que `markeUeber` (Q-B1) en
+ *  plus stricte : on remonte depuis la porte, les lignes vides et les
+ *  commentaires se traversent, et la PREMIÈRE ligne de code borne la
+ *  lecture — la marque au-delà appartient à une autre porte. Cette règle se
+ *  nomme `rueckwegGrenze`, et le registre porte ses pertes sous ce mot. */
 export function rueckwegErklaert(zeilen, zeile) {
-  for (let i = Math.max(0, zeile - 13); i < zeile - 1; i++) {
-    const m = /@rueckweg\s+([A-Za-z_$][\w$]*)/.exec(zeilen[i] || "");
+  for (let i = zeile - 2; i >= Math.max(0, zeile - 13); i--) {
+    const z = String(zeilen[i] || "").trim();
+    const m = /@rueckweg\s+([A-Za-z_$][\w$]*)/.exec(z);
     if (m) return m[1];
+    if (!z || z.startsWith("//") || z.startsWith("*") || z.startsWith("/*")) continue;
+    return "";
   }
   return "";
 }
@@ -2920,7 +2942,19 @@ export const KRITERIEN = JSON.stringify({
     // ============================================================
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
     "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
-    "korpusOhneRang", "anhaengenGeklammert", "harteLoeschung", "nurLesenGarde"],
+    "korpusOhneRang", "anhaengenGeklammert", "harteLoeschung", "nurLesenGarde",
+    //  · `rueckwegGrenze` (18.10, train 4) — la declaration @rueckweg ne
+    //    deborde plus sur la porte voisine : la lecture remonte depuis la
+    //    porte, traverse vides et commentaires, et la premiere ligne de CODE
+    //    la borne. Mesure : SEPT verts RÜCKWEG retires, tous HERITES d'une
+    //    pile de transferts d'une ligne (stellungnahmeAntworten et
+    //    stellungnahmeStatus sous la marque d'ereignisEntscheiden ;
+    //    bestaetigen, ablehnen et erinnern sous celle de markAlleGelesen ;
+    //    tauschKollegeAntwort, qrEinzelKategorieSetzen, verbrauchsartSetzen
+    //    et rueckgabeNeuEntscheiden sous leurs voisines) ; et « neuEntscheiden »
+    //    entre dans selbstUmkehr (R2), une porte qui re-decide se defait
+    //    d'elle-meme, comme la Schuldfrage.
+    "rueckwegGrenze"],
 });
 
 // ------------------------------------------------------------

@@ -3352,9 +3352,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:508)",
+   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:515)",
    "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-   "torOrt": "src/modules/durchfuehrung/repository.js:508",
+   "torOrt": "src/modules/durchfuehrung/repository.js:515",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "eintraege": [
@@ -3422,7 +3422,7 @@
      "porte": "durchfuehrungRepository.alleDurchgefuehrt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:622",
+     "zeile": "src/modules/durchfuehrung/repository.js:629",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3430,7 +3430,7 @@
      "porte": "durchfuehrungRepository.alleDurchgefuehrt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:555",
+     "zeile": "src/modules/durchfuehrung/repository.js:562",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3440,7 +3440,7 @@
      "porte": "durchfuehrungRepository.alleDurchgefuehrt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:569",
+     "zeile": "src/modules/durchfuehrung/repository.js:576",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur les mêmes lignes, la porte réécrit les mêmes constats (même st, nouvel ts) ; vorherSt vaut déjà durchgefuehrt, donc aucune seconde ligne de Verlauf et aucune pénalité ni cloche défaite",
@@ -3450,7 +3450,7 @@
      "porte": "durchfuehrungRepository.alleDurchgefuehrt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:592",
+     "zeile": "src/modules/durchfuehrung/repository.js:599",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "durchfuehrung_durchgefuehrt",
@@ -3513,9 +3513,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:508)",
+   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:515)",
    "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-   "torOrt": "src/modules/durchfuehrung/repository.js:508",
+   "torOrt": "src/modules/durchfuehrung/repository.js:515",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "eintraege": [
@@ -3542,7 +3542,7 @@
      "filter": {
       "key": "eq.state:durchfuehrung"
      },
-     "quelle": "src/modules/durchfuehrung/repository.js:580"
+     "quelle": "src/modules/durchfuehrung/repository.js:587"
     }
    },
    "erwartet": {
@@ -3566,7 +3566,7 @@
      "porte": "durchfuehrungRepository.alleDurchgefuehrt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:622",
+     "zeile": "src/modules/durchfuehrung/repository.js:629",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -3616,9 +3616,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:508)",
+   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:515)",
    "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-   "torOrt": "src/modules/durchfuehrung/repository.js:508",
+   "torOrt": "src/modules/durchfuehrung/repository.js:515",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "eintraege": [
@@ -3642,7 +3642,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:durchfuehrung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/durchfuehrung/repository.js:580"
+      "clefQuelle": "src/modules/durchfuehrung/repository.js:587"
      },
      {
       "was": "état final",
@@ -3672,14 +3672,14 @@
      "porte": "durchfuehrungRepository.alleDurchgefuehrt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:580",
+     "zeile": "src/modules/durchfuehrung/repository.js:587",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:durchfuehrung",
-      "clefQuelle": "src/modules/durchfuehrung/repository.js:580"
+      "clefQuelle": "src/modules/durchfuehrung/repository.js:587"
      },
      "endzustand": "les trois constats durchgefuehrt (Camille Perrin, Lukas Brandt, Emre Kaya) sont dans state:durchfuehrung ; la seconde écriture, rejouée sur l'état frais, relit le magasin avant d'ajouter la sienne, rien n'est perdu"
     }
@@ -3770,7 +3770,7 @@
      "porte": "durchfuehrungRepository.sakraMeldung",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:622",
+     "zeile": "src/modules/durchfuehrung/repository.js:629",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3893,7 +3893,7 @@
      "porte": "durchfuehrungRepository.sakraMeldung",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:622",
+     "zeile": "src/modules/durchfuehrung/repository.js:629",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -12311,6 +12311,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -12338,20 +12342,30 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "MISSING REASON",
-    "DOUBLE CLICK"
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
      "porte": "klaerungRepository.antworten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:160",
+     "zeile": "src/modules/ln/klaerung.js:166",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
+    },
+    {
+     "porte": "klaerungRepository.antworten",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/klaerung.js:115",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule Klärung beantwortet dans state:lnklaerung, mais le second appel n'est pas retenu : la porte ne regarde pas le statut, elle réécrit la même réponse (nouvel antwortTs) et laisse une seconde ligne klaerung_beantwortet et une seconde cloche à dispo:lnb (sans id, elle s'ajoute)"
     },
     {
      "porte": "klaerungRepository.antworten",
@@ -12367,7 +12381,7 @@
      "porte": "klaerungRepository.antworten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:114",
+     "zeile": "src/modules/ln/klaerung.js:120",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "klaerung_beantwortet",
@@ -12377,7 +12391,7 @@
      "porte": "klaerungRepository.antworten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:120",
+     "zeile": "src/modules/ln/klaerung.js:126",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12392,24 +12406,15 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : antworten ne défait rien et n'a aucun champ de motif ; la réponse elle-même est le contenu obligatoire (« Die Antwort ist Pflicht », klaerung.js:107), pas un Grund"
-    },
-    {
-     "porte": "klaerungRepository.antworten",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D4",
-     "bedeutung": "Das Tor ersetzt einen GANZEN Schlüssel durch den übergebenen Wert (ohne Verschmelzung mit dem vorigen Zustand, ohne Anhäufung): ein zweiter Klick setzt denselben Wert an dieselbe Stelle — nichts verdoppelt sich, und es gibt keinen Vorzustand zu vergleichen",
-     "ergebnis": "ok",
-     "erwartung": "ohne D4 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
     "kontrolle:klaerungRepository.antworten|GOOD ACTOR",
+    "kontrolle:klaerungRepository.antworten|DOUBLE CLICK",
     "kontrolle:klaerungRepository.antworten|IDEMPOTENCE",
     "kontrolle:klaerungRepository.antworten|AUDIT",
     "kontrolle:klaerungRepository.antworten|NOTIFICATION",
     "kontrolle:klaerungRepository.antworten|MISSING REASON",
-    "kontrolle:klaerungRepository.antworten|DOUBLE CLICK",
     "tor:klaerungRepository.antworten"
    ],
    "banc": {
@@ -12479,7 +12484,7 @@
      "porte": "klaerungRepository.antworten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:160",
+     "zeile": "src/modules/ln/klaerung.js:166",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -12548,7 +12553,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/klaerung.js:113"
+      "clefQuelle": "src/modules/ln/klaerung.js:119"
      },
      {
       "was": "état final",
@@ -12578,14 +12583,14 @@
      "porte": "klaerungRepository.antworten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:113",
+     "zeile": "src/modules/ln/klaerung.js:119",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lnklaerung",
-      "clefQuelle": "src/modules/ln/klaerung.js:113"
+      "clefQuelle": "src/modules/ln/klaerung.js:119"
      },
      "endzustand": "les deux Klärungen portent leur réponse (statut beantwortet) : la seconde écriture, rejouée sur l'état frais, relit la liste avant de remplacer sa Klärung, la première réponse reste"
     }
@@ -12989,7 +12994,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:171",
+     "zeile": "src/modules/ln/anfrageRepository.js:181",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13007,7 +13012,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:79",
+     "zeile": "src/modules/ln/anfrageRepository.js:89",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même box plus de 60 secondes après, la porte ne crée pas de seconde entrée : elle relance l'entrée offen (même id, mahnungen + 1, letzteMahnung, empfaenger remplacés)",
@@ -13017,7 +13022,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:85",
+     "zeile": "src/modules/ln/anfrageRepository.js:95",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_angefordert",
@@ -13027,7 +13032,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:98",
+     "zeile": "src/modules/ln/anfrageRepository.js:108",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -13130,7 +13135,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:171",
+     "zeile": "src/modules/ln/anfrageRepository.js:181",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -13219,7 +13224,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lnanfragen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/anfrageRepository.js:78"
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:88"
      },
      {
       "was": "état final",
@@ -13249,14 +13254,14 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:78",
+     "zeile": "src/modules/ln/anfrageRepository.js:88",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lnanfragen",
-      "clefQuelle": "src/modules/ln/anfrageRepository.js:78"
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:88"
      },
      "endzustand": "state:lnanfragen porte les deux réclamations offen (B07 puis B01) : la seconde écriture, refusée par le serveur, est rejouée sur la liste fraîche et s'y ajoute, rien n'est perdu"
     }
@@ -13296,9 +13301,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:113",
+   "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box"
    },
@@ -13355,9 +13360,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:113",
+   "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "grund": "hochgeladen",
@@ -13411,7 +13416,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:171",
+     "zeile": "src/modules/ln/anfrageRepository.js:181",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13419,7 +13424,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:118",
+     "zeile": "src/modules/ln/anfrageRepository.js:128",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13429,7 +13434,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:125",
+     "zeile": "src/modules/ln/anfrageRepository.js:135",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_anfrage_erledigt",
@@ -13489,9 +13494,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:113",
+   "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "grund": "hochgeladen",
@@ -13525,7 +13530,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:171",
+     "zeile": "src/modules/ln/anfrageRepository.js:181",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -13572,9 +13577,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:113",
+   "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|0|box",
     "grund": "eingereicht",
@@ -13589,7 +13594,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lnanfragen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/ln/anfrageRepository.js:123"
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:133"
      },
      {
       "was": "état final",
@@ -13619,14 +13624,14 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:123",
+     "zeile": "src/modules/ln/anfrageRepository.js:133",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lnanfragen",
-      "clefQuelle": "src/modules/ln/anfrageRepository.js:123"
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:133"
      },
      "endzustand": "les deux réclamations (B07 et B01) sont erledigt dans state:lnanfragen : la seconde écriture, refusée par le serveur, est rejouée sur la liste fraîche, rien n'est perdu"
     }
@@ -19652,7 +19657,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Bereits entschieden",
-      "quelle": "src/modules/verwaltung/repository.js:2284"
+      "quelle": "src/modules/verwaltung/repository.js:2295"
      },
      "gelesen": "une seule décision, une seule ligne einsatz_freigabe_freigegeben, une seule cloche chez dispo:verwaltung ; le second clic trouve la demande déjà tranchée"
     },
@@ -19831,7 +19836,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bereits entschieden",
-    "quelle": "src/modules/verwaltung/repository.js:2284",
+    "quelle": "src/modules/verwaltung/repository.js:2295",
     "werte": [
      {
       "was": "collision du magasin",
@@ -19871,7 +19876,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Bereits entschieden",
-     "quelle": "src/modules/verwaltung/repository.js:2284",
+     "quelle": "src/modules/verwaltung/repository.js:2295",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -22333,9 +22338,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:508)",
+   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:515)",
    "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-   "torOrt": "src/modules/durchfuehrung/repository.js:508",
+   "torOrt": "src/modules/durchfuehrung/repository.js:515",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "eintraege": [
@@ -22362,7 +22367,7 @@
      "filter": {
       "key": "eq.state:durchfuehrung"
      },
-     "quelle": "src/modules/durchfuehrung/repository.js:580"
+     "quelle": "src/modules/durchfuehrung/repository.js:587"
     }
    },
    "erwartet": {
@@ -22386,7 +22391,7 @@
      "porte": "durchfuehrungRepository.alleDurchgefuehrt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:622",
+     "zeile": "src/modules/durchfuehrung/repository.js:629",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -22470,7 +22475,7 @@
      "porte": "durchfuehrungRepository.sakraMeldung",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:622",
+     "zeile": "src/modules/durchfuehrung/repository.js:629",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -22541,7 +22546,7 @@
      "filter": {
       "key": "eq.state:durchfuehrung"
      },
-     "quelle": "src/modules/durchfuehrung/repository.js:308"
+     "quelle": "src/modules/durchfuehrung/repository.js:315"
     }
    },
    "erwartet": {
@@ -22565,7 +22570,7 @@
      "porte": "durchfuehrungRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:622",
+     "zeile": "src/modules/durchfuehrung/repository.js:629",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -22741,7 +22746,7 @@
      "porte": "klaerungRepository.antworten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:160",
+     "zeile": "src/modules/ln/klaerung.js:166",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -23589,7 +23594,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:171",
+     "zeile": "src/modules/ln/anfrageRepository.js:181",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -23638,9 +23643,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:113",
+   "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "grund": "hochgeladen",
@@ -23674,7 +23679,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:171",
+     "zeile": "src/modules/ln/anfrageRepository.js:181",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -24114,9 +24119,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1085)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1085",
    "eingabe": {
     "mitarbeiterId": "m13",
     "quelle": "manuell",
@@ -28551,7 +28556,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:988"
+    "quelle": "src/modules/fuhrpark/repository.js:996"
    },
    "lesen": [
     {
@@ -28573,7 +28578,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:988"
+     "quelle": "src/modules/fuhrpark/repository.js:996"
     }
    ],
    "deckt": [
@@ -33599,9 +33604,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1085)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1085",
    "eingabe": {
     "mitarbeiterId": "m15",
     "quelle": "manuell",
@@ -33671,9 +33676,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1085)",
    "tor": "durchfuehrungRepository.setzen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1085",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Piotr Zieliński",
@@ -38224,9 +38229,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
    "tor": "lnAnfrageRepository.anfordern",
-   "torOrt": "src/modules/ln/anfrageRepository.js:113",
+   "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "tag": "23.11-29.11.26",
@@ -39009,7 +39014,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bereits entschieden",
-    "quelle": "src/modules/verwaltung/repository.js:2284"
+    "quelle": "src/modules/verwaltung/repository.js:2295"
    },
    "lesen": [
     {
@@ -39031,7 +39036,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Bereits entschieden",
-     "quelle": "src/modules/verwaltung/repository.js:2284",
+     "quelle": "src/modules/verwaltung/repository.js:2295",
      "erwartung": "R2 contredit la source : après freigegeben, reposer l'autre valeur (abgelehnt) par la même porte est refusé, une décision ne se reprend pas elle-même ; le retour passe par einsatzFreigabeZurueckziehen"
     }
    ],
@@ -39755,9 +39760,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:508)",
+   "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:515)",
    "tor": "durchfuehrungRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/repository.js:508",
+   "torOrt": "src/modules/durchfuehrung/repository.js:515",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Camille Perrin",
@@ -40237,6 +40242,235 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.alsErhalten#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|rueckweg|lnManagementRepository.boxNeuZuordnen#kontrolle",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T21:19",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:795)",
+   "tor": "lnManagementRepository.boxNeuZuordnen",
+   "torOrt": "src/modules/ln/managementRepository.js:795",
+   "eingabe": {
+    "vonBoxKey": "23.11-29.11.26|3|box",
+    "zielBoxKey": "23.11-29.11.26|2|box",
+    "rec": {
+     "typ": "manuell",
+     "bestaetigt": true,
+     "von": "2026-11-26",
+     "bis": "2026-11-29",
+     "vonD": 3,
+     "bisD": 6,
+     "tage": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "akteur": "Carla Ihde",
+     "baustelle": "VT2609-B03 Karlsruhe"
+    },
+    "akteur": "Carla Ihde",
+    "vonBaustelle": "VT2609-B04 Saarbrücken",
+    "zielBaustelle": "VT2609-B03 Karlsruhe",
+    "monat": "2026-11",
+    "zielMonat": "2026-11"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-box-neu-zuordnen",
+     "ort": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lnManagementRepository.boxNeuZuordnen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/managementRepository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "lnManagementRepository.boxNeuZuordnen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lnManagementRepository.boxNeuZuordnen|RÜCKWEG",
+    "tor:lnManagementRepository.boxNeuZuordnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Carla Ihde défait lnManagementRepository.boxNeuZuordnen par lnManagementRepository.boxNeuZuordnen : l'état d'avant revient",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "lnb-box-neu-zuordnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+   },
+   "funktion": [
+    "BE|lnb|lnb-box-neu-zuordnen"
+   ],
+   "nach": [
+    "2026-11-29|lnb|passage|lnManagementRepository.boxNeuZuordnen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|rueckweg|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T21:19",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:715)",
+   "tor": "lnManagementRepository.boxZuordnungAufheben",
+   "torOrt": "src/modules/ln/managementRepository.js:715",
+   "eingabe": {
+    "tag": "23.11-29.11.26",
+    "bi": 5,
+    "grund": "LAUF 4, essai : période posée en bloc sur de mauvaises boxes",
+    "akteur": "Carla Ihde",
+    "rolle": "lnb",
+    "schreibRechte": null,
+    "monat": "2026-11",
+    "baustelle": "VT2609-B06 Nürnberg"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-zeitraum-multi",
+     "ort": "Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lnManagementRepository.zeitraumAlleZuordnen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/managementRepository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "lnManagementRepository.boxZuordnungAufheben"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lnManagementRepository.zeitraumAlleZuordnen|RÜCKWEG",
+    "tor:lnManagementRepository.zeitraumAlleZuordnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Carla Ihde défait lnManagementRepository.zeitraumAlleZuordnen par lnManagementRepository.boxZuordnungAufheben : l'état d'avant revient",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "lnb-zeitraum-multi"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:938 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+   },
+   "funktion": [
+    "BE|lnb|lnb-zeitraum-multi"
+   ],
+   "nach": [
+    "2026-11-29|lnb|passage|lnManagementRepository.zeitraumAlleZuordnen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|rueckweg|lohnKlaerungRepository.geklaert#kontrolle",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T21:20",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:569)",
+   "tor": "lohnKlaerungRepository.geklaert",
+   "torOrt": "src/modules/lohn/klaerung.js:569",
+   "eingabe": {
+    "id": "<id du cas au statut « Antwort erhalten »>",
+    "entscheidung": "LAUF 4, essai : décision d'origine",
+    "akteur": "Sabine Krug"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-klaerung-geklaert",
+     "ort": "Lohn (automatisch) › Klärung",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lohnKlaerungRepository.geklaert",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/klaerung.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "lohnKlaerungRepository.geklaert"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lohnKlaerungRepository.geklaert|RÜCKWEG",
+    "tor:lohnKlaerungRepository.geklaert"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Sabine Krug défait lohnKlaerungRepository.geklaert par lohnKlaerungRepository.geklaert : l'état d'avant revient",
+   "rezept": {
+    "schirm": "lohnauto",
+    "ankerVorschlag": [
+     "lohn-klaerung-geklaert"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-geklaert » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "funktion": [
+    "BE|lohn|lohn-klaerung-geklaert"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.geklaert#kontrolle"
    ]
   }
  ]

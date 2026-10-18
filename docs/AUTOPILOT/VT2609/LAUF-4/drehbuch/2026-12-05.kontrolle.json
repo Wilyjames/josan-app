@@ -2394,6 +2394,14 @@
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait l'archivage posé par archivieren ; archiver puis rouvrir : l'écran Posteingang relit le fil hors de l'Archiv, la ligne faden_archiviert reste et faden_wieder_geoeffnet la suit"
+    },
+    {
+     "porte": "chatRepository.archivieren",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/chat/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : chatRepository.reaktivieren défait l'écriture de chatRepository.archivieren",
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -2404,7 +2412,9 @@
     "kontrolle:chatRepository.reaktivieren|IDEMPOTENCE",
     "kontrolle:chatRepository.reaktivieren|NOTIFICATION",
     "kontrolle:chatRepository.reaktivieren|RÜCKWEG",
-    "tor:chatRepository.reaktivieren"
+    "kontrolle:chatRepository.archivieren|RÜCKWEG",
+    "tor:chatRepository.reaktivieren",
+    "tor:chatRepository.archivieren"
    ],
    "banc": {
     "spielbar": true

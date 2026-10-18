@@ -168,6 +168,18 @@ const RUECK = GLEICHE_REGEL ? VERLUSTE.map((v) => v.text) : [];
 //  présente, jamais sur un comportement.
 // ============================================================
 const REGEL_GEAENDERT = {
+  "RÜCKWEG": {
+    wort: "rueckwegGrenze",
+    motif: "18.10 (train 4) : la declaration @rueckweg ne deborde plus sur la porte voisine — "
+      + "la lecture remonte depuis la porte, traverse vides et commentaires, et la premiere ligne "
+      + "de CODE la borne (rueckwegErklaert). Mesure : la marque de ereignisEntscheiden peignait "
+      + "stellungnahmeAntworten et stellungnahmeStatus (notation, transferts d'une ligne empiles), "
+      + "celle de markAlleGelesen peignait bestaetigen, ablehnen et erinnern (notifications), celle "
+      + "de rueckgabeEinreichen peignait ses voisines (material) : six verts retires etaient des "
+      + "verts HERITES, pas mesures. Meme jour : « neuEntscheiden » entre dans selbstUmkehr (R2) — "
+      + "une porte qui re-decide se defait d'elle-meme, comme la Schuldfrage ; "
+      + "rueckgabeNeuEntscheiden, seule porte de cette forme, passe de vert herite a R2.",
+  },
   "DOUBLE CLICK": {
     wort: "zweiterKlickZustand",
     motif: "une garde d'EXISTENCE (if (!alt) throw) ne compte plus comme garde de second clic : "

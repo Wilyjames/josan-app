@@ -3608,7 +3608,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:980",
+     "zeile": "src/modules/lohn/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3739,7 +3739,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:980",
+     "zeile": "src/modules/lohn/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -3888,9 +3888,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:941",
+   "torOrt": "src/modules/lohn/repository.js:948",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -3936,7 +3936,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:980",
+     "zeile": "src/modules/lohn/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3944,7 +3944,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:950",
+     "zeile": "src/modules/lohn/repository.js:957",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachweis_erzeugt",
@@ -4026,9 +4026,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:941",
+   "torOrt": "src/modules/lohn/repository.js:948",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4058,7 +4058,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:980",
+     "zeile": "src/modules/lohn/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4109,9 +4109,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/lohn/repository.js:941",
+   "torOrt": "src/modules/lohn/repository.js:948",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4250,7 +4250,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:980",
+     "zeile": "src/modules/lohn/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4258,7 +4258,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:720",
+     "zeile": "src/modules/lohn/repository.js:723",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4268,7 +4268,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:733",
+     "zeile": "src/modules/lohn/repository.js:740",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vma_regel_geaendert",
@@ -4377,7 +4377,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:980",
+     "zeile": "src/modules/lohn/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4444,7 +4444,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsaetze",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/repository.js:729"
+      "clefQuelle": "src/modules/lohn/repository.js:736"
      },
      {
       "was": "état final",
@@ -4474,14 +4474,14 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:729",
+     "zeile": "src/modules/lohn/repository.js:736",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnsaetze",
-      "clefQuelle": "src/modules/lohn/repository.js:729"
+      "clefQuelle": "src/modules/lohn/repository.js:736"
      },
      "endzustand": "le régime porte auszahlung dès le 01.12 (premier onglet) ET le seuil 9 h (second onglet) : la règle se fusionne sur state:lohnsaetze relu frais, rien de perdu"
     }
@@ -5651,7 +5651,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -5702,6 +5703,15 @@
      "an": [
       "ma:{maId}"
      ]
+    },
+    {
+     "porte": "materialRepository.rueckgabeNeuEntscheiden",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "ohne R2 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -5710,6 +5720,7 @@
     "kontrolle:materialRepository.rueckgabeNeuEntscheiden|IDEMPOTENCE",
     "kontrolle:materialRepository.rueckgabeNeuEntscheiden|AUDIT",
     "kontrolle:materialRepository.rueckgabeNeuEntscheiden|NOTIFICATION",
+    "kontrolle:materialRepository.rueckgabeNeuEntscheiden|RÜCKWEG",
     "tor:materialRepository.rueckgabeNeuEntscheiden"
    ],
    "banc": {
@@ -7161,7 +7172,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7189,7 +7200,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:278",
+     "zeile": "src/modules/statistik/befunde.js:284",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "befund_aufgabe_verknuepft",
@@ -7199,7 +7210,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:282",
+     "zeile": "src/modules/statistik/befunde.js:288",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -7265,7 +7276,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:277"
+     "quelle": "src/modules/statistik/befunde.js:283"
     }
    },
    "erwartet": {
@@ -7289,7 +7300,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -7354,7 +7365,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/befunde.js:277"
+      "clefQuelle": "src/modules/statistik/befunde.js:283"
      },
      {
       "was": "état final",
@@ -7384,14 +7395,14 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:277",
+     "zeile": "src/modules/statistik/befunde.js:283",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:277"
+      "clefQuelle": "src/modules/statistik/befunde.js:283"
      },
      "endzustand": "les deux Befunde portent chacun leur Aufgabe et passent à in_arbeit ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -7571,7 +7582,7 @@
      "porte": "befundRepository.befundAbschliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7692,7 +7703,7 @@
      "porte": "befundRepository.befundAbschliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -7983,7 +7994,7 @@
      "porte": "befundRepository.befundAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8120,7 +8131,7 @@
      "porte": "befundRepository.befundAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -9489,7 +9500,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für {name} ab dem {von} ist bereits eine Entscheidung festgehalten {(wahl)}. Erst zurücknehmen, dann neu entscheiden.",
-      "quelle": "src/modules/unterkunft/repository.js:1895"
+      "quelle": "src/modules/unterkunft/repository.js:1925"
      },
      "gelesen": "une seule décision vivante pour m05, B07 et le 2026-12-01, une seule ligne unterkunft_entscheidung_festgehalten, un seul avis par destinataire : le second appel trouve la décision déjà tenue et se fait refuser"
     },
@@ -18724,9 +18735,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:292)",
+   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:298)",
    "tor": "befundRepository.aufgabeTrennen",
-   "torOrt": "src/modules/statistik/befunde.js:292",
+   "torOrt": "src/modules/statistik/befunde.js:298",
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Aufgabe mal liée",
@@ -18754,7 +18765,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -18807,7 +18818,7 @@
      "filter": {
       "key": "eq.state:statistik_befunde"
      },
-     "quelle": "src/modules/statistik/befunde.js:277"
+     "quelle": "src/modules/statistik/befunde.js:283"
     }
    },
    "erwartet": {
@@ -18831,7 +18842,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -18915,7 +18926,7 @@
      "porte": "befundRepository.befundAbschliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -19014,7 +19025,7 @@
      "porte": "befundRepository.befundAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -19092,7 +19103,7 @@
      "porte": "befundRepository.befundWiedereroeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -19162,7 +19173,7 @@
      "porte": "befundRepository.befundZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -20156,9 +20167,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:359)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:366)",
    "tor": "wirtschaftRegelnRepository.setzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:359",
+   "torOrt": "src/modules/statistik/entscheidungen.js:366",
    "eingabe": {
     "patch": {
      "margeGruen": 15,
@@ -20195,7 +20206,7 @@
      "porte": "wirtschaftRegelnRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:422",
+     "zeile": "src/modules/statistik/entscheidungen.js:429",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -20243,9 +20254,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:396)",
+   "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:403)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-   "torOrt": "src/modules/statistik/entscheidungen.js:396",
+   "torOrt": "src/modules/statistik/entscheidungen.js:403",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
@@ -20279,7 +20290,7 @@
      "porte": "wirtschaftRegelnRepository.zuruecksetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/entscheidungen.js:422",
+     "zeile": "src/modules/statistik/entscheidungen.js:429",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -20448,9 +20459,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:129)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:135)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:129",
+   "torOrt": "src/modules/ln/klaerung.js:135",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
@@ -20485,7 +20496,7 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:160",
+     "zeile": "src/modules/ln/klaerung.js:166",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -20577,7 +20588,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:160",
+     "zeile": "src/modules/ln/klaerung.js:166",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -27407,7 +27418,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:888"
+    "quelle": "src/modules/fuhrpark/repository.js:892"
    },
    "lesen": [
     {
@@ -27429,7 +27440,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:888"
+     "quelle": "src/modules/fuhrpark/repository.js:892"
     }
    ],
    "deckt": [
@@ -29953,9 +29964,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:292)",
+   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:298)",
    "tor": "befundRepository.aufgabeTrennen",
-   "torOrt": "src/modules/statistik/befunde.js:292",
+   "torOrt": "src/modules/statistik/befunde.js:298",
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "",
@@ -29972,7 +29983,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Trennen der Aufgabe braucht einen Grund — er bleibt im Verlauf.",
-    "quelle": "src/modules/statistik/befunde.js:294"
+    "quelle": "src/modules/statistik/befunde.js:300"
    },
    "lesen": [],
    "kontrollen": [
@@ -29983,11 +29994,11 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:293",
+     "zeile": "src/modules/statistik/befunde.js:299",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Trennen der Aufgabe braucht einen Grund — er bleibt im Verlauf.",
-     "quelle": "src/modules/statistik/befunde.js:294"
+     "quelle": "src/modules/statistik/befunde.js:300"
     }
    ],
    "deckt": [
@@ -30015,9 +30026,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:292)",
+   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:298)",
    "tor": "befundRepository.aufgabeTrennen",
-   "torOrt": "src/modules/statistik/befunde.js:292",
+   "torOrt": "src/modules/statistik/befunde.js:298",
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Aufgabe mal liée",
@@ -30071,7 +30082,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30079,7 +30090,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:298",
+     "zeile": "src/modules/statistik/befunde.js:304",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30089,7 +30100,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:296",
+     "zeile": "src/modules/statistik/befunde.js:302",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un Befund sans Aufgabe est rendu tel quel : pas de seconde ligne de verlauf ni de Verlauf central",
@@ -30099,7 +30110,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:306",
+     "zeile": "src/modules/statistik/befunde.js:312",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "befund_aufgabe_getrennt",
@@ -30109,7 +30120,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:309",
+     "zeile": "src/modules/statistik/befunde.js:315",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -30124,6 +30135,14 @@
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait l'état posé par hin.tor ; le Befund in_arbeit repasse à « offen » sans aufgabeId (getrennteAufgabe garde l'ancienne), l'écran Wirtschaft relit « Aufgabe anlegen »"
+    },
+    {
+     "porte": "befundRepository.aufgabeVerknuepfen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/statistik/befunde.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : befundRepository.aufgabeTrennen défait l'écriture de befundRepository.aufgabeVerknuepfen",
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -30133,7 +30152,9 @@
     "kontrolle:befundRepository.aufgabeTrennen|AUDIT",
     "kontrolle:befundRepository.aufgabeTrennen|NOTIFICATION",
     "kontrolle:befundRepository.aufgabeTrennen|RÜCKWEG",
-    "tor:befundRepository.aufgabeTrennen"
+    "kontrolle:befundRepository.aufgabeVerknuepfen|RÜCKWEG",
+    "tor:befundRepository.aufgabeTrennen",
+    "tor:befundRepository.aufgabeVerknuepfen"
    ],
    "banc": {
     "spielbar": true
@@ -30162,9 +30183,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:292)",
+   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:298)",
    "tor": "befundRepository.aufgabeTrennen",
-   "torOrt": "src/modules/statistik/befunde.js:292",
+   "torOrt": "src/modules/statistik/befunde.js:298",
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Aufgabe mal liée",
@@ -30192,7 +30213,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -30234,9 +30255,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:292)",
+   "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeTrennen (src/modules/statistik/befunde.js:298)",
    "tor": "befundRepository.aufgabeTrennen",
-   "torOrt": "src/modules/statistik/befunde.js:292",
+   "torOrt": "src/modules/statistik/befunde.js:298",
    "eingabe": {
     "id": "{id d'un second Befund de la même Baustelle}",
     "grund": "LAUF 4, essai : second onglet, autre Befund",
@@ -30252,7 +30273,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_befunde",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/befunde.js:305"
+      "clefQuelle": "src/modules/statistik/befunde.js:311"
      },
      {
       "was": "état final",
@@ -30269,14 +30290,14 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:305",
+     "zeile": "src/modules/statistik/befunde.js:311",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik_befunde",
-      "clefQuelle": "src/modules/statistik/befunde.js:305"
+      "clefQuelle": "src/modules/statistik/befunde.js:311"
      },
      "endzustand": "les deux Befunde sont détachés de leur Aufgabe avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
     }
@@ -30424,7 +30445,7 @@
      "porte": "befundRepository.befundWiedereroeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30477,6 +30498,14 @@
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait l'état posé par hin.tor ; le Befund abgeschlossen repasse à « offen » (ou « in_arbeit » s'il a une Aufgabe), l'écran Wirtschaft relit la mesure d'après vide"
+    },
+    {
+     "porte": "befundRepository.befundAbschliessen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/statistik/befunde.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : befundRepository.befundWiedereroeffnen défait l'écriture de befundRepository.befundAbschliessen",
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -30486,7 +30515,9 @@
     "kontrolle:befundRepository.befundWiedereroeffnen|AUDIT",
     "kontrolle:befundRepository.befundWiedereroeffnen|NOTIFICATION",
     "kontrolle:befundRepository.befundWiedereroeffnen|RÜCKWEG",
-    "tor:befundRepository.befundWiedereroeffnen"
+    "kontrolle:befundRepository.befundAbschliessen|RÜCKWEG",
+    "tor:befundRepository.befundWiedereroeffnen",
+    "tor:befundRepository.befundAbschliessen"
    ],
    "banc": {
     "spielbar": true
@@ -30546,7 +30577,7 @@
      "porte": "befundRepository.befundWiedereroeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -30778,7 +30809,7 @@
      "porte": "befundRepository.befundZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30909,7 +30940,7 @@
      "porte": "befundRepository.befundZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:330",
+     "zeile": "src/modules/statistik/befunde.js:336",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -32129,6 +32160,14 @@
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait la clôture posée par beenden ; l'écran Verträge relit le contrat « Aktiv » avec son bis d'avant et la cloche « Unterkunft-Vertrag wieder geöffnet »"
+    },
+    {
+     "porte": "unterkunftVertragRepository.beenden",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : unterkunftVertragRepository.wiederOeffnen défait l'écriture de unterkunftVertragRepository.beenden",
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -32138,7 +32177,9 @@
     "kontrolle:unterkunftVertragRepository.wiederOeffnen|AUDIT",
     "kontrolle:unterkunftVertragRepository.wiederOeffnen|NOTIFICATION",
     "kontrolle:unterkunftVertragRepository.wiederOeffnen|RÜCKWEG",
-    "tor:unterkunftVertragRepository.wiederOeffnen"
+    "kontrolle:unterkunftVertragRepository.beenden|RÜCKWEG",
+    "tor:unterkunftVertragRepository.wiederOeffnen",
+    "tor:unterkunftVertragRepository.beenden"
    ],
    "banc": {
     "spielbar": true
@@ -33475,7 +33516,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:2672"
+    "quelle": "src/modules/verwaltung/repository.js:2683"
    },
    "lesen": [
     {
@@ -33497,7 +33538,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:2672"
+     "quelle": "src/modules/verwaltung/repository.js:2683"
     }
    ],
    "deckt": [
@@ -35638,9 +35679,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:941)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:941",
+   "torOrt": "src/modules/lohn/repository.js:948",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -36736,75 +36777,6 @@
    ]
   },
   {
-   "id": "2026-11-30|material|rueckweg|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
-   "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:14",
-   "akteur": {
-    "profil": "material",
-    "konto": "p-rolle-material"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2752)",
-   "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2752",
-   "eingabe": {
-    "id": "{id de la Rückgabe}",
-    "status": "akzeptiert",
-    "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : retour à la Freigabe, le matériel est bien rentré"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "material",
-     "schirm": "matverfolgung",
-     "anker": "material-rueckgabe-decision-changer",
-     "ort": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "materialRepository.rueckgabeNeuEntscheiden",
-     "kontrolle": "RÜCKWEG",
-     "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:undefined",
-     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
-     "ergebnis": "ok",
-     "ueber": "materialRepository.rueckgabeNeuEntscheiden"
-    }
-   ],
-   "deckt": [
-    "kontrolle:materialRepository.rueckgabeNeuEntscheiden|RÜCKWEG",
-    "tor:materialRepository.rueckgabeNeuEntscheiden"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Tim Reuter défait materialRepository.rueckgabeNeuEntscheiden par materialRepository.rueckgabeNeuEntscheiden : l'état d'avant revient",
-   "rezept": {
-    "schirm": "matverfolgung",
-    "ankerVorschlag": [
-     "material-rueckgabe-decision-changer"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeNeuEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ↩ Entscheidung ändern » ; ancre non trouvée dans le code : « material-rueckgabe-decision-changer » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "funktion": [
-    "BE|material|material-rueckgabe-decision-changer"
-   ],
-   "nach": [
-    "2026-11-30|material|passage|materialRepository.rueckgabeNeuEntscheiden#kontrolle"
-   ]
-  },
-  {
    "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T21:14",
@@ -36877,6 +36849,72 @@
    ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.transferBuchen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T21:14",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1591)",
+   "tor": "unterkunftZahlungRepository.klaerung",
+   "torOrt": "src/modules/unterkunft/repository.js:1591",
+   "eingabe": {
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
+    "an": false,
+    "akteur": "Rita Falk",
+    "grund": "geklärt"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
+     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftZahlungRepository.klaerung",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "unterkunftZahlungRepository.klaerung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftZahlungRepository.klaerung|RÜCKWEG",
+    "tor:unterkunftZahlungRepository.klaerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk défait unterkunftZahlungRepository.klaerung par unterkunftZahlungRepository.klaerung : l'état d'avant revient",
+   "rezept": {
+    "schirm": "unterkunft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.klaerung : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen »"
+   },
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-uk-vertraege"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle"
    ]
   },
   {
