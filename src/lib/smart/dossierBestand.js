@@ -592,6 +592,13 @@ export function dossierKetteVermerken(liste, id, { ketteId = null, wer, rolle = 
   if (g.fehler) return g.fehler;
   const { l, d } = g;
   const k = txt(ketteId) || null;
+  // 18.10.2026 · train 4 (famille Q20) — LA MÊME CHAÎNE NOTÉE DEUX FOIS N'EST
+  // NOTÉE QU'UNE FOIS : le magasin le disait déjà (`ketten` est un ensemble),
+  // mais la chronique, elle, prenait une ligne KETTE_GEOEFFNET à chaque rejeu
+  // du même clic (mesuré par la course : le dossier gonflait d'une ligne par
+  // double clic). L'état et sa chronique racontent la même histoire.
+  if (k && (d.ketten || []).includes(k))
+    return { liste: l, dossier: d, eintrag: null, unveraendert: true };
   const neu = fortschreiben(d, {
     ketten: k ? [...new Set([...(d.ketten || []), k])] : (d.ketten || []),
   }, { aktion: DOSSIER_AKTION.KETTE_GEOEFFNET, wer, rolle, jetzt, details: { ketteId: k } });

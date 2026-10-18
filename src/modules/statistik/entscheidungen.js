@@ -217,6 +217,13 @@ const _entscheidungen = {
     for (const k of ["kostenAktuell", "potenzialKosten", "potenzialErloes"])
       if (f[k] != null && String(f[k]).trim() !== "") patch[k] = +f[k];
     if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren.");
+    // 18.10.2026 · train 4 (famille Q20) — UNE CORRECTION QUI NE CHANGE RIEN
+    // N'EST PAS UNE CORRECTION : le rejeu du même formulaire (double clic,
+    // F5) réécrivait la carte avec un korrigiertAm neuf, une ligne « Korrektur »
+    // de plus au verlauf et une rafale d'avis — pour des valeurs identiques
+    // (mesuré par la course). La pièce se rend telle qu'elle est.
+    if (Object.keys(patch).every((k) => String(patch[k] ?? "") === String(e[k] ?? "")))
+      return { ...e, unveraendert: true };
     const kandidat = { ...e, ...patch };
     // La MÊME porte de validation que la proposition : une correction ne peut
     // pas faire entrer ce que la saisie refuse (règle 14, responsable requis).

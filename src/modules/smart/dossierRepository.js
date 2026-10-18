@@ -276,6 +276,9 @@ const roh = {
     const alt = await roh.liste();
     const r = dossierKetteVermerken(alt, id, { ketteId, wer, rolle, jetzt: jetzt || new Date().toISOString() });
     if (r.refus) return r;
+    // 18.10.2026 — le rejeu reconnu (la chaîne déjà notée) n'écrit ni ne
+    // retrace : la pièce se rend telle quelle.
+    if (r.unveraendert) return r;
     await sSet(DOSSIER_KEY, r.liste);
     await spure({ aktion: "dossier_kette_geoeffnet", akteur: wer, rolle, ref: id,
       details: { ketteId: ketteId || null } });
