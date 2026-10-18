@@ -7344,7 +7344,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même patch rejoué écrit les mêmes valeurs, date de nouveau « geaendert » et ajoute une seconde ligne de Verlauf ; un patch donné en fonction est appliqué sur l'état relu",
-     "quelle": "src/modules/projekte/repository.js:309"
+     "quelle": "src/modules/projekte/repository.js:331"
     },
     {
      "porte": "projekteRepository.aendern",
@@ -7526,7 +7526,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/projekte/repository.js:275"
+      "clefQuelle": "src/modules/projekte/repository.js:297"
      },
      {
       "was": "état final",
@@ -7563,7 +7563,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:275"
+      "clefQuelle": "src/modules/projekte/repository.js:297"
      },
      "endzustand": "le patch du second onglet est appliqué sur le projet frais relu dans la file après la collision : le budget du premier et le Soll-Personal du second sont tous deux présents"
     }
@@ -7899,7 +7899,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/projekte/repository.js:236"
+      "clefQuelle": "src/modules/projekte/repository.js:258"
      },
      {
       "was": "état final",
@@ -7936,7 +7936,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:236"
+      "clefQuelle": "src/modules/projekte/repository.js:258"
      },
      "endzustand": "la lecture est rejouée dans la file de state:projekte après la collision : les deux projets sont présents, rien de perdu"
     }
@@ -8234,7 +8234,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:kundenkataloge",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/projekte/repository.js:471"
+      "clefQuelle": "src/modules/projekte/repository.js:493"
      },
      {
       "was": "état final",
@@ -8271,7 +8271,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:kundenkataloge",
-      "clefQuelle": "src/modules/projekte/repository.js:471"
+      "clefQuelle": "src/modules/projekte/repository.js:493"
      },
      "endzustand": "le catalogue est relu dans la file après la collision et le second prix y est ajouté : les codes 250 et 275 sont présents pour le Kunde"
     }
@@ -17122,7 +17122,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund angeben — die Löschung wird protokolliert",
-    "quelle": "src/modules/projekte/repository.js:309"
+    "quelle": "src/modules/projekte/repository.js:331"
    },
    "lesen": [
     {
@@ -17144,7 +17144,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund angeben — die Löschung wird protokolliert",
-     "quelle": "src/modules/projekte/repository.js:309"
+     "quelle": "src/modules/projekte/repository.js:331"
     }
    ],
    "deckt": [

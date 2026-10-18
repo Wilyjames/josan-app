@@ -12,9 +12,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:391)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:416)",
    "tor": "anschlaegeRepository.alsGelesen",
-   "torOrt": "src/modules/anschlaege/repository.js:391",
+   "torOrt": "src/modules/anschlaege/repository.js:416",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -75,7 +75,7 @@
      "porte": "anschlaegeRepository.alsGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:465",
+     "zeile": "src/modules/anschlaege/repository.js:490",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -83,7 +83,7 @@
      "porte": "anschlaegeRepository.alsGelesen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:395",
+     "zeile": "src/modules/anschlaege/repository.js:420",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -93,11 +93,11 @@
      "porte": "anschlaegeRepository.alsGelesen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:396",
+     "zeile": "src/modules/anschlaege/repository.js:421",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit la signature de ce lecteur et rend l'état tel quel : une seule entrée, la date du premier clic reste",
-     "quelle": "src/modules/anschlaege/repository.js:395"
+     "quelle": "src/modules/anschlaege/repository.js:420"
     },
     {
      "porte": "anschlaegeRepository.alsGelesen",
@@ -166,9 +166,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:391)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:416)",
    "tor": "anschlaegeRepository.alsGelesen",
-   "torOrt": "src/modules/anschlaege/repository.js:391",
+   "torOrt": "src/modules/anschlaege/repository.js:416",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -203,7 +203,7 @@
      "porte": "anschlaegeRepository.alsGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:465",
+     "zeile": "src/modules/anschlaege/repository.js:490",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -256,9 +256,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:391)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:416)",
    "tor": "anschlaegeRepository.alsGelesen",
-   "torOrt": "src/modules/anschlaege/repository.js:391",
+   "torOrt": "src/modules/anschlaege/repository.js:416",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m04",
@@ -274,7 +274,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlag_lesungen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/anschlaege/repository.js:397"
+      "clefQuelle": "src/modules/anschlaege/repository.js:422"
      },
      {
       "was": "état final",
@@ -304,14 +304,14 @@
      "porte": "anschlaegeRepository.alsGelesen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:397",
+     "zeile": "src/modules/anschlaege/repository.js:422",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:anschlag_lesungen",
-      "clefQuelle": "src/modules/anschlaege/repository.js:397"
+      "clefQuelle": "src/modules/anschlaege/repository.js:422"
      },
      "endzustand": "les signatures de m03 et de m04 sont toutes deux dans state:anschlag_lesungen (la seconde, rejouée sur l'état frais, s'ajoute) ; rien de perdu"
     }
@@ -2087,7 +2087,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:baustellenfotos",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/dateien/repository.js:387"
+      "clefQuelle": "src/modules/dateien/repository.js:401"
      },
      {
       "was": "état final",
@@ -2124,7 +2124,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:baustellenfotos",
-      "clefQuelle": "src/modules/dateien/repository.js:387"
+      "clefQuelle": "src/modules/dateien/repository.js:401"
      },
      "endzustand": "les deux photos sont dans le dossier du Kasten ; la seconde écriture, rejouée sur l'état frais après la collision, relit la liste du premier appel et ajoute la sienne"
     }
@@ -2178,7 +2178,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — warum wechselt das Foto den Kasten?",
-    "quelle": "src/modules/dateien/repository.js:641"
+    "quelle": "src/modules/dateien/repository.js:655"
    },
    "lesen": [
     {
@@ -2200,7 +2200,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wechselt das Foto den Kasten?",
-     "quelle": "src/modules/dateien/repository.js:641",
+     "quelle": "src/modules/dateien/repository.js:655",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
     }
    ],
@@ -2478,7 +2478,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:baustellenfotos",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/dateien/repository.js:656"
+      "clefQuelle": "src/modules/dateien/repository.js:670"
      },
      {
       "was": "état final",
@@ -2515,7 +2515,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:baustellenfotos",
-      "clefQuelle": "src/modules/dateien/repository.js:656"
+      "clefQuelle": "src/modules/dateien/repository.js:670"
      },
      "endzustand": "les deux photos sont dans le Kasten d'arrivée et plus dans la source ; la seconde écriture, rejouée sur l'état frais, relit les deux listes après le premier déplacement"
     }
@@ -2809,7 +2809,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dateien_status",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/dateien/repository.js:131"
+      "clefQuelle": "src/modules/dateien/repository.js:145"
      },
      {
       "was": "état final",
@@ -2846,7 +2846,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dateien_status",
-      "clefQuelle": "src/modules/dateien/repository.js:131"
+      "clefQuelle": "src/modules/dateien/repository.js:145"
      },
      "endzustand": "le statut final est « bearbeitet » ; la seconde écriture, rejouée sur l'état frais, relit « in_bearbeitung » comme valeur d'avant, et le Verlauf porte les deux lignes (neu vers in_bearbeitung, in_bearbeitung vers bearbeitet)"
     }
@@ -23162,9 +23162,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:391)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:416)",
    "tor": "anschlaegeRepository.alsGelesen",
-   "torOrt": "src/modules/anschlaege/repository.js:391",
+   "torOrt": "src/modules/anschlaege/repository.js:416",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -23199,7 +23199,7 @@
      "porte": "anschlaegeRepository.alsGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:465",
+     "zeile": "src/modules/anschlaege/repository.js:490",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lesebestätigungen“ nicht schreiben",
@@ -23248,9 +23248,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:294)",
    "tor": "anschlaegeRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/anschlaege/repository.js:269",
+   "torOrt": "src/modules/anschlaege/repository.js:294",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -23287,7 +23287,7 @@
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:465",
+     "zeile": "src/modules/anschlaege/repository.js:490",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lesebestätigungen“ nicht schreiben",
@@ -24078,9 +24078,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:294)",
    "tor": "anschlaegeRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/anschlaege/repository.js:269",
+   "torOrt": "src/modules/anschlaege/repository.js:294",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -24099,7 +24099,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ohne Begründung ist keine Änderung möglich",
-    "quelle": "src/modules/anschlaege/repository.js:271"
+    "quelle": "src/modules/anschlaege/repository.js:296"
    },
    "lesen": [
     {
@@ -24117,11 +24117,11 @@
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:271",
+     "zeile": "src/modules/anschlaege/repository.js:296",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Änderung möglich",
-     "quelle": "src/modules/anschlaege/repository.js:271"
+     "quelle": "src/modules/anschlaege/repository.js:296"
     }
    ],
    "deckt": [
@@ -24159,9 +24159,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:294)",
    "tor": "anschlaegeRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/anschlaege/repository.js:269",
+   "torOrt": "src/modules/anschlaege/repository.js:294",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -24224,7 +24224,7 @@
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:465",
+     "zeile": "src/modules/anschlaege/repository.js:490",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -24232,14 +24232,14 @@
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:275",
+     "zeile": "src/modules/anschlaege/repository.js:300",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diesen Leser ist keine Lesebestätigung vorhanden",
-      "quelle": "src/modules/anschlaege/repository.js:275"
+      "quelle": "src/modules/anschlaege/repository.js:300"
      },
      "gelesen": "une seule signature retirée, une seule ligne lesung_zurueckgenommen ; le second clic ne trouve plus de signature et est refusé"
     },
@@ -24247,21 +24247,21 @@
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:278",
+     "zeile": "src/modules/anschlaege/repository.js:303",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une signature déjà retirée, la porte refuse (« Für diesen Leser ist keine Lesebestätigung vorhanden ») : aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/anschlaege/repository.js:275"
+     "quelle": "src/modules/anschlaege/repository.js:300"
     },
     {
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:279",
+     "zeile": "src/modules/anschlaege/repository.js:304",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lesung_zurueckgenommen",
-     "quelle": "src/modules/anschlaege/repository.js:280"
+     "quelle": "src/modules/anschlaege/repository.js:305"
     },
     {
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
@@ -24339,9 +24339,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:294)",
    "tor": "anschlaegeRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/anschlaege/repository.js:269",
+   "torOrt": "src/modules/anschlaege/repository.js:294",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -24378,7 +24378,7 @@
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:465",
+     "zeile": "src/modules/anschlaege/repository.js:490",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -24432,9 +24432,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:269)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:294)",
    "tor": "anschlaegeRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/anschlaege/repository.js:269",
+   "torOrt": "src/modules/anschlaege/repository.js:294",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m03",
@@ -24448,13 +24448,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für diesen Leser ist keine Lesebestätigung vorhanden",
-    "quelle": "src/modules/anschlaege/repository.js:275",
+    "quelle": "src/modules/anschlaege/repository.js:300",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlag_lesungen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/anschlaege/repository.js:278"
+      "clefQuelle": "src/modules/anschlaege/repository.js:303"
      },
      {
       "was": "état final",
@@ -24484,16 +24484,16 @@
      "porte": "anschlaegeRepository.lesungZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:278",
+     "zeile": "src/modules/anschlaege/repository.js:303",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diesen Leser ist keine Lesebestätigung vorhanden",
-     "quelle": "src/modules/anschlaege/repository.js:275",
+     "quelle": "src/modules/anschlaege/repository.js:300",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:anschlag_lesungen",
-      "clefQuelle": "src/modules/anschlaege/repository.js:278"
+      "clefQuelle": "src/modules/anschlaege/repository.js:303"
      },
      "endzustand": "la signature de m03 est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et est refusée ; une seule ligne lesung_zurueckgenommen"
     }
@@ -25342,7 +25342,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/dateien/repository.js:465"
+    "quelle": "src/modules/dateien/repository.js:479"
    },
    "lesen": [
     {
@@ -25364,7 +25364,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/dateien/repository.js:465"
+     "quelle": "src/modules/dateien/repository.js:479"
     }
    ],
    "deckt": [
@@ -25740,7 +25740,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/dateien/repository.js:212"
+    "quelle": "src/modules/dateien/repository.js:226"
    },
    "lesen": [
     {
@@ -25762,7 +25762,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/dateien/repository.js:212"
+     "quelle": "src/modules/dateien/repository.js:226"
     }
    ],
    "deckt": [
@@ -26048,7 +26048,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dateien_status",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/dateien/repository.js:221"
+      "clefQuelle": "src/modules/dateien/repository.js:235"
      },
      {
       "was": "état final",
@@ -26085,7 +26085,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dateien_status",
-      "clefQuelle": "src/modules/dateien/repository.js:221"
+      "clefQuelle": "src/modules/dateien/repository.js:235"
      },
      "endzustand": "les deux suivis sont retirés de state:dateien_status ; la seconde écriture, rejouée sur l'état frais, retire le sien de la liste déjà amputée du premier"
     }
@@ -35324,7 +35324,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — warum kommt das Foto zurück?",
-    "quelle": "src/modules/dateien/repository.js:562"
+    "quelle": "src/modules/dateien/repository.js:576"
    },
    "lesen": [
     {
@@ -35346,7 +35346,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum kommt das Foto zurück?",
-     "quelle": "src/modules/dateien/repository.js:562",
+     "quelle": "src/modules/dateien/repository.js:576",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
     }
    ],
@@ -35447,7 +35447,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Foto nicht im Papierkorb",
-      "quelle": "src/modules/dateien/repository.js:566"
+      "quelle": "src/modules/dateien/repository.js:580"
      },
      "gelesen": "une seule photo revenue au dossier, une seule ligne foto_wiederhergestellt, une seule cloche : le second appel ne trouve plus la photo au Papierkorb et refuse en le disant"
     },
@@ -35624,7 +35624,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Foto nicht im Papierkorb",
-    "quelle": "src/modules/dateien/repository.js:566",
+    "quelle": "src/modules/dateien/repository.js:580",
     "werte": [
      {
       "was": "collision du magasin",
@@ -35664,7 +35664,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Foto nicht im Papierkorb",
-     "quelle": "src/modules/dateien/repository.js:566",
+     "quelle": "src/modules/dateien/repository.js:580",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

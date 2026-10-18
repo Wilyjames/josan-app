@@ -1,6 +1,6 @@
 {
- "erzeugtAm": "2026-10-17T22:38:36.912Z",
- "source": "7299 gestes lus par liesDrehbuch()",
+ "erzeugtAm": "2026-10-18T02:04:33.561Z",
+ "source": "7298 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
   "bis": "2026-12-16",
@@ -15,7 +15,7 @@
   ]
  },
  "totalParJour": {
-  "2026-11-26": 991,
+  "2026-11-26": 990,
   "2026-11-27": 545,
   "2026-11-28": 817,
   "2026-11-29": 819,
@@ -1440,8 +1440,8 @@
   "lnb": {
    "jours": {
     "2026-11-26": {
-     "akteur": 28,
-     "lecteur": 44
+     "akteur": 27,
+     "lecteur": 43
     },
     "2026-11-27": {
      "akteur": 17,
