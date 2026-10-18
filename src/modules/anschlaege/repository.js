@@ -129,6 +129,31 @@ const _anschlaegeRepositoryRoh = {
     const items = alle.slice(-MAX);
     const neu = { ...store, items };
     await sSet(ANSCHLAEGE_KEY, neu);
+    // ------------------------------------------------------------
+    //  18.10.2026 · BUGS-947 · train 4, colonne PRÜFSTAND — PUBLIER UN AUSHANG
+    //  N'ÉCRIVAIT RIEN AU JOURNAL.
+    //
+    //  Mesure du banc (BEWEIS-BANC-2026-12-15.jsonl:57, geste
+    //  `2026-12-15|projektmanager|aushang|B08#woche3`, 5 passages) : « aucune
+    //  entrée au journal ». Le contrôle AUDIT du Gate Sweep était pourtant
+    //  VERT, et il avait raison sur ce qu'il regarde : le corps de la porte
+    //  contient bien un `logEreignis`. Mais le seul qu'il contenait est celui
+    //  de la RÉTENTION, trois lignes plus bas, sous `if (verdraengt.length)` —
+    //  il ne part que le jour où la liste déborde. Un appel d'audit sous
+    //  condition se lit comme un audit, et n'en est un que ce jour-là.
+    //
+    //  Or un Aushang n'est pas un geste discret : il réclame une
+    //  Lesebestätigung à TOUTE la maison. Qu'il naisse sans une ligne au
+    //  Verlauf est précisément le trou que l'audit existe pour fermer. La
+    //  ligne part ici, APRÈS l'écriture et APRÈS les deux retours de rejeu
+    //  (clef et contenu) : un envoi reconnu comme répétition ne journalise
+    //  pas deux fois ce qui n'a eu lieu qu'une.
+    // ------------------------------------------------------------
+    await logEreignis({
+      domaene: "anschlaege", aktion: "anschlag_erstellt", akteur: von || null,
+      rolle: vonRolle || null, ref: a.id,
+      details: { titel: a.titel, zielgruppe: a.zielgruppe, gueltigBis: a.gueltigBis || null },
+    });
     // R16 A10 (02.09.2026, agents) — « LA RÉTENTION ÉVINÇAIT UNE ANNONCE ET
     // ABANDONNAIT SES QUITTANCES ». `.slice(-MAX)` coupait la tête de la liste
     // sans toucher aux lectures et sans un mot : les signatures « gelesen und
