@@ -163,7 +163,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat ist bereits eingetragen.",
-      "quelle": "src/modules/unterkunft/repository.js:1770"
+      "quelle": "src/modules/unterkunft/repository.js:1799"
      },
      "gelesen": "un seul candidat actif pour m05, B07 et le 2026-12-02 : le second appel trouve le candidat déjà là et se fait refuser"
     },
@@ -1470,7 +1470,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Entfernen braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:1806"
+    "quelle": "src/modules/unterkunft/repository.js:1835"
    },
    "lesen": [
     {
@@ -1492,7 +1492,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Entfernen braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:1806"
+     "quelle": "src/modules/unterkunft/repository.js:1835"
     }
    ],
    "deckt": [
@@ -1600,7 +1600,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat wurde bereits entfernt.",
-      "quelle": "src/modules/unterkunft/repository.js:1813"
+      "quelle": "src/modules/unterkunft/repository.js:1842"
      },
      "gelesen": "un seul retrait et une seule ligne unterkunft_kandidat_entfernt : le second appel trouve entfernt déjà posé et se fait refuser"
     },
@@ -1788,7 +1788,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Kandidat wurde bereits entfernt.",
-    "quelle": "src/modules/unterkunft/repository.js:1813",
+    "quelle": "src/modules/unterkunft/repository.js:1842",
     "werte": [
      {
       "was": "collision du magasin",
@@ -1828,7 +1828,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Kandidat wurde bereits entfernt.",
-     "quelle": "src/modules/unterkunft/repository.js:1813",
+     "quelle": "src/modules/unterkunft/repository.js:1842",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

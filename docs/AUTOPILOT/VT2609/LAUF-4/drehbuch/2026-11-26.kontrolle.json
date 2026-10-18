@@ -9790,7 +9790,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Schon in einer bestätigten Fahrgemeinschaft am {datum} ({baustelle}) — erst dort austragen.",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:1618"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:773"
      },
      "gelesen": "une seule Fahrgemeinschaft Bestätigt pour ce Vorschlag, une seule ligne bestaetigt, une seule volée d'avis ; le second appel est refusé par la règle 9/10 (pruefeKollision, appelée l.742) avant la garde schonBestaetigt"
     },
@@ -23756,7 +23756,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Auf dieser Baustelle liegt nicht so viel",
-      "quelle": "src/modules/material/repository.js:2042"
+      "quelle": "src/modules/material/repository.js:2456"
      },
      "gelesen": "un seul Verlust (une ligne material_verlust, le Bestand abaissé une seule fois) quand la quantité perdue est tout ce qui est dehors sur la Baustelle : le second appel ne trouve plus rien à solder"
     },
@@ -29084,7 +29084,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Motiv fehlt — warum ist das Dokument {status}?",
-    "quelle": "src/modules/verwaltung/repository.js:1242"
+    "quelle": "src/modules/verwaltung/repository.js:1253"
    },
    "lesen": [
     {
@@ -29106,7 +29106,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Motiv fehlt — warum ist das Dokument {status}?",
-     "quelle": "src/modules/verwaltung/repository.js:1242",
+     "quelle": "src/modules/verwaltung/repository.js:1253",
      "erwartung": "G0 contredit la source : un contrôle unklar sans note est refusé (le motif est exigé pour unklar et ungueltig, pas pour geprueft)"
     }
    ],
@@ -41996,7 +41996,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:894"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:905"
      },
      "gelesen": "un seul retrait de confirmation : une ligne bestaetigung_aufgehoben, une volée d'avis ; le second appel trouve la pièce déjà en « Änderung erforderlich » et la refuse"
     },
@@ -45347,7 +45347,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:234"
+    "quelle": "src/modules/ln/rechnungRepository.js:239"
    },
    "lesen": [
     {
@@ -45369,7 +45369,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:234"
+     "quelle": "src/modules/ln/rechnungRepository.js:239"
     }
    ],
    "deckt": [
@@ -45782,7 +45782,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:298"
+    "quelle": "src/modules/ln/rechnungRepository.js:303"
    },
    "lesen": [
     {
@@ -45804,7 +45804,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:298"
+     "quelle": "src/modules/ln/rechnungRepository.js:303"
     }
    ],
    "deckt": [
@@ -54628,7 +54628,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:3073"
+    "quelle": "src/modules/verwaltung/repository.js:3084"
    },
    "lesen": [
     {
@@ -54650,7 +54650,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:3073"
+     "quelle": "src/modules/verwaltung/repository.js:3084"
     }
    ],
    "deckt": [
@@ -55038,7 +55038,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:3247"
+    "quelle": "src/modules/verwaltung/repository.js:3258"
    },
    "lesen": [
     {
@@ -55060,7 +55060,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:3247"
+     "quelle": "src/modules/verwaltung/repository.js:3258"
     }
    ],
    "deckt": [
@@ -55582,7 +55582,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nicht geliefert — nichts zurückzunehmen",
-      "quelle": "src/modules/verwaltung/repository.js:3212"
+      "quelle": "src/modules/verwaltung/repository.js:3223"
      },
      "gelesen": "un seul retrait de stock, une seule Kostenposition retirée, une seule ligne psa_lieferung_storniert ; le second appel trouve la Bestellung déjà revenue à bestellt"
     },
@@ -55760,7 +55760,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nicht geliefert — nichts zurückzunehmen",
-    "quelle": "src/modules/verwaltung/repository.js:3212",
+    "quelle": "src/modules/verwaltung/repository.js:3223",
     "werte": [
      {
       "was": "collision du magasin",
@@ -55800,7 +55800,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nicht geliefert — nichts zurückzunehmen",
-     "quelle": "src/modules/verwaltung/repository.js:3212",
+     "quelle": "src/modules/verwaltung/repository.js:3223",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -55918,7 +55918,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für dieses Jahr ist kein Verfall gebucht",
-      "quelle": "src/modules/verwaltung/repository.js:2485"
+      "quelle": "src/modules/verwaltung/repository.js:2496"
      },
      "gelesen": "une seule marque retirée et une seule ligne urlaub_uebertrag_verfall_aufgehoben ; le second appel ne trouve plus de marque pour 2026"
     },
@@ -56855,7 +56855,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:924"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:935"
      },
      "gelesen": "une seule levée de refus : une ligne ablehnung_aufgehoben, une volée d'avis ; le second appel trouve la pièce déjà Bestätigt et la refuse"
     },
@@ -60292,7 +60292,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "PSA-Artikel nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:3098"
+      "quelle": "src/modules/verwaltung/repository.js:3109"
      },
      "gelesen": "un seul article revenu dans psaArtikel et une seule ligne psa_artikel_wiederhergestellt ; le second appel ne trouve plus l'article au Papierkorb"
     },
@@ -60470,7 +60470,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "PSA-Artikel nicht im Papierkorb",
-    "quelle": "src/modules/verwaltung/repository.js:3098",
+    "quelle": "src/modules/verwaltung/repository.js:3109",
     "werte": [
      {
       "was": "collision du magasin",
@@ -60510,7 +60510,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "PSA-Artikel nicht im Papierkorb",
-     "quelle": "src/modules/verwaltung/repository.js:3098",
+     "quelle": "src/modules/verwaltung/repository.js:3109",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -60707,7 +60707,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Bestellung nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:3310"
+      "quelle": "src/modules/verwaltung/repository.js:3321"
      },
      "gelesen": "une seule Bestellung revenue dans psaBestellungen, un seul relèvement du stock, une seule ligne psa_bestellung_wiederhergestellt ; le second appel ne trouve plus la Bestellung au Papierkorb"
     },
@@ -60885,7 +60885,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bestellung nicht im Papierkorb",
-    "quelle": "src/modules/verwaltung/repository.js:3310",
+    "quelle": "src/modules/verwaltung/repository.js:3321",
     "werte": [
      {
       "was": "collision du magasin",
@@ -60925,7 +60925,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Bestellung nicht im Papierkorb",
-     "quelle": "src/modules/verwaltung/repository.js:3310",
+     "quelle": "src/modules/verwaltung/repository.js:3321",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

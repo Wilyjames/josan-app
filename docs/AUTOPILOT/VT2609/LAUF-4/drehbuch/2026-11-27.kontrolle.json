@@ -6728,7 +6728,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1978"
+     "quelle": "src/lib/dokument/ablage.js:1983"
     }
    },
    "erwartet": {
@@ -6833,7 +6833,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1978"
+      "clefQuelle": "src/lib/dokument/ablage.js:1983"
      },
      {
       "was": "état final",
@@ -6870,7 +6870,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1978"
+      "clefQuelle": "src/lib/dokument/ablage.js:1983"
      },
      "endzustand": "le LN porte les deux signatures, zone sakra du premier onglet et zone auftraggeber du second : la porte rejuge la zone sur le document frais, la dernière zone rend le LN au manager (retour automatique, cloche chez lnb), rien n'est perdu"
     }
@@ -9878,7 +9878,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Beschreibung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:2191"
+    "quelle": "src/modules/unterkunft/repository.js:2220"
    },
    "lesen": [
     {
@@ -9900,7 +9900,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Beschreibung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:2191",
+     "quelle": "src/modules/unterkunft/repository.js:2220",
      "erwartung": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer."
     }
    ],
@@ -11133,7 +11133,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
-    "quelle": "src/modules/verwaltung/repository.js:3696"
+    "quelle": "src/modules/verwaltung/repository.js:3707"
    },
    "lesen": [
     {
@@ -11155,7 +11155,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
-     "quelle": "src/modules/verwaltung/repository.js:3696",
+     "quelle": "src/modules/verwaltung/repository.js:3707",
      "sieht": false,
      "garde": "eigen"
     }
@@ -13467,7 +13467,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1978"
+     "quelle": "src/lib/dokument/ablage.js:1983"
     }
    },
    "erwartet": {
@@ -15473,7 +15473,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Zusage wird nie stumm zurückgezogen.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1243"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1254"
    },
    "lesen": [
     {
@@ -15495,7 +15495,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Zusage wird nie stumm zurückgezogen.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1243"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1254"
     }
    ],
    "deckt": [
@@ -15643,7 +15643,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diese Person liegt keine Zusage vor.",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:1250"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:1261"
      },
      "gelesen": "un seul retrait de Zusage : une ligne empfang_zurueckgezogen, une volée d'avis à l'équipage ; le second appel ne trouve plus de Zusage et la refuse"
     },
@@ -15847,7 +15847,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für diese Person liegt keine Zusage vor.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1250",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1261",
     "werte": [
      {
       "was": "collision du magasin",
@@ -15887,7 +15887,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diese Person liegt keine Zusage vor.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1250",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1261",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -15954,7 +15954,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1282"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1293"
    },
    "lesen": [
     {
@@ -15976,7 +15976,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1282"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1293"
     }
    ],
    "deckt": [
@@ -19520,7 +19520,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für dieses Jahr ist kein Verfall gebucht",
-    "quelle": "src/modules/verwaltung/repository.js:2485",
+    "quelle": "src/modules/verwaltung/repository.js:2496",
     "werte": [
      {
       "was": "collision du magasin",
@@ -19560,7 +19560,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für dieses Jahr ist kein Verfall gebucht",
-     "quelle": "src/modules/verwaltung/repository.js:2485",
+     "quelle": "src/modules/verwaltung/repository.js:2496",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -21095,7 +21095,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Kostenposition nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:2936"
+      "quelle": "src/modules/verwaltung/repository.js:2947"
      },
      "gelesen": "une seule position remise, une seule ligne kosten_wiederhergestellt, une seule cloche chez dispo:verwaltung ; le second clic ne retrouve plus la position au Papierkorb"
     },
@@ -21515,7 +21515,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Schulung nicht im Papierkorb",
-      "quelle": "src/modules/verwaltung/repository.js:1935"
+      "quelle": "src/modules/verwaltung/repository.js:1946"
      },
      "gelesen": "une seule Schulung revenue dans schulungen et une seule ligne schulung_wiederhergestellt ; le second appel ne trouve plus la Schulung au Papierkorb"
     },
@@ -21693,7 +21693,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Schulung nicht im Papierkorb",
-    "quelle": "src/modules/verwaltung/repository.js:1935",
+    "quelle": "src/modules/verwaltung/repository.js:1946",
     "werte": [
      {
       "was": "collision du magasin",
@@ -21733,7 +21733,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Schulung nicht im Papierkorb",
-     "quelle": "src/modules/verwaltung/repository.js:1935",
+     "quelle": "src/modules/verwaltung/repository.js:1946",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

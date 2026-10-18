@@ -27147,7 +27147,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:889"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:900"
    },
    "lesen": [
     {
@@ -27169,7 +27169,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:889"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:900"
     }
    ],
    "deckt": [
@@ -27304,7 +27304,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:894",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:905",
     "werte": [
      {
       "was": "collision du magasin",
@@ -27344,7 +27344,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:894",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:905",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -31492,7 +31492,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-    "quelle": "src/modules/unterkunft/repository.js:1999"
+    "quelle": "src/modules/unterkunft/repository.js:2028"
    },
    "lesen": [
     {
@@ -31514,7 +31514,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-     "quelle": "src/modules/unterkunft/repository.js:1999"
+     "quelle": "src/modules/unterkunft/repository.js:2028"
     }
    ],
    "deckt": [
@@ -31640,7 +31640,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-      "quelle": "src/modules/unterkunft/repository.js:2004"
+      "quelle": "src/modules/unterkunft/repository.js:2033"
      },
      "gelesen": "une seule reprise, une seule ligne unterkunft_entscheidung_zurueckgenommen, un seul avis par destinataire : le second appel trouve la décision déjà reprise et se fait refuser"
     },
@@ -31844,7 +31844,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-    "quelle": "src/modules/unterkunft/repository.js:2004",
+    "quelle": "src/modules/unterkunft/repository.js:2033",
     "werte": [
      {
       "was": "collision du magasin",
@@ -31884,7 +31884,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-     "quelle": "src/modules/unterkunft/repository.js:2004",
+     "quelle": "src/modules/unterkunft/repository.js:2033",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -32806,7 +32806,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:1632"
+    "quelle": "src/modules/unterkunft/repository.js:1661"
    },
    "lesen": [
     {
@@ -32828,7 +32828,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:1632"
+     "quelle": "src/modules/unterkunft/repository.js:1661"
     }
    ],
    "deckt": [
@@ -33892,7 +33892,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:919"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:930"
    },
    "lesen": [
     {
@@ -33914,7 +33914,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:919"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:930"
     }
    ],
    "deckt": [
@@ -34049,7 +34049,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:924",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:935",
     "werte": [
      {
       "was": "collision du magasin",
@@ -34089,7 +34089,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:924",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:935",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

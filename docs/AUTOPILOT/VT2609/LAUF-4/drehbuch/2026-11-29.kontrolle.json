@@ -8753,7 +8753,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_archiviert",
-      "quelle": "src/lib/dokument/ablage.js:1510"
+      "quelle": "src/lib/dokument/ablage.js:1520"
      },
      "gelesen": "une seule ligne ausgangsdokument_archiviert et une seule étape archiviert dans le verlauf de la fiche"
     },
@@ -8930,13 +8930,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_archiviert",
-    "quelle": "src/lib/dokument/ablage.js:1510",
+    "quelle": "src/lib/dokument/ablage.js:1520",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1519"
+      "clefQuelle": "src/lib/dokument/ablage.js:1524"
      },
      {
       "was": "état final",
@@ -8970,12 +8970,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_archiviert",
-     "quelle": "src/lib/dokument/ablage.js:1510",
+     "quelle": "src/lib/dokument/ablage.js:1520",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1519"
+      "clefQuelle": "src/lib/dokument/ablage.js:1524"
      },
      "endzustand": "la fiche est archivée une seule fois, par le premier onglet ; la seconde écriture, rejouée sur l'état frais, voit archiviert et refuse"
     }
@@ -9176,7 +9176,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1610"
+     "quelle": "src/lib/dokument/ablage.js:1615"
     }
    },
    "erwartet": {
@@ -9265,7 +9265,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1610"
+      "clefQuelle": "src/lib/dokument/ablage.js:1615"
      },
      {
       "was": "état final",
@@ -9302,7 +9302,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1610"
+      "clefQuelle": "src/lib/dokument/ablage.js:1615"
      },
      "endzustand": "la fiche porte la ausgabe du second onglet (dernier écrit) ; les deux PDF sont au magasin d'octets et deux lignes exportiert sont au Verlauf, rien de perdu côté liste"
     }
@@ -9990,7 +9990,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1838"
+      "clefQuelle": "src/lib/dokument/ablage.js:1843"
      },
      {
       "was": "état final",
@@ -10027,7 +10027,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1838"
+      "clefQuelle": "src/lib/dokument/ablage.js:1843"
      },
      "endzustand": "umlauf porte deux faits de partage, celui de Marek Wolf et celui de Carla Ihde ; l'état est gesendet et la marque verteilt vient du premier onglet"
     }
@@ -10237,7 +10237,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1104"
+      "clefQuelle": "src/lib/dokument/ablage.js:1109"
      },
      {
       "was": "état final",
@@ -10274,7 +10274,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1104"
+      "clefQuelle": "src/lib/dokument/ablage.js:1109"
      },
      "endzustand": "umlauf porte deux entrées heruntergeladen, celle de Marek Wolf et celle de Carla Ihde ; rien de perdu, la version reste corrigeable en place"
     }
@@ -10326,7 +10326,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1104"
+     "quelle": "src/lib/dokument/ablage.js:1109"
     }
    },
    "erwartet": {
@@ -10963,7 +10963,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1569"
+     "quelle": "src/lib/dokument/ablage.js:1574"
     }
    },
    "erwartet": {
@@ -11057,7 +11057,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1569"
+      "clefQuelle": "src/lib/dokument/ablage.js:1574"
      },
      {
       "was": "état final",
@@ -11094,7 +11094,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1569"
+      "clefQuelle": "src/lib/dokument/ablage.js:1574"
      },
      "endzustand": "la fiche porte la pièce du second onglet (une autre pièce remplace la précédente) ; l'état reste « zurück erhalten » et la porte rend hinweis gleicher_zustand ; les deux octets sont au magasin et deux lignes rueckgabe au Verlauf"
     }
@@ -11319,7 +11319,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1756"
+     "quelle": "src/lib/dokument/ablage.js:1761"
     }
    },
    "erwartet": {
@@ -11422,7 +11422,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1756"
+      "clefQuelle": "src/lib/dokument/ablage.js:1761"
      },
      {
       "was": "état final",
@@ -11459,7 +11459,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1756"
+      "clefQuelle": "src/lib/dokument/ablage.js:1761"
      },
      "endzustand": "les deux destinataires sont atteints : M01 par le premier onglet, M03 par le second qui, rejoué sur la fiche fraîche, ne sonne que chez les personnes pas encore atteintes ; umlauf porte deux faits app_gesendet et l'état est gesendet une seule fois"
     }
@@ -11638,7 +11638,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_nachfolger",
-      "quelle": "src/lib/dokument/ablage.js:1448"
+      "quelle": "src/lib/dokument/ablage.js:1458"
      },
      "gelesen": "une seule version 2 chaînée à la version 1 et une seule ligne ausgangsdokument_version ; le second clic est refusé et nomme la suite qui existe"
     },
@@ -11811,13 +11811,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_nachfolger",
-    "quelle": "src/lib/dokument/ablage.js:1448",
+    "quelle": "src/lib/dokument/ablage.js:1458",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1458"
+      "clefQuelle": "src/lib/dokument/ablage.js:1463"
      },
      {
       "was": "état final",
@@ -11851,12 +11851,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_nachfolger",
-     "quelle": "src/lib/dokument/ablage.js:1448",
+     "quelle": "src/lib/dokument/ablage.js:1458",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1458"
+      "clefQuelle": "src/lib/dokument/ablage.js:1463"
      },
      "endzustand": "la chaîne porte une seule version 2, celle du premier onglet ; la seconde écriture, rejouée sur la liste fraîche, trouve la suite et refuse"
     }
@@ -12215,7 +12215,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1478"
+      "clefQuelle": "src/lib/dokument/ablage.js:1483"
      },
      {
       "was": "état final",
@@ -12252,7 +12252,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1478"
+      "clefQuelle": "src/lib/dokument/ablage.js:1483"
      },
      "endzustand": "le verlauf de la fiche porte les deux étapes, Entwurf vers gesendet puis gesendet vers archiviert, et l'état final est archiviert : la seconde écriture est rejouée sur la fiche fraîche où gesendet permet archiviert"
     }
@@ -17484,7 +17484,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Keine offene Frage zu diesem Fall",
-      "quelle": "src/modules/lohn/klaerung.js:552"
+      "quelle": "src/modules/lohn/klaerung.js:554"
      },
      "gelesen": "une seule réponse, une seule ligne lohnklaerung_beantwortet et une seule cloche chez Lohn"
     },
@@ -17666,7 +17666,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine offene Frage zu diesem Fall",
-    "quelle": "src/modules/lohn/klaerung.js:552",
+    "quelle": "src/modules/lohn/klaerung.js:554",
     "werte": [
      {
       "was": "collision du magasin",
@@ -17706,7 +17706,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine offene Frage zu diesem Fall",
-     "quelle": "src/modules/lohn/klaerung.js:552",
+     "quelle": "src/modules/lohn/klaerung.js:554",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -18166,7 +18166,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Erst klären, dann freigeben",
-      "quelle": "src/modules/lohn/klaerung.js:601"
+      "quelle": "src/modules/lohn/klaerung.js:603"
      },
      "gelesen": "une seule libération, une seule ligne lohnklaerung_freigegeben et une seule cloche chez la GF (si le cas était le dernier du mois)"
     },
@@ -18346,7 +18346,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Erst klären, dann freigeben",
-    "quelle": "src/modules/lohn/klaerung.js:601",
+    "quelle": "src/modules/lohn/klaerung.js:603",
     "werte": [
      {
       "was": "collision du magasin",
@@ -18386,7 +18386,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Erst klären, dann freigeben",
-     "quelle": "src/modules/lohn/klaerung.js:601",
+     "quelle": "src/modules/lohn/klaerung.js:603",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -20273,7 +20273,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1104"
+     "quelle": "src/lib/dokument/ablage.js:1109"
     }
    },
    "erwartet": {
@@ -22157,7 +22157,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1756"
+     "quelle": "src/lib/dokument/ablage.js:1761"
     }
    },
    "erwartet": {
@@ -24045,13 +24045,13 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1171"
+     "quelle": "src/lib/dokument/ablage.js:1176"
     }
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "rueckweg_nur_beteiligte",
-    "quelle": "src/lib/dokument/ablage.js:1152"
+    "quelle": "src/lib/dokument/ablage.js:1162"
    },
    "lesen": [
     {
@@ -24073,7 +24073,7 @@
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
      "motif": "rueckweg_nur_beteiligte",
-     "quelle": "src/lib/dokument/ablage.js:1152",
+     "quelle": "src/lib/dokument/ablage.js:1162",
      "erwartung": "V1 contredit par la source : le droit dateien est retiré à l'Einsatzleitung, qui n'a ni signé ni ouvert le LN ; la porte la refuse alors comme non participante, alors qu'avec le droit elle passait"
     }
    ],
@@ -30185,7 +30185,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/lib/dokument/ablage.js:1171"
+      "clefQuelle": "src/lib/dokument/ablage.js:1176"
      },
      {
       "was": "état final",
@@ -30222,7 +30222,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1171"
+      "clefQuelle": "src/lib/dokument/ablage.js:1176"
      },
      "endzustand": "un seul retour, celui du premier onglet ; le second, rejoué sur l'état frais, retrouve la rueckmeldung (wiederholung true) et n'écrit rien ; ses cloches d'id stable remplacent les précédentes, un PDF orphelin peut rester au magasin d'octets"
     }
@@ -30276,13 +30276,13 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1171"
+     "quelle": "src/lib/dokument/ablage.js:1176"
     }
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_unterschrift_kein_rueckweg",
-    "quelle": "src/lib/dokument/ablage.js:342"
+    "quelle": "src/lib/dokument/ablage.js:1160"
    },
    "lesen": [
     {
@@ -30304,7 +30304,7 @@
      "bedeutung": "Das Recht folgt einer TATSACHE des Dokuments (@recht-folgt-tatsache, im Export ohne Bereich erklärt): das Tor lehnt ab, solange die benannte Tatsache fehlt — wer handeln darf, bestimmt der Sachverhalt, kein Bereich der Matrix (Wortlaut 263 ⑥)",
      "ergebnis": "refus",
      "motif": "ohne_unterschrift_kein_rueckweg",
-     "quelle": "src/lib/dokument/ablage.js:342",
+     "quelle": "src/lib/dokument/ablage.js:1160",
      "erwartung": "W4 : tant que le document ne porte aucune signature, la porte refuse ; dès qu'une zone est signée le même appel passe"
     }
    ],
@@ -32735,7 +32735,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:679"
+    "quelle": "src/modules/lohn/klaerung.js:681"
    },
    "lesen": [
     {
@@ -32757,7 +32757,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:679"
+     "quelle": "src/modules/lohn/klaerung.js:681"
     }
    ],
    "deckt": [
@@ -32879,7 +32879,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist bereits verworfen",
-      "quelle": "src/modules/lohn/klaerung.js:683"
+      "quelle": "src/modules/lohn/klaerung.js:685"
      },
      "gelesen": "un seul écartement, une seule ligne lohnklaerung_verworfen et une seule cloche chez l'Einsatzleitung (id lohnklaerung-verworfen:{id})"
     },
@@ -33084,7 +33084,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist bereits verworfen",
-    "quelle": "src/modules/lohn/klaerung.js:683",
+    "quelle": "src/modules/lohn/klaerung.js:685",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33124,7 +33124,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist bereits verworfen",
-     "quelle": "src/modules/lohn/klaerung.js:683",
+     "quelle": "src/modules/lohn/klaerung.js:685",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -33189,7 +33189,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:621"
+    "quelle": "src/modules/lohn/klaerung.js:623"
    },
    "lesen": [
     {
@@ -33211,7 +33211,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:621"
+     "quelle": "src/modules/lohn/klaerung.js:623"
     }
    ],
    "deckt": [
@@ -33323,7 +33323,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist nicht für Lohn freigegeben",
-      "quelle": "src/modules/lohn/klaerung.js:625"
+      "quelle": "src/modules/lohn/klaerung.js:627"
      },
      "gelesen": "une seule reprise, une seule ligne lohnklaerung_freigabe_zurueckgenommen et une seule cloche chez Lohn (id lohnklaerung-freigabe-zurueck:{id})"
     },
@@ -33515,7 +33515,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist nicht für Lohn freigegeben",
-    "quelle": "src/modules/lohn/klaerung.js:625",
+    "quelle": "src/modules/lohn/klaerung.js:627",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33555,7 +33555,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht für Lohn freigegeben",
-     "quelle": "src/modules/lohn/klaerung.js:625",
+     "quelle": "src/modules/lohn/klaerung.js:627",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -34559,7 +34559,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:627"
+    "quelle": "src/modules/unterkunft/repository.js:644"
    },
    "lesen": [
     {
@@ -34581,7 +34581,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:627"
+     "quelle": "src/modules/unterkunft/repository.js:644"
     }
    ],
    "deckt": [
@@ -34993,7 +34993,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
-    "quelle": "src/modules/verwaltung/repository.js:2345"
+    "quelle": "src/modules/verwaltung/repository.js:2356"
    },
    "lesen": [
     {
@@ -35015,7 +35015,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
-     "quelle": "src/modules/verwaltung/repository.js:2345"
+     "quelle": "src/modules/verwaltung/repository.js:2356"
     }
    ],
    "deckt": [
@@ -35135,7 +35135,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-      "quelle": "src/modules/verwaltung/repository.js:2349"
+      "quelle": "src/modules/verwaltung/repository.js:2360"
      },
      "gelesen": "une seule reprise, une seule ligne einsatz_freigabe_zurueckgenommen, une seule paire de cloches ; le second clic trouve la demande déjà repassée à offen"
     },
@@ -35331,7 +35331,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-    "quelle": "src/modules/verwaltung/repository.js:2349",
+    "quelle": "src/modules/verwaltung/repository.js:2360",
     "werte": [
      {
       "was": "collision du magasin",
@@ -35371,7 +35371,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-     "quelle": "src/modules/verwaltung/repository.js:2349",
+     "quelle": "src/modules/verwaltung/repository.js:2360",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -36408,7 +36408,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:719"
+    "quelle": "src/modules/lohn/klaerung.js:721"
    },
    "lesen": [
     {
@@ -36430,7 +36430,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:719"
+     "quelle": "src/modules/lohn/klaerung.js:721"
     }
    ],
    "deckt": [
@@ -36542,7 +36542,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist nicht verworfen",
-      "quelle": "src/modules/lohn/klaerung.js:723"
+      "quelle": "src/modules/lohn/klaerung.js:725"
      },
      "gelesen": "une seule reprise et une seule ligne lohnklaerung_verwerfen_zurueckgenommen"
     },
@@ -36733,7 +36733,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist nicht verworfen",
-    "quelle": "src/modules/lohn/klaerung.js:723",
+    "quelle": "src/modules/lohn/klaerung.js:725",
     "werte": [
      {
       "was": "collision du magasin",
@@ -36773,7 +36773,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht verworfen",
-     "quelle": "src/modules/lohn/klaerung.js:723",
+     "quelle": "src/modules/lohn/klaerung.js:725",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

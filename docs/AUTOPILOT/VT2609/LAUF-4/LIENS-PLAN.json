@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-18T04:07:01.768Z",
+ "erzeugtAm": "2026-10-18T04:49:58.614Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7286
+   "gestes": 7287
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 1681,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7286,
-  "gestesPorteurs": 5385,
+  "gestes": 7287,
+  "gestesPorteurs": 5386,
   "liensOuverts": 1681,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 515,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13330,
+  "lectures": 13331,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -41489,6 +41489,17 @@
      ]
     },
     {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungAendern#kontrolle",
+     "tor": "unterkunftRepository.belegungAendern",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftRepository.belegungAendern>kv:state:eventlog",
+      "lien:unterkunftRepository.belegungAendern>kv:state:notifv2",
+      "lien:unterkunftRepository.belegungAendern>kv:state:unterkunft",
+      "lien:unterkunftRepository.belegungAendern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungWiederOeffnen#kontrolle",
      "tor": "unterkunftRepository.belegungWiederOeffnen",
      "akteur": "unterkunft",
@@ -43863,6 +43874,10 @@
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>tabelle:notifications",
     "unterkunftEntscheidungRepository.schrittSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRepository.schrittSetzen>kv:state:unterkunft_entscheidungen",
+    "unterkunftRepository.belegungAendern>kv:state:eventlog",
+    "unterkunftRepository.belegungAendern>kv:state:notifv2",
+    "unterkunftRepository.belegungAendern>kv:state:unterkunft",
+    "unterkunftRepository.belegungAendern>tabelle:notifications",
     "unterkunftRepository.belegungWiederOeffnen>kv:state:eventlog",
     "unterkunftRepository.belegungWiederOeffnen>kv:state:notifv2",
     "unterkunftRepository.belegungWiederOeffnen>kv:state:unterkunft",
@@ -70184,7 +70199,7 @@
    "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungAendern#kontrolle",
    "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegungAendern#kontrolle",
    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
-   "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungAendern#kontrolle"
+   "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungAendern#kontrolle"
   ],
   "unterkunft-einquartieren": [
    "2026-11-28|gf|veraltet|unterkunftRepository.belegen#kontrolle",
