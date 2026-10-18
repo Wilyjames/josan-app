@@ -23,19 +23,19 @@
   },
   "gespielt": 663,
   "summe": {
-    "PASS": 245,
-    "FAIL": 286,
+    "PASS": 249,
+    "FAIL": 282,
     "NICHT_SPIELBAR": 108,
     "MONDE": 22,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 47,
-    "gesten_ms": 64036,
-    "gesamt_ms": 64083
+    "aufbau_ms": 49,
+    "gesten_ms": 69659,
+    "gesamt_ms": 69709
   },
   "klassen": {
-    "FAIL": 286,
+    "FAIL": 282,
     "NICHT_SPIELBAR": 108,
     "MONDE": 22,
     "FEHLER": 2
@@ -1159,7 +1159,7 @@
       "tor": "lohnRepository.konfigSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, durchfuehrung_durchgefuehrt, zugriff_verweigert, verbrauch_einstellungen_gespeichert, status_gesetzt, geaendert)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (470 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, durchfuehrung_durchgefuehrt, zugriff_verweigert, verbrauch_einstellungen_gespeichert, status_gesetzt, geaendert)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-30|lohn|passage|lohnRepository.nachweisErzeugt#kontrolle",
@@ -1299,7 +1299,7 @@
       "tor": "befundRepository.aufgabeVerknuepfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (e37034ad-5ea2-4f6f-9ca1-99c67c3d7ab5)\" → \"Aufgabe verknüpft (e322ebaf-8d14-4eb1-b50d-952b82997904)\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (3529dcdd-2bb6-4cba-a59e-63e888c1c432)\" → \"Aufgabe verknüpft (0fc5f849-3140-40eb-b4f8-9e4e1b9186f7)\")"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
@@ -2615,7 +2615,7 @@
       "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (fuhrparkRepository.zuordnungPeriodeSpeichern refuse : Mitarbeiter wählen)"
+      "zitat": "relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-30|lohn|ohne-g5|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
@@ -2713,14 +2713,14 @@
       "tor": "materialRepository.inventarLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\") ; RÜCKWEG (materialRepository.inventarSpeichern refuse : Nur die Materialverwaltung darf eine Buchung korrigieren)"
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\")"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
       "tor": "befundRepository.aufgabeTrennen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (befundRepository.aufgabeVerknuepfen refuse : Ein zurückgenommener Befund bekommt keine Aufgabe.)"
+      "zitat": "relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « befund_aufgabe_getrennt » (états vus : artikel_geloescht, zugriff_verweigert, datei_geloescht, fahrzeug_anfrage_gestellt, zuordnung_periode_geloescht, fahrzeug_geloescht))"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundWiedereroeffnen#kontrolle",
@@ -2728,27 +2728,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Wiedereröffnen eines Befundes braucht einen Grund — er bleibt im Verlauf.)"
-    },
-    {
-      "id": "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
-      "tor": "befundRepository.befundWiedereroeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (befundRepository.befundAbschliessen refuse : Abschluss ohne Messung: Nachher noch nicht gemessen — die Maßnahme bleibt offen.)"
-    },
-    {
-      "id": "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
-      "tor": "befundRepository.befundZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (befundRepository.befundAnlegen refuse : Titel ist Pflicht)"
-    },
-    {
-      "id": "2026-11-30|statistiker|passage|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
-      "tor": "statistikRepository.zuordnungenZuruecksetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (statistikRepository.zuordnungenEntscheiden refuse : Massen-Entscheidung nur für „annehmen“ oder „ablehnen → pauschal“.)"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-psa#v3",
@@ -2776,7 +2755,7 @@
       "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (unterkunftEntscheidungRepository.entscheidungFesthalten refuse : Baustelle ist Pflicht.)"
+      "zitat": "relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « unterkunft_entscheidung » (états vus : gelesen, ungelesen)) ; glocke (42 ligne(s) au cloche, aucune ne porte « unterkunft_entscheidung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.wiederOeffnen#kontrolle",
@@ -2784,13 +2763,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete.)"
-    },
-    {
-      "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
-      "tor": "unterkunftVertragRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (unterkunftVertragRepository.beenden ne remet pas ce que l'écran relit : verlauf null avant, \"vertrag_wieder_geoeffnet\" après)"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.korrigieren#kontrolle",
@@ -2804,14 +2776,14 @@
       "tor": "unterkunftZahlungRepository.korrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (unterkunftZahlungRepository.erfassen refuse : args is not iterable (cannot read property undefined))"
+      "zitat": "relecture en échec : glocke (20 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle",
       "tor": "unterkunftZahlungRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (unterkunftZahlungRepository.planErzeugen refuse : Vertrag nicht gefunden.)"
+      "zitat": "relecture en échec : glocke (20 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-30|teamleiter|ohne-g0|verlaufRepository.richtigstellen#kontrolle",
@@ -3000,12 +2972,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 238,
+    "A": 243,
     "B": 0,
     "C": 0,
-    "K": 48,
+    "K": 39,
     "I": 2,
     "M": 22,
-    "OFFEN": 419
+    "OFFEN": 423
   }
 }

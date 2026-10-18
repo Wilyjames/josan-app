@@ -22,9 +22,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 457,
-    "gesten_ms": 1978,
-    "gesamt_ms": 2435
+    "aufbau_ms": 416,
+    "gesten_ms": 1774,
+    "gesamt_ms": 2191
   },
   "klassen": {
     "FAIL": 1

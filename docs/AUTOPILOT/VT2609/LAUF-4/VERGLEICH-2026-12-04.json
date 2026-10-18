@@ -1,13 +1,10 @@
 {
   "herkunft": {
-    "kopf": "6a9968d05a36b097812a930d14960a2cf459519b",
-    "kopfKurz": "6a9968d05",
+    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
+    "kopfKurz": "783d1d17f",
     "quellenSauber": false,
     "quellenUnrein": [
-      "scripts/v10/lauf4/banc/pruefer.mjs",
-      "src/diagnose/gate-sweep.json",
-      "scripts/v10/lauf4/course.mjs",
-      "src/__tests__/lauf4/train4-ecriture-passe-sans-ecriture.test.js"
+      "scripts/v10/lauf4/kontrollen.mjs"
     ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
@@ -35,12 +32,12 @@
     "A": 185,
     "B": 0,
     "C": 0,
-    "K": 17,
+    "K": 16,
     "I": 1,
     "M": 21,
-    "OFFEN": 332
+    "OFFEN": 333
   },
-  "offen": 224,
+  "offen": 223,
   "ohneGeste": [],
   "gesten": [
     {
@@ -558,13 +555,13 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M03#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, NOTIFICATION",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; NOTIFICATION (aucun avis n'est parti)"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -578,11 +575,7 @@
             "soll": "durchgeführt"
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT",
-        "NOTIFICATION"
-      ]
+      }
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M14#v3",
@@ -3398,11 +3391,11 @@
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (595 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (595 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (595 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (595 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -4909,11 +4902,11 @@
       "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben », obtenu « Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben », obtenu « Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -8805,19 +8798,20 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-04|teamleiter|ohne-m2|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
@@ -10146,11 +10140,11 @@
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION, RÜCKWEG",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent) ; RÜCKWEG (dokumentregisterZeigerRepository.vorschlagBestaetigen refuse : Dieser Zeiger ist geschlossen: er wird nicht noch einmal geschlossen. · zeiger_geschlossen)"
+        "motif": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent)"
       },
       "ecran": null,
       "orakel": {
@@ -10173,8 +10167,7 @@
         ]
       },
       "kontrollen": [
-        "NOTIFICATION",
-        "RÜCKWEG"
+        "NOTIFICATION"
       ]
     },
     {

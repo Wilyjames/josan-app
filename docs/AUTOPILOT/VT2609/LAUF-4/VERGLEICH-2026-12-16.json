@@ -1,13 +1,11 @@
 {
   "herkunft": {
-    "kopf": "6a9968d05a36b097812a930d14960a2cf459519b",
-    "kopfKurz": "6a9968d05",
+    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
+    "kopfKurz": "783d1d17f",
     "quellenSauber": false,
     "quellenUnrein": [
-      "scripts/v10/lauf4/banc/pruefer.mjs",
-      "src/diagnose/gate-sweep.json",
-      "scripts/v10/lauf4/course.mjs",
-      "src/__tests__/lauf4/train4-ecriture-passe-sans-ecriture.test.js"
+      "scripts/v10/lauf4/kontrollen.mjs",
+      "src/__tests__/lauf4/train4-verrous-du-mois-unterkunft-notation.test.js"
     ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
@@ -32,15 +30,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 26,
+    "A": 27,
     "B": 0,
     "C": 0,
     "K": 1,
     "I": 1,
     "M": 62,
-    "OFFEN": 43
+    "OFFEN": 42
   },
-  "offen": 90,
+  "offen": 91,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1146,11 +1144,11 @@
       "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (468 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (468 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
       },
       "ecran": null,
       "orakel": {
@@ -1332,11 +1330,11 @@
       "id": "2026-12-16|master|monat-schliessen|2026-10-befund#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (487 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (488 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (487 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
+        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (488 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -2493,11 +2491,11 @@
       "id": "2026-12-16|master|diagnose-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 497 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 498 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 497 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
+        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 498 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
@@ -2854,11 +2852,11 @@
       "id": "2026-12-16|master|verlauf|tag#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 450 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 450 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 450 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)",
+      "motif": "le monde ne porte pas l'objet du geste : 451 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 451 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 451 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "450 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 450 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 450 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)"
+        "motif": "451 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 451 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 451 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)"
       },
       "ecran": null,
       "orakel": {
@@ -3024,20 +3022,19 @@
     },
     {
       "id": "2026-12-16|k10-lnb-refus-projekte#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (lnb) »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (lnb) »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-16|einsatzleiter|bautagebuch|B08#woche3",
@@ -3256,11 +3253,11 @@
       "id": "2026-12-16|gf|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 89 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 90 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "89 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "90 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3504,11 +3501,11 @@
       "id": "2026-12-16|projektmanager|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 11 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "10 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "11 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3597,11 +3594,11 @@
       "id": "2026-12-16|master|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 819 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 821 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "819 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "821 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {

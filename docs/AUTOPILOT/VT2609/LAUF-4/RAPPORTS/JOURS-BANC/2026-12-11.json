@@ -18,19 +18,19 @@
   "gespielt": 129,
   "summe": {
     "MONDE": 43,
-    "FAIL": 38,
-    "PASS": 37,
+    "FAIL": 39,
+    "PASS": 36,
     "NICHT_SPIELBAR": 9,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 463,
-    "gesten_ms": 28970,
-    "gesamt_ms": 29433
+    "aufbau_ms": 373,
+    "gesten_ms": 24962,
+    "gesamt_ms": 25335
   },
   "klassen": {
     "MONDE": 43,
-    "FAIL": 38,
+    "FAIL": 39,
     "NICHT_SPIELBAR": 9,
     "FEHLER": 2
   },
@@ -596,6 +596,13 @@
       "zitat": "3 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
     },
     {
+      "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (einsatzleiter) »"
+    },
+    {
       "id": "2026-12-11|lohn|pruefassistent|2026-12#woche3",
       "tor": null,
       "verdict": "MONDE",
@@ -686,12 +693,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 34,
+    "A": 35,
     "B": 0,
     "C": 0,
     "K": 4,
     "I": 2,
     "M": 43,
-    "OFFEN": 46
+    "OFFEN": 45
   }
 }

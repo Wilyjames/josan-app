@@ -29,9 +29,9 @@
     "FEHLER": 3
   },
   "dauer": {
-    "aufbau_ms": 57,
-    "gesten_ms": 151079,
-    "gesamt_ms": 151136
+    "aufbau_ms": 67,
+    "gesten_ms": 177000,
+    "gesamt_ms": 177067
   },
   "klassen": {
     "FAIL": 174,
@@ -461,6 +461,13 @@
       "zitat": "Chat : le geste ne nomme pas la conversation"
     },
     {
+      "id": "2026-12-03|k10-qm-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (qm) »"
+    },
+    {
       "id": "2026-12-03|mitarbeiter|chat-bearbeiten|M04#v3",
       "tor": "chatRepository.nachrichtBearbeiten",
       "verdict": "NICHT_SPIELBAR",
@@ -486,7 +493,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-34sr1ei : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4bg8vf1 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-6f5r3dg : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1co040e : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1r3hzb5 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1wbj1i1 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-03|einsatzleiter|schicht-planen|M14#v3",
@@ -578,13 +585,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-12-03|lohn|ohne-g0|zeitbefundRepository.abrechnungSetzen#kontrolle",
-      "tor": "zeitbefundRepository.abrechnungSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Text ist Pflicht — die Kategorie sagt was, der Text sagt den Fakt vom Einsatzort)"
     },
     {
       "id": "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -1886,7 +1886,7 @@
       "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; RÜCKWEG (nichtkonformitaetenRepository.erklaerungAnfordern refuse : Ohne Frage: wozu soll die Person Stellung nehmen? · ohne_frage)"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -1909,10 +1909,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 146,
+    "A": 147,
     "B": 0,
     "C": 0,
-    "K": 28,
+    "K": 27,
     "I": 3,
     "M": 13,
     "OFFEN": 275

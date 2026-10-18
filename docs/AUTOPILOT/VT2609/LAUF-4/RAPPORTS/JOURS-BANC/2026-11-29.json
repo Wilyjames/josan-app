@@ -22,19 +22,19 @@
   },
   "gespielt": 702,
   "summe": {
-    "FAIL": 191,
-    "PASS": 350,
+    "FAIL": 188,
+    "PASS": 353,
     "NICHT_SPIELBAR": 137,
     "MONDE": 18,
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 42,
-    "gesten_ms": 55257,
-    "gesamt_ms": 55298
+    "aufbau_ms": 58,
+    "gesten_ms": 59510,
+    "gesamt_ms": 59569
   },
   "klassen": {
-    "FAIL": 191,
+    "FAIL": 188,
     "NICHT_SPIELBAR": 137,
     "MONDE": 18,
     "FEHLER": 6
@@ -857,7 +857,7 @@
       "tor": "rueckRepository.fallErledigt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitfahrer_entfallen, fahrzeug_zuordnungen_beendet)) ; glocke (145 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « planungs_fall_entschieden » (états vus : bestaetigung_erinnert, zugriff_verweigert, whatsapp_rueckmeldung_erfasst, bericht_erstellt, mitfahrer_entfallen, fahrzeug_zuordnungen_beendet)) ; glocke (145 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|rueckRepository.validieren#kontrolle",
@@ -1147,13 +1147,6 @@
       "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\")"
     },
     {
-      "id": "2026-11-29|einsatzleiter|ohne-g0|dokumentAblage.korrekturAnfordern#kontrolle",
-      "tor": "dokumentAblage.korrekturAnfordern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne genannten Mangel wird keine Korrektur angefordert. · ohne_genannten_mangel)"
-    },
-    {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.korrekturAnfordern#kontrolle",
       "tor": "dokumentAblage.korrekturAnfordern",
       "verdict": "FAIL",
@@ -1172,7 +1165,7 @@
       "tor": "dokumentAblage.rueckgabe",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-384hzro : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-fjjxgev : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; state:dokumente[0].rueckgabe.dateiId : \"<id>\" → \"dokr-fjjxgev\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-jhu15ff : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-ub8vx14 : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versenden#kontrolle",
@@ -1844,7 +1837,7 @@
       "tor": "rueckRepository.verwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « whatsapp_rueckmeldung_verworfen » (états vus : ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen, bewertung_hinzugefuegt)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
@@ -1879,21 +1872,21 @@
       "tor": "dateienRepository.fotoLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (473 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « foto_geloescht » (états vus : zugriff_verweigert, ln_anfrage_erledigt, ln_angefordert, klaerung_beantwortet, kontrolle_bestaetigt, fahrer_entfallen)) ; glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|verwaltung|passage|dateienRepository.statusEntfernen#kontrolle",
       "tor": "dateienRepository.statusEntfernen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (dateienRepository.statusSetzen ne remet pas ce que l'écran relit : verlauf null avant, \"datei_status_entfernt\" après)"
+      "zitat": "relecture en échec : glocke (30 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|fahrgemeinschaftenRepository.fahrerZurueck#kontrolle",
       "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (fahrgemeinschaftenRepository.fahrerAusgefallen ne remet pas ce que l'écran relit : verlauf null avant, \"fahrer_zurueck\" après)"
+      "zitat": "relecture en échec : glocke (150 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|fahrgemeinschaft|ohne-w2|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
@@ -1970,21 +1963,21 @@
       "tor": "fuhrparkRepository.kfzKostenLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Position saisie par erreur » n'est pas au journal) ; RÜCKWEG (fuhrparkRepository.kfzKostenSpeichern refuse : Kostenart wählen)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Position saisie par erreur » n'est pas au journal)"
     },
     {
       "id": "2026-11-29|fuhrpark|passage|fuhrparkRepository.loeschen#kontrolle",
       "tor": "fuhrparkRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : véhicule d'essai retiré du parc » n'est pas au journal) ; NOTIFICATION (aucun avis n'est parti) ; RÜCKWEG (fuhrparkRepository.speichern refuse : Kennzeichen ist Pflicht)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : véhicule d'essai retiré du parc » n'est pas au journal) ; NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-11-29|fuhrpark|passage|fuhrparkRepository.versicherungLoeschen#kontrolle",
       "tor": "fuhrparkRepository.versicherungLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Police saisie par erreur » n'est pas au journal) ; RÜCKWEG (fuhrparkRepository.versicherungSpeichern refuse : Fahrzeug wählen)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Police saisie par erreur » n'est pas au journal)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|koordinationRepository.berichtAnlageEntfernen#kontrolle",
@@ -2103,7 +2096,7 @@
       "tor": "lnManagementRepository.tankbelegAufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (18 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « tankbeleg_aufgehoben » (états vus : datei_geloescht, zugriff_verweigert, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (18 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3",
@@ -2124,7 +2117,7 @@
       "tor": "lnRepository.entfernen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (494 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (14 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
+      "zitat": "relecture en échec : verlauf (492 ligne(s) au journal, aucune ne porte « ln_entfernt » (états vus : zugriff_verweigert, datei_geloescht, ln_zeitraum_aufgehoben, versicherung_geloescht, fahrzeug_geloescht, kfz_kosten_geloescht)) ; glocke (14 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
     },
     {
       "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.fallVerwerfen#kontrolle",
@@ -2215,7 +2208,7 @@
       "tor": "statistikRepository.kostenmodellZuruecksetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (statistikRepository.kostenmodellSetzen refuse : Unbekannte Wirkung)"
+      "zitat": "relecture en échec : glocke (20 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-problem-melden#v3",
@@ -2243,7 +2236,7 @@
       "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 634 → 635 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 634 → 635 avis) ; RÜCKWEG (statistikRepository.rechnungZeitraumSetzen ne remet pas ce que l'écran relit : verlauf null avant, \"rechnung_zeitraum_zurueckgesetzt\" après)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 634 → 635 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 634 → 635 avis)"
     },
     {
       "id": "2026-11-29|unterkunft|ohne-grund|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -2265,13 +2258,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : zahlungId = <id de la Zahlung de 350 € posée par zahlungErfassen>"
-    },
-    {
-      "id": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
-      "tor": "verlaufRepository.richtigstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (durchfuehrungRepository.alleDurchgefuehrt ne remet pas ce que l'écran relit : verlauf null avant, \"eintrag_richtiggestellt\" après)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
@@ -2449,13 +2435,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Baustelle ist kein Leistungszeitraum bestätigt"
     },
     {
-      "id": "2026-11-29|mitarbeiter|ohne-r0|lnRepository.entfernen#kontrolle",
-      "tor": "lnRepository.entfernen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (lnRepository.einreichen refuse : verweigert)"
-    },
-    {
       "id": "2026-11-29|einsatzleiter|rueckweg|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
@@ -2537,12 +2516,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 146,
+    "A": 149,
     "B": 0,
     "C": 0,
-    "K": 45,
+    "K": 39,
     "I": 6,
     "M": 18,
-    "OFFEN": 604
+    "OFFEN": 607
   }
 }

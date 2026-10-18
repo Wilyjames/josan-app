@@ -22,19 +22,19 @@
   },
   "gespielt": 212,
   "summe": {
-    "FAIL": 80,
+    "FAIL": 81,
     "NICHT_SPIELBAR": 39,
-    "PASS": 80,
+    "PASS": 79,
     "MONDE": 12,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 72,
-    "gesten_ms": 21386,
-    "gesamt_ms": 21458
+    "aufbau_ms": 92,
+    "gesten_ms": 26261,
+    "gesamt_ms": 26353
   },
   "klassen": {
-    "FAIL": 80,
+    "FAIL": 81,
     "NICHT_SPIELBAR": 39,
     "MONDE": 12,
     "FEHLER": 1
@@ -594,6 +594,13 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohnabzug nicht gefunden"
     },
     {
+      "id": "2026-12-01|k10-verwaltung-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (verwaltung) »"
+    },
+    {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B03-1#v3",
       "tor": "statistikRepository.zuordnungSetzen",
       "verdict": "NICHT_SPIELBAR",
@@ -997,12 +1004,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 58,
+    "A": 59,
     "B": 0,
     "C": 0,
     "K": 22,
     "I": 1,
     "M": 12,
-    "OFFEN": 124
+    "OFFEN": 123
   }
 }

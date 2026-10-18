@@ -26,9 +26,9 @@
     "NICHT_SPIELBAR": 15
   },
   "dauer": {
-    "aufbau_ms": 393,
-    "gesten_ms": 80738,
-    "gesamt_ms": 81131
+    "aufbau_ms": 409,
+    "gesten_ms": 77398,
+    "gesamt_ms": 77807
   },
   "klassen": {
     "FAIL": 100,

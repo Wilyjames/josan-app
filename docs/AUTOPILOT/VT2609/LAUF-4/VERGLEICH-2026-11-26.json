@@ -1,14 +1,9 @@
 {
   "herkunft": {
-    "kopf": "6a9968d05a36b097812a930d14960a2cf459519b",
-    "kopfKurz": "6a9968d05",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "scripts/v10/lauf4/banc/pruefer.mjs",
-      "src/diagnose/gate-sweep.json",
-      "scripts/v10/lauf4/course.mjs",
-      "src/__tests__/lauf4/train4-ecriture-passe-sans-ecriture.test.js"
-    ],
+    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
+    "kopfKurz": "783d1d17f",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-11-26T22:59:00.000Z"
@@ -32,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 199,
+    "A": 220,
     "B": 0,
     "C": 0,
-    "K": 64,
+    "K": 35,
     "I": 2,
     "M": 33,
-    "OFFEN": 693
+    "OFFEN": 700
   },
-  "offen": 298,
+  "offen": 290,
   "ohneGeste": [],
   "gesten": [
     {
@@ -10495,13 +10490,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M05-B01-1300#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M05 2026-11-26 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert ; contrôles non jouables au banc : AUDIT, NOTIFICATION"
       },
       "ecran": null,
       "orakel": {
@@ -10516,9 +10511,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT",
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M05 2026-11-26"
       ]
     },
     {
@@ -13397,22 +13392,20 @@
     },
     {
       "id": "2026-11-26|verwaltung|ohne-g0|verwaltungRepository.dokumentPruefen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Motiv fehlt — warum ist das Dokument unklar?)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentPruefen#kontrolle",
@@ -16560,11 +16553,11 @@
       "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, RÜCKWEG",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Personenzeile retirée du Kasten B01 » n'est pas au journal) ; RÜCKWEG (bestaetigungRepository.antwort refuse : args is not iterable (cannot read property undefined))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Personenzeile retirée du Kasten B01 » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -16587,8 +16580,7 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
-        "RÜCKWEG"
+        "AUDIT"
       ]
     },
     {
@@ -16817,13 +16809,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|faelleRepository.antwortZuruecknehmen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (495 ligne(s) au journal, aucune ne porte « fall_antwort_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (faelleRepository.antworten refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (495 ligne(s) au journal, aucune ne porte « fall_antwort_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16844,10 +16836,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|faelleRepository.antwortZuruecknehmen#kontrolle",
@@ -16920,13 +16909,13 @@
     },
     {
       "id": "2026-11-26|master|passage|faelleRepository.entfernenWo#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (496 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (183 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (faelleRepository.antworten refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (496 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (183 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16947,10 +16936,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|faelleRepository.entfernenWo#kontrolle",
@@ -17007,13 +16993,13 @@
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (fahrgemeinschaftenRepository.bestaetigen refuse : args is not iterable (cannot read property undefined))"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
@@ -17035,8 +17021,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "RÜCKWEG"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -17072,13 +17060,13 @@
     },
     {
       "id": "2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (498 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (fahrgemeinschaftenRepository.bestaetigen refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (498 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17092,20 +17080,17 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (498 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen)) ; glocke (71 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (fahrgemeinschaftenRepository.bestaetigen refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (498 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen)) ; glocke (71 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17126,10 +17111,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|ohne-grund|fgVorschlagRepository.entfernen#kontrolle",
@@ -17150,13 +17132,13 @@
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.entfernen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (28 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (fgVorschlagRepository.speichern refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : glocke (28 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17177,10 +17159,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|fgVorschlagRepository.entfernen#kontrolle",
@@ -17295,13 +17274,13 @@
     },
     {
       "id": "2026-11-26|gf|passage|koordinationRepository.berichtLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (26 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (koordinationRepository.berichtSpeichern refuse : Abteilung wählen)"
+        "motif": "relecture en échec : glocke (26 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17322,10 +17301,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoLoeschen#kontrolle",
@@ -17391,13 +17367,13 @@
     },
     {
       "id": "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (koordinationRepository.zielSpeichern refuse : Titel ist Pflicht)"
+        "motif": "relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17418,10 +17394,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|kraftstoff|ohne-grund|kraftstoffRepository.ablehnen#kontrolle",
@@ -17789,13 +17762,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (rechnungRepository.bestaetigen ne remet pas ce que l'écran relit : verlauf null avant, \"rechnung_vorschlag_abgelehnt\" après)"
+        "motif": "relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17816,10 +17789,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.ablehnen#kontrolle",
@@ -17893,13 +17863,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|rechnungRepository.aufheben#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (rechnungRepository.bestaetigen ne remet pas ce que l'écran relit : verlauf null avant, \"rechnung_zuordnung_aufgehoben\" après)"
+        "motif": "relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17920,10 +17890,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.aufheben#kontrolle",
@@ -18521,13 +18488,13 @@
     },
     {
       "id": "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (27 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (materialRepository.bewegungBuchen refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : glocke (27 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18548,10 +18515,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
@@ -18624,13 +18588,13 @@
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (materialRepository.bewegungBuchen refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18651,10 +18615,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
@@ -18901,13 +18862,13 @@
     },
     {
       "id": "2026-11-26|verwaltung|passage|materialRepository.mitarbeiterEntfernt#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (materialRepository.bewegungBuchen refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18928,10 +18889,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|material|ohne-grund|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
@@ -19062,13 +19020,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notationRepository.puenktlichkeitStornieren#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (notationRepository.puenktlichkeitBuchen refuse : Mitarbeiter fehlt)"
+        "motif": "relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19082,10 +19040,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|gf|veraltet|notationRepository.puenktlichkeitStornieren#kontrolle",
@@ -19237,13 +19192,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (notificationsRepository.sende refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19264,10 +19219,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.zurueckziehen#kontrolle",
@@ -19315,13 +19267,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehenAlle#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (notificationsRepository.sendeAlle refuse : args is not iterable (cannot read property undefined))"
+        "motif": "relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19335,10 +19287,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.zurueckziehenAlle#kontrolle",
@@ -19407,11 +19356,11 @@
       "id": "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION, DOUBLE CLICK, IDEMPOTENCE, RÜCKWEG",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION, DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:) ; IDEMPOTENCE (le geste rejoué change le monde : state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:) ; RÜCKWEG (entscheidungRepository.vorschlagen refuse : Problem ist Pflicht)"
+        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:) ; IDEMPOTENCE (le geste rejoué change le monde : state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:)"
       },
       "ecran": null,
       "orakel": {
@@ -19436,8 +19385,7 @@
       "kontrollen": [
         "NOTIFICATION",
         "DOUBLE CLICK",
-        "IDEMPOTENCE",
-        "RÜCKWEG"
+        "IDEMPOTENCE"
       ]
     },
     {
@@ -19512,13 +19460,13 @@
     },
     {
       "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (statistikRepository.eigeneKostenSpeichern refuse : Kategorie wählen)"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19539,10 +19487,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenLoeschen#kontrolle",
@@ -19616,13 +19561,13 @@
     },
     {
       "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (wirtschaftRegelnRepository.setzen ne remet pas ce que l'écran relit : verlauf null avant, \"wirtschaftregeln_zurueckgesetzt\" après)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -19637,8 +19582,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "RÜCKWEG"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol"
       ]
     },
     {
@@ -19730,13 +19676,13 @@
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « dokument_geloescht » (états vus : ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.dokumentSpeichern refuse : Mitarbeiter wählen)"
+        "motif": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « dokument_geloescht » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19757,10 +19703,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentLoeschen#kontrolle",
@@ -20271,11 +20214,11 @@
       "id": "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE, RÜCKWEG",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; IDEMPOTENCE (le geste rejoué change le monde : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; RÜCKWEG (zeitbefundRepository.melden refuse : Unbekannter Präsenzstatus)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; IDEMPOTENCE (le geste rejoué change le monde : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate)"
       },
       "ecran": null,
       "orakel": {
@@ -20299,19 +20242,18 @@
       },
       "kontrollen": [
         "DOUBLE CLICK",
-        "IDEMPOTENCE",
-        "RÜCKWEG"
+        "IDEMPOTENCE"
       ]
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (zeitbefundRepository.qualifizieren refuse : Unbekannter Präsenzstatus)"
+        "motif": "relecture en échec : glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -20332,10 +20274,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
@@ -20439,13 +20378,13 @@
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (fahrgemeinschaftenRepository.ablehnen ne remet pas ce que l'écran relit : verlauf null avant, \"ablehnung_aufgehoben\" après)"
+        "motif": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -20466,10 +20405,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|kraftstoff|ohne-g0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -20858,13 +20794,13 @@
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « dokument_geloescht » (états vus : ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.dokumentLoeschen refuse : Grund ist Pflicht)"
+        "motif": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « dokument_geloescht » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -20885,10 +20821,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      }
     },
     {
       "id": "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
@@ -21864,40 +21797,6 @@
       }
     },
     {
-      "id": "2026-11-26|lnb|ohne-r2|rechnungRepository.bestaetigen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
-      "id": "2026-11-26|lnb|ohne-r2|rechnungRepository.zeitraumZuordnen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
       "id": "2026-11-26|lohn|ohne-r2|bueroRepository.bearbeiten#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -22260,60 +22159,54 @@
     },
     {
       "id": "2026-11-26|master|ohne-r0|verwaltungRepository.personalakteTrennen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.dokumentSpeichern refuse : Mitarbeiter wählen)"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.psaArtikelSpeichern refuse : Bezeichnung ist Pflicht)"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungLoeschen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.psaBestellungSpeichern refuse : Artikel wählen oder benennen)"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaLieferungStornieren#kontrolle",
@@ -22365,41 +22258,37 @@
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.psaArtikelLoeschen refuse : Grund ist Pflicht)"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.psaBestellungLoeschen refuse : Grund ist Pflicht)"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|rueckweg|bestaetigungRepository.antwort#kontrolle",
@@ -22483,6 +22372,22 @@
     },
     {
       "id": "2026-11-26|lnb|rueckweg|klaerungRepository.fragen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-11-26|lnb|rueckweg|rechnungRepository.zeitraumZuordnen#kontrolle",
       "klasse": "A",
       "stand": "A",
       "motif": "le banc juge le geste FAIL : relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))",

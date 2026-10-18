@@ -1,13 +1,11 @@
 {
   "herkunft": {
-    "kopf": "6a9968d05a36b097812a930d14960a2cf459519b",
-    "kopfKurz": "6a9968d05",
+    "kopf": "783d1d17f1884b22261040fb5b036f5317be79ef",
+    "kopfKurz": "783d1d17f",
     "quellenSauber": false,
     "quellenUnrein": [
-      "scripts/v10/lauf4/banc/pruefer.mjs",
-      "src/diagnose/gate-sweep.json",
-      "scripts/v10/lauf4/course.mjs",
-      "src/__tests__/lauf4/train4-ecriture-passe-sans-ecriture.test.js"
+      "scripts/v10/lauf4/kontrollen.mjs",
+      "src/__tests__/lauf4/train4-verrous-du-mois-unterkunft-notation.test.js"
     ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
@@ -32,15 +30,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 47,
+    "A": 48,
     "B": 0,
     "C": 0,
     "K": 21,
     "I": 0,
     "M": 9,
-    "OFFEN": 158
+    "OFFEN": 157
   },
-  "offen": 77,
+  "offen": 78,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1722,20 +1720,19 @@
     },
     {
       "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (fahrgemeinschaft) »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (fahrgemeinschaft) »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
@@ -6064,11 +6061,11 @@
       "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, RÜCKWEG",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal) ; RÜCKWEG (auditMappeRepository.anlegen refuse : Die Audit-Mappe braucht einen Titel. · ohne_titel)"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -6091,8 +6088,7 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
-        "RÜCKWEG"
+        "AUDIT"
       ]
     },
     {

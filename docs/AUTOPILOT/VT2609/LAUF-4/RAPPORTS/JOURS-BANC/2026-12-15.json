@@ -18,18 +18,18 @@
   "gespielt": 117,
   "summe": {
     "MONDE": 40,
-    "FAIL": 29,
+    "FAIL": 30,
     "NICHT_SPIELBAR": 5,
-    "PASS": 43
+    "PASS": 42
   },
   "dauer": {
-    "aufbau_ms": 395,
-    "gesten_ms": 28443,
-    "gesamt_ms": 28838
+    "aufbau_ms": 403,
+    "gesten_ms": 26051,
+    "gesamt_ms": 26454
   },
   "klassen": {
     "MONDE": 40,
-    "FAIL": 29,
+    "FAIL": 30,
     "NICHT_SPIELBAR": 5
   },
   "ecarts": [
@@ -426,6 +426,13 @@
       "zitat": "2 ligne(s) au registre des non-conformités, aucune ne porte « Bewertung fehlt » (états vus : erfasst) ; 2 ligne(s) au registre des non-conformités, aucune ne porte « gleich » (états vus : erfasst)"
     },
     {
+      "id": "2026-12-15|k10-unterkunft-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (unterkunft) »"
+    },
+    {
       "id": "2026-12-15|qm|nk-bewerten|B03#woche3",
       "tor": "nichtkonformitaetenRepository.bewerten",
       "verdict": "FAIL",
@@ -558,12 +565,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 29,
+    "A": 30,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
     "M": 40,
-    "OFFEN": 48
+    "OFFEN": 47
   }
 }

@@ -20,18 +20,18 @@
   },
   "gespielt": 220,
   "summe": {
-    "FAIL": 68,
-    "PASS": 140,
+    "FAIL": 69,
+    "PASS": 139,
     "NICHT_SPIELBAR": 3,
     "MONDE": 9
   },
   "dauer": {
-    "aufbau_ms": 565,
-    "gesten_ms": 110603,
-    "gesamt_ms": 111168
+    "aufbau_ms": 385,
+    "gesten_ms": 106912,
+    "gesamt_ms": 107296
   },
   "klassen": {
-    "FAIL": 68,
+    "FAIL": 69,
     "NICHT_SPIELBAR": 3,
     "MONDE": 9
   },
@@ -273,6 +273,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "Covoiturage : le geste ne nomme aucun identifiant de Fahrgemeinschaft"
+    },
+    {
+      "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (fahrgemeinschaft) »"
     },
     {
       "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
@@ -573,7 +580,7 @@
       "tor": "auditMappeRepository.zurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal) ; RÜCKWEG (auditMappeRepository.anlegen refuse : Die Audit-Mappe braucht einen Titel. · ohne_titel)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal)"
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
@@ -629,12 +636,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 47,
+    "A": 48,
     "B": 0,
     "C": 0,
     "K": 21,
     "I": 0,
     "M": 9,
-    "OFFEN": 158
+    "OFFEN": 157
   }
 }

@@ -24,18 +24,18 @@
   },
   "gespielt": 493,
   "summe": {
-    "FAIL": 140,
-    "PASS": 247,
+    "FAIL": 135,
+    "PASS": 252,
     "NICHT_SPIELBAR": 76,
     "MONDE": 30
   },
   "dauer": {
-    "aufbau_ms": 24,
-    "gesten_ms": 24593,
-    "gesamt_ms": 24617
+    "aufbau_ms": 31,
+    "gesten_ms": 28321,
+    "gesamt_ms": 28352
   },
   "klassen": {
-    "FAIL": 140,
+    "FAIL": 135,
     "NICHT_SPIELBAR": 76,
     "MONDE": 30
   },
@@ -1473,21 +1473,21 @@
       "tor": "distanzRepository.entfernenWo",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (distanzRepository.setzenViele refuse : (paare || []).filter is not a function)"
+      "zitat": "relecture en échec : verlauf (66 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ziel_angelegt, ziel_geloescht, ausgangsdokument_geoeffnet, zeitbefund_nach_plan, urlaubvorlage_hochgeladen)) ; glocke (247 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
       "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (fahrgemeinschaftenRepository.empfangBestaetigen ne remet pas ce que l'écran relit : verlauf null avant, \"empfang_zurueckgezogen\" après)"
+      "zitat": "relecture en échec : glocke (7 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_geaendert » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
       "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 412 → 417 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 412 → 417 avis) ; RÜCKWEG (fahrgemeinschaftenRepository.empfangBestaetigen ne remet pas ce que l'écran relit : verlauf null avant, \"mitfahrt_abgesagt\" après)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 412 → 417 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 412 → 417 avis)"
     },
     {
       "id": "2026-11-27|teamleiter|ohne-grund|koordinationRepository.zielLoeschen#kontrolle",
@@ -1522,7 +1522,7 @@
       "tor": "projekteRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:projekte : [{\"anforderungen\":\"\",\"angelegt\":\"<zeit>\",\"anrs\":[],\"budget\":{\"gesamt\":36000},\"ge → [{\"anforderungen\":\"\",\"angelegt\":\"<zeit>\",\"anrs\":[],\"budget\":{\"gesamt\":36000},\"ge) ; RÜCKWEG (projekteRepository.anlegen refuse : Titel oder Projekt-Nr angeben)"
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:projekte : [{\"anforderungen\":\"\",\"angelegt\":\"<zeit>\",\"anrs\":[],\"budget\":{\"gesamt\":36000},\"ge → [{\"anforderungen\":\"\",\"angelegt\":\"<zeit>\",\"anrs\":[],\"budget\":{\"gesamt\":36000},\"ge)"
     },
     {
       "id": "2026-11-27|mitarbeiter|funktion|mitarbeiter-unterkunft#v3",
@@ -1530,13 +1530,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (3 en tout)"
-    },
-    {
-      "id": "2026-11-27|master|passage|woerterbuchRepository.ablehnen#kontrolle",
-      "tor": "woerterbuchRepository.ablehnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (woerterbuchRepository.vorschlagen refuse : Ein leeres Wort lässt sich nicht eintragen. · wort_leer)"
     },
     {
       "id": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle",
@@ -1550,7 +1543,7 @@
       "tor": "verwaltungRepository.kostenLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.kostenSpeichern refuse : Kategorie wählen)"
+      "zitat": "relecture en échec : verlauf (84 ligne(s) au journal, aucune ne porte « kosten_geloescht » (états vus : funktionen_zurueckgenommen, funktionen_gesetzt, zugriff_verweigert, woerterbuch_abgelehnt, projekt_geloescht, ziel_geloescht)) ; glocke (29 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungLoeschen#kontrolle",
@@ -1571,14 +1564,7 @@
       "tor": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (zeitbefundRepository.kastenNachPlan refuse : Planzeiten als Ist übernehmen ist eine Entscheidung — sie muss bestätigt werden)"
-    },
-    {
-      "id": "2026-11-27|lohn|ohne-g0|zeitbefundRepository.korrigieren#kontrolle",
-      "tor": "zeitbefundRepository.korrigieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Text ist Pflicht — die Kategorie sagt was, der Text sagt warum)"
+      "zitat": "relecture en échec : glocke (95 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
@@ -1693,27 +1679,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Beleg nicht gefunden"
     },
     {
-      "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungLoeschen#kontrolle",
-      "tor": "verwaltungRepository.schulungLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.schulungSpeichern refuse : args is not iterable (cannot read property undefined))"
-    },
-    {
-      "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
-      "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.urlaubVorlageSetzen refuse : Datei fehlt)"
-    },
-    {
-      "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.schulungWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (verwaltungRepository.schulungLoeschen refuse : Grund ist Pflicht)"
-    },
-    {
       "id": "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
       "tor": "fuhrparkRepository.panneStatusSetzen",
       "verdict": "FAIL",
@@ -1795,12 +1760,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 104,
+    "A": 108,
     "B": 0,
     "C": 0,
-    "K": 36,
+    "K": 27,
     "I": 0,
     "M": 30,
-    "OFFEN": 375
+    "OFFEN": 380
   }
 }
