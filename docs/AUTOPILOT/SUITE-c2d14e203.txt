@@ -1,0 +1,9 @@
+﻿
+ RUN  v4.1.11 C:/Users/wilfr/josan-pose
+
+
+ Test Files  2725 passed | 1 skipped (2726)
+      Tests  35923 passed | 6 skipped (35929)
+   Start at  01:49:39
+   Duration  1272.23s (transform 151.93s, setup 1360.75s, import 1016.26s, tests 1968.79s, environment 433ms)
+
