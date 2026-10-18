@@ -18,13 +18,13 @@ import { uid, clean, euro } from "../../lib/format.js";
 //  Geschäftsführung » là où le Wortlaut 260 demande QUI a décidé, sur une
 //  décision d'argent. Les trois passent désormais par la même garde : une
 //  personne, ou `null` — jamais un rôle déguisé en nom.
-import { logEreignis, akteurPerson } from "../../lib/verlauf.js";
+import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
@@ -99,6 +99,15 @@ async function aktenRegisterSchreiben(register) {
   return { eintraege: R.eintraege, zaehler };
 }
 
+/** Le rôle que les deux gardes AKTE jugent : celui de la SESSION quand elle
+ *  porte un profil de la matrice, l'argument sinon (hors session, ou sous
+ *  « mitarbeiter », qui n'est pas un profil — torwache.js:70-77). */
+const aktenRolle = (drole) => {
+  const a = verlaufAkteur();
+  const s = a && a.drole ? String(a.drole).trim() : "";
+  return istProfil(s) ? s : drole;
+};
+
 export const aktenRepository = {
   async list() { return sGet(AKTEN_KEY, null); },
   /** Le registre recousu `{ eintraege, zaehler }`, tel que les écrans le
@@ -113,8 +122,20 @@ export const aktenRepository = {
    *  la Geschäftsführung (Schreibrechte) s'applique comme partout. Le
    *  compteur part au carnet, les entrées dans `state:akten` (voir plus haut) ;
    *  la porte rend le registre tel qu'il est désormais écrit. */
-  async setzen(register, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
-    if (!darfSchreiben("projekte", drole, schreibRechte)) throw aktenRechtFehlt(drole);
+  // 18.10.2026 · train 4, colonne PRÜFSTAND — DEUX TROUS MESURÉS sur cette
+  // garde et sa sœur `konsolidieren`. ① `schreibRechte = null` par défaut :
+  // l'appelant qui ne passait rien faisait juger la matrice d'usine, et la
+  // surcharge vivante des Stammdaten (le droit RETIRÉ par la direction) était
+  // ignorée — alors que le commentaire de la porte promet « la surcharge de
+  // la Geschäftsführung s'applique comme partout ». L'idiome existe déjà dans
+  // ce fichier (varianteAnnehmen, l.392) : absent = l'ambiant, nommé = ce qui
+  // est nommé. ② L'acteur se déclarait lui-même : la garde jugeait le `drole`
+  // de l'appelant, pas celui de la SESSION — une session « qm » passait en
+  // portant l'eingabe d'un projektmanager. La session d'abord (même source
+  // que torwache.js), l'argument en repli hors session.
+  async setzen(register, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw aktenRechtFehlt(wer);
     const { alt, neu } = await sSeriell(AKTEN_KEY, async () => {
       const vorher = await sGet(AKTEN_KEY, null);
       return { alt: vorher, neu: await aktenRegisterSchreiben(register) };
@@ -136,8 +157,9 @@ export const aktenRepository = {
    *  classait alors la porte « nur Lesen », sans un contrôle).
    *  Le droit est le domaine `akte`, ouvert aux quatorze profils sur décision
    *  de Wilfrid du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
-  async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
-    if (!darfSchreiben("akte", drole, schreibRechte)) throw akteAnlegenRechtFehlt(drole);
+  async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("akte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw akteAnlegenRechtFehlt(wer);
     const erg = await sSeriell(AKTEN_KEY, async () => {
       const vorher = aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
       const k = akteKonsolidieren(vorher, { gruppe, kunde, jahr, jetzt });

@@ -11,10 +11,10 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, istProfil, DROLE_LABEL } from "../../lib/roles.js";
 import { notificationsRepository, postfachEingangNotif } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 
@@ -33,7 +33,21 @@ export const DATEIEN_BEREICH = "dateien";
 //  se tait passe, exactement comme hier. Le refus est SILENCIEUX et n'écrit
 //  rien, comme les deux refus voisins de ce fichier (n°250 ⑥).
 // ------------------------------------------------------------
-const darfDateien = (drole, overrides) =>
+// 18.10.2026 · train 4, colonne PRÜFSTAND — LE DROIT RETIRÉ PASSAIT ENCORE.
+// Le droit « dateien » retiré à « lnb » dans les Stammdaten (la surcharge
+// vivante, `schreibRechteAktuell`) ne retirait rien ici : `darfSchreiben`
+// était appelé SANS la surcharge, la porte obéissait à la matrice d'usine et
+// ignorait la décision écrite de la direction — ce que torwache.js:78 fait
+// correctement depuis le 17.09. Absent = l'ambiant, nommé = ce qui est nommé.
+// L'acteur reste celui que l'appelant déclare, et l'appelant muet passe comme
+// hier : `statusSetzen` et `baustelleArchivieren` sont des CASCADES déclarées
+// (ohneWache, l.711 — le Datencenter, les Aushänge, la fermeture d'un
+// chantier les jouent sous la session de l'acte amont, déjà jugé) ; juger la
+// SESSION ici re-jugerait la chaîne avec le domaine du second module,
+// exactement ce que torwache.js s'interdit. Qu'un acteur direct puisse se
+// taire est l'affaire de la FICHE de ces portes (cascade = code W), pas d'un
+// verrou de plus ici.
+const darfDateien = (drole, overrides = schreibRechteAktuell()) =>
   !clean(drole) || darfSchreiben(DATEIEN_BEREICH, clean(drole), overrides);
 
 export const DATEIEN_STATUS_KEY = "state:dateien_status";

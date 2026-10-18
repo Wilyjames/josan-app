@@ -232,7 +232,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // retour ci-dessous la consultent au lieu de porter leur propre liste en dur.
 // S35, le résidu (05.09.2026) : le droit du régime documentaire vit désormais
 // avec les autres, dans la matrice — la porte du blob le lit de là, elle aussi.
-import { darfSchreiben, SCHREIB_BEREICHE, DOKUMENTREGEL_ROLLEN, darfDokumentRegel } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DOKUMENTREGEL_ROLLEN, darfDokumentRegel } from "../../lib/roles.js";
 // 05.09.2026, S39 (confirmation KONF2) — LE BINAIRE ET SA LIGNE D'INDEX. La
 // purge Art. 17 emportait le pointeur et le `fname` de la Personalakte, jamais
 // le fichier lui-même (`file:<dateiId>`, qui porte son `name` à l'intérieur)
@@ -3694,6 +3694,19 @@ export async function dokumentRegelSetzen(regel, {
     throw new Error("Unbekannte Sperrregel — die Planung kennt nur zwei");
   if (!darfDokumentRegel(drole))
     throw new Error("Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel");
+  // 18.10.2026 · train 4, colonne PRÜFSTAND — LA DÉCISION ÉCRITE S'APPLIQUE
+  // AUSSI ICI. La liste d'entrée (DOKUMENTREGEL_ROLLEN, quatre profils, du
+  // Wortlaut) disait qui PEUT décider du régime ; mais le droit « verwaltung »
+  // RETIRÉ dans les Stammdaten (la surcharge vivante) ne retirait rien : le
+  // banc l'a mesuré, « droit verwaltung retiré à verwaltung, l'écriture passe
+  // encore ». Les deux étages de roles.js (l.1828) : la porte d'entrée reste
+  // la liste du Wortlaut, et quand la direction a ÉCRIT une surcharge pour ce
+  // domaine, la liste effective obéit à ce qui est écrit. Sans surcharge,
+  // rien ne change — teamleiter garde son entrée du Wortlaut, que la matrice
+  // d'usine ne connaît pas.
+  const ueber = schreibRechteAktuell();
+  if (ueber && ueber.verwaltung && !darfSchreiben("verwaltung", drole, ueber))
+    throw new Error(`Keine Berechtigung: Rolle „${drole}“ darf im Bereich „${(SCHREIB_BEREICHE.verwaltung && SCHREIB_BEREICHE.verwaltung.label) || "Verwaltung"}“ nicht schreiben — die Schreibrechte der Geschäftsführung gelten auch für die Sperrregel`);
   const sd = stammdaten || {};
   const vorher = dokumentRegel(sd);
   // Le même régime deux fois n'est pas une décision : ni écriture, ni cloche,
