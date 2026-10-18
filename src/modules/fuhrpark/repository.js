@@ -674,6 +674,8 @@ const kv = {
     await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
     await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id,
+      // 18.10.2026 · train 4 — le motif exigé (l.669) traverse jusqu'à la ligne.
+      grund: clean(a.grund),
       vorher: alt ? (alt.art || alt.typ || alt.titel || null) : null, nachher: null,
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || alt.typ || null,
         datum: alt.datum || alt.ts || null, notiz: alt.beschreibung || alt.notiz || alt.text || null } /* 03.09 : l evenement s ecrit `beschreibung` */ : { unbekannt: true } });
@@ -759,6 +761,8 @@ const kv = {
     await monatsWache(alt.datum, "Kfz-Kosten loeschen");
     await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
     await spure({ aktion: "kfz_kosten_geloescht", ref: id,
+      // 18.10.2026 · train 4 — le motif exigé (l.754) traverse jusqu'à la ligne.
+      grund: clean(a.grund),
       // `kfzKostenSpeichern` écrit `bezeichnung`, jamais `titel` : le seul
       // libellé lisible par un homme manquait des deux côtés de la ligne, et
       // « VT2609-BE-FP4 Loeschprobe » se relisait « sonstiges ». Même forme
@@ -933,6 +937,10 @@ const kv = {
       const { logEreignis } = await import("../../lib/verlauf.js");
       await logEreignis({ domaene: "fuhrpark", aktion: "fahrzeug_geloescht",
         akteur: (typeof akteur === "string" ? akteur : null) || null, ref: id,
+        // 18.10.2026 · train 4 — le motif est Pflicht à la porte (l.888) : il
+        // TRAVERSE jusqu'à la ligne, sinon le Verlauf montre une suppression
+        // de véhicule sans son pourquoi (mesuré par le banc des 28 jours).
+        grund: clean(grund),
         vorher: fz.kennzeichen || null, nachher: null, details: { geloescht } });
     } catch { /* le journal ne bloque jamais la suppression */ }
     return { id, geloescht };
@@ -993,6 +1001,8 @@ const kv = {
     if (!alt) return { id, schon: true };
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id,
+      // 18.10.2026 · train 4 — le motif exigé (l.988) traverse jusqu'à la ligne.
+      grund: clean(a.grund),
       // `versicherungSpeichern` écrit `versicherungsnummer`, `von` et `bis` —
       // jamais `gesellschaft`/`nummer`/`gueltigBis`, que seuls d'anciens
       // enregistrements importés portent. La ligne sortait donc vide : on

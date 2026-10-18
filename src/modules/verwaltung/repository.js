@@ -1228,6 +1228,17 @@ const kv = {
         material = (r && r.positionen) || 0;
       }
     } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); }
+    // 18.10.2026 · train 4 — L'ACTE LUI-MÊME A SA LIGNE. Le retrait écrivait
+    // ses pièces (documents archivés, Nachweise, lits, matériel), jamais le
+    // FAIT : « Untel est retiré, voici pourquoi » — et le motif que la porte
+    // exige (l.1098, « Austritt ») ne se relisait nulle part. La ligne de
+    // tête porte le motif de l'appelant ; les pièces gardent les leurs.
+    await spure({ aktion: "mitarbeiter_entfernt", akteur: akteur || null, ref: mitarbeiterId,
+      grund: clean(grund),
+      vorher: clean(mitarbeiterName) || mitarbeiterId, nachher: null,
+      details: { mitarbeiterId, name: clean(mitarbeiterName) || null,
+        archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige,
+        fahrzeuge, fahrgemeinschaften, betten, material } });
     return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
       fahrgemeinschaften, betten, material };
   },

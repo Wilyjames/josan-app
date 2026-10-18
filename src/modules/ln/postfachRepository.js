@@ -358,6 +358,9 @@ const _lnPostfachRepositoryRoh = {
     invalidate();
     await spure({
       aktion: "ln_erwartung_zurueckgenommen", akteur: eintrag.von, ref: eintrag.id,
+      // 18.10.2026 · train 4 — le motif vivait dans details, invisible à la
+      // colonne Grund du Verlauf : il monte au premier étage.
+      grund: eintrag.grund,
       vorher: "bestätigt", nachher: "zu bestätigen",
       details: { sid: s, grund: eintrag.grund, bestaetigtAm: zuletzt.am },
     });
@@ -429,6 +432,8 @@ const _lnPostfachRepositoryRoh = {
     invalidate();
     await spure({
       aktion: "ln_ausnahme_zurueckgenommen", akteur: txt(von) || null, ref: offen.id,
+      // 18.10.2026 · train 4 — même montée du motif que sa sœur d'au-dessus.
+      grund: txt(grund),
       vorher: "Ausnahme", nachher: "offen",
       details: { sid: s, grund: txt(grund), gesetztAm: offen.am },
     });

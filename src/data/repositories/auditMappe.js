@@ -145,6 +145,11 @@ async function schreiben({ id, basis = null, von = null, jetzt = null, geste, au
     art: r.art, mappe: mappeNormalisieren(neu),
     spur: {
       akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: alt.id,
+      // 18.10.2026 · train 4 — un geste qui exige son motif le fait VOYAGER
+      // jusqu'à la ligne du Verlauf (colonne Grund), pas seulement dans
+      // `nachher` : le banc des 28 jours lisait « le motif n'est pas au
+      // journal » sur zurueckziehen, dont la garde refuse pourtant sans lui.
+      ...(r.grund ? { grund: r.grund } : {}),
       vorher: r.vorher == null ? null : r.vorher, nachher: r.nachher == null ? null : r.nachher,
       details: r.details || null,
     },
@@ -309,7 +314,7 @@ const _roh = {
         ? amRefus("schon_zurueckgezogen")
         : {
           neu: { ...alt, zurueckgezogen: { am, von: person, grund: g } },
-          vorher: null, nachher: g, details: null, art: "zurueckgezogen",
+          vorher: null, nachher: g, grund: g, details: null, art: "zurueckgezogen",
         }));
     if (r1 && !r1.refus) await spure({ aktion: "auditmappe_zurueckgezogen", ...r1.spur });
     return ergebnis(r1);

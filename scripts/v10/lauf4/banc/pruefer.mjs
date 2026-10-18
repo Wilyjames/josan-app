@@ -344,7 +344,14 @@ export const PRUEFER = {
       : (k.haupt.ergebnis !== "ok"
         ? r("WRONG ACTOR", NS, s.text, `W3 : le geste du jour était déjà refusé (${k.haupt.motif}) : le refus ne tient pas à l'acteur, rien d'éprouvé`, mesure)
         : r("WRONG ACTOR", FAIL, s.text, `W3 : le constat est refusé (${h.motif})`, mesure));
-    if (h.ergebnis !== "refus") return r("WRONG ACTOR", FAIL, s.text, `accepté sous « ${falsch.drole} », qui n'a pas le droit « ${bereich} »`, mesure);
+    // 18.10.2026 — même règle du refus silencieux que LIVE RIGHT REMOVED.
+    if (h.ergebnis !== "refus") {
+      const leer = passageOhneSchrift(ab.keys);
+      if (leer) return ohneWirkung(k)
+        ? r("WRONG ACTOR", NS, s.text, `le geste du jour n'écrit rien lui-même : rien à éprouver (${leer})`, mesure)
+        : r("WRONG ACTOR", PASS, s.text, `« ${falsch.drole} » rend « ok » mais n'écrit rien — refus silencieux, la garde tient`, mesure);
+      return r("WRONG ACTOR", FAIL, s.text, `accepté sous « ${falsch.drole} », qui n'a pas le droit « ${bereich} »`, mesure);
+    }
     if (ab.keys.length) return r("WRONG ACTOR", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
     return r("WRONG ACTOR", PASS, s.text, `refusé sous « ${falsch.drole} » : ${h.motif}`, mesure);
   },
@@ -375,7 +382,19 @@ export const PRUEFER = {
       : (k.haupt.ergebnis !== "ok"
         ? r("LIVE RIGHT REMOVED", NS, s.text, `V1 : le geste du jour était déjà refusé (${k.haupt.motif}) : le refus ne tient pas au droit retiré, rien d'éprouvé`, mesure)
         : r("LIVE RIGHT REMOVED", FAIL, s.text, `V1 affirmé, mais refus : ${h.motif}`, mesure));
-    if (h.ergebnis !== "refus") return r("LIVE RIGHT REMOVED", FAIL, s.text, `droit « ${bereich} » retiré à « ${a.drole} », l'écriture passe encore`, mesure);
+    // 18.10.2026 · train 4 — UN REFUS SILENCIEUX EST UN REFUS. Des gardes de
+    // la maison se taisent par doctrine écrite (« le refus est SILENCIEUX et
+    // n'écrit rien », darfDateien, n°250 ⑥) : la porte rend « ok » sans rien
+    // écrire. « L'écriture passe encore » doit avoir VU une écriture — la
+    // règle des quatre branches voisines ; et si le geste du jour n'écrivait
+    // rien lui-même, le retrait n'a rien à prouver.
+    if (h.ergebnis !== "refus") {
+      const leer = passageOhneSchrift(ab.keys);
+      if (leer) return ohneWirkung(k)
+        ? r("LIVE RIGHT REMOVED", NS, s.text, `le geste du jour n'écrit rien lui-même : rien à éprouver (${leer})`, mesure)
+        : r("LIVE RIGHT REMOVED", PASS, s.text, `droit « ${bereich} » retiré : la porte n'écrit plus rien — refus silencieux, sa doctrine écrite`, mesure);
+      return r("LIVE RIGHT REMOVED", FAIL, s.text, `droit « ${bereich} » retiré à « ${a.drole} », l'écriture passe encore`, mesure);
+    }
     if (ab.keys.length) return r("LIVE RIGHT REMOVED", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
     return r("LIVE RIGHT REMOVED", PASS, s.text, `droit retiré, refus : ${h.motif}`, mesure);
   },

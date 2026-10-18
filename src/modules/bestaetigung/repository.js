@@ -547,6 +547,10 @@ const _bestaetigungRepositoryRoh = {
     if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" };
     await sSet(CONF2_KEY, r.speicher[CONF2_KEY]);
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
+      // 18.10.2026 · train 4 — le motif vivait dans `details`, invisible à la
+      // colonne Grund que l'écran du Verlauf relit : il monte au premier
+      // étage, et reste dans details pour les lecteurs d'hier.
+      ...(sauberGrund ? { grund: sauberGrund } : {}),
       vorher: `b${bi}:p>=${pi}`, nachher: `b${bi}:p>=${pi}-1`,
       details: { tag, block: bi, zeile: pi, ...r.zahl, ...(sauberGrund ? { grund: sauberGrund } : {}) } });
     return r.zahl;
