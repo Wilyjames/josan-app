@@ -850,6 +850,17 @@ const _fahrgemeinschaften = {
       await monatSperrePruefen(patch.datum, "Fahrgemeinschaft in diesen Monat verschieben");
     const neu = { ...fg, ...patch, id: fg.id };
     delete neu.fahrzeuge;
+    // 18.10.2026 · train 4 (famille Q20/K1690) — UN PATCH QUI NE CHANGE RIEN
+    // N'EST PAS UNE MODIFICATION : le rejeu du même ✎ (double clic, F5)
+    // réécrivait la FG à l'identique, laissait une ligne « geaendert » qui ne
+    // change rien, et RE-SONNAIT tout l'équipage (conducteur, passagers,
+    // Einsatzleitung, Fuhrpark — mesuré : 4 cloches par rejeu, course 2).
+    // La pièce est rendue telle qu'elle est, rien ne part.
+    {
+      const felder = Object.keys(patch || {}).filter((k) => k !== "fahrzeuge");
+      const gleich = felder.every((k) => JSON.stringify(fg[k] ?? null) === JSON.stringify(neu[k] ?? null));
+      if (gleich) return { ...fg, unveraendert: true };
+    }
     const fehler = fgFehler(neu);
     if (fehler) throw new Error(fehler);
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
