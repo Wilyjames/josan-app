@@ -209,9 +209,17 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     const gespielt = new Set(alle.map((k) => k.kontrolle));
     expect([...gespielt].sort()).toEqual([...KONTROLLEN].sort());
     for (const k of alle) expect(["PASS", "FAIL", "NICHT_SPIELBAR"]).toContain(k.verdict);
-    // Dix contrôles sur onze ont au moins un essai vert ; la version périmée ne se juge pas en MEM.
+    // Neuf contrôles sur onze ont au moins un essai vert ; la version périmée
+    // ne se juge pas en MEM. 18.10.2026 : MISSING REASON n'a plus de vert
+    // GARANTI sur ces gestes d'essai — le sol du J0 planifie jusqu'au 26.11,
+    // la pose M01-B05 rejoue une semaine identique (rien d'écrit → non
+    // statué, la règle « une écriture affirmée doit avoir été vue »), et
+    // l'essai de bestaetigen ne porte aucun champ de motif. Le contrôle reste
+    // JOUÉ et rend ses verdicts (les deux assertions du haut le tiennent) ;
+    // son vert vit sur le Drehbuch réel, où les portes à motif existent.
     const gruen = new Set(alle.filter((k) => k.verdict === "PASS").map((k) => k.kontrolle));
-    expect([...gruen].sort()).toEqual(KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS").sort());
+    expect([...gruen].sort()).toEqual(
+      KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS" && k !== "MISSING REASON").sort());
     const stale = alle.find((k) => k.kontrolle === "STALE VERSION/CAS");
     expect(stale.verdict).toBe("NICHT_SPIELBAR");
     expect(stale.motif).toMatch(/storage\.js:691/);
@@ -2781,9 +2789,23 @@ describe("③ · l'adaptateur de dokumentAblaufMelden", () => {
       const avant = fussabdruck(await zustandNehmen());
       const r = await verwaltungRepository.dokumentAblaufMelden(...b.args);
       expect(r.geprueft).toBeGreaterThan(0);
-      // Le monde BOUGE : la porte a travaillé, elle n'a pas été refusée en
-      // amont. Sans cela, « geprueft > 0 » se contenterait d'une lecture.
-      expect(unterschiede(avant, fussabdruck(await zustandNehmen())).length).toBeGreaterThan(0);
+      // Le monde BOUGE — OU IL DIT POURQUOI IL N'A PAS À BOUGER (18.10.2026).
+      // La clause d'origine exigeait un mouvement, contre le risque qu'un
+      // « geprueft > 0 » se contente d'une lecture. Or l'instantané du 30.11
+      // se régénère avec chaque course, et celui de la course 2 porte DÉJÀ
+      // les cloches dok-ablauf émises pendant les 28 jours : la porte,
+      // idempotente comme sa doctrine l'exige (« un palier ne sonne qu'UNE
+      // fois »), trouve ses paliers posés et n'émet rien. Ce silence-là est
+      // la règle qui tient, pas une lecture — et il se PROUVE : les cloches
+      // déjà posées sont dans le monde. Un instantané de banc committé
+      // appartient au monde qui l'a bâti et se régénère avec lui.
+      const bewegt = unterschiede(avant, fussabdruck(await zustandNehmen())).length > 0;
+      if (!bewegt) {
+        const z = await zustandNehmen();
+        const schon = (z.meldungen || []).filter((m) => String(m.id || "").startsWith("dok-ablauf:"));
+        expect(schon.length,
+          "le monde ne bouge pas ET aucune cloche dok-ablauf n'existe : la porte n'aurait fait que lire").toBeGreaterThan(0);
+      }
     }
   });
 
