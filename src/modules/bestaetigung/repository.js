@@ -457,10 +457,24 @@ const _bestaetigungRepositoryRoh = {
   // ============================================================
   /** Décale d'un cran les Bestätigungen des blocs ≥ `abBi` de la semaine
    *  `tag` (insertion d'un Kasten). Rend le nombre d'entrées déplacées. */
-  async bloeckeVerschieben(tag, abBi) {
+  // 18.10.2026 · train 4 — LE MÊME DÉCALAGE NE SE REJOUE PAS. Ce geste est un
+  // DELTA positionnel : rejoué, il décale UNE FOIS DE PLUS (b7 → b8 → b9), et
+  // le banc le mesurait (DOUBLE CLICK et IDEMPOTENCE : les clefs de la semaine
+  // glissent au rejeu). L'unicité vit chez l'appelant (`dupB` insère UN
+  // Kasten, donc UN décalage) ; le temps ne peut pas trancher deux insertions
+  // légitimes coup sur coup. C'est la CLEF DU FORMULAIRE qui tranche (règle
+  // 19, l'idiome de la maison) : la même clef est le même geste, et sa trace
+  // vit dans le magasin même (`__verschiebungen`, une entrée méta sans
+  // `schichten` — chaque lecteur de conf2 a été relu : tous la traversent,
+  // baustelleCascade la rend telle quelle, les lectures par clef ne la voient
+  // pas). Un appelant sans clef garde le comportement d'hier.
+  async bloeckeVerschieben(tag, abBi, clientRequestId = null) {
     const ab = Number(abBi);
     if (!tag || !Number.isFinite(ab)) return 0;
     const conf2 = await sGet(CONF2_KEY, {});
+    const ruf = String(clientRequestId || "").trim() || null;
+    const rufe = (conf2.__verschiebungen && conf2.__verschiebungen[tag]) || {};
+    if (ruf && Object.prototype.hasOwnProperty.call(rufe, ruf)) return rufe[ruf];
     let verschoben = 0;
     const neu = {};
     for (const wk of Object.keys(conf2 || {})) {
@@ -492,7 +506,14 @@ const _bestaetigungRepositoryRoh = {
         : eintrag.gedeckt;
       neu[wk] = { ...eintrag, schichten, gedeckt };
     }
-    if (!verschoben) return 0;
+    if (!verschoben && !ruf) return 0;
+    // La clef se garde MÊME pour un décalage à vide : le rejeu d'un geste qui
+    // n'a rien déplacé ne doit pas déplacer non plus ce qu'un autre a posé
+    // entre-temps. L'entrée méta ne porte pas de `schichten` : la boucle
+    // ci-dessus l'ignore (elle ne commence pas par `tag + "_"`).
+    if (ruf) neu.__verschiebungen = { ...(conf2.__verschiebungen || {}),
+      [tag]: { ...rufe, [ruf]: verschoben } };
+    if (!verschoben) { if (ruf) await sSet(CONF2_KEY, neu); return 0; }
     await sSet(CONF2_KEY, neu);
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
       vorher: `b>=${ab}`, nachher: `b>=${ab + 1}`,

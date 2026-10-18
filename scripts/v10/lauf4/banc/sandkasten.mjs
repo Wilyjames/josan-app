@@ -269,10 +269,27 @@ export function fussabdruck(z) {
   //  le chemin réaliste — poser ou remplacer une clef du monde — et le dit.
   if (z && typeof z === "object" && z.mem && typeof z.mem === "object") Object.freeze(z.mem);
   const out = {};
+  // 18.10.2026 · train 4 — LES CLEFS DE MAGASIN FRAPPÉES À L'EXÉCUTION se
+  // comparent par GROUPE, comme `kanonisch` le fait déjà pour les tables
+  // rangées par id. Un artefact (`file:doku-4cfhgqw`, `foto:…`) naît sous une
+  // clef tirée au sort : deux mondes au MÊME contenu portaient deux clefs
+  // différentes, et DOUBLE CLICK accusait six portes de dokumentation d'un
+  // doublon que personne ne pouvait voir (« file:doku-A : {…} → absent ;
+  // file:doku-B : absent → {…} »). Le groupe garde tout son tranchant : un
+  // fichier EN PLUS (vrai doublon) rend deux contenus contre un, un fichier
+  // CHANGÉ rend des contenus inégaux — seule la loterie du nom s'éteint.
+  const gruppen = new Map();
   for (const [k, v] of Object.entries(z.mem || {})) {
     if (JOURNAL.test(k)) continue;
+    const m = /^([a-z]+):(.+)$/i.exec(k);
+    if (m && istIdSchluessel(m[2])) {
+      if (!gruppen.has(m[1])) gruppen.set(m[1], []);
+      gruppen.get(m[1]).push(JSON.stringify(kanonisch(v)));
+      continue;
+    }
     out[k] = JSON.stringify(kanonisch(v));
   }
+  for (const [präfix, liste] of gruppen) out[`${präfix}:<ids>`] = JSON.stringify(liste.sort());
   out["<meldungen>"] = JSON.stringify((z.meldungen || []).map((n) => kanonisch(n)).map((n) => JSON.stringify(n)).sort());
   if (z && typeof z === "object") ABDRUECKE.set(z, { ...out });
   return out;

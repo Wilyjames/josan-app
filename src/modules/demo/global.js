@@ -63,6 +63,11 @@ export async function globalDemoStatus() {
   return f && f.aktiv ? f : { aktiv: false };
 }
 
+// Le vol en cours d'une activation (lot D, 18.10.2026) — déclaré ICI, au-dessus
+// du bloc de la porte : une ligne de code entre `@rueckweg` et sa porte
+// couperait la déclaration (règle `rueckwegGrenze`, et c'est voulu).
+let imFlugAktivierung = null;
+
 /** BRANCHER la démo globale : photographie du réel → espace demo:, drapeau
  *  levé. Tout le monde bascule (boot + temps réel). Master seul.
  *  17.10.2026 (train 4, R1) — le chemin de retour EXISTE depuis toujours :
@@ -100,14 +105,27 @@ export async function globalDemoAktivieren(akteur, rolle) {
   // n a pas encore repondu ne detruit plus le monde parallele.
   const durable = await globalDemoStatus();
   if (durable && durable.aktiv) return { kopiert: 0, schonAktiv: true, seit: durable.ts || null };
+  // 18.10.2026 · train 4 — DEUX CLICS EN VOL NE FONT QU'UNE PHOTOGRAPHIE. Le
+  // drapeau durable (Q2) protège le second clic d'APRÈS ; deux appels partis
+  // AVANT la première écriture lisaient tous deux « inactif » et
+  // photographiaient deux fois (mesuré au banc : demo:state:eventlog diverge
+  // sous deux appels en vol). Le second s'accroche à la promesse du premier —
+  // même monde parallèle, même réponse, aucun écran qui se croit réel pendant
+  // que l'autre bascule.
+  if (imFlugAktivierung) return imFlugAktivierung;
   const warSchonDemo = istGlobalDemo();
   setGlobalDemo(false);
-  try {
-    return await demoWeltFotografieren(akteur);
-  } catch (e) {
-    setGlobalDemo(warSchonDemo);
-    throw e;
-  }
+  imFlugAktivierung = (async () => {
+    try {
+      return await demoWeltFotografieren(akteur);
+    } catch (e) {
+      setGlobalDemo(warSchonDemo);
+      throw e;
+    } finally {
+      imFlugAktivierung = null;
+    }
+  })();
+  return imFlugAktivierung;
 }
 
 /** La photographie elle-même, drapeau LOCAL baissé : tout `sGet` ci-dessous

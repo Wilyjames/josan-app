@@ -526,7 +526,13 @@ const _roh = {
       status: "Frage gesendet" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await klaerungSpur("lohnklaerung_gefragt", neu, { akteur, vorher: f.status, details: { frage: neu.frage } });
-    await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "wichtig",
+    // 18.10.2026 · train 4 — id DÉTERMINISTE (règle 19 des notifications) : la
+    // question rejouée (double clic, F5) REMPLACE sa cloche au lieu d'en
+    // empiler une seconde chez l'Einsatzleitung. Mesuré au banc : 625 → 626
+    // avis sur un rejeu à l'identique. Une question corrigée garde le même id
+    // et remplace aussi : la cloche montre la dernière version, c'est le sens.
+    await melde({ id: "lohn-klaerung-frage:" + neu.id,
+      an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "wichtig",
       // 05.09.2026 (26b) — LE NUMÉRO EN TÊTE DE LA CLOCHE. C'est par lui que le
       // cas se nomme au téléphone : l'Einsatzleitung doit pouvoir répondre
       // « K-2026-09-014 » sans lire un UUID. Le numéro n'est pas un mot : il

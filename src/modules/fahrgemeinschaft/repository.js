@@ -1310,6 +1310,16 @@ const _fahrgemeinschaften = {
       && ((maId && p.maId && p.maId === maId) || (clean(name) && gleicherName(p.name, name))));
     if (!dabei) throw new Error("Diese Person fährt in dieser Fahrgemeinschaft nicht mit.");
     await monatSperrePruefen(fg.datum, "Mitfahrt absagen");
+    // 18.10.2026 · train 4 — LA MÊME ABSAGE NE SONNE PAS DEUX FOIS. Le rejeu
+    // (double clic, F5) de l'absage déjà posée — même homme, même motif, le
+    // statut déjà « Problem », l'engagement déjà levé — rendait cinq avis de
+    // plus à l'équipage (mesuré au banc : 412 → 417) et réécrivait l'horodatage
+    // de l'absage. La pièce porte déjà la décision : on la rend telle quelle.
+    // Un motif DIFFÉRENT est un acte neuf, il s'écrit. Et le verrou du mois a
+    // parlé d'abord, comme partout depuis ce matin.
+    const schon = (fg.absagen || {})[wer];
+    if (schon && schon.grund === clean(grund) && fg.status === "Problem"
+      && !(fg.empfangen || {})[wer]) return fg;
     const empfangen = { ...(fg.empfangen || {}) };
     delete empfangen[wer];
     const neu = { ...fg, status: "Problem", empfangen,

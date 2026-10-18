@@ -1275,7 +1275,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1406,7 +1406,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -3719,9 +3719,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1312)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1325)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1312",
+   "torOrt": "src/lib/backup.js:1325",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": ""
@@ -3729,7 +3729,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/lib/backup.js:1325"
+    "quelle": "src/lib/backup.js:1338"
    },
    "lesen": [
     {
@@ -3747,11 +3747,11 @@
      "porte": "backup.adminProtokolleLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1325",
+     "zeile": "src/lib/backup.js:1338",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/lib/backup.js:1325"
+     "quelle": "src/lib/backup.js:1338"
     }
    ],
    "deckt": [
@@ -3785,9 +3785,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1312)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1325)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1312",
+   "torOrt": "src/lib/backup.js:1325",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
@@ -3838,7 +3838,7 @@
      "porte": "backup.adminProtokolleLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1312",
+     "zeile": "src/lib/backup.js:1325",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3866,7 +3866,7 @@
      "porte": "backup.adminProtokolleLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1406",
+     "zeile": "src/lib/backup.js:1434",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "protokolle_geloescht",
@@ -3931,9 +3931,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1312)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1325)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1312",
+   "torOrt": "src/lib/backup.js:1325",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
@@ -3959,7 +3959,7 @@
      "porte": "backup.adminProtokolleLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1315",
+     "zeile": "src/lib/backup.js:1328",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -4011,9 +4011,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1312)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1325)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1312",
+   "torOrt": "src/lib/backup.js:1325",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|master|passage|backup.adminProtokolleLoeschen#kontrolle"
@@ -4056,7 +4056,7 @@
      "porte": "backup.adminProtokolleLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1370",
+     "zeile": "src/lib/backup.js:1397",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -4102,9 +4102,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1653)",
    "tor": "backup.backupWiederherstellen",
-   "torOrt": "src/lib/backup.js:1625",
+   "torOrt": "src/lib/backup.js:1653",
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {
@@ -4165,7 +4165,7 @@
      "porte": "backup.backupWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1625",
+     "zeile": "src/lib/backup.js:1653",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4183,7 +4183,7 @@
      "porte": "backup.backupWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1723",
+     "zeile": "src/lib/backup.js:1751",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "I0 : chaque clé de la photo est écrite en entier, une répétition remplace et n'accumule pas. Les traces, elles, ne sont pas idempotentes : une seconde restauration écrit une seconde ligne backup_wiederhergestellt et sonne une seconde fois (la cloche de wiederherstellungGlocke n'a pas d'id déterministe, l.724).",
@@ -4193,7 +4193,7 @@
      "porte": "backup.backupWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1862",
+     "zeile": "src/lib/backup.js:1890",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "backup_wiederhergestellt",
@@ -4273,9 +4273,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1653)",
    "tor": "backup.backupWiederherstellen",
-   "torOrt": "src/lib/backup.js:1625",
+   "torOrt": "src/lib/backup.js:1653",
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {
@@ -4304,7 +4304,7 @@
      "porte": "backup.backupWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1628",
+     "zeile": "src/lib/backup.js:1656",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -4356,9 +4356,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1653)",
    "tor": "backup.backupWiederherstellen",
-   "torOrt": "src/lib/backup.js:1625",
+   "torOrt": "src/lib/backup.js:1653",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|master|passage|backup.backupWiederherstellen#kontrolle"
@@ -4401,7 +4401,7 @@
      "porte": "backup.backupWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1662",
+     "zeile": "src/lib/backup.js:1690",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -4574,7 +4574,7 @@
      "porte": "backup.dashboardsZuruecksetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1090",
+     "zeile": "src/lib/backup.js:1102",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4584,7 +4584,7 @@
      "porte": "backup.dashboardsZuruecksetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1110",
+     "zeile": "src/lib/backup.js:1122",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "deux faces. Les CLÉS sont remises à leur forme vide (I0 : une répétition remplace, elle n'accumule pas) ; l'AUDIT, lui, n'a pas d'identité stable (I1 : « admin-reset-<Date.now()> », l.1071), rejouer le geste ajoute une entrée et une cloche de plus, et c'est voulu : deux remises à zéro sont deux actes.",
@@ -4594,7 +4594,7 @@
      "porte": "backup.dashboardsZuruecksetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1161",
+     "zeile": "src/lib/backup.js:1174",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dashboards_zurueckgesetzt",
@@ -4604,7 +4604,7 @@
      "porte": "backup.dashboardsZuruecksetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1193",
+     "zeile": "src/lib/backup.js:1206",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -4791,7 +4791,7 @@
      "porte": "backup.dashboardsZuruecksetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1090",
+     "zeile": "src/lib/backup.js:1102",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -13150,9 +13150,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1312)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1325)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1312",
+   "torOrt": "src/lib/backup.js:1325",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
@@ -13178,7 +13178,7 @@
      "porte": "backup.adminProtokolleLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1315",
+     "zeile": "src/lib/backup.js:1328",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -13223,9 +13223,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1653)",
    "tor": "backup.backupWiederherstellen",
-   "torOrt": "src/lib/backup.js:1625",
+   "torOrt": "src/lib/backup.js:1653",
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {
@@ -13254,7 +13254,7 @@
      "porte": "backup.backupWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/backup.js:1628",
+     "zeile": "src/lib/backup.js:1656",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -15639,7 +15639,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15790,7 +15790,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16045,6 +16045,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -16105,10 +16109,10 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "DOUBLE CLICK",
     "RÜCKWEG"
    ],
    "pruefungen": [
@@ -16116,9 +16120,19 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
+    },
+    {
+     "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1321",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule Fahrgemeinschaft B06 en Problem avec un seul absagen[m15] (écrasé) ; le second appel passe : il écrit une seconde ligne mitfahrt_abgesagt et une seconde volée d'avis (les avis de meldeTeilnehmer n'ont pas d'id et s'empilent)"
     },
     {
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
@@ -16134,7 +16148,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1319",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1329",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "mitfahrt_abgesagt",
@@ -16158,15 +16172,6 @@
     },
     {
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D4",
-     "bedeutung": "Das Tor ersetzt einen GANZEN Schlüssel durch den übergebenen Wert (ohne Verschmelzung mit dem vorigen Zustand, ohne Anhäufung): ein zweiter Klick setzt denselben Wert an dieselbe Stelle — nichts verdoppelt sich, und es gibt keinen Vorzustand zu vergleichen",
-     "ergebnis": "ok",
-     "erwartung": "ohne D4 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
-    },
-    {
-     "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R0",
@@ -16177,10 +16182,10 @@
    ],
    "deckt": [
     "kontrolle:fahrgemeinschaftenRepository.mitfahrtAbsagen|GOOD ACTOR",
+    "kontrolle:fahrgemeinschaftenRepository.mitfahrtAbsagen|DOUBLE CLICK",
     "kontrolle:fahrgemeinschaftenRepository.mitfahrtAbsagen|IDEMPOTENCE",
     "kontrolle:fahrgemeinschaftenRepository.mitfahrtAbsagen|AUDIT",
     "kontrolle:fahrgemeinschaftenRepository.mitfahrtAbsagen|NOTIFICATION",
-    "kontrolle:fahrgemeinschaftenRepository.mitfahrtAbsagen|DOUBLE CLICK",
     "kontrolle:fahrgemeinschaftenRepository.mitfahrtAbsagen|RÜCKWEG",
     "tor:fahrgemeinschaftenRepository.mitfahrtAbsagen"
    ],
@@ -16261,7 +16266,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16333,7 +16338,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1318"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1328"
      },
      {
       "was": "état final",
@@ -16363,14 +16368,14 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1318",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1328",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1318"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1328"
      },
      "endzustand": "absagen porte les deux passagers (m15 et m07), statut Problem : la seconde écriture relit la pièce fraîche avant d'ajouter son absage, rien n'est perdu"
     }

@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:471)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:460",
+   "torOrt": "src/modules/bestaetigung/repository.js:471",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 3,
@@ -73,7 +73,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:567",
+     "zeile": "src/modules/bestaetigung/repository.js:588",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -81,7 +81,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:468",
+     "zeile": "src/modules/bestaetigung/repository.js:477",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -91,7 +91,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:468",
+     "zeile": "src/modules/bestaetigung/repository.js:482",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même appel décale de nouveau d'un cran : la porte n'est pas idempotente ; seul le cas sans entrée à partir de abBi n'écrit rien et rend 0",
@@ -101,7 +101,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:497",
+     "zeile": "src/modules/bestaetigung/repository.js:518",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
@@ -162,9 +162,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:471)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:460",
+   "torOrt": "src/modules/bestaetigung/repository.js:471",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 3,
@@ -198,7 +198,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:567",
+     "zeile": "src/modules/bestaetigung/repository.js:588",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -248,9 +248,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:471)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:460",
+   "torOrt": "src/modules/bestaetigung/repository.js:471",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 5,
@@ -265,7 +265,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:496"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:517"
      },
      {
       "was": "état final",
@@ -295,14 +295,14 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:496",
+     "zeile": "src/modules/bestaetigung/repository.js:516",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:496"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:517"
      },
      "endzustand": "les deux décalages sont appliqués l'un après l'autre sur l'état frais (blocs à partir de 3, puis à partir de 5) ; sSeriell relit conf2 avant de rejouer la seconde mutation"
     }
@@ -2777,7 +2777,7 @@
      "porte": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2904,7 +2904,7 @@
      "porte": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1445",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -3048,9 +3048,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1560)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1570)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1560",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1570",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
@@ -3115,9 +3115,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1560)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1570)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1560",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1570",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
@@ -3176,7 +3176,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1613",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1623",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3184,7 +3184,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1569",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1579",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3194,7 +3194,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1562",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1572",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte repose le même statut geklaert avec une nouvelle date : l'état final reste le même cas clarifié, mais chaque répétition ajoute une ligne de Verlauf",
@@ -3204,7 +3204,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1571",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1581",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_geklaert",
@@ -3259,9 +3259,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1560)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1570)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1560",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1570",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Qualitätsmanagement",
@@ -3296,7 +3296,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1613",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1623",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -3347,9 +3347,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1560)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1570)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1560",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1570",
    "eingabe": {
     "id": "{id d'un second cas ouvert sur la Fahrgemeinschaft VT2609-B04 Saarbrücken du 2026-11-30, rendu par fgProblemRepository.melden}",
     "akteur": "Bettina Rau",
@@ -3365,7 +3365,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1570"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1580"
      },
      {
       "was": "état final",
@@ -3395,14 +3395,14 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1570",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1580",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1570"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1580"
      },
      "endzustand": "les deux cas sont geklaert : la seconde écriture relit la liste fraîche avant de changer son cas, rien n'est perdu"
     }
@@ -28083,9 +28083,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:535)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:556)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:535",
+   "torOrt": "src/modules/bestaetigung/repository.js:556",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 2,
@@ -28103,7 +28103,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/bestaetigung/repository.js:540"
+    "quelle": "src/modules/bestaetigung/repository.js:555"
    },
    "lesen": [
     {
@@ -28121,11 +28121,11 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:540",
+     "zeile": "src/modules/bestaetigung/repository.js:561",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/bestaetigung/repository.js:540"
+     "quelle": "src/modules/bestaetigung/repository.js:555"
     }
    ],
    "deckt": [
@@ -28156,9 +28156,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:535)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:556)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:535",
+   "torOrt": "src/modules/bestaetigung/repository.js:556",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 2,
@@ -28194,7 +28194,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:567",
+     "zeile": "src/modules/bestaetigung/repository.js:588",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -28241,9 +28241,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:535)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:556)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:535",
+   "torOrt": "src/modules/bestaetigung/repository.js:556",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 3,
@@ -28260,7 +28260,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:548"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:569"
      },
      {
       "was": "état final",
@@ -28290,14 +28290,14 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:548",
+     "zeile": "src/modules/bestaetigung/repository.js:569",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:548"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:569"
      },
      "endzustand": "les deux rangées sont effacées de conf2 (Kasten 2 et Kasten 3) ; la seconde mutation, rejouée sur l'état frais, relit conf2 avant de réécrire"
     }
@@ -28445,7 +28445,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:567",
+     "zeile": "src/modules/bestaetigung/repository.js:588",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -29018,9 +29018,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1589)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1599)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1589",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1599",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "",
@@ -29055,7 +29055,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1590",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1600",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -29093,9 +29093,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1589)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1599)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1589",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1599",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
@@ -29161,7 +29161,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1613",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1623",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -29169,7 +29169,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1594",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1604",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -29179,7 +29179,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1592",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1602",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le cas est déjà offen : la porte le rend tel quel (« idempotent, pas de trace pour un non-geste ») ; aucune seconde ligne, aucun second avis",
@@ -29189,7 +29189,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1599",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1609",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_wieder_geoeffnet",
@@ -29199,7 +29199,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1604",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1614",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -29272,9 +29272,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1589)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1599)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1589",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1599",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
@@ -29309,7 +29309,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1613",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1623",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -29359,9 +29359,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1589)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1599)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1589",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1599",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "second onglet, même réouverture",
@@ -29377,7 +29377,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1598"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1608"
      },
      {
       "was": "état final",
@@ -29407,14 +29407,14 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1598",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1608",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1598"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1608"
      },
      "endzustand": "le cas est offen une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà offen et le rend sans rien écrire"
     }
@@ -41498,9 +41498,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:460)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:471)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:460",
+   "torOrt": "src/modules/bestaetigung/repository.js:471",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 3,

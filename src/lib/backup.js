@@ -1042,10 +1042,22 @@ const nurMaster = (rolle) => {
   if (rolle !== "master") throw new Error("Nur der Administrator (Master) darf das.");
 };
 
-export async function dashboardsZuruecksetzen({ wer, grund, rolle = null } = {}) {
+export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, clientRequestId = null } = {}) {
   nurMaster(rolle);
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
+  // 18.10.2026 · train 4 — LE MÊME RESET NE S'AUDITE PAS DEUX FOIS (même
+  // clef de formulaire que `adminProtokolleLoeschen` dessous, règle 19) : le
+  // rejeu du même geste repassait toute la purge et posait une seconde entrée
+  // d'audit pour un seul acte humain. La même clef sur la dernière entrée est
+  // le même geste ; un appelant sans clef garde le comportement d'hier.
+  const ruf = String(clientRequestId || "").trim() || null;
+  if (ruf) {
+    const audit = await dashboardResetAudit();
+    const letzte = audit[audit.length - 1];
+    if (letzte && letzte.ruf === ruf && letzte.aktion === "dashboards_zurueckgesetzt")
+      return { ...letzte, unveraendert: true }; // la porte rend l'entrée, comme à la fin
+  }
   // La photo automatique permet à l'admin de revenir exactement à l'état
   // précédent, même si aucun fichier n'a été téléchargé manuellement — et
   // depuis le 02.09, un second clic ne l'écrase plus avec une photo du vide.
@@ -1135,6 +1147,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null } = {})
   }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
     grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
+    ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}),
     ...(tabellenFehler ? { tabellenFehler } : {}) };   // S041-2
   // Les protocoles font partie des contenus opérationnels demandés à vider —
@@ -1309,7 +1322,7 @@ export async function letztesResetBackupWiederherstellen({ rolle = null } = {}) 
  * une entrée d'audit, la seule qui reste après le vidage.
  * R26 ⒬ (03.09) : …et l'acte d'effacement OUVRE le journal neuf, comme le
  * Werksreset ouvre le sien (modules/demo/global.js, « l'acte fondateur »). */
-export async function adminProtokolleLoeschen({ wer, grund, rolle = null } = {}) {
+export async function adminProtokolleLoeschen({ wer, grund, rolle = null, clientRequestId = null } = {}) {
   // 17.10.2026 (train 4, W1) — le droit AVANT le motif : un appelant sans
   // droit n'apprend pas ce que la porte exige (meme garde que ses voisines).
   nurMaster(rolle);
@@ -1323,6 +1336,20 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null } = {})
   // Le refus est jeté AVANT la photo : un geste refusé ne bouge rien.
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
+  // 18.10.2026 · train 4 — LE MÊME EFFACEMENT NE S'AUDITE PAS DEUX FOIS. Le
+  // rejeu (double clic, F5) du même geste repassait toute la purge et posait
+  // une SECONDE entrée d'audit « protokolle_geloescht » pour un seul acte
+  // humain (mesuré au banc : state:admin_reset_audit grandit au rejeu). La
+  // clef du formulaire tranche (l'idiome de la maison, règle 19) : la même
+  // clef sur la dernière entrée est le même geste, on rend l'acte déjà fait.
+  // Un appelant sans clef garde le comportement d'hier.
+  const ruf = String(clientRequestId || "").trim() || null;
+  if (ruf) {
+    const audit = await dashboardResetAudit();
+    const letzte = audit[audit.length - 1];
+    if (letzte && letzte.ruf === ruf && letzte.aktion === "protokolle_geloescht")
+      return { geloescht: true, eintrag: letzte, unveraendert: true };
+  }
   // 03.09.2026 — WILFRID TRANCHE (Q3) : L'AUDIT NOMME LA PERSONNE, JAMAIS
   // « Administrator » PAR DÉFAUT. Ce qui est remplacé : `String(wer ||
   // "Administrator")`. « Administrator » est un RÔLE — le n°159 l'a compté
@@ -1391,6 +1418,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null } = {})
   await sSet("state:material", { ...(m || {}), audit: [] });
   const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: person || "System",
     grund: g, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
+    ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}) };
   await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
   // R26 ⒬ · 03.09.2026, agents — L'EFFACEMENT DU JOURNAL ÉTAIT MUET.

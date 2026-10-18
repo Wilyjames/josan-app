@@ -246,8 +246,11 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // 4205 verts — chaque « ohne » converti est un vert au registre, même
     // marche que la ligne au-dessus. HEAD portait déjà 1454 ; la chaîne
     // régénérée du 18.10 en rend 1460 (+7 RÜCKWEG « ohne » honnêtes, les
-    // verts hérités retirés sous `rueckwegGrenze`, −1 DOUBLE CLICK).
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1460);
+    // verts hérités retirés sous `rueckwegGrenze`, −1 DOUBLE CLICK), puis
+    // 1459 le même jour : le vert de globalDemoAktivieren est REVENU quand sa
+    // déclaration @rueckweg a retrouvé sa porte (le `let` du lot D s'était
+    // posé entre les deux, et `rueckwegGrenze` a mordu comme prévu).
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1459);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {

@@ -4358,7 +4358,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:742",
+     "zeile": "src/modules/lohn/klaerung.js:748",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4406,9 +4406,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:678)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:684)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:678",
+   "torOrt": "src/modules/lohn/klaerung.js:684",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
@@ -4444,7 +4444,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:742",
+     "zeile": "src/modules/lohn/klaerung.js:748",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4530,7 +4530,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:742",
+     "zeile": "src/modules/lohn/klaerung.js:748",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4579,9 +4579,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:620)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:626)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:620",
+   "torOrt": "src/modules/lohn/klaerung.js:626",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : libération posée par erreur",
@@ -4617,7 +4617,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:742",
+     "zeile": "src/modules/lohn/klaerung.js:748",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4665,9 +4665,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:599)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:605)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:599",
+   "torOrt": "src/modules/lohn/klaerung.js:605",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Sabine Krug",
@@ -4701,7 +4701,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:742",
+     "zeile": "src/modules/lohn/klaerung.js:748",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4749,9 +4749,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:569)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:575)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:569",
+   "torOrt": "src/modules/lohn/klaerung.js:575",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -4786,7 +4786,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:742",
+     "zeile": "src/modules/lohn/klaerung.js:748",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4834,9 +4834,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:718)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:724)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:718",
+   "torOrt": "src/modules/lohn/klaerung.js:724",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : cas écarté par erreur",
@@ -4872,7 +4872,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:742",
+     "zeile": "src/modules/lohn/klaerung.js:748",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5994,9 +5994,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1386)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1396)",
    "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1386",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1396",
    "eingabe": {
     "daten": {
      "datum": "2026-11-26",
@@ -6036,7 +6036,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1398",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1408",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -10217,9 +10217,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:876)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:881)",
    "tor": "statistikRepository.eigeneKostenSpeichern",
-   "torOrt": "src/modules/statistik/repository.js:876",
+   "torOrt": "src/modules/statistik/repository.js:881",
    "eingabe": {
     "kategorie": "frei",
     "kategorieFrei": "Lohn",
@@ -10253,7 +10253,7 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:542",
+     "zeile": "src/modules/statistik/repository.js:547",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
@@ -10292,9 +10292,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:927)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:932)",
    "tor": "statistikRepository.kostenmodellSetzen",
-   "torOrt": "src/modules/statistik/repository.js:927",
+   "torOrt": "src/modules/statistik/repository.js:932",
    "eingabe": {
     "kategorie": "Lohn/Gehalt",
     "wirkung": "pauschal_tage",
@@ -10361,9 +10361,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:921)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:926)",
    "tor": "statistikRepository.rechnungZeitraumSetzen",
-   "torOrt": "src/modules/statistik/repository.js:921",
+   "torOrt": "src/modules/statistik/repository.js:926",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "von": "2026-11-01",
@@ -10432,9 +10432,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:907)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:912)",
    "tor": "statistikRepository.zuordnungenEntscheiden",
-   "torOrt": "src/modules/statistik/repository.js:907",
+   "torOrt": "src/modules/statistik/repository.js:912",
    "eingabe": {
     "kostenIds": [
      "kp-lohn-vorschuss-m09"
@@ -10509,9 +10509,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:821)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:826)",
    "tor": "statistikRepository.zuordnungSetzen",
-   "torOrt": "src/modules/statistik/repository.js:821",
+   "torOrt": "src/modules/statistik/repository.js:826",
    "eingabe": {
     "kostenId": "kp-lohn-vorschuss-m09",
     "status": "bestaetigt",
@@ -12577,9 +12577,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1338)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1348)",
    "tor": "fahrgemeinschaftenRepository.stornoKaskade",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1338",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1348",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "schichtKey": "<schichtKey du storno qui déclenche la cascade>",
@@ -12600,7 +12600,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1347",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1357",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -14452,9 +14452,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:678)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:684)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:678",
+   "torOrt": "src/modules/lohn/klaerung.js:684",
    "eingabe": {
     "id": "<id d'un cas ouvert de novembre, rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas écarté après la clôture de novembre",
@@ -14523,9 +14523,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:620)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:626)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:620",
+   "torOrt": "src/modules/lohn/klaerung.js:626",
    "eingabe": {
     "id": "<id d'un cas de novembre libéré avant la clôture du 03.12>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
@@ -15466,9 +15466,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:924)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:929)",
    "tor": "statistikRepository.eigeneKostenLoeschen",
-   "torOrt": "src/modules/statistik/repository.js:924",
+   "torOrt": "src/modules/statistik/repository.js:929",
    "eingabe": {
     "id": "st-eigen-lohn-nachzahlung-11",
     "akteur": "Jonas Reuter",
@@ -15496,7 +15496,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:652",
+     "zeile": "src/modules/statistik/repository.js:657",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
@@ -15534,9 +15534,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:928)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:933)",
    "tor": "statistikRepository.kostenmodellZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:928",
+   "torOrt": "src/modules/statistik/repository.js:933",
    "eingabe": {
     "kategorie": "Lohn/Gehalt",
     "grund": "LAUF 4, essai M2/M3 : retour au standard après la clôture de novembre",
@@ -15603,9 +15603,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:922)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:927)",
    "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:922",
+   "torOrt": "src/modules/statistik/repository.js:927",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "vorher": {
@@ -15676,9 +15676,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:890)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:895)",
    "tor": "statistikRepository.zuordnungenZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:890",
+   "torOrt": "src/modules/statistik/repository.js:895",
    "eingabe": {
     "kostenIds": [
      "kp-lohn-vorschuss-m09"
@@ -17479,9 +17479,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:718)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:724)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:718",
+   "torOrt": "src/modules/lohn/klaerung.js:724",
    "eingabe": {
     "id": "<id d'un cas de novembre écarté avant la clôture du 03.12>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
@@ -17616,9 +17616,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:925)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:930)",
    "tor": "statistikRepository.eigeneKostenWiederherstellen",
-   "torOrt": "src/modules/statistik/repository.js:925",
+   "torOrt": "src/modules/statistik/repository.js:930",
    "eingabe": {
     "id": "st-eigen-lohn-nachzahlung-11",
     "akteur": "Jonas Reuter",
@@ -17646,7 +17646,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:695",
+     "zeile": "src/modules/statistik/repository.js:700",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",

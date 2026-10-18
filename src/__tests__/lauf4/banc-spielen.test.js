@@ -1297,8 +1297,11 @@ describe("LAUF 4 · banc · le logement, un module et deux règles", () => {
     expect(r.modus).toBe("adaptateur");
     expect(r.args).toHaveLength(3);
     expect(r.args[0]).toBe("vt2609-uk-02");
+    // 18.10.2026 · lot D — la chose porte AUSSI la clef du formulaire
+    // (`mitRuf`, règle 19) : l'écran la frappe toujours, le banc la frappe
+    // comme lui, par le geste. Sans elle, le rejeu doublait la Belegung.
     expect(r.args[1]).toEqual({ maId: "m05", name: "Lukas Brandt", von: "2026-11-30",
-      bis: "2026-12-04", bett: "B7" });
+      bis: "2026-12-04", bett: "B7", clientRequestId: "lauf4:essai-uk" });
     expect(r.args[2]).toBe("Rita Falk");
     // L'essai interdit par la base n'entre jamais dans l'objet de la porte.
     expect(r.args[1].basis).toBeUndefined();
@@ -1337,8 +1340,10 @@ describe("LAUF 4 · banc · le logement, un module et deux règles", () => {
       { unterkunft: "VT2609-U03 Saarbrücken", monat: "2026-12", betrag: 700,
         bezahltAm: "2026-12-11", notiz: "Miete Dezember 2026" }, ctx());
     expect(ok.args[0]).toBe("vt2609-uk-03");
+    // la clef du formulaire voyage aussi ici (lot D, `mitRuf`) : le rejeu du
+    // banc ne doit plus encaisser deux fois ce qu'aucun doigt n'a payé deux fois
     expect(ok.args[1]).toEqual({ monat: "2026-12", betrag: 700, bezahltAm: "2026-12-11",
-      notiz: "Miete Dezember 2026" });
+      notiz: "Miete Dezember 2026", clientRequestId: "lauf4:essai-uk" });
     const muet = await argumenteBauen("unterkunftRepository.zahlungErfassen",
       { datum: "2026-11-26", unterkunft: "VT2609-U01 Mannheim", mitarbeiter: "M01",
         monat: "2026-11", text: "VT2609 · Unterkünfte › Zahlung erfassen" }, ctx());

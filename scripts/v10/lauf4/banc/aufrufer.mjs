@@ -477,8 +477,18 @@ export async function hausSchluesselAufloesen(eingabe) {
  *  choisit dans une liste, le geste l'écrit « M05 » ou « M10 Tobias Reim ».
  *  Celui-là N'EST PAS l'acteur de la session — on loge un autre homme que
  *  soi — donc aucun repli sur la session, et une occupation sans nom reste
- *  possible, parce que la maison la connaît (cloche `uk-belegt-namenlos`). */
-function hausTor({ sache, huelle, champs, pflicht = [], person = false }) {
+ *  possible, parce que la maison la connaît (cloche `uk-belegt-namenlos`).
+ *
+ *  `mitRuf` (18.10.2026, train 4) : la porte lit `clientRequestId` dans sa
+ *  chose — l'idiome de la maison, la clef frappée par le FORMULAIRE (useRef,
+ *  règle 19). L'écran la frappe toujours ; un adaptateur qui ne la frappe pas
+ *  rejoue un envoi SANS la clef que tout appelant réel porte, et DOUBLE CLICK
+ *  comme IDEMPOTENCE accusaient la porte d'un doublon que l'écran ne peut pas
+ *  produire (mesuré : belegen et zahlungErfassen, deux entrées par rejeu ;
+ *  unterkunftZahlung.erfassen, betragIst 700 → 1400 — l'argent doublait sur
+ *  le banc, jamais sous un doigt). Même geste, même clef : `lauf4:<geste.id>`,
+ *  déjà la forme de SITZUNGSFELD. */
+function hausTor({ sache, huelle, champs, pflicht = [], person = false, mitRuf = false }) {
   return async (eingabe, ctx) => {
     const e = eingabe || {};
     const h = await hausDes(e, sache);
@@ -493,6 +503,8 @@ function hausTor({ sache, huelle, champs, pflicht = [], person = false }) {
       const ma = personVon(e.mitarbeiter || e.person || e.wer);
       if (ma) { chose.maId = ma.id; chose.name = ma.name; }
     }
+    if (mitRuf && chose.clientRequestId == null && ctx && ctx.geste && ctx.geste.id)
+      chose.clientRequestId = `lauf4:${ctx.geste.id}`;
     const manque = pflicht.filter((k) => chose[k] === undefined || chose[k] === null || chose[k] === "");
     if (manque.length)
       return { unspielbar: `${sache} : le geste ne nomme pas « ${manque.join(", ")} », que la porte exige` };
@@ -1595,11 +1607,11 @@ export const AUFRUFER = {
   //  Désormais elles sont NICHT_SPIELBAR, le motif nomme le champ, et leur
   //  auteur sait quoi écrire.
   "unterkunftRepository.belegen": hausTor({ sache: "Unterkunft",
-    huelle: "belegung", champs: ["maId", "name", "von", "bis", "bett"],
-    pflicht: ["von"], person: true }),
+    huelle: "belegung", champs: ["maId", "name", "von", "bis", "bett", "clientRequestId"],
+    pflicht: ["von"], person: true, mitRuf: true }),
   "unterkunftRepository.zahlungErfassen": hausTor({ sache: "Unterkunft",
-    huelle: "zahlung", champs: ["monat", "betrag", "bezahltAm", "notiz"],
-    pflicht: ["monat", "betrag"] }),
+    huelle: "zahlung", champs: ["monat", "betrag", "bezahltAm", "notiz", "clientRequestId"],
+    pflicht: ["monat", "betrag"], mitRuf: true }),
   //  `tagSetzen` prend l'objet en PREMIER : c'est la règle A. `datum` est le
   //  seul champ que la porte exige (repository.js:429) ; le logement peut être
   //  `null`, et c'est alors le RETRAIT du jour.
@@ -2292,8 +2304,13 @@ export const AUFRUFER = {
     const z = zahlungen.find((x) => x && (x.monat === monat)
       && (u ? (x.unterkunftId === u.id || x.unterkunft === u.name) : String(x.unterkunft || "").includes(nom)));
     if (!z) return { monde: `aucune Zahlung de ${nom} pour ${monat} au registre (${zahlungen.length} en tout)` };
+    // La clef du formulaire (règle 19, voir `hausTor#mitRuf`) : sans elle le
+    // rejeu du banc DOUBLAIT l'argent (betragIst 700 → 1400), un doublon
+    // qu'aucun écran ne produit — le formulaire frappe toujours sa clef.
     return { args: [z.id, { betrag: eingabe.betrag, bezahltAm: eingabe.bezahltAm || datumDes(eingabe, ctx),
-      notiz: eingabe.notiz || "" }, ctx.akteur.name], objekt: { id: z.id, monat } };
+      notiz: eingabe.notiz || "",
+      clientRequestId: eingabe.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null) },
+    ctx.akteur.name], objekt: { id: z.id, monat } };
   },
 
   // ⑤ LA FORMATION. Le geste écrit « art » là où la porte lit « thema », et

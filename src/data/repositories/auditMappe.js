@@ -206,16 +206,35 @@ const _roh = {
       aNummer: txt(b.aNummer), name: txt(b.name || b.bezeichnung) || null,
       kunde: txt(b.kunde) || null, von: txt(b.von) || null, bis: txt(b.bis) || null,
     }));
+    const neueAuswahl = {
+      zeitraum: a.zeitraum && (a.zeitraum.von || a.zeitraum.bis)
+        ? { von: txt(a.zeitraum.von) || null, bis: txt(a.zeitraum.bis) || null } : null,
+      kunde: txt(a.kunde) || null,
+      stichprobe: Number(a.stichprobe) > 0 ? Math.floor(Number(a.stichprobe)) : null,
+      graine: txt(a.graine) || null,
+    };
+    // 18.10.2026 · train 4 — LE MÊME PÉRIMÈTRE REPOSÉ N'EST PAS UNE VERSION.
+    // Le tirage est déterministe (même graine, mêmes chantiers → même choix) ;
+    // le rejoué à l'identique (double clic, F5) empilait pourtant une entrée
+    // `versionen` de plus à chaque appel (mesuré au banc : le rejeu change
+    // `state:auditmappen[0].versionen`). Une Mappe qui porte déjà exactement
+    // cette auswahl, cet umfang et ces chantiers se rend telle quelle.
+    {
+      const alleM = nurListe(await sGet(AUDIT_MAPPE_KEY, null));
+      const altM = alleM.find((m) => txt(m.id) === txt(id));
+      if (altM && (basis == null || Number(basis) === mappeNormalisieren(altM).version)) {
+        const an = mappeNormalisieren(altM);
+        if (JSON.stringify(an.auswahl) === JSON.stringify(neueAuswahl)
+          && JSON.stringify(an.baustellen) === JSON.stringify(gewaehlt)
+          && JSON.stringify(an.umfang) === JSON.stringify(r.umfang))
+          return { art: "umfang", mappe: an, unveraendert: true };
+      }
+    }
     const r1 = await schreiben({ id, basis, von, jetzt, geste: "umfang" }, (alt) => ({
       neu: {
         ...alt,
-        auswahl: {
-          zeitraum: a.zeitraum && (a.zeitraum.von || a.zeitraum.bis)
-            ? { von: txt(a.zeitraum.von) || null, bis: txt(a.zeitraum.bis) || null } : null,
-          kunde: txt(a.kunde) || null,
-          stichprobe: Number(a.stichprobe) > 0 ? Math.floor(Number(a.stichprobe)) : null,
-          graine: txt(a.graine) || null,
-        },
+        // une seule autorité sur la forme : celle que le no-op ci-dessus compare
+        auswahl: neueAuswahl,
         umfang: r.umfang,
         baustellen: gewaehlt,
       },

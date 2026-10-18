@@ -521,6 +521,11 @@ const kv = {
     try {
       const { notificationsRepository } = await import("../notifications/repository.js");
       await notificationsRepository.sende({
+        // 18.10.2026 · train 4 — id déterministe, comme la cloche jumelle de
+        // `rechnungZeitraumSetzen` plus haut (règle 19) : le retour rejoué
+        // (double clic, F5) remplace sa cloche au lieu d'en empiler une
+        // seconde chez le Statistiker (mesuré au banc : 634 → 635 avis).
+        id: `statistik-zeitraum-zurueck:${clean(nr)}`,
         an: "dispo:statistiker", typ: "statistik_zeitraum_zurueck", prioritaet: "info",
         titel: "Leistungszeitraum zurückgesetzt",
         text: `${clean(nr)} · ${zeit(vorher)} — ${clean(grund)}`,
