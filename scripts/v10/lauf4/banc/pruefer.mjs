@@ -53,7 +53,7 @@ import { akteurAus, akteurVonDrole, alsSitzung, falscherProfil, ALLE_PROFILE } f
 import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs";
 import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
-import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch } from "./sandkasten.mjs";
+import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
 // 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
 // AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
@@ -644,8 +644,31 @@ export const PRUEFER = {
     const s = standVon(k, "IDEMPOTENCE");
     if (k.haupt.ergebnis !== "ok") return r("IDEMPOTENCE", NS, s.text, "le geste est refusé : rien à rejouer");
     await zustandSetzen(k.nach);
-    const b = await alsSitzung(k.akteur, () => argumenteBauen(k.torName, k.geste.eingabe, k.ctx));
-    if (b.monde) { await zustandSetzen(k.nach); return r("IDEMPOTENCE", FAIL, s.text, `le geste ne se rejoue plus : ${b.monde}`); }
+    // ------------------------------------------------------------
+    //  18.10.2026 · train 4 — LE REJEU EST LE MÊME APPEL, PAS UN APPEL REFAIT.
+    //
+    //  Ce contrôle REBÂTISSAIT l'entrée (`argumenteBauen` sur `k.geste.
+    //  eingabe`) avant de rejouer. Or les phrases descriptives (« {id de la
+    //  Fahrgemeinschaft Bestätigt B06…} ») se résolvent sur la liste que la
+    //  porte tient elle-même, et `satzWaehlen` prend LE DERNIER candidat :
+    //  l'appel principal vient précisément d'ALLONGER cette liste. Mesuré au
+    //  jour 26.11 (espion K2_SPION, monde scratch) : l'appel principal de
+    //  fgProblemRepository.melden#kontrolle résout fgId=28865533…, le rejeu
+    //  rebâti résout fgId=c768c70c… — la garde `schon` (même fgId, même texte)
+    //  ne peut pas reconnaître ce qu'on a changé sous elle, et le banc
+    //  fabriquait le rouge. Même mécanique sur unterkunftRepository.loeschen :
+    //  la phrase re-résolue après la suppression désignait UNE AUTRE maison,
+    //  et le rejeu en détruisait une seconde.
+    //
+    //  La doctrine : IDEMPOTENCE éprouve LA MÊME SOUMISSION arrivée deux fois
+    //  (F5, formulaire renvoyé) — le formulaire porte les mêmes identifiants
+    //  et la même clef. C'est `k.built`, l'appel que le geste principal a
+    //  réellement joué — exactement ce que DOUBLE CLICK rejoue déjà. Refaire
+    //  le geste depuis un écran frais est un second acte délibéré, pas une
+    //  idempotence. Copie profonde : une porte qui annote son entrée ne doit
+    //  pas transmettre ses annotations au rejeu.
+    // ------------------------------------------------------------
+    const b = { ...k.built, args: tiefeKopie(k.built.args) };
     const h = await rufen(k.tor, k.akteur, b);
     const nach = await zustandNehmen();
     const ab = abweichung(k.nach, nach);
