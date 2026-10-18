@@ -448,9 +448,19 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     // FAISAIENT DEUX LIGNES DE PAIE »), et la preuve ⑦ du registre cite
     // cette garde reelle (`if (schon) return schon;`), plus le verrou du
     // mois. Le vert est devenu juste ; l'epingle n'a plus d'objet.
-    const epingles = [
-      ["durchfuehrungRepository.setzen", "ce lot : korrekturKontext prise pour une relecture"],
-    ];
+    //
+    // 18.10.2026 · train 4 — LA SECONDE ENTREE MEURT DE LA MEME MORT, mesuree
+    // comme la clause l'exige : `durchfuehrungRepository.setzen` reconnait
+    // desormais la repetition EN TETE de porte (`if (unveraendert) return
+    // vorherEintrag…`, avant l'ecriture et avant le verrou — decision n°465),
+    // parce que le banc des 28 jours a montre que le rejeu REECRIVAIT le
+    // magasin (ts + main du second clic, deux recits du meme fait). La preuve
+    // ⑦ de la lecture fraiche cite cette garde reelle, plus le refus du mois
+    // que `korrekturKontext` pretait a une relecture. Le temoin
+    // train4-durchfuehrung-rejeu-ohne-schrift.test.js mesure la garde dans
+    // les deux sens. Le vert est devenu juste ; la liste est vide, et la
+    // clause reste debout pour le prochain faux vert de cette famille.
+    const epingles = [];
     for (const [porte, pourquoi] of epingles) {
       const t = TORE.find((x) => x.porte === porte);
       expect(t, `la porte ${porte} a disparu`).toBeTruthy();
