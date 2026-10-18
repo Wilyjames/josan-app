@@ -126,7 +126,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : archivieren ne prend aucun grund ; elle ne défait rien"
     },
@@ -135,7 +135,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : archivieren dépose et numérote, elle ne sonne personne, c'est senden, séparément, qui adresse la cloche"
     }
@@ -442,7 +442,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : archivMitBelegen ne prend aucun grund"
     },
@@ -469,7 +469,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : archivMitBelegen construit une archive à télécharger, elle ne sonne personne"
     },
@@ -744,7 +744,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : erstellen ne prend aucun grund ; aucun champ de motif ne retient l'écran avant de produire la pièce"
     },
@@ -771,7 +771,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : erstellen assemble et archive, elle ne sonne personne, c'est senden, séparément, qui adresse une cloche"
     }
@@ -1011,7 +1011,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : monatArchivieren ne prend aucun grund"
     },
@@ -1038,7 +1038,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : monatArchivieren archive, elle ne sonne personne, ni le Teamleiter (Lohnbuch sans montants), ni la Geschäftsführung ne reçoivent d'avis DE CETTE PORTE ; c'est senden, séparément, qui adresserait une cloche"
     },
@@ -1296,7 +1296,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : postfachArchiv ne prend aucun grund"
     },
@@ -1323,7 +1323,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : postfachArchiv construit une archive à télécharger, elle ne sonne personne"
     },
@@ -1629,7 +1629,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : regelnSpeichern ne prend aucun grund ; elle règle un standard, elle ne défait pas un acte"
     },
@@ -1638,7 +1638,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : régler un seuil ne sonne personne, ni la Geschäftsführung, ni le Teamleiter ne reçoivent d'avis du changement"
     }
@@ -1968,7 +1968,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : senden ne prend aucun grund ; un champ hinweis libre existe mais n'est jamais exigé"
     }
@@ -2277,7 +2277,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : schliessen ne prend aucun grund ; text est un champ libre jamais exigé"
     }
@@ -2630,7 +2630,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : wirksamkeitPruefen ne prend aucun grund ; nachweis/text SONT son contenu"
     }
@@ -2972,7 +2972,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : libérer ne défait rien et n'a aucun champ grund ; la libération passe sans motif"
     }

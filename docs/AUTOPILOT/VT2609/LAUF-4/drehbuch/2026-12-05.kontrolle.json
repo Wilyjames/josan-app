@@ -113,7 +113,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : lire la boîte et réparer l'index ne défait rien ; l'écran n'a aucun champ de motif, l'appel sans motif passe et rend la liste"
     },
@@ -122,7 +122,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : ni la lecture ni la réparation d'index n'envoient d'avis ; les cloches de lohn, de gf et de master restent sans avis de ce geste"
     },
@@ -362,7 +362,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : l'archivage ne détruit rien (le fil reste lisible) ; l'écran Posteingang n'a aucun champ de motif et appelle archivieren sans grund : le fil est archivé, archivGrund vaut null"
     }
@@ -488,7 +488,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : l'archivage n'envoie aucun avis ; ni Jonas Weber (M01) ni les cloches de lohn, gf et master ne reçoivent rien de ce geste (le fil se rouvre seul si l'homme réécrit, par senden)"
     }
@@ -833,7 +833,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : korrekturMelden ne prend aucun grund ; text est un champ libre jamais exigé"
     }
@@ -2364,7 +2364,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : rouvrir un fil n'est pas un retour sur une décision d'autrui ; l'écran n'a aucun champ de motif, l'appel sans motif passe et grund vaut null au Verlauf"
     },
@@ -2382,7 +2382,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : la réouverture n'envoie aucun avis ; Jonas Weber (M01) et les cloches de lohn, gf et master ne reçoivent rien de ce geste (la cloche du message qui a provoqué une réouverture automatique est celle de senden)"
     },
@@ -2861,81 +2861,9 @@
    ]
   },
   {
-   "id": "2026-12-05|lohn|ohne-r2|chatRepository.archivieren#kontrolle",
-   "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:32",
-   "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:1161)",
-   "tor": "chatRepository.reaktivieren",
-   "torOrt": "src/modules/chat/repository.js:1161",
-   "eingabe": {
-    "konvId": "a_lohn_jonas-weber",
-    "akteur": "Sabine Krug",
-    "drole": "lohn"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "msgs",
-     "anker": "msgs",
-     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "chatRepository.archivieren",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
-     "ergebnis": "ok",
-     "erwartung": "R2 : archivieren ne repose pas l'ancienne valeur par la même porte (le rejeu rend schon). L'essai passe par reaktivieren : archiver, rouvrir, relire : archiviertAm a disparu, le fil revient dans le Posteingang, la ligne faden_archiviert reste et faden_wieder_geoeffnet la suit",
-     "ueber": "chatRepository.reaktivieren"
-    }
-   ],
-   "deckt": [
-    "kontrolle:chatRepository.archivieren|RÜCKWEG",
-    "tor:chatRepository.archivieren"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "RÜCKWEG (R2) de chatRepository.archivieren : R2 : archivieren ne repose pas l'ancienne valeur par la même porte (le rejeu rend schon). L'essai passe par reaktivieren : archiver, rouvrir, relire : archiviertAm a disparu, le fil revient dans le Posteingang, la ligne faden_archiviert reste et faden_wieder_geoeffnet la suit",
-   "rezept": {
-    "schirm": "msgs",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
-   },
-   "nach": [
-    "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "chatRepository.reaktivieren",
-     "eingabe": {
-      "konvId": "a_lohn_jonas-weber",
-      "akteur": "Sabine Krug",
-      "drole": "lohn"
-     }
-    }
-   }
-  },
-  {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
    "tag": "2026-12-05",
-   "uhr": "2026-12-05T18:33",
+   "uhr": "2026-12-05T18:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"

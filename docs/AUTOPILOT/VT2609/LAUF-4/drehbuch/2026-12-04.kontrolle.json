@@ -131,7 +131,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : confirmer ne défait rien et n'a aucun champ grund ; la confirmation passe sans motif"
     }
@@ -377,7 +377,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "ohne_grund",
      "quelle": "src/lib/dokument/register.js:527",
@@ -838,7 +838,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : poser un rattachement ne défait rien ; le grund est optionnel et la pose passe sans motif"
     }
@@ -1219,7 +1219,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : erklaerungAbgeben ne prend aucun grund ; antwort EST son contenu"
     }
@@ -1551,7 +1551,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : massnahmeHinzufuegen ne prend aucun grund ; text/verantwortlich/frist SONT son contenu"
     }
@@ -1768,7 +1768,7 @@
    ]
   },
   {
-   "id": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "id": "2026-12-04|gf|ohne-grund|zeitbefundRepository.abrechnungNachtragen#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T18:08",
    "akteur": {
@@ -1794,15 +1794,26 @@
     },
     "minuten": 360,
     "kategorie": "schicht_vor_ort_geaendert",
-    "text": "Schicht vor Ort verlängert",
+    "text": "Schicht vor Ort um 30 Minuten verlängert, nicht im System erfasst",
     "grund": "",
+    "beleg": null,
+    "vorschlagMinuten": 330,
+    "satzCentProStunde": 1800,
     "akteur": "Bettina Rau",
-    "rolle": "chefin"
+    "rolle": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Ein Nachtrag braucht einen Grund — warum wird nach dem Monatsabschluss korrigiert?",
-    "quelle": "src/modules/zeitbefund/abrechnung.js:139"
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
    },
    "lesen": [
     {
@@ -1819,13 +1830,12 @@
     {
      "porte": "zeitbefundRepository.abrechnungNachtragen",
      "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:982",
+     "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
-     "motif": "Ein Nachtrag braucht einen Grund — warum wird nach dem Monatsabschluss korrigiert?",
-     "quelle": "src/modules/zeitbefund/abrechnung.js:139",
-     "erwartung": "G0 selon le code, mais la source le contredit nettement : abrechnungNachtragen exige DEUX motifs distincts, le fait du terrain (text, via abrechnungFehler) ET le pourquoi après la clôture (grund, sa propre constante NACHTRAG_OHNE_GRUND) ; sans grund, refus avant même d'interroger le mois"
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -1838,7 +1848,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de zeitbefundRepository.abrechnungNachtragen : G0 selon le code, mais la source le contredit nettement : abrechnungNachtragen exige DEUX motifs distincts, le fait du terrain (text, via abrechnungFehler) ET le pourquoi après la clôture (grund, sa propre constante NACHTRAG_OHNE_GRUND) ; sans grund, refus avant même d'interroger le mois",
+   "text": "Bettina Rau tente zeitbefundRepository.abrechnungNachtragen sans motif : refus (le Nachtrag de la Geschäftsführung après clôture : un nouveau décompte motivé (le fait du terrain + le pourquoi après coup) ; le mois reste clos)",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -2018,7 +2028,7 @@
     "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1566 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungNachtragen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
-    "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle"
+    "2026-12-04|gf|ohne-grund|zeitbefundRepository.abrechnungNachtragen#kontrolle"
    ]
   },
   {
@@ -2345,7 +2355,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : kommentar est facultatif (clean(kommentar) || null) ; sans lui, la marque se pose quand même"
     },
@@ -2354,7 +2364,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucune cloche ne part quand un regard est posé"
     },
@@ -2635,9 +2645,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:288)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:302)",
    "tor": "dateienRepository.baustelleArchivieren",
-   "torOrt": "src/modules/dateien/repository.js:288",
+   "torOrt": "src/modules/dateien/repository.js:302",
    "eingabe": {
     "stuecke": [
      {
@@ -2682,7 +2692,7 @@
      "porte": "dateienRepository.baustelleArchivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:289",
+     "zeile": "src/modules/dateien/repository.js:303",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2727,9 +2737,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:360)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:374)",
    "tor": "dateienRepository.fotoHinzufuegen",
-   "torOrt": "src/modules/dateien/repository.js:360",
+   "torOrt": "src/modules/dateien/repository.js:374",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "foto": {
@@ -2769,7 +2779,7 @@
      "porte": "dateienRepository.fotoHinzufuegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:691",
+     "zeile": "src/modules/dateien/repository.js:705",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2817,9 +2827,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoLoeschen (src/modules/dateien/repository.js:440)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoLoeschen (src/modules/dateien/repository.js:454)",
    "tor": "dateienRepository.fotoLoeschen",
-   "torOrt": "src/modules/dateien/repository.js:440",
+   "torOrt": "src/modules/dateien/repository.js:454",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -2849,7 +2859,7 @@
      "porte": "dateienRepository.fotoLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:691",
+     "zeile": "src/modules/dateien/repository.js:705",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2891,9 +2901,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:636)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:636",
+   "torOrt": "src/modules/dateien/repository.js:650",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2932,7 +2942,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:691",
+     "zeile": "src/modules/dateien/repository.js:705",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2974,9 +2984,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoWiederherstellen (src/modules/dateien/repository.js:558)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoWiederherstellen (src/modules/dateien/repository.js:572)",
    "tor": "dateienRepository.fotoWiederherstellen",
-   "torOrt": "src/modules/dateien/repository.js:558",
+   "torOrt": "src/modules/dateien/repository.js:572",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -3006,7 +3016,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:691",
+     "zeile": "src/modules/dateien/repository.js:705",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3048,9 +3058,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusEntfernen (src/modules/dateien/repository.js:200)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusEntfernen (src/modules/dateien/repository.js:214)",
    "tor": "dateienRepository.statusEntfernen",
-   "torOrt": "src/modules/dateien/repository.js:200",
+   "torOrt": "src/modules/dateien/repository.js:214",
    "eingabe": {
     "dateiIds": [
      "foto:{fileId de la photo du 29.11}",
@@ -3089,7 +3099,7 @@
      "porte": "dateienRepository.statusEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:691",
+     "zeile": "src/modules/dateien/repository.js:705",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3131,9 +3141,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusSetzen (src/modules/dateien/repository.js:114)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusSetzen (src/modules/dateien/repository.js:128)",
    "tor": "dateienRepository.statusSetzen",
-   "torOrt": "src/modules/dateien/repository.js:114",
+   "torOrt": "src/modules/dateien/repository.js:128",
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
@@ -3170,7 +3180,7 @@
      "porte": "dateienRepository.statusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:116",
+     "zeile": "src/modules/dateien/repository.js:130",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4388,9 +4398,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1397)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1402)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1397",
+   "torOrt": "src/lib/dokument/ablage.js:1402",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -4425,7 +4435,7 @@
      "porte": "dokumentAblage.akzeptieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4473,9 +4483,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:462)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:467)",
    "tor": "dokumentAblage.entwurfAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:462",
+   "torOrt": "src/lib/dokument/ablage.js:467",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -4515,7 +4525,7 @@
      "porte": "dokumentAblage.entwurfAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4554,9 +4564,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1578)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1583)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1578",
+   "torOrt": "src/lib/dokument/ablage.js:1583",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -4568,7 +4578,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1605"
+     "quelle": "src/lib/dokument/ablage.js:1610"
     }
    },
    "erwartet": {
@@ -4592,7 +4602,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4637,9 +4647,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:817)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:822)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:817",
+   "torOrt": "src/lib/dokument/ablage.js:822",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -4651,7 +4661,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:873"
+     "quelle": "src/lib/dokument/ablage.js:878"
     }
    },
    "erwartet": {
@@ -4675,7 +4685,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4724,9 +4734,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:944)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:949)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:944",
+   "torOrt": "src/lib/dokument/ablage.js:949",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -4763,7 +4773,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:950",
+     "zeile": "src/lib/dokument/ablage.js:955",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4812,9 +4822,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:640)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:635",
+   "torOrt": "src/lib/dokument/ablage.js:640",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -4862,7 +4872,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4914,9 +4924,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:516)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:521)",
    "tor": "dokumentAblage.nachfuehren",
-   "torOrt": "src/lib/dokument/ablage.js:516",
+   "torOrt": "src/lib/dokument/ablage.js:521",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -4965,7 +4975,7 @@
      "porte": "dokumentAblage.nachfuehren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5014,9 +5024,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1306)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1311)",
    "tor": "dokumentAblage.papierLnAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1306",
+   "torOrt": "src/lib/dokument/ablage.js:1311",
    "eingabe": {
     "datei": {
      "name": "LN_B01_KW48_scan.pdf",
@@ -5036,7 +5046,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1367"
+     "quelle": "src/lib/dokument/ablage.js:1372"
     }
    },
    "erwartet": {
@@ -5060,7 +5070,7 @@
      "porte": "dokumentAblage.papierLnAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5109,9 +5119,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1528)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1533)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1528",
+   "torOrt": "src/lib/dokument/ablage.js:1533",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -5128,7 +5138,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1564"
+     "quelle": "src/lib/dokument/ablage.js:1569"
     }
    },
    "erwartet": {
@@ -5152,7 +5162,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5197,9 +5207,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:563)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:568)",
    "tor": "dokumentAblage.speichern",
-   "torOrt": "src/lib/dokument/ablage.js:563",
+   "torOrt": "src/lib/dokument/ablage.js:568",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
     "von": "Carla Ihde",
@@ -5226,7 +5236,7 @@
      "porte": "dokumentAblage.speichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5265,9 +5275,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1436)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1441)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1436",
+   "torOrt": "src/lib/dokument/ablage.js:1441",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -5302,7 +5312,7 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5350,9 +5360,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1220)",
    "tor": "dokumentAblage.zuordnen",
-   "torOrt": "src/lib/dokument/ablage.js:1215",
+   "torOrt": "src/lib/dokument/ablage.js:1220",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "baustelle": "23.11-29.11.26|0",
@@ -5396,7 +5406,7 @@
      "porte": "dokumentAblage.zuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5446,9 +5456,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1465)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1470)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1465",
+   "torOrt": "src/lib/dokument/ablage.js:1470",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -5484,7 +5494,7 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2028",
+     "zeile": "src/lib/dokument/ablage.js:2033",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6087,9 +6097,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeSetzen (src/modules/ln/postfachRepository.js:384)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeSetzen (src/modules/ln/postfachRepository.js:387)",
    "tor": "lnPostfachRepository.ausnahmeSetzen",
-   "torOrt": "src/modules/ln/postfachRepository.js:384",
+   "torOrt": "src/modules/ln/postfachRepository.js:387",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "datum": "2026-11-26",
@@ -6126,7 +6136,7 @@
      "porte": "lnPostfachRepository.ausnahmeSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/postfachRepository.js:484",
+     "zeile": "src/modules/ln/postfachRepository.js:489",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6171,9 +6181,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeZuruecknehmen (src/modules/ln/postfachRepository.js:410)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeZuruecknehmen (src/modules/ln/postfachRepository.js:413)",
    "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
-   "torOrt": "src/modules/ln/postfachRepository.js:410",
+   "torOrt": "src/modules/ln/postfachRepository.js:413",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "datum": "2026-11-26",
@@ -6210,7 +6220,7 @@
      "porte": "lnPostfachRepository.ausnahmeZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/postfachRepository.js:484",
+     "zeile": "src/modules/ln/postfachRepository.js:489",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6294,7 +6304,7 @@
      "porte": "lnPostfachRepository.erwartungBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/postfachRepository.js:484",
+     "zeile": "src/modules/ln/postfachRepository.js:489",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6381,7 +6391,7 @@
      "porte": "lnPostfachRepository.erwartungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/postfachRepository.js:484",
+     "zeile": "src/modules/ln/postfachRepository.js:489",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6466,7 +6476,7 @@
      "porte": "lnPostfachRepository.kwOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/postfachRepository.js:484",
+     "zeile": "src/modules/ln/postfachRepository.js:489",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6550,7 +6560,7 @@
      "porte": "lnPostfachRepository.kwSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/postfachRepository.js:484",
+     "zeile": "src/modules/ln/postfachRepository.js:489",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6598,9 +6608,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:446)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:451)",
    "tor": "lnPostfachRepository.prioritaetSetzen",
-   "torOrt": "src/modules/ln/postfachRepository.js:446",
+   "torOrt": "src/modules/ln/postfachRepository.js:451",
    "eingabe": {
     "aufgabeId": "{id de la tâche de la file, forme <règle>:<clé>}",
     "stufe": "niedrig",
@@ -6636,7 +6646,7 @@
      "porte": "lnPostfachRepository.prioritaetSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/postfachRepository.js:484",
+     "zeile": "src/modules/ln/postfachRepository.js:489",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6684,9 +6694,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:337)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:297)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:337",
+   "torOrt": "src/modules/ln/rechnungRepository.js:297",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "Carla Ihde",
@@ -6722,7 +6732,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:368",
+     "zeile": "src/modules/ln/rechnungRepository.js:328",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6770,9 +6780,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:224)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:184)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:224",
+   "torOrt": "src/modules/ln/rechnungRepository.js:184",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -6818,7 +6828,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:368",
+     "zeile": "src/modules/ln/rechnungRepository.js:328",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -9441,9 +9451,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:871)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:875)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:871",
+   "torOrt": "src/modules/bestaetigung/repository.js:875",
    "eingabe": {
     "week": {
      "tag": "30.11-06.12.26",
@@ -9497,9 +9507,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:592)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:596)",
    "tor": "rueckRepository.erfassen",
-   "torOrt": "src/modules/bestaetigung/repository.js:592",
+   "torOrt": "src/modules/bestaetigung/repository.js:596",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-3",
@@ -9579,9 +9589,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:667)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:671)",
    "tor": "rueckRepository.erinnern",
-   "torOrt": "src/modules/bestaetigung/repository.js:667",
+   "torOrt": "src/modules/bestaetigung/repository.js:671",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "namen": [
@@ -9646,9 +9656,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:845)",
    "tor": "rueckRepository.fallErledigt",
-   "torOrt": "src/modules/bestaetigung/repository.js:841",
+   "torOrt": "src/modules/bestaetigung/repository.js:845",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
     "entschiedenVon": "Marek Wolf",
@@ -9717,9 +9727,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:740)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:744)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:740",
+   "torOrt": "src/modules/bestaetigung/repository.js:744",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-3",
     "week": {
@@ -10477,9 +10487,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:288)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:302)",
    "tor": "dateienRepository.baustelleArchivieren",
-   "torOrt": "src/modules/dateien/repository.js:288",
+   "torOrt": "src/modules/dateien/repository.js:302",
    "eingabe": {
     "stuecke": [
      {
@@ -10556,9 +10566,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:360)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:374)",
    "tor": "dateienRepository.fotoHinzufuegen",
-   "torOrt": "src/modules/dateien/repository.js:360",
+   "torOrt": "src/modules/dateien/repository.js:374",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "foto": {
@@ -10626,9 +10636,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:636)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:636",
+   "torOrt": "src/modules/dateien/repository.js:650",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -10696,9 +10706,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusSetzen (src/modules/dateien/repository.js:114)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusSetzen (src/modules/dateien/repository.js:128)",
    "tor": "dateienRepository.statusSetzen",
-   "torOrt": "src/modules/dateien/repository.js:114",
+   "torOrt": "src/modules/dateien/repository.js:128",
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
@@ -12023,9 +12033,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1549)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1560)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1549",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1560",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
@@ -12098,9 +12108,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1525)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1536)",
    "tor": "fgProblemRepository.melden",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1525",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1536",
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
@@ -12172,9 +12182,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1464)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1475)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1464",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1475",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -12253,9 +12263,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1606)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1616)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1606",
+   "torOrt": "src/modules/fuhrpark/repository.js:1616",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5
@@ -12316,9 +12326,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1629)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1639)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1629",
+   "torOrt": "src/modules/fuhrpark/repository.js:1639",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "LAUF 4, essai M2 : Ersatzfahrzeug vt2609-fz-02 ab Montag"
@@ -12382,9 +12392,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1628)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1628",
+   "torOrt": "src/modules/fuhrpark/repository.js:1638",
    "eingabe": {
     "maId": "m04",
     "maName": "Oliver Grant",
@@ -12448,9 +12458,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1627)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1637)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1627",
+   "torOrt": "src/modules/fuhrpark/repository.js:1637",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "adac",
@@ -12517,9 +12527,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1626)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1636)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1626",
+   "torOrt": "src/modules/fuhrpark/repository.js:1636",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -12584,9 +12594,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1631)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1641)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1631",
+   "torOrt": "src/modules/fuhrpark/repository.js:1641",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m02",
@@ -12661,9 +12671,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1572)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1582)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1572",
+   "torOrt": "src/modules/fuhrpark/repository.js:1582",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -12731,9 +12741,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1592)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1602)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1592",
+   "torOrt": "src/modules/fuhrpark/repository.js:1602",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m09",
@@ -12797,9 +12807,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1603)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1613)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1603",
+   "torOrt": "src/modules/fuhrpark/repository.js:1613",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-03"
@@ -12860,9 +12870,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1602)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1612)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1602",
+   "torOrt": "src/modules/fuhrpark/repository.js:1612",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
@@ -14683,9 +14693,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1397)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1402)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:1397",
+   "torOrt": "src/lib/dokument/ablage.js:1402",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -14755,9 +14765,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1503)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1508)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1503",
+   "torOrt": "src/lib/dokument/ablage.js:1508",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
@@ -14824,9 +14834,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:462)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:467)",
    "tor": "dokumentAblage.entwurfAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:462",
+   "torOrt": "src/lib/dokument/ablage.js:467",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -14884,9 +14894,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1578)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1583)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1578",
+   "torOrt": "src/lib/dokument/ablage.js:1583",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -14945,9 +14955,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:817)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:822)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:817",
+   "torOrt": "src/lib/dokument/ablage.js:822",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -15010,9 +15020,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geoeffnet (src/lib/dokument/ablage.js:1032)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geoeffnet (src/lib/dokument/ablage.js:1037)",
    "tor": "dokumentAblage.geoeffnet",
-   "torOrt": "src/lib/dokument/ablage.js:1032",
+   "torOrt": "src/lib/dokument/ablage.js:1037",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Jonas Weber",
@@ -15075,9 +15085,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1787)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1792)",
    "tor": "dokumentAblage.geteilt",
-   "torOrt": "src/lib/dokument/ablage.js:1787",
+   "torOrt": "src/lib/dokument/ablage.js:1792",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf",
@@ -15147,9 +15157,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1083)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1088)",
    "tor": "dokumentAblage.heruntergeladen",
-   "torOrt": "src/lib/dokument/ablage.js:1083",
+   "torOrt": "src/lib/dokument/ablage.js:1088",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf"
@@ -15210,9 +15220,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:944)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:949)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:944",
+   "torOrt": "src/lib/dokument/ablage.js:949",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -15285,9 +15295,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:516)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:521)",
    "tor": "dokumentAblage.nachfuehren",
-   "torOrt": "src/lib/dokument/ablage.js:516",
+   "torOrt": "src/lib/dokument/ablage.js:521",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -15364,9 +15374,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1306)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1311)",
    "tor": "dokumentAblage.papierLnAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1306",
+   "torOrt": "src/lib/dokument/ablage.js:1311",
    "eingabe": {
     "datei": {
      "name": "LN_B01_KW49_scan.pdf",
@@ -15441,9 +15451,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1528)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1533)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1528",
+   "torOrt": "src/lib/dokument/ablage.js:1533",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -15507,9 +15517,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:563)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:568)",
    "tor": "dokumentAblage.speichern",
-   "torOrt": "src/lib/dokument/ablage.js:563",
+   "torOrt": "src/lib/dokument/ablage.js:568",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
     "von": "Carla Ihde",
@@ -15562,9 +15572,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1864)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1869)",
    "tor": "dokumentAblage.unterschreiben",
-   "torOrt": "src/lib/dokument/ablage.js:1864",
+   "torOrt": "src/lib/dokument/ablage.js:1869",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -15639,9 +15649,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1648)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1653)",
    "tor": "dokumentAblage.versenden",
-   "torOrt": "src/lib/dokument/ablage.js:1648",
+   "torOrt": "src/lib/dokument/ablage.js:1653",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -15712,9 +15722,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1436)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1441)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1436",
+   "torOrt": "src/lib/dokument/ablage.js:1441",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -15784,9 +15794,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1220)",
    "tor": "dokumentAblage.zuordnen",
-   "torOrt": "src/lib/dokument/ablage.js:1215",
+   "torOrt": "src/lib/dokument/ablage.js:1220",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "baustelle": "30.11-06.12.26|0",
@@ -15858,9 +15868,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1465)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1470)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1465",
+   "torOrt": "src/lib/dokument/ablage.js:1470",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -17659,9 +17669,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeSetzen (src/modules/ln/postfachRepository.js:384)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeSetzen (src/modules/ln/postfachRepository.js:387)",
    "tor": "lnPostfachRepository.ausnahmeSetzen",
-   "torOrt": "src/modules/ln/postfachRepository.js:384",
+   "torOrt": "src/modules/ln/postfachRepository.js:387",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "datum": "2026-12-03",
@@ -17854,9 +17864,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:446)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:451)",
    "tor": "lnPostfachRepository.prioritaetSetzen",
-   "torOrt": "src/modules/ln/postfachRepository.js:446",
+   "torOrt": "src/modules/ln/postfachRepository.js:451",
    "eingabe": {
     "aufgabeId": "{id d'une tâche de la file}",
     "stufe": "hoch",
@@ -17986,9 +17996,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:547)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:549)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:547",
+   "torOrt": "src/modules/lohn/klaerung.js:549",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -18058,9 +18068,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:517)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:519)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:517",
+   "torOrt": "src/modules/lohn/klaerung.js:519",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
@@ -18133,9 +18143,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:597)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:599)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:597",
+   "torOrt": "src/modules/lohn/klaerung.js:599",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Sabine Krug",
@@ -18204,9 +18214,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:567)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:569)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:567",
+   "torOrt": "src/modules/lohn/klaerung.js:569",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -19386,9 +19396,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1066)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1079)",
    "tor": "notationRepository.bewertungHinzufuegen",
-   "torOrt": "src/modules/notation/repository.js:1066",
+   "torOrt": "src/modules/notation/repository.js:1079",
    "eingabe": {
     "id": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "mitarbeiterId": "m05",
@@ -19457,9 +19467,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1063)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1076)",
    "tor": "notationRepository.regelnSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1063",
+   "torOrt": "src/modules/notation/repository.js:1076",
    "eingabe": {
     "deltas": {
      "ln_verspaetung": -4
@@ -19523,9 +19533,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1099)",
    "tor": "notationRepository.stellungnahmeAntworten",
-   "torOrt": "src/modules/notation/repository.js:1086",
+   "torOrt": "src/modules/notation/repository.js:1099",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m02",
@@ -19584,9 +19594,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1098)",
    "tor": "notationRepository.stellungnahmeSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1085",
+   "torOrt": "src/modules/notation/repository.js:1098",
    "eingabe": {
     "id": "st-vt2609-b05-2026-12-04",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -19649,9 +19659,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1092)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1105)",
    "tor": "notationRepository.stellungnahmeStatus",
-   "torOrt": "src/modules/notation/repository.js:1092",
+   "torOrt": "src/modules/notation/repository.js:1105",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "status": "erledigt",
@@ -20041,9 +20051,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:139)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:160)",
    "tor": "aktenRepository.konsolidieren",
-   "torOrt": "src/modules/projekte/repository.js:139",
+   "torOrt": "src/modules/projekte/repository.js:160",
    "eingabe": {
     "gruppe": {
      "baustelle": "VT2609-B01 Frankfurt",
@@ -20120,9 +20130,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.setzen (src/modules/projekte/repository.js:116)",
+   "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.setzen (src/modules/projekte/repository.js:136)",
    "tor": "aktenRepository.setzen",
-   "torOrt": "src/modules/projekte/repository.js:116",
+   "torOrt": "src/modules/projekte/repository.js:136",
    "eingabe": {
     "register": {
      "eintraege": [
@@ -20189,9 +20199,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:259)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:281)",
    "tor": "projekteRepository.aendern",
-   "torOrt": "src/modules/projekte/repository.js:259",
+   "torOrt": "src/modules/projekte/repository.js:281",
    "eingabe": {
     "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
@@ -20268,9 +20278,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:206)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:228)",
    "tor": "projekteRepository.anlegen",
-   "torOrt": "src/modules/projekte/repository.js:206",
+   "torOrt": "src/modules/projekte/repository.js:228",
    "eingabe": {
     "felder": {
      "titel": "VT2609-B10 LAUF 4 Essai M2",
@@ -20341,9 +20351,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:465)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:487)",
    "tor": "projekteRepository.katalogSetzen",
-   "torOrt": "src/modules/projekte/repository.js:465",
+   "torOrt": "src/modules/projekte/repository.js:487",
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "250",
@@ -20414,9 +20424,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:483)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:505)",
    "tor": "projekteRepository.nachtragErfassen",
-   "torOrt": "src/modules/projekte/repository.js:483",
+   "torOrt": "src/modules/projekte/repository.js:505",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
@@ -20497,9 +20507,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:531)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:553)",
    "tor": "projekteRepository.nachtragStatus",
-   "torOrt": "src/modules/projekte/repository.js:531",
+   "torOrt": "src/modules/projekte/repository.js:553",
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
@@ -20580,9 +20590,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteAnnehmen (src/modules/projekte/repository.js:392)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteAnnehmen (src/modules/projekte/repository.js:414)",
    "tor": "projekteRepository.varianteAnnehmen",
-   "torOrt": "src/modules/projekte/repository.js:392",
+   "torOrt": "src/modules/projekte/repository.js:414",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
@@ -20666,9 +20676,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:358)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:380)",
    "tor": "projekteRepository.varianteSpeichern",
-   "torOrt": "src/modules/projekte/repository.js:358",
+   "torOrt": "src/modules/projekte/repository.js:380",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
@@ -21751,9 +21761,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2182)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2211)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2182",
+   "torOrt": "src/modules/unterkunft/repository.js:2211",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -21817,9 +21827,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2051)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:2080)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:2051",
+   "torOrt": "src/modules/unterkunft/repository.js:2080",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -21889,9 +21899,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1758)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1787)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1758",
+   "torOrt": "src/modules/unterkunft/repository.js:1787",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
@@ -21957,9 +21967,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1662)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1691)",
    "tor": "unterkunftRegelnRepository.setzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1662",
+   "torOrt": "src/modules/unterkunft/repository.js:1691",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
@@ -22236,74 +22246,6 @@
    ]
   },
   {
-   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegungAendern#kontrolle",
-   "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:24",
-   "akteur": {
-    "profil": "unterkunft",
-    "konto": "p-rolle-unterkunft"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungAendern (src/modules/unterkunft/repository.js:437)",
-   "tor": "unterkunftRepository.belegungAendern",
-   "torOrt": "src/modules/unterkunft/repository.js:437",
-   "eingabe": {
-    "id": "vt2609-uk-01",
-    "belegungId": "<id de la Belegung de m09 dans vt2609-uk-01>",
-    "patch": {
-     "bis": "2026-12-04"
-    },
-    "akteur": "Rita Falk"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-belegung-datum",
-     "ort": "Unterkunft › Unterkünfte › tableau des Belegungen, champs von/bis/lit"
-    }
-   ],
-   "kontrollen": [
-    "CLOSED MONTH"
-   ],
-   "pruefungen": [
-    {
-     "porte": "unterkunftRepository.belegungAendern",
-     "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M2",
-     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
-     "ergebnis": "ok",
-     "erwartung": "M2 : le 04.12, après la clôture de novembre, la fin de la Belegung est ramenée au 04.12 sans refus ; la porte ne juge aucun mois"
-    }
-   ],
-   "deckt": [
-    "kontrolle:unterkunftRepository.belegungAendern|CLOSED MONTH",
-    "tor:unterkunftRepository.belegungAendern"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "CLOSED MONTH (M2) de unterkunftRepository.belegungAendern : M2 : le 04.12, après la clôture de novembre, la fin de la Belegung est ramenée au 04.12 sans refus ; la porte ne juge aucun mois",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-belegung-datum"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.belegungAendern : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › tableau des Belegungen, champs von/bis/lit » ; ancre non trouvée dans le code : « unterkunft-belegung-datum » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
-   },
-   "funktion": [
-    "BE|unterkunft|unterkunft-belegung-datum",
-    "BE|verwaltung|verwaltung-unterkunft-vertrag"
-   ]
-  },
-  {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.nachfassBestaetigen#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T20:24",
@@ -22312,9 +22254,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:752)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:781)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:752",
+   "torOrt": "src/modules/unterkunft/repository.js:781",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -22379,15 +22321,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|unterkunftRepository.tagSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:25",
+   "uhr": "2026-12-04T20:24",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:505)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:522)",
    "tor": "unterkunftRepository.tagSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:505",
+   "torOrt": "src/modules/unterkunft/repository.js:522",
    "eingabe": {
     "maId": null,
     "name": "Tobias Reim",
@@ -22445,9 +22387,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1343)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1372)",
    "tor": "unterkunftVertragRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1343",
+   "torOrt": "src/modules/unterkunft/repository.js:1372",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
@@ -22495,15 +22437,15 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:26",
+   "uhr": "2026-12-04T20:25",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1322)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1351)",
    "tor": "unterkunftVertragRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1322",
+   "torOrt": "src/modules/unterkunft/repository.js:1351",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -22574,9 +22516,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1409)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1438)",
    "tor": "unterkunftVertragRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1409",
+   "torOrt": "src/modules/unterkunft/repository.js:1438",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-12-04",
@@ -22636,15 +22578,15 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:27",
+   "uhr": "2026-12-04T20:26",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1562)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1591)",
    "tor": "unterkunftZahlungRepository.klaerung",
-   "torOrt": "src/modules/unterkunft/repository.js:1562",
+   "torOrt": "src/modules/unterkunft/repository.js:1591",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "an": true,
@@ -22704,9 +22646,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1221)",
    "tor": "unterkunftZuordnungRepository.aendern",
-   "torOrt": "src/modules/unterkunft/repository.js:1192",
+   "torOrt": "src/modules/unterkunft/repository.js:1221",
    "eingabe": {
     "id": "<id de la Zuordnung B02 de vt2609-uk-01>",
     "patch": {
@@ -22758,15 +22700,15 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:28",
+   "uhr": "2026-12-04T20:27",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1160)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1189)",
    "tor": "unterkunftZuordnungRepository.anlegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1160",
+   "torOrt": "src/modules/unterkunft/repository.js:1189",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-02",
@@ -22834,9 +22776,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1216)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1245)",
    "tor": "unterkunftZuordnungRepository.beenden",
-   "torOrt": "src/modules/unterkunft/repository.js:1216",
+   "torOrt": "src/modules/unterkunft/repository.js:1245",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
     "bis": "2026-12-04",
@@ -22893,7 +22835,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|funktionenRepository.funktionenBestaetigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:29",
+   "uhr": "2026-12-04T20:28",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -22968,9 +22910,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3690)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3701)",
    "tor": "verwaltung.dokumentRegelSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3690",
+   "torOrt": "src/modules/verwaltung/repository.js:3701",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
@@ -23029,15 +22971,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAblaufMelden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:30",
+   "uhr": "2026-12-04T20:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3487)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3498)",
    "tor": "verwaltungRepository.dokumentAblaufMelden",
-   "torOrt": "src/modules/verwaltung/repository.js:3487",
+   "torOrt": "src/modules/verwaltung/repository.js:3498",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
     "now": "2026-12-04T08:00:00+01:00"
@@ -23097,9 +23039,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3455)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3466)",
    "tor": "verwaltungRepository.dokumentAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3455",
+   "torOrt": "src/modules/verwaltung/repository.js:3466",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
@@ -23154,15 +23096,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentPruefen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:31",
+   "uhr": "2026-12-04T20:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3451)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3462)",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3451",
+   "torOrt": "src/modules/verwaltung/repository.js:3462",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -23225,9 +23167,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3435)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3446)",
    "tor": "verwaltungRepository.dokumentSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3435",
+   "torOrt": "src/modules/verwaltung/repository.js:3446",
    "eingabe": {
     "mitarbeiterId": "m15",
     "typId": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
@@ -23290,15 +23232,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:32",
+   "uhr": "2026-12-04T20:31",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3414)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3425)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
-   "torOrt": "src/modules/verwaltung/repository.js:3414",
+   "torOrt": "src/modules/verwaltung/repository.js:3425",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -23367,9 +23309,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3382)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3393)",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3382",
+   "torOrt": "src/modules/verwaltung/repository.js:3393",
    "eingabe": {
     "name": "LAUF 4 Essai-Typ C",
     "kategorie": "sonstiges",
@@ -23428,15 +23370,15 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:33",
+   "uhr": "2026-12-04T20:32",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3480)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3480",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-04}",
     "maId": "m01",
@@ -23507,9 +23449,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3509)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3520)",
    "tor": "verwaltungRepository.funktionenSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3509",
+   "torOrt": "src/modules/verwaltung/repository.js:3520",
    "eingabe": {
     "maId": "m03",
     "funktionen": [
@@ -23579,15 +23521,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.medizinischOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:34",
+   "uhr": "2026-12-04T20:33",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3458)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3469)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3458",
+   "torOrt": "src/modules/verwaltung/repository.js:3469",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Petra Sommer",
@@ -23656,9 +23598,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3512)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3523)",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3512",
+   "torOrt": "src/modules/verwaltung/repository.js:3523",
    "eingabe": {
     "id": "vt2609-psa-art-handschuh",
     "name": "VT2609 Handschuhe",
@@ -23717,15 +23659,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:35",
+   "uhr": "2026-12-04T20:34",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3491)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3502)",
    "tor": "verwaltungRepository.uebertragVerfallBuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3491",
+   "torOrt": "src/modules/verwaltung/repository.js:3502",
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
@@ -23805,9 +23747,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3475)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3486)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-   "torOrt": "src/modules/verwaltung/repository.js:3475",
+   "torOrt": "src/modules/verwaltung/repository.js:3486",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -23865,15 +23807,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:36",
+   "uhr": "2026-12-04T20:35",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3472)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3483)",
    "tor": "verwaltungRepository.urlaubSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3472",
+   "torOrt": "src/modules/verwaltung/repository.js:3483",
    "eingabe": {
     "maId": "m14",
     "konto": {
@@ -23945,9 +23887,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3477)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3488)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
-   "torOrt": "src/modules/verwaltung/repository.js:3477",
+   "torOrt": "src/modules/verwaltung/repository.js:3488",
    "eingabe": {
     "maId": "m14",
     "antragId": "vt2609-urlaub-m14-2026-12-07",
@@ -24005,15 +23947,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:37",
+   "uhr": "2026-12-04T20:36",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3488)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3499)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3488",
+   "torOrt": "src/modules/verwaltung/repository.js:3499",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-03",
     "fname": "Urlaubsantrag-Vorlage-2026-v3.pdf",
@@ -24154,7 +24096,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:38",
+   "uhr": "2026-12-04T20:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -24306,7 +24248,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:39",
+   "uhr": "2026-12-04T20:38",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -24446,7 +24388,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:40",
+   "uhr": "2026-12-04T20:39",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24562,7 +24504,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:41",
+   "uhr": "2026-12-04T20:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -24680,7 +24622,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|bestaetigungRepository.zeileEntfernt#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:42",
+   "uhr": "2026-12-04T20:41",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -24806,15 +24748,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.verwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:43",
+   "uhr": "2026-12-04T20:42",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:813)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:817)",
    "tor": "rueckRepository.verwerfen",
-   "torOrt": "src/modules/bestaetigung/repository.js:813",
+   "torOrt": "src/modules/bestaetigung/repository.js:817",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-2",
     "entschiedenVon": "Marek Wolf",
@@ -24876,9 +24818,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:704)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:708)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:704",
+   "torOrt": "src/modules/bestaetigung/repository.js:708",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -24932,7 +24874,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:44",
+   "uhr": "2026-12-04T20:43",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -25061,15 +25003,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.fotoLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:45",
+   "uhr": "2026-12-04T20:44",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoLoeschen (src/modules/dateien/repository.js:440)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoLoeschen (src/modules/dateien/repository.js:454)",
    "tor": "dateienRepository.fotoLoeschen",
-   "torOrt": "src/modules/dateien/repository.js:440",
+   "torOrt": "src/modules/dateien/repository.js:454",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -25128,9 +25070,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusEntfernen (src/modules/dateien/repository.js:200)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusEntfernen (src/modules/dateien/repository.js:214)",
    "tor": "dateienRepository.statusEntfernen",
-   "torOrt": "src/modules/dateien/repository.js:200",
+   "torOrt": "src/modules/dateien/repository.js:214",
    "eingabe": {
     "dateiIds": [
      "foto:{fileId de la photo du 29.11}",
@@ -25192,7 +25134,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:46",
+   "uhr": "2026-12-04T20:45",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -25317,7 +25259,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:47",
+   "uhr": "2026-12-04T20:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -25443,7 +25385,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|faelleRepository.antwortZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:48",
+   "uhr": "2026-12-04T20:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -25571,15 +25513,15 @@
   {
    "id": "2026-12-04|fahrgemeinschaft|ohne-m2|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:49",
+   "uhr": "2026-12-04T20:48",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1578)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1589)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1578",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1589",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
@@ -25695,15 +25637,15 @@
   {
    "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:50",
+   "uhr": "2026-12-04T20:49",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1630)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1640)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1630",
+   "torOrt": "src/modules/fuhrpark/repository.js:1640",
    "eingabe": {
     "id": "<id d'une pièce du Postfach>",
     "grund": "LAUF 4, essai M2 : mauvais document déposé"
@@ -25764,9 +25706,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1586)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1596)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1586",
+   "torOrt": "src/modules/fuhrpark/repository.js:1596",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -25822,15 +25764,15 @@
   {
    "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.versicherungLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:51",
+   "uhr": "2026-12-04T20:50",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1623)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1633)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1623",
+   "torOrt": "src/modules/fuhrpark/repository.js:1633",
    "eingabe": {
     "id": "vt2609-vs-lauf4-m",
     "grund": "LAUF 4, essai M2 : Police saisie par erreur"
@@ -25891,9 +25833,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1604)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1614)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1604",
+   "torOrt": "src/modules/fuhrpark/repository.js:1614",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai M2 : période saisie par erreur"
@@ -25948,7 +25890,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.berichtAnlageEntfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:52",
+   "uhr": "2026-12-04T20:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -26093,7 +26035,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:53",
+   "uhr": "2026-12-04T20:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -26227,7 +26169,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:54",
+   "uhr": "2026-12-04T20:53",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26365,7 +26307,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:55",
+   "uhr": "2026-12-04T20:54",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -26509,7 +26451,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:56",
+   "uhr": "2026-12-04T20:55",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -26654,7 +26596,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:57",
+   "uhr": "2026-12-04T20:56",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m13"
@@ -26725,9 +26667,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1132)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1137)",
    "tor": "dokumentAblage.anManagerZurueck",
-   "torOrt": "src/lib/dokument/ablage.js:1132",
+   "torOrt": "src/lib/dokument/ablage.js:1137",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -26784,15 +26726,15 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.korrigieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:58",
+   "uhr": "2026-12-04T20:57",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:640)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:635",
+   "torOrt": "src/lib/dokument/ablage.js:640",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -26930,7 +26872,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:59",
+   "uhr": "2026-12-04T20:58",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27076,7 +27018,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:00",
+   "uhr": "2026-12-04T20:59",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -27215,7 +27157,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegDateiLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:01",
+   "uhr": "2026-12-04T21:00",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -27344,15 +27286,15 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:02",
+   "uhr": "2026-12-04T21:01",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeZuruecknehmen (src/modules/ln/postfachRepository.js:410)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeZuruecknehmen (src/modules/ln/postfachRepository.js:413)",
    "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
-   "torOrt": "src/modules/ln/postfachRepository.js:410",
+   "torOrt": "src/modules/ln/postfachRepository.js:413",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "datum": "2026-12-03",
@@ -27473,7 +27415,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:03",
+   "uhr": "2026-12-04T21:02",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -27597,7 +27539,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:04",
+   "uhr": "2026-12-04T21:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -27745,7 +27687,7 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:05",
+   "uhr": "2026-12-04T21:04",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -27811,9 +27753,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1064)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1077)",
    "tor": "notationRepository.regelnZuruecksetzen",
-   "torOrt": "src/modules/notation/repository.js:1064",
+   "torOrt": "src/modules/notation/repository.js:1077",
    "eingabe": {
     "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
     "basis": {
@@ -27869,7 +27811,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:06",
+   "uhr": "2026-12-04T21:05",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27986,7 +27928,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.zurueckziehenAlle#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:07",
+   "uhr": "2026-12-04T21:06",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28040,9 +27982,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:308)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:330)",
    "tor": "projekteRepository.loeschen",
-   "torOrt": "src/modules/projekte/repository.js:308",
+   "torOrt": "src/modules/projekte/repository.js:330",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
@@ -28103,15 +28045,15 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:08",
+   "uhr": "2026-12-04T21:07",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteVerwerfen (src/modules/projekte/repository.js:429)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteVerwerfen (src/modules/projekte/repository.js:451)",
    "tor": "projekteRepository.varianteVerwerfen",
-   "torOrt": "src/modules/projekte/repository.js:429",
+   "torOrt": "src/modules/projekte/repository.js:451",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
@@ -28247,7 +28189,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|woerterbuchRepository.ablehnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:09",
+   "uhr": "2026-12-04T21:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -28388,7 +28330,7 @@
   {
    "id": "2026-12-04|statistiker|ohne-m2|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:10",
+   "uhr": "2026-12-04T21:09",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -28457,9 +28399,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1805)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1834)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-   "torOrt": "src/modules/unterkunft/repository.js:1805",
+   "torOrt": "src/modules/unterkunft/repository.js:1834",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
@@ -28520,7 +28462,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:11",
+   "uhr": "2026-12-04T21:10",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -28662,7 +28604,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|funktionenRepository.funktionenZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:12",
+   "uhr": "2026-12-04T21:11",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -28732,9 +28674,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3445)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3456)",
    "tor": "verwaltungRepository.dokumentLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3445",
+   "torOrt": "src/modules/verwaltung/repository.js:3456",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -28799,15 +28741,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:13",
+   "uhr": "2026-12-04T21:12",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3398)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3409)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3398",
+   "torOrt": "src/modules/verwaltung/repository.js:3409",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "name": "LAUF 4 Essai-Typ A",
@@ -28878,9 +28820,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3513)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3524)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3513",
+   "torOrt": "src/modules/verwaltung/repository.js:3524",
    "eingabe": {
     "id": "vt2609-psa-art-handschuh",
     "grund": "LAUF 4, essai M2 : après la clôture de novembre",
@@ -28936,15 +28878,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:14",
+   "uhr": "2026-12-04T21:13",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3490)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3501)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-   "torOrt": "src/modules/verwaltung/repository.js:3490",
+   "torOrt": "src/modules/verwaltung/repository.js:3501",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
@@ -29069,7 +29011,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:15",
+   "uhr": "2026-12-04T21:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -29134,9 +29076,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoWiederherstellen (src/modules/dateien/repository.js:558)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoWiederherstellen (src/modules/dateien/repository.js:572)",
    "tor": "dateienRepository.fotoWiederherstellen",
-   "torOrt": "src/modules/dateien/repository.js:558",
+   "torOrt": "src/modules/dateien/repository.js:572",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -29189,7 +29131,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:16",
+   "uhr": "2026-12-04T21:15",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29275,9 +29217,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3408)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3419)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3408",
+   "torOrt": "src/modules/verwaltung/repository.js:3419",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -29343,15 +29285,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:17",
+   "uhr": "2026-12-04T21:16",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3403)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3414)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3403",
+   "torOrt": "src/modules/verwaltung/repository.js:3414",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "name": "LAUF 4 Essai-Typ A",
@@ -29423,9 +29365,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3514)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3525)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3514",
+   "torOrt": "src/modules/verwaltung/repository.js:3525",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -29490,7 +29432,7 @@
   {
    "id": "2026-12-04|master|ohne-grund|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:18",
+   "uhr": "2026-12-04T21:17",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -29679,7 +29621,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
@@ -29742,7 +29684,7 @@
   {
    "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:19",
+   "uhr": "2026-12-04T21:18",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -29927,9 +29869,9 @@
    ]
   },
   {
-   "id": "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+   "id": "2026-12-04|master|ohne-grund|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:20",
+   "uhr": "2026-12-04T21:19",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -29942,12 +29884,20 @@
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
     "jetzt": "2026-12-04T09:30:00.000Z",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentregister_zeiger"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "ohne_grund",
-    "quelle": "src/modules/datencenter/registerRepository.js:430"
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
    },
    "lesen": [],
    "kontrollen": [
@@ -29957,13 +29907,12 @@
     {
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "stand": "gruen",
+     "zeile": "src/modules/datencenter/registerRepository.js:430",
+     "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
-     "motif": "ohne_grund",
-     "quelle": "src/modules/datencenter/registerRepository.js:430",
-     "erwartung": "G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : rouvrir un Zeiger clos sans motif est refusé"
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -29976,7 +29925,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de dokumentregisterZeigerRepository.zeigerWiederOeffnen : G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : rouvrir un Zeiger clos sans motif est refusé",
+   "text": "Wilfrid Nya tente dokumentregisterZeigerRepository.zeigerWiederOeffnen sans motif : refus (rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus)",
    "rezept": {
     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerWiederOeffnen : ansicht « aucune », chemin « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »"
@@ -30142,7 +30091,7 @@
    },
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
-    "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle"
+    "2026-12-04|master|ohne-grund|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -30153,7 +30102,7 @@
   {
    "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:21",
+   "uhr": "2026-12-04T21:20",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -30304,7 +30253,7 @@
   {
    "id": "2026-12-04|qm|ohne-grund|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:22",
+   "uhr": "2026-12-04T21:21",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -30468,7 +30417,7 @@
   {
    "id": "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:23",
+   "uhr": "2026-12-04T21:22",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -30734,7 +30683,7 @@
   {
    "id": "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:24",
+   "uhr": "2026-12-04T21:23",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -30925,7 +30874,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucune cloche ne part lors de la reprise d'un décompte"
     },
@@ -30986,7 +30935,7 @@
   {
    "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:25",
+   "uhr": "2026-12-04T21:24",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -31171,7 +31120,7 @@
   {
    "id": "2026-12-04|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:26",
+   "uhr": "2026-12-04T21:25",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -31335,7 +31284,7 @@
   {
    "id": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:27",
+   "uhr": "2026-12-04T21:26",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"

@@ -4,7 +4,7 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
-   "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
+   "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:00",
    "akteur": {
@@ -19,12 +19,20 @@
     "id": "lehre:ln:1p45fvv",
     "grund": "",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Grund ist Pflicht.",
-    "quelle": "src/lib/erfahrung/lehren.js:99"
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
    },
    "lesen": [
     {
@@ -41,13 +49,12 @@
     {
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:183",
+     "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
-     "motif": "Grund ist Pflicht.",
-     "quelle": "src/lib/erfahrung/lehren.js:99",
-     "erwartung": "G0 contredit par la source : sans motif la porte refuse la clôture, la carte exige aussi le motif (boîte frage, champ Pflicht)"
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -60,7 +67,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de lehrenRepository.lehreSchliessen : G0 contredit par la source : sans motif la porte refuse la clôture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
+   "text": "Marco Lenz tente lehrenRepository.lehreSchliessen sans motif : refus (la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source)",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -220,7 +227,7 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle"
+    "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle"
    ]
   },
   {
@@ -411,9 +418,95 @@
    ]
   },
   {
-   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+   "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:04",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+   "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
+   "eingabe": {
+    "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
+    "bereich": "ln",
+    "geltung": {
+     "kunde": "DB InfraGO · RB Mitte"
+    },
+    "aktion": "kontakt_unterschrift",
+    "quelle": {
+     "verlaufIds": [
+      "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
+     ]
+    },
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    },
+    "grund": ""
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:183",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchreiben|MISSING REASON",
+    "tor:lehrenRepository.lehreSchreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz tente lehrenRepository.lehreSchreiben sans motif : refus (une leçon du Erfahrungsgedächtnis (state:lehren) : texte, écran, portée, action, source, auteur ; elle ne se réécrit pas)",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+   },
+   "funktion": [
+    "U|erfahrung-karte|erf-r3"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:05",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -477,8 +570,7 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -526,15 +618,6 @@
      "zeile": "src/lib/erfahrung/repository.js:203",
      "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
      "ergebnis": "ok"
-    },
-    {
-     "porte": "lehrenRepository.lehreSchreiben",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
-     "ergebnis": "ok",
-     "erwartung": "G0 : la porte ne prend aucun motif (elle écrit, elle ne défait rien) ; la leçon se tient sans motif et la carte Erfahrung n'en demande pas"
     }
    ],
    "deckt": [
@@ -543,7 +626,6 @@
     "kontrolle:lehrenRepository.lehreSchreiben|IDEMPOTENCE",
     "kontrolle:lehrenRepository.lehreSchreiben|AUDIT",
     "kontrolle:lehrenRepository.lehreSchreiben|NOTIFICATION",
-    "kontrolle:lehrenRepository.lehreSchreiben|MISSING REASON",
     "tor:lehrenRepository.lehreSchreiben"
    ],
    "banc": {
@@ -562,12 +644,15 @@
    },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:05",
+   "uhr": "2026-12-08T18:06",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -664,7 +749,7 @@
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:06",
+   "uhr": "2026-12-08T18:07",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -768,7 +853,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:07",
+   "uhr": "2026-12-08T18:08",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -880,7 +965,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : la relance ne défait rien et n'a aucun champ grund ; l'appel sans motif passe"
     }
@@ -909,7 +994,7 @@
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:08",
+   "uhr": "2026-12-08T18:09",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -986,7 +1071,7 @@
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:09",
+   "uhr": "2026-12-08T18:10",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1066,7 +1151,7 @@
   {
    "id": "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:10",
+   "uhr": "2026-12-08T18:11",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1117,7 +1202,7 @@
   {
    "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:11",
+   "uhr": "2026-12-08T18:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1204,7 +1289,7 @@
   {
    "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:12",
+   "uhr": "2026-12-08T18:13",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1300,7 +1385,7 @@
   {
    "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:13",
+   "uhr": "2026-12-08T18:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1387,7 +1472,7 @@
   {
    "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|gf#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:14",
+   "uhr": "2026-12-08T18:15",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1443,7 +1528,7 @@
   {
    "id": "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:15",
+   "uhr": "2026-12-08T18:16",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1493,7 +1578,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:16",
+   "uhr": "2026-12-08T18:17",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1580,7 +1665,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:17",
+   "uhr": "2026-12-08T18:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1665,7 +1750,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:18",
+   "uhr": "2026-12-08T18:19",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1751,7 +1836,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:19",
+   "uhr": "2026-12-08T18:20",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1835,7 +1920,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:20",
+   "uhr": "2026-12-08T18:21",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1928,7 +2013,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:21",
+   "uhr": "2026-12-08T18:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2015,7 +2100,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:22",
+   "uhr": "2026-12-08T18:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2101,7 +2186,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:23",
+   "uhr": "2026-12-08T18:24",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2175,7 +2260,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:24",
+   "uhr": "2026-12-08T18:25",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2257,7 +2342,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:25",
+   "uhr": "2026-12-08T18:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2345,7 +2430,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:26",
+   "uhr": "2026-12-08T18:27",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2434,7 +2519,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:27",
+   "uhr": "2026-12-08T18:28",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2516,7 +2601,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:28",
+   "uhr": "2026-12-08T18:29",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2600,7 +2685,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:29",
+   "uhr": "2026-12-08T18:30",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2685,7 +2770,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:30",
+   "uhr": "2026-12-08T18:31",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2769,7 +2854,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:31",
+   "uhr": "2026-12-08T18:32",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2852,7 +2937,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:32",
+   "uhr": "2026-12-08T18:33",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2938,7 +3023,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:33",
+   "uhr": "2026-12-08T18:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3025,7 +3110,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:34",
+   "uhr": "2026-12-08T18:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3119,7 +3204,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:35",
+   "uhr": "2026-12-08T18:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3207,7 +3292,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:36",
+   "uhr": "2026-12-08T18:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3292,7 +3377,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:37",
+   "uhr": "2026-12-08T18:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3380,7 +3465,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:38",
+   "uhr": "2026-12-08T18:39",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3453,7 +3538,7 @@
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:39",
+   "uhr": "2026-12-08T18:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -3527,7 +3612,7 @@
   {
    "id": "2026-12-08|master|rechte-rueckgabe|koordination|einsatzleiter#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:40",
+   "uhr": "2026-12-08T18:41",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -3603,7 +3688,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:41",
+   "uhr": "2026-12-08T18:42",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3672,7 +3757,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:42",
+   "uhr": "2026-12-08T18:43",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3750,7 +3835,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:43",
+   "uhr": "2026-12-08T18:44",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3805,7 +3890,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:44",
+   "uhr": "2026-12-08T18:45",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3871,7 +3956,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:45",
+   "uhr": "2026-12-08T18:46",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3930,9 +4015,9 @@
    }
   },
   {
-   "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:46",
+   "uhr": "2026-12-08T18:47",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3945,12 +4030,20 @@
     "id": "lehre:ln:1p45fvv",
     "grund": "",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Grund ist Pflicht.",
-    "quelle": "src/lib/erfahrung/lehren.js:99"
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
    },
    "lesen": [
     {
@@ -3967,13 +4060,12 @@
     {
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:213",
+     "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
-     "motif": "Grund ist Pflicht.",
-     "quelle": "src/lib/erfahrung/lehren.js:99",
-     "erwartung": "G0 contredit par la source : sans motif la porte refuse la réouverture, la carte exige aussi le motif (boîte frage, champ Pflicht)"
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -3986,7 +4078,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de lehrenRepository.lehreWiederoeffnen : G0 contredit par la source : sans motif la porte refuse la réouverture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
+   "text": "Marco Lenz tente lehrenRepository.lehreWiederoeffnen sans motif : refus (la réouverture motivée d'une leçon close : un événement wiedergeoeffnet avec son rang, la leçon réapparaît à la préparation)",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -4001,7 +4093,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:47",
+   "uhr": "2026-12-08T18:48",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4158,13 +4250,13 @@
    ],
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle"
+    "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreWiederoeffnen#kontrolle"
    ]
   },
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:48",
+   "uhr": "2026-12-08T18:49",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4252,7 +4344,7 @@
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:49",
+   "uhr": "2026-12-08T18:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4351,7 +4443,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:50",
+   "uhr": "2026-12-08T18:51",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4415,7 +4507,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:51",
+   "uhr": "2026-12-08T18:52",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4523,7 +4615,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; la cloche de rappel du porteur (Sabine Krug, Lohn) est retirée (zurueckziehen) mais ni elle ni le Teamleiter (Marco Lenz) ne reçoivent un nouvel avis de ce retrait"
     },
@@ -4570,7 +4662,7 @@
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:52",
+   "uhr": "2026-12-08T18:53",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -4648,7 +4740,7 @@
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:53",
+   "uhr": "2026-12-08T18:54",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4729,7 +4821,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-r3|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:54",
+   "uhr": "2026-12-08T18:55",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4798,7 +4890,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:55",
+   "uhr": "2026-12-08T18:56",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4880,7 +4972,7 @@
   {
    "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:56",
+   "uhr": "2026-12-08T18:57",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"

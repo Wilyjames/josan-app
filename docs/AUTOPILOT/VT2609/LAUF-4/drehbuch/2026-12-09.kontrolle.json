@@ -12,9 +12,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:172)",
    "tor": "auditMappeRepository.anlegen",
-   "torOrt": "src/data/repositories/auditMappe.js:167",
+   "torOrt": "src/data/repositories/auditMappe.js:172",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -72,7 +72,7 @@
      "porte": "auditMappeRepository.anlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -80,7 +80,7 @@
      "porte": "auditMappeRepository.anlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:172",
+     "zeile": "src/data/repositories/auditMappe.js:177",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -95,7 +95,7 @@
      "porte": "auditMappeRepository.anlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:172",
+     "zeile": "src/data/repositories/auditMappe.js:177",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même titre, la porte rend le refus schon_angelegt et l'id de la Mappe existante : aucune seconde Mappe, aucune seconde ligne de Verlauf",
@@ -105,7 +105,7 @@
      "porte": "auditMappeRepository.anlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:181",
+     "zeile": "src/data/repositories/auditMappe.js:186",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_angelegt",
@@ -116,7 +116,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : ouvrir une Mappe ne demande aucun motif (seulement un titre) et l'écran n'a pas de champ de motif à cet endroit : le geste passe sans"
     },
@@ -125,7 +125,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_angelegt du Verlauf)"
     }
@@ -166,9 +166,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:172)",
    "tor": "auditMappeRepository.anlegen",
-   "torOrt": "src/data/repositories/auditMappe.js:167",
+   "torOrt": "src/data/repositories/auditMappe.js:172",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -201,7 +201,7 @@
      "porte": "auditMappeRepository.anlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -251,9 +251,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:172)",
    "tor": "auditMappeRepository.anlegen",
-   "torOrt": "src/data/repositories/auditMappe.js:167",
+   "torOrt": "src/data/repositories/auditMappe.js:172",
    "eingabe": {
     "titel": "Audit DB InfraGO · Dezember 2026 (second onglet)",
     "_zweitesOnglet": {
@@ -267,7 +267,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:auditmappen",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/data/repositories/auditMappe.js:180"
+      "clefQuelle": "src/data/repositories/auditMappe.js:185"
      },
      {
       "was": "état final",
@@ -297,14 +297,14 @@
      "porte": "auditMappeRepository.anlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:180",
+     "zeile": "src/data/repositories/auditMappe.js:185",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:auditmappen",
-      "clefQuelle": "src/data/repositories/auditMappe.js:180"
+      "clefQuelle": "src/data/repositories/auditMappe.js:185"
      },
      "endzustand": "les deux Mappen sont dans state:auditmappen (AM-20261209-0001 et AM-20261209-0002) : la seconde, rejouée sur l'état frais, prend le rang suivant et s'ajoute après la première"
     }
@@ -343,9 +343,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:234)",
    "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:229",
+   "torOrt": "src/data/repositories/auditMappe.js:234",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -374,7 +374,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : le constat ne demande aucun motif (hinweis est facultatif) et l'écran n'a aucun champ obligatoire : le geste passe sans"
     }
@@ -407,9 +407,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:234)",
    "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:229",
+   "torOrt": "src/data/repositories/auditMappe.js:234",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -463,7 +463,7 @@
      "porte": "auditMappeRepository.befundSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -486,7 +486,7 @@
      "porte": "auditMappeRepository.befundSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:240",
+     "zeile": "src/data/repositories/auditMappe.js:245",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis il réécrit le même état (vorher et nachher identiques, une version de plus), aucune ligne en double dans hand",
@@ -496,7 +496,7 @@
      "porte": "auditMappeRepository.befundSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:249",
+     "zeile": "src/data/repositories/auditMappe.js:254",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_befund",
@@ -507,7 +507,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_befund du Verlauf)"
     }
@@ -547,9 +547,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:234)",
    "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:229",
+   "torOrt": "src/data/repositories/auditMappe.js:234",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -579,7 +579,7 @@
      "porte": "auditMappeRepository.befundSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -626,9 +626,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:234)",
    "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:229",
+   "torOrt": "src/data/repositories/auditMappe.js:234",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -724,9 +724,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:262)",
    "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:257",
+   "torOrt": "src/data/repositories/auditMappe.js:262",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -791,7 +791,7 @@
      "porte": "auditMappeRepository.gleisSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -814,7 +814,7 @@
      "porte": "auditMappeRepository.gleisSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:285",
+     "zeile": "src/data/repositories/auditMappe.js:290",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué avec la version lue avant le premier clic, le geste est refusé « veraltet » ; sans basis il réécrit la même fiche (un seul poste p1 par id, une version de plus)",
@@ -824,7 +824,7 @@
      "porte": "auditMappeRepository.gleisSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:292",
+     "zeile": "src/data/repositories/auditMappe.js:297",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_gleis",
@@ -835,7 +835,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : la fiche ne demande aucun motif et l'écran n'a aucun champ de motif : le geste passe sans"
     },
@@ -844,7 +844,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_gleis du Verlauf)"
     }
@@ -882,9 +882,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:262)",
    "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:257",
+   "torOrt": "src/data/repositories/auditMappe.js:262",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -924,7 +924,7 @@
      "porte": "auditMappeRepository.gleisSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -971,9 +971,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:262)",
    "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:257",
+   "torOrt": "src/data/repositories/auditMappe.js:262",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -1079,9 +1079,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:197)",
    "tor": "auditMappeRepository.umfangSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:192",
+   "torOrt": "src/data/repositories/auditMappe.js:197",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1164,7 +1164,7 @@
      "porte": "auditMappeRepository.umfangSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1197,7 +1197,7 @@
      "porte": "auditMappeRepository.umfangSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:222",
+     "zeile": "src/data/repositories/auditMappe.js:227",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_umfang",
@@ -1208,7 +1208,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : le tirage ne demande aucun motif (une graine, pas un motif) et l'écran n'a aucun champ de motif : le geste passe sans"
     },
@@ -1217,7 +1217,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_umfang du Verlauf)"
     }
@@ -1258,9 +1258,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:197)",
    "tor": "auditMappeRepository.umfangSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:192",
+   "torOrt": "src/data/repositories/auditMappe.js:197",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1318,7 +1318,7 @@
      "porte": "auditMappeRepository.umfangSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -1368,9 +1368,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:197)",
    "tor": "auditMappeRepository.umfangSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:192",
+   "torOrt": "src/data/repositories/auditMappe.js:197",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1533,9 +1533,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:172)",
    "tor": "auditMappeRepository.anlegen",
-   "torOrt": "src/data/repositories/auditMappe.js:167",
+   "torOrt": "src/data/repositories/auditMappe.js:172",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -1568,7 +1568,7 @@
      "porte": "auditMappeRepository.anlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -1616,9 +1616,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:234)",
    "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:229",
+   "torOrt": "src/data/repositories/auditMappe.js:234",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -1648,7 +1648,7 @@
      "porte": "auditMappeRepository.befundSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -1693,9 +1693,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:262)",
    "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:257",
+   "torOrt": "src/data/repositories/auditMappe.js:262",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -1735,7 +1735,7 @@
      "porte": "auditMappeRepository.gleisSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -1780,9 +1780,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:197)",
    "tor": "auditMappeRepository.umfangSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:192",
+   "torOrt": "src/data/repositories/auditMappe.js:197",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1840,7 +1840,7 @@
      "porte": "auditMappeRepository.umfangSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -1888,9 +1888,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:325)",
    "tor": "auditMappeRepository.wiederherstellen",
-   "torOrt": "src/data/repositories/auditMappe.js:320",
+   "torOrt": "src/data/repositories/auditMappe.js:325",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -1916,7 +1916,7 @@
      "porte": "auditMappeRepository.wiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -1961,9 +1961,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:305)",
    "tor": "auditMappeRepository.zurueckziehen",
-   "torOrt": "src/data/repositories/auditMappe.js:300",
+   "torOrt": "src/data/repositories/auditMappe.js:305",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -1990,7 +1990,7 @@
      "porte": "auditMappeRepository.zurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -2093,9 +2093,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:172)",
    "tor": "auditMappeRepository.anlegen",
-   "torOrt": "src/data/repositories/auditMappe.js:167",
+   "torOrt": "src/data/repositories/auditMappe.js:172",
    "eingabe": {
     "titel": "Audit DB InfraGO · Dezember 2026"
    },
@@ -2158,9 +2158,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:234)",
    "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:229",
+   "torOrt": "src/data/repositories/auditMappe.js:234",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -2225,9 +2225,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:262)",
    "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:257",
+   "torOrt": "src/data/repositories/auditMappe.js:262",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -2302,9 +2302,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:197)",
    "tor": "auditMappeRepository.umfangSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:192",
+   "torOrt": "src/data/repositories/auditMappe.js:197",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -2400,9 +2400,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:305)",
    "tor": "auditMappeRepository.zurueckziehen",
-   "torOrt": "src/data/repositories/auditMappe.js:300",
+   "torOrt": "src/data/repositories/auditMappe.js:305",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2461,9 +2461,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:325)",
    "tor": "auditMappeRepository.wiederherstellen",
-   "torOrt": "src/data/repositories/auditMappe.js:320",
+   "torOrt": "src/data/repositories/auditMappe.js:325",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -2521,9 +2521,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:305)",
    "tor": "auditMappeRepository.zurueckziehen",
-   "torOrt": "src/data/repositories/auditMappe.js:300",
+   "torOrt": "src/data/repositories/auditMappe.js:305",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2550,7 +2550,7 @@
      "porte": "auditMappeRepository.zurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:305",
+     "zeile": "src/data/repositories/auditMappe.js:310",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
@@ -2585,9 +2585,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:305)",
    "tor": "auditMappeRepository.zurueckziehen",
-   "torOrt": "src/data/repositories/auditMappe.js:300",
+   "torOrt": "src/data/repositories/auditMappe.js:305",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2639,7 +2639,7 @@
      "porte": "auditMappeRepository.zurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2672,7 +2672,7 @@
      "porte": "auditMappeRepository.zurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:314",
+     "zeile": "src/data/repositories/auditMappe.js:319",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_zurueckgezogen",
@@ -2683,7 +2683,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_zurueckgezogen du Verlauf)"
     },
@@ -2749,9 +2749,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:305)",
    "tor": "auditMappeRepository.zurueckziehen",
-   "torOrt": "src/data/repositories/auditMappe.js:300",
+   "torOrt": "src/data/repositories/auditMappe.js:305",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2778,7 +2778,7 @@
      "porte": "auditMappeRepository.zurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -2825,9 +2825,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:305)",
    "tor": "auditMappeRepository.zurueckziehen",
-   "torOrt": "src/data/repositories/auditMappe.js:300",
+   "torOrt": "src/data/repositories/auditMappe.js:305",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2920,9 +2920,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:325)",
    "tor": "auditMappeRepository.wiederherstellen",
-   "torOrt": "src/data/repositories/auditMappe.js:320",
+   "torOrt": "src/data/repositories/auditMappe.js:325",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -2974,7 +2974,7 @@
      "porte": "auditMappeRepository.wiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3007,7 +3007,7 @@
      "porte": "auditMappeRepository.wiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:328",
+     "zeile": "src/data/repositories/auditMappe.js:333",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "auditmappe_wiederhergestellt",
@@ -3018,7 +3018,7 @@
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : le rétablissement ne demande aucun motif (le motif du retrait suffit, il reste au Verlauf) et l'écran n'a aucun champ de motif : le geste passe sans"
     },
@@ -3027,7 +3027,7 @@
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches du QM, de la GF et du Master restent sans avis de ce geste (seule la ligne auditmappe_wiederhergestellt du Verlauf)"
     },
@@ -3080,9 +3080,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:325)",
    "tor": "auditMappeRepository.wiederherstellen",
-   "torOrt": "src/data/repositories/auditMappe.js:320",
+   "torOrt": "src/data/repositories/auditMappe.js:325",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -3108,7 +3108,7 @@
      "porte": "auditMappeRepository.wiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/auditMappe.js:337",
+     "zeile": "src/data/repositories/auditMappe.js:342",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
@@ -3155,9 +3155,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:325)",
    "tor": "auditMappeRepository.wiederherstellen",
-   "torOrt": "src/data/repositories/auditMappe.js:320",
+   "torOrt": "src/data/repositories/auditMappe.js:325",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5,
@@ -3249,9 +3249,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:234)",
    "tor": "auditMappeRepository.befundSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:229",
+   "torOrt": "src/data/repositories/auditMappe.js:234",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -3329,9 +3329,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:262)",
    "tor": "auditMappeRepository.gleisSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:257",
+   "torOrt": "src/data/repositories/auditMappe.js:262",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -3413,9 +3413,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
+   "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:197)",
    "tor": "auditMappeRepository.umfangSetzen",
-   "torOrt": "src/data/repositories/auditMappe.js:192",
+   "torOrt": "src/data/repositories/auditMappe.js:197",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,

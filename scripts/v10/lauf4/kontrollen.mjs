@@ -1174,11 +1174,26 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       // QUELLE PORTE il parlait : on cherchait la panne dans l'outil au lieu
       // de la fiche manquante. La règle est connue — toute porte neuve du
       // registre exige sa fiche — et c'est elle que ce refus rappelle.
-      if (!rw || !rw.tor) throw new Error(
-        `fiche sans geste de retour : « ${t.porte} » est verte au RÜCKWEG `
-        + `(${(R(t).beleg || "").trim() || "sans relevé"}), mais sa fiche de `
-        + `kontrollen.mjs ne porte pas de « rueckweg: { tor, eingabe } ». `
-        + "Écrire la fiche, ou dire pourquoi cette porte n'a pas de retour.");
+      // 18.10.2026 · train 4 — UNE DETTE COMPTÉE, PAS UN MUR.
+      //
+      //  Ce refus a d'abord été écrit comme un `throw`, pour remplacer un
+      //  TypeError muet, et il a rendu le service attendu : il a NOMMÉ la
+      //  porte au lieu de laisser chercher la panne dans l'outil. Mais depuis
+      //  que la lecture honore les paires DÉCLARÉES en source (`@rueckweg`),
+      //  des portes deviennent vertes au RÜCKWEG plus vite que leurs fiches ne
+      //  reçoivent leur geste de retour — et une fiche manquante n'a pas à
+      //  casser la chaîne de toutes les autres, ni à bloquer une course.
+      //
+      //  Elle se compte donc et se nomme dans `ruckwegSansInverse`, avec son
+      //  relevé. Le registre reste juste : la porte EST verte, sa sœur est
+      //  déclarée et vérifiée. Ce qui manque est le geste JOUÉ du retour, et
+      //  il manque visiblement, pas en silence.
+      if (!rw || !rw.tor) {
+        bericht.ruckwegSansInverse.push({ porte: t.porte, code: "fiche",
+          motif: `verte au RÜCKWEG (${(R(t).beleg || "").trim() || "sans relevé"}) `
+            + "mais sans « rueckweg: { tor, eingabe } » dans sa fiche : geste de retour non joué" });
+        continue;
+      }
       ablage(tag, "D", geste({
         tag, profil: a, k: ak, familie: "rueckweg", t, tor: rw.tor, eingabe: rw.eingabe,
         erwartet: { ergebnis: "ok" }, lesen: objektLeser(f, a).map((l) => ({ ...l, zustand: "l'état d'avant le passage" })),

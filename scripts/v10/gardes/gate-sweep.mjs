@@ -996,7 +996,19 @@ export const GRUENDE = {
   M2: "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
   M3: "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
   G3: "Kaskade oder Systemtor: der Grund ist das Ereignis, das sie auslöst (Austritt, Storno, Abgleich) — er steht in dessen eigener Zeile, nicht hier",
-  G0: "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+  // 18.10.2026 · train 4 — CE CODE DIT SA PORTÉE, comme N0. Depuis que
+  // l'exigence VISIBLE passe devant lui, G0 ne reste que là où le corps de la
+  // porte n'en montre aucune. Mais « le corps » s'arrête au fichier : six
+  // portes le portent alors que le geste sans motif EST refusé, parce que
+  // l'exigence vit dans un validateur d'un AUTRE fichier
+  // (`vorschlagEntscheidungFehler`, notation/logic.js:75 — un nom qui ne
+  // contient pas « Grund », donc invisible à l'idiome) ou derrière une façade
+  // d'une ligne qui délègue à `kv`. La carte des validateurs
+  // (`gruendePrueferVon`) en rattrape beaucoup, pas ceux-là. Le code dit donc
+  // ce qu'il a mesuré au lieu d'affirmer ce qu'il ignore, et le juge en tire
+  // un non statué plutôt qu'une accusation.
+  G0: "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper "
+    + "des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
   G1: "Ein Grund wird entgegengenommen, aber nie verlangt: eine Löschung ohne Grund geht durch",
   G2: "Das Tor macht rückgängig oder löscht, ohne einen Grund zu verlangen",
   G5: "Der Grund wird AM BILDSCHIRM verlangt (Knopf tot, solange das Feld leer ist — im Tor nachgeprüft): das Tor schreibt ihn mit, schweigt aber nicht, wenn das Wort fehlt — sonst erführe der Betroffene die Entscheidung nie (n°237)",
