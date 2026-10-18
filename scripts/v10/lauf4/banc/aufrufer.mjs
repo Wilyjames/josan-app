@@ -862,6 +862,18 @@ const SITZUNGSFELD = {
   name: (ctx) => ctx.akteur.name,
   rolle: (ctx) => ctx.akteur.drole,
   drole: (ctx) => ctx.akteur.drole,
+  // 18.10.2026 · train 4 — LA CLEF DU FORMULAIRE EST UN CHAMP DE SESSION. Les
+  // formulaires de l'app la frappent UNE fois à l'ouverture (useRef, idiome
+  // posé partout pour ⑦ le 23.09) : deux envois du même formulaire portent la
+  // même clef, deux formulaires deux clefs. Le banc jouait SANS clef : les
+  // portes à l'idiome (panneMelden, tankbelegDirektAnlegen, kfzKosten…) ne
+  // pouvaient reconnaître ni le rejeu d'IDEMPOTENCE ni le second appel en vol
+  // de DOUBLE CLICK, et dupliquaient — accusées d'un double que le vrai écran
+  // ne produit pas. La clef se frappe par GESTE (son id) : le rejeu du même
+  // geste porte la même clef, comme le même formulaire ; un autre geste, une
+  // autre clef. Les portes SANS l'idiome continuent de dupliquer : c'est leur
+  // rouge, et il est juste.
+  clientRequestId: (ctx) => (ctx && ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null),
   // 18.10.2026 · train 4 — L'ÉCRAN PASSE SES DROITS VIVANTS, PAS NULL. Les
   // crochets de l'app passent leur prop `schreibRechte`, qui porte la
   // surcharge des Stammdaten quand elle existe (App.jsx la pose aussi dans
