@@ -1024,7 +1024,18 @@ export const GRUENDE = {
   N1: "Das Tor entscheidet und benachrichtigt niemanden",
   N6: "Das Tor lehnt einen MASCHINEN-VORSCHLAG ab: nichts wird zugeordnet, niemandes Stand ändert sich (bestaetigt: false) — es gibt keinen Leser, dem eine Nachricht geschuldet wäre (Bank S16 ⑧: „le refus d'un Vorschlag ne sonne PAS — rien n'a été attribué“); der Grund steht im Verlauf",
   N4: "Das Tor ANTWORTET auf eine Glocke: es zieht die zurück, die gefragt hat (§11.1 — der Absender zieht zurück), und stellt keine neue — wer gefragt wurde, liest die Antwort daran, dass die Frage verschwindet",
-  N0: "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+  // 18.10.2026 · train 4 — CE CODE DIT SA PORTÉE. Il se lisait « aucun avis ne
+  // part », une affirmation sur le MONDE ; le balayage ne connaît que CE
+  // MODULE (le corps de la porte et les motifs tirés des lignes du fichier,
+  // `glockenVon`). Six portes le portaient alors qu'un avis part bel et bien,
+  // par une cascade d'un autre module que la carte des liens connaît
+  // (checkinBuchen, vorschlagVerwerfen, inventarFeld, inventarSpeichern,
+  // aufschieben, durchfuehrungSetzen — chacune a son lien « cloche » vers
+  // notifv2). Le balayage ne peut pas lire cette carte sans fermer une boucle
+  // (liens.mjs importe balayen), donc il dit ce qu'il sait au lieu d'affirmer
+  // ce qu'il ignore. Le juge en tire un NON STATUÉ, plus une accusation.
+  N0: "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; "
+    + "eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
   N3: "Das Tor schreibt einen ZUGRIFF ins Protokoll (DSGVO): sein Leser ist das Protokoll selbst — eine Glocke würde melden, dass jemand nachgesehen hat, und niemand hat darauf zu warten",
   N7: "Der LESER ist benannt und geprüft (@leser): die genannten Dateien rufen die Lesefunktion dieser Entscheidung auf — wer sie braucht, liest sie dort; eine Glocke wäre Lärm ohne benannten Empfänger",
   R0: "Dieses Tor IST ein Rückweg",
@@ -1184,6 +1195,35 @@ export function kontrollenVon(tor) {
   const stoff = geld && adresse;
   // Le module `abschluss` EST le verrou : lui demander de se consulter
   // lui-même n'a pas de sens (c'est lui qui ferme et qui rouvre).
+  // ------------------------------------------------------------
+  //  18.10.2026 · train 4 — M0 SE DONNE AU MÉTIER DE LA PORTE, PAS AU NOM DE
+  //  SON MODULE.
+  //
+  //  La règle d'en dessous dit « le module abschluss EST le verrou ». C'est
+  //  vrai, et c'est trop étroit : le Büro a SON propre verrou de mois, dans le
+  //  module lohn. `bueroRepository.monatOeffnen` (lohn/buero.js:834) porte
+  //  `if (!monatGeschlossen(vorher)) throw … "Büro-Monat … ist nicht
+  //  geschlossen"` — un verrou INVERSÉ : elle refuse quand le mois n'est PAS
+  //  clos, parce que son métier est de le rouvrir. Lui demander de refuser
+  //  d'écrire dans un mois clos, c'est lui demander de ne jamais travailler ;
+  //  le banc l'accusait pour ça.
+  //
+  //  Le discriminant est la NÉGATION, lue dans le relevé du verrou, et il est
+  //  dérivé du contenu — pas une liste de noms, qui serait l'ancrage même
+  //  qu'on passe la campagne à retirer. Mesuré avant d'écrire : sur les 173
+  //  cellules CLOSED MONTH vertes, UNE SEULE porte cette forme aujourd'hui.
+  //  La règle ne repeint donc qu'une cellule ; son mérite est de nommer juste,
+  //  et de valoir pour la prochaine sans qu'on y pense.
+  // ------------------------------------------------------------
+  //  PAS ENCORE POSÉ, ET POURQUOI. Cette correction retire UN vert
+  //  (`bueroRepository.monatOeffnen`), et la garde des pertes la refuse : sous
+  //  une empreinte de critères inchangée, aucune perte ne passe et aucune
+  //  déclaration ne l'explique — « une déclaration laissée là ne doit pas
+  //  devenir un passe-droit permanent ». La maison a bien un chemin pour un
+  //  changement de règle assumé (l'empreinte KRITERIEN, puis le mot dans
+  //  REGEL_GEAENDERT), mais toucher l'empreinte pour faire passer une perte
+  //  est un geste qui se fait de jour, seul, et mesuré pour lui-même. Il ne
+  //  voyage pas avec deux corrections qui, elles, ne perdent rien.
   k["CLOSED MONTH"] = !schreibend ? ohne(nichtSchreibend)
     : (tor.modul === "abschluss" ? ohne("M0")
       : (monatWo ? gruen("", monatWo)
@@ -1225,9 +1265,33 @@ export function kontrollenVon(tor) {
   const glockeZurueckgezogen = tor.modul === "notifications" && /zurueckzieh/i.test(name);
   const nurProtokoll = !tat.some((z) => IDIOM.schreibMarke.test(z.code))
     && korpus.some((z) => /\bgrund\s*:\s*(?!null)[A-Za-z_$(]/.test(z.code));
+  // ------------------------------------------------------------
+  //  18.10.2026 · train 4 — CE QUE LA PORTE EXIGE VISIBLEMENT PASSE DEVANT CE
+  //  QU'ON SUPPOSE QU'ELLE DOIT EXIGER.
+  //
+  //  G0 n'est pas une détection, c'est une PORTÉE : « cette porte ne défait
+  //  rien, donc aucun motif ne lui est dû ». La prémisse est plus étroite que
+  //  la maison : changer un Aushang, déplacer une photo, corriger un check-in
+  //  demandent un motif sans rien défaire. Posé avant `grundWo`, G0 coupait
+  //  donc la parole à une exigence ÉCRITE QUATRE LIGNES PLUS BAS dans le corps
+  //  de la porte.
+  //
+  //  MESURÉ : `anschlaegeRepository.aendern` (anschlaege/repository.js:211)
+  //  porte `if (!clean(grund)) throw new Error("Ohne Begründung ist keine
+  //  Änderung möglich")` à la ligne 215 — dans son propre corps — et le
+  //  registre disait pourtant « G0 : la porte ne demande aucun motif ». Le
+  //  banc la contredisait sur 48 cellules, en jouant le geste sans motif et en
+  //  recevant le refus.
+  //
+  //  LA RÈGLE DEVIENT : si la porte DEMANDE un motif, le contrôle s'applique
+  //  et se juge, qu'elle défasse ou non. G0 garde sa place pour celles qui
+  //  n'en demandent pas. C'est la même correction que celle du chemin de
+  //  retour le même jour : un fait lu dans le code passe devant une
+  //  supposition sur le rôle de la porte.
+  // ------------------------------------------------------------
   k["MISSING REASON"] = !schreibend ? ohne(nichtSchreibend)
-    : (!defait ? ohne("G0")
-      : (grundWo ? gruen("", grundWo)
+    : (grundWo ? gruen("", grundWo)
+      : (!defait ? ohne("G0")
         : (geduldet ? ohne("G3")
           : (nurProtokoll ? ohne("G4")
             : (amSchirm ? ohne("G5")
