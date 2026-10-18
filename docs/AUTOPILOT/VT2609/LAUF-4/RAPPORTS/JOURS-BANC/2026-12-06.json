@@ -28,9 +28,9 @@
     "PASS": 116
   },
   "dauer": {
-    "aufbau_ms": 236,
-    "gesten_ms": 116064,
-    "gesamt_ms": 116300
+    "aufbau_ms": 209,
+    "gesten_ms": 116644,
+    "gesamt_ms": 116853
   },
   "klassen": {
     "FAIL": 113,
@@ -477,7 +477,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1mjkxuh : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-21khlus : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-2pfjxxw : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1fzlqqw : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1tf0390 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1xmsr5l : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|lohn|t8-10-datev-november|2026-11#v3",
@@ -554,7 +554,7 @@
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-193vex4 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1uu8yvq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-xx057rq : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hf6k74r : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-s56fsqi : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-wln1tmy : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -568,7 +568,7 @@
       "tor": "dokumentationRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0zq4dul : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-5etll27 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-8m04vsc : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-08fb4do : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-716zw29 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-i91hb25 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -638,7 +638,7 @@
       "tor": "dokumentationRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-ctf7xym : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-oxdn1hr : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-wcxsfq7 : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-c8mehre : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-euc1wxa : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-r69w8dc : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent)"
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M05#v3",

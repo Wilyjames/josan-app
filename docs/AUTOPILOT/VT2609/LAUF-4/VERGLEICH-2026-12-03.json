@@ -1,9 +1,11 @@
 {
   "herkunft": {
-    "kopf": "4ddc5c6925ffed074bbb8f1074c56b768b5eefa6",
-    "kopfKurz": "4ddc5c692",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
+    "kopfKurz": "2b08d9381",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "src/diagnose/gate-sweep.json"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-03T22:59:00.000Z"
@@ -33,7 +35,7 @@
     "K": 22,
     "I": 3,
     "M": 13,
-    "OFFEN": 282
+    "OFFEN": 283
   },
   "offen": 183,
   "ohneGeste": [],
@@ -4204,7 +4206,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0r7rz3e : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-0sbns1f : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-3k02wza : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0o1uwl6 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1ht4bkd : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-68v9h8f : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
       },
       "ecran": null,
       "orakel": {
@@ -8246,6 +8248,22 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungAendern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m09 dans vt2609-uk-01>",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m09 dans vt2609-uk-01>"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.freigeben#kontrolle",
       "klasse": "A",
       "stand": "A",
@@ -10018,42 +10036,6 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": [
-          {
-            "was": "collision du magasin",
-            "wert": "Kollision: state:monatsabschluss",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "Kollision: state:monatsabschluss"
-          },
-          {
-            "was": "état final",
-            "wert": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
-          }
-        ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
-    },
-    {
       "id": "2026-12-03|mitarbeiter|check-in|M03#v3",
       "klasse": null,
       "stand": "OFFEN",
@@ -10107,6 +10089,42 @@
       "fehlt": "ecran",
       "fuerEcran": [
         "Check-in M14"
+      ]
+    },
+    {
+      "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: state:monatsabschluss",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Kollision: state:monatsabschluss"
+          },
+          {
+            "was": "état final",
+            "wert": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
       ]
     },
     {

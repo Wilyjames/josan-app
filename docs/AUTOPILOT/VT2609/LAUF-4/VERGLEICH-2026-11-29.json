@@ -1,9 +1,11 @@
 {
   "herkunft": {
-    "kopf": "4ddc5c6925ffed074bbb8f1074c56b768b5eefa6",
-    "kopfKurz": "4ddc5c692",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
+    "kopfKurz": "2b08d9381",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "src/diagnose/gate-sweep.json"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-11-29T22:59:00.000Z"
@@ -27,10 +29,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 160,
+    "A": 162,
     "B": 0,
     "C": 0,
-    "K": 24,
+    "K": 22,
     "I": 6,
     "M": 18,
     "OFFEN": 609
@@ -10017,13 +10019,13 @@
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.geteilt#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (148 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\")"
+        "motif": "relecture en échec : glocke (148 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -10044,11 +10046,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-11-29|mitarbeiter|falscher-akteur|dokumentAblage.geteilt#kontrolle",
@@ -10101,13 +10099,13 @@
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.heruntergeladen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (148 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\")"
+        "motif": "relecture en échec : glocke (148 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -10128,11 +10126,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-11-29|einsatzleiter|veraltet|dokumentAblage.heruntergeladen#kontrolle",
@@ -10294,7 +10288,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-avapwsp : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-hvqqzdb : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; state:dokumente[0].rueckgabe.dateiId : \"dokr-avapwsp\" → \"dokr-hvqqzdb\")"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-24agyou : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; file:dokr-f48waac : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent)"
       },
       "ecran": null,
       "orakel": {

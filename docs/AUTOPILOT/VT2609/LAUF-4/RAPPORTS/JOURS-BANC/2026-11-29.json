@@ -29,9 +29,9 @@
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 42,
-    "gesten_ms": 56600,
-    "gesamt_ms": 56642
+    "aufbau_ms": 50,
+    "gesten_ms": 55377,
+    "gesamt_ms": 55427
   },
   "klassen": {
     "FAIL": 184,
@@ -1116,14 +1116,14 @@
       "tor": "dokumentAblage.geteilt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\")"
+      "zitat": "relecture en échec : glocke (148 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.heruntergeladen#kontrolle",
       "tor": "dokumentAblage.heruntergeladen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:dokumente[0].umlauf : [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\" → [{\"am\":\"<zeit>\",\"an\":null,\"anzahl\":0,\"art\":\"app_geoeffnet\",\"dateiId\":null,\"maId\")"
+      "zitat": "relecture en échec : glocke (148 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|ohne-grund|dokumentAblage.korrekturAnfordern#kontrolle",
@@ -1151,7 +1151,7 @@
       "tor": "dokumentAblage.rueckgabe",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-avapwsp : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-hvqqzdb : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; state:dokumente[0].rueckgabe.dateiId : \"dokr-avapwsp\" → \"dokr-hvqqzdb\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-24agyou : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; file:dokr-f48waac : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versenden#kontrolle",
@@ -2481,10 +2481,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 160,
+    "A": 162,
     "B": 0,
     "C": 0,
-    "K": 24,
+    "K": 22,
     "I": 6,
     "M": 18,
     "OFFEN": 609

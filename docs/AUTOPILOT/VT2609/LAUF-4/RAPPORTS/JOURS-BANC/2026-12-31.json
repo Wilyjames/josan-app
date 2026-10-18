@@ -21,8 +21,8 @@
   },
   "dauer": {
     "aufbau_ms": 95,
-    "gesten_ms": 19,
-    "gesamt_ms": 114
+    "gesten_ms": 20,
+    "gesamt_ms": 116
   },
   "klassen": {
     "MONDE": 1

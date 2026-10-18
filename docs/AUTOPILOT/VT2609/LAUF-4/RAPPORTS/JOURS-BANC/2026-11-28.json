@@ -22,18 +22,18 @@
   },
   "gespielt": 723,
   "summe": {
-    "FAIL": 221,
-    "PASS": 366,
+    "FAIL": 216,
+    "PASS": 371,
     "NICHT_SPIELBAR": 109,
     "MONDE": 27
   },
   "dauer": {
-    "aufbau_ms": 48,
-    "gesten_ms": 51949,
-    "gesamt_ms": 51996
+    "aufbau_ms": 36,
+    "gesten_ms": 49959,
+    "gesamt_ms": 49995
   },
   "klassen": {
-    "FAIL": 221,
+    "FAIL": 216,
     "NICHT_SPIELBAR": 109,
     "MONDE": 27
   },
@@ -1149,7 +1149,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-9rm9w2l : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-duvw5cy : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-1ych474\" → \"dok-3zcdwdp\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-hwpt8g4 : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-ivue324 : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-o08xlns\" → \"dok-6y39fbv\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
@@ -1180,13 +1180,6 @@
       "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
-      "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.ausnahmeSetzen#kontrolle",
-      "tor": "lnPostfachRepository.ausnahmeSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Eine Ausnahme ohne genannten Grund ist keine Ausnahme. · ausnahme_ohne_grund)"
-    },
-    {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
       "tor": "lnPostfachRepository.ausnahmeSetzen",
       "verdict": "FAIL",
@@ -1194,25 +1187,11 @@
       "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
-      "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-      "tor": "lnPostfachRepository.erwartungBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne genannten Grund wird keine Erwartung bestätigt oder zurückgenommen. · erwartung_ohne_grund)"
-    },
-    {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
       "tor": "lnPostfachRepository.kwSchliessen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben. · woche_schon_abgeschlossen"
-    },
-    {
-      "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.prioritaetSetzen#kontrolle",
-      "tor": "lnPostfachRepository.prioritaetSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne genannten Grund wird keine Priorität geändert. · prioritaet_ohne_grund)"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.prioritaetSetzen#kontrolle",
@@ -1262,13 +1241,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : glocke (43 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle",
-      "tor": "notationRepository.ereignisEntscheiden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Begründung wird kein Notenpunkt gebucht)"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
@@ -1360,13 +1332,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (qm) »"
-    },
-    {
-      "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
-      "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
     },
     {
       "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
@@ -2573,9 +2538,9 @@
     "A": 182,
     "B": 0,
     "C": 0,
-    "K": 39,
+    "K": 34,
     "I": 0,
     "M": 27,
-    "OFFEN": 564
+    "OFFEN": 569
   }
 }

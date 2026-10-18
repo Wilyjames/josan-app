@@ -1,9 +1,11 @@
 {
   "herkunft": {
-    "kopf": "4ddc5c6925ffed074bbb8f1074c56b768b5eefa6",
-    "kopfKurz": "4ddc5c692",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "2b08d9381bab48d664b83466c9ff8aebc2cb5b5b",
+    "kopfKurz": "2b08d9381",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "src/diagnose/gate-sweep.json"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-11-26T22:59:00.000Z"
@@ -30,12 +32,12 @@
     "A": 235,
     "B": 0,
     "C": 0,
-    "K": 18,
+    "K": 17,
     "I": 2,
     "M": 33,
-    "OFFEN": 702
+    "OFFEN": 703
   },
-  "offen": 288,
+  "offen": 287,
   "ohneGeste": [],
   "gesten": [
     {
@@ -13109,22 +13111,20 @@
     },
     {
       "id": "2026-11-26|statistiker|ohne-g0|statistikRepository.eigeneKostenSpeichern#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Korrektur eines erfassten Betrags braucht einen Grund — er bleibt im Verlauf.)"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "MISSING REASON"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenSpeichern#kontrolle",

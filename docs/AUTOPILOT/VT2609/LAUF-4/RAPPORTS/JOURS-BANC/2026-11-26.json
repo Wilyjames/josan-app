@@ -23,20 +23,20 @@
   },
   "gespielt": 907,
   "summe": {
-    "PASS": 456,
+    "PASS": 457,
     "NICHT_SPIELBAR": 163,
-    "FAIL": 253,
+    "FAIL": 252,
     "MONDE": 33,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 20,
-    "gesten_ms": 34007,
-    "gesamt_ms": 34027
+    "aufbau_ms": 25,
+    "gesten_ms": 31952,
+    "gesamt_ms": 31977
   },
   "klassen": {
     "NICHT_SPIELBAR": 163,
-    "FAIL": 253,
+    "FAIL": 252,
     "MONDE": 33,
     "FEHLER": 2
   },
@@ -1652,13 +1652,6 @@
       "zitat": "relecture en échec : glocke (164 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
-      "id": "2026-11-26|statistiker|ohne-g0|statistikRepository.eigeneKostenSpeichern#kontrolle",
-      "tor": "statistikRepository.eigeneKostenSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Korrektur eines erfassten Betrags braucht einen Grund — er bleibt im Verlauf.)"
-    },
-    {
       "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenSpeichern#kontrolle",
       "tor": "statistikRepository.eigeneKostenSpeichern",
       "verdict": "FAIL",
@@ -3234,9 +3227,9 @@
     "A": 235,
     "B": 0,
     "C": 0,
-    "K": 18,
+    "K": 17,
     "I": 2,
     "M": 33,
-    "OFFEN": 702
+    "OFFEN": 703
   }
 }

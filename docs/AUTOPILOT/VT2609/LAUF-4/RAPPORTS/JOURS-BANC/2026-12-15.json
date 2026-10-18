@@ -23,9 +23,9 @@
     "PASS": 42
   },
   "dauer": {
-    "aufbau_ms": 380,
-    "gesten_ms": 28046,
-    "gesamt_ms": 28425
+    "aufbau_ms": 456,
+    "gesten_ms": 28236,
+    "gesamt_ms": 28692
   },
   "klassen": {
     "MONDE": 40,

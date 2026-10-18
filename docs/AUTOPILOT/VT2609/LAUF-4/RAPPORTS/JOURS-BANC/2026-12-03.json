@@ -4,39 +4,39 @@
   "gemessenAm": "2026-12-03T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-02.json",
   "banc": {
-    "gesamt": 465,
-    "spielbar": 465,
+    "gesamt": 466,
+    "spielbar": 466,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
     "spielbar": 372,
     "ausgeschlossen": 9,
-    "fehlerhaft": 84,
+    "fehlerhaft": 85,
     "ursachen": {
-      "essai interdit sans ancre": 82,
+      "essai interdit sans ancre": 83,
       "basis fautif": 1,
       "WRONG ACTOR sans basis": 1,
       "aucune recette": 2
     }
   },
-  "gespielt": 465,
+  "gespielt": 466,
   "summe": {
     "PASS": 198,
     "FAIL": 167,
     "MONDE": 13,
-    "NICHT_SPIELBAR": 84,
+    "NICHT_SPIELBAR": 85,
     "FEHLER": 3
   },
   "dauer": {
-    "aufbau_ms": 81,
-    "gesten_ms": 153937,
-    "gesamt_ms": 154018
+    "aufbau_ms": 85,
+    "gesten_ms": 154054,
+    "gesamt_ms": 154139
   },
   "klassen": {
     "FAIL": 167,
     "MONDE": 13,
-    "NICHT_SPIELBAR": 84,
+    "NICHT_SPIELBAR": 85,
     "FEHLER": 3
   },
   "ecarts": [
@@ -486,7 +486,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0r7rz3e : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-0sbns1f : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-3k02wza : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0o1uwl6 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1ht4bkd : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-68v9h8f : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-03|einsatzleiter|schicht-planen|M14#v3",
@@ -1343,6 +1343,13 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung wahl unterkunft dont le von tombe en novembre, posée par entscheidungFesthalten>"
     },
     {
+      "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungAendern#kontrolle",
+      "tor": "unterkunftRepository.belegungAendern",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m09 dans vt2609-uk-01>"
+    },
+    {
       "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.freigeben#kontrolle",
       "tor": "unterkunftRepository.freigeben",
       "verdict": "FAIL",
@@ -1922,6 +1929,6 @@
     "K": 22,
     "I": 3,
     "M": 13,
-    "OFFEN": 282
+    "OFFEN": 283
   }
 }
