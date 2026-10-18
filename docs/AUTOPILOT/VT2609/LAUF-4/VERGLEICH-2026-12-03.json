@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
-    "kopfKurz": "7b364a29d",
+    "kopf": "4ddc5c6925ffed074bbb8f1074c56b768b5eefa6",
+    "kopfKurz": "4ddc5c692",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 143,
+    "A": 145,
     "B": 0,
     "C": 0,
-    "K": 24,
+    "K": 22,
     "I": 3,
     "M": 13,
     "OFFEN": 282
@@ -888,13 +888,13 @@
     },
     {
       "id": "2026-12-03|mitarbeiter|fahrzeug-anfrage|M13#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Fahrzeug-Anfrage M13 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 898 → 899 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"clientRequestId\":null,\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrze → [{\"clientRequestId\":null,\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrze) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 898 → 899 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"clientRequestId\":null,\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrze → [{\"clientRequestId\":null,\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrze)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -909,9 +909,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Fahrzeug-Anfrage M13"
       ]
     },
     {
@@ -4204,7 +4204,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0h5ikiq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-0rvsqg2 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-2oc0o12 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0r7rz3e : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-0sbns1f : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-3k02wza : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
       },
       "ecran": null,
       "orakel": {
@@ -5195,13 +5195,13 @@
     },
     {
       "id": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 954 → 955 avis ; state:nichtkonformitaeten[0].erklaerungen : [{\"angefordertAm\":\"<zeit>\",\"angefordertVon\":\"VT2609 qm · p-rolle-qm\",\"antwort\":n → [{\"angefordertAm\":\"<zeit>\",\"angefordertVon\":\"VT2609 qm · p-rolle-qm\",\"antwort\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 954 → 955 avis ; state:nichtkonformitaeten[0].erklaerungen : [{\"angefordertAm\":\"<zeit>\",\"angefordertVon\":\"VT2609 qm · p-rolle-qm\",\"antwort\":n → [{\"angefordertAm\":\"<zeit>\",\"angefordertVon\":\"VT2609 qm · p-rolle-qm\",\"antwort\":n)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -5223,9 +5223,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -8082,37 +8083,35 @@
     },
     {
       "id": "2026-12-03|statistiker|monat-zu|befundRepository.aufgabeVerknuepfen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen) », obtenu « Ein zurückgenommener Befund bekommt keine Aufgabe. »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen) », obtenu « Ein zurückgenommener Befund bekommt keine Aufgabe. »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAbschliessen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen) », obtenu « Ein zurückgenommener Befund lässt sich nicht abschließen — zuerst wieder eröffnen. »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen) », obtenu « Ein zurückgenommener Befund lässt sich nicht abschließen — zuerst wieder eröffnen. »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAnlegen#kontrolle",
@@ -9323,22 +9322,6 @@
     },
     {
       "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundWiedereroeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "refus",
-        "werte": []
-      }
-    },
-    {
-      "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundZuruecknehmen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -9353,6 +9336,22 @@
         "werte": []
       },
       "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundZuruecknehmen#kontrolle",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
     },
     {
       "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle",
@@ -9955,14 +9954,14 @@
       }
     },
     {
-      "id": "2026-12-03|master|ohne-g0|abschlussRepository.oeffnen#kontrolle",
+      "id": "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Grund ist Pflicht », obtenu « Monat ist nicht geschlossen »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Monat ist nicht geschlossen »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Grund ist Pflicht », obtenu « Monat ist nicht geschlossen »"
+        "motif": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Monat ist nicht geschlossen »"
       },
       "ecran": null,
       "orakel": {

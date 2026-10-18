@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
-    "kopfKurz": "7b364a29d",
+    "kopf": "4ddc5c6925ffed074bbb8f1074c56b768b5eefa6",
+    "kopfKurz": "4ddc5c692",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -197,11 +197,11 @@
       "id": "2026-12-14|master|lage|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 812 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 809 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "812 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
+        "motif": "809 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1306,11 +1306,11 @@
       "id": "2026-12-14|projektmanager|machbarkeit-lesen|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des projets, aucune ne porte « même tableau » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des projets, aucune ne porte « même tableau » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au registre des projets, aucune ne porte « même tableau » (états vus : offen)"
+        "motif": "3 ligne(s) au registre des projets, aucune ne porte « même tableau » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -1547,11 +1547,11 @@
       "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (480 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (481 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (480 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))"
+        "motif": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (481 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))"
       },
       "ecran": null,
       "orakel": {
@@ -1841,11 +1841,11 @@
       "id": "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 481 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 482 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 481 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 482 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
       },
       "ecran": null,
       "orakel": {
@@ -1902,11 +1902,11 @@
       "id": "2026-12-14|master|verlauf-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 481 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 482 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "481 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+        "motif": "482 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
       },
       "ecran": null,
       "orakel": {
@@ -2490,11 +2490,11 @@
       "id": "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; 2 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; 3 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; 2 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)"
+        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; 3 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {

@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "7b364a29d74e617ce3013860b687288d54be0a96",
-    "kopfKurz": "7b364a29d",
+    "kopf": "4ddc5c6925ffed074bbb8f1074c56b768b5eefa6",
+    "kopfKurz": "4ddc5c692",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -1579,11 +1579,11 @@
       "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (473 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (474 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (473 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
+        "motif": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (474 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
       },
       "ecran": null,
       "orakel": {
@@ -2189,11 +2189,11 @@
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 475 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 475 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)",
+      "motif": "le monde ne porte pas l'objet du geste : 476 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 476 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "475 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 475 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
+        "motif": "476 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 476 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
       },
       "ecran": null,
       "orakel": {

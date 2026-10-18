@@ -24,9 +24,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 403,
-    "gesten_ms": 22106,
-    "gesamt_ms": 22509
+    "aufbau_ms": 486,
+    "gesten_ms": 22742,
+    "gesamt_ms": 23228
   },
   "klassen": {
     "MONDE": 62,
@@ -47,7 +47,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "815 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
+      "zitat": "812 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|chat-lohn|M01#woche3",
@@ -166,7 +166,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "478 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
+      "zitat": "479 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
     },
     {
       "id": "2026-12-16|verwaltung|radare|dokumente#woche3",
@@ -180,7 +180,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 2 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes)"
+      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 3 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-16|master|schreibrecht-standard|kosten#stoerung",
@@ -208,7 +208,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "478 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
+      "zitat": "479 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
     },
     {
       "id": "2026-12-16|qm|nk-register|B03-matin#woche3",
@@ -243,7 +243,7 @@
       "tor": "bueroRepository.eintragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (481 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
+      "zitat": "relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
     },
     {
       "id": "2026-12-16|lohn|stundenzettel-november|M14#woche3",
@@ -257,14 +257,14 @@
       "tor": "abschlussRepository.oeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (481 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
+      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
     },
     {
       "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
       "tor": "rechnungRepository.bestaetigen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (482 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen))"
+      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (483 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen))"
     },
     {
       "id": "2026-12-16|lohn|chat-antwort|M01#woche3",
@@ -292,7 +292,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (452 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
+      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (453 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
     },
     {
       "id": "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3",
@@ -474,7 +474,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 462 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 463 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-16|verwaltung|vorschuss-abziehen-refus|M09#woche3",
@@ -537,7 +537,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "465 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 465 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 465 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)"
+      "zitat": "466 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 466 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 466 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)"
     },
     {
       "id": "2026-12-16|statistiker|unterkunft-dezember|B03-B08#woche3",
@@ -593,7 +593,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "60 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "58 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|einsatzleiter|zu-erledigen|abend#woche3",
@@ -635,7 +635,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "28 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "27 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|fahrgemeinschaft|zu-erledigen|abend#woche3",
@@ -684,7 +684,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "819 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "816 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M08#woche3",

@@ -4,13 +4,13 @@
   "gemessenAm": "2026-12-08T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-07.json",
   "banc": {
-    "gesamt": 221,
-    "spielbar": 206,
+    "gesamt": 222,
+    "spielbar": 207,
     "ausgeschlossen": 15,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 187,
+    "spielbar": 188,
     "ausgeschlossen": 6,
     "fehlerhaft": 28,
     "ursachen": {
@@ -19,20 +19,20 @@
       "essai interdit sans ancre": 16
     }
   },
-  "gespielt": 206,
+  "gespielt": 207,
   "summe": {
-    "FAIL": 76,
+    "FAIL": 77,
     "PASS": 100,
     "NICHT_SPIELBAR": 10,
     "MONDE": 20
   },
   "dauer": {
-    "aufbau_ms": 349,
-    "gesten_ms": 81415,
-    "gesamt_ms": 81764
+    "aufbau_ms": 322,
+    "gesten_ms": 84005,
+    "gesamt_ms": 84327
   },
   "klassen": {
-    "FAIL": 76,
+    "FAIL": 77,
     "NICHT_SPIELBAR": 10,
     "MONDE": 20
   },
@@ -269,13 +269,6 @@
       "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (15 en tout)"
     },
     {
-      "id": "2026-12-08|fuhrpark|kfz-kosten|AB-VT2608#v3",
-      "tor": "fuhrparkRepository.kfzKostenSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId)"
-    },
-    {
       "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
       "tor": "projekteRepository.nachtragStatus",
       "verdict": "FAIL",
@@ -479,6 +472,13 @@
       "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (0 en tout)"
     },
     {
+      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht. · ohne_grund »"
+    },
+    {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
       "tor": "lehrenRepository.lehreSchliessen",
       "verdict": "FAIL",
@@ -493,18 +493,18 @@
       "zitat": "refus attendu pour « Diese Lehre ist schon geschlossen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
     },
     {
-      "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchreiben#kontrolle",
       "tor": "lehrenRepository.lehreSchreiben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (488 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -738,6 +738,13 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
     },
     {
+      "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreWiederoeffnen#kontrolle",
+      "tor": "lehrenRepository.lehreWiederoeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Grund ist Pflicht. · ohne_grund »"
+    },
+    {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "tor": "lehrenRepository.lehreWiederoeffnen",
       "verdict": "FAIL",
@@ -812,10 +819,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 62,
+    "A": 65,
     "B": 0,
     "C": 0,
-    "K": 14,
+    "K": 12,
     "I": 0,
     "M": 20,
     "OFFEN": 125

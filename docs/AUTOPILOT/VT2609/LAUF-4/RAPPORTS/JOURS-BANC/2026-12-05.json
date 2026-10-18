@@ -4,13 +4,13 @@
   "gemessenAm": "2026-12-05T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json",
   "banc": {
-    "gesamt": 210,
-    "spielbar": 207,
+    "gesamt": 209,
+    "spielbar": 206,
     "ausgeschlossen": 3,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 204,
+    "spielbar": 203,
     "ausgeschlossen": 2,
     "fehlerhaft": 4,
     "ursachen": {
@@ -18,20 +18,20 @@
       "aucune recette": 1
     }
   },
-  "gespielt": 207,
+  "gespielt": 206,
   "summe": {
-    "FAIL": 79,
+    "FAIL": 78,
     "PASS": 97,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 216,
-    "gesten_ms": 68493,
-    "gesamt_ms": 68709
+    "aufbau_ms": 299,
+    "gesten_ms": 69751,
+    "gesamt_ms": 70051
   },
   "klassen": {
-    "FAIL": 79,
+    "FAIL": 78,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
@@ -349,7 +349,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "187 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "188 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-gruppe-schreiben|M08#v3",
@@ -398,7 +398,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "187 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "188 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-bearbeiten|M08#v3",
@@ -478,13 +478,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
-      "id": "2026-12-05|lnb|ln-neu-hochladen|B05#v3",
-      "tor": "lnManagementRepository.lnHochladen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen) ; IDEMPOTENCE (le geste rejoué change le monde : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen)"
-    },
-    {
       "id": "2026-12-05|lnb|ln-ablehnen-zweimal|B05#v3",
       "tor": "lnManagementRepository.ablehnen",
       "verdict": "FAIL",
@@ -545,7 +538,7 @@
       "tor": "chatRepository.abteilungPosteingang",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (203 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (204 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
@@ -832,7 +825,7 @@
     "A": 58,
     "B": 0,
     "C": 0,
-    "K": 21,
+    "K": 20,
     "I": 0,
     "M": 16,
     "OFFEN": 115

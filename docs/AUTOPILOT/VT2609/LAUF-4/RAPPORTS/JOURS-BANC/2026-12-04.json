@@ -4,37 +4,37 @@
   "gemessenAm": "2026-12-04T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-03.json",
   "banc": {
-    "gesamt": 556,
-    "spielbar": 555,
+    "gesamt": 555,
+    "spielbar": 554,
     "ausgeschlossen": 1,
     "ordnung": 0
   },
   "schirm": {
     "spielbar": 310,
     "ausgeschlossen": 23,
-    "fehlerhaft": 223,
+    "fehlerhaft": 222,
     "ursachen": {
-      "aucune recette": 200,
+      "aucune recette": 199,
       "essai interdit sans ancre": 23
     }
   },
-  "gespielt": 555,
+  "gespielt": 554,
   "summe": {
-    "FAIL": 199,
-    "PASS": 294,
+    "FAIL": 198,
+    "PASS": 295,
     "MONDE": 21,
-    "NICHT_SPIELBAR": 40,
+    "NICHT_SPIELBAR": 39,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 110,
-    "gesten_ms": 311992,
-    "gesamt_ms": 312102
+    "aufbau_ms": 151,
+    "gesten_ms": 321544,
+    "gesamt_ms": 321695
   },
   "klassen": {
-    "FAIL": 199,
+    "FAIL": 198,
     "MONDE": 21,
-    "NICHT_SPIELBAR": 40,
+    "NICHT_SPIELBAR": 39,
     "FEHLER": 1
   },
   "ecarts": [
@@ -263,13 +263,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Entscheidung ist Pflicht"
     },
     {
-      "id": "2026-12-04|fuhrpark|kfz-kosten|N-VT2606#v3",
-      "tor": "fuhrparkRepository.kfzKostenSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
-    },
-    {
       "id": "2026-12-04|lohn|lohn-freigeben-doppelt|M01#v3",
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
@@ -344,7 +337,7 @@
       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuelreq.belege : [{\"baustellen\":[],\"belegBetrag\":300,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11 → [{\"baustellen\":[],\"belegBetrag\":300,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuelreq.belege : [{\"baustellen\":[],\"belegBetrag\":300,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11 → [{\"baustellen\":[],\"belegBetrag\":300,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11)"
+      "zitat": "relecture en échec : defizit (Wirtschaft) (0 ligne(s) au chantiers en déficit, aucune ne porte « source kraftstoff inchangée »)"
     },
     {
       "id": "2026-12-04|kraftstoff|tankbeleg-loesen|B06#v3",
@@ -428,21 +421,21 @@
       "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (50 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (596 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_bestaetigt, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft)) ; glocke (48 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (593 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:nichtkonformitaeten[0].massnahmen : [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\" → [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\") ; IDEMPOTENCE (le geste rejoué change le monde : state:nichtkonformitaeten[0].massnahmen : [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\" → [{\"art\":\"korrektur\",\"aufgabeId\":null,\"clientRequestId\":null,\"erfasstAm\":\"<zeit>\")"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+      "id": "2026-12-04|gf|ohne-grund|zeitbefundRepository.abrechnungNachtragen#kontrolle",
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1029 → 1032 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1029 → 1032 avis ; state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate → [{\"akteur\":\"Sabine Krug\",\"clientRequestId\":null,\"feld\":null,\"gesehen\":null,\"kate)"
+      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Ein Nachtrag braucht einen Grund — warum wird nach dem Monatsabschluss korrigiert? »"
     },
     {
       "id": "2026-12-04|einsatzleiter|veraltet|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -1481,13 +1474,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diesen Eintrag gibt es nicht. · unbekannt"
     },
     {
-      "id": "2026-12-04|teamleiter|ohne-m2|entscheidungRepository.statusSetzen#kontrolle",
-      "tor": "entscheidungRepository.statusSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Status."
-    },
-    {
       "id": "2026-12-04|teamleiter|ohne-m2|entscheidungRepository.wirkungErfassen#kontrolle",
       "tor": "entscheidungRepository.wirkungErfassen",
       "verdict": "FAIL",
@@ -1500,13 +1486,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "Unterkunft : aucun logement « l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637) » au parc (3 en tout)"
-    },
-    {
-      "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegungAendern#kontrolle",
-      "tor": "unterkunftRepository.belegungAendern",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m09 dans vt2609-uk-01>"
     },
     {
       "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.nachfassBestaetigen#kontrolle",
@@ -1800,7 +1779,14 @@
       "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (633 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (630 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+    },
+    {
+      "id": "2026-12-04|master|ohne-grund|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+      "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Das Schließen eines Zeigers braucht seinen Grund. · ohne_grund »"
     },
     {
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
@@ -1878,10 +1864,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 186,
+    "A": 188,
     "B": 0,
     "C": 0,
-    "K": 13,
+    "K": 10,
     "I": 1,
     "M": 21,
     "OFFEN": 335

@@ -26,9 +26,9 @@
     "NICHT_SPIELBAR": 16
   },
   "dauer": {
-    "aufbau_ms": 375,
-    "gesten_ms": 68833,
-    "gesamt_ms": 69208
+    "aufbau_ms": 381,
+    "gesten_ms": 72875,
+    "gesamt_ms": 73256
   },
   "klassen": {
     "FAIL": 98,
@@ -184,13 +184,6 @@
       "zitat": "aucune demande « urlaub » de Stefan Huber au registre des absences (12 en tout)"
     },
     {
-      "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
-      "tor": "fuhrparkRepository.kfzKostenSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"clientRequestId)"
-    },
-    {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
       "tor": null,
       "verdict": "MONDE",
@@ -321,7 +314,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "452 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "453 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
@@ -370,7 +363,7 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (56 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (54 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle",
@@ -975,6 +968,13 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
+      "id": "2026-12-07|teamleiter|ohne-grund|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Ohne Grund: warum wird das Dossier wieder geöffnet? · ohne_grund »"
+    },
+    {
       "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
       "verdict": "FAIL",
@@ -1014,10 +1014,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 95,
+    "A": 96,
     "B": 0,
     "C": 0,
-    "K": 3,
+    "K": 2,
     "I": 0,
     "M": 21,
     "OFFEN": 117
