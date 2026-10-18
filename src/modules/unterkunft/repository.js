@@ -442,6 +442,23 @@ const _roh = {
     const nb = { ...b, ...patch, id: b.id };
     if (!nb.von) throw new Error("Beginn (von) ist Pflicht.");
     if (nb.bis && nb.bis < nb.von) throw new Error("Ende liegt vor dem Beginn.");
+    // 18.10.2026 · train 4 — LE ✎ FAIT LA MÊME ÉCRITURE QUE LA PORTE DE
+    // SORTIE, IL PASSE PAR LE MÊME VERROU. Un patch qui déplace von ou bis
+    // change des nuits comptées : les mois CHANGÉS se demandent au verrou —
+    // l'ancienne borne comme la nouvelle — et un patch qui ne touche pas aux
+    // dates (un lit, un nom) passe comme hier : il ne déplace aucun euro.
+    {
+      const monate = new Set();
+      if (patch && patch.von !== undefined && String(nb.von || "") !== String(b.von || "")) {
+        if (b.von) monate.add(String(b.von).slice(0, 7));
+        if (nb.von) monate.add(String(nb.von).slice(0, 7));
+      }
+      if (patch && patch.bis !== undefined && String(nb.bis || "") !== String(b.bis || "")) {
+        if (b.bis) monate.add(String(b.bis).slice(0, 7));
+        if (nb.bis) monate.add(String(nb.bis).slice(0, 7));
+      }
+      for (const m of [...monate].sort()) await monatSperrePruefen(m, "Belegung ändern");
+    }
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegung_geaendert", akteur, ref: id,
@@ -656,6 +673,18 @@ const _roh = {
     // donc de la vacance, donc des euros repartis a la Statistik. Meme
     // question, meme message, meme autorite que l'autre porte.
     if (ende < tagVon(b)) throw new Error("Ende liegt vor dem Beginn.");
+    // 18.10.2026 · train 4, colonne PRÜFSTAND (BEFUNDE-M4 « freigeben (Auszug)
+    // écrit le bis d'un séjour dans un mois CLOS sans refus », réparation
+    // ordonnée par Wilfrid) — LA PORTE DE SORTIE DEMANDE LE MOIS, comme sa
+    // voisine zahlungLoeschen (l.628) et comme le retour belegungWiederOeffnen
+    // (l.702) le font déjà : une fin de séjour déplace des nuits, donc la
+    // vacance, donc les euros répartis à la Statistik — dans un mois qui peut
+    // être payé. Les DEUX mois comptent : celui de la fin qu'on écrit, et
+    // celui de la fin qu'elle remplace (déplacer une borne HORS d'un mois clos
+    // change ce mois-là autant qu'y entrer).
+    for (const m of new Set([String(ende).slice(0, 7),
+      ...(b.bis ? [String(b.bis).slice(0, 7)] : [])]))
+      await monatSperrePruefen(m, "Auszug");
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? { ...x, bis: ende } : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "freigegeben", akteur, ref: id,

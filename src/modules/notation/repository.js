@@ -522,6 +522,19 @@ const kv = {
     const v = (S.notenVorschlaege || []).find((x) => x && x.id === id);
     if (!v) throw new Error("Vorschlag nicht gefunden");
     if (v.status === entscheidung) return v;
+    // 18.10.2026 · train 4, colonne PRÜFSTAND (réparation ordonnée par
+    // Wilfrid) — LA CINQUIÈME PORTE DE S179-6. Ses quatre sœurs
+    // (schuldEntscheiden, stellungnahmeLoeschen, bewertungLoeschen,
+    // bewertungZuruecknehmen) demandent `notenMonateFrei` ; celle-ci retirait
+    // le point qu'une acceptation avait posé — daté, donc d'un mois qui peut
+    // être photographié — sans rien demander. Même gabarit que
+    // schuldEntscheiden (l.887) : les deux côtés comptent, le point qui part
+    // (son propre mois) et celui qui entre (le mois d'aujourd'hui).
+    await notenMonateFrei([
+      ...((v.status === "angenommen" && v.ereignisId)
+        ? (S.bewertungEreignisse || []).filter((e) => e && e.id === v.ereignisId) : []),
+      ...(entscheidung === "angenommen" ? [{ createdAt: jetzt() }] : []),
+    ], "Entscheidung über den Notenvorschlag");
     // Un point déjà posé par une acceptation précédente tombe d'abord : sans
     // cela, accepter puis refuser laisserait le malus debout sans décision.
     // S179-8 : par l'id de L'ÉVÉNEMENT que cette acceptation avait posé, pas
