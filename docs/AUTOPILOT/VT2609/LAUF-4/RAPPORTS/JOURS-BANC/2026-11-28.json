@@ -28,9 +28,9 @@
     "MONDE": 27
   },
   "dauer": {
-    "aufbau_ms": 35,
-    "gesten_ms": 49685,
-    "gesamt_ms": 49720
+    "aufbau_ms": 38,
+    "gesten_ms": 48486,
+    "gesamt_ms": 48524
   },
   "klassen": {
     "FAIL": 216,
@@ -1149,7 +1149,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-r9uz5sm : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; file:dokr-vl4nzfo : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; state:dokumente[3].wurzel : \"dok-qmr32sy\" → \"dok-t6nn49y\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-dos3pw8 : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; file:dokr-z0vecnd : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; state:dokumente[3].wurzel : \"dok-zbultj1\" → \"dok-enig62q\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
@@ -1408,7 +1408,7 @@
       "tor": "dossierRepository.ketteVermerken",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dossiers[0].verlauf : [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste → [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste) ; IDEMPOTENCE (le geste rejoué change le monde : state:dossiers[0].verlauf : [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste → [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste)"
+      "zitat": "relecture en échec : glocke (302 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|ohne-g0|dossierRepository.loesungBestaetigen#kontrolle",
@@ -1912,7 +1912,7 @@
       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (358 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, nachtrag_erfasst)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (357 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, nachtrag_erfasst)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -2129,7 +2129,7 @@
       "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (379 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (378 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
@@ -2220,7 +2220,7 @@
       "tor": "unterkunftRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (396 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, belegung_wieder_geoeffnet, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (395 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, belegung_wieder_geoeffnet, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen)) ; glocke (15 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -2353,7 +2353,7 @@
       "tor": "dossierRepository.wiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version"
+      "zitat": "contrôle(s) en échec : RÜCKWEG (dossierRepository.wiederOeffnen refuse : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version)"
     },
     {
       "id": "2026-11-28|master|ohne-r2|dossierRepository.weitergeben#kontrolle",

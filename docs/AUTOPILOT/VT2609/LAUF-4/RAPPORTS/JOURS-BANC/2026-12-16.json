@@ -24,9 +24,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 468,
-    "gesten_ms": 22702,
-    "gesamt_ms": 23169
+    "aufbau_ms": 386,
+    "gesten_ms": 23255,
+    "gesamt_ms": 23641
   },
   "klassen": {
     "MONDE": 62,
@@ -47,7 +47,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "812 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
+      "zitat": "813 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|chat-lohn|M01#woche3",
@@ -628,7 +628,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "54 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "55 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|unterkunft|zu-erledigen|abend#woche3",
@@ -684,7 +684,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "816 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "817 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M08#woche3",

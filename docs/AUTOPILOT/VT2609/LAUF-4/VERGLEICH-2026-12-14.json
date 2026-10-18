@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "cb176afcbdcba0a2448a30f35b70115332df441b",
-    "kopfKurz": "cb176afcb",
+    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
+    "kopfKurz": "f03beec06",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -197,11 +197,11 @@
       "id": "2026-12-14|master|lage|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 809 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 810 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "809 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
+        "motif": "810 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {

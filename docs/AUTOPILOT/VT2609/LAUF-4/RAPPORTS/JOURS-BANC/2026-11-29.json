@@ -22,19 +22,19 @@
   },
   "gespielt": 700,
   "summe": {
-    "FAIL": 184,
-    "PASS": 356,
+    "FAIL": 183,
+    "PASS": 357,
     "NICHT_SPIELBAR": 136,
     "MONDE": 18,
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 56,
-    "gesten_ms": 54709,
-    "gesamt_ms": 54765
+    "aufbau_ms": 47,
+    "gesten_ms": 53375,
+    "gesamt_ms": 53421
   },
   "klassen": {
-    "FAIL": 184,
+    "FAIL": 183,
     "NICHT_SPIELBAR": 136,
     "MONDE": 18,
     "FEHLER": 6
@@ -1074,7 +1074,7 @@
       "tor": "dokumentAblage.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (355 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (356 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.exportieren#kontrolle",
@@ -1151,7 +1151,7 @@
       "tor": "dokumentAblage.rueckgabe",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-e8b929g : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-pwsqb16 : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-kgx4qjq : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters ; file:dokr-pi6z94r : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versenden#kontrolle",
@@ -1203,13 +1203,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Der Zustand ist bereits gesetzt · gleicher_zustand"
     },
     {
-      "id": "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
-      "tor": "klaerungRepository.antworten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 619 → 620 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 619 → 620 avis)"
-    },
-    {
       "id": "2026-11-29|lnb|passage|ln.sakraAnschreiben#kontrolle",
       "tor": "ln.sakraAnschreiben",
       "verdict": "FEHLER",
@@ -1235,7 +1228,7 @@
       "tor": "lnAnfrageRepository.anfordern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 621 → 621 avis ; state:lnanfragen[0].mahnungen : 0 → 1 ; state:lnanfragen[0].letzteMahnung : absent → \"<zeit>\") ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 621 → 621 avis ; state:lnanfragen[0].mahnungen : 0 → 1 ; state:lnanfragen[0].letzteMahnung : absent → \"<zeit>\")"
+      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « ln_angefordert » (états vus : ungelesen))"
     },
     {
       "id": "2026-11-29|lnb|passage|lnAnfrageRepository.erledigen#kontrolle",
@@ -1340,7 +1333,7 @@
       "tor": "lohnKlaerungRepository.fragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 625 → 626 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 625 → 626 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 626 → 627 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 626 → 627 avis)"
     },
     {
       "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.freigeben#kontrolle",
@@ -2222,7 +2215,7 @@
       "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 634 → 635 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 634 → 635 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 635 → 636 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 635 → 636 avis)"
     },
     {
       "id": "2026-11-29|unterkunft|ohne-grund|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -2481,12 +2474,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 162,
+    "A": 163,
     "B": 0,
     "C": 0,
-    "K": 22,
+    "K": 20,
     "I": 6,
     "M": 18,
-    "OFFEN": 609
+    "OFFEN": 610
   }
 }

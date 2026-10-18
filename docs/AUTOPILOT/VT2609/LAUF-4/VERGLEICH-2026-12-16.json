@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "cb176afcbdcba0a2448a30f35b70115332df441b",
-    "kopfKurz": "cb176afcb",
+    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
+    "kopfKurz": "f03beec06",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -73,11 +73,11 @@
       "id": "2026-12-16|master|lage|briefing#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 812 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 813 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "812 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
+        "motif": "813 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -3346,11 +3346,11 @@
       "id": "2026-12-16|kraftstoff|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 54 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 55 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "54 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "55 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3594,11 +3594,11 @@
       "id": "2026-12-16|master|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 816 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 817 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "816 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "817 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {

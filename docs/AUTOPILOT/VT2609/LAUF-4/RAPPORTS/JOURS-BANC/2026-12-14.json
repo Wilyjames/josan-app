@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 6
   },
   "dauer": {
-    "aufbau_ms": 361,
-    "gesten_ms": 21815,
-    "gesamt_ms": 22176
+    "aufbau_ms": 373,
+    "gesten_ms": 21057,
+    "gesamt_ms": 21430
   },
   "klassen": {
     "FAIL": 17,
@@ -73,7 +73,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "809 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
+      "zitat": "810 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-14|material|woche-lesen|B08#woche3",

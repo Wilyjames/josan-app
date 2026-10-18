@@ -23,20 +23,20 @@
   },
   "gespielt": 907,
   "summe": {
-    "PASS": 457,
+    "PASS": 458,
     "NICHT_SPIELBAR": 163,
-    "FAIL": 252,
+    "FAIL": 251,
     "MONDE": 33,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 16,
-    "gesten_ms": 32072,
-    "gesamt_ms": 32088
+    "aufbau_ms": 17,
+    "gesten_ms": 31896,
+    "gesamt_ms": 31913
   },
   "klassen": {
     "NICHT_SPIELBAR": 163,
-    "FAIL": 252,
+    "FAIL": 251,
     "MONDE": 33,
     "FEHLER": 2
   },
@@ -2653,13 +2653,6 @@
       "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Korrektur eines Vorschlags braucht einen Grund — er bleibt im Verlauf. »"
     },
     {
-      "id": "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
-      "tor": "entscheidungRepository.korrigieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:) ; IDEMPOTENCE (le geste rejoué change le monde : state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:)"
-    },
-    {
       "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenLoeschen#kontrolle",
       "tor": "statistikRepository.eigeneKostenLoeschen",
       "verdict": "FAIL",
@@ -2699,7 +2692,7 @@
       "tor": "verwaltungRepository.personalakteTrennen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (481 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, dokument_geloescht, wirtschaftregeln_zurueckgesetzt, eigene_kosten_geloescht, entscheidung_korrigiert, puenktlichkeit_storniert)) ; glocke (186 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (480 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, dokument_geloescht, wirtschaftregeln_zurueckgesetzt, eigene_kosten_geloescht, entscheidung_korrigiert, puenktlichkeit_storniert)) ; glocke (186 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelLoeschen#kontrolle",
@@ -2797,7 +2790,7 @@
       "tor": "rechnungRepository.vorschlagWiederherstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : ablehnung_aufgehoben, zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, psa_bestellung_geloescht)) ; glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (490 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : ablehnung_aufgehoben, zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, psa_bestellung_geloescht)) ; glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-26|lohn|passage|bueroRepository.wiederherstellen#kontrolle",
@@ -3227,9 +3220,9 @@
     "A": 235,
     "B": 0,
     "C": 0,
-    "K": 17,
+    "K": 16,
     "I": 2,
     "M": 33,
-    "OFFEN": 703
+    "OFFEN": 704
   }
 }

@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 2
   },
   "dauer": {
-    "aufbau_ms": 439,
-    "gesten_ms": 11504,
-    "gesamt_ms": 11943
+    "aufbau_ms": 364,
+    "gesten_ms": 10964,
+    "gesamt_ms": 11329
   },
   "klassen": {
     "MONDE": 24,
