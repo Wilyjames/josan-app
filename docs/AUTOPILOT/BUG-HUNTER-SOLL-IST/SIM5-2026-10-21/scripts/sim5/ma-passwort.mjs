@@ -164,9 +164,19 @@ export async function poserMotDePasse(local, { base, key, pw, trocken = false } 
   const uid = await uidDeAdresse(base, key, adresse);
   if (!uid) return { compte: local, pose: false, grund: `REFUS · ${adresse} n'existe pas encore sur ce projet : S002 (invitation par l'interface) doit créer le compte d'abord — ce script ne crée rien` };
   if (trocken) return { compte: local, pose: false, grund: `à vide : ${adresse} existe (uid lu, jamais imprimé) ; --trocken ne POSE rien` };
-  const r = await auth(`${base}/auth/v1/admin/users/${uid}`, key, "PUT", { password: pw });
+  // MESURE DU 21.10 AU SOIR (S1, chapitre 1, S004) : poser le mot de passe
+  // SEUL laisse le compte « email_confirmed_at » absent (l'invitation sans
+  // mail, par generateLink, ne confirme jamais l'adresse) — la connexion
+  // réelle refuse alors avec « Dieses Konto ist noch nicht aktiviert »,
+  // MÊME avec le bon mot de passe : ce n'est pas un refus d'identifiants,
+  // c'est Supabase Auth qui bloque un compte non confirmé. On confirme donc
+  // ICI, dans le même geste administratif que la pose du mot de passe
+  // (`email_confirm: true`), jamais ailleurs : ce script ne crée toujours
+  // aucun compte, il ne fait qu'achever celui que S002 a créé par
+  // l'interface.
+  const r = await auth(`${base}/auth/v1/admin/users/${uid}`, key, "PUT", { password: pw, email_confirm: true });
   if (!r.ok) return { compte: local, pose: false, grund: `REFUS · pose refusée par l'API (HTTP ${r.status})` };
-  return { compte: local, pose: true, grund: "mot de passe de campagne posé" };
+  return { compte: local, pose: true, grund: "mot de passe de campagne posé, compte confirmé (email_confirm)" };
 }
 
 async function main(argv) {
