@@ -1,0 +1,1049 @@
+{
+  "schema": "josan-independent-fixture-v1",
+  "version": "1.0",
+  "origin": "CHOIX SYNTHÉTIQUES DU CONCEPTEUR DE BANC ; le PDF laisse les valeurs au choix",
+  "run_date_berlin": "2026-10-21",
+  "timezone": "Europe/Berlin",
+  "employee_count": 5,
+  "employee_ids": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+  ],
+  "employees": [
+    {
+      "id": "M01",
+      "name": "Alice Muster",
+      "language": "de",
+      "grundlohn_cents": 2000,
+      "function": "150 SA",
+      "function_bonus_cents": 200,
+      "site": "A",
+      "driver": true,
+      "functions": [
+        "150 SA",
+        "100 SI",
+        "250 BE"
+      ],
+      "account_id": "USER-M01",
+      "email": "m01@josan-simulation.invalid",
+      "phone": "+4915100000101",
+      "address": "Exercice M01, Musterstadt (adresse fictive, aucune preuve de distance réelle)",
+      "contract": "contrat d'exercice à l'heure ; paramètres de paie explicitement gelés",
+      "initial_leave_days": 10,
+      "qualification_state_after_step_15": "documents typés requis valides pour la fonction et la date ; contrôle effectué",
+      "function_bonus_mode": "global"
+    },
+    {
+      "id": "M02",
+      "name": "Benoit Muster",
+      "language": "fr",
+      "grundlohn_cents": 1800,
+      "function": "100 SI",
+      "function_bonus_cents": 100,
+      "site": "A",
+      "driver": false,
+      "functions": [
+        "100 SI"
+      ],
+      "account_id": "USER-M02",
+      "email": "m02@josan-simulation.invalid",
+      "phone": "+4915100000102",
+      "address": "Exercice M02, Musterstadt (adresse fictive, aucune preuve de distance réelle)",
+      "contract": "contrat d'exercice à l'heure ; paramètres de paie explicitement gelés",
+      "initial_leave_days": 10,
+      "qualification_state_after_step_15": "documents typés requis valides pour la fonction et la date ; contrôle effectué",
+      "function_bonus_mode": "global"
+    },
+    {
+      "id": "M03",
+      "name": "Cem Muster",
+      "language": "tr",
+      "grundlohn_cents": 1900,
+      "function": "150 SA",
+      "function_bonus_cents": 200,
+      "site": "B",
+      "driver": true,
+      "functions": [
+        "150 SA",
+        "100 SI",
+        "250 BE"
+      ],
+      "account_id": "USER-M03",
+      "email": "m03@josan-simulation.invalid",
+      "phone": "+4915100000103",
+      "address": "Exercice M03, Musterstadt (adresse fictive, aucune preuve de distance réelle)",
+      "contract": "contrat d'exercice à l'heure ; paramètres de paie explicitement gelés",
+      "initial_leave_days": 10,
+      "qualification_state_after_step_15": "documents typés requis valides pour la fonction et la date ; contrôle effectué",
+      "function_bonus_mode": "global"
+    },
+    {
+      "id": "M04",
+      "name": "Daria Muster",
+      "language": "pl",
+      "grundlohn_cents": 1700,
+      "function": "100 SI",
+      "function_bonus_cents": 100,
+      "site": "B",
+      "driver": false,
+      "functions": [
+        "100 SI"
+      ],
+      "account_id": "USER-M04",
+      "email": "m04@josan-simulation.invalid",
+      "phone": "+4915100000104",
+      "address": "Exercice M04, Musterstadt (adresse fictive, aucune preuve de distance réelle)",
+      "contract": "contrat d'exercice à l'heure ; paramètres de paie explicitement gelés",
+      "initial_leave_days": 10,
+      "qualification_state_after_step_15": "documents typés requis valides pour la fonction et la date ; contrôle effectué",
+      "function_bonus_mode": "global"
+    },
+    {
+      "id": "M05",
+      "name": "Elena Beispiel",
+      "language": "ro",
+      "grundlohn_cents": 2000,
+      "function": "150 SA",
+      "function_bonus_cents": 300,
+      "site": "C",
+      "driver": true,
+      "functions": [
+        "150 SA",
+        "250 BE",
+        "300 SAS",
+        "400 ATWS B"
+      ],
+      "buero_rate_cents": 2000,
+      "account_id": "USER-M05",
+      "email": "m05@josan-simulation.invalid",
+      "phone": "+4915100000105",
+      "address": "Exercice M05, Musterstadt (adresse fictive, aucune preuve de distance réelle)",
+      "contract": "contrat d'exercice à l'heure ; paramètres de paie explicitement gelés",
+      "initial_leave_days": 10,
+      "qualification_state_after_step_15": "documents typés requis valides pour la fonction et la date ; contrôle effectué",
+      "function_bonus_mode": "individual"
+    }
+  ],
+  "office_profiles": [
+    {
+      "id": "OFF-master",
+      "role": "Administrator",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-chefin",
+      "role": "Geschäftsführung",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-teamleiter",
+      "role": "Teamleiter",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-einsatzleiter",
+      "role": "Einsatzleitung",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-verwaltung",
+      "role": "Verwaltung",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-lohn",
+      "role": "Lohnbuchhaltung",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-projektmanager",
+      "role": "Projektmanager",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-statistiker",
+      "role": "Statistiker",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-lnb",
+      "role": "LN-Management",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-qm",
+      "role": "Qualitätsmanagement",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-kraftstoff",
+      "role": "Kraftstoff",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-fuhrpark",
+      "role": "Fuhrpark",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-material",
+      "role": "Materialwirtschaft",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-unterkunft",
+      "role": "Unterkunft",
+      "employee_record_created": false
+    },
+    {
+      "id": "OFF-fahrgemeinschaft",
+      "role": "Fahrgemeinschaft",
+      "employee_record_created": false
+    }
+  ],
+  "identity_rule": "5 fiches MA seulement ; les comptes/profils bureau ne créent pas de salariés supplémentaires ; Sakra est une fonction terrain, client et Kontrolleur sont des intervenants",
+  "calendar": {
+    "T0": "2026-10-21",
+    "financial_week_monday": "2026-11-02",
+    "financial_week_friday": "2026-11-06",
+    "financial_month": "2026-11",
+    "calendar_formula": "premier lundi du mois suivant le lancement, puis lundi-vendredi ; résoudre une fois, geler, ne pas modifier l'horloge",
+    "current_day_track": "missions DAY-A/B/C le jour T0, créneau 08:00-16:30 ; si une fenêtre réelle est requise, attendre ou marquer BLOQUÉ_CALENDRIER",
+    "current_day_isolation": "les missions DAY-* sont un checkpoint d'exercice séparé de FIN-* ; ne pas les additionner au contrôle financier",
+    "absence_week_monday": "2026-11-09",
+    "leave_B_M03": "2026-11-10",
+    "sickness_B_M04": "2026-11-11",
+    "monthly_close_available_from": "2026-11-30",
+    "historical_closure_variant_month": "2026-09",
+    "historical_closure_variant": "option d'exercice séparée HIST-CLOSE sur le mois déjà terminé, mêmes cinq identités et données instanciées dans cette période ; historiques et éventuelle confirmation rétroactive par les rôles autorisés. Ne pas appeler ce rejeu une clôture de FIN ni en mélanger les montants.",
+    "no_clock_forgery": "rappels, AU, échéances et clôture réelle ne sont pas provoqués par changement d'horloge ; preuve moteur sur temps injecté éventuelle étiquetée UNITÉ, jamais navigateur réel"
+  },
+  "payment_parameters": {
+    "currency": "EUR",
+    "net_hour_definition": "08:00-16:30 moins 30 minutes = 480 minutes",
+    "supplements_for_base": 0,
+    "vma_for_base": 0,
+    "automatic_overtime_for_base": false,
+    "economic_wage_basis": "brutto de simulation ; charges patronales, taxes, TVA et paie nette non modélisées, jamais supposées légalement nulles",
+    "scope_rule": "comparer ce périmètre uniquement avec une vue configurée/filtrée équivalente ; sinon documenter un écart de périmètre, pas un bug",
+    "training_paid_rule": "UP au Grundlohn, confirmé dans le contrat de jeu et les références métier ; vérifier les conditions avant saisie",
+    "function_bonus_sources": "global 150 SA +2 EUR et 100 SI +1 EUR ; M05 surcharge individuelle150 SA +3 EUR ; aucun taux explicite de fonction ne doit masquer cette composition",
+    "source_adapters_to_verify": "repères locaux lus sans exécution : rateFor/zusatzFuer dans src/lib/lohn.js ; Büro au Grundlohn via bueroLohnMonat. Retrouver sur la vraie cible, ne pas supposer les champs réseau.",
+    "baseline_advance_and_withholding_cents": 0,
+    "not_a_business_policy_change": "ces valeurs sont semées uniquement dans un monde d'exercice isolé ; ne pas changer les règles de l'entreprise pour obtenir les totaux"
+  },
+  "financial_shifts": [
+    {
+      "id": "FIN-A-M01",
+      "employee": "M01",
+      "site": "A",
+      "date": "2026-11-02",
+      "start": "08:00",
+      "end": "16:30",
+      "break_minutes": 30,
+      "net_minutes": 480,
+      "function": "150 SA",
+      "confirmation": "à obtenir dans la vraie session MA ; pas pré-cochée",
+      "execution": "à constater",
+      "actual_minutes": "à saisir humainement : 480 dans le cas nominal",
+      "settled_minutes": "à saisir puis contrôler : 480 dans le cas nominal",
+      "expected_rate_cents": 2200,
+      "expected_gross_cents": 17600
+    },
+    {
+      "id": "FIN-A-M02",
+      "employee": "M02",
+      "site": "A",
+      "date": "2026-11-02",
+      "start": "08:00",
+      "end": "16:30",
+      "break_minutes": 30,
+      "net_minutes": 480,
+      "function": "100 SI",
+      "confirmation": "à obtenir dans la vraie session MA ; pas pré-cochée",
+      "execution": "à constater",
+      "actual_minutes": "à saisir humainement : 480 dans le cas nominal",
+      "settled_minutes": "à saisir puis contrôler : 480 dans le cas nominal",
+      "expected_rate_cents": 1900,
+      "expected_gross_cents": 15200
+    },
+    {
+      "id": "FIN-B-M03",
+      "employee": "M03",
+      "site": "B",
+      "date": "2026-11-03",
+      "start": "08:00",
+      "end": "16:30",
+      "break_minutes": 30,
+      "net_minutes": 480,
+      "function": "150 SA",
+      "confirmation": "à obtenir dans la vraie session MA ; pas pré-cochée",
+      "execution": "à constater",
+      "actual_minutes": "à saisir humainement : 480 dans le cas nominal",
+      "settled_minutes": "à saisir puis contrôler : 480 dans le cas nominal",
+      "expected_rate_cents": 2100,
+      "expected_gross_cents": 16800
+    },
+    {
+      "id": "FIN-B-M04",
+      "employee": "M04",
+      "site": "B",
+      "date": "2026-11-03",
+      "start": "08:00",
+      "end": "16:30",
+      "break_minutes": 30,
+      "net_minutes": 480,
+      "function": "100 SI",
+      "confirmation": "à obtenir dans la vraie session MA ; pas pré-cochée",
+      "execution": "à constater",
+      "actual_minutes": "à saisir humainement : 480 dans le cas nominal",
+      "settled_minutes": "à saisir puis contrôler : 480 dans le cas nominal",
+      "expected_rate_cents": 1800,
+      "expected_gross_cents": 14400
+    },
+    {
+      "id": "FIN-C-M05",
+      "employee": "M05",
+      "site": "C",
+      "date": "2026-11-04",
+      "start": "08:00",
+      "end": "16:30",
+      "break_minutes": 30,
+      "net_minutes": 480,
+      "function": "150 SA",
+      "confirmation": "à obtenir dans la vraie session MA ; pas pré-cochée",
+      "execution": "à constater",
+      "actual_minutes": "à saisir humainement : 480 dans le cas nominal",
+      "settled_minutes": "à saisir puis contrôler : 480 dans le cas nominal",
+      "expected_rate_cents": 2300,
+      "expected_gross_cents": 18400
+    }
+  ],
+  "training": {
+    "id": "TRAIN-M03",
+    "employee": "M03",
+    "site": "B",
+    "date": "2026-11-05",
+    "start": "08:00",
+    "end": "12:00",
+    "net_minutes": 240,
+    "category": "UP",
+    "paid": true,
+    "tuition_cost_cents": 10000,
+    "expected_wage_cents": 7600,
+    "rule": "4 h * 19 EUR de Grundlohn ; aucun Funktionszusatz",
+    "payroll_hours_state": "4 h UP à saisir/reprendre et contrôler par le parcours de paie prévu ; l'inscription à la formation ne certifie pas la présence ni une validation salariale",
+    "tuition_payment_state": "coût enregistré/état Bezahlt selon le formulaire ; aucun virement externe prouvé",
+    "absence_effect": "M03 non disponible pendant ce créneau ; un certificat reste une pièce séparée"
+  },
+  "office": {
+    "id": "BUERO-M05",
+    "employee": "M05",
+    "date": "2026-11-06",
+    "start": "08:00",
+    "end": "12:00",
+    "net_minutes": 240,
+    "rate_cents": 2000,
+    "gross_cents": 8000,
+    "allocation": "CENTRAL",
+    "requires_review": true
+  },
+  "sites": [
+    {
+      "id": "A",
+      "ref": "SIM-A",
+      "title": "Musterstadt A - déroulement nominal",
+      "customer": "KUNDE-MUSTER",
+      "employees": [
+        "M01",
+        "M02"
+      ],
+      "revenue_cents": 72000,
+      "sales_rates_cents": {
+        "M01": 5000,
+        "M02": 4000
+      },
+      "vehicle": "V-A",
+      "ln": "LNW digital de A",
+      "wage_cents": 32800,
+      "other_costs_cents": {
+        "material": 4000,
+        "fuel": 3000,
+        "accommodation": 6000,
+        "vehicle": 2000,
+        "manual": 1000
+      },
+      "total_cost_cents": 48800,
+      "result_cents": 23200
+    },
+    {
+      "id": "B",
+      "ref": "SIM-B",
+      "title": "Musterstadt B - imprévus",
+      "customer": "KUNDE-MUSTER",
+      "employees": [
+        "M03",
+        "M04"
+      ],
+      "revenue_cents": 64000,
+      "sales_rates_cents": {
+        "M03": 4500,
+        "M04": 3500
+      },
+      "vehicle": "V-B",
+      "ln": "scan signé de B puis refus/correction",
+      "wage_cents": 38800,
+      "other_costs_cents": {
+        "material": 2000,
+        "fuel": 2500,
+        "accommodation": 8000,
+        "vehicle": 3000,
+        "training_tuition": 10000,
+        "psa_delivery": 2000,
+        "manual": 1500
+      },
+      "total_cost_cents": 67800,
+      "result_cents": -3800
+    },
+    {
+      "id": "C",
+      "ref": "SIM-C",
+      "title": "Musterstadt C - évolution de commande",
+      "customer": "KUNDE-MUSTER",
+      "employees": [
+        "M05"
+      ],
+      "revenue_cents": 48000,
+      "sales_rates_cents": {
+        "M05": 6000
+      },
+      "vehicle": "V-C",
+      "ln": "LNW de C avec contestation et version corrigée",
+      "wage_cents": 18400,
+      "other_costs_cents": {
+        "material": 3000,
+        "fuel": 3500,
+        "accommodation": 4000,
+        "vehicle": 2500,
+        "manual": 2000
+      },
+      "total_cost_cents": 33400,
+      "result_cents": 14600
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "V-A",
+      "type": "Auto",
+      "seats": 5,
+      "driver": "M01",
+      "passengers": [
+        "M02"
+      ],
+      "license_valid": true,
+      "assignment_from": "2026-11-02",
+      "assignment_until": "2026-11-02",
+      "consumption_l_100km": 8
+    },
+    {
+      "id": "V-B",
+      "type": "Bus",
+      "seats": 9,
+      "driver": "M03",
+      "passengers": [
+        "M04"
+      ],
+      "license_valid": true,
+      "assignment_from": "2026-11-03",
+      "assignment_until": "2026-11-03",
+      "consumption_l_100km": 12
+    },
+    {
+      "id": "V-C",
+      "type": "Auto",
+      "seats": 5,
+      "driver": "M05",
+      "passengers": [],
+      "license_valid": true,
+      "assignment_from": "2026-11-04",
+      "assignment_until": "2026-11-05",
+      "consumption_l_100km": 8
+    }
+  ],
+  "housing": [
+    {
+      "id": "H-A",
+      "site": "A",
+      "capacity": 2,
+      "employees": [
+        "M01",
+        "M02"
+      ],
+      "check_in": "2026-11-02",
+      "check_out": "2026-11-03",
+      "nights": 1,
+      "per_person_night_cents": 3000,
+      "cost_cents": 6000
+    },
+    {
+      "id": "H-B",
+      "site": "B",
+      "capacity": 2,
+      "employees": [
+        "M03",
+        "M04"
+      ],
+      "check_in": "2026-11-03",
+      "check_out": "2026-11-05",
+      "nights": 2,
+      "per_person_night_cents": 2000,
+      "cost_cents": 8000
+    },
+    {
+      "id": "H-C",
+      "site": "C",
+      "capacity": 1,
+      "employees": [
+        "M05"
+      ],
+      "check_in": "2026-11-04",
+      "check_out": "2026-11-05",
+      "nights": 1,
+      "per_person_night_cents": 4000,
+      "cost_cents": 4000
+    }
+  ],
+  "fuel_baseline": [
+    {
+      "id": "FUEL-A",
+      "site": "A",
+      "employee": "M01",
+      "date": "2026-11-02",
+      "km_roundtrip": 200,
+      "consumption_l_100km": 8,
+      "price_eur_per_l": "1.75",
+      "proposal_cents": 2800,
+      "released_cents": 3000,
+      "payment_recorded_cents": 3000,
+      "receipt_cents": 3000,
+      "balance_delta_cents": 0,
+      "distance_source": "fournisseur contrôlé de banc ; aucune distance réelle déduite de Musterstadt",
+      "decision_note": "montant de jeu décidé explicitement, distinct du Vorschlag"
+    },
+    {
+      "id": "FUEL-B",
+      "site": "B",
+      "employee": "M03",
+      "date": "2026-11-03",
+      "km_roundtrip": 100,
+      "consumption_l_100km": 12,
+      "price_eur_per_l": "1.75",
+      "proposal_cents": 2100,
+      "released_cents": 2500,
+      "payment_recorded_cents": 2500,
+      "receipt_cents": 2500,
+      "balance_delta_cents": 0,
+      "distance_source": "fournisseur contrôlé de banc ; aucune distance réelle déduite de Musterstadt",
+      "decision_note": "montant de jeu décidé explicitement, distinct du Vorschlag"
+    },
+    {
+      "id": "FUEL-C",
+      "site": "C",
+      "employee": "M05",
+      "date": "2026-11-04",
+      "km_roundtrip": 250,
+      "consumption_l_100km": 8,
+      "price_eur_per_l": "1.75",
+      "proposal_cents": 3500,
+      "released_cents": 3500,
+      "payment_recorded_cents": 3500,
+      "receipt_cents": 3500,
+      "balance_delta_cents": 0,
+      "distance_source": "fournisseur contrôlé de banc ; aucune distance réelle déduite de Musterstadt",
+      "decision_note": "montant de jeu décidé explicitement, distinct du Vorschlag"
+    }
+  ],
+  "trips": [
+    {
+      "id": "TRIP-A",
+      "site": "A",
+      "date": "2026-11-02",
+      "vehicle": "V-A",
+      "driver": "M01",
+      "passengers": [
+        "M02"
+      ],
+      "departure": "07:00",
+      "return": "17:30",
+      "checkpoint": "BASE"
+    },
+    {
+      "id": "TRIP-B",
+      "site": "B",
+      "date": "2026-11-03",
+      "vehicle": "V-B",
+      "driver": "M03",
+      "passengers": [
+        "M04"
+      ],
+      "departure": "07:00",
+      "return": "17:30",
+      "checkpoint": "BASE"
+    },
+    {
+      "id": "TRIP-C",
+      "site": "C",
+      "date": "2026-11-04",
+      "vehicle": "V-C",
+      "driver": "M05",
+      "passengers": [],
+      "departure": "07:00",
+      "return": "17:30",
+      "checkpoint": "BASE"
+    }
+  ],
+  "day_shifts": [
+    {
+      "id": "DAY-A-M01",
+      "site": "A",
+      "employee": "M01",
+      "date": "2026-10-21",
+      "start": "08:00",
+      "end": "16:30",
+      "function": "150 SA",
+      "checkpoint": "DAY0",
+      "sakra": true,
+      "not_in_financial_ledger": true
+    },
+    {
+      "id": "DAY-A-M02",
+      "site": "A",
+      "employee": "M02",
+      "date": "2026-10-21",
+      "start": "08:00",
+      "end": "16:30",
+      "function": "100 SI",
+      "checkpoint": "DAY0",
+      "sakra": false,
+      "not_in_financial_ledger": true
+    },
+    {
+      "id": "DAY-B-M03",
+      "site": "B",
+      "employee": "M03",
+      "date": "2026-10-21",
+      "start": "08:00",
+      "end": "16:30",
+      "function": "150 SA",
+      "checkpoint": "DAY0",
+      "sakra": true,
+      "not_in_financial_ledger": true
+    },
+    {
+      "id": "DAY-B-M04",
+      "site": "B",
+      "employee": "M04",
+      "date": "2026-10-21",
+      "start": "08:00",
+      "end": "16:30",
+      "function": "100 SI",
+      "checkpoint": "DAY0",
+      "sakra": false,
+      "not_in_financial_ledger": true
+    },
+    {
+      "id": "DAY-C-M05",
+      "site": "C",
+      "employee": "M05",
+      "date": "2026-10-21",
+      "start": "08:00",
+      "end": "16:30",
+      "function": "150 SA",
+      "checkpoint": "DAY0",
+      "sakra": true,
+      "not_in_financial_ledger": true
+    }
+  ],
+  "incident_objects": [
+    {
+      "id": "INC-B-LEAVE",
+      "checkpoint": "VARIANTS",
+      "date": "2026-11-10",
+      "shift_id": "INC-B-LEAVE-SHIFT",
+      "site": "B",
+      "planned_employees": [
+        "M03",
+        "M04"
+      ],
+      "absent": "M03",
+      "absence": "Urlaub accordé",
+      "replacement": "M01",
+      "function": "150 SA",
+      "vehicle": "V-B",
+      "trip_id": "INC-B-LEAVE-TRIP",
+      "planned_driver": "M03",
+      "new_driver": "M01",
+      "passengers": [
+        "M04"
+      ],
+      "housing_id": "INC-H-B-LEAVE",
+      "housing_from": "2026-11-10",
+      "housing_until": "2026-11-11",
+      "housing_before": [
+        "M03",
+        "M04"
+      ],
+      "housing_after": [
+        "M01",
+        "M04"
+      ],
+      "start": "08:00",
+      "end": "16:30",
+      "expected": "l'absence ne remplace pas seule le salarié ; après chaîne confirmée, M01 affectée/confirmée et moyens relus ; M03 reste absent"
+    },
+    {
+      "id": "INC-B-SICK",
+      "checkpoint": "VARIANTS",
+      "date": "2026-11-11",
+      "shift_id": "INC-B-SICK-SHIFT",
+      "site": "B",
+      "planned_employees": [
+        "M03",
+        "M04"
+      ],
+      "absent": "M04",
+      "absence": "Krankmeldung puis décision habilitée",
+      "replacement": "M02",
+      "function": "100 SI",
+      "vehicle": "V-B",
+      "trip_id": "INC-B-SICK-TRIP",
+      "planned_driver": "M03",
+      "new_driver": "M03",
+      "passengers_before": [
+        "M04"
+      ],
+      "passengers_after": [
+        "M02"
+      ],
+      "housing_id": "INC-H-B-SICK",
+      "housing_from": "2026-11-11",
+      "housing_until": "2026-11-12",
+      "housing_before": [
+        "M03",
+        "M04"
+      ],
+      "housing_after": [
+        "M03",
+        "M02"
+      ],
+      "start": "08:00",
+      "end": "16:30",
+      "expected": "selon profil, maladie d'abord en attente ou décidée ; M02 remplace uniquement après acte de planification autorisé ; aucune somme ajoutée à BASE"
+    }
+  ],
+  "material": {
+    "durable_article": "MAT-DUR-01",
+    "opening_stock": 10,
+    "issues": {
+      "M01": 3,
+      "M02": 1,
+      "M03": 1,
+      "M04": 1,
+      "M05": 1
+    },
+    "after_all_issues": {
+      "stock": 3,
+      "outside": 7
+    },
+    "after_M01_partial_return_2": {
+      "stock": 5,
+      "outside": 5,
+      "M01_outside": 1
+    },
+    "after_all_returns": {
+      "stock": 10,
+      "outside": 0
+    },
+    "conservation": "stock disponible + quantités détenues = 10, hors perte/transfert documenté ; un retour répété ne crée pas de stock",
+    "financial_distinction": "les coûts de matériel du ledger sont des sources de dépense explicites, pas une dépense recréée à chaque mouvement durable"
+  },
+  "psa": {
+    "article": "PSA-EX-01",
+    "opening_stock": 10,
+    "ordered_quantity": 5,
+    "unit_cost_cents": 400,
+    "delivery_cost_cents": 2000,
+    "stock_after_delivery": 15,
+    "stock_after_undo": 10,
+    "cost_allocation": "B par décision d'affectation ; une seule dépense d'origine livraison"
+  },
+  "extension_C": {
+    "id": "NACHTRAG-C-01",
+    "employee": "M05",
+    "date": "2026-11-05",
+    "start": "14:00",
+    "end": "16:00",
+    "net_minutes": 120,
+    "sale_rate_cents": 6000,
+    "extra_revenue_cents": 12000,
+    "hourly_wage_cents": 2300,
+    "extra_wage_cents": 4600,
+    "extra_material_cents": 2000,
+    "extra_fuel_cents": 1000,
+    "extra_cost_cents": 7600,
+    "commercial_states": [
+      "candidat",
+      "soumis",
+      "décidé",
+      "appliqué dans la lecture commerciale applicable"
+    ],
+    "no_automatic_agreement": true,
+    "revenue_guard": "ne compter le complément qu'au point commercial approuvé et appliqué ; ne pas le compter deux fois avec la facture rapprochée"
+  },
+  "isolated_variants": [
+    {
+      "id": "V-DOC",
+      "employees": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "input": "pièce manquante, unklar, ungültig, geprüft mais échue, nouvelle pièce contrôlée",
+      "expected": "appréciation pour fonction/date ; bearbeitet Datencenter ne change pas la validité"
+    },
+    {
+      "id": "V-ABSENCE",
+      "employees": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "input": "congé demandé/refusé/accordé/révoqué sur périodes non superposées",
+      "expected": "10 -> 9 -> 10 jours pour un seul jour ouvré accordé puis révoqué, si la règle de compteur gelée le prévoit ; retrait du plan séparé"
+    },
+    {
+      "id": "V-B-LEAVE",
+      "employees": [
+        "M03",
+        "M01"
+      ],
+      "date": "2026-11-10",
+      "input": "M03 en congé sur B ; M01 remplace et confirme",
+      "expected": "M03 indisponible, M01 devient la personne affectée ; moyens et coûts relus, aucun remplacement exécuté sur simple proposition"
+    },
+    {
+      "id": "V-B-SICK",
+      "employees": [
+        "M04",
+        "M02"
+      ],
+      "date": "2026-11-11",
+      "input": "M04 malade ; M02 remplace ; appel Verwaltung puis décision du profil compétent",
+      "expected": "Verwaltung en attente ; Einsatzleitung peut décider la maladie ; les décisions et l'affectation restent séparées"
+    },
+    {
+      "id": "V-FUEL",
+      "employees": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "input": {
+        "km": 200,
+        "consumption_l_per_100km": 8,
+        "price_eur_per_l": "1.75",
+        "released_cents": 3000,
+        "payment_cents": 3000,
+        "receipt_cents": 2700
+      },
+      "expected": {
+        "proposal_cents": 2800,
+        "receipt_minus_payment_cents": -300,
+        "outstanding_cents": 300
+      },
+      "scope": "dérivation arithmétique indépendante ; distance fournie par une source contrôlée, pas un trajet géographique deviné ; hors ledger BASE"
+    },
+    {
+      "id": "V-ADVANCE",
+      "employees": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "input": {
+        "approved_advance_cents": 4000,
+        "first_withholding_cents": 1500
+      },
+      "expected": {
+        "remaining_cents": 2500,
+        "after_storno_remaining_cents": 4000
+      },
+      "scope": "sous réserve du plafond de retenue et des conditions effectivement gelées ; aucun calcul de net fiscal ni virement réel"
+    },
+    {
+      "id": "V-RATE",
+      "employees": [
+        "M01"
+      ],
+      "input": {
+        "old_base_cents": 2000,
+        "new_base_cents": 2200,
+        "function_bonus_cents": 200,
+        "minutes": 480,
+        "effective_from": "2026-11-04"
+      },
+      "expected": {
+        "before_cents": 17600,
+        "after_cents": 19200,
+        "delta_cents": 1600
+      },
+      "scope": "deux dates distinctes ; snapshot clôturé conservé, aucune ligne supplémentaire dans BASE"
+    },
+    {
+      "id": "V-AZK",
+      "employees": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "input": {
+        "opening_minutes": 300,
+        "credit_minutes": 120,
+        "debit_minutes": 60
+      },
+      "expected": {
+        "closing_minutes": 360
+      },
+      "scope": "mouvement explicitement saisi et autorisé ; ne pas assimiler crédit AZK et rémunération"
+    },
+    {
+      "id": "V-NIGHT",
+      "employees": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "input": {
+        "start": "22:00",
+        "end": "06:00",
+        "break_minutes": 30
+      },
+      "expected": {
+        "net_minutes": 450
+      },
+      "scope": "jour normal hors changement d'heure ; pour le DST, distinguer temps civil et durée réellement écoulée selon contrat"
+    },
+    {
+      "id": "V-STORNO",
+      "employees": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "input": "mission confirmée annulée, non effectuée, Ausfall payé ou non payé, puis reprise autorisée",
+      "expected": "chaque statut conserve ses propres effets ; rien compté deux fois ; ne pas confondre annulation et suppression définitive"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "DAY0",
+      "description": "Check-in et Sakra sur le jour réel ; ne fait pas partie du total FIN"
+    },
+    {
+      "id": "BASE",
+      "description": "5 missions FIN, formation M03 et Büro M05, coûts d'origine saisis une fois, factures de base rapprochées"
+    },
+    {
+      "id": "C-EXTENSION",
+      "description": "BASE + prestation supplémentaire C + coûts supplémentaires + décision commerciale appliquée"
+    },
+    {
+      "id": "VARIANTS",
+      "description": "branches/snapshots isolés depuis le bon état avant ; ne pas additionner leurs effets au ledger BASE"
+    }
+  ],
+  "required_documents": [
+    "pièces de qualification synthétiques typées",
+    "pièce médicale fictive protégée",
+    "AU fictive",
+    "modèle de congé fictif",
+    "scan signé de B marqué EXERCICE",
+    "LNW digital A/C marqué EXERCICE",
+    "factures A=720 EUR, B=640 EUR, C=480 EUR et complément C=120 EUR (périmètre de jeu sans TVA modélisée)",
+    "reçus carburant 30/25/35 EUR",
+    "bulletins fictifs par MA/mois",
+    "modèle et scan de contrôle chantier",
+    "photo de matériel fictive"
+  ],
+  "document_metadata": [
+    {
+      "id": "DOC-M01-Q",
+      "employee": "M01",
+      "kind": "qualification requise pour les fonctions attribuées",
+      "valid_from": "2026-09-21",
+      "valid_until": "2027-11-02",
+      "reviewed": "acte à effectuer à l'étape14, pas une validation pré-cochée",
+      "file_marker": "EXERCICE - M01",
+      "isolated_expired_variant_until": "2026-10-20"
+    },
+    {
+      "id": "DOC-M02-Q",
+      "employee": "M02",
+      "kind": "qualification requise pour les fonctions attribuées",
+      "valid_from": "2026-09-21",
+      "valid_until": "2027-11-02",
+      "reviewed": "acte à effectuer à l'étape14, pas une validation pré-cochée",
+      "file_marker": "EXERCICE - M02",
+      "isolated_expired_variant_until": "2026-10-20"
+    },
+    {
+      "id": "DOC-M03-Q",
+      "employee": "M03",
+      "kind": "qualification requise pour les fonctions attribuées",
+      "valid_from": "2026-09-21",
+      "valid_until": "2027-11-02",
+      "reviewed": "acte à effectuer à l'étape14, pas une validation pré-cochée",
+      "file_marker": "EXERCICE - M03",
+      "isolated_expired_variant_until": "2026-10-20"
+    },
+    {
+      "id": "DOC-M04-Q",
+      "employee": "M04",
+      "kind": "qualification requise pour les fonctions attribuées",
+      "valid_from": "2026-09-21",
+      "valid_until": "2027-11-02",
+      "reviewed": "acte à effectuer à l'étape14, pas une validation pré-cochée",
+      "file_marker": "EXERCICE - M04",
+      "isolated_expired_variant_until": "2026-10-20"
+    },
+    {
+      "id": "DOC-M05-Q",
+      "employee": "M05",
+      "kind": "qualification requise pour les fonctions attribuées",
+      "valid_from": "2026-09-21",
+      "valid_until": "2027-11-02",
+      "reviewed": "acte à effectuer à l'étape14, pas une validation pré-cochée",
+      "file_marker": "EXERCICE - M05",
+      "isolated_expired_variant_until": "2026-10-20"
+    }
+  ],
+  "parameter_freeze_rule": "Avant le premier appel applicatif, résoudre et enregistrer IDs de modèles, rôles, codes, exigences documentaires et règles effectivement réglées. Un champ non résolu bloque les assertions dépendantes ; il n'est pas remplacé par le comportement du code testé.",
+  "data_minimization": "personnes fictives, domaine .invalid, numéros de forme E.164 utilisés uniquement en fournisseur intercepté de test ; aucun appel/message externe envoyé ; empreintes des pièces et identités stables conservées"
+}

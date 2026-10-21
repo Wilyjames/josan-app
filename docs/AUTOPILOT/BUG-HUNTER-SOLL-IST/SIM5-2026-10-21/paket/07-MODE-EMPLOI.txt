@@ -1,0 +1,84 @@
+JOSAN - MODE D'EMPLOI DU BANC À CINQ SALARIÉS
+
+CE QUI EST PRÊT
+Un Soll détaillé des 144 situations du PDF, un jeu de cinq MA, les résultats
+attendus et les contrôles de refus, un prompt d'agent adapté et un gabarit Ist.
+La préparation n'a exécuté ni l'app, ni la campagne API Claude, ni un déploiement.
+Les 300 EUR sont un plafond autorisé, pas un crédit ajouté au compte.
+
+OÙ METTRE LE PROMPT
+Dans les instructions principales / System prompt de ton agent Bug Hunter
+dans Claude Managed Agents, ou dans le lanceur API/Agent SDK utilisé.
+Copier le contenu COMPLET de 04-AGENT-BUG-HUNTER.txt.
+
+FOURNIR AUSSI LES DONNÉES
+Rendre accessibles à l'environnement de l'agent 00-SOURCE-SIMULATION.pdf,
+02-SOLL-144-ETAPES.json et 03-FIXTURE-5-MA.json, puis le gabarit 05 et
+le vérificateur 08. Le fichier 01 est le Soll lisible. Décompresser le ZIP
+dans un dossier de campagne permet de garder les noms et références.
+Le dépôt GitHub seul ne donne pas accès aux fichiers locaux non poussés.
+
+ACCÈS DE L'AGENT
+Dépôt : https://github.com/Wilyjames/josan-app.git
+Outils : lecture/écriture, terminal Node/npm, navigateur pour les gestes
+d'écran et agents indépendants pour les contre-vérifications.
+Environnement local isolé ou staging réservé avec les comptes de jeu.
+Accès Cloudflare séparé si le déploiement autonome doit aboutir.
+Les clés et comptes restent dans le mécanisme de secrets de l'environnement,
+jamais dans le prompt ou les preuves. Aucun envoi externe réel.
+
+CRÉDITS ET PLAFOND
+Utiliser un chemin éligible aux crédits Max : Claude Managed Agents,
+Claude API ou Claude Agent SDK. Les sessions Claude Code ne sont pas couvertes
+par ces crédits offerts. Vérifier le solde réellement disponible.
+Fixer le plafond technique dans la devise de facturation et suivre l'équivalent
+de 300 EUR ; aucune réserve fixe, achat ou recharge automatique autorisé.
+Références officielles :
+https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers
+https://platform.claude.com/docs/en/managed-agents/onboarding
+
+MESSAGE INITIAL À ENVOYER À L'AGENT
+« Lance la simulation Josan du paquet joint. Applique le Soll des 144 étapes
+avec M01..M05 et les trois chantiers A/B/C. Vérifie d'abord la bonne version
+du dépôt, les paramètres, les accès et le plafond total de 300 EUR. Puis exécute
+lot par lot, mesure l'Ist, contre-vérifie et corrige les bugs prouvés.
+Respecte le Gate Sweep global à zéro rouge. Tu peux déployer sans nouvelle
+confirmation uniquement quand toutes les conditions du prompt sont satisfaites.
+Conserve tous les cas non exécutés ou bloqués explicitement et sauvegarde
+ta prochaine action exacte. »
+
+COMMENT REMPLIR L'IST
+Copier 05-IST-NON-EXECUTE.json en IST-observations.json.
+Conserver les IDs. Ne remplir aucune valeur à partir du seul Soll.
+En tête : application_sha, environment et executed_by.
+Pour un cas d'étape PASS :
+  ist: {proof_level:"BROWSER_STAGING",actor_mode:"ALLOW",
+        assertions:[{id:"S002.P01",actual:true}, ...]}
+Les required_assertion_ids de l'instance donnent la liste exacte à observer.
+S079/S089 incluent des modes DENY pour les MA non habilités.
+Ajouter evidence:["evidence/S002-M01/avant.png","evidence/S002-M01/apres.json"].
+Les preuves sont des fichiers non vides, sous evidence/ à côté des observations.
+Ne pas présenter un screenshot fabriqué ou un fichier de données attendu
+comme observation réelle de l'app.
+
+Pour un contrôle de profil PASS :
+  ist: {proof_level:"BROWSER_STAGING",employee:"M01",role:"lohn",
+        identity_correct:true,permission_checked:true}
+Pour un transversal PASS :
+  ist: {proof_level:"ENGINE",actual:true,scope:"portes et cas réellement testés"}
+Pour un oracle numérique PASS :
+  ist: {proof_level:"ENGINE",value:24400,unit:"centimes EUR",
+        checkpoint:"BASE",field:"brut total mensuel",subject:"M03"}
+Toujours ajouter la preuve et le bon contexte applicatif.
+
+VÉRIFIER
+Dans le dossier du paquet, avec Node disponible :
+node 08-VERIFIER-RESULTATS.mjs --observations IST-observations.json --report IST-verification.json
+Code 0 : observations du contrat complètes et preuves référencées valides
+au sens du format. Ce n'est pas une certification indépendante du déclarant.
+Code 2 : non exécuté, partiel, échoué ou preuve manquante/invalide.
+Le gabarit initial donne volontairement NOT_EXECUTED et code 2.
+
+Les étapes de navigateur ne sont pas closes par un simple test moteur.
+Une confirmation statique de bug reste séparée d'un bug démontré.
+Préserver le code SHA, la période, le rôle et la version du Soll.

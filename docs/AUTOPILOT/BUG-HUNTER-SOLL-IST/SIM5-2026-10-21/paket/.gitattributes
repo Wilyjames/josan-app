@@ -1,0 +1,4 @@
+# Le paquet de campagne se garde OCTET POUR OCTET : ses empreintes sha256 sont
+# celles de MANIFEST.json, et une normalisation de fin de ligne les casserait
+# (lecon « md5 entre deux mondes strippe les retours chariot »).
+* -text

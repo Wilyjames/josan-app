@@ -1,0 +1,99 @@
+{
+  "schema": "josan-contract-validation-v1",
+  "source_steps": 144,
+  "contract_steps": 144,
+  "missing_steps": [],
+  "duplicate_steps": [],
+  "all_source_actions_preserved": true,
+  "all_source_distinctions_preserved": true,
+  "employee_ids": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+  ],
+  "department_employee_cells": 80,
+  "all_ist_null": true,
+  "all_cases_not_run": true,
+  "source_app_executed": false,
+  "reference_arithmetic_checked": true,
+  "counts": {
+    "source_pages": 39,
+    "chapters": 29,
+    "pdf_steps": 144,
+    "employee_records": 5,
+    "department_profiles": 16,
+    "department_employee_cells": 80,
+    "step_execution_instances": 436,
+    "expected_assertions": 783,
+    "crosscut_cases": 20,
+    "numeric_oracles": 56,
+    "menu_rows": 68
+  },
+  "note": "Contrôles du référentiel uniquement ; ce rapport n'est pas une suite de tests de Josan.",
+  "pdf_pages": 179,
+  "pdf_case_titles_present": 144,
+  "pdf_layout_issues": [],
+  "pdf_visual_review": {
+    "all_pages_reviewed": true,
+    "orphan_pages_corrected": true,
+    "scope": "mise en page du référentiel uniquement ; aucune preuve applicative"
+  },
+  "observation_validator_self_checks": {
+    "scope": "validator only; no Josan run",
+    "cases": [
+      {
+        "name": "missing-evidence",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "sans preuve"
+      },
+      {
+        "name": "engine-cannot-close-ui",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "preuve moteur/statique insuffisante"
+      },
+      {
+        "name": "wrong-actor-mode",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "mode d'acteur observé différent"
+      },
+      {
+        "name": "missing-required-assertion",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "assertion non démontrée"
+      },
+      {
+        "name": "escaping-evidence-path",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "hors du dossier evidence/"
+      },
+      {
+        "name": "numeric-deviation",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "Abweichung numérique"
+      },
+      {
+        "name": "duplicate-id",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "dupliqué"
+      },
+      {
+        "name": "unknown-id",
+        "result": "REJECTED_AS_EXPECTED",
+        "reason": "ID inconnu"
+      }
+    ]
+  },
+  "initial_observation_verifier": {
+    "verdict": "NOT_EXECUTED",
+    "exit_code": 2,
+    "required": 592,
+    "passed": 0
+  },
+  "independent_review": [
+    "source inventory and144exact source bindings checked independently",
+    "financial arithmetic recalculated independently",
+    "actor eligibility S079/S089 and incident objects corrected after independent review"
+  ]
+}

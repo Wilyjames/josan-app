@@ -1,0 +1,529 @@
+{
+  "schema": "sim5-soll-recalcul-v1",
+  "source": {
+    "fixture": "03-FIXTURE-5-MA.json",
+    "contrat": "02-SOLL-144-ETAPES.json",
+    "contrat_version": "1.0"
+  },
+  "methode": "valeurs derivees des entrees de la fixture uniquement ; le contrat n'est lu que pour la comparaison finale",
+  "oracles": 56,
+  "concordants": 56,
+  "ecarts": [],
+  "sans_recalcul": [],
+  "coherences_fixture": 54,
+  "fautes_fixture": [],
+  "repères": {
+    "brut_BASE_eur": 980,
+    "heures_BASE": 48,
+    "resultat_entreprise_BASE_eur": 260,
+    "brut_final_eur": 1026,
+    "heures_finales": 50,
+    "resultat_entreprise_final_eur": 304
+  },
+  "lignes": [
+    {
+      "id": "SHIFT-GROSS-M01",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 17600,
+      "soll_recalcule": 17600,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "SHIFT-GROSS-M02",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 15200,
+      "soll_recalcule": 15200,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "SHIFT-GROSS-M03",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 16800,
+      "soll_recalcule": 16800,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "SHIFT-GROSS-M04",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 14400,
+      "soll_recalcule": 14400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "SHIFT-GROSS-M05",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 18400,
+      "soll_recalcule": 18400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "UP-M03",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 7600,
+      "soll_recalcule": 7600,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "BUERO-M05",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 8000,
+      "soll_recalcule": 8000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "PAID-MINUTES",
+      "unite": "minutes",
+      "checkpoint": "BASE",
+      "soll_contrat": 2880,
+      "soll_recalcule": 2880,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "GROSS-ALL",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 98000,
+      "soll_recalcule": 98000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MONTH-GROSS-M01",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 17600,
+      "soll_recalcule": 17600,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MONTH-GROSS-M02",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 15200,
+      "soll_recalcule": 15200,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MONTH-GROSS-M03",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 24400,
+      "soll_recalcule": 24400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MONTH-GROSS-M04",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 14400,
+      "soll_recalcule": 14400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MONTH-GROSS-M05",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 26400,
+      "soll_recalcule": 26400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "OTHER-COSTS",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 60000,
+      "soll_recalcule": 60000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "WAGES-A",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 32800,
+      "soll_recalcule": 32800,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COST-A",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 48800,
+      "soll_recalcule": 48800,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "REVENUE-A",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 72000,
+      "soll_recalcule": 72000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "RESULT-A",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 23200,
+      "soll_recalcule": 23200,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "WAGES-B",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 38800,
+      "soll_recalcule": 38800,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COST-B",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 67800,
+      "soll_recalcule": 67800,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "REVENUE-B",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 64000,
+      "soll_recalcule": 64000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "RESULT-B",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": -3800,
+      "soll_recalcule": -3800,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "WAGES-C",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 18400,
+      "soll_recalcule": 18400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COST-C",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 33400,
+      "soll_recalcule": 33400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "REVENUE-C",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 48000,
+      "soll_recalcule": 48000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "RESULT-C",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 14600,
+      "soll_recalcule": 14600,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "PROJECT-COST",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 150000,
+      "soll_recalcule": 150000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "PROJECT-REVENUE",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 184000,
+      "soll_recalcule": 184000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "PROJECT-RESULT",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 34000,
+      "soll_recalcule": 34000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COMPANY-COST",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 158000,
+      "soll_recalcule": 158000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COMPANY-RESULT",
+      "unite": "centimes EUR",
+      "checkpoint": "BASE",
+      "soll_contrat": 26000,
+      "soll_recalcule": 26000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "C-EXTRA-REVENUE",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 12000,
+      "soll_recalcule": 12000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "C-EXTRA-COST",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 7600,
+      "soll_recalcule": 7600,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "C-FINAL-COST",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 41000,
+      "soll_recalcule": 41000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "C-FINAL-REVENUE",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 60000,
+      "soll_recalcule": 60000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "C-FINAL-RESULT",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 19000,
+      "soll_recalcule": 19000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COMPANY-FINAL-COST",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 165600,
+      "soll_recalcule": 165600,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COMPANY-FINAL-REVENUE",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 196000,
+      "soll_recalcule": 196000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "COMPANY-FINAL-RESULT",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 30400,
+      "soll_recalcule": 30400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "C-PROFIT-DELTA",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 4400,
+      "soll_recalcule": 4400,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "FINAL-MONTH-GROSS-M05",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 31000,
+      "soll_recalcule": 31000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "FINAL-GROSS-ALL",
+      "unite": "centimes EUR",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 102600,
+      "soll_recalcule": 102600,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "FINAL-PAID-MINUTES",
+      "unite": "minutes",
+      "checkpoint": "C-EXTENSION",
+      "soll_contrat": 3000,
+      "soll_recalcule": 3000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "FUEL-PROPOSAL",
+      "unite": "centimes EUR",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 2800,
+      "soll_recalcule": 2800,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "FUEL-BALANCE",
+      "unite": "centimes EUR",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": -300,
+      "soll_recalcule": -300,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "ADVANCE-REMAINDER",
+      "unite": "centimes EUR",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 2500,
+      "soll_recalcule": 2500,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "ADVANCE-AFTER-STORNO",
+      "unite": "centimes EUR",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 4000,
+      "soll_recalcule": 4000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "AZK-CLOSING",
+      "unite": "minutes",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 360,
+      "soll_recalcule": 360,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MATERIAL-STOCK-ISSUED",
+      "unite": "pièces",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 3,
+      "soll_recalcule": 3,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MATERIAL-STOCK-PARTIAL",
+      "unite": "pièces",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 5,
+      "soll_recalcule": 5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "MATERIAL-STOCK-RETURNED",
+      "unite": "pièces",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 10,
+      "soll_recalcule": 10,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "PSA-STOCK-DELIVERED",
+      "unite": "pièces",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 15,
+      "soll_recalcule": 15,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "PSA-COST",
+      "unite": "centimes EUR",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 2000,
+      "soll_recalcule": 2000,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "RATE-AFTER",
+      "unite": "centimes EUR",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 19200,
+      "soll_recalcule": 19200,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "id": "NIGHT-NET",
+      "unite": "minutes",
+      "checkpoint": "VARIANTS",
+      "soll_contrat": 450,
+      "soll_recalcule": 450,
+      "delta": 0,
+      "ok": true
+    }
+  ]
+}

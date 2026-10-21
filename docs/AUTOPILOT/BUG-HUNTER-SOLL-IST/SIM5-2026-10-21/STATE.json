@@ -1,0 +1,15 @@
+{
+  "schema": "sim5-state-v1",
+  "run_id": "SIM5-2026-10-21",
+  "cible": { "branche": "sim5/kampagne", "base": "origin/bugs947/integration", "sha_depart": "185da26c5", "build_servi_depart": "index-BvEHn-A8.js" },
+  "arbre": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "modeles": { "mesure": "claude-sonnet-5", "correction": "claude-opus-5" },
+  "soll_recalcul": { "oracles": 56, "concordants": 56, "fautes_fixture": 0 },
+  "lots": {
+    "0": "A_FAIRE", "1": "A_FAIRE", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
+    "7": "A_FAIRE", "8": "A_FAIRE", "9": "A_FAIRE", "10": "A_FAIRE", "11": "A_FAIRE", "12": "A_FAIRE", "13": "A_FAIRE"
+  },
+  "deploiements": [],
+  "prochaine_action": "Lot 0 (harnais, sessions, gel des parametres) puis lot 1 (chapitres 1-2)"
+}
