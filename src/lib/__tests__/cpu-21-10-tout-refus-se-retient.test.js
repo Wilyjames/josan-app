@@ -66,8 +66,8 @@ vi.mock("../../supabase.js", () => ({
   },
 }));
 
-/** Le refus de production, mot pour mot celui du journal du 21.10. */
-const FICHE_GEAENDERT = { code: "40001", message: "fiche_geaendert", details: "rbz4cl6" };
+/** Le refus tel que PostgREST le rend depuis la migration 20261021225500 (HTTP 409, code PT409). */
+const FICHE_GEAENDERT = { code: "PT409", message: "fiche_geaendert", details: "rbz4cl6" };
 /** Un refus d'une autre famille : la session est tombée côté serveur. */
 const NICHT_ANGEMELDET = { code: "28000", message: "Nicht angemeldet" };
 const SANS_DROIT = { code: "42501", message: "Keine Berechtigung — Mitarbeiter-Stammdaten" };
@@ -210,7 +210,7 @@ describe("CPU 21.10 · KETTE — cent lectures ne font plus cent refus", () => {
   it("⓽ les Stundenlöhne portent la même règle : un refus non 42501, un seul appel", async () => {
     faux.fichenFehler = null; faux.zeilen = [zeileVon(ANNA), zeileVon(BERND)];   // les fiches se taisent
     faux.saetze = [lohnZeile(14)];                                               // le taux est en retard
-    faux.lohnFehler = { code: "40001", message: "satz_geaendert" };
+    faux.lohnFehler = { code: "PT409", message: "satz_geaendert" };
     for (let i = 0; i < 50; i++) await stammdatenLesen();
     expect(rpcs("lohnsatz_schreiben")).toHaveLength(1);
     expect(rpcs("stammdaten_fiche_schreiben"), "le domaine des fiches n'a pas été bridé par celui des taux").toHaveLength(0);
