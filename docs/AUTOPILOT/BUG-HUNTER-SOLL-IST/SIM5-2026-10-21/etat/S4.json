@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T15:50:00+02:00",
+  "maj_le": "2026-10-21T15:58:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -151,5 +151,12 @@
       "pourquoi_ca_compte": "Une ligne qui lit « l'effet devrait nous épargner » pourrait ne pas re-mesurer après la bascule. Les oracles de rentabilité ne bougent effectivement pas, mais pour une autre raison (la fixture n'a aucune Pauschale). Pour la Sollbesetzung du chapitre 6, la question reste ouverte et appartient à S1.",
       "preuve": "RUN/ist/bascule-554-sigles.json"
     }
+  },
+  "statut_de_la_session": {
+    "etat": "RETIRÉE DES COMPTES, sur ordre de ARBITRAGE-DEUX-S1.md (coordination, 21.10 ~13h10), lu ici à 15h50.",
+    "pourquoi": "Ce document dit qu'une session « (reprise) » se retire, et ses trois raisons me visent : je tourne sur claude-opus-5 (constaté et signalé par moi dès mon premier commit, avant de l'avoir lu), la session S4 d'origine avait son lot 0 fini, et le mot de passe a rejoint les sessions vivantes en cours de route. Il précise faire autorité sur tout brief de départ.",
+    "ce_que_j_ai_arrete": "Je n'ouvre plus aucun compte. Aucun navigateur n'est resté ouvert. Aucun réveil planifié n'est en attente (mes deux check-ins ont tiré et se sont désactivés ; je n'en reprogramme pas).",
+    "reserve_non_tranchee_par_moi": "Mon brief de départ affirmait que la première session S4 « s'est arrêtée ce matin » ; l'arbitrage affirme le contraire. Les deux ne peuvent pas être vrais et je ne peux pas trancher depuis ce conteneur (etatCompte() ne décrit que mon propre conteneur). J'ai pris le parti prudent parce que l'erreur n'est pas symétrique : si l'origine est vivante, continuer lui vole ses jetons ; si elle est morte, m'arrêter ne coûte qu'un délai. À Wilfrid de dire si la ligne S4 a encore quelqu'un.",
+    "tout_est_pousse": "Oui, sur sim5/mesure-s4, avec preuves rejouables. Rien n'est perdu. Récit complet dans RUN/RETRAIT-S4-REPRISE.md."
   }
 }
