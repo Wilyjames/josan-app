@@ -59,9 +59,10 @@
   },
   "vert_de_depart_du_perimetre": {
     "commande": "npx vitest run src/modules/{durchfuehrung,bestaetigung,zeitbefund,abwesenheit,antraege,abschluss,einsatzsteuerung,phasec} --maxWorkers=1",
-    "mesure_le": "2026-10-21 11:28 Europe/Berlin",
-    "resultat": "269 fichiers de test, 3447 tests, 0 rouge (310 s)",
-    "a_quoi_il_sert": "un rouge qui apparaitra plus tard sur ces modules sera le mien, pas un heritage"
+    "avant_le_merge": "2026-10-21 11:28 — 269 fichiers, 3447 tests, 0 rouge (310 s), sur la base 7c88f473f",
+    "apres_le_merge": "2026-10-21 12:32 — 269 fichiers, 3447 tests, 0 rouge (294 s), sur eec3621ad fondu (qui amene funktionen.js et woche.js, clause 553)",
+    "conclusion": "le merge n a fait perdre aucun ancien vert : meme compte de fichiers, meme compte de tests, zero rouge. woche.js est lu par bestaetigung et einsatzsteuerung — c etait la raison de rejouer.",
+    "a_quoi_il_sert": "un rouge qui apparaitra plus tard sur ces huit modules sera le mien, pas un heritage"
   },
   "deja_instruit_et_relu": [
     "durchfuehrung.setzen : le verrou du mois parle AVANT le no-op — korrekturKontext puis throw a repository.js:289-290, la reconnaissance unveraendert ne vient qu a :293-296. Rien a faire, rien a defaire.",
