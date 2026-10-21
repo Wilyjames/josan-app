@@ -1,0 +1,74 @@
+{
+  "schema": "sim5-s2-gegenprobe-korrekturen-v1",
+  "ligne": "S2",
+  "role": "contre-épreuve adverse des trois lignes de correction O6, O1, O3 — rejeu réel des tests cités, pas lecture du commit seule",
+  "genere_le": "2026-10-21T21:50:00+02:00",
+  "methode_generale": "O6 a été fusionnée (git merge origin/sim5/korrektur-o6) dans sim5-s2-reprise-21-10 pour rejouer ses tests dans l'arbre réel. O1 et O3 ont été lues par git show (pas fusionnées : aucune ne touche un fichier que je dois, et le brief ne demande que la lecture+rejeu) ; leurs instruments rejouables ont été copiés hors du dépôt, exécutés, puis le résultat a été retiré sans laisser de trace dans l'arbre.",
+
+  "verdicts": [
+    {
+      "correcteur": "O6",
+      "abw": ["ABW-X16-LANG-02", "-03", "-05", "-06", "-08", "-09", "-11", "-12", "-14", "-15"],
+      "commit": "9e2603f18",
+      "verdict": "TIENT",
+      "affirmation": "i18n.js portait les gabarits unterkunft/fahrgemeinschaft en allemand seul ; ttSatz posé ; rouge 21/22, vert 22/22 ; voisins unterkunft (80/1092) et fuhrpark (51/595) et les trois bancs i18n de la maison restent verts ; Gate Sweep 4206/0.",
+      "rejoue_par_moi": [
+        "Merge réel de origin/sim5/korrektur-o6 dans ma branche : fusion propre, aucun conflit.",
+        "npx vitest run sur les deux fichiers X16-LANG après fusion → 2 passed, 22 passed (22). Identique au vert.txt commité.",
+        "Rejoué le ROUGE moi-même : src/i18n.js, FuhrparkBereich.jsx, UnterkunftEntscheidung.jsx remis à l'état d'AVANT (commit 382e0d35f, parent de 9e2603f18), mêmes tests relancés → 21 failed, 1 passed (22), même erreur exacte (tableau de langues attendu [] reçu ['fr','en','tr','pl','ro']). Sources restaurées ensuite à HEAD, revérifié vert.",
+        "npx vitest run src/__tests__/i18n.coverage.test.js i18n.doublons.test.js i18n.logik.test.js → 3 passed, 22 passed.",
+        "npx vitest run src/modules/unterkunft → 80 passed, 1092 passed (1092). Exactement le chiffre cité.",
+        "npx vitest run src/modules/fuhrpark → 51 passed, 595 passed (595). Exactement le chiffre cité."
+      ],
+      "non_rejoue": "Le Gate Sweep complet (4206 verts, 0 rouge) n'a pas été relancé en entier dans cette passe : échelle trop grande pour le budget de cette contre-épreuve. Pris sur la foi du commit (fichier gate-sweep.txt committé, cohérent avec les sous-ensembles que j'ai, moi, rejoués et retrouvés identiques). Nommé en BLANC (BLANC-S2-korrektur-001), pas confondu avec un rejeu.",
+      "perimetre": "CONFORME — commits 9e2603f18 et eedc7719a (propres, hors merges de kampagne) ne touchent que src/i18n.js, FuhrparkBereich.jsx, UnterkunftEntscheidung.jsx et leurs tests : tous dans le périmètre O6 (material/kraftstoff/fuhrpark/unterkunft/fahrgemeinschaft). App.jsx et styles.js, vus dans le diff complet de la branche, viennent des merges de kampagne absorbés par O6, pas de son propre travail — vérifié en isolant les deux commits propres d'O6 par git show.",
+      "routage": "ROUTAGE.jsonl (19 lignes) lu : les cas hors périmètre (App.jsx→O1, datencenter→O4, assistent/msgs→O7, et styles.js:5058→O1 par défaut avec la raison écrite : 'recouvrir cette regle depuis mon module serait contourner une garde') sont correctement routés plutôt que corrigés sur place. C'est le bon geste, nommé comme tel."
+    },
+    {
+      "correcteur": "O1",
+      "abw": ["ABW-X12-PERSIST-01", "ABW-X14-ACCOUNT-01", "ABW-X14-ACCOUNT-02"],
+      "commit": "191aa7e85",
+      "verdict": "TIENT (X12/X14-02) — UNPRÜFBAR EN PARTIE (X14-01)",
+      "affirmation": "Aucune ligne source modifiée. X12-PERSIST-01 et X14-ACCOUNT-02 = SOLL_TO_DECIDE (même fait des deux côtés : App.jsx:3089 fait lire au salarié son dossier et à tout autre profil l'appareil ; contredit un Soll de test mais applique Wortlaut 208 tel quel). X14-ACCOUNT-01 = ROUTE vers O2 (seul storage.js écrit spiegel:/spiegelstand:, les y balayer depuis AuthGate ferait de la coque une 3e autorité).",
+      "rejoue_par_moi": [
+        "App.jsx:3089 relu mot pour mot sur origin/sim5/korrektur-o1 : `setActiveLang((screen===\"ma\"&&session?.name)?((maByName(data?.stammdaten,session.name)?.sprache)||ui.lang||\"de\"):(ui.lang||\"de\"))` — confirme exactement la citation d'O1 : écran salarié lit le dossier (maByName), tout le reste lit ui.lang (l'appareil).",
+        "Le test src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js (celui qui porte EXPLICITEMENT dans son en-tête les deux ABW X12-PERSIST-01 ET X14-ACCOUNT-02) copié depuis origin/sim5/korrektur-o1 et exécuté seul dans mon arbre : 1 fichier, 6 passed (6). Identique au reproduction.txt commité pour les deux ABW — leur evidence identique (même horodatage, même durée) n'est donc pas une preuve dupliquée frauduleusement : c'est littéralement le même test qui couvre les deux faits, le fichier le dit lui-même en commentaire de tête.",
+        "grep sur 'spiegel:' dans src/lib/storage.js, geraete-schluessel.js, diagnose/sammler.js : seul storage.js appelle localStorage.setItem/removeItem(\"spiegel:\"+k, ...) ; les deux autres fichiers ne font que CITER le préfixe en commentaire ou en liste de diagnostic. Confirme la clause d'unicité d'écriture que cite O1.",
+        "grep 'spiegel' dans src/AuthGate.jsx : aucune occurrence. Confirme que balayer spiegel:/spiegelstand: depuis AuthGate serait bien introduire une 3e autorité qui n'existe pas aujourd'hui — le routage vers O2 (propriétaire de storage.js) est justifié, pas un évitement."
+      ],
+      "non_rejoue": "Le test propre à ABW-X14-ACCOUNT-01 (src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js, 2 rouges sur 5 cités par O1) n'existe DANS AUCUNE branche du dépôt (git log --all --follow et git show sur kampagne, mesure-s5, korrektur-o1 : introuvable) — seule sa SORTIE capturée (fix/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js.txt, un .txt) a été committée. Je ne peux donc pas le rejouer moi-même, seulement vérifier la plausibilité de son contenu par le code (ce que j'ai fait ci-dessus, et qui tient). UNPRÜFBAR pour la partie \"2 rouges sur 5, clauses 3/4/5 passent\" spécifiquement — pas pour la conclusion de routage, que le code soutient indépendamment.",
+      "cause_de_l_unpruefbar": "Le fichier de test source n'a jamais été commité par la session S1-du-chapitre-courant (ligne de mesure S5, qui l'a écrit le 21.10 à l'écran) ni par la session O1 qui l'a rejoué puis perdu dans un worktree coupé en plein vol (le commit 191aa7e85 le dit lui-même : 'une premiere session O1 a ete coupee en plein vol'). Ce n'est pas une faute d'O1 : elle a correctement nommé qu'elle VÉRIFIAIT un travail préexistant plutôt que de le refaire, mais le fichier manquant n'en reste pas moins un trou pour une contre-épreuve.",
+      "perimetre": "CONFORME — aucun fichier source touché par ce commit, seulement ROUTAGE.jsonl, BLANCS.jsonl, etat/O1.json et des .md/.txt sous docs/."
+    },
+    {
+      "correcteur": "O3",
+      "abw": ["ABW-X18-DST-01"],
+      "commit": "b19ba2ab1",
+      "verdict": "TIENT",
+      "affirmation": "Le moteur lit la nuit du 24 au 25.10.2026 (passage à l'heure d'hiver) de DEUX façons incompatibles : lecture HORLOGE (netMinutes, arbzgMessung, arbzgMap — 450 min nettes, écart de paie 45 min) et lecture ÉCOULÉE (ruheVerstoesse — aucun constat de repos insuffisant). Aucun texte de la maison ne tranche laquelle est correcte → SOLL_TO_DECIDE, aucun fichier source touché.",
+      "rejoue_par_moi": [
+        "evidence/ABW-X18-DST-01/deux-lectures.mjs copié dans un dossier temporaire sous le même chemin relatif (pour que ses imports ../../../../../../src/lib/*.js résolvent), lancé avec TZ=Europe/Berlin node deux-lectures.mjs — sortie obtenue OCTET POUR OCTET identique au mesure.txt commité : mêmes 450/495/540 min, même écart de 45 min, même 10:30h vs 11:30h sur le repos, même conclusion. Niveau ENGINE, aucune horloge truquée (le script lit la vraie TZ et les vraies dates de node, imprimées en tête de sortie, vérifiées : GMT+0200 le 24.10 12:00, GMT+0100 le 25.10 12:00 — le vrai changement d'heure est bien traversé).",
+        "Dossier temporaire supprimé après la mesure, rien laissé dans l'arbre."
+      ],
+      "non_rejoue": "Le banc G2 (arbzgMap vs arbzgMessung, 32 tests cités verts, qui ne cite jamais ruheVerstoesse) n'a pas été localisé ni rejoué séparément — remarque annexe d'O3, non porteuse du verdict SOLL_TO_DECIDE lui-même (qui repose sur deux-lectures.mjs, intégralement rejoué). Nommé en BLANC (BLANC-S2-korrektur-002).",
+      "perimetre": "CONFORME — aucun fichier source touché (le commit le dit et le diff le confirme : seulement BLANCS.jsonl, etat/O3.json, deux-lectures.mjs et mesure.txt sous evidence/)."
+    }
+  ],
+
+  "traductions_douteuses_relayees_telles_quelles_pour_wilfrid": {
+    "source": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-X16-LANG-02.md, écrit par O6 (commit 9e2603f18), section « Les traductions dont je doute, et qui doivent être relues »",
+    "avertissement": "Je ne parle ni le turc, ni le polonais, ni le roumain : je relaie le texte d'O6 sans le juger, comme demandé.",
+    "points": [
+      "1. L'ordre du nombre et de son unité dans les gabarits turcs (« üst üste {0} gün », « tek yön {0} km », « günlerin {0} %'i »).",
+      "2. « Budget gesamt: offen » rendu « non fixé » / « not set » / « belirlenmedi » / « nieustalony » / « nestabilit » : O6 soutient que « offen » veut dire ici *pas encore fixé*, pas *en attente*, parce que la ligne voisine donne un plafond chiffré.",
+      "3. « Einsatz läuft seit {0} Tag(en) » en polonais (« Misja trwa od {0} dni ») : le polonais décline le pluriel selon le nombre, une marque unique ne peut pas le rendre — juste pour 2,3,4 et au-delà de 5, bancale pour 1, selon O6."
+    ]
+  },
+
+  "resume": {
+    "TIENT": 2,
+    "TIENT_partiel_UNPRUEFBAR": 1,
+    "NE_TIENT_PAS": 0,
+    "ce_qui_ne_tient_pas_en_premier": "Rien ne NE TIENT PAS parmi les trois correcteurs — les trois verdicts de fond (O6 : les 10 écarts X16-LANG corrigés ; O1 : deux SOLL_TO_DECIDE + un routage ; O3 : un SOLL_TO_DECIDE au moteur) résistent tous à un rejeu indépendant. Le seul manque réel est l'IMPOSSIBILITÉ matérielle de rejouer le test propre à ABW-X14-ACCOUNT-01 (source jamais commitée) — nommé UNPRÜFBAR pour cette seule pièce, pas pour la conclusion qu'elle soutient, que le code confirme par ailleurs."
+  }
+}
