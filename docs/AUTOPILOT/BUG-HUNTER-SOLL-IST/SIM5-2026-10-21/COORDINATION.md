@@ -185,3 +185,18 @@ disparu sur 555 se ferme « périmé par la bascule », preuve à l'appui.
 La contre-épreuve de S2 n'est pas sautée : elle se jouera quand S2 ouvrira
 (au premier chapitre poussé), et **aucun correctif n'entre dans la campagne
 sans la relecture d'écran de la ligne de mesure propriétaire**.
+
+## 21.10, 21 h — la file de la coordination
+
+O1 a rendu son lot (20 h 50) : X14-01 routé vers O2 (en cours avec les
+jumelles DST), X12-01 et X14-02 en SOLL_TO_DECIDE chez Wilfrid — sa règle du
+12.09 (Wortlaut 208, « la langue se change aussi localement ») contredit le
+Soll de X12, une seule décision ferme les deux. Le geste ② (la règle DST en
+toutes lettres sur /plan) part maintenant sur la ligne O1 redevenue libre ;
+il ne S'INTÈGRE qu'avec l'alignement d'O2, ensemble, par la coordination.
+
+La file, dans l'ordre : ③ O6 (six textes DST) part quand O6 rend son lot
+X16 ; S2 (contre-épreuve : kapitel-01 est poussé, les 29 écarts de S5
+attendent leur regard adverse) part à la même fenêtre, pour ne pas empiler
+deux lignes navigateur de plus pendant que S1 joue. Et l'atterrissage couplé
+spiegelVergessen (O2) + appel AuthGate (O1) reste à la coordination.

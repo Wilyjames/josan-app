@@ -269,6 +269,44 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**La nuit du changement d'heure se compte en heures ÉCOULÉES — tranché par
+Wilfrid le 21.10 au soir.** Son mot : « Tranche en heures écoulées : la nuit du
+25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence réelle),
+pour le repos et la paie. Écris-le au Soll et fais faire les trois gestes. »
+Cela ferme `SOLL-TO-DECIDE-X18-DST-01` (le dossier complet — les deux lectures
+chiffrées, les six lieux dans le code, le banc G2 qui ne voyait rien — est dans
+`BLANCS.jsonl` de la branche `sim5/korrektur-o3`, preuves
+`evidence/ABW-X18-DST-01/`).
+
+Le Soll, désormais : **une vacation et un repos qui enjambent un changement
+d'heure se comptent en temps réellement écoulé.** La nuit du 24 au 25.10.2026 :
+la vacation 22:00–06:00 vaut 9 h brutes (540 min ; 495 nettes avec la pause de
+la maison), et le repos sa 22:00 → di 08:30 vaut 11:30 h, donc AUCUN constat
+« <11h Ruhe ». Fin mars, la nuit de 23 heures suit la même règle, en sens
+inverse. La lecture déjà écrite dans `ruheVerstoesse`
+(`src/lib/woche.js:1101-1139`) devient la loi de la maison ; les jumelles à
+l'horloge (`arbzgMessung`, `arbzgMap`, `netMinutes`) s'alignent sur elle.
+
+Les trois gestes, dans cet ordre :
+
+- **① O2, lancé** : aligner les lectures dans `src/lib` (`arbzg.js`,
+  `planungsAssistent.js`, `lohn.js`/`netMinutes` pour la paie), rouge d'abord,
+  et étendre le banc G2 pour qu'il croise AUSSI `ruheVerstoesse` — ajouter une
+  garde est permis, l'affaiblir jamais. Causes hors `src/lib`
+  (`durchfuehrung/differenz.js`, `zeitbefund/abrechnung.js` et son
+  `MINUTEN_MAX = 1440`) → `ROUTAGE.jsonl` vers O3.
+- **② O1, en file** : écrire la règle en toutes lettres sur `/plan` quand la
+  semaine affichée porte un changement d'heure (`App.jsx`, remplacer jamais
+  insérer). Part quand la ligne O1 a rendu son lot X12/X14 en cours.
+- **③ O6, en file** : les clefs et leurs six textes dans `src/i18n.js`, le
+  nombre interpolé, jamais dans la clef. Part quand la ligne O6 a rendu son
+  lot X16.
+
+⚠ Et une conséquence à vérifier : si un oracle du Soll porte une vacation qui
+enjambe cette nuit-là, il suit la décision — le recalcul du Soll (S4,
+coordination) se rejoue après ①, et un oracle qui bouge pour cette raison n'est
+pas un écart, c'est la décision qui s'applique.
+
 **Tout doit être simulé, les coûts compris — 21.10 au soir.** Son mot : « dans
 le jeu il doit avoir les coûts, tout doit être simulé ». Les montants de la
 fixture ne sont pas un tableau de référence à comparer de loin : ils se
