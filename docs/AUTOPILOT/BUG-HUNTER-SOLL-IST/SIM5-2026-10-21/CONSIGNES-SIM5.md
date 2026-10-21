@@ -291,6 +291,26 @@ canal : commite et pousse **après chaque chapitre ou chaque correction**, sur *
 branche à toi** (`PERIMETRES-SIM5.md`), jamais sur celle d'une autre, jamais sur
 `bugs947/integration`.
 
+> **⚠ Deux pièges de branche, mesurés le 21.10 — lis-les avant ton premier push.**
+>
+> **Le correctif du harnais ne vit que sur `sim5/kampagne`.** S1 a trouvé que
+> `ouvrirCompte` (`RUN/scripts/sim5/comptes.mjs`) ouvrait un second contexte
+> Playwright et rendait sa page **sans jamais la faire naviguer vers le
+> staging** : une page neuve naît vide, et le jeton de `storageState` ne rejoue
+> qu'une fois qu'une page de la bonne origine l'a lu. Conséquence : **tous** les
+> comptes échouaient en « la maison ne s'est pas posée », y compris un compte
+> déjà connecté. Corrigé par un `page.goto(basis)` explicite, sous la garde déjà
+> posée. **Si tu mesures 0 compte ouvert sur 3, c'est probablement cela, pas un
+> quota ni la garde réseau** : `git fetch origin && git merge origin/sim5/kampagne`,
+> et vérifie que `comptes.mjs` contient bien ce `goto`.
+>
+> **Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin.** Si ton
+> push est refusé en *non-fast-forward*, **ne force jamais** : son état porte des
+> mesures et des constats que personne d'autre n'a.
+> `git fetch origin && git merge --no-edit origin/<ta branche>`, résous, pousse.
+> Et en cas de conflit sur un fichier qui n'est pas à toi — `STATE.json`
+> appartient à S1 seule — prends sa version et mets ta note ailleurs.
+
 Tiens à jour `RUN/etat/<ta ligne>.json` : ce qui est fait, ce qui est bloqué et
 pourquoi, **la prochaine action exacte**. Une reprise part de là ; elle ne
 recommence pas la campagne.
