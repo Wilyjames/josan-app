@@ -4,7 +4,7 @@
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
   "base": "origin/sim5/kampagne = 7c88f473f",
-  "maj_le": "2026-10-21T11:41:51+02:00",
+  "maj_le": "2026-10-21T11:44:29+02:00",
   "etat": "POSEE ET EN ATTENTE — conforme a l'ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger »",
   "perimetre": [
     "src/legacy/App.jsx (SEUL integrateur de toute la campagne)",
@@ -53,8 +53,10 @@
   "routages": [],
   "corrections": [],
   "bloque": {
-    "cause": "Aucun ecart prouve a l'ecran n'existe encore. La ligne de mesure S1 est elle-meme bloquee : JOSAN_V10_KAMPAGNE_PASSWORT est absente de son environnement cloud (etat/S1.json), donc aucun ecran n'a encore ete joue. ist/ est vide.",
-    "ce_que_ca_change_pour_moi": "rien a faire, et ne rien faire est le bon travail (CONSIGNES point 0). Je ne cherche pas de defauts dans le code en attendant."
+    "cause": "JOSAN_V10_KAMPAGNE_PASSWORT absente des environnements cloud. Les quatre lignes de mesure qui ont pousse quelque chose le disent toutes : S1, S3 et S5 en BLOCKED_ENV faute de compte ouvrable ; S4 n'a pu travailler qu'au moteur (ENGINE), niveau qui ne ferme aucune etape d'ecran.",
+    "consequence_pour_O1": "aucun ecart prouve a l'ecran n'existe, donc aucun ne peut tomber dans mon perimetre. Je n'ai rien a corriger, et le point 0 m'interdit de corriger sur autre chose qu'un ecran.",
+    "ce_que_je_ne_fais_pas": "je ne cherche pas de defauts dans le code en attendant (ordre de Wilfrid du 21.10), je n'ouvre aucun compte (aucun ne m'est attribue), et je ne contourne pas le mot de passe absent.",
+    "remede": "Wilfrid pose la variable dans les reglages de l'environnement cloud ; une NOUVELLE session la reprend."
   },
   "lois_que_je_tiens": [
     "App.jsx : REMPLACER, JAMAIS INSERER. Reecrire des lignes existantes a nombre de lignes egal, ou recaler dans le meme geste les citations du LAUF 4 qui pointent ce fichier. Aucun commentaire ajoute dans App.jsx. Le 21.10 au matin, dix lignes ajoutees dans un autre fichier ont decale les citations et fait cinq rouges.",
@@ -64,5 +66,15 @@
     "Je ne pousse que sur sim5/korrektur-o1, jamais sur une autre branche, jamais sur bugs947/integration.",
     "Je n'ouvre aucun compte : aucun ne m'est attribue, et je ne mesure pas a l'ecran."
   ],
-  "prochaine_action_exacte": "ATTENDRE. A chaque reveil : git fetch origin ; si origin/sim5/kampagne a avance, rebaser sim5/korrektur-o1 dessus ; relire ist/*.json (les ecarts pousses par les mesures) et ist/contre-*.json (la contre-verification de S2). Ne rien faire d'autre tant qu'aucun ecart CONFIRME — prouve a l'ecran au niveau BROWSER_STAGING et contre-verifie par un agent distinct — n'a sa cause dans src/legacy/App.jsx, src/modules/schale/, src/modules/navigation/ ou src/AuthGate.jsx. Quand un tel ecart arrive, les bloquants d'abord, et dans cet ordre sans en sauter un : (1) le reproduire moi-meme depuis l'affirmation et le contrat, sans chercher le raisonnement du decouvreur — non reproduit = non corrige ; (2) trouver la cause en lisant les preuves d'ecran ; (3) ecrire D'ABORD un test vitest ordinaire et minimal qui echoue sur le code actuel pour la bonne raison, sortie gardee en evidence/<abw>/fix/rouge.txt ; (4) corriger la cause par le plus petit changement coherent, en REMPLACANT et jamais en inserant dans App.jsx ; (5) rejouer le meme test (vert.txt), les tests voisins du domaine, et le Gate Sweep des portes touchees — aucun ancien vert ne se perd ; (6) ecrire fix/<abw>.md ; (7) fermer dans le MEME geste le blanc qui accompagne l'ecart, et nommer dans BLANCS.jsonl celui qui ne peut pas se fermer tout de suite."
+  "prochaine_action_exacte": "ATTENDRE. A chaque reveil : git fetch origin ; si origin/sim5/kampagne a avance, rebaser sim5/korrektur-o1 dessus ; relire ist/*.json (les ecarts pousses par les mesures) et ist/contre-*.json (la contre-verification de S2). Ne rien faire d'autre tant qu'aucun ecart CONFIRME — prouve a l'ecran au niveau BROWSER_STAGING et contre-verifie par un agent distinct — n'a sa cause dans src/legacy/App.jsx, src/modules/schale/, src/modules/navigation/ ou src/AuthGate.jsx. Quand un tel ecart arrive, les bloquants d'abord, et dans cet ordre sans en sauter un : (1) le reproduire moi-meme depuis l'affirmation et le contrat, sans chercher le raisonnement du decouvreur — non reproduit = non corrige ; (2) trouver la cause en lisant les preuves d'ecran ; (3) ecrire D'ABORD un test vitest ordinaire et minimal qui echoue sur le code actuel pour la bonne raison, sortie gardee en evidence/<abw>/fix/rouge.txt ; (4) corriger la cause par le plus petit changement coherent, en REMPLACANT et jamais en inserant dans App.jsx ; (5) rejouer le meme test (vert.txt), les tests voisins du domaine, et le Gate Sweep des portes touchees — aucun ancien vert ne se perd ; (6) ecrire fix/<abw>.md ; (7) fermer dans le MEME geste le blanc qui accompagne l'ecart, et nommer dans BLANCS.jsonl celui qui ne peut pas se fermer tout de suite.",
+  "releve_des_mesures": {
+    "fait_le": "2026-10-21T11:44:29+02:00",
+    "methode": "git fetch origin, puis lecture de ist/ sur les cinq branches de mesure — sans ouvrir un seul compte (aucun ne m'est attribue)",
+    "sim5/kampagne (S1)": "ist/ vide ; etat/S1.json : bloquee sur JOSAN_V10_KAMPAGNE_PASSWORT absente de son environnement cloud",
+    "sim5/mesure-s2 (contre-epreuve)": "ist/ vide — aucune contre-verification n'existe encore, donc aucun ecart ne peut etre CONFIRME au sens du point 8",
+    "sim5/mesure-s3 (droits)": "4 fichiers ; transversal-X01-X02-X03.json : 9 BLOCKED_ENV, 0 FAILED, 0 PASS — aucun compte ouvrable",
+    "sim5/mesure-s4 (chiffres)": "oracles-moteur.json : 56 oracles mesures, 56 attendus, 0 manquant, 56 concordants, 0 ecart. Niveau ENGINE, et le fichier le dit lui-meme : ENGINE ne ferme pas une etape d'ecran",
+    "sim5/mesure-s5 (formes)": "4 fichiers, tous BLOCKED_ENV sur la meme cause ; kapitel-29-s5.json porte S141 et S142 — les deux etapes du chapitre 29 qui touchent ma coque — en BLOCKED_ENV, instances nulles",
+    "conclusion": "ZERO ecart prouve a l'ecran dans toute la campagne, donc zero ecart confirme, donc rien a corriger pour O1. Le blocage est le meme partout : le mot de passe de campagne n'est pas pose dans les environnements cloud, donc aucun ecran n'a encore ete joue."
+  }
 }
