@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T13:05:00+02:00",
+  "maj_le": "2026-10-21T13:00:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -64,6 +64,19 @@
       "resultat_non_acquis": "Les 7 écrans rendent 0 commande d'export — et ce zéro NE VAUT RIEN comme preuve d'absence, pour quatre raisons que je nomme plutôt que de les taire : (1) fzkosten portait encore « Wird geladen … » à l'inventaire — le piège que les consignes nomment explicitement, mon impatience, pas l'écran ; (2) les écrans sont vides de données du jeu (« DATENCENTER (0) ») et un export est souvent rendu conditionnellement ; (3) les commandes de cette maison sont souvent des icônes (☰ 🔎 🔗 ⇅ 🗑), qu'un filtre par le texte rate ; (4) la vue Material a au moins quatre onglets et je n'ai inventorié que celui ouvert par défaut.",
       "donc": "Je NE requalifie PAS BLANC-S4-02 en non-implémentation. Il reste un blanc de prérequis. Seule nuance à reprendre en priorité : fzliste porte 9 véhicules — ce n'est donc pas un écran vide — et n'a pourtant rien montré dans son onglet par défaut.",
       "preuve": "RUN/evidence/x17-sonde/presence-export.json (avec son verdict) ; sonde-export.mjs (rejouable) ; 7 captures vérifiées une par une, aucune personne visible."
+    },
+    {
+      "quoi": "ÉTAT DE RÉFÉRENCE DE LA CONSERVATION DU STOCK, avant la bascule du lot « Lager et unités » (clause 555).",
+      "pourquoi": "Les consignes §0 ter annoncent un lot qui touche le chapitre 14 et nomme ce qui NE DOIT PAS bouger (mouvements, artikelStand, imLager, Rückgaben, retours partiels, conservation du stock) — et préviennent qu'un mauvais rattachement d'article casserait la conservation « sans que rien ne le dise, et cela ne ressemblera pas à un message d'erreur ». Un défaut muet ne se voit qu'en comparant à un état mesuré AVANT. C'est cet état que je fige.",
+      "ce_qu_il_ajoute": "Les trois oracles MATERIAL-STOCK-* ne lisent que imLager (3, 5, 10). La fixture pose aussi les quantités DEHORS (7, 5, 0), la répartition par chantier, l'égalité de conservation et la règle « un retour répété ne crée pas de stock » — rien de tout cela n'était mesuré.",
+      "resultat": "16/16 concordants, 0 écart, niveau ENGINE. La conservation tient aux trois étapes (sorties, retour partiel, tous retours), elle tient quand on rejoue TOUS les retours une seconde fois (le patrimoine ne monte pas au-dessus de 10), la perte documentée solde ce qui est dehors, et le dégât nommé entre au compteur défectueux.",
+      "preuve": "RUN/ist/conservation-materiel.json ; RUN/evidence/conservation-stock/conservation.mjs (rejouable). Build servi au moment de la mesure : index-C4T0R-zg.js."
+    },
+    {
+      "quoi": "NOUVEAU PÉRIMÈTRE reçu de la coordination (21.10 ~13 h) : 10 des 80 contrôles profil × salarié reviennent à S4.",
+      "detail": "DEP-fuhrpark-M01..M05 et DEP-material-M01..M05. La coordination a corrigé une seconde contradiction de son découpage : S3 détenait « les 80 contrôles » alors que 65 d'entre eux exigeaient le compte d'une autre ligne. Désormais chaque ligne mesure ses propres profils, avec le Soll de S3 (DROITS-ATTENDUS.md) et son instrument (scripts/s3/mesure-droits.mjs), et S3 consolide.",
+      "etat": "BLOCKED_ENV, pas encore jouable : chaque contrôle demande « l'objet de M0x retrouvé avec identité et période justes », et les cinq MA n'existent pas. Nommé dans BLANCS.jsonl (BLANC-S4-05).",
+      "a_noter": "S3 s'est comportée correctement : elle n'a PAS ouvert mes comptes. Ses fichiers ist/profile-fuhrpark.json et profile-material.json sont des blancs explicites (mesurable_par_S3: false, niveau_preuve « AUCUN (compte hors ligne) ») qui attendent la ligne propriétaire. Je ne les écrase pas tant que je ne peux pas réellement mesurer : un placeholder de plus n'apporterait rien et créerait un conflit."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
@@ -90,7 +103,7 @@
     "statut": "OBSERVATION, pas un écart : aucune assertion du contrat dans mon périmètre ne la couvre, et je n'ai pas de Soll pour le nombre d'appels de cloche au chargement.",
     "pour_qui": "domaine notifications → O7 si une ligne de mesure en fait un écart prouvé. Je ne le route pas moi-même : rien ne l'a encore montré comme un défaut."
   },
-  "prochaine_action_exacte": "1) Surveiller RUN/WELT-SIM5.json sur origin/sim5/kampagne (git fetch origin sim5/kampagne) jusqu'à ce qu'il porte des objets de jeu. 2) Dès que le monde existe, relever À L'ÉCRAN, sous p-rolle-material et p-rolle-fuhrpark UNIQUEMENT, les 3 oracles qui sont les miens (MATERIAL-STOCK-ISSUED 3, -PARTIAL 5, -RETURNED 10 pièces, étapes S069-S071 et S139) et jouer X17 et X19 sur mes deux écrans. 3) Rassembler les 53 autres depuis les RUN/ist/kapitel-XX.json poussés par S1/S2/S3, sans jamais ouvrir leurs comptes ; relancer les demandes de DEMANDES-MA.jsonl si elles restent sans réponse. 4) Écrire RUN/ist/oracles-ecran.json (mêmes 56 identifiants, niveau BROWSER_STAGING, deux colonnes écarts et blancs, checkpoints DAY0/BASE/C-EXTENSION/VARIANTS jamais additionnés). 5) X04 : variante HIST-CLOSE sur 2026-09 dès que le monde existe ; clôture réelle de 2026-11 pas avant le 30.11.",
+  "prochaine_action_exacte": "1) Surveiller RUN/WELT-SIM5.json sur origin/sim5/kampagne. 2) À CHAQUE reprise, relire le build servi AVANT toute mesure d'écran (curl la racine du staging) : la bascule du lot 554 (index-CpZ1VDes.js, ac3d9d4ba) est annoncée vers 13h15, et un chapitre qui l'enjambe se rejoue. 3) Dès que le monde existe : mes 3 oracles MATERIAL-STOCK-* à l'écran sous p-rolle-material (attendre la disparition de « Wird geladen », ouvrir TOUS les onglets, viser [data-view]) ; X17 pour de vrai (télécharger PUIS ouvrir le fichier, priorité à fzliste qui porte 9 véhicules) ; X19 et X04 (HIST-CLOSE sur 2026-09). 4) Mes 10 contrôles DEP-fuhrpark/material-M0x avec le Soll et l'instrument de S3, puis écrire ist/profile-fuhrpark.json et profile-material.json. 5) Quand le lot 555 « Lager et unités » sera déployé : rejouer evidence/conservation-stock/conservation.mjs et comparer à l'état de référence — c'est la seule façon d'attraper une conservation cassée en silence. 6) Rassembler les 53 oracles des autres lignes depuis leurs ist/, sans jamais ouvrir leurs comptes.",
   "note_methode": "Aucun fichier de src/ ni de supabase/ n'a été modifié par cette ligne (vérifié par git status) : seuls mon banc de mesure, mes fichiers de résultat et mon état le sont. La ligne S4 ne corrige aucun code.",
   "modele_ecart": {
     "quoi": "Cette session S4 tourne sur claude-opus-5, alors que la campagne réserve la MESURE à Sonnet 5 (RUN.md : « Mesure : claude-sonnet-5. Correction : claude-opus-5 »).",
@@ -108,6 +121,12 @@
     "staging_au_moment_de_mes_mesures": "index-C4T0R-zg.js = 263e32aa0 (clause 553), lu le 21.10 à 12h52 par un GET anonyme sur la racine du staging — concorde avec ce que COORDINATION.md annonce.",
     "code_execute_par_mon_banc": "git HEAD 5051b41e2, src sans modification locale (vérifié par git status --porcelain -- src). Le recalage de la campagne sur le code réellement servi (292c39b14) est bien un ancêtre de mon HEAD : mon instrument ne mesure pas un programme périmé.",
     "porte_dans_les_fichiers": "RUN/ist/oracles-moteur.json porte désormais code_mesure et build_servi, comme COORDINATION.md l'exige de tout fichier de mesure.",
-    "a_surveiller": "La fenêtre voisine prévoit UNE bascule d'ici ~13h35 (lot « statut du matériel dans la Schicht du Mitarbeiter », fichiers planNachricht.js, planBild.js, MaSchichtInfo.jsx, App.jsx, UnbestaetigtBoard.jsx). Aucun de ces fichiers n'entre dans le calcul des 56 oracles, mais toute mesure d'écran faite après la bascule devra porter le NOUVEAU build, et un chapitre qui enjambe la bascule se rejoue."
+    "a_surveiller": "La fenêtre voisine prévoit UNE bascule d'ici ~13h35 (lot « statut du matériel dans la Schicht du Mitarbeiter », fichiers planNachricht.js, planBild.js, MaSchichtInfo.jsx, App.jsx, UnbestaetigtBoard.jsx). Aucun de ces fichiers n'entre dans le calcul des 56 oracles, mais toute mesure d'écran faite après la bascule devra porter le NOUVEAU build, et un chapitre qui enjambe la bascule se rejoue.",
+    "relu_le": "index-C4T0R-zg.js, relu à 12h59 le 21.10 (GET anonyme). La bascule du lot 554 annoncée vers 13h15 n'était pas partie à cette heure. Une heure annoncée ne vaut pas une lecture."
+  },
+  "a_signaler_a_la_coordination": {
+    "quoi": "Une ligne du journal des comptes de CONSIGNES-SIM5.md attribue `p-rolle-kraftstoff` à S4.",
+    "pourquoi_c_est_faux": "Le tableau des comptes de PERIMETRES-SIM5.md — et sa nouvelle table des 80 contrôles, écrite le même jour — donnent kraftstoff à S3, et à S4 seulement fuhrpark et material. Confirmé à l'écran : `kraftstoff` n'est pas une vue de p-rolle-fuhrpark.",
+    "ce_que_j_ai_fait": "Rien. Je n'ai pas ouvert p-rolle-kraftstoff et je ne l'ouvrirai pas. Je signale la ligne pour qu'elle soit corrigée avant qu'une autre session la lise comme une autorisation."
   }
 }
