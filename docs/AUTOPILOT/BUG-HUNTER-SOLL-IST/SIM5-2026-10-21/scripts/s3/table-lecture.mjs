@@ -78,10 +78,15 @@ export const TABLES = Object.freeze([
   //  elle. C'est la QUATRIÈME valeur du point 4 — « une source non lue » —
   //  et elle se confond de loin avec un refus. Je la garde dans la sonde
   //  justement pour qu'elle ne s'y confonde plus.
-  { table: "mitarbeiter", permission: "mitarbeiter.select (policy) — mais GRANT RETIRÉ",
-    source: "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:661 (« revoke select on public.mitarbeiter from authenticated ») ; la policy qui cite mitarbeiter.select est à 20260717000005_rls.sql:297 et reste dormante pour un client",
-    muet: true, detient: [],
-    role: "Les 120 fiches réelles du staging sont DERRIÈRE cette porte close : le client ne lit pas la table, il lit le magasin app_state. Un 403 ici est le bon résultat." },
+  { table: "mitarbeiter", permission: "mitarbeiter.select",
+    source: "supabase/migrations/20260717000005_rls.sql:297 pour la policy ; le GRANT est PAR COLONNE — 20260718400000_p5_dokumente_kosten_notation_todos.sql:661-666 révoque la table puis rouvre dix-huit colonnes, `zuverlaessigkeit` EXCLUE",
+    colonnes: "id,name,aktiv", detient: ["projektmanager", "statistiker", "kraftstoff"],
+    role: "ETALON — les trois portent mitarbeiter.select, et le staging a 120 fiches réelles : N > 0 attendu. Si CELLE-CI rend zéro, l'instrument ment et aucun autre zéro n'est lisible. On ne demande QUE des colonnes accordées : un `select=*` échouerait sur `zuverlaessigkeit` et ce serait la COLONNE qui refuse, pas la RLS." },
+  { table: "mitarbeiter", etiquette: "mitarbeiter.zuverlaessigkeit",
+    permission: "— colonne RÉVOQUÉE pour authenticated",
+    source: "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:661-666 : la colonne `zuverlaessigkeit` n'est PAS dans le grant, et n'est exposée que par la vue `mitarbeiter_bewertung` sous authorize('bewertung.select')",
+    colonnes: "id,zuverlaessigkeit", muet: true, detient: [],
+    role: "La note de fiabilité d'un salarié. Le refus attendu vient de la COLONNE, avant même que la RLS juge — une serrure de plus, et il faut la mesurer séparément pour ne pas la confondre avec la première." },
   { table: "akten", permission: "projekte.select (policy) — mais AUCUN GRANT",
     source: "supabase/migrations/20260929002000_akten_tabelle_und_klasse.sql:51 pour la policy ; aucun `grant` dans ce fichier, et depuis le 12.09 les privilèges par défaut n'ouvrent plus rien à `authenticated`",
     muet: true, detient: [],
@@ -162,11 +167,62 @@ export const TABLES = Object.freeze([
   { table: "bareme", permission: "einsatzsteuerung.select",
     source: "supabase/migrations/20260912220000_projekte_statistik_doku_tabellen.sql:1505",
     detient: [] },
+  { table: "event_log", permission: "verlauf.select",
+    source: "supabase/migrations/20260717000005_rls.sql:549 (et `grant select on public.event_log to authenticated` à la ligne 582 : la table EST atteignable, c'est la RLS qui juge)",
+    detient: [],
+    role: "LE JOURNAL D'AUDIT DE TOUTE LA MAISON. Aucun de mes trois profils ne porte verlauf.select. Une fuite ici donnerait l'historique des gestes de tous les métiers." },
+  { table: "reset_protokolle", permission: "verlauf.select",
+    source: "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1152",
+    detient: [] },
+  { table: "baustellen_loeschungen", permission: "verlauf.select",
+    source: "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1168 (bloc des journaux de suppression)",
+    detient: [] },
+  { table: "sicherungen", permission: "config.write",
+    source: "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1168-1170 pour la policy ; le GRANT est PAR COLONNE, lignes 1306-1309 — dix-sept colonnes de la FICHE, `inhalt` exclue",
+    colonnes: "id", detient: [],
+    role: "LA PLUS SENSIBLE DE TOUTES. Le commentaire du fichier le dit mot pour mot : « Les photos portent TOUTE la maison — la paie, les papiers, le médical. Elles se lisent sous config.write (administrator, geschaeftsfuehrung) et sous rien d'autre. » Ici on demande une colonne ACCORDÉE, pour que ce soit la RLS qui réponde et non le grant de colonne. Si un profil de métier voit une seule ligne, c'est l'écart le plus grave que cette sonde puisse trouver." },
+  { table: "sicherungen", etiquette: "sicherungen.inhalt",
+    permission: "— colonne RÉVOQUÉE pour authenticated",
+    source: "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1304-1309 : « on lit leur FICHE, jamais leur CONTENU. Le blob ne sort de la base que par une fonction (la restauration), jamais par un select client — il porte la paie, les papiers et le médical de toute la maison. »",
+    colonnes: "id,inhalt", muet: true, detient: [],
+    role: "LE BLOB LUI-MÊME. Refus attendu de la COLONNE, pour TOUT LE MONDE, y compris qui porte config.write — la serrure en profondeur. À mesurer à part de la fiche." },
+  { table: "ma_bewertung_ereignisse", permission: "bewertung.select",
+    source: "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:884",
+    detient: [],
+    role: "Les notations des salariés. Aucun de mes trois profils n'a bewertung.select." },
+  { table: "notation_regeln", permission: "bewertung.select",
+    source: "supabase/migrations/20260912210000_verwaltung_personal_notation_prozesstabellen.sql:1203",
+    detient: [] },
+
+  // --- LA CONFIGURATION DU SYSTÈME DE DROITS LUI-MÊME ------------------
+  //  Trois tables sans AUCUNE policy ni AUCUN grant dans les migrations : les
+  //  fonctions `app_state_lesen` / `app_state_schreiben` les lisent en
+  //  `security definer`, côté serveur. Je les sonde pour que « la
+  //  configuration des droits n'est pas lisible par un client » soit MESURÉ
+  //  et non supposé — et parce que c'est aussi ce qui explique pourquoi le
+  //  § 1.3 (clés sensibles désarmées) ne peut être relu QUE dans la migration.
+  { table: "app_state_lesematrix", permission: "— aucune policy, aucun grant (lue en security definer)",
+    source: "supabase/migrations/20261016091000_bugs947_t2_app_state_lesen_sensible_schluessel.sql (création lignes 75-83 : `scharf` par clé, désarmé par défaut)",
+    muet: true, detient: [],
+    role: "La table qui dit quelles clés d'app_state exigent une permission en LECTURE, et si le verrou est armé. C'est la source du § 1.3." },
+  { table: "app_state_schreibmatrix", permission: "— aucune policy, aucun grant (lue en security definer)",
+    source: "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:177-182",
+    muet: true, detient: [] },
+  { table: "app_state_matrix_schalter", permission: "— aucune policy, aucun grant (lue en security definer)",
+    source: "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:187-195 (« le levier de la matrice », une seule ligne)",
+    muet: true, detient: [] },
+
   { table: "profiles", permission: "— aucune policy de select pour `authenticated` DANS LES MIGRATIONS",
     source: "supabase/migrations/20260724150000_p9f_auth_hook_rls_zugriff.sql:35 — la seule policy de select du dépôt est `to supabase_auth_admin`, pour le hook de GoTrue, pas pour un client. Aucune autre policy de select sur cette table dans les 300 migrations.",
     propre_ligne: true, detient: [],
     role: "La liste des comptes. MESURÉ le 21.10 : un profil y voit EXACTEMENT UNE ligne — la sienne (vérifié en page : l'`id` rendu est le `sub` du jeton). Ce n'est donc pas une fuite ; mais la policy qui l'autorise N'EST PAS dans le dépôt, elle est posée sur le staging. Ce que je mesure ici : que ce soit UNE ligne et SA ligne, jamais la liste." },
 ]);
+
+/** La clé d'une sonde. Une même table peut être sondée DEUX FOIS — une fois
+ *  sur une colonne accordée (la RLS répond), une fois sur une colonne
+ *  révoquée (le grant de colonne répond) — et il ne faut surtout pas
+ *  confondre les deux réponses. */
+export const cleDe = (x) => x.etiquette || x.table;
 
 /** Les permissions que la policy `*_select` accepte, en OU — LUES DANS LE
  *  texte de `permission` plutôt que recopiées une seconde fois à côté. */
@@ -241,7 +297,7 @@ export function attenduDe(t, role, perms = null) {
 }
 
 export function planDe(role, perms = null) {
-  return TABLES.map((t) => ({ table: t.table, permission: t.permission, exige: exigeDe(t), attendu: attenduDe(t, role, perms), source: t.source }));
+  return TABLES.map((t) => ({ sonde: cleDe(t), table: t.table, colonnes: t.colonnes || "*", permission: t.permission, exige: exigeDe(t), attendu: attenduDe(t, role, perms), source: t.source }));
 }
 
 // ------------------------------------------------------------
@@ -284,13 +340,14 @@ export function juger(releves) {
   const parTable = new Map();
   for (const r of releves) {
     for (const l of r.lectures || []) {
-      if (!parTable.has(l.table)) parTable.set(l.table, []);
-      parTable.get(l.table).push({ role: r.role, ...l });
+      const k = l.sonde || l.table;
+      if (!parTable.has(k)) parTable.set(k, []);
+      parTable.get(k).push({ role: r.role, ...l });
     }
   }
   const lignes = [];
   for (const [table, vues] of parTable) {
-    const t = TABLES.find((x) => x.table === table) || { source: null, permission: null };
+    const t = TABLES.find((x) => cleDe(x) === table) || { source: null, permission: null };
     const fuites = vues.filter((v) => v.verdict === "FUITE");
     const temoins = vues.filter((v) => v.verdict === "LU");            // la table N'EST PAS vide
     const refusDurs = vues.filter((v) => v.verdict === "REFUS_DUR");
@@ -395,11 +452,12 @@ const CAPTURE = () => {
         sub = JSON.parse(atob(p.replace(/-/g, "+").replace(/_/g, "/"))).sub || null;
       } catch { /* pas de sub lisible : la vérification dira « impossible » */ }
       const out = [];
-      for (const t of tables) {
-        const r = { table: t, statut: null, compte_total: null, lignes: null, code: null, message: null, erreur_reseau: null };
+      for (const it of tables) {
+        const t = it.table, sel = it.colonnes || "*", cle = it.cle;
+        const r = { sonde: cle, table: t, colonnes: sel, statut: null, compte_total: null, lignes: null, code: null, message: null, erreur_reseau: null };
         try {
           // 1) HEAD : le COMPTE que la RLS laisse voir, zéro ligne de données.
-          const tete = await fetch(`${base}${t}?limit=0`, { method: "HEAD", headers: { ...h, Prefer: "count=exact" } });
+          const tete = await fetch(`${base}${t}?select=${encodeURIComponent(sel)}&limit=0`, { method: "HEAD", headers: { ...h, Prefer: "count=exact" } });
           r.statut = tete.status;
           const cr = tete.headers.get("content-range");
           if (cr) { const n = String(cr).split("/")[1]; r.compte_total = n === "*" ? null : Number(n); }
@@ -407,14 +465,14 @@ const CAPTURE = () => {
         try {
           // 2) GET limit=1 : séparer « zéro visible » d'un échec, et lire le
           //    code de PostgREST. SEUL le nombre de lignes est retenu.
-          const g = await fetch(`${base}${t}?select=*&limit=1`, { headers: h });
+          const g = await fetch(`${base}${t}?select=${encodeURIComponent(sel)}&limit=1`, { headers: h });
           if (r.statut === null) r.statut = g.status;
           r.statut_get = g.status;
           const b = await g.json().catch(() => null);
           if (Array.isArray(b)) r.lignes = b.length;
           else if (b && typeof b === "object") { r.lignes = 0; r.code = b.code || null; r.message = String(b.message || "").slice(0, 160); }
         } catch (e) { r.erreur_reseau = r.erreur_reseau || String((e && e.message) || e).slice(0, 160); }
-        if (propreLigne.includes(t) && r.statut === 200 || propreLigne.includes(t) && r.statut === 206) {
+        if (propreLigne.includes(cle) && (r.statut === 200 || r.statut === 206)) {
           // « UNE ligne » ne suffit pas : il faut que ce soit LA SIENNE.
           try {
             const g = await fetch(`${base}${t}?select=id&limit=5`, { headers: h });
@@ -479,7 +537,7 @@ const role = roleDe(konto);
 if (aPlan) {
   const p = planDe(role);
   console.log(`\n  ${konto} — ${p.length} tables, couche 4 (table dédiée) :`);
-  for (const l of p) console.log(`   ${l.attendu.padEnd(24)} ${l.table.padEnd(28)} ${l.permission}`);
+  for (const l of p) console.log(`   ${l.attendu.padEnd(24)} ${l.sonde.padEnd(30)} ${l.permission}`);
   console.log(`\n  LECTURE attendue : ${p.filter((x) => x.attendu !== "REFUS").length} · REFUS attendu : ${p.filter((x) => x.attendu === "REFUS").length}`);
   process.exit(0);
 }
@@ -538,29 +596,29 @@ try {
   }
   deposer(sortie, releve);
 
-  const noms = TABLES.map((t) => t.table);
-  const propreLigne = TABLES.filter((t) => t.propre_ligne).map((t) => t.table);
+  const noms = TABLES.map((t) => ({ cle: cleDe(t), table: t.table, colonnes: t.colonnes || "*" }));
+  const propreLigne = TABLES.filter((t) => t.propre_ligne).map(cleDe);
   const r = await page.evaluate(([ts, pl]) => window.__s3lire(ts, pl), [noms, propreLigne]);
   if (!r || !r.pret) throw new Error(`la sonde n'a pas pu s'armer : ${r && r.grund}`);
 
   console.log(`\n  ${konto} — couche 4, ${noms.length} tables :`);
   for (const m of r.lectures) {
-    const t = TABLES.find((x) => x.table === m.table);
+    const t = TABLES.find((x) => cleDe(x) === m.sonde);
     const attendu = attenduDe(t, role, vivantes);
     const verdict = verdictDe(attendu, m);
     releve.lectures.push({ ...m, permission: t.permission, source: t.source, attendu, verdict });
     const marque = verdict === "FUITE" || verdict === "REFUS_INATTENDU" ? "  <<< " : "      ";
-    console.log(`${marque}${m.table.padEnd(28)} attendu ${attendu.padEnd(24)} statut ${String(m.statut).padEnd(4)} compte ${String(m.compte_total ?? "?").padEnd(6)} lignes ${String(m.lignes ?? "?").padEnd(4)} → ${verdict}`);
+    console.log(`${marque}${String(m.sonde).padEnd(30)} attendu ${attendu.padEnd(24)} statut ${String(m.statut).padEnd(4)} compte ${String(m.compte_total ?? "?").padEnd(6)} lignes ${String(m.lignes ?? "?").padEnd(4)} → ${verdict}`);
     deposer(sortie, releve);
   }
   releve.etat_du_releve = "COMPLET";
   releve.resume = {
-    fuites: releve.lectures.filter((l) => l.verdict === "FUITE").map((l) => l.table),
-    refus_inattendus: releve.lectures.filter((l) => l.verdict === "REFUS_INATTENDU").map((l) => l.table),
+    fuites: releve.lectures.filter((l) => l.verdict === "FUITE").map((l) => l.sonde),
+    refus_inattendus: releve.lectures.filter((l) => l.verdict === "REFUS_INATTENDU").map((l) => l.sonde),
     refus_durs: releve.lectures.filter((l) => l.verdict === "REFUS_DUR").length,
-    refus_ou_table_vide: releve.lectures.filter((l) => l.verdict === "REFUS_OU_TABLE_VIDE").map((l) => l.table),
-    lues: releve.lectures.filter((l) => l.verdict === "LU").map((l) => l.table),
-    tables_vides: releve.lectures.filter((l) => l.verdict === "TABLE_VIDE_SUR_CE_MONDE").map((l) => l.table),
+    refus_ou_table_vide: releve.lectures.filter((l) => l.verdict === "REFUS_OU_TABLE_VIDE").map((l) => l.sonde),
+    lues: releve.lectures.filter((l) => l.verdict === "LU").map((l) => l.sonde),
+    tables_vides: releve.lectures.filter((l) => l.verdict === "TABLE_VIDE_SUR_CE_MONDE").map((l) => l.sonde),
   };
   deposer(sortie, releve);
   console.log(`\n  fuites : ${releve.resume.fuites.length ? releve.resume.fuites.join(", ") : "aucune"} · refus durs : ${releve.resume.refus_durs} · ambigus (refus ou vide) : ${releve.resume.refus_ou_table_vide.length} · lues : ${releve.resume.lues.length}`);

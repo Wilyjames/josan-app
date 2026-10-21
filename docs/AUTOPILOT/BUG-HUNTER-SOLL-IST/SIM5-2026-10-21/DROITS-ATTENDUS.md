@@ -789,8 +789,8 @@ montre que les tables que les écrans du profil lisent **déjà**, jamais ce qui
 arriverait s'il demandait celle d'un autre métier. **Un écran peut refuser
 parfaitement pendant que la table reste ouverte au réseau.**
 
-`scripts/s3/table-lecture.mjs` pose donc la question directement : **25 tables
-dédiées, sous chacun des trois comptes, en LECTURE SEULE** — un
+`scripts/s3/table-lecture.mjs` pose donc la question directement : **36 sondes
+sur 34 tables dédiées, sous chacun des trois comptes, en LECTURE SEULE** — un
 `HEAD … Prefer: count=exact` (aucune ligne ne revient, seulement le compte que
 la RLS laisse voir) suivi d'un `GET …?select=*&limit=1` (pour séparer « zéro
 visible » d'un échec et lire le code de PostgREST). **Aucun INSERT, aucun
@@ -838,28 +838,62 @@ exige qu'un écran DISE qu'il ne sait pas.
   1305 : « les seuils Grün/Orange/Rot : tout le monde les LIT ». **6** lignes
   aux trois. Des seuils, pas des faits.
 
-**Deux tables qu'AUCUN client n'atteint — la quatrième valeur du point 4.**
-`mitarbeiter` et `akten` rendent `403` / `42501 permission denied for table`
-aux trois profils. **Ce n'est pas un refus de droit, c'est une source non
-lue** : la policy `*_select` existe, elle cite une permission
-(`mitarbeiter.select`, `projekte.select`), et aucun client authentifié ne
-parvient jusqu'à elle, faute de `GRANT`.
+**CORRECTION D'UNE DE MES PROPRES AFFIRMATIONS, du même jour.** Le premier
+passage de cette sonde demandait `select=*`, et j'en avais conclu que
+`mitarbeiter` était « une table qu'aucun client n'atteint, les 120 fiches
+réelles derrière une porte close ». **C'est faux, et c'est ma question qui
+était mal posée.** Le `revoke select on public.mitarbeiter from authenticated`
+(`20260718400000_p5_dokumente_kosten_notation_todos.sql:661`) est **suivi
+immédiatement d'un grant PAR COLONNE** (lignes 662-666) qui rouvre dix-huit
+colonnes et n'en exclut qu'une : `zuverlaessigkeit`. Mon `select=*` butait sur
+la colonne exclue, et PostgreSQL répond à cela
+`42501 permission denied for table mitarbeiter` — le message nomme la TABLE
+alors que c'est la COLONNE qui refuse. Demandée sur des colonnes accordées, la
+table rend **193 lignes** aux trois profils, qui portent tous
+`mitarbeiter.select`. **Un refus de colonne et un refus de table se
+ressemblent, et ils ne disent pas la même chose.**
 
-- `mitarbeiter` : `revoke select on public.mitarbeiter from authenticated`,
-  `20260718400000_p5_dokumente_kosten_notation_todos.sql:661`. Les 120 fiches
-  réelles du staging sont derrière cette porte close ; le client lit le
-  magasin `app_state`, pas la table. **Un 403 ici est le bon résultat.**
-- `akten` : policy posée le 29.09
-  (`20260929002000_akten_tabelle_und_klasse.sql:51`), **aucun `grant` dans ce
-  fichier** ; depuis le 12.09 les privilèges par défaut n'ouvrent plus rien à
-  `authenticated`.
+**Une table qu'aucun client n'atteint — la quatrième valeur du point 4.**
+`akten` rend `403` / `42501` aux trois : policy posée le 29.09
+(`20260929002000_akten_tabelle_und_klasse.sql:51`), **aucun `grant` nulle part
+dans les migrations**, et depuis le 12.09 les privilèges par défaut n'ouvrent
+plus rien à `authenticated`. **Ce n'est pas un refus de droit, c'est une
+source non lue** : la policy cite `projekte.select`, et aucun client
+authentifié ne parvient jusqu'à elle. Une règle de droits qu'aucun appel n'a
+jamais éprouvée.
 
-J'insiste parce que la confusion est facile et coûteuse : **un 403 de GRANT
-absent et un refus de RLS se ressemblent, et ils ne disent pas la même
-chose.** Le premier dit « personne ne passe, la règle écrite au-dessus dort » ;
-le second dit « la règle a jugé ce compte ». Une policy qui cite
-`projekte.select` sur une table qu'aucun client n'atteint n'a encore jamais
-été éprouvée par rien.
+**La troisième serrure : la colonne.** Deux colonnes sont révoquées à
+`authenticated`, et c'est ce qui protège le plus :
+
+| sonde | ce que la colonne porte | mesuré sur les trois |
+|---|---|---|
+| `mitarbeiter.zuverlaessigkeit` | la note de fiabilité d'un salarié ; exposée seulement par la vue `mitarbeiter_bewertung` sous `bewertung.select` | **403 / 42501** |
+| `sicherungen.inhalt` | le blob d'une photo de la maison — « il porte la paie, les papiers et le médical de toute la maison » (commentaire, `20260912230000_j1_journale_und_audits.sql:1304-1305`) | **403 / 42501** |
+
+Le refus y vient de la colonne, **avant même que la RLS juge** — donc il vaut
+aussi pour qui porte la permission. Le blob ne sort de la base que par une
+fonction de restauration, jamais par un `select` client, et c'est **mesuré**.
+Ces deux sondes sont tenues à part de celles de la fiche, pour que la serrure
+qui a répondu soit toujours nommée.
+
+**La configuration du système de droits n'est pas lisible par un client.**
+`app_state_lesematrix`, `app_state_schreibmatrix` et
+`app_state_matrix_schalter` rendent `403` / `42501` aux trois : aucune policy,
+aucun grant — les fonctions `app_state_lesen` / `app_state_schreiben` les
+lisent en `security definer`, côté serveur. C'est la bonne hygiène, et c'est
+aussi **pourquoi le § 1.3 ne peut être relu que dans la migration** : l'état
+`scharf` des clés sensibles n'est pas interrogeable depuis un écran. Ce n'est
+pas un blanc de mesure, c'est la limite de ce qu'un client peut savoir.
+
+**Les journaux, les photos et les notations — mesurés, et en blanc.**
+`event_log` (`verlauf.select`, `20260717000005_rls.sql:549`, avec un `grant
+select` explicite ligne 582), `reset_protokolle` et `baustellen_loeschungen`
+(même permission), la FICHE de `sicherungen` (`config.write` — administrator
+et geschaeftsfuehrung seuls), `ma_bewertung_ereignisse` et `notation_regeln`
+(`bewertung.select`) rendent tous **`200` + zéro ligne** aux trois profils.
+Aucune fuite : **aucun de mes trois profils n'en voit une seule ligne.** Mais
+aucun d'eux ne porte ces permissions non plus, donc le zéro reste ambigu et
+part en blanc nommé. Les témoins existent et ils sont nommés plus bas.
 
 **`profiles` : une ligne, et c'est la sienne.** Les trois profils y lisent
 exactement **1** ligne, et la vérification faite **en page** (l'`id` rendu
@@ -880,35 +914,49 @@ staging comme dans le dépôt. Le resserrement Q15 ne tient donc pas seulement �
 l'écran (§ 6.5) : il tient aussi dans la table qui fait loi pour `authorize()`.
 Aucune permission en trop, aucune manquante, sur aucun des trois.
 
-**Onze blancs, en deux causes qu'il ne faut pas mélanger :**
+**Dix-sept blancs, en deux causes qu'il ne faut pas mélanger :**
 
 1. **La table est vide sur ce monde** (3) — `statistik_kostenmodell`,
    `zeitbefunde`, `kraftstoff_wochen` : un profil autorisé les lit de plein
    droit et n'y voit rien. Tant qu'elles ne portent aucune ligne, le zéro
    rendu aux autres ne prouve aucun refus. Se ferme quand le monde portera un
    objet de ce domaine.
-2. **Aucun témoin autorisé parmi mes trois comptes** (8) — les cinq `lohn_*`
-   (`lohn_stundensaetze`, `lohn_funktionszusaetze`, `lohn_abrechnungen`,
-   `lohn_konfig`, `lohn_exporte`), les deux `personal.select`
-   (`personalakte_dokumente`, `medizinisch_zugriffe`) et `bareme`. Aucun de
-   mes trois profils ne porte `lohnsatz.select`, `lohn.select`,
-   `personal.select` ni `einsatzsteuerung.select` : il n'y a personne, de ce
-   côté-ci de la règle des comptes, pour dire si ces tables portent des
-   lignes. **Un zéro sans témoin ne vaut pas un refus.**
+2. **Aucun témoin autorisé parmi mes trois comptes** (14) — aucun de mes
+   trois profils ne porte la permission qu'exige leur policy, donc il n'y a
+   personne, de ce côté-ci de la règle des comptes, pour dire si ces tables
+   portent des lignes. **Un zéro sans témoin ne vaut pas un refus.**
 
-   Ces huit-là se ferment **en une commande, par la ligne qui tient le bon
-   compte** — et c'est une mesure précise à demander, pas un vœu :
+   | permission | tables en blanc | qui la porte, et chez qui |
+   |---|---|---|
+   | `lohnsatz.select` | `lohn_stundensaetze`, `lohn_funktionszusaetze` | `lohn`, `qm` (S2) ; `master`, `chefin` (S1) |
+   | `lohn.select` | `lohn_abrechnungen`, `lohn_konfig`, `lohn_exporte` | `lohn`, `qm`, `einsatzleiter` (S2/S1) |
+   | `personal.select` | `personalakte_dokumente`, `medizinisch_zugriffe` | `verwaltung`, `master`, `chefin` (S1) |
+   | `verlauf.select` | `event_log`, `reset_protokolle`, `baustellen_loeschungen` | `teamleiter`, `master`, `chefin` (S1) |
+   | `bewertung.select` | `ma_bewertung_ereignisse`, `notation_regeln` | `einsatzleiter`, `teamleiter`, `master`, `chefin` (S1) |
+   | `config.write` | `sicherungen` (la fiche) | `master`, `chefin` (S1) **seuls** |
+   | `einsatzsteuerung.select` | `bareme` | `einsatzleiter`, `teamleiter`, `unterkunft`, `fahrgemeinschaft` (S1/S5) |
+
+   Ces quatorze-là se ferment **en une commande, par la ligne qui tient le
+   bon compte** — et c'est une mesure précise à demander, pas un vœu :
    `p-rolle-lohn` (S2) porte `lohn.select` et `lohnsatz.select`,
    `p-rolle-qm` (S2) les porte aussi en lecture seule
    (`20261001120200_qm1_lohn_lesen_qualitaetsmanagement.sql`), et
-   `p-rolle-verwaltung` (S1) porte `personal.select`. Il suffit que l'une
-   d'elles joue `node scripts/s3/table-lecture.mjs p-rolle-lohn --ligne S2` :
-   si elle y voit des lignes là où mes trois voient zéro, **le refus de
-   `lohn_stundensaetze` — la frontière Q15 au niveau de la table — est
-   démontré**, et c'est le refus qui compte le plus de tous ceux de ce
-   paragraphe.
+   `p-rolle-verwaltung` (S1) porte `personal.select`, `p-rolle-teamleiter`
+   (S1) porte `verlauf.select`, `bewertung.select` et `statistik.select`, et
+   `p-rolle-master` / `p-rolle-chefin` (S1) portent tout, `config.write`
+   compris. Il suffit que chacune joue
+   `node scripts/s3/table-lecture.mjs p-rolle-<le sien> --ligne <Sx>` : si
+   l'autorisé y voit des lignes là où mes trois voient zéro, **le refus est
+   démontré**. Deux comptes suffiraient à fermer les quatorze :
+   `p-rolle-lohn` (S2) et `p-rolle-master` ou `p-rolle-chefin` (S1).
 
-**Zéro fuite, zéro écart** sur les 75 lectures (25 tables × 3 profils).
+   Celui qui compte le plus est `lohn_stundensaetze` — **la frontière Q15 au
+   niveau de la table**. Celui qui compte le plus après lui est la fiche de
+   `sicherungen` : son contenu est déjà prouvé inatteignable (serrure de
+   colonne, ci-dessus), mais savoir si un profil de métier voit seulement
+   qu'une photo EXISTE demande un témoin que seule la Direction porte.
+
+**Zéro fuite, zéro écart** sur les 108 lectures (36 sondes × 3 profils).
 Preuves : `RUN/evidence/S3-fuite/{statistiker,projektmanager,kraftstoff}.json`
 et `RUN/evidence/S3-fuite/ARBITRAGE.json`.
 

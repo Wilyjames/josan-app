@@ -6,7 +6,7 @@
     "statistiker",
     "kraftstoff"
   ],
-  "compte_des_tables": 25,
+  "compte_des_tables": 36,
   "ecarts": [],
   "blancs": [
     {
@@ -63,6 +63,36 @@
       "table": "bareme",
       "verdict": "BLOCKED_ENV",
       "pourquoi": "AUCUN des trois profils de cette ligne ne détient einsatzsteuerung.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé)."
+    },
+    {
+      "table": "event_log",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient verlauf.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé)."
+    },
+    {
+      "table": "reset_protokolle",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient verlauf.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé)."
+    },
+    {
+      "table": "baustellen_loeschungen",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient verlauf.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé)."
+    },
+    {
+      "table": "sicherungen",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient config.write : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé)."
+    },
+    {
+      "table": "ma_bewertung_ereignisse",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient bewertung.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé)."
+    },
+    {
+      "table": "notation_regeln",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient bewertung.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé)."
     }
   ],
   "tables": [
@@ -134,8 +164,41 @@
     },
     {
       "table": "mitarbeiter",
-      "permission": "mitarbeiter.select (policy) — mais GRANT RETIRÉ",
-      "source": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:661 (« revoke select on public.mitarbeiter from authenticated ») ; la policy qui cite mitarbeiter.select est à 20260717000005_rls.sql:297 et reste dormante pour un client",
+      "permission": "mitarbeiter.select",
+      "source": "supabase/migrations/20260717000005_rls.sql:297 pour la policy ; le GRANT est PAR COLONNE — 20260718400000_p5_dokumente_kosten_notation_todos.sql:661-666 révoque la table puis rouvre dix-huit colonnes, `zuverlaessigkeit` EXCLUE",
+      "verdict": "LECTURE_CONFORME",
+      "pourquoi": "Tous les profils mesurés la lisent, et le Soll le veut (mitarbeiter.select).",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "LECTURE",
+          "statut": 206,
+          "compte_total": 193,
+          "lignes": 1,
+          "verdict": "LU"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "LECTURE",
+          "statut": 206,
+          "compte_total": 193,
+          "lignes": 1,
+          "verdict": "LU"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "LECTURE",
+          "statut": 206,
+          "compte_total": 193,
+          "lignes": 1,
+          "verdict": "LU"
+        }
+      ]
+    },
+    {
+      "table": "mitarbeiter.zuverlaessigkeit",
+      "permission": "— colonne RÉVOQUÉE pour authenticated",
+      "source": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:661-666 : la colonne `zuverlaessigkeit` n'est PAS dans le grant, et n'est exposée que par la vue `mitarbeiter_bewertung` sous authorize('bewertung.select')",
       "verdict": "MUET_CONFORME",
       "pourquoi": "Aucun client authentifié n'atteint la table (42501 : pas de GRANT). La policy citée reste dormante — ce n'est pas un refus de droit, c'est une SOURCE NON LUE.",
       "par_profil": [
@@ -855,6 +918,336 @@
           "compte_total": 0,
           "lignes": 0,
           "verdict": "REFUS_OU_TABLE_VIDE"
+        }
+      ]
+    },
+    {
+      "table": "event_log",
+      "permission": "verlauf.select",
+      "source": "supabase/migrations/20260717000005_rls.sql:549 (et `grant select on public.event_log to authenticated` à la ligne 582 : la table EST atteignable, c'est la RLS qui juge)",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient verlauf.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé).",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        }
+      ]
+    },
+    {
+      "table": "reset_protokolle",
+      "permission": "verlauf.select",
+      "source": "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1152",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient verlauf.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé).",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        }
+      ]
+    },
+    {
+      "table": "baustellen_loeschungen",
+      "permission": "verlauf.select",
+      "source": "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1168 (bloc des journaux de suppression)",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient verlauf.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé).",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        }
+      ]
+    },
+    {
+      "table": "sicherungen",
+      "permission": "config.write",
+      "source": "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1168-1170 pour la policy ; le GRANT est PAR COLONNE, lignes 1306-1309 — dix-sept colonnes de la FICHE, `inhalt` exclue",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient config.write : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé).",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        }
+      ]
+    },
+    {
+      "table": "sicherungen.inhalt",
+      "permission": "— colonne RÉVOQUÉE pour authenticated",
+      "source": "supabase/migrations/20260912230000_j1_journale_und_audits.sql:1304-1309 : « on lit leur FICHE, jamais leur CONTENU. Le blob ne sort de la base que par une fonction (la restauration), jamais par un select client — il porte la paie, les papiers et le médical de toute la maison. »",
+      "verdict": "MUET_CONFORME",
+      "pourquoi": "Aucun client authentifié n'atteint la table (42501 : pas de GRANT). La policy citée reste dormante — ce n'est pas un refus de droit, c'est une SOURCE NON LUE.",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        }
+      ]
+    },
+    {
+      "table": "ma_bewertung_ereignisse",
+      "permission": "bewertung.select",
+      "source": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:884",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient bewertung.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé).",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        }
+      ]
+    },
+    {
+      "table": "notation_regeln",
+      "permission": "bewertung.select",
+      "source": "supabase/migrations/20260912210000_verwaltung_personal_notation_prozesstabellen.sql:1203",
+      "verdict": "BLOCKED_ENV",
+      "pourquoi": "AUCUN des trois profils de cette ligne ne détient bewertung.select : il n'y a pas de témoin pour dire si la table porte des lignes, donc « refusé » et « vide » restent indistinguables. À rejouer par la ligne qui tient un compte portant cette permission (c'est la mesure qu'attend l'instrument partagé).",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "REFUS",
+          "statut": 200,
+          "compte_total": 0,
+          "lignes": 0,
+          "verdict": "REFUS_OU_TABLE_VIDE"
+        }
+      ]
+    },
+    {
+      "table": "app_state_lesematrix",
+      "permission": "— aucune policy, aucun grant (lue en security definer)",
+      "source": "supabase/migrations/20261016091000_bugs947_t2_app_state_lesen_sensible_schluessel.sql (création lignes 75-83 : `scharf` par clé, désarmé par défaut)",
+      "verdict": "MUET_CONFORME",
+      "pourquoi": "Aucun client authentifié n'atteint la table (42501 : pas de GRANT). La policy citée reste dormante — ce n'est pas un refus de droit, c'est une SOURCE NON LUE.",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        }
+      ]
+    },
+    {
+      "table": "app_state_schreibmatrix",
+      "permission": "— aucune policy, aucun grant (lue en security definer)",
+      "source": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:177-182",
+      "verdict": "MUET_CONFORME",
+      "pourquoi": "Aucun client authentifié n'atteint la table (42501 : pas de GRANT). La policy citée reste dormante — ce n'est pas un refus de droit, c'est une SOURCE NON LUE.",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        }
+      ]
+    },
+    {
+      "table": "app_state_matrix_schalter",
+      "permission": "— aucune policy, aucun grant (lue en security definer)",
+      "source": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:187-195 (« le levier de la matrice », une seule ligne)",
+      "verdict": "MUET_CONFORME",
+      "pourquoi": "Aucun client authentifié n'atteint la table (42501 : pas de GRANT). La policy citée reste dormante — ce n'est pas un refus de droit, c'est une SOURCE NON LUE.",
+      "par_profil": [
+        {
+          "role": "projektmanager",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "statistiker",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
+        },
+        {
+          "role": "kraftstoff",
+          "attendu": "MUET_SANS_GRANT",
+          "statut": 403,
+          "compte_total": null,
+          "lignes": 0,
+          "verdict": "MUET_CONFORME"
         }
       ]
     },

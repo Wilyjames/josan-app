@@ -214,3 +214,46 @@ from authenticated`, `20260718400000…:661`) et `akten` (policy du 29.09, aucun
 la policy existe, elle cite une permission, et **personne** ne parvient
 jusqu'à elle. Une règle de droits qu'aucun appel n'a jamais éprouvée. À ne
 pas compter comme un refus réussi — c'est la « source non lue » du point 4.
+
+## 21.10.2026 — une serrure de plus, et une affirmation de moi à corriger
+
+**Ce que j'avais écrit, et qui était faux.** Le premier passage de la sonde de
+couche 4 demandait `select=*`. `mitarbeiter` répondait
+`42501 permission denied for table mitarbeiter`, et j'en ai conclu — et
+**publié dans `DROITS-ATTENDUS.md § 6.7` et dans un message de commit** — que
+la table était « une source qu'aucun client n'atteint, les 120 fiches réelles
+derrière une porte close ». **Non.** Le `revoke select … from authenticated`
+(`20260718400000…:661`) est suivi **immédiatement** d'un `grant select (id,
+name, tel, …)` (lignes 662-666) qui rouvre dix-huit colonnes et n'en exclut
+qu'une : `zuverlaessigkeit`. Mon `select=*` butait sur la colonne exclue.
+Demandée sur des colonnes accordées, la table rend **193 lignes** aux trois
+profils, qui portent tous `mitarbeiter.select`. Corrigé dans le Soll, en
+nommant la correction plutôt qu'en la glissant.
+
+**Le piège, et pourquoi il est méchant.** PostgreSQL répond à un refus de
+COLONNE par un message qui nomme la TABLE. `permission denied for table X`
+peut donc vouloir dire « cette table t'est fermée » **ou** « une des colonnes
+que tu as demandées t'est fermée ». Un `select=*` ne permet pas de distinguer
+les deux, et il suffit d'une seule colonne protégée pour que toute la table
+paraisse close. **Une sonde de droits qui demande `*` mesure la colonne la
+mieux gardée, pas la table.**
+
+**Règle appliquée depuis.** Chaque sonde porte ses colonnes
+(`colonnes:` dans `TABLES`), et une table dont une colonne est révoquée est
+sondée **deux fois**, sous deux étiquettes distinctes : une fois sur une
+colonne accordée, pour que la RLS réponde ; une fois sur la colonne révoquée,
+pour mesurer la serrure de colonne à part. Deux colonnes sont dans ce cas sur
+ce monde — `mitarbeiter.zuverlaessigkeit` (la note de fiabilité, exposée
+seulement par la vue `mitarbeiter_bewertung` sous `bewertung.select`) et
+`sicherungen.inhalt` (le blob, « il porte la paie, les papiers et le médical
+de toute la maison »). Les deux refusent aux trois profils, et ce refus-là
+vaut **aussi pour qui porte la permission** : il est antérieur à la RLS.
+
+**Comment j'ai attrapé les deux.** Pas par relecture : par un chiffre qui ne
+ressemblait à rien. `master` et `chefin` annoncés avec 5 lectures attendues
+sur 25, pour la Direction — c'est ce qui a mené au nom de rôle côté base. Et
+l'étalon `mitarbeiter` rendant zéro alors que le staging porte des fiches
+réelles — c'est ce qui a mené à la colonne. **Les deux étalons ont servi à
+ça, et à rien d'autre : ils ne mesurent pas Josan, ils mesurent l'instrument.**
+Une sonde de droits sans étalon ne sait pas si elle voit, et elle écrit des
+refus imaginaires avec aplomb.

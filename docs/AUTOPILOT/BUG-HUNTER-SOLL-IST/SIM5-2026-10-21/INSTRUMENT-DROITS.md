@@ -133,7 +133,7 @@ node … /table-lecture.mjs <p-rolle-xxx> --plan-seulement     (ce qui sera dema
 node … /table-lecture.mjs --juger --ligne <Sx>               (l'arbitrage, sans navigateur)
 ```
 
-Vingt-cinq tables dédiées, **en lecture seule** : un
+Trente-six sondes sur trente-quatre tables dédiées, **en lecture seule** : un
 `HEAD … Prefer: count=exact` (aucune ligne ne revient, seulement le compte que
 la RLS laisse voir à ce profil) puis un `GET …?select=*&limit=1` (pour séparer
 « zéro visible » d'un échec et lire le code de PostgREST). **Aucun INSERT,
@@ -193,7 +193,21 @@ ne porte la permission qu'exige leur policy. **Trois comptes les ferment :**
 compte le plus de tous. Une commande, deux minutes, et il est démontré au lieu
 d'être supposé.
 
-### Un piège déjà payé ici aussi
+### Deux pièges déjà payés ici aussi — ne les repayez pas
+
+**Une sonde qui demande `select=*` mesure la colonne la mieux gardée, pas la
+table.** PostgreSQL répond à un refus de COLONNE par un message qui nomme la
+TABLE : `permission denied for table X` peut vouloir dire « cette table t'est
+fermée » ou « une des colonnes que tu as demandées t'est fermée ». Sur ce
+monde, deux colonnes sont révoquées à `authenticated` —
+`mitarbeiter.zuverlaessigkeit` et `sicherungen.inhalt` — et il a suffi de
+cela pour que `mitarbeiter` paraisse close alors qu'elle rend **193 lignes**
+sur ses colonnes accordées. Chaque sonde porte donc ses `colonnes`, et une
+table dont une colonne est révoquée est sondée **deux fois**, sous deux
+étiquettes. Si vous ajoutez une table : vérifiez son `grant` avant de
+conclure quoi que ce soit d'un `42501`.
+
+
 
 **Le nom du rôle côté base n'est pas celui du profil côté app.** `master` est
 `administrator`, `chefin` `geschaeftsfuehrung`, `material`
