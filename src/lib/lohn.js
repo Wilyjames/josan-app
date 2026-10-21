@@ -1,5 +1,5 @@
 import { clean, gleicherName, parseHM, rund2 } from "./format.js";
-import { revDate, isoDay } from "./dates.js";
+import { revDate, isoDay, minutenSeitBasis } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
@@ -906,26 +906,26 @@ export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="1
 // panneau « Dem Team fehlt ein Sakra » ne doit pas le contredire.
 export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitfunktion));
 // Pause = konfigurierbar via Stammdaten (PAUSENREGEL). Standard: ab 5h→30, ab 9h→45, ab 10h→60.
-// AUDIT 25.07 (scénario « retranchements ») : `d<=0 ⇒ +1440` transformait une
-// heure de fin IDENTIQUE à l'heure de début (07:00-07:00, faute de frappe
-// courante) en une garde de 24 h — soit 23 h nettes payées. Aucune Schicht de
-// 24 h n'est légale (ArbZG : 10 h, 12 h à titre exceptionnel), et une saisie
-// « 07:00-07:00 » ne peut donc être qu'une erreur : elle vaut zéro, ce qui la
-// rend visible au lieu de la payer. Le franchissement de minuit (22:00-06:00,
-// d strictement négatif) reste traité comme avant.
-// AUDIT G16 — « 25:99 » N'EST PAS UNE HEURE.
-// `parseHM` accepte n'importe quel nombre à deux chiffres : « 25:99-99:99 »
-// (une faute de frappe pour 05:59-09:59, ou un vieil import) devenait 4 380
-// minutes nettes — 73 heures, 1 588,24 € pour UNE Schicht au taux de base.
-// Le même raisonnement que pour « 07:00-07:00 » quelques lignes plus haut :
-// une saisie impossible ne se paie pas, elle vaut zéro — et zéro se voit.
-// 24:00 reste valable : c'est minuit écrit à la fin d'un poste (22:00-24:00
-// = 120 min, vérifié).
+// AUDIT 25.07 (scénario « retranchements ») : `d<=0 ⇒ +1440` transformait une heure de fin
+// IDENTIQUE à l'heure de début (07:00-07:00, faute de frappe courante) en une garde de 24 h, soit
+// 23 h nettes payées. Aucune Schicht de 24 h n'est légale (ArbZG : 10 h, 12 h à titre
+// exceptionnel) : « 07:00-07:00 » ne peut donc être qu'une erreur, elle vaut zéro, ce qui la rend
+// visible au lieu de la payer. Le franchissement de minuit (22:00-06:00, d strictement négatif)
+// reste traité comme avant. AUDIT G16 — « 25:99 » N'EST PAS UNE HEURE : `parseHM` accepte
+// n'importe quel nombre à deux chiffres, et « 25:99-99:99 » (faute de frappe pour 05:59-09:59, ou
+// vieil import) devenait 4 380 minutes nettes — 73 heures, 1 588,24 € pour UNE Schicht au taux de
+// base. Même raisonnement : une saisie impossible ne se paie pas, elle vaut zéro — et zéro se
+// voit. 24:00 reste valable : c'est minuit écrit à la fin d'un poste (22:00-24:00 = 120 min).
+// 21.10.2026 · DÉCISION DE WILFRID — LA NUIT DU CHANGEMENT D'HEURE SE PAIE EN TEMPS ÉCOULÉ.
+// `b-a` soustrait des heures d'HORLOGE : le changement d'heure ne pouvait pas y entrer, et la
+// nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
+// l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
+// vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
 const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
 
-export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);
+export function netMinutes(von,bis,datum){const a=parseHM(von),b=parseHM(bis);
   if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
-  let d=b-a;if(d===0)return 0;if(d<0)d+=1440;
+  let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
   return Math.max(0,d-pauseMinFor(d));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
 // DATEV et le calcul du mois) : les auteurs attendaient de cette fonction
