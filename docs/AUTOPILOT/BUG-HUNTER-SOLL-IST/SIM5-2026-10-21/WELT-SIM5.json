@@ -1,0 +1,14 @@
+{
+  "schema": "sim5-welt-v1",
+  "run_id": "SIM5-2026-10-21",
+  "maj_le": "2026-10-21T09:30:00+02:00",
+  "etat": "AUCUN OBJET DE JEU CREE — bloque avant le premier geste a l'ecran (voir STATE.json, blocage JOSAN_V10_KAMPAGNE_PASSWORT).",
+  "comptes": {
+    "bureau_p_rolle": [],
+    "mitarbeiter_p_sim5_m0x": [],
+    "note": "Les 15 p-rolle-* existent deja cote Supabase staging (poses par une campagne anterieure, rollen-konten.mjs) ; aucune session n'a encore ete OUVERTE par cette campagne SIM5 (etat hors depot, jamais ecrit faute de connexion reussie)."
+  },
+  "baustellen": { "A": null, "B": null, "C": null, "note": "Non creees : chapitre 5-6 (S023-S031) pas encore joue." },
+  "objets": [],
+  "note_generale": "Ce fichier sera rempli au fil des chapitres, des que le mot de passe de campagne permettra le premier geste a l'ecran. Chaque objet cree (Baustelle, Schicht, document, Lohnsatz...) y portera son id, son nom, ses dates et le compte qui l'a cree."
+}

@@ -64,8 +64,10 @@ vide :
   valeurs seront ensuite relues à l'écran, qui seul ferme l'étape.
 - **S5** relève les six langues et le 375 px sur les écrans de bureau déjà
   accessibles, et écrit `RUN/FORMES-BASE.md`.
-- **O1 à O7** font chacun une **relecture adverse de leur périmètre** contre les
-  attentes du contrat, et écrivent leurs constats dans
-  `RUN/STATIC-CANDIDATES-<ligne>.md`. Ce sont des **suspicions**, pas des défauts
-  démontrés : elles ne comptent pas, et aucune ne se corrige avant qu'une mesure
-  d'écran ou un test l'ait reproduite.
+- **O1 à O7 attendent, et c'est leur travail.** Ordre de Wilfrid du 21.10 : « les
+  Opus ne commencent le travail que quand il va falloir corriger ». Chaque ligne
+  de correction se pose (`checkout`, `npm ci`), vérifie qu'elle sait lancer un
+  test ciblé et le Gate Sweep d'une porte, écrit cette vérification dans
+  `RUN/etat/<ligne>.json`, **puis s'arrête**. Pas de relecture de code, pas de
+  liste de candidats, pas de correctif d'avance. Elle ne repart que quand un
+  écart **prouvé à l'écran et contre-vérifié** tombe dans son périmètre.
