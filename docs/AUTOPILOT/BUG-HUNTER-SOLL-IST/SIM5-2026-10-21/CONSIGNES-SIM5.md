@@ -72,13 +72,17 @@ distingue une mesure valide d'une mesure prise à cheval sur deux codes.
 |---|---|---|---|
 | 21.10, 05 h 51 | `index-BvEHn-A8.js` | `185da26c5` | clause 552 : Material dans la Schicht du Mitarbeiter, « 200 ARB » devient « 200 HELFER » |
 | 21.10, 11 h 24 | `index-C4T0R-zg.js` | `263e32aa0` | clause 553 : l'empreinte de la fonction se compare par code, les confirmations Helfer ne se relisent plus « geändert » |
-| 21.10, ~12 h 40 | — | — | **ANNONCÉE PUIS REPORTÉE** : la suite complète du lot 554 rend EXIT=1, six rouges dans quatre fichiers. **Rien n'est parti.** |
+| 21.10, ~12 h 40 | — | — | **ANNONCÉE PUIS REPORTÉE**, rien n'est parti : la suite du lot 554 rendait EXIT=1 |
+| 21.10, **~13 h 15 annoncée** | `index-CpZ1VDes.js` | `ac3d9d4ba` | clause 554, six rouges instruits, voir ci-dessous |
 
-**Le build servi reste donc `index-C4T0R-zg.js` (`263e32aa0`)**, vérifié sur les
-deux mondes. Une mesure prise maintenant n'enjambe rien.
+**Tant qu'elle n'est pas partie, le build servi reste `index-C4T0R-zg.js`
+(`263e32aa0`)** — c'est la coordination qui confirmera la bascule dans ce
+tableau, après l'avoir lue elle-même sur les deux mondes. **Ne crois pas une
+heure annoncée : crois le `build_servi` que tu lis sur ta page.** La première
+annonce de 12 h 40 n'a pas eu lieu.
 
-**⚠ Quand la bascule du lot 554 partira — nouvelle heure non connue — elle
-touchera trois choses que nous mesurons :**
+**⚠ Quand la bascule du lot 554 partira, elle touchera trois choses que nous
+mesurons :**
 
 1. **La ligne Material change de forme** dans la Schicht du Mitarbeiter et dans
    le texte WhatsApp : désormais « Warnkegel 3 Stück, Vorhaltung (LKW 7) », les
