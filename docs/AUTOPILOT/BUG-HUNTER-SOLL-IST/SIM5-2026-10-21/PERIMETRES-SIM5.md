@@ -22,6 +22,38 @@ BUGS-947 : périmètres disjoints, zéro conflit).
 **Seule S1 ouvre un compte salarié.** Les autres passent par
 `RUN/DEMANDES-MA.jsonl` et continuent autre chose en attendant.
 
+### Les 80 contrôles profil × salarié : chacun mesure SES profils
+
+> **⚠ Correction de la coordination, 21.10 vers 13 h — seconde contradiction de
+> mon découpage, trouvée par S3.** Le tableau donnait à S3 « les 80 contrôles »
+> alors qu'elle ne détient que trois profils : **65 des 80 exigeaient un compte
+> d'une autre ligne**, c'est-à-dire exactement ce que la règle des comptes
+> interdit. La faute est dans ce fichier.
+
+Les 80 contrôles `DEP-<role>-M0x` se répartissent donc **par propriétaire du
+compte**, et ils tombent juste :
+
+| Ligne | Ses profils | Ses contrôles |
+|---|---|---|
+| S1 | master, chefin, teamleiter, einsatzleiter, verwaltung, **mitarbeiter** | 30 |
+| S2 | lohn, lnb, qm | 15 |
+| S3 | projektmanager, statistiker, kraftstoff | 15 |
+| S4 | fuhrpark, material | 10 |
+| S5 | unterkunft, fahrgemeinschaft | 10 |
+| | **16 profils** | **80** |
+
+**S3 reste la ligne des droits** : c'est elle qui écrit le Soll
+(`RUN/DROITS-ATTENDUS.md` — ce que chaque profil doit pouvoir et ne pas
+pouvoir, avec `fichier:ligne`), elle qui fournit l'instrument
+(`mesure-droits.mjs`), et elle qui **consolide** les cinq relevés dans
+`RUN/ist/profils-80.json` à la fin. Les quatre autres lignes jouent leurs
+contrôles **avec son Soll et son instrument**, chacune sous ses propres
+comptes, et écrivent `RUN/ist/profile-<role>.json`.
+
+Les transversaux d'acteur **X01 GOOD ACTOR, X02 WRONG ACTOR et X03 LIVE RIGHT
+REMOVED** restent à S3 sur ses propres portes ; chaque autre ligne les mesure
+aussi sur les portes qu'elle traverse, et S3 les rassemble.
+
 Les transversaux restants se jouent là où ils tombent : X05 MISSING REASON, X06
 CAS, X07 DOUBLE CLICK, X08 IDEMPOTENCE, X09 AUDIT, X10 NOTIFICATION, X11
 RÜCKWEG, X13 offline et X20 frontière humaine appartiennent à **S1**, qui les
