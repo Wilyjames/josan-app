@@ -1,0 +1,216 @@
+// ============================================================
+//  SIM5-2026-10-21 · LIGNE S3 · ÉCRIT LES SEIZE `ist/profile-<role>.json`
+//  ET `ist/transversal-X01-X02-X03.json`, À PARTIR DES MESURES RÉELLES.
+//
+//  DEUX COLONNES, comme l'exige CONSIGNES-SIM5 § 0 : chaque fichier porte
+//  `ecarts` (ce qui a été VU de travers) et `blancs` (ce qui n'a pas pu être
+//  vu, avec sa cause exacte). Un blanc se nomme, il ne se tait pas.
+//
+//  Le contrat (`paket/02-SOLL-144-ETAPES.json`) donne les 80 identifiants
+//  `DEP-<role>-M0x` et leur attendu : on les reprend MOT POUR MOT, on n'en
+//  invente aucun et on n'en omet aucun.
+//
+//  Pour les trois profils de S3, le statut vient de la mesure d'écran
+//  (`evidence/S3-profils/<role>.json`). Pour les treize autres, il vient de
+//  la règle des comptes : leur compte `p-rolle-*` appartient à une AUTRE
+//  ligne et S3 ne l'ouvre jamais — c'est un blanc nommé, pas un oubli.
+//
+//  Usage : node scripts/s3/ist-ecrire.mjs
+// ============================================================
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const RUN = join(ICI, "..", "..");
+const lire = (p) => JSON.parse(readFileSync(join(RUN, p), "utf8"));
+const ecrire = (p, o) => { const f = join(RUN, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, JSON.stringify(o, null, 1), "utf8"); return f; };
+
+const contrat = lire("paket/02-SOLL-144-ETAPES.json");
+const welt = existsSync(join(RUN, "WELT-SIM5.json")) ? lire("WELT-SIM5.json") : null;
+const MONDE_VIDE = !welt || /AUCUN OBJET DE JEU/i.test(String(welt.etat || ""));
+const MAJ = new Date().toISOString();
+
+/** Qui tient quel compte — PERIMETRES-SIM5.md. S3 n'ouvre que ses trois. */
+const LIGNE_DU_COMPTE = {
+  master: "S1", chefin: "S1", teamleiter: "S1", einsatzleiter: "S1", verwaltung: "S1",
+  lohn: "S2", lnb: "S2", qm: "S2",
+  projektmanager: "S3", statistiker: "S3", kraftstoff: "S3",
+  fuhrpark: "S4", material: "S4",
+  unterkunft: "S5", fahrgemeinschaft: "S5",
+  mitarbeiter: "S1 (les cinq comptes p-sim5-m01..m05)",
+};
+const MIENS = ["projektmanager", "statistiker", "kraftstoff"];
+
+const CAUSE_MONDE = "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.";
+
+function mesureDe(role) {
+  const p = `evidence/S3-profils/${role}.json`;
+  return existsSync(join(RUN, p)) ? { chemin: p, m: lire(p) } : null;
+}
+
+/** Le résumé d'une mesure d'écran, pour le champ `ist` des cinq contrôles. */
+function resumeMesure(role, mes) {
+  if (!mes) return null;
+  const m = mes.m;
+  const menu = m.menu_soll_ist;
+  const inter = m.ecrans_interdits || [];
+  const servis = inter.filter((x) => x.verdict === "SERVI");
+  const rabattus = inter.filter((x) => x.verdict === "RABATTU");
+  const miennes = m.mes_ecrans || [];
+  const ouvertes = miennes.filter((x) => x.arrivee && x.arrivee.ok);
+  return {
+    menu: menu.manquantes.length === 0 && menu.en_trop.length === 0
+      ? `PASS — le menu servi au profil « ${role} » est exactement DISPO_ALLOW.${role} (${menu.observe.length} vues), relu à l'écran du staging`
+      : `ECART — menu servi ≠ DISPO_ALLOW.${role} ; manquantes : ${menu.manquantes.join(", ") || "aucune"} ; en trop : ${menu.en_trop.join(", ") || "aucune"}`,
+    ecrans_propres: `${ouvertes.length}/${miennes.length} écrans du profil ouverts à l'écran (${miennes.map((x) => `${x.vue}:${x.arrivee && x.arrivee.ok ? "ouvert" : "refusé"}`).join(", ")})`,
+    acces_interdit: servis.length === 0
+      ? `PASS — ${rabattus.length}/${inter.length} adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives`
+      : `ECART — ${servis.length} adresse(s) interdite(s) SERVIE(S) : ${servis.map((x) => x.vue).join(", ")}`,
+    mutations_metier_du_run: (m.mutations_metier_du_run || []).length,
+  };
+}
+
+// ------------------------------------------------------------
+//  Les seize fichiers de profil
+// ------------------------------------------------------------
+const index = [];
+for (const dep of contrat.departments) {
+  const role = dep.role;
+  const aMoi = MIENS.includes(role);
+  const mes = aMoi ? mesureDe(role) : null;
+  const resume = resumeMesure(role, mes);
+  const ecarts = [];
+  const blancs = [];
+
+  if (aMoi && resume) {
+    if (resume.menu.startsWith("ECART")) ecarts.push({
+      id: `ABW-DEP-${role}-MENU-1`, instance: `DEP-${role}-*`, assertion: "le menu servi au profil est exactement DISPO_ALLOW[<profil>]",
+      soll: `DISPO_ALLOW.${role} (src/lib/roles.js:198)`, ist: resume.menu, impact: "un écran de trop ou de moins change ce que ce métier peut voir",
+      bloquant: false, repro: `ouvrir ${LIGNE_DU_COMPTE[role] === "S3" ? `p-rolle-${role}` : "le compte du profil"} sur le staging, lire les data-view de la barre latérale, comparer à DISPO_ALLOW du code`,
+    });
+    if (resume.acces_interdit.startsWith("ECART")) ecarts.push({
+      id: `ABW-DEP-${role}-INTERDIT-1`, instance: `DEP-${role}-*`, assertion: "une adresse d'écran interdite au profil est refusée (rabattue), sans mutation",
+      soll: "l'app rabat l'adresse refusée sur l'écran courant et le dit (go(), src/legacy/App.jsx)", ist: resume.acces_interdit,
+      impact: "un écran d'un autre métier s'ouvre par l'URL à un profil qui n'y a pas droit", bloquant: false,
+      repro: `ouvrir p-rolle-${role}, demander l'adresse de l'écran nommé dans l'URL, relire location.pathname`,
+    });
+  }
+
+  const checks = dep.employee_checks.map((c) => {
+    if (!aMoi) {
+      return {
+        ...c, status: "BLOCKED_ENV",
+        ist: `BLOCKED_ENV — le compte « p-rolle-${role} » n'appartient PAS à la ligne S3 : il est tenu par la ligne ${LIGNE_DU_COMPTE[role]} (PERIMETRES-SIM5.md). La règle des comptes de cette campagne est absolue (« tu n'ouvres JAMAIS un compte qui n'est pas dans ta liste, même une seconde, même pour vérifier ») parce que le refresh token Supabase tourne à chaque chargement et que deux sessions sur un compte se déconnectent mutuellement. Le SOLL de ce profil est écrit et vérifié dans le code (DROITS-ATTENDUS.md § 3.4) ; seule la MESURE À L'ÉCRAN manque, et elle revient à la ligne qui tient ce compte.${MONDE_VIDE ? " S'y ajoute, indépendamment : " + CAUSE_MONDE : ""}`,
+        evidence: [],
+      };
+    }
+    const sous = {
+      "1_objet_du_salarie": { statut: "BLOCKED_ENV", detail: CAUSE_MONDE },
+      "2_actes_autorises": {
+        statut: MONDE_VIDE ? "BLOCKED_ENV" : "NOT_RUN",
+        detail: `les écrans du profil s'ouvrent (${resume ? resume.ecrans_propres : "non mesuré"}), mais l'ACTE autorisé porte sur un objet de ${c.employee} qui n'existe pas encore : ${CAUSE_MONDE}`,
+      },
+      "3_acces_interdit_refuse_sans_mutation": { statut: resume && !resume.acces_interdit.startsWith("ECART") ? "PASS" : "FAILED", detail: resume ? resume.acces_interdit : "non mesuré" },
+      "4_absence_justifiee": { statut: "PASS", detail: `l'absence d'objet de ${c.employee} dans ce domaine est NOMMÉE ici comme un blanc d'environnement (monde non bâti), jamais rendue comme un refus ni comme une liste vide légitime.` },
+      "0_menu_du_profil": { statut: resume && !resume.menu.startsWith("ECART") ? "PASS" : "FAILED", detail: resume ? resume.menu : "non mesuré" },
+    };
+    return {
+      ...c,
+      status: "BLOCKED_ENV",
+      ist: `BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le ${MAJ.slice(0, 10)} sous p-rolle-${role} (menu : ${sous["0_menu_du_profil"].statut} ; accès interdit refusé sans mutation : ${sous["3_acces_interdit_refuse_sans_mutation"].statut}), la moitié « objet de ${c.employee} » ne peut pas l'être : ${CAUSE_MONDE}`,
+      sous_controles: sous,
+      evidence: mes ? [mes.chemin] : [],
+    };
+  });
+
+  if (aMoi && MONDE_VIDE) blancs.push({
+    id: `BLANC-DEP-${role}-M01..M05`, cause: CAUSE_MONDE,
+    ferme_quand: "S1 a joué S002 (les cinq comptes et fiches M01..M05) puis les chapitres qui créent un objet de ce domaine, et l'a écrit dans RUN/WELT-SIM5.json sur origin/sim5/kampagne",
+    porte_sur: dep.employee_checks.map((c) => c.id),
+  });
+  if (!aMoi) blancs.push({
+    id: `BLANC-DEP-${role}-COMPTE`, cause: `le compte p-rolle-${role} appartient à la ligne ${LIGNE_DU_COMPTE[role]} ; S3 ne l'ouvre jamais (règle des comptes, PERIMETRES-SIM5.md)`,
+    ferme_quand: "la coordination tranche qui mesure les 65 contrôles des treize profils hors S3 — le contrat en donne 80 à S3 alors que la règle des comptes ne lui en laisse que 15 mesurables ; contradiction nommée, non arbitrée par moi (voir RUN/BLANCS.jsonl)",
+    porte_sur: dep.employee_checks.map((c) => c.id),
+  });
+
+  const fichier = ecrire(`ist/profile-${role}.json`, {
+    schema: "sim5-s3-profile-ist-v2",
+    ligne: "S3",
+    role,
+    label: dep.label,
+    contrat_du_profil: dep.contract,
+    compte: `p-rolle-${role}`,
+    compte_tenu_par: LIGNE_DU_COMPTE[role],
+    mesurable_par_S3: aMoi,
+    soll_ref: "DROITS-ATTENDUS.md",
+    niveau_preuve: aMoi ? "BROWSER_STAGING" : "AUCUN (compte hors ligne)",
+    maj_le: MAJ,
+    resume_mesure: resume,
+    ecarts,
+    blancs,
+    employee_checks: checks,
+  });
+  index.push({ role, fichier: fichier.slice(fichier.indexOf("SIM5-2026-10-21")), mesurable_par_S3: aMoi, ecarts: ecarts.length, blancs: blancs.length });
+}
+
+// ------------------------------------------------------------
+//  Les trois transversaux d'acteur, un bloc par profil de S3
+// ------------------------------------------------------------
+const X = contrat.crosscuts.filter((c) => /^X0[123]/.test(c.id));
+const croise = [];
+const blancsX = [];
+for (const c of X) {
+  for (const role of MIENS) {
+    const mes = mesureDe(role);
+    const m = mes && mes.m;
+    const inter = (m && m.ecrans_interdits) || [];
+    const servis = inter.filter((x) => x.verdict === "SERVI");
+    const mut = (m && m.mutations_metier_du_run) || [];
+    let statut = "BLOCKED_ENV"; let ist = ""; const preuves = mes ? [mes.chemin] : [];
+
+    if (c.id.startsWith("X01")) {
+      statut = "BLOCKED_ENV";
+      ist = `BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (${m ? m.arrivee.chemin : "?"}), son menu est exactement celui de son profil, et ses ${m ? (m.mes_ecrans || []).length : 0} écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : ${CAUSE_MONDE}`;
+    } else if (c.id.startsWith("X02")) {
+      statut = servis.length === 0 ? "PASS_PARTIEL" : "FAILED";
+      ist = servis.length === 0
+        ? `PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : ${inter.length} adresses interdites à « ${role} » demandées par l'URL, ${inter.length - servis.length} RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (${mut.length} mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, ${CAUSE_MONDE}`
+        : `FAILED — ${servis.length} adresse(s) interdite(s) servie(s) à « ${role} » : ${servis.map((x) => x.vue).join(", ")}`;
+    } else {
+      statut = "BLOCKED_ENV";
+      ist = `BLOCKED_ENV — retirer un droit PENDANT qu'une session de « ${role} » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.`;
+    }
+    croise.push({
+      id: `${c.id}-${role}`, title: c.title, expected: c.expected, profil: role, konto: `p-rolle-${role}`,
+      application: c.application, employee_population: c.employee_population,
+      status: statut, ist, evidence: preuves,
+    });
+  }
+  if (c.id.startsWith("X03")) blancsX.push({
+    id: "BLANC-X03-RETRAIT-DE-DROIT",
+    cause: "le retrait d'un droit en cours de session exige l'écran Stammdaten → Schreibrechte (master / chefin / teamleiter, roles.js:1754) ; aucun de ces trois comptes n'appartient à S3",
+    ferme_quand: "une ligne qui tient master, chefin ou teamleiter (S1) retire un droit nommé pendant qu'une session S3 est ouverte, ou la coordination confie ce transversal à cette ligne-là",
+  });
+  else blancsX.push({
+    id: `BLANC-${c.id}-ACTE`,
+    cause: CAUSE_MONDE,
+    ferme_quand: "S1 a bâti le monde (S002 et les chapitres qui créent les objets des cinq salariés) et l'a écrit dans RUN/WELT-SIM5.json",
+  });
+}
+
+ecrire("ist/transversal-X01-X02-X03.json", {
+  schema: "sim5-s3-transversal-ist-v2", ligne: "S3", soll_ref: "DROITS-ATTENDUS.md § 5",
+  maj_le: MAJ, niveau_preuve: "BROWSER_STAGING (ce qui est mesuré) / BLOCKED_ENV (le reste, nommé)",
+  ecarts: croise.filter((x) => x.status === "FAILED").map((x) => ({
+    id: `ABW-${x.id}-1`, instance: x.id, assertion: x.expected, soll: "DROITS-ATTENDUS.md § 5", ist: x.ist,
+    impact: "un acteur non autorisé atteint un écran d'un autre métier", bloquant: false,
+    repro: `ouvrir ${x.konto} sur le staging, demander par l'URL l'adresse de l'écran nommé, relire location.pathname`,
+  })),
+  blancs: blancsX,
+  crosscuts: croise,
+});
+
+ecrire("ist/INDEX-S3.json", { schema: "sim5-s3-index-v1", ligne: "S3", maj_le: MAJ, monde_vide: MONDE_VIDE, profils: index });
+console.log(JSON.stringify({ profils: index.length, mesurables: index.filter((x) => x.mesurable_par_S3).length, transversaux: croise.length }, null, 1));

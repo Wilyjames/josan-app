@@ -1,0 +1,162 @@
+{
+ "schema": "sim5-s3-porte-diag-v1",
+ "ligne": "S3",
+ "konto": "p-rolle-projektmanager",
+ "releve_le": "2026-10-21T10:13:15.059Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "verdict_porte": {
+  "lebt": false,
+  "zustand": "anmeldeformular",
+  "geste": "nichts",
+  "sekunden": 12.4,
+  "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque"
+ },
+ "bandeau": null,
+ "ecran": {
+  "chemin": "/lage",
+  "maison": true,
+  "formulaire": false,
+  "formTexte": ""
+ },
+ "auth": [
+  {
+   "chemin": "/auth/v1/token",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  },
+  {
+   "chemin": "/auth/v1/user",
+   "statut": 200,
+   "code": null,
+   "message": null
+  }
+ ],
+ "longueur_mot_de_passe": 29
+}
