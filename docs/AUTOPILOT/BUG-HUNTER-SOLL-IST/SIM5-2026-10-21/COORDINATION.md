@@ -237,3 +237,35 @@ comptes de S2** — à donner à la ligne S2 à sa prochaine fenêtre, avec le
 contrat de ces deux instances dans le brief. S1 repart sur le chapitre 3
 (S010-S022) avec la garde de charge machine (un refus sous charge est un fait
 machine, pas un défaut Josan).
+
+## 21.10, 22 h 50 — l'ordre des trains : un agent Sonnet par chapitre, en parallèle
+
+Le mot de Wilfrid : « mets plusieurs agents.. 1 agent par chapitre », puis
+« 1 agent sonnet par chapitre qui mesure tout en parallèle ». La règle des
+comptes ne plie pas pour autant : **le parallélisme suit les comptes**, et le
+découpage est MESURÉ (PLAN-DE-JEU.json, comptes par chapitre), pas supposé.
+
+**Les sept trains de la vague 1** — les comptes des lignes de mesure fermées
+leur sont prêtés, un compte n'appartient qu'à un train :
+
+| Train | Chapitres | Comptes prêtés | Branche |
+|---|---|---|---|
+| LN | 5, 17, 18, 19 | projektmanager, statistiker, lnb | `sim5/kap-ln` |
+| Fuhrpark | 11 | fuhrpark | `sim5/kap-11-fuhrpark` |
+| Unterkunft | 12 | unterkunft | `sim5/kap-12-unterkunft` |
+| Fahrgemeinschaft | 13 | fahrgemeinschaft | `sim5/kap-13-fahrgemeinschaft` |
+| Material | 14 | material | `sim5/kap-14-material` |
+| Kraftstoff | 15 | kraftstoff | `sim5/kap-15-kraftstoff` |
+| QM | 21, 22 | qm | `sim5/kap-21-qm` |
+
+**Ce qui ne plie pas :** les cinq comptes salariés restent à S1 SEULE — tout
+geste salarié d'un train s'écrit dans `RUN/DEMANDES-MA.jsonl` de SA branche
+(l'instance se marque `DELEGUE_MA`, elle n'est pas bloquée), la coordination
+relaie vers la branche de campagne, et S1 joue la file à sa passe suivante.
+Les chapitres sur les comptes de S1 (3, 4, 6, 7, 8, 9, 10, 16, 20, 23, 24,
+27, 28, 29) restent sa colonne, dans l'ordre. Le chapitre 26 (lohn) porte
+30 instances sur 30 au drapeau calendrier : il attend sa fenêtre, blanc nommé.
+Une dépendance vers un chapitre pas encore joué est un blanc nommé
+`BLOCKED_ENV`, jamais un échec. La garde RAM vaut pour tous : sous 600 Mo
+libres, on attend, et un écran qui ne se pose pas sous charge est un fait
+machine.
