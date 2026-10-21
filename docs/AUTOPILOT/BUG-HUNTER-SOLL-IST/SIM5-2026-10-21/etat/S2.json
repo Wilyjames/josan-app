@@ -16,7 +16,7 @@
     "p-rolle-lnb",
     "p-rolle-qm"
   ],
-  "maj_le": "2026-10-21T12:45:00+02:00",
+  "maj_le": "2026-10-21T12:58:00+02:00",
   "deux_sessions_S2_fusionnees": {
     "quoi": "Cette ligne a eu deux sessions qui ont travaillé en parallèle sans le savoir : celle du matin (« la jumelle », arrêtée sur ordre de Wilfrid, commit 9352fad0f) et celle-ci (la reprise, commits df5bc7b70 et suivants). Les deux ont poussé sur sim5/mesure-s2.",
     "ce_que_j_ai_fait_du_sien": "Tout conservé, rien écrasé : sa GRILLE-RELECTURE.md (que je n'ai qu'augmentée d'une section 3), sa revue de S5, sa vérification du SOLL_TO_DECIDE lnwTyp contre src/lib/kunden.js, son BLANCS.jsonl et son rapport d'échec 0/3. Son rapport d'échec est même devenu une pièce centrale de mon verdict.",
@@ -34,14 +34,16 @@
     "Seconde relecture de S5 (4 fichiers, commit inchangé), plus serrée que celle de la jumelle : 0 PASS confirmé sur 30 instances, et 4 omissions que la première revue n'avait pas vues. RUN/ist/omissions-s5-formes.json.",
     "Ajouté la section 3 à RUN/GRILLE-RELECTURE.md : onze pièges appris sur de VRAIS fichiers de mesure, chacun renvoyé au constat qui l'a produit.",
     "Relu la PREMIÈRE MESURE RÉELLE de la campagne (S5, a3cab4d33, 60 captures Unterkunft) en ouvrant les images une par une : matrice exacte (5x6x2), aucun PASS déclaré, aucun jeton poussé — mais trois omissions dont une CRITIQUE (personnes réelles publiées) et une question que ses propres preuves posent sur X16. RUN/ist/omissions-s5-unterkunft.json.",
-    "Corrigé une SECONDE fois mon verdict sur le blocage du mot de passe : S1 a établi PAR LE CODE (commit 8eb2939ee, 12:00:06) la cause du 0/3 — un page.goto manquant dans ouvrirCompte. Mon inférence de collision de jeton est retirée. Ma jumelle a joué 5 minutes avant ce correctif et sans l'avoir ; moi 5 minutes après et en l'ayant. C'est la seule différence établie."
+    "Corrigé une SECONDE fois mon verdict sur le blocage du mot de passe : S1 a établi PAR LE CODE (commit 8eb2939ee, 12:00:06) la cause du 0/3 — un page.goto manquant dans ouvrirCompte. Mon inférence de collision de jeton est retirée. Ma jumelle a joué 5 minutes avant ce correctif et sans l'avoir ; moi 5 minutes après et en l'ayant. C'est la seule différence établie.",
+    "Relu les cinq nouveaux commits de S4 (jusqu'à 662660618) : mes deux omissions OMI-S4-01 et OMI-S4-02 sont FERMÉES, vérifiées et non pas crues — PSA-STOCK-DELIVERED est maintenant réellement exécuté (56 ENGINE / 56, 0 STATIC), et code_mesure + build_servi sont présents avec 263e32aa0 bien ancêtre du head de mesure. Revu aussi sa sonde X17 : honnête (elle refuse de conclure d'un résultat nul) et ses 7 captures sont cadrées à 900x420, sans personne — le bon modèle pour la campagne."
   ],
   "verdicts_rendus": {
     "ecarts_metier_reproduits": 0,
     "pourquoi_zero": "Aucune ligne n'a encore déclaré un seul écart : il n'existe au 21.10 12 h 32 aucun objet portant un champ repro sur les cinq branches de mesure. S3 = 24 blancs, S5 = 30 blancs, S4 = 56 oracles au niveau ENGINE (qui ne ferme aucune étape d'écran), S1 = aucun RUN/ist/kapitel-NN.json. La porte que je tiens n'a encore rien à laisser passer.",
     "affirmations_contre_verifiees": 1,
     "omissions_relevees": 11,
-    "blancs_fermes": 1
+    "blancs_fermes": 1,
+    "omissions_fermees_par_la_ligne_relue": 2
   },
   "bloque": false,
   "pourquoi_pas_bloque": "Mes trois comptes s'ouvrent et ma moitié relecture tourne. Je ne suis pas bloquée, j'attends de la matière : c'est l'état normal de la contre-épreuve tant que le monde n'est pas bâti.",
@@ -70,6 +72,7 @@
     "portee": "ÉTABLI par ouverture : 4 captures. INFÉRÉ par identité de mise en page, vérifié sur deux langues éloignées (de et tr) : les 12 captures de largeur bureau des onglets haeuser et entscheidung. Les 375px paraissent épargnées pour les noms.",
     "ce_que_je_n_ai_pas_fait_et_pourquoi": "Je n'ai copié aucune de ces captures dans ma branche : ma preuve est textuelle et renvoie aux chemins sur la branche de S5. Recopier l'image pour prouver la fuite serait la refaire.",
     "ce_qui_doit_arriver": "S5 cesse les captures de viewport et passe à la capture d'élément. Le retrait des 12 captures déjà poussées, et la question de l'historique, reviennent à la coordination et à Wilfrid — pas à une ligne de mesure, et surtout pas à moi sur la branche d'une autre.",
-    "pourquoi_c_est_toute_la_campagne": "Le monde du jeu n'est pas bâti : tout écran peuplé l'est par des fiches réelles. Les cinq lignes de mesure doivent relire §7 AVANT leur première capture. Détail : RUN/ist/omissions-s5-unterkunft.json, OMI-S5-05."
+    "pourquoi_c_est_toute_la_campagne": "Le monde du jeu n'est pas bâti : tout écran peuplé l'est par des fiches réelles. Les cinq lignes de mesure doivent relire §7 AVANT leur première capture. Détail : RUN/ist/omissions-s5-unterkunft.json, OMI-S5-05.",
+    "precision_ajoutee_apres_revue_de_S4": "L'alerte vise la MÉTHODE de capture, pas toutes les lignes. Vérifié : les 7 captures de S4 (x17-sonde) sont cadrées à 900x420 et ne montrent aucune personne. Le défaut est propre à la capture de VIEWPORT pleine fenêtre, telle que S5 l'a employée. S4 donne la forme correcte à suivre."
   }
 }

@@ -6,7 +6,6 @@
   "relu_par": "S2 — contre-épreuve",
   "relu_le": "2026-10-21T12:13:00+02:00",
   "methode": "Ouvert le fichier de preuve lui-même, jamais le résumé de l'état. Comparé les 56 identifiants, les 56 valeurs attendues et les 56 checkpoints au contrat RUN/paket/02-SOLL-144-ETAPES.json. Puis REJOUÉ le script de mesure de S4 (RUN/evidence/oracles-moteur/mesure-moteur.mjs) dans mon propre arbre, sorties redirigées hors du dépôt pour ne pas toucher au fichier de S4, et comparé les 56 valeurs moteur une par une.",
-
   "ce_qui_tient": [
     "Les 56 identifiants d'oracle sont exactement ceux du contrat : 0 en trop, 0 manquant.",
     "Les 56 valeurs attendues (soll_recalcule) sont identiques au champ expected du contrat : 0 divergence. L'attente vient bien de RUN/SOLL-RECALCUL.json et non du moteur, comme S4 l'affirme.",
@@ -16,7 +15,6 @@
     "S4 a écrit 3 lignes dans RUN/DEMANDES-MA.jsonl pour ce qui tombe hors de ses deux comptes, au lieu d'ouvrir le compte d'une autre ligne. C'est exactement le geste prévu par CONSIGNES §4.",
     "S4 déclare spontanément un faux écart qu'elle s'était semé à elle-même (RATE-AFTER testé un dimanche, donc Sonntagszuschlag) et sa correction. Un banc qui avoue son propre défaut est un banc qu'on peut lire."
   ],
-
   "omissions": [
     {
       "id": "OMI-S4-01",
@@ -40,13 +38,38 @@
       "impact_sur_la_suite": "Aucun sur ces 56 valeurs. La règle reste à appliquer aux fichiers suivants, et d'abord à la relecture à l'écran que S4 annonce."
     }
   ],
-
   "ecarts_declares_par_s4_a_reproduire": [],
   "note_sur_l_absence_de_reproduction": "S4 ne déclare aucun écart : 56 concordants, 0 écart. Il n'y a donc rien à rejouer au titre de la reproduction. Le faux écart RATE-AFTER qu'elle mentionne a été reconnu par elle comme un défaut de son propre banc et corrigé avant publication : il n'entre pas au compte des écarts, et je confirme qu'il n'apparaît pas dans le fichier publié.",
-
   "demande_adressee_a_moi": {
     "quoi": "La 1re des 3 lignes de RUN/DEMANDES-MA.jsonl écrites par S4 vise p-rolle-lohn — un de MES trois comptes : « Lohn-Monat par salarié (M01..M05, mois 2026-11, checkpoints BASE et C-EXTENSION) ».",
     "reponse": "Prise en compte, non servie aujourd'hui. Cause exacte : il n'existe aucun Lohn-Monat à lire — RUN/WELT-SIM5.json dit AUCUN OBJET DE JEU CREE, les cinq salariés ne sont pas créés (S002) et le mois 2026-11 n'est pas joué. Ouvrir p-rolle-lohn maintenant ne montrerait qu'un écran vide, ce qui ne serait pas une preuve mais un blanc de plus.",
     "ferme_quand": "S1 a joué les chapitres 26-28 (paie) ; je lis alors Lohn-Monat sous p-rolle-lohn, qui est mon compte, et je dépose la preuve."
+  },
+  "suite_du_2026-10-21T12-55": {
+    "commits_relus": "a01f74f00, a3b7dd0d5, 5051b41e2 (fusion de kampagne), d1d4f90c8, 662660618 — poussés entre 12:10 et 12:27",
+    "mes_deux_omissions_sont_FERMEES": [
+      {
+        "id": "OMI-S4-01",
+        "statut": "FERMÉE — et par S4 elle-même, sans attendre ma relecture",
+        "ce_que_j_ai_verifie": "PSA-STOCK-DELIVERED n'est plus STATIC : il est exécuté pour de bon. Son chemin dit maintenant « sSet(stock 10 + commande 5 « offen ») → verwaltungRepository.psaBestellungLiefern(\"best-psa-1\") → sGet → psaArtikel.bestand » et ses fonctions portent la mention EXÉCUTÉ. La fonction stateful est donc appelée, pas lue. niveau_global le dit aussi : « plus aucun STATIC depuis le 21.10 ». Compté : 56 ENGINE sur 56, 0 STATIC. Le total « 56/56 » est désormais vrai.",
+        "en_prime": "S4 ajoute un champ psa_origine_economique qui montre le stock avant (10) et après (15) et la position de coût posée — c'est-à-dire la preuve que l'état a bougé, pas seulement que la valeur est la bonne."
+      },
+      {
+        "id": "OMI-S4-02",
+        "statut": "FERMÉE",
+        "ce_que_j_ai_verifie": "Le fichier porte maintenant code_mesure (head 5051b41e2, src_modifie: []) et build_servi (index-C4T0R-zg.js, lu le 21.10 à 12:52), avec la note juste que, pour une mesure ENGINE, aucun build n'est « servi » — le champ sert à la coordination. Vérifié de mon côté : 263e32aa0 (le code que l'écran sert) EST ancêtre de ce head. L'instrument n'est donc plus en retard.",
+        "et_les_valeurs": "Comparé les 56 valeurs moteur de la version d'avant et de celle d'après la fusion de kampagne : 0 divergence. Ce que j'avais établi par mon propre rejeu est confirmé par le sien."
+      }
+    ],
+    "revue_de_la_sonde_X17": {
+      "fichiers": "RUN/evidence/x17-sonde/presence-export.json + 7 captures PNG",
+      "ce_qui_tient": [
+        "La sonde s'intitule elle-même « SONDE DE PRÉSENCE, PAS X17 » et conclut « NON CONCLUANT. Cette sonde NE PROUVE PAS que la fonction d'export est absente, et ne doit pas être lue ainsi. » Zéro commande d'export trouvée, et refus explicite d'en déduire une non-implémentation. C'est la lecture juste : le sélecteur peut être faux — S5 vient d'en faire l'expérience avec 'main, .mod-corps, body'.",
+        "Les 7 écrans sont atteints avec l'URL relue à chaque fois, au niveau BROWSER_STAGING, sous ses deux comptes et aucun autre.",
+        "LES CAPTURES SONT PROPRES : 900x420, cadrées, pas des captures de fenêtre. J'ai ouvert les deux plus susceptibles de porter des noms (Fahrten je Fahrzeug, Material-QR) : aucune personne. C'est exactement la forme que CONSIGNES §7 demande, et le contraste avec les captures de viewport de S5 est net — S4 donne ici le bon modèle à la campagne."
+      ],
+      "aucune_omission_relevee": "Rien à redire sur ce push. Une sonde qui refuse de conclure de son propre résultat nul n'a pas besoin d'un relecteur adverse : elle s'est déjà relue."
+    },
+    "ce_que_cela_dit_de_la_ligne_S4": "Sur trois points que j'avais relevés ou qui étaient relevables — le blanc fondu dans un total, le build_servi absent, et le risque de conclure d'un résultat nul — S4 a corrigé les deux premiers d'elle-même et évité le troisième par écrit. Je le note parce que ma moitié du travail est de dire ce qui tient autant que ce qui manque."
   }
 }
