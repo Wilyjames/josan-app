@@ -62,6 +62,29 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
+**21.10 au soir — et ceci remplace la fermeture ci-dessus : les sept lignes de
+correction OUVRENT, en veille temps réel.** Le mot de Wilfrid : « lance deja les
+opus qui corrige les fehler en temps reel ». Ce qui change : les sept
+correcteurs Opus 5 tournent dès maintenant, en local, chacun sur son périmètre,
+et prennent chaque écart **dès qu'il est poussé**, sans attendre que la
+coordination ouvre la ligne. Ce qui ne change pas : tout le reste de ce
+paragraphe. Pas de relecture statique, pas de liste de candidats, pas de
+correctif d'avance — une ligne sans écart dans son périmètre **veille** (git
+fetch, lecture des colonnes écarts de `RUN/ist/*.json` et de
+`RUN/ROUTAGE.jsonl` sur les branches des cinq mesures) et ne fait rien d'autre.
+Trois bornes qui tiennent la veille à sa place :
+
+- **Aucun compte staging.** La reproduction (§9.1) d'un correcteur est son test
+  rouge minimal joué depuis la recette de l'écart ; la relecture à l'écran
+  après correction appartient à la ligne de mesure propriétaire, qui seule
+  ferme l'étape.
+- **Aucun déploiement.** Un correctif poussé sur ta branche `sim5/korrektur*`
+  attend la coordination ; personne d'autre ne pose.
+- **Un écart, un correcteur.** Les périmètres de fichiers étant disjoints, la
+  cause désigne le correcteur ; une cause hors périmètre part dans
+  `RUN/ROUTAGE.jsonl` comme avant, et un `RUN/fix/<abw>.md` déjà poussé veut
+  dire que l'écart est pris.
+
 ## 0 quater. L'épisode des sessions en double est CLOS — ne te retire pas
 
 Il a existé ce matin deux sessions par ligne, et `ARBITRAGE-DEUX-S1.md`

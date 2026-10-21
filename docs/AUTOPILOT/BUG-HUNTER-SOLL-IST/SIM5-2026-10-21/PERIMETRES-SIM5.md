@@ -153,3 +153,11 @@ vide :
   contre-vérifié**, avec cet écart dans son brief — pas avant. Leur travail déjà
   poussé (`RUN/etat/O*.json`, leurs branches `sim5/korrektur*`) reste acquis et
   sert de point de reprise.
+
+  **⚠ Remplacé le 21.10 au soir — les sept lignes sont OUVERTES, en veille
+  temps réel.** Wilfrid : « lance deja les opus qui corrige les fehler en temps
+  reel ». Chaque correcteur tourne en local (Opus 5, modèle écrit dans son nom),
+  veille les écarts poussés et corrige, selon §9 des consignes, dès qu'un écart
+  prouvé à l'écran tombe dans son périmètre. Les périmètres du tableau restent
+  la loi ; aucun compte staging ; aucun déploiement ; la relecture d'écran qui
+  ferme l'étape reste à la ligne de mesure propriétaire.
