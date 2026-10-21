@@ -1,0 +1,71 @@
+# SIM5 · les douze lignes, leurs comptes et leurs fichiers
+
+Cinq sessions **Sonnet 5** mesurent à l'écran, sept sessions **Opus 5** corrigent.
+Personne ne sort de sa ligne. Lis d'abord `CONSIGNES-SIM5.md`.
+
+Deux règles de non-collision, et elles ne se discutent pas :
+**un compte n'appartient qu'à une seule session** (le refresh token tourne à
+chaque chargement : deux sessions sur un compte se déconnectent mutuellement), et
+**un fichier n'appartient qu'à un seul correcteur** (la leçon des seize lots de
+BUGS-947 : périmètres disjoints, zéro conflit).
+
+## Les cinq mesures — Sonnet 5
+
+| Ligne | Branche | Ce qu'elle mesure | Ses comptes, et aucun autre |
+|---|---|---|---|
+| **S1** le fil | `sim5/kampagne` | les 144 étapes dans l'ordre des 29 chapitres : c'est elle qui bâtit le monde | `p-rolle-master`, `chefin`, `teamleiter`, `einsatzleiter`, `verwaltung` **et les cinq `p-sim5-m01..m05`** |
+| **S2** contre-épreuve | `sim5/mesure-s2` | reproduit chaque écart des autres, indépendamment ; relit leurs PASS en adversaire | `p-rolle-lohn`, `lnb`, `qm` |
+| **S3** droits | `sim5/mesure-s3` | les 80 contrôles profil × salarié ; X01 GOOD ACTOR, X02 WRONG ACTOR, X03 LIVE RIGHT REMOVED | `p-rolle-projektmanager`, `statistiker`, `kraftstoff` |
+| **S4** chiffres | `sim5/mesure-s4` | les 56 oracles numériques ; X17 export réel, X19 origine économique, X04 CLOSED MONTH | `p-rolle-fuhrpark`, `material` |
+| **S5** formes | `sim5/mesure-s5` | X16 langues et 375 px, X12 persistance, X14 changement de compte, X18 périodes et DST, X15 inconnu/vide/zéro, chapitre 29 | `p-rolle-unterkunft`, `fahrgemeinschaft` |
+
+**Seule S1 ouvre un compte salarié.** Les autres passent par
+`RUN/DEMANDES-MA.jsonl` et continuent autre chose en attendant.
+
+Les transversaux restants se jouent là où ils tombent : X05 MISSING REASON, X06
+CAS, X07 DOUBLE CLICK, X08 IDEMPOTENCE, X09 AUDIT, X10 NOTIFICATION, X11
+RÜCKWEG, X13 offline et X20 frontière humaine appartiennent à **S1**, qui les
+mesure sur les portes qu'elle traverse.
+
+## Les sept corrections — Opus 5
+
+Chacune ne modifie que ses fichiers. Une cause hors périmètre part dans
+`RUN/ROUTAGE.jsonl`, elle ne se corrige pas sur place.
+
+| Ligne | Branche | Ses fichiers, et aucun autre |
+|---|---|---|
+| **O1** la coque | `sim5/korrektur-o1` | `src/legacy/App.jsx` **seul intégrateur de ce fichier**, plus `src/modules/schale`, `src/modules/navigation`, `src/AuthGate.jsx` |
+| **O2** les règles | `sim5/korrektur` | `src/lib/*.js` à la racine : `lohn.js`, `lohnsaetze.js`, `geld.js`, `roles.js`, `torwache.js`, `storage.js`, `lnw.js`, `funktionen.js`, `arbzg.js`, `dates.js`, et leurs voisins |
+| **O3** le planning | `sim5/korrektur-o3` | `src/modules/` : `einsatzsteuerung`, `bestaetigung`, `durchfuehrung`, `zeitbefund`, `abwesenheit`, `antraege`, `abschluss`, `phasec` ; `src/data/repositories/planung.js` |
+| **O4** paie et administration | `sim5/korrektur-o4` | `src/modules/` : `lohn`, `verwaltung`, `dateien`, `datencenter`, `dokumentation`, `pflichten` ; `src/data/repositories/stammdatenTabellen.js` |
+| **O5** LN, projets, chiffres | `sim5/korrektur-o5` | `src/modules/` : `ln`, `projekte`, `statistik`, `audit`, `notation` ; `src/data/repositories/auditMappe.js` |
+| **O6** les moyens | `sim5/korrektur-o6` | `src/modules/` : `material`, `kraftstoff`, `fuhrpark`, `unterkunft`, `fahrgemeinschaft` |
+| **O7** le serveur et les avis | `sim5/korrektur-o7` | `src/modules/` : `koordination`, `todo`, `chat`, `anschlaege`, `notifications`, `verlauf`, `assistent`, `smart`, `ketten`, `erfahrung` ; `supabase/migrations/` ; `supabase/functions/` |
+
+Modules non attribués (`demo`, `diagnose`, `gemeinsam`, `pwa`, `tutorial`,
+`tutorial-integriert`) : personne n'y touche sans que la coordination l'ait dit.
+
+## La première tâche de chacun, avant qu'un écart n'existe
+
+Un écart n'arrive qu'une fois le monde bâti. En attendant, personne ne tourne à
+vide :
+
+- **S1** finit la connexion du harnais, joue l'essai de fumée des quinze profils,
+  gèle les paramètres (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+- **S2** relit le contrat et prépare sa grille de relecture adverse ; dès que
+  `RUN/ist/kapitel-01.json` est poussé, elle commence.
+- **S3** lit la matrice des droits dans le code (`src/lib/roles.js`, droits
+  serveur, migrations) et sur le staging en lecture seule, et écrit
+  `RUN/DROITS-ATTENDUS.md` : pour chacun des seize profils, ce qu'il doit pouvoir
+  et ne pas pouvoir, avec `fichier:ligne`. C'est le Soll des 80 contrôles.
+- **S4** calcule les 56 oracles **au moteur de Josan** (niveau `ENGINE`, PGlite si
+  besoin) à partir des entrées de la fixture, et compare à `RUN/SOLL-RECALCUL.json`.
+  Un désaccord ici est un défaut de calcul trouvé avant tout écran. Les mêmes
+  valeurs seront ensuite relues à l'écran, qui seul ferme l'étape.
+- **S5** relève les six langues et le 375 px sur les écrans de bureau déjà
+  accessibles, et écrit `RUN/FORMES-BASE.md`.
+- **O1 à O7** font chacun une **relecture adverse de leur périmètre** contre les
+  attentes du contrat, et écrivent leurs constats dans
+  `RUN/STATIC-CANDIDATES-<ligne>.md`. Ce sont des **suspicions**, pas des défauts
+  démontrés : elles ne comptent pas, et aucune ne se corrige avant qu'une mesure
+  d'écran ou un test l'ait reproduite.

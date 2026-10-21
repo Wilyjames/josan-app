@@ -1,0 +1,220 @@
+# SIM5 · les consignes communes aux douze sessions
+
+Lis ce fichier en entier avant ton premier geste, puis `PERIMETRES-SIM5.md` pour
+ta ligne, puis `RUN.md`. Tout chemin ci-dessous part de
+`docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/`, appelé **RUN**.
+
+## 1. Se poser
+
+```
+export TZ=Europe/Berlin
+git fetch origin
+git checkout -B <ta branche> origin/sim5/kampagne
+npm ci
+```
+
+⚠ Une session cloud démarre sur `main`, **des milliers de commits en retard**.
+La vraie tête est `origin/bugs947/integration` = `185da26c5`, dont
+`sim5/kampagne` descend. N'audite, ne corrige, ne mesure jamais `main`.
+
+⚠ Le conteneur tourne en **UTC**, le dépôt suppose **Berlin**. `TZ=Europe/Berlin`
+dans toute commande qui date quelque chose.
+
+`npm ci` suit le lockfile. **Ne mets jamais une dépendance à jour pour obtenir du
+vert.** S'il échoue sur `xlsx` (tarball `cdn.sheetjs.com` refusé par le réseau),
+dis-le : c'est un blocage d'environnement, pas un défaut de Josan, et une douzaine
+de fichiers de tests ne tourneront pas. Tests : `npx vitest run <fichiers> --maxWorkers=1`.
+Jamais la suite complète : c'est la coordination qui la joue.
+
+## 2. Les sources du Soll
+
+| Fichier | Ce qu'il est |
+|---|---|
+| `RUN/paket/02-SOLL-144-ETAPES.json` | le contrat : 144 étapes, 436 instances, 783 assertions, 80 contrôles profil × salarié, 20 transversaux, 56 oracles |
+| `RUN/paket/03-FIXTURE-5-MA.json` | les identités, dates, montants, objets, variantes |
+| `RUN/SOLL-RECALCUL.json` | les 56 oracles recalculés depuis la seule fixture, 56/56 concordants |
+| `RUN/paket/00-SOURCE-SIMULATION.pdf` | la source humaine |
+| `docs/ANFORDERUNGEN-WORTLAUT.md` | les exigences au mot de Wilfrid |
+
+**Tu ne réécris jamais le Soll d'après ce que fait le code.** Une contradiction
+entre la fixture et une règle documentée de Josan se rend en `SOLL_TO_DECIDE`,
+avec les deux textes cités. Wilfrid tranche lui-même toute règle d'argent, de
+droit ou de rémunération. Les montants du jeu sont des choix de banc semés dans
+un monde d'exercice : ce ne sont pas des règles d'entreprise à changer.
+
+## 3. Le monde de jeu, et la frontière
+
+Jeu : **staging en ligne** `https://josan-app-staging.josan-cockpit.workers.dev`,
+base Supabase du staging (ref `sbiwnyrmfroabvnbjslj`).
+
+**La PRODUCTION (`josan-cockpit.de`, Supabase ref `uvtruhrykxkvjutbzkup`) ne
+reçoit aucune requête de jeu et aucune écriture de test.** Le harnais porte une
+garde réseau (`RUN/scripts/sim5/garde-reseau.mjs`) : seules l'origine du staging
+et sa base répondent, tout le reste est abandonné et noté. Pose-la sur chaque
+contexte de navigateur, et vérifie-la avant de jouer.
+
+⚠ **N'exécute jamais un script de `scripts/v10` « pour voir s'il démarre », ni
+avec `--help`.** Deux pièges payés par cette maison : `rollen-konten.mjs` sans
+`--staging` crée des comptes de test **en production** ; `be-treiben.mjs` lance
+un tour complet sur n'importe quel argument inconnu. Lis l'en-tête d'un outil et
+cherche sa cible par défaut dans sa source avant de l'appeler.
+
+## 4. Les comptes : la règle la plus dure de cette campagne
+
+Le refresh token Supabase **tourne à chaque chargement de l'app**. Deux sessions
+sur un même compte se volent leur jeton et se déconnectent mutuellement.
+
+**`PERIMETRES-SIM5.md` donne à chaque session la liste exacte des comptes qui
+lui appartiennent. Tu n'ouvres JAMAIS un compte qui n'est pas dans ta liste**,
+même pour une seconde, même pour vérifier.
+
+Les cinq comptes salariés `p-sim5-m01` à `p-sim5-m05@josan-test.invalid`
+appartiennent à **S1 seule**. Si ta mesure a besoin d'un écran vu par un
+Mitarbeiter, écris une ligne dans `RUN/DEMANDES-MA.jsonl`
+(`{"de":"S3","quoi":"…","instance":"…","demande_le":"<ISO>"}`), pousse, et
+continue autre chose : S1 la joue et dépose la preuve.
+
+Le mot de passe de campagne se lit dans la variable d'environnement
+`JOSAN_V10_KAMPAGNE_PASSWORT`. **Ne l'affiche jamais, ne l'écris dans aucun
+fichier, journal ou rapport, ne le passe pas en argument de ligne de commande ni
+dans un `page.evaluate`.** Seule sa longueur peut être mentionnée. S'il est
+absent : arrête-toi et dis-le, ne contourne pas. Les états de session portent un
+jeton : ils vivent hors du dépôt.
+
+Porte de connexion de la maison : `scripts/v10/oeil/vt2609-anmeldung.mjs`
+(`anmeldenVt2609ImFenster`, `geheimnisLesen`), enveloppée par
+`RUN/scripts/sim5/porte.mjs`. Quatre causes rendent la même phrase « le
+formulaire est encore là » : mot de passe refusé, adresse inconnue, quota de
+sécurité, fenêtre trop pressée. Lis le bandeau `.jg-err` / `[role=alert]` et
+attends jusqu'à 45 s par demi-seconde avant de conclure.
+
+## 5. Mesurer à l'écran
+
+- Joue chaque sous-action **sous le profil du chemin source**, jamais
+  l'Administrator à la place d'un autre métier.
+- Par instance : état avant, geste réel, relecture **après rechargement**, vue du
+  collègue destinataire, et les refus attendus que le contrat nomme.
+- Les instances `DENY` prouvent un refus (S079-M02 et S079-M04 ne sont pas Sakra ;
+  S089 : M03 est responsable LN de B, les autres ne le deviennent pas parce
+  qu'ils sont Sakra ailleurs). **N'ajoute jamais un rôle ou une affectation pour
+  faire passer une contre-épreuve.**
+- Une assertion vaut `actual: true` **seulement si tu l'as observée**. Sinon
+  `false` avec ce que tu as vu, ou `null` si elle n'est pas observable, en disant
+  pourquoi. **Ne recopie jamais l'attendu dans l'observé.**
+- Pièges de lecture d'écran : « Wird geladen » n'est pas un écran vide ; un 200 ne
+  prouve pas une page ; vise les ancres de la maison (ids, `data-*`) plutôt que
+  les mots, car les cinq salariés jouent en allemand, français, turc, polonais et
+  roumain ; un clic sur l'emballage ou hors écran passe sans rien faire, donc
+  relis toujours l'effet.
+- Niveaux de preuve : `BROWSER_STAGING` pour un geste d'écran. `ENGINE`, `PGLITE`
+  et `STATIC` ne ferment jamais à eux seuls une étape d'écran.
+
+Statuts : `PASS`, `FAILED`, `BLOCKED_ENV` (cause nommée), `BLOCKED_CALENDAR`,
+`SOLL_TO_DECIDE`, `NOT_RUN`. Un prérequis manquant à cause d'une autre session
+donne `BLOCKED_ENV` avec la cause, et tu continues les cas indépendants.
+
+## 6. Le calendrier, sans jamais toucher l'horloge
+
+Ni `page.clock`, ni `Date` falsifiée : une fausse date casse aussi `supabase-js`,
+qui rafraîchit son jeton en boucle jusqu'au 429.
+
+T0 est le jour réel à Berlin. La semaine de paie FIN est du **02 au 06.11.2026**,
+les absences de B les **10 et 11.11**, la clôture du mois dès le **30.11**. Tout
+acte que l'app réserve à une date déjà passée reste `BLOCKED_CALENDAR` **avec la
+preuve du refus**. Le Check-in (S051) et la vue Sakra (S079) veulent une mission
+du jour entre 08:00 et 16:30 : résous T0 au jour où tu les joues et note-le.
+
+## 7. Les preuves
+
+Sous `RUN/evidence/<id>/` : captures PNG de l'élément utile seulement, relevés
+JSON ou texte, requêtes d'écriture (méthode, chemin, statut — **jamais un
+en-tête ni un jeton**). Une preuve est un fichier réel et non vide.
+
+⚠ **Aucune capture ne doit montrer une personne autre que les cinq salariés du
+jeu** (Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel) :
+le staging porte des fiches réelles importées. Vise l'élément, ou masque.
+
+## 8. Un écart
+
+```
+{ "id": "ABW-<instance>-<n>", "instance": "…", "assertion": "…",
+  "soll": "…", "ist": "…", "impact": "…", "bloquant": false,
+  "repro": "la recette, pas à pas" }
+```
+Dans `repro`, **la recette sans ton raisonnement sur la cause** : un autre agent
+doit pouvoir la rejouer sans être orienté. `bloquant: true` seulement si la suite
+de l'histoire ne peut plus se jouer.
+
+**Aucun écart n'entre au compte des défauts démontrés sans reproduction exécutée
+et contre-vérification par un agent distinct.** Les confirmations par simple
+lecture de code restent dans une liste séparée (`RUN/STATIC-CANDIDATES.md`).
+
+## 9. Corriger (sessions Opus seulement)
+
+Dans cet ordre, sans en sauter un :
+1. **Reproduire** l'écart soi-même, depuis l'affirmation et le contrat, sans
+   chercher le raisonnement du découvreur. Non reproduit = non corrigé.
+2. **Trouver la cause** (appelants, repositories, `src/lib`, migrations, Edge
+   functions), en lisant les preuves d'écran.
+3. **Écrire D'ABORD un test vitest ordinaire et minimal qui échoue sur le code
+   actuel, pour la bonne raison.** Sortie gardée en `RUN/evidence/<abw>/fix/rouge.txt`.
+   Un correctif sans rouge préalable n'en est pas un.
+4. **Corriger la cause** par le plus petit changement cohérent — la cause, pas le
+   symptôme.
+5. **Rejouer** le même test (`vert.txt`), les tests voisins du domaine, et le Gate
+   Sweep des portes touchées (`node scripts/v10/gardes/gate-sweep.mjs --tor <porte>`,
+   puis `npx vitest run src/__tests__/gate-sweep --maxWorkers=1`). **Aucun ancien
+   vert ne se perd.**
+6. Écrire `RUN/fix/<abw>.md` : cause, test, fichiers, sorties rouge et vert,
+   contrôles du Gate Sweep concernés.
+
+### Les interdits, sans exception
+
+Ne masque jamais un rouge : pas de suppression ni d'affaiblissement d'une
+assertion existante, pas de `skip`/`todo`/`it.fails`, pas de timeout haussé, pas
+de valeur de repli qui cache, pas d'oracle, de fixture, de snapshot ou de
+registre régénéré pour effacer un écart, pas de `KRITERIEN` ni d'exemption du
+Gate Sweep touchés, pas de `src/diagnose/*.json` édité à la main. **Les plafonds
+de cette maison ne montent jamais.**
+
+⚠ **REMPLACER, JAMAIS INSÉRER** dans `src/legacy/App.jsx` (22 000 lignes) et dans
+tout fichier source cité par numéro de ligne par les artefacts du LAUF 4
+(`docs/AUTOPILOT/VT2609/LAUF-4/` : liens, essais, `torOrt`, `INVARIANTEN`,
+`gate-sweep.json`). Garde le même nombre de lignes en réécrivant des lignes
+existantes, ou recale les citations dans le même geste. Le 21.10 au matin, dix
+lignes ajoutées dans `verwaltung/repository.js` ont décalé les citations et fait
+cinq rouges.
+
+⚠ **Vérifie `docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl` avant de corriger** :
+certains rouges du Prüfstand sont des constats tenus ouverts exprès.
+
+Une migration SQL peut s'écrire (`supabase/migrations/`) mais **ne s'applique
+nulle part** : c'est Wilfrid qui la joue. Dis-le quand tu en écris une.
+
+Une fonctionnalité acceptée mais absente se classe **NON-IMPLÉMENTATION** : ne
+transforme pas l'audit en conception d'un module sans contrat.
+
+Un écart dont la cause tombe **hors de ton périmètre de fichiers** ne se corrige
+pas : écris-le dans `RUN/ROUTAGE.jsonl`
+(`{"abw":"…","vers":"O5","cause":"fichier:ligne","pourquoi":"…"}`), pousse, et passe au suivant.
+
+## 10. Le rythme, et comment on se parle
+
+Une session cloud **ne peut pas écrire à la fenêtre de Wilfrid**. Git est le seul
+canal : commite et pousse **après chaque chapitre ou chaque correction**, sur **ta
+branche à toi** (`PERIMETRES-SIM5.md`), jamais sur celle d'une autre, jamais sur
+`bugs947/integration`.
+
+Tiens à jour `RUN/etat/<ta ligne>.json` : ce qui est fait, ce qui est bloqué et
+pourquoi, **la prochaine action exacte**. Une reprise part de là ; elle ne
+recommence pas la campagne.
+
+Messages de commit en français, qui disent ce qui est vrai maintenant, finissant
+par `Co-Authored-By: Claude <ton modèle> <noreply@anthropic.com>`.
+
+**Personne ne déploie, personne ne construit, personne ne joue la suite
+complète, personne ne touche à la production.** La coordination intègre les douze
+branches, joue le Gate Sweep global et la suite, puis publie sur le staging et
+ensuite en production.
+
+Un seul navigateur par session, trois contextes au plus.
