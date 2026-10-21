@@ -4,6 +4,43 @@ Lis ce fichier en entier avant ton premier geste, puis `PERIMETRES-SIM5.md` pour
 ta ligne, puis `RUN.md`. Tout chemin ci-dessous part de
 `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/`, appelé **RUN**.
 
+## 0. L'ordre du jour, qui commande tout le reste
+
+Wilfrid, 21.10.2026 : **« la campagne doit être axée directement sur la preuve à
+l'écran avant la correction, ensuite directe du Abweichung et du blanc en même
+temps ».**
+
+Deux règles en sortent, et elles passent avant tout ce qui suit.
+
+**La preuve d'écran vient avant la correction.** Aucune ligne ne corrige sur une
+lecture de code, sur un soupçon, sur un test seul ni sur un raisonnement : il
+faut d'abord l'écart **vu à l'écran du staging**, niveau `BROWSER_STAGING`, avec
+son fichier de preuve. Un candidat statique reste un candidat tant qu'un écran ne
+l'a pas montré ; il vit dans `STATIC-CANDIDATES-<ligne>.md` et ne compte dans
+aucun total. L'ordre est : **écran → écart prouvé → contre-épreuve → test rouge →
+correctif → vert → écran à nouveau.** On ne saute pas le premier maillon parce
+qu'on a compris la cause en lisant le code.
+
+**Le blanc se traite en même temps que l'écart.** Une case vide est un résultat,
+pas une absence de résultat : une instance `NOT_RUN`, un `BLOCKED_ENV`, une
+assertion rendue `null`, une sous-action du texte source sans preuve, une
+fonction attendue par le contrat et introuvable à l'écran — tout cela est **du
+blanc**, et il se ferme dans le même geste que l'écart, pas « plus tard ».
+
+Concrètement : une mesure rend **deux colonnes**, les écarts et les blancs, et
+nomme chaque blanc avec sa cause exacte (objet pas encore créé, date pas encore
+atteinte, droit manquant, écran introuvable, fonction non livrée). Une
+correction prend l'écart **et** le blanc qui l'accompagne : si une étape a échoué
+parce qu'un écran n'existe pas, le correctif ne se contente pas de réparer le
+message d'erreur, il nomme la non-implémentation et la ferme si son contrat
+existe. Un blanc qu'on laisse derrière soi se lit plus tard comme un vert : c'est
+exactement ce que cette campagne cherche à éviter.
+
+Ce qui ne peut pas se fermer tout de suite — une date pas encore venue, une
+décision de Wilfrid, un acte externe — reste ouvert **nommé**, dans
+`RUN/BLANCS.jsonl` (`{"id":"…","ligne":"S3","cause":"…","ferme_quand":"…"}`), et
+la ligne continue sur ce qui ne dépend pas de lui.
+
 ## 1. Se poser
 
 ```
