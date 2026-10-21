@@ -1,0 +1,104 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "O7",
+  "role": "correction (Opus 5) — le serveur et les avis",
+  "branche": "sim5/korrektur-o7",
+  "base": "origin/sim5/kampagne (72f96e5a2), fondue avec origin/sim5/korrektur-o6 (eedc7719a) par droit explicite de la coordination",
+  "tete_au_depart": "33214cdb0",
+  "ecrit_le": "2026-10-21T21:41:00+02:00",
+  "statut": "LOT DES CINQ ENTREES VERS O7 TRAITE — aucune correction, deux constats clos, trois causes localisees et routees",
+
+  "perimetre_fichiers": [
+    "src/modules/ : koordination, todo, chat, anschlaege, notifications, verlauf, assistent, smart, ketten, erfahrung",
+    "supabase/migrations/ (aucune ecrite)",
+    "supabase/functions/ (non touche)",
+    "src/i18n.js : pret pour mes clefs, en fin de bloc — AUCUNE ajoutee, aucune n etait necessaire"
+  ],
+
+  "ce_qui_est_fait": {
+    "lot": "les cinq entrees \"vers\":\"O7\" de ROUTAGE.jsonl, ecrites par O6 sur sim5/korrektur-o6",
+    "document": "fix/ABW-X16-LANG-O7-cinq-entrees.md",
+    "preuves": [
+      "evidence/ABW-X16-LANG-O7/kaskade-375-1440.json",
+      "evidence/ABW-X16-LANG-O7/lecture.md"
+    ],
+    "instrument": "src/__tests__/_kaskade.js, le resolveur de cascade hors ligne de la maison : il rend la valeur gagnante de chaque propriete ET le selecteur qui l a emportee, a 375 et 1440 px. Il ne sait pas la largeur d un glyphe, donc il ne dit jamais si un texte tient dans sa boite — il dit quelle regle decide, et dans quel fichier elle vit. C est ce qu il fallait, puisque O6 avait route SANS lire les composants (elle le dit a chaque entree).",
+    "verdicts": [
+      {
+        "id": "ABW-X16-LANG-01/04/07/10/13",
+        "quoi": "libelles de theme « Allgemein » et « Problem », ecran msgs",
+        "verdict": "ROUTE vers O1 — VRAI DEFAUT, hors de mon perimetre",
+        "cause": "src/legacy/App.jsx:13773, :13778, :13859, :13866, :13870, :21505, :21512, :21519 peignent TOPICS[...] brut ; le dictionnaire porte deja les deux mots dans les cinq langues ; l idiome tt(TOPICS[...]) existe deja a App.jsx:13744"
+      },
+      {
+        "id": "ABW-X16-LANG-02/05/08/11/14",
+        "quoi": "« JOSAN » en tete de l ecran assistent",
+        "verdict": "PAS UN ECART — mon fichier, je ferme",
+        "cause": "src/modules/assistent/components/AssistentFrage.jsx:228 rend <span class=ja-wer>Josan</span>, le nom de celui qui repond ; styles.js:19167 le met en capitales, d ou « JOSAN » dans innerText. src/__tests__/i18n.coverage.test.js:19 declare « Josan » et « JOSAN » TERMES INTERNATIONAUX. Un nom propre ne se traduit pas : le traduire serait le defaut. La regle est deja ecrite et gardee par un banc, ce n est donc pas un SOLL_TO_DECIDE."
+      },
+      {
+        "id": "ABW-X16-LANG-16/17 (a) div.chat-send-row, ecran msgs",
+        "quoi": "le choix et le bouton d envoi du fil, invisibles a 375 px",
+        "verdict": "ROUTE vers O1 — hors de mon perimetre, et probablement pas un defaut",
+        "cause": "src/styles.js:2024 (.msgs-layout.m-list .msg-thread{display:none}) ; le fil mesure est MsgsView, src/legacy/App.jsx:13822-13877. Maitre-detail de telephone : un clic sur une conversation bascule (setMobV(thread), App.jsx:13826) et le fil vaut alors display:flex a 375 px. Mes deux fils a moi (DispoChatFaeden.jsx:401, MaChatSchichten.jsx:604) portent la meme classe mais ne sont PAS sous .msg-thread, et leur bouton d envoi reste visible a 375 px."
+      },
+      {
+        "id": "ABW-X16-LANG-16/17 (b) [schale-glocke-ruf]",
+        "quoi": "la carte d arrivee de la cloche, invisible a 375 px en pl et tr",
+        "verdict": "PAS UN ECART — mon fichier, je ferme",
+        "cause": "NotificationBell.jsx:21 RUF_MS = 9000 et :79 setTimeout(() => setRuf(null), RUF_MS) : la carte s eteint TOUTE SEULE au bout de neuf secondes. La recette releve a 1440, redimensionne, puis releve a nouveau — la carte avait expire entre les deux. A 375 px elle n est pas cachee mais PEINTE pour le telephone (styles.js:2562 : position:fixed, left:10px, right:10px, width:auto), verifie au resolveur."
+      },
+      {
+        "id": "ABW-X16-LANG-16/17 (c) [push.aktivieren]",
+        "quoi": "le bouton d activation du push, ecran konto",
+        "verdict": "PAS UN ECART — mon fichier, je ferme",
+        "cause": "PushOptIn.jsx:93-101 : ce bouton n existe que si status === « inaktiv ». C est un ETAT, pas une largeur. Lecture de la feuille entiere : AUCUNE regle de src/styles.js ne cache .btn-prim ni .sendbtn, a aucune largeur, ni par display:none ni par visibility:hidden."
+      },
+      {
+        "id": "ABW-X16-LANG-18/22",
+        "quoi": "les etiquettes des filtres du panneau aufgabe, ecran todos",
+        "verdict": "ROUTE vers O1 — mon JSX n est pas en cause",
+        "cause": "src/styles.js:12259-12262, bloc @media (max-width:430px) : .aufg-filter{overflow-x:auto;flex-wrap:nowrap} fait de la rangee des six filtres un DEFILEUR HORIZONTAL. Les quatre elements releves sont les quatre derniers de la rangee (aufgabe.js:396-403) et leurs depassements se suivent dans cet ordre exact : 105, 134, 203, 416 px. AufgabePanel.jsx:521 et :530 rendent bien tt(f.label) — et la mesure voit la meme forme dans les six langues, allemand compris, donc ce n est pas une affaire de traduction."
+      },
+      {
+        "id": "ABW-X16-LANG-21/25",
+        "quoi": "textes coupes : span.mi-body>em (msgs) et span.aufg-z-titel (todos)",
+        "verdict": "ROUTE vers O1 — les deux coupures naissent dans la feuille",
+        "cause": "mi-body>em : App.jsx:13829 (slice(0,34)) ET styles.js:986. aufg-z-titel : styles.js:12184, aux deux largeurs. Mon JSX fait deja ce qu il faut : AufgabePanel.jsx:97 donne le titre entier en attribut title, et le panneau de detail le rend en entier. Les deux mesures portent texte_si_de_la_maison: null — c est du CONTENU saisi par un humain, pas un libelle de la maison. Un texte coupe se corrige a sa source CSS, jamais en recouvrant la regle depuis mon module."
+      }
+    ],
+    "routage_pousse": "quatre lignes ajoutees a ROUTAGE.jsonl, toutes « de »:« O7 », « vers »:« O1 », avec la cause a la ligne pres. Les 19 lignes d O6 sont intactes."
+  },
+
+  "la_ligne_sait_travailler": {
+    "test_cible": "npx vitest run src/modules/todo/__tests__/d2-aufgabe-panel-kette.test.jsx --maxWorkers=1 → 1 fichier, 26 tests, tous verts, 13,8 s",
+    "gate_sweep": "node scripts/v10/gardes/gate-sweep.mjs --tor todoRepository.todoSpeichern → les onze controles rendus, « nur Lesen », avec le corps resolu ligne a ligne",
+    "ram_libre_au_moment_de_la_mesure_mo": 1824
+  },
+
+  "interdits_respectes": [
+    "AUCUN fichier source touche : zero ligne ajoutee, retiree ou deplacee, dans aucun fichier",
+    "src/legacy/App.jsx et src/styles.js : jamais ouverts en ecriture (a O1)",
+    "src/lib/roles.js : jamais ouvert en ecriture (a O2)",
+    "src/i18n.js et src/i18n.auto.js : aucune clef ajoutee, aucune retouchee",
+    "ttSatz / ttSatzFor (poses par O6) : lus, jamais reecrits, et aucun appel n etait requis par ce lot",
+    "aucun banc ecrit, aucun skip / todo / it.fails, aucune assertion existante affaiblie",
+    "src/diagnose/*.json : jamais edite ; KRITERIEN et exemptions du Gate Sweep : jamais touches ; les plafonds ne montent pas",
+    "aucune migration SQL ecrite, donc aucune a appliquer",
+    "aucune connexion navigateur, aucun compte ouvert, aucune requete vers la production ni vers le staging",
+    "aucun deploiement, aucune construction, aucune suite complete jouee",
+    "aucun script de scripts/v10 lance avec --help ni avec une option inconnue : l en-tete de gate-sweep.mjs lu avant de l appeler, et il ne fait que lire",
+    "pousse sur sim5/korrektur-o7 seule"
+  ],
+
+  "blancs": [],
+
+  "un_voisin_non_mesure_signale_sans_y_toucher": {
+    "ou": "src/modules/notifications/ereignisse.js:1841",
+    "quoi": "le titre d une cloche de Mitteilung est compose en allemand — \"Neue Mitteilung\" + (th ? \" · \" + th : \"\") — puis peint par tt(ruf.liste[0].titel) (NotificationBell.jsx:259). Un titre compose n est pas une clef : tt(\"Neue Mitteilung · Allgemein\") ne trouvera jamais rien et retombera en allemand, quelle que soit la langue.",
+    "pourquoi_je_n_y_touche_pas": "aucun ecran ne l a montre. L ordre du jour est net : chercher des defauts dans le code avant que l ecran en ait montre un, c est remplir la campagne de suspicions que personne n a vues. Je le nomme pour qu une ligne de mesure aille le regarder.",
+    "comment_le_voir": "envoyer une Mitteilung depuis msgs, puis lire la cloche du destinataire en pl ou en tr. Si l ecran le montre, il est a moi et je le prends."
+  },
+
+  "prochaine_action_exacte": "RIEN, et c est le bon travail : le lot recu est clos. La ligne se referme (ordre de Wilfrid du 21.10 : aucun Opus ouvert sans ecart en main, une session ouverte sans travail trouve du travail). Elle rouvre quand la coordination lui pousse un ecart PROUVE A L ECRAN dont la cause tombe dans koordination, todo, chat, anschlaege, notifications, verlauf, assistent, smart, ketten, erfahrung, supabase/migrations ou supabase/functions. Le premier candidat naturel est le voisin ci-dessus, s il se voit."
+}
