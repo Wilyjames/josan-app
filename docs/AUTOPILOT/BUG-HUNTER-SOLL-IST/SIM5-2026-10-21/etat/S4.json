@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T12:45:00+02:00",
+  "maj_le": "2026-10-21T12:55:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -50,6 +50,11 @@
       "resultat": "CONSTAT STRUCTUREL POUR LA COORDINATION : la ligne S4 porte les 56 oracles, mais ses deux comptes ne donnent accès qu'à 3 d'entre eux (MATERIAL-STOCK-ISSUED / -PARTIAL / -RETURNED). Les 53 autres se lisent sous des profils d'autres lignes : 22 sous p-rolle-lohn (S2), 30 sous statistiker/projektmanager/kraftstoff (S3), 1 sous verwaltung (S1). S4 ne peut donc pas fermer seule la relecture à l'écran des 56.",
       "a_noter": "FUEL-PROPOSAL et FUEL-BALANCE portent l'acteur « Kraftstoff » (compte de S3), pas « Fuhrpark » (le mien) : le carburant touche au Fuhrpark, mais le contrat ne me le donne pas, donc je ne me l'attribue pas.",
       "suite_donnee": "Trois demandes précises ajoutées à RUN/DEMANDES-MA.jsonl, adressées à S2, S3 et S1, avec la liste exacte des identifiants d'oracles à relever et les pièges de comparabilité à éviter."
+    },
+    {
+      "quoi": "Recalage sur la campagne et provenance du code, après les deux corrections de consignes du 21.10 vers 12h30.",
+      "comment": "Fusion de origin/sim5/kampagne (COORDINATION.md, essai de fumée par ligne, deux pièges de branche). Les deux nouvelles règles étaient déjà respectées ici : j'ai FUSIONNÉ la branche de ma jumelle au lieu de la forcer (son commit des 56 oracles est intact dans l'historique), et mon essai de fumée n'a touché que mes deux comptes. Le correctif page.goto de ouvrirCompte est bien présent — mes 2/2 comptes ouverts le prouvent.",
+      "resultat": "Banc rejoué sur le code recalé : toujours 56/56 concordants, 0 écart, 56 au niveau ENGINE."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
@@ -89,5 +94,11 @@
     "quoi": "La ligne des chiffres n'a pas les comptes de ses chiffres.",
     "detail": "S4 est désignée « les 56 oracles numériques » mais ne possède que p-rolle-fuhrpark et p-rolle-material, qui couvrent 3 oracles sur 56. Les écrans de paie (22) et de rentabilité (30) appartiennent à S2 et S3.",
     "options": "Soit les lignes propriétaires relèvent ces valeurs sur leurs propres écrans et S4 les rassemble et les compare (voie suivie par défaut, demandes déjà posées), soit la coordination redistribue les comptes. Je ne prends aucun compte qui n'est pas le mien, et je ne tranche pas moi-même."
+  },
+  "build_servi": {
+    "staging_au_moment_de_mes_mesures": "index-C4T0R-zg.js = 263e32aa0 (clause 553), lu le 21.10 à 12h52 par un GET anonyme sur la racine du staging — concorde avec ce que COORDINATION.md annonce.",
+    "code_execute_par_mon_banc": "git HEAD 5051b41e2, src sans modification locale (vérifié par git status --porcelain -- src). Le recalage de la campagne sur le code réellement servi (292c39b14) est bien un ancêtre de mon HEAD : mon instrument ne mesure pas un programme périmé.",
+    "porte_dans_les_fichiers": "RUN/ist/oracles-moteur.json porte désormais code_mesure et build_servi, comme COORDINATION.md l'exige de tout fichier de mesure.",
+    "a_surveiller": "La fenêtre voisine prévoit UNE bascule d'ici ~13h35 (lot « statut du matériel dans la Schicht du Mitarbeiter », fichiers planNachricht.js, planBild.js, MaSchichtInfo.jsx, App.jsx, UnbestaetigtBoard.jsx). Aucun de ces fichiers n'entre dans le calcul des 56 oracles, mais toute mesure d'écran faite après la bascule devra porter le NOUVEAU build, et un chapitre qui enjambe la bascule se rejoue."
   }
 }

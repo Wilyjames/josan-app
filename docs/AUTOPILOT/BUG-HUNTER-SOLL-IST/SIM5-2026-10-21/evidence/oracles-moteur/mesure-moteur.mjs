@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execSync } from "node:child_process";
 
 // Ce fichier vit sous RUN/evidence/oracles-moteur/ ; le dépôt est donc trois
 // niveaux au-dessus (RUN/evidence/oracles-moteur -> RUN -> SIM5-2026-10-21 est
@@ -600,12 +601,29 @@ console.log("Phase 2b (C-EXTENSION) terminée —", resultats.length, "oracles m
 // ÉCRITURE DU RÉSULTAT
 // ============================================================
 const manquants = [...sollById.keys()].filter((id) => !resultats.some((r) => r.id === id));
+// Provenance du code mesuré (COORDINATION.md : « chaque fichier de mesure porte
+// son build_servi »). Pour une mesure ENGINE il n'y a pas de page : ce qui compte
+// est la révision du code qui a été EXÉCUTÉE, plus le build que l'écran sert au
+// même moment — s'ils divergent, l'instrument mesure un autre programme.
+function revision() {
+  try {
+    const head = execSync("git rev-parse HEAD", { cwd: REPO }).toString().trim();
+    const sale = execSync("git status --porcelain -- src", { cwd: REPO }).toString().trim();
+    return { head, src_modifie: sale.length > 0 ? sale.split("\n") : [] };
+  } catch (e) { return { head: null, erreur: e.message }; }
+}
 const sortie = {
   schema: "sim5-s4-oracles-moteur-v1",
   genere_le: new Date().toISOString(),
   methode: "chaque valeur ATTENDUE vient de SOLL-RECALCUL.json (dérivé indépendamment de la fixture, jamais du moteur) ; chaque valeur MESURÉE vient d'un appel réel aux fonctions du moteur Josan listées en 'fonctions', avec les entrées de 03-FIXTURE-5-MA.json.",
   niveau_global: "ENGINE — les 56 sous-points sont mesurés par un appel réel au moteur (plus aucun STATIC depuis le 21.10 : PSA-STOCK-DELIVERED est désormais exécuté).",
   avertissement: "ENGINE ne ferme pas une étape d'écran (CONSIGNES-SIM5.md §5) : les mêmes 56 valeurs devront être relues à l'écran (BROWSER_STAGING) par S1/S4 quand le monde existera.",
+  code_mesure: revision(),
+  build_servi: {
+    staging: process.env.SIM5_BUILD_SERVI || null,
+    lu_le: process.env.SIM5_BUILD_LU_LE || null,
+    note: "Mesure ENGINE : aucune page n'est ouverte, donc aucun build n'est « servi » à cette mesure. Le champ porte le build que le staging servait au moment de la mesure, pour que la coordination puisse voir si le code exécuté et le code déployé concordaient. La relecture à l'écran (oracles-ecran.json) portera, elle, le build réellement lu sur la page.",
+  },
   oracles_mesures: resultats.length,
   oracles_attendus: sollById.size,
   oracles_manquants: manquants,
