@@ -1,0 +1,49 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "O3",
+  "role": "correction (Opus 5) — le planning et la presence",
+  "branche": "sim5/korrektur-o3",
+  "base": "origin/sim5/kampagne",
+  "base_sha_vu": "775f1d707",
+  "tz": "Europe/Berlin",
+  "perimetre_fichiers": [
+    "src/modules/einsatzsteuerung/",
+    "src/modules/bestaetigung/",
+    "src/modules/durchfuehrung/",
+    "src/modules/zeitbefund/",
+    "src/modules/abwesenheit/",
+    "src/modules/antraege/",
+    "src/modules/abschluss/",
+    "src/modules/phasec/",
+    "src/data/repositories/planung.js"
+  ],
+  "chapitres_contrat": [6, 7, 8, 9, 10, 16],
+  "etapes_contrat": ["S027-S031", "S032-S036", "S037-S041", "S042-S047", "S048-S051", "S078-S083"],
+  "fait": [
+    "Branche posee sur origin/sim5/kampagne, npm ci OK (lockfile suivi, aucune dependance touchee).",
+    "CONSIGNES-SIM5.md lu en entier (points 0 et 9 compris), puis PERIMETRES-SIM5.md, puis RUN.md.",
+    "Contrat extrait et relu pour les chapitres 6-10 et 16 (29 etapes, instances et assertions), plus les 20 transversaux.",
+    "Relecture adverse du perimetre ecrite dans STATIC-CANDIDATES-O3.md : 8 suspicions, toutes citees fichier:ligne et verifiees sur la base.",
+    "6 demandes d ecran deposees dans DEMANDES-ECRAN.jsonl (3 ont besoin d un compte Mitarbeiter, donc de S1).",
+    "Les deux points deja instruits relus et confirmes tels quels : durchfuehrung.setzen tient le verrou AVANT le no-op (repository.js:289-296) ; zeitbefundRepository.abrechnungNachtragen (le seul des cinq verrous geles qui tombe chez moi) n est pas touche."
+  ],
+  "non_fait_et_pourquoi": [
+    "Aucune correction : point 0 des consignes — aucun ecart prouve a l ecran n existe encore. Les 8 candidats sont des suspicions, ils ne comptent dans aucun total.",
+    "Aucun ecart dans RUN/ist/* a ce jour sur mes chapitres ; rien a reproduire, rien a router."
+  ],
+  "bloque": [],
+  "candidats_statiques": {
+    "fichier": "STATIC-CANDIDATES-O3.md",
+    "nombre": 8,
+    "ids": ["C-O3-01", "C-O3-02", "C-O3-03", "C-O3-04", "C-O3-05", "C-O3-06", "C-O3-07", "C-O3-08"],
+    "statut": "SUSPICION — ne compte nulle part, ne se corrige pas avant un ecran"
+  },
+  "hors_perimetre_notes": [
+    "S050 (Gespraech / Sonstiger Antrag) : ANTRAG_TYP ne connait que tausch et vorschuss ; ces deux types vivent dans src/legacy/App.jsx → cause chez O1 si un ecran le prouve.",
+    "Titre des cloches d Antrag : ternaire binaire dans antraege/repository.js, juste tant que seuls tausch et vorschuss passent par cette porte."
+  ],
+  "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACE sans inserer, ou recale les citations dans le meme geste.",
+  "tests_perimetre": "npx vitest run sur les huit modules du perimetre, maxWorkers=1 — lance le 21.10 pour etablir le vert de depart ; resultat note au prochain commit.",
+  "prochaine_action": "git fetch origin regulierement ; des que RUN/ist/*.json porte un ecart CONFIRME (contre-verifie par S2) dont la cause tombe dans mes fichiers, prendre les bloquants d abord : reproduire sans lire le raisonnement du decouvreur, trouver la cause, ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer test + voisins + Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md, et fermer dans le meme geste le blanc qui accompagne l ecart.",
+  "mis_a_jour": "2026-10-21"
+}
