@@ -5,10 +5,9 @@
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o3",
   "base": "origin/sim5/kampagne",
-  "base_sha_vu": "7c88f473f",
+  "base_sha_vu": "eec3621ad (fondu dans sim5/korrektur-o3 par merge, 21.10 12h31 CEST)",
   "tz": "Europe/Berlin",
-  "statut": "POSEE ET EN ATTENTE — conforme a l ordre du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger »",
-
+  "statut": "POSEE ET EN ATTENTE — veille du 21.10 12h30 : la campagne est debloquee, mais zero ecart confirme. Rien a corriger.",
   "perimetre_fichiers": [
     "src/modules/einsatzsteuerung/",
     "src/modules/bestaetigung/",
@@ -20,14 +19,26 @@
     "src/modules/phasec/",
     "src/data/repositories/planung.js"
   ],
-  "chapitres_contrat": [6, 7, 8, 9, 10, 16],
-  "etapes_contrat": ["S027-S031", "S032-S036", "S037-S041", "S042-S047", "S048-S051", "S078-S083"],
-
+  "chapitres_contrat": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    16
+  ],
+  "etapes_contrat": [
+    "S027-S031",
+    "S032-S036",
+    "S037-S041",
+    "S042-S047",
+    "S048-S051",
+    "S078-S083"
+  ],
   "pose": {
     "checkout": "git checkout -B sim5/korrektur-o3 origin/sim5/kampagne — OK, puis rebase sur 7c88f473f",
     "npm_ci": "reussi integralement, lockfile suivi, aucune dependance touchee ; pas de blocage cdn.sheetjs.com dans ce conteneur"
   },
-
   "je_sais_lancer": {
     "test_cible": {
       "commande": "npx vitest run src/modules/durchfuehrung/__tests__/agenten-axe-r10-a13-hand-grund-und-wiederholung.test.js --maxWorkers=1",
@@ -46,35 +57,57 @@
       "resultat": "3 fichiers, 55 tests, 0 rouge (34,7 s)"
     }
   },
-
   "vert_de_depart_du_perimetre": {
     "commande": "npx vitest run src/modules/{durchfuehrung,bestaetigung,zeitbefund,abwesenheit,antraege,abschluss,einsatzsteuerung,phasec} --maxWorkers=1",
     "mesure_le": "2026-10-21 11:28 Europe/Berlin",
     "resultat": "269 fichiers de test, 3447 tests, 0 rouge (310 s)",
     "a_quoi_il_sert": "un rouge qui apparaitra plus tard sur ces modules sera le mien, pas un heritage"
   },
-
   "deja_instruit_et_relu": [
     "durchfuehrung.setzen : le verrou du mois parle AVANT le no-op — korrekturKontext puis throw a repository.js:289-290, la reconnaissance unveraendert ne vient qu a :293-296. Rien a faire, rien a defaire.",
     "Les cinq verrous de mois geles par Wilfrid : un seul tombe chez moi, zeitbefundRepository.abrechnungNachtragen (zeitbefund/repository.js, bloc ⑧ ter l.949). Il n est pas touche. Meme retenue sur abschlussRepository.oeffnen (abschluss/repository.js:302), qui n est pas dans la liste gelee mais ouvre un mois paye : resserrer un verrou d argent est une decision de droit, elle appartient a Wilfrid."
   ],
-
   "retire": {
     "quoi": "STATIC-CANDIDATES-O3.md et DEMANDES-ECRAN.jsonl, ecrits plus tot dans cette session",
     "pourquoi": "le brief de depart d O3 demandait une relecture adverse du perimetre ; CONSIGNES-SIM5.md (point 0, version 7c88f473f) retire nommement cette instruction a O1, O2, O3 et O4 et prime sur le brief. Les deux fichiers sont donc sortis de la branche.",
     "ou_ils_restent": "commit 2ac55610a de cette branche, avant rebase — rien n est perdu, mais rien n entre dans la campagne.",
     "lecon_tenue": "une suspicion que personne n a vue a l ecran ne doit pas circuler dans cette campagne."
   },
-
   "bloque": [],
   "dependances": {
     "mesures": "aucun RUN/ist/*.json n existe encore. S1 est bloquee sur l absence de JOSAN_V10_KAMPAGNE_PASSWORT dans son conteneur (son etat/S1.json le dit, preuve evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json). Tant que le monde n est pas bati, aucun ecart ne peut tomber chez moi — ce n est pas un blocage de ma ligne, c est l ordre des choses.",
     "corroboration_o3": "verifie dans MON conteneur le 21.10 : la variable y est absente elle aussi, et aucune cle apparentee n est visible. Le manque n est donc pas propre au conteneur de S1 — il est dans la configuration de l environnement cloud. La valeur n a pas ete lue, pas affichee, pas ecrite : seule sa PRESENCE a ete testee. Remede inchange, et il appartient a Wilfrid : poser la variable dans les reglages de l environnement, puis relancer une session de mesure."
   },
-
   "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACERA sans inserer, ou recalera les citations dans le meme geste.",
-
-  "prochaine_action": "Ne rien faire d autre que surveiller. git fetch origin regulierement ; lire RUN/ist/*.json sur origin/sim5/kampagne et sim5/mesure-s2..s5, et RUN/ist/contre-*.json de S2. Des qu un ecart CONFIRME (prouve a l ecran, niveau BROWSER_STAGING, contre-verifie par un agent distinct) a sa cause dans mes fichiers, prendre les bloquants d abord et suivre le point 9 sans sauter d etape : (1) reproduire moi-meme depuis l affirmation et le contrat, sans chercher le raisonnement du decouvreur ; (2) trouver la cause ; (3) ecrire D ABORD le test rouge, sortie dans RUN/evidence/<abw>/fix/rouge.txt ; (4) corriger la cause au plus petit ; (5) rejouer ce test (vert.txt), les voisins du domaine et le Gate Sweep des portes touchees ; (6) ecrire RUN/fix/<abw>.md ; et fermer dans le meme geste le blanc qui accompagne l ecart. Une cause hors perimetre part dans RUN/ROUTAGE.jsonl. Rebaser quand origin/sim5/kampagne avance. Commits et push sur sim5/korrektur-o3 uniquement.",
-
-  "mis_a_jour": "2026-10-21"
+  "prochaine_action": "Ne rien faire d autre que surveiller. git fetch origin ; relire CONSIGNES-SIM5.md s il a bouge (il prime sur le brief) ; lire ist/*.json sur kampagne et sim5/mesure-s2..s5, et ist/contre-*.json de S2. Des qu un ecart CONFIRME (BROWSER_STAGING, contre-verifie par un agent distinct) a sa cause dans mes fichiers : d abord lire son build_servi (point 0 ter) et le rejeter comme non mesurable s il enjambe une bascule ; sinon merger origin/sim5/kampagne, puis suivre le point 9 sans sauter d etape — reproduire moi-meme, trouver la cause, ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer ce test (vert.txt) + les voisins + le Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md, et fermer le blanc qui accompagne l ecart. Cause hors perimetre → RUN/ROUTAGE.jsonl. Push sur sim5/korrektur-o3 uniquement, par merge, jamais en force.",
+  "mis_a_jour": "2026-10-21T12:31+02:00",
+  "veilles": [
+    {
+      "le": "2026-10-21T12:30+02:00",
+      "lu": "CONSIGNES-SIM5.md (+83 lignes), PERIMETRES-SIM5.md, COORDINATION.md, et les 13 fichiers ist/ de S2, S3, S4, S5",
+      "constat": "Le mot de passe de campagne est arrive : S1 a quatre captures de fumee reussies (master, chefin, teamleiter, verwaltung). Mais AUCUN ecart n est declare nulle part : tout est BLOCKED_ENV ou NOT_RUN, et les 56 oracles de S4 sont concordants au niveau ENGINE.",
+      "contre_epreuve_s2": "ist/contre-blocage-mot-de-passe.json — le blocage est CONFIRME quant au fait, REQUALIFIE quant a la cause (variable absente, puis collision de jeton entre lignes, puis quota d authentification sous rafale). S2 ecrit en toutes lettres : « Aucune des trois causes ne met en cause le code de Josan […] aucun ABW n en sort, aucun correcteur Opus n a a bouger. » Je ne bouge donc pas.",
+      "fait": "git merge origin/sim5/kampagne (la nouvelle loi prescrit le merge, plus le rebase), puis rejeu du vert du perimetre."
+    }
+  ],
+  "loi_nouvelle_qui_me_lie": {
+    "journal_des_bascules_point_0_ter": "Une autre fenetre deploie pendant que les lignes mesurent. Chaque fichier de mesure porte son build_servi, lu sur la page. Trois builds a ce jour : index-BvEHn-A8.js (05h51, 185da26c5), index-C4T0R-zg.js (11h24, 263e32aa0), index-CpZ1VDes.js (~12h40 annoncee, 95034b32a).",
+    "ce_qui_touche_MES_chapitres": "La bascule de ~12h40 touche le CHAPITRE 6, qui est a moi : « une Sollbesetzung enregistree sous un ancien sigle ne peint plus la Schicht incomplete ». Les cinq salaries jouent 150 SA, 100 SI, 250 BE, 300 SAS et 400 ATWS B — pas 200 — donc l effet devrait nous epargner, mais la consigne dit de le verifier plutot que de le supposer.",
+    "regle_que_j_applique": "AVANT d accepter un ecart sur mes chapitres, je lis son build_servi. Un ecart mesure a cheval sur deux builds n est pas un ecart : le chapitre se rejoue, et le blanc se note avec sa cause (bascule <heure>, build <ancien> → <nouveau>). Si un montant change entre deux lectures sans geste qui l explique, le build_servi se regarde en premier.",
+    "regle_de_branche": "Nouvelle mise en garde du point 10 : si un push est refuse en non-fast-forward, NE JAMAIS FORCER — merger origin/<ma branche>, resoudre, pousser. Et sur un conflit dans un fichier qui n est pas a moi (STATE.json appartient a S1), prendre sa version.",
+    "mon_force_push_du_matin": "J avais pousse --force-with-lease a 11h36, AVANT que cette regle existe, apres un rebase. Verifie depuis : sim5/korrektur-o3 n a jamais porte que mes trois commits, la branche n existait pas avant mon premier push, et le commit remplace (2ac55610a) existe toujours. Rien d une jumelle n a ete perdu. A partir de maintenant : merge, jamais force."
+  },
+  "essai_de_fumee_par_ligne": "La nouvelle consigne demande a chaque ligne son propre essai de fumee sur ses seuls comptes. O3 n a AUCUN compte : PERIMETRES-SIM5.md n en attribue qu aux cinq lignes de mesure. Rien a jouer, et surtout rien a ouvrir — une reprise ne doit pas partir en chercher.",
+  "fichier_de_mon_perimetre_pris_par_la_fenetre_voisine": {
+    "fichier": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+    "qui": "la fenetre voisine « Planification materiel et infos schicht » (local_5fc41fb8), pour son lot du statut materiel dans la Schicht du Mitarbeiter",
+    "ou_c_est_ecrit": "COORDINATION.md, « L accord avec la fenetre voisine », accord passe vers 12h20 : « Aucune ligne SIM5 n y touche »",
+    "ce_que_je_fais": "je n y touche pas. Si un ecart confirme designe ce fichier, je ne corrige pas sur place : je le dis a la coordination (et je le note dans RUN/ROUTAGE.jsonl avec la raison « fichier tenu par la fenetre voisine, accord du 21.10 12h20 »), parce que deux plumes sur le meme fichier pendant un deploiement, c est la collision que cet accord existe pour eviter.",
+    "les_autres_fichiers_de_cet_accord_ne_sont_pas_a_moi": [
+      "src/lib/planNachricht.js",
+      "src/lib/planBild.js",
+      "src/components/MaSchichtInfo.jsx",
+      "src/legacy/App.jsx"
+    ]
+  }
 }
