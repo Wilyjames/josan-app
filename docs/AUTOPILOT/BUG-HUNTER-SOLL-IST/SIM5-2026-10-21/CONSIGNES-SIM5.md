@@ -62,6 +62,34 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
+## 0 bis. Les décisions de Wilfrid, déjà tranchées
+
+Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
+réversibles d'un mot de lui. Une contradiction nouvelle ne s'arbitre pas ici :
+elle se rend en `SOLL_TO_DECIDE`, avec les deux textes cités.
+
+**Le modèle LNW — tranché le 21.10 vers 12 h 40, lecture (b).** Le scénario veut
+trois comportements par chantier — A en LNW numérique, B en scan papier signé,
+C contesté puis corrigé — alors que les trois sont chez **un même client** et
+que, dans Josan, le type de LNW est un champ **du client**
+(`lnwTypFuerKunde`, `src/lib/kunden.js`), pas du chantier.
+
+Mot de Wilfrid : « un seul client, un seul type de LNW, et le scan papier de B
+comme choix manuel à l'envoi ».
+
+Donc : **une seule fiche client `KUNDE-MUSTER`, un seul `lnwTyp`**, et aucune
+fiche client supplémentaire créée pour arranger le scénario. Le chantier A joue
+le gabarit numérique proposé. Le chantier B joue **le refus du gabarit à
+l'envoi** et le dépôt d'un scan signé : c'est un geste humain, indépendant du
+champ `lnwTyp`, et c'est lui qu'on éprouve. Le chantier C joue le gabarit
+numérique, sa contestation et sa version corrigée.
+
+La ligne qui mesure le chapitre 17 ne compte donc **pas** comme un écart le fait
+que le type ne diverge pas par chantier : c'est la décision. En revanche, si
+l'envoi n'offre **aucun** moyen de refuser le gabarit et de déposer un scan à la
+place, c'est un vrai écart — et c'est exactement ce que cette décision met à
+l'épreuve.
+
 ## 1. Se poser
 
 ```

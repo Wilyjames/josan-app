@@ -64,16 +64,18 @@ dans `CONSIGNES-SIM5.md`, et O2 l'a lu et s'y est conformée.
 
 ## Ce qui attend la main de Wilfrid
 
-- **Le modèle LNW, avant le chapitre 17.** Le scénario veut trois comportements
-  par chantier (A numérique, B scan papier, C contesté puis corrigé) sous **un
-  seul client**, alors que dans Josan le type de LNW est un champ **du client**.
-  Deux lectures : (a) trois fiches client distinctes ; (b) un seul client, un
-  seul type, et le scan de B comme choix **manuel** à l'envoi. Recommandation de
-  la coordination : **(b)**, parce qu'elle ne déforme pas les données de
-  l'entreprise pour arranger le scénario et qu'elle éprouve un vrai geste humain.
 - **Fermer les cinq anciennes sessions de mesure**, bloquées ce matin faute du
   mot de passe et remplacées par les cinq `(reprise)`. Je ne peux pas les
   atteindre d'ici.
+
+## Ce que Wilfrid a déjà tranché
+
+**Le modèle LNW — 21.10 vers 12 h 40, lecture (b).** « Un seul client, un seul
+type de LNW, et le scan papier de B comme choix manuel à l'envoi. » Écrit au
+point 0 bis de `CONSIGNES-SIM5.md`, que les douze lignes lisent en premier. Le
+type qui ne diverge pas par chantier n'est donc pas un écart ; en revanche, un
+envoi qui n'offrirait aucun moyen de refuser le gabarit et de déposer un scan en
+est un, et c'est précisément ce que la décision met à l'épreuve.
 
 ## Constats ouverts, hérités des lignes
 
