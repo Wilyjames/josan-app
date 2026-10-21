@@ -1,0 +1,548 @@
+{
+  "p-rolle-unterkunft": {
+    "ouverture": true,
+    "atterrissage": true,
+    "resultats": [
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-de-bureau",
+        "langue": "de",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden Unterkunft 88 6 NEUE BENACHRICHTIGUNGEN Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Deutsch ▾ 🔑 UNTERKUNFT & FAHRTEN › Unterkunft ☆ 🔗 Link kopieren ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-de-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-de-bureau",
+        "langue": "de",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden Unterkunft 88 6 NEUE BENACHRICHTIGUNGEN Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Deutsch ▾ 🔑 UNTERKUNFT & FAHRTEN › Unterkunft ☆ 🔗 Link kopieren ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-de-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-de-bureau",
+        "langue": "de",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden Unterkunft 88 6 NEUE BENACHRICHTIGUNGEN Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Deutsch ▾ 🔑 UNTERKUNFT & FAHRTEN › Unterkunft ☆ 🔗 Link kopieren ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-de-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-de-bureau",
+        "langue": "de",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden Unterkunft 88 6 NEUE BENACHRICHTIGUNGEN Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Deutsch ▾ 🔑 UNTERKUNFT & FAHRTEN › Unterkunft ☆ 🔗 Link kopieren ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-de-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-de-bureau",
+        "langue": "de",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden Unterkunft 88 6 NEUE BENACHRICHTIGUNGEN Kündigungsfrist: 01.12.2026 ✕ 🔎 🌙 Deutsch ▾ 🔑 UNTERKUNFT & FAHRTEN › Unterkunft ☆ 🔗 Link kopieren 🧭 Ents",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-de-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-fr-bureau",
+        "langue": "fr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion Logement 88 6 NOUVELLES NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Français ▾ 🔑 HÉBERGEMENT & TRAJETS › Logement ☆ 🔗 Copier le l",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-fr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-fr-bureau",
+        "langue": "fr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion Logement 88 6 NOUVELLES NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Français ▾ 🔑 HÉBERGEMENT & TRAJETS › Logement ☆ 🔗 Copier le l",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-fr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-fr-bureau",
+        "langue": "fr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion Logement 88 6 NOUVELLES NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Français ▾ 🔑 HÉBERGEMENT & TRAJETS › Logement ☆ 🔗 Copier le l",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-fr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-fr-bureau",
+        "langue": "fr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion Logement 88 6 NOUVELLES NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Français ▾ 🔑 HÉBERGEMENT & TRAJETS › Logement ☆ 🔗 Copier le l",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-fr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-fr-bureau",
+        "langue": "fr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion Logement 88 6 NOUVELLES NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 Français ▾ 🔑 HÉBERGEMENT & TRAJETS › Logement ☆ 🔗 Copier le l",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-fr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-en-bureau",
+        "langue": "en",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 English ▾ 🔑 ACCOMMODATION & TRAVEL › Accommodation ☆ 🔗 Copy link 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-en-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-en-bureau",
+        "langue": "en",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 English ▾ 🔑 ACCOMMODATION & TRAVEL › Accommodation ☆ 🔗 Copy link 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-en-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-en-bureau",
+        "langue": "en",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 English ▾ 🔑 ACCOMMODATION & TRAVEL › Accommodation ☆ 🔗 Copy link 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-en-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-en-bureau",
+        "langue": "en",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 🌙 English ▾ 🔑 ACCOMMODATION & TRAVEL › Accommodation ☆ 🔗 Copy link 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-en-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-en-bureau",
+        "langue": "en",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out Accommodation 88 6 NEW NOTIFICATIONS Notice period: 01.12.2026 ✕ 🔎 🌙 English ▾ 🔑 ACCOMMODATION & TRAVEL › Accommodation ☆ 🔗 Copy link 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites 📄 Contr",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-en-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-tr-bureau",
+        "langue": "tr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış Konaklama 88 6 YENİ BİLDİRİM Notice period: 01.12.2026 ✕ 🔎 🌙 Türkçe ▾ 🔑 KONAKLAMA & YOLCULUKLAR › Konaklama ☆ 🔗 Bağlantıyı kopyala 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-tr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-tr-bureau",
+        "langue": "tr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış Konaklama 88 6 YENİ BİLDİRİM Notice period: 01.12.2026 ✕ 🔎 🌙 Türkçe ▾ 🔑 KONAKLAMA & YOLCULUKLAR › Konaklama ☆ 🔗 Bağlantıyı kopyala 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-tr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-tr-bureau",
+        "langue": "tr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış Konaklama 88 6 YENİ BİLDİRİM Notice period: 01.12.2026 ✕ 🔎 🌙 Türkçe ▾ 🔑 KONAKLAMA & YOLCULUKLAR › Konaklama ☆ 🔗 Bağlantıyı kopyala 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-tr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-tr-bureau",
+        "langue": "tr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış Konaklama 88 6 YENİ BİLDİRİM Fesih süresi: 01.12.2026 ✕ 🔎 🌙 Türkçe ▾ 🔑 KONAKLAMA & YOLCULUKLAR › Konaklama ☆ 🔗 Bağlantıyı kopyala 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-tr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-tr-bureau",
+        "langue": "tr",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış Konaklama 88 6 YENİ BİLDİRİM Fesih süresi: 01.12.2026 ✕ 🔎 🌙 Türkçe ▾ 🔑 KONAKLAMA & YOLCULUKLAR › Konaklama ☆ 🔗 Bağlantıyı kopyala 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-tr-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-pl-bureau",
+        "langue": "pl",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 🌙 Polski ▾ 🔑 ZAKWATEROWANIE I PRZEJAZDY › Zakwaterowanie ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-pl-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-pl-bureau",
+        "langue": "pl",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 🌙 Polski ▾ 🔑 ZAKWATEROWANIE I PRZEJAZDY › Zakwaterowanie ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-pl-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-pl-bureau",
+        "langue": "pl",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 🌙 Polski ▾ 🔑 ZAKWATEROWANIE I PRZEJAZDY › Zakwaterowanie ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-pl-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-pl-bureau",
+        "langue": "pl",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 🌙 Polski ▾ 🔑 ZAKWATEROWANIE I PRZEJAZDY › Zakwaterowanie ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-pl-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-pl-bureau",
+        "langue": "pl",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj Zakwaterowanie 88 6 NOWE POWIADOMIENIA Okres wypowiedzenia: 01.12.2026 ✕ 🔎 🌙 Polski ▾ 🔑 ZAKWATEROWANIE I PRZEJAZDY › Zakwater",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-pl-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-ro-bureau",
+        "langue": "ro",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare Cazare 88 6 NOTIFICĂRI NOI Okres wypowiedzenia: 01.12.2026 ✕ 🔎 🌙 Română ▾ 🔑 CAZARE & DEPLASĂRI › Cazare ☆ 🔗 Copiază linkul 🧭 Decizie 📊",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-ro-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-ro-bureau",
+        "langue": "ro",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare Cazare 88 6 NOTIFICĂRI NOI Okres wypowiedzenia: 01.12.2026 ✕ 🔎 🌙 Română ▾ 🔑 CAZARE & DEPLASĂRI › Cazare ☆ 🔗 Copiază linkul 🧭 Decizie 📊",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-ro-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-ro-bureau",
+        "langue": "ro",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare Cazare 88 6 NOTIFICĂRI NOI Termen de preaviz: 01.12.2026 ✕ 🔎 🌙 Română ▾ 🔑 CAZARE & DEPLASĂRI › Cazare ☆ 🔗 Copiază linkul 🧭 Decizie 📊 P",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-ro-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-ro-bureau",
+        "langue": "ro",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare Cazare 88 6 NOTIFICĂRI NOI Termen de preaviz: 01.12.2026 ✕ 🔎 🌙 Română ▾ 🔑 CAZARE & DEPLASĂRI › Cazare ☆ 🔗 Copiază linkul 🧭 Decizie 📊 P",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-ro-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-ro-bureau",
+        "langue": "ro",
+        "largeur": "bureau",
+        "nav_ok": true,
+        "texte_extrait": "🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare Cazare 88 6 NOTIFICĂRI NOI Termen de preaviz: 01.12.2026 ✕ 🔎 🌙 Română ▾ 🔑 CAZARE & DEPLASĂRI › Cazare ☆ 🔗 Copiază linkul 🧭 Decizie 📊 P",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-ro-bureau/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-de-375px",
+        "langue": "de",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden ☰ Unterkunft 88 NEUE BENACHRICHTIGUNG Nevoie de cazare deschisă ✕ 🔎 Deutsch ▾ ‹ UNTERKUNFT & FAHRTEN ☆ 🔗 🧭 Entscheidung 📊 Übersicht 🏠 Unterkün",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-de-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-de-375px",
+        "langue": "de",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden ☰ Unterkunft 88 NEUE BENACHRICHTIGUNG Nevoie de cazare deschisă ✕ 🔎 Deutsch ▾ ‹ UNTERKUNFT & FAHRTEN ☆ 🔗 🧭 Entscheidung 📊 Übersicht 🏠 Unterkün",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-de-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-de-375px",
+        "langue": "de",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden ☰ Unterkunft 88 NEUE BENACHRICHTIGUNG Nevoie de cazare deschisă ✕ 🔎 Deutsch ▾ ‹ UNTERKUNFT & FAHRTEN ☆ 🔗 🧭 Entscheidung 📊 Übersicht 🏠 Unterkün",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-de-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-de-375px",
+        "langue": "de",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden ☰ Unterkunft 88 NEUE BENACHRICHTIGUNG Nevoie de cazare deschisă ✕ 🔎 Deutsch ▾ ‹ UNTERKUNFT & FAHRTEN ☆ 🔗 🧭 Entscheidung 📊 Übersicht 🏠 Unterkün",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-de-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-de-375px",
+        "langue": "de",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANUNG 94 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 94 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden ☰ Unterkunft 88 NEUE BENACHRICHTIGUNG Nevoie de cazare deschisă ✕ 🔎 Deutsch ▾ ‹ UNTERKUNFT & FAHRTEN ☆ 🔗 🧭 Entscheidung 📊 Übersicht 🏠 Unterkün",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-de-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-fr-375px",
+        "langue": "fr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion ☰ Logement 88 7 NOUVELLES NOTIFICATIONS Besoin de logement ouvert ✕ 🔎 Français ▾ ‹ HÉBERGEMENT & TRAJETS ☆ 🔗 🧭 Décision 📊 Aperçu 🏠 Logeme",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-fr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-fr-375px",
+        "langue": "fr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion ☰ Logement 88 7 NOUVELLES NOTIFICATIONS Besoin de logement ouvert ✕ 🔎 Français ▾ ‹ HÉBERGEMENT & TRAJETS ☆ 🔗 🧭 Décision 📊 Aperçu 🏠 Logeme",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-fr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-fr-375px",
+        "langue": "fr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion ☰ Logement 88 7 NOUVELLES NOTIFICATIONS Besoin de logement ouvert ✕ 🔎 Français ▾ ‹ HÉBERGEMENT & TRAJETS ☆ 🔗 🧭 Décision 📊 Aperçu 🏠 Logeme",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-fr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-fr-375px",
+        "langue": "fr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion ☰ Logement 88 7 NOUVELLES NOTIFICATIONS Besoin de logement ouvert ✕ 🔎 Français ▾ ‹ HÉBERGEMENT & TRAJETS ☆ 🔗 🧭 Décision 📊 Aperçu 🏠 Logeme",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-fr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-fr-375px",
+        "langue": "fr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICATION 94 › ▾ Plan de semaine Vue d'ensemble des semaines Bilan semaine Boîte chantiers 94 Centre de données SMART › ▾ Situation Assistant Josan PILOTAGE › ▾ Mois & statistiques COMMUNICATION 1 › ▾ Messages 1 Absences MES TÂCHES › ▾ Mes tâches HÉBERGEMENT & TRAJETS › ▾ Logement Covoiturage QUALITÉ › ▾ Écarts & mesures JOURNAL › ▾ Documentation ÉQUIPE › ▾ Mon compte Showroom ☑ Ranger selon l'usage 🌙 100 % 🔑 Par défaut ▾ Déconnexion ☰ Logement 88 7 NOUVELLES NOTIFICATIONS Besoin de logement ouvert ✕ 🔎 Français ▾ ‹ HÉBERGEMENT & TRAJETS ☆ 🔗 🧭 Décision 📊 Aperçu 🏠 Logeme",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-fr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-en-375px",
+        "langue": "en",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out ☰ Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 English ▾ ‹ ACCOMMODATION & TRAVEL ☆ 🔗 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites 📄 Contracts & payments A",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-en-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-en-375px",
+        "langue": "en",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out ☰ Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 English ▾ ‹ ACCOMMODATION & TRAVEL ☆ 🔗 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites 📄 Contracts & payments T",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-en-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-en-375px",
+        "langue": "en",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out ☰ Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 English ▾ ‹ ACCOMMODATION & TRAVEL ☆ 🔗 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites 📄 Contracts & payments \ud83c",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-en-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-en-375px",
+        "langue": "en",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out ☰ Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 English ▾ ‹ ACCOMMODATION & TRAVEL ☆ 🔗 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites 📄 Contracts & payments \ud83c",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-en-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-en-375px",
+        "langue": "en",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANNING 94 › ▾ Week plan Week overview Weekly balance Site mailbox 94 Data center SMART › ▾ Situation Josan Assistant CONTROL › ▾ Month & statistics COMMUNICATION 1 › ▾ Messages 1 Absences MY TASKS › ▾ My tasks ACCOMMODATION & TRAVEL › ▾ Accommodation Carpool QUALITY › ▾ Deviations & measures LOG › ▾ Documentation TEAM › ▾ My account Showroom ☑ Order by use 🌙 100 % 🔑 Default ▾ Log out ☰ Accommodation 88 6 NEW NOTIFICATIONS Préavis de résiliation: 01.12.2026 ✕ 🔎 English ▾ ‹ ACCOMMODATION & TRAVEL ☆ 🔗 🧭 Decision 📊 Overview 🏠 Accommodations 🏗 sites 📄 Contracts & payments \ud83d",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-en-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-tr-375px",
+        "langue": "tr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış ☰ Konaklama 88 6 YENİ BİLDİRİM Notice period: 01.12.2026 ✕ 🔎 Türkçe ▾ ‹ KONAKLAMA & YOLCULUKLAR ☆ 🔗 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar 🏗 şantiyeler 📄 Sözleşmeler &",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-tr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-tr-375px",
+        "langue": "tr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış ☰ Konaklama 88 6 YENİ BİLDİRİM Notice period: 01.12.2026 ✕ 🔎 Türkçe ▾ ‹ KONAKLAMA & YOLCULUKLAR ☆ 🔗 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar 🏗 şantiyeler 📄 Sözleşmeler &",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-tr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-tr-375px",
+        "langue": "tr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış ☰ Konaklama 88 6 YENİ BİLDİRİM Notice period: 01.12.2026 ✕ 🔎 Türkçe ▾ ‹ KONAKLAMA & YOLCULUKLAR ☆ 🔗 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar 🏗 şantiyeler 📄 Sözleşmeler &",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-tr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-tr-375px",
+        "langue": "tr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış ☰ Konaklama 88 6 YENİ BİLDİRİM Notice period: 01.12.2026 ✕ 🔎 Türkçe ▾ ‹ KONAKLAMA & YOLCULUKLAR ☆ 🔗 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar 🏗 şantiyeler 📄 Sözleşmeler &",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-tr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-tr-375px",
+        "langue": "tr",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Eğitim PLANLAMA 94 › ▾ Haftalık plan Hafta genel görünümü Haftalık bilanço Şantiye posta kutusu 94 Veri merkezi SMART › ▾ Durum Josan Asistanı KONTROL › ▾ Ay & istatistik İLETİŞİM 1 › ▾ Mesajlar 1 Devamsızlıklar GÖREVLERİM › ▾ Görevlerim KONAKLAMA & YOLCULUKLAR › ▾ Konaklama Araç paylaşımı KALİTE › ▾ Sapmalar & önlemler KAYIT › ▾ Dokümantasyon EKİP › ▾ Hesabım Vitrin ☑ Kullanıma göre sırala 🌙 100 % 🔑 Standart ▾ Çıkış ☰ Konaklama 88 6 YENİ BİLDİRİM Fesih süresi: 01.12.2026 ✕ 🔎 Türkçe ▾ ‹ KONAKLAMA & YOLCULUKLAR ☆ 🔗 🧭 Karar 📊 Genel Bakış 🏠 Konaklamalar 🏗 şantiyeler 📄 Sözleşmeler & ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-tr-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-pl-375px",
+        "langue": "pl",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj ☰ Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 Polski ▾ ‹ ZAKWATEROWANIE I PRZEJAZDY ☆ 🔗 🧭 Decyzja \ud83d",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-pl-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-pl-375px",
+        "langue": "pl",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj ☰ Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 Polski ▾ ‹ ZAKWATEROWANIE I PRZEJAZDY ☆ 🔗 🧭 Decyzja \ud83d",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-pl-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-pl-375px",
+        "langue": "pl",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj ☰ Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 Polski ▾ ‹ ZAKWATEROWANIE I PRZEJAZDY ☆ 🔗 🧭 Decyzja \ud83d",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-pl-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-pl-375px",
+        "langue": "pl",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj ☰ Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 Polski ▾ ‹ ZAKWATEROWANIE I PRZEJAZDY ☆ 🔗 🧭 Decyzja \ud83d",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-pl-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-pl-375px",
+        "langue": "pl",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Samouczek PLANOWANIE 94 › ▾ Plan tygodnia Przegląd tygodni Bilans tygodnia Skrzynka budowy 94 Centrum danych SMART › ▾ Sytuacja Asystent Josan STEROWANIE › ▾ Miesiąc & statystyka KOMUNIKACJA 1 › ▾ Wiadomości 1 Nieobecności MOJE ZADANIA › ▾ Moje zadania ZAKWATEROWANIE I PRZEJAZDY › ▾ Zakwaterowanie Wspólne przejazdy JAKOŚĆ › ▾ Odstępstwa & działania DZIENNIK › ▾ Dokumentacja ZESPÓŁ › ▾ Moje konto Prezentacja ☑ Uporządkuj według użycia 🌙 100 % 🔑 Domyślne ▾ Wyloguj ☰ Zakwaterowanie 88 6 NOWE POWIADOMIENIA Fesih süresi: 01.12.2026 ✕ 🔎 Polski ▾ ‹ ZAKWATEROWANIE I PRZEJAZDY ☆ 🔗 🧭 Decyzja \ud83d",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-pl-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-entscheidung-ro-375px",
+        "langue": "ro",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare ☰ Cazare 88 6 NOTIFICĂRI NOI Fesih süresi: 01.12.2026 ✕ 🔎 Română ▾ ‹ CAZARE & DEPLASĂRI ☆ 🔗 🧭 Decizie 📊 Prezentare generală 🏠 Cazări ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-entscheidung-ro-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-uebersicht-ro-375px",
+        "langue": "ro",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare ☰ Cazare 88 6 NOTIFICĂRI NOI Okres wypowiedzenia: 01.12.2026 ✕ 🔎 Română ▾ ‹ CAZARE & DEPLASĂRI ☆ 🔗 🧭 Decizie 📊 Prezentare generală 🏠 ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-uebersicht-ro-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-haeuser-ro-375px",
+        "langue": "ro",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare ☰ Cazare 88 6 NOTIFICĂRI NOI Okres wypowiedzenia: 01.12.2026 ✕ 🔎 Română ▾ ‹ CAZARE & DEPLASĂRI ☆ 🔗 🧭 Decizie 📊 Prezentare generală 🏠 ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-haeuser-ro-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-zuordnungen-ro-375px",
+        "langue": "ro",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare ☰ Cazare 88 6 NOTIFICĂRI NOI Okres wypowiedzenia: 01.12.2026 ✕ 🔎 Română ▾ ‹ CAZARE & DEPLASĂRI ☆ 🔗 🧭 Decizie 📊 Prezentare generală 🏠 ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-zuordnungen-ro-375px/panneau.png"
+      },
+      {
+        "id": "unterkunft-unterkunft.seg-vertraege-ro-375px",
+        "langue": "ro",
+        "largeur": "375px",
+        "nav_ok": true,
+        "texte_extrait": "✕ 🎓 Tutorial PLANIFICARE 94 › ▾ Plan săptămânal Privire de ansamblu pe săptămâni Bilanț săptămânal Căsuță șantiere 94 Centru de date SMART › ▾ Situație Asistentul Josan CONTROL › ▾ Lună & statistici COMUNICARE 1 › ▾ Mesaje 1 Absențe SARCINILE MELE › ▾ Sarcinile mele CAZARE & DEPLASĂRI › ▾ Cazare Transport comun CALITATE › ▾ Abateri & măsuri JURNAL › ▾ Documentare ECHIPĂ › ▾ Contul meu Prezentare ☑ Ordonează după utilizare 🌙 100 % 🔑 Implicit ▾ Deconectare ☰ Cazare 88 6 NOTIFICĂRI NOI Okres wypowiedzenia: 01.12.2026 ✕ 🔎 Română ▾ ‹ CAZARE & DEPLASĂRI ☆ 🔗 🧭 Decizie 📊 Prezentare generală 🏠 ",
+        "panneau_overflow": false,
+        "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/unterkunft-unterkunft.seg-vertraege-ro-375px/panneau.png"
+      }
+    ]
+  }
+}

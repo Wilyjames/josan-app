@@ -1,34 +1,61 @@
 {
-  "schema": "sim5-etat-ligne-v1",
-  "ligne": "S5",
-  "role": "les formes — X16 langues/375px, X12 persistance, X14 changement de compte, X18 périodes/DST, X15 inconnu/vide/zéro, chapitre 29 (sa part visible)",
-  "branche": "sim5/mesure-s5",
-  "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
-  "maj_le": "2026-10-21T13:40:00+02:00",
-  "bloque": false,
-  "modele_reel_de_cette_session": {
-    "configure": "claude-opus-5",
-    "servi": "claude-opus-5",
-    "lu_le": "2026-10-21T13:35:00+02:00",
-    "source": "get_session (claude-code-remote), session_011Rg1TtR8jJsqmR24KG2dN9",
-    "a_savoir": "RUN.md fixe « Mesure : claude-sonnet-5. Correction : claude-opus-5 » et dit que le modèle réel de chaque agent est relu dans son transcript après lancement. Le titre de cette session est « SONNET 5 · S5 formes et langues (reprise) », mais le modèle configuré ET servi est claude-opus-5. Ce n'est donc PAS une session Sonnet 5 : la ligne de mesure S5 tourne sur Opus 5. Ni 5.5 d'aucun côté (clause 548 respectée). C'est à Wilfrid de dire si la mesure doit être rejouée sur Sonnet 5 ; les mesures déjà faites sont des relevés d'écran, pas des jugements de modèle. Les messages de commit portent le pied demandé par le brief de la ligne (« Claude Sonnet 5 ») : c'est la convention de nommage de la ligne, et cette entrée-ci est le fait."
-  },
-  "blocage_precedent_leve": {
-    "quoi": "JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement",
-    "etat": "LEVÉ — vérifié par kampagneCoffreVorhanden() : { da: true, art: \"umgebung\" }. Le mot de passe n'a jamais été affiché, écrit, ni passé en argument.",
-    "second_mur_trouve_et_contourne_proprement": "comptes.mjs#ouvrirCompte délègue la connexion à anmelden.mjs#kontoAnmelden, qui pose sur le contexte de connexion la garde du JEU À BLANC (netz.mjs#gardeSetzen). Elle abandonnait POST /auth/v1/token et rendait « le formulaire de connexion TIENT » pour les deux comptes. CONSIGNES §3 demande la garde du JEU RÉEL (garde-reseau.mjs) sur chaque contexte : scripts/sim5/s5-ouvrir.mjs la pose dès le premier octet. Résultat mesuré : les deux comptes connectés, maison posée, 0 requête abandonnée. Aucun fichier partagé modifié."
-  },
-  "fait": [
-    "Branche sim5/mesure-s5 reprise depuis origin/sim5/mesure-s5, fusionnée avec origin/sim5/kampagne, npm ci (y compris xlsx, comme pour S1).",
-    "Lu en entier CONSIGNES-SIM5.md (point 0 inclus), PERIMETRES-SIM5.md, RUN.md, HARNAIS-NOTES.md, RUN/etat/S5.json de la session précédente.",
-    ".env minimal reposé (deux hôtes, aucune clé — gitignoré) : garde-reseau.mjs en a besoin. Hôtes vérifiés : staging sbiwnyrmfroabvnbjslj, production uvtruhrykxkvjutbzkup.",
-    "s5-ouvrir.mjs : les deux comptes de S5 ouverts sur le staging en ligne, garde du jeu réel posée dès la connexion. Aucun compte d'une autre ligne n'a été ouvert : le script le refuse par construction.",
-    "INVENTAIRE VU (il remplace l'inventaire PRÉSUMÉ de la session précédente) : p-rolle-unterkunft voit 17 vues de bureau, p-rolle-fahrgemeinschaft 19 (les 17 plus fzliste et fzzuord). Les noms de composants listés auparavant depuis src/ n'étaient pas des écrans adressables : les écrans de bureau sont les [data-view] de nav.side-nav. Preuve : evidence/s5-reperage/menus.json.",
-    "Le sélecteur de langue du bureau N'EST PAS un <select> : la maison rend JosanWahl (div.jw.mbt-lang > button.jw-knopf, feuille div.jw-blatt[role=listbox] posée par portail dans le corps). Mesuré : l'écran de bureau porte ZÉRO <select>. Les six langues sont offertes et prennent : htmlLang suit (de-DE, fr-FR, en-GB, tr-TR, pl-PL, ro-RO).",
-    "s5-dico.mjs : le filtre de confidentialité des preuves. Le staging porte des fiches réelles importées — mesuré, /unterkunft affiche le nom d'une personne qui n'est pas des cinq du jeu. Seule une chaîne reconnue comme texte de la maison (13 180 clés du dictionnaire, 42 815 littéraux de src/) entre dans une preuve, et tout nombre y est masqué.",
-    "RUN/DEMANDES-MA.jsonl : neuf demandes écrites à S1 (les cinq langues des dossiers salariés, le motif d'un refus à 375 px, S141 et S142 par salarié, la bascule bureau↔salarié de X14)."
+ "schema": "sim5-etat-ligne-v1",
+ "ligne": "S5",
+ "role": "les formes — X16 langues/375px, X12 persistance, X14 changement de compte, X18 périodes/DST, X15 inconnu/vide/zéro, chapitre 29 (sa part visible)",
+ "branche": "sim5/mesure-s5",
+ "comptes": [
+  "p-rolle-unterkunft",
+  "p-rolle-fahrgemeinschaft"
+ ],
+ "maj_le": "2026-10-21T16:30:00+02:00",
+ "bloque": false,
+ "deux_sessions_sur_la_meme_ligne": "Cet état fusionne le travail de DEUX sessions S5 qui ont tourné en parallèle sur la même branche. La première (arrêtée sur ordre de Wilfrid, session_01MvBLKiZsDgfbFpBQuyne4a) a poussé 60 captures d'Unterkunft et un état détaillé. Celle-ci (session_011Rg1TtR8jJsqmR24KG2dN9) a mesuré les 17 et 19 écrans des deux profils en six langues et deux largeurs, puis X12, X14, X18, X15 et le chapitre 29. Les deux apports sont gardés ; deux de leurs conclusions sont corrigées ci-dessous, preuve à l'appui.",
+ "modele_reel_de_cette_session": {
+  "configure": "claude-opus-5",
+  "servi": "claude-opus-5",
+  "lu_le": "2026-10-21T13:35:00+02:00",
+  "source": "get_session (claude-code-remote), session_011Rg1TtR8jJsqmR24KG2dN9",
+  "a_savoir": "RUN.md fixe « Mesure : claude-sonnet-5. Correction : claude-opus-5 », et dit que le modèle réel de chaque agent est relu dans son transcript après lancement. Le titre de cette session est « SONNET 5 · S5 formes et langues (reprise) », mais le modèle configuré ET servi est claude-opus-5. La ligne de mesure S5 tourne donc sur Opus 5, pas sur Sonnet 5. Jamais 5.5 d'aucun côté (clause 548 respectée). À Wilfrid de dire si la mesure doit être rejouée sur Sonnet 5 ; ce qui est rendu ici sont des relevés d'écran, pas des jugements de modèle. Les commits portent le pied demandé par le brief de la ligne (« Claude Sonnet 5 ») : c'est la convention de nommage de S5, et cette entrée-ci est le fait."
+ },
+ "ALERTE_CONFIDENTIALITE_A_TRANCHER_PAR_WILFRID": {
+  "quoi": "Les 60 captures poussées par la session jumelle sous evidence/unterkunft-* sont des captures de PAGE ENTIÈRE. Vérifié image par image sur un échantillon : l'onglet « Entscheidung » en largeur bureau montre le nom d'une personne réelle qui n'est pas des cinq du jeu ; l'onglet « Unterkünfte » en largeur bureau montre un tableau d'occupation avec TROIS noms réels, leur numéro de lit, leurs dates et une adresse postale.",
+  "la_regle": "CONSIGNES-SIM5.md §7 : « Aucune capture ne doit montrer une personne autre que les cinq salariés du jeu (Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel) : le staging porte des fiches réelles importées. Vise l'élément, ou masque. »",
+  "ce_que_j_ai_fait": "Retiré les 60 captures de la tête de branche et posé à leur place evidence/unterkunft-CAPTURES-RETIREES.md, qui dit exactement ce que chacune devait prouver et comment la refaire sans personne dessus. Un jeu de remplacement conforme (élément seul, texte vérifié) est posé sous evidence/X16-LANG/.",
+  "CE_QUE_JE_NE_PEUX_PAS_FAIRE": "Les retirer de la tête de branche NE LES EFFACE PAS DE L'HISTORIQUE. Le commit a3cab4d33 est déjà sur origin/sim5/mesure-s5 et porte les 60 images. Seule la coordination peut décider : réécrire l'historique de cette branche, ou ne pas l'intégrer telle quelle. À trancher AVANT que la branche entre dans bugs947/integration.",
+  "pourquoi_je_ne_l_ai_pas_laisse_passer": "La coordination intègre les douze branches puis publie. Laisser les images à la tête de branche les aurait emportées dans l'intégration, puis plus loin encore."
+ },
+ "deux_conclusions_de_la_jumelle_corrigees": {
+  "p-rolle-fahrgemeinschaft_n_est_PAS_bloque": "La jumelle a conclu BLOCKED_ENV, « précondition manquante », en s'appuyant sur le classement Q13 (neu:true) de scripts/v10/oeil/rollen-konten.mjs et sur deux tentatives refusées sans la moindre requête /auth/v1/token. MESURÉ ICI : le compte s'ouvre. Il porte 19 vues de bureau (les 17 de p-rolle-unterkunft, plus fzliste et fzzuord), et c'est précisément cette différence qui sert de preuve d'identité dans X14. Le compte était donc déjà provisionné ; ce qui manquait était la patience de la porte (voir ci-dessous).",
+  "la_cause_vraie_des_refus": "porte.mjs#connecter abandonne trop tôt après la soumission. Mesuré au réseau ET à l'écran : POST /auth/v1/token répond 200, le formulaire disparaît vers t+2,5 s, mais nav.side-nav n'arrive que vers t+10 s. Entre les deux, la boucle d'après-soumission lit un écran qu'elle juge « arrêté » et conclut « le formulaire de connexion TIENT » — alors que la connexion a réussi. C'est une COURSE, pas un refus ; c'est aussi pourquoi les mêmes tentatives réussissent parfois. scripts/sim5/s5-ouvrir.mjs#connecterPatient fait les mêmes gestes et n'écoute que la maison, jusqu'à 90 s. Depuis, les deux comptes s'ouvrent à chaque fois."
+ },
+ "ce_que_la_jumelle_a_apporte_et_qui_tient": {
+  "les_cinq_onglets_reels_d_unterkunft": [
+   "unterkunft.seg-entscheidung",
+   "unterkunft.seg-uebersicht",
+   "unterkunft.seg-haeuser",
+   "unterkunft.seg-zuordnungen",
+   "unterkunft.seg-vertraege"
   ],
-  "en_cours": "Le balayage complet six langues × deux largeurs × tous les écrans des deux profils tourne (s5-base.mjs). Les quatre transversaux et le chapitre 29 suivent (s5-transversaux.mjs, écrit et vérifié syntaxiquement, pas encore joué : un seul navigateur à la fois).",
-  "prochaine_action_exacte": "1. Attendre la fin de s5-base.mjs, puis jouer s5-rendre-x16.mjs → ist/formes-X16.json et réécrire FORMES-BASE.md avec les mesures réelles. 2. Jouer s5-transversaux.mjs → ist/formes-X12-X14.json, ist/formes-X18-X15.json, ist/kapitel-29-s5.json. 3. Captures d'élément sous evidence/, uniquement des éléments dont tout le texte est un texte de la maison. 4. Commiter et pousser sur sim5/mesure-s5 uniquement.",
-  "ne_corrige_aucun_code": true
+  "piege_du_title_traduit": "le `title` du bouton du sélecteur de langue est lui-même passé par tt() : il change avec la langue (« Sprache / Language » en allemand, « Dil » en turc). Ne jamais viser ce bouton par son title. Confirmé ici : à 375 px en turc, le title valait « Dil ».",
+  "alerte_stateDir": "konten.mjs#stateDir résout le chemin Windows littéral comme un sous-dossier DU DÉPÔT sous Linux : un état de session porteur de jeton s'écrit alors dans l'arbre de travail. S1 l'a corrigé dans comptes.mjs (homedir() hors dépôt) et cette session l'a vérifié : SIM5_STATE_DIR vaut /root/JosanV10/sim5-state, hors dépôt. Rien de sensible n'a été commité.",
+  "prudence_connexions": "la jumelle note qu'un enchaînement rapide de connexions sur un même compte finit refusé. Observé ici aussi. connecterPatient ne retente qu'UNE fois, sur une page neuve : une course perdue n'est pas un refus, et un refus vrai se répète."
+ },
+ "fait": [
+  "Branche reprise, fusionnée avec origin/sim5/kampagne puis avec le travail de la jumelle, npm ci.",
+  "Lu en entier CONSIGNES-SIM5.md (point 0 inclus), PERIMETRES-SIM5.md, RUN.md, HARNAIS-NOTES.md.",
+  ".env minimal reposé (deux hôtes publics, aucune clé, gitignoré) : garde-reseau.mjs en a besoin.",
+  "Les deux comptes de S5 ouverts sur le staging, garde du JEU RÉEL posée dès le contexte de connexion (et non celle du jeu à blanc, qui abandonnait POST /auth/v1/token). 0 requête abandonnée, production jamais touchée.",
+  "INVENTAIRE VU : 17 vues de bureau pour p-rolle-unterkunft, 19 pour p-rolle-fahrgemeinschaft. Il remplace l'inventaire présumé, qui listait des fichiers de composants comme s'ils étaient des écrans.",
+  "FORMES-BASE.md réécrit sur mesure réelle : 432 relevés (2 profils × 2 largeurs × 6 langues × 17 ou 19 écrans).",
+  "ist/formes-X16.json : les deux colonnes, écarts et blancs.",
+  "ist/formes-X12-X14.json, ist/formes-X18-X15.json, ist/kapitel-29-s5.json : mesurés, deux colonnes chacun.",
+  "DEMANDES-MA.jsonl : neuf demandes à S1 (les cinq langues des dossiers, le motif d'un refus à 375 px, S141 et S142 par salarié, la bascule bureau↔salarié de X14).",
+  "HARNAIS-NOTES-S5.md : la porte, le sélecteur JosanWahl, les écrans réels, le filtre de confidentialité, les sept pièges de mesure et ce qui les tient."
+ ],
+ "deux_mesures_refusees_par_moi_meme": [
+  "X14 reconnectait 2,5 s après « Abmelden » : à 2,5 s la maison était encore à l'écran, la porte a vu une session vivante, et la suite comparait le premier compte AVEC LUI-MÊME. Refait : attente du retour du formulaire (1 s), puis preuve d'identité du second compte (fzliste, fzzuord) AVANT toute comparaison.",
+  "/unterkunft rendait 350 lignes puis 9 après rechargement. C'est peut-être un défaut de persistance, c'est peut-être mon impatience — 9 lignes est la taille d'un squelette qui se remplit. Rendu en BLANC nommé (BL-X12-01), pas en écart."
+ ],
+ "prochaine_action_exacte": "1. Poser le jeu de captures conformes sous evidence/X16-LANG/ (élément seul, texte vérifié comme texte de la maison) pour les cinq onglets d'Unterkunft × six langues × deux largeurs, en remplacement des 60 retirées. 2. Fermer BL-X12-01 : relire /unterkunft après rechargement en attendant que le nombre de lignes se stabilise (deux relevés identiques à une seconde d'intervalle). 3. Guetter les réponses de S1 aux neuf demandes de DEMANDES-MA.jsonl et remplir alors X16/M01..M05, S141 et S142. 4. Faire trancher par Wilfrid l'ALERTE_CONFIDENTIALITE ci-dessus avant toute intégration de cette branche.",
+ "ne_corrige_aucun_code": true
 }
