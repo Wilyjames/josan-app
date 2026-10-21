@@ -68,7 +68,8 @@
 
   "bloque": [],
   "dependances": {
-    "mesures": "aucun RUN/ist/*.json n existe encore. S1 est bloquee sur l absence de JOSAN_V10_KAMPAGNE_PASSWORT dans son conteneur (son etat/S1.json le dit, preuve evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json). Tant que le monde n est pas bati, aucun ecart ne peut tomber chez moi — ce n est pas un blocage de ma ligne, c est l ordre des choses."
+    "mesures": "aucun RUN/ist/*.json n existe encore. S1 est bloquee sur l absence de JOSAN_V10_KAMPAGNE_PASSWORT dans son conteneur (son etat/S1.json le dit, preuve evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json). Tant que le monde n est pas bati, aucun ecart ne peut tomber chez moi — ce n est pas un blocage de ma ligne, c est l ordre des choses.",
+    "corroboration_o3": "verifie dans MON conteneur le 21.10 : la variable y est absente elle aussi, et aucune cle apparentee n est visible. Le manque n est donc pas propre au conteneur de S1 — il est dans la configuration de l environnement cloud. La valeur n a pas ete lue, pas affichee, pas ecrite : seule sa PRESENCE a ete testee. Remede inchange, et il appartient a Wilfrid : poser la variable dans les reglages de l environnement, puis relancer une session de mesure."
   },
 
   "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACERA sans inserer, ou recalera les citations dans le meme geste.",
