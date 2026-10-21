@@ -2981,6 +2981,192 @@ Object.assign(I18N.ro,{
   "Ventilation — Baustelle · Büro · Gesamt (Büro: nur validierte Stunden)":"Ventilație — Șantier · Birou · Total (Birou: numai ore validate)",
   "Ziel-Baustelle":"Șantier țintă",
   "postfach":"cutie poștală"});
+// ============================================================
+//  SIM5 · X16-LANG (21.10.2026) — LES MOTS QUE LA DECISION UNTERKUNFT ET
+//  L EFFICACITE FUHRPARK COMPOSENT ELLES-MEMES.
+//
+//  Mesures a l ecran du staging entre 13 h 45 et 15 h 35 sous
+//  p-rolle-unterkunft et p-rolle-fahrgemeinschaft, 1440 px et 375 px :
+//  ABW-X16-LANG-02/-05/-08/-11/-14 (libelles sans AUCUNE entree) et
+//  -03/-06/-09/-12/-15 (phrases qui portent un nombre).
+//
+//  POURQUOI ICI, ET PAS DANS `src/i18n.auto.js`. La regle de la maison
+//  (l.3062) envoie dans `i18n.auto.js` « toute chaine d interface », parce
+//  que le banc `i18n.coverage` l y exige. Ce banc lit les litteraux
+//  `tt("…")` des fichiers .jsx : aucune des clefs ci-dessous n en est un —
+//  elles naissent dans `entscheidung.js`, `tankgeld.js` et `effizienz.js`,
+//  et arrivent a l ecran par une variable. Le banc ne les demande donc nulle
+//  part, et les poser ici leur donne en plus d etre vraies SANS attendre le
+//  morceau tardif : `nachtraege()` tourne au chargement et de nouveau apres
+//  la fusion. Rien n est ajoute a `i18n.auto.js`, dont les lignes sont
+//  citees par les artefacts du LAUF 4.
+//
+//  LES GABARITS A ACCOLADES. Une phrase qui porte un nombre n est pas une
+//  clef : le gabarit est NU, ses marques `{0}`, `{1}`… sont remplies apres
+//  la traduction par `ttSatz` (bas de ce fichier). Meme regle que
+//  `lib/assistent/formulierung.js` l.19 et `lib/lnw.js` l.155.
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE (traductions posees sans locuteur) :
+//  les tournures turques, polonaises et roumaines des gabarits 19 a 27
+//  (ordre du nombre et de son unite) et le mot « offen » du budget, rendu
+//  « non fixe » parce que la ligne voisine donne un plafond chiffre.
+// ============================================================
+Object.assign(I18N.fr,{
+  "Entfernung unbekannt":"Distance inconnue",
+  "Preis pro Nacht unbekannt":"Prix par nuit inconnu",
+  "Fahrt oder Unterkunft unbekannt":"Trajet ou logement inconnu",
+  "Unterkunft bereits vorhanden":"Logement déjà existant",
+  "keine Panne":"aucune panne",
+  "keine Fahrten":"aucun trajet",
+  "Entfernung und Dauer unbekannt":"Distance et durée inconnues",
+  "Abfahrtsdatum unbekannt":"Date de départ inconnue",
+  "kein freier Platz in den eigenen Unterkünften":"aucune place libre dans les logements de la maison",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"autres frais de trajet admis selon la politique de frais",
+  "Budget gesamt: offen":"Budget total : non fixé",
+  "{0} Tage − {1} = {2} Nächte":"{0} jours − {1} = {2} nuits",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nuits (service de nuit : le jour suivant est dormi)",
+  "{0} Nächte":"{0} nuits",
+  "{0} Tage":"{0} jours",
+  "Einsatz läuft seit {0} Tag(en)":"Mission en cours depuis {0} jour(s)",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Départ dans {0} jour(s), préavis {1} jours",
+  "{0} Tage in Folge":"{0} jours consécutifs",
+  "{0} km einfache Fahrt":"{0} km aller simple",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (aller simple)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (aller simple)",
+  "unter {0} km und unter {1} min":"moins de {0} km et moins de {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"seulement {0} jour(s) consécutifs, il en faut {1}",
+  "Ersparnis {0} € ({1} %)":"Économie {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"peu utilisé ({0} % des jours)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} jours consécutifs d'aller-retour quotidien : rouler du lundi au dimanche",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} jours consécutifs d'aller-retour quotidien : vérifier le repos du collaborateur"});
+Object.assign(I18N.en,{
+  "Entfernung unbekannt":"Distance unknown",
+  "Preis pro Nacht unbekannt":"Price per night unknown",
+  "Fahrt oder Unterkunft unbekannt":"Journey or accommodation unknown",
+  "Unterkunft bereits vorhanden":"Accommodation already in place",
+  "keine Panne":"no breakdown",
+  "keine Fahrten":"no journeys",
+  "Entfernung und Dauer unbekannt":"Distance and duration unknown",
+  "Abfahrtsdatum unbekannt":"Departure date unknown",
+  "kein freier Platz in den eigenen Unterkünften":"no free place in the company's own accommodation",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"further allowable travel costs under the expenses policy",
+  "Budget gesamt: offen":"Total budget: not set",
+  "{0} Tage − {1} = {2} Nächte":"{0} days − {1} = {2} nights",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nights (night shift: the following day is slept)",
+  "{0} Nächte":"{0} nights",
+  "{0} Tage":"{0} days",
+  "Einsatz läuft seit {0} Tag(en)":"Assignment has been running for {0} day(s)",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Departure in {0} day(s), lead time {1} days",
+  "{0} Tage in Folge":"{0} consecutive days",
+  "{0} km einfache Fahrt":"{0} km one way",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (one way)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (one way)",
+  "unter {0} km und unter {1} min":"under {0} km and under {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"only {0} consecutive day(s), {1} are required",
+  "Ersparnis {0} € ({1} %)":"Saving {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"barely used ({0} % of days)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} consecutive days of daily return trips: driving from Monday to Sunday",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} consecutive days of daily return trips: check the employee's rest",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"WORK RECORDS & INVOICE",
+  "KRAFTSTOFF & TANKBELEGE":"FUEL & FUEL RECEIPTS",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Approved fuel requests for this site (from the “by car” journeys) and the fuel receipts assigned to them.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"The equipment planned by operations management for each day — with quantity, status and location."});
+Object.assign(I18N.tr,{
+  "Entfernung unbekannt":"Mesafe bilinmiyor",
+  "Preis pro Nacht unbekannt":"Gecelik fiyat bilinmiyor",
+  "Fahrt oder Unterkunft unbekannt":"Yolculuk veya konaklama bilinmiyor",
+  "Unterkunft bereits vorhanden":"Konaklama zaten mevcut",
+  "keine Panne":"arıza yok",
+  "keine Fahrten":"yolculuk yok",
+  "Entfernung und Dauer unbekannt":"Mesafe ve süre bilinmiyor",
+  "Abfahrtsdatum unbekannt":"Hareket tarihi bilinmiyor",
+  "kein freier Platz in den eigenen Unterkünften":"kendi konaklama yerlerimizde boş yer yok",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"masraf politikasına göre kabul edilen diğer yol giderleri",
+  "Budget gesamt: offen":"Toplam bütçe: belirlenmedi",
+  "{0} Tage − {1} = {2} Nächte":"{0} gün − {1} = {2} gece",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} gece (gece vardiyası: ertesi gün uyunur)",
+  "{0} Nächte":"{0} gece",
+  "{0} Tage":"{0} gün",
+  "Einsatz läuft seit {0} Tag(en)":"Görev {0} gündür sürüyor",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"{0} gün içinde hareket, ön süre {1} gün",
+  "{0} Tage in Folge":"üst üste {0} gün",
+  "{0} km einfache Fahrt":"tek yön {0} km",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (tek yön)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} dk ≥ {1} dk (tek yön)",
+  "unter {0} km und unter {1} min":"{0} km altında ve {1} dk altında",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"yalnızca üst üste {0} gün, {1} gün gerekiyor",
+  "Ersparnis {0} € ({1} %)":"Tasarruf {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"az kullanıldı (günlerin {0} %'i)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"üst üste {0} gün her gün gidiş-dönüş: pazartesiden pazara kadar yolculuk",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"üst üste {0} gün her gün gidiş-dönüş: çalışanın dinlenmesini kontrol edin",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"İŞ KAYITLARI & FATURA",
+  "KRAFTSTOFF & TANKBELEGE":"YAKIT & YAKIT FİŞLERİ",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Bu şantiye için onaylanmış yakıt talepleri („arabayla” yapılan yolculuklardan) ve bunlara atanmış yakıt fişleri.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Operasyon yönetiminin her gün için planladığı malzeme — miktar, durum ve konum ile."});
+Object.assign(I18N.pl,{
+  "Entfernung unbekannt":"Odległość nieznana",
+  "Preis pro Nacht unbekannt":"Cena za noc nieznana",
+  "Fahrt oder Unterkunft unbekannt":"Przejazd lub zakwaterowanie nieznane",
+  "Unterkunft bereits vorhanden":"Zakwaterowanie już istnieje",
+  "keine Panne":"brak awarii",
+  "keine Fahrten":"brak przejazdów",
+  "Entfernung und Dauer unbekannt":"Odległość i czas nieznane",
+  "Abfahrtsdatum unbekannt":"Data wyjazdu nieznana",
+  "kein freier Platz in den eigenen Unterkünften":"brak wolnego miejsca we własnych kwaterach",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"inne dopuszczalne koszty przejazdu zgodnie z polityką kosztów",
+  "Budget gesamt: offen":"Budżet całkowity: nieustalony",
+  "{0} Tage − {1} = {2} Nächte":"{0} dni − {1} = {2} nocy",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nocy (zmiana nocna: następnego dnia się śpi)",
+  "{0} Nächte":"{0} nocy",
+  "{0} Tage":"{0} dni",
+  "Einsatz läuft seit {0} Tag(en)":"Misja trwa od {0} dni",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Wyjazd za {0} dni, wyprzedzenie {1} dni",
+  "{0} Tage in Folge":"{0} dni z rzędu",
+  "{0} km einfache Fahrt":"{0} km w jedną stronę",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (w jedną stronę)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (w jedną stronę)",
+  "unter {0} km und unter {1} min":"poniżej {0} km i poniżej {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"tylko {0} dni z rzędu, potrzeba {1}",
+  "Ersparnis {0} € ({1} %)":"Oszczędność {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"ledwo używany ({0} % dni)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} dni z rzędu codziennie tam i z powrotem: jazda od poniedziałku do niedzieli",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} dni z rzędu codziennie tam i z powrotem: sprawdzić odpoczynek pracownika",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"KARTY PRACY I FAKTURA",
+  "KRAFTSTOFF & TANKBELEGE":"PALIWO I RACHUNKI ZA PALIWO",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Zatwierdzone zamówienia na paliwo dla tej budowy (z przejazdów „samochodem”) oraz przypisane rachunki za paliwo.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Sprzęt zaplanowany przez kierownictwo operacyjne na każdy dzień — z ilością, stanem i lokalizacją."});
+Object.assign(I18N.ro,{
+  "Entfernung unbekannt":"Distanță necunoscută",
+  "Preis pro Nacht unbekannt":"Preț pe noapte necunoscut",
+  "Fahrt oder Unterkunft unbekannt":"Deplasare sau cazare necunoscută",
+  "Unterkunft bereits vorhanden":"Cazare deja existentă",
+  "keine Panne":"nicio pană",
+  "keine Fahrten":"nicio deplasare",
+  "Entfernung und Dauer unbekannt":"Distanța și durata necunoscute",
+  "Abfahrtsdatum unbekannt":"Data plecării necunoscută",
+  "kein freier Platz in den eigenen Unterkünften":"niciun loc liber în cazările proprii",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"alte cheltuieli de deplasare admise conform politicii de cheltuieli",
+  "Budget gesamt: offen":"Buget total: nestabilit",
+  "{0} Tage − {1} = {2} Nächte":"{0} zile − {1} = {2} nopți",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nopți (tură de noapte: ziua următoare se doarme)",
+  "{0} Nächte":"{0} nopți",
+  "{0} Tage":"{0} zile",
+  "Einsatz läuft seit {0} Tag(en)":"Misiunea este în curs de {0} zi(le)",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Plecare în {0} zi(le), termen de anticipare {1} zile",
+  "{0} Tage in Folge":"{0} zile consecutive",
+  "{0} km einfache Fahrt":"{0} km dus",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (dus)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (dus)",
+  "unter {0} km und unter {1} min":"sub {0} km și sub {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"doar {0} zi(le) consecutive, sunt necesare {1}",
+  "Ersparnis {0} € ({1} %)":"Economie {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"aproape nefolosit ({0} % din zile)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} zile consecutive dus-întors zilnic: deplasare de luni până duminică",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} zile consecutive dus-întors zilnic: verificați odihna angajatului",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"FOI DE LUCRU ȘI FACTURĂ",
+  "KRAFTSTOFF & TANKBELEGE":"COMBUSTIBIL ȘI BONURI DE COMBUSTIBIL",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Cererile de combustibil aprobate pentru acest șantier (din deplasările „cu mașina”) și bonurile de combustibil atribuite.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Materialele planificate de conducerea operațiunilor pentru fiecare zi — cu cantitate, stare și locație."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne
@@ -3134,6 +3320,53 @@ export { LANG, LANGS, tt, ttFor, activeLocale };
 //  appelants (AuthGate ×2, App l.996) passent tous par ici, et le
 //  premier rendu aussi (AuthGate appelle avant de rendre).
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  SIM5 · X16-LANG — LA PHRASE QUI PORTE UN NOMBRE SE TRADUIT NUE.
+//
+//  Mesure du 21.10 (ABW-X16-LANG-03, -06, -09, -12, -15) : « 5 Tage − 1 =
+//  4 Nächte », « Einsatz läuft seit 3 Tag(en) », « kaum genutzt (12 % der
+//  Tage) » restaient allemands dans les cinq langues. Aucune de ces phrases
+//  n'est une clé — le nombre change à chaque dossier — et la règle de la
+//  maison le dit déjà : « une phrase qui porte un nombre n'est pas une clé :
+//  le gabarit garde ses marques, et la traduction se fait sur le gabarit
+//  nu » (lib/assistent/formulierung.js, lib/lnw.js, components/SakraMappe.jsx).
+//
+//  `ttSatz` applique cette règle AU BORD DE L'ÉCRAN, pour les textes que la
+//  logique compose elle-même et qu'un composant ne peut donc pas écrire en
+//  littéral : il MASQUE chaque nombre par `{0}`, `{1}`… cherche le gabarit
+//  nu, et remet les nombres APRÈS la traduction. Sans gabarit, il retombe
+//  exactement sur `tt`/`ttFor` : rien de ce qui marchait ne change.
+//
+//  LE GABARIT PASSE AVANT LE PLI DE `ausWoerterbuch`, et c'est voulu : pour
+//  « kaum genutzt (12 % der Tage) », le pli des parenthèses essaierait
+//  « kaum genutzt » seul et rendrait une ligne à moitié traduite. Un gabarit
+//  trouvé est toujours plus juste qu'un morceau de phrase.
+//
+//  `hasOwnProperty` et non `d[x] != null` : un gabarit masqué peut valoir
+//  « constructor » ou « toString » sur un texte tordu, et l'héritage d'Object
+//  rendrait une fonction pour un libellé (même raison qu'au pli ci-dessus).
+// ------------------------------------------------------------
+function satzAusWoerterbuch(d,str){
+  const s0=String(str);
+  const werte=[];
+  const nackt=s0.replace(/\d+(?:[.,]\d+)?/g,(m)=>`{${werte.push(m)-1}}`);
+  if(nackt!==s0&&Object.prototype.hasOwnProperty.call(d,nackt)&&d[nackt]!=null)
+    return String(d[nackt]).replace(/\{(\d+)\}/g,(m,i)=>(werte[Number(i)]!=null?werte[Number(i)]:m));
+  return ausWoerterbuch(d,s0);}
+
+/** Un texte composé par la logique, dit dans la langue active. */
+export function ttSatz(str){
+  if(str==null)return str;
+  if(LANG==="de")return str;
+  const d=I18N[LANG];if(!d)return str;
+  return satzAusWoerterbuch(d,str);}
+
+/** Le même, dans une langue NOMMÉE : on écrit pour quelqu'un d'autre. */
+export function ttSatzFor(lang,str){
+  if(!str||!lang||lang==="de")return str;
+  const d=I18N[lang];if(!d)return str;
+  return satzAusWoerterbuch(d,str);}
+
 export function setActiveLang(l){
   LANG = l || "de";
   // 13.09.2026 : la langue décide de ce qu'il faut télécharger. Pour l'allemand,
