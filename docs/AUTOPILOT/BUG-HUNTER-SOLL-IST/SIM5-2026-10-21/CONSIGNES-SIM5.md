@@ -62,6 +62,84 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
+## 0 ter. Le journal des bascules — à relire avant de clore un chapitre
+
+Une autre fenêtre déploie l'application pendant que nous mesurons. **Chaque
+fichier de mesure porte son `build_servi`, lu sur la page** : c'est ce qui
+distingue une mesure valide d'une mesure prise à cheval sur deux codes.
+
+| Heure (Berlin) | Build servi | Commit | Ce qui change |
+|---|---|---|---|
+| 21.10, 05 h 51 | `index-BvEHn-A8.js` | `185da26c5` | clause 552 : Material dans la Schicht du Mitarbeiter, « 200 ARB » devient « 200 HELFER » |
+| 21.10, 11 h 24 | `index-C4T0R-zg.js` | `263e32aa0` | clause 553 : l'empreinte de la fonction se compare par code, les confirmations Helfer ne se relisent plus « geändert » |
+| 21.10, ~12 h 40 | — | — | **ANNONCÉE PUIS REPORTÉE**, rien n'est parti : la suite du lot 554 rendait EXIT=1 |
+| 21.10, **~13 h 15 annoncée** | `index-CpZ1VDes.js` | `ac3d9d4ba` | clause 554, six rouges instruits, voir ci-dessous |
+
+**Tant qu'elle n'est pas partie, le build servi reste `index-C4T0R-zg.js`
+(`263e32aa0`)** — c'est la coordination qui confirmera la bascule dans ce
+tableau, après l'avoir lue elle-même sur les deux mondes. **Ne crois pas une
+heure annoncée : crois le `build_servi` que tu lis sur ta page.** La première
+annonce de 12 h 40 n'a pas eu lieu.
+
+**⚠ Quand la bascule du lot 554 partira, elle touchera trois choses que nous
+mesurons :**
+
+1. **La ligne Material change de forme** dans la Schicht du Mitarbeiter et dans
+   le texte WhatsApp : désormais « Warnkegel 3 Stück, Vorhaltung (LKW 7) », les
+   lignes séparées par « ; ». Concerne le chapitre 14 et tout écran de Schicht
+   vu par un salarié. Une forme relevée avant 12 h 40 n'est plus la forme
+   attendue après.
+2. **Une Sollbesetzung enregistrée sous un ancien sigle ne peint plus la Schicht
+   incomplète.** Concerne le chapitre 6. Nos cinq salariés jouent `150 SA`,
+   `100 SI`, `250 BE`, `300 SAS` et `400 ATWS B` — pas `200` — donc l'effet
+   devrait nous épargner ; vérifie-le plutôt que de le supposer.
+3. **Le Gewinn par Baustelle peut baisser** si une Pauschale du Kostenmodell
+   porte un ancien sigle : elle s'applique de nouveau. Concerne le chapitre 25
+   et les oracles de rentabilité. **Si un montant de rentabilité change entre
+   deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
+   `build_servi` avant d'écrire un écart.**
+
+### Le lot « Lager et unités » (clause 555), annoncé mais PAS ENCORE POSÉ
+
+Il ne fait **pas** partie de la bascule de 13 h 15. Il arrivera plus tard, avec
+sa propre fenêtre. Il touche directement le **chapitre 14** et les oracles de
+matériel ; lis ceci avant de les mesurer, et surtout avant d'écrire un écart.
+
+**Ce qui va bouger, et qui n'est donc pas un défaut :**
+
+1. L'alerte « Materialprüfung vor Einsatz erforderlich » rendra **moins de
+   lignes et des chiffres plus bas** : une Vorhaltung compte désormais **le plus
+   gros jour**, pas la somme des jours (130 m sur trois jours font 130, plus
+   390). L'unité s'affichera (« fehlt 260 m »). Une ligne Box peut apparaître
+   pour un ATWS planifié avec des Box.
+2. « nicht im Bestand » **disparaîtra** pour une simple variante d'orthographe
+   d'un article qui existe : les noms qui se ressemblent sont désormais
+   rattachés (`Sh2 Scheiben` = `SH2 Scheibe`, `EG` = `Erdungsgarnitur`…).
+3. Un nom tapé au Kasten **se calera sur l'article** au moment de la saisie.
+4. Un septième onglet apparaîtra à l'écran Material, « Lager-Abgleich »
+   (ancre `mat-volet-abgleich`), avec un outil d'uniformisation des noms qui
+   **n'écrit rien sans un clic humain**.
+
+**Ce qui ne doit PAS bouger, et qui est donc un vrai écart si ça bouge :** les
+mouvements (`bewegungen`), `artikelStand`, `imLager`, les Rückgaben, les retours
+partiels, et **la conservation du stock** — stock disponible plus quantités
+détenues reste égal au stock initial, hors perte ou transfert documenté, et un
+retour répété ne crée pas de stock. Nos oracles `MATERIAL-STOCK-ISSUED` (3),
+`MATERIAL-STOCK-PARTIAL` (5), `MATERIAL-STOCK-RETURNED` (10),
+`PSA-STOCK-DELIVERED` (15) et `PSA-COST` (2000) reposent dessus.
+
+⚠ **Le rattachement des noms est le point à surveiller.** La règle annoncée est
+« un seul article, sinon rien » : un nom ambigu reste non rattaché. Si une
+saisie du jeu se calait sur **le mauvais** article, la conservation du stock
+casserait sans que rien ne le dise — c'est le défaut qu'il faut attraper, et il
+ne ressemblera pas à un message d'erreur.
+
+**Que faire d'un chapitre qui enjambe une bascule :** il se rejoue. Ne le ferme
+pas, note le blanc avec sa cause (`bascule <heure>, build <ancien> → <nouveau>`)
+et reprends-le sur le build stable. Après chaque bascule, la coordination fond
+la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
+origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
+
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
 Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
@@ -293,16 +371,38 @@ branche à toi** (`PERIMETRES-SIM5.md`), jamais sur celle d'une autre, jamais su
 
 > **⚠ Deux pièges de branche, mesurés le 21.10 — lis-les avant ton premier push.**
 >
-> **Le correctif du harnais ne vit que sur `sim5/kampagne`.** S1 a trouvé que
-> `ouvrirCompte` (`RUN/scripts/sim5/comptes.mjs`) ouvrait un second contexte
-> Playwright et rendait sa page **sans jamais la faire naviguer vers le
-> staging** : une page neuve naît vide, et le jeton de `storageState` ne rejoue
-> qu'une fois qu'une page de la bonne origine l'a lu. Conséquence : **tous** les
-> comptes échouaient en « la maison ne s'est pas posée », y compris un compte
-> déjà connecté. Corrigé par un `page.goto(basis)` explicite, sous la garde déjà
-> posée. **Si tu mesures 0 compte ouvert sur 3, c'est probablement cela, pas un
-> quota ni la garde réseau** : `git fetch origin && git merge origin/sim5/kampagne`,
-> et vérifie que `comptes.mjs` contient bien ce `goto`.
+> **DEUX défauts du harnais, tous deux corrigés sur `sim5/kampagne` seulement.**
+> Ils expliquent, à eux deux, tous les échecs de connexion du 21.10 au matin.
+> **Aucun n'est un défaut de Josan**, et aucun ne se reproduit une fois la
+> branche fondue.
+>
+> 1. **Le `goto` manquant** (trouvé par S1). `ouvrirCompte`
+>    (`RUN/scripts/sim5/comptes.mjs`) ouvrait un second contexte Playwright et
+>    rendait sa page **sans jamais la faire naviguer vers le staging**. Une page
+>    neuve naît vide, et le jeton de `storageState` ne rejoue qu'une fois qu'une
+>    page de la bonne origine l'a lu. Tous les comptes échouaient en « la maison
+>    ne s'est pas posée », y compris un compte déjà connecté.
+> 2. **La fenêtre trop pressée** (isolée par S1 et S2 ensemble). `porte.mjs`
+>    concluait au refus **dès la première vue du formulaire, vers 12 s** — alors
+>    qu'après un jeton rendu en 200 et **sans bandeau d'erreur**, cet écran
+>    re-rend le formulaire pendant son amorçage et ne pose la maison que vers
+>    **17 à 18 s**. Le point 4 de ces consignes demandait déjà d'attendre
+>    jusqu'à 45 s ; le harnais, lui, ne le faisait pas. Signature exacte :
+>    « le formulaire TIENT », sans nouveau bandeau. Corrigé en `32a150b0c`.
+>
+> **⚠ L'hypothèse du quota de sécurité est écartée, et elle doit cesser de
+> circuler.** Elle a été avancée prudemment, reprise par une autre ligne, et
+> elle a déjà produit une mauvaise consigne (« éviter de relancer des connexions
+> à répétition »). Pour un refus **sans bandeau**, elle n'est pas soutenue : la
+> cause est la fenêtre trop pressée. Un quota peut exister par ailleurs, mais il
+> n'explique pas ce qu'on lui attribue, et attendre au lieu de fondre la branche
+> fait perdre du temps pour rien.
+>
+> **Donc, si un compte refuse la connexion : `git fetch origin && git merge
+> origin/sim5/kampagne` AVANT toute autre hypothèse**, puis vérifie que
+> `comptes.mjs` porte son `goto` et que `porte.mjs` attend ses 45 s. Ensuite
+> seulement, lis le bandeau `.jg-err` / `[role=alert]` et nomme la cause. Un
+> refus **avec** bandeau est une tout autre histoire qu'un refus sans.
 >
 > **Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin.** Si ton
 > push est refusé en *non-fast-forward*, **ne force jamais** : son état porte des
