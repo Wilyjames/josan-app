@@ -95,7 +95,7 @@ export function normZeit(v){return String(v??"").replace(/\s+/g,"").replace(/[.]
 export function normOrt(v){return clean(v).replace(/\s+/g," ").toLowerCase();}
 export function normFeld(feld,wert){
   if(feld==="u")return normZeit(wert);
-  if(feld==="b"||feld==="t"||feld==="f")return normOrt(wert);
+  if(feld==="f")return funktionsSchluessel(wert);if(feld==="b"||feld==="t")return normOrt(wert);
   return clean(wert).toLowerCase();}
 /** Deux empreintes désignent-elles la MÊME Schicht ? La comparaison passe des
  *  deux côtés par la normalisation — les empreintes déjà enregistrées restent
@@ -196,7 +196,7 @@ export { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES,
   eigeneFunktionPruefen, eigeneFunktionen, setEigeneFunktionen,
   funktionAnzeige, funktionenTeilen, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel,
   DOPPELFUNKTIONEN_STANDARD, doppelfunktionenVon, doppelfunktionOptionen, normDoppelfunktionen } from "./funktionen.js";
-import { normFunktion, volleSchichtInfo } from "./funktionen.js";
+import { normFunktion, volleSchichtInfo, funktionsSchluessel } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 // ------------------------------------------------------------
 //  Libellé court d'un statut, pour les pastilles du Wochenplan.
