@@ -1,0 +1,80 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "O6",
+  "role": "correction (Opus 5) — les moyens",
+  "branche": "sim5/korrektur-o6",
+  "base": "origin/sim5/kampagne",
+  "head_au_depart": "574421cb8",
+  "pose_le": "2026-10-21T11:26:15+02:00",
+  "statut": "POSEE_ET_EN_ATTENTE",
+
+  "perimetre_fichiers": [
+    "src/modules/material/",
+    "src/modules/kraftstoff/",
+    "src/modules/fuhrpark/",
+    "src/modules/unterkunft/",
+    "src/modules/fahrgemeinschaft/"
+  ],
+  "terrain_contrat": "chapitres 11 a 15 : vehicule et permis, affectation dans le temps, remise et restitution, panne, assurance et couts ; logement, contrat et paiements, changement de besoin, probleme de sejour ; covoiturage, conducteur indisponible ; catalogue materiel, sortie, reception contestee, retour partiel, conservation du stock ; demande de carburant, decision, versement consigne, justificatif, solde et affectation.",
+
+  "lois_de_conservation_a_tenir": [
+    "stock disponible + quantites detenues reste constant, hors perte ou transfert documente",
+    "un retour repete ne cree pas de stock",
+    "estimation, montant libere, versement consigne et recu sont quatre choses differentes",
+    "solde carburant = recu moins verse, jamais autre chose"
+  ],
+  "verrous_geles_par_wilfrid": [
+    { "porte": "materialRepository.inventarLoeschen", "ou": "src/modules/material/repository.js:2704", "pourquoi": "resserrer un verrou qui refuse de l'argent est une decision de droit, elle appartient a Wilfrid" },
+    { "porte": "unterkunftRepository.freigeben", "ou": "src/modules/unterkunft/repository.js:661", "pourquoi": "idem" }
+  ],
+
+  "environnement_verifie": {
+    "tz": "Europe/Berlin (le conteneur tourne en UTC ; TZ pose dans chaque commande qui date)",
+    "node": "v22.22.0",
+    "vitest": "4.1.11",
+    "npm_ci": "OK, exit 0, lockfile suivi, aucune dependance mise a jour",
+    "xlsx": "OK — le tarball cdn.sheetjs.com est passe cette fois ; aucun blocage d'environnement a signaler",
+    "arbre_de_travail": "propre apres toutes les verifications (git status vide)"
+  },
+
+  "verifications_faites": [
+    {
+      "quoi": "test cible",
+      "commande": "npx vitest run src/modules/material/__tests__/agenten-r11-qr-einheit-obergrenze.test.js --maxWorkers=1",
+      "resultat": "1 fichier, 4 tests, tous verts, 8,19 s"
+    },
+    {
+      "quoi": "moteur Gate Sweep, le compte",
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs",
+      "resultat": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — zero rouge au depart, c'est le niveau a ne pas perdre"
+    },
+    {
+      "quoi": "Gate Sweep d'une porte de mon perimetre",
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor materialRepository.verbrauchBuchen",
+      "resultat": "porte lue a src/modules/material/repository.js:2711, onze verdicts rendus avec leur ligne de preuve (10 gruen, 1 ohne sur MISSING REASON), corps resolu ligne a ligne"
+    },
+    {
+      "quoi": "les deux verrous geles repondent bien a leur nom",
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor materialRepository.inventarLoeschen ; --tor unterkunftRepository.freigeben",
+      "resultat": "les deux portes existent et sont lues ; aucune n'a ete touchee"
+    },
+    {
+      "quoi": "banc du Gate Sweep",
+      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
+      "resultat": "3 fichiers, 55 tests, tous verts, 36,63 s ; aucun fichier ecrit (git status reste vide)"
+    }
+  ],
+  "lectures_faites": [
+    "CONSIGNES-SIM5.md en entier (point 0 : l'ordre du jour ; point 9 : la boucle de correction et ses interdits)",
+    "PERIMETRES-SIM5.md",
+    "RUN.md"
+  ],
+
+  "ce_qui_n_a_pas_ete_fait_et_pourquoi": "Aucune relecture de code, aucune liste de candidats, aucun correctif d'avance. Ordre de Wilfrid du 21.10 : les Opus ne commencent le travail que quand il va falloir corriger. Chercher des defauts avant que l'ecran en ait montre un remplirait la campagne de suspicions que personne n'a vues.",
+
+  "bloque_par": "rien — en attente d'un ecart CONFIRME, prouve a l'ecran (BROWSER_STAGING) et contre-verifie, qui tombe dans mon perimetre.",
+
+  "prochaine_action": "Attendre. A chaque reveil : git fetch origin ; lire RUN/ist/*.json sur origin/sim5/kampagne et sur sim5/mesure-s2..s5, et les contre-epreuves RUN/ist/contre-*.json de S2 ; retenir les ecarts CONFIRMES dont la cause tombe dans src/modules/{material,kraftstoff,fuhrpark,unterkunft,fahrgemeinschaft} ; rebaser sim5/korrektur-o6 sur origin/sim5/kampagne ; prendre les bloquants d'abord ; pour chacun suivre le point 9 sans sauter d'etape — reproduire soi-meme sans chercher le raisonnement du decouvreur, trouver la cause, ecrire D'ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer le test (vert.txt), les voisins du domaine et le Gate Sweep des portes touchees, puis ecrire RUN/fix/<abw>.md — et fermer dans le meme geste le blanc qui accompagne l'ecart. Hors perimetre : RUN/ROUTAGE.jsonl. Ce qui ne se ferme pas tout de suite : RUN/BLANCS.jsonl, nomme.",
+
+  "ou_je_pousse": "sim5/korrektur-o6 uniquement"
+}
