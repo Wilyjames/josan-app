@@ -2,9 +2,10 @@
   "ligne": "O4",
   "role": "correction — paie et administration (Opus 5)",
   "branche": "sim5/korrektur-o4",
-  "base": "origin/sim5/kampagne = 775f1d707d4924d840d70acbdf8bc5d5e404516e",
-  "maj": "2026-10-21T11:39:25+02:00",
+  "base": "origin/sim5/kampagne = 7c88f473f",
+  "maj": "2026-10-21T11:42:36+02:00",
   "tz": "Europe/Berlin",
+  "statut": "POSEE — en attente d un ecart prouve a l ecran",
   "chapitres": [2, 3, 4, 20, 26],
   "perimetre_fichiers": [
     "src/modules/lohn/",
@@ -18,53 +19,63 @@
   "hors_perimetre_connu": {
     "src/lib/lohn.js, src/lib/lohnsaetze.js": "O2 — les regles de calcul",
     "src/legacy/App.jsx": "O1 — la coque et le routage des cloches du salarie",
-    "src/modules/antraege/": "O3 — Vorschuss et abzugKappung",
+    "src/modules/antraege/": "O3 — Vorschuss et plafond de retenue",
     "src/modules/kraftstoff/": "O6 — les retenues carburant proposees"
   },
-  "fait": [
-    "branche posee sur origin/sim5/kampagne, npm ci vert",
-    "CONSIGNES-SIM5.md lu en entier (points 0 a 10), puis PERIMETRES-SIM5.md, puis RUN.md",
-    "contrat extrait pour les chapitres 2, 3, 4, 20, 26 (38 etapes, 783 assertions au total du contrat)",
-    "les TROIS pieges instruits verifies un par un : les trois sont DEJA FERMES dans le code de la tete (preuve : 19 tests verts)",
-    "balayage mecanique des ecritures muettes de tout le perimetre : aucune (11 candidates, toutes journalisees par un helper)",
-    "relecture adverse ecrite dans RUN/STATIC-CANDIDATES-O4.md : 9 suspicions, 11 points relus et trouves conformes",
-    "9 demandes d'ecran poussees dans RUN/DEMANDES-ECRAN.jsonl"
-  ],
-  "candidats_statiques": {
-    "total": 9,
-    "comptent_dans_un_total": false,
-    "corriges": 0,
-    "regle": "point 0 des consignes — aucune correction avant un ecran du staging (BROWSER_STAGING)",
-    "liste": [
-      { "id": "CS-O4-01", "gravite_pressentie": "haute", "sujet": "cloches de la Verwaltung vers le salarie : ziel:{view:...} que l'ecran du Mitarbeiter ne lit pas", "chapitres": [3, 4], "fichier": "src/modules/verwaltung/repository.js:1284,1340,2390,2738,2811,3761" },
-      { "id": "CS-O4-02", "gravite_pressentie": "haute", "sujet": "DATEV (Buero) sans filtre de Freigabe ni colonnes FreigabeGeprueft/OhneFreigabe", "chapitres": [26], "fichier": "src/modules/lohn/buero.js:1084,1138" },
-      { "id": "CS-O4-03", "gravite_pressentie": "moyenne", "sujet": "DATEV (Buero) : echappement CSV sans \\r et sans desamorcage de formule", "chapitres": [26], "fichier": "src/modules/lohn/buero.js:1139" },
-      { "id": "CS-O4-04", "gravite_pressentie": "moyenne", "sujet": "DATEV (Buero) ne depose aucune piece (decision 28) alors que la cloche de cloture compte les deux moities", "chapitres": [26, 20], "fichier": "src/modules/lohn/components/BueroTab.jsx:502-536" },
-      { "id": "CS-O4-05", "gravite_pressentie": "basse", "sujet": "deux portes d'export de la paie, deux conditions de droit (!drole || darfLohn vs darfLohn)", "chapitres": [26], "fichier": "src/modules/lohn/components/BueroTab.jsx:140" },
-      { "id": "CS-O4-06", "gravite_pressentie": "moyenne", "sujet": "psaLieferungStornieren efface une Kostenposition sans corbeille ni zuordnungVorher ni purge de state:statistik", "chapitres": [4], "fichier": "src/modules/verwaltung/repository.js:3217-3236" },
-      { "id": "CS-O4-07", "gravite_pressentie": "basse", "sujet": "psaBestellungLoeschen laisse state:statistik.zuordnungen[kostenId] orpheline", "chapitres": [4], "fichier": "src/modules/verwaltung/repository.js:3253-3300" },
-      { "id": "CS-O4-08", "gravite_pressentie": "a_decider", "sujet": "freigeben se tait sans lohnRes ou sans ligne : un mois sans donnee pourrait se liberer", "chapitres": [26], "fichier": "src/modules/lohn/repository.js:505,552,563" },
-      { "id": "CS-O4-09", "gravite_pressentie": "basse", "sujet": "changer le Dokumenttyp d'une piece ne fait pas perimer son controle", "chapitres": [3], "fichier": "src/modules/verwaltung/repository.js:841-842" }
-    ]
+
+  "se_poser": {
+    "checkout": "git checkout -B sim5/korrektur-o4 origin/sim5/kampagne — fait",
+    "npm_ci": "vert, suit le lockfile, aucune dependance touchee",
+    "rebase": "rebase sur origin/sim5/kampagne = 7c88f473f — fait"
   },
-  "soll_to_decide_pressentis": [
-    { "id": "CS-O4-02", "question": "Le Buerolohn suit-il la Freigabe EN SORTIE comme il la suit deja EN ECRITURE ? Les decisions 1 et 27 du 05.09 nomment cinq portes, pas le DATEV du Buero.", "textes": ["contrat S130.P02/P03", "ENTSCHEIDUNGEN-26-2026-09-05.md decisions 1 et 27", "src/modules/lohn/buero.js:231,419,494 (le verrou en ecriture)"] },
-    { "id": "CS-O4-08", "question": "Resserrer le verrou de la Freigabe sur un mois sans donnee REFUSERAIT de l'argent dans des cas qui passent aujourd'hui : c'est une decision de droit.", "textes": ["contrat S126.N01, S126.P03, S130.P01", "src/modules/lohn/repository.js:552-559 (la prudence assumee en commentaire)"] }
-  ],
+
+  "je_sais_lancer": {
+    "test_cible": {
+      "commande": "npx vitest run src/modules/verwaltung/__tests__/dokumentRegel.test.js src/modules/lohn/__tests__/n236-die-freigabe-gab-nichts-frei.test.js --maxWorkers=1",
+      "resultat": "2 fichiers, 23 tests verts, 21.10.2026 11:41 Europe/Berlin"
+    },
+    "gate_sweep_une_porte": {
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor lohnRepository.freigeben",
+      "resultat": "11 verdicts lus : 10 gruen, 1 ohne (MISSING REASON — la porte ne defait rien), corpus resolu ligne a ligne ; aucun rouge"
+    },
+    "banc_gate_sweep": {
+      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
+      "resultat": "3 fichiers, 55 tests verts, 21.10.2026 11:41 Europe/Berlin"
+    },
+    "compte_global": {
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs",
+      "resultat": "portes 673, gruen 4206, rot 0, ohne 3197, ohneTor 69"
+    }
+  },
+
   "ecarts_confirmes_pris": [],
   "corrections_poussees": [],
+
+  "retractation": {
+    "quoi": "Mon brief de depart demandait une relecture adverse du perimetre et un fichier RUN/STATIC-CANDIDATES-O4.md. Je l ai faite et poussee avant d avoir vu la mise a jour des consignes.",
+    "la_loi": "CONSIGNES-SIM5.md (7c88f473f) retire cette instruction en toutes lettres : « les Opus ne commencent le travail que quand il va falloir corriger ... Ne fais pas cette relecture, n ecris pas ce fichier. » Les consignes priment sur le brief.",
+    "ce_que_j_ai_fait": "RUN/STATIC-CANDIDATES-O4.md et RUN/DEMANDES-ECRAN.jsonl sont retires. Aucune ligne de code n a jamais ete touchee.",
+    "ou_elle_vit_si_quelqu_un_la_veut": "commit 3157d4730 de cette branche (sim5/korrektur-o4), retire par le commit suivant. Je ne la remets pas en circulation : c est a la coordination ou a Wilfrid de le demander."
+  },
+
+  "ce_qui_reste_vrai_et_qui_n_est_pas_une_suspicion": {
+    "les_trois_pieges_instruits_sont_fermes": "Verifie avant la retractation, et c est un FAIT mesure, pas un candidat : darfDateien lit la surcharge vivante (src/modules/dateien/repository.js:50), dokumentRegelSetzen lit la decision ecrite de la direction (src/modules/verwaltung/repository.js:3718), dokumentTypenDublettenZusammenfuehren laisse sa ligne au Verlauf (src/modules/verwaltung/repository.js:1721). Preuve : npx vitest run src/__tests__/lauf4/train4-pruefstand-droits-vivants.test.js src/modules/verwaltung/__tests__/agenten-fix-dokumenttypen-dubletten-zusammenfuehren.test.js --maxWorkers=1 → 2 fichiers, 19 tests verts."
+  },
+
   "blocages": [
-    { "quoi": "aucun ecart prouve n'existe encore", "cause": "les mesures (S1..S5) n'ont pas encore pousse de RUN/ist/*.json", "ferme_quand": "un RUN/ist/*.json ou RUN/ist/contre-*.json porte un ecart CONFIRME dont la cause tombe dans mon perimetre" },
-    { "quoi": "chapitre 26 entier (S126-S131)", "cause": "BLOCKED_CALENDAR — semaine de paie FIN du 02 au 06.11.2026, cloture des le 30.11", "ferme_quand": "la date est atteinte, ou le refus de l'app est prouve a l'ecran" },
-    { "quoi": "les vues du salarie (S012, S018, S021, S131)", "cause": "seule S1 ouvre un compte p-sim5-m0x (regle des comptes)", "ferme_quand": "S1 joue les demandes de RUN/DEMANDES-ECRAN.jsonl et depose la preuve" }
+    { "quoi": "aucun ecart prouve n existe encore", "cause": "les mesures (S1..S5) n ont pas encore pousse de RUN/ist/*.json ; S1 est bloquee sur le mot de passe de campagne (son etat du 21.10)", "ferme_quand": "un RUN/ist/*.json ou RUN/ist/contre-*.json porte un ecart CONFIRME dont la cause tombe dans mon perimetre" }
   ],
-  "prochaine_action_exacte": "git fetch origin ; si origin/sim5/kampagne a avance, rebase sim5/korrektur-o4 dessus ; lire RUN/ist/*.json et RUN/ist/contre-*.json ; prendre les ecarts CONFIRMES (BROWSER_STAGING + contre-epreuve) dont la cause tombe dans le perimetre O4, BLOQUANTS d'abord ; pour chacun appliquer le point 9 sans sauter d'etape (reproduire soi-meme, trouver la cause, test ROUGE d'abord dans RUN/evidence/<abw>/fix/rouge.txt, plus petit changement, vert + voisins + Gate Sweep des portes touchees, RUN/fix/<abw>.md), et fermer dans le meme geste le blanc qui accompagne l'ecart. Tant qu'aucun ecart n'est pousse : ne rien corriger (point 0), et n'etendre la relecture adverse que si elle produit des demandes d'ecran nouvelles.",
+
+  "prochaine_action_exacte": "ATTENDRE, et c est le travail. Periodiquement : git fetch origin ; si origin/sim5/kampagne a avance, rebaser sim5/korrektur-o4 dessus ; lire RUN/ist/*.json et RUN/ist/contre-*.json. Ne rien relire, ne rien lister, ne rien corriger d avance. Des qu un ecart CONFIRME (BROWSER_STAGING + contre-epreuve d un agent distinct) tombe dans le perimetre O4, le prendre — bloquants d abord — et appliquer le point 9 des consignes sans sauter d etape : 1) le reproduire moi-meme sans chercher le raisonnement du decouvreur, 2) trouver la cause, 3) ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), 4) corriger au plus petit, 5) rejouer le test, les voisins et le Gate Sweep des portes touchees (vert.txt), 6) ecrire RUN/fix/<abw>.md — et fermer dans le meme geste le blanc qui accompagne l ecart ; ce qui ne se ferme pas reste nomme dans RUN/BLANCS.jsonl.",
+
   "interdits_que_je_me_rappelle": [
-    "aucune correction avant une preuve d'ecran du staging",
-    "une regle d'argent, de droit ou de remuneration non tranchee ne s'invente pas : SOLL_TO_DECIDE, Wilfrid tranche",
-    "resserrer un verrou de mois qui refuse de l'argent est une decision de droit, pas un correctif",
-    "REMPLACER, JAMAIS INSERER dans tout fichier cite par numero de ligne (LAUF 4) — et verifier BEFUNDE-M4.jsonl avant de corriger",
+    "aucune correction avant une preuve d ecran du staging (BROWSER_STAGING)",
+    "pas de relecture de code, pas de liste de candidats, pas de correctif d avance tant qu aucun ecart ne tombe",
+    "une regle d argent, de droit ou de remuneration non tranchee ne s invente pas : SOLL_TO_DECIDE, Wilfrid tranche",
+    "resserrer un verrou de mois qui refuse de l argent est une decision de droit, pas un correctif",
+    "ne jamais masquer un rouge ; les plafonds de cette maison ne montent jamais",
+    "REMPLACER, JAMAIS INSERER dans tout fichier cite par numero de ligne (LAUF 4) — et lire BEFUNDE-M4.jsonl avant de corriger",
     "une cause hors perimetre part dans RUN/ROUTAGE.jsonl, elle ne se corrige pas sur place",
-    "jamais de push ailleurs que sur sim5/korrektur-o4"
+    "jamais de push ailleurs que sur sim5/korrektur-o4 ; jamais la suite complete ; jamais la production"
   ]
 }
