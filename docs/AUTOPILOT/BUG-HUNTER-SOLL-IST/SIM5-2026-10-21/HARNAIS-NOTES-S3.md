@@ -81,3 +81,46 @@ n'est PAS dans cette liste est, lui, à nommer. (`state:dokumente` écrit par un
 profil `kraftstoff` est l'un des trous déjà inventoriés par
 `docs/AUTOPILOT/BUGS-947/RAPPORT-L15.md` — `dokumentAblage` ×5, constats sans
 garde —, pas une découverte de cette campagne.)
+
+## 21.10.2026 — « Wird geladen » n'est pas un écran, et une barre d'adresse n'est pas un écran non plus
+
+**Faux positif attrapé par la consigne elle-même, à ne pas refaire.** Ma
+première passe des adresses interdites concluait « SERVI » pour `/berichte` et
+`/speicher` sous `p-rolle-kraftstoff` : le `location.pathname` était resté sur
+l'adresse demandée. Regardé de près (`scripts/s3/ecran-interdit.mjs`), l'écran
+ne portait ni maison, ni menu, ni titre — rien que le voile de démarrage
+`JOSAN COCKPIT · wird geladen`. L'app n'avait pas encore démarré : **16 s n'y
+suffisaient pas**, là où les vingt-quatre autres adresses posaient la maison en
+dix. Rejoué à 50 s, les trois adresses (y compris un `/zzzpasunecran` inventé)
+sont **RABATTUES sur `/lage`**, maison posée : le refus fonctionne.
+Preuves : `evidence/S3-interdits/kraftstoff-berichte-speicher.json` (le faux
+positif) et `evidence/S3-interdits/kraftstoff-chargement-bloque.json` (le
+démenti).
+
+**Règle appliquée depuis, dans `scripts/s3/mesure-droits.mjs`** : tant que la
+barre latérale n'est pas rendue, aucun verdict n'est posé — le statut est
+`INDECIS_MAISON_NON_POSEE` et la mesure attend jusqu'à trois fois vingt
+secondes de plus. Un verdict de droit lu sur un écran qui n'existe pas encore
+est un faux, dans les deux sens.
+
+## 21.10.2026 — la garde réseau ne coupe rien du jeu, vérifié point par point
+
+Avant d'accuser un refus de Josan, il fallait écarter mon propre instrument.
+`darfDurchJeu` jugé directement sur sept adresses : les RPC du staging
+(`rpc/glocke_senden`), les lectures `app_state`, `auth/v1/token` et les assets
+de l'origine du staging **passent** ; la base de PRODUCTION,
+`josan-cockpit.de` et `fonts.googleapis.com` sont **bloqués**. Les
+`TypeError: Failed to fetch` vus dans la console de l'app pendant certains
+chargements ne viennent donc pas de la garde : ce sont de vraies coupures
+passagères du réseau de ce conteneur, et l'app les traite comme un passage
+hors ligne (« mis en attente »). `mesure-droits.mjs` enregistre désormais tout
+abandon de la garde dans sa preuve (`abandons_de_la_garde_reseau`), pour que la
+question ne se repose plus.
+
+## Masque des personnes (CONSIGNES § 7)
+
+Le staging porte des fiches réelles : un `innerText` d'écran en sort des noms.
+`scripts/s3/masquer.mjs` masque toute suite de mots en Capitale sauf les cinq
+du jeu, et il est branché **à l'écriture** des preuves de S3. Le masque est
+volontairement large : il masque aussi des groupes nominaux allemands
+(« Mein Bereich »), ce qui coûte un peu de lisibilité et ne coûte aucun nom.

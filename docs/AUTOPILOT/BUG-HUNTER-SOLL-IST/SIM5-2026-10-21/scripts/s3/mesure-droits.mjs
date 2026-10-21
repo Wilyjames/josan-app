@@ -35,6 +35,7 @@ import { adresseBauen } from "../../../../../../src/lib/navigation/adresse.js";
 import { ankommen, refusGelesen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { resoudreCheminChromium } from "../sim5/comptes.mjs";
 import { ouvrirCompteS3, fermerCompteS3, STAGING } from "./porte-s3.mjs";
+import { masquerTout } from "./masquer.mjs";
 
 /** Le ménage que l'app pose d'elle-même au chargement — mesuré le 21.10 sur
  *  les trois comptes de S3, identique partout. Tout ce qui n'est PAS là est
@@ -85,9 +86,13 @@ const browser = await chromium.launch(executablePath ? { headless: true, executa
 /** Journal réseau du run entier ; chaque phase retient son propre intervalle. */
 const reseau = [];
 let phase = "ouverture";
+let stammdaten = null;
 
 try {
-  const c = await ouvrirCompteS3(browser, PLAN[role].konto);
+  // Ce que la garde réseau ABANDONNE : si elle coupait une requête du jeu,
+  // une mesure « refusé » pourrait n'être qu'un refus de mon instrument.
+  const abandonsGarde = [];
+  const c = await ouvrirCompteS3(browser, PLAN[role].konto, { melde: (n) => abandonsGarde.push({ phase, methode: n.methode, host: n.host, chemin: n.pfad, grund: n.grund }) });
   const { page, context } = c;
 
   context.on("response", async (res) => {
@@ -98,7 +103,25 @@ try {
     if (!p.startsWith("/rest/v1/")) return;
     const cle = cleDe(u);
     let lignes = null;
-    if (m === "GET") { const b = await res.json().catch(() => null); lignes = Array.isArray(b) ? b.length : (b == null ? -1 : 1); }
+    if (m === "GET") {
+      const b = await res.json().catch(() => null);
+      lignes = Array.isArray(b) ? b.length : (b == null ? -1 : 1);
+      // La SURCHARGE des droits d'écriture, telle que la Direction l'a
+      // réellement réglée sur CE monde (DROITS-ATTENDUS § 6.1). Lecture
+      // passive : l'app la demande d'elle-même, on la regarde passer.
+      if (cle === "app:stammdaten" && Array.isArray(b) && b[0]) {
+        const v = b[0].value;
+        const o = v && typeof v === "object" ? v : (typeof v === "string" ? (() => { try { return JSON.parse(v); } catch { return null; } })() : null);
+        if (o && typeof o === "object") stammdaten = {
+          cles: Object.keys(o).sort(),
+          schreibrechte: o.schreibrechte ?? null,
+          schreibrechte_type: o.schreibrechte === undefined ? "absent" : (o.schreibrechte === null ? "null" : typeof o.schreibrechte),
+          nombre_mitarbeiter: Array.isArray(o.mitarbeiter) ? o.mitarbeiter.length : null,
+          nombre_funktionen: Array.isArray(o.funktionen) ? o.funktionen.length : null,
+          taille_octets: JSON.stringify(v ?? null).length,
+        };
+      }
+    }
     reseau.push({ phase, methode: m, chemin: p, cle, statut: res.status(), lignes, t: Date.now() });
   });
 
@@ -119,7 +142,7 @@ try {
   const deposer = () => {
     if (!etatCourant) return;
     mkdirSync(dirname(cibleFichier), { recursive: true });
-    writeFileSync(cibleFichier, JSON.stringify(etatCourant, null, 1), "utf8");
+    writeFileSync(cibleFichier, JSON.stringify(masquerTout(etatCourant), null, 1), "utf8");
   };
 
   // ---------- phase 1 : arrivée ----------
@@ -157,14 +180,17 @@ try {
     const a = await ankommen(page, STAGING, pfad, { timeoutMs: 60000 }).catch((e) => ({ ok: false, ursache: "exception", grund: String(e && e.message || e) }));
     await page.waitForTimeout(6000);
     const tranche = depuisLa(i0);
-    const lu = await page.evaluate(() => {
+    const lireMienne = () => page.evaluate(() => {
       const main = document.querySelector("main, .main, .content, #root > div > div:last-child") || document.body;
       const t = (main.innerText || "").replace(/\s+/g, " ").trim();
-      return { chemin: location.pathname, texte: t.slice(0, 2200), longueur: t.length };
+      return { chemin: location.pathname, maison: !!document.querySelector(".side, nav.side, aside.side"), texte: t.slice(0, 2200), longueur: t.length };
     });
+    let lu = await lireMienne();
+    let attentesM = 0;
+    while (!lu.maison && attentesM < 3) { await page.waitForTimeout(20000); lu = await lireMienne(); attentesM += 1; }
     const refus = await refusGelesen(page).catch(() => null);
     miennes.push({
-      vue, pfad_demande: pfad, arrivee: a, chemin_obtenu: lu.chemin, refus_lu: refus,
+      vue, pfad_demande: pfad, arrivee: a, chemin_obtenu: lu.chemin, maison: lu.maison, attentes_supplementaires: attentesM, refus_lu: refus,
       ecran_texte: lu.texte, ecran_longueur: lu.longueur,
       lectures: tranche.filter((r) => r.methode === "GET" && r.cle).map((r) => ({ cle: r.cle, statut: r.statut, lignes: r.lignes })),
       ecritures: ecrituresDe(tranche),
@@ -180,17 +206,31 @@ try {
     let pfad; try { pfad = adresseBauen({ view: vue, montag: LUNDI }); } catch { pfad = null; }
     if (!pfad || pfad === "/") { interdites.push({ vue, pfad_demande: pfad, verdict: "NON_ADRESSABLE", note: "cette vue n'a pas d'adresse propre : elle ne peut pas être demandée par l'URL" }); deposer(); continue; }
     const i0 = depuis();
-    const a = await ankommen(page, STAGING, pfad, { timeoutMs: 45000 }).catch((e) => ({ ok: false, ursache: "exception", grund: String(e && e.message || e) }));
-    await page.waitForTimeout(4000);
+    const a = await ankommen(page, STAGING, pfad, { timeoutMs: 60000 }).catch((e) => ({ ok: false, ursache: "exception", grund: String(e && e.message || e) }));
+    await page.waitForTimeout(5000);
+    const lirePage = () => page.evaluate(() => ({
+      chemin: location.pathname,
+      maison: !!document.querySelector(".side, nav.side, aside.side"),
+      chargement: /WIRD GELADEN|wird geladen|chargement|loading/i.test((document.body.innerText || "").slice(0, 200)),
+      titreEcran: (document.querySelector("h1, h2, .title") || {}).innerText || null,
+    }));
+    let lu = await lirePage();
+    // 21.10 — « Wird geladen » n'est pas un écran (CONSIGNES § 5). Deux
+    // chemins sur dix-neuf ont mis plus de 16 s à poser la maison : lire
+    // `location.pathname` AVANT qu'elle soit là faisait conclure « servi »
+    // alors que l'app rabattait proprement quelques secondes plus tard. Tant
+    // que la maison n'est pas posée, on ne conclut rien — on attend encore.
+    let attentes = 0;
+    while (!lu.maison && attentes < 3) { await page.waitForTimeout(20000); lu = await lirePage(); attentes += 1; }
     const tranche = depuisLa(i0);
-    const lu = await page.evaluate(() => ({ chemin: location.pathname, titreEcran: (document.querySelector("h1, h2, .title") || {}).innerText || null }));
     const refus = await refusGelesen(page).catch(() => null);
     const ecr = ecrituresDe(tranche);
     const mut = mutationsMetier(ecr);
     interdites.push({
       vue, pfad_demande: pfad, chemin_obtenu: lu.chemin, titre_ecran: (lu.titreEcran || "").slice(0, 120) || null,
-      refus_lu: refus, arrivee: a,
-      verdict: lu.chemin === pfad || lu.chemin.startsWith(`${pfad}/`) ? "SERVI" : "RABATTU",
+      refus_lu: refus, arrivee: a, maison: lu.maison, attentes_supplementaires: attentes,
+      verdict: !lu.maison ? "INDECIS_MAISON_NON_POSEE"
+        : (lu.chemin === pfad || lu.chemin.startsWith(`${pfad}/`) ? "SERVI" : "RABATTU"),
       mutations_metier: mut, menage_de_l_app: ecr.length - mut.length,
       lectures_sensibles: tranche.filter((r) => r.methode === "GET" && r.cle && /lohn|personal|stammdaten|finanz/.test(r.cle)).map((r) => ({ cle: r.cle, statut: r.statut, lignes: r.lignes })),
     });
@@ -208,15 +248,17 @@ try {
     connexion: c.connexion,
     arrivee: { ...arr, ...menu },
     menu_soll_ist: menuEcart,
+    stammdaten_surcharges: stammdaten,
     mes_ecrans: miennes,
     ecrans_interdits: interdites,
     app_state_toutes_lectures: Object.fromEntries([...toutesLectures.entries()].sort((a, b) => a[0].localeCompare(b[0]))),
+    abandons_de_la_garde_reseau: abandonsGarde,
     ecritures_du_run: ecrituresDe(reseau),
     mutations_metier_du_run: mutationsMetier(ecrituresDe(reseau)),
   };
 
   mkdirSync(dirname(cibleFichier), { recursive: true });
-  writeFileSync(cibleFichier, JSON.stringify(resultat, null, 1), "utf8");
+  writeFileSync(cibleFichier, JSON.stringify(masquerTout(resultat), null, 1), "utf8");
   console.log(`écrit : ${cibleFichier}`);
   console.log(JSON.stringify({
     role, menu_manquantes: menuEcart.manquantes, menu_en_trop: menuEcart.en_trop,

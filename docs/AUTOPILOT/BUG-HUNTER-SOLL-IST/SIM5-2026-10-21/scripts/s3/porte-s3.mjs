@@ -63,7 +63,7 @@ async function portePatiente(page, { karte, sekunden } = {}) {
  * Ouvre UN compte de S3 sur le staging, avec la garde du jeu réel posée.
  * Rend { context, page, konto, connexion }.
  */
-export async function ouvrirCompteS3(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 }, essais = 2 } = {}) {
+export async function ouvrirCompteS3(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 }, essais = 2, melde = () => {} } = {}) {
   const k = comptePruefenS3(konto);
   basisPruefen(basis);
   const hotes = supabaseHosts();
@@ -86,7 +86,7 @@ export async function ouvrirCompteS3(browser, konto, { dir = SIM5_STATE_DIR, bas
   }
   const state = JSON.parse(readFileSync(statePfad(dir, k), "utf8"));
   const context = await browser.newContext({ storageState: state, locale: "de-DE", timezoneId: "Europe/Berlin", viewport });
-  const garde = await gardeJeuPoser(context, { hotes, compte: k, melde: () => {}, geste: () => ({ id: `s3:${k}` }) });
+  const garde = await gardeJeuPoser(context, { hotes, compte: k, melde, geste: () => ({ id: `s3:${k}` }) });
   if (!garde) { await context.close().catch(() => {}); throw new Error(`la garde réseau n'a pas pu être posée sur le contexte de ${k}`); }
   const page = await context.newPage();
   return { context, page, konto: k, connexion };

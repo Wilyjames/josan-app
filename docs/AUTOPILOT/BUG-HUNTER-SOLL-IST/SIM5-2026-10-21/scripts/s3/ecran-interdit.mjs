@@ -19,6 +19,7 @@ import { dirname } from "node:path";
 import { chromium } from "@playwright/test";
 import { resoudreCheminChromium } from "../sim5/comptes.mjs";
 import { ouvrirCompteS3, fermerCompteS3, STAGING } from "./porte-s3.mjs";
+import { masquerTout } from "./masquer.mjs";
 
 const args = process.argv.slice(2);
 const sortie = (() => { const i = args.indexOf("--sortie"); return i >= 0 ? args[i + 1] : null; })();
@@ -75,7 +76,7 @@ try {
 
   if (sortie) {
     mkdirSync(dirname(sortie), { recursive: true });
-    writeFileSync(sortie, JSON.stringify({ schema: "sim5-s3-ecran-interdit-v1", ligne: "S3", konto, staging: STAGING, releve_le: new Date().toISOString(), niveau_preuve: "BROWSER_STAGING", releves }, null, 1), "utf8");
+    writeFileSync(sortie, JSON.stringify(masquerTout({ schema: "sim5-s3-ecran-interdit-v1", ligne: "S3", konto, staging: STAGING, releve_le: new Date().toISOString(), niveau_preuve: "BROWSER_STAGING", masque_personnes: "scripts/s3/masquer.mjs — CONSIGNES § 7", releves }), null, 1), "utf8");
     console.log(`écrit : ${sortie}`);
   }
   await fermerCompteS3(c);
