@@ -12,8 +12,13 @@
 //  La fonction est déplacée ici À L'IDENTIQUE (même sortie, caractère pour
 //  caractère) pour pouvoir être testée.
 // ============================================================
-import { DAYS, dayDate, revDate, isoWeek } from "./dates.js";
-import { fmtH, gleicherName, namensSchluessel } from "./format.js";
+import { DAYS, dayDate, revDate, isoWeek, isoDay } from "./dates.js";
+import { fmtH, gleicherName, namensSchluessel, clean } from "./format.js";
+// 21.10.2026 : le statut du matériel du jour se lit par la chaîne du
+// Schicht-Detail et du Leistungsnachweis, jamais recopiée ici.
+import { materialAusPlan, nachweisMaterial, artikelAusName, planStatusSchluessel } from "./nachweis.js";
+import { materialStatusAmTag, istAmTag, OHNE_STATUS } from "./lnwMaterial.js";
+import { matAnzeige } from "./atws.js";
 import { maByName } from "./lohn.js";
 // DÉFAUT n°270 : la question « cette Schicht a-t-elle encore lieu ? » a UN
 // seul juge dans cette application — `niemandVorOrt` — et neuf modules le
@@ -97,6 +102,58 @@ export function tagDatum(monday, d) {
 const telVon = (sd, n) => { const tm = maByName(sd, n); return (tm && tm.tel) || ""; };
 
 // ============================================================
+//  21.10.2026 — LE MATÉRIEL DU JOUR DIT SON STATUT ET SON UNITÉ.
+//
+//  Wilfrid, mot pour mot : « le statut du materiel devrait egalement sortir
+//  dans le planning des mitarbeiter.. si c est vorhalten usw...je pense que
+//  dans schchtdetail le einsatzleiter mets cet info...et le statut du
+//  material doit sortir sur le schicht info du mitarbeiter..et aussi le
+//  einheit ( stück , meter ..box pour atws usw..) ».
+//
+//  LE STATUT est celui que le Schicht-Detail et le Leistungsnachweis
+//  montrent : Aufbau, Vorhaltung, Abbau, Aufbau und Abbau. Posé par
+//  l'Einsatzleitung pour ce jour (`planStatus` du Nachweis du Kasten), il
+//  prime ; sinon il se déduit de la période de la ligne sur le chantier
+//  (premier jour Aufbau, jours d'entre Vorhaltung, dernier jour Abbau). La
+//  lecture est LA MÊME chaîne que l'écran (`materialAusPlan` sur toutes les
+//  semaines du chantier, `nachweisMaterial`, `materialStatusAmTag`) : deux
+//  lectures diraient deux statuts du même matériel le même jour.
+//
+//  SANS LES SEMAINES DU CHANTIER, seul le statut POSÉ se dit. La déduction a
+//  besoin de toutes les semaines : lue sur une seule, un matériel qui reste
+//  depuis la semaine passée se lirait « Aufbau » le lundi, un fait inventé.
+//
+//  L'UNITÉ est celle de la ligne du Kasten, et les Box d'un ATWS, par la
+//  porte de la maison (`matAnzeige` : « 130 m · 4 Box »).
+// ============================================================
+const matStatusCache = new WeakMap();
+/** Le statut du jour d'une ligne de matériel du Kasten `blk`, ou "". */
+export function materialStatusDesTages(blk, mm, datumIso, wochen = null) {
+  if (!blk || !mm || !datumIso) return "";
+  let zeilen = matStatusCache.get(blk);
+  if (!zeilen || zeilen.wochen !== wochen) {
+    const titel = clean((blk.titles || []).find(Boolean)).toLowerCase();
+    const tage = !Array.isArray(wochen) ? [] : wochen.flatMap((w) => ((w && w.blocks) || [])
+      .filter((x) => x && titel && clean((x.titles || []).find(Boolean)).toLowerCase() === titel)
+      .flatMap((x) => (x.days || []).map((_, d) => ({ datum: isoDay(dayDate(w.monday, d)),
+        mat: (x.mat || []).filter((m) => (+(m.tag ?? 0)) === d) }))));
+    zeilen = { wochen, liste: nachweisMaterial(blk.nachweis || null, materialAusPlan(tage)) };
+    matStatusCache.set(blk, zeilen);
+  }
+  const k = planStatusSchluessel(artikelAusName(mm.name, mm.artikelId) || clean(mm.name));
+  if (!Array.isArray(wochen)) {
+    // Le statut POSÉ seulement : celui de la ligne du plan, sinon celui d'une
+    // ligne saisie au Schicht-Detail avant le 01.10 pour le même article.
+    const ps = (blk.nachweis && blk.nachweis.planStatus && blk.nachweis.planStatus[k]) || {};
+    const alt = zeilen.liste.find((x) => planStatusSchluessel(x.artikel) === k && x.statusProTag && x.statusProTag[datumIso]);
+    const gesetzt = ps[datumIso] || (alt ? alt.statusProTag[datumIso] : "");
+    return gesetzt && gesetzt !== OHNE_STATUS ? gesetzt : "";
+  }
+  const z = zeilen.liste.find((x) => planStatusSchluessel(x.artikel) === k && istAmTag(x, datumIso));
+  return z ? (materialStatusAmTag(z, datumIso) || "") : "";
+}
+
+// ============================================================
 //  21.10.2026 — WORTLAUT 552 : CE QUE LA SCHICHT DIT, ET À QUI.
 //
 //  Wilfrid, mot pour mot : « dans l info du schicht que le mitarbeiter
@@ -145,8 +202,9 @@ const telVon = (sd, n) => { const tm = maByName(sd, n); return (tm && tm.tel) ||
 /** Le modèle d'UNE Schicht pour celui qui la reçoit (`name`).
  *  `eins` = weekEinsaetze(week), toute la semaine ; `datum` et `nr` sont ceux
  *  de l'appelant (le texte numérote deux Einsätze le même jour). */
-export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datum = "", nr = null, statusVon = null } = {}) {
+export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datum = "", nr = null, statusVon = null, wochen = null } = {}) {
   const d = e.tag;
+  const tagIso = week && week.monday ? isoDay(dayDate(week.monday, d)) : "";
   const blk = (week && week.blocks && week.blocks[e.block]) || {};
   // Ses cellules à LUI sur ce Kasten ce jour-là. La maison compte deux lignes
   // du même homme sur la même Schicht comme UNE présence (clause 311) : vu à
@@ -219,8 +277,12 @@ export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datu
       zweitfunktion: p.zweitfunktion, sakra: p.sakra, auto: p.auto })),
     fahrzeug: { du: eigene.some((x) => !!x.auto), mit: drivers.map((n) => ({ name: n, tel: nurVoll(telVon(sd, n)) })),
       keins: !eigene.some((x) => !!x.auto) && !drivers.length },
+    // 21.10.2026 : l'unité, les Box d'un ATWS et le statut du jour voyagent
+    // avec chaque ligne (voir `materialStatusDesTages`).
     material: (blk.mat || []).filter((mm) => +mm.tag === d)
-      .map((mm) => ({ name: mm.name, menge: mm.menge || "", standort: mm.standort || "" })),
+      .map((mm) => ({ name: mm.name, menge: mm.menge || "", einheit: mm.einheit || "",
+        ...(mm.artikelId ? { artikelId: mm.artikelId } : {}), ...(mm.boxen != null ? { boxen: mm.boxen } : {}),
+        tagesStatus: materialStatusDesTages(blk, mm, tagIso, wochen), standort: mm.standort || "" })),
     kritisch: !!e.kritisch,
     hinweis: nurVoll((hinweise && hinweise[`${wi}_${e.block}`]) || ""),
     artDerArbeit: nurVoll(z.artDerArbeit || ""), betra: nurVoll(z.betra || ""), sipla: nurVoll(z.sipla || ""),
@@ -270,7 +332,7 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
     if (!dayE.length) continue;
     const datum = tagDatum(week.monday, d);
     const einsaetze = dayE.map((e, i) => schichtModell(e, { week, eins, name, sd, wi, hinweise,
-      datum, nr: dayE.length > 1 ? i + 1 : null, statusVon: opts.statusVon }));
+      datum, nr: dayE.length > 1 ? i + 1 : null, statusVon: opts.statusVon, wochen: opts.wochen || null }));
     tage.push({ tag: d, datum, einsaetze });
   }
   return { name, kw: String(kw).padStart(2, "0"), woche: week.tag,
@@ -304,8 +366,18 @@ export const fahrzeugText = (f, T = tt) => {
 export const kontaktText = (k) => [k.name, k.tel, k.ort, k.zeit].filter(Boolean).join(" · ");
 /** L'Einweisung du jour : due ou non, son état, son heure. */
 export const einweisungText = (w) => [w.pflicht ? "Pflicht" : "", w.status, w.zeit].filter(Boolean).join(" · ");
-/** Une ligne de matériel : nom, quantité, lieu. */
-export const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : ""}${mm.standort ? ` (${mm.standort})` : ""}`;
+/** Une ligne de matériel : nom, quantité avec son unité (et les Box d'un
+ *  ATWS), statut du jour, lieu : « Warnkegel 3 Stück, Vorhaltung (LKW 7) ».
+ *  Sans unité, la quantité garde son écriture d'avant (« ×3 »). `T` traduit
+ *  le mot « Box » et le statut pour le lecteur ; un appelant qui passe la
+ *  fonction à `.map` donne un indice en second, d'où la garde. */
+export const materialText = (mm, T) => {
+  const t = typeof T === "function" ? T : (s) => s;
+  const anzeige = matAnzeige(mm, { boxWort: t("Box") });
+  const menge = !anzeige ? "" : (clean(mm.einheit) ? ` ${anzeige}` : ` ×${anzeige}`);
+  const status = mm.tagesStatus ? `, ${t(mm.tagesStatus)}` : "";
+  return `${mm.name}${menge}${status}${mm.standort ? ` (${mm.standort})` : ""}`;
+};
 
 /** Message complet du plan hebdomadaire d'UN Mitarbeiter.
  *  `eins` = weekEinsaetze(week) ; `wi` = index de la semaine (clé des Hinweise).
@@ -314,7 +386,7 @@ export const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : "
  *  deux fabricants de ce texte, c'est deux documents qui divergent). */
 export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
   const T = macheT(opts.sprache);
-  const P = planModell(name, week, eins, wi, hinweise, sd);
+  const P = planModell(name, week, eins, wi, hinweise, sd, { wochen: opts.wochen || null });
   let msg = opts.kopf != null ? opts.kopf
     : `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${P.kw}*\n_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
   msg += `*Deine Woche im Überblick:* ${P.anzahl} Einsätze · ${P.stunden} h netto`;
@@ -346,7 +418,7 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
       }
       if (e.team.length) L.push(`👥 Team: ${e.team.map(teamText).join(", ")}`);
       L.push(fahrzeugText(e.fahrzeug, T));
-      if (e.material.length) L.push(`🧰 Material: ${e.material.map(materialText).join(" · ")}`);
+      if (e.material.length) L.push(`🧰 Material: ${e.material.map((mm) => materialText(mm, T)).join("; ")}`);
       if (e.einweisung) L.push(`🎓 Einweisung: ${einweisungText(e.einweisung)}`);
       if (e.betra) L.push(`📑 Betra: ${e.betra}`);
       if (e.sipla) L.push(`📐 SiPla: ${e.sipla}`);
@@ -392,7 +464,7 @@ export function planBildBegleittext(name, week, eins, wi, hinweise, sd, opts = {
 // ============================================================
 /** Relance d'UN Mitarbeiter : l'en-tête du rappel + son plan COMPLET.
  *  `wartend` = les Einsätze encore sans réponse (offen/pendeln/geändert). */
-export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [], stufe = 1, sprache = "" }) {
+export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [], stufe = 1, sprache = "", wochen = null }) {
   const T = macheT(sprache);
   const m = revDate(week.monday);
   const kw = m ? isoWeek(m) : "?";
@@ -406,7 +478,7 @@ export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [
   // l'Einsatzleitung cherche un remplaçant. Le dire ici évite que l'homme
   // l'apprenne en voyant sa Schicht partir à quelqu'un d'autre.
   if (stufe >= 3) kopf += `❗ ${T("Eskalation Teamleitung")}\n\n`;
-  return planNachricht(name, week, eins, wi, hinweise, sd, { sprache, kopf,
+  return planNachricht(name, week, eins, wi, hinweise, sd, { sprache, kopf, wochen,
     // La phrase du pied est CELLE DU PLAN, pas une tournure neuve : elle vit
     // déjà dans les cinq langues, et le même geste s'y demande partout du
     // même mot (sans quoi la relance serait allemande pour cinq sixièmes
@@ -438,11 +510,11 @@ export function planEmpfaenger(eins) {
 /** Le bloc TXT « tous les textes » : un message par destinataire, séparés.
  *  Même séparateur que l'écran, pour que le fichier reste lisible tel quel. */
 export const PLAN_TRENNER = "\n\n=========================\n\n";
-export function planNachrichtenAlle(week, eins, wi, hinweise, sd) {
+export function planNachrichtenAlle(week, eins, wi, hinweise, sd, wochen = null) {
   return planEmpfaenger(eins)
     // Ce bloc est fait pour être COLLÉ dans WhatsApp, un message par homme :
     // chacun est donc écrit dans la langue de SA fiche, comme s'il partait
     // seul. Sans la fiche, rien ne change — `spracheVon` rend « ».
-    .map((n) => planNachricht(n, week, eins, wi, hinweise, sd, { sprache: spracheVon(sd, n) }))
+    .map((n) => planNachricht(n, week, eins, wi, hinweise, sd, { sprache: spracheVon(sd, n), wochen }))
     .join(PLAN_TRENNER);
 }

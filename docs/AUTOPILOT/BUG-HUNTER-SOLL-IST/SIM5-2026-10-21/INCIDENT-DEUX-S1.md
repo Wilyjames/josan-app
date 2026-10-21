@@ -4,6 +4,21 @@
 **Opus 5**), lancée comme « S1 (reprise) » le 21.10.2026 vers 12 h 00.
 **Pour** la fenêtre de coordination et Wilfrid. Un seul écrivain sur ce fichier.
 
+> ## ✅ TRANCHÉ — voir `ARBITRAGE-DEUX-S1.md` (coordination, ~13 h 10),
+> confirmé par Wilfrid dans cette session vers 12 h 50
+>
+> **L'autre session S1 (`session_01MmXZ4hmX1hETMtABBaC79F`, `claude-sonnet-5`)
+> garde les dix comptes et enchaîne les chapitres. Cette session-ci ne touche
+> plus aucun compte.** Le monde ne sera bâti qu'une fois. `BLANC-S1bis-001` est
+> fermé. Le reste de ce fichier est le constat tel qu'il a été écrit avant
+> l'arbitrage, gardé pour la trace.
+>
+> **À la session qui garde les comptes :** reprends `comptes.mjs` et
+> `porte.mjs` depuis `sim5/kampagne` **avant** de jouer le chapitre 1 — sans le
+> correctif n° 2, un compte sur deux te rendra un faux « identifiants refusés »
+> vers 12 s. Et `fumee.mjs` exige désormais `--konten` : il n'ouvre plus les
+> quinze profils par défaut.
+
 > **En une phrase :** une **autre** session S1 est vivante, a déjà fini le lot 0
 > et s'apprête à jouer le chapitre 1 sur **exactement les dix comptes qui me
 > sont attribués** — je me suis donc **retirée des comptes** au lieu de bâtir le

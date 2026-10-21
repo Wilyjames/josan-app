@@ -58,8 +58,13 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
         ? <>{tt("Fahrer")}: <b>{tt("Du")}</b>{f.mit.length ? <> · {tt("mit Auto")}: <b>{namenListe(f.mit)}</b></> : null}</>
         : f.mit.length ? <>{tt("Fahrzeug")}: <b>{namenListe(f.mit)}</b></> : tt("Ohne Fahrzeug")}
     </div>
+    {/* 21.10.2026 : une ligne par matériel, avec son unité (et ses Box pour un
+        ATWS) et le statut du jour posé ou déduit au Schicht-Detail : « Warnkegel
+        3 Stück, Vorhaltung (LKW 7) ». */}
     {m.material.length > 0 ? (
-      <div className="mc-line mc-material" data-anker="ma-schicht-material">🧰 {tt("Material")}: {m.material.map(materialText).join(" · ")}</div>) : null}
+      <div className="mc-line mc-material" data-anker="ma-schicht-material">🧰 {tt("Material")}:
+        {m.material.map((mm, i) => <div key={"m" + i}>• {materialText(mm, tt)}</div>)}
+      </div>) : null}
     {m.einweisung ? <div className="mc-line">🎓 {tt("Einweisung")}: {einweisungText(m.einweisung)}</div> : null}
     {m.betra ? <div className="mc-line">📑 {tt("Betra")}: {m.betra}</div> : null}
     {m.sipla ? <div className="mc-line">📐 {tt("SiPla")}: {m.sipla}</div> : null}
