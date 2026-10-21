@@ -1,5 +1,16 @@
 # SIM5-2026-10-21 · Rapprochement des règles — fixture ⇄ code Josan ⇄ Wortlaut
 
+> ⚠ **Document retiré du périmètre O2** par Wilfrid (`CONSIGNES-SIM5.md`,
+> commit `8430e14ac`, 21.10.2026) : « Le rapprochement des règles reste porté
+> par la ligne de mesure S1, qui le joue à l'écran. Il n'appartient à aucun
+> correcteur. » Ce fichier a été écrit AVANT cet ordre, sous un brief depuis
+> retiré nommément. Je ne le maintiens plus, je n'en écris pas d'autre, et je
+> n'en tire aucun correctif. Il reste ici comme trace technique — chaque
+> calcul cité a réellement été exécuté avec le code de 185da26c5 au moment où
+> il a été écrit — mais **ce n'est pas le document autoritaire de la
+> campagne** : seul `SOLL-ABGLEICH.md` / `PARAMETRES-GELES.json` de S1 fait
+> foi. Voir `RUN/etat/o2.json`.
+
 Lot 0, avant toute mesure d'écran. Pour chaque règle que `03-FIXTURE-5-MA.json`
 suppose, ce que `origin/bugs947/integration` (185da26c5) applique réellement,
 lu dans le code (`fichier:ligne`) et confronté à `docs/ANFORDERUNGEN-WORTLAUT.md`.
