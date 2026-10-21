@@ -107,6 +107,12 @@ vide :
 
 - **S1** finit la connexion du harnais, gèle les paramètres
   (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+  **S1 est le semeur du monde** (mot de Wilfrid du 21.10 au soir : « il doit
+  avoir un agent qui seme le monde qui nexiste pas encore ») : priorité absolue
+  aux gestes qui créent les objets de jeu, les transversaux fins passent après,
+  et un push après chaque chapitre pour que les quatre autres lignes se
+  débloquent. Un second semeur sur les mêmes comptes déconnecterait le premier
+  (la règle des jetons) : le semeur est S1, et il n'y en a qu'un.
 
 > **⚠ Correction de la coordination, 21.10 vers 12 h 30 — l'essai de fumée se
 > joue PAR LIGNE, sur ses propres comptes.** Ce paragraphe demandait à S1
@@ -154,10 +160,10 @@ vide :
   poussé (`RUN/etat/O*.json`, leurs branches `sim5/korrektur*`) reste acquis et
   sert de point de reprise.
 
-  **⚠ Remplacé le 21.10 au soir — les sept lignes sont OUVERTES, en veille
-  temps réel.** Wilfrid : « lance deja les opus qui corrige les fehler en temps
-  reel ». Chaque correcteur tourne en local (Opus 5, modèle écrit dans son nom),
-  veille les écarts poussés et corrige, selon §9 des consignes, dès qu'un écart
-  prouvé à l'écran tombe dans son périmètre. Les périmètres du tableau restent
-  la loi ; aucun compte staging ; aucun déploiement ; la relecture d'écran qui
-  ferme l'étape reste à la ligne de mesure propriétaire.
+  **21.10 au soir — ordre donné puis repris : elles restent fermées, mais
+  l'ouverture devient immédiate.** « lance deja les opus qui corrige les fehler
+  en temps reel », puis « non ce n est pas une bonne idee les opus en veille il
+  vont consommer le nutzung pour rien ». Un guetteur git gratuit surveille les
+  écarts poussés ; les sept arbres `josan-sim5-o1..o7` sont posés d'avance ; au
+  premier écart prouvé, la ligne concernée s'ouvre dans la minute, l'écart dans
+  son brief — et pas avant.

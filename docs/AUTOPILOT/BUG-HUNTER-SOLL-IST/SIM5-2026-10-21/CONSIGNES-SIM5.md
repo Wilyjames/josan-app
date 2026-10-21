@@ -62,28 +62,28 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
-**21.10 au soir — et ceci remplace la fermeture ci-dessus : les sept lignes de
-correction OUVRENT, en veille temps réel.** Le mot de Wilfrid : « lance deja les
-opus qui corrige les fehler en temps reel ». Ce qui change : les sept
-correcteurs Opus 5 tournent dès maintenant, en local, chacun sur son périmètre,
-et prennent chaque écart **dès qu'il est poussé**, sans attendre que la
-coordination ouvre la ligne. Ce qui ne change pas : tout le reste de ce
-paragraphe. Pas de relecture statique, pas de liste de candidats, pas de
-correctif d'avance — une ligne sans écart dans son périmètre **veille** (git
-fetch, lecture des colonnes écarts de `RUN/ist/*.json` et de
-`RUN/ROUTAGE.jsonl` sur les branches des cinq mesures) et ne fait rien d'autre.
-Trois bornes qui tiennent la veille à sa place :
+**21.10 au soir — un ordre donné puis repris dans la même demi-heure : les sept
+lignes restent FERMÉES, et le temps réel se joue autrement.** Le premier mot de
+Wilfrid : « lance deja les opus qui corrige les fehler en temps reel ». Le
+second, qui tranche : « non ce n est pas une bonne idee les opus en veille il
+vont consommer le nutzung pour rien ». Ce qui reste du premier ordre, c'est le
+**temps réel** ; ce que le second retire, c'est la **veille payante**. La règle
+finale :
 
-- **Aucun compte staging.** La reproduction (§9.1) d'un correcteur est son test
-  rouge minimal joué depuis la recette de l'écart ; la relecture à l'écran
-  après correction appartient à la ligne de mesure propriétaire, qui seule
-  ferme l'étape.
-- **Aucun déploiement.** Un correctif poussé sur ta branche `sim5/korrektur*`
-  attend la coordination ; personne d'autre ne pose.
-- **Un écart, un correcteur.** Les périmètres de fichiers étant disjoints, la
-  cause désigne le correcteur ; une cause hors périmètre part dans
-  `RUN/ROUTAGE.jsonl` comme avant, et un `RUN/fix/<abw>.md` déjà poussé veut
-  dire que l'écart est pris.
+- **Aucun Opus ouvert sans écart en main.** Une session ouverte qui attend
+  consomme le Nutzung pour rien — et une session ouverte sans travail trouve du
+  travail, ce qui est pire.
+- **La veille est gratuite.** La coordination tient un guetteur git (un script,
+  pas un agent) sur les branches des cinq mesures : au premier `ABW-*` poussé
+  dans `RUN/ist/*` ou `RUN/ROUTAGE.jsonl`, elle ouvre **dans la minute** la
+  ligne de correction dont le périmètre reçoit la cause, l'écart dans son brief.
+- **Ouvrir ne coûte plus de temps de pose.** Les sept arbres `josan-sim5-o1` à
+  `o7` sont posés d'avance sur leurs branches `sim5/korrektur*`, jonction
+  `node_modules` et `.env` compris : la ligne qui ouvre commence à la cause,
+  pas au checkout.
+- Tout le reste du paragraphe ci-dessus tient : pas de relecture statique, pas
+  de correctif d'avance, aucun compte staging pour un correcteur, aucun
+  déploiement, la fermeture d'une étape reste à la ligne de mesure.
 
 ## 0 quater. L'épisode des sessions en double est CLOS — ne te retire pas
 
