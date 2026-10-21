@@ -4,7 +4,7 @@
   "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, woche.js, et voisins)",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur",
-  "base": "rebasée sur origin/sim5/kampagne = d295bf471 (qui porte le recalage sur le build servi, clause 553 / 263e32aa0)",
+  "base": "fusionnée (merge, plus de rebase) avec origin/sim5/kampagne = 4978778f9",
   "ordre_du_jour_21_10": {
     "lu": "CONSIGNES-SIM5.md §0 (775f1d707) : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé. Puis 8430e14ac : retrait nommé du brief de rapprochement des règles donné à O2.",
     "consequence": "SOLL-ABGLEICH-CODE.md annoté comme retiré de mon périmètre (gardé en trace technique, non autoritaire). Le rapprochement autoritaire est celui de S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). COORDINATION.md acte que O2 s'y est conformée."
@@ -32,6 +32,14 @@
   "etat": "posé, capacités vérifiées, base contrôlée après recalage, en attente d'un écart prouvé à l'écran et contre-vérifié dans mon périmètre",
   "fait": "rien d'autre — aucune relecture adverse, aucun candidat statique, aucun correctif d'avance, conformément à l'ordre du jour.",
   "contexte_mesure": "le blocage du mot de passe de campagne est levé ; S1 joue son essai de fumée par ligne puis enchaîne les chapitres. Aucun RUN/ist/kapitel-NN.json ni RUN/ROUTAGE.jsonl à ce jour.",
-  "prochaine_action_exacte": "git fetch origin && git rebase origin/sim5/kampagne + push --force-with-lease à chaque avancée. Dès qu'un écart BROWSER_STAGING contre-vérifié tombe dans src/lib/*.js (ou qu'un RUN/ROUTAGE.jsonl me désigne) : le reproduire moi-même sans lire le raisonnement du découvreur, puis seulement s'il est CONFIRMÉ : test rouge, cause, correctif minimal, test vert, Gate Sweep des portes touchées, RUN/fix/<abw>.md.",
-  "mis_a_jour": "2026-10-21T12:10:00+02:00"
+  "prochaine_action_exacte": "git fetch origin && git merge --no-edit origin/sim5/kampagne à chaque avancée, puis push SANS forcer (jamais --force, jamais --force-with-lease : CONSIGNES §10). Dès qu'un écart BROWSER_STAGING contre-vérifié tombe dans src/lib/*.js (ou qu'un RUN/ROUTAGE.jsonl me désigne) : le reproduire moi-même sans lire le raisonnement du découvreur, puis seulement s'il est CONFIRMÉ : test rouge gardé en evidence/<abw>/fix/rouge.txt, cause, correctif minimal, test vert, Gate Sweep des portes touchées, RUN/fix/<abw>.md. Si un recalage de build retouche src/lib/* : refaire le contrôle de base (gate-sweep rot:0, banc heritage vert).",
+  "mis_a_jour": "2026-10-21T12:15:00+02:00",
+  "methode_de_branche": {
+    "regle_lue": "CONSIGNES-SIM5.md §10 (4978778f9) : « Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin. Si ton push est refusé en non-fast-forward, ne force jamais » — merge, résous, pousse.",
+    "ce_que_j_ai_change": "je passe du REBASE au MERGE pour suivre sim5/kampagne. Le rebase réécrivait mes commits et imposait un push forcé à chaque avancée ; le merge garde les pushs en fast-forward.",
+    "verification_du_passe": "avant que cette règle n'existe, j'ai poussé trois fois en --force-with-lease (89a3d6177→d1ad2d558→78bb6ac90→7d6b2719a). Contrôlé après coup : origin/sim5/korrektur ne portait QUE mes propres commits (les quatre « SIM5 O2 », auteur Claude de cette session) au-dessus de kampagne ; le lease a refusé toute surprise et AUCUN travail de jumelle n'a été écrasé. Plus aucun push forcé désormais."
+  },
+  "decisions_de_wilfrid_lues": {
+    "modele_LNW": "tranché 21.10 ~12 h 40, lecture (b) : un seul client KUNDE-MUSTER, un seul lnwTyp, le scan papier de B comme refus MANUEL du gabarit à l'envoi. Ne pas compter comme écart que le type ne diverge pas par chantier ; en revanche l'absence de tout moyen de refuser le gabarit et déposer un scan EST un écart. Noté : si un tel écart arrive et que sa cause tombe dans src/lib/lnw.js, il est pour moi."
+  }
 }
