@@ -1,86 +1,139 @@
 {
-  "schema": "sim5-etat-ligne-v1",
-  "run_id": "SIM5-2026-10-21",
-  "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, woche.js, et voisins)",
-  "modele": "claude-opus-5",
-  "branche": "sim5/korrektur",
-  "base": "fusionnée (merge) avec origin/sim5/kampagne = c30ad874f (lot 554 en ligne depuis 13 h 06 min 56 s)",
-  "ordre_du_jour_21_10": {
-    "lu": "CONSIGNES-SIM5.md §0 (775f1d707) : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé. Puis 8430e14ac : retrait nommé du brief de rapprochement des règles donné à O2.",
-    "consequence": "SOLL-ABGLEICH-CODE.md annoté comme retiré de mon périmètre (gardé en trace technique, non autoritaire). Le rapprochement autoritaire est celui de S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). COORDINATION.md acte que O2 s'y est conformée."
+ "schema": "sim5-etat-ligne-v1",
+ "run_id": "SIM5-2026-10-21",
+ "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, woche.js, et voisins)",
+ "modele": "claude-opus-5",
+ "branche": "sim5/korrektur",
+ "base": "fusionnee (merge) avec origin/sim5/kampagne = 1daabf9be (decision du soir : les heures ecoulees)",
+ "ordre_du_jour_21_10": {
+  "lu": "CONSIGNES-SIM5.md §0 (775f1d707) : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé. Puis 8430e14ac : retrait nommé du brief de rapprochement des règles donné à O2.",
+  "consequence": "SOLL-ABGLEICH-CODE.md annoté comme retiré de mon périmètre (gardé en trace technique, non autoritaire). Le rapprochement autoritaire est celui de S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). COORDINATION.md acte que O2 s'y est conformée."
+ },
+ "capacites_verifiees": {
+  "test_cible": {
+   "commande": "TZ=Europe/Berlin npx vitest run src/modules/lohn/__tests__/e2b-1-lohnvoll-am-tag-der-schicht.test.js --maxWorkers=1",
+   "resultat": "14/14 vert"
   },
-  "capacites_verifiees": {
-    "test_cible": {
-      "commande": "TZ=Europe/Berlin npx vitest run src/modules/lohn/__tests__/e2b-1-lohnvoll-am-tag-der-schicht.test.js --maxWorkers=1",
-      "resultat": "14/14 vert"
-    },
-    "gate_sweep": {
-      "commande_compte": "node scripts/v10/gardes/gate-sweep.mjs",
-      "resultat_compte": "{ portes: 673, gruen: 4206, rot: 0, ohne: 3197, ohneTor: 69 } — inchangé après le recalage sur la clause 553",
-      "commande_porte": "node scripts/v10/gardes/gate-sweep.mjs --tor durchfuehrungRepository.alleDurchgefuehrt",
-      "resultat_porte": "onze contrôles résolus, corps lu ligne à ligne, aucun rouge"
-    },
-    "npm_ci": "OK — xlsx installé et chargeable (version 0.20.3), pas de blocage réseau dans cette session."
+  "gate_sweep": {
+   "commande_compte": "node scripts/v10/gardes/gate-sweep.mjs",
+   "resultat_compte": "{ portes: 673, gruen: 4206, rot: 0, ohne: 3197, ohneTor: 69 } — inchangé après le recalage sur la clause 553",
+   "commande_porte": "node scripts/v10/gardes/gate-sweep.mjs --tor durchfuehrungRepository.alleDurchgefuehrt",
+   "resultat_porte": "onze contrôles résolus, corps lu ligne à ligne, aucun rouge"
   },
-  "controle_de_base_apres_recalage_clause_553": {
-    "pourquoi": "le recalage a touché DEUX fichiers de mon périmètre (src/lib/funktionen.js, src/lib/woche.js) ; la loi de la maison (REMPLACER, JAMAIS INSÉRER) m'oblige à vérifier qu'aucune citation n'a glissé et qu'aucun vert n'est perdu.",
-    "woche.js": "normFeld modifié SANS insertion de ligne (la branche 'f' écrite sur la ligne existante) — conforme.",
-    "funktionen.js": "32 lignes ajoutées en l.320 (funktionsSchluessel). Décalage réel de tout ce qui suit.",
-    "verdict": "base SAINE : Gate Sweep rot:0 inchangé, et le banc des citations LAUF-4 (src/__tests__/lauf4/heritage.test.js) rend 12/12 vert.",
-    "observation_non_corrigee": "HERITAGE-LAUF-4.json:4279 (entrée S200:024, methode 'code+fonction', score 0.161) cite src/lib/funktionen.js:432 pour « le Zusatz global d'un code se lit dans la table » ; funktionsZusatz est aujourd'hui en l.812 et la l.432 porte autre chose. Dérive ANTÉRIEURE à la clause 553 (funktionsZusatz était déjà en l.780 avant le recalage), le banc ne l'assertit pas et reste vert : ce n'est PAS un rouge, je ne corrige rien, et les artefacts LAUF-4 ne sont pas mon périmètre. Noté pour la coordination, sans en faire un candidat."
-  },
-  "etat": "posé, capacités vérifiées, base contrôlée après recalage, en attente d'un écart prouvé à l'écran et contre-vérifié dans mon périmètre",
-  "fait": "rien d'autre — aucune relecture adverse, aucun candidat statique, aucun correctif d'avance, conformément à l'ordre du jour.",
-  "contexte_mesure": "Deux sessions S1 ont vécu en même temps sur les mêmes dix comptes ; la seconde s'est retirée sans bâtir le monde en double (BLANC-S1bis-001, INCIDENT-DEUX-S1.md). La coordination doit dire laquelle tient les comptes. Chapitre 1 non joué à ce jour. Aucun RUN/ist/kapitel-NN.json, aucun ROUTAGE.jsonl.",
-  "prochaine_action_exacte": "git fetch origin && git merge --no-edit origin/sim5/kampagne à chaque avancée, puis push SANS forcer (jamais --force, jamais --force-with-lease : CONSIGNES §10). Dès qu'un écart BROWSER_STAGING contre-vérifié tombe dans src/lib/*.js (ou qu'un RUN/ROUTAGE.jsonl me désigne) : le reproduire moi-même sans lire le raisonnement du découvreur, puis seulement s'il est CONFIRMÉ : test rouge gardé en evidence/<abw>/fix/rouge.txt, cause, correctif minimal, test vert, Gate Sweep des portes touchées, RUN/fix/<abw>.md. Si un recalage de build retouche src/lib/* : refaire le contrôle de base (gate-sweep rot:0, banc heritage vert).",
-  "mis_a_jour": "2026-10-21T16:25:00+02:00",
-  "methode_de_branche": {
-    "regle_lue": "CONSIGNES-SIM5.md §10 (4978778f9) : « Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin. Si ton push est refusé en non-fast-forward, ne force jamais » — merge, résous, pousse.",
-    "ce_que_j_ai_change": "je passe du REBASE au MERGE pour suivre sim5/kampagne. Le rebase réécrivait mes commits et imposait un push forcé à chaque avancée ; le merge garde les pushs en fast-forward.",
-    "verification_du_passe": "avant que cette règle n'existe, j'ai poussé trois fois en --force-with-lease (89a3d6177→d1ad2d558→78bb6ac90→7d6b2719a). Contrôlé après coup : origin/sim5/korrektur ne portait QUE mes propres commits (les quatre « SIM5 O2 », auteur Claude de cette session) au-dessus de kampagne ; le lease a refusé toute surprise et AUCUN travail de jumelle n'a été écrasé. Plus aucun push forcé désormais."
-  },
-  "decisions_de_wilfrid_lues": {
-    "modele_LNW": "tranché 21.10 ~12 h 40, lecture (b) : un seul client KUNDE-MUSTER, un seul lnwTyp, le scan papier de B comme refus MANUEL du gabarit à l'envoi. Ne pas compter comme écart que le type ne diverge pas par chantier ; en revanche l'absence de tout moyen de refuser le gabarit et déposer un scan EST un écart. Noté : si un tel écart arrive et que sa cause tombe dans src/lib/lnw.js, il est pour moi."
-  },
-  "a_surveiller_pas_encore_a_moi": [
-    {
-      "id": "BLANC-S1bis-002",
-      "quoi": "p-rolle-einsatzleiter : 3 échecs sur 4 connexions à froid, « Keine Verbindung zum Server » / zustand kein_netz à ~22 s, APRÈS un POST /auth/v1/token à 200, sans réponse non-2xx ni requête abandonnée par la garde.",
-      "pourquoi_je_n_y_touche_pas": "S1-bis le classe elle-même « fait de CONNEXION, pas une étape jouée à l'écran : pas un écart au sens du §8 tant qu'une ligne distincte ne l'a pas contre-vérifié ». Non routé vers moi, non contre-vérifié. L'ordre du jour interdit d'avancer dessus.",
-      "pourquoi_je_le_note": "si la contre-épreuve le confirme, sa cause pourrait tomber dans src/lib/storage.js (état de connexion), donc dans mon périmètre. Je serai prêt ; je ne commence pas."
-    }
-  ],
-  "controle_de_base_apres_lot_554": {
-    "verdict_vert": "Gate Sweep inchangé (673 portes, 4206 verts, rot:0) et banc des citations LAUF-4 (src/__tests__/lauf4/heritage.test.js) 12/12 vert. Aucun vert perdu.",
-    "loi_remplacer_jamais_inserer": {
-      "respectee": "src/legacy/App.jsx 22161→22161 (+0), src/lib/geld.js 494→494 (+0), src/modules/durchfuehrung/differenz.js 335→335 (+0), src/modules/bestaetigung/components/UnbestaetigtBoard.jsx 838→838 (+0). Ces quatre-là sont cités par numéro de ligne et le lot les a réécrits SANS insérer : la règle a été appliquée, et délibérément.",
-      "manquee": "src/lib/planNachricht.js 448→520 (+72 lignes, insertions à l.12 (+5) et l.96 (+52)). CE FICHIER EST AUSSI CITÉ PAR NUMÉRO DE LIGNE dans docs/AUTOPILOT/VT2609/LAUF-4/HERITAGE-LAUF-4.json, et les citations N'ONT PAS été recalées dans le même geste (aucun fichier de LAUF-4 touché par le lot).",
-      "sans_objet": "src/lib/planBild.js (+2) et src/lib/sollBesetzung.js (+10) ne portent aucune citation par numéro de ligne ; src/components/MaSchichtInfo.jsx (+5) non plus."
-    },
-    "citations_cassees_verifiees_une_a_une": [
-      {
-        "entree": "DEF:n270 — « Le message WhatsApp du plan et le calendrier .ics envoyaient le salarié sur un chantier en Ausfall bezahlt comme sur une Schicht normale »",
-        "cite": "src/lib/planNachricht.js:59 et :85",
-        "l59_avant": "/** Cette Schicht a-t-elle lieu ? Un seul juge : `niemandVorOrt` (n°270). */ — exactement le sujet du constat",
-        "l59_maintenant": "//  L'effacer ferait mentir le message par rapport au bulletin de paie. C'est",
-        "l85_avant": "// ============================================================",
-        "l85_maintenant": "export function tagDatum(monday, d) {"
-      },
-      {
-        "entree": "DEF:n462 — « L'écran d'envoi du plan (onglet WhatsApp) n'écrivait qu'à ceux qui avaient déjà confirmé »",
-        "cite": "src/lib/planNachricht.js:85",
-        "effet": "même ligne que ci-dessus, même glissement"
-      },
-      {
-        "entree": "SZ:13A — « ENTRE MITARBEITER A, Le Schicht partagé : ce que je vois de mon collègue »",
-        "cite": "src/lib/planNachricht.js:141",
-        "l141_avant": "//  d'autre avait une voiture. `fahrzeug` est désormais toujours là : `du`",
-        "l141_maintenant": "    matStatusCache.set(blk, zeilen);"
-      }
-    ],
-    "pourquoi_je_ne_corrige_pas": "Le changement n'est pas le mien (lot 554, déjà en ligne et fusionné par la coordination), et les artefacts LAUF-4 ne sont pas mon périmètre. La loi dit que le recalage se fait « dans le même geste » par celui qui insère — ce n'est pas à moi de réécrire HERITAGE-LAUF-4.json après coup, et le faire à la main ressemblerait de trop près au registre régénéré que les interdits visent.",
-    "pourquoi_je_le_signale": "Les consignes citent précisément ce défaut comme précédent : « Le 21.10 au matin, dix lignes ajoutées dans verwaltung/repository.js ont décalé les citations et fait cinq rouges. » Ici le banc reste vert, donc la dérive est SILENCIEUSE : trois constats du LAUF 4 envoient désormais le lecteur sur du code sans rapport. Ce n'est pas un rouge aujourd'hui ; c'est une boussole faussée pour demain.",
-    "a_decider_par_la_coordination": "soit recaler les 5 citations de planNachricht.js dans HERITAGE-LAUF-4.json, soit ramener planNachricht.js à 448 lignes par réécriture. Je peux faire l'un ou l'autre si la coordination me le demande explicitement.",
-    "comment_c_est_passe_au_travers": "COORDINATION.md l.38-40, l'accord passé avec la fenêtre voisine AVANT le lot, liste les fichiers qu'elle prend : « src/lib/planNachricht.js, src/lib/planBild.js, src/components/MaSchichtInfo.jsx, UNE OU DEUX LIGNES D'App.jsx EN REMPLACEMENT, UnbestaetigtBoard.jsx ». La contrainte « en remplacement » n'est attachée qu'à App.jsx. C'est exactement ce qu'on observe dans le résultat : App.jsx, geld.js, differenz.js et UnbestaetigtBoard.jsx finissent à +0, planNachricht.js à +72. La règle a été comprise comme une règle d'App.jsx, alors qu'elle vaut pour TOUT fichier cité par numéro de ligne. Ce n'est pas une étourderie isolée, c'est la formulation de l'accord qui l'a laissée passer — et c'est réparable en amont, pas seulement sur ce lot."
+  "npm_ci": "OK — xlsx installé et chargeable (version 0.20.3), pas de blocage réseau dans cette session."
+ },
+ "controle_de_base_apres_recalage_clause_553": {
+  "pourquoi": "le recalage a touché DEUX fichiers de mon périmètre (src/lib/funktionen.js, src/lib/woche.js) ; la loi de la maison (REMPLACER, JAMAIS INSÉRER) m'oblige à vérifier qu'aucune citation n'a glissé et qu'aucun vert n'est perdu.",
+  "woche.js": "normFeld modifié SANS insertion de ligne (la branche 'f' écrite sur la ligne existante) — conforme.",
+  "funktionen.js": "32 lignes ajoutées en l.320 (funktionsSchluessel). Décalage réel de tout ce qui suit.",
+  "verdict": "base SAINE : Gate Sweep rot:0 inchangé, et le banc des citations LAUF-4 (src/__tests__/lauf4/heritage.test.js) rend 12/12 vert.",
+  "observation_non_corrigee": "HERITAGE-LAUF-4.json:4279 (entrée S200:024, methode 'code+fonction', score 0.161) cite src/lib/funktionen.js:432 pour « le Zusatz global d'un code se lit dans la table » ; funktionsZusatz est aujourd'hui en l.812 et la l.432 porte autre chose. Dérive ANTÉRIEURE à la clause 553 (funktionsZusatz était déjà en l.780 avant le recalage), le banc ne l'assertit pas et reste vert : ce n'est PAS un rouge, je ne corrige rien, et les artefacts LAUF-4 ne sont pas mon périmètre. Noté pour la coordination, sans en faire un candidat."
+ },
+ "etat": "DEUX GESTES RENDUS, pousses sur sim5/korrektur. Plus rien en main : pas de veille.",
+ "fait": "rien d'autre — aucune relecture adverse, aucun candidat statique, aucun correctif d'avance, conformément à l'ordre du jour.",
+ "contexte_mesure": "Deux sessions S1 ont vécu en même temps sur les mêmes dix comptes ; la seconde s'est retirée sans bâtir le monde en double (BLANC-S1bis-001, INCIDENT-DEUX-S1.md). La coordination doit dire laquelle tient les comptes. Chapitre 1 non joué à ce jour. Aucun RUN/ist/kapitel-NN.json, aucun ROUTAGE.jsonl.",
+ "prochaine_action_exacte": "AUCUNE — la ligne O2 a rendu ses deux gestes et s arrete, pas de veille (CONSIGNES §0 : aucun Opus ouvert sans ecart en main). Elle rouvre quand la coordination lui pousse un ecart prouve a l ecran dont la cause tombe dans src/lib/*.js a la racine.",
+ "mis_a_jour": "2026-10-21T21:20:00+02:00",
+ "methode_de_branche": {
+  "regle_lue": "CONSIGNES-SIM5.md §10 (4978778f9) : « Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin. Si ton push est refusé en non-fast-forward, ne force jamais » — merge, résous, pousse.",
+  "ce_que_j_ai_change": "je passe du REBASE au MERGE pour suivre sim5/kampagne. Le rebase réécrivait mes commits et imposait un push forcé à chaque avancée ; le merge garde les pushs en fast-forward.",
+  "verification_du_passe": "avant que cette règle n'existe, j'ai poussé trois fois en --force-with-lease (89a3d6177→d1ad2d558→78bb6ac90→7d6b2719a). Contrôlé après coup : origin/sim5/korrektur ne portait QUE mes propres commits (les quatre « SIM5 O2 », auteur Claude de cette session) au-dessus de kampagne ; le lease a refusé toute surprise et AUCUN travail de jumelle n'a été écrasé. Plus aucun push forcé désormais."
+ },
+ "decisions_de_wilfrid_lues": {
+  "modele_LNW": "tranché 21.10 ~12 h 40, lecture (b) : un seul client KUNDE-MUSTER, un seul lnwTyp, le scan papier de B comme refus MANUEL du gabarit à l'envoi. Ne pas compter comme écart que le type ne diverge pas par chantier ; en revanche l'absence de tout moyen de refuser le gabarit et déposer un scan EST un écart. Noté : si un tel écart arrive et que sa cause tombe dans src/lib/lnw.js, il est pour moi."
+ },
+ "a_surveiller_pas_encore_a_moi": [
+  {
+   "id": "BLANC-S1bis-002",
+   "quoi": "p-rolle-einsatzleiter : 3 échecs sur 4 connexions à froid, « Keine Verbindung zum Server » / zustand kein_netz à ~22 s, APRÈS un POST /auth/v1/token à 200, sans réponse non-2xx ni requête abandonnée par la garde.",
+   "pourquoi_je_n_y_touche_pas": "S1-bis le classe elle-même « fait de CONNEXION, pas une étape jouée à l'écran : pas un écart au sens du §8 tant qu'une ligne distincte ne l'a pas contre-vérifié ». Non routé vers moi, non contre-vérifié. L'ordre du jour interdit d'avancer dessus.",
+   "pourquoi_je_le_note": "si la contre-épreuve le confirme, sa cause pourrait tomber dans src/lib/storage.js (état de connexion), donc dans mon périmètre. Je serai prêt ; je ne commence pas."
   }
+ ],
+ "controle_de_base_apres_lot_554": {
+  "verdict_vert": "Gate Sweep inchangé (673 portes, 4206 verts, rot:0) et banc des citations LAUF-4 (src/__tests__/lauf4/heritage.test.js) 12/12 vert. Aucun vert perdu.",
+  "loi_remplacer_jamais_inserer": {
+   "respectee": "src/legacy/App.jsx 22161→22161 (+0), src/lib/geld.js 494→494 (+0), src/modules/durchfuehrung/differenz.js 335→335 (+0), src/modules/bestaetigung/components/UnbestaetigtBoard.jsx 838→838 (+0). Ces quatre-là sont cités par numéro de ligne et le lot les a réécrits SANS insérer : la règle a été appliquée, et délibérément.",
+   "manquee": "src/lib/planNachricht.js 448→520 (+72 lignes, insertions à l.12 (+5) et l.96 (+52)). CE FICHIER EST AUSSI CITÉ PAR NUMÉRO DE LIGNE dans docs/AUTOPILOT/VT2609/LAUF-4/HERITAGE-LAUF-4.json, et les citations N'ONT PAS été recalées dans le même geste (aucun fichier de LAUF-4 touché par le lot).",
+   "sans_objet": "src/lib/planBild.js (+2) et src/lib/sollBesetzung.js (+10) ne portent aucune citation par numéro de ligne ; src/components/MaSchichtInfo.jsx (+5) non plus."
+  },
+  "citations_cassees_verifiees_une_a_une": [
+   {
+    "entree": "DEF:n270 — « Le message WhatsApp du plan et le calendrier .ics envoyaient le salarié sur un chantier en Ausfall bezahlt comme sur une Schicht normale »",
+    "cite": "src/lib/planNachricht.js:59 et :85",
+    "l59_avant": "/** Cette Schicht a-t-elle lieu ? Un seul juge : `niemandVorOrt` (n°270). */ — exactement le sujet du constat",
+    "l59_maintenant": "//  L'effacer ferait mentir le message par rapport au bulletin de paie. C'est",
+    "l85_avant": "// ============================================================",
+    "l85_maintenant": "export function tagDatum(monday, d) {"
+   },
+   {
+    "entree": "DEF:n462 — « L'écran d'envoi du plan (onglet WhatsApp) n'écrivait qu'à ceux qui avaient déjà confirmé »",
+    "cite": "src/lib/planNachricht.js:85",
+    "effet": "même ligne que ci-dessus, même glissement"
+   },
+   {
+    "entree": "SZ:13A — « ENTRE MITARBEITER A, Le Schicht partagé : ce que je vois de mon collègue »",
+    "cite": "src/lib/planNachricht.js:141",
+    "l141_avant": "//  d'autre avait une voiture. `fahrzeug` est désormais toujours là : `du`",
+    "l141_maintenant": "    matStatusCache.set(blk, zeilen);"
+   }
+  ],
+  "pourquoi_je_ne_corrige_pas": "Le changement n'est pas le mien (lot 554, déjà en ligne et fusionné par la coordination), et les artefacts LAUF-4 ne sont pas mon périmètre. La loi dit que le recalage se fait « dans le même geste » par celui qui insère — ce n'est pas à moi de réécrire HERITAGE-LAUF-4.json après coup, et le faire à la main ressemblerait de trop près au registre régénéré que les interdits visent.",
+  "pourquoi_je_le_signale": "Les consignes citent précisément ce défaut comme précédent : « Le 21.10 au matin, dix lignes ajoutées dans verwaltung/repository.js ont décalé les citations et fait cinq rouges. » Ici le banc reste vert, donc la dérive est SILENCIEUSE : trois constats du LAUF 4 envoient désormais le lecteur sur du code sans rapport. Ce n'est pas un rouge aujourd'hui ; c'est une boussole faussée pour demain.",
+  "a_decider_par_la_coordination": "soit recaler les 5 citations de planNachricht.js dans HERITAGE-LAUF-4.json, soit ramener planNachricht.js à 448 lignes par réécriture. Je peux faire l'un ou l'autre si la coordination me le demande explicitement.",
+  "comment_c_est_passe_au_travers": "COORDINATION.md l.38-40, l'accord passé avec la fenêtre voisine AVANT le lot, liste les fichiers qu'elle prend : « src/lib/planNachricht.js, src/lib/planBild.js, src/components/MaSchichtInfo.jsx, UNE OU DEUX LIGNES D'App.jsx EN REMPLACEMENT, UnbestaetigtBoard.jsx ». La contrainte « en remplacement » n'est attachée qu'à App.jsx. C'est exactement ce qu'on observe dans le résultat : App.jsx, geld.js, differenz.js et UnbestaetigtBoard.jsx finissent à +0, planNachricht.js à +72. La règle a été comprise comme une règle d'App.jsx, alors qu'elle vaut pour TOUT fichier cité par numéro de ligne. Ce n'est pas une étourderie isolée, c'est la formulation de l'accord qui l'a laissée passer — et c'est réparable en amont, pas seulement sur ce lot."
+ },
+ "gestes_du_21_10_soir": [
+  {
+   "geste": "A — les jumelles du changement d heure s alignent sur les heures ECOULEES",
+   "ferme": "SOLL-TO-DECIDE-X18-DST-01, pour la part qui tombe dans src/lib",
+   "verdict": "VERT",
+   "commit": "6887a2fdc",
+   "decision": "Wilfrid, 21.10.2026 au soir : « la nuit du 25.10 compte le temps reellement ecoule (la nuit fait 9 h de presence reelle), pour le repos et la paie »",
+   "fichiers": [
+    "src/lib/dates.js — AJOUT de minutenSeitBasis(), en FIN de fichier (derniere citation LAUF 4 : 222-223)",
+    "src/lib/lohn.js:926-929 — netMinutes(von, bis, datum), datum FACULTATIF (1183 lignes, inchange)",
+    "src/lib/arbzg.js:230-238 et 320-329 — dienste et l ecart REEL entre deux lundis (614 lignes, inchange)",
+    "src/lib/planungsAssistent.js:95 et 99-100 — arbzgMap (672 lignes, inchange)",
+    "src/lib/woche.js:816 — weekEinsaetze passe enfin la date (1325 lignes, inchange)",
+    "src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js — NOUVEAU",
+    "src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js — section 9 AJOUTEE, rien retire"
+   ],
+   "rouge": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/SOLL-X18-ALIGNEMENT/fix/rouge.txt (6 echoues sur 9, les 3 temoins passent)",
+   "rouge_de_la_garde": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/SOLL-X18-ALIGNEMENT/fix/rouge-g2.txt (G2 etendu rejoue sur le code d AVANT : 2 echoues sur 41)",
+   "vert": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/SOLL-X18-ALIGNEMENT/fix/vert.txt (9/9 et G2 41/41)",
+   "chiffres_de_recette_tenus": "nuit du 24 au 25.10.2026, 22:00-06:00 = 540 min brutes et 495 nettes ; repos sa 22:00 vers di 08:30 = 690 min = 11:30 h, AUCUN constat. Fin mars en sens inverse : un repos reellement de 10 h PREND son constat la ou l horloge en affichait onze.",
+   "instrument_d_O3_rejoue": "evidence/SOLL-X18-ALIGNEMENT/deux-lectures-o3.mjs — memes chiffres que chez lui avant correction, donc l ecart n est pas un artefact de son arbre",
+   "pas_touche": "src/lib/lohn.js:655-667, Wortlaut 455 (attribution du JOUR des majorations). Pas une ligne de moi dedans."
+  },
+  {
+   "geste": "B — l effaceur que O1 demandait",
+   "repond_a": "ABW-X14-ACCOUNT-01 (routage d O1, ecart mesure a l ecran)",
+   "verdict": "VERT pour MA PART ; l ecart n est PAS ferme",
+   "commit": "31d8f8c9e",
+   "fichiers": [
+    "src/lib/storage.js — export spiegelVergessen(), ecrit en FIN de fichier a dessein (seize citations LAUF 4 dans ce fichier) ; 1646 vers 1695 lignes, aucune ligne existante deplacee",
+    "src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js — NOUVEAU"
+   ],
+   "rouge": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X14-ACCOUNT-01/fix/rouge-o2.txt (spiegelVergessen is not a function, 6 echoues)",
+   "vert": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X14-ACCOUNT-01/fix/vert-o2.txt (6/6)",
+   "ce_qui_manque_et_a_qui": "L APPEL dans src/AuthGate.jsx est a O1, juste APRES supabase.auth.signOut (l.939) et jamais avant. Ma moitie est INERTE tant que personne ne l appelle : elle n enleve rien, mais elle ne ferme pas l ecart non plus. LA COORDINATION DOIT FAIRE ATTERRIR LES DEUX PARTS ENSEMBLE."
+  }
+ ],
+ "controles_rejoues_21_10_soir": {
+  "sim5-x18": "9/9",
+  "g2-arbzg-mesure-et-juge": "41/41 (32 anciens intacts, 9 ajoutes)",
+  "sim5-x14": "6/6",
+  "voisins_du_domaine_lot_1": "159/159 — lohn, woche, g2, x18, x14, agenten-zeit-monatsgrenze-und-mitternacht, wortlaut-374, wortlaut-479",
+  "voisins_du_domaine_lot_2": "99/99 — JOSAN-V2-R06, L05-doppelte-schicht, L05-ruheLuecken-zwei-raender, agenten-bau7-ausstand, n321, n322, abschluss.lohnpruefung",
+  "gate_sweep_moteur": "673 portes, 4206 verts, 0 rouge",
+  "gate_sweep_bancs": "55/55 (3 fichiers)",
+  "src_diagnose": "NON touche"
+ },
+ "routes_vers_d_autres_lignes": [
+  "O3 — src/modules/durchfuehrung/differenz.js:44-50 (spanneMinuten, arithmetique d horloge sans date)",
+  "O3 — src/modules/zeitbefund/abrechnung.js:278 (MINUTEN_MAX = 1440 plafonne un jour de 25 h) et ses deux appels a netMinutes l.338 et l.640"
+ ],
+ "blanc_ouvert_nomme": "BLANC-O2-X18-ZUSCHLAG-01 — les majorations de la nuit de 25 h couvrent 8 h sur 8:15 h nettes. Le lot AMELIORE le chiffre (93,75 vers 100,00 EUR au taux de 20 EUR/h) sans le fermer. Le fermer demanderait de reecrire la boucle du Wortlaut 455 : une parole de Wilfrid, pas un geste de correcteur. Preuve : evidence/SOLL-X18-ALIGNEMENT/zuschlag-residu.txt",
+ "pour_la_coordination": "Le recalcul du Soll (S4) se rejoue apres le geste A : un oracle qui porte une vacation enjambant la nuit du 24 au 25.10.2026 BOUGE, et ce n est pas un ecart, c est la decision qui s applique."
 }
