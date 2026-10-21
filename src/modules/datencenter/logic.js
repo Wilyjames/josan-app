@@ -363,7 +363,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     const fid = a && (a.dateiId || a.datei);
     if (!fid) continue;
     out.push(dok({
-      id: "anf:" + a.id, dateiId: fid, name: a.fname || "Anhang Anfrage",
+      id: "anf:" + a.id, dateiId: fid, name: a.fname || AUTO_NAME.anfrage,
       kategorie: "anfrage", bezug: a.zielAdresse || a.besonderheitGrund || "",
       datum: a.createdAt, wer: a.name || "", herkunft: { view: "fuel", id: a.id },
     }));
@@ -910,3 +910,32 @@ export function datencenterBadge(dokumente, drole) {
     .filter((d) => !d.geloescht)
     .filter((d) => (d.bearbStatus || "neu") === "neu" || d.bearbStatus === "in_bearbeitung").length;
 }
+
+// ============================================================
+//  SIM5 · X16-LANG (21.10.2026) — LES NOMS QUE LE CENTRE POSE LUI-MEME.
+//
+//  Un document du centre porte le nom de SON FICHIER, et ce nom-la ne se
+//  traduit pas : il appartient a qui l'a depose. Mais quand la source
+//  n'apporte aucun nom, le centre en pose un, et celui-la est un mot de la
+//  maison — « Anhang Anfrage » (l.366), que la mesure du staging a lu tel
+//  quel en francais, en anglais, en turc, en polonais et en roumain
+//  (ABW-X16-LANG-02/-05/-08/-11/-14, `ist/formes-X16.json`, cause
+//  `litteral_de_src_absent_du_dictionnaire`).
+//
+//  POURQUOI LA TRADUCTION N'EST PAS FAITE ICI. Ce fichier est de la logique
+//  pure, et son resultat est memorise par `useDatencenter`
+//  (`useMemo(…, [weeks, quellenQ.data])`) : traduit ICI, le nom resterait
+//  dans la langue d'AVANT tant qu'aucune donnee ne bouge. L'ecran traduit
+//  donc au moment de peindre, et il ne passe au traducteur QUE ce que
+//  `istAutoName` reconnait — jamais le nom d'un fichier.
+//
+//  La table est ici, chez le producteur, pour que les deux ne derivent pas :
+//  qui ajoute un nom automatique l'ajoute au meme endroit, et l'ecran le
+//  traduit sans rien savoir de plus.
+// ============================================================
+export const AUTO_NAME = Object.freeze({ anfrage: "Anhang Anfrage" });
+
+const AUTO_NAMEN = new Set(Object.values(AUTO_NAME));
+
+/** Ce nom est-il un mot de la maison, et non celui d'un fichier depose ? */
+export const istAutoName = (n) => AUTO_NAMEN.has(String(n == null ? "" : n).trim());

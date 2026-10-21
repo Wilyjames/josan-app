@@ -3167,6 +3167,50 @@ Object.assign(I18N.ro,{
   "KRAFTSTOFF & TANKBELEGE":"COMBUSTIBIL ȘI BONURI DE COMBUSTIBIL",
   "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Cererile de combustibil aprobate pentru acest șantier (din deplasările „cu mașina”) și bonurile de combustibil atribuite.",
   "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Materialele planificate de conducerea operațiunilor pentru fiecare zi — cu cantitate, stare și locație."});
+
+// ============================================================
+//  SIM5 · X16-LANG — LES DEUX MOTS DU CENTRE ET DE LA DOCUMENTATION
+//  (ligne O4, 21.10.2026). Mesure d'origine : `ist/formes-X16.json` sur
+//  `origin/sim5/mesure-s5`, niveau BROWSER_STAGING, ecrans `datencenter` et
+//  `dokumentation`, cause relevee `litteral_de_src_absent_du_dictionnaire`
+//  (ABW-X16-LANG-02/-05/-08/-11/-14).
+//
+//  ① « Anhang Anfrage » — le nom que le CENTRE pose lui-meme quand la
+//     Kraftstoff-Anfrage n'apporte aucun nom de fichier
+//     (`modules/datencenter/logic.js`, `AUTO_NAME.anfrage`). Ce n'est pas le
+//     nom d'un fichier : c'est un mot de la maison, et il se traduit. Le nom
+//     que l'utilisateur a donne a SON fichier, lui, ne se traduit jamais —
+//     c'est pourquoi l'ecran ne passe au traducteur que ce que `istAutoName`
+//     reconnait.
+//  ② Le sous-titre de l'ecran Dokumentation, que `Sec` passe deja a `tt` :
+//     l'appel etait la, l'entree manquait.
+//
+//  POSEES ICI, PAS DANS `src/i18n.auto.js` : le banc `i18n.coverage` lit les
+//  litteraux `tt("…")` des fichiers .jsx ; ① naît dans `logic.js` et arrive a
+//  l'ecran par une variable, et les lignes de `i18n.auto.js` sont citees par
+//  les artefacts du LAUF 4. `nachtraege()` tourne au chargement ET apres la
+//  fusion tardive : les six langues sont justes des maintenant.
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE (posees sans locuteur) : le turc, le
+//  polonais et le roumain des deux entrees. Elles sont listees comme
+//  DOUTEUSES dans `fix/ABW-X16-LANG-02.md` de la ligne O4.
+// ============================================================
+const O4_DOK_SUB = "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.";
+Object.assign(I18N.fr,{
+  "Anhang Anfrage":"Pièce jointe à la demande",
+  [O4_DOK_SUB]:"Tout ce qui a été fait durant cette période : le livre du service — planifié et réalisé, écarts avec leur motif, postes ouverts, justificatifs."});
+Object.assign(I18N.en,{
+  "Anhang Anfrage":"Request attachment",
+  [O4_DOK_SUB]:"Everything done in this period: the department's book — planned and actual, deviations with their reason, open items, receipts."});
+Object.assign(I18N.tr,{
+  "Anhang Anfrage":"Talep eki",
+  [O4_DOK_SUB]:"Bu dönemde yapılan her şey: bölümün defteri — planlanan ve gerçekleşen, gerekçesiyle sapmalar, açık kalemler, belgeler."});
+Object.assign(I18N.pl,{
+  "Anhang Anfrage":"Załącznik do wniosku",
+  [O4_DOK_SUB]:"Wszystko, co zrobiono w tym okresie: księga działu — zaplanowane i wykonane, odchylenia wraz z przyczyną, pozycje otwarte, dokumenty."});
+Object.assign(I18N.ro,{
+  "Anhang Anfrage":"Atașament la cerere",
+  [O4_DOK_SUB]:"Tot ce s-a făcut în această perioadă: registrul departamentului — planificat și realizat, abateri cu motiv, poziții deschise, documente justificative."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne

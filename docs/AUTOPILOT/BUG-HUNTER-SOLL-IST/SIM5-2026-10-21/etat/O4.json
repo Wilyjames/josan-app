@@ -1,91 +1,113 @@
 {
+  "schema": "sim5-etat-ligne-v1",
   "ligne": "O4",
-  "role": "correction — paie et administration (Opus 5)",
+  "role": "correction — paie et administration (Opus 5, local)",
   "branche": "sim5/korrektur-o4",
-  "base": "origin/sim5/kampagne = 7c88f473f",
-  "maj": "2026-10-21T09:44:02.816Z",
+  "base": "origin/sim5/kampagne, fondue au depart de ce tour ; plus origin/sim5/korrektur-o6 (droit explicite de la coordination)",
+  "maj": "2026-10-21T22:30:00+02:00",
   "tz": "Europe/Berlin",
-  "statut": "POSEE — en attente d un ecart prouve a l ecran",
-  "chapitres": [
-    2,
-    3,
-    4,
-    20,
-    26
-  ],
+  "statut": "LOT X16-LANG TRAITE — TERMINE. Deux corrections poussees, trois routages vers O1, deux releves identifies comme non-defauts avec leur preuve.",
+
+  "le_lot_recu": {
+    "source": "les cinq entrees « vers O4 » de ROUTAGE.jsonl sur origin/sim5/korrektur-o6",
+    "mesure_d_origine": "git show origin/sim5/mesure-s5:docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/formes-X16.json — niveau BROWSER_STAGING, statut FAILED",
+    "preuve_brute_relue_cellule_par_cellule": "origin/sim5/mesure-s5:.../evidence/s5-formes-base-brut.json"
+  },
+
   "perimetre_fichiers": [
-    "src/modules/lohn/",
-    "src/modules/verwaltung/",
-    "src/modules/dateien/",
-    "src/modules/datencenter/",
-    "src/modules/dokumentation/",
-    "src/modules/pflichten/",
-    "src/data/repositories/stammdatenTabellen.js"
+    "src/modules/lohn/", "src/modules/verwaltung/", "src/modules/dateien/",
+    "src/modules/datencenter/", "src/modules/dokumentation/", "src/modules/pflichten/",
+    "src/data/repositories/stammdatenTabellen.js",
+    "src/i18n.js — ajouts de MES clefs seulement, en fin de bloc (pret elargi le 21.10 a 21 h 20)"
   ],
-  "hors_perimetre_connu": {
-    "src/lib/lohn.js, src/lib/lohnsaetze.js": "O2 — les regles de calcul",
-    "src/legacy/App.jsx": "O1 — la coque et le routage des cloches du salarie",
-    "src/modules/antraege/": "O3 — Vorschuss et plafond de retenue",
-    "src/modules/kraftstoff/": "O6 — les retenues carburant proposees"
-  },
-  "se_poser": {
-    "checkout": "git checkout -B sim5/korrektur-o4 origin/sim5/kampagne — fait",
-    "npm_ci": "vert, suit le lockfile, aucune dependance touchee",
-    "rebase": "rebase sur origin/sim5/kampagne = 7c88f473f — fait"
-  },
-  "je_sais_lancer": {
-    "test_cible": {
-      "commande": "npx vitest run src/modules/verwaltung/__tests__/dokumentRegel.test.js src/modules/lohn/__tests__/n236-die-freigabe-gab-nichts-frei.test.js --maxWorkers=1",
-      "resultat": "2 fichiers, 23 tests verts, 21.10.2026 11:41 Europe/Berlin"
-    },
-    "gate_sweep_une_porte": {
-      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor lohnRepository.freigeben",
-      "resultat": "11 verdicts lus : 10 gruen, 1 ohne (MISSING REASON — la porte ne defait rien), corpus resolu ligne a ligne ; aucun rouge"
-    },
-    "banc_gate_sweep": {
-      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
-      "resultat": "3 fichiers, 55 tests verts, 21.10.2026 11:41 Europe/Berlin"
-    },
-    "compte_global": {
-      "commande": "node scripts/v10/gardes/gate-sweep.mjs",
-      "resultat": "portes 673, gruen 4206, rot 0, ohne 3197, ohneTor 69"
-    }
-  },
-  "ecarts_confirmes_pris": [],
-  "corrections_poussees": [],
-  "retractation": {
-    "quoi": "Mon brief de depart demandait une relecture adverse du perimetre et un fichier RUN/STATIC-CANDIDATES-O4.md. Je l ai faite et poussee avant d avoir vu la mise a jour des consignes.",
-    "la_loi": "CONSIGNES-SIM5.md (7c88f473f) retire cette instruction en toutes lettres : « les Opus ne commencent le travail que quand il va falloir corriger ... Ne fais pas cette relecture, n ecris pas ce fichier. » Les consignes priment sur le brief.",
-    "ce_que_j_ai_fait": "RUN/STATIC-CANDIDATES-O4.md et RUN/DEMANDES-ECRAN.jsonl sont retires. Aucune ligne de code n a jamais ete touchee.",
-    "ou_elle_vit_si_quelqu_un_la_veut": "commit 3157d4730 de cette branche (sim5/korrektur-o4), retire par le commit suivant. Je ne la remets pas en circulation : c est a la coordination ou a Wilfrid de le demander."
-  },
-  "ce_qui_reste_vrai_et_qui_n_est_pas_une_suspicion": {
-    "les_trois_pieges_instruits_sont_fermes": "Verifie avant la retractation, et c est un FAIT mesure, pas un candidat : darfDateien lit la surcharge vivante (src/modules/dateien/repository.js:50), dokumentRegelSetzen lit la decision ecrite de la direction (src/modules/verwaltung/repository.js:3718), dokumentTypenDublettenZusammenfuehren laisse sa ligne au Verlauf (src/modules/verwaltung/repository.js:1721). Preuve : npx vitest run src/__tests__/lauf4/train4-pruefstand-droits-vivants.test.js src/modules/verwaltung/__tests__/agenten-fix-dokumenttypen-dubletten-zusammenfuehren.test.js --maxWorkers=1 → 2 fichiers, 19 tests verts."
-  },
-  "blocages": [
+
+  "les_cinq_points_du_brief": [
     {
-      "quoi": "aucun ecart prouve a l ecran n existe encore, et aucun ne peut exister aujourd hui",
-      "cause": "la campagne est bloquee a sa racine : JOSAN_V10_KAMPAGNE_PASSWORT est absente de cet environnement cloud, donc S1 ne peut ouvrir aucune session sur le staging et aucune etape ne se joue au niveau BROWSER_STAGING (etat/S1.json, evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json). Verifie aussi depuis cette session O4 : absente ici egalement.",
-      "remede": "Wilfrid pose la variable dans les reglages de CET environnement cloud (menu de l environnement, Edit) ; une NOUVELLE session la reprend. Aucun correcteur ne peut contourner cela, et aucun ne doit.",
-      "ferme_quand": "un RUN/ist/*.json porte un ecart au niveau BROWSER_STAGING, contre-verifie par S2 dans RUN/ist/contre-*.json, dont la cause tombe dans le perimetre O4"
+      "point": "1 — libelles de profil du datencenter (Lohnbuchhaltung, Einsatzleitung, LN-Management)",
+      "abw": "ABW-X16-LANG-01/04/07/10/13",
+      "verdict": "CORRIGE",
+      "cause": "DatencenterView.jsx:640 peignait d.wer brut ; DokumentationBereich.jsx:269 (chip) et sa colonne « Erstellt von » faisaient de meme. Le dictionnaire PORTE les trois mots dans les cinq langues. O6 avait raison : la table (src/lib/roles.js:42) n est pas en cause, c est l appel au traducteur qui manquait au moment de peindre. src/lib/roles.js n a PAS ete touche (il est a O2).",
+      "fix": "fix/ABW-X16-LANG-01.md"
+    },
+    {
+      "point": "2 — « Anhang Anfrage » (datencenter/logic.js:366) et le sous-titre de dokumentation",
+      "abw": "part O4 de ABW-X16-LANG-02/05/08/11/14",
+      "verdict": "CORRIGE",
+      "cause": "deux libelles sans aucune entree au dictionnaire. Le sous-titre passait deja par tt (Sec rend tt(sub)) : il manquait la clef. « Anhang Anfrage » est le nom que le centre pose lui-meme ; clef posee ET appel ajoute au moment de peindre, pas a la production — useDatencenter memorise la liste, un nom traduit a la production resterait dans la langue d avant.",
+      "fix": "fix/ABW-X16-LANG-01.md"
+    },
+    {
+      "point": "3 — boutons btn-ghost invisibles ou coupes a 375 px",
+      "abw": "ABW-X16-LANG-16/17",
+      "verdict": "CORRIGE pour dokumentation ; NON-DEFAUT pour datencenter",
+      "cause": "dokumentation : le bouton « Öffnen » est la derniere colonne d un tableau de neuf colonnes qui glisse hors de l ecran — meme cause que le point 4. datencenter : le releve compare une page de 1440 px NON CHARGEE (actions_1440 = 22 contre 125 a 375 px sur le meme ecran) et identifie ces boutons par un texte qui porte un compteur ; l autre profil, dont la lecture a 1440 px est saine (126 actions), ne perd rien.",
+      "fix": "fix/ABW-X16-LANG-16.md"
+    },
+    {
+      "point": "4 — en-tete « Fassung », cellule « Version # », cellule « — » sur dokumentation",
+      "abw": "ABW-X16-LANG-18/20/22/24",
+      "verdict": "CORRIGE pour dokumentation ; ROUTE vers O1 pour quartal, bilanz et la part polonaise du datencenter ; NON-DEFAUT pour details.dz-erkl>summary (depasse_px_max = 0)",
+      "cause": "neuf colonnes dans un div.tbl-wrap : sous 620 px la feuille donne min-width:max-content a la table, elle garde sa largeur naturelle et glisse, jusqu a 332 px hors de l ecran. L ecran demande maintenant le repli en cartes que la maison possede deja (ts-karten / tbl-karten + data-lbl), sans toucher la feuille.",
+      "fix": "fix/ABW-X16-LANG-16.md"
+    },
+    {
+      "point": "5 — le selecteur jw-knopf de l ecran postfach, texte coupe dans les six langues",
+      "abw": "ABW-X16-LANG-19/23",
+      "verdict": "ROUTE vers O1",
+      "cause": "src/styles.js:19399 — .jw-wert{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} tient TOUT selecteur ferme sur une ligne ; c est pourquoi le meme chemin est coupe sur bilanz, msgs et plan. Le composant (BaustellenPostfach.jsx:1177-1186) est a moi et ne porte aucune regle de coupe : une retouche chez moi recouvrirait la regle au lieu de la corriger. Et la valeur coupee est une DONNEE (titre · date · client), pas un libelle.",
+      "fix": "fix/ABW-X16-LANG-19.md, ROUTAGE.jsonl"
     }
   ],
-  "prochaine_action_exacte": "ATTENDRE, et c est le travail. Periodiquement : git fetch origin ; si origin/sim5/kampagne a avance, rebaser sim5/korrektur-o4 dessus ; lire RUN/ist/*.json et RUN/ist/contre-*.json. Ne rien relire, ne rien lister, ne rien corriger d avance. Des qu un ecart CONFIRME (BROWSER_STAGING + contre-epreuve d un agent distinct) tombe dans le perimetre O4, le prendre — bloquants d abord — et appliquer le point 9 des consignes sans sauter d etape : 1) le reproduire moi-meme sans chercher le raisonnement du decouvreur, 2) trouver la cause, 3) ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), 4) corriger au plus petit, 5) rejouer le test, les voisins et le Gate Sweep des portes touchees (vert.txt), 6) ecrire RUN/fix/<abw>.md — et fermer dans le meme geste le blanc qui accompagne l ecart ; ce qui ne se ferme pas reste nomme dans RUN/BLANCS.jsonl.",
-  "interdits_que_je_me_rappelle": [
-    "aucune correction avant une preuve d ecran du staging (BROWSER_STAGING)",
-    "pas de relecture de code, pas de liste de candidats, pas de correctif d avance tant qu aucun ecart ne tombe",
-    "une regle d argent, de droit ou de remuneration non tranchee ne s invente pas : SOLL_TO_DECIDE, Wilfrid tranche",
-    "resserrer un verrou de mois qui refuse de l argent est une decision de droit, pas un correctif",
-    "ne jamais masquer un rouge ; les plafonds de cette maison ne montent jamais",
-    "REMPLACER, JAMAIS INSERER dans tout fichier cite par numero de ligne (LAUF 4) — et lire BEFUNDE-M4.jsonl avant de corriger",
-    "une cause hors perimetre part dans RUN/ROUTAGE.jsonl, elle ne se corrige pas sur place",
-    "jamais de push ailleurs que sur sim5/korrektur-o4 ; jamais la suite complete ; jamais la production"
+
+  "fichiers_touches": [
+    "src/i18n.js — 2 clefs x 5 langues, AJOUTEES en fin de nachtraege(), apres le bloc d O6 ; aucune clef d autrui retouchee",
+    "src/modules/datencenter/logic.js — l.366 remplacee (AUTO_NAME.anfrage) ; AUTO_NAME / istAutoName ajoutes APRES la derniere ligne",
+    "src/modules/datencenter/components/DatencenterView.jsx — l.24, 630, 640 remplacees ; werWort / dokName ajoutes APRES la derniere ligne",
+    "src/modules/dokumentation/components/DokumentationBereich.jsx — l.269 remplacee ; bloc 433-457 remplace LIGNE POUR LIGNE (609 lignes avant comme apres) ; ArchivTabelle et rolleWort ajoutes APRES la derniere ligne",
+    "deux bancs neufs : src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx et src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx"
   ],
-  "lecture_des_mesures_au_21_10": {
-    "origin/sim5/mesure-s3": "4 fichiers (profils kraftstoff, projektmanager, statistiker ; transversal X01-X02-X03) — 0 ecart",
-    "origin/sim5/mesure-s4": "oracles-moteur.json — 56/56 oracles mesures, 56 concordants, 0 ecart, niveau ENGINE ; le fichier dit lui-meme qu ENGINE ne ferme pas une etape d ecran",
-    "origin/sim5/mesure-s5": "4 fichiers (X12-X14, X16, X18-X15, chapitre 29) — 0 ecart, chacun portant son blocage",
-    "origin/sim5/mesure-s2": "rien encore",
-    "conclusion": "aucun ecart, donc rien a prendre pour O4. Les 56 oracles chiffres concordent au moteur : aucun ecart de montant n est en vue pour le chapitre 26 a ce stade."
-  }
+
+  "remplacer_jamais_inserer": {
+    "verifie_comment": "comparaison ligne a ligne avec HEAD jusqu a la derniere ligne citee par les artefacts du LAUF 4, pour les quatre fichiers",
+    "resultat": "DokumentationBereich.jsx (1..497) : seules 269 et 433-457, aucune deplacee. DatencenterView.jsx (1..740) : 24, 630, 640. datencenter/logic.js (1..817) : 366. i18n.js (1..2869) : AUCUNE.",
+    "bancs_de_citation": "code-anker-register, heritage, ecran-ankren-code, banc-ankertabelle — 34 verts, 1 skip"
+  },
+
+  "mesures": {
+    "rouge_langues": "evidence/ABW-X16-LANG-01/fix/rouge.txt — 5 echecs sur 10, sources remises a HEAD",
+    "rouge_mise_en_page": "evidence/ABW-X16-LANG-16/fix/rouge.txt — 3 echecs sur 5, pris sur l etat EXTRAIT ET NON REPLIE pour que le banc echoue sur la mise en page et sur rien d autre",
+    "vert": "evidence/ABW-X16-LANG-01/fix/vert.txt — 15 verts sur 15",
+    "bancs_i18n_de_la_maison": "evidence/ABW-X16-LANG-01/fix/vert-bancs-i18n-de-la-maison.txt — 5 fichiers, 38 verts",
+    "voisins_datencenter_dokumentation": "evidence/ABW-X16-LANG-01/fix/vert-voisins.txt — 39 fichiers, 520 verts",
+    "voisins_dateien_lohn": "evidence/ABW-X16-LANG-01/fix/vert-voisins-dateien-lohn.txt — 192 fichiers, 2134 verts",
+    "gate_sweep": "evidence/ABW-X16-LANG-01/fix/gate-sweep.txt — 3 fichiers, 55 verts ; AUCUNE porte touchee, le correctif ne sort d aucun composant",
+    "lint": "npx eslint sur les six fichiers — zero avertissement"
+  },
+
+  "dette_nommee_qui_n_est_pas_un_ecart": [
+    "La cellule « Geändert » de l archive rend des phrases du depot qui portent un nombre (« Version 2 »). La sonde les a vues DEBORDER, jamais EN ALLEMAND : le <details> de l archive etait ferme, et innerText ne lit pas sous un details ferme. Non traduites : aucun ecran ne l a montre. ttSatz (porte d O6) les prendra le jour ou un ecran le montrera.",
+    "Les cellules du tableau du Datencenter portent data-l alors que la feuille lit data-lbl (styles.js:5259) : au telephone, ses cartes sont sans etiquette. Dans aucun ecart mesure — et c est justement ce qui a rendu les trois mots de profil lisibles a la sonde a 375 px. Non corrige (CONSIGNES §0)."
+  ],
+
+  "traductions_douteuses_a_relire": [
+    "« Anhang Anfrage » en tr/pl/ro : « Anfrage » est ici la Kraftstoff-Anfrage, une demande de carburant, pas une question",
+    "le sous-titre de la Dokumentation en tr/pl/ro : « Abweichungen mit Grund » veut dire l ecart ACCOMPAGNE DE SON MOTIF, pas l ecart pour cette raison",
+    "« Belege » rendu belgeler / dokumenty / documente justificative : ce sont les justificatifs comptables"
+  ],
+
+  "interdits_respectes": [
+    "src/legacy/App.jsx et src/styles.js : jamais ouverts en ecriture (verifie par git status)",
+    "src/lib/roles.js (a O2) : non touche, bien que la table DROLE_LABEL y vive",
+    "src/i18n.auto.js : non touche (lignes citees par HERITAGE-LAUF-4.json)",
+    "src/diagnose/*.json : jamais edite ; le script qui ecrit le Gate Sweep n a pas ete lance, seul son banc l a ete",
+    "aucun skip / todo / it.fails, aucune assertion existante affaiblie, aucun plafond remonte",
+    "aucune migration SQL ecrite, aucun deploiement, aucune requete a la production, aucun compte staging ouvert",
+    "aucun script de scripts/v10 lance ; npm install / ci jamais appele (node_modules est une jonction)",
+    "BEFUNDE-M4.jsonl relu : aucune entree ne nomme datencenter ni dokumentation",
+    "jamais la suite complete : bancs cibles, --maxWorkers=1"
+  ],
+
+  "ce_que_ce_lot_ne_prouve_pas": "renderToStaticMarkup ne pose aucun pixel et le resolveur de cascade ne sait pas la largeur d un glyphe. La relecture A L ECRAN du staging reste due a la ligne de mesure S5, qui seule ferme l etape. La coordination integre et pose.",
+
+  "prochaine_action_exacte": "AUCUNE — cette ligne a rendu son lot et s arrete (pas de veille : une session ouverte sans ecart en main consomme le Nutzung pour rien). Si la coordination rouvre O4 avec un nouvel ecart : git fetch origin ; git merge --no-edit origin/sim5/kampagne ; relire CONSIGNES-SIM5.md ; puis le point 9 sans sauter d etape. Les trois routages poses attendent O1 ; la part O4 des dix identifiants X16-LANG est close, le reste ne l est pas."
 }
