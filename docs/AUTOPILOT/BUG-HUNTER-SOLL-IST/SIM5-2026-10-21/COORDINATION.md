@@ -226,3 +226,14 @@ fenêtre ; le geste ③ (six textes DST) part quand O1-plan aura routé ses clef
 la relecture d'écran de S5 vient APRÈS intégration et pose sur le staging —
 l'arbre de campagne ne reçoit AUCUNE correction avant la pose (un instrument
 en avance mesurerait un autre programme que l'écran).
+
+**21.10, 21 h 40 — chapitre 2 rendu, et deux instances attendent les comptes de
+S2.** Le semeur a créé KUNDE-MUSTER (type LNW=FWD, la décision (b) de Wilfrid
+appliquée à l'écran), 0 FAILED, et il a trouvé une erreur de MON plan de jeu :
+Stammdaten→Kombinationen est gardée par DARF_RECHTE_AENDERN, verwaltung ne la
+voit pas — S007/S009 joués sous master, le plan se corrige, pas l'app. En file
+nouvelle : **S008 (p-rolle-lohn) et S009.P01 (p-rolle-lnb) se jouent sous les
+comptes de S2** — à donner à la ligne S2 à sa prochaine fenêtre, avec le
+contrat de ces deux instances dans le brief. S1 repart sur le chapitre 3
+(S010-S022) avec la garde de charge machine (un refus sous charge est un fait
+machine, pas un défaut Josan).
