@@ -1,0 +1,88 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "O5",
+  "role": "correction",
+  "intitule": "LN, factures, projets et chiffres",
+  "modele_configure": "claude-opus-5",
+  "branche": "sim5/korrektur-o5",
+  "base": "origin/sim5/kampagne = 574421cb8",
+  "ecrit_le": "2026-10-21T11:28:00+02:00",
+  "statut": "POSEE_EN_ATTENTE",
+
+  "perimetre_fichiers": [
+    "src/modules/ln/",
+    "src/modules/projekte/",
+    "src/modules/statistik/",
+    "src/modules/audit/",
+    "src/modules/notation/",
+    "src/data/repositories/auditMappe.js"
+  ],
+  "terrain_contrat": {
+    "chapitres": [17, 18, 19, 22, 24, 25],
+    "sujets": "preparation du LNW, correction de la bonne version, circulation et signatures, depot du scan, refus et correction, reaffectation de periode, facture rapprochee, Nachtrag du chantier C, ecarts qualite, notation, couts et rentabilite",
+    "lots_du_plan": [9, 10, 11]
+  },
+  "limites_metier_a_respecter_telles_quelles": [
+    "Une facture rapprochee, un export, une signature de jeu et un versement consigne ne prouvent PAS une execution externe reelle.",
+    "Le QM propose et controle ; il ne recoit pas le pouvoir general d'un autre metier.",
+    "La recette complementaire de C ne se compte qu'au point commercial approuve et applique, jamais deux fois avec la facture."
+  ],
+
+  "lectures_faites": [
+    "CONSIGNES-SIM5.md en entier (point 0 : ordre du jour de Wilfrid ; point 9 : la boucle de correction en six etapes et ses interdits)",
+    "PERIMETRES-SIM5.md",
+    "RUN.md"
+  ],
+
+  "se_poser": {
+    "TZ": "Europe/Berlin (conteneur en UTC : TZ pose dans chaque commande qui date)",
+    "T0_constate": "2026-10-21 11:21 CEST",
+    "checkout": "git checkout -B sim5/korrektur-o5 origin/sim5/kampagne — OK",
+    "npm_ci": "OK, code 0. xlsx 0.20.3 present : le blocage reseau cdn.sheetjs.com NE S'EST PAS produit dans ce conteneur, aucun fichier de test n'est ecarte pour cette cause.",
+    "arbre_propre_apres_les_essais": "git status vide : ni le test cible ni le banc gate-sweep n'ont modifie un fichier suivi"
+  },
+
+  "outillage_verifie": {
+    "test_cible": {
+      "commande": "npx vitest run src/modules/ln/__tests__/agenten-szenario-s16-rechnung-glocke.test.js --maxWorkers=1",
+      "resultat": "1 fichier, 8 tests, tous verts, 7,8 s",
+      "conclusion": "je sais lancer un test cible de mon perimetre"
+    },
+    "gate_sweep_une_porte": {
+      "en_tete_lu_avant_appel": true,
+      "ce_que_l_en_tete_dit": "moteur de mesure en LECTURE SEULE de la source ; aucune cible reseau, donc aucun risque de production ; --tor <porte> montre les onze verdicts du bloc BF puis le corps resolu ligne a ligne",
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor rechnungRepository.bestaetigen",
+      "resultat": "porte lue en src/modules/ln/rechnungRepository.js:137 [ln] SCHREIBT ; 10 gruen, 1 ohne (MISSING REASON, sans objet : le tor ne defait rien), 0 rot",
+      "conclusion": "je sais interroger le Gate Sweep sur une porte de mon perimetre"
+    },
+    "banc_gate_sweep": {
+      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
+      "resultat": "3 fichiers, 55 tests, tous verts, 38 s",
+      "pourquoi": "c'est l'etape 5 de la boucle de correction ; mesure de depart, pour qu'aucun ancien vert ne se perde"
+    },
+    "portes_de_mon_perimetre_reperees": [
+      "auditMappeRepository (src/data/repositories/auditMappe.js)",
+      "lnRepository, lnManagementRepository, lnPostfachRepository, lnAnfrageRepository, lnDossierRepository, rechnungRepository, kanalRepository, klaerungRepository (src/modules/ln/)",
+      "projekteRepository, aktenRepository, qmFreigabeRepository (src/modules/projekte/)",
+      "statistikRepository, lohnkostenRepository, befundRepository, entscheidungRepository, wirtschaftRegelnRepository (src/modules/statistik/)",
+      "notationRepository (src/modules/notation/)"
+    ]
+  },
+
+  "ce_que_je_n_ai_pas_fait_et_pourquoi": [
+    "Aucune relecture de code a la recherche de defauts, aucune liste de candidats statiques, aucun correctif d'avance : ordre de Wilfrid du 21.10 — « les Opus ne commencent le travail que quand il va falloir corriger ». Chercher un defaut avant que l'ecran en ait montre un remplirait la campagne de suspicions que personne n'a vues.",
+    "Aucun compte ouvert : la ligne O5 n'a pas de compte, elle ne mesure pas a l'ecran.",
+    "Aucun script de scripts/v10 lance hors du gate-sweep en lecture seule, et son en-tete lu avant l'appel."
+  ],
+
+  "bloque_par": [],
+  "ecarts_recus": 0,
+  "fix_ecrits": 0,
+  "blancs_ouverts": 0,
+  "routages_emis": 0,
+
+  "ce_qui_me_reveille": "un ecart CONFIRME, prouve a l'ecran (niveau BROWSER_STAGING) et contre-verifie, dont la cause tombe dans mon perimetre de fichiers. Les mesures le poussent dans RUN/ist/*.json sur origin/sim5/kampagne et sur sim5/mesure-s2..s5 ; S2 le contre-verifie dans RUN/ist/contre-*.json.",
+
+  "prochaine_action": "ATTENDRE. Au reveil, dans cet ordre : (1) git fetch origin puis rebase de sim5/korrektur-o5 sur origin/sim5/kampagne ; (2) lire RUN/ist/*.json et RUN/ist/contre-*.json, prendre les bloquants d'abord ; (3) pour chaque ecart de mon perimetre, la boucle du point 9 sans sauter d'etape — reproduire moi-meme sans chercher le raisonnement du decouvreur, trouver la cause, ECRIRE D'ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer le test (vert.txt) + les tests voisins + le Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md ; (4) fermer dans le meme geste le blanc qui accompagne l'ecart, et nommer dans RUN/BLANCS.jsonl ce qui ne peut pas se fermer tout de suite ; (5) une cause hors perimetre part dans RUN/ROUTAGE.jsonl, elle ne se corrige pas sur place. Pousser sur sim5/korrektur-o5 uniquement."
+}
