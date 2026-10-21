@@ -19,7 +19,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
-import { ouvrirCompte, fermerCompte, COMPTES_ROLLE, STAGING, nouveauGeste, gesteEchoue, abandonsDuGeste } from "./comptes.mjs";
+import { ouvrirCompte, fermerCompte, COMPTES_ROLLE, STAGING, nouveauGeste, gesteEchoue, abandonsDuGeste, resoudreCheminChromium } from "./comptes.mjs";
 import { dossierPreuve, hausInDerSeite, refusGelesen, journalEcrituresPoser } from "./aides.mjs";
 import { supabaseHosts } from "./garde-reseau.mjs";
 
@@ -79,7 +79,12 @@ async function main(argv) {
     : [...COMPTES_ROLLE];
   const hotes = supabaseHosts();
   console.log(`essai de fumée · ${konten.length} compte(s) · staging ${STAGING} · Supabase staging ${hotes.staging.slice(0, 6)}…`);
-  const browser = await chromium.launch({ headless: !flag("visible"), channel: "chrome" });
+  // Cloud K9 (mesure du 21.10, lot 0) : `channel: "chrome"` suppose un Google
+  // Chrome systeme absent de ce conteneur ; `resoudreCheminChromium()` trouve
+  // le binaire Chromium deja installe sous PLAYWRIGHT_BROWSERS_PATH. `undefined`
+  // laisse Playwright choisir seul (poste avec un vrai Chrome, ex. Wilfrid).
+  const executablePath = resoudreCheminChromium();
+  const browser = await chromium.launch(executablePath ? { headless: !flag("visible"), executablePath } : { headless: !flag("visible"), channel: "chrome" });
   const resultats = [];
   try {
     for (const k of konten) {
