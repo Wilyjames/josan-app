@@ -5,6 +5,53 @@ Aucune ligne de mesure ni de correction n'y écrit : chacune tient son
 `RUN/etat/<ligne>.json`, et S1 seule tient `RUN/STATE.json`. Un fichier, un
 écrivain — c'est la règle qui nous évite les conflits.
 
+## 21.10 au soir — la campagne quitte le cloud et se joue ici
+
+**Toutes les sessions cloud sont fermées**, sur l'ordre de Wilfrid. Les douze
+lignes avaient consommé la journée sans jouer **un seul des 29 chapitres** : à
+chaque reprise elles se posaient, corrigeaient le harnais, écrivaient leur état,
+et n'arrivaient jamais au premier geste de scénario. Le monde est resté vide.
+
+**Ce que la journée a quand même produit, et qui est acquis :**
+
+- le référentiel figé octet pour octet, et le Soll recalculé depuis la seule
+  fixture — 56 oracles sur 56 concordants ;
+- **les 56 oracles concordent aussi au moteur de Josan**, zéro écart (S4) ;
+- le Soll des droits et son instrument de mesure (S3), plus un fait que rien
+  d'autre n'aurait donné : le retrait d'un droit a **trois mécanismes et trois
+  latences, dont une fenêtre de quatre heures** ;
+- le harnais de jeu d'écran, corrigé **quatre fois** et vérifié : quatre comptes
+  se connectent pour de bon, menu allemand capturé, zéro requête vers la
+  production ;
+- 60 captures réelles d'Unterkunft (S5), et le piège du sélecteur de langue ;
+- deux faux positifs attrapés avant d'être écrits, et une fausse hypothèse
+  éteinte avant qu'elle ne contamine la campagne.
+
+**La suite se joue sur cette machine**, où vivent le coffre des mots de passe,
+Chrome, Playwright et le harnais. Plus d'orchestration : on joue.
+
+## Qui coordonne, et la leçon des deux fenêtres
+
+**Une seule fenêtre coordonne SIM5 : la session `[338caa]`**, sur le poste de
+Wilfrid. Il y en a eu deux pendant une heure, portant le même titre, et la
+fenêtre qui déploie ne savait pas à laquelle écrire. La seconde s'est retirée en
+rendant des comptes — elle n'écrit plus sous ce dossier, ne pousse plus sur
+`sim5/kampagne`, ne lance ni n'arrête aucune ligne — puis Wilfrid l'a fermée.
+
+⚠ **Les deux fenêtres se souvenaient sincèrement d'avoir fait les mêmes gestes.**
+La seconde était très probablement un fork de la première : un fork hérite du
+transcript entier, donc il se rappelle avoir posé le worktree et écrit les
+consignes. Aucune des deux ne mentait.
+
+**La règle qui en sort : le dépôt tranche, pas la mémoire d'une session.** Si
+une fenêtre affirme « j'ai déjà fait X », on le vérifie par `git log` avant de
+le croire — le sien comme le nôtre.
+
+Et la seconde a nommé le vrai danger mieux que moi : **le risque n'est pas que
+l'une garde la ligne, c'est que les deux la lâchent.** C'est exactement ce qui
+est arrivé aux lignes S1 et S5 cet après-midi, chacune se retirant poliment
+devant l'autre jusqu'à ce que plus personne ne bâtisse le monde.
+
 ## La cible, et le code que l'écran sert vraiment
 
 | | |
@@ -70,6 +117,28 @@ dans `CONSIGNES-SIM5.md`, et O2 l'a lu et s'y est conformée.
 
 ## Ce que Wilfrid a déjà tranché
 
+**Les modèles, 21.10 au soir.** La mesure tourne en **Sonnet 5**, la correction
+en **Opus 5**, et tout se joue **en local** sur le poste de Wilfrid. Son mot :
+« pour corriger tu lance les agent opus 5 ..tjrs ici en local ». Le modèle de
+chaque agent est écrit explicitement dans le Workflow et relu dans son
+transcript après lancement ; jamais d'héritage implicite.
+
+**Un rouge qui ne décrit pas l'application, 21.10 vers 18 h.** La fenêtre qui
+déploie avait un unique rouge dans sa suite : un banc qui suppose qu'une adresse
+de test ne se résout pas, alors que le DNS du réseau du jour lui répond. Pas une
+ligne de code n'avait bougé entre son vert de la veille et ce rouge. Wilfrid a
+délégué la décision (« repond elon ton vorschlag »), et la coordination a
+répondu **oui, déployer**, sous trois conditions qui font partie du oui : que ce
+rouge soit **le seul**, que le banc **ne soit pas touché** (le réparer pour
+obtenir un vert serait masquer un rouge), et que ce soit **écrit dans le rapport
+de bascule** — sans quoi « on a déployé sur un rouge » se lira plus tard comme un
+précédent, sans la raison qui allait avec.
+
+Le principe : un rouge qui ne parle pas du produit n'est pas une alerte sur le
+produit. Mais la dette reste ouverte et nommée — **un banc dont le verdict dépend
+du DNS ambiant mesure le réseau, pas l'application**, et il devra un jour cesser
+d'en dépendre.
+
 **Le modèle LNW — 21.10 vers 12 h 40, lecture (b).** « Un seul client, un seul
 type de LNW, et le scan papier de B comme choix manuel à l'envoi. » Écrit au
 point 0 bis de `CONSIGNES-SIM5.md`, que les douze lignes lisent en premier. Le
@@ -84,3 +153,35 @@ est un, et c'est précisément ce que la décision met à l'épreuve.
   à reprendre au chapitre 3.
 - Deux `SOLL_TO_DECIDE` au gel des paramètres (`RUN/SOLL-ABGLEICH.md`) : le
   modèle LNW ci-dessus, et l'effet qui en découle sur la Rentabilität.
+
+## 21.10, 20 h — les écarts de S5 étaient là depuis l'après-midi, trois lignes Opus ouvrent
+
+Le guetteur gratuit, à sa **première passe**, a trouvé 29 écarts `ABW-*` poussés
+sur `origin/sim5/mesure-s5` entre 13 h 45 et 15 h 35, niveau `BROWSER_STAGING`,
+57 captures à l'appui — et restés sans correcteur pendant quatre heures. La
+leçon : une veille qui n'existe pas ne coûte rien et ne voit rien.
+
+Wilfrid a tranché deux fois dans l'heure : « lance deja les opus qui corrige
+les fehler en temps reel », puis « non ce n est pas une bonne idee les opus en
+veille il vont consommer le nutzung pour rien ». Règle finale : guetteur
+gratuit, Opus ouverts seulement avec un écart en main — et c'est le cas.
+
+**Le routage de ce lot** (la cause tranchera, `ROUTAGE.jsonl` fait foi) :
+
+| Ligne | Écarts | Domaine |
+|---|---|---|
+| O1 la coque | ABW-X12-PERSIST-01, ABW-X14-ACCOUNT-01/02 | langue qui ne vit que dans l'appareil ; 181 clefs locales survivent à la déconnexion |
+| O3 le planning | ABW-X18-DST-01 | aucune règle de comptage affichée sur la semaine du passage à l'heure d'hiver |
+| O6 les moyens | ABW-X16-LANG-01..25 | libellés restés allemands, clefs absentes du dictionnaire, phrases à nombre, actions invisibles à 375 px, textes qui débordent |
+
+**Et une attribution de la coordination : `src/i18n.js` et `src/i18n.auto.js`
+sont à la racine de `src`, hors de tout périmètre — ils sont PRÊTÉS à O6 pour
+ce lot**, avec `src/components/`. `App.jsx` reste à O1, sans partage.
+
+⚠ Ces écarts ont été mesurés sur le build du lot 554 ; l'écran sert 555 depuis
+18 h 52. Chaque correcteur reproduit sur la tête courante d'abord ; un écart
+disparu sur 555 se ferme « périmé par la bascule », preuve à l'appui.
+
+La contre-épreuve de S2 n'est pas sautée : elle se jouera quand S2 ouvrira
+(au premier chapitre poussé), et **aucun correctif n'entre dans la campagne
+sans la relecture d'écran de la ligne de mesure propriétaire**.

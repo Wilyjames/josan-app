@@ -62,20 +62,46 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
-## 0 quater. ⚠ Deux sessions par ligne — lis `ARBITRAGE-DEUX-S1.md` MAINTENANT
+**21.10 au soir — un ordre donné puis repris dans la même demi-heure : les sept
+lignes restent FERMÉES, et le temps réel se joue autrement.** Le premier mot de
+Wilfrid : « lance deja les opus qui corrige les fehler en temps reel ». Le
+second, qui tranche : « non ce n est pas une bonne idee les opus en veille il
+vont consommer le nutzung pour rien ». Ce qui reste du premier ordre, c'est le
+**temps réel** ; ce que le second retire, c'est la **veille payante**. La règle
+finale :
 
-Les cinq lignes de mesure ont été relancées en sessions neuves à tort : le mot
-de passe de campagne rejoint bien une session déjà ouverte, ce que la mesure a
-réfuté après coup. Il existe donc **deux sessions par ligne**, sur les **mêmes
-comptes**.
+- **Aucun Opus ouvert sans écart en main.** Une session ouverte qui attend
+  consomme le Nutzung pour rien — et une session ouverte sans travail trouve du
+  travail, ce qui est pire.
+- **La veille est gratuite.** La coordination tient un guetteur git (un script,
+  pas un agent) sur les branches des cinq mesures : au premier `ABW-*` poussé
+  dans `RUN/ist/*` ou `RUN/ROUTAGE.jsonl`, elle ouvre **dans la minute** la
+  ligne de correction dont le périmètre reçoit la cause, l'écart dans son brief.
+- **Ouvrir ne coûte plus de temps de pose.** Les sept arbres `josan-sim5-o1` à
+  `o7` sont posés d'avance sur leurs branches `sim5/korrektur*`, jonction
+  `node_modules` et `.env` compris : la ligne qui ouvre commence à la cause,
+  pas au checkout.
+- Tout le reste du paragraphe ci-dessus tient : pas de relecture statique, pas
+  de correctif d'avance, aucun compte staging pour un correcteur, aucun
+  déploiement, la fermeture d'une étape reste à la ligne de mesure.
 
-**La session d'origine garde la ligne ; la session intitulée « (reprise) » se
-retire** — sauf pour S2, dont l'origine a été arrêtée par Wilfrid et dont la
-reprise tient la ligne. Le détail et les raisons sont dans
-`ARBITRAGE-DEUX-S1.md`, qui fait autorité sur ton brief de départ.
+## 0 quater. L'épisode des sessions en double est CLOS — ne te retire pas
 
-Si tu es une « (reprise) » : ferme tout navigateur, n'ouvre plus aucun compte,
-ne joue aucun chapitre. Écris ce que tu as appris, et arrête-toi.
+Il a existé ce matin deux sessions par ligne, et `ARBITRAGE-DEUX-S1.md`
+demandait aux reprises de se retirer. **Elles l'ont fait, et c'est allé trop
+loin** : Wilfrid avait entre-temps fermé les sessions d'origine, si bien que
+plus personne ne bâtissait le monde. La campagne est restée deux heures à
+l'arrêt, aucun chapitre joué.
+
+**Tu es la seule session de ta ligne. Ne te retire pas, ne cède ta ligne à
+personne, va travailler.** Wilfrid l'a confirmé avant chaque lancement.
+
+La règle de fond tient toujours : **un compte n'appartient qu'à une seule
+ligne**, et tu n'ouvres jamais celui d'une autre. Mais ne t'arrête que sur une
+**preuve** qu'une autre session agit sur TES comptes — un jeton volé, une
+écriture que tu n'as pas faite, un objet du scénario en double. Un soupçon ne
+suffit pas, et l'existence de `ARBITRAGE-DEUX-S1.md` n'est pas une preuve : il
+raconte un épisode terminé.
 
 ## 0 ter. Le journal des bascules — à relire avant de clore un chapitre
 
@@ -112,16 +138,95 @@ page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
    vu par un salarié. Une forme relevée avant 12 h 40 n'est plus la forme
    attendue après.
 2. **Une Sollbesetzung enregistrée sous un ancien sigle ne peint plus la Schicht
-   incomplète.** Concerne le chapitre 6. Nos cinq salariés jouent `150 SA`,
-   `100 SI`, `250 BE`, `300 SAS` et `400 ATWS B` — pas `200` — donc l'effet
-   devrait nous épargner ; vérifie-le plutôt que de le supposer.
+   incomplète.** Concerne le chapitre 6.
+
+   > **⚠ Correction du 21.10 à 19 h 25 : ce paragraphe disait une chose fausse,
+   > et c'est S4 qui l'a mesurée au lieu de la croire.** J'avais écrit que nos
+   > cinq salariés ne jouent pas `200`, donc que la fixture était épargnée. La
+   > conclusion tient, mais **la raison était fausse** : deux de nos cinq codes
+   > sont eux aussi renommés par `normFunktion` — `250 BE` devient `250 BAE` et
+   > `400 ATWS B` devient `400 ATWS BED`. Trois salariés portent un sigle
+   > renommé dans leurs qualifications : M01 et M03 (`250 BE`), M05 (`250 BE` et
+   > `400 ATWS B`). Leur **fonction active** reste `150 SA`, inchangée.
+   >
+   > Ce qui nous épargne **aujourd'hui**, c'est autre chose : la fixture ne
+   > porte aucun Kostenmodell ni aucune Pauschale, donc il n'y a rien à
+   > ré-appliquer.
+   >
+   > **⚠⚠ ET CETTE EXEMPTION A UNE DATE DE PÉREMPTION, fixée par Wilfrid le
+   > 21.10 : « dans le jeu il doit avoir les coûts, tout doit être simulé ».**
+   > Le monde du jeu ne reste pas sans coûts : **le chapitre 25 les crée.**
+   > S121 fait saisir une dépense manuelle par la Verwaltung, S122 fait entrer
+   > au Statistiker ses propres coûts dans le Kostenmodell, S123 les affecte,
+   > S124 relit l'inventaire, S125 rend la Rentabilität je Baustelle puis le
+   > Wirtschaft. Les coûts de la fixture — matériel, carburant, logement,
+   > véhicule, formation, PSA, coûts manuels, chantier par chantier —
+   > **doivent être SAISIS DANS L'APPLICATION**, pas seulement exister dans un
+   > fichier. C'est une simulation d'entreprise, pas une feuille de calcul.
+   >
+   > **Donc, dès que le chapitre 25 est joué, « il n'y a rien à ré-appliquer »
+   > devient faux.** Une Pauschale portant un ancien sigle s'appliquerait de
+   > nouveau, et le Gewinn je Baustelle baisserait sans qu'aucun geste ne
+   > l'explique. La ligne qui joue le chapitre 25 relit donc cette mise en garde
+   > **avant de saisir le premier coût**, et celle qui mesure la rentabilité
+   > regarde le `build_servi` avant de conclure à un écart.
+   >
+   > C'est la forme d'erreur la plus coûteuse de cette campagne : **un fait
+   > d'absence se périme plus vite qu'un fait de présence.** « Il n'y a aucun
+   > coût dans le monde » était vrai à 19 h 25 et cessera de l'être au
+   > chapitre 25.
+   >
+   > **Ce qui reste à voir à l'écran**, car cette mesure est au moteur et ne dit
+   > rien de l'affichage : la Sollbesetzung au chapitre 6 et le Gewinn je
+   > Baustelle au chapitre 25. `src/lib/sollBesetzung.js` a changé dans cette
+   > bascule.
 3. **Le Gewinn par Baustelle peut baisser** si une Pauschale du Kostenmodell
    porte un ancien sigle : elle s'applique de nouveau. Concerne le chapitre 25
    et les oracles de rentabilité. **Si un montant de rentabilité change entre
    deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
    `build_servi` avant d'écrire un écart.**
 
-### Le lot « Lager et unités » (clause 555), annoncé mais PAS ENCORE POSÉ
+### Le lot « Lager et unités » (clause 555) — POSÉ le 21.10 à 18 h 52
+
+**Build servi par les deux mondes : `index-DDW1eYaE.js`, commit `f7c4044bd`.**
+Confirmé par ma propre lecture des deux mondes, et les octets de
+`/assets/index-DDW1eYaE.js` sont **identiques des deux côtés** (empreinte
+`a961e452…`) — deux mondes peuvent servir le même *nom* de paquet depuis deux
+builds différents, c'est cette vérification qui les sépare.
+
+Il a fallu quatre suites complètes pour y arriver, et le chemin vaut d'être
+retenu : un rouge réel dans le code (un onglet neuf qui tombait sans ses
+données), un deuxième réel (vingt-cinq libellés sans traduction), un
+dépassement de 20 s sous charge qui passait en 883 ms au calme, et le rouge du
+DNS. **Deux des quatre ne parlaient pas de l'application mais de l'atelier.**
+
+Le lot est parti avec **un rouge assumé** — le banc du DNS — sur décision de
+Wilfrid, le banc intact et la raison écrite. Les annonces de 12 h 40, 13 h 15,
+18 h 05, 18 h 20 et 18 h 40 n'ont pas eu lieu : **crois le `build_servi` que tu
+lis sur ta page, jamais une heure annoncée.**
+
+> **Un vrai trou a été trouvé et bouché AVANT la pose, grâce à ce que cette
+> campagne mesure.** La coordination avait demandé : que se passe-t-il si un nom
+> se cale sur le **mauvais** article ? Réponse de la fenêtre qui publie : le
+> rattachement par début de clé allait **dans les deux sens**, si bien que
+> « ATWS Zollner Tandem » se rattachait à « ATWS Zollner » — alors que les mots
+> en plus nomment justement une autre variante. Le besoin partait sur l'article
+> voisin, **sans un mot à l'écran**.
+>
+> Corrigé en `8a20bc4e8` : le début ne rattache plus que dans un sens, un nom
+> du plan **plus court** que l'article. Un nom plus long reste une question.
+> Cinq cas de banc tiennent désormais les voisins séparés, dont deux articles
+> sur une même clé qui ne se volent pas, et une alerte qui ne met pas les 50 m
+> d'un « Tandem » sur l'article voisin même en stock.
+>
+> **Et le stock ne peut pas glisser, même au pire :** le rattachement n'écrit
+> que la ligne du **plan**, jamais un mouvement. Un mouvement prend l'article du
+> **QR scanné**. Un mauvais rattachement fausserait une pénurie ou une
+> proposition, pas un `artikelStand`. Le seul chemin vers un mouvement passe par
+> une proposition acceptée par un humain qui lit le nom de l'article.
+>
+> Pour le chapitre 14, cela veut dire : **une ligne « nicht im Lagerbestand »
+> sur un nom plus long que l'article est le comportement voulu**, pas un écart.
 
 Il ne fait **pas** partie de la bascule de 13 h 15. Il arrivera plus tard, avec
 sa propre fenêtre. Il touche directement le **chapitre 14** et les oracles de
@@ -163,6 +268,58 @@ la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
 origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
+
+**La nuit du changement d'heure se compte en heures ÉCOULÉES — tranché par
+Wilfrid le 21.10 au soir.** Son mot : « Tranche en heures écoulées : la nuit du
+25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence réelle),
+pour le repos et la paie. Écris-le au Soll et fais faire les trois gestes. »
+Cela ferme `SOLL-TO-DECIDE-X18-DST-01` (le dossier complet — les deux lectures
+chiffrées, les six lieux dans le code, le banc G2 qui ne voyait rien — est dans
+`BLANCS.jsonl` de la branche `sim5/korrektur-o3`, preuves
+`evidence/ABW-X18-DST-01/`).
+
+Le Soll, désormais : **une vacation et un repos qui enjambent un changement
+d'heure se comptent en temps réellement écoulé.** La nuit du 24 au 25.10.2026 :
+la vacation 22:00–06:00 vaut 9 h brutes (540 min ; 495 nettes avec la pause de
+la maison), et le repos sa 22:00 → di 08:30 vaut 11:30 h, donc AUCUN constat
+« <11h Ruhe ». Fin mars, la nuit de 23 heures suit la même règle, en sens
+inverse. La lecture déjà écrite dans `ruheVerstoesse`
+(`src/lib/woche.js:1101-1139`) devient la loi de la maison ; les jumelles à
+l'horloge (`arbzgMessung`, `arbzgMap`, `netMinutes`) s'alignent sur elle.
+
+Les trois gestes, dans cet ordre :
+
+- **① O2, lancé** : aligner les lectures dans `src/lib` (`arbzg.js`,
+  `planungsAssistent.js`, `lohn.js`/`netMinutes` pour la paie), rouge d'abord,
+  et étendre le banc G2 pour qu'il croise AUSSI `ruheVerstoesse` — ajouter une
+  garde est permis, l'affaiblir jamais. Causes hors `src/lib`
+  (`durchfuehrung/differenz.js`, `zeitbefund/abrechnung.js` et son
+  `MINUTEN_MAX = 1440`) → `ROUTAGE.jsonl` vers O3.
+- **② O1, en file** : écrire la règle en toutes lettres sur `/plan` quand la
+  semaine affichée porte un changement d'heure (`App.jsx`, remplacer jamais
+  insérer). Part quand la ligne O1 a rendu son lot X12/X14 en cours.
+- **③ O6, en file** : les clefs et leurs six textes dans `src/i18n.js`, le
+  nombre interpolé, jamais dans la clef. Part quand la ligne O6 a rendu son
+  lot X16.
+
+⚠ Et une conséquence à vérifier : si un oracle du Soll porte une vacation qui
+enjambe cette nuit-là, il suit la décision — le recalcul du Soll (S4,
+coordination) se rejoue après ①, et un oracle qui bouge pour cette raison n'est
+pas un écart, c'est la décision qui s'applique.
+
+**Tout doit être simulé, les coûts compris — 21.10 au soir.** Son mot : « dans
+le jeu il doit avoir les coûts, tout doit être simulé ». Les montants de la
+fixture ne sont pas un tableau de référence à comparer de loin : ils se
+**saisissent dans l'application**, par le profil qui en a le droit, au chapitre
+où le scénario le prévoit. Les coûts de chaque chantier (matériel, carburant,
+logement, véhicule, formation, PSA, coûts manuels), les recettes, le modèle de
+coûts du Statistiker et ses affectations entrent dans Josan comme le ferait
+l'entreprise. Une rentabilité calculée sur des coûts jamais saisis ne mesure
+rien.
+
+Conséquence pratique : aucune ligne ne note « BLOCKED » un coût au motif que la
+fixture le donne déjà. Le chiffre de la fixture est l'**attendu** ;
+l'application doit le produire après qu'on l'y a mis.
 
 Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
 réversibles d'un mot de lui. Une contradiction nouvelle ne s'arbitre pas ici :

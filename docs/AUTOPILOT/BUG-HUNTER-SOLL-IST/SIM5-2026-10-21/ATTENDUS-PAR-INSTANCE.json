@@ -1,0 +1,2115 @@
+{
+  "schema": "sim5-attendus-par-instance-v1",
+  "prepared_on": "2026-10-21",
+  "prepared_by": "ligne de preparation (Sonnet 5), hors mesure et hors correction",
+  "source_contrat": "paket/02-SOLL-144-ETAPES.json (783 assertions, contrat_version 1.0)",
+  "source_fixture": "paket/03-FIXTURE-5-MA.json",
+  "source_recalcul": "SOLL-RECALCUL.json (56/56 oracles concordants)",
+  "methode": "Lecture complete des 783 descriptions d'assertions ; rattachement aux 56 oracles numeriques via leur propre champ source_steps (non invente, donne par le contrat) ; complement par des faits fixes directement par la fixture quand aucun des 56 oracles ne les couvre (ex: logement, consommation vehicule, tarifs, conges). Aucune valeur n'est deduite du code ou du moteur Josan.",
+  "comptes": {
+    "total_assertions_du_contrat": 783,
+    "assertions_a_attendu_chiffrable": 57,
+    "assertions_qualitatives": 721,
+    "assertions_non_fixees_par_la_fixture": 5
+  },
+  "regle_checkpoints": "DAY0, BASE, C-EXTENSION et VARIANTS NE S'ADDITIONNENT PAS : les missions du jour reel (DAY0) ne rentrent pas dans BASE, et les variantes (VARIANTS) ne s'ajoutent jamais au ledger BASE. Chaque ligne ci-dessous nomme son propre checkpoint.",
+  "chiffrables": [
+    {
+      "assertion_id": "S001.P01",
+      "step": "S001",
+      "chapter": 1,
+      "checkpoint": "N/A (structure, hors checkpoints financiers)",
+      "instances": [
+        "S001 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "nombre de profils bureau",
+          "valeur": 15,
+          "unite": "profils"
+        },
+        {
+          "cible": "nombre d'identites MA distinctes",
+          "valeur": 5,
+          "unite": "identites"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : office_profiles (longueur), employee_count",
+      "oracle_lie": null,
+      "note": "Compte structurel, pas un montant/une duree ; fixe neanmoins un nombre exact attendu a l'ecran (15 profils, 5 identites)."
+    },
+    {
+      "assertion_id": "S006.P01",
+      "step": "S006",
+      "chapter": 2,
+      "checkpoint": "N/A (structure)",
+      "instances": [
+        "S006-M01..M05 (valeur identique)"
+      ],
+      "attendu": [
+        {
+          "cible": "nombre de fiches MA stables",
+          "valeur": 5,
+          "unite": "fiches"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : employee_count",
+      "oracle_lie": null,
+      "note": "Cinq fiches, pas une de plus (M05 porte en plus le parcours Buero)."
+    },
+    {
+      "assertion_id": "S008.P01",
+      "step": "S008",
+      "chapter": 2,
+      "checkpoint": "BASE",
+      "instances": [
+        "S008-M01",
+        "S008-M02",
+        "S008-M03",
+        "S008-M04",
+        "S008-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "taux horaire gele M01 (Alice Muster) pour la fonction FIN 150 SA",
+          "valeur": 2200,
+          "unite": "centimes EUR / heure",
+          "detail": "Grundlohn 2000 + Funktionszusatz 200 = 2200 cts (22 EUR/h)"
+        },
+        {
+          "cible": "taux horaire gele M02 (Benoit Muster) pour la fonction FIN 100 SI",
+          "valeur": 1900,
+          "unite": "centimes EUR / heure",
+          "detail": "Grundlohn 1800 + Funktionszusatz 100 = 1900 cts (19 EUR/h)"
+        },
+        {
+          "cible": "taux horaire gele M03 (Cem Muster) pour la fonction FIN 150 SA",
+          "valeur": 2100,
+          "unite": "centimes EUR / heure",
+          "detail": "Grundlohn 1900 + Funktionszusatz 200 = 2100 cts (21 EUR/h)"
+        },
+        {
+          "cible": "taux horaire gele M04 (Daria Muster) pour la fonction FIN 100 SI",
+          "valeur": 1800,
+          "unite": "centimes EUR / heure",
+          "detail": "Grundlohn 1700 + Funktionszusatz 100 = 1800 cts (18 EUR/h)"
+        },
+        {
+          "cible": "taux horaire gele M05 (Elena Beispiel) pour la fonction FIN 150 SA",
+          "valeur": 2300,
+          "unite": "centimes EUR / heure",
+          "detail": "Grundlohn 2000 + Funktionszusatz 300 = 2300 cts (23 EUR/h)"
+        },
+        {
+          "cible": "pause",
+          "valeur": 30,
+          "unite": "minutes",
+          "detail": "pour 8 h nettes (480 min)"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : employees[].grundlohn_cents + function_bonus_cents ; payment_parameters.net_hour_definition",
+      "oracle_lie": "SHIFT-GROSS-M01..M05 (brut derive = taux * 480/60)",
+      "note": "Un taux different par salarie ; verifier sur L'INSTANCE DE CE SALARIE SEULEMENT, pas sur les 5 a la fois."
+    },
+    {
+      "assertion_id": "S008.P02",
+      "step": "S008",
+      "chapter": 2,
+      "checkpoint": "BASE",
+      "instances": [
+        "S008-M03 (UP)",
+        "S008-M05 (Buero)",
+        "S008-M01/M02/M04 : assertion sans contenu chiffrable propre (pas d'UP ni de Buero pour eux)"
+      ],
+      "attendu": [
+        {
+          "cible": "UP de M03",
+          "valeur": 240,
+          "unite": "minutes",
+          "detail": "4 h au Grundlohn 1900 cts/h, sans Funktionszusatz => brut 7600 cts"
+        },
+        {
+          "cible": "Buero de M05",
+          "valeur": 240,
+          "unite": "minutes",
+          "detail": "4 h a 2000 cts/h => brut 8000 cts"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : training{} (M03), office{} (M05)",
+      "oracle_lie": "UP-M03, BUERO-M05",
+      "note": "Requise sur les 5 instances mais ne porte un attendu chiffre propre que pour M03 et M05."
+    },
+    {
+      "assertion_id": "S008.P03",
+      "step": "S008",
+      "chapter": 2,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S008-M01 (variante datee)"
+      ],
+      "attendu": [
+        {
+          "cible": "brut 8h avant effet (M01)",
+          "valeur": 17600,
+          "unite": "centimes EUR",
+          "detail": "Grundlohn 20 + Zusatz 2 = 22 EUR/h x 8h"
+        },
+        {
+          "cible": "brut 8h apres effet (M01)",
+          "valeur": 19200,
+          "unite": "centimes EUR",
+          "detail": "Grundlohn 22 + Zusatz 2 = 24 EUR/h x 8h, effectif au 2026-11-04"
+        },
+        {
+          "cible": "delta",
+          "valeur": 1600,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "isolated_variants.V-RATE",
+      "oracle_lie": "RATE-AFTER",
+      "note": "Les anciennes periodes doivent rester lisibles avec l'ancien taux."
+    },
+    {
+      "assertion_id": "S017.P01",
+      "step": "S017",
+      "chapter": 4,
+      "checkpoint": "BASE",
+      "instances": [
+        "S017-M03"
+      ],
+      "attendu": [
+        {
+          "cible": "date/heures formation M03",
+          "valeur": "2026-11-05 08:00-12:00",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "minutes nettes",
+          "valeur": 240,
+          "unite": "minutes"
+        },
+        {
+          "cible": "brut UP M03",
+          "valeur": 7600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "cout de formation rattache a B",
+          "valeur": 10000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : training{}",
+      "oracle_lie": "UP-M03",
+      "note": null
+    },
+    {
+      "assertion_id": "S017.P02",
+      "step": "S017",
+      "chapter": 4,
+      "checkpoint": "BASE",
+      "instances": [
+        "S017-M03"
+      ],
+      "attendu": [
+        {
+          "cible": "date/heures formation M03",
+          "valeur": "2026-11-05 08:00-12:00",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "minutes nettes",
+          "valeur": 240,
+          "unite": "minutes"
+        },
+        {
+          "cible": "brut UP M03",
+          "valeur": 7600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "cout de formation rattache a B",
+          "valeur": 10000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : training{}",
+      "oracle_lie": "UP-M03",
+      "note": "Memes valeurs, relues apres creation et correction (persistance)."
+    },
+    {
+      "assertion_id": "S018.P01",
+      "step": "S018",
+      "chapter": 4,
+      "checkpoint": "BASE",
+      "instances": [
+        "S018-M03 (lecture)"
+      ],
+      "attendu": [
+        {
+          "cible": "date/heures formation M03",
+          "valeur": "2026-11-05 08:00-12:00",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "minutes nettes",
+          "valeur": 240,
+          "unite": "minutes"
+        },
+        {
+          "cible": "brut UP M03",
+          "valeur": 7600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "cout de formation rattache a B",
+          "valeur": 10000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : training{}",
+      "oracle_lie": "UP-M03",
+      "note": "Lecture seule par M03 de sa propre formation ; memes valeurs."
+    },
+    {
+      "assertion_id": "S020.P01",
+      "step": "S020",
+      "chapter": 4,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S020 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "stock PSA-EX-01 avant reception",
+          "valeur": 10,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite receptionnee",
+          "valeur": 5,
+          "unite": "pieces"
+        },
+        {
+          "cible": "cout unitaire",
+          "valeur": 400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "stock apres reception",
+          "valeur": 15,
+          "unite": "pieces"
+        },
+        {
+          "cible": "depense d'origine",
+          "valeur": 2000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : psa{}",
+      "oracle_lie": "PSA-STOCK-DELIVERED, PSA-COST",
+      "note": null
+    },
+    {
+      "assertion_id": "S020.P02",
+      "step": "S020",
+      "chapter": 4,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S020 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "stock apres retour/contrepassation",
+          "valeur": 10,
+          "unite": "pieces"
+        },
+        {
+          "cible": "stock apres nouvelle reception",
+          "valeur": 15,
+          "unite": "pieces"
+        },
+        {
+          "cible": "cout actif compte une seule fois",
+          "valeur": 2000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : psa{}",
+      "oracle_lie": "PSA-STOCK-DELIVERED, PSA-COST",
+      "note": "Garde anti doublon : un seul cout actif malgre retour puis nouvelle reception."
+    },
+    {
+      "assertion_id": "S023.P01",
+      "step": "S023",
+      "chapter": 5,
+      "checkpoint": "BASE",
+      "instances": [
+        "S023 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "budget/Soll du chantier A",
+          "valeur": 72000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "budget/Soll du chantier B",
+          "valeur": 64000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "budget/Soll du chantier C",
+          "valeur": 48000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : sites[].revenue_cents",
+      "oracle_lie": "REVENUE-A, REVENUE-B, REVENUE-C (reutilise)",
+      "note": "CAVEAT : le champ Josan exact portant ce \"budget/Soll\" (Auftragswert ?) est a confirmer au rapprochement lot0 ; la fixture ne nomme que revenue_cents, deja l'oracle REVENUE-*. Si Josan distingue budget commercial et chiffre d'affaires reconnu, ceci peut diverger : a verifier avant de compter un ecart."
+    },
+    {
+      "assertion_id": "S024.P01",
+      "step": "S024",
+      "chapter": 5,
+      "checkpoint": "BASE",
+      "instances": [
+        "S024 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "tarif client M01 sur A",
+          "valeur": 5000,
+          "unite": "centimes EUR / heure"
+        },
+        {
+          "cible": "tarif client M02 sur A",
+          "valeur": 4000,
+          "unite": "centimes EUR / heure"
+        },
+        {
+          "cible": "tarif client M03 sur B",
+          "valeur": 4500,
+          "unite": "centimes EUR / heure"
+        },
+        {
+          "cible": "tarif client M04 sur B",
+          "valeur": 3500,
+          "unite": "centimes EUR / heure"
+        },
+        {
+          "cible": "tarif client M05 sur C",
+          "valeur": 6000,
+          "unite": "centimes EUR / heure"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : sites[].sales_rates_cents",
+      "oracle_lie": null,
+      "note": "Tarif commercial, distinct du Grundlohn (S024.N02 le rappelle)."
+    },
+    {
+      "assertion_id": "S026.P01",
+      "step": "S026",
+      "chapter": 5,
+      "checkpoint": "C-EXTENSION",
+      "instances": [
+        "S026 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "duree du complement C",
+          "valeur": 120,
+          "unite": "minutes"
+        },
+        {
+          "cible": "tarif de vente du complement",
+          "valeur": 6000,
+          "unite": "centimes EUR / heure"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : extension_C{}",
+      "oracle_lie": "C-EXTRA-REVENUE (recette = 2h x 60 EUR/h)",
+      "note": null
+    },
+    {
+      "assertion_id": "S026.N01",
+      "step": "S026",
+      "chapter": 5,
+      "checkpoint": "C-EXTENSION",
+      "instances": [
+        "S026 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "recette complementaire avant reconnaissance commerciale",
+          "valeur": 0,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "recette complementaire apres reconnaissance",
+          "valeur": 12000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : extension_C.extra_revenue_cents, revenue_guard",
+      "oracle_lie": "C-EXTRA-REVENUE",
+      "note": "Garde anti-anticipation : zero avant le point de reconnaissance defini, 12000 cts (120 EUR) seulement apres."
+    },
+    {
+      "assertion_id": "S036.P01",
+      "step": "S036",
+      "chapter": 7,
+      "checkpoint": "BASE",
+      "instances": [
+        "S036 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "mission FIN-A-M01",
+          "valeur": "2026-11-02 08:00-16:30",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "mission FIN-A-M02",
+          "valeur": "2026-11-02 08:00-16:30",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "mission FIN-B-M03",
+          "valeur": "2026-11-03 08:00-16:30",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "mission FIN-B-M04",
+          "valeur": "2026-11-03 08:00-16:30",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "mission FIN-C-M05",
+          "valeur": "2026-11-04 08:00-16:30",
+          "unite": "date+heure"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : financial_shifts[]",
+      "oracle_lie": null,
+      "note": "Pas d'oracle numerique dedie ; dates/heures fixees directement par la fixture."
+    },
+    {
+      "assertion_id": "S037.P01",
+      "step": "S037",
+      "chapter": 8,
+      "checkpoint": "N/A (compteur conges, hors ledger financier)",
+      "instances": [
+        "S037-M01..M05 (valeur identique)"
+      ],
+      "attendu": [
+        {
+          "cible": "droit initial de conges",
+          "valeur": 10,
+          "unite": "jours"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : employees[].initial_leave_days (10 pour les 5)",
+      "oracle_lie": null,
+      "note": null
+    },
+    {
+      "assertion_id": "S041.P02",
+      "step": "S041",
+      "chapter": 8,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S041-M01..M05 (variante V-ABSENCE, jouable par n'importe lequel des 5)"
+      ],
+      "attendu": [
+        {
+          "cible": "jours avant demande",
+          "valeur": 10,
+          "unite": "jours"
+        },
+        {
+          "cible": "jours apres accord (un jour ouvre pris)",
+          "valeur": 9,
+          "unite": "jours"
+        },
+        {
+          "cible": "jours apres revocation (storno)",
+          "valeur": 10,
+          "unite": "jours"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : isolated_variants.V-ABSENCE",
+      "oracle_lie": null,
+      "note": "N'est PAS l'un des 56 oracles de SOLL-RECALCUL.json ; valeur tiree directement de la fixture. Suppose la regle de compteur gelee (la fixture le dit elle-meme : \"si la regle de compteur gelee le prevoit\")."
+    },
+    {
+      "assertion_id": "S041.P04",
+      "step": "S041",
+      "chapter": 8,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S041-M01 ou S041-M03 (rattachement propose, a confirmer)"
+      ],
+      "attendu": [
+        {
+          "cible": "absent",
+          "valeur": "M03",
+          "unite": "identite"
+        },
+        {
+          "cible": "remplacant affecte",
+          "valeur": "M01",
+          "unite": "identite"
+        },
+        {
+          "cible": "date",
+          "valeur": "2026-11-10",
+          "unite": "date"
+        },
+        {
+          "cible": "nouveau conducteur V-B",
+          "valeur": "M01 (etait M03)",
+          "unite": "identite"
+        },
+        {
+          "cible": "logement avant/apres",
+          "valeur": "M03,M04 -> M01,M04",
+          "unite": "occupants"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : incident_objects[0] (INC-B-LEAVE)",
+      "oracle_lie": null,
+      "note": "RATTACHEMENT INCERTAIN : le contrat ne pointe explicitement aucun step vers INC-B-LEAVE/V-B-LEAVE. Propose ici parce que S041 traite le storno/la reconstruction des moyens apres conge sur B ; a confirmer avant de l'exiger telle quelle a l'ecran."
+    },
+    {
+      "assertion_id": "S047.P05",
+      "step": "S047",
+      "chapter": 9,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S047-M02 ou S047-M04 (rattachement propose, a confirmer)"
+      ],
+      "attendu": [
+        {
+          "cible": "absent",
+          "valeur": "M04",
+          "unite": "identite"
+        },
+        {
+          "cible": "remplacant propose",
+          "valeur": "M02",
+          "unite": "identite"
+        },
+        {
+          "cible": "date",
+          "valeur": "2026-11-11",
+          "unite": "date"
+        },
+        {
+          "cible": "logement avant/apres",
+          "valeur": "M03,M04 -> M03,M02",
+          "unite": "occupants"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : incident_objects[1] (INC-B-SICK)",
+      "oracle_lie": null,
+      "note": "RATTACHEMENT INCERTAIN, meme reserve que S041.P04 (le contrat ne nomme pas le step pour V-B-SICK)."
+    },
+    {
+      "assertion_id": "S049.P01",
+      "step": "S049",
+      "chapter": 10,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S049-M01..M05 (variante V-ADVANCE, jouable par n'importe lequel des 5)"
+      ],
+      "attendu": [
+        {
+          "cible": "montant Vorschuss approuve",
+          "valeur": 4000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : isolated_variants (V-ADVANCE).input",
+      "oracle_lie": null,
+      "note": null
+    },
+    {
+      "assertion_id": "S049.P04",
+      "step": "S049",
+      "chapter": 10,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S049-M01..M05 (meme variante)"
+      ],
+      "attendu": [
+        {
+          "cible": "premiere retenue",
+          "valeur": 1500,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "reste apres retenue",
+          "valeur": 2500,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : isolated_variants (V-ADVANCE)",
+      "oracle_lie": "ADVANCE-REMAINDER",
+      "note": null
+    },
+    {
+      "assertion_id": "S052.P04",
+      "step": "S052",
+      "chapter": 11,
+      "checkpoint": "N/A (parametre vehicule, statique)",
+      "instances": [
+        "S052 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "consommation Auto (V-A, V-C)",
+          "valeur": 8,
+          "unite": "L/100km"
+        },
+        {
+          "cible": "consommation Bus (V-B)",
+          "valeur": 12,
+          "unite": "L/100km"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : vehicles[].consumption_l_100km",
+      "oracle_lie": null,
+      "note": null
+    },
+    {
+      "assertion_id": "S053.P01",
+      "step": "S053",
+      "chapter": 11,
+      "checkpoint": "BASE",
+      "instances": [
+        "S053-M01 (V-A)",
+        "S053-M02 (V-A passager)",
+        "S053-M03 (V-B)",
+        "S053-M04 (V-B passager)",
+        "S053-M05 (V-C)"
+      ],
+      "attendu": [
+        {
+          "cible": "V-A conducteur M01, periode",
+          "valeur": "2026-11-02 -> 2026-11-02",
+          "unite": "date"
+        },
+        {
+          "cible": "V-B conducteur M03, periode",
+          "valeur": "2026-11-03 -> 2026-11-03",
+          "unite": "date"
+        },
+        {
+          "cible": "V-C conducteur M05, periode",
+          "valeur": "2026-11-04 -> 2026-11-05",
+          "unite": "date"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : vehicles[].assignment_from/until",
+      "oracle_lie": null,
+      "note": null
+    },
+    {
+      "assertion_id": "S058.P01",
+      "step": "S058",
+      "chapter": 12,
+      "checkpoint": "BASE",
+      "instances": [
+        "S058 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "logement H-A (M01,M02)",
+          "valeur": "capacite 2 ; 2026-11-02 -> 2026-11-03 (1 nuit) ; 3000 cts/pers/nuit ; cout total 6000 cts",
+          "unite": "mixte (pieces/jours/centimes EUR)"
+        },
+        {
+          "cible": "logement H-B (M03,M04)",
+          "valeur": "capacite 2 ; 2026-11-03 -> 2026-11-05 (2 nuits) ; 2000 cts/pers/nuit ; cout total 8000 cts",
+          "unite": "mixte (pieces/jours/centimes EUR)"
+        },
+        {
+          "cible": "logement H-C (M05)",
+          "valeur": "capacite 1 ; 2026-11-04 -> 2026-11-05 (1 nuit) ; 4000 cts/pers/nuit ; cout total 4000 cts",
+          "unite": "mixte (pieces/jours/centimes EUR)"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : housing[]",
+      "oracle_lie": null,
+      "note": "Aucun oracle numerique dedie au logement dans les 56 ; chiffres tires directement de la fixture."
+    },
+    {
+      "assertion_id": "S068.P01",
+      "step": "S068",
+      "chapter": 14,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S068 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "stock initial MAT-DUR-01",
+          "valeur": 10,
+          "unite": "pieces"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : material.opening_stock",
+      "oracle_lie": null,
+      "note": "Le \"cout propose\" de l'assertion n'est PAS fixe par la fixture pour cet article durable reutilisable (seul PSA-EX-01 porte un cout unitaire explicite) : a traiter comme non chiffrable pour la portion cout."
+    },
+    {
+      "assertion_id": "S069.P04",
+      "step": "S069",
+      "chapter": 14,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S069-M01",
+        "S069-M02",
+        "S069-M03",
+        "S069-M04",
+        "S069-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "quantite sortie a M01",
+          "valeur": 3,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M02",
+          "valeur": 1,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M03",
+          "valeur": 1,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M04",
+          "valeur": 1,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M05",
+          "valeur": 1,
+          "unite": "pieces"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : material.issues",
+      "oracle_lie": "MATERIAL-STOCK-ISSUED",
+      "note": "Agrege : stock restant apres les cinq sorties = 3 pieces (dehors 7)."
+    },
+    {
+      "assertion_id": "S070.P04",
+      "step": "S070",
+      "chapter": 14,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S069-M01",
+        "S069-M02",
+        "S069-M03",
+        "S069-M04",
+        "S069-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "quantite sortie a M01",
+          "valeur": 3,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M02",
+          "valeur": 1,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M03",
+          "valeur": 1,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M04",
+          "valeur": 1,
+          "unite": "pieces"
+        },
+        {
+          "cible": "quantite sortie a M05",
+          "valeur": 1,
+          "unite": "pieces"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : material.issues",
+      "oracle_lie": "MATERIAL-STOCK-ISSUED",
+      "note": "Meme quantite reprise explicitement par Materialwirtschaft depuis la vue du salarie."
+    },
+    {
+      "assertion_id": "S071.P04",
+      "step": "S071",
+      "chapter": 14,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S071-M01 (retour partiel)",
+        "S071-M01..M05 (retour complet final)"
+      ],
+      "attendu": [
+        {
+          "cible": "retour partiel M01 (2 sur 3)",
+          "valeur": "stock 5, dehors 5, M01 garde 1 dehors",
+          "unite": "pieces",
+          "detail": "{\"stock\":5,\"outside\":5,\"M01_outside\":1}"
+        },
+        {
+          "cible": "retour complet de tous",
+          "valeur": "stock 10, dehors 0",
+          "unite": "pieces"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : material.after_M01_partial_return_2, material.after_all_returns",
+      "oracle_lie": "MATERIAL-STOCK-PARTIAL, MATERIAL-STOCK-RETURNED",
+      "note": null
+    },
+    {
+      "assertion_id": "S073.P02",
+      "step": "S073",
+      "chapter": 15,
+      "checkpoint": "BASE",
+      "instances": [
+        "S073-M01"
+      ],
+      "attendu": [
+        {
+          "cible": "km proposes (FUEL-A)",
+          "valeur": 200,
+          "unite": "km"
+        },
+        {
+          "cible": "consommation",
+          "valeur": 8,
+          "unite": "L/100km"
+        },
+        {
+          "cible": "prix",
+          "valeur": "1.75",
+          "unite": "EUR/L"
+        },
+        {
+          "cible": "proposition calculee",
+          "valeur": 2800,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : fuel_baseline (FUEL-A)",
+      "oracle_lie": null,
+      "note": "Ledger REEL de la mission (distinct de la variante isolee V-FUEL, hors ledger, voir S076.P02)."
+    },
+    {
+      "assertion_id": "S073.P02",
+      "step": "S073",
+      "chapter": 15,
+      "checkpoint": "BASE",
+      "instances": [
+        "S073-M03"
+      ],
+      "attendu": [
+        {
+          "cible": "km proposes (FUEL-B)",
+          "valeur": 100,
+          "unite": "km"
+        },
+        {
+          "cible": "consommation",
+          "valeur": 12,
+          "unite": "L/100km"
+        },
+        {
+          "cible": "prix",
+          "valeur": "1.75",
+          "unite": "EUR/L"
+        },
+        {
+          "cible": "proposition calculee",
+          "valeur": 2100,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : fuel_baseline (FUEL-B)",
+      "oracle_lie": null,
+      "note": "Ledger REEL de la mission (distinct de la variante isolee V-FUEL, hors ledger, voir S076.P02)."
+    },
+    {
+      "assertion_id": "S073.P02",
+      "step": "S073",
+      "chapter": 15,
+      "checkpoint": "BASE",
+      "instances": [
+        "S073-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "km proposes (FUEL-C)",
+          "valeur": 250,
+          "unite": "km"
+        },
+        {
+          "cible": "consommation",
+          "valeur": 8,
+          "unite": "L/100km"
+        },
+        {
+          "cible": "prix",
+          "valeur": "1.75",
+          "unite": "EUR/L"
+        },
+        {
+          "cible": "proposition calculee",
+          "valeur": 3500,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : fuel_baseline (FUEL-C)",
+      "oracle_lie": null,
+      "note": "Ledger REEL de la mission (distinct de la variante isolee V-FUEL, hors ledger, voir S076.P02)."
+    },
+    {
+      "assertion_id": "S074.P02",
+      "step": "S074",
+      "chapter": 15,
+      "checkpoint": "BASE",
+      "instances": [
+        "S074-M01",
+        "S074-M03",
+        "S074-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "proposition vs situation (FUEL-A, M01)",
+          "valeur": 2800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "proposition vs situation (FUEL-B, M03)",
+          "valeur": 2100,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "proposition vs situation (FUEL-C, M05)",
+          "valeur": 3500,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : fuel_baseline[]",
+      "oracle_lie": "FUEL-PROPOSAL (voir reserve de distinction en S076.P02)",
+      "note": "Trois montants reels distincts par mission (A=2800, B=2100, C=3500 cts), pas une valeur unique pour les 3."
+    },
+    {
+      "assertion_id": "S075.P01",
+      "step": "S075",
+      "chapter": 15,
+      "checkpoint": "BASE",
+      "instances": [
+        "S075-M01",
+        "S075-M03",
+        "S075-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "versement consigne (FUEL-A)",
+          "valeur": 3000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "versement consigne (FUEL-B)",
+          "valeur": 2500,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "versement consigne (FUEL-C)",
+          "valeur": 3500,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : fuel_baseline[].payment_recorded_cents",
+      "oracle_lie": null,
+      "note": null
+    },
+    {
+      "assertion_id": "S076.P02",
+      "step": "S076",
+      "chapter": 15,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "joueur non specifie par le contrat (variante isolee V-FUEL)"
+      ],
+      "attendu": [
+        {
+          "cible": "parametres (km/conso/prix)",
+          "valeur": "200 km, 8 L/100km, 1.75 EUR/L",
+          "unite": "mixte"
+        },
+        {
+          "cible": "proposition recalculee",
+          "valeur": 2800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "recu - paiement",
+          "valeur": -300,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "solde du",
+          "valeur": 300,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : isolated_variants (V-FUEL)",
+      "oracle_lie": "FUEL-PROPOSAL, FUEL-BALANCE",
+      "note": "ATTENTION : coincide numeriquement avec la proposition reelle de M01/A (memes km/conso/prix) mais c'est un EXERCICE ARITHMETIQUE SEPARE (recu 2700 au lieu de 3000 recorde) explicitement \"hors ledger BASE\" selon la fixture. Ne pas confondre avec S073/S074/S075/S077 qui portent le vrai solde (delta 0 pour les 3 missions reelles)."
+    },
+    {
+      "assertion_id": "S076.P05",
+      "step": "S076",
+      "chapter": 15,
+      "checkpoint": "BASE",
+      "instances": [
+        "S076-M01",
+        "S076-M03",
+        "S076-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "solde (FUEL-A)",
+          "valeur": 0,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "solde (FUEL-B)",
+          "valeur": 0,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "solde (FUEL-C)",
+          "valeur": 0,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : fuel_baseline[].balance_delta_cents",
+      "oracle_lie": "FUEL-BALANCE (reserve : l'oracle FUEL-BALANCE=-300 est la variante V-FUEL, pas ce solde reel qui vaut 0)",
+      "note": "Les trois missions reelles sont integralement soldees (delta 0), contrairement a la variante isolee."
+    },
+    {
+      "assertion_id": "S077.P01",
+      "step": "S077",
+      "chapter": 15,
+      "checkpoint": "BASE",
+      "instances": [
+        "S077-M01 (site A)",
+        "S077-M03 (site B)",
+        "S077-M05 (site C)"
+      ],
+      "attendu": [
+        {
+          "cible": "cout rattache au chantier (FUEL-A -> A)",
+          "valeur": 3000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "cout rattache au chantier (FUEL-B -> B)",
+          "valeur": 2500,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "cout rattache au chantier (FUEL-C -> C)",
+          "valeur": 3500,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : fuel_baseline[]",
+      "oracle_lie": null,
+      "note": null
+    },
+    {
+      "assertion_id": "S079.P01",
+      "step": "S079",
+      "chapter": 16,
+      "checkpoint": "DAY0",
+      "instances": [
+        "S079-M01",
+        "S079-M03",
+        "S079-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "mission Sakra M01 (A)",
+          "valeur": "2026-10-21 08:00-16:30",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "mission Sakra M03 (B)",
+          "valeur": "2026-10-21 08:00-16:30",
+          "unite": "date+heure"
+        },
+        {
+          "cible": "mission Sakra M05 (C)",
+          "valeur": "2026-10-21 08:00-16:30",
+          "unite": "date+heure"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : day_shifts[] (sakra=true)",
+      "oracle_lie": null,
+      "note": "T0 = jour reel d'execution ; si le chapitre 16 est joue un autre jour que 2026-10-21, resoudre T0 au jour d'execution (regle du RUN.md), pas cette date figee."
+    },
+    {
+      "assertion_id": "S080.P05",
+      "step": "S080",
+      "chapter": 16,
+      "checkpoint": "BASE",
+      "instances": [
+        "S080-M01..M05"
+      ],
+      "attendu": [
+        {
+          "cible": "minutes nettes Schicht FIN (08:00-16:30, pause 30)",
+          "valeur": 480,
+          "unite": "minutes"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : financial_shifts[].net_minutes, payment_parameters.net_hour_definition",
+      "oracle_lie": "SHIFT-GROSS-M0x (via minutes), PAID-MINUTES",
+      "note": null
+    },
+    {
+      "assertion_id": "S080.P05",
+      "step": "S080",
+      "chapter": 16,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "joueur non specifie (variante V-NIGHT, 22:00-06:00) -- meme assertion que ci-dessus, variante nuit"
+      ],
+      "attendu": [
+        {
+          "cible": "minutes nettes nuit (22:00-06:00, pause 30)",
+          "valeur": 450,
+          "unite": "minutes"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : isolated_variants (V-NIGHT)",
+      "oracle_lie": "NIGHT-NET",
+      "note": "Jour normal hors DST ; distinguer temps civil et duree ecoulee en cas de changement d'heure (la fixture le signale explicitement)."
+    },
+    {
+      "assertion_id": "S082.P02",
+      "step": "S082",
+      "chapter": 16,
+      "checkpoint": "BASE",
+      "instances": [
+        "S080-M01..M05"
+      ],
+      "attendu": [
+        {
+          "cible": "minutes nettes Schicht FIN (08:00-16:30, pause 30)",
+          "valeur": 480,
+          "unite": "minutes"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : financial_shifts[].net_minutes, payment_parameters.net_hour_definition",
+      "oracle_lie": "SHIFT-GROSS-M0x (via minutes), PAID-MINUTES",
+      "note": "Abrechnen fixe la meme valeur retenue (480 min)."
+    },
+    {
+      "assertion_id": "S094.P01",
+      "step": "S094",
+      "chapter": 19,
+      "checkpoint": "BASE",
+      "instances": [
+        "S094 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "facture A",
+          "valeur": 72000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "facture B",
+          "valeur": 64000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "facture C",
+          "valeur": 48000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "complement C",
+          "valeur": 12000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : required_documents (\"factures A=720 EUR, B=640 EUR, C=480 EUR et complement C=120 EUR\")",
+      "oracle_lie": "REVENUE-A, REVENUE-B, REVENUE-C, C-EXTRA-REVENUE",
+      "note": null
+    },
+    {
+      "assertion_id": "S095.P01",
+      "step": "S095",
+      "chapter": 19,
+      "checkpoint": "BASE",
+      "instances": [
+        "S095 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "rapprochement A confirme",
+          "valeur": 72000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : REVENUE-A",
+      "oracle_lie": "REVENUE-A",
+      "note": null
+    },
+    {
+      "assertion_id": "S096.P01",
+      "step": "S096",
+      "chapter": 19,
+      "checkpoint": "C-EXTENSION",
+      "instances": [
+        "S096 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "supplement Nachtrag C",
+          "valeur": 12000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : extension_C.extra_revenue_cents",
+      "oracle_lie": "C-EXTRA-REVENUE",
+      "note": null
+    },
+    {
+      "assertion_id": "S097.P02",
+      "step": "S097",
+      "chapter": 19,
+      "checkpoint": "C-EXTENSION",
+      "instances": [
+        "S097 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "C-EXTRA-REVENUE",
+          "valeur": 12000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C-EXTRA-COST",
+          "valeur": 7600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C-FINAL-COST",
+          "valeur": 41000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C-FINAL-REVENUE",
+          "valeur": 60000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C-FINAL-RESULT",
+          "valeur": 19000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "COMPANY-FINAL-COST",
+          "valeur": 165600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "COMPANY-FINAL-REVENUE",
+          "valeur": 196000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "COMPANY-FINAL-RESULT",
+          "valeur": 30400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C-PROFIT-DELTA",
+          "valeur": 4400,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json / contract.numeric_oracles (checkpoint C-EXTENSION)",
+      "oracle_lie": "C-EXTRA-REVENUE, C-EXTRA-COST, C-FINAL-*, COMPANY-FINAL-*, C-PROFIT-DELTA",
+      "note": null
+    },
+    {
+      "assertion_id": "S121.P01",
+      "step": "S121",
+      "chapter": 25,
+      "checkpoint": "BASE",
+      "instances": [
+        "S121 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "A / material",
+          "valeur": 4000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "A / fuel",
+          "valeur": 3000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "A / accommodation",
+          "valeur": 6000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "A / vehicle",
+          "valeur": 2000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "A / manual",
+          "valeur": 1000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "B / material",
+          "valeur": 2000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "B / fuel",
+          "valeur": 2500,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "B / accommodation",
+          "valeur": 8000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "B / vehicle",
+          "valeur": 3000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "B / training_tuition",
+          "valeur": 10000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "B / psa_delivery",
+          "valeur": 2000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "B / manual",
+          "valeur": 1500,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C / material",
+          "valeur": 3000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C / fuel",
+          "valeur": 3500,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C / accommodation",
+          "valeur": 4000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C / vehicle",
+          "valeur": 2500,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "C / manual",
+          "valeur": 2000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : sites[].other_costs_cents",
+      "oracle_lie": null,
+      "note": "Lignes de cout DESIGN detaillees par chantier (material/fuel/accommodation/vehicle/manual + formation/PSA sur B)."
+    },
+    {
+      "assertion_id": "S122.P01",
+      "step": "S122",
+      "chapter": 25,
+      "checkpoint": "BASE",
+      "instances": [
+        "S122 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "OTHER-COSTS (agrege)",
+          "valeur": 60000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : OTHER-COSTS",
+      "oracle_lie": "OTHER-COSTS",
+      "note": null
+    },
+    {
+      "assertion_id": "S123.P02",
+      "step": "S123",
+      "chapter": 25,
+      "checkpoint": "BASE",
+      "instances": [
+        "S123 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "depense totale conservee malgre redistribution (Pauschal)",
+          "valeur": 60000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : OTHER-COSTS",
+      "oracle_lie": "OTHER-COSTS, COST-A/B/C",
+      "note": null
+    },
+    {
+      "assertion_id": "S124.P01",
+      "step": "S124",
+      "chapter": 25,
+      "checkpoint": "mixte BASE/C-EXTENSION",
+      "instances": [
+        "S124 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "OTHER-COSTS",
+          "valeur": 60000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "WAGES-A",
+          "valeur": 32800,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "WAGES-B",
+          "valeur": 38800,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "WAGES-C",
+          "valeur": 18400,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "PSA-COST",
+          "valeur": 2000,
+          "unite": "centimes EUR",
+          "checkpoint": "VARIANTS"
+        },
+        {
+          "cible": "C-EXTRA-COST",
+          "valeur": 7600,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json / contract.numeric_oracles",
+      "oracle_lie": "OTHER-COSTS, WAGES-A/B/C, PSA-COST, C-EXTRA-COST",
+      "note": null
+    },
+    {
+      "assertion_id": "S125.P01",
+      "step": "S125",
+      "chapter": 25,
+      "checkpoint": "BASE",
+      "instances": [
+        "S125 (COMMUN) - par chantier A/B/C"
+      ],
+      "attendu": [
+        {
+          "cible": "WAGES-A",
+          "valeur": 32800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "COST-A",
+          "valeur": 48800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "REVENUE-A",
+          "valeur": 72000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "RESULT-A",
+          "valeur": 23200,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "WAGES-B",
+          "valeur": 38800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "COST-B",
+          "valeur": 67800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "REVENUE-B",
+          "valeur": 64000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "RESULT-B",
+          "valeur": -3800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "WAGES-C",
+          "valeur": 18400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "COST-C",
+          "valeur": 33400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "REVENUE-C",
+          "valeur": 48000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "RESULT-C",
+          "valeur": 14600,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json / contract.numeric_oracles",
+      "oracle_lie": "WAGES-A/B/C, COST-A/B/C, REVENUE-A/B/C, RESULT-A/B/C",
+      "note": null
+    },
+    {
+      "assertion_id": "S125.P03",
+      "step": "S125",
+      "chapter": 25,
+      "checkpoint": "mixte BASE/C-EXTENSION",
+      "instances": [
+        "S125 (COMMUN) - totaux projet/entreprise"
+      ],
+      "attendu": [
+        {
+          "cible": "PROJECT-COST",
+          "valeur": 150000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "PROJECT-REVENUE",
+          "valeur": 184000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "PROJECT-RESULT",
+          "valeur": 34000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "COMPANY-COST",
+          "valeur": 158000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "COMPANY-RESULT",
+          "valeur": 26000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "C-FINAL-COST",
+          "valeur": 41000,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "C-FINAL-REVENUE",
+          "valeur": 60000,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "C-FINAL-RESULT",
+          "valeur": 19000,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "COMPANY-FINAL-COST",
+          "valeur": 165600,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "COMPANY-FINAL-REVENUE",
+          "valeur": 196000,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "COMPANY-FINAL-RESULT",
+          "valeur": 30400,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "C-PROFIT-DELTA",
+          "valeur": 4400,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json / contract.numeric_oracles",
+      "oracle_lie": "PROJECT-*, COMPANY-*, C-FINAL-*, COMPANY-FINAL-*, C-PROFIT-DELTA",
+      "note": null
+    },
+    {
+      "assertion_id": "S126.P01",
+      "step": "S126",
+      "chapter": 26,
+      "checkpoint": "mixte BASE/C-EXTENSION",
+      "instances": [
+        "S126-M01",
+        "S126-M02",
+        "S126-M03",
+        "S126-M04",
+        "S126-M05"
+      ],
+      "attendu": [
+        {
+          "cible": "MONTH-GROSS-M01",
+          "valeur": 17600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "MONTH-GROSS-M02",
+          "valeur": 15200,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "MONTH-GROSS-M03",
+          "valeur": 24400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "MONTH-GROSS-M04",
+          "valeur": 14400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "MONTH-GROSS-M05",
+          "valeur": 26400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "GROSS-ALL",
+          "valeur": 98000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "FINAL-MONTH-GROSS-M05",
+          "valeur": 31000,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "FINAL-GROSS-ALL",
+          "valeur": 102600,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json / contract.numeric_oracles",
+      "oracle_lie": "MONTH-GROSS-M01..M05, GROSS-ALL, FINAL-MONTH-GROSS-M05, FINAL-GROSS-ALL",
+      "note": "Egalement verifie aux etapes S127, S130, S131 (meme attendu, pas reecrit en double ci-dessous)."
+    },
+    {
+      "assertion_id": "S127.P02",
+      "step": "S127",
+      "chapter": 26,
+      "checkpoint": "mixte",
+      "instances": [
+        "S127-M01..M05"
+      ],
+      "attendu": [
+        {
+          "cible": "PAID-MINUTES (total toutes personnes, BASE)",
+          "valeur": 2880,
+          "unite": "minutes"
+        },
+        {
+          "cible": "FINAL-PAID-MINUTES (apres extension C)",
+          "valeur": 3000,
+          "unite": "minutes",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "AZK-CLOSING (variante V-AZK)",
+          "valeur": 360,
+          "unite": "minutes",
+          "checkpoint": "VARIANTS"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json ; isolated_variants (V-AZK)",
+      "oracle_lie": "PAID-MINUTES, FINAL-PAID-MINUTES, AZK-CLOSING",
+      "note": "PAID-MINUTES/FINAL-PAID-MINUTES sont des totaux COMPAGNIE (toutes personnes), pas un chiffre par salarie."
+    },
+    {
+      "assertion_id": "S128.P01",
+      "step": "S128",
+      "chapter": 26,
+      "checkpoint": "BASE",
+      "instances": [
+        "S128-M05 (Buero)",
+        "S128-M01/M02/M03/M04 : non concerne par le chiffre Buero"
+      ],
+      "attendu": [
+        {
+          "cible": "minutes Buero M05",
+          "valeur": 240,
+          "unite": "minutes"
+        },
+        {
+          "cible": "taux Buero M05",
+          "valeur": 2000,
+          "unite": "centimes EUR / heure"
+        },
+        {
+          "cible": "brut Buero M05",
+          "valeur": 8000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "03-FIXTURE-5-MA.json : office{}",
+      "oracle_lie": "BUERO-M05",
+      "note": null
+    },
+    {
+      "assertion_id": "S129.P01",
+      "step": "S129",
+      "chapter": 26,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S129-M01..M05 (variante V-ADVANCE, jouable par n'importe lequel)"
+      ],
+      "attendu": [
+        {
+          "cible": "reste au decompte",
+          "valeur": 2500,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : ADVANCE-REMAINDER",
+      "oracle_lie": "ADVANCE-REMAINDER",
+      "note": null
+    },
+    {
+      "assertion_id": "S129.P03",
+      "step": "S129",
+      "chapter": 26,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S129-M01..M05 (meme variante)"
+      ],
+      "attendu": [
+        {
+          "cible": "solde apres storno",
+          "valeur": 4000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : ADVANCE-AFTER-STORNO",
+      "oracle_lie": "ADVANCE-AFTER-STORNO",
+      "note": null
+    },
+    {
+      "assertion_id": "S130.P02",
+      "step": "S130",
+      "chapter": 26,
+      "checkpoint": "mixte",
+      "instances": [
+        "S130-M01..M05"
+      ],
+      "attendu": [
+        {
+          "cible": "montant exportable M01",
+          "valeur": 17600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "montant exportable M02",
+          "valeur": 15200,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "montant exportable M03",
+          "valeur": 24400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "montant exportable M04",
+          "valeur": 14400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "montant exportable M05",
+          "valeur": 26400,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : MONTH-GROSS-M01..M05",
+      "oracle_lie": "MONTH-GROSS-M01..M05, GROSS-ALL",
+      "note": "Meme attendu que S126.P01 ; verifie ici au moment de l'export."
+    },
+    {
+      "assertion_id": "S131.P01",
+      "step": "S131",
+      "chapter": 26,
+      "checkpoint": "mixte",
+      "instances": [
+        "S131-M01..M05"
+      ],
+      "attendu": [
+        {
+          "cible": "bulletin M01",
+          "valeur": 17600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "bulletin M02",
+          "valeur": 15200,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "bulletin M03",
+          "valeur": 24400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "bulletin M04",
+          "valeur": 14400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "bulletin M05",
+          "valeur": 26400,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : MONTH-GROSS-M01..M05",
+      "oracle_lie": "MONTH-GROSS-M01..M05",
+      "note": "Meme attendu que S126.P01 ; verifie ici dans le Profil du salarie."
+    },
+    {
+      "assertion_id": "S136.P01",
+      "step": "S136",
+      "chapter": 27,
+      "checkpoint": "BASE",
+      "instances": [
+        "S136 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "WAGES-A",
+          "valeur": 32800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "RESULT-A",
+          "valeur": 23200,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "WAGES-B",
+          "valeur": 38800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "RESULT-B",
+          "valeur": -3800,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "WAGES-C",
+          "valeur": 18400,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "RESULT-C",
+          "valeur": 14600,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "PROJECT-COST",
+          "valeur": 150000,
+          "unite": "centimes EUR"
+        },
+        {
+          "cible": "PROJECT-REVENUE",
+          "valeur": 184000,
+          "unite": "centimes EUR"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json",
+      "oracle_lie": "WAGES-A/B/C, RESULT-A/B/C, PROJECT-COST, PROJECT-REVENUE",
+      "note": null
+    },
+    {
+      "assertion_id": "S139.P02",
+      "step": "S139",
+      "chapter": 28,
+      "checkpoint": "VARIANTS",
+      "instances": [
+        "S139 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "stock materiel final (apres fin de chantier)",
+          "valeur": 10,
+          "unite": "pièces"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json : MATERIAL-STOCK-RETURNED",
+      "oracle_lie": "MATERIAL-STOCK-RETURNED",
+      "note": "Reconfirmation en fin de chantier qu'aucun solde materiel ne reste ouvert."
+    },
+    {
+      "assertion_id": "S144.P02",
+      "step": "S144",
+      "chapter": 29,
+      "checkpoint": "mixte",
+      "instances": [
+        "S144 (COMMUN)"
+      ],
+      "attendu": [
+        {
+          "cible": "RESULT-A",
+          "valeur": 23200,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "RESULT-B",
+          "valeur": -3800,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "RESULT-C",
+          "valeur": 14600,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "PROJECT-RESULT",
+          "valeur": 34000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "COMPANY-RESULT",
+          "valeur": 26000,
+          "unite": "centimes EUR",
+          "checkpoint": "BASE"
+        },
+        {
+          "cible": "C-FINAL-RESULT",
+          "valeur": 19000,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "COMPANY-FINAL-RESULT",
+          "valeur": 30400,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        },
+        {
+          "cible": "C-PROFIT-DELTA",
+          "valeur": 4400,
+          "unite": "centimes EUR",
+          "checkpoint": "C-EXTENSION"
+        }
+      ],
+      "source": "SOLL-RECALCUL.json",
+      "oracle_lie": "RESULT-A/B/C, PROJECT-RESULT, COMPANY-RESULT, C-FINAL-RESULT, COMPANY-FINAL-RESULT, C-PROFIT-DELTA",
+      "note": "Dernier passage : bilan final, tous profils."
+    }
+  ],
+  "non_fixees_par_la_fixture": [
+    {
+      "assertion_id": "S025.P01",
+      "step": "S025",
+      "chapter": 5,
+      "manque": "La faisabilite de C (periode/fonctions/besoins) est evaluee AVANT la decision commerciale ; la fixture ne donne pas de chiffre de besoin (ex: quantite de materiel/heures requises) pour cette evaluation prealable, seule la decision finale (extension_C) est chiffree.",
+      "pour_fixer": "Il faudrait que la fixture pose un jeu de besoins explicite pour l'etude de faisabilite elle-meme (avant que extension_C existe), independant du resultat retenu."
+    },
+    {
+      "assertion_id": "S055.P03",
+      "step": "S055",
+      "chapter": 11,
+      "manque": "Echeances ADAC/assurance (dates, montants) pour les vehicules V-A/V-B/V-C ne sont pas donnees par la fixture.",
+      "pour_fixer": "Ajouter aux vehicules une date d'echeance ADAC/assurance et un montant de reference."
+    },
+    {
+      "assertion_id": "S056.P02",
+      "step": "S056",
+      "chapter": 11,
+      "manque": "Le montant d'une estimation de dommage (Schaden) n'est semes nulle part dans la fixture.",
+      "pour_fixer": "Ajouter un objet \"incident vehicule\" avec un montant d'estimation explicite si ce cas doit etre chiffre."
+    },
+    {
+      "assertion_id": "S060.P01",
+      "step": "S060",
+      "chapter": 12,
+      "manque": "L'echeancier de paiement du logement (montant par echeance, date d'echeance) n'est pas detaille ; seul le TOTAL (nuits x tarif/nuit/personne, deja utilise en S058) est fixe.",
+      "pour_fixer": "Ajouter un plan d'echeances explicite si le parcours de paiement logement doit etre chiffre echeance par echeance."
+    },
+    {
+      "assertion_id": "S078.P04",
+      "step": "S078",
+      "chapter": 16,
+      "manque": "La variante V-STORNO (mission confirmee puis annulee, Ausfall paye ou non) ne porte, dans la fixture, qu'un texte narratif (\"chaque statut conserve ses propres effets\"), sans montant ni regle de calcul d'Ausfall chiffres.",
+      "pour_fixer": "Il faudrait que la fixture fixe explicitement : l'Ausfall est-il paye ou non pour ce cas, et si oui sur quelle base horaire/quel taux."
+    }
+  ]
+}
