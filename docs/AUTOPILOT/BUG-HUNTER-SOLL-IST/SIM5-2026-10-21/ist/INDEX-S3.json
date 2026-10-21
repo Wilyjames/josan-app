@@ -1,0 +1,120 @@
+{
+ "schema": "sim5-s3-index-v1",
+ "ligne": "S3",
+ "maj_le": "2026-10-21T10:42:55.269Z",
+ "monde_vide": true,
+ "profils": [
+  {
+   "role": "master",
+   "fichier": "SIM5-2026-10-21/ist/profile-master.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "chefin",
+   "fichier": "SIM5-2026-10-21/ist/profile-chefin.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "teamleiter",
+   "fichier": "SIM5-2026-10-21/ist/profile-teamleiter.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "einsatzleiter",
+   "fichier": "SIM5-2026-10-21/ist/profile-einsatzleiter.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "verwaltung",
+   "fichier": "SIM5-2026-10-21/ist/profile-verwaltung.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "lohn",
+   "fichier": "SIM5-2026-10-21/ist/profile-lohn.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "projektmanager",
+   "fichier": "SIM5-2026-10-21/ist/profile-projektmanager.json",
+   "mesurable_par_S3": true,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "statistiker",
+   "fichier": "SIM5-2026-10-21/ist/profile-statistiker.json",
+   "mesurable_par_S3": true,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "lnb",
+   "fichier": "SIM5-2026-10-21/ist/profile-lnb.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "qm",
+   "fichier": "SIM5-2026-10-21/ist/profile-qm.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "kraftstoff",
+   "fichier": "SIM5-2026-10-21/ist/profile-kraftstoff.json",
+   "mesurable_par_S3": true,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "fuhrpark",
+   "fichier": "SIM5-2026-10-21/ist/profile-fuhrpark.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "material",
+   "fichier": "SIM5-2026-10-21/ist/profile-material.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "unterkunft",
+   "fichier": "SIM5-2026-10-21/ist/profile-unterkunft.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "fahrgemeinschaft",
+   "fichier": "SIM5-2026-10-21/ist/profile-fahrgemeinschaft.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  },
+  {
+   "role": "mitarbeiter",
+   "fichier": "SIM5-2026-10-21/ist/profile-mitarbeiter.json",
+   "mesurable_par_S3": false,
+   "ecarts": 0,
+   "blancs": 1
+  }
+ ]
+}

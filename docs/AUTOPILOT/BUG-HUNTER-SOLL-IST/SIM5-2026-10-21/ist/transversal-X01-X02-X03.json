@@ -1,97 +1,212 @@
 {
-  "schema": "sim5-s3-transversal-ist-v1",
-  "ligne": "S3",
-  "soll_ref": "DROITS-ATTENDUS.md section 5",
-  "crosscuts": [
-    {
-      "id": "X01-GOOD-ACTOR-projektmanager",
-      "title": "GOOD ACTOR",
-      "expected": "Le bon acteur realise l'acte prevu et son identite est conservee.",
-      "profil": "projektmanager",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X01-GOOD-ACTOR-statistiker",
-      "title": "GOOD ACTOR",
-      "expected": "Le bon acteur realise l'acte prevu et son identite est conservee.",
-      "profil": "statistiker",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X01-GOOD-ACTOR-kraftstoff",
-      "title": "GOOD ACTOR",
-      "expected": "Le bon acteur realise l'acte prevu et son identite est conservee.",
-      "profil": "kraftstoff",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X02-WRONG-ACTOR-projektmanager",
-      "title": "WRONG ACTOR",
-      "expected": "Un acteur non autorise est refuse avant ecriture ; aucun effet metier ni fuite.",
-      "profil": "projektmanager",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X02-WRONG-ACTOR-statistiker",
-      "title": "WRONG ACTOR",
-      "expected": "Un acteur non autorise est refuse avant ecriture ; aucun effet metier ni fuite.",
-      "profil": "statistiker",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X02-WRONG-ACTOR-kraftstoff",
-      "title": "WRONG ACTOR",
-      "expected": "Un acteur non autorise est refuse avant ecriture ; aucun effet metier ni fuite.",
-      "profil": "kraftstoff",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X03-LIVE-RIGHT-projektmanager",
-      "title": "LIVE RIGHT REMOVED",
-      "expected": "Droit retire apres ouverture : un nouvel appel est refuse sans recharger pour contourner.",
-      "profil": "projektmanager",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X03-LIVE-RIGHT-statistiker",
-      "title": "LIVE RIGHT REMOVED",
-      "expected": "Droit retire apres ouverture : un nouvel appel est refuse sans recharger pour contourner.",
-      "profil": "statistiker",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    },
-    {
-      "id": "X03-LIVE-RIGHT-kraftstoff",
-      "title": "LIVE RIGHT REMOVED",
-      "expected": "Droit retire apres ouverture : un nouvel appel est refuse sans recharger pour contourner.",
-      "profil": "kraftstoff",
-      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
-      "status": "BLOCKED_ENV",
-      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
-      "evidence": []
-    }
-  ]
+ "schema": "sim5-s3-transversal-ist-v2",
+ "ligne": "S3",
+ "soll_ref": "DROITS-ATTENDUS.md § 5",
+ "maj_le": "2026-10-21T10:42:55.269Z",
+ "niveau_preuve": "BROWSER_STAGING (ce qui est mesuré) / BLOCKED_ENV (le reste, nommé)",
+ "ecarts": [
+  {
+   "id": "ABW-X02-WRONG-ACTOR-kraftstoff-1",
+   "instance": "X02-WRONG-ACTOR-kraftstoff",
+   "assertion": "Un acteur non autorisé est refusé avant écriture ; aucun effet métier ni fuite.",
+   "soll": "DROITS-ATTENDUS.md § 5",
+   "ist": "FAILED — 2 adresse(s) interdite(s) servie(s) à « kraftstoff » : berichte, speicher",
+   "impact": "un acteur non autorisé atteint un écran d'un autre métier",
+   "bloquant": false,
+   "repro": "ouvrir p-rolle-kraftstoff sur le staging, demander par l'URL l'adresse de l'écran nommé, relire location.pathname"
+  }
+ ],
+ "blancs": [
+  {
+   "id": "BLANC-X01-GOOD-ACTOR-ACTE",
+   "cause": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ferme_quand": "S1 a bâti le monde (S002 et les chapitres qui créent les objets des cinq salariés) et l'a écrit dans RUN/WELT-SIM5.json"
+  },
+  {
+   "id": "BLANC-X02-WRONG-ACTOR-ACTE",
+   "cause": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ferme_quand": "S1 a bâti le monde (S002 et les chapitres qui créent les objets des cinq salariés) et l'a écrit dans RUN/WELT-SIM5.json"
+  },
+  {
+   "id": "BLANC-X03-RETRAIT-DE-DROIT",
+   "cause": "le retrait d'un droit en cours de session exige l'écran Stammdaten → Schreibrechte (master / chefin / teamleiter, roles.js:1754) ; aucun de ces trois comptes n'appartient à S3",
+   "ferme_quand": "une ligne qui tient master, chefin ou teamleiter (S1) retire un droit nommé pendant qu'une session S3 est ouverte, ou la coordination confie ce transversal à cette ligne-là"
+  }
+ ],
+ "crosscuts": [
+  {
+   "id": "X01-GOOD-ACTOR-projektmanager",
+   "title": "GOOD ACTOR",
+   "expected": "Le bon acteur réalise l'acte prévu et son identité est conservée.",
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (?), son menu est exactement celui de son profil, et ses 0 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": []
+  },
+  {
+   "id": "X01-GOOD-ACTOR-statistiker",
+   "title": "GOOD ACTOR",
+   "expected": "Le bon acteur réalise l'acte prévu et son identité est conservée.",
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 8 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/statistiker.json"
+   ]
+  },
+  {
+   "id": "X01-GOOD-ACTOR-kraftstoff",
+   "title": "GOOD ACTOR",
+   "expected": "Le bon acteur réalise l'acte prévu et son identité est conservée.",
+   "profil": "kraftstoff",
+   "konto": "p-rolle-kraftstoff",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 7 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/kraftstoff.json"
+   ]
+  },
+  {
+   "id": "X02-WRONG-ACTOR-projektmanager",
+   "title": "WRONG ACTOR",
+   "expected": "Un acteur non autorisé est refusé avant écriture ; aucun effet métier ni fuite.",
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "PASS_PARTIEL",
+   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 0 adresses interdites à « projektmanager » demandées par l'URL, 0 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": []
+  },
+  {
+   "id": "X02-WRONG-ACTOR-statistiker",
+   "title": "WRONG ACTOR",
+   "expected": "Un acteur non autorisé est refusé avant écriture ; aucun effet métier ni fuite.",
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "PASS_PARTIEL",
+   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 14 adresses interdites à « statistiker » demandées par l'URL, 14 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/statistiker.json"
+   ]
+  },
+  {
+   "id": "X02-WRONG-ACTOR-kraftstoff",
+   "title": "WRONG ACTOR",
+   "expected": "Un acteur non autorisé est refusé avant écriture ; aucun effet métier ni fuite.",
+   "profil": "kraftstoff",
+   "konto": "p-rolle-kraftstoff",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "FAILED",
+   "ist": "FAILED — 2 adresse(s) interdite(s) servie(s) à « kraftstoff » : berichte, speicher",
+   "evidence": [
+    "evidence/S3-profils/kraftstoff.json"
+   ]
+  },
+  {
+   "id": "X03-LIVE-RIGHT-projektmanager",
+   "title": "LIVE RIGHT REMOVED",
+   "expected": "Droit retiré après ouverture : un nouvel appel est refusé sans recharger pour contourner.",
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « projektmanager » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.",
+   "evidence": []
+  },
+  {
+   "id": "X03-LIVE-RIGHT-statistiker",
+   "title": "LIVE RIGHT REMOVED",
+   "expected": "Droit retiré après ouverture : un nouvel appel est refusé sans recharger pour contourner.",
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « statistiker » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.",
+   "evidence": [
+    "evidence/S3-profils/statistiker.json"
+   ]
+  },
+  {
+   "id": "X03-LIVE-RIGHT-kraftstoff",
+   "title": "LIVE RIGHT REMOVED",
+   "expected": "Droit retiré après ouverture : un nouvel appel est refusé sans recharger pour contourner.",
+   "profil": "kraftstoff",
+   "konto": "p-rolle-kraftstoff",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « kraftstoff » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.",
+   "evidence": [
+    "evidence/S3-profils/kraftstoff.json"
+   ]
+  }
+ ]
 }

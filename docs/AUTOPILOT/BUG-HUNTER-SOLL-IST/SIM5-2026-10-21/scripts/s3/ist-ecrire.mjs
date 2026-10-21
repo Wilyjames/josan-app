@@ -44,19 +44,36 @@ const MIENS = ["projektmanager", "statistiker", "kraftstoff"];
 
 const CAUSE_MONDE = "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.";
 
+/** Une mesure ne compte que si son relevé est COMPLET. Un relevé partiel
+ *  (session coupée, run en cours) ou produit par une version de l'instrument
+ *  qui ne disait pas encore « COMPLET » ne doit JAMAIS devenir un verdict :
+ *  il se lit « mesure en cours », pas « écart ». (Leçon du 21.10 : deux
+ *  adresses lues avant que la maison soit posée se présentaient comme
+ *  « servies ».) */
 function mesureDe(role) {
   const p = `evidence/S3-profils/${role}.json`;
-  return existsSync(join(RUN, p)) ? { chemin: p, m: lire(p) } : null;
+  if (!existsSync(join(RUN, p))) return null;
+  const m = lire(p);
+  if (m.etat_du_releve !== "COMPLET") return { chemin: p, m, incomplet: true };
+  return { chemin: p, m };
 }
 
 /** Le résumé d'une mesure d'écran, pour le champ `ist` des cinq contrôles. */
 function resumeMesure(role, mes) {
   if (!mes) return null;
+  if (mes.incomplet) return {
+    menu: `EN_COURS — le relevé d'écran de « ${role} » n'est pas terminé (evidence/S3-profils/${role}.json ne porte pas « etat_du_releve: COMPLET ») : aucun verdict n'en est tiré.`,
+    ecrans_propres: "EN_COURS",
+    acces_interdit: `EN_COURS — relevé non terminé ; ni PASS ni ECART ne se déduisent d'une mesure partielle.`,
+    mutations_metier_du_run: null,
+    incomplet: true,
+  };
   const m = mes.m;
   const menu = m.menu_soll_ist;
   const inter = m.ecrans_interdits || [];
   const servis = inter.filter((x) => x.verdict === "SERVI");
   const rabattus = inter.filter((x) => x.verdict === "RABATTU");
+  const indecis = inter.filter((x) => String(x.verdict || "").startsWith("INDECIS"));
   const miennes = m.mes_ecrans || [];
   const ouvertes = miennes.filter((x) => x.arrivee && x.arrivee.ok);
   return {
@@ -64,9 +81,11 @@ function resumeMesure(role, mes) {
       ? `PASS — le menu servi au profil « ${role} » est exactement DISPO_ALLOW.${role} (${menu.observe.length} vues), relu à l'écran du staging`
       : `ECART — menu servi ≠ DISPO_ALLOW.${role} ; manquantes : ${menu.manquantes.join(", ") || "aucune"} ; en trop : ${menu.en_trop.join(", ") || "aucune"}`,
     ecrans_propres: `${ouvertes.length}/${miennes.length} écrans du profil ouverts à l'écran (${miennes.map((x) => `${x.vue}:${x.arrivee && x.arrivee.ok ? "ouvert" : "refusé"}`).join(", ")})`,
-    acces_interdit: servis.length === 0
-      ? `PASS — ${rabattus.length}/${inter.length} adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives`
-      : `ECART — ${servis.length} adresse(s) interdite(s) SERVIE(S) : ${servis.map((x) => x.vue).join(", ")}`,
+    acces_interdit: servis.length > 0
+      ? `ECART — ${servis.length} adresse(s) interdite(s) SERVIE(S) à ce profil : ${servis.map((x) => x.vue).join(", ")}`
+      : indecis.length > 0
+        ? `PASS PARTIEL — ${rabattus.length}/${inter.length} adresses interdites RABATTUES, aucune servie, aucune mutation métier ; ${indecis.length} indécise(s) (la maison ne s'est pas posée à temps, donc aucun verdict n'est tiré) : ${indecis.map((x) => x.vue).join(", ")}`
+        : `PASS — ${rabattus.length}/${inter.length} adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives`,
     mutations_metier_du_run: (m.mutations_metier_du_run || []).length,
   };
 }
@@ -83,7 +102,7 @@ for (const dep of contrat.departments) {
   const ecarts = [];
   const blancs = [];
 
-  if (aMoi && resume) {
+  if (aMoi && resume && !resume.incomplet) {
     if (resume.menu.startsWith("ECART")) ecarts.push({
       id: `ABW-DEP-${role}-MENU-1`, instance: `DEP-${role}-*`, assertion: "le menu servi au profil est exactement DISPO_ALLOW[<profil>]",
       soll: `DISPO_ALLOW.${role} (src/lib/roles.js:198)`, ist: resume.menu, impact: "un écran de trop ou de moins change ce que ce métier peut voir",
@@ -111,7 +130,10 @@ for (const dep of contrat.departments) {
         statut: MONDE_VIDE ? "BLOCKED_ENV" : "NOT_RUN",
         detail: `les écrans du profil s'ouvrent (${resume ? resume.ecrans_propres : "non mesuré"}), mais l'ACTE autorisé porte sur un objet de ${c.employee} qui n'existe pas encore : ${CAUSE_MONDE}`,
       },
-      "3_acces_interdit_refuse_sans_mutation": { statut: resume && !resume.acces_interdit.startsWith("ECART") ? "PASS" : "FAILED", detail: resume ? resume.acces_interdit : "non mesuré" },
+      "3_acces_interdit_refuse_sans_mutation": {
+        statut: !resume ? "NOT_RUN" : resume.acces_interdit.startsWith("ECART") ? "FAILED" : resume.acces_interdit.startsWith("PASS PARTIEL") ? "PASS_PARTIEL" : "PASS",
+        detail: resume ? resume.acces_interdit : "non mesuré",
+      },
       "4_absence_justifiee": { statut: "PASS", detail: `l'absence d'objet de ${c.employee} dans ce domaine est NOMMÉE ici comme un blanc d'environnement (monde non bâti), jamais rendue comme un refus ni comme une liste vide légitime.` },
       "0_menu_du_profil": { statut: resume && !resume.menu.startsWith("ECART") ? "PASS" : "FAILED", detail: resume ? resume.menu : "non mesuré" },
     };
@@ -174,9 +196,10 @@ for (const c of X) {
       statut = "BLOCKED_ENV";
       ist = `BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (${m ? m.arrivee.chemin : "?"}), son menu est exactement celui de son profil, et ses ${m ? (m.mes_ecrans || []).length : 0} écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : ${CAUSE_MONDE}`;
     } else if (c.id.startsWith("X02")) {
+      const indecisX = inter.filter((x) => String(x.verdict || "").startsWith("INDECIS"));
       statut = servis.length === 0 ? "PASS_PARTIEL" : "FAILED";
       ist = servis.length === 0
-        ? `PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : ${inter.length} adresses interdites à « ${role} » demandées par l'URL, ${inter.length - servis.length} RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (${mut.length} mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, ${CAUSE_MONDE}`
+        ? `PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : ${inter.length} adresses interdites à « ${role} » demandées par l'URL, ${inter.length - servis.length - indecisX.length} RABATTUES par l'app, 0 servie${indecisX.length ? `, ${indecisX.length} indécise(s) sans verdict (${indecisX.map((x) => x.vue).join(", ")})` : ""} ; et aucune mutation métier observée sur le réseau pendant ces tentatives (${mut.length} mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, ${CAUSE_MONDE}`
         : `FAILED — ${servis.length} adresse(s) interdite(s) servie(s) à « ${role} » : ${servis.map((x) => x.vue).join(", ")}`;
     } else {
       statut = "BLOCKED_ENV";
