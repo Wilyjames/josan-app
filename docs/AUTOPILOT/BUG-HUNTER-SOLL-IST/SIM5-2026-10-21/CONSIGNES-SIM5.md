@@ -62,6 +62,41 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
+## 0 ter. Le journal des bascules — à relire avant de clore un chapitre
+
+Une autre fenêtre déploie l'application pendant que nous mesurons. **Chaque
+fichier de mesure porte son `build_servi`, lu sur la page** : c'est ce qui
+distingue une mesure valide d'une mesure prise à cheval sur deux codes.
+
+| Heure (Berlin) | Build servi | Commit | Ce qui change |
+|---|---|---|---|
+| 21.10, 05 h 51 | `index-BvEHn-A8.js` | `185da26c5` | clause 552 : Material dans la Schicht du Mitarbeiter, « 200 ARB » devient « 200 HELFER » |
+| 21.10, 11 h 24 | `index-C4T0R-zg.js` | `263e32aa0` | clause 553 : l'empreinte de la fonction se compare par code, les confirmations Helfer ne se relisent plus « geändert » |
+| 21.10, **~12 h 40 annoncée** | `index-CpZ1VDes.js` | `95034b32a` | clause 554, voir ci-dessous |
+
+**⚠ La bascule de ~12 h 40 touche trois choses que nous mesurons :**
+
+1. **La ligne Material change de forme** dans la Schicht du Mitarbeiter et dans
+   le texte WhatsApp : désormais « Warnkegel 3 Stück, Vorhaltung (LKW 7) », les
+   lignes séparées par « ; ». Concerne le chapitre 14 et tout écran de Schicht
+   vu par un salarié. Une forme relevée avant 12 h 40 n'est plus la forme
+   attendue après.
+2. **Une Sollbesetzung enregistrée sous un ancien sigle ne peint plus la Schicht
+   incomplète.** Concerne le chapitre 6. Nos cinq salariés jouent `150 SA`,
+   `100 SI`, `250 BE`, `300 SAS` et `400 ATWS B` — pas `200` — donc l'effet
+   devrait nous épargner ; vérifie-le plutôt que de le supposer.
+3. **Le Gewinn par Baustelle peut baisser** si une Pauschale du Kostenmodell
+   porte un ancien sigle : elle s'applique de nouveau. Concerne le chapitre 25
+   et les oracles de rentabilité. **Si un montant de rentabilité change entre
+   deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
+   `build_servi` avant d'écrire un écart.**
+
+**Que faire d'un chapitre qui enjambe une bascule :** il se rejoue. Ne le ferme
+pas, note le blanc avec sa cause (`bascule <heure>, build <ancien> → <nouveau>`)
+et reprends-le sur le build stable. Après chaque bascule, la coordination fond
+la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
+origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
+
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
 Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
