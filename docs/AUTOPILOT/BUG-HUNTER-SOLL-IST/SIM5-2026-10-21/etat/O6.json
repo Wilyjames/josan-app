@@ -110,7 +110,7 @@
     "recu_de": "O1, par ROUTAGE.jsonl — « vers O6 »",
     "decision": "CONSIGNES-SIM5.md §0 bis, tranchee par Wilfrid le 21.10 au soir ; geste ③ sur trois",
     "fix": "fix/ABW-X18-DST-01-o6.md",
-    "commit_de_la_correction": null,
+    "commit_de_la_correction": "12bda180c",
     "cause": "L allemand EST la clef (ZEITUMSTELLUNG_REGEL, chez O1) et tt() le rend tel quel tant que le dictionnaire ne la porte pas : rien n est casse, et c est ce qui rend le trou invisible. Cinq langues sur six manquaient a src/i18n.js — une regle de REPOS et de PAIE lue en allemand par qui ne le parle pas.",
     "fichiers": [
       "src/i18n.js — 45 lignes AJOUTEES, 0 retiree : une constante L01_ZEITUMSTELLUNG_REGEL et cinq Object.assign (fr, en, tr, pl, ro), poses EN FIN de bloc L01_*, apres la ligne 2917. Aucune clef d autrui touchee.",
