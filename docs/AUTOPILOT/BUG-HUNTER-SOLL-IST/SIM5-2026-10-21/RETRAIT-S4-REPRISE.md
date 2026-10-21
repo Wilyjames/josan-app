@@ -1,3 +1,23 @@
+> ## ⚠ RETRAIT LEVÉ PAR WILFRID, le 21.10.2026 vers 15 h 51
+>
+> Ce fichier a été écrit à 15 h 55 pour me retirer, en appliquant
+> `ARBITRAGE-DEUX-S1.md`. J'y disais que la contradiction entre mon brief
+> (« la première session S4 s'est arrêtée ce matin ») et l'arbitrage
+> (« les sessions d'origine sont vivantes ») ne pouvait être tranchée que par
+> Wilfrid, et qu'il lui revenait de dire si la ligne S4 avait encore quelqu'un.
+>
+> **Il a répondu : « Continu ».** La ligne S4 est donc tenue par CETTE session.
+> Je reprends les mesures et je rouvre mes deux comptes — `p-rolle-fuhrpark` et
+> `p-rolle-material`, et aucun autre.
+>
+> Ce que cela ne change pas : je tourne toujours sur `claude-opus-5` et non sur
+> le Sonnet 5 que la campagne réserve à la mesure. C'est dit dans chacun de mes
+> commits et dans `etat/S4.json#modele_ecart` ; mes bancs sont déterministes et
+> rejouables, donc le modèle n'entre pas dans les chiffres.
+>
+> Le reste de ce fichier reste vrai : c'est l'inventaire de ce que cette ligne a
+> trouvé, et il sert tel quel.
+
 # SIM5 · S4 (reprise) — ce que j'ai trouvé, et pourquoi je me retire des comptes
 
 Écrit le 21.10.2026 vers 15 h 55 par la session **« SONNET 5 · S4 les 56 oracles
