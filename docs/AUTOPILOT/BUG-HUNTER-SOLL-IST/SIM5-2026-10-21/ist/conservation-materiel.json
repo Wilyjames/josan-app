@@ -1,0 +1,150 @@
+{
+  "schema": "sim5-s4-conservation-stock-v1",
+  "genere_le": "2026-10-21T15:43:45.526Z",
+  "niveau": "ENGINE",
+  "raison": "État de référence AVANT la bascule du lot « Lager et unités » (clause 555), qui touche le chapitre 14 et les oracles de matériel. Les consignes nomment la conservation du stock parmi ce qui NE DOIT PAS bouger, et préviennent qu'un mauvais rattachement d'article la casserait « sans que rien ne le dise ». Un défaut muet ne se voit qu'en comparant à un état mesuré avant.",
+  "avertissement": "ENGINE ne ferme aucune étape d'écran. L'attente vient de 03-FIXTURE-5-MA.json, jamais du moteur.",
+  "code_mesure": {
+    "head": "9c98bce5ff95fb8224863e2a66d1dc3c59ffa88a",
+    "src_modifie": []
+  },
+  "build_servi": {
+    "staging": "index-CpZ1VDes.js",
+    "lu_le": "2026-10-21T15:43:55.000Z",
+    "comment_lu": "GET anonyme sur la racine du staging (aucun compte ouvert), grep sur assets/index-*.js. Clause 554, inchangé depuis 13h06 — la bascule 555 « Lager et unités » annoncée vers 18h05 n'a pas encore eu lieu à cette lecture.",
+    "reconfirmation": "16/16 reconfirmé sur ce HEAD après fusion de origin/sim5/kampagne (19155411b) — aucune valeur n'a changé depuis la mesure précédente sur index-C4T0R-zg.js puis index-CpZ1VDes.js."
+  },
+  "controles_total": 16,
+  "concordants": 16,
+  "ecarts": [],
+  "controles": [
+    {
+      "id": "CONS-1-LAGER",
+      "attendu": 3,
+      "mesure": 3,
+      "ok": true,
+      "chemin": "artikelStand(5 ausgabe).imLager"
+    },
+    {
+      "id": "CONS-1-DEHORS",
+      "attendu": 7,
+      "mesure": 7,
+      "ok": true,
+      "chemin": "artikelStand(5 ausgabe).draussen"
+    },
+    {
+      "id": "CONS-1-SOMME",
+      "attendu": 10,
+      "mesure": 10,
+      "ok": true,
+      "chemin": "imLager + draussen + defekt = stock initial"
+    },
+    {
+      "id": "CONS-1-PAR-SITE",
+      "attendu": {
+        "A": 4,
+        "B": 2,
+        "C": 1
+      },
+      "mesure": {
+        "A": 4,
+        "B": 2,
+        "C": 1
+      },
+      "ok": true,
+      "chemin": "artikelStand(5 ausgabe).jeBaustelle"
+    },
+    {
+      "id": "CONS-2-LAGER",
+      "attendu": 5,
+      "mesure": 5,
+      "ok": true,
+      "chemin": "artikelStand(+rueckgabe 2 de M01).imLager"
+    },
+    {
+      "id": "CONS-2-DEHORS",
+      "attendu": 5,
+      "mesure": 5,
+      "ok": true,
+      "chemin": "artikelStand(+rueckgabe 2 de M01).draussen"
+    },
+    {
+      "id": "CONS-2-SOMME",
+      "attendu": 10,
+      "mesure": 10,
+      "ok": true,
+      "chemin": "imLager + draussen + defekt = stock initial"
+    },
+    {
+      "id": "CONS-2-PAR-SITE",
+      "attendu": {
+        "A": 2,
+        "B": 2,
+        "C": 1
+      },
+      "mesure": {
+        "A": 2,
+        "B": 2,
+        "C": 1
+      },
+      "ok": true,
+      "chemin": "artikelStand(...).jeBaustelle après retour partiel"
+    },
+    {
+      "id": "CONS-3-LAGER",
+      "attendu": 10,
+      "mesure": 10,
+      "ok": true,
+      "chemin": "artikelStand(tous retours).imLager"
+    },
+    {
+      "id": "CONS-3-DEHORS",
+      "attendu": 0,
+      "mesure": 0,
+      "ok": true,
+      "chemin": "artikelStand(tous retours).draussen"
+    },
+    {
+      "id": "CONS-3-SOMME",
+      "attendu": 10,
+      "mesure": 10,
+      "ok": true,
+      "chemin": "imLager + draussen + defekt = stock initial"
+    },
+    {
+      "id": "CONS-4-RETOUR-REPETE-LAGER",
+      "attendu": 10,
+      "mesure": 10,
+      "ok": true,
+      "chemin": "artikelStand(tous les retours joués DEUX fois).imLager — ne doit pas dépasser le stock initial"
+    },
+    {
+      "id": "CONS-4-RETOUR-REPETE-DEHORS",
+      "attendu": 0,
+      "mesure": 0,
+      "ok": true,
+      "chemin": "artikelStand(retours doublés).draussen — un retour de trop ne crée pas du « dehors » négatif ni positif"
+    },
+    {
+      "id": "CONS-4-RETOUR-REPETE-SOMME",
+      "attendu": 10,
+      "mesure": 10,
+      "ok": true,
+      "chemin": "conservation tenue malgré le doublon"
+    },
+    {
+      "id": "CONS-5-VERLUST-DEHORS",
+      "attendu": 6,
+      "mesure": 6,
+      "ok": true,
+      "chemin": "une perte documentée solde ce qui est dehors (l'homme n'en est plus comptable)"
+    },
+    {
+      "id": "CONS-5-SCHADEN-DEFEKT",
+      "attendu": 1,
+      "mesure": 1,
+      "ok": true,
+      "chemin": "un dégât nommé entre au compteur défectueux"
+    }
+  ]
+}

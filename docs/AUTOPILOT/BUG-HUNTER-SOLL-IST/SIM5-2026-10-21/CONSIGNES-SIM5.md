@@ -62,6 +62,29 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
+**21.10 au soir — un ordre donné puis repris dans la même demi-heure : les sept
+lignes restent FERMÉES, et le temps réel se joue autrement.** Le premier mot de
+Wilfrid : « lance deja les opus qui corrige les fehler en temps reel ». Le
+second, qui tranche : « non ce n est pas une bonne idee les opus en veille il
+vont consommer le nutzung pour rien ». Ce qui reste du premier ordre, c'est le
+**temps réel** ; ce que le second retire, c'est la **veille payante**. La règle
+finale :
+
+- **Aucun Opus ouvert sans écart en main.** Une session ouverte qui attend
+  consomme le Nutzung pour rien — et une session ouverte sans travail trouve du
+  travail, ce qui est pire.
+- **La veille est gratuite.** La coordination tient un guetteur git (un script,
+  pas un agent) sur les branches des cinq mesures : au premier `ABW-*` poussé
+  dans `RUN/ist/*` ou `RUN/ROUTAGE.jsonl`, elle ouvre **dans la minute** la
+  ligne de correction dont le périmètre reçoit la cause, l'écart dans son brief.
+- **Ouvrir ne coûte plus de temps de pose.** Les sept arbres `josan-sim5-o1` à
+  `o7` sont posés d'avance sur leurs branches `sim5/korrektur*`, jonction
+  `node_modules` et `.env` compris : la ligne qui ouvre commence à la cause,
+  pas au checkout.
+- Tout le reste du paragraphe ci-dessus tient : pas de relecture statique, pas
+  de correctif d'avance, aucun compte staging pour un correcteur, aucun
+  déploiement, la fermeture d'une étape reste à la ligne de mesure.
+
 ## 0 quater. L'épisode des sessions en double est CLOS — ne te retire pas
 
 Il a existé ce matin deux sessions par ligne, et `ARBITRAGE-DEUX-S1.md`
@@ -115,9 +138,48 @@ page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
    vu par un salarié. Une forme relevée avant 12 h 40 n'est plus la forme
    attendue après.
 2. **Une Sollbesetzung enregistrée sous un ancien sigle ne peint plus la Schicht
-   incomplète.** Concerne le chapitre 6. Nos cinq salariés jouent `150 SA`,
-   `100 SI`, `250 BE`, `300 SAS` et `400 ATWS B` — pas `200` — donc l'effet
-   devrait nous épargner ; vérifie-le plutôt que de le supposer.
+   incomplète.** Concerne le chapitre 6.
+
+   > **⚠ Correction du 21.10 à 19 h 25 : ce paragraphe disait une chose fausse,
+   > et c'est S4 qui l'a mesurée au lieu de la croire.** J'avais écrit que nos
+   > cinq salariés ne jouent pas `200`, donc que la fixture était épargnée. La
+   > conclusion tient, mais **la raison était fausse** : deux de nos cinq codes
+   > sont eux aussi renommés par `normFunktion` — `250 BE` devient `250 BAE` et
+   > `400 ATWS B` devient `400 ATWS BED`. Trois salariés portent un sigle
+   > renommé dans leurs qualifications : M01 et M03 (`250 BE`), M05 (`250 BE` et
+   > `400 ATWS B`). Leur **fonction active** reste `150 SA`, inchangée.
+   >
+   > Ce qui nous épargne **aujourd'hui**, c'est autre chose : la fixture ne
+   > porte aucun Kostenmodell ni aucune Pauschale, donc il n'y a rien à
+   > ré-appliquer.
+   >
+   > **⚠⚠ ET CETTE EXEMPTION A UNE DATE DE PÉREMPTION, fixée par Wilfrid le
+   > 21.10 : « dans le jeu il doit avoir les coûts, tout doit être simulé ».**
+   > Le monde du jeu ne reste pas sans coûts : **le chapitre 25 les crée.**
+   > S121 fait saisir une dépense manuelle par la Verwaltung, S122 fait entrer
+   > au Statistiker ses propres coûts dans le Kostenmodell, S123 les affecte,
+   > S124 relit l'inventaire, S125 rend la Rentabilität je Baustelle puis le
+   > Wirtschaft. Les coûts de la fixture — matériel, carburant, logement,
+   > véhicule, formation, PSA, coûts manuels, chantier par chantier —
+   > **doivent être SAISIS DANS L'APPLICATION**, pas seulement exister dans un
+   > fichier. C'est une simulation d'entreprise, pas une feuille de calcul.
+   >
+   > **Donc, dès que le chapitre 25 est joué, « il n'y a rien à ré-appliquer »
+   > devient faux.** Une Pauschale portant un ancien sigle s'appliquerait de
+   > nouveau, et le Gewinn je Baustelle baisserait sans qu'aucun geste ne
+   > l'explique. La ligne qui joue le chapitre 25 relit donc cette mise en garde
+   > **avant de saisir le premier coût**, et celle qui mesure la rentabilité
+   > regarde le `build_servi` avant de conclure à un écart.
+   >
+   > C'est la forme d'erreur la plus coûteuse de cette campagne : **un fait
+   > d'absence se périme plus vite qu'un fait de présence.** « Il n'y a aucun
+   > coût dans le monde » était vrai à 19 h 25 et cessera de l'être au
+   > chapitre 25.
+   >
+   > **Ce qui reste à voir à l'écran**, car cette mesure est au moteur et ne dit
+   > rien de l'affichage : la Sollbesetzung au chapitre 6 et le Gewinn je
+   > Baustelle au chapitre 25. `src/lib/sollBesetzung.js` a changé dans cette
+   > bascule.
 3. **Le Gewinn par Baustelle peut baisser** si une Pauschale du Kostenmodell
    porte un ancien sigle : elle s'applique de nouveau. Concerne le chapitre 25
    et les oracles de rentabilité. **Si un montant de rentabilité change entre
@@ -206,6 +268,20 @@ la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
 origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
+
+**Tout doit être simulé, les coûts compris — 21.10 au soir.** Son mot : « dans
+le jeu il doit avoir les coûts, tout doit être simulé ». Les montants de la
+fixture ne sont pas un tableau de référence à comparer de loin : ils se
+**saisissent dans l'application**, par le profil qui en a le droit, au chapitre
+où le scénario le prévoit. Les coûts de chaque chantier (matériel, carburant,
+logement, véhicule, formation, PSA, coûts manuels), les recettes, le modèle de
+coûts du Statistiker et ses affectations entrent dans Josan comme le ferait
+l'entreprise. Une rentabilité calculée sur des coûts jamais saisis ne mesure
+rien.
+
+Conséquence pratique : aucune ligne ne note « BLOCKED » un coût au motif que la
+fixture le donne déjà. Le chiffre de la fixture est l'**attendu** ;
+l'application doit le produire après qu'on l'y a mis.
 
 Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
 réversibles d'un mot de lui. Une contradiction nouvelle ne s'arbitre pas ici :

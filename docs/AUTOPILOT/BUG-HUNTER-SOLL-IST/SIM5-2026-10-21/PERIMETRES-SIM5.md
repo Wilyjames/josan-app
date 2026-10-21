@@ -54,6 +54,29 @@ Les transversaux d'acteur **X01 GOOD ACTOR, X02 WRONG ACTOR et X03 LIVE RIGHT
 REMOVED** restent à S3 sur ses propres portes ; chaque autre ligne les mesure
 aussi sur les portes qu'elle traverse, et S3 les rassemble.
 
+### ⚠ Quatre transversaux exigent un compte qu'une seule ligne détient
+
+Relevé le 21.10 en écrivant `RECETTES-TRANSVERSAUX.md`, donc **avant** de s'y
+casser les dents à l'écran. Ces quatre-là ne se jouent pas sous les comptes de
+la ligne qui les porte :
+
+| Contrôle | Ce qu'il exige | Qui l'a |
+|---|---|---|
+| **X03** droit retiré en direct | un compte habilité à changer les droits (master, chefin, teamleiter) | **S1** |
+| **X04** mois fermé | un compte capable de fermer un mois, et un mois réellement fermé | **S1** |
+| **X14** changement de compte, volet salarié | les comptes `p-sim5-m0*` | **S1** |
+| **X16** langues, volet salarié | les cinq salariés, chacun dans sa langue | **S1** |
+
+**Aucune ligne ne prend le compte d'une autre pour autant.** La ligne qui porte
+le contrôle écrit sa demande dans `RUN/DEMANDES-MA.jsonl` — en nommant l'écran,
+le geste et ce qu'il faut relever — et **S1 le joue et dépose la preuve**. La
+ligne demandeuse garde la responsabilité du verdict : c'est elle qui lit la
+preuve et conclut.
+
+Et cela ajoute une dépendance que S1 doit connaître : **X04 attend qu'un mois
+soit vraiment fermé au chapitre 28**. Avant cela, c'est un blanc nommé, pas un
+échec.
+
 Les transversaux restants se jouent là où ils tombent : X05 MISSING REASON, X06
 CAS, X07 DOUBLE CLICK, X08 IDEMPOTENCE, X09 AUDIT, X10 NOTIFICATION, X11
 RÜCKWEG, X13 offline et X20 frontière humaine appartiennent à **S1**, qui les
@@ -84,6 +107,12 @@ vide :
 
 - **S1** finit la connexion du harnais, gèle les paramètres
   (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+  **S1 est le semeur du monde** (mot de Wilfrid du 21.10 au soir : « il doit
+  avoir un agent qui seme le monde qui nexiste pas encore ») : priorité absolue
+  aux gestes qui créent les objets de jeu, les transversaux fins passent après,
+  et un push après chaque chapitre pour que les quatre autres lignes se
+  débloquent. Un second semeur sur les mêmes comptes déconnecterait le premier
+  (la règle des jetons) : le semeur est S1, et il n'y en a qu'un.
 
 > **⚠ Correction de la coordination, 21.10 vers 12 h 30 — l'essai de fumée se
 > joue PAR LIGNE, sur ses propres comptes.** Ce paragraphe demandait à S1
@@ -130,3 +159,11 @@ vide :
   contre-vérifié**, avec cet écart dans son brief — pas avant. Leur travail déjà
   poussé (`RUN/etat/O*.json`, leurs branches `sim5/korrektur*`) reste acquis et
   sert de point de reprise.
+
+  **21.10 au soir — ordre donné puis repris : elles restent fermées, mais
+  l'ouverture devient immédiate.** « lance deja les opus qui corrige les fehler
+  en temps reel », puis « non ce n est pas une bonne idee les opus en veille il
+  vont consommer le nutzung pour rien ». Un guetteur git gratuit surveille les
+  écarts poussés ; les sept arbres `josan-sim5-o1..o7` sont posés d'avance ; au
+  premier écart prouvé, la ligne concernée s'ouvre dans la minute, l'écart dans
+  son brief — et pas avant.

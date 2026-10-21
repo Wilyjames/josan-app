@@ -153,3 +153,35 @@ est un, et c'est précisément ce que la décision met à l'épreuve.
   à reprendre au chapitre 3.
 - Deux `SOLL_TO_DECIDE` au gel des paramètres (`RUN/SOLL-ABGLEICH.md`) : le
   modèle LNW ci-dessus, et l'effet qui en découle sur la Rentabilität.
+
+## 21.10, 20 h — les écarts de S5 étaient là depuis l'après-midi, trois lignes Opus ouvrent
+
+Le guetteur gratuit, à sa **première passe**, a trouvé 29 écarts `ABW-*` poussés
+sur `origin/sim5/mesure-s5` entre 13 h 45 et 15 h 35, niveau `BROWSER_STAGING`,
+57 captures à l'appui — et restés sans correcteur pendant quatre heures. La
+leçon : une veille qui n'existe pas ne coûte rien et ne voit rien.
+
+Wilfrid a tranché deux fois dans l'heure : « lance deja les opus qui corrige
+les fehler en temps reel », puis « non ce n est pas une bonne idee les opus en
+veille il vont consommer le nutzung pour rien ». Règle finale : guetteur
+gratuit, Opus ouverts seulement avec un écart en main — et c'est le cas.
+
+**Le routage de ce lot** (la cause tranchera, `ROUTAGE.jsonl` fait foi) :
+
+| Ligne | Écarts | Domaine |
+|---|---|---|
+| O1 la coque | ABW-X12-PERSIST-01, ABW-X14-ACCOUNT-01/02 | langue qui ne vit que dans l'appareil ; 181 clefs locales survivent à la déconnexion |
+| O3 le planning | ABW-X18-DST-01 | aucune règle de comptage affichée sur la semaine du passage à l'heure d'hiver |
+| O6 les moyens | ABW-X16-LANG-01..25 | libellés restés allemands, clefs absentes du dictionnaire, phrases à nombre, actions invisibles à 375 px, textes qui débordent |
+
+**Et une attribution de la coordination : `src/i18n.js` et `src/i18n.auto.js`
+sont à la racine de `src`, hors de tout périmètre — ils sont PRÊTÉS à O6 pour
+ce lot**, avec `src/components/`. `App.jsx` reste à O1, sans partage.
+
+⚠ Ces écarts ont été mesurés sur le build du lot 554 ; l'écran sert 555 depuis
+18 h 52. Chaque correcteur reproduit sur la tête courante d'abord ; un écart
+disparu sur 555 se ferme « périmé par la bascule », preuve à l'appui.
+
+La contre-épreuve de S2 n'est pas sautée : elle se jouera quand S2 ouvrira
+(au premier chapitre poussé), et **aucun correctif n'entre dans la campagne
+sans la relecture d'écran de la ligne de mesure propriétaire**.

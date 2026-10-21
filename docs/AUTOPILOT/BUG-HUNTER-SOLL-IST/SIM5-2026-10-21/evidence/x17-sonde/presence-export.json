@@ -1,0 +1,135 @@
+{
+  "quand": "2026-10-21T10:20:42.491Z",
+  "nature": "SONDE DE PRÉSENCE, PAS X17",
+  "comptes": [
+    {
+      "konto": "p-rolle-material",
+      "ecrans": [
+        {
+          "vue": "material",
+          "atteint": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/material/kw43-2026",
+          "commandes_export": [],
+          "nombre": 0
+        },
+        {
+          "vue": "matverfolgung",
+          "atteint": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/matverfolgung",
+          "commandes_export": [],
+          "nombre": 0
+        },
+        {
+          "vue": "datencenter",
+          "atteint": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/datencenter",
+          "commandes_export": [],
+          "nombre": 0
+        }
+      ],
+      "abandons_garde": [],
+      "maison_posee": true,
+      "vues_du_profil": [
+        "lage",
+        "assistent",
+        "monat",
+        "plan",
+        "quartal",
+        "bilanz",
+        "postfach",
+        "datencenter",
+        "material",
+        "matverfolgung",
+        "msgs",
+        "todos",
+        "abweichungen",
+        "dokumentation",
+        "konto",
+        "showroom"
+      ]
+    },
+    {
+      "konto": "p-rolle-fuhrpark",
+      "ecrans": [
+        {
+          "vue": "fzliste",
+          "atteint": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/fzliste",
+          "commandes_export": [],
+          "nombre": 0
+        },
+        {
+          "vue": "fzkosten",
+          "atteint": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/fzkosten",
+          "commandes_export": [],
+          "nombre": 0
+        },
+        {
+          "vue": "fzfahrten",
+          "atteint": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/fzfahrten",
+          "commandes_export": [],
+          "nombre": 0
+        },
+        {
+          "vue": "datencenter",
+          "atteint": true,
+          "url": "https://josan-app-staging.josan-cockpit.workers.dev/datencenter",
+          "commandes_export": [],
+          "nombre": 0
+        }
+      ],
+      "abandons_garde": [],
+      "maison_posee": true,
+      "vues_du_profil": [
+        "lage",
+        "assistent",
+        "monat",
+        "plan",
+        "quartal",
+        "bilanz",
+        "postfach",
+        "datencenter",
+        "msgs",
+        "todos",
+        "fahrgemeinschaft",
+        "fzliste",
+        "fzzuord",
+        "fzprotokoll",
+        "fzpostfach",
+        "fzfuehrerschein",
+        "fzadac",
+        "fzwartung",
+        "fzereignis",
+        "fzfahrten",
+        "fzversicherung",
+        "fzkosten",
+        "abweichungen",
+        "dokumentation",
+        "konto",
+        "showroom"
+      ]
+    }
+  ],
+  "verdict": {
+    "conclusion": "NON CONCLUANT. Cette sonde NE PROUVE PAS que la fonction d'export est absente, et ne doit pas être lue ainsi.",
+    "ce_qui_est_acquis": [
+      "Mes deux comptes ouvrent la maison sur le staging (BROWSER_STAGING), et les 7 écrans visés sont réellement atteints (URL relue à chaque fois).",
+      "Les ancres de navigation de la maison fonctionnent : [data-view=...] se clique et l'adresse tient.",
+      "p-rolle-material voit 16 vues, p-rolle-fuhrpark 26. Relevé utile pour la mesure à venir.",
+      "Aucun abandon de la garde réseau sur aucun écran : aucune requête vers la production.",
+      "`kraftstoff` n'est PAS une vue de p-rolle-fuhrpark — ce qui confirme à l'écran l'attribution du contrat : FUEL-PROPOSAL et FUEL-BALANCE appartiennent au compte p-rolle-kraftstoff (S3), pas au mien."
+    ],
+    "pourquoi_le_zero_ne_vaut_rien": [
+      "PIÈGE « Wird geladen » (CONSIGNES-SIM5.md §5, nommé explicitement) : l'écran fzkosten portait encore « Wird geladen … » au moment de l'inventaire. Son zéro ne mesure que ma propre impatience, pas l'écran.",
+      "ÉCRANS VIDES DE DONNÉES : le Datencenter affiche « DATENCENTER (0) », zéro document. Une commande d'export est très souvent rendue conditionnellement, quand il y a quelque chose à exporter. Un zéro sur un écran vide ne distingue pas « pas de fonction » de « rien à exporter ».",
+      "DÉTECTEUR PAR LE TEXTE : les commandes de cette maison sont souvent des icônes (☰, 🔎, 🔗, ⇅, 🗑). Une icône d'export sans texte ni aria-label échapperait à mon filtre.",
+      "ÉCRANS À ONGLETS : la vue Material porte au moins quatre onglets (« Woche (bearbeiten) », « Verlauf », « Bestand & Radar », « Material-Lage mit Verbrauch », plus un coupé au bord de la capture). Je n'ai inventorié que l'onglet ouvert par défaut. Un export vit très bien derrière un onglet que je n'ai pas ouvert."
+    ],
+    "ce_qu_il_faut_faire_a_la_place": "Rejouer X17 une fois le monde bâti, sur des écrans qui portent des données : attendre la disparition de « Wird geladen » (pas un délai fixe), puis TÉLÉCHARGER le fichier et l'OUVRIR pour en analyser identité, période, lignes, montants, version et périmètre. Un téléchargement n'est pas une preuve, et une absence de bouton sur un écran vide non plus.",
+    "donc": "Le blanc BLANC-S4-02 (X17) reste exactement ce qu'il était : un blanc de prérequis « objet pas encore créé ». Je ne le requalifie PAS en non-implémentation.",
+    "nuance": "Un point mérite d'être noté sans être surinterprété : la vue fzliste n'est PAS vide — elle porte « FUHRPARK — FAHRZEUGE (9) », neuf véhicules de données préexistantes du staging — et n'a pourtant montré aucune commande d'export dans l'onglet ouvert. Cela ne suffit toujours pas à conclure (icônes sans texte, onglets non ouverts), mais c'est le seul des sept écrans où le zéro ne s'explique pas par l'absence de données. À reprendre en priorité quand X17 se jouera pour de vrai.",
+    "captures": "Sept captures (900x420, haut de page). Vérifiées une par une : aucune ne montre de personne — véhicules, matériel et chrome de la maison uniquement."
+  }
+}
