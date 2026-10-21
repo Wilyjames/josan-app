@@ -2915,6 +2915,51 @@ Object.assign(I18N.ro,{
   [L01_VERDIENST]:"C\u00e2\u0219tiguri = ore nete \u00d7 salariu pe or\u0103 pe func\u021bie (date de baz\u0103) + sporuri. Estimare brut\u0103 f\u0103r\u0103 deduceri.",
   [L01_KEINE_IST]:"Nicio or\u0103 efectiv\u0103 \u00eenregistrat\u0103 \u2014 nu exist\u0103 nimic de confirmat."
 });
+// ------------------------------------------------------------
+//  SIM5 · ABW-X18-DST-01, geste ③ (O6) — LA REGLE DU CHANGEMENT
+//  D HEURE SE DIT EN SIX LANGUES.
+//
+//  POSEE EN FIN DE BLOC L01_*, apres les clefs d autrui ET apres la
+//  derniere ligne que les artefacts du LAUF 4 citent par numero dans ce
+//  fichier (`src/i18n.js:2869`) : aucune citation ne se decale.
+//
+//  L allemand EST la clef. Il s ecrit chez O1
+//  (`src/modules/schale/zeitumstellung.js`, `ZEITUMSTELLUNG_REGEL`)
+//  et `ZeitumstellungHinweis.jsx` le rend par
+//  `tt(ZEITUMSTELLUNG_REGEL).replace("{stunden}", …)` : la
+//  traduction passe D ABORD, le nombre s interpole APRES.
+//
+//  ⚠ LE NOMBRE N ENTRE JAMAIS DANS LA CLEF NI DANS UNE TRADUCTION.
+//  `{stunden}` vaut 25 en octobre et 23 fin mars. Une clef par
+//  valeur ferait deux phrases pour une seule regle. Le marqueur est donc
+//  present une fois et une seule dans chacune des six langues —
+//  `.replace` avec une chaine ne remplace que la PREMIERE occurrence.
+//
+//  ⚠ LE POLONAIS DIT « h » A DESSEIN — NE PAS LE DECLINER. Le nom
+//  polonais s accorde avec le nombre : 23 veut « godziny », 25 veut
+//  « godzin ». Avec un nombre interpole, une seule clef ne peut pas
+//  porter les deux, et deux clefs sont interdites par la regle
+//  ci-dessus. « h » est l unite que la maison ecrit deja ailleurs
+//  (« h/W », `fmtH`), et elle reste juste des deux cotes de
+//  l annee. Le ROUMAIN, lui, est sur : 23 comme 25 prennent « de ore »
+//  (regle des nombres ≥ 20). Allemand, francais, anglais et turc n ont
+//  aucun accord a craindre.
+//
+//  Le roumain ci-dessous ecrit \u0219 / \u021b (VIRGULE souscrite), et non le
+//  \u015f / \u0163 turc a CEDILLE — la faute exacte que L02 cure 21 fois juste
+//  en dessous.
+//
+//  Banc : src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-
+//  fuenf-sprachen.test.js (20 clauses). Comme les douze clefs
+//  au-dessus, ces six rejoignent `i18n.auto.js` a la fusion, et ce
+//  bloc se retire avec elles.
+// ------------------------------------------------------------
+const L01_ZEITUMSTELLUNG_REGEL = "Diese Woche tr\u00e4gt die Zeitumstellung: Stunden z\u00e4hlen als tats\u00e4chlich verstrichene Zeit \u2014 die Nacht der Umstellung dauert {stunden} Stunden. Das gilt f\u00fcr Ruhezeit und Lohn.";
+Object.assign(I18N.fr,{[L01_ZEITUMSTELLUNG_REGEL]:"Cette semaine porte le changement d'heure : les heures se comptent en temps r\u00e9ellement \u00e9coul\u00e9 \u2014 la nuit du changement dure {stunden} heures. Cela vaut pour le repos et la paie."});
+Object.assign(I18N.en,{[L01_ZEITUMSTELLUNG_REGEL]:"This week carries the clock change: hours count as time actually elapsed \u2014 the night of the change lasts {stunden} hours. This applies to rest periods and pay."});
+Object.assign(I18N.tr,{[L01_ZEITUMSTELLUNG_REGEL]:"Bu hafta saat de\u011fi\u015fimini ta\u015f\u0131yor: saatler ger\u00e7ekten ge\u00e7en s\u00fcre olarak say\u0131l\u0131r \u2014 de\u011fi\u015fim gecesi {stunden} saat s\u00fcrer. Bu, dinlenme s\u00fcresi ve \u00fccret i\u00e7in ge\u00e7erlidir."});
+Object.assign(I18N.pl,{[L01_ZEITUMSTELLUNG_REGEL]:"W tym tygodniu przypada zmiana czasu: godziny liczone s\u0105 jako czas faktycznie up\u0142ywaj\u0105cy \u2014 noc zmiany trwa {stunden} h. Dotyczy to odpoczynku i wynagrodzenia."});
+Object.assign(I18N.ro,{[L01_ZEITUMSTELLUNG_REGEL]:"Aceast\u0103 s\u0103pt\u0103m\u00e2n\u0103 con\u021bine schimbarea orei: orele se num\u0103r\u0103 ca timp efectiv scurs \u2014 noaptea schimb\u0103rii dureaz\u0103 {stunden} de ore. Acest lucru se aplic\u0103 timpului de odihn\u0103 \u0219i salariului."});
 // ============================================================
 //  BUGS-947 · L02 · LE ROUMAIN ECRIT A LA TURQUE — 21 VALEURS CUREES.
 //

@@ -6,13 +6,16 @@
   "base": "origin/sim5/kampagne",
   "tete_au_depart": "a4e90f89b",
   "commit_de_la_correction": "9e2603f18",
-  "ecrit_le": "2026-10-21T21:10:00+02:00",
-  "statut": "LOT X16-LANG TRAITE — part O6 corrigee et poussee, le reste route",
-
+  "ecrit_le": "2026-10-21T22:05:00+02:00",
+  "statut": "LOT X16-LANG TRAITE (21 h 10) ; geste ③ de la decision DST TRAITE (22 h 05) — les cinq traductions de la regle du changement d heure sont au dictionnaire",
   "perimetre_fichiers": [
-    "src/modules/material/", "src/modules/kraftstoff/", "src/modules/fuhrpark/",
-    "src/modules/unterkunft/", "src/modules/fahrgemeinschaft/",
-    "src/i18n.js (prete pour ce lot)", "src/i18n.auto.js (prete, NON touche)",
+    "src/modules/material/",
+    "src/modules/kraftstoff/",
+    "src/modules/fuhrpark/",
+    "src/modules/unterkunft/",
+    "src/modules/fahrgemeinschaft/",
+    "src/i18n.js (prete pour ce lot)",
+    "src/i18n.auto.js (prete, NON touche)",
     "src/components/ (prete pour ce lot, non touche)"
   ],
   "interdits_respectes": [
@@ -23,7 +26,6 @@
     "aucune migration SQL ecrite",
     "aucune connexion navigateur au staging, aucun deploiement"
   ],
-
   "reprise_apres_coupure": {
     "ce_qui_etait_dans_l_arbre": "src/i18n.auto.js modifie (45 lignes inserees, 9 clefs x 5 langues), cinq copies identiques d un rouge partiel sous evidence/ABW-X16-LANG-{02,05,08,11,14}/fix/rouge.txt, un banc src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js, une sonde src/__tests__/zz-probe-tmp.test.js. Aucun fix/*.md.",
     "ce_qui_a_ete_verifie": "le rouge a ete REJOUE sur le dictionnaire committe : 13 echecs sur 13, il etait reel. Le banc du dictionnaire a ete relu et GARDE tel quel : il dit vrai.",
@@ -33,7 +35,6 @@
     ],
     "ce_qui_manquait_et_a_ete_ajoute": "le banc du dictionnaire aurait verdi SANS QUE L ECRAN CHANGE : pour la moitie des libelles, la cause n est pas la clef manquante mais l appel au traducteur qui manque. Un second banc, qui REND l ecran en francais, a ete ecrit ; il echouait pour cette raison sur le code committe."
   },
-
   "ce_qui_a_ete_corrige": {
     "cause_unique_sur_mes_ecrans": "la decision Unterkunft et l efficacite Fuhrpark composent leur texte en allemand dans la logique, et le composant le peignait tel quel a dix endroits ; et pour les phrases a nombre, la clef entiere n existe pas par nature.",
     "fichiers": [
@@ -56,7 +57,6 @@
       "portes touchees": "aucune : le correctif ne sort d aucun composant"
     }
   },
-
   "verdicts": {
     "ABW-X16-LANG-01": "ROUTE vers O4 (datencenter) et O7 (msgs) — aucun des cinq libelles n est sur un ecran a moi",
     "ABW-X16-LANG-04": "ROUTE vers O4 et O7 — idem, en anglais",
@@ -82,11 +82,10 @@
     "ABW-X16-LANG-22": "ROUTE vers O1, O4, O5, O7 — idem -18, sous fahrgemeinschaft",
     "ABW-X16-LANG-23": "ROUTE vers O4, O7, O1 — idem -19",
     "ABW-X16-LANG-24": "ROUTE vers O4 — idem -20",
-    "ABW-X16-LANG-25": "ROUTE vers O1, O7 — idem -21"
+    "ABW-X16-LANG-25": "ROUTE vers O1, O7 — idem -21",
+    "ABW-X18-DST-01": "CORRIGE (part O6, geste ③ : les cinq traductions au dictionnaire) — les gestes ① (O2) et ② (O1) sont fermes ailleurs, chacun sur sa branche"
   },
-
   "bascule_555": "Les 25 ecarts ont ete mesures sur le build du lot 554 entre 13 h 45 et 15 h 35 ; l ecran sert le lot 555 depuis 18 h 52. Les dix ecarts de ma part ont ete REPRODUITS sur la tete courante : aucun n est perime. Les quinze autres n ont pas ete reproduits par moi — leur cause est hors de mon perimetre, et c est a la ligne qui les recoit de dire s ils tiennent encore.",
-
   "ce_qui_reste_nomme": [
     {
       "quoi": "les gabarits a nombre que l ecran n a PAS montres (tankgeld.js:362 « als Mitfahrer », verbund.js:216, et les variantes de fahrtKosten portant un montant)",
@@ -104,8 +103,62 @@
       "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
     }
   ],
-
-  "prochaine_action": "Aucune de mon cote : mon lot est traite, et une session ouverte sans travail trouve du travail. Ce qui attend quelqu un d autre : (1) la ligne de mesure S5 relit l ecran du staging apres la pose de la coordination — elle seule ferme l etape ; (2) les lignes nommees dans ROUTAGE.jsonl prennent leur part des memes identifiants ; (3) la coordination dit a qui appartient src/styles.js. Si la coordination rouvre une ligne O6, le reste a traiter est nomme ci-dessus, par id.",
-
-  "ou_je_pousse": "sim5/korrektur-o6 uniquement"
+  "prochaine_action": "Aucune de mon cote : le geste ③ est pose et pousse, et une session ouverte sans travail trouve du travail. Ce qui attend quelqu un d autre : (1) le geste ② d O1 doit etre en ligne pour que la phrase traduite atteigne /plan — le dictionnaire seul ne suffit pas ; (2) la ligne de mesure relit l ecran du staging la semaine du 25.10, en polonais et en roumain de preference ; (3) a l integration, la coordination recale le bloc L01_* ou O4, O6 et O7 ajoutent chacun les siens ; (4) le reste du lot X16 nomme plus haut, par id.",
+  "ou_je_pousse": "sim5/korrektur-o6 uniquement",
+  "geste_3_dst": {
+    "abw": "ABW-X18-DST-01",
+    "recu_de": "O1, par ROUTAGE.jsonl — « vers O6 »",
+    "decision": "CONSIGNES-SIM5.md §0 bis, tranchee par Wilfrid le 21.10 au soir ; geste ③ sur trois",
+    "fix": "fix/ABW-X18-DST-01-o6.md",
+    "commit_de_la_correction": null,
+    "cause": "L allemand EST la clef (ZEITUMSTELLUNG_REGEL, chez O1) et tt() le rend tel quel tant que le dictionnaire ne la porte pas : rien n est casse, et c est ce qui rend le trou invisible. Cinq langues sur six manquaient a src/i18n.js — une regle de REPOS et de PAIE lue en allemand par qui ne le parle pas.",
+    "fichiers": [
+      "src/i18n.js — 45 lignes AJOUTEES, 0 retiree : une constante L01_ZEITUMSTELLUNG_REGEL et cinq Object.assign (fr, en, tr, pl, ro), poses EN FIN de bloc L01_*, apres la ligne 2917. Aucune clef d autrui touchee.",
+      "src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js — banc neuf, 20 clauses"
+    ],
+    "rouge": "13 echecs sur 20 — evidence/ABW-X18-DST-01/fix-o6/rouge.txt",
+    "vert": "20 sur 20 — evidence/ABW-X18-DST-01/fix-o6/vert.txt",
+    "textes_entres": {
+      "source": "les cinq textes proposes par O1 dans son entree de routage, repris TELS QUELS — aucune faute manifeste trouvee",
+      "verification": "clef et textes EXTRAITS puis compares caractere par caractere avant la pose, jamais retapes : clef 171 car. identique a ZEITUMSTELLUNG_REGEL (branche O1) et au routage ; fr 176, en 159, tr 162, pl 158, ro 183, les cinq identiques aux textes proposes",
+      "marque": "{stunden} present une fois et une seule dans chacune des six langues ; aucun chiffre fige, ni dans la clef ni dans une traduction",
+      "ecriture": "valeurs en \\uXXXX comme le reste du bloc L01_*, GENEREES et non tapees — le roumain porte \\u0219/\\u021b (virgule souscrite), jamais \\u015f/\\u0163 (cedille turque), la faute que L02 cure 21 fois dans ce meme fichier"
+    },
+    "piege_garde_et_non_defait": {
+      "polonais": "« {stunden} h » et NON un nom decline, A DESSEIN : 23 veut « godziny », 25 veut « godzin » ; avec un nombre interpole une clef unique ne peut pas porter les deux, et deux clefs sont interdites par la regle du nombre. « h » est l unite que la maison ecrit deja (h/W, fmtH) et reste juste des deux cotes de l annee. La clause 6 du banc le garde explicitement : qui le « corrigerait » verra rouge avant l ecran.",
+      "roumain": "« {stunden} de ore » est sur — 23 comme 25 prennent « de ore » (regle des nombres >= 20). Clause 7."
+    },
+    "lignes_citees_par_le_lauf_4": {
+      "relevees_dans_tout_le_depot": [
+        6,
+        10,
+        2098,
+        2233,
+        2309,
+        2461,
+        2831,
+        2833,
+        2838,
+        2863,
+        2869
+      ],
+      "la_plus_haute": 2869,
+      "pose": "apres la ligne 2917 — donc apres toutes",
+      "verification": "les neuf lignes citees comparees UNE A UNE contre HEAD apres la pose : toutes INTACTES. Non suppose depuis la position."
+    },
+    "aucun_vert_perdu": {
+      "banc X18 (neuf)": "20 / 20",
+      "i18n.coverage + doublons + logik + material-antraege + i18n-tardif": "5 fichiers, 38 verts — aucun edite",
+      "gate-sweep + clause-301 + q-b1": "3 fichiers, 55 verts",
+      "src/i18n.js se charge": "import('./src/i18n.js') → 11 exports",
+      "portes touchees": "aucune — le correctif ne sort d aucun composant, il n ajoute que des entrees de dictionnaire",
+      "banc d O1 (13 clauses)": "ne peut pas rougir de mon fait, et c est MESURE : il n importe ni i18n.js ni I18N, n appelle ni tt ni ttFor, rend le composant par renderToStaticMarkup. En banc la langue est l allemand, et tt() rend la chaine telle quelle avant de regarder le dictionnaire. Non rejoue ici : il vit sur la branche d O1, et zeitumstellung.js n existe pas sur la mienne."
+    },
+    "ce_qui_reste_nomme": [
+      "Les cinq textes sont ceux d O1. Je ne parle ni le turc, ni le polonais, ni le roumain : le piege polonais est tranche et garde, le reste de ces trois phrases est NOMME comme relisible, pas comme verifie par un locuteur.",
+      "Ce bloc est un ABRI, pas une maison : la note n°273 du meme fichier pose la regle inverse. Ces six clefs suivent les douze du lot X16 — elles rejoignent i18n.auto.js a la fusion et le bloc L01_* se retire avec elles.",
+      "La fusion devra RECALER ce bloc, pas le recopier : O4 et O7 ajoutent les leurs au meme endroit en ce moment, sur leurs branches. Conflits d ajout a l integration, par la coordination.",
+      "L ECRAN N A PAS ETE RELU. Ce geste atteste le DICTIONNAIRE, mesure par ttFor. Que la phrase traduite apparaisse sur /plan la semaine du 25.10 demande le geste ② d O1 et une lecture d ecran par la ligne de mesure : aucun staging, aucun deploiement ici."
+    ]
+  }
 }
