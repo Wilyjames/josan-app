@@ -2,49 +2,93 @@
   "schema": "sim5-s2-contre-v1",
   "ligne": "S2",
   "role": "contre-épreuve",
-  "genere_le": "2026-10-21T12:12:00+02:00",
-  "objet": "Reproduction indépendante de la SEULE affirmation actuellement reproductible : le blocage d'environnement déclaré par S1, S3, S5 et par la session S2 précédente — « JOSAN_V10_KAMPAGNE_PASSWORT est absente, aucune connexion au staging n'est possible ».",
-  "pourquoi_c_est_le_seul_objet": "Au 21.10.2026 12:12 (Europe/Berlin), aucune ligne de mesure n'a déclaré un seul écart (champ repro) ni un seul PASS : S3 = 24 instances BLOCKED_ENV, S5 = 30 instances BLOCKED_ENV/NOT_RUN et 0 PASS, S4 = 56 oracles au niveau ENGINE (qui ne ferme aucune étape d'écran), S1 = aucun RUN/ist/kapitel-NN.json. Il n'y a donc rien d'autre à rejouer. Cette affirmation-ci, en revanche, est celle qui tient toute la campagne à l'arrêt : elle méritait d'être éprouvée plutôt que recopiée.",
+  "genere_le": "2026-10-21T12:30:00+02:00",
+  "revise_le": "2026-10-21T12:30:00+02:00",
+  "avertissement_de_revision": "Une première version de ce fichier, poussée à 12:20 dans le commit df5bc7b70, concluait que le blocage était de portée SESSION et que le remède était de relancer les lignes. Cette conclusion était TROP SIMPLE et sa raison était FAUSSE. Ma jumelle (la session S2 du matin) a poussé huit minutes après moi, dans le commit 9352fad0f, une preuve que je n'avais pas quand j'ai écrit : elle avait OBTENU le mot de passe en cours de session, et avait quand même échoué 0/3 sur ces mêmes trois comptes. Le présent fichier remplace la première version. Je laisse la trace de la correction plutôt que de la masquer : c'est exactement ce qu'une contre-épreuve doit à la campagne.",
+
+  "objet": "Reproduction indépendante de l'affirmation qui tient toute la campagne à l'arrêt, déclarée par S1, S3, S5 et par la session S2 du matin : « JOSAN_V10_KAMPAGNE_PASSWORT est absente, aucune connexion au staging n'est possible ».",
 
   "verdicts": [
     {
       "id": "CONTRE-BLOCAGE-PASSWORT",
-      "affirmation_relue": "JOSAN_V10_KAMPAGNE_PASSWORT est absente de l'environnement ; la porte scripts/v10/oeil/vt2609-anmeldung.mjs retombe sur un coffre DPAPI Windows absent d'un conteneur Linux ; aucune connexion au staging n'est possible.",
-      "declaree_par": [
-        "S1 — RUN/etat/S1.json, RUN/HARNAIS-NOTES.md (commit 948d0347c, 11:24)",
-        "S3 — RUN/etat/S3.json (ab658858e, 11:38) et 24 instances de RUN/ist/ (5a80c83fa, 11:33)",
-        "S5 — 4 fichiers RUN/ist/ (44e9b1f34, 11:26)",
-        "S2 (session précédente, ma jumelle) — RUN/etat/S2.json (48bbb1245, 11:30)"
+      "verdict": "CONFIRMÉ quant au fait, REQUALIFIÉ quant à la cause",
+      "en_une_phrase": "Le blocage est réel et n'a jamais été fabriqué, mais il n'a pas UNE cause : il en a TROIS, successives et toutes passagères, et aucune n'est un défaut de Josan.",
+
+      "ce_que_j_ai_fait": "Rejoué depuis la seule affirmation et le contrat, sans reprendre le raisonnement de ceux qui l'ont trouvée : lu la variable dans ma session, lu le build réellement servi sur la page, joué l'essai de fumée sur mes trois comptes et aucun autre. Puis, ma jumelle ayant poussé un résultat contraire au mien, rouvert son rapport d'échec et son BLANCS.jsonl et cherché ce qui sépare 0/3 de 3/3 sur les mêmes comptes à neuf minutes d'intervalle.",
+
+      "les_trois_causes": [
+        {
+          "rang": 1,
+          "cause": "La variable était réellement absente des sessions de S1, S3 et S5 au moment où elles l'ont écrit.",
+          "etabli_par": "Leurs vérifications respectives, et S1 l'avait poussée jusqu'au mur exact (geheimnisLesen lève avant tout clic).",
+          "statut": "CONFIRMÉ — aucune des trois ne s'est trompée."
+        },
+        {
+          "rang": 2,
+          "cause": "« Seule une session NOUVELLE reprend la variable ; une session en cours ne la relit jamais. »",
+          "etabli_par": "Inférence de S3, reprise par S1, par HARNAIS-NOTES.md, et par moi dans ma première version.",
+          "statut": "RÉFUTÉ — et c'est ma jumelle qui le réfute, contre moi. Sa session, démarrée AVANT le geste de Wilfrid, a vu la variable apparaître en cours de route (son etat/S2.json, fait[5]). La règle était plausible, elle est fausse. Ma session l'avait au démarrage : cela ne prouvait que mon cas, pas la règle — j'avais généralisé d'un seul exemple."
+        },
+        {
+          "rang": 3,
+          "cause": "Avoir le mot de passe ne suffit pas : deux obstacles passagers restent, et ils ne frappent pas les trois comptes de la même façon.",
+          "etabli_par": "Le rapport d'échec de ma jumelle (evidence/fumee/RESULTATS-2026-10-21T09-55-03-989Z.json) lu signature par signature, comparé au mien (RESULTATS-2026-10-21T10-05-27-539Z.json).",
+          "statut": "CONFIRMÉ — voir le détail ci-dessous.",
+          "detail": [
+            "p-rolle-lohn, chez elle : cause « ecran » — « état écrit (connexion probablement réussie) mais la maison ne s'est pas posée ». La connexion PASSE puis la session meurt. C'est la signature d'une collision de jeton, pas d'un refus.",
+            "p-rolle-lnb et p-rolle-qm, chez elle : cause « connexion » — « le formulaire de connexion TIENT : l'app n'a aucune session ». La connexion ne passe pas du tout, et aucun bandeau .jg-err n'est capturé : des quatre causes de CONSIGNES §4, celle qui reste sans bandeau est le quota de sécurité.",
+            "Chez moi, neuf minutes plus tard et seule sur le staging : les trois ouvrent, maison posée, refus_lu null."
+          ]
+        }
       ],
-      "verdict": "REQUALIFIÉ",
-      "ce_que_j_ai_fait": "Rejoué depuis la seule affirmation et le contrat, sans reprendre le raisonnement de celui qui l'a trouvé : lu la variable dans MA session, lu le build réellement servi sur la page, puis joué l'essai de fumée sur mes trois comptes et aucun autre.",
-      "ce_que_j_ai_vu": "La variable est PRÉSENTE dans cette session (longueur 29 ; valeur jamais affichée ni écrite nulle part). node scripts/sim5/fumee.mjs --konten lohn,lnb,qm ouvre 3 profils sur 3 : p-rolle-lohn, p-rolle-lnb, p-rolle-qm, maison posée pour chacun, refus_lu null, abandons_garde vide. Build servi lu sur la page : index-C4T0R-zg.js = 263e32aa0 (clause 553), identique à mon arbre src après fusion de sim5/kampagne.",
-      "pourquoi_requalifie_et_non_refute": "L'affirmation était VRAIE et correctement établie dans chacune des quatre sessions qui l'ont écrite — aucune ne s'est trompée, aucune n'a fabriqué sa cause, et S1 l'avait même poussée jusqu'au mur exact (geheimnisLesen lève avant tout clic). Ce qui est faux, c'est sa portée implicite : ce n'est pas un blocage de la CAMPAGNE, c'est un blocage de SESSION. Une variable d'environnement cloud n'est pas relue par une session déjà démarrée. S3 l'avait écrit noir sur blanc (« une nouvelle session, pas un simple nouveau tour ») : cette exécution le prouve.",
+
+      "d_ou_vient_la_collision_sur_p_rolle_lohn": {
+        "raisonnement": "fumee.mjs sans --konten parcourt les 15 comptes dans l'ordre de ALLE_ROLLEN. Cet ordre, relevé en exécutant le module : 1 master, 2 chefin, 3 LOHN, 4 einsatzleiter, 5 verwaltung, 6 kraftstoff, 7 fuhrpark, 8 unterkunft, 9 fahrgemeinschaft, 10 projektmanager, 11 teamleiter, 12 material, 13 statistiker, 14 LNB, 15 QM. COORDINATION.md et PERIMETRES-SIM5.md disent que S1 a joué l'essai de fumée des quinze et s'est arrêtée après avoir touché DIX comptes. p-rolle-lohn est en position 3 : il est donc dans tout préfixe de dix. p-rolle-lnb (14) et p-rolle-qm (15) n'y sont pas.",
+        "ce_que_cela_explique": "Exactement la coupure observée chez ma jumelle : lohn échoue APRÈS une connexion réussie (jeton volé par l'autre session), lnb et qm échouent AVANT (ils n'ont jamais été touchés par S1 — leur cause est ailleurs, et le quota est la seule des quatre qui ne laisse pas de bandeau).",
+        "statut_de_ce_raisonnement": "INFÉRENCE SOLIDE, PAS PREUVE DIRECTE. Ce qui la confirmerait : le rapport de la course abandonnée de S1 aux dix comptes, qui n'est commité nulle part (seules ses deux reprises par ligne, 09:56:30 et 09:57:54, le sont, et elles ne couvrent que ses cinq comptes). Je le dis comme inférence et non comme fait établi.",
+        "consequence_a_signaler": "COORDINATION.md ne met en garde que deux lignes contre la collision — S3 (p-rolle-kraftstoff, position 6) et S5 (p-rolle-unterkunft, position 8). p-rolle-lohn, position 3, est dans le même préfixe et appartient à S2 : la mise en garde m'a été omise. Les positions 7 (fuhrpark, S4), 9 (fahrgemeinschaft, S5) et 10 (projektmanager, S3) sont dans le même cas."
+      },
+
       "niveau_de_preuve": "BROWSER_STAGING",
       "preuve": [
         "RUN/evidence/blocage-mot-de-passe/contre/releve-s2.txt",
-        "RUN/evidence/blocage-mot-de-passe/contre/fumee-s2-3-comptes.json",
+        "RUN/evidence/blocage-mot-de-passe/contre/fumee-s2-3-comptes.json (3/3, 10:05:27 UTC)",
+        "RUN/evidence/fumee/RESULTATS-2026-10-21T09-55-03-989Z.json (0/3 de ma jumelle, 09:55:03 UTC — sa preuve, que je relis)",
         "RUN/evidence/fumee-p-rolle-lohn/en-tete.png",
         "RUN/evidence/fumee-p-rolle-lnb/en-tete.png",
         "RUN/evidence/fumee-p-rolle-qm/en-tete.png"
       ],
-      "ce_n_est_pas_un_ecart_de_josan": "Rien ici ne met en cause le code de Josan : aucun ABW n'en sort, aucun correcteur Opus n'a à bouger. C'est un fait d'environnement de campagne, et il se range au compte des BLANCS, pas des écarts.",
-      "consequence_pour_la_campagne": "Les lignes S1, S3, S5 (et les correcteurs qui ont déclaré le même manque, O3 notamment) ne sont pas bloquées par Josan ni par un harnais défaillant : elles sont bloquées parce que leur session a démarré avant que Wilfrid ne pose la variable. Le remède est de les relancer, pas de les attendre. Constat remis à la coordination, qui seule peut ouvrir des sessions."
+
+      "ce_n_est_pas_un_ecart_de_josan": "Aucune des trois causes ne met en cause le code de Josan : une variable d'environnement, une collision de jeton entre deux sessions de la campagne, un quota d'authentification sous rafale. Aucun ABW n'en sort, aucun correcteur Opus n'a à bouger. Cela se range au compte des BLANCS.",
+
+      "ce_que_la_coordination_doit_en_retenir": [
+        "Relancer les lignes bloquées est NÉCESSAIRE mais PAS SUFFISANT : avec le mot de passe en main, ma jumelle a quand même échoué 0/3. Une ligne relancée qui se connecte pendant que trois autres se connectent échouera de la même façon, et lira son échec comme un défaut.",
+        "Les connexions doivent être ESPACÉES et SÉRIALISÉES entre lignes. RUN.md pose déjà « tout est sériel, un seul agent et un seul Chrome à la fois » pour la RAM : la même règle vaut pour l'authentification, et pour une autre raison.",
+        "AUCUNE ligne ne doit lancer fumee.mjs sans --konten. Son en-tête d'usage dit encore « node fumee.mjs (les 15 p-rolle-*) », ce qui contredit la décision de coordination du 21.10 12 h 30 (« l'essai de fumée se joue PAR LIGNE, sur ses propres comptes »). C'est précisément ce parcours des quinze qui a volé le jeton de p-rolle-lohn. Le défaut est dans l'en-tête du script, pas chez S1 qui l'a suivi.",
+        "La mise en garde de collision de COORDINATION.md est incomplète : elle nomme kraftstoff et unterkunft, et omet lohn (3), fuhrpark (7), fahrgemeinschaft (9) et projektmanager (10), tous dans le même préfixe de dix."
+      ]
     }
   ],
 
   "blancs_de_cette_contre_epreuve": [
     {
+      "id": "BLANC-S2-001",
+      "statut": "FERMÉ par cette session",
+      "quoi": "Blanc ouvert par ma jumelle : 0/3 comptes ouverts alors qu'elle avait le mot de passe, cause non isolée parmi les quatre de CONSIGNES §4.",
+      "son_critere_de_fermeture": "« une nouvelle tentative isolée (hors fenêtre de forte activité des autres lignes) réussit ».",
+      "ce_qui_le_ferme": "Cette tentative a eu lieu : 21.10 10:05:27 UTC, mes trois comptes, 3/3 ouverts, maison posée, refus_lu null, hors de la fenêtre d'activité des autres lignes. Le critère qu'elle avait elle-même posé est atteint. Sa cause était donc bien passagère, et son hypothèse (quota partagé) est retenue pour lnb et qm ; pour lohn, la collision de jeton explique mieux la signature observée."
+    },
+    {
       "id": "BLANC-S2-REPRO-VIDE",
-      "quoi": "Aucune reproduction d'écart métier n'a pu être jouée.",
-      "cause_exacte": "Aucune autre ligne n'a encore déclaré un seul écart : il n'existe au 21.10.2026 12:12 aucun objet portant un champ repro dans RUN/ist/ ni RUN/ecarts/ sur les cinq branches de mesure. Ce n'est pas un refus d'écran ni un manque de droit : c'est que le monde n'est pas bâti (RUN/WELT-SIM5.json : AUCUN OBJET DE JEU CREE).",
-      "ferme_quand": "S1 pousse son premier RUN/ist/kapitel-NN.json portant un PASS ou un écart, ou toute autre ligne déclare un écart avec son champ repro."
+      "statut": "OUVERT",
+      "cause_exacte": "Aucune ligne n'a encore déclaré un seul écart : il n'existe au 21.10 12 h 30 aucun objet portant un champ repro sur les cinq branches de mesure. Le monde n'est pas bâti (RUN/WELT-SIM5.json : AUCUN OBJET DE JEU CREE).",
+      "ferme_quand": "Une ligne pousse un écart avec son champ repro, ou S1 pousse son premier kapitel-NN.json portant un PASS."
     },
     {
       "id": "BLANC-S2-ECRAN-SALARIE",
-      "quoi": "Aucun écran de salarié (p-sim5-m01..m05) n'a été ouvert, ni demandé.",
-      "cause_exacte": "Ces cinq comptes appartiennent à S1 seule (PERIMETRES-SIM5.md). Aucune de mes vérifications d'aujourd'hui n'a eu besoin d'un écran salarié, donc aucune ligne n'a été écrite dans RUN/DEMANDES-MA.jsonl : une demande sans besoin établi serait du bruit.",
-      "ferme_quand": "Une reproduction que je dois jouer exige l'écran d'un salarié ; j'écris alors la demande et je passe à la suivante."
+      "statut": "OUVERT",
+      "cause_exacte": "Aucun écran de salarié ouvert ni demandé : les cinq p-sim5-m0* appartiennent à S1, et aucune de mes vérifications n'en a eu besoin aujourd'hui.",
+      "ferme_quand": "Une reproduction que je dois jouer exige l'écran d'un salarié ; j'écris alors la demande dans RUN/DEMANDES-MA.jsonl et je passe à la suivante."
     }
   ]
 }

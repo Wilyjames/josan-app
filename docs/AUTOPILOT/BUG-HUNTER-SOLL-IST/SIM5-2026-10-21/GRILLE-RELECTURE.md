@@ -189,14 +189,32 @@ laisse croire à un cas de plus à jouer. Les 20 transversaux du contrat sont
 nommés : tout identifiant qui n'est pas l'un d'eux est à sortir des instances.
 *(OMI-S5-04 : `X14-REFRESH-TOKEN-NOTE`.)*
 
-**i) Une cause d'environnement est de portée SESSION, pas de portée campagne.**
-Quatre lignes ont déclaré, chacune de bonne foi et avec sa vérification propre,
-que le mot de passe de campagne était introuvable. Les quatre avaient raison
-pour leur session et tort pour la campagne : une variable posée après le
-démarrage n'est jamais relue par la session en cours. Avant de recopier une
-cause d'environnement d'une autre ligne, la rejouer chez soi — c'est
-littéralement le travail de la contre-épreuve. *(Verdict REQUALIFIÉ,
-`RUN/ist/contre-blocage-mot-de-passe.json` : 3/3 de mes comptes ouverts.)*
+**i) Une cause d'environnement n'a presque jamais UNE cause.** Quatre lignes ont
+déclaré, chacune de bonne foi, que le mot de passe de campagne était
+introuvable. J'ai d'abord conclu — trop vite — que c'était un simple effet
+d'âge de session et qu'il suffisait de relancer. Ma propre jumelle m'a réfutée
+huit minutes plus tard : elle avait obtenu la variable EN COURS de session (la
+règle « seule une session nouvelle la reprend » est donc fausse) et avait quand
+même échoué 0/3. Trois enseignements pour toute relecture d'un `BLOCKED_ENV` :
+d'abord **rejouer soi-même** au lieu de recopier la cause d'une autre ligne ;
+ensuite **lire la signature d'échec compte par compte** plutôt que le total —
+« état écrit mais maison absente » (collision de jeton) et « le formulaire
+TIENT » (quota, la seule des quatre causes de CONSIGNES §4 qui ne laisse pas de
+bandeau) ne sont pas le même échec et n'ont pas la même cause ; enfin **ne pas
+généraliser d'un seul essai réussi** — mon 3/3 ne prouvait que mon cas.
+*(`RUN/ist/contre-blocage-mot-de-passe.json`, verdict révisé.)*
+
+**i bis) L'ordre d'itération d'un script de harnais est une donnée de
+relecture.** `fumee.mjs` sans `--konten` parcourt les quinze comptes dans
+l'ordre de `ALLE_ROLLEN` — relevé en exécutant le module : master, chefin,
+**lohn**, einsatzleiter, verwaltung, **kraftstoff**, fuhrpark, **unterkunft**,
+fahrgemeinschaft, projektmanager, teamleiter, material, statistiker, lnb, qm.
+Savoir qu'une ligne s'est arrêtée « après dix comptes » dit donc exactement
+lesquels ont pu perdre leur jeton, et explique pourquoi `lohn` (3) échoue
+autrement que `lnb` (14) et `qm` (15). Quand une mise en garde de collision ne
+nomme que deux comptes, vérifier le préfixe : elle en oublie peut-être quatre.
+Et noter que l'en-tête d'usage du script dit encore « les 15 p-rolle-* », ce que
+la décision de coordination du 21.10 12 h 30 interdit désormais.
 
 **j) Ce qui tient se dit aussi.** Une relecture adverse qui ne rend que des
 manques est une relecture qu'on cesse de lire. S3 a repris le texte du contrat

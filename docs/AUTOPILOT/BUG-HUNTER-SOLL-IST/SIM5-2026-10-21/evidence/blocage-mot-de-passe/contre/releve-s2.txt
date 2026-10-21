@@ -45,3 +45,36 @@ CONCLUSION
    « une nouvelle session, pas un simple nouveau tour » — est ici PROUVÉ
    par l'exécution : cette session, démarrée après le geste de Wilfrid,
    se connecte.
+
+------------------------------------------------------------------
+CORRECTION APPORTÉE À 12 h 32, APRÈS LE PUSH DE MA JUMELLE
+------------------------------------------------------------------
+La conclusion ci-dessus (« blocage de portée SESSION ») était trop simple et
+sa raison était fausse. La session S2 du matin a poussé à 12 h 28 (commit
+9352fad0f) une preuve que je n'avais pas en écrivant : elle avait OBTENU
+JOSAN_V10_KAMPAGNE_PASSWORT en cours de session — la règle « seule une
+session nouvelle la reprend », que S3 avait inférée et que j'avais reprise,
+est donc FAUSSE — et elle avait tout de même échoué 0/3 sur ces mêmes trois
+comptes, neuf minutes avant mon 3/3.
+
+Ce qui sépare son 0/3 de mon 3/3, lu signature par signature :
+
+  p-rolle-lohn chez elle : cause « ecran », état écrit puis maison absente.
+     La connexion PASSE et la session meurt ensuite — signature d'une
+     collision de jeton. p-rolle-lohn est en position 3 des 15 comptes que
+     fumee.mjs parcourt sans --konten, donc dans le préfixe de dix que S1 a
+     touché juste avant (inférence, non preuve directe : le rapport de la
+     course abandonnée de S1 n'est commité nulle part).
+
+  p-rolle-lnb et p-rolle-qm chez elle : cause « connexion », le formulaire
+     TIENT, aucun bandeau .jg-err capturé. Positions 14 et 15 : jamais
+     touchés par S1. Des quatre causes de CONSIGNES §4, celle qui ne laisse
+     pas de bandeau est le quota de sécurité.
+
+  Chez moi, neuf minutes plus tard et seule sur le staging : 3/3.
+
+Verdict corrigé : CONFIRMÉ quant au fait, REQUALIFIÉ quant à la cause —
+trois causes successives, toutes passagères, aucune imputable à Josan.
+Relancer une ligne bloquée est nécessaire mais ne suffit pas : il faut aussi
+espacer les connexions entre lignes, et ne jamais lancer fumee.mjs sans
+--konten. Détail complet : RUN/ist/contre-blocage-mot-de-passe.json.

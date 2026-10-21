@@ -8,11 +8,13 @@
     "RUN/ist/transversal-X01-X02-X03.json",
     "RUN/etat/S3.json"
   ],
-  "commits_relus": ["5a80c83fa (21.10.2026 11:33)", "ab658858e (21.10.2026 11:38)"],
+  "commits_relus": [
+    "5a80c83fa (21.10.2026 11:33)",
+    "ab658858e (21.10.2026 11:38)"
+  ],
   "relu_par": "S2 — contre-épreuve",
   "relu_le": "2026-10-21T12:14:00+02:00",
   "methode": "Ouvert les quatre fichiers de mesure eux-mêmes. Comparé, après repli des accents, les 15 identifiants DEP-<role>-M0x et leurs 15 assertions, puis les 3 titres et 3 assertions de transversaux, au contrat RUN/paket/02-SOLL-144-ETAPES.json (champs departments[].employee_checks et crosscuts). Daté les commits pour juger chaque cause au moment où elle a été écrite.",
-
   "ce_qui_tient": [
     "Les 15 identifiants DEP-kraftstoff/projektmanager/statistiker-M01..M05 sont exactement ceux du contrat, et les 15 assertions expected sont le texte du contrat, non reformulé : 0 divergence.",
     "Les 3 assertions de transversaux (X01 GOOD ACTOR, X02 WRONG ACTOR, X03 LIVE RIGHT REMOVED) sont mot pour mot celles du contrat, titres compris : 0 divergence.",
@@ -20,7 +22,6 @@
     "Aucun PASS n'est déclaré, aucune preuve vide n'est présentée comme une preuve : les 24 instances sont en BLOCKED_ENV avec evidence: []. Une case vide y est bien traitée comme un résultat et non comme une absence de résultat.",
     "S3 nomme deux pièges de non-régression (PUBLIC/else-true, zéro muet rateFor/state:lohnkosten) et dit explicitement de ne pas re-déclarer comme écart neuf une fuite déjà nommée dans RAPPORT-L15.md. C'est la bonne discipline : elle évite à la campagne de recompter d'anciens constats."
   ],
-
   "omissions": [
     {
       "id": "OMI-S3-01",
@@ -43,13 +44,14 @@
       "impact_sur_la_suite": "Nul aujourd'hui (tout est BLOCKED_ENV). Structurant dès la première instance réellement jouée : c'est pourquoi je le dis maintenant et non après."
     }
   ],
-
   "ecarts_declares_par_s3_a_reproduire": [],
   "note_sur_l_absence_de_reproduction": "S3 ne déclare aucun écart et aucun PASS : les 24 instances sont des blancs. Rien à rejouer au titre de la reproduction.",
-
   "sur_la_cause_premiere_de_s3": {
     "affirmation": "JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement de cette session cloud.",
-    "verdict": "REQUALIFIÉ — voir RUN/ist/contre-blocage-mot-de-passe.json",
-    "en_deux_mots": "Vraie pour la session de S3, fausse pour la campagne : la variable est présente dans la mienne et mes trois comptes s'ouvrent. S3 avait elle-même nommé le remède (« une nouvelle session, pas un simple nouveau tour ») ; il est maintenant prouvé. S3 n'est pas bloquée par Josan, elle est bloquée par l'âge de sa session."
+    "verdict": "CONFIRMÉ quant au fait, REQUALIFIÉ quant à la cause — voir RUN/ist/contre-blocage-mot-de-passe.json",
+    "en_deux_mots": "Le blocage est réel et n'a jamais été fabriqué. Mais il n'a pas une cause, il en a trois, toutes passagères et aucune imputable à Josan : (1) la variable était vraiment absente quand cette ligne l'a écrit ; (2) la règle « seule une session nouvelle la reprend » est FAUSSE — la session S2 du matin l'a vue apparaître en cours de route ; (3) même avec le mot de passe, elle a échoué 0/3, par collision de jeton sur un compte et par quota d'authentification sur les deux autres. Mes 3/3, neuf minutes plus tard et seule sur le staging, ferment son blanc sur le critère qu'elle avait elle-même posé.",
+    "ce_que_cette_ligne_doit_en_faire": "Être relancée ne suffira pas : il faut aussi que sa tentative de connexion ne tombe pas dans la même fenêtre qu'une autre ligne, et qu'elle ne lance jamais fumee.mjs sans --konten.",
+    "revise_le": "2026-10-21T12:32:00+02:00",
+    "pourquoi_revise": "La version poussée à 12:20 (commit df5bc7b70) disait « blocage de session, à relancer ». C'était trop simple et la raison était fausse : la session S2 du matin a poussé huit minutes plus tard la preuve qu'elle avait le mot de passe et échouait quand même. Corrigé plutôt que défendu."
   }
 }

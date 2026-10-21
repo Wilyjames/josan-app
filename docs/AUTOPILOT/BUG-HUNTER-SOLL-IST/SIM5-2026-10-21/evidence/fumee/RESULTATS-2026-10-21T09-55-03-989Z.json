@@ -1,0 +1,24 @@
+{
+  "quand": "2026-10-21T09:55:03.989Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-lohn",
+      "ok": false,
+      "cause": "ecran",
+      "grund": "la maison ne s'est pas posée (chargement : non)"
+    },
+    {
+      "konto": "p-rolle-lnb",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "connexion refusée pour p-rolle-lnb : le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque"
+    },
+    {
+      "konto": "p-rolle-qm",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "connexion refusée pour p-rolle-qm : le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque"
+    }
+  ]
+}
