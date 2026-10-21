@@ -40,7 +40,7 @@
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { istAbgeleiteteSid } from "./schichtId.js";
 import { namensSchluessel } from "./format.js";
-import { isoDay } from "./dates.js";
+import { isoDay, minutenSeitBasis } from "./dates.js";
 
 /** Les seuils, en minutes, nommés une fois. Les deux premiers sont ceux que
  *  `arbzgMap` mesure déjà, au même nombre : dix heures de plafond, onze heures
@@ -227,15 +227,15 @@ export function arbzgMessung(woche, name, vorwoche = null) {
   //     telle donnée voudrait dire.
   // ------------------------------------------------------------
   const dienste = (w) => {
-    const out = [];
-    const index = new Map();
+    const out = [], index = new Map();
+    const mb = (t, mi) => { const v = minutenSeitBasis(w && w.monday, t, mi); return v == null ? t * 1440 + mi : v; };
     for (const e of meine(w)) {
       const [vh, vm] = text(e.von).split(":").map(Number);
       const [bh, bm] = text(e.bis).split(":").map(Number);
       const tag = zahl(e.tag);
-      const s = tag * 1440 + zahl(vh) * 60 + zahl(vm);
-      let en = tag * 1440 + zahl(bh) * 60 + zahl(bm);
-      if (en <= s) en += 1440;
+      const s = mb(tag, zahl(vh) * 60 + zahl(vm));
+      let en = mb(tag, zahl(bh) * 60 + zahl(bm));
+      if (en <= s) en = mb(tag + 1, zahl(bh) * 60 + zahl(bm));
       const sid = text(e.sid);
       // LA CELLULE : même Kasten, même jour, même personne. `weekEinsaetze`
       // fabrique un Einsatz par LIGNE D'ÉQUIPE et prend les bornes sur le
@@ -317,16 +317,16 @@ export function arbzgMessung(woche, name, vorwoche = null) {
   //  06:00-14:00 laisse sept heures de repos, bien en dessous des onze, et
   //  aucun constat ne sortait.
   //
-  //  `vorwoche` est FACULTATIVE, et son absence ne s invente pas : sans elle
-  //  la mesure se comporte comme avant, elle ne fabrique pas un repos de onze
-  //  heures qu elle n a pas lu. Les bornes de la semaine precedente se
-  //  ramenent au repere de CETTE semaine en retranchant sept jours — ce sont
-  //  des cases de plan, pas des instants, donc 7 × 1440 minutes exactement.
+  //  `vorwoche` est FACULTATIVE, et son absence ne s invente pas : sans elle la mesure se
+  //  comporte comme avant, elle ne fabrique pas un repos de onze heures qu elle n a pas lu. Les
+  //  bornes de la semaine precedente se ramenent au repere de CETTE semaine par l ECART REEL
+  //  entre les deux lundis : sept jours = 7 × 1440 min, sauf changement d heure (21.10.2026).
   // ------------------------------------------------------------
   if (vorwoche && Array.isArray(vorwoche.blocks)) {
     const vor = segmente(dienste(vorwoche));
     if (vor.length && seg.length) {
-      const letztesEnde = Math.max(...vor.map((x) => x.en)) - 7 * 1440;
+      const versatz = minutenSeitBasis(vorwoche.monday, 7, 0);
+      const letztesEnde = Math.max(...vor.map((x) => x.en)) - (versatz == null ? 7 * 1440 : versatz);
       // Le bord de DEPART est dans l'autre semaine : son jour ne se dit pas
       // dans le repere de celle-ci, et on ne l'invente pas. `vonVorwoche` le
       // nomme, pour qu'un lecteur sache POURQUOI le bord manque.
