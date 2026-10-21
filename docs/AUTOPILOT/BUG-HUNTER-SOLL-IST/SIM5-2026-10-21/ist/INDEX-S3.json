@@ -1,7 +1,7 @@
 {
  "schema": "sim5-s3-index-v1",
  "ligne": "S3",
- "maj_le": "2026-10-21T11:02:22.863Z",
+ "maj_le": "2026-10-21T11:04:19.290Z",
  "monde_vide": true,
  "profils": [
   {
@@ -116,7 +116,7 @@
    "role": "mitarbeiter",
    "fichier": "ist/profile-mitarbeiter.json",
    "mesurable_par_S3": false,
-   "tenu_par": "S1 (les cinq comptes p-sim5-m01..m05)",
+   "tenu_par": "S1",
    "pousse": false
   }
  ]

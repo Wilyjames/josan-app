@@ -1,7 +1,7 @@
 {
  "schema": "sim5-s3-profils-80-v1",
  "consolide_par": "S3 (ligne des droits)",
- "maj_le": "2026-10-21T11:02:22.863Z",
+ "maj_le": "2026-10-21T11:04:19.290Z",
  "repartition_arbitree": "coordination du 21.10 vers 13 h : les 80 contrôles se répartissent par propriétaire du compte (S1 30, S2 15, S3 15, S4 10, S5 10). S3 écrit le Soll (DROITS-ATTENDUS.md), fournit l'instrument (scripts/s3/mesure-droits.mjs) et consolide ici.",
  "soll_ref": "DROITS-ATTENDUS.md",
  "instrument": "node docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/s3/mesure-droits.mjs <role>",
@@ -12,16 +12,17 @@
  },
  "par_ligne": {
   "S1": {
-   "controles": 25,
+   "controles": 30,
    "profils": [
     "chefin",
     "einsatzleiter",
     "master",
+    "mitarbeiter",
     "teamleiter",
     "verwaltung"
    ],
    "statuts": {
-    "EN_ATTENTE_DE_LA_LIGNE": 25
+    "EN_ATTENTE_DE_LA_LIGNE": 30
    }
   },
   "S2": {
@@ -64,15 +65,6 @@
    ],
    "statuts": {
     "EN_ATTENTE_DE_LA_LIGNE": 10
-   }
-  },
-  "S1 (les cinq comptes p-sim5-m01..m05)": {
-   "controles": 5,
-   "profils": [
-    "mitarbeiter"
-   ],
-   "statuts": {
-    "EN_ATTENTE_DE_LA_LIGNE": 5
    }
   }
  },
@@ -786,45 +778,50 @@
    "id": "DEP-mitarbeiter-M01",
    "role": "mitarbeiter",
    "employee": "M01",
-   "ligne_proprietaire": "S1 (les cinq comptes p-sim5-m01..m05)",
+   "ligne_proprietaire": "S1",
+   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
    "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1 (les cinq comptes p-sim5-m01..m05), qui tient le compte « p-rolle-mitarbeiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M02",
    "role": "mitarbeiter",
    "employee": "M02",
-   "ligne_proprietaire": "S1 (les cinq comptes p-sim5-m01..m05)",
+   "ligne_proprietaire": "S1",
+   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
    "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1 (les cinq comptes p-sim5-m01..m05), qui tient le compte « p-rolle-mitarbeiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M03",
    "role": "mitarbeiter",
    "employee": "M03",
-   "ligne_proprietaire": "S1 (les cinq comptes p-sim5-m01..m05)",
+   "ligne_proprietaire": "S1",
+   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
    "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1 (les cinq comptes p-sim5-m01..m05), qui tient le compte « p-rolle-mitarbeiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M04",
    "role": "mitarbeiter",
    "employee": "M04",
-   "ligne_proprietaire": "S1 (les cinq comptes p-sim5-m01..m05)",
+   "ligne_proprietaire": "S1",
+   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
    "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1 (les cinq comptes p-sim5-m01..m05), qui tient le compte « p-rolle-mitarbeiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M05",
    "role": "mitarbeiter",
    "employee": "M05",
-   "ligne_proprietaire": "S1 (les cinq comptes p-sim5-m01..m05)",
+   "ligne_proprietaire": "S1",
+   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
    "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1 (les cinq comptes p-sim5-m01..m05), qui tient le compte « p-rolle-mitarbeiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": []
   }
  ]

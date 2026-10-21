@@ -44,8 +44,11 @@ const LIGNE_DU_COMPTE = {
   projektmanager: "S3", statistiker: "S3", kraftstoff: "S3",
   fuhrpark: "S4", material: "S4",
   unterkunft: "S5", fahrgemeinschaft: "S5",
-  mitarbeiter: "S1 (les cinq comptes p-sim5-m01..m05)",
+  mitarbeiter: "S1",
 };
+/** Le profil `mitarbeiter` n'a pas de compte `p-rolle-*` : ses cinq contrôles
+ *  se jouent sous `p-sim5-m01..m05`, qui sont à S1 — d'où S1 = 30. */
+const NOTE_COMPTE = { mitarbeiter: "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*" };
 const MIENS = ["projektmanager", "statistiker", "kraftstoff"];
 
 /** Les surcharges d'écriture réellement réglées sur CE monde, relues en
@@ -191,7 +194,7 @@ for (const dep of contrat.departments) {
       if (sien) return { ...sien, ligne_proprietaire: LIGNE_DU_COMPTE[role], source: dejaPousse.chemin };
       return {
         ...c, status: "EN_ATTENTE_DE_LA_LIGNE", ligne_proprietaire: LIGNE_DU_COMPTE[role],
-        ist: `EN_ATTENTE — ce contrôle appartient à la ligne ${LIGNE_DU_COMPTE[role]}, qui tient le compte « p-rolle-${role} » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-${role}.json.${MONDE_VIDE ? " S'y ajoute, pour toutes les lignes : " + CAUSE_MONDE : ""}`,
+        ist: `EN_ATTENTE — ce contrôle appartient à la ligne ${LIGNE_DU_COMPTE[role]}, qui tient ${NOTE_COMPTE[role] ? NOTE_COMPTE[role] : `le compte « p-rolle-${role} »`} (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-${role}.json.${MONDE_VIDE ? " S'y ajoute, pour toutes les lignes : " + CAUSE_MONDE : ""}`,
         evidence: [],
       };
     }
@@ -219,6 +222,7 @@ for (const dep of contrat.departments) {
 
   for (const c of checks) consolide.push({
     id: c.id, role, employee: c.employee, ligne_proprietaire: LIGNE_DU_COMPTE[role],
+    ...(NOTE_COMPTE[role] ? { note_compte: NOTE_COMPTE[role] } : {}),
     status: c.status, ist: c.ist, evidence: c.evidence || [],
   });
 

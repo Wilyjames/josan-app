@@ -2,7 +2,7 @@
  "schema": "sim5-s3-transversal-ist-v2",
  "ligne": "S3",
  "soll_ref": "DROITS-ATTENDUS.md § 5",
- "maj_le": "2026-10-21T11:02:22.863Z",
+ "maj_le": "2026-10-21T11:04:19.290Z",
  "niveau_preuve": "BROWSER_STAGING (ce qui est mesuré) / BLOCKED_ENV (le reste, nommé)",
  "ecarts": [],
  "blancs": [
