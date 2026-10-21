@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T12:25:00+02:00",
+  "maj_le": "2026-10-21T12:45:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -43,6 +43,13 @@
     {
       "quoi": "Réponse à la question posée par S1 à la coordination dans HARNAIS-NOTES.md.",
       "comment": "S1 a traversé par erreur des comptes hors de son périmètre (dont mon p-rolle-fuhrpark) vers 11h45-11h54 UTC le 21.10 et demande si S2-S5 ont subi une déconnexion. Pour S4 : NON. La première session S4 s'est arrêtée AVANT toute connexion (bloquée sur le mot de passe absent), elle n'a donc jamais tenu de session ouverte ; et dans ce conteneur-ci, etatCompte() rendait « jamais connecté (aucun état enregistré) » pour mes deux comptes avant mon premier essai. Aucun jeton de S4 n'a pu être volé, et le passage de S1 ne m'a rien cassé."
+    },
+    {
+      "quoi": "CARTE DES ÉCRANS — où chacun des 56 oracles se lit, et sous quel compte (RUN/CARTE-ECRANS-S4.md).",
+      "comment": "Dressée depuis le CONTRAT lui-même, pas depuis une supposition : chaque oracle de numeric_oracles porte ses source_steps, chaque étape porte ses actors et son chemin de menu. J'ai rapproché ces acteurs du tableau des comptes de PERIMETRES-SIM5.md.",
+      "resultat": "CONSTAT STRUCTUREL POUR LA COORDINATION : la ligne S4 porte les 56 oracles, mais ses deux comptes ne donnent accès qu'à 3 d'entre eux (MATERIAL-STOCK-ISSUED / -PARTIAL / -RETURNED). Les 53 autres se lisent sous des profils d'autres lignes : 22 sous p-rolle-lohn (S2), 30 sous statistiker/projektmanager/kraftstoff (S3), 1 sous verwaltung (S1). S4 ne peut donc pas fermer seule la relecture à l'écran des 56.",
+      "a_noter": "FUEL-PROPOSAL et FUEL-BALANCE portent l'acteur « Kraftstoff » (compte de S3), pas « Fuhrpark » (le mien) : le carburant touche au Fuhrpark, mais le contrat ne me le donne pas, donc je ne me l'attribue pas.",
+      "suite_donnee": "Trois demandes précises ajoutées à RUN/DEMANDES-MA.jsonl, adressées à S2, S3 et S1, avec la liste exacte des identifiants d'oracles à relever et les pièges de comparabilité à éviter."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
@@ -69,7 +76,7 @@
     "statut": "OBSERVATION, pas un écart : aucune assertion du contrat dans mon périmètre ne la couvre, et je n'ai pas de Soll pour le nombre d'appels de cloche au chargement.",
     "pour_qui": "domaine notifications → O7 si une ligne de mesure en fait un écart prouvé. Je ne le route pas moi-même : rien ne l'a encore montré comme un défaut."
   },
-  "prochaine_action_exacte": "1) Surveiller RUN/WELT-SIM5.json sur origin/sim5/kampagne (git fetch origin sim5/kampagne) jusqu'à ce qu'il porte des objets de jeu. 2) Dès que le monde existe : relire à l'écran, sous p-rolle-fuhrpark et p-rolle-material UNIQUEMENT, les oracles qui tombent dans mes écrans (Material : artikelStand/stock ; Fuhrpark/Kraftstoff : betragVorschlag, belegDifferenz) en distinguant strictement les checkpoints DAY0 / BASE / C-EXTENSION / VARIANTS, qui ne s'additionnent jamais ; écrire RUN/ist/oracles-ecran.json (mêmes 56 identifiants, niveau BROWSER_STAGING, deux colonnes écarts et blancs). 3) Jouer X17 (télécharger PUIS ouvrir et analyser le fichier — un téléchargement n'est pas une preuve) et X19 sur mes deux écrans. 4) X04 : la variante HIST-CLOSE sur 2026-09 dès que le monde existe ; la clôture réelle de 2026-11 pas avant le 30.11. 5) Pour les écrans qui ne sont pas les miens : lire les RUN/ist/kapitel-XX.json poussés par S1/S2/S3 avant de redemander quoi que ce soit.",
+  "prochaine_action_exacte": "1) Surveiller RUN/WELT-SIM5.json sur origin/sim5/kampagne (git fetch origin sim5/kampagne) jusqu'à ce qu'il porte des objets de jeu. 2) Dès que le monde existe, relever À L'ÉCRAN, sous p-rolle-material et p-rolle-fuhrpark UNIQUEMENT, les 3 oracles qui sont les miens (MATERIAL-STOCK-ISSUED 3, -PARTIAL 5, -RETURNED 10 pièces, étapes S069-S071 et S139) et jouer X17 et X19 sur mes deux écrans. 3) Rassembler les 53 autres depuis les RUN/ist/kapitel-XX.json poussés par S1/S2/S3, sans jamais ouvrir leurs comptes ; relancer les demandes de DEMANDES-MA.jsonl si elles restent sans réponse. 4) Écrire RUN/ist/oracles-ecran.json (mêmes 56 identifiants, niveau BROWSER_STAGING, deux colonnes écarts et blancs, checkpoints DAY0/BASE/C-EXTENSION/VARIANTS jamais additionnés). 5) X04 : variante HIST-CLOSE sur 2026-09 dès que le monde existe ; clôture réelle de 2026-11 pas avant le 30.11.",
   "note_methode": "Aucun fichier de src/ ni de supabase/ n'a été modifié par cette ligne (vérifié par git status) : seuls mon banc de mesure, mes fichiers de résultat et mon état le sont. La ligne S4 ne corrige aucun code.",
   "modele_ecart": {
     "quoi": "Cette session S4 tourne sur claude-opus-5, alors que la campagne réserve la MESURE à Sonnet 5 (RUN.md : « Mesure : claude-sonnet-5. Correction : claude-opus-5 »).",
@@ -77,5 +84,10 @@
     "pourquoi_je_le_dis": "RUN.md prévoit exactement ce contrôle : « Le modèle réel de chaque agent est relu dans son transcript après lancement. » Signer mes commits « Sonnet 5 » aurait inscrit dans le dépôt une affirmation fausse sur la chose même que cette campagne audite. Mes commits portent donc le modèle réel.",
     "effet_sur_mes_mesures": "Aucun effet connu sur les chiffres : les 56 oracles sont mesurés par un banc déterministe et rejouable (node evidence/oracles-moteur/mesure-moteur.mjs), dont le résultat ne dépend pas du modèle qui l'a lancé — il a d'ailleurs reproduit à l'identique le 56/56 de la première session S4.",
     "a_trancher_par_wilfrid": "Soit relancer la ligne S4 sur Sonnet 5, soit acter que cette ligne a mesuré sous Opus 5. Je ne tranche pas moi-même et je continue la mesure en attendant."
+  },
+  "a_trancher_par_la_coordination": {
+    "quoi": "La ligne des chiffres n'a pas les comptes de ses chiffres.",
+    "detail": "S4 est désignée « les 56 oracles numériques » mais ne possède que p-rolle-fuhrpark et p-rolle-material, qui couvrent 3 oracles sur 56. Les écrans de paie (22) et de rentabilité (30) appartiennent à S2 et S3.",
+    "options": "Soit les lignes propriétaires relèvent ces valeurs sur leurs propres écrans et S4 les rassemble et les compare (voie suivie par défaut, demandes déjà posées), soit la coordination redistribue les comptes. Je ne prends aucun compte qui n'est pas le mien, et je ne tranche pas moi-même."
   }
 }
