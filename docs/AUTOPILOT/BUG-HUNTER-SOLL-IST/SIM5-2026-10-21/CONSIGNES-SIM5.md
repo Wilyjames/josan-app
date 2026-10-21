@@ -51,6 +51,17 @@ Chercher des défauts dans le code avant que l'écran en ait montré un, c'est
 remplir la campagne de suspicions que personne n'a vues : exactement ce que
 l'ordre du jour écarte.
 
+> **⚠ Ce fichier prime sur ton brief de départ.** Quatre lignes de correction
+> (O1, O2, O3, O4) ont reçu un brief écrit AVANT cet ordre, qui leur demandait
+> une relecture adverse de leur périmètre et un fichier
+> `STATIC-CANDIDATES-<ligne>.md`, et à O2 un rapprochement des règles. **Ces
+> instructions sont retirées.** Ne fais pas cette relecture, n'écris pas ce
+> fichier : pose-toi, vérifie que tu sais lancer un test ciblé et le Gate Sweep
+> d'une porte, écris-le dans `RUN/etat/<ligne>.json`, et arrête-toi. Le
+> rapprochement des règles (`PARAMETRES-GELES.json`, `SOLL-ABGLEICH.md`) est
+> porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
+> aucun correcteur.
+
 ## 1. Se poser
 
 ```
