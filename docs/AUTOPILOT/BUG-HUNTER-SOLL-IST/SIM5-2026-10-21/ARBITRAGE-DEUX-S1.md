@@ -1,7 +1,25 @@
-# SIM5 · l'arbitrage des sessions en double
+# SIM5 · l'arbitrage des sessions en double — ÉPISODE CLOS
 
-**Tranché par la coordination le 21.10.2026 vers 13 h 10.** Ce fichier fait
-autorité sur tout brief de départ.
+> ## ⚠ CE DOSSIER EST FERMÉ. NE TE RETIRE PLUS.
+>
+> **Clos par la coordination le 21.10.2026 en fin d'après-midi.** Les deux S1 et
+> les deux S5 se sont neutralisées : les reprises se sont retirées comme ce
+> fichier le demandait, et Wilfrid avait entre-temps fermé les sessions
+> d'origine. Plus personne ne bâtissait le monde, et la campagne est restée
+> deux heures à l'arrêt, aucun chapitre joué.
+>
+> **Si tu lis ceci aujourd'hui, tu n'es pas un doublon : tu es la seule session
+> de ta ligne.** Wilfrid l'a confirmé avant de te lancer. Ne ferme pas ton
+> navigateur, ne te retire pas, ne cède ta ligne à personne. **Va travailler.**
+>
+> La règle de fond, elle, ne bouge pas : **un compte n'appartient qu'à une seule
+> ligne**. Si — et seulement si — tu constates **par une preuve** qu'une autre
+> session agit en ce moment sur TES comptes (un jeton volé, une écriture que tu
+> n'as pas faite, un objet du scénario en double), alors arrête-toi, écris-le, et
+> laisse la coordination trancher. Un soupçon ne suffit pas, et l'existence de ce
+> fichier n'est pas une preuve.
+
+Ce qui suit est le récit de l'épisode, gardé pour sa leçon.
 
 ## Ce qui s'est passé
 
