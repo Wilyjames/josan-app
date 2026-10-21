@@ -47,6 +47,25 @@ async function texteDuFormulaires(page) {
   } catch { return []; }
 }
 
+/** Les bandeaux de refus de la maison, OU QU'ILS SOIENT dans la page — pas
+ *  seulement dans un <form>. CONSIGNES-SIM5.md §4 nomme .jg-err et
+ *  [role=alert] ; un refus rendu hors du formulaire echappait sinon a la
+ *  lecture (mesure du 21.10, lot 0 bis). */
+async function bandeauxDeLaPage(page) {
+  try {
+    return await page.evaluate(() => {
+      const vu = new Set();
+      for (const sel of [".jg-err", "[role=alert]"]) {
+        for (const el of document.querySelectorAll(sel)) {
+          const t = (el.innerText || "").replace(/\s+/g, " ").trim();
+          if (t) vu.add(t.slice(0, 200));
+        }
+      }
+      return [...vu];
+    });
+  } catch { return []; }
+}
+
 /** `welt` : "disposition" (p-rolle-*, défaut) ou "mitarbeiter" (p-sim5-m0X).
  *  Un build sans `data-welt` ne fait rien cliquer (même garde que la porte
  *  générale). */
@@ -135,15 +154,33 @@ export async function connecter(page, { konto, mail, welt = "disposition", sekun
     const urteil = schirmUrteil(zustand);
     if (urteil.gesetzt) {
       if (urteil.lebt) return { lebt: true, zustand, geste: "angemeldet", grund: urteil.grund, sekunden: seit() };
-      if (zustand === "anmeldeformular" && avantTexte.length) {
-        const neu = (await texteDuFormulaires(page)).filter((l) => l.length >= 5 && !avantTexte.includes(l));
-        if (neu.length) {
-          return { lebt: false, zustand, geste: "nichts", sekunden: seit(),
-            grund: `le formulaire a repondu : « ${neu.join(" · ").slice(0, 200)} » (identifiants refuses, mauvais monde, compte non active, ou trop d'essais)` };
+      // Le refus NOMME : un message neuf dans le <form>, ou un bandeau de la
+      // maison (.jg-err / [role=alert]) n'importe ou dans la page. Celui-la
+      // est une reponse, et on conclut tout de suite.
+      if (zustand === "anmeldeformular") {
+        const neu = avantTexte.length
+          ? (await texteDuFormulaires(page)).filter((l) => l.length >= 5 && !avantTexte.includes(l))
+          : [];
+        const bandeaux = await bandeauxDeLaPage(page);
+        if (neu.length || bandeaux.length) {
+          const dit = [...neu, ...bandeaux].join(" · ").slice(0, 200);
+          return { lebt: false, zustand, geste: "nichts", sekunden: seit(), bandeaux,
+            grund: `le formulaire a repondu : « ${dit} » (identifiants refuses, mauvais monde, compte non active, ou trop d'essais)` };
         }
+        // MESURE DU 21.10 (lot 0 bis, cloud) : apres un POST /auth/v1/token a
+        // 200 et SANS aucun bandeau, cet ecran re-rend le formulaire de
+        // connexion pendant son amorcage, puis pose la maison vers 17-18 s.
+        // L'ancien code concluait des la PREMIERE vue du formulaire (~12 s) :
+        // un compte sur deux etait declare refuse alors qu'il se connectait.
+        // CONSIGNES-SIM5.md §4 : « attends jusqu'a 45 s par demi-seconde avant
+        // de conclure ». Un formulaire SANS message n'est donc pas un verdict :
+        // on continue d'attendre jusqu'au bout du budget.
+        continue;
       }
       return { lebt: false, zustand, geste: "nichts", sekunden: seit(), grund: urteil.grund };
     }
   }
-  return { lebt: false, zustand, geste: "nichts", sekunden: seit(), grund: `l'ecran est reste sur « ${zustand} » ${nachSekunden} s apres la soumission` };
+  const bandeauxFin = await bandeauxDeLaPage(page);
+  return { lebt: false, zustand, geste: "nichts", sekunden: seit(), bandeaux: bandeauxFin,
+    grund: `l'ecran est reste sur « ${zustand} » ${nachSekunden} s apres la soumission${bandeauxFin.length ? ` — bandeau : « ${bandeauxFin.join(" · ").slice(0, 200)} »` : " (aucun bandeau de refus a l'ecran)"}` };
 }

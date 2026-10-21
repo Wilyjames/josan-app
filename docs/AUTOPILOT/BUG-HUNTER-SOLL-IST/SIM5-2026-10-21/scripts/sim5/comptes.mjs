@@ -92,7 +92,7 @@ export function etatCompte(konto, { dir = SIM5_STATE_DIR, origin = STAGING } = {
  * la garde du jeu réel déjà posée. `browser` : instance Chromium/Chrome déjà
  * lancée (une seule à la fois — mémoire RAM). Rend { context, page, konto }.
  */
-export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 } } = {}) {
+export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 }, pfad = "/" } = {}) {
   const k = kontoPruefen(konto);
   basisPruefen(basis); // refuse tout ce qui n'est pas le staging — jamais la production
   const hotes = supabaseHosts();
@@ -111,6 +111,15 @@ export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis
   const garde = await gardeJeuPoser(context, { hotes, compte: k, melde, geste: () => gesteCourant });
   if (!garde) { await context.close().catch(() => {}); throw new Error(`la garde réseau n'a pas pu être posée sur le contexte de ${k} : connexion refusée`); }
   const page = await context.newPage();
+  // Cloud K9 (mesure du 21.10, lot 0 bis) : ce contexte-ci est NEUF — la porte
+  // de connexion a joue dans un AUTRE contexte (kontoAnmelden), ferme depuis.
+  // Sans ce `goto`, `page` reste sur « about:blank » et tout appelant qui
+  // attend la maison (fumee.mjs, ankommen) tourne jusqu'a son plafond pour
+  // conclure « la maison ne s'est pas posee » — mesure a vide, pas un defaut
+  // de Josan. L'etat de session porte la session : la page arrive donc
+  // directement connectee. On ne fait qu'AMENER la page ; attendre la maison
+  // (ou « Profil wahlen ») reste au choix de l'appelant.
+  await page.goto(new URL(pfad || "/", basis).toString(), { waitUntil: "domcontentloaded", timeout: 90000 });
   return { context, page, konto: k };
 }
 
