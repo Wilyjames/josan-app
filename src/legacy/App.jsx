@@ -594,7 +594,7 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TA
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js"; import LagerAbgleich from "../modules/material/components/LagerAbgleich.jsx"; import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
@@ -9881,7 +9881,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {const m=week.blocks[bi]&&week.blocks[bi].mat[mi];const nm=f==="name"?v:(m&&m.name);
       if(kannMaterial&&m&&clean(nm))uebMerken(bi,+(m.tag??0),"matname:"+clean(nm).toLowerCase());}
     mutMat(w=>{const b=w.blocks[bi];const m=b.mat[mi];m[f]=v;
-      if(f==="name"){const a=(planMat.inventar||[]).find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
+      if(f==="name"){const a=artikelZuName(v,planMat.inventar).artikel;if(a)m[f]=einheitlicherName(v,a);m.artikelId=a?a.id:"";} // 21.10.2026 · Wortlaut 555 : le nom tapé se cale sur l'article quand UN SEUL répond (« Sh2 Scheiben » → « SH2 Scheibe ») ; sinon il reste tel quel, sans artikelId.
       // ============================================================
       //  UPDATE 15 · 28.09.2026 (clause 220) — LA PORTE UNIQUE DES BOX.
       //
@@ -12874,7 +12874,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Kopiert"));};
-  const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten);
+  const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten,data.weeks);
   const sendAll=async()=>{
     if(!names.length)return;
     // Un envoi ne se reprend pas : la boîte NOMME les destinataires.
@@ -12885,7 +12885,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m){ohneStamm.push(n);return;}
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
         // Le plan part dans la langue de la FICHE, comme la relance du board.
-        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||""}),
+        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||"",wochen:data.weeks}),
         ts:now,rd:true,rm:false});});
     if(!add.length){toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`,"err");return;}
     setMsgs(p=>[...(p||[]),...add]);
@@ -12904,7 +12904,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const cur=names.includes(selName)?selName:(names[0]||"");
   // La bulle montre CE QUI PART, donc dans la langue de la fiche : c'est le
   // même texte que le lien wa.me emporte, pas une traduction d'écran.
-  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur)}):"";
+  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur),wochen:data.weeks}):"";
   const curTel=telOf(cur);const curKey=wKey(week.tag,cur); // n°345 : le fabricant unique
   const curSent=!!waState[curKey];
   // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
@@ -13035,7 +13035,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // et que le board (`best.statusMap`) : l'image n'affirme jamais un vert
   // que le tri-état ne porte pas.
   const curStatus=(e)=>(best.statusMap.get(e.id)||{st:"offen"}).st;
-  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus}):null;
+  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus,wochen:data.weeks}):null;
   const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
   // le texte complet et l'état des réponses disent tout ce que l'image
   // dessine : si l'un change, l'image aussi
@@ -15661,7 +15661,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
-        <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button></div>
+        <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button></div>
       {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
@@ -15672,14 +15672,14 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
-    {seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
+    {seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
       {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
           matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne
           (bloc WORTLAUT 442 et 443 de styles.js), l en-tête reste au-dessus. */}
       <div className="mat-engpass-grid" data-anker="mat.engpass.liste">{engpass.map((e,i)=><details key={i} className="mat-engpass-card" data-anker="mat.engpass.position">
-        <summary className="mat-engpass-zeile"><b>{e.name}</b><span className="mat-engpass-kurz">{e.imBestand?`${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></summary>
-        <span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></details>)}</div></section>}
+        <summary className="mat-engpass-zeile"><b>{e.name}</b><span className="mat-engpass-kurz">{engpassKurz(e,tt)}</span></summary>
+        <span>{engpassDetail(e,tt)}</span></details>)}</div></section>}
     {seg==="woche"&&(week?<>
     {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+(anzeigeIndex+1));
       return(<Sec key={bi} anker="mat.baustelle" n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}
@@ -15799,7 +15799,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         l'analyse rendrait des quantités sans valeur. */}
     {seg==="lage"&&<MaterialLage
       positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt")
-        .map(v=>{const a=(mat.inventar||[]).find(x=>normName(x.name)===normName(v.artikel||v.name));
+        .map(v=>{const a=artikelZuName(v.artikel||v.name,mat.inventar,v.artikelId).artikel;
           return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
             baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
             // L'ancienneté se comptait depuis le LUNDI de la semaine du plan :
@@ -15959,7 +15959,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           celles qui demandent un geste humain se distinguent des autres.
           Rien n'est effacé — le Verlauf reste. */}
       {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
-          kostenCt:Math.round((+((mat.inventar||[]).find(a=>normName(a.name)===normName(v.name))||{}).preis||0)
+          kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
             *(mengeZahl(v.menge)||0)*100)})));
         return(<div className="warn-gross mat-storno-warn" role="alert">
         <div className="mat-storno-warn-kopf">🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
@@ -20956,7 +20956,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             // comparait aussi à l'octet près — mesuré à l'écran le 21.08,
             // l'homme figurait dans ses propres collègues. Wortlaut 552 : équipe,
             // voiture et matériel viennent de `schichtModell`, par `gleicherName`.
-            const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise});
+            const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst=best.statusVon(e);
             return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>

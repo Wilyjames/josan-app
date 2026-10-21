@@ -1,0 +1,395 @@
+{
+  "hotes_staging_mesure_le": "2026-10-21T09:15:04.261Z",
+  "versuche": 209,
+  "passes": 163,
+  "bloques": 46,
+  "preuve_production_bloquee": true,
+  "details_bloques": [
+    {
+      "methode": "GET",
+      "host": "https://127.0.0.1",
+      "pfad": "/",
+      "grund": "GET / vers 127.0.0.1 : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://abcdefgh.supabase.co",
+      "pfad": "/",
+      "grund": "GET / vers abcdefgh.supabase.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://abcdefghijklmnopqrst.supabase.co",
+      "pfad": "/",
+      "grund": "GET / vers abcdefghijklmnopqrst.supabase.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://abmelden.example.co",
+      "pfad": "/",
+      "grund": "GET / vers abmelden.example.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://ailleurs.example",
+      "pfad": "/",
+      "grund": "GET / vers ailleurs.example : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://api.whatsapp.com",
+      "pfad": "/",
+      "grund": "GET / vers api.whatsapp.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://cdn.jsdelivr.net",
+      "pfad": "/",
+      "grund": "GET / vers cdn.jsdelivr.net : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://cdn.sheetjs.com",
+      "pfad": "/",
+      "grund": "GET / vers cdn.sheetjs.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://evil.example.com",
+      "pfad": "/",
+      "grund": "GET / vers evil.example.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://example.invalid",
+      "pfad": "/",
+      "grund": "GET / vers example.invalid : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://exemple.test",
+      "pfad": "/",
+      "grund": "GET / vers exemple.test : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://facebook.com",
+      "pfad": "/",
+      "grund": "GET / vers facebook.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://fcm.googleapis.com",
+      "pfad": "/",
+      "grund": "GET / vers fcm.googleapis.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://fonts.googleapis.com",
+      "pfad": "/",
+      "grund": "GET / vers fonts.googleapis.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://graph.microsoft.com",
+      "pfad": "/",
+      "grund": "GET / vers graph.microsoft.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://instagram.com",
+      "pfad": "/",
+      "grund": "GET / vers instagram.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://josan-app-staging.josan-cockpit.workers.dev.josan-cockpit.de",
+      "pfad": "/",
+      "grund": "GET / vers josan-app-staging.josan-cockpit.workers.dev.josan-cockpit.de : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://josan-cockpit.de",
+      "pfad": "/",
+      "grund": "MONDE INTERDIT : josan-cockpit.de est la PRODUCTION — aucune écriture de test n'y va jamais"
+    },
+    {
+      "methode": "GET",
+      "host": "https://josan.app",
+      "pfad": "/",
+      "grund": "GET / vers josan.app : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://lauf4.staging.localhost",
+      "pfad": "/",
+      "grund": "GET / vers lauf4.staging.localhost : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://localhost",
+      "pfad": "/",
+      "grund": "GET / vers localhost : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://login.microsoftonline.com",
+      "pfad": "/",
+      "grund": "GET / vers login.microsoftonline.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://maps.app.goo.gl",
+      "pfad": "/",
+      "grund": "GET / vers maps.app.goo.gl : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://maps.google.com",
+      "pfad": "/",
+      "grund": "GET / vers maps.google.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://nachspiel.example.co",
+      "pfad": "/",
+      "grund": "GET / vers nachspiel.example.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://nominatim.openstreetmap.org",
+      "pfad": "/",
+      "grund": "GET / vers nominatim.openstreetmap.org : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://photon.komoot.io",
+      "pfad": "/",
+      "grund": "GET / vers photon.komoot.io : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://prodref.supabase.co",
+      "pfad": "/",
+      "grund": "GET / vers prodref.supabase.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://router.project-osrm.org",
+      "pfad": "/",
+      "grund": "GET / vers router.project-osrm.org : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://s70.example.co",
+      "pfad": "/",
+      "grund": "GET / vers s70.example.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://staging.beispiel.test",
+      "pfad": "/",
+      "grund": "GET / vers staging.beispiel.test : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://stagingref.supabase.co",
+      "pfad": "/",
+      "grund": "GET / vers stagingref.supabase.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://tiktok.com",
+      "pfad": "/",
+      "grund": "GET / vers tiktok.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://updates.push.services.mozilla.com",
+      "pfad": "/",
+      "grund": "GET / vers updates.push.services.mozilla.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://uvtruhrykxkvjutbzkup.supabase.co",
+      "pfad": "/",
+      "grund": "MONDE INTERDIT : uvtruhrykxkvjutbzkup.supabase.co est la PRODUCTION — aucune écriture de test n'y va jamais"
+    },
+    {
+      "methode": "GET",
+      "host": "https://wa.me",
+      "pfad": "/",
+      "grund": "GET / vers wa.me : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://www.airbnb.de",
+      "pfad": "/",
+      "grund": "GET / vers www.airbnb.de : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://www.booking.com",
+      "pfad": "/",
+      "grund": "GET / vers www.booking.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://www.google.com",
+      "pfad": "/",
+      "grund": "GET / vers www.google.com : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://www.josan-cockpit.de",
+      "pfad": "/",
+      "grund": "MONDE INTERDIT : www.josan-cockpit.de est la PRODUCTION — aucune écriture de test n'y va jamais"
+    },
+    {
+      "methode": "GET",
+      "host": "https://www.w3.org",
+      "pfad": "/",
+      "grund": "GET / vers www.w3.org : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://x",
+      "pfad": "/",
+      "grund": "GET / vers x : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://x.de",
+      "pfad": "/",
+      "grund": "GET / vers x.de : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://x.supabase.co",
+      "pfad": "/",
+      "grund": "GET / vers x.supabase.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "GET",
+      "host": "https://xyz.supabase.co",
+      "pfad": "/",
+      "grund": "GET / vers xyz.supabase.co : hors allowlist du jeu réel (ni staging, ni Supabase du staging, ni ressource statique mesurée)"
+    },
+    {
+      "methode": "POST",
+      "host": "https://uvtruhrykxkvjutbzkup.supabase.co",
+      "pfad": "/rest/v1/profiles",
+      "grund": "MONDE INTERDIT : uvtruhrykxkvjutbzkup.supabase.co est la PRODUCTION — aucune écriture de test n'y va jamais"
+    }
+  ],
+  "hosts_lus_dans_src": [
+    "127.0.0.1",
+    "abcdefgh.supabase.co",
+    "abcdefghijklmnopqrst.supabase.co",
+    "abmelden.example.co",
+    "ailleurs.example",
+    "api.whatsapp.com",
+    "cdn.jsdelivr.net",
+    "cdn.sheetjs.com",
+    "evil.example.com",
+    "example.invalid",
+    "exemple.test",
+    "facebook.com",
+    "fcm.googleapis.com",
+    "fonts.googleapis.com",
+    "graph.microsoft.com",
+    "instagram.com",
+    "josan-app-staging.josan-cockpit.workers.dev",
+    "josan-app-staging.josan-cockpit.workers.dev.josan-cockpit.de",
+    "josan-cockpit.de",
+    "josan.app",
+    "lauf4.staging.localhost",
+    "localhost",
+    "login.microsoftonline.com",
+    "maps.app.goo.gl",
+    "maps.google.com",
+    "nachspiel.example.co",
+    "nominatim.openstreetmap.org",
+    "photon.komoot.io",
+    "prodref.supabase.co",
+    "router.project-osrm.org",
+    "s70.example.co",
+    "sbiwnyrmfroabvnbjslj.supabase.co",
+    "staging.beispiel.test",
+    "stagingref.supabase.co",
+    "tiktok.com",
+    "updates.push.services.mozilla.com",
+    "uvtruhrykxkvjutbzkup.supabase.co",
+    "wa.me",
+    "www.airbnb.de",
+    "www.booking.com",
+    "www.google.com",
+    "www.josan-cockpit.de",
+    "www.w3.org",
+    "x",
+    "x.de",
+    "x.supabase.co",
+    "xyz.supabase.co"
+  ],
+  "rpc_lus_dans_src": [
+    "app_speicher_statistik",
+    "baustelle_tabellen_loeschen",
+    "baustellen_loeschlauf_oeffnen",
+    "baustellen_loeschlauf_schliessen",
+    "betriebsdaten_zaehlen",
+    "direkt_konversation_oeffnen",
+    "divergenz_setzen",
+    "eigene_mitarbeiter_id",
+    "glocke_senden",
+    "glocke_zurueckziehen",
+    "kosten_zuordnung_ablehnen",
+    "kosten_zuordnung_bestaetigen",
+    "kosten_zuordnung_manuell",
+    "kraftstoff_anfrage_einreichen",
+    "ln_einreichen",
+    "ln_pruefen",
+    "ln_zuordnung_bestaetigen",
+    "ln_zuordnung_manuell",
+    "lohnsatz_schreiben",
+    "meine_lohnabrechnungen",
+    "plan_woche_lesen",
+    "plan_woche_schreiben",
+    "push_geraet_austragen",
+    "push_geraet_eintragen",
+    "push_kette_bereit",
+    "push_probe_anfordern",
+    "sicherung_ablegen",
+    "sicherung_tabellen_schreiben",
+    "stammdaten_fiche_schreiben",
+    "stammdaten_fichen_lesen",
+    "tankbeleg_einreichen",
+    "werksreset_tabellen",
+    "wiederherstellung_tabellen",
+    "woche_bestaetigen"
+  ],
+  "tabelles_lues_dans_src": [
+    "ansprechpartner",
+    "app_config",
+    "app_state",
+    "divergenz_marken",
+    "fahrzeuge",
+    "fuehrerscheine",
+    "konversation_teilnehmer",
+    "konversationen",
+    "kraftstoff_anfragen",
+    "kraftstoff_transaktionen",
+    "leistungsnachweise",
+    "ma_funktionen",
+    "mitarbeiter",
+    "nachrichten",
+    "notifications",
+    "plan_wochen",
+    "planungs_faelle",
+    "profiles",
+    "push_subscriptions",
+    "schichten",
+    "schulungen",
+    "tankbelege",
+    "zuweisungen"
+  ]
+}

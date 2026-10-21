@@ -1,0 +1,201 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "S4",
+  "nom": "les chiffres",
+  "modele": "claude-sonnet-5 (RÉEL, confirmé par le system prompt de cette session) — l'écart de modèle signalé par la session précédente (modele_ecart) est résolu : cette troisième session tourne sur le bon modèle.",
+  "branche": "sim5/mesure-s4",
+  "comptes": [
+    "p-rolle-fuhrpark",
+    "p-rolle-material"
+  ],
+  "maj_le": "2026-10-21T17:45:00+02:00",
+  "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
+  "reprise_3": "Troisième session de la ligne S4. La deuxième tournait depuis ce matin et a été ARCHIVÉE PAR ERREUR pendant un ménage de sessions ; son travail était intact sur origin/sim5/mesure-s4 (rien perdu, tout commité). Wilfrid a confirmé que cette session est la seule S4 : pas de retrait (CONSIGNES-SIM5.md §0 quater). Reprise : checkout + merge --no-edit de origin/sim5/kampagne (2 commits neufs : correctifs ARBITRAGE-DEUX-S1/PERIMETRES-SIM5, puis le journal COORDINATION.md sur l'épisode des deux fenêtres) ; npm ci ; vérifié que comptes.mjs porte son page.goto (ligne 126) et que porte.mjs attend nachSekunden=45 par défaut (conforme à CONSIGNES-SIM5.md §4). Aucun fichier src/ ni supabase/ touché par ces deux fusions (git diff --stat vide) : les 56 oracles, X19 et X04 au moteur restent valides tels quels. Seul le banc de conservation du matériel a été rejoué par prudence (voir fait ci-dessous), car il est l'état de référence juste avant la bascule 555 annoncée pour ~18h05.",
+  "fait": [
+    {
+      "quoi": "Les 56 oracles numériques, mesurés au MOTEUR réel de Josan. Travail de la première session S4, REJOUÉ et vérifié ici.",
+      "comment": "Entrées de 03-FIXTURE-5-MA.json passées dans lib/lohn.js, lib/vertrag.js, modules/lohn/konditionen.js, modules/kraftstoff/logic.js, modules/material/logic.js, modules/antraege/timeline.js, modules/verwaltung/logic.js + repository.js et modules/statistik/logic.js.",
+      "resultat": "56/56 concordants, 0 écart — reproduit à l'identique dans ce conteneur.",
+      "niveau": "ENGINE pour les 56 (plus aucun STATIC, voir ci-dessous).",
+      "preuve": "RUN/ist/oracles-moteur.json ; RUN/evidence/oracles-moteur/mesure-moteur.mjs (rejouable) ; sortie.txt."
+    },
+    {
+      "quoi": "VÉRIFICATION D'INDÉPENDANCE du banc — le piège des « deux instruments faux de la même façon ».",
+      "comment": "Contrôlé que l'attente ne passe jamais par le code jugé : RUN/scripts/soll-recalcul.mjs (qui produit SOLL-RECALCUL.json) n'importe QUE des modules node natifs (node:fs, node:path, node:url) — aucun module de Josan. L'attente est donc dérivée de la seule fixture. Le banc, lui, importe dynamiquement les vrais modules du moteur et les appelle. Les deux instruments sont bien distincts.",
+      "resultat": "Indépendance confirmée à la source."
+    },
+    {
+      "quoi": "UN BLANC FERMÉ — PSA-STOCK-DELIVERED ne mesurait rien, il mesure maintenant.",
+      "comment": "Ce sous-point était relevé au niveau STATIC en RECOPIANT l'addition de la fixture (`opening_stock + ordered_quantity` = 10 + 5). L'attendu ET le « mesuré » sortaient donc de la MÊME source : la ligne se déclarait concordante sans que le moteur ait jamais été appelé — précisément le piège que la campagne nomme. Corrigé : la porte stateful verwaltungRepository#psaBestellungLiefern est désormais RÉELLEMENT EXÉCUTÉE (hors navigateur, src/lib/storage.js retombe sur sa mémoire interne, ce qui suffit à la faire tourner). Semis : article à 10, commande de 5 « offen » ; après exécution, relecture par sGet.",
+      "resultat": "stock 10 → 15 mesuré au moteur. Le niveau passe de STATIC à ENGINE : les 56 oracles sont désormais tous mesurés par un appel réel. Aucun fichier de src/ n'a été modifié — seul mon banc de mesure l'a été."
+    },
+    {
+      "quoi": "MES DEUX COMPTES S'OUVRENT À L'ÉCRAN DU STAGING (BROWSER_STAGING) — ce que la première session S4 n'a jamais pu atteindre.",
+      "comment": "Harnais corrigé par S1 (voir HARNAIS-NOTES.md) vérifié ici de bout en bout : .env minimal reposé (deux hôtes Supabase, aucune clé, gitignoré) ; garde réseau chargée et lisant bien les deux mondes ; essai de fumée lancé sur mes DEUX comptes et aucun autre.",
+      "resultat": "2/2 profils ouverts, maison posée. p-rolle-fuhrpark : 0 écriture au chargement, 0 abandon de la garde. p-rolle-material : 10 écritures au chargement (9 POST rpc/glocke_senden + 1 rpc/glocke_zurueckziehen, toutes 200), 0 abandon de la garde. AUCUNE requête vers la production.",
+      "preuve": "RUN/evidence/fumee/RESULTATS-2026-10-21T10-06-06-921Z.json ; RUN/evidence/fumee-p-rolle-fuhrpark/en-tete.png ; RUN/evidence/fumee-p-rolle-material/en-tete.png (captures d'en-tête, aucune personne visible)."
+    },
+    {
+      "quoi": "X19 (origine économique), premier relevé AU MOTEUR sur le volet PSA.",
+      "comment": "La livraison PSA exécutée pose exactement UNE Kostenposition : 20,00 €, quelle=psa_bestellung, kategorie=psa_kleidung, verteilungsregel=pro_kopf_tag. Une seule dépense pour une seule source, conforme à la fixture (« une seule dépense d'origine livraison »).",
+      "resultat": "Concordant au moteur. NE FERME PAS X19 : ENGINE ne ferme jamais une étape d'écran, et X19 doit encore distinguer forfait / proposition / coût réel / affectation à l'écran.",
+      "preuve": "RUN/ist/oracles-moteur.json#psa_origine_economique."
+    },
+    {
+      "quoi": "Réponse à la question posée par S1 à la coordination dans HARNAIS-NOTES.md.",
+      "comment": "S1 a traversé par erreur des comptes hors de son périmètre (dont mon p-rolle-fuhrpark) vers 11h45-11h54 UTC le 21.10 et demande si S2-S5 ont subi une déconnexion. Pour S4 : NON. La première session S4 s'est arrêtée AVANT toute connexion (bloquée sur le mot de passe absent), elle n'a donc jamais tenu de session ouverte ; et dans ce conteneur-ci, etatCompte() rendait « jamais connecté (aucun état enregistré) » pour mes deux comptes avant mon premier essai. Aucun jeton de S4 n'a pu être volé, et le passage de S1 ne m'a rien cassé."
+    },
+    {
+      "quoi": "CARTE DES ÉCRANS — où chacun des 56 oracles se lit, et sous quel compte (RUN/CARTE-ECRANS-S4.md).",
+      "comment": "Dressée depuis le CONTRAT lui-même, pas depuis une supposition : chaque oracle de numeric_oracles porte ses source_steps, chaque étape porte ses actors et son chemin de menu. J'ai rapproché ces acteurs du tableau des comptes de PERIMETRES-SIM5.md.",
+      "resultat": "CONSTAT STRUCTUREL POUR LA COORDINATION : la ligne S4 porte les 56 oracles, mais ses deux comptes ne donnent accès qu'à 3 d'entre eux (MATERIAL-STOCK-ISSUED / -PARTIAL / -RETURNED). Les 53 autres se lisent sous des profils d'autres lignes : 22 sous p-rolle-lohn (S2), 30 sous statistiker/projektmanager/kraftstoff (S3), 1 sous verwaltung (S1). S4 ne peut donc pas fermer seule la relecture à l'écran des 56.",
+      "a_noter": "FUEL-PROPOSAL et FUEL-BALANCE portent l'acteur « Kraftstoff » (compte de S3), pas « Fuhrpark » (le mien) : le carburant touche au Fuhrpark, mais le contrat ne me le donne pas, donc je ne me l'attribue pas.",
+      "suite_donnee": "Trois demandes précises ajoutées à RUN/DEMANDES-MA.jsonl, adressées à S2, S3 et S1, avec la liste exacte des identifiants d'oracles à relever et les pièges de comparabilité à éviter."
+    },
+    {
+      "quoi": "Recalage sur la campagne et provenance du code, après les deux corrections de consignes du 21.10 vers 12h30.",
+      "comment": "Fusion de origin/sim5/kampagne (COORDINATION.md, essai de fumée par ligne, deux pièges de branche). Les deux nouvelles règles étaient déjà respectées ici : j'ai FUSIONNÉ la branche de ma jumelle au lieu de la forcer (son commit des 56 oracles est intact dans l'historique), et mon essai de fumée n'a touché que mes deux comptes. Le correctif page.goto de ouvrirCompte est bien présent — mes 2/2 comptes ouverts le prouvent.",
+      "resultat": "Banc rejoué sur le code recalé : toujours 56/56 concordants, 0 écart, 56 au niveau ENGINE."
+    },
+    {
+      "quoi": "SONDE DE PRÉSENCE X17 sur mes propres écrans — et son verdict : NON CONCLUANT, dit comme tel.",
+      "pourquoi": "Séparer deux blancs qu'on confondrait : « la fonction d'export est là, il manque les données » (blanc de prérequis) et « la fonction n'est pas là » (non-implémentation, à nommer tout de suite).",
+      "comment": "Sous mes deux seuls comptes, navigation par les ancres de la maison ([data-view]) vers 7 écrans (material, matverfolgung, datencenter ; fzliste, fzkosten, fzfahrten, datencenter), puis inventaire des commandes ressemblant à un export. Aucun bouton d'export cliqué, aucune écriture.",
+      "resultat_acquis": "Les 7 écrans sont réellement atteints (URL relue). p-rolle-material voit 16 vues, p-rolle-fuhrpark 26. Zéro abandon de la garde réseau. Et une confirmation à l'écran de ma carte : `kraftstoff` n'est PAS une vue de p-rolle-fuhrpark, donc FUEL-PROPOSAL et FUEL-BALANCE sont bien à S3, pas à moi.",
+      "resultat_non_acquis": "Les 7 écrans rendent 0 commande d'export — et ce zéro NE VAUT RIEN comme preuve d'absence, pour quatre raisons que je nomme plutôt que de les taire : (1) fzkosten portait encore « Wird geladen … » à l'inventaire — le piège que les consignes nomment explicitement, mon impatience, pas l'écran ; (2) les écrans sont vides de données du jeu (« DATENCENTER (0) ») et un export est souvent rendu conditionnellement ; (3) les commandes de cette maison sont souvent des icônes (☰ 🔎 🔗 ⇅ 🗑), qu'un filtre par le texte rate ; (4) la vue Material a au moins quatre onglets et je n'ai inventorié que celui ouvert par défaut.",
+      "donc": "Je NE requalifie PAS BLANC-S4-02 en non-implémentation. Il reste un blanc de prérequis. Seule nuance à reprendre en priorité : fzliste porte 9 véhicules — ce n'est donc pas un écran vide — et n'a pourtant rien montré dans son onglet par défaut.",
+      "preuve": "RUN/evidence/x17-sonde/presence-export.json (avec son verdict) ; sonde-export.mjs (rejouable) ; 7 captures vérifiées une par une, aucune personne visible."
+    },
+    {
+      "quoi": "ÉTAT DE RÉFÉRENCE DE LA CONSERVATION DU STOCK, avant la bascule du lot « Lager et unités » (clause 555).",
+      "pourquoi": "Les consignes §0 ter annoncent un lot qui touche le chapitre 14 et nomme ce qui NE DOIT PAS bouger (mouvements, artikelStand, imLager, Rückgaben, retours partiels, conservation du stock) — et préviennent qu'un mauvais rattachement d'article casserait la conservation « sans que rien ne le dise, et cela ne ressemblera pas à un message d'erreur ». Un défaut muet ne se voit qu'en comparant à un état mesuré AVANT. C'est cet état que je fige.",
+      "ce_qu_il_ajoute": "Les trois oracles MATERIAL-STOCK-* ne lisent que imLager (3, 5, 10). La fixture pose aussi les quantités DEHORS (7, 5, 0), la répartition par chantier, l'égalité de conservation et la règle « un retour répété ne crée pas de stock » — rien de tout cela n'était mesuré.",
+      "resultat": "16/16 concordants, 0 écart, niveau ENGINE. La conservation tient aux trois étapes (sorties, retour partiel, tous retours), elle tient quand on rejoue TOUS les retours une seconde fois (le patrimoine ne monte pas au-dessus de 10), la perte documentée solde ce qui est dehors, et le dégât nommé entre au compteur défectueux.",
+      "preuve": "RUN/ist/conservation-materiel.json ; RUN/evidence/conservation-stock/conservation.mjs (rejouable). Build servi au moment de la mesure : index-C4T0R-zg.js."
+    },
+    {
+      "quoi": "NOUVEAU PÉRIMÈTRE reçu de la coordination (21.10 ~13 h) : 10 des 80 contrôles profil × salarié reviennent à S4.",
+      "detail": "DEP-fuhrpark-M01..M05 et DEP-material-M01..M05. La coordination a corrigé une seconde contradiction de son découpage : S3 détenait « les 80 contrôles » alors que 65 d'entre eux exigeaient le compte d'une autre ligne. Désormais chaque ligne mesure ses propres profils, avec le Soll de S3 (DROITS-ATTENDUS.md) et son instrument (scripts/s3/mesure-droits.mjs), et S3 consolide.",
+      "etat": "BLOCKED_ENV, pas encore jouable : chaque contrôle demande « l'objet de M0x retrouvé avec identité et période justes », et les cinq MA n'existent pas. Nommé dans BLANCS.jsonl (BLANC-S4-05).",
+      "a_noter": "S3 s'est comportée correctement : elle n'a PAS ouvert mes comptes. Ses fichiers ist/profile-fuhrpark.json et profile-material.json sont des blancs explicites (mesurable_par_S3: false, niveau_preuve « AUCUN (compte hors ligne) ») qui attendent la ligne propriétaire. Je ne les écrase pas tant que je ne peux pas réellement mesurer : un placeholder de plus n'apporterait rien et créerait un conflit."
+    },
+    {
+      "quoi": "CONTRE-ÉPREUVE APRÈS LA BASCULE DU LOT 554 — l'état de référence a servi.",
+      "comment": "La bascule annoncée a eu lieu entre 13h et 15h44 (index-C4T0R-zg.js → index-CpZ1VDes.js). Fusion de la nouvelle tête, puis les DEUX bancs rejoués sur le code que l'écran sert, et comparaison valeur par valeur avec l'état d'avant.",
+      "resultat": "56 oracles : 56/56 concordants, et ZÉRO valeur moteur changée entre les deux builds. 16 contrôles de conservation : 16/16, zéro valeur changée. La bascule n'a rien déplacé de ce que je mesure.",
+      "portee_honnete": "Ce « zéro » est borné et je le borne moi-même : mon banc n'appelle JAMAIS geld.js#normFin, qui est précisément la fonction que la clause 554 a changée (vérifié : statistik/logic.js ne l'importe pas, mon banc non plus — rentabilitaetJeBaustelle reçoit kostenPositionen déjà construites). Mon « rien n'a bougé » couvre donc les 56 oracles et les 16 contrôles, PAS le risque de Pauschale que les consignes signalent, qui vit dans normFin et se verra à l'écran.",
+      "preuve": "RUN/ist/oracles-moteur.json et RUN/ist/conservation-materiel.json, tous deux portant code_mesure et build_servi."
+    },
+    {
+      "quoi": "VÉRIFICATION DEMANDÉE PAR LES CONSIGNES — et la raison qu'elles donnent est fausse.",
+      "consigne": "§0 ter point 2 : « Nos cinq salariés jouent 150 SA, 100 SI, 250 BE, 300 SAS et 400 ATWS B — pas 200 — donc l'effet devrait nous épargner ; vérifie-le plutôt que de le supposer. »",
+      "mesure": "normFunktion appliqué à nos cinq codes, sur le code servi : 150 SA, 100 SI et 300 SAS sont inchangés, mais 250 BE → 250 BAE et 400 ATWS B → 400 ATWS BED. Le renommage n'est donc PAS limité au sigle 200 : deux de nos cinq codes sont eux aussi réécrits. Témoins : 200 ARB → 200 HELFER, 200 → 200 HELFER.",
+      "mais": "La CONCLUSION tient tout de même pour les oracles de rentabilité, pour une autre raison que celle écrite : la fixture ne porte AUCUN Kostenmodell ni aucune Pauschale (grep sur kostenmodell/pauschale/forfait : rien). Il n'y a donc rien à ré-appliquer, et c'est pour cela que le Gewinn ne bouge pas — pas parce que nos sigles seraient épargnés.",
+      "ce_qui_reste_a_surveiller": "250 BE et 400 ATWS B sont portés comme qualifications par M01, M03 et M05 (leur fonction ACTIVE est 150 SA pour tous les trois, donc inchangée). Partout où l'app compare un sigle enregistré à la fonction d'une Schicht — la Sollbesetzung du chapitre 6, dont src/lib/sollBesetzung.js a AUSSI changé dans cette bascule — ces trois salariés sont dans le périmètre. Ce n'est pas ma ligne : je le signale à S1 (chapitre 6) plutôt que de le poursuivre.",
+      "pas_un_defaut_de_josan": "Le renommage des sigles est le comportement voulu par la clause 553. Ce que je corrige ici est la NOTE DE RISQUE des consignes, pas Josan.",
+      "preuve": "RUN/ist/bascule-554-sigles.json ; RUN/evidence/bascule-554/sigles-fixture.mjs (rejouable)."
+    },
+    {
+      "quoi": "X19 ORIGINE ÉCONOMIQUE, volet moteur complété — le carburant s'ajoute au PSA.",
+      "pourquoi": "Le contrat demande que forfait, proposition, coût réel et affectation soient distingués, et mon brief signalait de ne pas confondre « estimation de carburant » et « montant libéré ». Autant établir au moteur QUOI comparer à QUOI, avant de le relire à l'écran.",
+      "mesure": "Les quatre grandeurs de V-FUEL sont trois montants réellement différents : proposition 2800 ct (calculée par betragVorschlag depuis km × consommation × prix), libéré 3000 ct (décision de l'entreprise, posée par la fixture, non déduite de l'estimation), réel 2700 ct (le justificatif), et le solde −300 ct calculé par belegDifferenz sur la paire (réel − libéré). Le paiement coïncide avec le libéré (3000 ct) parce que la fixture le veut.",
+      "contre_epreuve": "Si l'on soldait sur l'ESTIMATION au lieu du LIBÉRÉ, le moteur rendrait −100 ct au lieu de −300. La confusion que mon brief signale n'est donc pas inoffensive : elle change le résultat, donc elle sera visible à l'écran. Et une seule dépense d'origine est portée pour cette source (3000 ct) — un système qui compterait aussi la proposition porterait 5800 ct.",
+      "resultat": "8/8 concordants, 0 écart, niveau ENGINE. X19 N'EST PAS FERMÉ : c'est un transversal d'écran.",
+      "preuve": "RUN/ist/x19-origine-moteur.json ; RUN/evidence/x19-origine/x19-moteur.mjs (rejouable)."
+    },
+    {
+      "quoi": "X04 CLOSED MONTH, volet moteur — la garde de mois suit réellement l'état du mois.",
+      "sur_quel_mois": "2026-09, le mois que la fixture désigne comme historical_closure_variant_month, donc un mois DÉJÀ TERMINÉ. Jamais 2026-11, qui n'est clôturable qu'à partir du 30.11 et ne se confond pas avec la semaine FIN (02-06.11).",
+      "aucune_horloge_falsifiee": "La date n'est jamais changée. L'état du mois est posé dans le magasin (state:monatsabschluss), ce qui est exactement ce qu'une clôture fait.",
+      "mesure": "Huit contrôles sur monatsWache devant psaBestellungLiefern : (1) mois ouvert, l'acte passe — témoin indispensable, sans lui un refus ne prouverait rien ; (2) mois clôturé, l'acte est refusé ; (3) le refus se nomme ; (4,5,6) le refus ne laisse AUCUN effet de bord — ni stock, ni Kostenposition, ni commande passée à moitié ; (7) après réouverture l'acte redevient possible, la garde ne mémorise pas un refus ; (8) un autre mois clôturé (2026-08) ne bloque pas un acte daté de 2026-09 — la garde ne refuse pas trop large.",
+      "libelle_exact_du_refus": "« Monat 2026-09 ist abgeschlossen — erst den Monat wieder öffnen ». À noter pour la relecture à l'écran et pour la contre-épreuve de S2 : le mot est « abgeschlossen », pas « geschlossen » — le module verwaltung a son propre libellé, différent de celui de fuhrpark/repository.js (« ist geschlossen … nicht mehr moeglich »). Qui cherchera le texte exact doit le savoir.",
+      "resultat": "8/8 concordants, 0 écart, niveau ENGINE.",
+      "ce_que_ca_ne_mesure_pas": "X04 N'EST PAS FERMÉ. Le refus doit se VOIR à l'écran, et la réouverture comme le Nachtrag doivent passer par la voie autorisée AVEC MOTIF ET VERSION : ce banc ne mesure ni le motif, ni la version, ni le droit du rôle qui rouvre.",
+      "preuve": "RUN/ist/x04-mois-ferme-moteur.json ; RUN/evidence/x04-mois-ferme/x04-moteur.mjs (rejouable)."
+    },
+    {
+      "quoi": "REPRISE APRÈS ARCHIVAGE PAR ERREUR — rien à refaire, tout reconfirmé.",
+      "comment": "Fusion de origin/sim5/kampagne (2 commits neufs depuis le dernier push de cette ligne). Vérifié par git diff --stat que ni src/ ni supabase/ n'ont bougé entre mon dernier commit et ce HEAD fusionné : les 56 oracles, X19 et X04 au moteur n'ont donc aucune raison de changer et ne sont PAS rejoués (ce serait un travail refait pour rien). Seul le banc de conservation du matériel (evidence/conservation-stock/conservation.mjs) a été rejoué, parce qu'il sert d'état de référence juste avant la bascule 555 — le moment où la fraîcheur compte.",
+      "resultat": "16/16 reconfirmé sur le HEAD fusionné (9c98bce5f), 0 écart. build_servi lu en direct par GET anonyme sur la racine du staging : index-CpZ1VDes.js, à 2026-10-21T15:43:55Z (17:43:55 Berlin) — inchangé depuis la bascule 554 de 13h06, la bascule 555 annoncée pour ~18h05 n'a pas encore eu lieu à cette lecture.",
+      "preuve": "RUN/ist/conservation-materiel.json (champ build_servi renseigné)."
+    }
+  ],
+  "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
+  "bloque": [
+    {
+      "quoi": "La RELECTURE À L'ÉCRAN des 56 oracles, et mes trois transversaux X17 / X19 / X04.",
+      "pourquoi": "Le monde de jeu n'existe pas. RUN/WELT-SIM5.json, relu sur origin/sim5/kampagne au 21.10 12h20, porte encore « AUCUN OBJET DE JEU CREE » : ni les 5 MA, ni les Baustellen A/B/C. Les trois transversaux sont liés par le contrat à la population M01..M05. Mes écrans sont ouverts, mais ils ne portent aucune donnée du jeu.",
+      "statut": "BLOCKED_ENV (prérequis d'une autre ligne : S1 bâtit le monde)",
+      "reconfirme_le": "21.10 17h45 Berlin : WELT-SIM5.json, relu sur le HEAD fusionné, porte toujours « AUCUN OBJET DE JEU CREE ». RUN/STATE.json (S1) n'a pas été touché depuis 12h00 Berlin (lot 0 terminé, lot 1 'A_FAIRE') : S1 n'a pas encore poussé de progrès sur les chapitres. Rien à faire ici tant que ça n'a pas changé — je ne force rien et je ne recorrige pas le code pour faire avancer le monde, ce n'est pas mon rôle."
+    },
+    {
+      "quoi": "X04-CLOSED-MONTH, volet clôture réelle du mois 2026-11.",
+      "pourquoi": "Date pas encore atteinte : la fixture fixe monthly_close_available_from = 2026-11-30 ; nous sommes le 21.10.2026.",
+      "statut": "BLOCKED_CALENDAR",
+      "attention": "La variante HIST-CLOSE se joue sur le mois DÉJÀ TERMINÉ 2026-09 (historical_closure_variant_month), pas sur 2026-11, et ne se confond jamais avec la clôture de la semaine FIN : ses montants ne se mélangent pas à ceux de FIN."
+    },
+    {
+      "quoi": "Lohn-Monat par salarié, Rentabilität je Baustelle, Wirtschaft, Nachtrag C de C.",
+      "pourquoi": "Ces écrans appartiennent à d'autres profils (p-rolle-lohn → S2 ; chefin, statistiker, projektmanager → S1, S3). Je n'ouvre jamais un compte qui n'est pas le mien.",
+      "action": "Trois demandes déjà posées dans RUN/DEMANDES-MA.jsonl (21.10 11h35). Elles tiennent."
+    }
+  ],
+  "observation_a_router": {
+    "quoi": "p-rolle-material émet 9 POST /rest/v1/rpc/glocke_senden + 1 rpc/glocke_zurueckziehen au simple chargement du profil (toutes 200), là où p-rolle-fuhrpark n'en émet aucune.",
+    "statut": "OBSERVATION, pas un écart : aucune assertion du contrat dans mon périmètre ne la couvre, et je n'ai pas de Soll pour le nombre d'appels de cloche au chargement.",
+    "pour_qui": "domaine notifications → O7 si une ligne de mesure en fait un écart prouvé. Je ne le route pas moi-même : rien ne l'a encore montré comme un défaut."
+  },
+  "prochaine_action_exacte": "Le volet MOTEUR de mes trois transversaux est désormais fait autant qu'il peut l'être sans monde : X19 (PSA + carburant, 8/8), X04 (mois fermé, 8/8), et X17 ne peut PAS se mesurer au moteur — il exige un vrai fichier téléchargé depuis un écran. Reste donc, dès que WELT-SIM5.json portera des objets : 1) relire à l'écran mes 3 oracles MATERIAL-STOCK-* sous p-rolle-material (attendre la disparition de « Wird geladen », ouvrir TOUS les onglets, viser [data-view]) ; 2) X17 pour de vrai — télécharger PUIS ouvrir et analyser le fichier, priorité à fzliste qui porte 9 véhicules ; 3) rejouer X19 et X04 à l'écran, en sachant maintenant exactement quoi y comparer et quel libellé de refus y chercher ; 4) mes 10 contrôles DEP-fuhrpark/material-M0x avec le Soll et l'instrument de S3 ; 5) écrire ist/oracles-ecran.json. Et à chaque reprise : relire le build servi AVANT toute mesure d'écran.",
+  "note_methode": "Aucun fichier de src/ ni de supabase/ n'a été modifié par cette ligne (vérifié par git status) : seuls mon banc de mesure, mes fichiers de résultat et mon état le sont. La ligne S4 ne corrige aucun code.",
+  "modele_ecart": {
+    "quoi": "Cette session S4 tourne sur claude-opus-5, alors que la campagne réserve la MESURE à Sonnet 5 (RUN.md : « Mesure : claude-sonnet-5. Correction : claude-opus-5 »).",
+    "constat": "Le titre de la session est « SONNET 5 · S4 les 56 oracles (reprise) », mais get_session rend configured_model = claude-opus-5 ET last_served_model = claude-opus-5. Le lancement n'a donc pas pris le modèle voulu.",
+    "pourquoi_je_le_dis": "RUN.md prévoit exactement ce contrôle : « Le modèle réel de chaque agent est relu dans son transcript après lancement. » Signer mes commits « Sonnet 5 » aurait inscrit dans le dépôt une affirmation fausse sur la chose même que cette campagne audite. Mes commits portent donc le modèle réel.",
+    "effet_sur_mes_mesures": "Aucun effet connu sur les chiffres : les 56 oracles sont mesurés par un banc déterministe et rejouable (node evidence/oracles-moteur/mesure-moteur.mjs), dont le résultat ne dépend pas du modèle qui l'a lancé — il a d'ailleurs reproduit à l'identique le 56/56 de la première session S4.",
+    "a_trancher_par_wilfrid": "Soit relancer la ligne S4 sur Sonnet 5, soit acter que cette ligne a mesuré sous Opus 5. Je ne tranche pas moi-même et je continue la mesure en attendant."
+  },
+  "a_trancher_par_la_coordination": {
+    "quoi": "La ligne des chiffres n'a pas les comptes de ses chiffres.",
+    "detail": "S4 est désignée « les 56 oracles numériques » mais ne possède que p-rolle-fuhrpark et p-rolle-material, qui couvrent 3 oracles sur 56. Les écrans de paie (22) et de rentabilité (30) appartiennent à S2 et S3.",
+    "options": "Soit les lignes propriétaires relèvent ces valeurs sur leurs propres écrans et S4 les rassemble et les compare (voie suivie par défaut, demandes déjà posées), soit la coordination redistribue les comptes. Je ne prends aucun compte qui n'est pas le mien, et je ne tranche pas moi-même."
+  },
+  "build_servi": {
+    "staging_au_moment_de_mes_mesures": "index-C4T0R-zg.js = 263e32aa0 (clause 553), lu le 21.10 à 12h52 par un GET anonyme sur la racine du staging — concorde avec ce que COORDINATION.md annonce.",
+    "code_execute_par_mon_banc": "git HEAD 5051b41e2, src sans modification locale (vérifié par git status --porcelain -- src). Le recalage de la campagne sur le code réellement servi (292c39b14) est bien un ancêtre de mon HEAD : mon instrument ne mesure pas un programme périmé.",
+    "porte_dans_les_fichiers": "RUN/ist/oracles-moteur.json porte désormais code_mesure et build_servi, comme COORDINATION.md l'exige de tout fichier de mesure.",
+    "a_surveiller": "La fenêtre voisine prévoit UNE bascule d'ici ~13h35 (lot « statut du matériel dans la Schicht du Mitarbeiter », fichiers planNachricht.js, planBild.js, MaSchichtInfo.jsx, App.jsx, UnbestaetigtBoard.jsx). Aucun de ces fichiers n'entre dans le calcul des 56 oracles, mais toute mesure d'écran faite après la bascule devra porter le NOUVEAU build, et un chapitre qui enjambe la bascule se rejoue.",
+    "relu_le": "index-CpZ1VDes.js (= ac3d9d4ba, clause 554), relu le 21.10 à 15h44 par un GET anonyme. LA BASCULE A EU LIEU. Vérifié que ac3d9d4ba est bien un ancêtre de mon HEAD après fusion : je mesure le code que l'écran sert.",
+    "relu_encore_le": "index-CpZ1VDes.js, inchangé, relu le 21.10 à 17h43m55s Berlin par un GET anonyme sur la racine du staging. La bascule 555 (« Lager et unités », annoncée ~18h05, touche le chapitre 14 et le matériel) n'a pas encore eu lieu à cette lecture. CONSIGNES-SIM5.md §0 ter est clair sur ce que cette bascule NE DOIT PAS changer (mouvements, artikelStand, imLager, Rückgaben, retours partiels, conservation du stock) : mon état de référence (ist/conservation-materiel.json, 16/16) est prêt à servir de point de comparaison AVANT dès qu'elle aura lieu."
+  },
+  "a_signaler_a_la_coordination": {
+    "1_kraftstoff": {
+      "quoi": "Une ligne du journal des comptes de CONSIGNES-SIM5.md attribue `p-rolle-kraftstoff` à S4.",
+      "pourquoi_c_est_faux": "Le tableau des comptes de PERIMETRES-SIM5.md — et sa nouvelle table des 80 contrôles, écrite le même jour — donnent kraftstoff à S3, et à S4 seulement fuhrpark et material. Confirmé à l'écran : `kraftstoff` n'est pas une vue de p-rolle-fuhrpark.",
+      "ce_que_j_ai_fait": "Rien. Je n'ai pas ouvert p-rolle-kraftstoff et je ne l'ouvrirai pas. Je signale la ligne pour qu'elle soit corrigée avant qu'une autre session la lise comme une autorisation."
+    },
+    "2_sigles_554": {
+      "quoi": "La note de risque §0 ter point 2 dit que la fixture est épargnée « parce que nos salariés ne jouent pas 200 ». Mesuré : faux. 250 BE → 250 BAE et 400 ATWS B → 400 ATWS BED sont renommés eux aussi.",
+      "pourquoi_ca_compte": "Une ligne qui lit « l'effet devrait nous épargner » pourrait ne pas re-mesurer après la bascule. Les oracles de rentabilité ne bougent effectivement pas, mais pour une autre raison (la fixture n'a aucune Pauschale). Pour la Sollbesetzung du chapitre 6, la question reste ouverte et appartient à S1.",
+      "preuve": "RUN/ist/bascule-554-sigles.json"
+    }
+  },
+  "statut_de_la_session": {
+    "etat": "ACTIVE. Wilfrid a levé le retrait le 21.10 vers 15h51 (« Continu ») : la ligne S4 est tenue par cette session. Puis la session a été ARCHIVÉE PAR ERREUR pendant un ménage, sans rien perdre (tout était commité sur origin/sim5/mesure-s4) ; Wilfrid a reconfirmé que cette (nouvelle) session est la seule S4 avant ce lancement (21.10 ~17h39).",
+    "historique": "Je m'étais retirée des comptes à 15h55 en appliquant ARBITRAGE-DEUX-S1.md, en disant que la contradiction entre mon brief et cet arbitrage ne pouvait être tranchée que par Wilfrid. Il l'a tranchée. RETRAIT-S4-REPRISE.md porte la levée en tête et reste valable comme inventaire.",
+    "ce_qui_a_change": "Cette session tourne sur claude-sonnet-5 (confirmé par le system prompt), le modèle que la campagne réserve à la mesure — l'écart signalé par la session précédente (modele_ecart, qui tournait sur claude-opus-5) est donc résolu de lui-même par ce nouveau lancement, sans que j'aie eu à le trancher ni que Wilfrid ait eu à le faire.",
+    "comptes": "p-rolle-fuhrpark et p-rolle-material, et aucun autre. Jamais p-rolle-kraftstoff, malgré la ligne erronée du journal des comptes.",
+    "en_cours": "17h45-18h10 environ : surveillance active de deux conditions avant de pouvoir avancer sur l'écran — (a) RUN/WELT-SIM5.json qui passerait de « AUCUN OBJET DE JEU CREE » à des objets réels (S1 bâtit le monde), (b) le build_servi du staging qui passerait de index-CpZ1VDes.js à autre chose (bascule 555 « Lager et unités », annoncée ~18h05, dans mon périmètre : chapitre 14, matériel). Aucune des deux ne dépend de moi ; je ne fais rien tourner à vide en attendant (CONSIGNES-SIM5.md §0 : « les Opus ne commencent le travail que quand il va falloir corriger » — même esprit pour une mesure qui attend son objet)."
+  },
+  "contre_epreuve_s2": {
+    "quoi": "S2, la ligne de contre-épreuve, a relu ma ligne en adversaire (RUN/ist/omissions-s4-oracles.json sur origin/sim5/mesure-s2) et a trouvé DEUX omissions sur le commit d'origine c287bf9a4.",
+    "lesquelles": "OMI-S4-01 — PSA-STOCK-DELIVERED compté parmi les « 56/56 » alors qu'il était STATIC, c'est-à-dire l'attendu réécrit dans l'observé. OMI-S4-02 — aucun build_servi ni commit de base dans le fichier de mesure.",
+    "statut": "LES DEUX SONT FERMÉES, et S2 l'a vérifié elle-même en relisant mes commits a01f74f00 à 662660618. Elle note que la première a été fermée « par S4 elle-même, sans attendre ma relecture ».",
+    "ce_que_j_en_retiens": "Deux instruments indépendants ont trouvé le même défaut, chacun de son côté : c'est la meilleure confirmation que la correction portait sur un vrai problème et pas sur une impression. S2 a aussi rejoué mon banc dans son propre arbre et obtenu les 56 mêmes valeurs — mes mesures sont reproductibles hors de ce conteneur.",
+    "rien_ne_reste_ouvert": "S2 ne déclare aucun écart à reproduire pour ma ligne (je n'en ai déclaré aucun) et aucune omission ouverte."
+  },
+  "mes_10_controles_de_profil": {
+    "consolidation_s3": "RUN/ist/profils-80.json (origin/sim5/mesure-s3, maj 14h31) attribue bien 10 contrôles à S4, profils fuhrpark et material, et les marque EN_ATTENTE_DE_LA_LIGNE.",
+    "precision_que_je_dois_apporter": "« EN_ATTENTE_DE_LA_LIGNE » se lirait comme « S4 ne s'est pas présentée ». Ce n'est pas le cas : la ligne S4 est active, ses deux comptes sont ouverts et prouvés (essai de fumée 2/2), et elle a pris ces 10 contrôles dès l'arbitrage de 13h. Ils sont BLOCKED_ENV, exactement comme les 15 de S3 : chaque contrôle DEP-<role>-M0x exige « l'objet de M0x retrouvé avec identité et période justes », et les cinq salariés n'existent pas. Rien n'attend S4 ; tout attend le monde.",
+    "ce_que_je_ferai_des_qu_il_existe": "Jouer les 10 sous mes deux comptes avec le Soll (DROITS-ATTENDUS.md) et l'instrument (scripts/s3/mesure-droits.mjs) de S3, puis écrire ist/profile-fuhrpark.json et ist/profile-material.json pour que S3 les consolide."
+  }
+}

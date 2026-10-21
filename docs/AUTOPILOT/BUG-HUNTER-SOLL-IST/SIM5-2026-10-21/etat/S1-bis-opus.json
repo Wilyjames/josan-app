@@ -1,0 +1,61 @@
+{
+  "ligne": "S1 (seconde session, en attente d'arbitrage)",
+  "session": "session_013YAtN32yViXcWMYYXptfJY",
+  "modele_reel": "claude-opus-5",
+  "branche": "sim5/kampagne",
+  "pourquoi_ce_fichier_et_pas_S1_json": "etat/S1.json est tenu par l'AUTRE session S1 vivante (session_01MmXZ4hmX1hETMtABBaC79F). La coordination vient d'etablir la regle « un fichier, un ecrivain » (COORDINATION.md, 21.10 ~12h30) apres un conflit de fusion sur STATE.json. Je n'ecris donc ni S1.json ni STATE.json.",
+  "maj_le": "2026-10-21T12:50:00+02:00",
+  "etat": "RETIREE DEFINITIVEMENT — arbitrage rendu. Aucun navigateur, aucun compte ouvert, aucun chapitre joue.",
+  "comptes_ouverts_en_ce_moment": [],
+  "fait": [
+    "Mot de passe de campagne verifie present (29 signes, valeur jamais lue ni ecrite).",
+    "DEFAUT 1 du harnais trouve et corrige : comptes.mjs#ouvrirCompte rendait une page restee sur about:blank (la porte navigue dans un AUTRE contexte). L'autre session S1 a trouve le meme defaut independamment ; fusionne, son texte garde, avec en plus l'option pfad dont les chapitres ont besoin.",
+    "DEFAUT 2 du harnais, TROUVE PAR MOI SEULE : porte.mjs concluait au refus vers 12 s. Apres un POST /auth/v1/token a 200 et sans aucun bandeau, cet ecran re-rend le formulaire pendant son amorcage puis pose la maison vers 17-18 s. Le meme compte reussissait ou echouait d'un essai a l'autre. Corrige : un formulaire SANS message n'est plus un verdict, et les bandeaux .jg-err / [role=alert] sont lus dans TOUTE la page, plus seulement dans les <form>. Verifie sur chefin et teamleiter, tous deux en echec auparavant.",
+    "diag-porte.mjs ecrit (POSIX) : il separe les quatre causes de CONSIGNES §4, et releve bandeau, statuts /auth/v1/, reponses non-2xx du staging et requetes sans reponse. Remplace ici le _diag-login.mjs reserve a Windows.",
+    "p-rolle-einsatzleiter precise : 3 echecs sur 4 connexions A FROID, cause nommee kein_netz (« Keine Verbindung zum Server ») APRES une authentification a 200. Ni refus d'identifiants, ni garde.",
+    "Lecon de methode notee : un etat de session CHAUD masque un probleme de connexion ; effacer l'etat avant de juger."
+  ],
+  "non_fait_et_pourquoi": {
+    "essai_de_fumee_de_ma_ligne": "NON REJOUE proprement sur mes cinq comptes : je me suis retiree des comptes avant, des que la double session S1 a ete vue.",
+    "chapitre_1": "NON JOUE. Une autre session S1 vivante a le lot 0 TERMINE et le chapitre 1 comme prochaine action, sur les memes dix comptes. Le jouer aussi batirait le monde en double sur le staging en ligne (ecritures reelles, irreversibles sans nettoyage a la main) et fausserait les mesures des deux cotes."
+  },
+  "declare_honnetement": {
+    "comptes_hors_perimetre_touches": [
+      "p-rolle-lohn (S2)",
+      "p-rolle-kraftstoff (S4)",
+      "p-rolle-fuhrpark (S4)",
+      "p-rolle-unterkunft (S5)",
+      "p-rolle-fahrgemeinschaft (S5)"
+    ],
+    "quand": "21.10.2026, 10h16-10h20 UTC (12h16-12h20 Berlin)",
+    "comment": "essai de fumee a quinze profils, demande par mon brief de depart ; arrete dans la minute ou j'ai lu la correction de la coordination de ~12h30 qui le limite a ses propres comptes.",
+    "effet": "les cinq se sont ouverts sans refus (donc aucune session concurrente ne les tenait a cet instant), mais leur jeton a tourne : une deconnexion de S2, S4 ou S5 dans cette fenetre vient de moi, pas de Josan.",
+    "a_ne_pas_lire_comme_une_mesure": "Dans evidence/fumee/RESULTATS-2026-10-21T10-19-44-992Z.json, les six lignes « ÉCHEC ... browser has been closed » (projektmanager, teamleiter, material, statistiker, lnb, qm) sont l'effet de mon arret, PAS un constat : ces comptes n'ont jamais ete atteints."
+  },
+  "prochaine_action_exacte": "AUCUNE. ARBITRAGE-DEUX-S1.md demande a une reprise de fermer tout navigateur, de n'ouvrir aucun compte, de ne jouer aucun chapitre, d'ecrire ce qu'elle a appris et de s'arreter. C'est fait : navigateur ferme, zero compte ouvert, chapitre 1 non joue, tout pousse sur sim5/kampagne. Reste a la main de Wilfrid : fermer cette session dans l'application — aucun outil de la coordination ne l'atteint.",
+  "transversaux_a_moi_si_je_reprends": [
+    "X05 MISSING REASON",
+    "X06 CAS",
+    "X07 DOUBLE CLICK",
+    "X08 IDEMPOTENCE",
+    "X09 AUDIT",
+    "X10 NOTIFICATION",
+    "X11 RUECKWEG",
+    "X13 offline",
+    "X20 frontiere humaine"
+  ],
+  "arbitrage": {
+    "fichier_qui_fait_autorite": "ARBITRAGE-DEUX-S1.md (coordination, 21.10.2026 vers 13 h 10) — il fait autorite sur tout brief de depart.",
+    "confirme_par": "Wilfrid, directement dans cette session vers 12 h 50.",
+    "decision": "La session d'origine garde la ligne ; la reprise se retire definitivement. Cette session-ci EST une reprise : elle se retire.",
+    "cause_du_doublon": "La coordination a relance les cinq lignes en sessions neuves en croyant qu'une variable d'environnement n'atteint pas une session deja demarree. Cette croyance est fausse : le mot de passe est devenu lisible en cours de route dans les sessions deja ouvertes (constate par S1 et par S2). Les relancer etait inutile et a cree cinq doublons sur des comptes partages.",
+    "consequence": "BLANC-S1bis-001 FERME. BLANC-S1bis-002 (p-rolle-einsatzleiter) reste ouvert et passe a la session qui tient la ligne."
+  },
+  "pour_la_session_qui_garde_les_comptes": [
+    "Reprends comptes.mjs et porte.mjs depuis sim5/kampagne AVANT de jouer le chapitre 1 : sans le correctif 2, un compte sur deux te rendra un faux « identifiants refuses » vers 12 s.",
+    "fumee.mjs exige desormais --konten : nomme tes cinq comptes, il n'ouvre plus les quinze par defaut.",
+    "Efface l'etat de session d'un compte avant de juger sa connexion : un etat CHAUD masque le probleme (ouvrirCompte ne repasse par la porte que si l'etat est mort).",
+    "p-rolle-einsatzleiter : 3 echecs sur 4 a froid, cause kein_netz (« Keine Verbindung zum Server ») APRES un auth a 200. Ce n'est pas un refus d'identifiants — inutile de chercher du cote du mot de passe.",
+    "Mes cinq ouvertures hors perimetre (lohn, kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft) datent de 10h16-10h20 UTC et sont finies : plus aucun jeton ne tournera de mon fait."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "ligne": "S1",
+  "role": "le fil — les 144 etapes dans l'ordre des 29 chapitres, elle batit le monde",
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/kampagne",
+  "comptes_a_moi": ["p-rolle-master", "p-rolle-chefin", "p-rolle-teamleiter", "p-rolle-einsatzleiter", "p-rolle-verwaltung", "p-sim5-m01", "p-sim5-m02", "p-sim5-m03", "p-sim5-m04", "p-sim5-m05"],
+  "maj_le": "2026-10-21T10:00:00+02:00",
+  "lot_0": "TERMINE",
+  "fait": [
+    "npm ci reussi integralement",
+    "garde reseau prouvee sans navigateur (production bloquee)",
+    "gel des parametres : PARAMETRES-GELES.json + SOLL-ABGLEICH.md, 6 CONCORDE, 2 SOLL_TO_DECIDE",
+    "mot de passe de campagne pose par Wilfrid, lu avec succes (longueur 29, jamais la valeur)",
+    "ecart reel trouve et corrige dans le harnais : ouvrirCompte (comptes.mjs) ne naviguait jamais la page gardee vers le staging apres connexion — toute mesure echouait avec 'la maison ne s'est pas posee', meme un compte deja connecte (preuve : p-rolle-lohn). Corrige par un page.goto() explicite sous la garde du jeu reel.",
+    "correctif verifie par essai reel : p-rolle-master, chefin, teamleiter, verwaltung confirmes 'maison posee' avec capture d'ecran et requetes HTTP 200 (evidence/fumee-p-rolle-*/, evidence/fumee/RESULTATS-2026-10-21T09-5*.json)"
+  ],
+  "ecart_non_resolu": {
+    "id": "ECART-S1-L0-2",
+    "compte": "p-rolle-einsatzleiter",
+    "statut": "refus de connexion reproductible (2 essais), cause non distinguee",
+    "impact": "aucun sur chapitres 1-2 ; a reprendre chapitre 3 (S015)"
+  },
+  "incident_coordination": {
+    "quoi": "contradiction trouvee entre PERIMETRES-SIM5.md section 'premiere tache' (S1 teste les 15 profils) et son propre tableau de comptes (S1 n'en possede que 5) ; j'ai touche 10/15 avant de reperer la contradiction et de m'arreter",
+    "comptes_hors_perimetre_touches": ["p-rolle-lohn (S2)", "p-rolle-kraftstoff (S3)", "p-rolle-fuhrpark (S4)", "p-rolle-unterkunft (S5)", "p-rolle-fahrgemeinschaft (S5)"],
+    "risque": "kraftstoff et unterkunft ont essuye un refus de connexion a ce moment-la — possible collision de jeton si S3/S5 tenaient deja une session dessus",
+    "demande_a_la_coordination": "verifier aupres de S3 et S5 si une deconnexion inattendue a eu lieu vers 11h45-11h54 UTC le 21.10 ; trancher quelle consigne prime pour l'essai a quinze profils",
+    "depuis": "plus aucun compte hors de ma liste n'a ete touche"
+  },
+  "prochaine_action_exacte": "Enchainer chapitre 1 (S001-S005) sur mes comptes a moi.",
+  "transversaux_a_moi": ["X05 MISSING REASON", "X06 CAS", "X07 DOUBLE CLICK", "X08 IDEMPOTENCE", "X09 AUDIT", "X10 NOTIFICATION", "X11 RUECKWEG", "X13 offline", "X20 frontiere humaine"],
+  "note": "STATE.json (a la racine de RUN) porte le meme etat en plus detaille."
+}
