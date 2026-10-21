@@ -59,9 +59,12 @@
   },
   "vert_de_depart_du_perimetre": {
     "commande": "npx vitest run src/modules/{durchfuehrung,bestaetigung,zeitbefund,abwesenheit,antraege,abschluss,einsatzsteuerung,phasec} --maxWorkers=1",
-    "avant_le_merge": "2026-10-21 11:28 — 269 fichiers, 3447 tests, 0 rouge (310 s), sur la base 7c88f473f",
-    "apres_le_merge": "2026-10-21 12:32 — 269 fichiers, 3447 tests, 0 rouge (294 s), sur eec3621ad fondu (qui amene funktionen.js et woche.js, clause 553)",
-    "conclusion": "le merge n a fait perdre aucun ancien vert : meme compte de fichiers, meme compte de tests, zero rouge. woche.js est lu par bestaetigung et einsatzsteuerung — c etait la raison de rejouer.",
+    "mesures": [
+      "21.10 11h28, base 7c88f473f : 269 fichiers, 3447 tests, 0 rouge (310 s)",
+      "21.10 12h32, apres merge eec3621ad (clause 553 : funktionen.js, woche.js) : 269 fichiers, 3447 tests, 0 rouge (294 s)",
+      "21.10 16h43, apres merge 84ce74416 (clause 554 : differenz.js et UnbestaetigtBoard.jsx chez MOI, plus funktionen.js, sollBesetzung.js, geld.js chez O2) : 269 fichiers, 3447 tests, 0 rouge (301 s)"
+    ],
+    "conclusion": "trois mesures, meme compte de fichiers, meme compte de tests, zero rouge. Les deux bascules de la fenetre voisine n ont fait perdre aucun ancien vert dans mon perimetre, y compris dans les deux fichiers qu elles ont touches chez moi.",
     "a_quoi_il_sert": "un rouge qui apparaitra plus tard sur ces huit modules sera le mien, pas un heritage"
   },
   "deja_instruit_et_relu": [
@@ -81,7 +84,7 @@
   },
   "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACERA sans inserer, ou recalera les citations dans le meme geste.",
   "prochaine_action": "Ne rien faire d autre que surveiller. git fetch origin ; relire CONSIGNES-SIM5.md s il a bouge (il prime sur le brief) ; lire ist/*.json sur kampagne et sim5/mesure-s2..s5, et ist/contre-*.json de S2. Des qu un ecart CONFIRME (BROWSER_STAGING, contre-verifie par un agent distinct) a sa cause dans mes fichiers : d abord lire son build_servi (point 0 ter) et le rejeter comme non mesurable s il enjambe une bascule ; sinon merger origin/sim5/kampagne, puis suivre le point 9 sans sauter d etape — reproduire moi-meme, trouver la cause, ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer ce test (vert.txt) + les voisins + le Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md, et fermer le blanc qui accompagne l ecart. Cause hors perimetre → RUN/ROUTAGE.jsonl. Push sur sim5/korrektur-o3 uniquement, par merge, jamais en force.",
-  "mis_a_jour": "2026-10-21T16:45+02:00",
+  "mis_a_jour": "2026-10-21T16:50+02:00",
   "veilles": [
     {
       "le": "2026-10-21T12:30+02:00",
