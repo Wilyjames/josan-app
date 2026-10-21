@@ -13,7 +13,7 @@
 //   ② `widersprueche` — les sept contradictions que le concept nomme.
 //      Elles ne bloquent pas : elles se montrent, l'homme tranche.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { funktionsSchluessel } from "../../lib/funktionen.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const minuten = (hhmm) => {
@@ -163,7 +163,7 @@ export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
         text: `${p.name} war nicht dabei${r && r.grund ? ` (${r.grund})` : ""}` });
       continue;
     }
-    if (r.funktion && p.funktion && norm(r.funktion) !== norm(p.funktion))
+    if (r.funktion && p.funktion && funktionsSchluessel(r.funktion) !== funktionsSchluessel(p.funktion)) // 21.10.2026 : par code (ARB = HELFER)
       unterschiede.push({ art: "funktion", wer: p.name,
         text: `${p.name}: Funktion ${p.funktion} → ${r.funktion}` });
     // AUDIT G08 — L'HEURE PRÉVUE D'UNE PERSONNE EST CELLE DE SA SCHICHT.
@@ -246,7 +246,7 @@ export function widersprueche({ plan = {}, ist = {}, status = "" } = {}) {
   for (const p of istP) {
     if (!p.anwesend || !p.funktion) continue;
     const gp = planFn.get(norm(p.name));
-    if (gp && norm(gp) !== norm(p.funktion) && p.funktionUnmoeglich)
+    if (gp && funktionsSchluessel(gp) !== funktionsSchluessel(p.funktion) && p.funktionUnmoeglich)
       out.push({ typ: "funktion_unmoeglich", wer: p.name,
         text: `${p.name}: Funktion ${p.funktion} ohne gültigen Schein` });
   }
