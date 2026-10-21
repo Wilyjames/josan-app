@@ -2,10 +2,13 @@
   "schema": "sim5-etat-ligne-v1",
   "ligne": "O3",
   "role": "correction (Opus 5) — le planning et la presence",
+  "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o3",
   "base": "origin/sim5/kampagne",
-  "base_sha_vu": "775f1d707",
+  "base_sha_vu": "7c88f473f",
   "tz": "Europe/Berlin",
+  "statut": "POSEE ET EN ATTENTE — conforme a l ordre du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger »",
+
   "perimetre_fichiers": [
     "src/modules/einsatzsteuerung/",
     "src/modules/bestaetigung/",
@@ -19,31 +22,58 @@
   ],
   "chapitres_contrat": [6, 7, 8, 9, 10, 16],
   "etapes_contrat": ["S027-S031", "S032-S036", "S037-S041", "S042-S047", "S048-S051", "S078-S083"],
-  "fait": [
-    "Branche posee sur origin/sim5/kampagne, npm ci OK (lockfile suivi, aucune dependance touchee).",
-    "CONSIGNES-SIM5.md lu en entier (points 0 et 9 compris), puis PERIMETRES-SIM5.md, puis RUN.md.",
-    "Contrat extrait et relu pour les chapitres 6-10 et 16 (29 etapes, instances et assertions), plus les 20 transversaux.",
-    "Relecture adverse du perimetre ecrite dans STATIC-CANDIDATES-O3.md : 8 suspicions, toutes citees fichier:ligne et verifiees sur la base.",
-    "6 demandes d ecran deposees dans DEMANDES-ECRAN.jsonl (3 ont besoin d un compte Mitarbeiter, donc de S1).",
-    "Les deux points deja instruits relus et confirmes tels quels : durchfuehrung.setzen tient le verrou AVANT le no-op (repository.js:289-296) ; zeitbefundRepository.abrechnungNachtragen (le seul des cinq verrous geles qui tombe chez moi) n est pas touche."
-  ],
-  "non_fait_et_pourquoi": [
-    "Aucune correction : point 0 des consignes — aucun ecart prouve a l ecran n existe encore. Les 8 candidats sont des suspicions, ils ne comptent dans aucun total.",
-    "Aucun ecart dans RUN/ist/* a ce jour sur mes chapitres ; rien a reproduire, rien a router."
-  ],
-  "bloque": [],
-  "candidats_statiques": {
-    "fichier": "STATIC-CANDIDATES-O3.md",
-    "nombre": 8,
-    "ids": ["C-O3-01", "C-O3-02", "C-O3-03", "C-O3-04", "C-O3-05", "C-O3-06", "C-O3-07", "C-O3-08"],
-    "statut": "SUSPICION — ne compte nulle part, ne se corrige pas avant un ecran"
+
+  "pose": {
+    "checkout": "git checkout -B sim5/korrektur-o3 origin/sim5/kampagne — OK, puis rebase sur 7c88f473f",
+    "npm_ci": "reussi integralement, lockfile suivi, aucune dependance touchee ; pas de blocage cdn.sheetjs.com dans ce conteneur"
   },
-  "hors_perimetre_notes": [
-    "S050 (Gespraech / Sonstiger Antrag) : ANTRAG_TYP ne connait que tausch et vorschuss ; ces deux types vivent dans src/legacy/App.jsx → cause chez O1 si un ecran le prouve.",
-    "Titre des cloches d Antrag : ternaire binaire dans antraege/repository.js, juste tant que seuls tausch et vorschuss passent par cette porte."
+
+  "je_sais_lancer": {
+    "test_cible": {
+      "commande": "npx vitest run src/modules/durchfuehrung/__tests__/agenten-axe-r10-a13-hand-grund-und-wiederholung.test.js --maxWorkers=1",
+      "verifie_le": "2026-10-21",
+      "resultat": "1 fichier, 17 tests, tous verts (14,0 s)"
+    },
+    "gate_sweep_dune_porte": {
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor durchfuehrungRepository.setzen",
+      "lu_avant_de_lancer": "en-tete et main() de scripts/v10/gardes/gate-sweep.mjs : lecteur de SOURCE pur (aucun reseau, aucun supabase, aucune ecriture, aucune cible par defaut) ; sans argument il n imprime qu un compte. Conforme a la mise en garde du point 3 des consignes.",
+      "verifie_le": "2026-10-21",
+      "resultat": "porte lue a repository.js:242 — dix controles gruen, RUCKWEG ohne (porte de remplacement de valeur), corpus resolu ligne a ligne"
+    },
+    "banc_gate_sweep": {
+      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
+      "verifie_le": "2026-10-21",
+      "resultat": "3 fichiers, 55 tests, 0 rouge (34,7 s)"
+    }
+  },
+
+  "vert_de_depart_du_perimetre": {
+    "commande": "npx vitest run src/modules/{durchfuehrung,bestaetigung,zeitbefund,abwesenheit,antraege,abschluss,einsatzsteuerung,phasec} --maxWorkers=1",
+    "mesure_le": "2026-10-21 11:28 Europe/Berlin",
+    "resultat": "269 fichiers de test, 3447 tests, 0 rouge (310 s)",
+    "a_quoi_il_sert": "un rouge qui apparaitra plus tard sur ces modules sera le mien, pas un heritage"
+  },
+
+  "deja_instruit_et_relu": [
+    "durchfuehrung.setzen : le verrou du mois parle AVANT le no-op — korrekturKontext puis throw a repository.js:289-290, la reconnaissance unveraendert ne vient qu a :293-296. Rien a faire, rien a defaire.",
+    "Les cinq verrous de mois geles par Wilfrid : un seul tombe chez moi, zeitbefundRepository.abrechnungNachtragen (zeitbefund/repository.js, bloc ⑧ ter l.949). Il n est pas touche. Meme retenue sur abschlussRepository.oeffnen (abschluss/repository.js:302), qui n est pas dans la liste gelee mais ouvre un mois paye : resserrer un verrou d argent est une decision de droit, elle appartient a Wilfrid."
   ],
-  "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACE sans inserer, ou recale les citations dans le meme geste.",
-  "tests_perimetre": "npx vitest run sur les huit modules du perimetre, maxWorkers=1 — lance le 21.10 pour etablir le vert de depart ; resultat note au prochain commit.",
-  "prochaine_action": "git fetch origin regulierement ; des que RUN/ist/*.json porte un ecart CONFIRME (contre-verifie par S2) dont la cause tombe dans mes fichiers, prendre les bloquants d abord : reproduire sans lire le raisonnement du decouvreur, trouver la cause, ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer test + voisins + Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md, et fermer dans le meme geste le blanc qui accompagne l ecart.",
+
+  "retire": {
+    "quoi": "STATIC-CANDIDATES-O3.md et DEMANDES-ECRAN.jsonl, ecrits plus tot dans cette session",
+    "pourquoi": "le brief de depart d O3 demandait une relecture adverse du perimetre ; CONSIGNES-SIM5.md (point 0, version 7c88f473f) retire nommement cette instruction a O1, O2, O3 et O4 et prime sur le brief. Les deux fichiers sont donc sortis de la branche.",
+    "ou_ils_restent": "commit 2ac55610a de cette branche, avant rebase — rien n est perdu, mais rien n entre dans la campagne.",
+    "lecon_tenue": "une suspicion que personne n a vue a l ecran ne doit pas circuler dans cette campagne."
+  },
+
+  "bloque": [],
+  "dependances": {
+    "mesures": "aucun RUN/ist/*.json n existe encore. S1 est bloquee sur l absence de JOSAN_V10_KAMPAGNE_PASSWORT dans son conteneur (son etat/S1.json le dit, preuve evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json). Tant que le monde n est pas bati, aucun ecart ne peut tomber chez moi — ce n est pas un blocage de ma ligne, c est l ordre des choses."
+  },
+
+  "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACERA sans inserer, ou recalera les citations dans le meme geste.",
+
+  "prochaine_action": "Ne rien faire d autre que surveiller. git fetch origin regulierement ; lire RUN/ist/*.json sur origin/sim5/kampagne et sim5/mesure-s2..s5, et RUN/ist/contre-*.json de S2. Des qu un ecart CONFIRME (prouve a l ecran, niveau BROWSER_STAGING, contre-verifie par un agent distinct) a sa cause dans mes fichiers, prendre les bloquants d abord et suivre le point 9 sans sauter d etape : (1) reproduire moi-meme depuis l affirmation et le contrat, sans chercher le raisonnement du decouvreur ; (2) trouver la cause ; (3) ecrire D ABORD le test rouge, sortie dans RUN/evidence/<abw>/fix/rouge.txt ; (4) corriger la cause au plus petit ; (5) rejouer ce test (vert.txt), les voisins du domaine et le Gate Sweep des portes touchees ; (6) ecrire RUN/fix/<abw>.md ; et fermer dans le meme geste le blanc qui accompagne l ecart. Une cause hors perimetre part dans RUN/ROUTAGE.jsonl. Rebaser quand origin/sim5/kampagne avance. Commits et push sur sim5/korrektur-o3 uniquement.",
+
   "mis_a_jour": "2026-10-21"
 }
