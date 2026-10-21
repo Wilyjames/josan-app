@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-21 13:08.
+Compile le 2026-10-21 18:53.
 
 ## Le compte
 
-533 entrees marquees dans le Wortlaut, dont 5 aux numeros
+534 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 525 portent au moins une preuve (citation au code
+autres, 526 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 525, 133 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 526, 133 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -291,7 +291,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 113 | FAHRGEMEINSCHAFT INTELLIGENTE + UNTERKUNFT-IMPAKT. | code+dossier | R14 | 2 | R13 R14 |
 | 114 | LES VORSCHÜSSE RETOMBENT CHEZ LE LOHN — AVEC ÜBERSICHT. | code | R1 | 1 | — |
 | 115 | LE VORSCHUSS SE COUPE AU SALAIRE DU 15. | Revier seul | R3 | 0 | — |
-| 116 | STORNIERT = STORNIERT PARTOUT — LES TROUS COMBLÉS. | code | R10 | 6 | — |
+| 116 | STORNIERT = STORNIERT PARTOUT — LES TROUS COMBLÉS. | code | R10 | 7 | — |
 | 117 | LA SCHULDFRAGE SE TRANCHE À LA MAIN — ÊTRE NOMMÉ N'EST PAS ÊTRE | code | R20 | 6 | — |
 | 118 | UNE SEULE POLICE DANS TOUTE L'APP. Quatre piles Inter | Revier seul | OEIL | 0 | — |
 | 119 | LE BARÈME DE NOTATION SE RÈGLE DANS L'APP. Ce qu'un manquement | code | R20 | 1 | — |
@@ -388,7 +388,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | code | — | 3 | — |
 | 218 | LES PDF SONT DE NOUVEAU PERMIS. L'ordre du 17.09 visait un concept | code | — | 1 | — |
 | 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 115 | — |
-| 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | code | — | 11 | — |
+| 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | code | — | 13 | — |
 | 221 | LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES. | code | — | 1 | — |
 | 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 14 | — |
 | 223 | LES ONZE RÈGLES OUVERTES REÇOIVENT LEUR RÉPONSE. Ce qui est RÈGLE | code | — | 23 | — |
@@ -469,7 +469,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 302 | LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 303 | LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 304 | ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | code+dossier | — | 20 | REPRISE-ET-FENETRES-2026-10-01 |
+| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | code+dossier | — | 19 | REPRISE-ET-FENETRES-2026-10-01 |
 | 306 | L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES | code+dossier | — | 7 | REPRISE-ET-FENETRES-2026-10-01 |
 | 307 | TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST | code+dossier | — | 7 | REPRISE-ET-FENETRES-2026-10-01 |
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | code+dossier | — | 6 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -712,3 +712,4 @@ aller lire, et le compte ne doit pas monter en silence.
 | 552 | LA SCHICHT QUE LE MITARBEITER REÇOIT PORTE SON MATÉRIEL ET DIT TOUJOURS QUI A LA VOITURE ; SEULS LE SAKRA, LE S | code | — | 23 | — |
 | 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 3 | — |
 | 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG | aucune | — | 0 | — |
+| 555 | LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN | code | — | 6 | — |

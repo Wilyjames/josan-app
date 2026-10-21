@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js";
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial } from "./materialName.js";
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -910,7 +910,7 @@ export function etikettenAnzahl(artikelListe, qrEinzelKategorien = {}) {
 export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new Date()) {
   if (!artikel) return null;
   const lignes = materialVerlauf(weeks).filter((v) => ((v.artikelId && v.artikelId === artikel.id)
-    || normName(v.name) === normName(artikel.name))
+    || gleichesMaterial(v.name, artikel.name))
     // Bloc 23 : un jour storniert/Ausfall ne pré-remplit aucune Ausgabe.
     && !(v.dayStatus && (() => { const w = statusWirkung(v.dayStatus);
       return !w.zaehlt || /Ausfall/.test(w.label || ""); })()));
@@ -1641,8 +1641,8 @@ export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, ma
 /** Automatischer Status einer Einsatzplan-Position. QR-Bewegungen sind die
  * Quelle; `m.status` bleibt nur ein expliziter manueller Override in der UI. */
 export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = []) {
-  const artikel = (inventar || []).find((a) => (m && m.artikelId && a.id === m.artikelId)
-    || normName(a.name) === normName(m && m.name));
+  // 21.10.2026 · Wortlaut 555 : l'identifiant d'abord, puis le nom par sa clé (« Sh2 Scheiben » = « SH2 Scheibe »), un seul article.
+  const artikel = artikelFuerName(m && m.name, inventar, m && m.artikelId);
   if (!artikel) return { artikelId: null, status: "nicht im Bestand", standort: "—", mengeDraussen: 0 };
   const bs = clean(baustelle) || "—";
   const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle: bs });
@@ -2449,8 +2449,8 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     // prestation qui ne s'exécute pas réellement.
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
-    const k = `${normName(v.name)}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
+    const k = `${(artikelFuerName(v.name, inventar, v.artikelId) || { id: "n:" + normName(v.name) }).id}|${normName(v.baustelle)}`;
+    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
     const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
     geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
     //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
@@ -2474,7 +2474,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   }
   for (const g of Object.values(geplant)) {
     if (!(g.menge > 0)) continue;
-    const art = (inventar || []).find((a) => normName(a.name) === normName(g.name));
+    const art = artikelFuerName(g.name, inventar, g.artikelId);
     if (!art) continue;
     const ende = baustelleEnde(weeks, g.baustelle);
     if (ende && ende < now) continue; // Einsatz fini → pas d'ausgabe
@@ -2544,7 +2544,7 @@ export function baustellenMitMaterialbedarf(inventar = [], bewegungen = [], week
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue; // n°260
     if (!(mengeZahl(v.menge) > 0)) continue;
-    if ((inventar || []).some((a) => normName(a.name) === normName(v.name))) continue;
+    if (artikelFuerName(v.name, inventar, v.artikelId)) continue;
     const ende = baustelleEnde(weeks, v.baustelle);
     if (ende && ende < now) continue;
     raus.add(normName(v.baustelle));
@@ -2704,72 +2704,72 @@ export function meinVerlauf(bewegungen, rueckgaben, { maId = null, maName = "", 
 //  « quand l'EZ-Planner programme un matériel qui n'est pas dans le Lager, une
 //  alerte lui dit qu'il n'y est pas ». Compare le plan (b.mat) à l'inventaire
 //  réel (imLager via bewegungen). Retour : lignes en manque (par Baustelle).
-export function materialEngpass(inventar, bewegungen, weeks, { now = new Date() } = {}) {
-  const geplant = {};
-  for (const v of materialVerlauf(weeks)) {
-    if (!v.name || !v.baustelle) continue;
-    // ============================================================
-    //  TEST 17 · DÉFAUT n°182 — LE BESOIN D'UNE SCHICHT ANNULÉE
-    //  ALARMAIT ENCORE SUR LE STOCK.
-    //
-    //  Mesuré en production le 16.08, écran Material, KW 34, avec la même
-    //  ligne dans les DEUX états de la Schicht `P-TEST17-STORNO` :
-    //
-    //      Schicht planifiée : « Lagerbestand reicht nicht … »
-    //                          P-TEST17-MATERIAL · geplant 3
-    //      Schicht STORNIERT : « Lagerbestand reicht nicht … »
-    //                          P-TEST17-MATERIAL · geplant 3   ← IDENTIQUE
-    //
-    //  Seul le compteur voisin bougeait (« MATERIAL-AUSGANG ANNULLIERT »
-    //  2 → 3). La pénurie, elle, réclamait du stock pour un chantier qui
-    //  n'a pas lieu — et c'est sur cette liste qu'on commande.
-    //
-    //  CAUSE, famille (ii) — une valeur que personne ne lit. `materialVerlauf`
-    //  pose `dayStatus` sur CHAQUE ligne, et la maison a même écrit la
-    //  fonction qui la juge : `keinMaterialAusgang` — « vaut pour TOUS les
-    //  Ausfall, y compris BEZAHLT : la Schicht est payée, mais personne n'est
-    //  allé sur le chantier, donc aucun matériel n'en sort ». Trois lecteurs
-    //  l'appliquaient déjà (stornoMaterial, la pré-saisie d'Ausgabe « Bloc
-    //  23 », le radar de sortie). Celui-ci, le quatrième, ne la lisait pas.
-    //
-    //  Troisième fois de la campagne que deux lecteurs de la MÊME donnée
-    //  divergent (n°177 ruheVerstoesse/arbzgMap, n°180 maPlanbar/laeuftAbListe).
-    // ============================================================
-    if (keinMaterialAusgang(v.dayStatus)) continue;
-    const ende = baustelleEnde(weeks, v.baustelle);
-    if (ende && ende < now) continue; // chantier passé → pas d'alerte
-    const k = `${normName(v.name)}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, dateIso: v.dateIso || "" };
-    geplant[k].menge += mengeZahl(v.menge) || 0;
-    if (v.dateIso && (!geplant[k].dateIso || v.dateIso < geplant[k].dateIso)) geplant[k].dateIso = v.dateIso;
-  }
-  const out = [];
-  const reserviert = {};
-  for (const g of Object.values(geplant).sort((a, b) => String(a.dateIso).localeCompare(String(b.dateIso)))) {
-    if (!(g.menge > 0)) continue;
-    const art = (inventar || []).find((a) => (g.artikelId && a.id === g.artikelId) || normName(a.name) === normName(g.name));
-    const stand = art ? artikelStand(art, bewegungen) : null;
-    const ortKey = stand && Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(g.baustelle));
-    const schonDort = ortKey ? stand.jeBaustelle[ortKey] : 0;
-    const nochNoetig = Math.max(0, g.menge - schonDort);
-    const vorherReserviert = art ? (reserviert[art.id] || 0) : 0;
-    const imLager = art ? Math.max(0, stand.imLager - vorherReserviert) : 0;
-    if (art) reserviert[art.id] = vorherReserviert + nochNoetig;
-    if (art && imLager >= nochNoetig) continue;
-    out.push({
-      name: g.name, baustelle: g.baustelle, benoetigt: g.menge,
-      imBestand: !!art, imLager: art ? imLager : 0,
-      reserviert: vorherReserviert, schonDort,
-      fehlt: Math.round((nochNoetig - (art ? imLager : 0)) * 100) / 100,
-      // 01.10.2026 · clause 305 : le PREMIER jour planifié du besoin, déjà
-      // calculé plus haut et jusqu'ici jeté. La file en tire le « départ
-      // proche » du fait (`nichterhalten.js#materialNichtBereitQuelle`).
-      artikelId: art ? art.id : (g.artikelId || null),
-      dateIso: g.dateIso || "",
-    });
-  }
-  return out.sort((a, b) => (a.imBestand - b.imBestand) || b.fehlt - a.fehlt);
+export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(), alle = false } = {}) {
+  // 21.10.2026 · Wortlaut 555 : le besoin se compte dans `lagerBedarf.js`, par article et par
+  // Baustelle, dans l'unité de l'article, Vorhaltung = le plus gros jour ; le nom se rattache par
+  // `materialName.js`. Ce qui suit reste la loi du n°182, que `ohneAusgang` porte jusque là-bas.
+  // ============================================================
+  //  TEST 17 · DÉFAUT n°182 — LE BESOIN D'UNE SCHICHT ANNULÉE
+  //  ALARMAIT ENCORE SUR LE STOCK.
+  //
+  //  Mesuré en production le 16.08, écran Material, KW 34, avec la même
+  //  ligne dans les DEUX états de la Schicht `P-TEST17-STORNO` :
+  //
+  //      Schicht planifiée : « Lagerbestand reicht nicht … »
+  //                          P-TEST17-MATERIAL · geplant 3
+  //      Schicht STORNIERT : « Lagerbestand reicht nicht … »
+  //                          P-TEST17-MATERIAL · geplant 3   ← IDENTIQUE
+  //
+  //  Seul le compteur voisin bougeait (« MATERIAL-AUSGANG ANNULLIERT »
+  //  2 → 3). La pénurie, elle, réclamait du stock pour un chantier qui
+  //  n'a pas lieu — et c'est sur cette liste qu'on commande.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit. `materialVerlauf`
+  //  pose `dayStatus` sur CHAQUE ligne, et la maison a même écrit la
+  //  fonction qui la juge : `keinMaterialAusgang` — « vaut pour TOUS les
+  //  Ausfall, y compris BEZAHLT : la Schicht est payée, mais personne n'est
+  //  allé sur le chantier, donc aucun matériel n'en sort ». Trois lecteurs
+  //  l'appliquaient déjà (stornoMaterial, la pré-saisie d'Ausgabe « Bloc
+  //  23 », le radar de sortie). Celui-ci, le quatrième, ne la lisait pas.
+  //
+  //  Troisième fois de la campagne que deux lecteurs de la MÊME donnée
+  //  divergent (n°177 ruheVerstoesse/arbzgMap, n°180 maPlanbar/laeuftAbListe).
+  // ============================================================
+  const positionen = lagerPositionen(materialVerlauf(weeks), inventar, {
+    weeks, now, ohneAusgang: keinMaterialAusgang, mengeZahl,
+    ende: (bs) => baustelleEnde(weeks, bs),
+  });
+  const verteilt = lagerVerteilen(positionen, { stand: (art) => artikelStand(art, bewegungen) });
+  // `alle` rend chaque position, servie ou non : c'est la matière de l'onglet « Lager-Abgleich ».
+  return alle ? verteilt : engpassZeilen(verteilt);
 }
+// ------------------------------------------------------------
+//  21.10.2026 · Wortlaut 555 — CE QUE L'ALERTE A CESSÉ DE FAIRE.
+//
+//  Jusqu'ici ce corps tenait son propre calcul, et il divergeait de ses
+//  deux voisins sur trois points :
+//   · il ADDITIONNAIT les jours (`menge += …`) : 130 m de FA en
+//     Vorhaltung sur trois jours alarmaient pour 390 m, quand `planBedarf`
+//     (clause 220) et le radar `materialVorschlaege` (16.10) disaient 130 ;
+//   · il comparait le nombre du plan au stock sans regarder l'unité : des
+//     Stück contre un article qui compte en Meter rendaient un manque faux ;
+//   · il rattachait l'article par l'égalité exacte du nom : « Sh2 Scheiben »
+//     tombait en « nicht im Lagerbestand angelegt » à côté de « SH2 Scheibe ».
+//  Les Box d'un ATWS, enfin, ne comptaient sur aucun article.
+//
+//  La forme rendue ne perd aucun champ (`name`, `baustelle`, `benoetigt`,
+//  `imBestand`, `imLager`, `reserviert`, `schonDort`, `fehlt`, `artikelId`,
+//  `dateIso`, que la file `material_nicht_bereit` lit) ; elle en gagne :
+//  `einheit` (l'unité de l'article), `einheitKonflikt` et `fremd` (ce que
+//  le plan écrit dans une autre unité, jamais additionné), `planNamen` (les
+//  écritures du plan rangées sous l'article) et `kandidaten` (les articles
+//  entre lesquels un nom hésite).
+//
+//  La réservation garde sa règle : le stock va d'abord au besoin le plus
+//  proche (`dateIso`), et ce qui est déjà sur le chantier (`schonDort`,
+//  `artikelStand`) n'est pas redemandé. Les mouvements ne sont ni lus
+//  autrement ni réécrits : seul le BESOIN change de calcul.
+// ------------------------------------------------------------
 
 // ---------- Bericht par chantier & Kalenderwoche (Teamleiter / GF) ----------
 //  Regroupe les bewegungen par Baustelle : sorti / rendu / encore dehors sur

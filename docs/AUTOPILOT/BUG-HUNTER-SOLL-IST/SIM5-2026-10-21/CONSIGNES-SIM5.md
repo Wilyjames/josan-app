@@ -124,7 +124,47 @@ page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
    deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
    `build_servi` avant d'écrire un écart.**
 
-### Le lot « Lager et unités » (clause 555), annoncé mais PAS ENCORE POSÉ
+### Le lot « Lager et unités » (clause 555) — POSÉ le 21.10 à 18 h 52
+
+**Build servi par les deux mondes : `index-DDW1eYaE.js`, commit `f7c4044bd`.**
+Confirmé par ma propre lecture des deux mondes, et les octets de
+`/assets/index-DDW1eYaE.js` sont **identiques des deux côtés** (empreinte
+`a961e452…`) — deux mondes peuvent servir le même *nom* de paquet depuis deux
+builds différents, c'est cette vérification qui les sépare.
+
+Il a fallu quatre suites complètes pour y arriver, et le chemin vaut d'être
+retenu : un rouge réel dans le code (un onglet neuf qui tombait sans ses
+données), un deuxième réel (vingt-cinq libellés sans traduction), un
+dépassement de 20 s sous charge qui passait en 883 ms au calme, et le rouge du
+DNS. **Deux des quatre ne parlaient pas de l'application mais de l'atelier.**
+
+Le lot est parti avec **un rouge assumé** — le banc du DNS — sur décision de
+Wilfrid, le banc intact et la raison écrite. Les annonces de 12 h 40, 13 h 15,
+18 h 05, 18 h 20 et 18 h 40 n'ont pas eu lieu : **crois le `build_servi` que tu
+lis sur ta page, jamais une heure annoncée.**
+
+> **Un vrai trou a été trouvé et bouché AVANT la pose, grâce à ce que cette
+> campagne mesure.** La coordination avait demandé : que se passe-t-il si un nom
+> se cale sur le **mauvais** article ? Réponse de la fenêtre qui publie : le
+> rattachement par début de clé allait **dans les deux sens**, si bien que
+> « ATWS Zollner Tandem » se rattachait à « ATWS Zollner » — alors que les mots
+> en plus nomment justement une autre variante. Le besoin partait sur l'article
+> voisin, **sans un mot à l'écran**.
+>
+> Corrigé en `8a20bc4e8` : le début ne rattache plus que dans un sens, un nom
+> du plan **plus court** que l'article. Un nom plus long reste une question.
+> Cinq cas de banc tiennent désormais les voisins séparés, dont deux articles
+> sur une même clé qui ne se volent pas, et une alerte qui ne met pas les 50 m
+> d'un « Tandem » sur l'article voisin même en stock.
+>
+> **Et le stock ne peut pas glisser, même au pire :** le rattachement n'écrit
+> que la ligne du **plan**, jamais un mouvement. Un mouvement prend l'article du
+> **QR scanné**. Un mauvais rattachement fausserait une pénurie ou une
+> proposition, pas un `artikelStand`. Le seul chemin vers un mouvement passe par
+> une proposition acceptée par un humain qui lit le nom de l'article.
+>
+> Pour le chapitre 14, cela veut dire : **une ligne « nicht im Lagerbestand »
+> sur un nom plus long que l'article est le comportement voulu**, pas un écart.
 
 Il ne fait **pas** partie de la bascule de 13 h 15. Il arrivera plus tard, avec
 sa propre fenêtre. Il touche directement le **chapitre 14** et les oracles de
