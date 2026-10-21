@@ -117,10 +117,16 @@ vide :
   valeurs seront ensuite relues à l'écran, qui seul ferme l'étape.
 - **S5** relève les six langues et le 375 px sur les écrans de bureau déjà
   accessibles, et écrit `RUN/FORMES-BASE.md`.
-- **O1 à O7 attendent, et c'est leur travail.** Ordre de Wilfrid du 21.10 : « les
-  Opus ne commencent le travail que quand il va falloir corriger ». Chaque ligne
-  de correction se pose (`checkout`, `npm ci`), vérifie qu'elle sait lancer un
-  test ciblé et le Gate Sweep d'une porte, écrit cette vérification dans
-  `RUN/etat/<ligne>.json`, **puis s'arrête**. Pas de relecture de code, pas de
-  liste de candidats, pas de correctif d'avance. Elle ne repart que quand un
-  écart **prouvé à l'écran et contre-vérifié** tombe dans son périmètre.
+- **O1 à O7 : les sept sessions de correction sont FERMÉES, et seront rouvertes
+  à la demande.** Ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail
+  que quand il va falloir corriger », puis « ferme tout ce qui n'est pas utile ».
+  Attendre ne coûtait rien en théorie ; en pratique plusieurs lignes se sont
+  occupées d'elles-mêmes — l'une a rejoué 269 fichiers de tests sans qu'aucun
+  écart l'ait demandé. Une session ouverte sans travail trouve du travail.
+
+  Le périmètre de chacune reste écrit dans le tableau ci-dessus : il ne change
+  pas, et il reste la règle du jour où la ligne rouvre. **La coordination ouvre
+  la ligne de correction dont le périmètre reçoit un écart prouvé à l'écran et
+  contre-vérifié**, avec cet écart dans son brief — pas avant. Leur travail déjà
+  poussé (`RUN/etat/O*.json`, leurs branches `sim5/korrektur*`) reste acquis et
+  sert de point de reprise.
