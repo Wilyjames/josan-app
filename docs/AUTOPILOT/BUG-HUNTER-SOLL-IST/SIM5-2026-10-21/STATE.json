@@ -2,14 +2,27 @@
   "schema": "sim5-state-v1",
   "run_id": "SIM5-2026-10-21",
   "cible": { "branche": "sim5/kampagne", "base": "origin/bugs947/integration", "sha_depart": "185da26c5", "build_servi_depart": "index-BvEHn-A8.js" },
-  "arbre": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5",
+  "arbre": "session cloud (ce depot), jonction avec l'arbre Windows de Wilfrid non applicable ici",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
   "modeles": { "mesure": "claude-sonnet-5", "correction": "claude-opus-5" },
   "soll_recalcul": { "oracles": 56, "concordants": 56, "fautes_fixture": 0 },
   "lots": {
-    "0": "A_FAIRE", "1": "A_FAIRE", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
+    "0": "BLOQUE", "1": "A_FAIRE", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
     "7": "A_FAIRE", "8": "A_FAIRE", "9": "A_FAIRE", "10": "A_FAIRE", "11": "A_FAIRE", "12": "A_FAIRE", "13": "A_FAIRE"
   },
+  "lot0_detail": {
+    "npm_ci": "FAIT — reussi integralement, xlsx inclus (le blocage cdn.sheetjs.com annonce ne s'est pas produit dans cet environnement)",
+    "garde_reseau": "FAIT ET PROUVEE — evidence/lot0-garde-reseau/preuve-sans-navigateur.json : 163 passees, 46 bloquees sur 209, requete volontaire vers la production BLOQUEE",
+    "harnais_corrige": "FAIT — scripts/sim5/comptes.mjs et fumee.mjs : chromium.launch bascule sur executablePath (resoudreCheminChromium) au lieu de channel:'chrome' (piege K9 cloud, confirme ici) ; SIM5_STATE_DIR bascule sur homedir()/JosanV10/sim5-state hors win32 (le chemin Windows litteral atterrissait DANS le depot sur un POSIX). Detail : HARNAIS-NOTES.md",
+    "gel_parametres": "FAIT — PARAMETRES-GELES.json (8 rubriques) et SOLL-ABGLEICH.md : 6 CONCORDE, 2 SOLL_TO_DECIDE (Rentabilitaet/LNW lies, et le modele LNW par chantier vs par client — contradiction structurelle nommee, a trancher par Wilfrid avant le chapitre 17)",
+    "essai_fumee": "BLOQUE_ENV — une tentative reelle (node scripts/sim5/fumee.mjs --konten master) a confirme, jusqu'au bout du harnais corrige, que le seul obstacle restant est l'absence de JOSAN_V10_KAMPAGNE_PASSWORT sur ce poste (aucun coffre DPAPI non plus, Linux). Preuve : evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json. Conforme a l'instruction de la mission : arret ici, rien contourne."
+  },
+  "blocage_actuel": {
+    "code": "JOSAN_V10_KAMPAGNE_PASSWORT_ABSENTE",
+    "description": "La variable d'environnement JOSAN_V10_KAMPAGNE_PASSWORT (mot de passe des 15 comptes de role et, apres S002, des 5 comptes MA) n'est pas posee dans cet environnement cloud. Verifie exhaustivement (env, /run/secrets, /etc/environment, recherche disque) : absente, pas une erreur de lecture. Aucun coffre DPAPI de repli n'existe sur un poste Linux. Conformement a l'instruction de la mission, la session s'arrete ici plutot que de contourner.",
+    "remede": "Wilfrid pose JOSAN_V10_KAMPAGNE_PASSWORT dans les reglages de CET environnement cloud (menu de l'environnement, variable d'environnement ou secrets reseau). Une NOUVELLE session cloud la reprendra (une session deja demarree ne la relit pas en cours de route).",
+    "non_bloque": "Tout ce qui ne depend pas de la connexion a l'ecran a ete fait au lot 0 (voir lot0_detail) : npm ci, garde reseau prouvee, harnais corrige pour Linux, gel des parametres complet."
+  },
   "deploiements": [],
-  "prochaine_action": "Lot 0 (harnais, sessions, gel des parametres) puis lot 1 (chapitres 1-2)"
+  "prochaine_action": "BLOQUE sur JOSAN_V10_KAMPAGNE_PASSWORT. Des que posee par Wilfrid, dans une NOUVELLE session : verifier la variable (longueur seule, jamais la valeur), relancer node scripts/sim5/fumee.mjs (les 15 p-rolle-*) pour l'essai de fumee complet, puis enchainer lot 1 (chapitres 1-2, S001-S009)."
 }
