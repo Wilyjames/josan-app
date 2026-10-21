@@ -216,6 +216,30 @@ nomme que deux comptes, vérifier le préfixe : elle en oublie peut-être quatre
 Et noter que l'en-tête d'usage du script dit encore « les 15 p-rolle-* », ce que
 la décision de coordination du 21.10 12 h 30 interdit désormais.
 
+**k) Ouvrir l'image, pas lire sa légende — et d'abord y chercher une
+personne.** La première mesure réelle de la campagne a livré 60 captures avec
+l'affirmation « aucune personne autre que les cinq salariés du jeu n'apparaît ».
+Quatre images ouvertes ont suffi à la contredire : un tableau d'occupation
+nominatif, trois personnes réelles, leurs lits, leurs dates, l'adresse et
+l'hébergeur. Tant que le monde du jeu n'est pas bâti, **tout écran peuplé l'est
+par des fiches réelles** : une capture de viewport en publie forcément. Vérifier
+`CONSIGNES §7` sur chaque preuve d'écran, et le faire en regardant, jamais en
+lisant le résumé de celui qui l'a prise. *(OMI-S5-05.)*
+
+**l) Une cause qu'on vous annonce « non isolée » se laisse non isolée.** J'ai
+inféré une collision de jeton à partir d'un ordre d'itération pendant qu'une
+autre ligne établissait la vraie cause par le code (un `page.goto` manquant).
+Mon histoire était plausible, cohérente avec les positions des comptes, et
+fausse. Quand deux causes expliquent un même fait et qu'une seule est prouvée,
+retirer l'autre — en la nommant — vaut mieux que de les laisser cohabiter.
+*(Verdict du blocage, révision 2.)*
+
+**m) Vérifier que la ligne relue a fusionné `kampagne`.**
+`git merge-base --is-ancestor <commit> <branche>` en trois appels dit tout : le
+build servi, et les correctifs de harnais déjà disponibles. Une ligne qui n'a
+pas fusionné re-diagnostique à la main des défauts déjà corrigés, et mesure un
+programme que l'écran ne sert plus. *(OMI-S4-02, OMI-S5-07.)*
+
 **j) Ce qui tient se dit aussi.** Une relecture adverse qui ne rend que des
 manques est une relecture qu'on cesse de lire. S3 a repris le texte du contrat
 mot pour mot sur ses 24 instances ; S4 a avoué un faux écart de son propre banc

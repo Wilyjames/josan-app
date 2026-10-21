@@ -11,15 +11,17 @@
   },
   "role": "relecture adverse des mesures des autres lignes, et reproduction indépendante de chaque écart déclaré (CONFIRMÉ / RÉFUTÉ / NON_REPRODUIT / REQUALIFIÉ). Ne corrige aucun code, ne bâtit pas le monde.",
   "branche": "sim5/mesure-s2",
-  "comptes": ["p-rolle-lohn", "p-rolle-lnb", "p-rolle-qm"],
-  "maj_le": "2026-10-21T12:32:00+02:00",
-
+  "comptes": [
+    "p-rolle-lohn",
+    "p-rolle-lnb",
+    "p-rolle-qm"
+  ],
+  "maj_le": "2026-10-21T12:45:00+02:00",
   "deux_sessions_S2_fusionnees": {
     "quoi": "Cette ligne a eu deux sessions qui ont travaillé en parallèle sans le savoir : celle du matin (« la jumelle », arrêtée sur ordre de Wilfrid, commit 9352fad0f) et celle-ci (la reprise, commits df5bc7b70 et suivants). Les deux ont poussé sur sim5/mesure-s2.",
     "ce_que_j_ai_fait_du_sien": "Tout conservé, rien écrasé : sa GRILLE-RELECTURE.md (que je n'ai qu'augmentée d'une section 3), sa revue de S5, sa vérification du SOLL_TO_DECIDE lnwTyp contre src/lib/kunden.js, son BLANCS.jsonl et son rapport d'échec 0/3. Son rapport d'échec est même devenu une pièce centrale de mon verdict.",
     "ce_qu_elle_m_a_appris_contre_moi": "Elle avait OBTENU le mot de passe en cours de session, ce qui réfute la règle « seule une session nouvelle le reprend » que j'avais reprise à S3 et inscrite dans ma première version du verdict. J'ai corrigé le verdict au lieu de le défendre."
   },
-
   "fait_cette_session": [
     "Repris la branche sim5/mesure-s2 SANS l'écraser (le brief disait de repartir de sim5/kampagne, mais la jumelle y avait déjà poussé) : fusionné kampagne dedans, puis fusionné le dernier push de la jumelle.",
     "Relu CONSIGNES-SIM5.md en entier (§0 = l'ordre du jour), PERIMETRES-SIM5.md avec sa correction de coordination de 12 h 30, RUN.md, HARNAIS-NOTES.md et COORDINATION.md.",
@@ -30,36 +32,44 @@
     "Relecture adverse de S4 (RUN/ist/oracles-moteur.json) : 56 identifiants, 56 valeurs attendues et 56 checkpoints comparés au contrat, puis script de mesure de S4 REJOUÉ dans mon arbre recalé (sorties redirigées hors du dépôt, son fichier intact) -> 56 valeurs moteur identiques. 2 omissions. RUN/ist/omissions-s4-oracles.json.",
     "Relecture adverse de S3 (3 profile-*.json + transversal-X01-X02-X03.json) : 15 identifiants DEP-* et 15 assertions, puis 3 assertions de transversaux, comparés au contrat après repli des accents -> conformes. 2 omissions. RUN/ist/omissions-s3-droits.json.",
     "Seconde relecture de S5 (4 fichiers, commit inchangé), plus serrée que celle de la jumelle : 0 PASS confirmé sur 30 instances, et 4 omissions que la première revue n'avait pas vues. RUN/ist/omissions-s5-formes.json.",
-    "Ajouté la section 3 à RUN/GRILLE-RELECTURE.md : onze pièges appris sur de VRAIS fichiers de mesure, chacun renvoyé au constat qui l'a produit."
+    "Ajouté la section 3 à RUN/GRILLE-RELECTURE.md : onze pièges appris sur de VRAIS fichiers de mesure, chacun renvoyé au constat qui l'a produit.",
+    "Relu la PREMIÈRE MESURE RÉELLE de la campagne (S5, a3cab4d33, 60 captures Unterkunft) en ouvrant les images une par une : matrice exacte (5x6x2), aucun PASS déclaré, aucun jeton poussé — mais trois omissions dont une CRITIQUE (personnes réelles publiées) et une question que ses propres preuves posent sur X16. RUN/ist/omissions-s5-unterkunft.json.",
+    "Corrigé une SECONDE fois mon verdict sur le blocage du mot de passe : S1 a établi PAR LE CODE (commit 8eb2939ee, 12:00:06) la cause du 0/3 — un page.goto manquant dans ouvrirCompte. Mon inférence de collision de jeton est retirée. Ma jumelle a joué 5 minutes avant ce correctif et sans l'avoir ; moi 5 minutes après et en l'ayant. C'est la seule différence établie."
   ],
-
   "verdicts_rendus": {
     "ecarts_metier_reproduits": 0,
     "pourquoi_zero": "Aucune ligne n'a encore déclaré un seul écart : il n'existe au 21.10 12 h 32 aucun objet portant un champ repro sur les cinq branches de mesure. S3 = 24 blancs, S5 = 30 blancs, S4 = 56 oracles au niveau ENGINE (qui ne ferme aucune étape d'écran), S1 = aucun RUN/ist/kapitel-NN.json. La porte que je tiens n'a encore rien à laisser passer.",
     "affirmations_contre_verifiees": 1,
-    "omissions_relevees": 8,
+    "omissions_relevees": 11,
     "blancs_fermes": 1
   },
-
   "bloque": false,
   "pourquoi_pas_bloque": "Mes trois comptes s'ouvrent et ma moitié relecture tourne. Je ne suis pas bloquée, j'attends de la matière : c'est l'état normal de la contre-épreuve tant que le monde n'est pas bâti.",
-
   "a_remonter_a_la_coordination": [
-    "Relancer les lignes bloquées est NÉCESSAIRE mais PAS SUFFISANT : la jumelle avait le mot de passe et a quand même échoué 0/3. Une ligne relancée qui se connecte pendant que trois autres se connectent échouera pareil, et lira son échec comme un défaut de Josan.",
+    "URGENT — des personnes réelles sont publiées dans le dépôt sur sim5/mesure-s5 (12 captures de viewport, onglets haeuser et entscheidung en largeur bureau). Voir ALERTE_CAMPAGNE_A_TRAITER_EN_PREMIER ci-dessus et OMI-S5-05. C'est une décision de Wilfrid et de la coordination, pas d'une ligne de mesure.",
+    "Le 0/3 de ma jumelle s'explique par le défaut du page.goto que S1 a corrigé à 12:00 (8eb2939ee), pas par un quota ni une collision : je retire mon inférence précédente. Il reste que p-rolle-lnb et p-rolle-qm échouaient AVANT la connexion, ce que ce correctif n'explique pas — cause non isolée, et je la laisse telle.",
+    "S5 n'a jamais fusionné sim5/kampagne : elle mesure sur un src qui ignore la clause 553 servie par l'écran, et elle a re-diagnostiqué à la main un défaut que S1 avait corrigé 40 minutes plus tôt. Une consigne de fusion avant chaque reprise éviterait ce gaspillage aux cinq lignes.",
     "Les connexions doivent être espacées et sérialisées entre lignes, comme RUN.md le fait déjà pour la RAM.",
     "AUCUNE ligne ne doit lancer fumee.mjs sans --konten : son en-tête d'usage dit encore « node fumee.mjs (les 15 p-rolle-*) », ce qui contredit la décision du 21.10 12 h 30. C'est ce parcours des quinze qui a, selon toute vraisemblance, volé le jeton de p-rolle-lohn à la jumelle. Le défaut est dans l'en-tête du script, pas chez S1 qui l'a suivi.",
     "La mise en garde de collision de COORDINATION.md est incomplète : elle nomme kraftstoff (6) et unterkunft (8) et omet lohn (3, à moi), fuhrpark (7, S4), fahrgemeinschaft (9, S5) et projektmanager (10, S3), tous dans le même préfixe de dix.",
     "Cette ligne de mesure tourne sur claude-opus-5 alors que RUN.md lui assigne claude-sonnet-5 (la clause dure « jamais 5.5 » est respectée).",
     "Deux sessions S2 ont poussé sur la même branche dans la même heure. Rien n'est perdu — j'ai tout fusionné — mais la coordination voudra s'assurer que les quatre autres lignes n'ont pas, elles aussi, une session fantôme encore vivante."
   ],
-
   "prochaine_action_exacte": "1) git fetch origin 'refs/heads/sim5/*' toutes les quelques minutes et comparer les têtes aux dernières connues (kampagne d295bf471, s3 ab658858e, s4 c287bf9a4, s5 44e9b1f34). 2) Dès qu'un RUN/ist/kapitel-NN.json ou tout fichier de mesure portant un PASS apparaît : l'ouvrir lui-même (jamais le résumé de l'état), le passer aux sections 0-3 de RUN/GRILLE-RELECTURE.md puis à sa section de chapitre, ouvrir chaque fichier de preuve cité pour vérifier qu'il existe, n'est pas vide, est bien du niveau BROWSER_STAGING, a été pris sous le profil du chemin source et relu après rechargement — et écrire RUN/ist/omissions-kapitel-NN.json. 3) Dès qu'un écart portant un champ repro apparaît : le rejouer à l'écran du staging À PARTIR DU SEUL champ repro, de l'affirmation et du contrat, sans lire le raisonnement de celui qui l'a trouvé, sous celui de mes trois comptes que le chemin source désigne ; preuve sous RUN/evidence/<abw>/contre/ ; verdict dans RUN/ist/contre-kapitel-NN.json. Si l'écran exigé n'est pas sous un de mes trois comptes : ligne dans RUN/DEMANDES-MA.jsonl, pousser, passer au suivant. 4) Avant toute connexion, vérifier qu'aucune autre ligne n'est en train de se connecter, et espacer : c'est la leçon du 0/3 de la jumelle. 5) Relire le build servi (curl sur le staging, grep index-*.js) avant chaque campagne de relecture : la fenêtre voisine a annoncé une bascule d'ici ~13 h 30 ; un fichier de mesure qui enjambe une bascule se rejoue.",
-
   "ce_que_je_ne_fais_jamais": [
     "ouvrir un compte qui n'est pas p-rolle-lohn, p-rolle-lnb ou p-rolle-qm — y compris un p-sim5-m0*, y compris une seconde, y compris pour vérifier",
     "lancer fumee.mjs sans --konten",
     "corriger du code, ou écrire sur une autre branche que sim5/mesure-s2",
     "confirmer un écart sans l'avoir rejoué moi-même à l'écran",
     "afficher, écrire ou transmettre le mot de passe de campagne — seule sa longueur peut être dite"
-  ]
+  ],
+  "ALERTE_CAMPAGNE_A_TRAITER_EN_PREMIER": {
+    "quoi": "Des personnes RÉELLES importées sur le staging sont publiées dans le dépôt, sur origin/sim5/mesure-s5 (commit a3cab4d33).",
+    "ce_que_j_ai_lu_en_ouvrant_les_images": "Onglet Unterkünfte, largeur bureau : tableau d'occupation nominatif — Andrei Popescu (lit M06), Mehmet Yıldız (lit M09), Tobias Reim (lit M10), avec dates d'entrée et de sortie, sous l'adresse « Käfertaler Str. 190, 68167 Mannheim » et l'hébergeur « Pension Käfertal ». Onglet Décision, largeur bureau : Andrei Popescu et son estimation de trajet. Aucun n'est l'un des cinq salariés du jeu — qui n'existent d'ailleurs pas encore.",
+    "regle": "CONSIGNES-SIM5.md §7 l'interdit nommément et dit le remède : « Vise l'élément, ou masque ».",
+    "portee": "ÉTABLI par ouverture : 4 captures. INFÉRÉ par identité de mise en page, vérifié sur deux langues éloignées (de et tr) : les 12 captures de largeur bureau des onglets haeuser et entscheidung. Les 375px paraissent épargnées pour les noms.",
+    "ce_que_je_n_ai_pas_fait_et_pourquoi": "Je n'ai copié aucune de ces captures dans ma branche : ma preuve est textuelle et renvoie aux chemins sur la branche de S5. Recopier l'image pour prouver la fuite serait la refaire.",
+    "ce_qui_doit_arriver": "S5 cesse les captures de viewport et passe à la capture d'élément. Le retrait des 12 captures déjà poussées, et la question de l'historique, reviennent à la coordination et à Wilfrid — pas à une ligne de mesure, et surtout pas à moi sur la branche d'une autre.",
+    "pourquoi_c_est_toute_la_campagne": "Le monde du jeu n'est pas bâti : tout écran peuplé l'est par des fiches réelles. Les cinq lignes de mesure doivent relire §7 AVANT leur première capture. Détail : RUN/ist/omissions-s5-unterkunft.json, OMI-S5-05."
+  }
 }

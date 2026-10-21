@@ -1,0 +1,74 @@
+{
+  "schema": "sim5-s2-omissions-v1",
+  "ligne_relue": "S5",
+  "fichiers_relus": [
+    "RUN/etat/S5.json",
+    "RUN/evidence/s5-mesure-brute.json",
+    "les 60 captures RUN/evidence/unterkunft-<onglet>-<langue>-<largeur>/panneau.png"
+  ],
+  "commit_relu": "a3cab4d33 (sim5/mesure-s5, 21.10.2026 12:03) — première mesure RÉELLE à l'écran de toute la campagne",
+  "relu_par": "S2 — contre-épreuve",
+  "relu_le": "2026-10-21T12:40:00+02:00",
+  "methode": "Vérifié la matrice des 60 captures (noms, tailles) sans me fier au décompte annoncé, puis OUVERT les captures une par une — c'est la seule façon de relire une preuve d'écran. Vérifié aussi, par git ls-tree, qu'aucun état de session porteur de jeton n'a été poussé, et par grep qu'aucun PASS n'a été déclaré.",
+
+  "ce_qui_tient": [
+    "La matrice est exacte et complète : 5 onglets x 6 langues (de, en, fr, pl, ro, tr) x 2 largeurs (bureau, 375px) = 60 captures, toutes réelles et non vides (la plus petite fait 79 Ko). Le décompte annoncé est vrai.",
+    "AUCUN PASS n'est déclaré nulle part (vérifié sur les quatre fichiers RUN/ist/ de S5). S5 a mesuré sans rien conclure : c'est la discipline exacte que l'ordre du jour demande.",
+    "S5 DISQUALIFIE ELLE-MÊME son propre relevé automatique de texte : le sélecteur 'main, .mod-corps, body' est retombé sur 'body' et n'a capturé que la barre latérale, donc 'overflow true: 0' et 'nav_ok false: 0' ne prouvent rien. Elle écrit noir sur blanc « à ne pas citer comme un PASS ». Une mesure qui invalide son propre instrument avant qu'un relecteur ne le fasse vaut d'être dite.",
+    "AUCUN état de session porteur de jeton n'a été poussé : vérifié par git ls-tree sur toute la branche (aucun chemin 'C:\\Users', 'sim5-state' ni 'storageState'). Son alerte sur stateDir est donc un signalement, pas une fuite.",
+    "Le piège du sélecteur de langue est trouvé et documenté avec la bonne conclusion : le title du bouton est lui-même traduit, donc un sélecteur par title casse dès la deuxième langue ; l'ancre stable est '.mbt-lang button.jw-knopf'. C'est une trouvaille réutilisable par toute la campagne.",
+    "p-rolle-fahrgemeinschaft est classé BLOCKED_ENV avec sa cause sourcée dans le code (comptes Q13 'neu: true' de rollen-konten.mjs) et la consigne de ne pas créer le compte soi-même. Cause exacte, périmètre respecté."
+  ],
+
+  "omissions": [
+    {
+      "id": "OMI-S5-05",
+      "gravite": "CRITIQUE — à traiter avant tout autre travail de S5",
+      "type": "données personnelles réelles publiées dans le dépôt (CONSIGNES-SIM5.md §7)",
+      "constat": "Les captures de VIEWPORT montrent des personnes réelles importées sur le staging, qui ne sont AUCUN des cinq salariés du jeu. J'ai ouvert les images et lu les noms. Dans l'onglet Unterkünfte (unterkunft.seg-haeuser), largeur bureau : un tableau d'occupation nominatif — « Andrei Popescu · lit M06 », « Mehmet Yıldız · lit M09 », « Tobias Reim · lit M10 », avec les dates d'entrée et de sortie de chacun, sous l'adresse réelle « Käfertaler Str. 190, 68167 Mannheim » et le nom de l'hébergeur « Pension Käfertal ». Dans l'onglet Décision (unterkunft.seg-entscheidung), largeur bureau : « Andrei Popescu · VT2609-B02 Mannheim », avec son estimation de trajet et de nuitées.",
+      "regle_violee": "CONSIGNES-SIM5.md §7 : « ⚠ Aucune capture ne doit montrer une personne autre que les cinq salariés du jeu (Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel) : le staging porte des fiches réelles importées. Vise l'élément, ou masque. » Les cinq salariés du jeu n'existent même pas encore (RUN/WELT-SIM5.json : AUCUN OBJET DE JEU CREE) : toute personne visible aujourd'hui est donc nécessairement une fiche réelle.",
+      "ce_que_j_ai_verifie_directement": [
+        "unterkunft-unterkunft.seg-haeuser-de-bureau/panneau.png — 3 noms réels, adresse, hébergeur : OUVERTE, CONFIRMÉE.",
+        "unterkunft-unterkunft.seg-haeuser-tr-bureau/panneau.png — les mêmes 3 noms réels : OUVERTE, CONFIRMÉE (le défaut ne dépend donc pas de la langue).",
+        "unterkunft-unterkunft.seg-entscheidung-de-bureau/panneau.png — 1 nom réel : OUVERTE, CONFIRMÉE.",
+        "unterkunft-unterkunft.seg-entscheidung-fr-bureau/panneau.png — le même nom réel : OUVERTE, CONFIRMÉE.",
+        "unterkunft-unterkunft.seg-haeuser-de-375px/panneau.png — AUCUN nom (les lignes nominatives tombent sous la ligne de flottaison), mais l'adresse réelle et le nom de l'hébergeur restent visibles : OUVERTE.",
+        "unterkunft-unterkunft.seg-entscheidung-de-375px/panneau.png — AUCUN nom visible : OUVERTE.",
+        "unterkunft-unterkunft.seg-uebersicht-de-bureau, -zuordnungen-de-bureau, -vertraege-de-bureau — AUCUNE personne (logements, chantiers, contrats) : OUVERTES."
+      ],
+      "portee_etablie_et_portee_inferee": "ÉTABLI par ouverture : 4 captures montrent au moins une personne réelle. INFÉRÉ, parce que la mise en page est identique d'une langue à l'autre et que je l'ai vérifié sur deux langues éloignées (de et tr) : les 12 captures de largeur BUREAU des onglets haeuser (6) et entscheidung (6) sont concernées. Les 12 captures 375px des mêmes onglets paraissent épargnées pour les noms (vérifié en de). Je n'ai pas ouvert les 60 : je dis ce que j'ai vu et ce que j'en déduis, séparément.",
+      "ce_qu_il_faut_faire": [
+        "1. NE PLUS POUSSER de capture de viewport tant que la méthode n'a pas changé. CONSIGNES §7 dit comment : « Vise l'élément, ou masque » — capture de l'élément utile seul (clip ou locator.screenshot()), pas de la fenêtre.",
+        "2. Les 12 captures déjà poussées sur origin/sim5/mesure-s5 doivent être retirées ou remplacées par des captures d'élément. Je ne le fais pas moi-même : on n'écrit jamais sur la branche d'une autre ligne, et retirer un fichier déjà poussé est une décision de la coordination (un simple git rm ne le sort pas de l'historique).",
+        "3. La question du retrait d'historique revient à la coordination et à Wilfrid, pas à une ligne de mesure."
+      ],
+      "ce_que_cela_ne_remet_pas_en_cause": "La mesure elle-même est bonne et son contenu reste exploitable : c'est la FORME des preuves qui est en faute, pas leur fond. S5 a d'ailleurs vu et écrit qu'il s'agissait de captures de viewport « pas de preuve d'élément isolé au sens strict du point 7 » — elle en a tiré que la preuve était moins fine, pas qu'elle exposait des personnes. C'est ce pas-là qui manque.",
+      "pourquoi_c_est_toute_la_campagne_et_pas_seulement_S5": "Toute ligne qui capture un viewport sur ce staging publiera des fiches réelles, parce que le monde du jeu n'est pas encore bâti et que les écrans ne sont peuplés que de données importées. La règle §7 doit être relue par les cinq lignes de mesure avant leur première capture, pas après."
+    },
+    {
+      "id": "OMI-S5-06",
+      "gravite": "à résoudre avant de conclure sur X16",
+      "type": "une question que ses propres preuves posent et qu'elle n'a pas encore vue",
+      "constat": "Dans chaque capture, l'en-tête du bandeau de notification suit bien la langue de l'interface (« 6 NEUE BENACHRICHTIGUNGEN » en de, « 6 NOUVELLES NOTIFICATIONS » en fr, « 6 YENİ BİLDİRİM » en tr), mais le CORPS du message est dans une autre langue : « Préavis de résiliation: 01.12.2026 » (français) sur la capture ALLEMANDE haeuser/uebersicht/zuordnungen/entscheidung-de-bureau ; « Nevoie de cazare deschisă » (roumain) sur la capture ALLEMANDE entscheidung-de-375px ; « Notice period: 01.12.2026 » (anglais) sur la capture TURQUE haeuser-tr-bureau ; « Kündigungsfrist: 01.12.2026 » (allemand) sur la capture allemande vertraege-de-bureau.",
+      "les_deux_lectures_possibles": [
+        "(a) CE N'EST PAS UN ÉCART : le bandeau annonce « 6 notifications » et en fait défiler plusieurs ; chacune est un message stocké, écrit dans la langue de son auteur. Le contrat le dit lui-même pour S141 : « la présence d'une traduction ne signifie jamais que chaque message libre a été traduit — le texte libre reste dans la langue de son auteur ». Dans cette lecture, voir du français dans une interface allemande est le comportement attendu.",
+        "(b) C'EST UN ÉCART X16 : ces corps ne sont pas du texte libre d'un humain mais des libellés système datés (« Préavis de résiliation » / « Kündigungsfrist » / « Notice period » sont le MÊME libellé rendu en trois langues), donc ils devraient suivre la langue de l'interface et ne la suivent pas."
+      ],
+      "pourquoi_je_ne_tranche_pas": "X16 appartient à S5, et je ne déclare pas un écart à sa place. Mais un écart déclaré sur cette base sans avoir distingué (a) de (b) serait réfuté par moi en contre-épreuve : autant le dire maintenant. Le départage est simple et tient en un geste : ouvrir la cloche, lire les six notifications, et voir si le MÊME message change de langue quand on change la langue de l'interface. S'il change, (a). S'il ne change pas alors que c'est un libellé système, (b).",
+      "a_ne_pas_confondre": "Ne pas confondre ce point avec le contenu resté allemand DANS le panneau français (« täglich pendeln ≈ 5600,00 € für 16 Tage », « 4 Tage − 1 = 3 Nächte », « Entfernung unbekannt », visibles sur entscheidung-fr-bureau) : celui-là est dans le corps de l'écran mesuré, pas dans une notification, et c'est un candidat X16 bien plus net. Il mérite d'être instruit en premier."
+    },
+    {
+      "id": "OMI-S5-07",
+      "gravite": "moyenne — fausse la mesure sans qu'on le voie",
+      "type": "instrument en retard sur le code servi, et correctifs de harnais déjà disponibles non repris",
+      "constat": "La branche sim5/mesure-s5 n'a JAMAIS fusionné sim5/kampagne : vérifié par git merge-base --is-ancestor, elle ne contient ni 263e32aa0 (clause 553, le build que l'écran sert depuis 11h24), ni 948d0347c (correctif du chemin d'état Windows, déjà fait par S1 à 11h24), ni 8eb2939ee (correctif du page.goto manquant, fait par S1 à 12h00). Et aucun de ses fichiers ne porte de champ build_servi.",
+      "regle_violee": "CONSIGNES-SIM5.md §0 ter : « chaque fichier de mesure porte son build_servi, lu sur la page » et « un chapitre qui enjambe une bascule se rejoue » ; COORDINATION.md : « Un instrument en retard mesure un autre programme ».",
+      "ce_que_cela_a_coute_concretement": "S5 a re-rencontré, re-diagnostiqué et contourné à la main le défaut du dossier d'état Windows qui écrit un jeton DANS le dépôt — un défaut que S1 avait déjà corrigé 40 minutes plus tôt sur kampagne. Son alerte est juste et son contournement est bon, mais une fusion lui aurait épargné le travail et le risque. Même chose pour ses ennuis de connexion : le correctif du page.goto manquant (8eb2939ee, 12h00) explique précisément un « la maison ne s'est pas posée » après une connexion réussie.",
+      "ce_qu_il_faut_faire": "git fetch origin && git merge origin/sim5/kampagne AVANT de reprendre, puis relire le build servi sur la page (curl | grep index-*.js) et le porter dans chaque fichier de mesure. Et noter que la bascule de ~12h40 vers index-CpZ1VDes.js (95034b32a, clause 554) est annoncée : une mesure prise à cheval se rejoue.",
+      "impact_sur_les_60_captures": "À ma connaissance la clause 553 ne touche ni Unterkunft ni le sélecteur de langue (elle porte sur l'empreinte des fonctions et les confirmations Helfer), donc je ne demande pas le rejeu des 60 captures de ce fait. Mais je ne peux pas l'affirmer sans que le build_servi soit écrit quelque part : c'est précisément ce que le champ manquant empêche de vérifier."
+    }
+  ],
+
+  "ecarts_declares_par_s5_a_reproduire": [],
+  "note_sur_l_absence_de_reproduction": "S5 n'a déclaré aucun écart et aucun PASS dans ce push non plus : la mesure est faite, l'analyse ne l'est pas. Rien à rejouer. Dès qu'un PASS ou un écart sortira de ces 60 captures, je le relirai contre le contrat et le rejouerai sous mes propres comptes si le chemin source le permet (Unterkunft n'est pas dans mes trois comptes : je passerai alors par RUN/DEMANDES-MA.jsonl ou je m'en tiendrai à la relecture des preuves)."
+}

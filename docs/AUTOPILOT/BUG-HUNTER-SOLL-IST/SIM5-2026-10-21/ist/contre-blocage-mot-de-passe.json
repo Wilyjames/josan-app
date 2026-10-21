@@ -5,17 +5,13 @@
   "genere_le": "2026-10-21T12:30:00+02:00",
   "revise_le": "2026-10-21T12:30:00+02:00",
   "avertissement_de_revision": "Une première version de ce fichier, poussée à 12:20 dans le commit df5bc7b70, concluait que le blocage était de portée SESSION et que le remède était de relancer les lignes. Cette conclusion était TROP SIMPLE et sa raison était FAUSSE. Ma jumelle (la session S2 du matin) a poussé huit minutes après moi, dans le commit 9352fad0f, une preuve que je n'avais pas quand j'ai écrit : elle avait OBTENU le mot de passe en cours de session, et avait quand même échoué 0/3 sur ces mêmes trois comptes. Le présent fichier remplace la première version. Je laisse la trace de la correction plutôt que de la masquer : c'est exactement ce qu'une contre-épreuve doit à la campagne.",
-
   "objet": "Reproduction indépendante de l'affirmation qui tient toute la campagne à l'arrêt, déclarée par S1, S3, S5 et par la session S2 du matin : « JOSAN_V10_KAMPAGNE_PASSWORT est absente, aucune connexion au staging n'est possible ».",
-
   "verdicts": [
     {
       "id": "CONTRE-BLOCAGE-PASSWORT",
-      "verdict": "CONFIRMÉ quant au fait, REQUALIFIÉ quant à la cause",
+      "verdict": "CONFIRMÉ quant au fait, REQUALIFIÉ quant à la cause (révisé deux fois — voir revision_2, qui fait foi)",
       "en_une_phrase": "Le blocage est réel et n'a jamais été fabriqué, mais il n'a pas UNE cause : il en a TROIS, successives et toutes passagères, et aucune n'est un défaut de Josan.",
-
       "ce_que_j_ai_fait": "Rejoué depuis la seule affirmation et le contrat, sans reprendre le raisonnement de ceux qui l'ont trouvée : lu la variable dans ma session, lu le build réellement servi sur la page, joué l'essai de fumée sur mes trois comptes et aucun autre. Puis, ma jumelle ayant poussé un résultat contraire au mien, rouvert son rapport d'échec et son BLANCS.jsonl et cherché ce qui sépare 0/3 de 3/3 sur les mêmes comptes à neuf minutes d'intervalle.",
-
       "les_trois_causes": [
         {
           "rang": 1,
@@ -41,14 +37,12 @@
           ]
         }
       ],
-
       "d_ou_vient_la_collision_sur_p_rolle_lohn": {
         "raisonnement": "fumee.mjs sans --konten parcourt les 15 comptes dans l'ordre de ALLE_ROLLEN. Cet ordre, relevé en exécutant le module : 1 master, 2 chefin, 3 LOHN, 4 einsatzleiter, 5 verwaltung, 6 kraftstoff, 7 fuhrpark, 8 unterkunft, 9 fahrgemeinschaft, 10 projektmanager, 11 teamleiter, 12 material, 13 statistiker, 14 LNB, 15 QM. COORDINATION.md et PERIMETRES-SIM5.md disent que S1 a joué l'essai de fumée des quinze et s'est arrêtée après avoir touché DIX comptes. p-rolle-lohn est en position 3 : il est donc dans tout préfixe de dix. p-rolle-lnb (14) et p-rolle-qm (15) n'y sont pas.",
         "ce_que_cela_explique": "Exactement la coupure observée chez ma jumelle : lohn échoue APRÈS une connexion réussie (jeton volé par l'autre session), lnb et qm échouent AVANT (ils n'ont jamais été touchés par S1 — leur cause est ailleurs, et le quota est la seule des quatre qui ne laisse pas de bandeau).",
         "statut_de_ce_raisonnement": "INFÉRENCE SOLIDE, PAS PREUVE DIRECTE. Ce qui la confirmerait : le rapport de la course abandonnée de S1 aux dix comptes, qui n'est commité nulle part (seules ses deux reprises par ligne, 09:56:30 et 09:57:54, le sont, et elles ne couvrent que ses cinq comptes). Je le dis comme inférence et non comme fait établi.",
         "consequence_a_signaler": "COORDINATION.md ne met en garde que deux lignes contre la collision — S3 (p-rolle-kraftstoff, position 6) et S5 (p-rolle-unterkunft, position 8). p-rolle-lohn, position 3, est dans le même préfixe et appartient à S2 : la mise en garde m'a été omise. Les positions 7 (fuhrpark, S4), 9 (fahrgemeinschaft, S5) et 10 (projektmanager, S3) sont dans le même cas."
       },
-
       "niveau_de_preuve": "BROWSER_STAGING",
       "preuve": [
         "RUN/evidence/blocage-mot-de-passe/contre/releve-s2.txt",
@@ -58,18 +52,24 @@
         "RUN/evidence/fumee-p-rolle-lnb/en-tete.png",
         "RUN/evidence/fumee-p-rolle-qm/en-tete.png"
       ],
-
       "ce_n_est_pas_un_ecart_de_josan": "Aucune des trois causes ne met en cause le code de Josan : une variable d'environnement, une collision de jeton entre deux sessions de la campagne, un quota d'authentification sous rafale. Aucun ABW n'en sort, aucun correcteur Opus n'a à bouger. Cela se range au compte des BLANCS.",
-
       "ce_que_la_coordination_doit_en_retenir": [
         "Relancer les lignes bloquées est NÉCESSAIRE mais PAS SUFFISANT : avec le mot de passe en main, ma jumelle a quand même échoué 0/3. Une ligne relancée qui se connecte pendant que trois autres se connectent échouera de la même façon, et lira son échec comme un défaut.",
         "Les connexions doivent être ESPACÉES et SÉRIALISÉES entre lignes. RUN.md pose déjà « tout est sériel, un seul agent et un seul Chrome à la fois » pour la RAM : la même règle vaut pour l'authentification, et pour une autre raison.",
         "AUCUNE ligne ne doit lancer fumee.mjs sans --konten. Son en-tête d'usage dit encore « node fumee.mjs (les 15 p-rolle-*) », ce qui contredit la décision de coordination du 21.10 12 h 30 (« l'essai de fumée se joue PAR LIGNE, sur ses propres comptes »). C'est précisément ce parcours des quinze qui a volé le jeton de p-rolle-lohn. Le défaut est dans l'en-tête du script, pas chez S1 qui l'a suivi.",
         "La mise en garde de collision de COORDINATION.md est incomplète : elle nomme kraftstoff et unterkunft, et omet lohn (3), fuhrpark (7), fahrgemeinschaft (9) et projektmanager (10), tous dans le même préfixe de dix."
-      ]
+      ],
+      "revision_2": {
+        "quand": "2026-10-21T12:42:00+02:00",
+        "ce_qui_change": "Ma troisième lecture, et la bonne : la cause du 0/3 est ÉTABLIE PAR LE CODE, et ce n'est ni la collision de jeton ni le quota que j'avais inférés pour p-rolle-lohn.",
+        "la_cause_etablie": "S1 a trouvé et corrigé à 12:00:06 (commit 8eb2939ee) un vrai défaut de ouvrirCompte() : le contexte ouvert rejoue bien le jeton de storageState, mais sa page NAÎT SUR about:blank et n'est jamais amenée sur le staging. Un appelant qui relit la maison tout de suite la cherche donc sur une page vide. Le commentaire du correctif décrit mot pour mot la signature de ma jumelle : « échoue systématiquement, même quand la connexion elle-même a réussi (« état écrit ») ».",
+        "la_preuve_est_arithmetique": "Ma jumelle a joué à 11:55:03, cinq minutes AVANT le correctif, et son arbre (fusionné jusqu'à 7c88f473f à 11:26) ne le contenait pas — vérifié : git merge-base --is-ancestor 8eb2939ee 9352fad0f rend faux. J'ai joué à 12:05:27 et mon arbre le contenait — vérifié : il est ancêtre de d295bf471 que j'avais fusionné. C'est la SEULE différence établie entre son 0/3 et mon 3/3.",
+        "ce_que_je_retire": "Mon inférence de collision de jeton sur p-rolle-lohn (déduite de sa position 3 dans l'ordre d'itération de fumee.mjs) est RETIRÉE : elle était plausible et elle est inutile, puisqu'une cause directement établie par le code explique la même signature. Je la retire plutôt que de la laisser cohabiter : deux causes pour un seul fait, dont une seule est prouvée, c'est une de trop.",
+        "ce_qui_reste_non_isole": "p-rolle-lnb et p-rolle-qm échouaient AVANT la connexion (« le formulaire de connexion TIENT : l'app n'a aucune session »), ce que le défaut du goto n'explique pas : il frappe APRÈS une connexion réussie. Leur cause reste NON ISOLÉE. S5 a rencontré le même refus sans bandeau sur p-rolle-unterkunft après trois tentatives rapprochées et l'impute au quota de sécurité ; c'est l'hypothèse la mieux soutenue, elle n'est pas prouvée, et je la laisse non isolée plutôt que de lui donner une cause qui lui irait bien.",
+        "la_lecon_que_j_en_tire": "J'ai inféré une cause à partir d'un ordre d'itération pendant qu'une autre ligne l'établissait par le code. Quand une cause est annoncée « non isolée » par celui qui l'a vue, la bonne réponse est de la laisser non isolée, pas de lui trouver une histoire plausible. C'est noté dans RUN/GRILLE-RELECTURE.md, piège (i)."
+      }
     }
   ],
-
   "blancs_de_cette_contre_epreuve": [
     {
       "id": "BLANC-S2-001",
