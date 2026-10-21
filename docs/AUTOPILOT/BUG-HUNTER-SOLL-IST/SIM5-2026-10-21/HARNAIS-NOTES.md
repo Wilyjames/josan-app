@@ -99,6 +99,150 @@ avec le mot de passe de campagne)
   autrement (poser le mot de passe à la main via le tableau de bord
   Supabase, geste humain hors harnais).
 
+## État au 21.10.2026, lot 0 bis (session cloud de reprise) — LE MUR EST TOMBÉ
+
+`JOSAN_V10_KAMPAGNE_PASSWORT` est **présente** dans cet environnement (29
+signes). Le blocage du lot 0 est levé. Mais la première vraie connexion a
+découvert **deux défauts du harnais SIM5**, tous deux écrits sur Windows et
+jamais joués jusqu'au bout, qui faisaient échouer une mesure sur deux **sans
+qu'aucun écran de Josan ne soit en cause**. Les deux sont corrigés ici.
+
+### Défaut 1 — `ouvrirCompte` rendait une page restée sur « about:blank »
+
+`comptes.mjs#ouvrirCompte` ouvrait un contexte NEUF à partir de l'état de
+session, y posait la garde, créait une page… et la rendait **sans jamais la
+porter sur l'app**. La porte de connexion, elle, avait joué dans un AUTRE
+contexte (`anmelden.mjs#kontoAnmelden`), fermé depuis. Le commentaire de
+`fumee.mjs` (« le compte est déjà sur la bonne page après la porte de
+connexion ») décrivait donc une chose fausse.
+
+Conséquence mesurée : tout appelant qui attend la maison tournait jusqu'à son
+plafond sur une page vide, puis concluait **« la maison ne s'est pas posée
+(chargement : non) »**. 90 s perdues par compte, et un verdict d'échec qui
+n'avait rien à voir avec Josan.
+
+**Corrigé** : `ouvrirCompte` fait désormais le `goto` (option `pfad`, défaut
+`/`). Attendre la maison reste au choix de l'appelant.
+
+### Défaut 2 — `porte.mjs` concluait au refus en ~12 s, sans attendre
+
+Après un `POST /auth/v1/token` à **200** et **sans aucun bandeau de refus**,
+cet écran **re-rend le formulaire de connexion pendant son amorçage**, puis
+pose la maison vers **17-18 s**. L'ancienne boucle de `connecter()` rendait
+son verdict à la PREMIÈRE vue du formulaire — vers **12,3-12,6 s** — soit
+avant que l'app ait fini de s'amorcer, et bien avant les 45 s de budget.
+
+Résultat : un compte sur deux était déclaré « identifiants refusés » alors
+qu'il se connectait parfaitement. Mesuré quatre fois de suite (preuves dans
+`evidence/diag-porte/`) :
+
+| Essai | Compte | Verdict | Secondes | `auth/v1/token` | Bandeau |
+|---|---|---|---|---|---|
+| 1 | `p-rolle-master` | **ok** | 17,6 | 200 | aucun |
+| 1 | `p-rolle-verwaltung` | ÉCHEC | 12,6 | 200 | aucun |
+| 2 | `p-rolle-verwaltung` | **ok** | 17,8 | 200 | aucun |
+| 2 | `p-rolle-chefin` | ÉCHEC | 12,3 | 200 | aucun |
+
+Le même compte réussit et échoue d'un essai à l'autre : ce n'est ni le mot de
+passe, ni l'adresse, ni un quota — c'est **la fenêtre trop pressée**, la
+quatrième cause nommée par `CONSIGNES-SIM5.md` §4.
+
+**Corrigé** : un formulaire **sans message** n'est plus un verdict. `connecter()`
+continue d'attendre jusqu'au bout de son budget (45 s), et ne conclut au refus
+que si un message neuf apparaît dans le `<form>` **ou** un bandeau `.jg-err` /
+`[role=alert]` **n'importe où dans la page** (l'ancienne lecture ne regardait
+que l'intérieur des `<form>` : un refus rendu hors du formulaire lui
+échappait). Le verdict de fin de budget nomme désormais le bandeau, ou dit
+explicitement qu'il n'y en a aucun.
+
+Après correction : `p-rolle-chefin` et `p-rolle-teamleiter`, tous deux en
+échec auparavant, s'ouvrent l'un et l'autre.
+
+### Ce que ces deux défauts disculpent — pour S2, S3, S4 et S5
+
+`BLANCS.jsonl` de S2 (`BLANC-S2-001`, branche `sim5/mesure-s2`) décrit
+**exactement ces deux symptômes** sur ses trois comptes (`p-rolle-lohn` :
+« la maison ne s'est pas posée » ; `p-rolle-lnb` et `p-rolle-qm` : « le
+formulaire de connexion TIENT », aucun bandeau) et avance l'hypothèse d'un
+**quota Supabase partagé entre les lignes**. Cette hypothèse est **écartée** :
+les deux causes sont dans le harnais, pas dans Supabase ni dans Josan.
+`auth/v1/token` répond 200 dans **tous** les cas observés, y compris les
+échecs.
+
+**Toute ligne qui a rencontré l'un de ces deux messages doit reprendre les
+deux fichiers corrigés (`scripts/sim5/comptes.mjs`, `scripts/sim5/porte.mjs`)
+depuis `sim5/kampagne` et rejouer son essai.** Ce n'est pas un quota : il n'y
+a rien à attendre.
+
+### Deux observations à garder (ni l'une ni l'autre encore jugée)
+
+1. **`GET /auth/v1/user` est appelé 24 à 67 fois par connexion**, toutes
+   réponses à 200, en quelques secondes. Relevé par `diag-porte.mjs` sur
+   quatre comptes. Ce n'est pas ce qui fait échouer la connexion (les
+   réussites en comptent autant que les échecs), mais une telle rafale sur la
+   porte des sessions mérite d'être regardée, et elle est le genre de chose
+   qui finit par rencontrer un vrai quota. **À confirmer à l'écran avant d'en
+   faire quoi que ce soit** (CONSIGNES §0 : aucun écart sans écran).
+2. **Aucun onglet `form button[data-welt]` sur le build servi.**
+   `diag-porte.mjs` relève `onglets: []` y compris quand le formulaire de
+   connexion est bien à l'écran. La bascule Disposition/Mitarbeiter (Wortlaut
+   550) **n'existe pas sur ce build** ; `porte.mjs#basculerMonde` ne clique
+   donc rien, par sa garde, et c'est sans effet pour les quinze comptes
+   bureau. **Point à rouvrir au chapitre 1-2**, quand les comptes
+   `p-sim5-m0X` devront se connecter dans le monde « Mitarbeiter » : si
+   l'onglet n'existe pas, la façon dont ce build oriente un compte salarié
+   est à mesurer, pas à supposer.
+
+### Un mot sur un message trompeur de la maison (hors périmètre SIM5)
+
+`anmelden.mjs#kontoAnmelden` journalise « N écriture(s) spontanée(s)
+**arrêtée(s)** par la garde » en comptant `abgewiesen`, que `netz.mjs#gardeSetzen`
+alimente pour **toute** requête étrangère à l'origine de base — qu'elle soit
+laissée passer ou abandonnée (`melde()` est appelé avant le test `d.durch`,
+`netz.mjs:165-169`). Les « 212 écritures arrêtées » d'une connexion réussie
+sont donc en quasi-totalité des requêtes **passées**. Rien à corriger ici :
+c'est du code de la maison, hors périmètre d'une ligne de mesure, et sans
+effet sur le jeu. Noté pour que personne n'en tire un faux écart.
+
+### Un état de session CHAUD masque un problème de connexion — leçon de méthode
+
+Piège payé ici : `ouvrirCompte` ne repasse par la porte que si l'état de
+session est **mort ou absent**. Tant qu'un `p-rolle-*.json` valide traîne dans
+le dossier d'état, l'essai de fumée **ne teste pas la connexion** — il relit une
+session déjà ouverte. J'ai cru un moment que `p-rolle-einsatzleiter` se
+connectait très bien : il réutilisait son état.
+
+**Pour juger une connexion, efface l'état d'abord** (`rm` du
+`<compte>.json` sous le dossier d'état, hors dépôt), sinon le verdict ne porte
+pas sur ce qu'on croit.
+
+### `p-rolle-einsatzleiter` : la cause est nommée, et ce n'est pas la porte
+
+Quatre connexions **à froid** (état effacé avant chacune) :
+
+| Essai | Verdict | `auth/v1/token` | Bandeau | Non-2xx du staging | Cause lue |
+|---|---|---|---|---|---|
+| 1 | ÉCHEC | 200 | aucun | aucune | `kein_netz` — « Keine Verbindung zum Server », 21,9 s |
+| 2 | **ok** | 200 | — | — | maison posée |
+| 3 | ÉCHEC | 200 | aucun | aucune | idem essai 1 |
+| 4 | ÉCHEC | 200 | aucun | aucune | idem essai 1 |
+
+L'authentification **réussit** ; c'est l'app qui, ensuite, affiche
+« Keine Verbindung zum Server ». Aucune requête n'a été abandonnée par la garde
+du jeu réel, et aucune réponse du staging n'est non-2xx. `GET /rail-bg.mp4
+ERR_ABORTED` apparaît dans les relevés : c'est l'abandon normal d'une vidéo de
+fond au démontage de la page, **pas** la cause.
+
+Cela précise le constat de `COORDINATION.md` sur ses deux points : **pas tout à
+fait reproductible** (3/4, pas 4/4) et **cause distinguée** (ce n'est ni un
+refus d'identifiants, ni la garde). Ce reste un fait de **connexion**, pas une
+étape jouée à l'écran : pas un écart au sens du §8 tant qu'une ligne distincte
+ne l'a pas contre-vérifié. Preuves : `evidence/diag-porte/DIAG-2026-10-21T10-2*.json`.
+
+`diag-porte.mjs` relève désormais, en plus du bandeau et des statuts
+`/auth/v1/`, **toute réponse non-2xx du staging** et **toute requête restée sans
+réponse** — statut et chemin seuls, jamais un en-tête ni un corps.
+
 ### Chemins d'écran et sélecteurs déjà connus (hérités de la maison)
 
 - Connexion : `form input[type=email]`, `form input[type=password]`,
