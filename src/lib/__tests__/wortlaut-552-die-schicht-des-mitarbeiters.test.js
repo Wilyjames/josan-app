@@ -23,7 +23,10 @@ import { volleSchichtInfo, VOLLE_SCHICHT_CODES, funktionsLabel, normFunktion, fu
 import { schichtModell, planModell, planNachricht, fahrzeugText, teamText } from "../planNachricht.js";
 import { kartenRubriken } from "../planBild.js";
 import { psaFor, safeFor } from "../psa.js";
-import { emptyBlock, weekEinsaetze, buildICS } from "../woche.js";
+import { emptyBlock, weekEinsaetze, buildICS, gleicherFingerprint, schnappschuss, fingerprint, setBestaetigungsTor } from "../woche.js";
+import { funktionsSchluessel } from "../funktionen.js";
+import { bestaetigungErneutNoetig } from "../../modules/bestaetigung/versionierung.js";
+import { wochenStatus, sKey, wKey } from "../../modules/bestaetigung/logic.js";
 import { fremdEingeplant, eintragDerZelle } from "../../modules/einsatzsteuerung/namenKern.js";
 import { namenEintraege } from "../../modules/einsatzsteuerung/namen.js";
 import { scheinSiglenNachziehen, pruefungsscheinNameVon } from "../../modules/verwaltung/repository.js";
@@ -244,6 +247,43 @@ describe("Wortlaut 552 ⑤ · la fonction 200 s'appelle HELFER", () => {
   it("le papier renommé couvre toujours le 200 et le 225 qu'il absorbe", () => {
     const papier = "PRÜFUNGSSCHEIN 200 HELFER HELFER";
     for (const code of ["200", "225"]) expect(FUNKTION_SCHEIN[code].some((w) => papier.includes(w)), code).toBe(true);
+  });
+});
+
+describe("21.10 · « tt ce qui AVAI ETE BESTÄTIGT DOIS RESTER BESTÄTIGT » malgré ARB → HELFER", () => {
+  const alt = { d: "2026-10-26", u: "07:00-15:00", b: "P-552", t: "Parkplatz Nord" };
+  it("un sigle renommé n'est pas un changement : même code, même Schicht", () => {
+    expect(funktionsSchluessel("200 ARB")).toBe("200");
+    expect(funktionsSchluessel("200 HELFER")).toBe("200");
+    expect(funktionsSchluessel("ARBEITER")).toBe("200");
+    expect(funktionsSchluessel("250 BE"), "le renommage du 07.10 aussi").toBe(funktionsSchluessel("250 BAE"));
+    expect(funktionsSchluessel("ATWS B")).toBe(funktionsSchluessel("400 ATWS BED"));
+    expect(funktionsSchluessel("Quatsch  X"), "sans code : le texte plié, comme avant").toBe("quatsch x");
+    expect(gleicherFingerprint("2026-10-26|07:00-15:00|P-552|Parkplatz Nord|200 ARB",
+      "2026-10-26|07:00-15:00|P-552|Parkplatz Nord|200 HELFER")).toBe(true);
+    expect(bestaetigungErneutNoetig({ alt: { ...alt, f: "200 ARB" }, neu: { ...alt, f: "200 HELFER" } }).noetig).toBe(false);
+  });
+  it("un VRAI changement de fonction redemande toujours la confirmation", () => {
+    expect(gleicherFingerprint("2026-10-26|07:00-15:00|P-552|Parkplatz Nord|100 SI",
+      "2026-10-26|07:00-15:00|P-552|Parkplatz Nord|325 BÜP")).toBe(false);
+    expect(bestaetigungErneutNoetig({ alt: { ...alt, f: "200 ARB" }, neu: { ...alt, f: "325 BÜP" } }).noetig).toBe(true);
+  });
+  it("la porte : confirmée sous « 200 ARB », la Schicht reste bestätigt et ses heures comptent", () => {
+    const w = woche();
+    setBestaetigungsTor(null);
+    const e = weekEinsaetze(w).find((x) => x.name === "Hugo Helfer");
+    expect(e.funktion, "le plan lit déjà le nouveau sigle").toBe("200 HELFER");
+    // L'empreinte telle qu'elle a été enregistrée AVANT ce matin.
+    const snap = { ...schnappschuss(e, w.monday), f: "200 ARB" };
+    const conf2 = { [wKey(w.tag, "Hugo Helfer")]: { ts: "2026-10-20T08:00:00Z", schichten: {
+      [sKey(e)]: { st: "bestaetigt", ts: "2026-10-20T08:00:00Z", quelle: "app", v: fingerprint(snap), snap } } } };
+    try {
+      setBestaetigungsTor({ conf: {}, conf2 });
+      const e2 = weekEinsaetze(w).find((x) => x.name === "Hugo Helfer");
+      expect(e2.wirk.zaehlt, "ses heures comptent").toBe(true);
+      expect(e2.unbestaetigt, "aucune confirmation n'est redemandée").toBeFalsy();
+      expect(wochenStatus(w, {}, conf2).get(e2.id).st).toBe("bestaetigt");
+    } finally { setBestaetigungsTor(null); }
   });
 });
 
