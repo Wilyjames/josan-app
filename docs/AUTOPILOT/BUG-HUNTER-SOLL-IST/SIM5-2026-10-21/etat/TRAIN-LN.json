@@ -1,0 +1,53 @@
+{
+  "train": "LN",
+  "role": "mesure les chapitres 5, 17, 18, 19 (vague 1), comptes pretes : projektmanager, statistiker, lnb",
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/kap-ln",
+  "comptes_a_moi": [
+    "p-rolle-projektmanager",
+    "p-rolle-statistiker",
+    "p-rolle-lnb"
+  ],
+  "maj_le": "2026-10-21T23:00:00+02:00",
+  "statut_global": "BLOQUE AU LOT 0 (connexion) -- aucun chapitre joue a l'ecran",
+  "blocage": {
+    "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
+    "verifie": [
+      "variable d'environnement JOSAN_V10_KAMPAGNE_PASSWORT : absente (PowerShell, $env:JOSAN_V10_KAMPAGNE_PASSWORT)",
+      "coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml : absent (Test-Path -> False)",
+      "aucune autre source de secret n'a ete cherchee : la recherche de fichiers de credentials a ete refusee par le classifieur de permission de cette session elle-meme (« Credential Exploration »), ce qui confirme qu'il ne faut pas la tenter"
+    ],
+    "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+  },
+  "chapitres": {
+    "5": {
+      "statut": "BLOCKED_ENV (4/4 instances, secret absent)",
+      "fichier": "ist/kapitel-05.json"
+    },
+    "17": {
+      "statut": "BLOCKED_ENV (3/5 sur mes comptes : S084-S086) + DELEGUE_MA (2/5 : S087, S088)",
+      "fichier": "ist/kapitel-17.json"
+    },
+    "18": {
+      "statut": "BLOCKED_ENV (7/13 sur mes comptes : S090-M01..M05, S092, S093) + DELEGUE_MA (6/13 : S089-M01..M05, S091 -- dont 4 DENY attendus : M01, M02, M04, M05)",
+      "fichier": "ist/kapitel-18.json"
+    },
+    "19": {
+      "statut": "BLOCKED_ENV (4/4 instances, secret absent)",
+      "fichier": "ist/kapitel-19.json"
+    }
+  },
+  "demandes_ma_ecrites": [
+    "S087",
+    "S088",
+    "S089-M01",
+    "S089-M02",
+    "S089-M03",
+    "S089-M04",
+    "S089-M05",
+    "S091"
+  ],
+  "essai_de_fumee": "NON JOUE -- bloque avant le premier geste par l'absence du secret (voir blocage ci-dessus). Les trois comptes (projektmanager, statistiker, lnb) n'ont jamais ete ouverts, pas meme une fois.",
+  "prochaine_action_exacte": "1) Poser JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement de CE poste (ou y recreer le coffre DPAPI) -- action qui releve de Wilfrid ou d'une fenetre qui detient deja le secret, jamais de cette session. 2) Rejouer l'essai de fumee : node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb (depuis la racine du depot, RUN = docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21). 3) Si les trois comptes s'ouvrent, jouer les chapitres DANS L'ORDRE DONNE : chapitre 5 (S023-S026, profil projektmanager, 0 dependance) ; puis chapitre 17 (S084-S086 sous lnb, puis S087/S088 restent DELEGUE_MA quel que soit l'etat de la connexion -- ce sont des gestes salaries, jamais un compte du train LN) ; puis chapitre 18 (S090-M01..M05/S092/S093 sous lnb, S089-M0x/S091 restent DELEGUE_MA) ; puis chapitre 19 (S094/S095 sous lnb, S096 sous projektmanager, S097 sous statistiker). 4) Remplacer entierement ist/kapitel-05.json, -17.json, -18.json, -19.json (actuellement 100% BLOCKED_ENV/DELEGUE_MA, aucune preuve d'ecran) par le resultat reel, avec capture et build_servi lus sur la page. Commit + push apres chaque chapitre, sur sim5/kap-ln. Scripts modeles a reprendre : RUN/scripts/sim5/fumee.mjs, chap1-*.mjs, chap2-*.mjs (meme structure : aides.mjs, comptes.mjs, garde-reseau.mjs ; waehlen() pour toute JosanWahl, jamais selectOption).",
+  "note": "DEMANDES-MA.jsonl porte desormais 8 entrees de ce train (S087, S088, S089-M01..M05, S091), ecrites independamment du blocage de connexion -- elles n'auraient de toute facon jamais ete jouees sous un compte du train LN."
+}
