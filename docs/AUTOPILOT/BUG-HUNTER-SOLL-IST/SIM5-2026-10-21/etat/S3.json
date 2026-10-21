@@ -3,9 +3,13 @@
   "ligne": "S3",
   "role_campagne": "mesure des droits — les 80 controles profil x salarie, X01 / X02 / X03",
   "branche": "sim5/mesure-s3",
-  "comptes": ["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-kraftstoff"],
+  "comptes": [
+    "p-rolle-projektmanager",
+    "p-rolle-statistiker",
+    "p-rolle-kraftstoff"
+  ],
   "modele_reel_de_la_session": "claude-opus-5 (get_session : session_context.model ET external_metadata.last_served_model). Le titre de la session et RUN.md disent « Sonnet 5 » pour une ligne de mesure : contradiction ouverte dans BLANCS.jsonl (BLANC-S3-MODELE-DE-LA-LIGNE). Je signe mes commits du modele reel plutot que de celui qu on attendait.",
-  "maj": "2026-10-21T15:05:00+02:00",
+  "maj": "2026-10-21T15:35:00+02:00",
   "fait": [
     "Mot de passe de campagne VERIFIE PRESENT (longueur seule relevee, jamais la valeur) : kampagneCoffreVorhanden() rend { da: true, art: 'umgebung' }. Le blocage de la premiere session S3 est leve.",
     ".env minimal repose (les deux hotes Supabase, AUCUNE cle), gitignore.",
@@ -19,21 +23,24 @@
     "PIEGE DU ZERO MUET FERME ET PROUVE : sur Rentabilitaet je Baustelle, statistiker ET projektmanager lisent Lohn = 1 590,60 EUR (pas zero), avec le bandeau « Lohnkosten aus der hinterlegten Summe je Baustelle (10.10.2026, 11:01) ». Le defaut de classe A du 13.09 ne se reproduit pas. Preuves : evidence/S3-rentab/.",
     "Les seize ist/profile-<role>.json et ist/transversal-X01-X02-X03.json sont ecrits, aux deux colonnes (ecarts, blancs). ZERO ecart a ce jour sur mes trois profils.",
     "BLANCS.jsonl : quatre blancs nommes, chacun avec sa condition de fermeture.",
-    "Toutes les preuves sont masquees a l ecriture (scripts/s3/masquer.mjs) : le staging porte 120 fiches reelles, aucun nom autre que les cinq du jeu n entre dans le depot."
+    "Toutes les preuves sont masquees a l ecriture (scripts/s3/masquer.mjs) : le staging porte 120 fiches reelles, aucun nom autre que les cinq du jeu n entre dans le depot.",
+    "ARBITRAGE RECU ET APPLIQUE (coordination, 21.10 ~13 h, commit f2c33d09a) : les 80 controles se repartissent par proprietaire du compte (S1 30, S2 15, S3 15, S4 10, S5 10). S3 reste la ligne des droits : elle ecrit le Soll, fournit l'instrument, et CONSOLIDE. Les treize ist/profile-<role>.json que j'avais poses en attendant sont retires (ils appartiennent aux lignes qui tiennent ces comptes) ; RUN/ist/profils-80.json porte desormais les 80, chacun avec sa ligne, 15 mesures a moi et 65 EN_ATTENTE_DE_LA_LIGNE.",
+    "CORRECTION D'UNE DE MES AFFIRMATIONS : j'avais ecrit que p-rolle-einsatzleiter presentait « exactement la meme signature » que p-rolle-projektmanager. La mesure de S1 (evidence/diag-porte/) la precise : son etat est kein_netz (« Keine Verbindung zum Server ») a 22-26 s, pas anmeldeformular. Ce qui tient : la porte conclut avant que l'app soit posee, et le meme einsatzleiter s'ouvre a 56,8 s quand on attend. scripts/s3/porte-s3.mjs redemande donc au juge patient sur LES DEUX etats, avec 75 s au lieu de 45."
   ],
   "ecarts_demontres": 0,
   "note_sur_zero_ecart": "Zero ecart ne veut pas dire zero blanc : la moitie « droits » des 15 controles de S3 est verte, la moitie « objet du salarie » n a pas pu etre jouee. Les deux colonnes sont dans chaque ist/profile-<role>.json.",
   "bloque": {
     "monde": "RUN/WELT-SIM5.json (origin/sim5/kampagne) dit toujours « AUCUN OBJET DE JEU CREE ». La moitie « objet de ce salarie » des 80 controles et l ACTE de X01 restent BLOCKED_ENV. A surveiller a chaque reprise.",
-    "comptes": "65 des 80 controles portent sur un profil dont le compte appartient a une autre ligne. Contradiction de campagne nommee dans BLANCS.jsonl, non arbitree par moi.",
-    "X03": "le retrait d un droit en cours de session exige Stammdaten -> Schreibrechte (master / chefin / teamleiter, roles.js:1754), comptes de S1. Terrain pret : aucun de mes trois profils n est indecochable nulle part, et l etat de depart des surcharges est releve."
+    "X03": "le retrait d un droit en cours de session exige Stammdaten -> Schreibrechte (master / chefin / teamleiter, roles.js:1754), comptes de S1. Terrain pret : aucun de mes trois profils n est indecochable nulle part, et l etat de depart des surcharges est releve.",
+    "comptes_arbitre": "FERME : la repartition par proprietaire du compte est tranchee. S3 mesure ses 15 controles, consolide les 80 dans ist/profils-80.json, et n'ouvre jamais un compte d'une autre ligne."
   },
-  "prochaine_action_exacte": "A la reprise : (1) git fetch origin sim5/kampagne et relire RUN/WELT-SIM5.json ; (2) des qu il nomme un objet d un des cinq salaries dans un domaine de mes trois profils, rejouer DEP-kraftstoff-M0x en premier (domaine fuel, objet unique, le plus simple), puis statistiker (kosten / rentab), puis projektmanager (nachtrag / projekte), avec node scripts/s3/mesure-droits.mjs <role> ; (3) X01 se joue sur le premier acte reel de chaque profil (verifier que le Verlauf et la signature portent CE profil) ; (4) X02 se complete par la tentative d acte interdit SUR UN OBJET REEL, en relisant l objet apres coup — la moitie ecran est deja verte ; (5) X03 attend qu une ligne tenant master/chefin/teamleiter retire un droit pendant qu une session S3 est ouverte : candidat le plus propre, le domaine nachtrag de projektmanager (table dediee nachtraege, RLS par nachtrag.write, donc vrai refus serveur). Ne jamais ouvrir un compte hors des trois de cette ligne.",
+  "prochaine_action_exacte": "A la reprise : (1) git fetch origin sim5/kampagne, relire RUN/WELT-SIM5.json ET recharger ist/profils-80.json (node scripts/s3/ist-ecrire.mjs) pour y faire entrer ce que les autres lignes ont pousse dans leurs ist/profile-<role>.json ; (2) des que WELT nomme un objet d'un des cinq salaries dans un domaine de mes trois profils, rejouer DEP-kraftstoff-M0x en premier (domaine fuel), puis statistiker (kosten / rentab), puis projektmanager (nachtrag / projekte), avec node scripts/s3/mesure-droits.mjs <role> ; (3) X01 sur le premier acte reel de chaque profil (le Verlauf et la signature doivent porter CE profil) ; (4) X02 se complete par la tentative d'acte interdit SUR UN OBJET REEL, en relisant l'objet apres coup — la moitie ecran est deja verte ; (5) X03 attend qu'une ligne tenant master/chefin/teamleiter retire un droit pendant qu'une session S3 est ouverte : candidat le plus propre, le domaine nachtrag de projektmanager. Ne jamais ouvrir un compte hors des trois de cette ligne.",
   "preuves": {
     "profils": "evidence/S3-profils/{projektmanager,statistiker,kraftstoff}.json (releve complet, etat_du_releve = COMPLET)",
     "zero_muet": "evidence/S3-rentab/{statistiker,projektmanager}.json",
     "adresses_interdites_regard_rapproche": "evidence/S3-interdits/",
     "porte": "evidence/S3-porte/projektmanager-diag-1.json",
-    "lecture_passive": "evidence/S3-sonde/"
+    "lecture_passive": "evidence/S3-sonde/",
+    "consolidation": "ist/profils-80.json — les 80 controles, chacun avec la ligne qui le tient"
   }
 }

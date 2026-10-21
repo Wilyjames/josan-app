@@ -92,7 +92,7 @@ export function etatCompte(konto, { dir = SIM5_STATE_DIR, origin = STAGING } = {
  * la garde du jeu réel déjà posée. `browser` : instance Chromium/Chrome déjà
  * lancée (une seule à la fois — mémoire RAM). Rend { context, page, konto }.
  */
-export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 } } = {}) {
+export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 }, pfad = "/" } = {}) {
   const k = kontoPruefen(konto);
   basisPruefen(basis); // refuse tout ce qui n'est pas le staging — jamais la production
   const hotes = supabaseHosts();
@@ -121,7 +121,9 @@ export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis
   // sous la garde du jeu REEL deja posee (gardeJeuPoser ci-dessus, pas la
   // garde du jeu a blanc de kontoAnmelden) : c'est elle qui doit juger
   // chaque requete de ce premier chargement.
-  await page.goto(basis, { waitUntil: "domcontentloaded", timeout: 90000 });
+  // `pfad` (defaut « / ») permet d'arriver directement sur un ecran nomme :
+  // les chapitres en ont besoin, l'essai de fumee s'en passe.
+  await page.goto(new URL(pfad || "/", basis).toString(), { waitUntil: "domcontentloaded", timeout: 90000 });
   return { context, page, konto: k };
 }
 

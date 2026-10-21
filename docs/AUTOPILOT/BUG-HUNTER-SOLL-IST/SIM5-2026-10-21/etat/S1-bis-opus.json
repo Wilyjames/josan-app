@@ -1,0 +1,47 @@
+{
+  "ligne": "S1 (seconde session, en attente d'arbitrage)",
+  "session": "session_013YAtN32yViXcWMYYXptfJY",
+  "modele_reel": "claude-opus-5",
+  "branche": "sim5/kampagne",
+  "pourquoi_ce_fichier_et_pas_S1_json": "etat/S1.json est tenu par l'AUTRE session S1 vivante (session_01MmXZ4hmX1hETMtABBaC79F). La coordination vient d'etablir la regle « un fichier, un ecrivain » (COORDINATION.md, 21.10 ~12h30) apres un conflit de fusion sur STATE.json. Je n'ecris donc ni S1.json ni STATE.json.",
+  "maj_le": "2026-10-21T12:35:00+02:00",
+  "etat": "RETIREE DES COMPTES — en attente de l'arbitrage de la coordination",
+  "comptes_ouverts_en_ce_moment": [],
+  "fait": [
+    "Mot de passe de campagne verifie present (29 signes, valeur jamais lue ni ecrite).",
+    "DEFAUT 1 du harnais trouve et corrige : comptes.mjs#ouvrirCompte rendait une page restee sur about:blank (la porte navigue dans un AUTRE contexte). L'autre session S1 a trouve le meme defaut independamment ; fusionne, son texte garde, avec en plus l'option pfad dont les chapitres ont besoin.",
+    "DEFAUT 2 du harnais, TROUVE PAR MOI SEULE : porte.mjs concluait au refus vers 12 s. Apres un POST /auth/v1/token a 200 et sans aucun bandeau, cet ecran re-rend le formulaire pendant son amorcage puis pose la maison vers 17-18 s. Le meme compte reussissait ou echouait d'un essai a l'autre. Corrige : un formulaire SANS message n'est plus un verdict, et les bandeaux .jg-err / [role=alert] sont lus dans TOUTE la page, plus seulement dans les <form>. Verifie sur chefin et teamleiter, tous deux en echec auparavant.",
+    "diag-porte.mjs ecrit (POSIX) : il separe les quatre causes de CONSIGNES §4, et releve bandeau, statuts /auth/v1/, reponses non-2xx du staging et requetes sans reponse. Remplace ici le _diag-login.mjs reserve a Windows.",
+    "p-rolle-einsatzleiter precise : 3 echecs sur 4 connexions A FROID, cause nommee kein_netz (« Keine Verbindung zum Server ») APRES une authentification a 200. Ni refus d'identifiants, ni garde.",
+    "Lecon de methode notee : un etat de session CHAUD masque un probleme de connexion ; effacer l'etat avant de juger."
+  ],
+  "non_fait_et_pourquoi": {
+    "essai_de_fumee_de_ma_ligne": "NON REJOUE proprement sur mes cinq comptes : je me suis retiree des comptes avant, des que la double session S1 a ete vue.",
+    "chapitre_1": "NON JOUE. Une autre session S1 vivante a le lot 0 TERMINE et le chapitre 1 comme prochaine action, sur les memes dix comptes. Le jouer aussi batirait le monde en double sur le staging en ligne (ecritures reelles, irreversibles sans nettoyage a la main) et fausserait les mesures des deux cotes."
+  },
+  "declare_honnetement": {
+    "comptes_hors_perimetre_touches": [
+      "p-rolle-lohn (S2)",
+      "p-rolle-kraftstoff (S4)",
+      "p-rolle-fuhrpark (S4)",
+      "p-rolle-unterkunft (S5)",
+      "p-rolle-fahrgemeinschaft (S5)"
+    ],
+    "quand": "21.10.2026, 10h16-10h20 UTC (12h16-12h20 Berlin)",
+    "comment": "essai de fumee a quinze profils, demande par mon brief de depart ; arrete dans la minute ou j'ai lu la correction de la coordination de ~12h30 qui le limite a ses propres comptes.",
+    "effet": "les cinq se sont ouverts sans refus (donc aucune session concurrente ne les tenait a cet instant), mais leur jeton a tourne : une deconnexion de S2, S4 ou S5 dans cette fenetre vient de moi, pas de Josan.",
+    "a_ne_pas_lire_comme_une_mesure": "Dans evidence/fumee/RESULTATS-2026-10-21T10-19-44-992Z.json, les six lignes « ÉCHEC ... browser has been closed » (projektmanager, teamleiter, material, statistiker, lnb, qm) sont l'effet de mon arret, PAS un constat : ces comptes n'ont jamais ete atteints."
+  },
+  "prochaine_action_exacte": "ATTENDRE l'arbitrage : laquelle des deux sessions S1 tient les dix comptes (INCIDENT-DEUX-S1.md, BLANC-S1bis-001). Si c'est moi : rejouer l'essai de fumee sur mes CINQ comptes seulement, puis SETUP-ACCOUNTS et le chapitre 1. Si c'est l'autre : ne plus toucher aucun compte ; au plus preparer le pilote des chapitres 1-2 sans l'executer.",
+  "transversaux_a_moi_si_je_reprends": [
+    "X05 MISSING REASON",
+    "X06 CAS",
+    "X07 DOUBLE CLICK",
+    "X08 IDEMPOTENCE",
+    "X09 AUDIT",
+    "X10 NOTIFICATION",
+    "X11 RUECKWEG",
+    "X13 offline",
+    "X20 frontiere humaine"
+  ]
+}

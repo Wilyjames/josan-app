@@ -10,10 +10,16 @@
 //  `DEP-<role>-M0x` et leur attendu : on les reprend MOT POUR MOT, on n'en
 //  invente aucun et on n'en omet aucun.
 //
-//  Pour les trois profils de S3, le statut vient de la mesure d'écran
-//  (`evidence/S3-profils/<role>.json`). Pour les treize autres, il vient de
-//  la règle des comptes : leur compte `p-rolle-*` appartient à une AUTRE
-//  ligne et S3 ne l'ouvre jamais — c'est un blanc nommé, pas un oubli.
+//  RÉPARTITION ARBITRÉE PAR LA COORDINATION LE 21.10 VERS 13 H (commit
+//  f2c33d09a, après la contradiction que S3 avait nommée) : les 80 contrôles
+//  se répartissent PAR PROPRIÉTAIRE DU COMPTE — S1 30, S2 15, S3 15, S4 10,
+//  S5 10. **S3 n'écrit donc que SES trois `ist/profile-<role>.json`** ; les
+//  autres lignes écrivent les leurs, avec le Soll de S3
+//  (`DROITS-ATTENDUS.md`) et son instrument (`mesure-droits.mjs`). S3 reste
+//  la ligne des droits et CONSOLIDE les cinq relevés dans
+//  `RUN/ist/profils-80.json` : les 80 y figurent tous, chacun avec la ligne
+//  qui le tient, et ceux qu'une autre ligne n'a pas encore poussés y sont
+//  `EN_ATTENTE_DE_LA_LIGNE` — un blanc nommé, pas une case absente.
 //
 //  Usage : node scripts/s3/ist-ecrire.mjs
 // ============================================================
@@ -139,6 +145,7 @@ function resumeMesure(role, mes) {
 //  Les seize fichiers de profil
 // ------------------------------------------------------------
 const index = [];
+const consolide = [];
 for (const dep of contrat.departments) {
   const role = dep.role;
   const aMoi = MIENS.includes(role);
@@ -170,11 +177,21 @@ for (const dep of contrat.departments) {
     });
   }
 
+  // Ce qu'une AUTRE ligne a déjà poussé pour son profil, s'il est là.
+  const dejaPousse = (() => {
+    if (aMoi) return null;
+    const f = `ist/profile-${role}.json`;
+    if (!existsSync(join(RUN, f))) return null;
+    try { return { chemin: f, j: lire(f) }; } catch { return null; }
+  })();
+
   const checks = dep.employee_checks.map((c) => {
     if (!aMoi) {
+      const sien = dejaPousse && (dejaPousse.j.employee_checks || []).find((x) => x.id === c.id);
+      if (sien) return { ...sien, ligne_proprietaire: LIGNE_DU_COMPTE[role], source: dejaPousse.chemin };
       return {
-        ...c, status: "BLOCKED_ENV",
-        ist: `BLOCKED_ENV — le compte « p-rolle-${role} » n'appartient PAS à la ligne S3 : il est tenu par la ligne ${LIGNE_DU_COMPTE[role]} (PERIMETRES-SIM5.md). La règle des comptes de cette campagne est absolue (« tu n'ouvres JAMAIS un compte qui n'est pas dans ta liste, même une seconde, même pour vérifier ») parce que le refresh token Supabase tourne à chaque chargement et que deux sessions sur un compte se déconnectent mutuellement. Le SOLL de ce profil est écrit et vérifié dans le code (DROITS-ATTENDUS.md § 3.4) ; seule la MESURE À L'ÉCRAN manque, et elle revient à la ligne qui tient ce compte.${MONDE_VIDE ? " S'y ajoute, indépendamment : " + CAUSE_MONDE : ""}`,
+        ...c, status: "EN_ATTENTE_DE_LA_LIGNE", ligne_proprietaire: LIGNE_DU_COMPTE[role],
+        ist: `EN_ATTENTE — ce contrôle appartient à la ligne ${LIGNE_DU_COMPTE[role]}, qui tient le compte « p-rolle-${role} » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-${role}.json.${MONDE_VIDE ? " S'y ajoute, pour toutes les lignes : " + CAUSE_MONDE : ""}`,
         evidence: [],
       };
     }
@@ -200,16 +217,23 @@ for (const dep of contrat.departments) {
     };
   });
 
+  for (const c of checks) consolide.push({
+    id: c.id, role, employee: c.employee, ligne_proprietaire: LIGNE_DU_COMPTE[role],
+    status: c.status, ist: c.ist, evidence: c.evidence || [],
+  });
+
   if (aMoi && MONDE_VIDE) blancs.push({
     id: `BLANC-DEP-${role}-M01..M05`, cause: CAUSE_MONDE,
     ferme_quand: "S1 a joué S002 (les cinq comptes et fiches M01..M05) puis les chapitres qui créent un objet de ce domaine, et l'a écrit dans RUN/WELT-SIM5.json sur origin/sim5/kampagne",
     porte_sur: dep.employee_checks.map((c) => c.id),
   });
-  if (!aMoi) blancs.push({
-    id: `BLANC-DEP-${role}-COMPTE`, cause: `le compte p-rolle-${role} appartient à la ligne ${LIGNE_DU_COMPTE[role]} ; S3 ne l'ouvre jamais (règle des comptes, PERIMETRES-SIM5.md)`,
-    ferme_quand: "la coordination tranche qui mesure les 65 contrôles des treize profils hors S3 — le contrat en donne 80 à S3 alors que la règle des comptes ne lui en laisse que 15 mesurables ; contradiction nommée, non arbitrée par moi (voir RUN/BLANCS.jsonl)",
-    porte_sur: dep.employee_checks.map((c) => c.id),
-  });
+  if (!aMoi) {
+    // Ce profil n'est pas à S3 : elle n'écrit PAS son fichier (il appartient
+    // à la ligne qui tient le compte), elle le reporte seulement dans la
+    // consolidation.
+    index.push({ role, fichier: `ist/profile-${role}.json`, mesurable_par_S3: false, tenu_par: LIGNE_DU_COMPTE[role], pousse: !!dejaPousse });
+    continue;
+  }
 
   const fichier = ecrire(`ist/profile-${role}.json`, {
     schema: "sim5-s3-profile-ist-v2",
@@ -228,8 +252,35 @@ for (const dep of contrat.departments) {
     blancs,
     employee_checks: checks,
   });
-  index.push({ role, fichier: fichier.slice(fichier.indexOf("SIM5-2026-10-21")), mesurable_par_S3: aMoi, ecarts: ecarts.length, blancs: blancs.length });
+  index.push({ role, fichier: fichier.slice(fichier.indexOf("SIM5-2026-10-21")), mesurable_par_S3: true, tenu_par: "S3", ecarts: ecarts.length, blancs: blancs.length });
 }
+
+// ------------------------------------------------------------
+//  La CONSOLIDATION des 80 — le fichier que la coordination attend de S3.
+// ------------------------------------------------------------
+const parLigne = {};
+for (const c of consolide) {
+  const l = c.ligne_proprietaire;
+  parLigne[l] = parLigne[l] || { controles: 0, profils: new Set(), statuts: {} };
+  parLigne[l].controles += 1;
+  parLigne[l].profils.add(c.role);
+  parLigne[l].statuts[c.status] = (parLigne[l].statuts[c.status] || 0) + 1;
+}
+const totaux = {};
+for (const c of consolide) totaux[c.status] = (totaux[c.status] || 0) + 1;
+
+ecrire("ist/profils-80.json", {
+  schema: "sim5-s3-profils-80-v1",
+  consolide_par: "S3 (ligne des droits)",
+  maj_le: MAJ,
+  repartition_arbitree: "coordination du 21.10 vers 13 h : les 80 contrôles se répartissent par propriétaire du compte (S1 30, S2 15, S3 15, S4 10, S5 10). S3 écrit le Soll (DROITS-ATTENDUS.md), fournit l'instrument (scripts/s3/mesure-droits.mjs) et consolide ici.",
+  soll_ref: "DROITS-ATTENDUS.md",
+  instrument: "node docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/s3/mesure-droits.mjs <role>",
+  total: consolide.length,
+  totaux_par_statut: totaux,
+  par_ligne: Object.fromEntries(Object.entries(parLigne).map(([l, v]) => [l, { controles: v.controles, profils: [...v.profils].sort(), statuts: v.statuts }])),
+  controles: consolide,
+});
 
 // ------------------------------------------------------------
 //  Les trois transversaux d'acteur, un bloc par profil de S3
@@ -294,4 +345,4 @@ ecrire("ist/transversal-X01-X02-X03.json", {
 });
 
 ecrire("ist/INDEX-S3.json", { schema: "sim5-s3-index-v1", ligne: "S3", maj_le: MAJ, monde_vide: MONDE_VIDE, profils: index });
-console.log(JSON.stringify({ profils: index.length, mesurables: index.filter((x) => x.mesurable_par_S3).length, transversaux: croise.length }, null, 1));
+console.log(JSON.stringify({ profils_ecrits_par_S3: index.filter((x) => x.mesurable_par_S3).length, controles_consolides: consolide.length, totaux, transversaux: croise.length }, null, 1));

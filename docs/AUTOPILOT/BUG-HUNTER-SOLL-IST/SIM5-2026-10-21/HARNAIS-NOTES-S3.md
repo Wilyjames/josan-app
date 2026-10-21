@@ -50,11 +50,20 @@ Résultat : `p-rolle-projektmanager` s'ouvre proprement, `état écrit`, menu
 complet. Un VRAI refus reste un refus — le formulaire tient alors vraiment et
 le juge patient le dit aussi.
 
-**À vérifier par S1 :** `p-rolle-einsatzleiter`, décrit dans `PERIMETRES-SIM5.md`
-comme « refuse la connexion de façon reproductible, cause non distinguée par le
-bandeau », présente **exactement la même signature**. Avant de l'ouvrir comme un
-constat sur Josan, il faut le rejouer avec un juge patient : ce peut être le
-même défaut d'instrument, et non un compte malade.
+**Sur `p-rolle-einsatzleiter` — correction après la mesure de S1.** J'avais
+écrit que ce compte présentait « exactement la même signature ». **C'est trop
+dire, et la mesure de S1 l'a précisé** (`evidence/diag-porte/`,
+`BLANCS.jsonl#BLANC-S1bis-002`) : son état n'est pas `anmeldeformular` mais
+`kein_netz` (« Keine Verbindung zum Server »), à 22-26 s, après un
+`POST /auth/v1/token` à 200. Ce n'est donc pas le même écran.
+
+**Ce qui est commun, et qui tient** : la porte conclut AVANT que l'app soit
+posée, et l'état qu'elle attrape au passage diffère selon le compte. La preuve
+que c'est bien la patience qui manque : **le même `einsatzleiter` s'ouvre à
+56,8 s** sur l'un des quatre essais de S1. `scripts/s3/porte-s3.mjs` redemande
+donc au juge patient **sur les deux états** (`anmeldeformular` ET `kein_netz`)
+et lui laisse 75 s au lieu de 45. Un vrai refus reste un refus : le formulaire
+tient alors vraiment, et le juge patient le dit aussi.
 
 ## 21.10.2026 — l'essai de fumée de la ligne S3 : 3 / 3
 

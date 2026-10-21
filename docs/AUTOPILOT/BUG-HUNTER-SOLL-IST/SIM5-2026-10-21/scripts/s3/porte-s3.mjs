@@ -48,10 +48,20 @@ export function comptePruefenS3(konto) {
 /** La porte de SIM5, suivie du juge patient quand elle dit « le formulaire tient ». */
 async function portePatiente(page, { karte, sekunden } = {}) {
   const r = await connecter(page, { konto: karte.kurz, mail: karte.konto, welt: mondeDuCompte(karte.kurz), sekunden });
-  if (r.lebt || r.zustand !== "anmeldeformular") return r;
+  // Deux états que la porte tient pour DÉFINITIFS et qui ne le sont pas dans
+  // ce conteneur :
+  //   · « anmeldeformular » — mesuré sur p-rolle-projektmanager (12,4 s), la
+  //     maison se posait ensuite ;
+  //   · « kein_netz » (« Keine Verbindung zum Server ») — mesuré par S1 sur
+  //     p-rolle-einsatzleiter à 22-26 s, et le même compte s'ouvre à 56,8 s
+  //     quand on attend. Le réseau de ce conteneur lâche par à-coups
+  //     (`TypeError: Failed to fetch` dans la console de l'app, garde réseau
+  //     hors de cause — vérifiée adresse par adresse) : un à-coup pendant le
+  //     démarrage n'est pas un refus de session.
+  if (r.lebt || !["anmeldeformular", "kein_netz"].includes(r.zustand)) return r;
   // `geste: "nichts"` et « le formulaire TIENT » : avant de le croire, on
   // laisse au juge patient (haltenMs = 8 s, jusqu'à 45 s) le dernier mot.
-  const second = await sitzungAmSchirm(page, { sekunden: 45, jetonLebt: true });
+  const second = await sitzungAmSchirm(page, { sekunden: 75, jetonLebt: true });
   if (second.lebt) {
     return { ...r, lebt: true, zustand: second.zustand, geste: "angemeldet_apres_attente",
       grund: `${second.grund} — la porte avait conclu trop tôt (${r.sekunden} s) ; le juge patient a tranché après ${second.sekunden} s` };

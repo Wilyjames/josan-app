@@ -1,55 +1,56 @@
 {
  "schema": "sim5-s3-index-v1",
  "ligne": "S3",
- "maj_le": "2026-10-21T10:57:20.826Z",
+ "maj_le": "2026-10-21T11:02:22.863Z",
  "monde_vide": true,
  "profils": [
   {
    "role": "master",
-   "fichier": "SIM5-2026-10-21/ist/profile-master.json",
+   "fichier": "ist/profile-master.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S1",
+   "pousse": false
   },
   {
    "role": "chefin",
-   "fichier": "SIM5-2026-10-21/ist/profile-chefin.json",
+   "fichier": "ist/profile-chefin.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S1",
+   "pousse": false
   },
   {
    "role": "teamleiter",
-   "fichier": "SIM5-2026-10-21/ist/profile-teamleiter.json",
+   "fichier": "ist/profile-teamleiter.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S1",
+   "pousse": false
   },
   {
    "role": "einsatzleiter",
-   "fichier": "SIM5-2026-10-21/ist/profile-einsatzleiter.json",
+   "fichier": "ist/profile-einsatzleiter.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S1",
+   "pousse": false
   },
   {
    "role": "verwaltung",
-   "fichier": "SIM5-2026-10-21/ist/profile-verwaltung.json",
+   "fichier": "ist/profile-verwaltung.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S1",
+   "pousse": false
   },
   {
    "role": "lohn",
-   "fichier": "SIM5-2026-10-21/ist/profile-lohn.json",
+   "fichier": "ist/profile-lohn.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S2",
+   "pousse": false
   },
   {
    "role": "projektmanager",
    "fichier": "SIM5-2026-10-21/ist/profile-projektmanager.json",
    "mesurable_par_S3": true,
+   "tenu_par": "S3",
    "ecarts": 0,
    "blancs": 1
   },
@@ -57,64 +58,66 @@
    "role": "statistiker",
    "fichier": "SIM5-2026-10-21/ist/profile-statistiker.json",
    "mesurable_par_S3": true,
+   "tenu_par": "S3",
    "ecarts": 0,
    "blancs": 1
   },
   {
    "role": "lnb",
-   "fichier": "SIM5-2026-10-21/ist/profile-lnb.json",
+   "fichier": "ist/profile-lnb.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S2",
+   "pousse": false
   },
   {
    "role": "qm",
-   "fichier": "SIM5-2026-10-21/ist/profile-qm.json",
+   "fichier": "ist/profile-qm.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S2",
+   "pousse": false
   },
   {
    "role": "kraftstoff",
    "fichier": "SIM5-2026-10-21/ist/profile-kraftstoff.json",
    "mesurable_par_S3": true,
+   "tenu_par": "S3",
    "ecarts": 0,
    "blancs": 1
   },
   {
    "role": "fuhrpark",
-   "fichier": "SIM5-2026-10-21/ist/profile-fuhrpark.json",
+   "fichier": "ist/profile-fuhrpark.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S4",
+   "pousse": false
   },
   {
    "role": "material",
-   "fichier": "SIM5-2026-10-21/ist/profile-material.json",
+   "fichier": "ist/profile-material.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S4",
+   "pousse": false
   },
   {
    "role": "unterkunft",
-   "fichier": "SIM5-2026-10-21/ist/profile-unterkunft.json",
+   "fichier": "ist/profile-unterkunft.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S5",
+   "pousse": false
   },
   {
    "role": "fahrgemeinschaft",
-   "fichier": "SIM5-2026-10-21/ist/profile-fahrgemeinschaft.json",
+   "fichier": "ist/profile-fahrgemeinschaft.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S5",
+   "pousse": false
   },
   {
    "role": "mitarbeiter",
-   "fichier": "SIM5-2026-10-21/ist/profile-mitarbeiter.json",
+   "fichier": "ist/profile-mitarbeiter.json",
    "mesurable_par_S3": false,
-   "ecarts": 0,
-   "blancs": 1
+   "tenu_par": "S1 (les cinq comptes p-sim5-m01..m05)",
+   "pousse": false
   }
  ]
 }

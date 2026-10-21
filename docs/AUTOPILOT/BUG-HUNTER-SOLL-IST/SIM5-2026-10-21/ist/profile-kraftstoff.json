@@ -9,7 +9,7 @@
  "mesurable_par_S3": true,
  "soll_ref": "DROITS-ATTENDUS.md",
  "niveau_preuve": "BROWSER_STAGING",
- "maj_le": "2026-10-21T10:57:20.826Z",
+ "maj_le": "2026-10-21T11:02:22.863Z",
  "resume_mesure": {
   "menu": "PASS — le menu servi au profil « kraftstoff » est exactement DISPO_ALLOW.kraftstoff (26 vues), relu à l'écran du staging",
   "ecrans_propres": "7/7 écrans du profil ouverts à l'écran (fuel:ouvert, fzliste:ouvert, fzkosten:ouvert, bilanz:ouvert, monat:ouvert, datencenter:ouvert, dokumentation:ouvert)",
