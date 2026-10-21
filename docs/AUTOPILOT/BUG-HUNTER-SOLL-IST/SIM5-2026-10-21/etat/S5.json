@@ -7,9 +7,9 @@
   "p-rolle-unterkunft",
   "p-rolle-fahrgemeinschaft"
  ],
- "maj_le": "2026-10-21T18:05:00+02:00",
+ "maj_le": "2026-10-21T18:25:00+02:00",
  "bloque": false,
- "deux_sessions_sur_la_meme_ligne": "Cet état fusionne le travail de DEUX sessions S5 qui ont tourné en parallèle sur la même branche. La première (arrêtée sur ordre de Wilfrid, session_01MvBLKiZsDgfbFpBQuyne4a) a poussé 60 captures d'Unterkunft et un état détaillé. Celle-ci (session_011Rg1TtR8jJsqmR24KG2dN9) a mesuré les 17 et 19 écrans des deux profils en six langues et deux largeurs, puis X12, X14, X18, X15 et le chapitre 29. Les deux apports sont gardés ; deux de leurs conclusions sont corrigées ci-dessous, preuve à l'appui.",
+ "deux_sessions_sur_la_meme_ligne": "Cet état fusionne le travail de DEUX sessions S5 qui ont tourné sur la même branche. L ORIGINE (session_01MvBLKiZsDgfbFpBQuyne4a, « SONNET 5 · S5 langues, mobile, persistance », servie en claude-sonnet-5) a poussé 60 captures d Unterkunft et un état détaillé ; elle est ARCHIVÉE depuis 10 h 03 min 29 s UTC (12 h 03 Berlin), son propre résumé final disant « archivage en cours » — qui l a archivée, je ne le sais pas, et je ne le suppose plus. CORRECTION : cet état affirmait auparavant qu elle avait été « arrêtée sur ordre de Wilfrid ». Je ne l ai jamais mesuré ; c était une inférence de ma part. La REPRISE (session_011Rg1TtR8jJsqmR24KG2dN9, celle-ci, créée à 09 h 59 min 23 s UTC, servie en claude-opus-5) a mesuré les 17 et 19 écrans des deux profils en six langues et deux largeurs, puis X12, X14, X18, X15 et le chapitre 29. Les deux apports sont gardés ; deux conclusions de l origine sont corrigées, preuve à l appui.",
  "modele_reel_de_cette_session": {
   "configure": "claude-opus-5",
   "servi": "claude-opus-5",
@@ -58,7 +58,7 @@
   "X14 reconnectait 2,5 s après « Abmelden » : à 2,5 s la maison était encore à l'écran, la porte a vu une session vivante, et la suite comparait le premier compte AVEC LUI-MÊME. Refait : attente du retour du formulaire (1 s), puis preuve d'identité du second compte (fzliste, fzzuord) AVANT toute comparaison.",
   "/unterkunft rendait 350 lignes puis 9 après rechargement. C'est peut-être un défaut de persistance, c'est peut-être mon impatience — 9 lignes est la taille d'un squelette qui se remplit. Rendu en BLANC nommé (BL-X12-01), pas en écart."
  ],
- "prochaine_action_exacte": "1. Guetter les réponses de S1 aux neuf demandes de DEMANDES-MA.jsonl et remplir alors X16/M01..M05, S141 et S142. 2. Faire trancher par Wilfrid l ALERTE_CONFIDENTIALITE ci-dessus (les 60 images restent dans l historique git, commit a3cab4d33) AVANT toute intégration de cette branche. 3. Deux cibles de capture restent refusées par le garde (le menu de gauche, et le choix de semaine de la barre haute dans les cinq langues traduites) : leur texte n est pas entièrement reconnu comme texte de la maison. Elles ne valent pas un contournement ; ce qu elles montreraient est déjà mesuré dans FORMES-BASE.md.",
+ "prochaine_action_exacte": "AUCUNE de mon fait tant que Wilfrid n a pas tranché ARBITRAGE_LU_ET_A_TRANCHER. Ce qui reste, pour qui tiendra la ligne : 1. les réponses de S1 aux neuf demandes de DEMANDES-MA.jsonl, puis X16/M01..M05, S141 et S142 ; 2. l ALERTE_CONFIDENTIALITE (les 60 images restent dans l historique git, commit a3cab4d33) à trancher AVANT que la branche entre dans bugs947/integration ; 3. BL-S5-BUILD : relire en notant le build_servi si la coordination juge la fenêtre insuffisante.",
  "ne_corrige_aucun_code": true,
  "le_garde_de_confidentialite_des_captures": {
   "pourquoi": "Le premier passage a rendu 0 capture sur 19 : recopiable() ne connaît que des chaînes ALLEMANDES, donc tout écran traduit était refusé par construction.",
@@ -68,5 +68,16 @@
    "le découpage d une ligne sur les séparateurs que la maison met elle-même entre un libellé et son compte : chaque morceau doit passer seul"
   ],
   "pourquoi_cela_n_ouvre_rien": "Un nom de personne ne porte pas de séparateur : il reste un seul morceau, et ce morceau est refusé. Contre-épreuve exécutée sur les chaînes exactes qui avaient causé la fuite, reprises des captures retirées (les trois noms réels, l'un suivi de son numéro de lit, et l'adresse postale complète) : toutes refusées, en allemand comme en turc. Le nom d'une des cinq salariées du jeu l'est aussi. Ces chaînes ne sont recopiées dans aucun fichier du dépôt : les écrire ici ferait ce que le retrait des images voulait empêcher."
- }
+ },
+ "ARBITRAGE_LU_ET_A_TRANCHER": {
+  "quoi": "ARBITRAGE-DEUX-S1.md (tranché par la coordination le 21.10 vers 13 h 10) et le point 0 quater de CONSIGNES-SIM5.md demandent à toute session « (reprise) » de se retirer : fermer tout navigateur, n ouvrir aucun compte, écrire ce qu elle a appris, et s arrêter. Une seule exception nommée : la ligne S2.",
+  "ma_situation": "Mon titre est « SONNET 5 · S5 formes et langues (reprise) » : je suis une reprise. MAIS la session d origine de S5 est archivée depuis 12 h 03 Berlin, une heure avant l arbitrage. La ligne S5 n a donc qu une seule session vivante, celle-ci. Je ne peux pas revendiquer l exception S2, qui suppose un arrêt par Wilfrid lui-même : je ne peux pas le prouver.",
+  "ce_que_je_fais": "Je me retire des comptes : plus aucun compte ouvert, plus aucun navigateur. Ce qui était mesuré est poussé. Le détail, les faits lus et les trois issues possibles sont dans ARBITRAGE-S5-REPRISE.md.",
+  "a_trancher_par_wilfrid": [
+   "S5 traitée comme S2 : la reprise tient la ligne, modèle à passer en Sonnet 5",
+   "S5 relancée en session neuve Sonnet 5, qui reprend etat/S5.json, HARNAIS-NOTES-S5.md et ARBITRAGE-S5-REPRISE.md",
+   "S5 s arrête là : ce qui est mesuré est gardé, le reste part en blancs nommés"
+  ]
+ },
+ "BL_S5_BUILD": "Le point 0 ter des nouvelles consignes demande que chaque fichier de mesure porte son build_servi, LU SUR LA PAGE. Mes mesures n en portent pas : la règle n existait pas encore sur ma branche quand elles ont été prises, et un build_servi lu maintenant ne dirait pas celui qui servait à 13 h 45. Fait, sans l inventer : les mesures courent de 13 h 35 à 18 h 05 Berlin, et la seule bascule de la journée a eu lieu à 13 h 06 min 56 s, avant toutes. Le lot 555 n était pas posé. La fenêtre est donc très probablement couverte par index-CpZ1VDes.js (ac3d9d4ba) — raisonnement, pas lecture. Le lot 554 touche Material, Sollbesetzung et rentabilité : pas les formes, les langues ni la largeur."
 }
