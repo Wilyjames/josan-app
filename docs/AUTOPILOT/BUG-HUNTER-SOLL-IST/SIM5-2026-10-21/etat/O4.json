@@ -3,10 +3,16 @@
   "role": "correction — paie et administration (Opus 5)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne = 7c88f473f",
-  "maj": "2026-10-21T11:42:36+02:00",
+  "maj": "2026-10-21T09:44:02.816Z",
   "tz": "Europe/Berlin",
   "statut": "POSEE — en attente d un ecart prouve a l ecran",
-  "chapitres": [2, 3, 4, 20, 26],
+  "chapitres": [
+    2,
+    3,
+    4,
+    20,
+    26
+  ],
   "perimetre_fichiers": [
     "src/modules/lohn/",
     "src/modules/verwaltung/",
@@ -22,13 +28,11 @@
     "src/modules/antraege/": "O3 — Vorschuss et plafond de retenue",
     "src/modules/kraftstoff/": "O6 — les retenues carburant proposees"
   },
-
   "se_poser": {
     "checkout": "git checkout -B sim5/korrektur-o4 origin/sim5/kampagne — fait",
     "npm_ci": "vert, suit le lockfile, aucune dependance touchee",
     "rebase": "rebase sur origin/sim5/kampagne = 7c88f473f — fait"
   },
-
   "je_sais_lancer": {
     "test_cible": {
       "commande": "npx vitest run src/modules/verwaltung/__tests__/dokumentRegel.test.js src/modules/lohn/__tests__/n236-die-freigabe-gab-nichts-frei.test.js --maxWorkers=1",
@@ -47,27 +51,26 @@
       "resultat": "portes 673, gruen 4206, rot 0, ohne 3197, ohneTor 69"
     }
   },
-
   "ecarts_confirmes_pris": [],
   "corrections_poussees": [],
-
   "retractation": {
     "quoi": "Mon brief de depart demandait une relecture adverse du perimetre et un fichier RUN/STATIC-CANDIDATES-O4.md. Je l ai faite et poussee avant d avoir vu la mise a jour des consignes.",
     "la_loi": "CONSIGNES-SIM5.md (7c88f473f) retire cette instruction en toutes lettres : « les Opus ne commencent le travail que quand il va falloir corriger ... Ne fais pas cette relecture, n ecris pas ce fichier. » Les consignes priment sur le brief.",
     "ce_que_j_ai_fait": "RUN/STATIC-CANDIDATES-O4.md et RUN/DEMANDES-ECRAN.jsonl sont retires. Aucune ligne de code n a jamais ete touchee.",
     "ou_elle_vit_si_quelqu_un_la_veut": "commit 3157d4730 de cette branche (sim5/korrektur-o4), retire par le commit suivant. Je ne la remets pas en circulation : c est a la coordination ou a Wilfrid de le demander."
   },
-
   "ce_qui_reste_vrai_et_qui_n_est_pas_une_suspicion": {
     "les_trois_pieges_instruits_sont_fermes": "Verifie avant la retractation, et c est un FAIT mesure, pas un candidat : darfDateien lit la surcharge vivante (src/modules/dateien/repository.js:50), dokumentRegelSetzen lit la decision ecrite de la direction (src/modules/verwaltung/repository.js:3718), dokumentTypenDublettenZusammenfuehren laisse sa ligne au Verlauf (src/modules/verwaltung/repository.js:1721). Preuve : npx vitest run src/__tests__/lauf4/train4-pruefstand-droits-vivants.test.js src/modules/verwaltung/__tests__/agenten-fix-dokumenttypen-dubletten-zusammenfuehren.test.js --maxWorkers=1 → 2 fichiers, 19 tests verts."
   },
-
   "blocages": [
-    { "quoi": "aucun ecart prouve n existe encore", "cause": "les mesures (S1..S5) n ont pas encore pousse de RUN/ist/*.json ; S1 est bloquee sur le mot de passe de campagne (son etat du 21.10)", "ferme_quand": "un RUN/ist/*.json ou RUN/ist/contre-*.json porte un ecart CONFIRME dont la cause tombe dans mon perimetre" }
+    {
+      "quoi": "aucun ecart prouve a l ecran n existe encore, et aucun ne peut exister aujourd hui",
+      "cause": "la campagne est bloquee a sa racine : JOSAN_V10_KAMPAGNE_PASSWORT est absente de cet environnement cloud, donc S1 ne peut ouvrir aucune session sur le staging et aucune etape ne se joue au niveau BROWSER_STAGING (etat/S1.json, evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json). Verifie aussi depuis cette session O4 : absente ici egalement.",
+      "remede": "Wilfrid pose la variable dans les reglages de CET environnement cloud (menu de l environnement, Edit) ; une NOUVELLE session la reprend. Aucun correcteur ne peut contourner cela, et aucun ne doit.",
+      "ferme_quand": "un RUN/ist/*.json porte un ecart au niveau BROWSER_STAGING, contre-verifie par S2 dans RUN/ist/contre-*.json, dont la cause tombe dans le perimetre O4"
+    }
   ],
-
   "prochaine_action_exacte": "ATTENDRE, et c est le travail. Periodiquement : git fetch origin ; si origin/sim5/kampagne a avance, rebaser sim5/korrektur-o4 dessus ; lire RUN/ist/*.json et RUN/ist/contre-*.json. Ne rien relire, ne rien lister, ne rien corriger d avance. Des qu un ecart CONFIRME (BROWSER_STAGING + contre-epreuve d un agent distinct) tombe dans le perimetre O4, le prendre — bloquants d abord — et appliquer le point 9 des consignes sans sauter d etape : 1) le reproduire moi-meme sans chercher le raisonnement du decouvreur, 2) trouver la cause, 3) ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), 4) corriger au plus petit, 5) rejouer le test, les voisins et le Gate Sweep des portes touchees (vert.txt), 6) ecrire RUN/fix/<abw>.md — et fermer dans le meme geste le blanc qui accompagne l ecart ; ce qui ne se ferme pas reste nomme dans RUN/BLANCS.jsonl.",
-
   "interdits_que_je_me_rappelle": [
     "aucune correction avant une preuve d ecran du staging (BROWSER_STAGING)",
     "pas de relecture de code, pas de liste de candidats, pas de correctif d avance tant qu aucun ecart ne tombe",
@@ -77,5 +80,12 @@
     "REMPLACER, JAMAIS INSERER dans tout fichier cite par numero de ligne (LAUF 4) — et lire BEFUNDE-M4.jsonl avant de corriger",
     "une cause hors perimetre part dans RUN/ROUTAGE.jsonl, elle ne se corrige pas sur place",
     "jamais de push ailleurs que sur sim5/korrektur-o4 ; jamais la suite complete ; jamais la production"
-  ]
+  ],
+  "lecture_des_mesures_au_21_10": {
+    "origin/sim5/mesure-s3": "4 fichiers (profils kraftstoff, projektmanager, statistiker ; transversal X01-X02-X03) — 0 ecart",
+    "origin/sim5/mesure-s4": "oracles-moteur.json — 56/56 oracles mesures, 56 concordants, 0 ecart, niveau ENGINE ; le fichier dit lui-meme qu ENGINE ne ferme pas une etape d ecran",
+    "origin/sim5/mesure-s5": "4 fichiers (X12-X14, X16, X18-X15, chapitre 29) — 0 ecart, chacun portant son blocage",
+    "origin/sim5/mesure-s2": "rien encore",
+    "conclusion": "aucun ecart, donc rien a prendre pour O4. Les 56 oracles chiffres concordent au moteur : aucun ecart de montant n est en vue pour le chapitre 26 a ce stade."
+  }
 }
