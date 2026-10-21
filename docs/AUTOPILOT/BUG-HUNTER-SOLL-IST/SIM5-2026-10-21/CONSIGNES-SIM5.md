@@ -332,16 +332,38 @@ branche à toi** (`PERIMETRES-SIM5.md`), jamais sur celle d'une autre, jamais su
 
 > **⚠ Deux pièges de branche, mesurés le 21.10 — lis-les avant ton premier push.**
 >
-> **Le correctif du harnais ne vit que sur `sim5/kampagne`.** S1 a trouvé que
-> `ouvrirCompte` (`RUN/scripts/sim5/comptes.mjs`) ouvrait un second contexte
-> Playwright et rendait sa page **sans jamais la faire naviguer vers le
-> staging** : une page neuve naît vide, et le jeton de `storageState` ne rejoue
-> qu'une fois qu'une page de la bonne origine l'a lu. Conséquence : **tous** les
-> comptes échouaient en « la maison ne s'est pas posée », y compris un compte
-> déjà connecté. Corrigé par un `page.goto(basis)` explicite, sous la garde déjà
-> posée. **Si tu mesures 0 compte ouvert sur 3, c'est probablement cela, pas un
-> quota ni la garde réseau** : `git fetch origin && git merge origin/sim5/kampagne`,
-> et vérifie que `comptes.mjs` contient bien ce `goto`.
+> **DEUX défauts du harnais, tous deux corrigés sur `sim5/kampagne` seulement.**
+> Ils expliquent, à eux deux, tous les échecs de connexion du 21.10 au matin.
+> **Aucun n'est un défaut de Josan**, et aucun ne se reproduit une fois la
+> branche fondue.
+>
+> 1. **Le `goto` manquant** (trouvé par S1). `ouvrirCompte`
+>    (`RUN/scripts/sim5/comptes.mjs`) ouvrait un second contexte Playwright et
+>    rendait sa page **sans jamais la faire naviguer vers le staging**. Une page
+>    neuve naît vide, et le jeton de `storageState` ne rejoue qu'une fois qu'une
+>    page de la bonne origine l'a lu. Tous les comptes échouaient en « la maison
+>    ne s'est pas posée », y compris un compte déjà connecté.
+> 2. **La fenêtre trop pressée** (isolée par S1 et S2 ensemble). `porte.mjs`
+>    concluait au refus **dès la première vue du formulaire, vers 12 s** — alors
+>    qu'après un jeton rendu en 200 et **sans bandeau d'erreur**, cet écran
+>    re-rend le formulaire pendant son amorçage et ne pose la maison que vers
+>    **17 à 18 s**. Le point 4 de ces consignes demandait déjà d'attendre
+>    jusqu'à 45 s ; le harnais, lui, ne le faisait pas. Signature exacte :
+>    « le formulaire TIENT », sans nouveau bandeau. Corrigé en `32a150b0c`.
+>
+> **⚠ L'hypothèse du quota de sécurité est écartée, et elle doit cesser de
+> circuler.** Elle a été avancée prudemment, reprise par une autre ligne, et
+> elle a déjà produit une mauvaise consigne (« éviter de relancer des connexions
+> à répétition »). Pour un refus **sans bandeau**, elle n'est pas soutenue : la
+> cause est la fenêtre trop pressée. Un quota peut exister par ailleurs, mais il
+> n'explique pas ce qu'on lui attribue, et attendre au lieu de fondre la branche
+> fait perdre du temps pour rien.
+>
+> **Donc, si un compte refuse la connexion : `git fetch origin && git merge
+> origin/sim5/kampagne` AVANT toute autre hypothèse**, puis vérifie que
+> `comptes.mjs` porte son `goto` et que `porte.mjs` attend ses 45 s. Ensuite
+> seulement, lis le bandeau `.jg-err` / `[role=alert]` et nomme la cause. Un
+> refus **avec** bandeau est une tout autre histoire qu'un refus sans.
 >
 > **Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin.** Si ton
 > push est refusé en *non-fast-forward*, **ne force jamais** : son état porte des
