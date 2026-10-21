@@ -62,6 +62,21 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
+## 0 quater. ⚠ Deux sessions par ligne — lis `ARBITRAGE-DEUX-S1.md` MAINTENANT
+
+Les cinq lignes de mesure ont été relancées en sessions neuves à tort : le mot
+de passe de campagne rejoint bien une session déjà ouverte, ce que la mesure a
+réfuté après coup. Il existe donc **deux sessions par ligne**, sur les **mêmes
+comptes**.
+
+**La session d'origine garde la ligne ; la session intitulée « (reprise) » se
+retire** — sauf pour S2, dont l'origine a été arrêtée par Wilfrid et dont la
+reprise tient la ligne. Le détail et les raisons sont dans
+`ARBITRAGE-DEUX-S1.md`, qui fait autorité sur ton brief de départ.
+
+Si tu es une « (reprise) » : ferme tout navigateur, n'ouvre plus aucun compte,
+ne joue aucun chapitre. Écris ce que tu as appris, et arrête-toi.
+
 ## 0 ter. Le journal des bascules — à relire avant de clore un chapitre
 
 Une autre fenêtre déploie l'application pendant que nous mesurons. **Chaque
