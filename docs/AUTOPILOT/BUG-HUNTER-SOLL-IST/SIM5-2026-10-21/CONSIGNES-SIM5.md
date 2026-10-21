@@ -124,10 +124,24 @@ page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
    deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
    `build_servi` avant d'écrire un écart.**
 
-### Le lot « Lager et unités » (clause 555) — annoncé vers 18 h 20, PAS ENCORE POSÉ
+### Le lot « Lager et unités » (clause 555) — POSÉ le 21.10 à 18 h 52
 
-Build attendu `index-C1a_nCo3.js`, commit `8a20bc4e8`. Comme toujours : **crois le
-`build_servi` que tu lis, pas l'heure annoncée.**
+**Build servi par les deux mondes : `index-DDW1eYaE.js`, commit `f7c4044bd`.**
+Confirmé par ma propre lecture des deux mondes, et les octets de
+`/assets/index-DDW1eYaE.js` sont **identiques des deux côtés** (empreinte
+`a961e452…`) — deux mondes peuvent servir le même *nom* de paquet depuis deux
+builds différents, c'est cette vérification qui les sépare.
+
+Il a fallu quatre suites complètes pour y arriver, et le chemin vaut d'être
+retenu : un rouge réel dans le code (un onglet neuf qui tombait sans ses
+données), un deuxième réel (vingt-cinq libellés sans traduction), un
+dépassement de 20 s sous charge qui passait en 883 ms au calme, et le rouge du
+DNS. **Deux des quatre ne parlaient pas de l'application mais de l'atelier.**
+
+Le lot est parti avec **un rouge assumé** — le banc du DNS — sur décision de
+Wilfrid, le banc intact et la raison écrite. Les annonces de 12 h 40, 13 h 15,
+18 h 05, 18 h 20 et 18 h 40 n'ont pas eu lieu : **crois le `build_servi` que tu
+lis sur ta page, jamais une heure annoncée.**
 
 > **Un vrai trou a été trouvé et bouché AVANT la pose, grâce à ce que cette
 > campagne mesure.** La coordination avait demandé : que se passe-t-il si un nom
