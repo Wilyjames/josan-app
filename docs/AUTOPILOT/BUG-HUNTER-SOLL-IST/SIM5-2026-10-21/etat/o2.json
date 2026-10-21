@@ -4,7 +4,7 @@
   "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, woche.js, et voisins)",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur",
-  "base": "fusionnée (merge) avec origin/sim5/kampagne = b3b60fcc9",
+  "base": "fusionnée (merge) avec origin/sim5/kampagne = c30ad874f (lot 554 en ligne depuis 13 h 06 min 56 s)",
   "ordre_du_jour_21_10": {
     "lu": "CONSIGNES-SIM5.md §0 (775f1d707) : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé. Puis 8430e14ac : retrait nommé du brief de rapprochement des règles donné à O2.",
     "consequence": "SOLL-ABGLEICH-CODE.md annoté comme retiré de mon périmètre (gardé en trace technique, non autoritaire). Le rapprochement autoritaire est celui de S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). COORDINATION.md acte que O2 s'y est conformée."
@@ -33,7 +33,7 @@
   "fait": "rien d'autre — aucune relecture adverse, aucun candidat statique, aucun correctif d'avance, conformément à l'ordre du jour.",
   "contexte_mesure": "Deux sessions S1 ont vécu en même temps sur les mêmes dix comptes ; la seconde s'est retirée sans bâtir le monde en double (BLANC-S1bis-001, INCIDENT-DEUX-S1.md). La coordination doit dire laquelle tient les comptes. Chapitre 1 non joué à ce jour. Aucun RUN/ist/kapitel-NN.json, aucun ROUTAGE.jsonl.",
   "prochaine_action_exacte": "git fetch origin && git merge --no-edit origin/sim5/kampagne à chaque avancée, puis push SANS forcer (jamais --force, jamais --force-with-lease : CONSIGNES §10). Dès qu'un écart BROWSER_STAGING contre-vérifié tombe dans src/lib/*.js (ou qu'un RUN/ROUTAGE.jsonl me désigne) : le reproduire moi-même sans lire le raisonnement du découvreur, puis seulement s'il est CONFIRMÉ : test rouge gardé en evidence/<abw>/fix/rouge.txt, cause, correctif minimal, test vert, Gate Sweep des portes touchées, RUN/fix/<abw>.md. Si un recalage de build retouche src/lib/* : refaire le contrôle de base (gate-sweep rot:0, banc heritage vert).",
-  "mis_a_jour": "2026-10-21T12:38:00+02:00",
+  "mis_a_jour": "2026-10-21T15:50:00+02:00",
   "methode_de_branche": {
     "regle_lue": "CONSIGNES-SIM5.md §10 (4978778f9) : « Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin. Si ton push est refusé en non-fast-forward, ne force jamais » — merge, résous, pousse.",
     "ce_que_j_ai_change": "je passe du REBASE au MERGE pour suivre sim5/kampagne. Le rebase réécrivait mes commits et imposait un push forcé à chaque avancée ; le merge garde les pushs en fast-forward.",
@@ -49,5 +49,37 @@
       "pourquoi_je_n_y_touche_pas": "S1-bis le classe elle-même « fait de CONNEXION, pas une étape jouée à l'écran : pas un écart au sens du §8 tant qu'une ligne distincte ne l'a pas contre-vérifié ». Non routé vers moi, non contre-vérifié. L'ordre du jour interdit d'avancer dessus.",
       "pourquoi_je_le_note": "si la contre-épreuve le confirme, sa cause pourrait tomber dans src/lib/storage.js (état de connexion), donc dans mon périmètre. Je serai prêt ; je ne commence pas."
     }
-  ]
+  ],
+  "controle_de_base_apres_lot_554": {
+    "verdict_vert": "Gate Sweep inchangé (673 portes, 4206 verts, rot:0) et banc des citations LAUF-4 (src/__tests__/lauf4/heritage.test.js) 12/12 vert. Aucun vert perdu.",
+    "loi_remplacer_jamais_inserer": {
+      "respectee": "src/legacy/App.jsx 22161→22161 (+0), src/lib/geld.js 494→494 (+0), src/modules/durchfuehrung/differenz.js 335→335 (+0), src/modules/bestaetigung/components/UnbestaetigtBoard.jsx 838→838 (+0). Ces quatre-là sont cités par numéro de ligne et le lot les a réécrits SANS insérer : la règle a été appliquée, et délibérément.",
+      "manquee": "src/lib/planNachricht.js 448→520 (+72 lignes, insertions à l.12 (+5) et l.96 (+52)). CE FICHIER EST AUSSI CITÉ PAR NUMÉRO DE LIGNE dans docs/AUTOPILOT/VT2609/LAUF-4/HERITAGE-LAUF-4.json, et les citations N'ONT PAS été recalées dans le même geste (aucun fichier de LAUF-4 touché par le lot).",
+      "sans_objet": "src/lib/planBild.js (+2) et src/lib/sollBesetzung.js (+10) ne portent aucune citation par numéro de ligne ; src/components/MaSchichtInfo.jsx (+5) non plus."
+    },
+    "citations_cassees_verifiees_une_a_une": [
+      {
+        "entree": "DEF:n270 — « Le message WhatsApp du plan et le calendrier .ics envoyaient le salarié sur un chantier en Ausfall bezahlt comme sur une Schicht normale »",
+        "cite": "src/lib/planNachricht.js:59 et :85",
+        "l59_avant": "/** Cette Schicht a-t-elle lieu ? Un seul juge : `niemandVorOrt` (n°270). */ — exactement le sujet du constat",
+        "l59_maintenant": "//  L'effacer ferait mentir le message par rapport au bulletin de paie. C'est",
+        "l85_avant": "// ============================================================",
+        "l85_maintenant": "export function tagDatum(monday, d) {"
+      },
+      {
+        "entree": "DEF:n462 — « L'écran d'envoi du plan (onglet WhatsApp) n'écrivait qu'à ceux qui avaient déjà confirmé »",
+        "cite": "src/lib/planNachricht.js:85",
+        "effet": "même ligne que ci-dessus, même glissement"
+      },
+      {
+        "entree": "SZ:13A — « ENTRE MITARBEITER A, Le Schicht partagé : ce que je vois de mon collègue »",
+        "cite": "src/lib/planNachricht.js:141",
+        "l141_avant": "//  d'autre avait une voiture. `fahrzeug` est désormais toujours là : `du`",
+        "l141_maintenant": "    matStatusCache.set(blk, zeilen);"
+      }
+    ],
+    "pourquoi_je_ne_corrige_pas": "Le changement n'est pas le mien (lot 554, déjà en ligne et fusionné par la coordination), et les artefacts LAUF-4 ne sont pas mon périmètre. La loi dit que le recalage se fait « dans le même geste » par celui qui insère — ce n'est pas à moi de réécrire HERITAGE-LAUF-4.json après coup, et le faire à la main ressemblerait de trop près au registre régénéré que les interdits visent.",
+    "pourquoi_je_le_signale": "Les consignes citent précisément ce défaut comme précédent : « Le 21.10 au matin, dix lignes ajoutées dans verwaltung/repository.js ont décalé les citations et fait cinq rouges. » Ici le banc reste vert, donc la dérive est SILENCIEUSE : trois constats du LAUF 4 envoient désormais le lecteur sur du code sans rapport. Ce n'est pas un rouge aujourd'hui ; c'est une boussole faussée pour demain.",
+    "a_decider_par_la_coordination": "soit recaler les 5 citations de planNachricht.js dans HERITAGE-LAUF-4.json, soit ramener planNachricht.js à 448 lignes par réécriture. Je peux faire l'un ou l'autre si la coordination me le demande explicitement."
+  }
 }
