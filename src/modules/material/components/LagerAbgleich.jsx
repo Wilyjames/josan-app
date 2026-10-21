@@ -35,8 +35,8 @@ const datumKurz = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice
 
 export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kannSchreiben = false, now = null, toast }) {
   // Un magasin pas encore lu se peint vide, il ne fait pas tomber l'onglet.
-  const inventar = (mat && Array.isArray(mat.inventar)) ? mat.inventar : [];
-  const bewegungen = (mat && Array.isArray(mat.bewegungen)) ? mat.bewegungen : [];
+  const inventar = useMemo(() => ((mat && Array.isArray(mat.inventar)) ? mat.inventar : []), [mat]);
+  const bewegungen = useMemo(() => ((mat && Array.isArray(mat.bewegungen)) ? mat.bewegungen : []), [mat]);
   const jetzt = now instanceof Date && !Number.isNaN(now.getTime()) ? now : null;
   const verteilt = useMemo(() => materialEngpass(inventar, bewegungen, weeks || [], { now: jetzt || new Date(), alle: true }),
     [inventar, bewegungen, weeks, jetzt]);
