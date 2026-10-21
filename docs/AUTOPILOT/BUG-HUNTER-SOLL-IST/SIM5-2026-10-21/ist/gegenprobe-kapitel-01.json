@@ -1,0 +1,135 @@
+{
+  "schema": "sim5-s2-gegenprobe-kapitel-v1",
+  "ligne": "S2",
+  "role": "contre-épreuve adverse de RUN/ist/kapitel-01.json (S1), sur pièces, au moteur quand rejouable",
+  "chapitre": 1,
+  "fichier_relu": "RUN/ist/kapitel-01.json (712 lignes, 17 instances, mesuré par S1 le 2026-10-21T18:15:17.319Z, build_servi index-DDW1eYaE.js)",
+  "methode": "Chaque fichier de preuve cité a été extrait de origin/sim5/kampagne par git show et ouvert réellement (images regardées, JSON lus en entier) ; aucun résumé de S1 n'a été pris pour argent comptant. Le compte des 17 instances a été vérifié directement dans paket/02-SOLL-144-ETAPES.json (champ chapter=1 : S001..S005, scope COMMUN=1+1, PAR_MA=5+5+5 = 17), pas recopié de la note de S1. Les champs pass_rule, evidence_level_rule et required_assertion_ids ont été lus dans le contrat lui-même pour chaque étape citée, pas supposés.",
+  "verdicts": [
+    {
+      "id": "S001",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Classement honnête, rien surclamé. S001.P01 : les comptes master/verwaltung sont bien MES... pardon, SES comptes (S1), couverts par 6 preuves vérifiées une à une — en-tete.png (9337 à 39354 octets, non vides) pour master/verwaltung/chefin/teamleiter/einsatzleiter, et DIAG-2026-10-21T10-27-57-317Z.json relu en entier : confirme mot pour mot « Keine Verbindung zum Server », POST /auth/v1/token à 200, zustand kein_netz, sans bandeau — exactement ce que S1 cite. S001.P02 est marqué null avec l'aveu explicite que seule une lecture STATIC (DROLE_ORDER dans App.jsx) existe, et que evidence_level_rule (lu dans le contrat : « ENGINE/PGLITE/STATIC ne ferment jamais seules la fiche écran ») l'empêche de fermer — c'est la bonne application de la règle, pas une esquive. S001.N01 : null, aveu simple de non-tentative.",
+      "ce_qui_manque": "Rien de faux ; le blanc est correctement motivé dans l'instance elle-même, mais n'a jamais été promu dans RUN/BLANCS.jsonl (voir gegenprobe-korrekturen.json et BLANCS.jsonl ajoutés par cette passe — BLANC-S2-chap1-001)."
+    },
+    {
+      "id": "S002-M01",
+      "statut_s1": "PASS",
+      "verdict": "NICHT GESTÜTZT",
+      "en_une_phrase": "P01 et P02 sont réellement prouvés ; le statut d'ensemble PASS ne l'est pas, parce que l'étape S002 porte elle-même, dans le contrat (paket/02-SOLL-144-ETAPES.json, step S002), le champ littéral pass_rule : « toutes les assertions et variantes requises prouvées au niveau déclaré ; NON TESTÉ/BLOQUÉ n'est jamais PASS » — et deux de ses quatre assertions requises ne le sont pas.",
+      "ce_qui_tient": "S002.P01 et S002.P02 : CONFIRMÉS indépendamment. evidence/S004-M01/heute.png rouvert (14140 octets, en-tête sombre + badge + bloc de texte visibles) ; le journal evidence/S004-journal/M01-2026-10-21T18-02-39-095Z.json relu en entier donne connexion.ok=true, haus=true, profilwahl=false, et texte_maison commence mot pour mot par « GUTEN ABEND Alice Muster Josan-Bahnbetrieb » — connexion réelle sous p-sim5-m01, maison posée directement sans sélecteur de profil, exactement ce que S002.P01/P02 affirment.",
+      "ce_qui_manque": [
+        "S002.N01 (negative_guard, required:true, applicable à M01 : « Compte sans fiche ou sans rôle utilisable : blocage explicite, aucune identité empruntée ») est 'actual': null — explicitement NON TESTÉ par S1 elle-même (« je n'ai pas tenté »). Aucune des 5 instances M01..M05 de ce chapitre ne porte cette assertion à true : le guard n'est fermé nulle part en chapitre 1.",
+        "S002.N02 (negative_guard, required:true : « Une invitation déclenchée n'est pas une réception de courriel externe prouvée ») est 'actual': true mais 'evidence': [] — aucune pièce citée. Le raisonnement donné (domaine .invalid, JOSAN_EINLADUNG_OHNE_MAIL=1, mot de passe posé par API admin) est un argument d'ENVIRONNEMENT/CONFIGURATION, donc au mieux STATIC ; or required_evidence_levels de S002 dans le contrat est exactement [BROWSER_LOCAL, BROWSER_STAGING, HOSTED_INTEGRATION], et evidence_level_rule (même step) dit littéralement que STATIC 'ne ferme jamais seule la fiche écran'."
+      ],
+      "pourquoi_ce_nest_pas_un_pinaillage": "C'est exactement le motif b) de GRILLE-RELECTURE.md, retrouvé une seconde fois : un total vert qui contient une case non prouvée. Ici la case concernée est une garde négative (N01) — précisément le type d'assertion que la maison (PERIMETRES, CONSIGNES) tient à ne jamais déduire du silence.",
+      "preuve_de_la_regle_citee": "paket/02-SOLL-144-ETAPES.json, step S002 : pass_rule, assertions[].required, evidence_level_rule, required_evidence_levels — lus directement dans le fichier, pas recopiés d'une note.",
+      "recommandation": "Requalifier S002-M01 (et M05, même défaut) hors de PASS tant que N01 n'a pas été réellement tenté sur au moins une instance du chapitre, et que N02 porte une preuve au niveau requis (ou, à défaut, que la coordination tranche formellement que N01/N02 sont inapplicables ici et l'écrive — comme le contrat le fait ailleurs avec la valeur explicite 'N/A', jamais utilisée dans ce fichier)."
+    },
+    {
+      "id": "S002-M02",
+      "statut_s1": "BLOCKED_ENV",
+      "verdict": "BESTÄTIGT",
+      "constat": "fiche-prete.png (17739 o.) et fiche-apres-invitation.png (29208 o.) existent, non vides, rouverts. Le journal evidence/S002-journal/LOGINS-M02-M05-2026-10-21T18-09-32-204Z.json ET LOGINS-M02-M05-2026-10-21T18-14-47-566Z.json (deux fichiers distincts, deux horodatages, confirmant « deux tentatives distinctes » comme affirmé) donnent tous deux mot pour mot : « connexion refusée pour p-sim5-m02 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran) ». Aucun bandeau = compatible avec la classification BLOCKED_ENV plutôt que FAILED (refus d'identifiants), au sens de CONSIGNES §4 citée par la grille de S2 elle-même ce matin."
+    },
+    {
+      "id": "S002-M03",
+      "statut_s1": "BLOCKED_ENV",
+      "verdict": "BESTÄTIGT",
+      "constat": "Même vérification que M02 : fiche-prete.png (17807 o.) et fiche-apres-invitation.png (30734 o.) non vides, journal confirmant le même message d'échec sans bandeau sur les deux horodatages."
+    },
+    {
+      "id": "S002-M04",
+      "statut_s1": "BLOCKED_ENV",
+      "verdict": "BESTÄTIGT",
+      "constat": "Même vérification : fiche-prete.png (13851 o.) et fiche-apres-invitation.png (13928 o.) non vides, même message d'échec confirmé deux fois dans les journaux."
+    },
+    {
+      "id": "S002-M05",
+      "statut_s1": "PASS",
+      "verdict": "NICHT GESTÜTZT",
+      "en_une_phrase": "Même défaut que S002-M01, pour la même raison contractuelle : P01/P02 confirmés, N01/N02 non fermés au niveau requis.",
+      "ce_qui_tient": "evidence/S002-M05/heute-connexion-reelle.png rouvert (14260 octets) ; LOGINS-M02-M05-2026-10-21T18-14-47-566Z.json confirme pour p-sim5-m05 : connexion.ok=true, haus=true, texte_maison = « GUTEN ABEND Elena Beispiel Josan-Bahnbetrieb… » — conforme au prénom Elena Beispiel attendu pour M05 dans la fixture.",
+      "ce_qui_manque": "Identique à S002-M01 : S002.N01 = null (jamais testé, aucune instance du chapitre ne le ferme) ; S002.N02 = true sans evidence, raisonnement STATIC seul."
+    },
+    {
+      "id": "S003",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Les 4 assertions sont bien 'actual': null partout, aucune preuve listée nulle part — rien n'est surclamé. La part kraftstoff est correctement reconnue hors du périmètre de comptes de S1 (PERIMETRES-SIM5.md §règle des comptes : kraftstoff appartient à S3) ; le blanc nomme cette dépendance croisée au lieu de la taire."
+    },
+    {
+      "id": "S004-M01",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "S004.P02 (7 espaces non vides) est 'actual': true avec 7 captures citées — toutes rouvertes, tailles 12756 à 24353 octets, non vides — et le journal M01-2026-10-21T18-02-39-095Z.json confirme vide:false sur les 7 chemins /ma/heute, /ma/plan, /ma/stunden, /ma/chat, /ma/material, /ma/antr, /ma/profil, mot pour mot. S004.P01 reste correctement null (onboarding télé/adresse non joué, dit explicitement) : l'instance est honnêtement classée NOT_RUN et ne prétend pas PASS alors qu'une seule des quatre assertions est pleinement fermée — contrairement à S002-M01/M05, ici S1 n'a PAS surclamé malgré une preuve solide sur P02."
+    },
+    {
+      "id": "S004-M02",
+      "statut_s1": "BLOCKED_ENV",
+      "verdict": "BESTÄTIGT",
+      "constat": "Dérivé de S002-M02, aucune preuve propre citée ; la cause renvoyée (connexion non aboutie) est celle déjà confirmée ci-dessus pour M02. Classification cohérente."
+    },
+    {
+      "id": "S004-M03",
+      "statut_s1": "BLOCKED_ENV",
+      "verdict": "BESTÄTIGT",
+      "constat": "Idem, dérivé de S002-M03 déjà confirmé."
+    },
+    {
+      "id": "S004-M04",
+      "statut_s1": "BLOCKED_ENV",
+      "verdict": "BESTÄTIGT",
+      "constat": "Idem, dérivé de S002-M04 déjà confirmé."
+    },
+    {
+      "id": "S004-M05",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Réutilise à bon droit la preuve de connexion de S002-M05 (même événement de connexion, pas un nouvel essai inventé) pour P01, et reconnaît honnêtement P02/N01/N02 comme non joués (null, 'evidence': []). Pas de PASS indu ici."
+    },
+    {
+      "id": "S005-M01",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Les 4 assertions sont null, aucune preuve, cause et critère de fermeture nommés. Rien à contester : rien n'est affirmé au-delà de ce qui a été fait, c'est-à-dire rien."
+    },
+    {
+      "id": "S005-M02",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Identique à S005-M01."
+    },
+    {
+      "id": "S005-M03",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Identique à S005-M01."
+    },
+    {
+      "id": "S005-M04",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Identique à S005-M01."
+    },
+    {
+      "id": "S005-M05",
+      "statut_s1": "NOT_RUN",
+      "verdict": "BESTÄTIGT",
+      "constat": "Identique à S005-M01."
+    }
+  ],
+  "verification_du_compteur_17": {
+    "fait": "divergence_comptage_contrat de S1 (contrat = 17 instances pour S001-S005, pas 21) vérifiée directement dans paket/02-SOLL-144-ETAPES.json : S001.scope=COMMUN(1), S002.scope=PAR_MA(5), S003.scope=COMMUN(1), S004.scope=PAR_MA(5), S005.scope=PAR_MA(5) = 17. Le compteurs.instances=17 de kapitel-01.json est arithmétiquement exact (2 PASS + 6 BLOCKED_ENV + 9 NOT_RUN = 17).",
+    "verdict": "BESTÄTIGT — chiffre vérifié à la source, pas recopié."
+  },
+  "resume_gegenprobe": {
+    "BESTÄTIGT": 15,
+    "NICHT_GESTUTZT": 2,
+    "UNPRUEFBAR": 0,
+    "ce_qui_ne_tient_pas_en_premier": "Les 2 PASS de ce chapitre (S002-M01, S002-M05) ne satisfont pas le pass_rule écrit dans le contrat lui-même pour cette étape : chacun laisse une garde négative (N01) non testée et une seconde (N02) sans preuve au niveau requis. Ce n'est pas un écart métier dans Josan — c'est un classement de campagne à corriger."
+  },
+  "ce_qui_tient_et_se_dit_aussi": "Les BLOCKED_ENV (6/6) et les NOT_RUN (9/9, y compris S004-M01 qui AURAIT pu être surclamé sur P02 et ne l'a pas été) sont tous honnêtement classés, chaque preuve citée existe et dit ce qu'elle prétend dire. Les 5 fiches Mitarbeiter et les 2 connexions réelles (M01, M05) sont un acquis réel, vérifié image par image et journal par journal, pas supposé.",
+  "genere_le": "2026-10-21T21:40:00+02:00"
+}
