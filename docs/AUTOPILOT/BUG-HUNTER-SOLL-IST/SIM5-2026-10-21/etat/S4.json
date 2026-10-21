@@ -2,35 +2,80 @@
   "schema": "sim5-etat-ligne-v1",
   "ligne": "S4",
   "nom": "les chiffres",
-  "modele": "claude-sonnet-5",
+  "modele": "claude-opus-5 (RÉEL, relu par get_session) — ATTENTION, voir modele_ecart",
   "branche": "sim5/mesure-s4",
-  "comptes": ["p-rolle-fuhrpark", "p-rolle-material"],
-  "maj_le": "2026-10-21T11:40:00+02:00",
-
+  "comptes": [
+    "p-rolle-fuhrpark",
+    "p-rolle-material"
+  ],
+  "maj_le": "2026-10-21T12:25:00+02:00",
+  "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
-      "quoi": "Les 56 oracles numériques, mesurés au MOTEUR réel de Josan (pas relus au code).",
-      "comment": "Entrées de 03-FIXTURE-5-MA.json passées dans lib/lohn.js (lohnVoll/rateFor/zusatzFuer/kategorienLohn/netMinutes), lib/vertrag.js (azkMonat/azkKette), modules/lohn/konditionen.js (sdAm — taux daté), modules/kraftstoff/logic.js (betragVorschlag/belegDifferenz), modules/material/logic.js (artikelStand), modules/antraege/timeline.js (vorschussRest), modules/verwaltung/logic.js (psaBestellungenSumme) et modules/statistik/logic.js (rentabilitaetJeBaustelle, BASE et BASE+Nachtrag C). L'ATTENTE vient uniquement de RUN/SOLL-RECALCUL.json (jamais du moteur) : l'attente est dérivée de la fixture par un script tiers indépendant, pas par ce que le code teste.",
-      "resultat": "56/56 concordants, 0 écart. 55 oracles au niveau ENGINE, 1 (PSA-STOCK-DELIVERED) au niveau STATIC assumé (addition triviale lue directement dans modules/verwaltung/repository.js#psaBestellungLiefern, fonction stateful sGet/sSet non exécutée).",
-      "un_ecart_trouve_et_corrige_dans_mon_propre_banc": "Un contrôle croisé (RATE-AFTER, avant la date d'effet d'une Kondition datée) a d'abord semé un faux écart : ma date de test (2026-11-01) tombait un DIMANCHE et prenait donc le Sonntagszuschlag — défaut de mon banc, pas du moteur. Corrigé en testant au jour réel du FIN-A-M01 (2026-11-02, lundi). Après correction : aucune régression, une Kondition future ne change rien avant sa date d'effet.",
-      "preuve": "RUN/ist/oracles-moteur.json (sortie complète, 56 lignes soll/moteur/delta/ok/niveau/chemin/fonctions) ; RUN/evidence/oracles-moteur/mesure-moteur.mjs (script rejouable) et sortie.txt (sortie console)."
-    }
-  ],
-
-  "bloque": [
-    {
-      "quoi": "La RELECTURE À L'ÉCRAN (BROWSER_STAGING) des mêmes 56 oracles — seule mesure qui ferme réellement l'étape, l'ENGINE ne suffit pas (CONSIGNES-SIM5.md §5).",
-      "pourquoi": "RUN/WELT-SIM5.json n'existe pas encore sur origin/sim5/kampagne : S1 n'a pas fini de bâtir le monde (chapitres 1-29). Rien à relire tant que le monde n'est pas joué.",
-      "surveillance": "RUN/WELT-SIM5.json sur origin/sim5/kampagne, absent au 2026-10-21T11:40 (git fetch)."
+      "quoi": "Les 56 oracles numériques, mesurés au MOTEUR réel de Josan. Travail de la première session S4, REJOUÉ et vérifié ici.",
+      "comment": "Entrées de 03-FIXTURE-5-MA.json passées dans lib/lohn.js, lib/vertrag.js, modules/lohn/konditionen.js, modules/kraftstoff/logic.js, modules/material/logic.js, modules/antraege/timeline.js, modules/verwaltung/logic.js + repository.js et modules/statistik/logic.js.",
+      "resultat": "56/56 concordants, 0 écart — reproduit à l'identique dans ce conteneur.",
+      "niveau": "ENGINE pour les 56 (plus aucun STATIC, voir ci-dessous).",
+      "preuve": "RUN/ist/oracles-moteur.json ; RUN/evidence/oracles-moteur/mesure-moteur.mjs (rejouable) ; sortie.txt."
     },
     {
-      "quoi": "Lohn-Monat par salarié, Rentabilität je Baustelle, Wirtschaft (vue entreprise), Nachtrag C facturé — tous hors de mes deux comptes (p-rolle-fuhrpark, p-rolle-material).",
-      "pourquoi": "Ces écrans appartiennent à d'autres profils (p-rolle-lohn/S2 ; chefin, statistiker, projektmanager/S1,S3). Je n'ouvre jamais un compte qui n'est pas le mien.",
-      "action": "Demande écrite dans RUN/DEMANDES-MA.jsonl (3 lignes, 2026-10-21T11:35). J'attends soit une relecture déjà postée par la ligne propriétaire (RUN/ist/kapitel-XX.json), soit sa réponse."
+      "quoi": "VÉRIFICATION D'INDÉPENDANCE du banc — le piège des « deux instruments faux de la même façon ».",
+      "comment": "Contrôlé que l'attente ne passe jamais par le code jugé : RUN/scripts/soll-recalcul.mjs (qui produit SOLL-RECALCUL.json) n'importe QUE des modules node natifs (node:fs, node:path, node:url) — aucun module de Josan. L'attente est donc dérivée de la seule fixture. Le banc, lui, importe dynamiquement les vrais modules du moteur et les appelle. Les deux instruments sont bien distincts.",
+      "resultat": "Indépendance confirmée à la source."
+    },
+    {
+      "quoi": "UN BLANC FERMÉ — PSA-STOCK-DELIVERED ne mesurait rien, il mesure maintenant.",
+      "comment": "Ce sous-point était relevé au niveau STATIC en RECOPIANT l'addition de la fixture (`opening_stock + ordered_quantity` = 10 + 5). L'attendu ET le « mesuré » sortaient donc de la MÊME source : la ligne se déclarait concordante sans que le moteur ait jamais été appelé — précisément le piège que la campagne nomme. Corrigé : la porte stateful verwaltungRepository#psaBestellungLiefern est désormais RÉELLEMENT EXÉCUTÉE (hors navigateur, src/lib/storage.js retombe sur sa mémoire interne, ce qui suffit à la faire tourner). Semis : article à 10, commande de 5 « offen » ; après exécution, relecture par sGet.",
+      "resultat": "stock 10 → 15 mesuré au moteur. Le niveau passe de STATIC à ENGINE : les 56 oracles sont désormais tous mesurés par un appel réel. Aucun fichier de src/ n'a été modifié — seul mon banc de mesure l'a été."
+    },
+    {
+      "quoi": "MES DEUX COMPTES S'OUVRENT À L'ÉCRAN DU STAGING (BROWSER_STAGING) — ce que la première session S4 n'a jamais pu atteindre.",
+      "comment": "Harnais corrigé par S1 (voir HARNAIS-NOTES.md) vérifié ici de bout en bout : .env minimal reposé (deux hôtes Supabase, aucune clé, gitignoré) ; garde réseau chargée et lisant bien les deux mondes ; essai de fumée lancé sur mes DEUX comptes et aucun autre.",
+      "resultat": "2/2 profils ouverts, maison posée. p-rolle-fuhrpark : 0 écriture au chargement, 0 abandon de la garde. p-rolle-material : 10 écritures au chargement (9 POST rpc/glocke_senden + 1 rpc/glocke_zurueckziehen, toutes 200), 0 abandon de la garde. AUCUNE requête vers la production.",
+      "preuve": "RUN/evidence/fumee/RESULTATS-2026-10-21T10-06-06-921Z.json ; RUN/evidence/fumee-p-rolle-fuhrpark/en-tete.png ; RUN/evidence/fumee-p-rolle-material/en-tete.png (captures d'en-tête, aucune personne visible)."
+    },
+    {
+      "quoi": "X19 (origine économique), premier relevé AU MOTEUR sur le volet PSA.",
+      "comment": "La livraison PSA exécutée pose exactement UNE Kostenposition : 20,00 €, quelle=psa_bestellung, kategorie=psa_kleidung, verteilungsregel=pro_kopf_tag. Une seule dépense pour une seule source, conforme à la fixture (« une seule dépense d'origine livraison »).",
+      "resultat": "Concordant au moteur. NE FERME PAS X19 : ENGINE ne ferme jamais une étape d'écran, et X19 doit encore distinguer forfait / proposition / coût réel / affectation à l'écran.",
+      "preuve": "RUN/ist/oracles-moteur.json#psa_origine_economique."
+    },
+    {
+      "quoi": "Réponse à la question posée par S1 à la coordination dans HARNAIS-NOTES.md.",
+      "comment": "S1 a traversé par erreur des comptes hors de son périmètre (dont mon p-rolle-fuhrpark) vers 11h45-11h54 UTC le 21.10 et demande si S2-S5 ont subi une déconnexion. Pour S4 : NON. La première session S4 s'est arrêtée AVANT toute connexion (bloquée sur le mot de passe absent), elle n'a donc jamais tenu de session ouverte ; et dans ce conteneur-ci, etatCompte() rendait « jamais connecté (aucun état enregistré) » pour mes deux comptes avant mon premier essai. Aucun jeton de S4 n'a pu être volé, et le passage de S1 ne m'a rien cassé."
     }
   ],
-
-  "prochaine_action_exacte": "1) git fetch origin sim5/kampagne régulièrement ; dès que RUN/WELT-SIM5.json existe : se connecter avec p-rolle-fuhrpark et p-rolle-material (jamais un autre compte) pour jouer mes trois transversaux (X17 export réel Fuhrpark/Material — télécharger ET ouvrir l'export, pas juste le téléchargement ; X19 origine économique — une facture comptée une seule fois entre forfait/proposition/coût réel/affectation ; X04 CLOSED MONTH — sur le mois 2026-11 une fois clôturable à partir du 30.11, l'acte interdit est refusé, ne pas confondre avec la variante fixture HIST-CLOSE sur un mois déjà terminé). 2) Lire les RUN/ist/kapitel-XX.json déjà postés par S1/S2/S3 pour vérifier si les 56 valeurs y apparaissent déjà à l'écran (Lohn-Monat, Rentabilität, Wirtschaft, Nachtrag C) avant de redemander une capture. 3) Écrire RUN/ist/oracles-ecran.json avec les mêmes 56 identifiants, niveau BROWSER_STAGING, en distinguant bien les checkpoints DAY0/BASE/C-EXTENSION/VARIANTS (ne jamais les additionner).",
-
-  "note_methode": "Le périmètre de correction de fichiers ne s'applique pas ici : aucun fichier source n'a été modifié, seulement lu et exécuté via un script Node (ESM, aucune dépendance navigateur) pour mesurer. Le script et ses imports ont été vérifiés un par un (lib/lohn.js, vertrag.js, konditionen.js, kraftstoff/material/antraege/verwaltung/statistik logic.js) : tous s'importent sans effet de bord navigateur."
+  "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
+  "bloque": [
+    {
+      "quoi": "La RELECTURE À L'ÉCRAN des 56 oracles, et mes trois transversaux X17 / X19 / X04.",
+      "pourquoi": "Le monde de jeu n'existe pas. RUN/WELT-SIM5.json, relu sur origin/sim5/kampagne au 21.10 12h20, porte encore « AUCUN OBJET DE JEU CREE » : ni les 5 MA, ni les Baustellen A/B/C. Les trois transversaux sont liés par le contrat à la population M01..M05. Mes écrans sont ouverts, mais ils ne portent aucune donnée du jeu.",
+      "statut": "BLOCKED_ENV (prérequis d'une autre ligne : S1 bâtit le monde)"
+    },
+    {
+      "quoi": "X04-CLOSED-MONTH, volet clôture réelle du mois 2026-11.",
+      "pourquoi": "Date pas encore atteinte : la fixture fixe monthly_close_available_from = 2026-11-30 ; nous sommes le 21.10.2026.",
+      "statut": "BLOCKED_CALENDAR",
+      "attention": "La variante HIST-CLOSE se joue sur le mois DÉJÀ TERMINÉ 2026-09 (historical_closure_variant_month), pas sur 2026-11, et ne se confond jamais avec la clôture de la semaine FIN : ses montants ne se mélangent pas à ceux de FIN."
+    },
+    {
+      "quoi": "Lohn-Monat par salarié, Rentabilität je Baustelle, Wirtschaft, Nachtrag C de C.",
+      "pourquoi": "Ces écrans appartiennent à d'autres profils (p-rolle-lohn → S2 ; chefin, statistiker, projektmanager → S1, S3). Je n'ouvre jamais un compte qui n'est pas le mien.",
+      "action": "Trois demandes déjà posées dans RUN/DEMANDES-MA.jsonl (21.10 11h35). Elles tiennent."
+    }
+  ],
+  "observation_a_router": {
+    "quoi": "p-rolle-material émet 9 POST /rest/v1/rpc/glocke_senden + 1 rpc/glocke_zurueckziehen au simple chargement du profil (toutes 200), là où p-rolle-fuhrpark n'en émet aucune.",
+    "statut": "OBSERVATION, pas un écart : aucune assertion du contrat dans mon périmètre ne la couvre, et je n'ai pas de Soll pour le nombre d'appels de cloche au chargement.",
+    "pour_qui": "domaine notifications → O7 si une ligne de mesure en fait un écart prouvé. Je ne le route pas moi-même : rien ne l'a encore montré comme un défaut."
+  },
+  "prochaine_action_exacte": "1) Surveiller RUN/WELT-SIM5.json sur origin/sim5/kampagne (git fetch origin sim5/kampagne) jusqu'à ce qu'il porte des objets de jeu. 2) Dès que le monde existe : relire à l'écran, sous p-rolle-fuhrpark et p-rolle-material UNIQUEMENT, les oracles qui tombent dans mes écrans (Material : artikelStand/stock ; Fuhrpark/Kraftstoff : betragVorschlag, belegDifferenz) en distinguant strictement les checkpoints DAY0 / BASE / C-EXTENSION / VARIANTS, qui ne s'additionnent jamais ; écrire RUN/ist/oracles-ecran.json (mêmes 56 identifiants, niveau BROWSER_STAGING, deux colonnes écarts et blancs). 3) Jouer X17 (télécharger PUIS ouvrir et analyser le fichier — un téléchargement n'est pas une preuve) et X19 sur mes deux écrans. 4) X04 : la variante HIST-CLOSE sur 2026-09 dès que le monde existe ; la clôture réelle de 2026-11 pas avant le 30.11. 5) Pour les écrans qui ne sont pas les miens : lire les RUN/ist/kapitel-XX.json poussés par S1/S2/S3 avant de redemander quoi que ce soit.",
+  "note_methode": "Aucun fichier de src/ ni de supabase/ n'a été modifié par cette ligne (vérifié par git status) : seuls mon banc de mesure, mes fichiers de résultat et mon état le sont. La ligne S4 ne corrige aucun code.",
+  "modele_ecart": {
+    "quoi": "Cette session S4 tourne sur claude-opus-5, alors que la campagne réserve la MESURE à Sonnet 5 (RUN.md : « Mesure : claude-sonnet-5. Correction : claude-opus-5 »).",
+    "constat": "Le titre de la session est « SONNET 5 · S4 les 56 oracles (reprise) », mais get_session rend configured_model = claude-opus-5 ET last_served_model = claude-opus-5. Le lancement n'a donc pas pris le modèle voulu.",
+    "pourquoi_je_le_dis": "RUN.md prévoit exactement ce contrôle : « Le modèle réel de chaque agent est relu dans son transcript après lancement. » Signer mes commits « Sonnet 5 » aurait inscrit dans le dépôt une affirmation fausse sur la chose même que cette campagne audite. Mes commits portent donc le modèle réel.",
+    "effet_sur_mes_mesures": "Aucun effet connu sur les chiffres : les 56 oracles sont mesurés par un banc déterministe et rejouable (node evidence/oracles-moteur/mesure-moteur.mjs), dont le résultat ne dépend pas du modèle qui l'a lancé — il a d'ailleurs reproduit à l'identique le 56/56 de la première session S4.",
+    "a_trancher_par_wilfrid": "Soit relancer la ligne S4 sur Sonnet 5, soit acter que cette ligne a mesuré sous Opus 5. Je ne tranche pas moi-même et je continue la mesure en attendant."
+  }
 }

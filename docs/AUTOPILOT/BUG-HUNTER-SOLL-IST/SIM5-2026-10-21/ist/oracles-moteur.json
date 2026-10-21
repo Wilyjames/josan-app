@@ -1,14 +1,27 @@
 {
   "schema": "sim5-s4-oracles-moteur-v1",
-  "genere_le": "2026-10-21T09:34:51.620Z",
+  "genere_le": "2026-10-21T10:09:26.940Z",
   "methode": "chaque valeur ATTENDUE vient de SOLL-RECALCUL.json (dérivé indépendamment de la fixture, jamais du moteur) ; chaque valeur MESURÉE vient d'un appel réel aux fonctions du moteur Josan listées en 'fonctions', avec les entrées de 03-FIXTURE-5-MA.json.",
-  "niveau_global": "ENGINE (un seul sous-point, PSA-STOCK-DELIVERED, est STATIC — fonction stateful non exécutée, voir son champ 'niveau')",
+  "niveau_global": "ENGINE — les 56 sous-points sont mesurés par un appel réel au moteur (plus aucun STATIC depuis le 21.10 : PSA-STOCK-DELIVERED est désormais exécuté).",
   "avertissement": "ENGINE ne ferme pas une étape d'écran (CONSIGNES-SIM5.md §5) : les mêmes 56 valeurs devront être relues à l'écran (BROWSER_STAGING) par S1/S4 quand le monde existera.",
   "oracles_mesures": 56,
   "oracles_attendus": 56,
   "oracles_manquants": [],
   "concordants": 56,
   "ecarts": 0,
+  "psa_origine_economique": {
+    "stock_avant": 10,
+    "stock_apres": 15,
+    "kosten_positions_posees": 1,
+    "detail": [
+      {
+        "betrag": 20,
+        "quelle": "psa_bestellung",
+        "kategorie": "psa_kleidung",
+        "verteilungsregel": "pro_kopf_tag"
+      }
+    ]
+  },
   "resultats": [
     {
       "id": "SHIFT-GROSS-M01",
@@ -654,9 +667,9 @@
       "moteur": 15,
       "delta": 0,
       "ok": true,
-      "niveau": "STATIC",
-      "chemin": "repository.js#psaBestellungLiefern : bestand = (+a.bestand||0) + (+b.menge||0) = 10 + 5 (lecture directe de la ligne, fonction stateful non exécutée)",
-      "fonctions": "modules/verwaltung/repository.js#psaBestellungLiefern (lu, non exécuté — sGet/sSet dépendent du stockage)"
+      "niveau": "ENGINE",
+      "chemin": "sSet(stock 10 + commande 5 « offen ») → verwaltungRepository.psaBestellungLiefern(\"best-psa-1\") → sGet → psaArtikel.bestand",
+      "fonctions": "modules/verwaltung/repository.js#psaBestellungLiefern (EXÉCUTÉ), src/lib/storage.js#sGet/#sSet"
     },
     {
       "id": "RATE-AFTER",

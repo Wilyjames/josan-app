@@ -38,6 +38,12 @@ const material = await import(path.join(REPO, "src/modules/material/logic.js"));
 const antraege = await import(path.join(REPO, "src/modules/antraege/timeline.js"));
 const verwaltung = await import(path.join(REPO, "src/modules/verwaltung/logic.js"));
 const statistik = await import(path.join(REPO, "src/modules/statistik/logic.js"));
+// 21.10 (reprise S4) : le dépôt Verwaltung et le stockage, pour EXÉCUTER la
+// vraie porte de livraison PSA au lieu de recopier sa formule.
+const verwaltungRepo = await import(path.join(REPO, "src/modules/verwaltung/repository.js"));
+const stockage = await import(path.join(REPO, "src/lib/storage.js"));
+const { verwaltungRepository, VERWALTUNG_KEY } = verwaltungRepo;
+const { sGet, sSet } = stockage;
 
 const {
   lohnVoll, kategorienLohn, rateFor, netMinutes, setLohnSdAm,
@@ -51,6 +57,7 @@ const { psaBestellungenSumme } = verwaltung;
 const { rentabilitaetJeBaustelle } = statistik;
 
 const resultats = []; // { id, soll_recalcule, moteur, delta, ok, niveau, chemin, fonctions }
+let psaOrigine = null; // X19 au moteur : origine économique de la livraison PSA
 const ecarts = [];
 
 function enregistrer({ id, moteurCt, chemin, fonctions, niveau = "ENGINE" }) {
@@ -479,10 +486,17 @@ console.log("Phase 2b (C-EXTENSION) terminée —", resultats.length, "oracles m
 
 // ============================================================
 // 8) PSA — modules/verwaltung/logic.js#psaBestellungenSumme (coût) ;
-//    stock après livraison = lecture directe de la formule du dépôt
-//    (repository.js#psaBestellungLiefern, ligne "bestand: (+a.bestand||0)
-//    + (+b.menge||0)") — fonction STATEFUL (sGet/sSet, Supabase), non
-//    exécutée ici : niveau STATIC pour ce seul sous-point, cité comme tel.
+//    stock après livraison = verwaltungRepository#psaBestellungLiefern
+//    RÉELLEMENT EXÉCUTÉ (niveau ENGINE).
+//
+//    21.10, reprise de la ligne S4 — CE SOUS-POINT NE MESURAIT RIEN. Il était
+//    relevé en recopiant l'addition de la fixture
+//    (`opening_stock + ordered_quantity`) : l'attendu ET le « mesuré »
+//    sortaient donc de la MÊME source, et la ligne se déclarait concordante
+//    sans que le moteur ait jamais été appelé. C'est exactement le piège des
+//    deux instruments faux de la même façon. Corrigé ici : la porte stateful
+//    est exécutée pour de bon — hors navigateur, src/lib/storage.js retombe
+//    sur sa mémoire interne, ce qui suffit à la faire tourner.
 // ============================================================
 {
   const p = fixture.psa;
@@ -492,13 +506,39 @@ console.log("Phase 2b (C-EXTENSION) terminée —", resultats.length, "oracles m
     chemin: `psaBestellungenSumme([{status:"geliefert",betrag:${p.delivery_cost_cents / 100}}])`,
     fonctions: "modules/verwaltung/logic.js#psaBestellungenSumme",
   });
+
+  // Semis : l'article à son stock d'ouverture, la commande encore ouverte.
+  await sSet(VERWALTUNG_KEY, {
+    psaArtikel: [{ id: "art-psa-1", name: p.article, groesse: "M", bestand: p.opening_stock, mindest: 2 }],
+    psaBestellungen: [{
+      id: "best-psa-1", artikelId: "art-psa-1", artikelName: p.article,
+      menge: p.ordered_quantity, betrag: p.delivery_cost_cents / 100,
+      datum: "2026-11-02", status: "offen", geliefertAm: null, kostenId: null,
+    }],
+    kostenPositionen: [],
+  });
+  const avantPsa = await sGet(VERWALTUNG_KEY, null);
+  await verwaltungRepository.psaBestellungLiefern("best-psa-1");
+  const apresPsa = await sGet(VERWALTUNG_KEY, null);
+  const artikelApres = apresPsa.psaArtikel.find((a) => a.id === "art-psa-1");
   enregistrer({
     id: "PSA-STOCK-DELIVERED",
-    moteurCt: p.opening_stock + p.ordered_quantity, // = (+a.bestand||0) + (+b.menge||0), repository.js#psaBestellungLiefern
-    chemin: `repository.js#psaBestellungLiefern : bestand = (+a.bestand||0) + (+b.menge||0) = ${p.opening_stock} + ${p.ordered_quantity} (lecture directe de la ligne, fonction stateful non exécutée)`,
-    fonctions: "modules/verwaltung/repository.js#psaBestellungLiefern (lu, non exécuté — sGet/sSet dépendent du stockage)",
-    niveau: "STATIC",
+    moteurCt: +artikelApres.bestand,
+    chemin: `sSet(stock ${p.opening_stock} + commande ${p.ordered_quantity} « offen ») → verwaltungRepository.psaBestellungLiefern("best-psa-1") → sGet → psaArtikel.bestand`,
+    fonctions: "modules/verwaltung/repository.js#psaBestellungLiefern (EXÉCUTÉ), src/lib/storage.js#sGet/#sSet",
   });
+
+  // X19 (origine économique), relevé AU MOTEUR : une livraison ne doit poser
+  // qu'UNE seule dépense, d'origine `psa_bestellung`. À reprendre à l'écran —
+  // ENGINE ne ferme pas une étape d'écran.
+  psaOrigine = {
+    stock_avant: +avantPsa.psaArtikel[0].bestand,
+    stock_apres: +artikelApres.bestand,
+    kosten_positions_posees: apresPsa.kostenPositionen.length,
+    detail: apresPsa.kostenPositionen.map((k) => ({
+      betrag: k.betrag, quelle: k.quelle, kategorie: k.kategorie, verteilungsregel: k.verteilungsregel,
+    })),
+  };
 }
 
 // ============================================================
@@ -564,13 +604,14 @@ const sortie = {
   schema: "sim5-s4-oracles-moteur-v1",
   genere_le: new Date().toISOString(),
   methode: "chaque valeur ATTENDUE vient de SOLL-RECALCUL.json (dérivé indépendamment de la fixture, jamais du moteur) ; chaque valeur MESURÉE vient d'un appel réel aux fonctions du moteur Josan listées en 'fonctions', avec les entrées de 03-FIXTURE-5-MA.json.",
-  niveau_global: "ENGINE (un seul sous-point, PSA-STOCK-DELIVERED, est STATIC — fonction stateful non exécutée, voir son champ 'niveau')",
+  niveau_global: "ENGINE — les 56 sous-points sont mesurés par un appel réel au moteur (plus aucun STATIC depuis le 21.10 : PSA-STOCK-DELIVERED est désormais exécuté).",
   avertissement: "ENGINE ne ferme pas une étape d'écran (CONSIGNES-SIM5.md §5) : les mêmes 56 valeurs devront être relues à l'écran (BROWSER_STAGING) par S1/S4 quand le monde existera.",
   oracles_mesures: resultats.length,
   oracles_attendus: sollById.size,
   oracles_manquants: manquants,
   concordants: resultats.filter((r) => r.ok).length,
   ecarts: resultats.filter((r) => r.ok === false).length,
+  psa_origine_economique: psaOrigine,
   resultats,
 };
 mkdirSync(path.join(RUN, "ist"), { recursive: true });
