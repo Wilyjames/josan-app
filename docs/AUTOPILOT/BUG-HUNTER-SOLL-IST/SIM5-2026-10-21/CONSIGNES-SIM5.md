@@ -41,6 +41,16 @@ décision de Wilfrid, un acte externe — reste ouvert **nommé**, dans
 `RUN/BLANCS.jsonl` (`{"id":"…","ligne":"S3","cause":"…","ferme_quand":"…"}`), et
 la ligne continue sur ce qui ne dépend pas de lui.
 
+**Et il en découle ceci, dit par Wilfrid le même jour : « les Opus ne commencent
+le travail que quand il va falloir corriger ».** Les sept lignes de correction
+ne font **aucune relecture de code, aucune liste de candidats, aucun correctif
+d'avance**. Elles se posent, vérifient qu'elles savent lancer un test, puis
+attendent. Tant qu'aucun écart prouvé à l'écran et contre-vérifié ne tombe dans
+leur périmètre, elles ne font rien — et ne rien faire est alors le bon travail.
+Chercher des défauts dans le code avant que l'écran en ait montré un, c'est
+remplir la campagne de suspicions que personne n'a vues : exactement ce que
+l'ordre du jour écarte.
+
 ## 1. Se poser
 
 ```
