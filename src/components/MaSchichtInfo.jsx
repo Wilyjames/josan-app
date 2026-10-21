@@ -47,7 +47,7 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
       <div className="mc-kollegen" data-anker="ma-schicht-team">👥 {tt("Team")}:{" "}
         {m.team.map((p, i) => {
           const fn = funktionAnzeige(p.funktion, p.zweitfunktion);
-          return (<span key={p.name + i} className="mc-kollege" data-sakra={p.sakra ? "ja" : undefined}
+          return (<span key={p.name + i} data-sakra={p.sakra ? "ja" : undefined}
             data-auto={p.auto ? "ja" : undefined}>
             {i ? ", " : ""}{p.auto ? <b>{p.name}</b> : p.name}{p.sakra ? " ⭐" : ""}{p.auto ? " 🚗" : ""}{fn ? ` (${fn})` : ""}
           </span>);

@@ -413,35 +413,25 @@ export const pruefungsscheinNameVon = (code) => {
 //  « pruefung », vivant. Un type que la Verwaltung a renommé lui appartient.
 //  S'il existe DÉJÀ un type vivant au nouveau nom, on ne renomme pas : deux
 //  types du même nom feraient deux papiers indiscernables. Idempotent : après
-//  le passage, plus aucun nom ancien ne correspond. Pur — l'appelant écrit.
-//
-//  21.10.2026 (Wortlaut 552) : « la fonction 200 Arb tu la remplace par 200
-//  Helfer ». Cette fois le NOM complet change avec le sigle (Arbeiter →
-//  Helfer) : l'ancien nom du papier est donc chaque combinaison d'un sigle et
-//  d'un nom d'avant (`FRUEHERE_KUERZEL` × `FRUEHERE_NAMEN`), sauf celle
-//  d'aujourd'hui. « Prüfungsschein 200 ARB Arbeiter » devient
-//  « Prüfungsschein 200 HELFER Helfer », par la même porte que BE → BAE.
+//  le passage, plus aucun nom ancien ne correspond. Pur — l'appelant écrit. Wortlaut 552 (21.10) : le NOM aussi (FRUEHERE_NAMEN, Arbeiter → Helfer).
 // ============================================================
 export function scheinSiglenNachziehen(dokumentTypen) {
   const liste = Array.isArray(dokumentTypen) ? dokumentTypen : [];
   const lebendeNamen = new Set(liste.filter((t) => t && !t.deletedAt).map((t) => clean(t.name)));
   const umbenannt = [];
-  const codes = [...new Set([...Object.keys(FRUEHERE_KUERZEL), ...Object.keys(FRUEHERE_NAMEN)])];
   const out = liste.map((t) => {
     if (!t || t.deletedAt || t.kategorie !== "pruefung") return t;
-    for (const code of codes) {
+    for (const code of new Set([...Object.keys(FRUEHERE_KUERZEL), ...Object.keys(FRUEHERE_NAMEN)])) {
       const f = FUNKTIONS_KATALOG.find((x) => x.code === code);
       if (!f) continue;
-      const neuName = pruefungsscheinName(f);
-      for (const k of [f.kuerzel, ...(FRUEHERE_KUERZEL[code] || [])]) {
-        for (const n of [f.name, ...(FRUEHERE_NAMEN[code] || [])]) {
-          const altName = pruefungsscheinName({ ...f, kuerzel: k, name: n });
-          if (altName === neuName || clean(t.name) !== altName) continue;
-          if (lebendeNamen.has(neuName)) return t;
-          lebendeNamen.add(neuName);
-          umbenannt.push({ id: t.id, vorher: altName, nachher: neuName });
-          return { ...t, name: neuName };
-        }
+      for (const altName of [f.kuerzel, ...(FRUEHERE_KUERZEL[code] || [])]
+        .flatMap((k) => [f.name, ...(FRUEHERE_NAMEN[code] || [])].map((n) => pruefungsscheinName({ ...f, kuerzel: k, name: n })))) {
+        const neuName = pruefungsscheinName(f);
+        if (altName === neuName || clean(t.name) !== altName) continue;
+        if (lebendeNamen.has(neuName)) return t;
+        lebendeNamen.add(neuName);
+        umbenannt.push({ id: t.id, vorher: altName, nachher: neuName });
+        return { ...t, name: neuName };
       }
     }
     return t;
