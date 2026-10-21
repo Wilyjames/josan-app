@@ -4,6 +4,64 @@ Lis ce fichier en entier avant ton premier geste, puis `PERIMETRES-SIM5.md` pour
 ta ligne, puis `RUN.md`. Tout chemin ci-dessous part de
 `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/`, appelé **RUN**.
 
+## 0. L'ordre du jour, qui commande tout le reste
+
+Wilfrid, 21.10.2026 : **« la campagne doit être axée directement sur la preuve à
+l'écran avant la correction, ensuite directe du Abweichung et du blanc en même
+temps ».**
+
+Deux règles en sortent, et elles passent avant tout ce qui suit.
+
+**La preuve d'écran vient avant la correction.** Aucune ligne ne corrige sur une
+lecture de code, sur un soupçon, sur un test seul ni sur un raisonnement : il
+faut d'abord l'écart **vu à l'écran du staging**, niveau `BROWSER_STAGING`, avec
+son fichier de preuve. Un candidat statique reste un candidat tant qu'un écran ne
+l'a pas montré ; il vit dans `STATIC-CANDIDATES-<ligne>.md` et ne compte dans
+aucun total. L'ordre est : **écran → écart prouvé → contre-épreuve → test rouge →
+correctif → vert → écran à nouveau.** On ne saute pas le premier maillon parce
+qu'on a compris la cause en lisant le code.
+
+**Le blanc se traite en même temps que l'écart.** Une case vide est un résultat,
+pas une absence de résultat : une instance `NOT_RUN`, un `BLOCKED_ENV`, une
+assertion rendue `null`, une sous-action du texte source sans preuve, une
+fonction attendue par le contrat et introuvable à l'écran — tout cela est **du
+blanc**, et il se ferme dans le même geste que l'écart, pas « plus tard ».
+
+Concrètement : une mesure rend **deux colonnes**, les écarts et les blancs, et
+nomme chaque blanc avec sa cause exacte (objet pas encore créé, date pas encore
+atteinte, droit manquant, écran introuvable, fonction non livrée). Une
+correction prend l'écart **et** le blanc qui l'accompagne : si une étape a échoué
+parce qu'un écran n'existe pas, le correctif ne se contente pas de réparer le
+message d'erreur, il nomme la non-implémentation et la ferme si son contrat
+existe. Un blanc qu'on laisse derrière soi se lit plus tard comme un vert : c'est
+exactement ce que cette campagne cherche à éviter.
+
+Ce qui ne peut pas se fermer tout de suite — une date pas encore venue, une
+décision de Wilfrid, un acte externe — reste ouvert **nommé**, dans
+`RUN/BLANCS.jsonl` (`{"id":"…","ligne":"S3","cause":"…","ferme_quand":"…"}`), et
+la ligne continue sur ce qui ne dépend pas de lui.
+
+**Et il en découle ceci, dit par Wilfrid le même jour : « les Opus ne commencent
+le travail que quand il va falloir corriger ».** Les sept lignes de correction
+ne font **aucune relecture de code, aucune liste de candidats, aucun correctif
+d'avance**. Elles se posent, vérifient qu'elles savent lancer un test, puis
+attendent. Tant qu'aucun écart prouvé à l'écran et contre-vérifié ne tombe dans
+leur périmètre, elles ne font rien — et ne rien faire est alors le bon travail.
+Chercher des défauts dans le code avant que l'écran en ait montré un, c'est
+remplir la campagne de suspicions que personne n'a vues : exactement ce que
+l'ordre du jour écarte.
+
+> **⚠ Ce fichier prime sur ton brief de départ.** Quatre lignes de correction
+> (O1, O2, O3, O4) ont reçu un brief écrit AVANT cet ordre, qui leur demandait
+> une relecture adverse de leur périmètre et un fichier
+> `STATIC-CANDIDATES-<ligne>.md`, et à O2 un rapprochement des règles. **Ces
+> instructions sont retirées.** Ne fais pas cette relecture, n'écris pas ce
+> fichier : pose-toi, vérifie que tu sais lancer un test ciblé et le Gate Sweep
+> d'une porte, écris-le dans `RUN/etat/<ligne>.json`, et arrête-toi. Le
+> rapprochement des règles (`PARAMETRES-GELES.json`, `SOLL-ABGLEICH.md`) est
+> porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
+> aucun correcteur.
+
 ## 1. Se poser
 
 ```
