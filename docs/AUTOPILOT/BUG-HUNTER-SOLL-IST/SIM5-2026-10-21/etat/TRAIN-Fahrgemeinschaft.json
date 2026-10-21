@@ -1,0 +1,29 @@
+{
+  "train": "Fahrgemeinschaft",
+  "role": "un agent Sonnet par chapitre (vague 1, 21.10 22h50) — chapitre 13 seul",
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/kap-13-fahrgemeinschaft",
+  "compte_prete_a_moi": "p-rolle-fahrgemeinschaft",
+  "comptes_jamais_ouverts": ["p-sim5-m01", "p-sim5-m02", "p-sim5-m03", "p-sim5-m04", "p-sim5-m05 (S1 seule)", "tout autre p-rolle-*"],
+  "maj_le": "2026-10-21T23:10:00+02:00",
+  "build_servi_a_la_mesure": "index-DDW1eYaE.js (clause 555)",
+  "ram_avant_geste": "FreePhysicalMemory = 1 807 336 Ko (~1,76 Go) au lancement — bien au-dessus du plafond de 600 Mo, aucune attente necessaire",
+  "chapitre_13": {
+    "statut": "JOUE CETTE PASSE — 0 PASS, 0 FAILED, 11 BLOCKED_ENV, 5 DELEGUE_MA sur 16 instances (voir ist/kapitel-13.json)",
+    "cause_unique": "Les trois chantiers de la fixture (Musterstadt A/B/C, client KUNDE-MUSTER, paket/03-FIXTURE-5-MA.json#sites) et les trois vehicules associes (V-A/V-B/V-C) n'existent PAS ENCORE sur le staging — VERIFIE A L'ECRAN (BROWSER_STAGING), pas suppose : le selecteur Baustelle de Vorschlaege et le datalist Baustelle de l'onglet Fahrten ne portent que des chantiers d'anciennes campagnes (VT2609-B01..B07, BE-EL2 *, BE-S63-TL, U310 Baustelle Muster A/Beispiel B — ces deux derniers par coincidence de nom, pas notre fixture), et le JosanWahl Fahrzeug ne porte que 11 vehicules reels sans aucun V-A/V-B/V-C. Ces objets sont crees par le chapitre 6 (S027/S028, compte S1 seule) et le chapitre 11 (S052/S053, train Fuhrpark) — ni l'un ni l'autre dans mon perimetre, donc je ne les invente pas.",
+    "acquis_reel": [
+      "Harnais verifie de bout en bout sur ce compte : porte de connexion (coffre DPAPI lu, jamais affiche), garde reseau posee, etat de session ecrit et relu, navigation directe vers /fahrgemeinschaft confirmee (pathname exact)",
+      "Cartographie reelle des ancres de l'ecran Fahrgemeinschaft (5 onglets fg.reiter-*, fg.baustelle-wahl, fg.analyse, fg.vorschlag*, fg.entschieden*, fg.treffpunkt-aendern, fg-nicht-optimiert, einsatzleiter-fg-fahrer-fehlt, fg-problem-*) — utile a toute ligne qui rejouera ce chapitre",
+      "PIEGE NOMME pour la suite : le JosanWahl Fahrer de l'onglet Fahrten liste a la fois nos 5 employes du jeu (ids aleatoires : Alice Muster=rv7s7x8, Benoit Muster=zffs69a, Cem Muster=8k3zlj4, Daria Muster=1qht95a, Elena Beispiel=9bbz8ab) ET des fiches d'une autre campagne (VT2609) qui portent par coincidence les memes ids COURTS que nos comptes (« Jonas Weber »=id litteral « m01 », « Emre Kaya »=« m02», « Camille Perrin »=« m03», « Oliver Grant »=« m04 », « Lukas Brandt »=« m05 ») — NE JAMAIS choisir ces fiches homonymes-id a la place des notres",
+      "Confirmation directe (9 problemes deja listes sous l'onglet Probleme, non ouverts par prudence — sans lien etabli avec notre fixture, pas d'ecran capture pour eviter toute personne hors des 5 employes du jeu)"
+    ],
+    "non_joue_cette_passe": "Toutes les actions d'ecran reelles (analyse Vorschlaege, creation de trajet, signalement conducteur, cloture/Statistik) — bloquees en amont, voir ci-dessus",
+    "blancs_nommes_cette_passe": ["BLANC-TRAINFG-chap13-001 (S064)", "BLANC-TRAINFG-chap13-002 (S065-M01..M05)", "BLANC-TRAINFG-chap13-003 (S067-M01..M05)"],
+    "demandes_ma_ecrites_cette_passe": ["S066-M01", "S066-M02", "S066-M03 (le « Conducteur B » du contrat)", "S066-M04", "S066-M05"]
+  },
+  "ecart_d_application_trouve": "AUCUN — la cause est une dependance de monde (chapitres 6 et 11 pas encore joues), pas un defaut de Josan.",
+  "note_pour_la_coordination": "Ce chapitre ne peut pas avancer davantage tant que le chapitre 6 (S1, planning A/B/C) et le chapitre 11 (train Fuhrpark, V-A/V-B/V-C) n'ont pas pose leurs objets. Dès que l'un des deux est joue, une relecture rapide du selecteur Baustelle/Fahrzeug (voir scripts/sim5/kap13-explore.mjs, reutilisable tel quel) dira si ce chapitre peut repartir.",
+  "prochaine_action_exacte": "Rejouer scripts/sim5/kap13-explore.mjs des que le chapitre 6 et/ou 11 sont signales joues ; si les chantiers A/B/C et vehicules V-A/V-B/V-C apparaissent, jouer S064 (analyse sur le chantier A, date 2026-11-02, le plus proche du depart de la fixture), puis S065-M01 (creation du trajet A conducteur=Alice Muster/M01, vehicule=V-A, passager=Benoit Muster/M02, date 2026-11-02), S065-M03 (trajet B), S065-M05 (trajet C), et ecrire la demande MA correspondante pour l'ouverture cote salarie (deja preparee dans DEMANDES-MA.jsonl, a completer avec la preuve chantier/vehicule une fois le trajet reellement cree).",
+  "outils_utilises": ["scripts/sim5/comptes.mjs", "scripts/sim5/porte.mjs", "scripts/sim5/garde-reseau.mjs", "scripts/sim5/aides.mjs", "scripts/sim5/kap13-explore.mjs (nouveau, ajoute cette passe — reconnaissance de l'ecran Fahrgemeinschaft, reutilisable)"],
+  "note": "Aucun outil au-dela du harnais ; aucune page.clock ni date truquee ; aucune ecriture vers la production (garde reseau verifiee posee)."
+}
