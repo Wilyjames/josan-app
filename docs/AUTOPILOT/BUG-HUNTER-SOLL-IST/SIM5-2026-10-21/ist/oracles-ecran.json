@@ -1,0 +1,917 @@
+{
+  "schema": "sim5-s4-oracles-ecran-v1",
+  "genere_le": "2026-10-21T17:38:54.111Z",
+  "statut_global": "BLOCKED_ENV pour les 56 — le monde n'existe pas encore.",
+  "methode": "Stub des deux colonnes (écarts, blancs) exigées par CONSIGNES-SIM5.md §0 : aucun écart n'est mesurable à l'écran tant que le monde n'existe pas, donc les 56 lignes sont des BLANCS nommés, pas des silences. Rempli dès que WELT-SIM5.json porte les objets et que chaque ligne propriétaire a relu ses oracles (voir CARTE-ECRANS-S4.md).",
+  "build_servi": {
+    "staging": "index-DDW1eYaE.js (f7c4044bd, clause 555)",
+    "lu_le": "2026-10-21T17:22:42Z (19:22:42 Berlin), GET anonyme sur la racine du staging"
+  },
+  "repartition": {
+    "S1": 1,
+    "S2": 22,
+    "S3": 30,
+    "S4": 3,
+    "total": 56
+  },
+  "ecarts": [],
+  "blancs_resume": "Voir RUN/BLANCS.jsonl#BLANC-S4-01 pour la cause complète et la condition de fermeture.",
+  "oracles": [
+    {
+      "id": "SHIFT-GROSS-M01",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 17600,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 17600,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "SHIFT-GROSS-M02",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 15200,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 15200,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "SHIFT-GROSS-M03",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 16800,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 16800,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "SHIFT-GROSS-M04",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 14400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 14400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "SHIFT-GROSS-M05",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 18400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 18400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "UP-M03",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 7600,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 7600,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "BUERO-M05",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 8000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 8000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "PAID-MINUTES",
+      "checkpoint": "BASE",
+      "unite": "minutes",
+      "soll_recalcule": 2880,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 2880,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "GROSS-ALL",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 98000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 98000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "MONTH-GROSS-M01",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 17600,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 17600,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "MONTH-GROSS-M02",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 15200,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 15200,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "MONTH-GROSS-M03",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 24400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 24400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "MONTH-GROSS-M04",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 14400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 14400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "MONTH-GROSS-M05",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 26400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 26400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "OTHER-COSTS",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 60000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 60000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "WAGES-A",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 32800,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 32800,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COST-A",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 48800,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 48800,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "REVENUE-A",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 72000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 72000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "RESULT-A",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 23200,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 23200,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "WAGES-B",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 38800,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 38800,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COST-B",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 67800,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 67800,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "REVENUE-B",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 64000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 64000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "RESULT-B",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": -3800,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": -3800,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "WAGES-C",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 18400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 18400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COST-C",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 33400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 33400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "REVENUE-C",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 48000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 48000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "RESULT-C",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 14600,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 14600,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "PROJECT-COST",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 150000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 150000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "PROJECT-REVENUE",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 184000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 184000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "PROJECT-RESULT",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 34000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 34000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COMPANY-COST",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 158000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 158000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COMPANY-RESULT",
+      "checkpoint": "BASE",
+      "unite": "centimes EUR",
+      "soll_recalcule": 26000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 26000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "C-EXTRA-REVENUE",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 12000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 12000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "C-EXTRA-COST",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 7600,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 7600,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "C-FINAL-COST",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 41000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 41000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "C-FINAL-REVENUE",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 60000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 60000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "C-FINAL-RESULT",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 19000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 19000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COMPANY-FINAL-COST",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 165600,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 165600,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COMPANY-FINAL-REVENUE",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 196000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 196000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "COMPANY-FINAL-RESULT",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 30400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 30400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "C-PROFIT-DELTA",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 4400,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 4400,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "FINAL-MONTH-GROSS-M05",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 31000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 31000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "FINAL-GROSS-ALL",
+      "checkpoint": "C-EXTENSION",
+      "unite": "centimes EUR",
+      "soll_recalcule": 102600,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 102600,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "FINAL-PAID-MINUTES",
+      "checkpoint": "C-EXTENSION",
+      "unite": "minutes",
+      "soll_recalcule": 3000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 3000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "FUEL-PROPOSAL",
+      "checkpoint": "VARIANTS",
+      "unite": "centimes EUR",
+      "soll_recalcule": 2800,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 2800,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "FUEL-BALANCE",
+      "checkpoint": "VARIANTS",
+      "unite": "centimes EUR",
+      "soll_recalcule": -300,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": -300,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "ADVANCE-REMAINDER",
+      "checkpoint": "VARIANTS",
+      "unite": "centimes EUR",
+      "soll_recalcule": 2500,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 2500,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "ADVANCE-AFTER-STORNO",
+      "checkpoint": "VARIANTS",
+      "unite": "centimes EUR",
+      "soll_recalcule": 4000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 4000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "AZK-CLOSING",
+      "checkpoint": "VARIANTS",
+      "unite": "minutes",
+      "soll_recalcule": 360,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 360,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "MATERIAL-STOCK-ISSUED",
+      "checkpoint": "VARIANTS",
+      "unite": "pièces",
+      "soll_recalcule": 3,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 3,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S4",
+      "compte_qui_le_lira": "p-rolle-material (S4, moi)",
+      "blanc": "BLANC-S4-01"
+    },
+    {
+      "id": "MATERIAL-STOCK-PARTIAL",
+      "checkpoint": "VARIANTS",
+      "unite": "pièces",
+      "soll_recalcule": 5,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 5,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S4",
+      "compte_qui_le_lira": "p-rolle-material (S4, moi)",
+      "blanc": "BLANC-S4-01"
+    },
+    {
+      "id": "MATERIAL-STOCK-RETURNED",
+      "checkpoint": "VARIANTS",
+      "unite": "pièces",
+      "soll_recalcule": 10,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 10,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S4",
+      "compte_qui_le_lira": "p-rolle-material (S4, moi)",
+      "blanc": "BLANC-S4-01"
+    },
+    {
+      "id": "PSA-STOCK-DELIVERED",
+      "checkpoint": "VARIANTS",
+      "unite": "pièces",
+      "soll_recalcule": 15,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 15,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S1",
+      "compte_qui_le_lira": "verwaltung / chefin / teamleiter (S1)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "PSA-COST",
+      "checkpoint": "VARIANTS",
+      "unite": "centimes EUR",
+      "soll_recalcule": 2000,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 2000,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S3",
+      "compte_qui_le_lira": "statistiker / projektmanager / kraftstoff (S3)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "RATE-AFTER",
+      "checkpoint": "VARIANTS",
+      "unite": "centimes EUR",
+      "soll_recalcule": 19200,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 19200,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    },
+    {
+      "id": "NIGHT-NET",
+      "checkpoint": "VARIANTS",
+      "unite": "minutes",
+      "soll_recalcule": 450,
+      "niveau": "BLOCKED_ENV",
+      "actual": null,
+      "pourquoi_null": "le monde de jeu n'existe pas encore (WELT-SIM5.json : AUCUN OBJET DE JEU CREE) — ni les 5 MA ni les Baustellen A/B/C. Rien à lire à l'écran.",
+      "deja_concordant_au_moteur": {
+        "moteur": 450,
+        "ok": true
+      },
+      "ligne_propriétaire_de_l_ecran": "S2",
+      "compte_qui_le_lira": "p-rolle-lohn (S2)",
+      "blanc": "BLANC-S4-01 (volet « lignes propriétaires » — voir CARTE-ECRANS-S4.md, hors de mes comptes)"
+    }
+  ]
+}

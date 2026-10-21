@@ -15,16 +15,19 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { execSync } from "node:child_process";
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RUN = path.join(ICI, "..", "..");
 const REPO = path.join(RUN, "..", "..", "..", "..");
+// 21.10 soir (poste Windows) : import() exige file://, path.join seul rend
+// "C:\..." refuse par l'ESM loader.
+const importRepo = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 const fixture = JSON.parse(readFileSync(path.join(RUN, "paket", "03-FIXTURE-5-MA.json"), "utf8"));
-const { verwaltungRepository, VERWALTUNG_KEY } = await import(path.join(REPO, "src/modules/verwaltung/repository.js"));
-const { ABSCHLUSS_KEY } = await import(path.join(REPO, "src/modules/abschluss/repository.js"));
-const { sGet, sSet } = await import(path.join(REPO, "src/lib/storage.js"));
+const { verwaltungRepository, VERWALTUNG_KEY } = await importRepo("src/modules/verwaltung/repository.js");
+const { ABSCHLUSS_KEY } = await importRepo("src/modules/abschluss/repository.js");
+const { sGet, sSet } = await importRepo("src/lib/storage.js");
 
 const MOIS_HIST = fixture.timeline_flags?.historical_closure_variant_month
   || JSON.parse(readFileSync(path.join(RUN, "paket", "03-FIXTURE-5-MA.json"), "utf8")).historical_closure_variant_month

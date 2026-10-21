@@ -10,15 +10,18 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { execSync } from "node:child_process";
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RUN = path.join(ICI, "..", "..");
 const REPO = path.join(RUN, "..", "..", "..", "..");
+// 21.10 soir (poste Windows) : import() exige file://, path.join seul rend
+// "C:\..." refuse par l'ESM loader.
+const importRepo = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 const fixture = JSON.parse(readFileSync(path.join(RUN, "paket", "03-FIXTURE-5-MA.json"), "utf8"));
-const { normFunktion } = await import(path.join(REPO, "src/lib/funktionen.js"));
-const { normFin } = await import(path.join(REPO, "src/lib/geld.js"));
+const { normFunktion } = await importRepo("src/lib/funktionen.js");
+const { normFin } = await importRepo("src/lib/geld.js");
 
 const codes = [...new Set(fixture.employees.flatMap((e) => [e.function, ...(e.functions || [])]))].filter(Boolean);
 const sigles = codes.map((c) => ({ code: c, normalise: normFunktion(c), change: normFunktion(c) !== c }));

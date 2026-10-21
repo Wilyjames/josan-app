@@ -15,8 +15,14 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { execSync } from "node:child_process";
+
+// 21.10 soir (reprise S4, poste Windows de Wilfrid) : import() exige une URL
+// file://, jamais un chemin brut — sur Windows path.join rend "C:\..." que
+// l'ESM loader refuse (protocole "c:" non supporte). Ne change aucun import
+// NOMME, seulement la forme de son argument.
+const importRepo = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 
 // Ce fichier vit sous RUN/evidence/oracles-moteur/ ; le dépôt est donc trois
 // niveaux au-dessus (RUN/evidence/oracles-moteur -> RUN -> SIM5-2026-10-21 est
@@ -31,18 +37,18 @@ const sollRecalcul = JSON.parse(readFileSync(path.join(RUN, "SOLL-RECALCUL.json"
 const sollById = new Map(sollRecalcul.lignes.map((l) => [l.id, l]));
 
 // ---------- imports du moteur réel ----------
-const lohn = await import(path.join(REPO, "src/lib/lohn.js"));
-const vertrag = await import(path.join(REPO, "src/lib/vertrag.js"));
-const konditionen = await import(path.join(REPO, "src/modules/lohn/konditionen.js"));
-const kraftstoff = await import(path.join(REPO, "src/modules/kraftstoff/logic.js"));
-const material = await import(path.join(REPO, "src/modules/material/logic.js"));
-const antraege = await import(path.join(REPO, "src/modules/antraege/timeline.js"));
-const verwaltung = await import(path.join(REPO, "src/modules/verwaltung/logic.js"));
-const statistik = await import(path.join(REPO, "src/modules/statistik/logic.js"));
+const lohn = await importRepo("src/lib/lohn.js");
+const vertrag = await importRepo("src/lib/vertrag.js");
+const konditionen = await importRepo("src/modules/lohn/konditionen.js");
+const kraftstoff = await importRepo("src/modules/kraftstoff/logic.js");
+const material = await importRepo("src/modules/material/logic.js");
+const antraege = await importRepo("src/modules/antraege/timeline.js");
+const verwaltung = await importRepo("src/modules/verwaltung/logic.js");
+const statistik = await importRepo("src/modules/statistik/logic.js");
 // 21.10 (reprise S4) : le dépôt Verwaltung et le stockage, pour EXÉCUTER la
 // vraie porte de livraison PSA au lieu de recopier sa formule.
-const verwaltungRepo = await import(path.join(REPO, "src/modules/verwaltung/repository.js"));
-const stockage = await import(path.join(REPO, "src/lib/storage.js"));
+const verwaltungRepo = await importRepo("src/modules/verwaltung/repository.js");
+const stockage = await importRepo("src/lib/storage.js");
 const { verwaltungRepository, VERWALTUNG_KEY } = verwaltungRepo;
 const { sGet, sSet } = stockage;
 

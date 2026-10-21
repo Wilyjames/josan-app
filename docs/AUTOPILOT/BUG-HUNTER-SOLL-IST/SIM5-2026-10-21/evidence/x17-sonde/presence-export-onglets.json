@@ -1,0 +1,44 @@
+{
+  "quand": "2026-10-21T17:33:38.785Z",
+  "nature": "SONDE DE PRÉSENCE, SUITE (tous les onglets mat-volet-*), PAS X17",
+  "konto": "p-rolle-material",
+  "onglets": [
+    {
+      "anker": "mat-volet-woche",
+      "chargement_parti": true,
+      "commandes_export": [],
+      "nombre": 0,
+      "capture": "p-rolle-material-material-mat-volet-woche.png"
+    },
+    {
+      "anker": "mat-volet-bestand",
+      "chargement_parti": true,
+      "commandes_export": [],
+      "nombre": 0,
+      "capture": "p-rolle-material-material-mat-volet-bestand.png"
+    },
+    {
+      "anker": "mat-volet-verbrauch",
+      "chargement_parti": true,
+      "commandes_export": [],
+      "nombre": 0,
+      "capture": "p-rolle-material-material-mat-volet-verbrauch.png"
+    },
+    {
+      "anker": "mat-volet-abgleich",
+      "chargement_parti": true,
+      "commandes_export": [],
+      "nombre": 0,
+      "capture": "p-rolle-material-material-mat-volet-abgleich.png"
+    }
+  ],
+  "maison_posee": true,
+  "build_servi": "index-DDW1eYaE.js",
+  "onglets_annonces_par_la_page": [
+    "mat-volet-woche",
+    "mat-volet-bestand",
+    "mat-volet-verbrauch",
+    "mat-volet-abgleich"
+  ],
+  "abandons_garde": []
+}

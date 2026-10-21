@@ -1,17 +1,17 @@
 {
   "schema": "sim5-s4-x19-origine-moteur-v1",
-  "genere_le": "2026-10-21T13:53:40.386Z",
+  "genere_le": "2026-10-21T17:24:01.665Z",
   "niveau": "ENGINE",
   "transversal": "X19-ORIGIN",
   "ferme_x19": false,
   "avertissement": "ENGINE ne ferme jamais un transversal d'écran. X19 se jouera sous p-rolle-fuhrpark et p-rolle-material quand le monde existera. Ce banc dit QUOI comparer à QUOI là-bas.",
   "code_mesure": {
-    "head": "09d0e3ab7aa2c36eb316e95cb2cb24ddee591f26",
+    "head": "ff20308796f652f60920a01edc6e2cf6d9b30d3e",
     "src_modifie": []
   },
   "build_servi": {
-    "staging": "index-CpZ1VDes.js",
-    "lu_le": "2026-10-21T15:51:40+02:00"
+    "staging": "index-DDW1eYaE.js (f7c4044bd, clause 555)",
+    "lu_le": "2026-10-21T17:22:42Z (19:22:42 Berlin), GET anonyme sur la racine du staging"
   },
   "volet_carburant": {
     "entrees_fixture": {
