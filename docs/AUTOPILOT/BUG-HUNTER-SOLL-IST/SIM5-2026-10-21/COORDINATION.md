@@ -185,3 +185,55 @@ disparu sur 555 se ferme « périmé par la bascule », preuve à l'appui.
 La contre-épreuve de S2 n'est pas sautée : elle se jouera quand S2 ouvrira
 (au premier chapitre poussé), et **aucun correctif n'entre dans la campagne
 sans la relecture d'écran de la ligne de mesure propriétaire**.
+
+## 21.10, 21 h — la file de la coordination
+
+O1 a rendu son lot (20 h 50) : X14-01 routé vers O2 (en cours avec les
+jumelles DST), X12-01 et X14-02 en SOLL_TO_DECIDE chez Wilfrid — sa règle du
+12.09 (Wortlaut 208, « la langue se change aussi localement ») contredit le
+Soll de X12, une seule décision ferme les deux. Le geste ② (la règle DST en
+toutes lettres sur /plan) part maintenant sur la ligne O1 redevenue libre ;
+il ne S'INTÈGRE qu'avec l'alignement d'O2, ensemble, par la coordination.
+
+La file, dans l'ordre : ③ O6 (six textes DST) part quand O6 rend son lot
+X16 ; S2 (contre-épreuve : kapitel-01 est poussé, les 29 écarts de S5
+attendent leur regard adverse) part à la même fenêtre, pour ne pas empiler
+deux lignes navigateur de plus pendant que S1 joue. Et l'atterrissage couplé
+spiegelVergessen (O2) + appel AuthGate (O1) reste à la coordination.
+
+
+## 21.10, 21 h 25 — le lot de la reprise est rendu, trois lignes s'ouvrent, la file se recale
+
+O1 et O6 ont rendu et poussé. O6 : sa part corrigée (dont la porte `ttSatz`
+pour les phrases à nombre), 19 routages vers O1 (7), O4 (5), O7 (5), O3 (1),
+O5 (1) ; traductions turques posées sans locuteur et nommées douteuses, pluriel
+polonais structurellement bancal avec une marque unique — deux faits pour
+Wilfrid. O1 : X14-01 routé vers O2, X12-01 et X14-02 en SOLL_TO_DECIDE
+(décision « langue du bureau » chez Wilfrid ; `josan:navigation` versée au même
+dossier).
+
+**S'ouvrent maintenant, le lot en main : O4 (5 entrées), O7 (5 entrées), S2**
+(contre-épreuve : kapitel-01 et les verdicts des correcteurs, sur la branche de
+reprise `sim5-s2-reprise-21-10`, l'arbre partagé tenant encore `mesure-s2`).
+O4 et O7 reçoivent le droit explicite de fondre `origin/sim5/korrektur-o6`
+dans LEUR branche (ttSatz et les clefs y vivent) ; S2 le droit de la fondre
+dans la sienne pour REJOUER en adversaire.
+
+**La file** : les 7 entrées vers O1 + `styles.js` attendent la fin du geste ②
+(une seule session par ligne) ; O3 attend les routages d'O2 (differenz,
+MINUTEN_MAX) pour ouvrir avec son lot complet ; O5 (1 entrée) ouvre à la même
+fenêtre ; le geste ③ (six textes DST) part quand O1-plan aura routé ses clefs ;
+la relecture d'écran de S5 vient APRÈS intégration et pose sur le staging —
+l'arbre de campagne ne reçoit AUCUNE correction avant la pose (un instrument
+en avance mesurerait un autre programme que l'écran).
+
+**21.10, 21 h 40 — chapitre 2 rendu, et deux instances attendent les comptes de
+S2.** Le semeur a créé KUNDE-MUSTER (type LNW=FWD, la décision (b) de Wilfrid
+appliquée à l'écran), 0 FAILED, et il a trouvé une erreur de MON plan de jeu :
+Stammdaten→Kombinationen est gardée par DARF_RECHTE_AENDERN, verwaltung ne la
+voit pas — S007/S009 joués sous master, le plan se corrige, pas l'app. En file
+nouvelle : **S008 (p-rolle-lohn) et S009.P01 (p-rolle-lnb) se jouent sous les
+comptes de S2** — à donner à la ligne S2 à sa prochaine fenêtre, avec le
+contrat de ces deux instances dans le brief. S1 repart sur le chapitre 3
+(S010-S022) avec la garde de charge machine (un refus sous charge est un fait
+machine, pas un défaut Josan).

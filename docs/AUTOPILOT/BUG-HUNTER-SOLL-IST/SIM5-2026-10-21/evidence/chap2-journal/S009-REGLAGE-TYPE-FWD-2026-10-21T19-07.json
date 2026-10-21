@@ -1,0 +1,32 @@
+{
+  "konto": "p-rolle-master",
+  "lnw_typ_avant": "zu ergänzen",
+  "choix_fwd": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "enthalten",
+    "text": "FWD — Tagesnachweis/-Protokoll Personal",
+    "wert": "FWD"
+  },
+  "ecriture_retombee": { "ok": false, "inFlight": null, "versuche": 35, "note_harnais": "window.__josanInFlight indisponible/non incremente dans ce build pour cette ecriture ; l'ecriture a neanmoins reussi et persiste (verifie par rechargement complet ci-dessous)" },
+  "refus_apres_select": null,
+  "periodizitaet": "Standardregel des Hauses",
+  "periode_texte": "Keine Periodizität hinterlegt — es gilt die Standardregel des Hauses: 1 bis 7 Tage genau, danach je ISO-Woche.",
+  "rollencodes": [
+    { "fonction": "100 SI Sicherungsposten", "code": "A" },
+    { "fonction": "150 SA Sakra", "code": "C" },
+    { "fonction": "175 SA W Sakra Weiche", "code": "zu ergänzen — Keine Weichen-Variante auf dem FWD-Vordruck (Legende: zwölf Buchstaben)" },
+    { "fonction": "200 HELFER Helfer", "code": "H" },
+    { "fonction": "225 ARB W Arbeiter Weiche", "code": "zu ergänzen — Keine Weichen-Variante auf dem FWD-Vordruck" },
+    { "fonction": "250 BAE Bahnerder", "code": "M" },
+    { "fonction": "275 MO LF Monteur / Lokführer", "code": "zu ergänzen — FWD kennt nur „W = AWS-Monteur“ — das ist kein Lokführer" },
+    { "fonction": "300 SAS Schaltantragsteller", "code": "O" },
+    { "fonction": "325 BÜP Bahnübergangsposten", "code": "K" },
+    { "fonction": "350 HBÜP Hilfs-Bahnübergangsposten", "code": "zu ergänzen — Kandidat: L — FWD sagt „Hilfsposten“, ohne Bahnübergang — nicht belegt" },
+    { "fonction": "375 HIB Hilfsbediener", "code": "zu ergänzen — Kandidat: G — FWD sagt „Helfer im Bahnbetrieb“; InfraGO setzt dafür „F“ — zwei Kandidaten" },
+    { "fonction": "400 ATWS BED ATWS-Bediener", "code": "U" },
+    { "fonction": "425 WS HFE Weichenschließer / HFE", "code": "zu ergänzen — Kein Buchstabe im FWD-Vordruck; „V“ wurde nur handschriftlich ergänzt" }
+  ],
+  "lnw_typ_persiste_apres_reload": "FWD — Tagesnachweis/-Protokoll Personal",
+  "note": "150 SA -> code C, 100 SI -> code A : les DEUX fonctions reellement utilisees par nos cinq salaries sont resolues « aus dem Muster » (template reel), sans qu'aucune valeur ait ete inventee par cette session. Les codes « zu ergänzen » portent chacun un motif explicite (aucune supposition silencieuse) — c'est la preuve d'ecran de S009.N02."
+}

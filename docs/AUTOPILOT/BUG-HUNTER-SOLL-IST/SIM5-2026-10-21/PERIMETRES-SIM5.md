@@ -100,6 +100,26 @@ Chacune ne modifie que ses fichiers. Une cause hors périmètre part dans
 Modules non attribués (`demo`, `diagnose`, `gemeinsam`, `pwa`, `tutorial`,
 `tutorial-integriert`) : personne n'y touche sans que la coordination l'ait dit.
 
+**`src/styles.js` : à O1 — attribué le 21.10 à 21 h 20**, quand O6 a trouvé une
+cause dedans (`.datum-anzeige`, insets fixes) et que ce fichier n'appartenait à
+personne. La feuille de la maison va avec la coque. ⚠ **La règle du gabarit,
+apprise dans le sang le 12.09** : `styles.js` n'est PAS un fichier CSS, c'est un
+gabarit JavaScript (`export const css = \`…\``). Un accent grave dans un
+commentaire CSS referme le gabarit et casse TOUTE l'app (23 bancs rouges d'un
+coup, aucun ne parlait de style) ; un `${` y serait interprété. Jamais d'accent
+grave ni de `${` dans ce fichier, même en commentaire, et après CHAQUE écriture :
+`node -e "import('./src/styles.js').then(m=>console.log(m.css.length))"` — deux
+secondes qui valent une suite. La même règle vaut pour le CSS en chaîne de
+`src/AuthGate.jsx`. Et **recouvrir une règle n'est pas la corriger** : on
+corrige la règle à sa source.
+
+**Le prêt du dictionnaire s'élargit — 21.10 à 21 h 20.** Le lot X16 d'O6 est
+rendu ; O4 et O7 reçoivent ses routages et peuvent AJOUTER leurs clefs à
+`src/i18n.js` (chacune les siennes, en fin de bloc, jamais une retouche des
+clefs d'autrui) ; `ttSatz`/`ttSatzFor` (posés par O6) s'appellent, ne se
+réécrivent pas. Les conflits d'ajouts entre branches se résolvent à
+l'intégration, par la coordination.
+
 ## La première tâche de chacun, avant qu'un écart n'existe
 
 Un écart n'arrive qu'une fois le monde bâti. En attendant, personne ne tourne à
