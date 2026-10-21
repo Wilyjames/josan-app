@@ -4,17 +4,31 @@
   "role": "les formes — X16 langues/375px, X12 persistance, X14 changement de compte, X18 périodes/DST, X15 inconnu/vide/zéro, chapitre 29 (sa part visible)",
   "branche": "sim5/mesure-s5",
   "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
-  "maj_le": "2026-10-21T11:24:00+02:00",
+  "maj_le": "2026-10-21T13:40:00+02:00",
+  "bloque": false,
+  "modele_reel_de_cette_session": {
+    "configure": "claude-opus-5",
+    "servi": "claude-opus-5",
+    "lu_le": "2026-10-21T13:35:00+02:00",
+    "source": "get_session (claude-code-remote), session_011Rg1TtR8jJsqmR24KG2dN9",
+    "a_savoir": "RUN.md fixe « Mesure : claude-sonnet-5. Correction : claude-opus-5 » et dit que le modèle réel de chaque agent est relu dans son transcript après lancement. Le titre de cette session est « SONNET 5 · S5 formes et langues (reprise) », mais le modèle configuré ET servi est claude-opus-5. Ce n'est donc PAS une session Sonnet 5 : la ligne de mesure S5 tourne sur Opus 5. Ni 5.5 d'aucun côté (clause 548 respectée). C'est à Wilfrid de dire si la mesure doit être rejouée sur Sonnet 5 ; les mesures déjà faites sont des relevés d'écran, pas des jugements de modèle. Les messages de commit portent le pied demandé par le brief de la ligne (« Claude Sonnet 5 ») : c'est la convention de nommage de la ligne, et cette entrée-ci est le fait."
+  },
+  "blocage_precedent_leve": {
+    "quoi": "JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement",
+    "etat": "LEVÉ — vérifié par kampagneCoffreVorhanden() : { da: true, art: \"umgebung\" }. Le mot de passe n'a jamais été affiché, écrit, ni passé en argument.",
+    "second_mur_trouve_et_contourne_proprement": "comptes.mjs#ouvrirCompte délègue la connexion à anmelden.mjs#kontoAnmelden, qui pose sur le contexte de connexion la garde du JEU À BLANC (netz.mjs#gardeSetzen). Elle abandonnait POST /auth/v1/token et rendait « le formulaire de connexion TIENT » pour les deux comptes. CONSIGNES §3 demande la garde du JEU RÉEL (garde-reseau.mjs) sur chaque contexte : scripts/sim5/s5-ouvrir.mjs la pose dès le premier octet. Résultat mesuré : les deux comptes connectés, maison posée, 0 requête abandonnée. Aucun fichier partagé modifié."
+  },
   "fait": [
-    "Branche sim5/mesure-s5 posée depuis origin/sim5/kampagne, npm ci exécuté.",
-    "Lu en entier CONSIGNES-SIM5.md, PERIMETRES-SIM5.md, RUN.md.",
-    "Inventaire (depuis le code source, présumé — pas encore visité à l'écran) des écrans de bureau des deux modules : 8 composants src/modules/unterkunft/components/*, 6 composants src/modules/fahrgemeinschaft/components/*.",
-    "Relevé les six codes de langue de la maison dans src/i18n.js : de, fr, en, tr, pl, ro.",
-    "Lu les étapes du contrat S058-S067 (chapitres 12-13, hors de ma tâche actuelle — pas demandées maintenant) et S141-S144 (chapitre 29) pour situer la part visible avec mes deux profils.",
-    "Écrit RUN/FORMES-BASE.md, RUN/ist/formes-X16.json, RUN/ist/formes-X12-X14.json, RUN/ist/formes-X18-X15.json, RUN/ist/kapitel-29-s5.json : tous BLOCKED_ENV, aucune mesure d'écran n'a eu lieu."
+    "Branche sim5/mesure-s5 reprise depuis origin/sim5/mesure-s5, fusionnée avec origin/sim5/kampagne, npm ci (y compris xlsx, comme pour S1).",
+    "Lu en entier CONSIGNES-SIM5.md (point 0 inclus), PERIMETRES-SIM5.md, RUN.md, HARNAIS-NOTES.md, RUN/etat/S5.json de la session précédente.",
+    ".env minimal reposé (deux hôtes, aucune clé — gitignoré) : garde-reseau.mjs en a besoin. Hôtes vérifiés : staging sbiwnyrmfroabvnbjslj, production uvtruhrykxkvjutbzkup.",
+    "s5-ouvrir.mjs : les deux comptes de S5 ouverts sur le staging en ligne, garde du jeu réel posée dès la connexion. Aucun compte d'une autre ligne n'a été ouvert : le script le refuse par construction.",
+    "INVENTAIRE VU (il remplace l'inventaire PRÉSUMÉ de la session précédente) : p-rolle-unterkunft voit 17 vues de bureau, p-rolle-fahrgemeinschaft 19 (les 17 plus fzliste et fzzuord). Les noms de composants listés auparavant depuis src/ n'étaient pas des écrans adressables : les écrans de bureau sont les [data-view] de nav.side-nav. Preuve : evidence/s5-reperage/menus.json.",
+    "Le sélecteur de langue du bureau N'EST PAS un <select> : la maison rend JosanWahl (div.jw.mbt-lang > button.jw-knopf, feuille div.jw-blatt[role=listbox] posée par portail dans le corps). Mesuré : l'écran de bureau porte ZÉRO <select>. Les six langues sont offertes et prennent : htmlLang suit (de-DE, fr-FR, en-GB, tr-TR, pl-PL, ro-RO).",
+    "s5-dico.mjs : le filtre de confidentialité des preuves. Le staging porte des fiches réelles importées — mesuré, /unterkunft affiche le nom d'une personne qui n'est pas des cinq du jeu. Seule une chaîne reconnue comme texte de la maison (13 180 clés du dictionnaire, 42 815 littéraux de src/) entre dans une preuve, et tout nombre y est masqué.",
+    "RUN/DEMANDES-MA.jsonl : neuf demandes écrites à S1 (les cinq langues des dossiers salariés, le motif d'un refus à 375 px, S141 et S142 par salarié, la bascule bureau↔salarié de X14)."
   ],
-  "bloque": true,
-  "pourquoi": "Aucun compte ne peut être ouvert dans cette session cloud. Vérifié par le code même de la maison, en lecture seule, sans rien tenter de contourner : scripts/v10/oeil/vt2609-anmeldung.mjs#kampagneCoffreVorhanden() rend { da: false, grund: \"coffre des comptes de campagne absent (/root/JosanV10/rollen-konten.credential.xml, et JOSAN_V10_KAMPAGNE_PASSWORT non posee)\" } — le coffre DPAPI est un objet Windows (ce conteneur est Linux) et la variable d'environnement JOSAN_V10_KAMPAGNE_PASSWORT est absente ici. Aucun état de session Playwright préexistant non plus pour mes deux comptes (scripts/v10/lauf4/ecran/konten.mjs#statePfad : absent pour p-rolle-unterkunft et p-rolle-fahrgemeinschaft, quel que soit le dossier résolu dans ce conteneur). Conforme à CONSIGNES-SIM5.md §4 : « S'il est absent : arrête-toi et dis-le, ne contourne pas. »",
-  "prochaine_action_exacte": "Dès que JOSAN_V10_KAMPAGNE_PASSWORT est posé dans l'environnement de cette session (réglages de l'environnement cloud, variable réseau/secret — jamais collé dans le chat), OU qu'un état de session Playwright valide pour p-rolle-unterkunft et p-rolle-fahrgemeinschaft est déposé hors dépôt dans le dossier d'état résolu par scripts/v10/lauf4/ecran/konten.mjs#stateDir : reprendre la première tâche (RUN/FORMES-BASE.md, six langues + 375px sur les écrans déjà listés dans ce fichier), puis les quatre transversaux et le chapitre 29, chacun déjà squeletté dans RUN/ist/. Rien à corriger entre-temps : S5 ne corrige pas de code.",
-  "pas_de_demande_ma_pour_l_instant": "Aucune ligne écrite dans RUN/DEMANDES-MA.jsonl : je n'ai pas encore pu observer mes propres écrans de bureau, donc je ne connais pas encore le besoin précis d'un écran vu par un Mitarbeiter. Pressenti pour plus tard : la part Unterkunft/Fahrgemeinschaft visible depuis une session Mitarbeiter (logement affecté, trajet affecté, signalement d'un problème de séjour — S059/S061/S063/S066), dans les cinq langues des salariés, pour compléter X16. À écrire une fois le blocage levé et le besoin confirmé à l'écran."
+  "en_cours": "Le balayage complet six langues × deux largeurs × tous les écrans des deux profils tourne (s5-base.mjs). Les quatre transversaux et le chapitre 29 suivent (s5-transversaux.mjs, écrit et vérifié syntaxiquement, pas encore joué : un seul navigateur à la fois).",
+  "prochaine_action_exacte": "1. Attendre la fin de s5-base.mjs, puis jouer s5-rendre-x16.mjs → ist/formes-X16.json et réécrire FORMES-BASE.md avec les mesures réelles. 2. Jouer s5-transversaux.mjs → ist/formes-X12-X14.json, ist/formes-X18-X15.json, ist/kapitel-29-s5.json. 3. Captures d'élément sous evidence/, uniquement des éléments dont tout le texte est un texte de la maison. 4. Commiter et pousser sur sim5/mesure-s5 uniquement.",
+  "ne_corrige_aucun_code": true
 }

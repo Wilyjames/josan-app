@@ -34,6 +34,17 @@ const langueALEcran = (page) => page.evaluate(() => {
   return { htmlLang: document.documentElement.lang, selecteur: k ? (k.innerText || "").split("\n")[0].trim() : null };
 });
 
+/** On ecrit APRES CHAQUE BLOC : une mesure qui tombe au bloc suivant ne doit
+ *  pas emporter celles qui ont deja eu lieu (lecon du 21.10 : une reconnexion
+ *  refusee a fait perdre X12 et X14 deja mesures). */
+const SORTIE = join(RUN, "evidence", "s5-transversaux");
+mkdirSync(SORTIE, { recursive: true });
+function sauver(ou) {
+  R.dernier_bloc_ecrit = ou;
+  writeFileSync(join(SORTIE, "brut.json"), JSON.stringify(R, null, 1));
+  console.log(`  (ecrit : evidence/s5-transversaux/brut.json apres ${ou})`);
+}
+
 const browser = await navigateurS5();
 try {
 
@@ -42,7 +53,7 @@ try {
 //  « Relire apres rechargement ET dans une nouvelle session, puis chez
 //    l'autre consommateur du meme fait. Aucune valeur seulement locale. »
 // ============================================================
-{
+try {
   const X = { cas: [] };
   R.X12 = X;
   // --- CAS A : le choix de langue du bureau.
@@ -134,14 +145,15 @@ try {
       : null,
   });
   console.log("X12 : " + X.cas.length + " cas mesures");
-}
+  sauver("X12");
+} catch (e) { R.X12.erreur = String(e && e.message || e); console.error("X12 interrompu : " + R.X12.erreur); sauver("X12 (interrompu)"); }
 
 // ============================================================
 //  X14 · CHANGEMENT DE COMPTE, SUR UN APPAREIL PARTAGE
 //  « Deconnexion puis reconnexion d'un profil a l'autre — caches, pieces et
 //    commandes restent au bon proprietaire. »
 // ============================================================
-{
+try {
   const X = { cas: [] };
   R.X14 = X;
   const c = await ouvrirCompteS5(browser, "p-rolle-unterkunft");
@@ -208,15 +220,32 @@ try {
     } else {
       X.cas.push({ id: "X14-ACCOUNT/bureau-vers-bureau", statut: "BLOCKED_ENV", cause: `la reconnexion de p-rolle-fahrgemeinschaft dans le meme contexte a echoue : ${rc.grund}`, sortie: avantTout.sortie });
     }
-  } finally { await fermerCompteS5(c).catch(() => {}); }
-  console.log("X14 : " + X.cas.length + " cas mesures");
-}
+  } finally {
+    // ⚠ NE PAS appeler fermerCompteS5 ici. Ce contexte porte maintenant la
+    // session de p-rolle-fahrgemeinschaft (c'est l'epreuve meme de X14), et
+    // fermerCompteS5 ecrirait cet etat dans le FICHIER de p-rolle-unterkunft :
+    // le prochain « ouvrir p-rolle-unterkunft » ouvrirait l'autre compte sans
+    // le dire. On ferme sans rien ecrire, et on retire les deux etats pour que
+    // chaque compte se reconnecte proprement par la porte.
+    await c.context.close().catch(() => {});
+    const { unlinkSync, existsSync } = await import("node:fs");
+    const { statePfad } = await import("../../../../../../scripts/v10/lauf4/ecran/konten.mjs");
+    const { SIM5_STATE_DIR } = await import("./comptes.mjs");
+    for (const k of COMPTES_S5) {
+      const f = statePfad(SIM5_STATE_DIR, k);
+      try { if (existsSync(f)) unlinkSync(f); } catch { /* deja parti */ }
+    }
+    R.X14.note_etats = "Les deux etats de session ont ete retires apres X14 : le contexte de l'epreuve portait la session du SECOND compte, et le reecrire sous le nom du premier aurait melange les deux. Chaque compte se reconnecte ensuite par la porte.";
+  }
+  console.log("X14 : " + X.cas.length + " cas mesures (etats de session retires ensuite)");
+  sauver("X14");
+} catch (e) { R.X14.erreur = String(e && e.message || e); console.error("X14 interrompu : " + R.X14.erreur); sauver("X14 (interrompu)"); }
 
 // ============================================================
 //  X15 · INCONNU, VIDE, ZERO   ·   X18 · PERIODES ET DST
 //  ET LA PART BUREAU DU CHAPITRE 29.
 // ============================================================
-{
+try {
   const c = await ouvrirCompteS5(browser, "p-rolle-unterkunft");
   try {
     await ankommen(c.page, STAGING, "/");
@@ -254,6 +283,7 @@ try {
       });
     }
     console.log("X15 : " + X15.cas.length + " ecrans mesures");
+    sauver("X15");
 
     // ---------- X18 ----------
     const X18 = { cas: [], note_horloge: "aucune horloge n'a ete touchee : les periodes mesurees sont des periodes REELLES (semaine du 19 au 25.10.2026, qui porte le passage a l'heure d'hiver du dimanche 25.10.2026 ; bord de mois octobre→novembre)." };
@@ -284,6 +314,7 @@ try {
       });
     }
     console.log("X18 : " + X18.cas.length + " ecrans mesures");
+    sauver("X18");
 
     // ---------- CHAPITRE 29, PART BUREAU ----------
     const K = { S141: {}, S142: {}, S143: {}, S144: {} }; R.KAP29 = K;
@@ -384,11 +415,11 @@ try {
       statut: "PARTIEL",
     };
     console.log("chapitre 29 : part bureau mesuree");
+    sauver("KAP29");
   } finally { await fermerCompteS5(c); }
-}
+} catch (e) { R.erreur_bloc_3 = String(e && e.message || e); console.error("X15/X18/chapitre 29 interrompu : " + R.erreur_bloc_3); sauver("bloc 3 (interrompu)"); }
 
 } finally { await browser.close().catch(() => {}); }
 
-mkdirSync(join(RUN, "evidence", "s5-transversaux"), { recursive: true });
-writeFileSync(join(RUN, "evidence", "s5-transversaux", "brut.json"), JSON.stringify(R, null, 1));
+writeFileSync(join(SORTIE, "brut.json"), JSON.stringify(R, null, 1));
 console.log("\necrit : evidence/s5-transversaux/brut.json");

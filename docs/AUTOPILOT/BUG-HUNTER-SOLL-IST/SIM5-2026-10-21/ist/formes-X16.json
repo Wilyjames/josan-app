@@ -1,126 +1,3600 @@
 {
-  "schema": "sim5-ist-s5-v1",
-  "crosscut": "X16-LANG",
-  "titre": "Langues et mobile",
-  "ligne": "S5",
-  "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
-  "generated_le": "2026-10-21T11:24:00+02:00",
-  "blocage": {
-    "statut": "BLOCKED_ENV",
-    "grund": "Aucun compte ouvrable dans cette session cloud : JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement, coffre DPAPI Windows inapplicable sous Linux (kampagneCoffreVorhanden() -> da:false), aucun état de session Playwright préexistant pour p-rolle-unterkunft ni p-rolle-fahrgemeinschaft. Voir RUN/FORMES-BASE.md."
+ "schema": "sim5-ist-crosscut-v1",
+ "ligne": "S5",
+ "crosscut": "X16-LANG",
+ "titre": null,
+ "mesure_le": "2026-10-21T10:45:52.327Z",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "statut": "FAILED",
+ "portee_mesuree": {
+  "comptes": [
+   "p-rolle-unterkunft",
+   "p-rolle-fahrgemeinschaft"
+  ],
+  "langues": [
+   "de",
+   "fr",
+   "en",
+   "tr",
+   "pl",
+   "ro"
+  ],
+  "largeurs": [
+   1440,
+   375
+  ],
+  "ecrans_par_compte": {
+   "p-rolle-unterkunft": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "msgs",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "abweichungen",
+    "dokumentation",
+    "konto",
+    "showroom"
+   ],
+   "p-rolle-fahrgemeinschaft": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "msgs",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fzliste",
+    "fzzuord",
+    "abweichungen",
+    "dokumentation",
+    "konto",
+    "showroom"
+   ]
   },
-  "langues_de_la_maison": ["de", "fr", "en", "tr", "pl", "ro"],
-  "largeurs": ["bureau (>=1280px)", "375px"],
-  "pieges_de_mesure_retenus": [
-    "matchMedia ne suit pas un redimensionnement : remesurer après le changement de largeur, pas pendant.",
-    "un défilement animé fausse la mesure : attendre son arrêt avant de lire.",
-    "innerText sous un <details> fermé ne rend rien : l'ouvrir d'abord, ou mesurer l'élément visible.",
-    "ne pas mesurer le besoin d'un élément déjà comprimé par un style qui masque le débordement.",
-    "trois largeurs ne trouvent pas un intervalle : mesurer exactement 375px, pas une valeur voisine.",
-    "une phrase qui porte un nombre n'est pas une clé de traduction manquante."
-  ],
-  "ecrans": [
-    {
-      "id": "X16-U-BEREICH", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
+  "selecteur_de_langue": {
+   "p-rolle-unterkunft": {
+    "375": {
+     "atteignable": true,
+     "visible": true,
+     "titre": null,
+     "options": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "grund": null
     },
-    {
-      "id": "X16-U-UEBERSICHT", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-U-HAEUSER", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-U-VERTRAEGE", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-U-ZUORDNUNGEN", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-U-ENTSCHEIDUNG", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-U-PARAMETER", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-U-WAECHTER", "module": "unterkunft", "profil": "p-rolle-unterkunft",
-      "fichier_source": "src/modules/unterkunft/components/UnterkunftWaechter.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-F-BEREICH", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
-      "fichier_source": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-F-VORSCHLAEGE", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
-      "fichier_source": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-F-SZENARIEN", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
-      "fichier_source": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-F-PROBLEME", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
-      "fichier_source": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-F-STATISTIK", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
-      "fichier_source": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
-    },
-    {
-      "id": "X16-F-NICHT-OPTIMIERT", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
-      "fichier_source": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
-      "statut_inventaire": "présumé depuis le code, écran non encore visité",
-      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
-      "grund": "compte non ouvrable (voir blocage)"
+    "1440": {
+     "atteignable": true,
+     "visible": true,
+     "titre": "Sprache / Language",
+     "options": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "grund": null
     }
-  ],
-  "ma_langues_sur_mes_modules": {
-    "note": "Si un écran Mitarbeiter touchant Unterkunft/Fahrgemeinschaft s'avère nécessaire (logement affecté, trajet affecté, signalement — S059/S061/S063/S066), la demande ira dans RUN/DEMANDES-MA.jsonl une fois le besoin confirmé à l'écran avec mes propres comptes. Aucune demande écrite pour l'instant : pas encore d'écran vu, donc pas de besoin précis.",
-    "status": "NOT_RUN"
+   },
+   "p-rolle-fahrgemeinschaft": {
+    "375": {
+     "atteignable": true,
+     "visible": true,
+     "titre": null,
+     "options": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "grund": null
+    },
+    "1440": {
+     "atteignable": true,
+     "visible": true,
+     "titre": "Sprache / Language",
+     "options": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "grund": null
+    }
+   }
   }
+ },
+ "soll": "Les cinq langues MA et l'anglais du bureau si configure ; action complete au bureau et 375 px, libelle/motif lisible.",
+ "colonnes": {
+  "nb_ecarts": 25,
+  "nb_blancs": 6
+ },
+ "ecarts": [
+  {
+   "id": "ABW-X16-LANG-01",
+   "instance": "X16-LANG/fr",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « fr », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
+   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "Lohnbuchhaltung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Einsatzleitung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "LN-Management",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Allgemein",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Problem",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Budget gesamt: offen",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 6,
+   "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « fr ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-02",
+   "instance": "X16-LANG/fr",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « fr », tout libelle de la maison affiche a l'ecran est traduit",
+   "ist": "9 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "BÜP",
+     "cause": null,
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Anhang Anfrage",
+     "cause": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Entfernung unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Preis pro Nacht unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Fahrt oder Unterkunft unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Unterkunft bereits vorhanden",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.",
+     "cause": null,
+     "ecrans": [
+      null
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Showroom",
+     "cause": null,
+     "ecrans": [
+      "showroom"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "keine Panne",
+     "cause": null,
+     "ecrans": [
+      "fzliste"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 9,
+   "repro": "Meme recette que ci-dessus en langue « fr » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « fr ».",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-03",
+   "instance": "X16-LANG/fr",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « fr », une phrase construite autour d'un nombre est elle aussi rendue dans la langue",
+   "ist": "8 phrase(s) PORTANT UN NOMBRE restent en allemand",
+   "impact": "une phrase a nombre n'est pas une cle de traduction — elle est comptee a part — mais a l'ecran elle reste de l'allemand dans une page qui ne l'est pas",
+   "bloquant": false,
+   "note_de_mesure": "colonne separee par construction : la consigne de mesure dit qu'une phrase qui porte un nombre n'est pas une cle de traduction. Les nombres sont masques par « # ».",
+   "exemples": [
+    {
+     "vu": "# HELFER",
+     "ecrans": [
+      null,
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER (#) — STUNDEN & VERDIENST",
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# BÜP",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage − # = # Nächte",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Einsatz läuft seit # Tag(en)",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "kaum genutzt (# % der Tage)",
+     "ecrans": [
+      "fzliste"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 8,
+   "repro": "Meme recette, langue « fr » ; relever innerText de <main> et y chercher les gabarits cites (nombres masques).",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-04",
+   "instance": "X16-LANG/en",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « en », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
+   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "Lohnbuchhaltung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Einsatzleitung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "LN-Management",
+     "attendu_par_le_dictionnaire": "LN management",
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Allgemein",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Problem",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Budget gesamt: offen",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 6,
+   "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « en ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-05",
+   "instance": "X16-LANG/en",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « en », tout libelle de la maison affiche a l'ecran est traduit",
+   "ist": "15 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "STATUS",
+     "cause": null,
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "BÜP",
+     "cause": null,
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "KRAFTSTOFF & TANKBELEGE",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Anhang Anfrage",
+     "cause": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Entfernung unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Preis pro Nacht unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Fahrt oder Unterkunft unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Unterkunft bereits vorhanden",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.",
+     "cause": null,
+     "ecrans": [
+      null
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "TEAM",
+     "cause": null,
+     "ecrans": [
+      "konto",
+      "showroom"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Showroom",
+     "cause": null,
+     "ecrans": [
+      "showroom"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "keine Panne",
+     "cause": null,
+     "ecrans": [
+      "fzliste"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 15,
+   "repro": "Meme recette que ci-dessus en langue « en » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « en ».",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-06",
+   "instance": "X16-LANG/en",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « en », une phrase construite autour d'un nombre est elle aussi rendue dans la langue",
+   "ist": "9 phrase(s) PORTANT UN NOMBRE restent en allemand",
+   "impact": "une phrase a nombre n'est pas une cle de traduction — elle est comptee a part — mais a l'ecran elle reste de l'allemand dans une page qui ne l'est pas",
+   "bloquant": false,
+   "note_de_mesure": "colonne separee par construction : la consigne de mesure dit qu'une phrase qui porte un nombre n'est pas une cle de traduction. Les nombres sont masques par « # ».",
+   "exemples": [
+    {
+     "vu": "# HELFER",
+     "ecrans": [
+      null,
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER (#) — STUNDEN & VERDIENST",
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# BÜP",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (#) läuft über \"Gemeldet als\".",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage − # = # Nächte",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Einsatz läuft seit # Tag(en)",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "kaum genutzt (# % der Tage)",
+     "ecrans": [
+      "fzliste"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 9,
+   "repro": "Meme recette, langue « en » ; relever innerText de <main> et y chercher les gabarits cites (nombres masques).",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-07",
+   "instance": "X16-LANG/tr",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « tr », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
+   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "Lohnbuchhaltung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Einsatzleitung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "LN-Management",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Allgemein",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Problem",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Budget gesamt: offen",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 6,
+   "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « tr ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-08",
+   "instance": "X16-LANG/tr",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « tr », tout libelle de la maison affiche a l'ecran est traduit",
+   "ist": "18 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "FUNKTIONEN",
+     "cause": null,
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "STATUS",
+     "cause": null,
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "BÜP",
+     "cause": null,
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "STUNDEN PRO FUNKTION",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "DOPPELSCHICHTEN (GEMELDET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "KRAFTSTOFF & TANKBELEGE",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Anhang Anfrage",
+     "cause": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Entfernung unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Preis pro Nacht unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Fahrt oder Unterkunft unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 18,
+   "repro": "Meme recette que ci-dessus en langue « tr » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « tr ».",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-09",
+   "instance": "X16-LANG/tr",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « tr », une phrase construite autour d'un nombre est elle aussi rendue dans la langue",
+   "ist": "9 phrase(s) PORTANT UN NOMBRE restent en allemand",
+   "impact": "une phrase a nombre n'est pas une cle de traduction — elle est comptee a part — mais a l'ecran elle reste de l'allemand dans une page qui ne l'est pas",
+   "bloquant": false,
+   "note_de_mesure": "colonne separee par construction : la consigne de mesure dit qu'une phrase qui porte un nombre n'est pas une cle de traduction. Les nombres sont masques par « # ».",
+   "exemples": [
+    {
+     "vu": "# HELFER",
+     "ecrans": [
+      null,
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER (#) — STUNDEN & VERDIENST",
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# BÜP",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (#) läuft über \"Gemeldet als\".",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage − # = # Nächte",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Einsatz läuft seit # Tag(en)",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "kaum genutzt (# % der Tage)",
+     "ecrans": [
+      "fzliste"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 9,
+   "repro": "Meme recette, langue « tr » ; relever innerText de <main> et y chercher les gabarits cites (nombres masques).",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-10",
+   "instance": "X16-LANG/pl",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « pl », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
+   "ist": "5 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "Lohnbuchhaltung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Einsatzleitung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "LN-Management",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Allgemein",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Budget gesamt: offen",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 5,
+   "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « pl ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-11",
+   "instance": "X16-LANG/pl",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « pl », tout libelle de la maison affiche a l'ecran est traduit",
+   "ist": "18 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "FUNKTIONEN",
+     "cause": null,
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "STATUS",
+     "cause": null,
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "BÜP",
+     "cause": null,
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "STUNDEN PRO FUNKTION",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "DOPPELSCHICHTEN (GEMELDET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "KRAFTSTOFF & TANKBELEGE",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Anhang Anfrage",
+     "cause": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Entfernung unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Preis pro Nacht unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Fahrt oder Unterkunft unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 18,
+   "repro": "Meme recette que ci-dessus en langue « pl » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « pl ».",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-12",
+   "instance": "X16-LANG/pl",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « pl », une phrase construite autour d'un nombre est elle aussi rendue dans la langue",
+   "ist": "9 phrase(s) PORTANT UN NOMBRE restent en allemand",
+   "impact": "une phrase a nombre n'est pas une cle de traduction — elle est comptee a part — mais a l'ecran elle reste de l'allemand dans une page qui ne l'est pas",
+   "bloquant": false,
+   "note_de_mesure": "colonne separee par construction : la consigne de mesure dit qu'une phrase qui porte un nombre n'est pas une cle de traduction. Les nombres sont masques par « # ».",
+   "exemples": [
+    {
+     "vu": "# HELFER",
+     "ecrans": [
+      null,
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER (#) — STUNDEN & VERDIENST",
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# BÜP",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (#) läuft über \"Gemeldet als\".",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage − # = # Nächte",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Einsatz läuft seit # Tag(en)",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "kaum genutzt (# % der Tage)",
+     "ecrans": [
+      "fzliste"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 9,
+   "repro": "Meme recette, langue « pl » ; relever innerText de <main> et y chercher les gabarits cites (nombres masques).",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-13",
+   "instance": "X16-LANG/ro",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « ro », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
+   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "Lohnbuchhaltung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Einsatzleitung",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "LN-Management",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Allgemein",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Problem",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Budget gesamt: offen",
+     "attendu_par_le_dictionnaire": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 6,
+   "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « ro ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-14",
+   "instance": "X16-LANG/ro",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « ro », tout libelle de la maison affiche a l'ecran est traduit",
+   "ist": "18 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
+   "bloquant": false,
+   "exemples": [
+    {
+     "vu": "FUNKTIONEN",
+     "cause": null,
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "STATUS",
+     "cause": null,
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "BÜP",
+     "cause": null,
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "STUNDEN PRO FUNKTION",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "DOPPELSCHICHTEN (GEMELDET ALS)",
+     "cause": null,
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "KRAFTSTOFF & TANKBELEGE",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
+     "cause": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Anhang Anfrage",
+     "cause": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "largeurs": [
+      null
+     ]
+    },
+    {
+     "vu": "Entfernung unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Preis pro Nacht unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Fahrt oder Unterkunft unbekannt",
+     "cause": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 18,
+   "repro": "Meme recette que ci-dessus en langue « ro » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « ro ».",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-15",
+   "instance": "X16-LANG/ro",
+   "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
+   "soll": "en « ro », une phrase construite autour d'un nombre est elle aussi rendue dans la langue",
+   "ist": "9 phrase(s) PORTANT UN NOMBRE restent en allemand",
+   "impact": "une phrase a nombre n'est pas une cle de traduction — elle est comptee a part — mais a l'ecran elle reste de l'allemand dans une page qui ne l'est pas",
+   "bloquant": false,
+   "note_de_mesure": "colonne separee par construction : la consigne de mesure dit qu'une phrase qui porte un nombre n'est pas une cle de traduction. Les nombres sont masques par « # ».",
+   "exemples": [
+    {
+     "vu": "# HELFER",
+     "ecrans": [
+      null,
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "MITARBEITER (#) — STUNDEN & VERDIENST",
+     "ecrans": [
+      "monat"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# BÜP",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (#) läuft über \"Gemeldet als\".",
+     "ecrans": [
+      "bilanz"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage − # = # Nächte",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "Einsatz läuft seit # Tag(en)",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "# Tage in Folge",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    },
+    {
+     "vu": "kaum genutzt (# % der Tage)",
+     "ecrans": [
+      "fzliste"
+     ],
+     "largeurs": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 9,
+   "repro": "Meme recette, langue « ro » ; relever innerText de <main> et y chercher les gabarits cites (nombres masques).",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-16",
+   "instance": "X16-LANG/375px/p-rolle-unterkunft",
+   "assertion": "l'action reste complete a 375 px",
+   "soll": "a 375 px, toute action offerte a 1440 px sur le MEME ecran et dans la MEME langue reste atteignable",
+   "ist": "17 action(s) distinctes offertes a 1440 px ne sont plus VISIBLES a 375 px, hors les doublons que la maison masque expres (classe « m-dup », 34 sur les ecrans allemands) ; 17 ecran(s) touches",
+   "impact": "sur telephone, une action du bureau n'est plus offerte sur l'ecran ou elle l'etait : le metier doit revenir a un grand ecran pour l'accomplir",
+   "bloquant": false,
+   "reserve_de_mesure": "une action peut rester atteignable AILLEURS (tiroir ☰, menu replie) sans etre visible sur l'ecran mesure. Ce releve dit « plus visible sur cet ecran a cette largeur », pas « introuvable dans l'app ». La verification du tiroir est un blanc nomme ci-dessous.",
+   "exemples": [
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      null,
+      "abwesenheiten",
+      null,
+      "bilanz",
+      "datencenter",
+      null,
+      "fahrgemeinschaft",
+      "konto",
+      null,
+      "monat",
+      "msgs",
+      "plan",
+      "postfach",
+      "quartal",
+      "showroom",
+      "todos",
+      "unterkunft"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "bilanz",
+      "msgs",
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "konto"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      null,
+      "abwesenheiten",
+      "datencenter",
+      null,
+      "fahrgemeinschaft",
+      "msgs",
+      "postfach",
+      "unterkunft"
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      null,
+      "abwesenheiten",
+      "datencenter",
+      null,
+      "fahrgemeinschaft",
+      "msgs",
+      "postfach",
+      "unterkunft"
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      null
+     ],
+     "langues": [
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 17,
+   "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev en 1440x900. 2. Aller sur l'ecran cite. 3. Relever les boutons/liens/roles=button VISIBLES de <main> avec leur data-anker. 4. page.setViewportSize({width:375,height:812}) et ATTENDRE deux trames ; relire innerWidth DANS la page (matchMedia ne suit pas un redimensionnement deja fait). 5. Relever a nouveau : les cles citees ne sont plus visibles.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-17",
+   "instance": "X16-LANG/375px/p-rolle-fahrgemeinschaft",
+   "assertion": "l'action reste complete a 375 px",
+   "soll": "a 375 px, toute action offerte a 1440 px sur le MEME ecran et dans la MEME langue reste atteignable",
+   "ist": "15 action(s) distinctes offertes a 1440 px ne sont plus VISIBLES a 375 px, hors les doublons que la maison masque expres (classe « m-dup », 38 sur les ecrans allemands) ; 19 ecran(s) touches",
+   "impact": "sur telephone, une action du bureau n'est plus offerte sur l'ecran ou elle l'etait : le metier doit revenir a un grand ecran pour l'accomplir",
+   "bloquant": false,
+   "reserve_de_mesure": "une action peut rester atteignable AILLEURS (tiroir ☰, menu replie) sans etre visible sur l'ecran mesure. Ce releve dit « plus visible sur cet ecran a cette largeur », pas « introuvable dans l'app ». La verification du tiroir est un blanc nomme ci-dessous.",
+   "exemples": [
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      null,
+      "abwesenheiten",
+      null,
+      "bilanz",
+      "datencenter",
+      null,
+      "fahrgemeinschaft",
+      "fzliste",
+      "fzzuord",
+      "konto",
+      null,
+      "monat",
+      "msgs",
+      "plan",
+      "postfach",
+      "quartal",
+      "showroom",
+      "todos",
+      "unterkunft"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "bilanz",
+      "msgs",
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      null
+     ],
+     "langues": [
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "source": null,
+     "cle": null,
+     "chemin": null,
+     "ecrans": [
+      "konto"
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 15,
+   "repro": "1. Ouvrir p-rolle-fahrgemeinschaft sur https://josan-app-staging.josan-cockpit.workers.dev en 1440x900. 2. Aller sur l'ecran cite. 3. Relever les boutons/liens/roles=button VISIBLES de <main> avec leur data-anker. 4. page.setViewportSize({width:375,height:812}) et ATTENDRE deux trames ; relire innerWidth DANS la page (matchMedia ne suit pas un redimensionnement deja fait). 5. Relever a nouveau : les cles citees ne sont plus visibles.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-18",
+   "instance": "X16-LANG/375px/p-rolle-unterkunft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 375 px, un texte tient dans son cadre",
+   "ist": "16 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
+   "impact": "le texte deborde et se superpose a son voisin ou sort de l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Do",
+     "depasse_px_max": 955,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 919,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 573,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "quartal"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 440,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Verantwortlich",
+     "depasse_px_max": 416,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Fassung",
+     "depasse_px_max": 362,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      null
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Version #",
+     "depasse_px_max": 362,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      null
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Einsätze",
+     "depasse_px_max": 347,
+     "sort_de_l_ecran": false,
+     "ecrans": [
+      "bilanz"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "—",
+     "depasse_px_max": 292,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      null
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Baustelle",
+     "depasse_px_max": 203,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Mitarbeiter",
+     "depasse_px_max": 184,
+     "sort_de_l_ecran": false,
+     "ecrans": [
+      "bilanz"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Baustelle",
+     "depasse_px_max": 145,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 134,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Zu prüfen",
+     "depasse_px_max": 105,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 16,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 16,
+   "nb_ecrans_ou_la_page_entiere_deborde": 0,
+   "repro": "1. Ouvrir p-rolle-unterkunft, largeur 375. 2. Aller sur l'ecran cite, langue citee. 3. Pour l'element du chemin cite : lire getBoundingClientRect() et celui de son parent, et getComputedStyle. 4. L'element est dans le flux (position ni absolute ni fixed) et son bord droit depasse celui de son parent, ou bien scrollWidth > clientWidth sans overflow cache.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-19",
+   "instance": "X16-LANG/375px/p-rolle-unterkunft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 375 px, un libelle se lit en entier",
+   "ist": "3 emplacement(s) distincts ou le texte est COUPE (overflow cache + text-overflow: ellipsis)",
+   "impact": "le mot est tronque : son sens depend de ce qui est cache",
+   "bloquant": false,
+   "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "bilanz",
+      "msgs",
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 3,
+   "repro": "1. Ouvrir p-rolle-unterkunft, largeur 375. 2. Ecran et langue cites. 3. Pour l'element du chemin cite : getComputedStyle donne overflow cache et text-overflow: ellipsis, et scrollWidth > clientWidth.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-20",
+   "instance": "X16-LANG/1440px/p-rolle-unterkunft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 1440 px, un texte tient dans son cadre",
+   "ist": "7 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
+   "impact": "le texte deborde et se superpose a son voisin ou sort de l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 526,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "quartal"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 462,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "quartal"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 0,
+     "sort_de_l_ecran": false,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 7,
+   "nb_ecrans_ou_la_page_entiere_deborde": 0,
+   "repro": "1. Ouvrir p-rolle-unterkunft, largeur 1440. 2. Aller sur l'ecran cite, langue citee. 3. Pour l'element du chemin cite : lire getBoundingClientRect() et celui de son parent, et getComputedStyle. 4. L'element est dans le flux (position ni absolute ni fixed) et son bord droit depasse celui de son parent, ou bien scrollWidth > clientWidth sans overflow cache.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-21",
+   "instance": "X16-LANG/1440px/p-rolle-unterkunft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 1440 px, un libelle se lit en entier",
+   "ist": "7 emplacement(s) distincts ou le texte est COUPE (overflow cache + text-overflow: ellipsis)",
+   "impact": "le mot est tronque : son sens depend de ce qui est cache",
+   "bloquant": false,
+   "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "langues": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 7,
+   "repro": "1. Ouvrir p-rolle-unterkunft, largeur 1440. 2. Ecran et langue cites. 3. Pour l'element du chemin cite : getComputedStyle donne overflow cache et text-overflow: ellipsis, et scrollWidth > clientWidth.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-22",
+   "instance": "X16-LANG/375px/p-rolle-fahrgemeinschaft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 375 px, un texte tient dans son cadre",
+   "ist": "13 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
+   "impact": "le texte deborde et se superpose a son voisin ou sort de l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Do",
+     "depasse_px_max": 955,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 919,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 573,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "quartal"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 440,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Verantwortlich",
+     "depasse_px_max": 416,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Einsätze",
+     "depasse_px_max": 347,
+     "sort_de_l_ecran": false,
+     "ecrans": [
+      "bilanz"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Baustelle",
+     "depasse_px_max": 203,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Mitarbeiter",
+     "depasse_px_max": 184,
+     "sort_de_l_ecran": false,
+     "ecrans": [
+      "bilanz"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Baustelle",
+     "depasse_px_max": 145,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 134,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": "Zu prüfen",
+     "depasse_px_max": 105,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 16,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 0,
+     "sort_de_l_ecran": false,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 13,
+   "nb_ecrans_ou_la_page_entiere_deborde": 0,
+   "repro": "1. Ouvrir p-rolle-fahrgemeinschaft, largeur 375. 2. Aller sur l'ecran cite, langue citee. 3. Pour l'element du chemin cite : lire getBoundingClientRect() et celui de son parent, et getComputedStyle. 4. L'element est dans le flux (position ni absolute ni fixed) et son bord droit depasse celui de son parent, ou bien scrollWidth > clientWidth sans overflow cache.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-23",
+   "instance": "X16-LANG/375px/p-rolle-fahrgemeinschaft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 375 px, un libelle se lit en entier",
+   "ist": "3 emplacement(s) distincts ou le texte est COUPE (overflow cache + text-overflow: ellipsis)",
+   "impact": "le mot est tronque : son sens depend de ce qui est cache",
+   "bloquant": false,
+   "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "postfach"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "bilanz",
+      "msgs",
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 3,
+   "repro": "1. Ouvrir p-rolle-fahrgemeinschaft, largeur 375. 2. Ecran et langue cites. 3. Pour l'element du chemin cite : getComputedStyle donne overflow cache et text-overflow: ellipsis, et scrollWidth > clientWidth.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-24",
+   "instance": "X16-LANG/1440px/p-rolle-fahrgemeinschaft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 1440 px, un texte tient dans son cadre",
+   "ist": "7 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
+   "impact": "le texte deborde et se superpose a son voisin ou sort de l'ecran",
+   "bloquant": false,
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 526,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "quartal"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 462,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "quartal"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 18,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 0,
+     "sort_de_l_ecran": false,
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "nb_total": 7,
+   "nb_ecrans_ou_la_page_entiere_deborde": 0,
+   "repro": "1. Ouvrir p-rolle-fahrgemeinschaft, largeur 1440. 2. Aller sur l'ecran cite, langue citee. 3. Pour l'element du chemin cite : lire getBoundingClientRect() et celui de son parent, et getComputedStyle. 4. L'element est dans le flux (position ni absolute ni fixed) et son bord droit depasse celui de son parent, ou bien scrollWidth > clientWidth sans overflow cache.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  },
+  {
+   "id": "ABW-X16-LANG-25",
+   "instance": "X16-LANG/1440px/p-rolle-fahrgemeinschaft",
+   "assertion": "le libelle reste lisible",
+   "soll": "a 1440 px, un libelle se lit en entier",
+   "ist": "7 emplacement(s) distincts ou le texte est COUPE (overflow cache + text-overflow: ellipsis)",
+   "impact": "le mot est tronque : son sens depend de ce qui est cache",
+   "bloquant": false,
+   "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
+   "exemples": [
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "plan"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "msgs"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "todos"
+     ],
+     "langues": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "langues": [
+      null
+     ]
+    },
+    {
+     "chemin": null,
+     "balise": null,
+     "texte_si_de_la_maison": null,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "langues": [
+      null
+     ]
+    }
+   ],
+   "nb_total": 7,
+   "repro": "1. Ouvrir p-rolle-fahrgemeinschaft, largeur 1440. 2. Ecran et langue cites. 3. Pour l'element du chemin cite : getComputedStyle donne overflow cache et text-overflow: ellipsis, et scrollWidth > clientWidth.",
+   "niveau_preuve": "BROWSER_STAGING",
+   "preuve": "evidence/s5-formes-base-brut.json"
+  }
+ ],
+ "blancs": [
+  {
+   "id": "BL-X16-01",
+   "instance": "X16-LANG/M01..M05",
+   "quoi": "les cinq langues des salaries, vues DANS la session d'un salarie (la langue qui vient de SON dossier, pas du selecteur du bureau)",
+   "cause": "droit manquant : les cinq comptes p-sim5-m01..m05 appartiennent a S1 seule (PERIMETRES-SIM5.md). S5 ne possede que p-rolle-unterkunft et p-rolle-fahrgemeinschaft.",
+   "ferme_quand": "S1 joue les neuf demandes deposees dans RUN/DEMANDES-MA.jsonl"
+  },
+  {
+   "id": "BL-X16-02",
+   "instance": "X16-LANG/refus",
+   "quoi": "le MOTIF d'un refus, lu a 375 px dans la langue d'un salarie",
+   "cause": "droit manquant (meme cause que BL-X16-01) ; aucun refus n'est survenu de lui-meme sur les ecrans de bureau mesures, et en provoquer un hors du chemin source serait un geste que le contrat ne prevoit pas.",
+   "ferme_quand": "S1 joue la demande « X16-LANG/refus » de RUN/DEMANDES-MA.jsonl"
+  },
+  {
+   "id": "BL-X16-03",
+   "instance": "X16-LANG/anglais-du-bureau",
+   "quoi": "« l'anglais du bureau S'IL EST CONFIGURE » — savoir s'il l'est",
+   "cause": "decision non prise : le contrat conditionne ce point a une configuration, et aucun ecran de bureau atteint par S5 ne dit si l'anglais du bureau est configure pour cette maison. Mesure faite quand meme : le selecteur offre « en » et l'ecran le rend.",
+   "ferme_quand": "la configuration est nommee (PARAMETRES-GELES.json) ou Wilfrid tranche"
+  },
+  {
+   "id": "BL-X16-04",
+   "instance": "X16-LANG/tiroir-375",
+   "quoi": "savoir si une action qui disparait a 375 px reste atteignable par le tiroir ☰",
+   "cause": "mesure non faite : ouvrir le tiroir change l'ecran mesure, et la comparaison « meme ecran, meme langue, deux largeurs » perdrait son sens. Le releve dit « plus visible sur cet ecran », jamais « introuvable dans l'app ».",
+   "ferme_quand": "une mesure dediee ouvre le tiroir a 375 px et releve ce qu'il contient, ecran par ecran"
+  },
+  {
+   "id": "BL-X16-volets-375-p-rolle-unterkunft",
+   "instance": "X16-LANG/375px/p-rolle-unterkunft",
+   "quoi": "le texte sous les volets <details> FERMES, a 375 px : plan (9), datencenter (1), unterkunft (32), dokumentation (1)",
+   "cause": "mesure non faite a cette largeur : innerText sous un <details> ferme ne rend rien, et les volets n'ont ete ouverts et relus qu'a 1440 px pour ne pas melanger « ce que l'ecran montre a 375 » et « ce qu'il contient ».",
+   "ferme_quand": "une passe dediee a 375 px ouvre les volets et relit"
+  },
+  {
+   "id": "BL-X16-volets-375-p-rolle-fahrgemeinschaft",
+   "instance": "X16-LANG/375px/p-rolle-fahrgemeinschaft",
+   "quoi": "le texte sous les volets <details> FERMES, a 375 px : plan (9), datencenter (1), unterkunft (32), dokumentation (1)",
+   "cause": "mesure non faite a cette largeur : innerText sous un <details> ferme ne rend rien, et les volets n'ont ete ouverts et relus qu'a 1440 px pour ne pas melanger « ce que l'ecran montre a 375 » et « ce qu'il contient ».",
+   "ferme_quand": "une passe dediee a 375 px ouvre les volets et relit"
+  }
+ ],
+ "note_de_confidentialite": "Relevé ÉPURÉ (scripts/sim5/s5-epurer.mjs). Toute chaîne venue de l'écran a repassé le portillon durci de s5-dico.mjs#recopiable : elle n'est écrite que si elle est une CLÉ EXACTE du dictionnaire de la maison, ou un LITTÉRAL de src/ dont chaque mot de trois lettres ou plus est un mot allemand que la maison emploie déjà. Ce qui n'a pas passé vaut null et n'est que compté. Tout nombre est masqué par « # ». Le staging porte des fiches réelles importées (CONSIGNES-SIM5.md §7).",
+ "refuses_par_le_portillon_de_confidentialite": 845,
+ "epure_le": "2026-10-21T10:52:36.172Z"
 }

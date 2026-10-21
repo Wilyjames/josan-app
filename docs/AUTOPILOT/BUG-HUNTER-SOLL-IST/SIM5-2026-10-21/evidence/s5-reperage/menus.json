@@ -1,0 +1,324 @@
+{
+ "mesure_le": "2026-10-21T10:06:59.667Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "profils": {
+  "p-rolle-unterkunft": {
+   "ok": true,
+   "pfad": "/lage",
+   "htmlLang": "de-DE",
+   "nav": true,
+   "titre": null,
+   "entrees": [
+    {
+     "view": null,
+     "libelle": "Lage",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Josan-Assistent",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "monat",
+     "libelle": "Monat & Statistik",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "plan",
+     "libelle": "Wochenplan",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "quartal",
+     "libelle": "Wochen-Übersicht",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "bilanz",
+     "libelle": null,
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "postfach",
+     "libelle": "Baustellen-Postfach",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "datencenter",
+     "libelle": "Datencenter",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "msgs",
+     "libelle": null,
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "abwesenheiten",
+     "libelle": "Abwesenheiten",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "todos",
+     "libelle": "Meine Aufgaben",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "unterkunft",
+     "libelle": "Unterkunft",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "libelle": "Fahrgemeinschaft",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Abweichungen & Maßnahmen",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Dokumentation",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "konto",
+     "libelle": "Mein Konto",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "showroom",
+     "libelle": "Showroom",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Lage",
+     "visible": false,
+     "dansNav": false,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Josan-Assistent",
+     "visible": false,
+     "dansNav": false,
+     "balise": null
+    },
+    {
+     "view": "monat",
+     "libelle": "Monat & Statistik",
+     "visible": false,
+     "dansNav": false,
+     "balise": null
+    }
+   ],
+   "groupes": [],
+   "refus_garde": 0
+  },
+  "p-rolle-fahrgemeinschaft": {
+   "ok": true,
+   "pfad": "/lage",
+   "htmlLang": "de-DE",
+   "nav": true,
+   "titre": null,
+   "entrees": [
+    {
+     "view": null,
+     "libelle": "Lage",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Josan-Assistent",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "monat",
+     "libelle": "Monat & Statistik",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "plan",
+     "libelle": "Wochenplan",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "quartal",
+     "libelle": "Wochen-Übersicht",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "bilanz",
+     "libelle": null,
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "postfach",
+     "libelle": "Baustellen-Postfach",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "datencenter",
+     "libelle": "Datencenter",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "msgs",
+     "libelle": null,
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "abwesenheiten",
+     "libelle": "Abwesenheiten",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "todos",
+     "libelle": "Meine Aufgaben",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "unterkunft",
+     "libelle": "Unterkunft",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "libelle": "Fahrgemeinschaft",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "fzliste",
+     "libelle": "Fahrzeugliste",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "fzzuord",
+     "libelle": "Auto ↔ Mitarbeiter",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Abweichungen & Maßnahmen",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Dokumentation",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "konto",
+     "libelle": "Mein Konto",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": "showroom",
+     "libelle": "Showroom",
+     "visible": true,
+     "dansNav": true,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Lage",
+     "visible": false,
+     "dansNav": false,
+     "balise": null
+    },
+    {
+     "view": null,
+     "libelle": "Josan-Assistent",
+     "visible": false,
+     "dansNav": false,
+     "balise": null
+    },
+    {
+     "view": "monat",
+     "libelle": "Monat & Statistik",
+     "visible": false,
+     "dansNav": false,
+     "balise": null
+    }
+   ],
+   "groupes": [],
+   "refus_garde": 0
+  }
+ },
+ "epure_le": "2026-10-21T10:52:36.169Z",
+ "note_de_confidentialite": "Relevé ÉPURÉ (scripts/sim5/s5-epurer.mjs). Toute chaîne venue de l'écran a repassé le portillon durci de s5-dico.mjs#recopiable : elle n'est écrite que si elle est une CLÉ EXACTE du dictionnaire de la maison, ou un LITTÉRAL de src/ dont chaque mot de trois lettres ou plus est un mot allemand que la maison emploie déjà. Ce qui n'a pas passé vaut null et n'est que compté. Tout nombre est masqué par « # ». Le staging porte des fiches réelles importées (CONSIGNES-SIM5.md §7)."
+}

@@ -29,11 +29,19 @@ uebersetzungenEinmischen(auto); // le tableau auto entre une fois pour toutes
 /** Les chaines sources (allemandes) que le tableau auto connait. */
 export const CLES_AUTO = new Set(Object.keys(auto.fr || {}));
 
-/** Cette chaine est-elle une chaine DE LA MAISON (et non une donnee) ? */
+/**
+ * Cette chaine est-elle une CLE EXACTE du dictionnaire ?
+ *
+ * ⚠ ON N'UTILISE PAS `ttFor(l, s) !== s` POUR CELA. Mesure du 21.10 (S5) :
+ * `i18n.js#ausWoerterbuch` ne fait pas qu'une recherche exacte — il coupe
+ * aussi sur « : », « · », « — » et sur les parentheses, et traduit le
+ * MORCEAU qu'il reconnait. Un message libre ecrit par une personne
+ * (« Du: … ») rendait donc `ttFor !== s` et passait pour une chaine de la
+ * maison : le texte d'autrui serait entre dans une preuve. La seule question
+ * sure est : cette chaine est-elle une CLE, entiere ?
+ */
 export function estChaineMaison(s) {
-  if (!s) return false;
-  if (CLES_AUTO.has(s)) return true;
-  return LANGUES_TRADUITES.some((l) => ttFor(l, s) !== s); // bloc cure de i18n.js
+  return !!s && CLES_AUTO.has(s);
 }
 
 /**
@@ -50,18 +58,14 @@ export function estChaineMaison(s) {
  *                       et sans entree pour aucune langue → BLANC.
  */
 export function verdictChaine(s, lang) {
-  if (!estChaineMaison(s)) return { classe: "donnee" };
-  const t = ttFor(lang, s);
-  if (t !== s) return { classe: "non_applique", attendu: t };
-  if (CLES_AUTO.has(s)) {
-    const v = (auto[lang] || {})[s];
-    if (v === undefined) return { classe: "cle_absente" };
-    if (v === s) return { classe: "identique_dico" };
-    return { classe: "non_applique", attendu: v };
+  if (!CLES_AUTO.has(s)) return estLitteralDuCode(s) ? { classe: "litteral_de_src_absent_du_dictionnaire" } : { classe: "donnee" };
+  const v = (auto[lang] || {})[s];           // lecture EXACTE, jamais ausWoerterbuch
+  if (v === undefined) {
+    const ailleurs = LANGUES_TRADUITES.filter((l) => l !== lang && (auto[l] || {})[s] !== undefined);
+    return { classe: "cle_absente", traduite_en: ailleurs };
   }
-  const ailleurs = LANGUES_TRADUITES.filter((l) => l !== lang && ttFor(l, s) !== s);
-  if (ailleurs.length) return { classe: "cle_absente", traduite_en: ailleurs };
-  return { classe: "hors_dico" };
+  if (v === s) return { classe: "identique_dico" };
+  return { classe: "non_applique", attendu: v };
 }
 
 /** Le texte d'un element peut-il etre mis sous evidence/ ? Oui seulement si
@@ -69,7 +73,7 @@ export function verdictChaine(s, lang) {
 export function texteSansDonnee(texte) {
   const lignes = String(texte || "").split("\n").map((s) => s.trim()).filter(Boolean);
   if (!lignes.length) return false;
-  return lignes.every((l) => estTexteDeLaMaison(l));
+  return lignes.every((l) => recopiable(l));
 }
 
 // ------------------------------------------------------------
@@ -122,7 +126,10 @@ for (const f of fichiersSrc(SRC)) {
   for (const m of t.matchAll(/"((?:[^"\\\n]|\\.){3,160})"|'((?:[^'\\\n]|\\.){3,160})'|`((?:[^`\\]|\\.){3,160})`/g)) {
     const brut = (m[1] ?? m[2] ?? m[3] ?? "").replace(/\\n/g, " ").replace(/\\"/g, '"').replace(/\\'/g, "'").trim();
     if (brut.length < 3 || brut.length > 160) continue;
-    if (/^[\w.$/@-]+$/.test(brut)) continue;          // un identifiant, un chemin, une classe CSS
+    // Un identifiant, un chemin, une classe CSS — mais PAS un mot allemand
+    // seul (« FUNKTIONEN », « Lohnbuchhaltung ») : l'ancien test les jetait
+    // avec l'eau du bain et perdait de vrais libelles.
+    if (/^[\w.$/@-]+$/.test(brut) && (/[./@]/.test(brut) || /^[a-z_$]/.test(brut) || /[-_]/.test(brut))) continue;
     LITTERAUX.add(brut);
     LITTERAUX_MASQUES.add(masquerNombres(brut));
   }
@@ -139,4 +146,48 @@ export function estLitteralDuCode(s) {
 
 /** Chaine de la maison au sens LARGE : cle du dictionnaire OU litteral du
  *  code. C'est ce test-la qui autorise une chaine a entrer dans une preuve. */
-export function estTexteDeLaMaison(s) { return estChaineMaison(s) || estLitteralDuCode(s); }
+export function estTexteDeLaMaison(s) { return recopiable(s); }
+
+// ------------------------------------------------------------
+//  LE GARDE-FOU DE CONFIDENTIALITE, ET POURQUOI IL EXISTE.
+//
+//  Mesure du 21.10 (S5) : `src/lib/dispo/wocheErsetzenPlan.js` porte EN DUR
+//  des noms de personnes reelles. L'index des litteraux du code, pris seul,
+//  les laissait donc passer pour « du texte de la maison » — et trois noms
+//  de personnes qui ne sont PAS des cinq du jeu sont entres dans un premier
+//  rendu de `ist/formes-X16.json`. CONSIGNES-SIM5.md §7 l'interdit.
+//
+//  La regle qui ferme cela ne devine pas ce qu'est un nom : elle demande que
+//  CHAQUE mot de trois lettres ou plus de la chaine soit un mot que le
+//  dictionnaire allemand de la maison emploie deja. Un nom de famille n'y est
+//  pas. Un code de vacation importe (« ATWS BED », « WS HFE ») n'y est pas non
+//  plus — et c'est juste : ce sont des donnees du plan, pas des libelles a
+//  traduire.
+// ------------------------------------------------------------
+const MOTS_ALLEMANDS = new Set();
+for (const k of CLES_AUTO) {
+  for (const m of String(k).toLowerCase().match(/\p{L}{3,}/gu) || []) MOTS_ALLEMANDS.add(m);
+}
+export { MOTS_ALLEMANDS };
+
+/** Tous ses mots de 3 lettres ou plus sont-ils des mots que la maison emploie
+ *  deja en allemand — et y en a-t-il au moins un ? */
+export function motsTousConnus(s) {
+  const mots = String(s || "").toLowerCase().match(/\p{L}{3,}/gu) || [];
+  if (!mots.length) return false;
+  return mots.every((m) => MOTS_ALLEMANDS.has(m));
+}
+
+/**
+ * CETTE CHAINE PEUT-ELLE ETRE RECOPIEE DANS UNE PREUVE ?
+ * C'est le seul test que les rendus doivent appeler.
+ *   · une CLE EXACTE du dictionnaire : oui, c'est un libelle de la maison ;
+ *   · un LITTERAL du code : oui, mais seulement si tous ses mots sont des
+ *     mots allemands que la maison emploie deja (garde-fou ci-dessus).
+ * Tout le reste est COMPTE, jamais recopie.
+ */
+export function recopiable(s) {
+  if (!s) return false;
+  if (CLES_AUTO.has(s)) return true;
+  return estLitteralDuCode(s) && motsTousConnus(s);
+}

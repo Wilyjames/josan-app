@@ -1,0 +1,155 @@
+{
+ "schema": "sim5-s5-x18-v1",
+ "ligne": "S5",
+ "crosscut": "X18-DST",
+ "mesure_le": "2026-10-21T10:50:02.225Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "niveau_preuve": "BROWSER_STAGING",
+ "horloge": "AUCUNE horloge touchee. T0 reel = 21.10.2026 (Europe/Berlin). Le passage a l'heure d'hiver de Berlin tombe le dimanche 25.10.2026 a 03:00 (recul a 02:00) : il est DANS la semaine courante 19–25.10.2026, donc la periode reelle porte le cas.",
+ "semaines": [
+  {
+   "pas": 0,
+   "intitule": [],
+   "intitule_masque": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "porte_le_25_10_2026": true,
+   "porte_le_bord_de_mois": false,
+   "nb_jours_lus": 4,
+   "nb_heures_lues": 2,
+   "heures_masquees": [
+    null,
+    null
+   ],
+   "mots_de_changement_d_heure": [],
+   "nb_mots_de_changement_d_heure": 0,
+   "regle_dite": []
+  },
+  {
+   "pas": 1,
+   "intitule": [],
+   "intitule_masque": [
+    null
+   ],
+   "porte_le_25_10_2026": false,
+   "porte_le_bord_de_mois": false,
+   "nb_jours_lus": 2,
+   "nb_heures_lues": 3,
+   "heures_masquees": [
+    null,
+    null,
+    null
+   ],
+   "mots_de_changement_d_heure": [],
+   "nb_mots_de_changement_d_heure": 0,
+   "regle_dite": []
+  },
+  {
+   "pas": 2,
+   "intitule": [],
+   "intitule_masque": [
+    null
+   ],
+   "porte_le_25_10_2026": false,
+   "porte_le_bord_de_mois": false,
+   "nb_jours_lus": 2,
+   "nb_heures_lues": 1,
+   "heures_masquees": [
+    null
+   ],
+   "mots_de_changement_d_heure": [],
+   "nb_mots_de_changement_d_heure": 0,
+   "regle_dite": [],
+   "note": null
+  }
+ ],
+ "bords": {
+  "nb_dates_a_l_ecran": 21,
+  "bord_de_mois_present": true,
+  "bord_de_mois": [
+   null,
+   null
+  ],
+  "bord_d_annee_present": false,
+  "bord_d_annee": [],
+  "minuit_present": false,
+  "minuit": []
+ },
+ "regle": {
+  "par_ecran": {
+   "/bilanz": {
+    "phrases_de_regle": [
+     "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
+     "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (#) läuft über \"Gemeldet als\".",
+     "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"
+    ],
+    "nb_phrases_de_regle": 5,
+    "parle_du_changement_d_heure": false
+   },
+   "/monat": {
+    "phrases_de_regle": [
+     "Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge."
+    ],
+    "nb_phrases_de_regle": 5,
+    "parle_du_changement_d_heure": false
+   },
+   "/plan": {
+    "phrases_de_regle": [],
+    "nb_phrases_de_regle": 0,
+    "parle_du_changement_d_heure": false
+   }
+  },
+  "aucun_ecran_ne_parle_du_changement_d_heure": true,
+  "verification_au_code": "grep de src/ (hors tests) sur « Zeitumstellung », « Sommerzeit », « Winterzeit » : AUCUNE occurrence. L'app ne nomme donc le changement d'heure nulle part, ni a l'ecran ni dans ses chaines."
+ },
+ "s141_recherche": {
+  "bouton_clique": true,
+  "nb_champs_visibles": 500,
+  "champs": [
+   {
+    "type": null,
+    "ph": "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …",
+    "cls": null,
+    "focus": true
+   },
+   {
+    "type": null,
+    "ph": "Pflicht",
+    "cls": null,
+    "focus": false
+   },
+   {
+    "type": null,
+    "ph": "Pflicht",
+    "cls": null,
+    "focus": false
+   },
+   {
+    "type": null,
+    "ph": null,
+    "cls": null,
+    "focus": false
+   },
+   {
+    "type": null,
+    "ph": null,
+    "cls": null,
+    "focus": false
+   },
+   {
+    "type": null,
+    "ph": "optional",
+    "cls": null,
+    "focus": false
+   }
+  ],
+  "panneau": null
+ },
+ "epure_le": "2026-10-21T10:54:00.203Z",
+ "note_de_confidentialite": "Relevé ÉPURÉ (scripts/sim5/s5-epurer.mjs). Toute chaîne venue de l'écran a repassé le portillon durci de s5-dico.mjs#recopiable : elle n'est écrite que si elle est une CLÉ EXACTE du dictionnaire de la maison, ou un LITTÉRAL de src/ dont chaque mot de trois lettres ou plus est un mot allemand que la maison emploie déjà. Ce qui n'a pas passé vaut null et n'est que compté. Tout nombre est masqué par « # ». Le staging porte des fiches réelles importées (CONSIGNES-SIM5.md §7)."
+}

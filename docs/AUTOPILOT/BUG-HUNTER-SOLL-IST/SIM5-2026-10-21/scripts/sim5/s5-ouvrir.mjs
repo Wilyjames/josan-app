@@ -30,6 +30,7 @@ import { statePfad, stateBefund, stateSchreiben, kontoPruefen, kontoMail, origin
 import { basisPruefen } from "../../../../../../scripts/v10/lauf4/ecran/anmelden.mjs";
 import { gardeJeuPoser, supabaseHosts, STAGING_ORIGIN } from "./garde-reseau.mjs";
 import { connecter } from "./porte.mjs";
+import { geheimnisLesen } from "../../../../../../scripts/v10/oeil/vt2609-profile.mjs";
 import { SIM5_STATE_DIR, mondeDuCompte } from "./comptes.mjs";
 
 /** Les deux seuls comptes de la ligne S5 — PERIMETRES-SIM5.md. Toute autre
@@ -44,6 +45,106 @@ export function compteS5Pruefen(konto) {
 }
 
 export const STAGING = STAGING_ORIGIN;
+
+/**
+ * LA PORTE PATIENTE DE S5.
+ *
+ * Mesure du 21.10 (S5) : `porte.mjs#connecter` rend « le formulaire de
+ * connexion TIENT » alors que la connexion REUSSIT. Mesure de la cause, au
+ * reseau et a l'ecran : `POST /auth/v1/token` repond **200**, le formulaire
+ * disparait vers t+2,5 s, mais `nav.side-nav` n'arrive que vers **t+10 s**.
+ * Entre les deux, la boucle d'apres-soumission de `connecter` lit un ecran
+ * qu'elle juge « arrete » et abandonne — c'est une COURSE, pas un refus :
+ * les deux premieres connexions du jour ont reussi avec le meme code.
+ *
+ * Cette porte-ci fait exactement les memes gestes (meme ordre que la porte
+ * generale : remplir, basculer le monde, soumettre) mais n'ecoute QUE la
+ * maison : elle attend `nav.side-nav` ou « Profil wahlen » jusqu'a 90 s, et
+ * ne conclut au refus que si le formulaire est TOUJOURS la a la fin, en
+ * disant alors ce que le bandeau a ecrit.
+ *
+ * Le secret n'est jamais journalise, ni rendu, ni passe en argument : il est
+ * lu ici, tape, puis lache. Seule sa longueur pourrait etre dite.
+ */
+export async function connecterPatient(page, { konto, mail, welt = "disposition", attenteMs = 90000 } = {}) {
+  const depart = Date.now();
+  const seit = () => Math.round((Date.now() - depart) / 100) / 10;
+  const etat = () => page.evaluate(() => ({
+    maison: !!document.querySelector("nav.side-nav") || !!document.querySelector(".maapp, nav.tabbar"),
+    profilwahl: !!document.querySelector(".pw-h1"),
+    formulaire: !!document.querySelector("form input[type=password]"),
+    bandeau: [...document.querySelectorAll(".jg-err, [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean).join(" | "),
+  }));
+
+  // On attend que l'ecran SOIT quelque chose : juste apres `goto`, React n'a
+  // encore rien pose, et conclure la serait lire un sol vide (mesure du
+  // 21.10 : « ni maison ni formulaire » sur un compte, la maison en 19 s sur
+  // l'autre — c'etait l'attente qui manquait, pas le compte).
+  let e0 = null;
+  const finAttente = Date.now() + 60000;
+  for (;;) {
+    e0 = await etat().catch(() => null);
+    if (e0 && (e0.maison || e0.profilwahl || e0.formulaire)) break;
+    if (Date.now() > finAttente) return { lebt: false, zustand: "inconnu", sekunden: seit(), grund: "ni maison, ni « Profil wahlen », ni formulaire de connexion en 60 s" };
+    await new Promise((r) => setTimeout(r, 750));
+  }
+  if (e0.maison) return { lebt: true, zustand: "schon_offen", grund: "la maison etait deja posee", sekunden: seit() };
+  if (e0.profilwahl) return { lebt: true, zustand: "profilwahl", grund: "« Profil wahlen » est a l'ecran", sekunden: seit() };
+
+  const forme = await page.evaluate(() => ({
+    mails: document.querySelectorAll("form input[type=email]").length,
+    pws: document.querySelectorAll("form input[type=password]").length,
+    knopf: document.querySelectorAll("form button[type=submit]").length,
+  }));
+  if (forme.mails !== 1 || forme.pws !== 1 || forme.knopf < 1) {
+    return { lebt: false, zustand: "anmeldeformular", sekunden: seit(), grund: `le formulaire n'est pas celui attendu (mails=${forme.mails} pws=${forme.pws} knopf=${forme.knopf})` };
+  }
+
+  let pw = null, zeichen = { mail: 0, pw: 0 };
+  try {
+    pw = geheimnisLesen();
+    await page.click("form input[type=email]", { clickCount: 3 });
+    await page.type("form input[type=email]", mail || konto, { delay: 5 });
+    await page.click("form input[type=password]", { clickCount: 3 });
+    await page.type("form input[type=password]", pw, { delay: 5 });
+    zeichen = await page.evaluate(() => ({
+      mail: (document.querySelector("form input[type=email]") || {}).value?.length || 0,
+      pw: (document.querySelector("form input[type=password]") || {}).value?.length || 0,
+    }));
+  } catch (e) {
+    return { lebt: false, zustand: "anmeldeformular", sekunden: seit(), grund: `le coffre n'a pas pu etre lu ou tape : ${(e && e.message) || e}` };
+  } finally { pw = null; }
+  if (!zeichen.mail || !zeichen.pw) return { lebt: false, zustand: "anmeldeformular", sekunden: seit(), zeichen, grund: `un champ est reste vide (adresse ${zeichen.mail} signes, mot de passe ${zeichen.pw} signes) : defaut d'instrument, pas un mauvais mot de passe` };
+
+  // L'onglet du monde se bascule APRES avoir rempli, comme la porte generale
+  // (ordre prouve, pas devine). Un build sans data-welt ne fait rien cliquer.
+  await page.evaluate((w) => { const t = document.querySelector(`form button[data-welt="${w}"]`); if (t && t.getAttribute("aria-pressed") !== "true") t.click(); }, welt === "mitarbeiter" ? "mitarbeiter" : "disposition");
+  await new Promise((r) => setTimeout(r, 800));
+  const apresBascule = await page.evaluate(() => ({
+    mail: (document.querySelector("form input[type=email]") || {}).value?.length || 0,
+    pw: (document.querySelector("form input[type=password]") || {}).value?.length || 0,
+  }));
+  if (!apresBascule.mail || !apresBascule.pw) return { lebt: false, zustand: "anmeldeformular", sekunden: seit(), grund: "la bascule du monde a vide les champs : rien n'a ete soumis" };
+
+  const clic = await page.evaluate(() => { const b = document.querySelector("form button[type=submit]"); if (!b) return { da: false }; if (b.disabled) return { da: true, deaktiviert: true }; b.click(); return { da: true, deaktiviert: false }; });
+  if (!clic.da) return { lebt: false, zustand: "anmeldeformular", sekunden: seit(), grund: "aucun bouton de soumission" };
+  if (clic.deaktiviert) return { lebt: false, zustand: "anmeldeformular", sekunden: seit(), grund: "le bouton « Anmelden » etait desactive : rien n'a ete soumis" };
+
+  const fin = Date.now() + attenteMs;
+  let dernier = null;
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 1000));
+    dernier = await etat().catch(() => null);
+    if (dernier && (dernier.maison || dernier.profilwahl)) {
+      return { lebt: true, zustand: dernier.maison ? "angemeldet" : "profilwahl", grund: dernier.maison ? "la maison est posee" : "« Profil wahlen » est a l'ecran", sekunden: seit() };
+    }
+    if (Date.now() > fin) break;
+  }
+  return { lebt: false, zustand: dernier && dernier.formulaire ? "anmeldeformular" : "unentschieden", sekunden: seit(),
+    grund: dernier && dernier.bandeau ? `le formulaire a repondu : « ${dernier.bandeau.slice(0, 200)} »`
+      : `ni la maison ni « Profil wahlen » en ${Math.round(attenteMs / 1000)} s (formulaire encore la : ${dernier && dernier.formulaire ? "oui" : "non"})` };
+}
+
 
 /** L'etat d'un compte, sans rien ouvrir. */
 export function etatCompte(konto, { dir = SIM5_STATE_DIR, origin = STAGING } = {}) {
@@ -83,7 +184,15 @@ export async function ouvrirCompteS5(browser, konto, {
       if (!garde) throw new Error("la garde du jeu reel n'a pas pu etre posee sur le contexte de connexion");
       const pA = await ctxA.newPage();
       await pA.goto(basis, { waitUntil: "domcontentloaded", timeout: 90000 });
-      const r = await connecter(pA, { konto: k, mail: kontoMail(k), welt: mondeDuCompte(k), sekunden: 45 });
+      let r = await connecterPatient(pA, { konto: k, mail: kontoMail(k), welt: mondeDuCompte(k) });
+      if (!r.lebt && /ni la maison ni|formulaire a repondu/.test(r.grund)) {
+        // Un seul second essai, sur une page neuve : une course perdue n'est
+        // pas un refus, et un refus VRAI se repete (il ne se contourne pas).
+        log(`  ${k} : premier essai sans maison (${r.grund}) — un second essai, page neuve.`);
+        await pA.goto(basis, { waitUntil: "domcontentloaded", timeout: 90000 });
+        await new Promise((x) => setTimeout(x, 3000));
+        r = await connecterPatient(pA, { konto: k, mail: kontoMail(k), welt: mondeDuCompte(k) });
+      }
       if (!r.lebt) throw new Error(`connexion refusee pour ${k} : ${r.grund}${refus.length ? ` ; ${refus.length} requete(s) abandonnee(s) par la garde : ${[...new Set(refus.map((x) => `${x.methode} ${x.host}${x.pfad}`))].join(", ")}` : ""}`);
       mkdirSync(dir, { recursive: true });
       const w = stateSchreiben(statePfad(dir, k), await ctxA.storageState(), originVon(basis));
