@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T12:55:00+02:00",
+  "maj_le": "2026-10-21T13:05:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -55,6 +55,15 @@
       "quoi": "Recalage sur la campagne et provenance du code, après les deux corrections de consignes du 21.10 vers 12h30.",
       "comment": "Fusion de origin/sim5/kampagne (COORDINATION.md, essai de fumée par ligne, deux pièges de branche). Les deux nouvelles règles étaient déjà respectées ici : j'ai FUSIONNÉ la branche de ma jumelle au lieu de la forcer (son commit des 56 oracles est intact dans l'historique), et mon essai de fumée n'a touché que mes deux comptes. Le correctif page.goto de ouvrirCompte est bien présent — mes 2/2 comptes ouverts le prouvent.",
       "resultat": "Banc rejoué sur le code recalé : toujours 56/56 concordants, 0 écart, 56 au niveau ENGINE."
+    },
+    {
+      "quoi": "SONDE DE PRÉSENCE X17 sur mes propres écrans — et son verdict : NON CONCLUANT, dit comme tel.",
+      "pourquoi": "Séparer deux blancs qu'on confondrait : « la fonction d'export est là, il manque les données » (blanc de prérequis) et « la fonction n'est pas là » (non-implémentation, à nommer tout de suite).",
+      "comment": "Sous mes deux seuls comptes, navigation par les ancres de la maison ([data-view]) vers 7 écrans (material, matverfolgung, datencenter ; fzliste, fzkosten, fzfahrten, datencenter), puis inventaire des commandes ressemblant à un export. Aucun bouton d'export cliqué, aucune écriture.",
+      "resultat_acquis": "Les 7 écrans sont réellement atteints (URL relue). p-rolle-material voit 16 vues, p-rolle-fuhrpark 26. Zéro abandon de la garde réseau. Et une confirmation à l'écran de ma carte : `kraftstoff` n'est PAS une vue de p-rolle-fuhrpark, donc FUEL-PROPOSAL et FUEL-BALANCE sont bien à S3, pas à moi.",
+      "resultat_non_acquis": "Les 7 écrans rendent 0 commande d'export — et ce zéro NE VAUT RIEN comme preuve d'absence, pour quatre raisons que je nomme plutôt que de les taire : (1) fzkosten portait encore « Wird geladen … » à l'inventaire — le piège que les consignes nomment explicitement, mon impatience, pas l'écran ; (2) les écrans sont vides de données du jeu (« DATENCENTER (0) ») et un export est souvent rendu conditionnellement ; (3) les commandes de cette maison sont souvent des icônes (☰ 🔎 🔗 ⇅ 🗑), qu'un filtre par le texte rate ; (4) la vue Material a au moins quatre onglets et je n'ai inventorié que celui ouvert par défaut.",
+      "donc": "Je NE requalifie PAS BLANC-S4-02 en non-implémentation. Il reste un blanc de prérequis. Seule nuance à reprendre en priorité : fzliste porte 9 véhicules — ce n'est donc pas un écran vide — et n'a pourtant rien montré dans son onglet par défaut.",
+      "preuve": "RUN/evidence/x17-sonde/presence-export.json (avec son verdict) ; sonde-export.mjs (rejouable) ; 7 captures vérifiées une par une, aucune personne visible."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
