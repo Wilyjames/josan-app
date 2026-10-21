@@ -68,6 +68,38 @@ describe("① un nom se lit par sa clé, et ne se rattache qu'à UN article", ()
     expect(id("ATWS Zollner")).toBe("std-atws-zollner");
     expect(id("atws zollner td")).toBe("std-atws-zollner-td");
   });
+  it("DEUX ARTICLES VOISINS NE SE CONFONDENT JAMAIS (question de SIM5, 21.10) : un mauvais rattachement ne se verrait pas", () => {
+    // Les variantes d'un même matériel restent chacune à sa place.
+    expect(id("ATWS SE")).toBe("std-atws-se");
+    expect(id("ATWS SE TD")).toBe("std-atws-se-td");
+    expect(id("FA Magnet")).toBe("std-fa-magnet");
+    expect(id("FA Magnete")).toBe("std-fa-magnet");
+    expect(id("FA Weichen")).toBe("std-fa-weiche");
+    // Un nom plus long que l'article dit des mots que l'article ne porte
+    // pas : il peut nommer une variante, il ne se rattache pas.
+    expect(id("ATWS Zollner Tandem")).toBeNull();
+    expect(id("Erdungsgarnitur komplett")).toBeNull();
+    expect(id("EL6 Signal gross")).toBeNull();
+    // Des mots voisins ne sont pas le même article.
+    expect(id("Signal")).toBeNull();
+    expect(id("Signalhorn")).toBeNull();
+    expect(id("Lf Signal")).toBeNull();
+    expect(id("Gleis Magnet")).toBeNull();
+    // Deux articles du Lager qui tombent sur la même clé : aucun des deux,
+    // les deux rendus en candidats ; le nom exact, lui, reste à sa place.
+    const zwei = [{ id: "k1", name: "Bake" }, { id: "k2", name: "Baken" }];
+    expect(artikelZuName("BAKEN", zwei).artikel.id).toBe("k2");
+    expect(artikelZuName("bake", zwei).artikel.id).toBe("k1");
+    // « Bake. » n'est le nom exact d'aucun des deux, et sa clé est celle des deux.
+    const offen = artikelZuName("Bake.", zwei);
+    expect(offen.artikel).toBeNull();
+    expect(offen.kandidaten.map((a) => a.id).sort()).toEqual(["k1", "k2"]);
+    // et l'alerte ne met pas le besoin d'une variante sur sa voisine
+    const wk = woche(kasten("Bf T", [{ tag: 0, name: "ATWS Zollner Tandem", menge: "50", einheit: "m" }]));
+    const eng = materialEngpass([lager("std-atws-zollner", 500), lager("std-atws-zollner-td", 0)], [], wk, { now: NOW });
+    expect(eng).toHaveLength(1);
+    expect(eng[0]).toMatchObject({ imBestand: false, name: "ATWS Zollner Tandem" });
+  });
   it("l'identifiant posé gagne sur le nom", () => {
     expect(id("FA", "std-fa-magnet")).toBe("std-fa-magnet");
     expect(id("Sh2 Scheiben", "id-inconnu")).toBe("std-sh2-scheibe");

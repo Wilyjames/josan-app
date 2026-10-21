@@ -23,7 +23,7 @@
 //
 //  JAMAIS DEVINER. Un nom ne se rattache qu'à UN SEUL article : l'identifiant
 //  posé d'abord, le nom exact ensuite, puis la clé, puis le début de la clé
-//  (« Sh2 » → « SH2 Scheibe »). Quand deux articles répondent (« FA » seul :
+//  (« Sh2 » → « SH2 Scheibe », jamais l'inverse). Quand deux articles répondent (« FA » seul :
 //  Normal, Magnet, Weiche ; « ATWS » seul : quatre variantes), rien n'est
 //  rattaché et les candidats sont rendus : la question reste à un humain.
 //
@@ -122,15 +122,14 @@ export function artikelZuName(name, inventar = [], artikelId = "") {
     if (t.length === 1) return { artikel: t[0], weg: "schluessel", kandidaten: [] };
     if (t.length > 1) return { artikel: null, weg: null, kandidaten: t };
   }
+  // Le début ne va que dans UN sens : un nom du plan plus COURT que l'article
+  // (« Sh2 » → « SH2 Scheibe »). Un nom plus LONG dit des mots que l'article
+  // ne porte pas (« ATWS Zollner Tandem ») : ils peuvent nommer une variante
+  // (« ATWS Zollner TD »), et s'y rattacher serait déplacer un besoin d'un
+  // article vers un autre sans un mot. Il reste une question.
   const kb = woerter(materialSchluessel(basis));
-  const t = schluessel.filter((x) => {
-    const ka = woerter(x.k);
-    return istPraefix(kb, ka) || istPraefix(ka, kb);
-  }).map((x) => x.a);
-  if (t.length === 1) {
-    const ka = woerter(materialSchluessel(t[0].name));
-    if (genugLang(kb.length <= ka.length ? kb : ka)) return { artikel: t[0], weg: "praefix", kandidaten: [] };
-  }
+  const t = schluessel.filter((x) => istPraefix(kb, woerter(x.k))).map((x) => x.a);
+  if (t.length === 1 && genugLang(kb)) return { artikel: t[0], weg: "praefix", kandidaten: [] };
   return { artikel: null, weg: null, kandidaten: t };
 }
 
