@@ -630,12 +630,12 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // l en-tete, 14,00 EUR a 25 %, c est 35,00 EUR factures au lieu de
   // 14,00 EUR. Le rapport sert a REDUIRE la fenetre quand on a travaille
   // moins que la plage ; il ne l etire pas.
-  const ratio=Math.min(1,e.net/brut);
+  // Et il se mesure sur les minutes VECUES (l. 638), jamais sur l horloge.
   const base=revDate(date);
   // S073-3 : les jours feries de l ANNEE DE LA SCHICHT, pas d un tableau
   // arrete a 2026.
   const fey=new Set(feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null));
-  const res=[];
+  const res=[];const gel=gelebteMinuten(base,a,b0,brut);const ratio=Math.min(1,e.net/(gel.length||brut));
   const REGELN=Z.regeln||[];
   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
   // celle du jour où quelqu'un ouvre l'écran — et deux versions d'un même nom
@@ -653,15 +653,15 @@ export function zuschlaegeFuer(sd,e,date,rate){
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
     let m=0;
-    for(let i=0;i<brut;i++){
-      const t=(a+i)%1440;const off=Math.floor((a+i)/1440);
+    for(let i=0;i<gel.length;i++){
+      const t=gel[i].t,d=gel[i].d;
       let hit=false;
       if(r.typ==="nacht")hit=inWin(t);
       // 08.10.2026 · Wortlaut 455 : le jour suivant se compte en jours du
-      // calendrier. `base + 24 h` tombait à 23 h le dimanche 25.10.2026 (jour
-      // de 25 h) : la nuit du dimanche au lundi gardait le Zuschlag du dimanche.
-      else{const d=base?new Date(base.getFullYear(),base.getMonth(),base.getDate()+off):null;
-        const wd=d?(d.getDay()+6)%7:0;
+      // calendrier, et 21.10.2026 · 455 bis : chaque minute VÉCUE porte son
+      // instant. L'heure doublée du 25.10 compte deux fois sa minute de nuit,
+      // l'heure sautée du 29.03 rien — `gelebteMinuten` rend ce couple.
+      else{const wd=d?(d.getDay()+6)%7:0;
         if(r.typ==="tag")hit=!!d&&(r.tage||[]).includes(wd)&&inWin(t);
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
@@ -1181,3 +1181,51 @@ export function grundlohnAm(sd,maId,datum){
 //                      · « Noch keine AZK-Bewegung » (les 2 h ont disparu)
 //  La seconde ligne est exactement ce que la décision interdit.
 // ============================================================
+// ============================================================
+//  21.10.2026 · WORTLAUT 455 bis — LES MINUTES RÉELLEMENT VÉCUES D'UNE
+//  VACATION, CHACUNE LUE À SON INSTANT.
+//
+//  DÉCISION DE WILFRID, 21.10 à 22 h 20 (CONSIGNES-SIM5 § 0 bis) : les
+//  majorations de la nuit du changement d'heure se comptent sur le temps
+//  VÉCU, et l'attribution du JOUR (Wortlaut 455) ne change pas.
+//
+//  CE QUE LE GESTE A AVAIT LAISSÉ OUVERT. `netMinutes` payait déjà 495 min
+//  pour la vacation 22:00-06:00 du 24 au 25.10.2026 (nuit de 25 h), mais
+//  `zuschlaegeFuer` posait encore ses majorations sur `brut = b0 - a`, une
+//  soustraction d'heures d'HORLOGE : 480 minutes de fenêtre pour 495 minutes
+//  payées, et `ratio = min(1, net/brut)` plafonné à 1 en mangeait le quart
+//  d'heure. Mesuré au taux de 20 €/h : Nachtzuschlag 8,000 h au lieu de
+//  8,250, Sonntagszuschlag 6,000 h au lieu de 6,417, total 100,00 € au lieu
+//  de 105,42 €. Fin mars la maison payait l'inverse : 4,875 h de dimanche
+//  pour 4,643 h réellement vécues, l'heure SAUTÉE facturée à la maison.
+//
+//  POURQUOI UNE SOMME NE SUFFIT PAS. Les 540 minutes écoulées de cette nuit
+//  ne se projettent pas sur une fenêtre d'horloge 22:00→07:00 : l'heure vécue
+//  DEUX FOIS est 02:00-03:00, et elle est de nuit comme de dimanche les deux
+//  fois. Il faut parcourir les minutes écoulées et lire chacune À SON INSTANT.
+//
+//  ELLE PASSE PAR LA PORTE DE `netMinutes` : `minutenSeitBasis`
+//  (lib/dates.js). Une heure de poste se POSE sur un jour, elle ne s'AJOUTE
+//  pas au jour en millisecondes. Sans date lisible, cette fonction rend
+//  exactement la suite d'avant — `(a+i) % 1440` et le jour du calendrier :
+//  on n'invente pas une saison qu'on ne connaît pas, et aucune vacation de
+//  semaine ordinaire ne bouge d'un centime.
+//
+//  Invariants : TIME · MONEY · SINGLE_SOURCE.
+// ============================================================
+/** Les minutes vécues de la vacation `a`→`b0` commencée le jour `base` :
+ *  pour chacune, son heure d'horloge `t` (minutes depuis le minuit local) et
+ *  le jour `d` qui la porte. Sans `base` exploitable : la lecture d'horloge
+ *  d'avant, sur `brut` minutes. */
+export function gelebteMinuten(base,a,b0,brut){
+  const out=[];
+  const von=base?minutenSeitBasis(base,0,a):null;
+  const bis=base?minutenSeitBasis(base,b0<=a?1:0,b0):null;
+  if(von==null||bis==null||bis<=von){
+    for(let i=0;i<brut;i++)out.push({t:(a+i)%1440,
+      d:base?new Date(base.getFullYear(),base.getMonth(),base.getDate()+Math.floor((a+i)/1440)):null});
+    return out;}
+  const nullpunkt=new Date(base);nullpunkt.setHours(0,0,0,0);
+  for(let i=von;i<bis;i++){const p=new Date(nullpunkt.getTime()+i*60000);
+    out.push({t:p.getHours()*60+p.getMinutes(),d:p});}
+  return out;}
