@@ -99,6 +99,41 @@ mesurons :**
    deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
    `build_servi` avant d'écrire un écart.**
 
+### Le lot « Lager et unités » (clause 555), annoncé mais PAS ENCORE POSÉ
+
+Il ne fait **pas** partie de la bascule de 13 h 15. Il arrivera plus tard, avec
+sa propre fenêtre. Il touche directement le **chapitre 14** et les oracles de
+matériel ; lis ceci avant de les mesurer, et surtout avant d'écrire un écart.
+
+**Ce qui va bouger, et qui n'est donc pas un défaut :**
+
+1. L'alerte « Materialprüfung vor Einsatz erforderlich » rendra **moins de
+   lignes et des chiffres plus bas** : une Vorhaltung compte désormais **le plus
+   gros jour**, pas la somme des jours (130 m sur trois jours font 130, plus
+   390). L'unité s'affichera (« fehlt 260 m »). Une ligne Box peut apparaître
+   pour un ATWS planifié avec des Box.
+2. « nicht im Bestand » **disparaîtra** pour une simple variante d'orthographe
+   d'un article qui existe : les noms qui se ressemblent sont désormais
+   rattachés (`Sh2 Scheiben` = `SH2 Scheibe`, `EG` = `Erdungsgarnitur`…).
+3. Un nom tapé au Kasten **se calera sur l'article** au moment de la saisie.
+4. Un septième onglet apparaîtra à l'écran Material, « Lager-Abgleich »
+   (ancre `mat-volet-abgleich`), avec un outil d'uniformisation des noms qui
+   **n'écrit rien sans un clic humain**.
+
+**Ce qui ne doit PAS bouger, et qui est donc un vrai écart si ça bouge :** les
+mouvements (`bewegungen`), `artikelStand`, `imLager`, les Rückgaben, les retours
+partiels, et **la conservation du stock** — stock disponible plus quantités
+détenues reste égal au stock initial, hors perte ou transfert documenté, et un
+retour répété ne crée pas de stock. Nos oracles `MATERIAL-STOCK-ISSUED` (3),
+`MATERIAL-STOCK-PARTIAL` (5), `MATERIAL-STOCK-RETURNED` (10),
+`PSA-STOCK-DELIVERED` (15) et `PSA-COST` (2000) reposent dessus.
+
+⚠ **Le rattachement des noms est le point à surveiller.** La règle annoncée est
+« un seul article, sinon rien » : un nom ambigu reste non rattaché. Si une
+saisie du jeu se calait sur **le mauvais** article, la conservation du stock
+casserait sans que rien ne le dise — c'est le défaut qu'il faut attraper, et il
+ne ressemblera pas à un message d'erreur.
+
 **Que faire d'un chapitre qui enjambe une bascule :** il se rejoue. Ne le ferme
 pas, note le blanc avec sa cause (`bascule <heure>, build <ancien> → <nouveau>`)
 et reprends-le sur le build stable. Après chaque bascule, la coordination fond
