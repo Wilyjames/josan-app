@@ -1,12 +1,13 @@
 {
   "schema": "sim5-etat-ligne-v1",
   "run_id": "SIM5-2026-10-21",
-  "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, et voisins)",
+  "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, woche.js, et voisins)",
+  "modele": "claude-opus-5",
   "branche": "sim5/korrektur",
-  "base": "origin/bugs947/integration = 185da26c5",
+  "base": "rebasée sur origin/sim5/kampagne = d295bf471 (qui porte le recalage sur le build servi, clause 553 / 263e32aa0)",
   "ordre_du_jour_21_10": {
-    "lu": "CONSIGNES-SIM5.md, commits 775f1d707 (§0, preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart) puis 8430e14ac (retrait nommé du brief de relecture adverse et de rapprochement des règles donné à O1-O4 avant cet ordre)",
-    "consequence": "le fichier SOLL-ABGLEICH-CODE.md que j'avais écrit et poussé est retiré de mon périmètre — il n'appartient à aucun correcteur, il reste porté par S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). Je ne le maintiens plus et n'en écris pas d'autre. Il reste sur la branche, annoté, comme trace technique exécutée (pas comme document autoritaire de campagne)."
+    "lu": "CONSIGNES-SIM5.md §0 (775f1d707) : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé. Puis 8430e14ac : retrait nommé du brief de rapprochement des règles donné à O2.",
+    "consequence": "SOLL-ABGLEICH-CODE.md annoté comme retiré de mon périmètre (gardé en trace technique, non autoritaire). Le rapprochement autoritaire est celui de S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). COORDINATION.md acte que O2 s'y est conformée."
   },
   "capacites_verifiees": {
     "test_cible": {
@@ -15,15 +16,22 @@
     },
     "gate_sweep": {
       "commande_compte": "node scripts/v10/gardes/gate-sweep.mjs",
-      "resultat_compte": "{ portes: 673, gruen: 4206, rot: 0, ohne: 3197, ohneTor: 69 }",
+      "resultat_compte": "{ portes: 673, gruen: 4206, rot: 0, ohne: 3197, ohneTor: 69 } — inchangé après le recalage sur la clause 553",
       "commande_porte": "node scripts/v10/gardes/gate-sweep.mjs --tor durchfuehrungRepository.alleDurchgefuehrt",
       "resultat_porte": "onze contrôles résolus, corps lu ligne à ligne, aucun rouge"
     },
-    "npm_ci": "OK — xlsx installé et chargeable (node_modules/xlsx, require('xlsx') → version 0.20.3), pas de blocage réseau constaté dans cette session."
+    "npm_ci": "OK — xlsx installé et chargeable (version 0.20.3), pas de blocage réseau dans cette session."
   },
-  "etat": "posé, capacités vérifiées, en attente d'un écart prouvé à l'écran et contre-vérifié dans mon périmètre",
-  "fait": "rien d'autre — aucune relecture, aucun candidat statique, aucun correctif d'avance, conformément à l'ordre du jour.",
-  "prochaine_action_exacte": "git fetch origin && git rebase origin/sim5/kampagne à intervalles réguliers. Dès qu'un écart CONFIRMÉ (ou un ROUTAGE.jsonl me désignant) tombe dans src/lib/*.js : le reproduire moi-même (sans lire le raisonnement du découvreur), test rouge, cause, correctif minimal, test vert, Gate Sweep de la/les porte(s) touchée(s), puis RUN/fix/<abw>.md.",
-  "avertissement": "get_session (claude-code-remote) montre que ce conteneur sert réellement claude-sonnet-5 (session_context.model, external_metadata.last_served_model), configured_model=claude-opus-5. Signalé, non masqué, dans STATE-KORREKTUR.json.",
-  "mis_a_jour": "2026-10-21T11:35:00+02:00"
+  "controle_de_base_apres_recalage_clause_553": {
+    "pourquoi": "le recalage a touché DEUX fichiers de mon périmètre (src/lib/funktionen.js, src/lib/woche.js) ; la loi de la maison (REMPLACER, JAMAIS INSÉRER) m'oblige à vérifier qu'aucune citation n'a glissé et qu'aucun vert n'est perdu.",
+    "woche.js": "normFeld modifié SANS insertion de ligne (la branche 'f' écrite sur la ligne existante) — conforme.",
+    "funktionen.js": "32 lignes ajoutées en l.320 (funktionsSchluessel). Décalage réel de tout ce qui suit.",
+    "verdict": "base SAINE : Gate Sweep rot:0 inchangé, et le banc des citations LAUF-4 (src/__tests__/lauf4/heritage.test.js) rend 12/12 vert.",
+    "observation_non_corrigee": "HERITAGE-LAUF-4.json:4279 (entrée S200:024, methode 'code+fonction', score 0.161) cite src/lib/funktionen.js:432 pour « le Zusatz global d'un code se lit dans la table » ; funktionsZusatz est aujourd'hui en l.812 et la l.432 porte autre chose. Dérive ANTÉRIEURE à la clause 553 (funktionsZusatz était déjà en l.780 avant le recalage), le banc ne l'assertit pas et reste vert : ce n'est PAS un rouge, je ne corrige rien, et les artefacts LAUF-4 ne sont pas mon périmètre. Noté pour la coordination, sans en faire un candidat."
+  },
+  "etat": "posé, capacités vérifiées, base contrôlée après recalage, en attente d'un écart prouvé à l'écran et contre-vérifié dans mon périmètre",
+  "fait": "rien d'autre — aucune relecture adverse, aucun candidat statique, aucun correctif d'avance, conformément à l'ordre du jour.",
+  "contexte_mesure": "le blocage du mot de passe de campagne est levé ; S1 joue son essai de fumée par ligne puis enchaîne les chapitres. Aucun RUN/ist/kapitel-NN.json ni RUN/ROUTAGE.jsonl à ce jour.",
+  "prochaine_action_exacte": "git fetch origin && git rebase origin/sim5/kampagne + push --force-with-lease à chaque avancée. Dès qu'un écart BROWSER_STAGING contre-vérifié tombe dans src/lib/*.js (ou qu'un RUN/ROUTAGE.jsonl me désigne) : le reproduire moi-même sans lire le raisonnement du découvreur, puis seulement s'il est CONFIRMÉ : test rouge, cause, correctif minimal, test vert, Gate Sweep des portes touchées, RUN/fix/<abw>.md.",
+  "mis_a_jour": "2026-10-21T12:10:00+02:00"
 }

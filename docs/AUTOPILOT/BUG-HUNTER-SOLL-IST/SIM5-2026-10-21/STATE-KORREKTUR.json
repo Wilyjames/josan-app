@@ -3,8 +3,8 @@
   "run_id": "SIM5-2026-10-21",
   "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, et voisins)",
   "branche": "sim5/korrektur",
-  "base": "origin/bugs947/integration = 185da26c5",
-  "avertissement_modele": "get_session (claude-code-remote) montre que ce conteneur sert réellement claude-sonnet-5 (session_context.model et external_metadata.last_served_model), alors que configured_model=claude-opus-5 et que RUN.md/CONSIGNES-SIM5.md assignent les corrections à Opus 5. Signalé, non masqué ; le travail continue sur la ligne O2 telle qu'assignée.",
+  "base": "rebasée sur origin/sim5/kampagne = d295bf471 (recalage sur le build servi, clause 553 / 263e32aa0)",
+  "avertissement_modele": "RÉSOLU le 21.10 vers 12 h 05 : la session tournait sur claude-sonnet-5 alors que la campagne assigne les corrections à Opus 5 ; signalé, puis le modèle a été basculé sur claude-opus-5. Conforme désormais. Laissé écrit pour que la trace reste lisible.",
   "npm_ci": {
     "statut": "OK",
     "xlsx": "le tarball cdn.sheetjs.com a été atteint dans cette session (node_modules/xlsx présent, require('xlsx') fonctionne, version 0.20.3) — pas de blocage réseau constaté."
@@ -25,10 +25,15 @@
     {
       "quand": "après 8430e14ac",
       "fait": "Me suis posé conformément à la nouvelle instruction : capacités vérifiées (test vitest ciblé, Gate Sweep d'une porte --tor), consignées dans RUN/etat/o2.json. Rien d'autre."
+    },
+    {
+      "quand": "d295bf471 (sim5/kampagne), 21.10 ~12 h 15",
+      "fait": "La coordination recale la campagne sur le code que les deux mondes servent vraiment (clause 553) : src/lib/funktionen.js (+32 lignes en l.320, funktionsSchluessel) et src/lib/woche.js (normFeld, sans insertion de ligne) changent sous moi. Contrôle de base fait : Gate Sweep rot:0 inchangé, banc des citations LAUF-4 12/12 vert. Une dérive de citation ANTÉRIEURE notée dans etat/o2.json, non corrigée (hors périmètre, pas un rouge)."
     }
   ],
   "etape": "posé, en attente d'un écart prouvé",
   "en_attente": "aucun écart encore poussé par la session de mesure sur sim5/kampagne dans mon périmètre (src/lib/*.js) au moment de ce commit.",
   "prochaine_action_exacte": "git fetch origin && git rebase origin/sim5/kampagne à intervalles réguliers. Dès qu'un écart BROWSER_STAGING contre-vérifié tombe dans src/lib/*.js (ou qu'un RUN/ROUTAGE.jsonl me désigne) : le reproduire moi-même sans lire le raisonnement du découvreur, puis seulement s'il est CONFIRMÉ : test rouge, cause, correctif minimal, test vert, Gate Sweep des portes touchées, RUN/fix/<abw>.md.",
-  "mis_a_jour": "2026-10-21T11:35:00+02:00"
+  "mis_a_jour": "2026-10-21T12:10:00+02:00",
+  "contexte_mesure": "Blocage du mot de passe levé ; S1 joue l'essai de fumée par ligne puis les chapitres. Aucun écart dans mon périmètre à ce jour."
 }
