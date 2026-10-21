@@ -269,6 +269,29 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**21.10, 22 h 20 — Wilfrid délègue : « decide tt selon tn vorschlag ». Deux
+décisions tombent, selon les recommandations qui lui étaient posées :**
+
+1. **La boucle du Wortlaut 455 se réécrit** (`src/lib/lohn.js:655-667`) pour
+   parcourir les minutes réellement écoulées : les majorations de la nuit de
+   25 h se comptent EXACTES (8,250 h de nuit réelle cette nuit-là, et le sens
+   de mars pareil), et **l'attribution du JOUR ne change pas** — le texte du
+   455 reste la loi de l'attribution. Le blanc `BLANC-O2-X18-ZUSCHLAG-01` se
+   ferme par ce geste. O2 le porte, rouge d'abord.
+2. **La langue d'un profil de bureau : lecture (c)** — `josan:anzeige` se
+   cloisonne **par compte, sur l'appareil**. Chacun retrouve SON choix sur CE
+   poste ; le compte suivant n'hérite plus de rien. Wortlaut 208 tient (« la
+   langue se change aussi localement ») : X14-ACCOUNT-02 se corrige ainsi, et
+   X12-PERSIST-01 se ferme « c'est la règle, pas un défaut » pour le volet
+   inter-appareils. `josan:navigation` (récents, favoris), versée au même
+   dossier par O1, suit le même cloisonnement : un choix par personne et par
+   poste. Le blanc `BLANC-O1-01` se ferme par ce geste. O1 le porte dans son
+   lot groupé.
+
+Et les traductions marquées douteuses (turc posé sans locuteur, pluriel
+polonais à marque unique) restent posées telles quelles, le doute écrit dans
+les fix : une relecture par locuteur est un blanc nommé, pas un bloqueur.
+
 **La nuit du changement d'heure se compte en heures ÉCOULÉES — tranché par
 Wilfrid le 21.10 au soir.** Son mot : « Tranche en heures écoulées : la nuit du
 25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence réelle),
