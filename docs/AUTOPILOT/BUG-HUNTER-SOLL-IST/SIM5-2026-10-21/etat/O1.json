@@ -1,0 +1,68 @@
+{
+  "ligne": "O1",
+  "titre": "la coque",
+  "modele": "claude-opus-5",
+  "branche": "sim5/korrektur-o1",
+  "base": "origin/sim5/kampagne = 7c88f473f",
+  "maj_le": "2026-10-21T11:41:51+02:00",
+  "etat": "POSEE ET EN ATTENTE — conforme a l'ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger »",
+  "perimetre": [
+    "src/legacy/App.jsx (SEUL integrateur de toute la campagne)",
+    "src/modules/schale/",
+    "src/modules/navigation/",
+    "src/AuthGate.jsx"
+  ],
+  "comptes_a_moi": [],
+  "pose": {
+    "checkout": "git checkout -B sim5/korrektur-o1 origin/sim5/kampagne, puis rebase sur 7c88f473f — fait",
+    "npm_ci": "reussi integralement, lockfile suivi, aucune dependance touchee ; aucun blocage cdn.sheetjs.com rencontre",
+    "tz": "TZ=Europe/Berlin pose dans chaque commande qui date quelque chose"
+  },
+  "verification_demandee_par_les_consignes": {
+    "test_cible": {
+      "commande": "npx vitest run src/__tests__/p3.coque.test.js src/__tests__/bugs947/l02 --maxWorkers=1",
+      "resultat": "18 fichiers, 359 tests, VERTS",
+      "quand": "2026-10-21T11:31:56+02:00",
+      "pourquoi_ceux-la": "ce sont les bancs du perimetre de la coque ; ils donnent la ligne de depart a laquelle toute correction future devra se comparer"
+    },
+    "gate_sweep_dune_porte": {
+      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor bestaetigungRepository.antwort",
+      "resultat": "porte lue a src/modules/bestaetigung/repository.js:336 — 10 controles gruen (avec leur ligne de preuve), 1 ohne (CLOSED MONTH, motif nomme) ; corpus resolu affiche",
+      "quand": "2026-10-21T11:38:00+02:00",
+      "precaution_prise": "en-tete et imports du script lus AVANT de l'appeler (CONSIGNES §3 : jamais un script de scripts/v10 « pour voir s'il demarre »). Verifie : lecture seule, aucun fetch, aucun supabase, aucun writeFileSync, aucun process.env — il ne lit que src/ sur le disque. Aucune cible par defaut vers un monde en ligne.",
+      "porte_choisie_pourquoi": "mon perimetre ne contient AUCUNE porte de repository — le balayage mesure les methodes des objets xxxRepository, et App.jsx / schale / navigation / AuthGate n'en exportent pas. J'ai donc pris une porte voisine, celle que la coque appelle depuis l'ecran du Mitarbeiter (App.jsx l.19945), pour prouver que je sais interroger l'instrument."
+    },
+    "banc_du_gate_sweep": {
+      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
+      "resultat": "3 fichiers, 55 tests, VERTS",
+      "quand": "2026-10-21T11:39:26+02:00"
+    }
+  },
+  "lu_avant_tout_geste": [
+    "CONSIGNES-SIM5.md en entier, dans sa version a jour (7c88f473f) — dont le point 0 et le point 9",
+    "PERIMETRES-SIM5.md a jour",
+    "RUN.md",
+    "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl — six constats, a relire porte par porte le jour ou un ecart tombera chez moi : certains rouges du Pruefstand sont tenus ouverts expres"
+  ],
+  "brief_de_depart_retracte": {
+    "quoi": "Mon brief demandait une relecture adverse du perimetre et un fichier STATIC-CANDIDATES-O1.md. La version a jour de CONSIGNES-SIM5.md retire cette instruction en toutes lettres (« Ces instructions sont retirees. Ne fais pas cette relecture, n'ecris pas ce fichier ») et PERIMETRES-SIM5.md la remplace par « O1 a O7 attendent, et c'est leur travail ».",
+    "ce_que_jai_fait": "La relecture avait ete faite et poussee AVANT que cette version des consignes n'arrive sur origin/sim5/kampagne (ma base etait 775f1d707). Des la lecture de la nouvelle loi, les trois fichiers qu'elle retire — STATIC-CANDIDATES-O1.md, DEMANDES-ECRAN.jsonl, BLANCS.jsonl — ont ete retires de l'arbre suivi : la campagne ne porte plus de suspicions que personne n'a vues. Ils restent dans l'historique de cette branche (commit « O1 la coque : la relecture adverse du perimetre ») si la coordination les veut un jour.",
+    "la_seule_chose_que_je_garde_en_memoire": "rien a corriger d'avance. Le jour ou un ecart confirme tombera chez moi, je repartirai du contrat et des preuves d'ecran, pas de cette relecture."
+  },
+  "ecarts_pris": [],
+  "routages": [],
+  "corrections": [],
+  "bloque": {
+    "cause": "Aucun ecart prouve a l'ecran n'existe encore. La ligne de mesure S1 est elle-meme bloquee : JOSAN_V10_KAMPAGNE_PASSWORT est absente de son environnement cloud (etat/S1.json), donc aucun ecran n'a encore ete joue. ist/ est vide.",
+    "ce_que_ca_change_pour_moi": "rien a faire, et ne rien faire est le bon travail (CONSIGNES point 0). Je ne cherche pas de defauts dans le code en attendant."
+  },
+  "lois_que_je_tiens": [
+    "App.jsx : REMPLACER, JAMAIS INSERER. Reecrire des lignes existantes a nombre de lignes egal, ou recaler dans le meme geste les citations du LAUF 4 qui pointent ce fichier. Aucun commentaire ajoute dans App.jsx. Le 21.10 au matin, dix lignes ajoutees dans un autre fichier ont decale les citations et fait cinq rouges.",
+    "AuthGate.jsx : la symetrie apparente est un mauvais guide. Trois endroits oublient le monde choisi (l.467 SIGNED_OUT, l.494 beiSitzungTot, l.878 signOut) ; le quatrieme — l'effet de relecture du profil, l.564-586 — ne doit PAS, parce que la porte vient d'y ranger le choix de l'arrivant. L'oublier faisait passer un compte sans droit Disposition de REFUSE a admis en silence dans l'autre monde.",
+    "Jamais masquer un rouge : aucune assertion affaiblie ou supprimee, aucun skip/todo/it.fails, aucun timeout hausse, aucune valeur de repli qui cache, aucun oracle/fixture/snapshot/registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touches, aucun src/diagnose/*.json edite a la main. Les plafonds de cette maison ne montent jamais.",
+    "Une cause hors de mon perimetre ne se corrige pas : elle part dans ROUTAGE.jsonl vers la ligne qui la porte.",
+    "Je ne pousse que sur sim5/korrektur-o1, jamais sur une autre branche, jamais sur bugs947/integration.",
+    "Je n'ouvre aucun compte : aucun ne m'est attribue, et je ne mesure pas a l'ecran."
+  ],
+  "prochaine_action_exacte": "ATTENDRE. A chaque reveil : git fetch origin ; si origin/sim5/kampagne a avance, rebaser sim5/korrektur-o1 dessus ; relire ist/*.json (les ecarts pousses par les mesures) et ist/contre-*.json (la contre-verification de S2). Ne rien faire d'autre tant qu'aucun ecart CONFIRME — prouve a l'ecran au niveau BROWSER_STAGING et contre-verifie par un agent distinct — n'a sa cause dans src/legacy/App.jsx, src/modules/schale/, src/modules/navigation/ ou src/AuthGate.jsx. Quand un tel ecart arrive, les bloquants d'abord, et dans cet ordre sans en sauter un : (1) le reproduire moi-meme depuis l'affirmation et le contrat, sans chercher le raisonnement du decouvreur — non reproduit = non corrige ; (2) trouver la cause en lisant les preuves d'ecran ; (3) ecrire D'ABORD un test vitest ordinaire et minimal qui echoue sur le code actuel pour la bonne raison, sortie gardee en evidence/<abw>/fix/rouge.txt ; (4) corriger la cause par le plus petit changement coherent, en REMPLACANT et jamais en inserant dans App.jsx ; (5) rejouer le meme test (vert.txt), les tests voisins du domaine, et le Gate Sweep des portes touchees — aucun ancien vert ne se perd ; (6) ecrire fix/<abw>.md ; (7) fermer dans le MEME geste le blanc qui accompagne l'ecart, et nommer dans BLANCS.jsonl celui qui ne peut pas se fermer tout de suite."
+}
