@@ -585,7 +585,9 @@ ici) :
   § 1.1/1.3 pour les clés qui retombent sur `else true` : j'y constate l'état
   réel (fuite possible par le réseau, déjà nommée) sans la rapporter comme un
   écart neuf, et je vérifie SURTOUT que l'ÉCRAN, lui, ne l'exploite pas.
-- **X03 LIVE RIGHT REMOVED** : j'utilise les domaines du § 2 (ceux où mes
+- **X03 LIVE RIGHT REMOVED** (le détail des trois mécanismes et de leurs
+  trois latences est au § 5.1 — il décide du sens même de la mesure) :
+  j'utilise les domaines du § 2 (ceux où mes
   trois profils ne sont PAS protégés par `unentziehbar`), je fais retirer le
   droit pendant qu'une session de ce profil reste ouverte (par un compte
   habilité — **jamais le mien pour faire le retrait si cela exigerait
@@ -597,6 +599,111 @@ ici) :
   appel (pas un rechargement complet qui redemande tout) est refusé.
 
 ---
+### 5.1 X03 — trois mécanismes de retrait, trois latences, et un piège
+
+X03 attend qu'« un droit retiré pendant qu'une session est ouverte fasse
+échouer l'appel SUIVANT, sans qu'un rechargement serve de contournement ».
+**Retirer un droit n'est pas un geste unique** : il y en a trois dans Josan,
+ils n'empruntent pas le même chemin, et ils ne mordent pas au même moment.
+Jouer X03 sur le mauvais, c'est écrire un écart qui n'en est pas un — ou rater
+celui qui en est un. Ceci est lu dans le code et **mesuré sur ce staging** ;
+c'est le terrain que je laisse prêt à la ligne qui tiendra la main.
+
+| # | le geste | ce qui juge | latence sur une session déjà ouverte |
+|---|---|---|---|
+| 1 | supprimer une ligne de `role_permissions` | `authorize()`, **en base, à chaque appel** | **immédiate** — l'appel suivant échoue |
+| 2 | changer `profiles.rolle` (le rôle lui-même) | `jwt_rolle()`, qui lit une **claim du jeton** | **jusqu'à 4 h** — mesuré, voir plus bas |
+| 3 | décocher un domaine dans Stammdaten → Schreibrechte | `darfSchreiben()`, **dans le navigateur** | temps réel (~0,3 s) ou filet de **2 min** — **et rien du tout si l'onglet est caché** |
+
+**1. La ligne de `role_permissions` — le seul X03 qui prouve un refus
+serveur.** `authorize()` est un `select exists (… from
+public.role_permissions where permission = … and rolle::text =
+public.jwt_rolle())`
+(`supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:67-78`) :
+la table est relue **à chaque appel**, sans cache, sans claim. La ligne
+disparue, l'appel suivant est refusé — **sans renouvellement de jeton et sans
+rechargement**, ce qui est exactement ce que X03 demande. C'est donc le
+mécanisme à employer, et la cible la plus propre reste `nachtraege` : son
+`insert` exige `nachtrag.write`
+(`20260912220000_projekte_statistik_doku_tabellen.sql:1243`), que
+`projektmanager` porte et que `statistiker` et `kraftstoff` ne portent pas, et
+la table est à RLS nommée — le refus y est un vrai refus serveur, pas un repli
+`else true` (§ 1.1).
+
+**2. Le rôle lui-même — LE PIÈGE, et il est chiffré.** `jwt_rolle()` ne lit
+pas la base : il lit `request.jwt.claims ->> 'user_role'`
+(`supabase/migrations/20260717000001_enums.sql:153-157`), c'est-à-dire la
+claim que `custom_access_token_hook` a inscrite **au moment où le jeton a été
+émis**. Changer `profiles.rolle` ne change donc rien pour une session déjà
+ouverte tant que son jeton d'accès n'est pas renouvelé — **et un rechargement
+de page n'y suffit pas**, puisqu'il réutilise le jeton en magasin.
+
+**Mesuré sur ce staging, le 21.10, sous mes trois comptes** (la durée seule,
+jamais une valeur de jeton) : `exp - iat` = **14 400 s, soit 4 heures**. Ce
+n'est pas l'heure par défaut de Supabase, c'est quatre fois plus. Et la claim
+s'appelle bien `user_role` — elle est là, dans la liste relevée (`aal, amr,
+app_metadata, aud, email, exp, iat, is_anonymous, iss, phone, role,
+session_id, sub, user_metadata, user_role`). Preuve :
+`RUN/evidence/S3-fuite/<role>.json`, champ `jeton`.
+
+**Conséquence pour la mesure** : une rétrogradation de rôle appliquée pendant
+qu'une session est ouverte **peut rester sans effet pendant des heures**. Si
+X03 est joué ainsi et que l'appel suivant passe, **ce n'est pas la preuve
+qu'un contrôle manque** — c'est la durée du jeton. Il faut le nommer comme
+tel, et non comme un écart. Et inversement : si la coordination veut savoir si
+cette fenêtre est acceptable pour la maison, **c'est une question de
+conception, pas de mesure**, et elle se pose avec le chiffre sous les yeux.
+Je la pose, je ne la tranche pas.
+
+**3. Le domaine décoché dans Stammdaten — la couche du navigateur, et un
+onglet caché n'entend rien.** Les surcharges vivent dans
+`app:stammdaten.schreibrechte` (§ 6.1), que l'écran lit par
+`data.stammdaten.schreibrechte` (`src/legacy/App.jsx:1407` et les quelque
+quinze passages qui le transmettent aux écrans). Ce que le navigateur en fait
+est mesuré dans le dépôt :
+
+- **temps réel** — `storage.subscribe` (`src/legacy/App.jsx:1839`), un canal
+  `postgres_changes` sur `app_state`. Mesuré en production le 26.08 :
+  l'événement arrive et l'écran du second onglet suit **273 ms** plus tard
+  (`src/lib/kanalstatus.js:9-11`).
+- **filet** — `setInterval(… refresh({}) …, 120000)`
+  (`src/legacy/App.jsx:1836`) : **deux minutes**, descendu de quinze secondes
+  le 15.10 pour le coût de sortie (le commentaire des lignes 1830-1835 le
+  chiffre : 6 relectures complètes du plan et 261 requêtes en 60 s pour un
+  seul navigateur).
+- **rien, tant que l'onglet est caché** — la même ligne commence par
+  `if (document.hidden) return`, et un `visibilitychange` relit tout au retour
+  au premier plan.
+
+Et `kanalstatus.js` a mesuré le cas qui fait de ce filet le seul recours : un
+canal **refusé** (`phx_reply {"status":"error"}`, trois fois) pendant que
+`socket.readyState` vaut 1, que les battements reçoivent « ok », que la
+console ne dit **rien** et que l'écran reste complet et muet. **Un canal
+refusé ressemble à un canal vivant** — c'est le défaut n°342, déjà nommé.
+
+**Conséquence pour la mesure** : X03 sur ce mécanisme ne veut dire quelque
+chose que si l'onglet du profil visé est **au premier plan** pendant le
+retrait, et si l'on attend **au moins deux minutes** avant de conclure que
+rien n'est arrivé. Un onglet caché qui conserve son droit n'est pas un écart ;
+c'est la ligne 1836, écrite exprès. Et si le droit revient à la vie **au
+retour au premier plan**, ce n'est pas non plus « un rechargement qui sert de
+contournement » au sens de X03 — c'est le filet qui fait son travail. Ce que
+X03 interdit, c'est l'inverse : qu'un appel REFUSÉ redevienne possible par un
+rechargement.
+
+**Ce qui reste donc à jouer, et par qui.** Le retrait lui-même exige
+`DARF_RECHTE_AENDERN` (`src/lib/roles.js:1754`) — `master`, `chefin`,
+`teamleiter`, les comptes de S1 — ou une suppression en base, qui n'est la
+main de personne dans cette campagne. Le terrain est prêt et relevé : aucun de
+mes trois profils n'est `unentziehbar` nulle part (§ 2), l'état de départ des
+surcharges est mesuré (§ 6.1), la cible serveur est nommée (`nachtraege` /
+`nachtrag.write`), la durée du jeton est chiffrée, et les trois latences sont
+écrites. **Il ne manque que la main qui retire** — et le protocole à lui
+donner est : mécanisme n°1, onglet au premier plan, appel suivant sans
+rechargement.
+
+---
+
 ## 6. Ce qui a été RELU SUR LE STAGING, le 21.10.2026 — et ce qui reste blanc
 
 Ce paragraphe remplace celui qu'une première session S3 avait écrit le matin

@@ -3,7 +3,7 @@
   "ligne": "S3",
   "compte": "p-rolle-statistiker",
   "role": "statistiker",
-  "mesure_le": "2026-10-21T14:21:24.174Z",
+  "mesure_le": "2026-10-21T14:29:45.179Z",
   "etat_du_releve": "COMPLET",
   "quoi": "X02 « ni fuite » — couche 4 (table dédiée) éprouvée par un appel réseau authentifié, en LECTURE SEULE (HEAD count=exact + GET limit=1). Aucun INSERT/PATCH/DELETE.",
   "doctrine": "Le jeton et la clé n'ont jamais quitté la page : les en-têtes sont capturés et réemployés DANS la page, seuls statut / compte / nombre de lignes reviennent. Aucune cellule de donnée n'est retenue (CONSIGNES-SIM5 § 7).",
@@ -587,6 +587,28 @@
     }
   ],
   "abandons_de_la_garde_reseau": [],
+  "jeton": {
+    "duree_s": 14400,
+    "reste_s": 13222,
+    "claims": [
+      "aal",
+      "amr",
+      "app_metadata",
+      "aud",
+      "email",
+      "exp",
+      "iat",
+      "is_anonymous",
+      "iss",
+      "phone",
+      "role",
+      "session_id",
+      "sub",
+      "user_metadata",
+      "user_role"
+    ],
+    "pourquoi": "La durée de vie du jeton décide de la latence du mécanisme n°2 de X03 : `jwt_rolle()` lit la claim `user_role` du JETON (20260717000001_enums.sql:153-157), pas la table — un changement de `profiles.rolle` ne mord donc qu'au renouvellement. Aucune valeur de jeton n'est relevée, seulement des secondes et les NOMS des claims."
+  },
   "matrice_des_droits": {
     "rolle_cote_base": "statistiker",
     "source_du_soll": "role_permissions LU SUR LE STAGING",

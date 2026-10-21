@@ -430,6 +430,22 @@ const CAPTURE = () => {
   // LA MATRICE VIVANTE — `role_permissions` est lisible par tout compte, par
   // ouverture délibérée et commentée (rls.sql:269-273). On s'en sert pour
   // CALCULER le Soll de ce profil au lieu de le recopier.
+  // LA DURÉE DE VIE DU JETON — pas sa valeur. `exp - iat` décide à lui seul
+  // de la latence du mécanisme n°2 de X03 (changer `profiles.rolle` ne mord
+  // qu'au renouvellement du jeton, parce que `jwt_rolle()` lit une CLAIM).
+  // Seul un nombre de secondes revient ; le jeton reste dans la page.
+  Object.defineProperty(window, "__s3jeton", {
+    value: () => {
+      if (!h) return null;
+      try {
+        const p = String(h.authorization).split(" ").pop().split(".")[1];
+        const c = JSON.parse(atob(p.replace(/-/g, "+").replace(/_/g, "/")));
+        if (!Number.isFinite(c.exp) || !Number.isFinite(c.iat)) return null;
+        return { duree_s: c.exp - c.iat, reste_s: c.exp - Math.floor(Date.now() / 1000), claims: Object.keys(c).sort() };
+      } catch { return null; }
+    },
+    writable: false, enumerable: false, configurable: true,
+  });
   Object.defineProperty(window, "__s3rechte", {
     value: async (rolle) => {
       if (!h || !base) return null;
@@ -578,6 +594,12 @@ try {
   //    celle du dépôt. Une divergence ici n'est pas une fuite : c'est une
   //    surcharge posée sur le staging, et elle doit être NOMMÉE avant d'en
   //    tirer le moindre verdict de lecture.
+  const jeton = await page.evaluate(() => window.__s3jeton());
+  releve.jeton = jeton
+    ? { ...jeton, pourquoi: "La durée de vie du jeton décide de la latence du mécanisme n°2 de X03 : `jwt_rolle()` lit la claim `user_role` du JETON (20260717000001_enums.sql:153-157), pas la table — un changement de `profiles.rolle` ne mord donc qu'au renouvellement. Aucune valeur de jeton n'est relevée, seulement des secondes et les NOMS des claims." }
+    : { duree_s: null, pourquoi: "la durée n'a pas pu être lue (claims exp/iat absentes ou illisibles)" };
+  if (jeton) console.log(`  jeton : durée de vie ${jeton.duree_s} s (${Math.round(jeton.duree_s / 60)} min), reste ${jeton.reste_s} s — claims : ${jeton.claims.join(", ")}`);
+
   const rolleBase = rolleDeLaBase(role);
   const vivantes = await page.evaluate((ro) => window.__s3rechte(ro), rolleBase);
   const duDepot = permissionsDuDepot(role);
