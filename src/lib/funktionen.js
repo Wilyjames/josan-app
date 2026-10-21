@@ -320,6 +320,38 @@ export function funktionsCode(fn) {
   return ALTE_SCHREIBWEISEN[ohneZahl] || EIGENE_SCHREIBWEISEN[ohneZahl] || null;
 }
 
+// ============================================================
+//  21.10.2026 — CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT QUAND UN SIGLE CHANGE.
+//
+//  Wilfrid, mot pour mot : « le änderung qui a ete fait ne doit pas pousser
+//  les mitarbeiter a neue bestätigen...tt ce qui AVAI ETE BESTÄTIG T DOIS
+//  RESTER BESTÄTIGT », puis « LA ENCE MOMENT LA NOTIFICATION A ENVOYER AU
+//  MITARBEITER DE NEUE BESTÄTIGEN A CAUSE U CHANGEMNT ARB -> HELFER ».
+//
+//  LA CAUSE, MESURÉE. La confirmation d'une Schicht garde l'empreinte de ce
+//  qui a été confirmé, et la fonction y entre par son LIBELLÉ (`snap.f`,
+//  woche.js `schnappschuss`). `normFeld` comparait ce libellé en minuscules :
+//  « 200 arb » n'était plus « 200 helfer », toute Schicht Helfer confirmée se
+//  lisait « geändert », la cloche « neu bestätigen » partait, et la porte
+//  « sans confirmation, rien ne compte » retirait ses heures de la paie. Le
+//  renommage du 07.10 (BE → BAE, ATWS B → ATWS BED) portait le même défaut.
+//
+//  LA RÈGLE : deux écritures de fonction se comparent par leur CODE, comme
+//  la paie les lit. Un sigle renommé n'est pas un changement de Schicht ; un
+//  vrai changement de fonction (100 SI → 325 BÜP) en reste un. Une écriture
+//  sans code se compare comme avant, pliée.
+// ============================================================
+/** La clef de comparaison d'une écriture de fonction : ses codes (« 200 »,
+ *  « 300/250 » pour une paire ou une combinaison), sinon le texte plié. */
+export function funktionsSchluessel(wert) {
+  const s = clean(wert).replace(/\s+/g, " ");
+  if (!s) return "";
+  const kombi = kombiAusText(s);
+  if (kombi) return `${kombi.erste}/${kombi.zweite}`;
+  const codes = s.split("/").map((x) => funktionsCode(x));
+  return codes.every(Boolean) ? codes.join("/") : s.toLowerCase();
+}
+
 /** L'écriture officielle d'une fonction quelconque. Une chaîne sans code est
  *  EFFACÉE (Wortlaut 04.08 : « pas de fonction sans code ») — elle ne peut
  *  ni s'afficher ni remonter au Lohn. */
