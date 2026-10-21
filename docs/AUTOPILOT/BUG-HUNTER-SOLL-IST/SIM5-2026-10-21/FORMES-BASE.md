@@ -96,6 +96,19 @@ compte.
 
 ## Journal
 
-- 2026-10-21 : tentative de connexion aux deux comptes, blocage confirmé
+- 2026-10-21 (1) : tentative de connexion aux deux comptes, blocage confirmé
   (ci-dessus), inventaire des écrans préparé depuis le code, aucune mesure
-  d'écran faite. Voir `RUN/etat/S5.json` pour la reprise.
+  d'écran faite.
+- 2026-10-21 (2) : le mot de passe de campagne a été posé dans
+  l'environnement. `p-rolle-unterkunft` s'est connecté réellement ; 60
+  captures d'écran réelles (5 onglets × 6 langues × 2 largeurs) sont sous
+  `RUN/evidence/unterkunft-*`. `p-rolle-fahrgemeinschaft` reste bloqué
+  (compte Q13 `neu: true`, précondition de création non confirmée — voir
+  `RUN/etat/S5.json`). **Session arrêtée en cours de route sur ordre de
+  Wilfrid et relayée à une session jumelle** : l'analyse détaillée des 60
+  captures (lisibilité, débordement, traduction par langue/largeur) et le
+  remplissage réel de `RUN/ist/formes-X16.json` restent à faire. Le détail
+  complet de la reprise, y compris une alerte de sécurité trouvée en cours
+  de route (jeton de session écrit par défaut dans le dépôt sous Linux —
+  concerne les douze sessions, pas seulement S5), est dans
+  `RUN/etat/S5.json`.
